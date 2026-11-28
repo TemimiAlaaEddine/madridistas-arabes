@@ -24,7 +24,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
 
@@ -93,6 +93,8 @@ class Paragraphes(HTMLParser):
 def texte_complet(it):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion)."""
+    if it.get("recap_marca"):  # entrée de conférence déjà extraite (conference.recap_marca) : la page est tout le direct du match
+        return it["texte_flux"][:12000]
     page = ""
     try:
         req = urllib.request.Request(it["lien"], headers={"User-Agent": "Mozilla/5.0"})
@@ -364,6 +366,8 @@ def trier(items, deja=()):
     for i, it in enumerate(items, 1):
         if it.get("opinion"):  # rubriques d'opinion : gardées d'office
             choix[i] = "opinion"
+        elif it.get("recap_marca"):  # conférence d'après-match tirée du direct de Marca (choix du 28 nov.)
+            choix[i] = "conference"
         elif it.get("officiel"):  # site du club, déjà filtré par rubrique : le tri a écarté le communiqué Tchouaméni (19 nov.)
             choix[i] = choix.get(i) or "info"
         # conférence de l'entraîneur : un seul thread, tiré de Marca ou AS (choix du 20 nov.) ; gardés d'office pour ne pas
@@ -1016,7 +1020,33 @@ def a_reessayer(it):
     return it.get("illisible") and len(it["texte"]) < 1500
 
 
-CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/|/actualidad/mourinho-")
+def recaps_conference(items, chemin=DB):
+    """Récapitulatif de la conférence d'après-match tiré du direct du match de Marca (conference.recap_marca), pas encore vu.
+    Il remplace celui du site du club (choix du 28 nov. : Marca à 22:29, le club vers 23:20) : quand il existe, la page
+    /ruedas-de-prensa/ du club des 6 dernières heures est marquée vue et retirée de items. Sans lui, le club reste le repli."""
+    import conference
+    from commun import db, deja_vu
+    con = db(chemin)
+    depuis = (maintenant() - timedelta(hours=6)).isoformat(timespec="seconds")
+    try:
+        deja = con.execute("SELECT 1 FROM articles WHERE lien LIKE '%-directo.html#link-%' AND date >= ?", (depuis,)).fetchone()
+    except sqlite3.OperationalError:  # base vide (premier passage)
+        deja = None
+    # récapitulatif déjà en base : Marca n'est plus lu (deux pages par passage, Bright Data si elles sont refusées)
+    nouveaux = [] if deja else [it for it in conference.recap_marca(maintenant()) if not deja_vu(con, it["cle"])]
+    con.close()
+    if nouveaux or deja:
+        club = [it for it in items if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]) and (it.get("publie") or "") >= depuis]
+        for it in club:
+            print(f"  conférence du club laissée au récapitulatif de Marca : {it['titre'][:80]}")
+            items.remove(it)
+        marquer_vus(club, chemin)
+    return nouveaux
+
+
+# conférences du club : toujours sous /ruedas-de-prensa/ ; « /actualidad/mourinho-… » retenait aussi des actualités
+# (« Mourinho iguala a Leo Beenhakker… », 28 nov., jusqu'à 6 h)
+CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/")
 
 
 def traiter_lot(lot):
@@ -1070,6 +1100,7 @@ def main():
         # liens Google News = redirections : ni auteur ni texte lisible
         items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
                  if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it)]
+        items += recaps_conference(items)
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
         items, doublons = dedoublonner(items)

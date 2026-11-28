@@ -107,6 +107,63 @@ def lire_direct(url):
     return entrees_direct(bright_data(url))
 
 
+LISTE_MARCA = "https://www.marca.com/futbol/real-madrid.html"
+DIRECT_MARCA = re.compile(r"https://www\.marca\.com/futbol/[\w-]+/[\w-]*r-madrid[\w-]*/(\d{4}/\d{2}/\d{2})/\w+-directo\.html")
+RECAP_MARCA = re.compile(r"-directo\.html#link-")  # lien d'un récapitulatif tiré du direct du match de Marca
+
+
+def entrees_recap_marca(page, url):
+    """Conférences dans le direct du match de Marca : [(lien, publié UTC, orateur, texte)]. 28 nov. : Marca y a mis toute la
+    conférence d'après-match en une entrée à 22:29 (un paragraphe « <strong>Thème:</strong> "réponse" » par question), le
+    site du club vers 23:20 ; choix de l'utilisateur : le tweet long de la conférence d'après-match vient de Marca. Heure et
+    ancre dans le JSON-LD (liveBlogUpdate), texte dans le HTML, qui garde les guillemets.
+    shortcut: entrées JSON-LD et HTML de conférence appariées dans l'ordre de la page ; à revoir si Marca les désordonne."""
+    net = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
+    conf = lambda texte: "rueda de prensa" in texte.lower()
+    meta = []
+    for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            donnees = json.loads(bloc)
+        except ValueError:
+            continue
+        for x in (donnees if isinstance(donnees, list) else [donnees]):
+            meta += [u for u in (x.get("liveBlogUpdate") or []) if isinstance(u, dict) and conf(u.get("articleBody", ""))]
+    corps = [b for b in re.findall(r'<div class="ue-c-streamlive-comment__body">(.*?)</div>', page, re.S) if conf(net(b))]
+    sortie = []
+    for u, b in zip(meta, corps):
+        quand = datetime.fromisoformat(u["datePublished"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None)
+        orateur = net((re.search(r"<strong>(.*?)</strong>", b, re.S) or [None, ""])[1]).strip(" ,:")
+        texte = "\n\n".join(t for t in (net(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", b, re.S)) if t)
+        sortie.append((f"{url}#{u.get('url', '').rsplit('#', 1)[-1]}", quand, orateur, texte))
+    return sortie
+
+
+def recap_marca(utc):
+    """Articles (forme de commun.collecter) des conférences d'après-match du direct du match de Marca, pendant la fenêtre
+    d'après-match (apres_match), ou []. Page refusée : relue via Bright Data (comme AS aux adresses de GitHub, 28 nov.)."""
+    from commun import lire_page
+    from match import bright_data
+    if not apres_match(utc):
+        return []
+
+    def lire(u):
+        try:
+            return lire_page(u)
+        except OSError:
+            return bright_data(u)
+    try:
+        jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
+        url = next((m[0] for m in DIRECT_MARCA.finditer(lire(LISTE_MARCA)) if m[1] in jours), None)
+        entrees = entrees_recap_marca(lire(url), url) if url else []
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        print(f"  ! direct du match de Marca illisible ({err})")
+        return []
+    return [{"cle": lien, "lien": lien, "titre": f"{orateur}, en rueda de prensa tras el partido", "resume": texte[:300],
+             "source": "Marca", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
+             "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap_marca": True}
+            for lien, quand, orateur, texte in entrees if CONFIG.get("entraineur", "mourinho") in plat(orateur)]
+
+
 def trouver_direct_as(utc, vus):
     """URL du direct écrit d'AS sur une conférence, listé sur sa page Real Madrid, ou None. Un vieux direct encore listé va
     dans `vus` : il ne coûte pas une requête Bright Data par minute."""

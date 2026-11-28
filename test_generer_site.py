@@ -1323,6 +1323,38 @@ assert g.a_reessayer({**_conf, "texte": "x" * 800})  # presque vide
 assert g.a_reessayer({**_conf, "modifie": commun.maintenant() - timedelta(minutes=5)})  # encore complétée
 assert not g.a_reessayer({**_conf, "texte": "x" * 800, "publie": vieux})  # au bout de 6 h : rédigée telle quelle
 assert not g.a_reessayer({**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "texte": "x" * 800})  # communiqué : tout de suite
+_actu = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-iguala-a-leo-beenhakker-28-11-2026"
+assert not g.a_reessayer({**_conf, "lien": _actu, "texte": "x" * 800})  # actualité, pas une conférence (retenue 28 nov.)
+# récapitulatif de la conférence d'après-match tiré du direct de Marca (28 nov.) : texte déjà extrait, type conférence au tri,
+# et il remplace la page de conférence du club
+import conference as _c
+_recap = {"cle": "https://www.marca.com/x-directo.html#link-2", "lien": "https://www.marca.com/x-directo.html#link-2",
+          "titre": "Mourinho, en rueda de prensa tras el partido", "resume": "r", "source": "Marca", "texte_flux": "T" * 5000,
+          "recap_marca": True, "officiel": False, "publie": commun.maintenant().isoformat(timespec="seconds")}
+assert g.texte_complet(dict(_recap)) == "T" * 5000, "la page entière (tout le direct du match) n'est jamais relue"
+_club = {**_conf, "cle": _conf["lien"], "titre": "Mourinho: “Ha faltado frescura física”", "publie": commun.maintenant().isoformat(timespec="seconds")}
+_autre = {"cle": "https://as.com/a", "lien": "https://as.com/a", "titre": "Otra", "officiel": False}
+_vrai_recap = _c.recap_marca
+with tempfile.TemporaryDirectory() as _tmp:
+    try:
+        _c.recap_marca = lambda utc: [dict(_recap)]
+        _items = [dict(_club), dict(_autre)]
+        assert [x["cle"] for x in g.recaps_conference(_items, Path(_tmp) / "a.db")] == [_recap["cle"]]
+        assert [x["cle"] for x in _items] == ["https://as.com/a"], "conférence du club laissée au récapitulatif de Marca"
+        _c.recap_marca = lambda utc: []  # pas de récapitulatif de Marca : le club reste le repli
+        _items = [dict(_club)]
+        assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and len(_items) == 1
+        # récapitulatif déjà en base : Marca n'est plus lu, et le club reste sauté
+        _con = sqlite3.connect(Path(_tmp) / "a.db")
+        _con.execute("CREATE TABLE articles (lien TEXT, date TEXT)")
+        _con.execute("INSERT INTO articles VALUES (?, ?)", (_recap["lien"], commun.maintenant().isoformat(timespec="seconds")))
+        _con.commit()
+        _con.close()
+        _c.recap_marca = lambda utc: (_ for _ in ()).throw(AssertionError("Marca relu"))
+        _items = [dict(_club)]
+        assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and _items == []
+    finally:
+        _c.recap_marca = _vrai_recap
 _comm = {**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "titre": "Noticias del Real Madrid | Web Oficial"}
 assert g.a_reessayer(_comm) and not g.a_reessayer({**_comm, "publie": vieux})  # page pas encore prête : relue au passage suivant
 appels, marques = [], []

@@ -838,8 +838,11 @@ def vers_typefully(con, couvertures, dossier_couv):
                          " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweets = json.loads(t["tweets"])
         conf = t["mode"] == "conference" or est_conference(tweets[0])  # l'étiquette compte aussi : le tri a pu dire « info »
+        # récapitulatif de la conférence d'après-match tiré du direct de Marca (choix du 28 nov.) : traité comme celui du club,
+        # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
+        recap = bool(conference.RECAP_MARCA.search(t["lien"] or ""))
         # conférence suivie en direct (conference.py) : ses articles sont tweetés par le direct, l'autre journal est ignoré
-        if (suivie or direct or attente) and conf and t["journal"] in DIRECT and t["lien"] not in hors:
+        if (suivie or direct or attente) and conf and t["journal"] in DIRECT and t["lien"] not in hors and not recap:
             if (direct or attente) and (not suivie or (t["journal"] == suivie["journal"] and t["lien"] not in suivie["liens"])):
                 continue  # le direct va le tweeter ; repris après le direct s'il l'a manqué
             if t["lien"] in suivie["liens"] or t["journal"] != suivie["journal"]:
@@ -857,7 +860,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             if maintenant() - datetime.fromisoformat(t["cree"]) > timedelta(hours=24):  # pas de vieilles opinions au retour du quota
                 ecarter(con, t["article_id"], "quota Typefully")
             continue
-        motifs = controler_thread(con, t["article_id"], tweets, est_officiel(t), deja_direct if conf else ())
+        motifs = controler_thread(con, t["article_id"], tweets, est_officiel(t) or recap, deja_direct if conf else ())
         if est_compo(tweets[0]) and not t["image"]:  # brouillon : l'image de la composition est à choisir à la main
             motifs.append("image de la composition introuvable")
         doublon = next((m for m in motifs if m.startswith("doublon")), None)

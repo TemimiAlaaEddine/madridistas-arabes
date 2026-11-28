@@ -278,6 +278,44 @@ finally:
     calendrier.direct_actif = vrai_actif
     calendrier.FICHIER = vrai_fichier
 
+# 28 nov. : tweet long de la conférence d'après-match tiré du direct du match de Marca (une entrée, un paragraphe par thème)
+_ld = {"@type": "LiveBlogPosting", "liveBlogUpdate": [
+    {"url": "https://www.marca.com/x-directo.html#link-2", "datePublished": "2026-11-28T22:29:19.094Z", "articleBody": "Mourinho, en rueda de prensa, ..."},
+    {"url": "https://www.marca.com/x-directo.html#link-1", "datePublished": "2026-11-28T21:55:00Z", "articleBody": "GOOOL"}]}
+_bloc = lambda corps: f'<div class="ue-c-streamlive-comment__body">{corps}</div><div class="ue-c-streamlive-comment__footer"></div>'
+_page = (f'<script type="application/ld+json">{json.dumps(_ld)}</script>' +
+         _bloc('<p><strong>Mourinho</strong>, en rueda de prensa, sobre Arda: "Me parece perfecto".</p>'
+               '<p><strong>Pitos a Vinicius:</strong> "El responsable es el entrenador".</p>') + _bloc("<p>GOOOL</p>"))
+_url = "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-alaves/2026/11/28/01_0101-directo.html"
+e = c.entrees_recap_marca(_page, _url)
+assert e == [(_url + "#link-2", datetime(2026, 11, 28, 22, 29, 19, 94000), "Mourinho",
+              'Mourinho , en rueda de prensa, sobre Arda: "Me parece perfecto".\n\nPitos a Vinicius: "El responsable es el entrenador".')], e
+assert c.RECAP_MARCA.search(e[0][0])
+import commun
+vrais_recap = (commun.lire_page, c.apres_match)
+try:
+    commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
+    c.apres_match = lambda utc: True
+    r = c.recap_marca(datetime(2026, 11, 28, 22, 35))
+    assert len(r) == 1 and r[0]["recap_marca"] and r[0]["source"] == "Marca" and "mourinho" in r[0]["titre"].lower(), r
+    assert c.recap_marca(datetime(2026, 11, 30, 22, 35)) == [], "direct d'un autre jour : ignoré"
+    # pages refusées (403, comme AS aux adresses de GitHub) : relues via Bright Data
+    import match
+    import urllib.error
+    def _refus(u):
+        raise urllib.error.HTTPError(u, 403, "Forbidden", None, None)
+    commun.lire_page, _vrai_bd = _refus, match.bright_data
+    match.bright_data = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
+    try:
+        assert len(c.recap_marca(datetime(2026, 11, 28, 22, 35))) == 1, "relu via Bright Data"
+    finally:
+        match.bright_data = _vrai_bd
+    c.apres_match = lambda utc: False
+    assert c.recap_marca(datetime(2026, 11, 28, 22, 35)) == [], "hors après-match : rien n'est lu"
+finally:
+    commun.lire_page, c.apres_match = vrais_recap
+print("OK récapitulatif de Marca")
+
 # page de liste d'AS refusée (403 aux adresses de GitHub, 28 nov.) : relue via Bright Data
 import commun
 import match
@@ -339,6 +377,21 @@ try:
     t.vers_typefully(con, {}, None)
     assert {r[0] for r in con.execute("SELECT article_id FROM threads WHERE typefully = '1'")} == {3, 4}, \
         "El País (4) et l'interview AS hors conférence (3) partent ; Marca (1, 2) attend le direct"
+    # récapitulatif de la conférence d'après-match tiré du direct de Marca (28 nov.) : conférence suivie sur AS, il n'est pas
+    # écarté ; retenu pendant le direct, il part après, comme celui du club
+    con.execute("UPDATE threads SET typefully = 'x'")  # le reste est déjà parti
+    con.execute("INSERT INTO articles VALUES (5, 'actus', 'conference', 'Marca', 'https://www.marca.com/x-directo.html#link-2', 't', NULL, NULL)")
+    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (5, ?, 'a_envoyer', '2026-11-23T12:00:00')",
+                (json.dumps(["🎙️ مؤتمر مورينيو | «ركلة الجزاء صعبة من مقاعد البدلاء»\n\n(ماركا)"]),))
+    calendrier.direct_actif = lambda w="": False
+    c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
+    c.en_direct = lambda utc=None: True
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM threads WHERE article_id = 5").fetchone()[0] is None, "retenu, pas écarté"
+    c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": True}
+    c.en_direct = lambda utc=None: False
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM threads WHERE article_id = 5").fetchone()[0] == "1", "parti après le direct"
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
      t.typefully_image) = vrais
