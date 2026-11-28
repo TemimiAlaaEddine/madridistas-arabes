@@ -12703,7 +12703,6 @@ CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT
 INSERT INTO "decisions" VALUES(1,'2026-11-28T20:25:55','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/11/28/cesped-bernabeu-vuelve-andadas.html','Marca','El césped del Bernabéu vuelve a las andadas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(2,'2026-11-28T20:25:55','LIVE_MATCH','https://www.hln.be/primera-division/live-thibaut-courtois-en-co-op-achterstand-na-flater-huijsen~a7cad3c8/','HLN','LIVE. Thibaut Courtois en co op achterstand na flater Huijsen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',48,'2026-11-28T16:36:22','HTTP Error 400: Bad Request {"error":{"message":"Missing or invalid image file","type":"OAuthException","code":324,"error_subcode":2069019,"is_transient":true,"error_user_title":"Image requise","error_user_msg":"Assurez-vous que votre publication sur la Page comporte une image pouvant \u00eatre util',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -14110,6 +14109,7 @@ INSERT INTO "page_facebook" VALUES(947,'2026-11-27T16:11:45','1443899325477551_1
 INSERT INTO "page_facebook" VALUES(950,'2026-11-27T18:04:44','1443899325477551_122115646449544862');
 INSERT INTO "page_facebook" VALUES(954,'2026-11-27T18:04:51','1443899325477551_122115646569544862');
 INSERT INTO "page_facebook" VALUES(955,'2026-11-27T18:36:28','1443899325477551_122115656799544862');
+INSERT INTO "page_facebook" VALUES(962,'2026-11-28T20:35:49','sans : composition probable');
 INSERT INTO "page_facebook" VALUES(972,'2026-11-28T06:32:04','1443899325477551_122115944571544862');
 INSERT INTO "page_facebook" VALUES(974,'2026-11-28T07:04:00','1443899325477551_122115969699544862');
 INSERT INTO "page_facebook" VALUES(976,'2026-11-28T07:42:00','1443899325477551_122115996321544862');
@@ -14126,6 +14126,11 @@ INSERT INTO "page_facebook" VALUES(994,'2026-11-28T13:04:48','1443899325477551_1
 INSERT INTO "page_facebook" VALUES(995,'2026-11-28T13:04:56','1443899325477551_122116143123544862');
 INSERT INTO "page_facebook" VALUES(1000,'2026-11-28T15:03:16','1443899325477551_122116194015544862');
 INSERT INTO "page_facebook" VALUES(1001,'2026-11-28T15:03:25','1443899325477551_122116194147544862');
+INSERT INTO "page_facebook" VALUES(1006,'2026-11-28T20:35:54','1443899325477551_122116345449544862');
+INSERT INTO "page_facebook" VALUES(1007,'2026-11-28T20:35:58','1443899325477551_122116345629544862');
+INSERT INTO "page_facebook" VALUES(1008,'2026-11-28T20:36:06','1443899325477551_122116345743544862');
+INSERT INTO "page_facebook" VALUES(1009,'2026-11-28T20:36:12','1443899325477551_122116345845544862');
+INSERT INTO "page_facebook" VALUES(1010,'2026-11-28T20:36:22','1443899325477551_122116346067544862');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
