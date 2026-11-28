@@ -69,4 +69,19 @@ assert not re.search(r"Bearer|access_token=[^…]", html)
 # 7. section santé de l'issue du lundi lue
 assert s.sante_issue("## Santé technique\n\n- ✅ ok\n- ❌ **Jeton** refusé\n\n## Suite\n- ✅ hors section") == [("ok", "ok"), ("ko", "Jeton refusé")]
 
+# 8. conférence de presse superposée à la phase dans le badge
+import conference
+vrai_etat, T = conference.lire_etat, datetime(2026, 11, 28, 22, 45)
+try:
+    conference.lire_etat = lambda: [{"journal": None, "debut": "2026-11-28T22:40:00", "fini": False}]
+    assert s.conference_du_moment(T) == "attendue"
+    conference.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-28T22:40:00", "fini": False}]
+    assert s.conference_du_moment(T) == "en direct"
+    conference.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-28T22:40:00", "fini": True}]
+    assert s.conference_du_moment(T) is None
+finally:
+    conference.lire_etat = vrai_etat
+assert "CONFÉRENCE DE PRESSE" in s.phase_html(("POST_MATCH_24H", "Real Madrid vs Alavés"), "en direct")
+assert "CONFÉRENCE" not in s.phase_html(("POST_MATCH_24H", "Real Madrid vs Alavés"))
+
 print("test_statut : OK")

@@ -6,8 +6,11 @@ import tempfile
 import urllib.parse
 from pathlib import Path
 
+import conference
 import couvertures
 import generer_site as g
+
+conference.lire_etat = lambda: []  # jamais le vrai conference.json : un direct en cours retient les threads (28 nov.)
 import threads as _t
 _t.CONFIG["typefully_reserve"] = 0  # pas de lecture du quota Typefully dans les tests (testé à part)
 
