@@ -214,6 +214,9 @@ def a_lancer(utc=None, page=None):
     s = session_recente(utc)
     if (s and (not s.get("fini") or s.get("tweets"))) or direct_actif("conference_direct.yml"):
         return ""
+    fin = debut_apres_match(utc)
+    if fin:  # après-match : lancé 2 h 30 après le coup d'envoi (ou 30 min après une prolongation), il attend la conférence ;
+        return f"auto {fin.isoformat()}"  # avant la règle du jour : 28 nov., une session du matin a bloqué l'après-match
     jour = heure_madrid(utc).date()
     if any(x.get("tweets") and heure_madrid(datetime.fromisoformat(x["debut"])).date() == jour for x in lire_etat()):
         return ""
@@ -225,9 +228,6 @@ def a_lancer(utc=None, page=None):
     proches = [h for h in prevues if utc < h <= utc + AVANCE]
     if proches:
         return f"auto {proches[0].isoformat()}"
-    fin = debut_apres_match(utc)
-    if fin:  # après-match : lancé 2 h 30 après le coup d'envoi (ou 30 min après une prolongation), il attend la conférence
-        return f"auto {fin.isoformat()}"
     salle = apres_match(utc)
     if not salle and conference_recente(utc):
         return ""

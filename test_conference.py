@@ -74,6 +74,10 @@ try:
     assert c.a_lancer(datetime(2026, 11, 24, 23, 20), page="") == "auto 2026-11-24T23:20:00"
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-24T21:52:00"}}
     assert c.a_lancer(datetime(2026, 11, 24, 22, 25), page="") == "", "fin normale : 2 h 30 après le coup d'envoi"
+    c.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-24T09:41:00", "liens": [], "tweets": ["x"], "fini": True}]
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "auto 2026-11-24T22:30:00", \
+        "28 nov. : une session du matin qui a tweeté ne bloque pas l'après-match"
+    c.lire_etat = lambda: []
     calendrier.lire_direct = vrai_direct
     assert c.apres_match(datetime(2026, 11, 24, 22, 30)), "heure de lancement : attente d'après-match (1 h 30)"
     # après-match sans heure fixée : seule une déclaration venue de la salle de presse lance le direct (l'interview Movistar
