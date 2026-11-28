@@ -12702,6 +12702,7 @@ CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
 INSERT INTO "decisions" VALUES(1,'2026-11-28T20:25:55','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/11/28/cesped-bernabeu-vuelve-andadas.html','Marca','El césped del Bernabéu vuelve a las andadas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(2,'2026-11-28T20:25:55','LIVE_MATCH','https://www.hln.be/primera-division/live-thibaut-courtois-en-co-op-achterstand-na-flater-huijsen~a7cad3c8/','HLN','LIVE. Thibaut Courtois en co op achterstand na flater Huijsen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(3,'2026-11-28T20:40:58','LIVE_MATCH','https://www.footmercato.net/a2239363803006122972-real-madrid-lenorme-erreur-de-dean-huijsen-qui-profite-a-alaves','Foot Mercato','Real Madrid : l’énorme erreur de Dean Huijsen qui profite à Alavés',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17340,4 +17341,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/L-atletico-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/28/real-madrid-frente-alaves-comentarios-valoraciones.html','Uno a uno del Real Madrid frente al Alavés: comentarios y valoraciones','2026-11-28T19:55:52');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/28/cesped-bernabeu-vuelve-andadas.html','El césped del Bernabéu vuelve a las andadas','2026-11-28T20:25:55');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-thibaut-courtois-en-co-op-achterstand-na-flater-huijsen~a7cad3c8/','LIVE. Thibaut Courtois en co op achterstand na flater Huijsen','2026-11-28T20:25:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2239363803006122972-real-madrid-lenorme-erreur-de-dean-huijsen-qui-profite-a-alaves','Real Madrid : l’énorme erreur de Dean Huijsen qui profite à Alavés','2026-11-28T20:40:58');
 COMMIT;
