@@ -110,7 +110,12 @@ def trouver_direct_as(utc, vus):
     """URL du direct écrit d'AS sur une conférence, listé sur sa page Real Madrid, ou None. Un vieux direct encore listé va
     dans `vus` : il ne coûte pas une requête Bright Data par minute."""
     from commun import lire_page
-    for url in dict.fromkeys(DIRECT_AS.findall(lire_page(LISTE_AS))):
+    from match import bright_data
+    try:
+        liste = lire_page(LISTE_AS)
+    except OSError:  # 28 nov. : 403 d'AS aux adresses de GitHub pendant toute la conférence (lu le 27) ; requête payante seulement alors
+        liste = bright_data(LISTE_AS)
+    for url in dict.fromkeys(DIRECT_AS.findall(liste)):
         if url not in vus:
             if any(e[1] >= utc - VIEUX_DIRECT for e in lire_direct(url)):
                 return url

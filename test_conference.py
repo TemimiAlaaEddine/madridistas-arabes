@@ -276,6 +276,22 @@ finally:
     calendrier.direct_actif = vrai_actif
     calendrier.FICHIER = vrai_fichier
 
+# page de liste d'AS refusée (403 aux adresses de GitHub, 28 nov.) : relue via Bright Data
+import commun
+import match
+import urllib.error
+vrais_liste = (commun.lire_page, match.bright_data, c.lire_direct)
+try:
+    def refus(url):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+    commun.lire_page = refus
+    match.bright_data = lambda url: '<a href="https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-f202611-d/">'
+    c.lire_direct = lambda url: [("1", T0, "q", "r")]
+    assert c.trouver_direct_as(T0, []) == "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-f202611-d/"
+finally:
+    commun.lire_page, match.bright_data, c.lire_direct = vrais_liste
+print("OK liste d'AS via Bright Data")
+
 # passage principal pendant le direct : articles du journal suivi laissés au direct, autre journal et déjà tweetés écartés,
 # autres nouvelles retenues jusqu'à la fin du direct
 con = sqlite3.connect(":memory:")
