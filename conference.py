@@ -50,10 +50,11 @@ ATTENTE = timedelta(hours=2, minutes=30)
 AVANCE = timedelta(hours=1, minutes=30)
 ATTENTE_DETECTION = timedelta(minutes=30)  # direct lancé sur un article : attente d'une vraie déclaration de conférence
 APRES_MATCH = (timedelta(hours=1, minutes=30), timedelta(hours=4))  # après le coup d'envoi : fenêtre de la conférence d'après-match
-# direct d'après-match (choix de l'utilisateur, 24 nov.) : lancé 2 h 30 après le coup d'envoi, ou 30 min après la fin réelle
-# du match si elle est plus tardive (prolongation ; fin notée par le suivi du match dans direct.json)
+# direct d'après-match (choix de l'utilisateur, 28 nov.) : lancé 15 min après la fin réelle du match (notée par le suivi du
+# match dans direct.json) ; 2 h 30 après le coup d'envoi si la fin n'a pas été vue. 28 nov. : fin à 21:55, conférence finie
+# à 22:29, direct lancé à 22:30 (2 h 30 après le coup d'envoi, règle du 24 nov.)
 APRES_DEBUT = timedelta(hours=2, minutes=30)
-APRES_FIN = timedelta(minutes=30)
+APRES_FIN = timedelta(minutes=15)
 MATCH_LONG = timedelta(hours=3, minutes=30)  # suivi du match pas fini au-delà : planté, on n'attend plus sa fin
 ATTENTE_APRES = timedelta(hours=1, minutes=30)  # après-match : du lancement à la première déclaration, au plus
 MEME_CONFERENCE = timedelta(hours=6)  # même conférence : un direct peut durer 45 min + 3 h 30 + 90 min
@@ -155,8 +156,9 @@ def apres_match(utc):
 
 
 def debut_apres_match(utc):
-    """Heure (UTC) de lancement du direct d'après-match si elle est passée depuis moins de 1 h 30, sinon None : coup d'envoi
-    + 2 h 30, ou fin réelle + 30 min si plus tard ; rien tant que le suivi du match n'a pas vu la fin. Heure de match fixée seulement."""
+    """Heure (UTC) de lancement du direct d'après-match si elle est passée depuis moins de 1 h 30, sinon None : fin réelle
+    + 15 min, ou coup d'envoi + 2 h 30 sans fin vue par le suivi du match ; rien tant que le suivi du match n'a pas vu la fin.
+    Heure de match fixée seulement."""
     from calendrier import FICHIER, lire_direct
     try:
         matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
@@ -169,7 +171,7 @@ def debut_apres_match(utc):
         coup_envoi, suivi = datetime.fromisoformat(m["debut"]), direct.get(m["debut"]) or {}
         if suivi and not suivi.get("fini") and utc < coup_envoi + MATCH_LONG:
             continue  # prolongation en cours
-        t = max(coup_envoi + APRES_DEBUT, datetime.fromisoformat(suivi["fin_a"]) + APRES_FIN if suivi.get("fin_a") else coup_envoi)
+        t = datetime.fromisoformat(suivi["fin_a"]) + APRES_FIN if suivi.get("fin_a") else coup_envoi + APRES_DEBUT
         if t <= utc < t + ATTENTE_APRES:
             return t
     return None
@@ -220,7 +222,7 @@ def a_lancer(utc=None, page=None):
     if (s and (not s.get("fini") or s.get("tweets"))) or direct_actif("conference_direct.yml"):
         return ""
     fin = debut_apres_match(utc)
-    if fin:  # après-match : lancé 2 h 30 après le coup d'envoi (ou 30 min après une prolongation), il attend la conférence ;
+    if fin:  # après-match : lancé 15 min après la fin du match (2 h 30 après le coup d'envoi sans fin vue), il attend la conférence ;
         return f"auto {fin.isoformat()}"  # avant la règle du jour : 28 nov., une session du matin a bloqué l'après-match
     jour = heure_madrid(utc).date()
     if any(x.get("tweets") and heure_madrid(datetime.fromisoformat(x["debut"])).date() == jour for x in lire_etat()):
@@ -282,7 +284,12 @@ Noms arabes connus : {noms}
 
 L'orateur se déduit du fil : le direct annonce chaque orateur (« Y hasta aquí, Courtois. ¡LLEGA THE SPECIAL ONE! » : Mourinho
 parle ensuite). Si tu ne peux pas savoir qui parle, ou si l'entrée n'est pas une réponse de la conférence, réponds seulement HORS.
+Ligne 1 : jamais une phrase déjà mise en avant par un tweet ci-dessous (prends une autre phrase forte de la réponse) ; si la
+réponse entière y est déjà, réponds seulement DOUBLON.
 Sinon, réponds UNIQUEMENT avec le texte du tweet.
+
+DÉJÀ PUBLIÉS PENDANT CETTE CONFÉRENCE :
+{deja}
 
 FIL DU DIRECT (entrées précédentes, de la plus ancienne à la plus récente) :
 {fil}
@@ -293,14 +300,16 @@ Réponse : {reponse}
 """
 
 
-def tweet_direct(entree, fil):
-    """Tweet d'une réponse du direct écrit d'AS (question et réponse traduites, orateur déduit du fil), ou "HORS"."""
+def tweet_direct(entree, fil, deja=()):
+    """Tweet d'une réponse du direct écrit d'AS (question et réponse traduites, orateur déduit du fil), "HORS", ou "DOUBLON"
+    (réponse déjà publiée, ex. par un article de la même conférence : deja = tweets de la session)."""
     noms = ", ".join(f"{k.capitalize()} = {v['nom']}" for k, v in CONFIG.get("personnes", {}).items()
                      if isinstance(v, dict) and v.get("nom"))
     fil = "\n".join(f"- {'Q : ' + q + ' / R : ' if q else ''}{t[:300]}" for _, _, q, t in fil) or "(début du direct)"
-    r = appeler_claude(PROMPT_DIRECT.format(noms=noms or "(aucun)", fil=fil, question=entree[2], reponse=entree[3][:6000]),
+    r = appeler_claude(PROMPT_DIRECT.format(noms=noms or "(aucun)", fil=fil, question=entree[2], reponse=entree[3][:6000],
+                                            deja="\n---\n".join(deja) or "(aucun)"),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
-    return "HORS" if not r or r[:10].strip() == "HORS" else r
+    return "HORS" if not r or r[:10].strip() == "HORS" else "DOUBLON" if r[:10].strip() == "DOUBLON" else r
 
 
 def orateurs(tweets):
@@ -429,7 +438,8 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                     # entrées de la séance (commentaires compris) : un direct qui avance sans réponse reconnue donne l'alerte
                     session["entrees"] = max(session.get("entrees", 0), sum(e[1] >= debut - FRAIS for e in entrees))
                     reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]]
-                    nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:]))
+                    nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
+                                                                                          session["tweets"]))
                                  for e in reponses[:1]]
             except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
                 print(f"{h} ! direct écrit d'AS illisible ({err!r})")

@@ -70,12 +70,14 @@ try:
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["début"], "fini": False}}
     assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "", "prolongation en cours : on attend la fin"
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-24T22:50:00"}}
-    assert c.a_lancer(datetime(2026, 11, 24, 23, 0), page="") == "", "30 min après la fin réelle seulement"
-    assert c.a_lancer(datetime(2026, 11, 24, 23, 20), page="") == "auto 2026-11-24T23:20:00"
+    assert c.a_lancer(datetime(2026, 11, 24, 23, 0), page="") == "", "15 min après la fin réelle seulement"
+    assert c.a_lancer(datetime(2026, 11, 24, 23, 20), page="") == "auto 2026-11-24T23:05:00"
+    # 28 nov. : fin à 21:55, conférence finie à 22:29 : lancé 15 min après la fin, plus 2 h 30 après le coup d'envoi
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-24T21:52:00"}}
-    assert c.a_lancer(datetime(2026, 11, 24, 22, 25), page="") == "", "fin normale : 2 h 30 après le coup d'envoi"
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 5), page="") == "", "avant fin + 15 min : rien"
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 7), page="") == "auto 2026-11-24T22:07:00"
     c.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-24T09:41:00", "liens": [], "tweets": ["x"], "fini": True}]
-    assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "auto 2026-11-24T22:30:00", \
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "auto 2026-11-24T22:07:00", \
         "28 nov. : une session du matin qui a tweeté ne bloque pas l'après-match"
     c.lire_etat = lambda: []
     calendrier.lire_direct = vrai_direct
@@ -242,7 +244,7 @@ try:
     c.trouver_direct_as = lambda utc, vus: "https://as.com/rueda-de-prensa-d/"
     c.lire_direct = lambda url: [x for x in c.entrees_direct(page) if x[1] <= horloge[0]]
     fils = []
-    def faux_direct(entree, fil):
+    def faux_direct(entree, fil, deja=()):
         fils.append([x[2] for x in fil])
         return "HORS" if entree[2].startswith("¡") else f"🎙️ مؤتمر {'مورينيو' if entree[2] == '¿El PSV?' else 'كورتوا'} | {entree[2]}"
     c.tweet_direct = faux_direct
