@@ -230,6 +230,8 @@ def controler_thread(con, article_id, tweets, officiel=False, direct=()):
         motifs.append("source absente du 1er tweet")
     if tweets[0].lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »
         motifs.append("✅ رسميًا hors site du club")
+    if tweets[0].lstrip().startswith("⭐"):  # « ⭐ » = module fanatique (fanatique.md), jamais dans une publication journalistique
+        motifs.append("ton fanatique dans une publication journalistique")
     if any(APPATS.search(x) for x in tweets):
         motifs.append("appel à l'engagement")
     if est_liste(tweets[0]):  # une seule liste par match, la première COMPLÈTE (publiée deux fois le 23 nov.), même celle du club

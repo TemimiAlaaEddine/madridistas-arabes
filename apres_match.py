@@ -18,6 +18,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import fanatique
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
 BASE = Path(__file__).parent
@@ -112,6 +113,7 @@ def deposer_joueurs(m, sortie):
         return " ; tweets joueurs : fichier absent"
     try:
         tweets = tweets_du_fichier((BASE / f.group(1)).read_text(encoding="utf-8"))
+        ref = reference_chiffres(m, [t for t, _ in tweets])
         for i, (t, images) in enumerate(tweets, 1):
             post = {"text": t}
             ids = []
@@ -122,11 +124,28 @@ def deposer_joueurs(m, sortie):
                     print(f"! photo {c} non jointe : {err}")
             if any(ids):  # photo refusée : le tweet part sans elle
                 post["media_ids"] = [x for x in ids if x]
-            typefully_api("drafts", {"draft_title": f"أداء {i}/{len(tweets)} - {m['match']} ({date_madrid(m)})",
+            # module fanatique (fanatique.md) : un chiffre absent des données lues est signalé dans le titre, rien n'est bloqué
+            manque = fanatique.a_verifier(t, ref) if ref else []
+            alerte = f"⛔ chiffres à vérifier : {', '.join(manque)} | " if manque else ""
+            typefully_api("drafts", {"draft_title": f"{alerte}أداء {i}/{len(tweets)} - {m['match']} ({date_madrid(m)})",
                                      "platforms": {"x": {"enabled": True, "posts": [post]}}})
         return f" ; {len(tweets)} tweets joueurs en brouillon"
     except (OSError, ValueError, KeyError) as err:
         return f" ; tweets joueurs non déposés ({err})"
+
+
+def reference_chiffres(m, tweets):
+    """Nombres des données du match (fanatique.reference), ou set() si le dossier manque ou si le calcul échoue (contrôle
+    sauté, jamais bloquant)."""
+    dossiers = sorted((BASE / "matchs").glob(f"{date_madrid(m)}-*"))
+    if not dossiers:
+        print("! contrôle des chiffres sauté : dossier du match introuvable")
+        return set()
+    try:
+        return fanatique.reference(dossiers[0], tweets)
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        print(f"! contrôle des chiffres sauté ({err})")
+        return set()
 
 
 def charger():
