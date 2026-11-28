@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 66
+Dernier fait relu : 71
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -132,6 +132,14 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 - 2026-11-14 : Ballon d'Or 2026 : Harry Kane gagne, Kylian Mbappé termine deuxième à 28 points. Source : Foot Mercato (Jordan Pardon).
 - 2026-11-24 : En 1988, le Real Madrid a été éliminé par le PSV en demi-finale de la Coupe d'Europe (1-1 à Madrid, 0-0 à Eindhoven) à cause de la règle des buts à l'extérieur. Source : ABC (Rubén Cañizares).
 - 2026-11-28 : Le 28 novembre 2020, l'Alavés a battu le Real Madrid 2-1 au Di Stéfano (Lucas Pérez sur penalty et Joselu ; Casemiro pour Madrid). Source : Defensa Central (Carlos Higueras Carrasco).
+
+## À classer
+
+- 2026-11-28 : Le 28 novembre 2026, le Real Madrid a perdu 1-2 face à l'Alavés au Bernabéu (buts : Toni Martínez 22', Ángel Pérez 61', Mbappé 70'), mettant fin à une série de dix matchs sans défaite. Source : El Español.
+- 2026-11-28 : Le 28 novembre 2026, le Real Madrid a perdu 1-2 contre Alavés au Bernabéu en Liga ; Mbappé a marqué pour le Real, Toni Martínez et Ángel Pérez pour Alavés. Source : Defensa Central (David Jorquera).
+- 2026-11-28 : Le 28 novembre 2026 (14e journée de Liga), le Real Madrid s’est incliné 1-2 face à l’Alavés : Toni Martínez (21'), Ángel Pérez (60') ; but de Mbappé (68'). Source : AS (Luis Nieto).
+- 2026-11-28 : Jude Bellingham a été expulsé à la 87e minute pour une seconde jaune et manquera le match contre la Real Sociedad. Source : AS (Luis Nieto).
+- 2026-11-28 : Le 28 novembre 2026, le Real Madrid s'incline 1-2 contre l'Alavés au Bernabéu (but de Mbappé) et voit sa série de 10 victoires s'arrêter. Source : La Galerna.
 
 ## Préférences pour les scripts
 - 2026-11-08 : utiliser les stats WhoScored (notes, passes clés, dribbles, système de jeu) pour l'analyse des matchs. Source à citer : Opta (« أوبتا »), le fournisseur des données de WhoScored et de FotMob, jamais WhoScored ni FotMob (2026-11-22).
