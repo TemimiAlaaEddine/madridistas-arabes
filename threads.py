@@ -326,7 +326,10 @@ def vers_page(con, heures=24):
                          " AND (section IN ('actus', 'mercato') OR mode = 'info')"
                          " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?) ORDER BY id LIMIT ?",
                          (f"-{heures} hours", CONFIG.get("max_threads", 10))).fetchall():
-        if PROBABLE.search(a["titre_original"] or ""):
+        if PROBABLE.search(a["titre_original"] or ""):  # noté : il n'occupe plus une place de la file à chaque passage
+            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
+                                                                       "sans : composition probable"))
+            con.commit()
             continue
         fb_titres = json.loads(a["titres_fb"])
         if conference_entraineur(con, a) and not est_officiel(a):  # la Page attend la page complète du site du club
@@ -351,10 +354,18 @@ def vers_page(con, heures=24):
             envoi, champs = "photos", {"url": a["image"], "caption": f"{texte}\n\nSource : {a['journal']}"}
         else:
             envoi, champs = "feed", {"message": texte, "link": a["lien"]}
-        corps = urllib.parse.urlencode({**champs, "access_token": jeton}).encode()
         try:
-            with urllib.request.urlopen(urllib.request.Request(f"{GRAPH}{page}/{envoi}", corps), timeout=60) as rep:
-                fb = json.load(rep)
+            try:
+                fb = graph_publier(page, envoi, champs, jeton)
+            except urllib.error.HTTPError as err:
+                detail = err.read().decode("utf-8", "replace")[:300]
+                if envoi != "photos" or '"code":324' not in detail.replace(" ", ""):
+                    raise OSError(f"{err} {detail}") from err
+                # image refusée par Facebook (324, « Missing or invalid image file ») : sans photo, titres et lien de la source ;
+                # avant, cet article restait en tête de file et bloquait toute la Page (28 nov. : 5 h, 44 passages)
+                print(f"  ! Page Facebook : image de l'article {a['id']} refusée, publié sans photo")
+                envoi, champs = "feed", {"message": texte, "link": a["lien"]}
+                fb = graph_publier(page, envoi, champs, jeton)
         except OSError as err:  # réseau coupé, jeton refusé (HTTPError est un OSError) : repris au prochain passage
             # Facebook explique son refus dans le corps de la réponse (jeton expiré, permission manquante...)
             detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
@@ -371,6 +382,13 @@ def vers_page(con, heures=24):
             commenter_source(post, a, jeton)
         n += 1
     return n
+
+
+def graph_publier(page, envoi, champs, jeton):
+    """POST sur la Page (photos ou feed) ; réponse de l'API Graph."""
+    corps = urllib.parse.urlencode({**champs, "access_token": jeton}).encode()
+    with urllib.request.urlopen(urllib.request.Request(f"{GRAPH}{page}/{envoi}", corps), timeout=60) as rep:
+        return json.load(rep)
 
 
 def commenter_source(post, a, jeton):

@@ -279,6 +279,33 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(appels) == 2 and appels[1][0].endswith("/42_9/comments")
     assert commentaire["message"] == ["🔗 Source : AS\nhttps://ex.com/fb"]
     assert con.execute("SELECT post FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE a.lien = 'https://ex.com/fb'").fetchone()[0] == "42_9"
+    # image refusée par Facebook (324, 28 nov. : adresse HLN coupée, Page bloquée 5 h) : l'article part sans photo, la file continue
+    import urllib.error
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "صورة مرفوضة", "texte": "ن", "titres_fb": fb("Image refusée")},
+                   {"id": 2, "section": "actus", "titre": "خبر يليه", "texte": "ن", "titres_fb": fb("La nouvelle suivante")}],
+                  [{"lien": "https://ex.com/img-ko", "titre": "KO", "auteur": "", "source": "HLN", "pays": "be", "type": "info", "image": "https://ex.com/ko.jpg"},
+                   {"lien": "https://ex.com/apres", "titre": "Après", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
+    appels.clear()
+    t.CONFIG["facebook_page_token"] = "j"
+    def facebook(req, timeout=None):
+        appels.append((req.full_url, req.data.decode()))
+        if req.full_url.endswith("/photos"):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, io.BytesIO(
+                b'{"error":{"message":"Missing or invalid image file","type":"OAuthException","code":324}}'))
+        return io.BytesIO(b'{"id": "42_11"}')
+    t.urllib.request.urlopen = facebook
+    try:
+        assert t.vers_page(con) == 2, appels
+    finally:
+        t.urllib.request.urlopen = vrai_urlopen
+        t.CONFIG.pop("facebook_page_token")
+    assert [u.rsplit("/", 1)[-1] for u, _ in appels] == ["photos", "feed", "feed"]
+    assert "link=https%3A%2F%2Fex.com%2Fimg-ko" in appels[1][1]
+    # adresse d'image trop longue : jamais stockée coupée (une adresse coupée est une image invalide)
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "عنوان طويل جدا للصورة", "texte": "ن"}],
+                  [{"lien": "https://ex.com/long", "titre": "L", "auteur": "", "source": "HLN", "pays": "be", "type": "info",
+                    "image": "https://ex.com/" + "x" * 3000}], db)
+    assert con.execute("SELECT image FROM articles WHERE lien = 'https://ex.com/long'").fetchone()[0] == ""
     # conférence de l'entraîneur : la presse ne va pas sur la Page ; la page du club part d'un coup, en français, l'anglais en commentaire
     _club = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026"
     g.enregistrer([{"id": 1, "section": "actus", "titre": "مورينيو عن فينيسيوس", "texte": "ن", "tweets": ["🎙️ مؤتمر مورينيو | «أ»\n\n(ماركا)"],

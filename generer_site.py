@@ -474,7 +474,8 @@ def enregistrer(reponses, items, chemin=DB):
              else "info" if it.get("type") == "info" else "resume",
              json.dumps(personnes), via, rapporteur, r.get("sujet") if r.get("sujet") in PERSONNES else "",
              str(r.get("citation") or "")[:200], json.dumps(chiffres_valides(r.get("chiffres")), ensure_ascii=False),
-             json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "", str(it.get("image") or "")[:500],
+             # adresse entière ou rien : coupée à 500 caractères (HLN, 28 nov.), Facebook la refusait et bloquait la Page 5 h
+             json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "", img if len(img := str(it.get("image") or "")) <= 2000 else "",
              json.dumps(it.get("galerie") or [])),
         )
         n += cur.rowcount
