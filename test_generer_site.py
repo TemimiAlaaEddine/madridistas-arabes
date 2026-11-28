@@ -762,6 +762,10 @@ con.execute("INSERT INTO threads (article_id, tweets, statut, date, typefully, e
             (json.dumps([liste]), *[t.maintenant().isoformat(timespec="seconds")] * 2))
 assert t.controler_thread(con, 3, [liste.replace("إندريك غائب", "دمفريز حاضر")], officiel=True) == ["doublon de la liste de l'article 2"]
 con.execute("DELETE FROM threads WHERE article_id = 2")
+# fin de match : une seule, même si Claude voit un « fait nouveau » (28 nov. : El Español puis Defensa Central)
+envoye(4, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو")
+assert t.controler_thread(con, 5, ["⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في البرنابيو\n\n(ديفينسا سنترال)"]) == ["doublon de la fin de match de l'article 4"]
+con.execute("DELETE FROM threads WHERE article_id = 4")
 assert t.controler_thread(con, 1, ["📰 خبر | زلزال في برنابيو!\n\n(ماركا)"]) == []  # ton libre depuis le 21 nov.
 assert t.controler_thread(con, 1, ["📰 خبر | مبابي يعود\n\n(ماركا)", "ريتويت"]) == ["appel à l'engagement"]
 envoye(10, "📰 خبر | مبابي يعود إلى التدريبات الجماعية مع الفريق")

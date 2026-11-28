@@ -119,6 +119,10 @@ def est_liste(tweet):
     return tweet.lstrip().startswith("📝")  # « 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23)
 
 
+def est_fin_match(tweet):
+    return tweet.lstrip().startswith("⏱️ نهاية المباراة")  # une par match : 28 nov., El Español puis Defensa Central (Claude : « NOUVEAU »)
+
+
 def convoques(tweet):
     """Noms des lignes de poste (« ▪️ الحراس: كورتوا، لونين ») : une liste complète en compte 18 à 26."""
     return sum(len([n for n in l.split(":", 1)[-1].split("،") if n.strip()])
@@ -243,6 +247,13 @@ def controler_thread(con, article_id, tweets, officiel=False, direct=()):
             if est_liste(json.loads(r[1])[0])), None)
         if deja:
             return motifs + [f"doublon de la liste de l'article {deja}"]
+    if est_fin_match(tweets[0]):
+        deja = next((r[0] for r in con.execute(
+            f"SELECT article_id, tweets FROM threads WHERE {ENVOYES} AND article_id != ?"
+            " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,))
+            if est_fin_match(json.loads(r[1])[0])), None)
+        if deja:
+            return motifs + [f"doublon de la fin de match de l'article {deja}"]
     if est_compo(tweets[0]):  # une par média : jamais doublon de l'autre journal
         return motifs
     nouvelle = accroche(tweets[0])
