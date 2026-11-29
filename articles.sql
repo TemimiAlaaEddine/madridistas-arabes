@@ -18,7 +18,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T19','sonnet',5,59996,3579);
 INSERT INTO "appels_claude" VALUES('2026-11-29T20','sonnet',2,25624,625);
 INSERT INTO "appels_claude" VALUES('2026-11-29T21','sonnet',2,27471,596);
 INSERT INTO "appels_claude" VALUES('2026-11-29T22','sonnet',5,50564,600);
-INSERT INTO "appels_claude" VALUES('2026-11-29T23','sonnet',5,50379,6412);
+INSERT INTO "appels_claude" VALUES('2026-11-29T23','sonnet',6,59314,6521);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13266,6 +13266,8 @@ INSERT INTO "decisions" VALUES(162,'2026-11-29T22:31:16','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(163,'2026-11-29T22:31:16','WEEK_MODE','https://as.com/futbol/primera/bellingham-estoy-100-seguro-de-que-hubo-contacto-f202611-n/','AS','Bellingham: “Estoy 100% seguro de que hubo contacto”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(164,'2026-11-29T23:01:36','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/115973/real-madrid-set-new-season-high-with-27-successful-dribbles-in-shock-2-1-loss-to-alaves','Managing Madrid','Real Madrid Set New Season High with 27 Successful Dribbles in Shock 2-1 Loss to Alavés','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(165,'2026-11-29T23:11:06','WEEK_MODE','https://cadenaser.com/nacional/2026/11/29/el-trasfondo-del-liderato-del-barca-en-liga-cuando-cumple-127-anos-el-madrid-le-envia-el-regalo-un-dia-antes-cadena-ser/','Cadena SER','El trasfondo del liderato del Barça en Liga: "Cuando cumple 127 años, el Madrid le envía el regalo un día antes"','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(166,'2026-11-29T23:31:17','WEEK_MODE','https://as.com/opinion/el-precio-de-llamarse-vinicius-f202611-n/','AS','El precio de llamarse Vinicius','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(167,'2026-11-29T23:31:17','WEEK_MODE','https://cadenaser.com/nacional/2026/11/29/los-rivales-del-real-madrid-ven-los-mismos-defectos-que-anos-atras-dependen-demasiado-de-las-ganas-de-los-jugadores-cadena-ser/','Cadena SER','Los rivales del Real Madrid ven los mismos defectos que años atrás: "Dependen demasiado de las ganas de los jugadores"','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15744,7 +15746,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-29T23:11:07');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-29T23:31:18');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18184,4 +18186,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/bellingham-estoy-100-seg
 INSERT INTO "vus" VALUES('https://as.com/futbol/asi-esta-la-clasificacion-de-primera-y-asi-estaria-sin-el-var-14-jornada-f202611-n/','Así está la clasificación de Primera y así estaría sin el VAR: 14ª jornada','2026-11-29T22:31:21');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/115973/real-madrid-set-new-season-high-with-27-successful-dribbles-in-shock-2-1-loss-to-alaves','Real Madrid Set New Season High with 27 Successful Dribbles in Shock 2-1 Loss to Alavés','2026-11-29T23:02:06');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/29/el-trasfondo-del-liderato-del-barca-en-liga-cuando-cumple-127-anos-el-madrid-le-envia-el-regalo-un-dia-antes-cadena-ser/','El trasfondo del liderato del Barça en Liga: "Cuando cumple 127 años, el Madrid le envía el regalo un día antes"','2026-11-29T23:11:07');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-precio-de-llamarse-vinicius-f202611-n/','El precio de llamarse Vinicius','2026-11-29T23:31:17');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/29/los-rivales-del-real-madrid-ven-los-mismos-defectos-que-anos-atras-dependen-demasiado-de-las-ganas-de-los-jugadores-cadena-ser/','Los rivales del Real Madrid ven los mismos defectos que años atrás: "Dependen demasiado de las ganas de los jugadores"','2026-11-29T23:31:17');
 COMMIT;
