@@ -1,4 +1,6 @@
 BEGIN TRANSACTION;
+CREATE TABLE appels_claude (heure TEXT, modele TEXT, appels INTEGER, entree INTEGER, sortie INTEGER, PRIMARY KEY (heure, modele));
+INSERT INTO "appels_claude" VALUES('2026-11-29T05','sonnet',1,7555,236);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -12985,6 +12987,7 @@ INSERT INTO "decisions" VALUES(82,'2026-11-29T00:01:27','POST_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(83,'2026-11-29T00:11:33','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/115949/hopes-of-a-second-half-remontada-finally-runs-out-of-luck','Managing Madrid','Hopes of a second half remontada finally runs out of luck','opinion',1,0,1,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(84,'2026-11-29T00:11:33','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/115967/jose-mourinho-when-real-madrid-loses-thats-the-big-story','Managing Madrid','Jose Mourinho: “When Real Madrid loses, that’s the big story”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(85,'2026-11-29T02:01:27','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/115970/player-ratings-real-madrid-1-2-alaves','Managing Madrid','Player Ratings: Real Madrid 1 – 2 Alaves','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(86,'2026-11-29T05:11:08','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/11/29/mourinho-defende-vini-jr-apos-derrota-do-real-nao-precisam-inventar-historias.ghtml','ge.globo','Mourinho defende Vini Jr. após derrota do Real: "Não precisam inventar histórias"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17759,4 +17762,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/115967/jose-mourinho-when-real-madrid-loses-thats-the-big-story','Jose Mourinho: “When Real Madrid loses, that’s the big story”','2026-11-29T00:11:33');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/115949/hopes-of-a-second-half-remontada-finally-runs-out-of-luck','Hopes of a second half remontada finally runs out of luck','2026-11-29T00:12:09');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/115970/player-ratings-real-madrid-1-2-alaves','Player Ratings: Real Madrid 1 – 2 Alaves','2026-11-29T02:01:58');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/11/29/mourinho-defende-vini-jr-apos-derrota-do-real-nao-precisam-inventar-historias.ghtml','Mourinho defende Vini Jr. após derrota do Real: "Não precisam inventar histórias"','2026-11-29T05:11:08');
 COMMIT;
