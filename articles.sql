@@ -7,6 +7,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',16,172234,19521);
 INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',8,92209,8789);
 INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',6,58473,4727);
 INSERT INTO "appels_claude" VALUES('2026-11-29T11','sonnet',5,57800,6591);
+INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',1,8069,91);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13099,6 +13100,7 @@ INSERT INTO "decisions" VALUES(115,'2026-11-29T10:51:04','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(116,'2026-11-29T11:20:54','POST_MATCH_24H','https://www.footmercato.net/a6735785212436514577-la-sensation-johan-gadou-a-tape-dans-loeil-du-real-madrid-et-du-fc-barcelone','Foot Mercato','La sensation Johan Gadou a tapé dans l’œil du Real Madrid et du FC Barcelone','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(117,'2026-11-29T11:31:17','POST_MATCH_24H','https://www.lagalerna.com/la-corrupcion-tecnologica-ataca-de-nuevo/','La Galerna','La corrupción tecnológica ataca de nuevo','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(118,'2026-11-29T11:41:24','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-s-en-prend-a-l-arbitre-apres-la-defaite-du-real-madrid-face-a-alaves-il-aime-montrer-son-pouvoir-et-se-faire-passer-pour-un-pheno/20246606#at_medium=RSS_feeds','L''Equipe','Mourinho en veut à l''arbitrage',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(119,'2026-11-29T12:15:55','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Jose-mourinho-s-en-prend-a-l-arbitrage-apres-la-defaite-du-real-madrid-en-liga-cet-arbitre-aime-montrer-son-pouvoir-c-est-un-phenomene/1747159#at_medium=RSS_feeds','L''Equipe','José Mourinho s''en prend à l''arbitrage après la défaite du Real Madrid en Liga : « Cet arbitre aime montrer son pouvoir, c''est un phénomène »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17926,4 +17928,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-liga-cosa-dos/','La liga 
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6735785212436514577-la-sensation-johan-gadou-a-tape-dans-loeil-du-real-madrid-et-du-fc-barcelone','La sensation Johan Gadou a tapé dans l’œil du Real Madrid et du FC Barcelone','2026-11-29T11:21:20');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-corrupcion-tecnologica-ataca-de-nuevo/','La corrupción tecnológica ataca de nuevo','2026-11-29T11:31:48');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-s-en-prend-a-l-arbitre-apres-la-defaite-du-real-madrid-face-a-alaves-il-aime-montrer-son-pouvoir-et-se-faire-passer-pour-un-pheno/20246606#at_medium=RSS_feeds','Mourinho en veut à l''arbitrage','2026-11-29T11:41:24');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Jose-mourinho-s-en-prend-a-l-arbitrage-apres-la-defaite-du-real-madrid-en-liga-cet-arbitre-aime-montrer-son-pouvoir-c-est-un-phenomene/1747159#at_medium=RSS_feeds','José Mourinho s''en prend à l''arbitrage après la défaite du Real Madrid en Liga : « Cet arbitre aime montrer son pouvoir, c''est un phénomène »','2026-11-29T12:15:55');
 COMMIT;
