@@ -3,7 +3,7 @@ CREATE TABLE appels_claude (heure TEXT, modele TEXT, appels INTEGER, entree INTE
 INSERT INTO "appels_claude" VALUES('2026-11-29T05','sonnet',3,30841,4361);
 INSERT INTO "appels_claude" VALUES('2026-11-29T06','sonnet',2,22577,3171);
 INSERT INTO "appels_claude" VALUES('2026-11-29T07','sonnet',6,71266,11356);
-INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',4,47138,8731);
+INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',6,69952,8949);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13034,6 +13034,7 @@ INSERT INTO "decisions" VALUES(91,'2026-11-29T07:51:13','POST_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(92,'2026-11-29T08:01:30','POST_MATCH_24H','https://defensacentral.com/actualidad/mourinho-pone-fin-su-racha-sin-perder-en-liga-en-bernabeu-duraba-ano-2011_347180_102.html','Defensa Central','Mourinho pone fin a su racha sin perder en Liga en el Bernabéu que duraba desde el año 2011','info',1,1,2,1,1,4,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(93,'2026-11-29T08:05:57','POST_MATCH_24H','https://as.com/futbol/primera/el-madrid-se-cae-del-alambre-f202611-n/','AS','El Madrid se cae del alambre','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(94,'2026-11-29T08:05:57','POST_MATCH_24H','https://as.com/futbol/primera/fue-o-no-penalti-a-bellingham-f202611-n/','AS','¿Fue o no penalti a Bellingham?','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(95,'2026-11-29T08:11:03','POST_MATCH_24H','https://as.com/futbol/primera/fue-o-no-penalti-a-bellingham-f202611-n/','AS','¿Fue o no penalti a Bellingham?','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17828,4 +17829,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/29/ad
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spaanse-media-richten-pijlen-op-mourinho-wekte-de-woede-van-het-thuispubliek-op','Spaanse media richten pijlen op Mourinho: ''Wekte de woede van het thuispubliek op''','2026-11-29T07:51:42');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-pone-fin-su-racha-sin-perder-en-liga-en-bernabeu-duraba-ano-2011_347180_102.html','Mourinho pone fin a su racha sin perder en Liga en el Bernabéu que duraba desde el año 2011','2026-11-29T08:02:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-madrid-se-cae-del-alambre-f202611-n/','El Madrid se cae del alambre','2026-11-29T08:06:30');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fue-o-no-penalti-a-bellingham-f202611-n/','¿Fue o no penalti a Bellingham?','2026-11-29T08:11:08');
 COMMIT;
