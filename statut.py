@@ -201,7 +201,8 @@ def conference_manquee(con, utc):
         fin = datetime.fromisoformat(suivi["fin_a"]) if suivi.get("fin_a") else debut + timedelta(hours=2)
         if not m.get("heure_fixee") or not timedelta(hours=2) <= utc - fin < timedelta(hours=24):
             continue
-        if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%/ruedas-de-prensa/%')"
+        if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%#rueda-de-prensa'"
+                           " OR lien LIKE '%/ruedas-de-prensa/%')"
                            " AND date >= ?", debut.isoformat(timespec="seconds")):
             return m["match"]
     return None

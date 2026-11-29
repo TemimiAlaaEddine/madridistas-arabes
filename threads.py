@@ -844,9 +844,9 @@ def vers_typefully(con, couvertures, dossier_couv):
                          " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweets = json.loads(t["tweets"])
         conf = t["mode"] == "conference" or est_conference(tweets[0])  # l'étiquette compte aussi : le tri a pu dire « info »
-        # récapitulatif de la conférence d'après-match tiré du direct de Marca (choix du 28 nov.) : traité comme celui du club,
+        # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
         # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
-        recap = bool(conference.RECAP_MARCA.search(t["lien"] or ""))
+        recap = bool(conference.RECAP.search(t["lien"] or ""))
         # conférence suivie en direct (conference.py) : ses articles sont tweetés par le direct, l'autre journal est ignoré
         if (suivie or direct or attente) and conf and t["journal"] in DIRECT and t["lien"] not in hors and not recap:
             if (direct or attente) and (not suivie or (t["journal"] == suivie["journal"] and t["lien"] not in suivie["liens"])):

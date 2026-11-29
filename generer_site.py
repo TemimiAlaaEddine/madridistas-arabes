@@ -93,7 +93,7 @@ class Paragraphes(HTMLParser):
 def texte_complet(it):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion)."""
-    if it.get("recap_marca"):  # entrée de conférence déjà extraite (conference.recap_marca) : la page est tout le direct du match
+    if it.get("recap"):  # conférence déjà extraite d'un direct (conference.recap_marca, recap_as) : la page est tout le direct
         return it["texte_flux"][:12000]
     page = ""
     try:
@@ -162,7 +162,7 @@ Pour chaque article ci-dessous :
 8. "chiffres" : seulement si l'article repose sur des chiffres marquants (statistiques, montants, records), jusqu'à 3 objets {{"valeur": "100", "libelle": "هدف بقميص ريال مدريد"}} : valeur courte (ex. "61,3%", "180 م€"), libellé arabe de 2 à 6 mots, tirés du texte. Sinon [].
 9. "tweets" : le thread X (Twitter) tiré de l'article (ton texte arabe et, pour une opinion, le texte source, plus complet), pour le compte « المدريديستا علاء » :
 {regles_tweets}
-10. "titres_fb" : ton titre arabe traduit pour un groupe Facebook de supporters à Montréal, une phrase courte et naturelle en français, en anglais et en espagnol, noms propres dans leur graphie latine usuelle. Pour une conférence de presse complète (page du site officiel du Real Madrid, ou conférence « en rueda de prensa » tirée du direct du match de Marca), ajoute dans "titres_fb" les clés "conf_fr" et "conf_en" : la conférence pour la Page Facebook, en français et en anglais, ses 5 à 8 déclarations principales dans l'ordre, une par ligne commençant par « ▪️ », chacune avec le thème en quelques mots puis la déclaration entre guillemets, fidèle au texte, 1 500 caractères au plus.
+10. "titres_fb" : ton titre arabe traduit pour un groupe Facebook de supporters à Montréal, une phrase courte et naturelle en français, en anglais et en espagnol, noms propres dans leur graphie latine usuelle. Pour une conférence de presse complète (page du site officiel du Real Madrid, ou conférence tirée d'un direct : « en rueda de prensa » du direct du match de Marca, direct écrit de la conférence d'AS), ajoute dans "titres_fb" les clés "conf_fr" et "conf_en" : la conférence pour la Page Facebook, en français et en anglais, ses 5 à 8 déclarations principales dans l'ordre, une par ligne commençant par « ▪️ », chacune avec le thème en quelques mots puis la déclaration entre guillemets, fidèle au texte, 1 500 caractères au plus.
 11. "faits" : au plus 2 faits durables établis par le texte, utiles à une mémoire de la saison, en français, une phrase courte chacun avec la date quand elle est connue. Seulement : score final et buteurs d'un match du Real Madrid, blessure ou absence de plus de deux semaines, transfert ou prolongation officiels, changement de système ou de poste d'un joueur, record ou distinction. Jamais de rumeur, d'avis ni de déclaration. Sinon [].
 
 FORMAT DE RÉPONSE
@@ -366,7 +366,7 @@ def trier(items, deja=()):
     for i, it in enumerate(items, 1):
         if it.get("opinion"):  # rubriques d'opinion : gardées d'office
             choix[i] = "opinion"
-        elif it.get("recap_marca"):  # conférence d'après-match tirée du direct de Marca (choix du 28 nov.)
+        elif it.get("recap"):  # conférence tirée d'un direct : Marca après le match, AS avant (choix du 28 nov.)
             choix[i] = "conference"
         elif it.get("adversaire"):  # déclaration de l'adversaire sur le Real, déjà filtrée (choix du 28 nov.)
             choix[i] = "info"
@@ -1023,24 +1023,28 @@ def a_reessayer(it):
 
 
 def recaps_conference(items, chemin=DB):
-    """Récapitulatif de la conférence d'après-match tiré du direct du match de Marca (conference.recap_marca), pas encore vu.
-    Il remplace celui du site du club (choix du 28 nov. : Marca à 22:29, le club vers 23:20) : quand il existe, la page
-    /ruedas-de-prensa/ du club des 6 dernières heures est marquée vue et retirée de items. Sans lui, le club reste le repli."""
+    """Récapitulatif de la conférence tiré d'un direct, pas encore vu : après le match, le direct du match de Marca
+    (conference.recap_marca ; Marca à 22:29, le club vers 23:20 le 28 nov.) ; avant le match, le direct écrit d'AS
+    (conference.recap_as ; le club ~1 h après la fin, 23 et 27 nov.). Choix du 28 nov. : il remplace celui du site du club ;
+    quand il existe, la page /ruedas-de-prensa/ du club des 6 dernières heures est marquée vue et retirée de items. Sans lui,
+    le club reste le repli."""
     import conference
     from commun import db, deja_vu
     con = db(chemin)
     depuis = (maintenant() - timedelta(hours=6)).isoformat(timespec="seconds")
     try:
-        deja = con.execute("SELECT 1 FROM articles WHERE lien LIKE '%-directo.html#link-%' AND date >= ?", (depuis,)).fetchone()
+        deja = con.execute("SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%#rueda-de-prensa')"
+                           " AND date >= ?", (depuis,)).fetchone()
     except sqlite3.OperationalError:  # base vide (premier passage)
         deja = None
-    # récapitulatif déjà en base : Marca n'est plus lu (deux pages par passage, Bright Data si elles sont refusées)
-    nouveaux = [] if deja else [it for it in conference.recap_marca(maintenant()) if not deja_vu(con, it["cle"])]
+    # récapitulatif déjà en base : les directs ne sont plus lus (pages refusées : Bright Data)
+    nouveaux = [] if deja else [it for it in conference.recap_marca(maintenant()) + conference.recap_as(maintenant())
+                                if not deja_vu(con, it["cle"])][:1]
     con.close()
     if nouveaux or deja:
         club = [it for it in items if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]) and (it.get("publie") or "") >= depuis]
         for it in club:
-            print(f"  conférence du club laissée au récapitulatif de Marca : {it['titre'][:80]}")
+            print(f"  conférence du club laissée au récapitulatif du direct : {it['titre'][:80]}")
             items.remove(it)
         marquer_vus(club, chemin)
     return nouveaux

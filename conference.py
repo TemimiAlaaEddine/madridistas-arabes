@@ -36,6 +36,9 @@ SILENCE = timedelta(minutes=15)
 # avant la première déclaration, le direct écrit d'AS n'est lu que toutes les 5 min (Bright Data si AS refuse la lecture) ;
 # les réponses manquées sont rattrapées une par minute, le premier tweet a au plus 5 min de retard
 LECTURE_ATTENTE = timedelta(minutes=5)
+# fin de la conférence annoncée par le direct écrit d'AS : « ¡FINALIZA LA RUEDA DE PRENSA! » (23 nov.), « Y hasta aquí la rueda
+# de prensa » (27 nov.) ; jamais « la rueda de prensa de Courtois » (un autre orateur suit, 23 nov.)
+FIN_AS = re.compile(r"(?:finaliza|termina|acaba|hasta aqu[ií]|fin de)\s+(?:la\s+)?rueda de prensa(?!\s+de\b)", re.I)
 # direct écrit d'AS (« Rueda de prensa de Mourinho y Courtois ... en directo ») : chaque réponse 1 à 2 min après, avec la
 # question ; listé sur sa page Real Madrid dès sa création ; la page du direct refuse le programme (403) : lue par Bright Data
 LISTE_AS = "https://as.com/noticias/real-madrid/"
@@ -118,7 +121,8 @@ def lire_direct(url):
 
 LISTE_MARCA = "https://www.marca.com/futbol/real-madrid.html"
 DIRECT_MARCA = re.compile(r"https://www\.marca\.com/futbol/[\w-]+/[\w-]*r-madrid[\w-]*/(\d{4}/\d{2}/\d{2})/\w+-directo\.html")
-RECAP_MARCA = re.compile(r"-directo\.html#link-")  # lien d'un récapitulatif tiré du direct du match de Marca
+# lien d'un récapitulatif de conférence tiré d'un direct : Marca après le match (#link-…), AS avant (#rueda-de-prensa)
+RECAP = re.compile(r"-directo\.html#link-|#rueda-de-prensa$")
 
 
 def entrees_recap_marca(page, url):
@@ -180,9 +184,34 @@ def recap_marca(utc, bright=True):
         return []
     return [{"cle": lien, "lien": lien, "titre": f"{orateur}, en rueda de prensa tras el partido", "resume": texte[:300],
              "source": "Marca", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
-             "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap_marca": True}
+             "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap": True}
             for lien, quand, orateur, texte in entrees
             if CONFIG.get("entraineur", "mourinho") in plat(orateur) and quand >= coup_envoi + APRES_MATCH[0]]
+
+
+def recap_as(utc):
+    """Récapitulatif de la conférence d'avant-match tiré du direct écrit d'AS (choix du 28 nov. : prêt à la fin de la
+    conférence, la page du club ~1 h après, 23 et 27 nov.) : direct suivi par la dernière session de conference.json, finie
+    depuis moins de 6 h, hors après-match (Marca s'en charge). Toutes les entrées de la séance, questions et réponses,
+    commentaires compris (ils annoncent les orateurs : « ¡AHORA, MOURINHO! »). Article de la forme de commun.collecter, ou []."""
+    s = next((x for x in reversed(lire_etat()) if x.get("direct_as")), None)
+    if not s or not s.get("fini"):
+        return []
+    debut = datetime.fromisoformat(s["debut"])
+    if utc - debut >= MEME_CONFERENCE or apres_match(debut):
+        return []
+    try:
+        seance = [e for e in lire_direct(s["direct_as"]) if e[1] >= debut - FRAIS]
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        print(f"  ! direct écrit d'AS illisible ({err})")
+        return []
+    if not any(e[2] for e in seance):  # aucune réponse : rien à récapituler
+        return []
+    texte = "\n\n".join(f"{q} : {t}" if q else t for _, _, q, t in seance)[:12000]
+    lien = f"{s['direct_as']}#rueda-de-prensa"
+    return [{"cle": lien, "lien": lien, "titre": f"Rueda de prensa de {CONFIG.get('entraineur', 'mourinho').capitalize()}, en directo",
+             "resume": texte[:300], "source": "AS", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
+             "opinion": False, "officiel": False, "publie": seance[-1][1].isoformat(timespec="seconds"), "recap": True}]
 
 
 def trouver_direct_as(utc, vus):
@@ -528,7 +557,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     etat.append(session)
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
     premiere = derniere = debut if suivi or tweets else None
-    lecture_as, a_rattraper = None, False  # dernière lecture du direct écrit d'AS ; entrées encore à traiter
+    lecture_as, a_rattraper, fin_as = None, False, False  # dernière lecture d'AS ; entrées encore à traiter ; fin annoncée
     apres, verif_marca = apres_match(debut), None  # après-match : fin du direct quand Marca publie la conférence
 
     def suite(r, corps):
@@ -545,6 +574,9 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
             print("Pas de déclaration : fin de l'attente")
             break
         if premiere is not None and (instant - derniere >= SILENCE or instant - premiere >= DUREE_MAX):
+            break
+        if fin_as and not a_rattraper:  # AS a annoncé la fin et toutes ses réponses sont traitées : pas 15 min de silence
+            print(f"{instant:%H:%M:%S} fin de la conférence annoncée par AS : fin du direct")
             break
         # après-match : Marca publie la conférence d'un bloc, une fois finie (28 nov., 22:29) ; elle est donc terminée, le direct
         # s'arrête sans attendre 15 min de silence et le récapitulatif part aussitôt (lu toutes les 5 min, sans Bright Data)
@@ -573,8 +605,10 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                     entrees = lire_direct(session["direct_as"])
                     # entrées de la séance (commentaires compris) : un direct qui avance sans réponse reconnue donne l'alerte
                     session["entrees"] = max(session.get("entrees", 0), sum(e[1] >= debut - FRAIS for e in entrees))
-                    reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]]
+                    reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]
+                                and not FIN_AS.search(f"{e[2]} {e[3]}")]  # « ¡FINALIZA LA RUEDA DE PRENSA! » : pas une réponse
                     a_rattraper = len(reponses) > 1
+                    fin_as = any(e[1] >= debut - FRAIS and FIN_AS.search(f"{e[2]} {e[3]}") for e in entrees)
                     nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
                                                                                           session["tweets"]))
                                  for e in reponses[:1]]

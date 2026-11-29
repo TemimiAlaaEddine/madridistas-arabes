@@ -1330,13 +1330,14 @@ assert not g.a_reessayer({**_conf, "lien": _actu, "texte": "x" * 800})  # actual
 import conference as _c
 _recap = {"cle": "https://www.marca.com/x-directo.html#link-2", "lien": "https://www.marca.com/x-directo.html#link-2",
           "titre": "Mourinho, en rueda de prensa tras el partido", "resume": "r", "source": "Marca", "texte_flux": "T" * 5000,
-          "recap_marca": True, "officiel": False, "publie": commun.maintenant().isoformat(timespec="seconds")}
+          "recap": True, "officiel": False, "publie": commun.maintenant().isoformat(timespec="seconds")}
 assert g.texte_complet(dict(_recap)) == "T" * 5000, "la page entière (tout le direct du match) n'est jamais relue"
 _club = {**_conf, "cle": _conf["lien"], "titre": "Mourinho: “Ha faltado frescura física”", "publie": commun.maintenant().isoformat(timespec="seconds")}
 _autre = {"cle": "https://as.com/a", "lien": "https://as.com/a", "titre": "Otra", "officiel": False}
-_vrai_recap = _c.recap_marca
+_vrai_recap, _vrai_recap_as = _c.recap_marca, _c.recap_as
 with tempfile.TemporaryDirectory() as _tmp:
     try:
+        _c.recap_as = lambda utc: []  # avant-match : testé dans test_conference
         _c.recap_marca = lambda utc: [dict(_recap)]
         _items = [dict(_club), dict(_autre)]
         assert [x["cle"] for x in g.recaps_conference(_items, Path(_tmp) / "a.db")] == [_recap["cle"]]
@@ -1354,7 +1355,7 @@ with tempfile.TemporaryDirectory() as _tmp:
         _items = [dict(_club)]
         assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and _items == []
     finally:
-        _c.recap_marca = _vrai_recap
+        _c.recap_marca, _c.recap_as = _vrai_recap, _vrai_recap_as
 # déclarations de l'adversaire (flux de Marca de son équipe, 28 nov.) : avant le match seulement si elles parlent du Real,
 # après le match toute citation (Quique : « Las cosas es imposible que sucedan si no las sueñas »)
 import calendrier as _cal
