@@ -133,7 +133,7 @@ assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
 assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "1 tweet")
-assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse publié, 5 tweets joueurs en brouillon à relire dans Typefully"
+assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse et 5 tweets joueurs en brouillon dans Typefully, à relire et publier"
 # ratés : une action, et un bouton de commande (issue préremplie) pour ce qui se relance
 _par_nom = lambda c: {x["nom"]: x for p in ("avant", "pendant", "apres") for x in c[p]}  # noqa: E731
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m))["Conférence d'après-match"]
@@ -206,10 +206,17 @@ for i, (tw, st) in enumerate([("🧠 قراءة | a", "file"), ("🔥 نقاش |
     c12.execute("INSERT INTO threads VALUES (?, ?, ?, '2026-11-28T10:00:00', ?, '2026-11-28T10:05:00')",
                 (i, json.dumps([tw], ensure_ascii=False), st, "sans" if st.startswith("bloqué") else "1"))
 c12.executemany("INSERT INTO decisions VALUES ('2026-11-28T10:00:00', 'POST_MATCH_24H', ?)", [("PUBLISH",), ("IGNORE",), ("IGNORE",)])
+c12.execute("CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT)")
+c12.executemany("INSERT INTO unes VALUES (?, ?, '[]', ?, NULL)", [("2026-11-28", "marca", "31"), ("2026-11-28", "as", "sans"),
+                                                                   ("2026-11-27", "marca", "29"), ("2026-11-10", "as", "12")])
+c12.execute("CREATE TABLE resumes (jour TEXT, typefully TEXT)")
+c12.executemany("INSERT INTO resumes VALUES (?, ?)", [("2026-11-28", "40"), ("2026-11-27", "vide")])
 _ct = s.contenu(c12, _now, {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "fin"]}}, [{"debut": "2026-11-28T22:10:00", "tweets": ["x"]}])
 assert _ct["total"] == 3 and _ct["opinions"] == 2 and ("Direct du match", 3) in _ct["types"] and ("Conférence en direct", 1) in _ct["types"], _ct
 assert _ct["ecartes"] == [("doublon du thread", 2)] and _ct["decisions"] == {"POST_MATCH_24H": {"PUBLISH": 1, "IGNORE": 2}}
+assert ("Unes de Marca et AS", 2) in _ct["types"] and ("Résumé du jour", 1) in _ct["types"], "sans le Real, vide ou trop vieux : pas compté"
 _h = s.contenu_html(_ct)
 assert 'id="contenu"' in _h and "3 threads publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
+assert "les unes et le résumé du jour" in _h
 
 print("test_statut : OK")

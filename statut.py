@@ -772,7 +772,8 @@ def motif_court(statut):
 
 
 def contenu(con, utc, direct=None, sessions=None):
-    """Publications des 7 derniers jours par type (threads envoyés, plus les tweets des directs de match et de conférence),
+    """Publications des 7 derniers jours par type (threads envoyés, plus les tweets des directs de match et de conférence, les
+    unes de Marca et AS et le résumé du jour),
     ce qui a été écarté ou bloqué (par motif), et les décisions de la sélection en observation (par phase)."""
     from calendrier import lire_direct
     depuis = utc - timedelta(days=7)
@@ -786,7 +787,13 @@ def contenu(con, utc, direct=None, sessions=None):
         direct, sessions = direct or {}, sessions or []
     live = sum(len(s.get("cles", [])) for d, s in direct.items() if datetime.fromisoformat(d) >= depuis)
     conf = sum(len(s.get("tweets", [])) for s in sessions if datetime.fromisoformat(s["debut"]) >= depuis)
-    rangs = types.most_common() + [(nom, n) for nom, n in (("Direct du match", live), ("Conférence en direct", conf)) if n]
+    publie = "NOT IN ('sans', 'vide', 'avant')"  # « sans » : une sans le Real ; « vide » : résumé sans sujet
+    unes = lignes(con, f"SELECT count(*) FROM unes WHERE jour >= ? AND x IS NOT NULL AND x {publie}", depuis.date().isoformat())
+    resumes = lignes(con, f"SELECT count(*) FROM resumes WHERE jour >= ? AND typefully IS NOT NULL AND typefully {publie}",
+                     depuis.date().isoformat())
+    autres = (("Direct du match", live), ("Conférence en direct", conf), ("Unes de Marca et AS", unes[0][0] if unes else 0),
+              ("Résumé du jour", resumes[0][0] if resumes else 0))
+    rangs = types.most_common() + [(nom, n) for nom, n in autres if n]
     ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM threads WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
     decisions = {}
     for phase, decision, n in lignes(con, "SELECT phase, decision, count(*) FROM decisions WHERE date >= ? GROUP BY 1, 2", iso(depuis)):
@@ -800,7 +807,7 @@ def contenu_html(c):
     if not c:
         return ""
     resume = (f"{c['total']} threads publiés en 7 jours, dont {c['opinions']} opinions "
-              f"({round(c['opinions'] / c['total'] * 100) if c['total'] else 0} %) ; en plus, les tweets des directs.")
+              f"({round(c['opinions'] / c['total'] * 100) if c['total'] else 0} %) ; en plus, les tweets des directs, les unes et le résumé du jour.")
     phases = sorted(c["decisions"])
     table = ("<div class=\"defile\"><table><thead><tr><th>Phase</th><th>Publier</th><th>À relire</th><th>Ignorer</th></tr></thead><tbody>"
              + "".join(f"<tr><th>{e(p)}</th>" + "".join(f"<td>{c['decisions'][p].get(k, 0)}</td>" for k in ("PUBLISH", "REVIEW", "IGNORE"))
@@ -940,19 +947,20 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     obs = " · tes observations sont notées" if s.get("observations") else ""
     if s.get("fait"):
         joueurs_br = masquer(s.get("resultat", "")).split(" ; ", 1)[-1] if " ; " in s.get("resultat", "") else ""
-        apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse publié" + (f", {joueurs_br} à relire dans Typefully" if joueurs_br else "")))
+        apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse" + (f" et {joueurs_br}" if joueurs_br else " en brouillon")
+                           + " dans Typefully, à relire et publier"))
     elif s.get("essais"):
         apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}",
                            "Relancer l'analyse (essais remis à zéro).",
                            ("Journal de l'analyse", f"{GH}/actions/workflows/apres_match.yml"),
                            commande("Relancer l'analyse", "Relancer : analyse", f"match: {cle}")))
     elif not avenir and utc < analyse:  # match fini ou en cours : observations possibles jusqu'à l'écriture de l'analyse
-        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, puis publiée{obs}",
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully{obs}",
                            f"Donne tes observations avant {hmm(analyse)} : Claude les teste avec les chiffres et les intègre.",
                            bouton=commande("Donner mes observations" if not obs else "Compléter mes observations", f"Observations : {cle}",
                                            "Écris ici ton impression du match (qui a pesé, ce qui a manqué, le tournant), puis « Submit new issue ».")))
     else:
-        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, puis publiée{obs} ; tweets joueurs en brouillon"))
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully{obs}"))
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
             "avant": avant, "pendant": pendant, "apres": apres}
 

@@ -4,8 +4,8 @@
 Usage : python apres_match.py            (analyse le match fini, s'il y en a un)
         python apres_match.py --a-faire  (affiche le match à analyser, ou rien : le workflow n'installe Claude Code que si besoin)
 Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 2 h 30 après le coup d'envoi, Claude Code lance /match en
-mode automatique et écrit le thread et les tweets joueurs dans scripts/ ; ce script publie ensuite le thread sur X (Typefully,
-tout de suite, choix du 29 nov.) et dépose un brouillon par joueur (sans date : relus et publiés à la main). Les observations que
+mode automatique et écrit le thread et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
+Typefully (sans date : le thread, puis un brouillon par joueur, relus et publiés à la main ; choix du 29 nov.). Les observations que
 l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
 Heure pas encore fixée : on attend 23 h 30 UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
@@ -88,8 +88,8 @@ def consigne(m, observations=None):
 
 
 def analyser(m, observations=None):
-    """Lien du thread d'analyse, publié tout de suite sur X (choix du 29 nov. : avec les observations de l'utilisateur s'il
-    en a donné avant, sinon sans), ou ValueError avec la raison de l'échec. Les tweets joueurs restent en brouillon."""
+    """Lien du brouillon Typefully du thread d'analyse (avec les observations de l'utilisateur s'il en a donné avant, sinon
+    sans ; choix du 29 nov. : toujours en brouillon, comme les tweets joueurs), ou ValueError avec la raison de l'échec."""
     exe = shutil.which("claude")
     if not exe:
         raise ValueError("Claude Code introuvable")
@@ -112,8 +112,8 @@ def analyser(m, observations=None):
             print(f"! graphique {c} non joint : {err}")
     if any(ids):  # image refusée ou pas prête à temps : le tweet part sans elle
         post["media_ids"] = [x for x in ids if x]
-    d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})", "publish_at": "now",
-                                 "platforms": {"x": {"enabled": True, "posts": [post]}}})  # publié tout de suite (choix du 29 nov.)
+    d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})",
+                                 "platforms": {"x": {"enabled": True, "posts": [post]}}})  # sans publish_at : brouillon, relu et publié à la main
     lien = f"https://typefully.com/?d={d['id']}&a={CONFIG['typefully_social_set']}"
     return lien + deposer_joueurs(m, r.stdout)
 

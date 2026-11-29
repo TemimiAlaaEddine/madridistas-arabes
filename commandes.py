@@ -88,9 +88,9 @@ def executer(titre, corps, lanceur=lancer):
         s["observations"] = texte[:MAX_OBSERVATIONS]
         ecrire_suivi(suivi)
         if s.get("fait") or s.get("essais"):
-            return (f"⚠️ Observations notées pour {cle}, mais l'analyse est déjà {'publiée' if s.get('fait') else 'en cours'} : "
+            return (f"⚠️ Observations notées pour {cle}, mais l'analyse est déjà {'écrite' if s.get('fait') else 'en cours'} : "
                     "elles n'y figureront pas.")
-        return f"✅ Observations notées pour {cle} : l'analyse en tiendra compte, puis sera publiée."
+        return f"✅ Observations notées pour {cle} : l'analyse en tiendra compte (brouillon Typefully, à relire et publier)."
     raise ValueError(f"commande inconnue : {titre!r}")
 
 
