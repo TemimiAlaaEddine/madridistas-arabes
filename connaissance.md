@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 71
+Dernier fait relu : 75
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -42,6 +42,7 @@ Dernier fait relu : 71
 - 2026-11-26 : Mbappé et Bellingham figurent dans l'équipe de la semaine de la Ligue des champions après le match contre le PSV. Source : Managing Madrid (Lucas Navarrete).
 - 2026-11-27 : Brahim Díaz a officiellement prolongé son contrat avec le Real Madrid jusqu'au 30 juin 2031. Source : Real Madrid CF (site officiel).
 - 2026-11-28 : Thibaut Courtois a disputé son 350e match avec le Real Madrid contre le PSV, devenant le troisième gardien le plus utilisé de l'histoire du club. Source : HLN (Stephan Keygnaert).
+- 2026-11-29 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -94,12 +95,13 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 | 24 nov. | LDC | PSV | 5-1 | Valverde 50', Bellingham 60', Mbappé 64', 84', Vinícius 87' |
 
 - Points douteux : les minutes varient de 1 à 2 min selon les sources (Real Sociedad : LaLiga suivi, un autre site donne 40', 60', 68', 80'). Elche 25' : crédité à Güler, mais le compte rendu officiel du Real le donne en c.s.c. du gardien Dituro. Málaga 26' : c.s.c. de Herrero provoqué par Bellingham, parfois attribué à Bellingham. Leipzig 52' : majorité pour Güler, une source dit Mbappé.
-- Buteurs toutes compétitions au 24 novembre (but d'Elche compté pour Güler) : Mbappé 19 (dont 13 en Liga), Bellingham 7, Güler 5, Diomande 4, Espí 4, Valverde 4, Rüdiger 2, Vinícius 2, Carreras, Endrick et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
+- Buteurs toutes compétitions au 28 novembre (but d'Elche compté pour Güler) : Mbappé 20 (dont 14 en Liga), Bellingham 7, Güler 5, Diomande 4, Espí 4, Valverde 4, Rüdiger 2, Vinícius 2, Carreras, Endrick et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
 - 2026-11-07, J12 : Valence 0-3 Real Madrid à Mestalla. Valverde (28e), Güler (36e), Mbappé (75e, 13e but en Liga) ; Gayà expulsé (79e). Source : Foot Mercato (Jordan Pardon).
 - 2026-11-07, J12 : Güler meilleure note du match (9,2 : 1 but, 1 passe décisive, 3 passes clés) ; tirs 19 contre 4 (11 cadrés contre 2). Source : WhoScored.
 - 2026-11-24 : avec le 5-1 contre le PSV, le Real a gagné ses 10 derniers matchs toutes compétitions (Villarreal, Roma, Séville, Leipzig, Barcelone, Racing, AEK, Valence, Celta, PSV), depuis la défaite contre l'Atlético le 20 septembre. Sources : résultats de cette page, confirmés par le calendrier FotMob (vérifié le 2026-11-22 pour les 9 premiers) ; Cadena SER (Jon Barco, Pedja Mijatovic) pour la dixième victoire.
 - 2026-11-21, J13 : Real Madrid 2-1 Celta Vigo au Bernabéu, en revenant de 0-1. Pablo Durán ouvre le score pour le Celta (6e), Bellingham égalise (66e, sur une passe de Mbappé), Carlos Espí, entré en jeu, marque le but de la victoire (85e pour la plupart des sources, 86e selon Managing Madrid, Kiyan Sobhani). Mbappé a manqué un penalty en fin de première période (Foot Mercato, Aurélien Macedo ; AS, Luis Nieto). Sources : ESPN (Alex Kirkland), Marca (Miguel Ángel García, Joel del Río), Foot Mercato (Allan Brevi, Aurélien Macedo), Managing Madrid (Kiyan Sobhani ; passe de Mbappé, entrée en jeu d'Espí), AS (Luis Nieto, penalty manqué).
 - 2026-11-24 : Real Madrid 5-1 PSV en Ligue des champions (5e journée) au Bernabéu. Perisic ouvre le score pour le PSV sur penalty ; Valverde (50e), Bellingham (60e), Mbappé (64e, 84e) et Vinicius (87e, sur une passe de Bellingham) marquent pour le Real. Sources : Marca (MANUEL NOVIK), Defensa Central (David Jorquera, Alexis Rodríguez, Carlos Higueras Carrasco), ABC (Rubén Cañizares), Cadena SER (Jon Barco), Managing Madrid, ge.globo.
+- 2026-11-28 : Liga, Real Madrid 1-2 Alavés au Bernabéu. Mbappé marque le but madrilène ; Bellingham est expulsé (second jaune) ; le Real termine avec 24 tirs pour un seul but. Sources : Marca (Alfredo Relaño), Managing Madrid (ClaudiaLamontagne), Managing Madrid.
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
