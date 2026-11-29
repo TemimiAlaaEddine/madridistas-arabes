@@ -55,3 +55,12 @@ print("OK tweets joueurs")
 assert a.tweets_du_fichier("# لاعبون\n---\n⭐ أداء | غولر\n[photo: matchs/x/photos/07.jpg]\n---\nب") == \
     [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("ب", [])], "ligne de photo lue comme une image et retirée du texte"
 print("OK photo")
+
+_t, _c = a.lire_sortie('{"result": "FICHIER: scripts/x.md", "num_turns": 12, "duration_ms": 540000, "total_cost_usd": 1.234,'
+                       ' "usage": {"input_tokens": 10, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 50000,'
+                       ' "output_tokens": 3000}, "modelUsage": {"claude-opus-5-5": {}}}')
+assert _t == "FICHIER: scripts/x.md" and _c == {"lus": 52010, "ecrits": 3000, "tours": 12, "minutes": 9.0, "cout_usd": 1.23,
+                                                 "modeles": ["claude-opus-5-5"]}
+assert a.lire_sortie("pas du json") == ("pas du json", {}), "sortie illisible : texte brut, sans consommation"
+assert "Agent" not in a.OUTILS
+print("OK consommation de Claude")

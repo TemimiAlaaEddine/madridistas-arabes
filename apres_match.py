@@ -27,7 +27,7 @@ SUIVI = BASE / "suivi_matchs.json"
 ATTENTE = timedelta(hours=2, minutes=30)  # coup d'envoi + 2 h 30 : match fini, stats publiées
 ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
-OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Agent", "Skill"]
+OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
 CONSIGNE = ("/match --date {date}\n\nMode automatique (GitHub Actions) : personne ne répond. Lance `python match.py --date {date}`. "
             "Thread X en arabe, construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes tirées des périodes et des phases) et 3 de /match. Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
             "dépose rien dans Typefully : écris seulement le fichier dans scripts/ (étape 4). Forme du fichier : le titre « # … » "
@@ -87,21 +87,39 @@ def consigne(m, observations=None):
     return CONSIGNE.format(date=date_madrid(m)) + (OBSERVATIONS.format(texte=observations.strip()) if observations else "")
 
 
-def analyser(m, observations=None):
+def lire_sortie(stdout):
+    """(texte de la réponse, consommation) d'après la sortie JSON de `claude -p` ; texte brut et {} si elle est illisible.
+    Consommation enregistrée dans suivi_matchs.json : l'analyse ne sauvegarde pas la base, la table appels_claude ne la voit pas."""
+    try:
+        j = json.loads(stdout)
+    except ValueError:
+        return stdout, {}
+    u = j.get("usage") or {}
+    return str(j.get("result") or ""), {
+        "lus": sum(u.get(c, 0) for c in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
+        "ecrits": u.get("output_tokens", 0), "tours": j.get("num_turns", 0), "minutes": round(j.get("duration_ms", 0) / 60000, 1),
+        "cout_usd": round(j.get("total_cost_usd", 0), 2), "modeles": sorted(j.get("modelUsage") or {})}
+
+
+def analyser(m, observations=None, conso=None):
     """Lien du brouillon Typefully du thread d'analyse (avec les observations de l'utilisateur s'il en a donné avant, sinon
-    sans ; choix du 29 nov. : toujours en brouillon, comme les tweets joueurs), ou ValueError avec la raison de l'échec."""
+    sans ; choix du 29 nov. : toujours en brouillon, comme les tweets joueurs), ou ValueError avec la raison de l'échec.
+    conso : dict rempli avec la consommation de Claude, même en cas d'échec (les tokens sont dépensés)."""
     exe = shutil.which("claude")
     if not exe:
         raise ValueError("Claude Code introuvable")
     try:
-        r = subprocess.run([exe, "-p", consigne(m, observations), "--allowedTools", *OUTILS], cwd=BASE,
+        r = subprocess.run([exe, "-p", consigne(m, observations), "--output-format", "json", "--allowedTools", *OUTILS], cwd=BASE,
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=1800)
     except subprocess.TimeoutExpired:
         raise ValueError("pas de réponse de Claude en 30 minutes")
-    print(r.stdout[-3000:])
-    fichier = re.search(r"FICHIER:\s*(scripts/[^\s`*]+\.md)", r.stdout)
+    texte, c = lire_sortie(r.stdout)
+    if conso is not None:
+        conso.update(c)
+    print(texte[-3000:], f"\n(Claude : {c})")
+    fichier = re.search(r"FICHIER:\s*(scripts/[^\s`*]+\.md)", texte)
     if r.returncode != 0 or not fichier:
-        raise ValueError((r.stderr or r.stdout).strip()[-300:] or f"code {r.returncode}")
+        raise ValueError((r.stderr or texte).strip()[-300:] or f"code {r.returncode}")
     tweets = tweets_du_fichier((BASE / fichier.group(1)).read_text(encoding="utf-8"))
     post = {"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))}  # un seul tweet long, un paragraphe par bloc du fichier
     ids = []
@@ -115,7 +133,7 @@ def analyser(m, observations=None):
     d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})",
                                  "platforms": {"x": {"enabled": True, "posts": [post]}}})  # sans publish_at : brouillon, relu et publié à la main
     lien = f"https://typefully.com/?d={d['id']}&a={CONFIG['typefully_social_set']}"
-    return lien + deposer_joueurs(m, r.stdout)
+    return lien + deposer_joueurs(m, texte)
 
 
 def deposer_joueurs(m, sortie):
@@ -173,11 +191,14 @@ def passage(utc=None):
         s = suivi.setdefault(cle(m), {"fait": False, "essais": 0})
         s["essais"] += 1
         s["dernier"] = utc.isoformat(timespec="minutes")
+        conso = {}
         try:
-            s["resultat"], s["fait"] = analyser(m, s.get("observations")), True
+            s["resultat"], s["fait"] = analyser(m, s.get("observations"), conso), True
         except (OSError, ValueError, KeyError) as err:
             detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
             s["resultat"] = f"! {err} {detail}".strip()
+        if conso:
+            s["claude"] = conso
         print(f"{m['match']} ({date_madrid(m)}, essai {s['essais']}) : {s['resultat']}")
         SUIVI.write_text(json.dumps(suivi, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

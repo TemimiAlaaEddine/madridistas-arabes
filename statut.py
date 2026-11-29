@@ -522,7 +522,7 @@ def tuile_bright_data(bright, madrid):
 def tuile_claude(con, utc, j0):
     """Tuile des appels à Claude depuis minuit (heure de Madrid), comparés à hier à la même heure ; tokens lus et répartition
     par modèle. Table appels_claude (commun.enregistrer_appels) : seuls les appels du passage principal y arrivent (les
-    directs de conférence et l'analyse d'après-match ne sauvegardent pas la base)."""
+    directs de conférence et l'analyse d'après-match ne sauvegardent pas la base ; l'analyse a sa consommation dans la carte « Match »)."""
     h = lambda d: d.strftime("%Y-%m-%dT%H")  # noqa: E731
     auj = lignes(con, "SELECT modele, sum(appels), sum(entree) FROM appels_claude WHERE heure >= ? GROUP BY 1 ORDER BY 2 DESC", h(j0))
     hier = lignes(con, "SELECT sum(appels) FROM appels_claude WHERE heure >= ? AND heure <= ?", h(j0 - timedelta(days=1)),
@@ -946,12 +946,14 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     s = suivi.get(cle) or {}
     analyse = k + timedelta(hours=2, minutes=30)
     obs = " · tes observations sont notées" if s.get("observations") else ""
+    c = s.get("claude") or {}  # consommation de l'analyse (apres_match.lire_sortie) ; coût estimé au tarif API, pas facturé
+    conso = f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
     if s.get("fait"):
         joueurs_br = masquer(s.get("resultat", "")).split(" ; ", 1)[-1] if " ; " in s.get("resultat", "") else ""
         apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse" + (f" et {joueurs_br}" if joueurs_br else " en brouillon")
-                           + " dans Typefully, à relire et publier"))
+                           + " dans Typefully, à relire et publier" + conso))
     elif s.get("essais"):
-        apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}",
+        apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}{conso}",
                            "Relancer l'analyse (essais remis à zéro).",
                            ("Journal de l'analyse", f"{GH}/actions/workflows/apres_match.yml"),
                            commande("Relancer l'analyse", "Relancer : analyse", f"match: {cle}")))
