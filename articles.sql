@@ -17,6 +17,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T18','sonnet',6,77218,12774);
 INSERT INTO "appels_claude" VALUES('2026-11-29T19','sonnet',5,59996,3579);
 INSERT INTO "appels_claude" VALUES('2026-11-29T20','sonnet',2,25624,625);
 INSERT INTO "appels_claude" VALUES('2026-11-29T21','sonnet',2,27471,596);
+INSERT INTO "appels_claude" VALUES('2026-11-29T22','sonnet',1,8880,70);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13253,6 +13254,7 @@ INSERT INTO "decisions" VALUES(156,'2026-11-29T19:31:24','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(157,'2026-11-29T19:41:15','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-ha-visto-3-tarjetas-rojas-en-14-jornadas-ligas-es-tercer-equipo-con-mas-expulsiones-esta-temporada_347215_102.html','Defensa Central','El Madrid ha visto 3 tarjetas rojas en 14 jornadas de Ligas y es el tercer equipo con más expulsiones esta temporada','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(158,'2026-11-29T20:01:33','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-bernardo-silva-son-dos-factores-afectan-decision-nico-paz-sobre-su-vuelta-madrid_347199_102.html','Defensa Central','Arda Güler y Bernardo Silva son dos factores que afectan a la decisión de Nico Paz sobre su vuelta al Madrid','info',1,0,1,0,0,4,'IGNORE','déjà publiée','garde');
 INSERT INTO "decisions" VALUES(159,'2026-11-29T21:41:18','POST_MATCH_24H','https://as.com/futbol/maresca-se-acuerda-de-cucurella-es-roja-clara-f202611-n/','AS','Maresca se acuerda de Cucurella: “Es roja clara”','conference',0,1,1,0,1,2,'PUBLISH','conférence','garde');
+INSERT INTO "decisions" VALUES(160,'2026-11-29T22:11:01','POST_MATCH_24H','https://trivela.com.br/espanha/real-madrid-clausula-pouco-conhecida-nico-paz-como-controle-futuro/','Trivela','Real Madrid tem cláusula ‘secreta’ que dá ainda mais poder sobre o futuro de Nico Paz',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15725,7 +15727,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2026-11-30','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-29T21:51:03');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-29T22:11:01');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18160,4 +18162,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/okeke-sarr-entra
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-ha-visto-3-tarjetas-rojas-en-14-jornadas-ligas-es-tercer-equipo-con-mas-expulsiones-esta-temporada_347215_102.html','El Madrid ha visto 3 tarjetas rojas en 14 jornadas de Ligas y es el tercer equipo con más expulsiones esta temporada','2026-11-29T19:41:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-bernardo-silva-son-dos-factores-afectan-decision-nico-paz-sobre-su-vuelta-madrid_347199_102.html','Arda Güler y Bernardo Silva son dos factores que afectan a la decisión de Nico Paz sobre su vuelta al Madrid','2026-11-29T20:01:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/maresca-se-acuerda-de-cucurella-es-roja-clara-f202611-n/','Maresca se acuerda de Cucurella: “Es roja clara”','2026-11-29T21:41:25');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-clausula-pouco-conhecida-nico-paz-como-controle-futuro/','Real Madrid tem cláusula ‘secreta’ que dá ainda mais poder sobre o futuro de Nico Paz','2026-11-29T22:11:01');
 COMMIT;
