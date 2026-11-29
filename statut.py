@@ -167,7 +167,7 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
 
 
 SERIES = {  # nom : (table, colonne de date, condition)
-    "Articles rédigés": ("articles", "date", "1"),
+    "Articles collectés": ("articles", "date", "1"),
     "Threads X": ("threads", "coalesce(envoye, date)", ENVOYES),
     "Posts Facebook": ("page_facebook", "date", "1"),
 }
@@ -459,7 +459,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
 
     # --- chiffres : aujourd'hui jusqu'à maintenant, face à hier à la même heure et aux 7 jours précédents
     kpi = []
-    for nom, (table, col, cond), cle in zip(("Articles rédigés", "Threads X", "Posts Facebook"), SERIES.values(), ("articles", "threads", "facebook")):
+    for nom, (table, col, cond), cle in zip(("Articles collectés", "Threads X", "Posts Facebook"), SERIES.values(), ("articles", "threads", "facebook")):
         val = compter(con, table, col, j0, utc, cond)
         prec = [compter(con, table, col, j0 - timedelta(days=k), utc - timedelta(days=k), cond) for k in range(1, 8)]
         med = sorted(prec)[3]
@@ -698,9 +698,9 @@ def graphiques(g):
             + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).")
             + '</section><section class="carte"><h2>14 derniers jours</h2>'
             + colonnes(g["jours"], g["par_jour"], 2, resume_j, "Aucune donnée sur 14 jours : base vide ou illisible.")
-            + '</section><section class="carte"><h2>Rubriques <small>articles rédigés, 7 jours</small></h2>'
+            + '</section><section class="carte"><h2>Rubriques <small>articles collectés, 7 jours</small></h2>'
             + barres(g["rubriques"], "Aucun article rédigé ces 7 derniers jours.")
-            + '</section><section class="carte"><h2>Sources les plus reprises <small>articles rédigés par journal, 7 jours</small></h2>'
+            + '</section><section class="carte"><h2>Sources les plus reprises <small>articles collectés par journal, 7 jours</small></h2>'
             + barres(g["journaux"], "Aucun article rédigé ces 7 derniers jours.") + "</section></div>")
 
 

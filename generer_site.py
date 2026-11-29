@@ -1194,6 +1194,11 @@ def main():
                 for it in ecartes:  # pour contrôler la qualité du tri dans le journal du passage
                     print(f"    - {journal(it)} | {it['titre'][:100]}")
                 items = gardes
+                if items and threads.quota_typefully_bas():  # réserve du mois : une opinion ne partirait pas, inutile de la faire rédiger
+                    retenues = [it for it in items if it.get("type") == "opinion"]
+                    marquer_vus(retenues, DB)
+                    items = [it for it in items if it not in retenues]
+                    print(f"  quota Typefully bas : {len(retenues)} opinion(s) non rédigée(s)")
         taille = CONFIG.get("max_articles_site", 8)
         lots = [items[i:i + taille] for i in range(0, len(items), taille)][:CONFIG.get("max_lots_site", 5)]
         reste = len(items) - sum(len(lot) for lot in lots)  # repris au prochain passage

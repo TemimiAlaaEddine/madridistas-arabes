@@ -1485,7 +1485,7 @@ _d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Pa
 assert {a["id"]: a for a in _d["agents"]}["controleur"]["etat"] == "ok"  # brouillon déjà publié ou supprimé dans Typefully : plus rien à relire
 _d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"), brouillons={12})
 assert {a["id"]: a for a in _d["agents"]}["controleur"]["etat"] == "attente"
-assert d["graphes"]["par_heure"]["Articles rédigés"][11] == 1 and d["graphes"]["par_heure"]["Articles rédigés"][14] is None  # 11 h à Madrid ; futur vide
+assert d["graphes"]["par_heure"]["Articles collectés"][11] == 1 and d["graphes"]["par_heure"]["Articles collectés"][14] is None  # 11 h à Madrid ; futur vide
 html_statut = statut.page(d)
 assert 'id="editeur_x"' in html_statut and "Panne en cours" in html_statut  # panne Typefully en tête des alertes
 assert next(k for k in d["kpi"] if k["nom"] == "Quota Typefully")["valeur"] == "donnée indisponible"  # quota illisible : dit, pas de zéro
