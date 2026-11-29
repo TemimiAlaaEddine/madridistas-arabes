@@ -4,8 +4,9 @@
 Usage : python apres_match.py            (analyse le match fini, s'il y en a un)
         python apres_match.py --a-faire  (affiche le match à analyser, ou rien : le workflow n'installe Claude Code que si besoin)
 Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 2 h 30 après le coup d'envoi, Claude Code lance /match en
-mode automatique et écrit le thread et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans Typefully
-(API, sans date : le thread, puis un brouillon par joueur).
+mode automatique et écrit le thread et les tweets joueurs dans scripts/ ; ce script publie ensuite le thread sur X (Typefully,
+tout de suite, choix du 29 nov.) et dépose un brouillon par joueur (sans date : relus et publiés à la main). Les observations que
+l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
 Heure pas encore fixée : on attend 23 h 30 UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
 Secrets GitHub : CLAUDE_CODE_OAUTH_TOKEN, TYPEFULLY_API_KEY, BRIGHTDATA_API_TOKEN.
@@ -76,13 +77,24 @@ def tweets_du_fichier(texte):
     return list(zip(tweets, images))
 
 
-def analyser(m):
-    """Lien du brouillon Typefully, ou ValueError avec la raison de l'échec."""
+OBSERVATIONS = ("\n\nObservations de l'utilisateur sur ce match (son impression, données avant l'analyse depuis le tableau de "
+                "bord) :\n« {texte} »\nTeste-les avec les données avant de les retenir ou de les nuancer, sans les contredire "
+                "d'emblée ; intègre-les à la lecture du match. Ne les cite pas comme venant de lui.")
+
+
+def consigne(m, observations=None):
+    """Consigne de /match pour ce match, avec les observations de l'utilisateur s'il en a donné (commandes.py)."""
+    return CONSIGNE.format(date=date_madrid(m)) + (OBSERVATIONS.format(texte=observations.strip()) if observations else "")
+
+
+def analyser(m, observations=None):
+    """Lien du thread d'analyse, publié tout de suite sur X (choix du 29 nov. : avec les observations de l'utilisateur s'il
+    en a donné avant, sinon sans), ou ValueError avec la raison de l'échec. Les tweets joueurs restent en brouillon."""
     exe = shutil.which("claude")
     if not exe:
         raise ValueError("Claude Code introuvable")
     try:
-        r = subprocess.run([exe, "-p", CONSIGNE.format(date=date_madrid(m)), "--allowedTools", *OUTILS], cwd=BASE,
+        r = subprocess.run([exe, "-p", consigne(m, observations), "--allowedTools", *OUTILS], cwd=BASE,
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=1800)
     except subprocess.TimeoutExpired:
         raise ValueError("pas de réponse de Claude en 30 minutes")
@@ -100,8 +112,8 @@ def analyser(m):
             print(f"! graphique {c} non joint : {err}")
     if any(ids):  # image refusée ou pas prête à temps : le tweet part sans elle
         post["media_ids"] = [x for x in ids if x]
-    d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})",
-                                 "platforms": {"x": {"enabled": True, "posts": [post]}}})  # sans publish_at : simple brouillon
+    d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})", "publish_at": "now",
+                                 "platforms": {"x": {"enabled": True, "posts": [post]}}})  # publié tout de suite (choix du 29 nov.)
     lien = f"https://typefully.com/?d={d['id']}&a={CONFIG['typefully_social_set']}"
     return lien + deposer_joueurs(m, r.stdout)
 
@@ -162,7 +174,7 @@ def passage(utc=None):
         s["essais"] += 1
         s["dernier"] = utc.isoformat(timespec="minutes")
         try:
-            s["resultat"], s["fait"] = analyser(m), True
+            s["resultat"], s["fait"] = analyser(m, s.get("observations")), True
         except (OSError, ValueError, KeyError) as err:
             detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
             s["resultat"] = f"! {err} {detail}".strip()

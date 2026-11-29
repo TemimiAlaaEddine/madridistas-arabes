@@ -133,7 +133,25 @@ assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
 assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "1 tweet")
-assert _etat["Analyse et tweets joueurs"][1].startswith("thread d'analyse et 5 tweets joueurs")
+assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse publié, 5 tweets joueurs en brouillon à relire dans Typefully"
+# ratés : une action, et un bouton de commande (issue préremplie) pour ce qui se relance
+_par_nom = lambda c: {x["nom"]: x for p in ("avant", "pendant", "apres") for x in c[p]}  # noqa: E731
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m))["Conférence d'après-match"]
+assert _x["etat"] == "rate" and _x["bouton"][0] == "Lancer le direct de conférence", _x
+assert "title=Relancer%20%3A%20conf%C3%A9rence" in _x["bouton"][1] and "heure%3A%202026-11-28T22%3A10%3A37" in _x["bouton"][1], _x["bouton"][1]
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct, {}, _m))["Conférence d'après-match"]
+assert _x["etat"] == "rate" and not _x["bouton"] and _x["action"].startswith("Trop tard"), "plus de 3 h après la fin"
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 40), [], {}, {}, _m))["Direct du match"]
+assert _x["etat"] == "rate" and "Relancer%20%3A%20match" in _x["bouton"][1] and "debut%3A%202026-11-28T20%3A00%3A00" in _x["bouton"][1]
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 15), [], _direct, {}, _m))["Analyse et tweets joueurs"]
+assert _x["bouton"][0] == "Donner mes observations" and "Observations%20%3A%20Real%20Madrid%20vs%20Alav%C3%A9s%20%7C%202026-11-28" in _x["bouton"][1]
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 15), [], _direct,
+                            {"Real Madrid vs Alavés | 2026-11-28": {"observations": "Diomande a changé le match"}}, _m))["Analyse et tweets joueurs"]
+assert "tes observations sont notées" in _x["detail"] and _x["bouton"][0] == "Compléter mes observations"
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct,
+                            {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 3, "resultat": "! délai"}}, _m))["Analyse et tweets joueurs"]
+assert _x["etat"] == "rate" and _x["bouton"][0] == "Relancer l'analyse" and "match%3A%20Real%20Madrid" in _x["bouton"][1]
+assert 'class="bouton"' in s.match_html(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m), [])
 # avant le match suivant : tout est « à venir »
 _c = s.carte_match(c10, datetime(2026, 12, 1, 12, 0), [], {}, {}, _m)
 assert _c["match"] == "Real Sociedad vs Real Madrid" and all(x["etat"] in ("avenir", "sans") for p in ("avant", "pendant", "apres") for x in _c[p])

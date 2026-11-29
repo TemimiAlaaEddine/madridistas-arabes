@@ -1,0 +1,54 @@
+name: Commandes du tableau de bord
+
+on:
+  issues:
+    types: [opened] # issue « Relancer : … » ou « Observations : … » ouverte par un bouton de la carte « Match »
+
+concurrency: commandes
+
+permissions:
+  contents: write # observations et relance de l'analyse : suivi_matchs.json
+  issues: write
+  actions: write # gh workflow run (conférence, match, analyse)
+
+jobs:
+  executer:
+    # seul le propriétaire du dépôt peut commander : une issue d'un autre compte est ignorée
+    if: >-
+      ${{ github.event.issue.user.login == github.repository_owner &&
+          (startsWith(github.event.issue.title, 'Relancer : ') || startsWith(github.event.issue.title, 'Observations : ')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install feedparser # importé par commun.py
+      - name: Exécution de la commande
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITRE: ${{ github.event.issue.title }} # par l'environnement, jamais dans le script : pas d'injection de commande
+          CORPS: ${{ github.event.issue.body }}
+          PYTHONIOENCODING: utf-8
+        run: python commandes.py | tee resume.md # bash -eo pipefail : un refus fait échouer l'étape, l'issue reste ouverte
+      - name: Sauvegarde dans le dépôt
+        run: |
+          git config user.name "mise-a-jour"
+          git config user.email "actions@users.noreply.github.com"
+          git add suivi_matchs.json
+          git diff --cached --quiet || (git commit -m "Commande du tableau de bord (issue #${{ github.event.issue.number }})" && git pull --rebase && git push)
+      - name: Résumé et fermeture de l'issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: gh issue close "$NUMERO" --repo "$GITHUB_REPOSITORY" --comment "$(cat resume.md)"
+      - name: Échec signalé dans l'issue (elle reste ouverte)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMERO" --repo "$GITHUB_REPOSITORY" --body "$(cat resume.md 2>/dev/null) — Journal : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

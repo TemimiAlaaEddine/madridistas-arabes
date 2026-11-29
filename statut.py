@@ -744,8 +744,16 @@ GLOSSAIRE = [
 ETAPES = {"ok": ("e-ok", "fait"), "avenir": ("e-demande", "à venir"), "rate": ("e-bloque", "raté"), "sans": ("e-repos", "rien")}
 
 
-def etape(etat, nom, detail=""):
-    return {"etat": etat, "nom": nom, "detail": detail}
+def etape(etat, nom, detail="", action=None, lien=None, bouton=None):
+    """Étape de la carte « Match » ; action : ce que l'utilisateur peut faire (raté) ; lien : (texte, url) ;
+    bouton : (texte, url d'une issue de commande préremplie, exécutée par commandes.yml)."""
+    return {"etat": etat, "nom": nom, "detail": detail, "action": action, "lien": lien, "bouton": bouton}
+
+
+def commande(texte, titre, corps=""):
+    """Bouton qui ouvre une issue de commande préremplie (commandes.py) : il suffit de cliquer « Submit new issue »."""
+    from urllib.parse import quote
+    return texte, f"{GH}/issues/new?title={quote(titre)}&body={quote(corps)}"
 
 
 def envois(con, motif, debut, fin, lien=None):
@@ -784,16 +792,19 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
         return None
     k, avenir = ko(m), utc < ko(m)
     hmm = lambda d: f"{heure_madrid(d):%H:%M}"  # noqa: E731
-    attendu = lambda: "avenir" if avenir else "rate"  # noqa: E731
 
     avant = []
+    club_conv = ("Page « convocatorias » du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias")
     liste = envois(con, "📝", k - timedelta(hours=72), k)
     avant.append(etape("ok", "Liste des convoqués", f"publiée le {hm(liste[0][0])}") if liste
-                 else etape(attendu(), "Liste des convoqués", "cherchée dans les 72 h avant le match" if avenir else "pas publiée"))
+                 else etape("avenir", "Liste des convoqués", "cherchée dans les 72 h avant le match") if avenir
+                 else etape("rate", "Liste des convoqués", "pas publiée", "La publier à la main depuis la page du club, si elle compte encore.", club_conv))
     visuel = lignes(con, "SELECT envoye FROM visuels_convocation WHERE typefully != 'avant' AND envoye >= ? AND envoye < ?",
                     iso(k - timedelta(hours=72)), iso(k))
     avant.append(etape("ok", "Visuel du club (convoqués)", f"publié le {hm(datetime.fromisoformat(visuel[0][0]))}") if visuel
-                 else etape(attendu(), "Visuel du club (convoqués)", "dès que le club le publie sur X" if avenir else "pas publié"))
+                 else etape("avenir", "Visuel du club (convoqués)", "dès que le club le publie sur X") if avenir
+                 else etape("rate", "Visuel du club (convoqués)", "pas publié", "Le reposter à la main depuis le compte X du club.",
+                            ("Compte X du club", "https://x.com/realmadrid")))
     compos = envois(con, "التشكيلة المتوقعة", k - timedelta(hours=48), k)
     avant.append(etape("ok", "Compositions probables", ", ".join(dict.fromkeys(j for _, j in compos))) if compos
                  else etape("avenir" if avenir else "sans", "Compositions probables", "Marca et AS, dès leur publication" if avenir else "aucune"))
@@ -812,32 +823,63 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                 ("penalty", "penalty manqué", "penaltys manqués"), ("changement", "changement", "changements"))
         detail = ", ".join(f"{compte[c]} {p if compte[c] > 1 else s}" for c, s, p in noms if compte[c])
         pendant.append(etape("ok", "Direct du match", f"{pluriel(len(cles), 'tweet')}" + (f" : {detail}" if detail else "")))
+    elif avenir:
+        pendant.append(etape("avenir", "Direct du match", f"lancé vers {hmm(k - timedelta(minutes=15))}"))
+    elif utc < k + timedelta(hours=2, minutes=30):  # match encore en cours : le suivi peut repartir
+        pendant.append(etape("rate", "Direct du match", "aucun tweet", "Relancer le suivi : les faits déjà passés sont rattrapés, rien ne part deux fois.",
+                             bouton=commande("Relancer le suivi du match", "Relancer : match", f"debut: {m['debut']}")))
     else:
-        pendant.append(etape(attendu(), "Direct du match", f"lancé vers {hmm(k - timedelta(minutes=15))}" if avenir else "aucun tweet"))
+        pendant.append(etape("rate", "Direct du match", "aucun tweet", "Trop tard pour le direct : rien à faire, l'analyse couvre le match."))
     fin_a = datetime.fromisoformat(d["fin_a"]) if d.get("fin_a") else None
     pendant.append(etape("ok", "Fin du match", f"à {hmm(fin_a)}" if fin_a else "publiée par le direct") if fin_a or "fin" in cles
-                   else etape("avenir" if utc < k + timedelta(hours=3) else "rate", "Fin du match", "vue par le direct"))
+                   else etape("avenir", "Fin du match", "vue par le direct") if utc < k + timedelta(hours=3)
+                   else etape("rate", "Fin du match", "pas vue par le direct",
+                              "Rien à faire : la conférence d'après-match se cale alors sur le coup d'envoi + 2 h 30."))
 
     apres = []
     fin = fin_a or k + timedelta(hours=2)
     conf_ap = [s for s in sessions if k + timedelta(hours=1, minutes=30) <= datetime.fromisoformat(s["debut"]) < k + timedelta(hours=5)]
-    apres.append(conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(hours=1) else "rate",
-                            f"direct lancé vers {hmm(fin + timedelta(minutes=15))}"))
-    apres.append(recap_etape(con, "Récapitulatif d'après-match", k + timedelta(hours=1, minutes=30), k + timedelta(hours=26), fin,
-                             "avenir" if utc < fin + timedelta(hours=2) else "rate"))
+    etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(hours=1) else "rate",
+                           f"direct lancé vers {hmm(fin + timedelta(minutes=15))}")
+    if etat_conf["etat"] == "rate" and not conf_ap and utc < fin + timedelta(hours=3):  # pas lancé (28 nov.) : encore temps
+        etat_conf.update(action="Lancer le direct : il attend la conférence 1 h 30 et rattrape les réponses déjà publiées.",
+                         bouton=commande("Lancer le direct de conférence", "Relancer : conférence",
+                                         f"heure: {iso(fin + timedelta(minutes=15))}"))
+    elif etat_conf["etat"] == "rate" and conf_ap:
+        etat_conf.update(action="Rien à relancer : le récapitulatif (Marca, sinon le club) couvrira la conférence.",
+                         lien=("Journal du direct de conférence", f"{GH}/actions/workflows/conference_direct.yml"))
+    elif etat_conf["etat"] == "rate":
+        etat_conf.update(action="Trop tard pour le direct : le récapitulatif (Marca, sinon le club) couvre la conférence.")
+    apres.append(etat_conf)
+    recap = recap_etape(con, "Récapitulatif d'après-match", k + timedelta(hours=1, minutes=30), k + timedelta(hours=26), fin,
+                        "avenir" if utc < fin + timedelta(hours=2) else "rate")
+    if recap["etat"] == "rate":
+        recap.update(action="Le publier à la main depuis la page de conférence du club.",
+                     lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
+    apres.append(recap)
     joueurs = envois(con, "🗣️ بعد المباراة", k, k + timedelta(hours=26))
     apres.append(etape("ok" if joueurs else "sans", "Déclarations des joueurs", pluriel(len(joueurs), "tweet") if joueurs else "aucune"))
     adv = envois(con, "", k, k + timedelta(hours=26), lien=rubrique_adversaire(m["match"]))
     apres.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
-    s = suivi.get(f"{m['match']} | {m['debut'][:10]}") or {}
+    cle = f"{m['match']} | {m['debut'][:10]}"
+    s = suivi.get(cle) or {}
+    analyse = k + timedelta(hours=2, minutes=30)
+    obs = " · tes observations sont notées" if s.get("observations") else ""
     if s.get("fait"):
         joueurs_br = masquer(s.get("resultat", "")).split(" ; ", 1)[-1] if " ; " in s.get("resultat", "") else ""
-        apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse" + (f" et {joueurs_br}" if joueurs_br else "")
-                           + " dans Typefully, à relire et publier"))
+        apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse publié" + (f", {joueurs_br} à relire dans Typefully" if joueurs_br else "")))
     elif s.get("essais"):
-        apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}"))
+        apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}",
+                           "Relancer l'analyse (essais remis à zéro).",
+                           ("Journal de l'analyse", f"{GH}/actions/workflows/apres_match.yml"),
+                           commande("Relancer l'analyse", "Relancer : analyse", f"match: {cle}")))
+    elif not avenir and utc < analyse:  # match fini ou en cours : observations possibles jusqu'à l'écriture de l'analyse
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, puis publiée{obs}",
+                           f"Donne tes observations avant {hmm(analyse)} : Claude les teste avec les chiffres et les intègre.",
+                           bouton=commande("Donner mes observations" if not obs else "Compléter mes observations", f"Observations : {cle}",
+                                           "Écris ici ton impression du match (qui a pesé, ce qui a manqué, le tournant), puis « Submit new issue ».")))
     else:
-        apres.append(etape("avenir", "Analyse et tweets joueurs", f"vers {hmm(k + timedelta(hours=2, minutes=30))} (brouillons Typefully)"))
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, puis publiée{obs} ; tweets joueurs en brouillon"))
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
             "avant": avant, "pendant": pendant, "apres": apres}
 
@@ -906,9 +948,15 @@ def agenda(utc, matchs=None, calendrier_club=None):
 def match_html(c, evts):
     if not c and not evts:
         return ""
+    def suite(x):  # ce que l'utilisateur peut faire : action, lien, bouton de commande (issue préremplie)
+        lien = f' <a href="{e(x["lien"][1])}" target="_blank" rel="noopener">{e(x["lien"][0])}</a>' if x.get("lien") else ""
+        bouton = (f'<a class="bouton" href="{e(x["bouton"][1])}" target="_blank" rel="noopener">{e(x["bouton"][0])}</a>'
+                  if x.get("bouton") else "")
+        return (f'<small class="action">Ton action : {e(x["action"])}{lien}</small>' if x.get("action") else "") + bouton
+
     def liste(etapes):
         return "".join(f'<li class="{ETAPES[x["etat"]][0]}"><i class="point" title="{ETAPES[x["etat"]][1]}"></i><span><b>{e(x["nom"])}</b>'
-                       f'<small>{e(x["detail"])}</small></span></li>' for x in etapes)
+                       f'<small>{e(x["detail"])}</small>{suite(x)}</span></li>' for x in etapes)
     carte = (f'<section class="carte" id="match"><h2>Match <small>{e(c["match"])} · {e(c["quand"])} (Madrid)</small></h2>'
              f'<div class="etapes">' + "".join(f'<div><h3>{t}</h3><ul>{liste(c[k])}</ul></div>'
                                                 for t, k in (("Avant", "avant"), ("Pendant", "pendant"), ("Après", "apres")))
@@ -1042,6 +1090,8 @@ text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}
 .etapes li .point{margin-top:5px;animation:none!important;box-shadow:none!important}.etapes li span{display:flex;flex-direction:column;min-width:0}
 .etapes li small{color:var(--doux);overflow-wrap:anywhere}.agenda li{padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
 .agenda time{display:block;font-weight:600;font-size:13px;color:var(--doux)}
+.etapes small.action{color:var(--texte);margin-top:2px}.etapes a.bouton{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:8px;
+background:var(--bleu);color:#fff;font-size:13px;font-weight:600;text-decoration:none}.etapes a.bouton:hover{filter:brightness(1.1)}
 @media (max-width:900px){.match-agenda,.etapes{grid-template-columns:minmax(0,1fr)}}
 details.replie{margin:0;min-width:0}details.replie>:not(summary){margin:0 0 20px}details.replie>:not(summary):last-child{margin-bottom:0}
 details.replie>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:10px 4px}
