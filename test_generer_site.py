@@ -1607,6 +1607,8 @@ with tempfile.TemporaryDirectory() as d:
         if chemin.endswith("/incidents"):
             assert chemin == "event/77/incidents", chemin
             return {"incidents": sofa["incidents"]}
+        if chemin.endswith(("/statistics", "/lineups")):  # chiffres de mi-temps et de fin : testés à part
+            return {}
         return {"events": sofa[chemin.split("/")[3]]}
     textes = lambda: [c["platforms"]["x"]["posts"][0]["text"] for c in envois]  # noqa: E731
     cs = sqlite3.connect(":memory:")
@@ -1746,3 +1748,45 @@ with tempfile.TemporaryDirectory() as d:
     calendrier.direct_actif, calendrier.DIRECT = vrai_direct
     calendrier.FICHIER = ancien
 print("OK calendrier et règle pendant un match")
+
+# direct du match (28 nov.) : décisions de la VAR et penaltys manqués, chiffres de mi-temps et de fin, fin de match de la presse
+# écartée quand le direct l'a déjà publiée
+import match as _mt
+_e = {"homeTeam": {"id": 2829, "name": "Real Madrid"}, "awayTeam": {"id": 2885, "name": "Alavés",
+      "fieldTranslations": {"nameTranslation": {"ar": "ألافيس"}}}, "status": {"type": "inprogress", "code": 7},
+      "homeScore": {"current": 1}, "awayScore": {"current": 2}, "tournament": {"uniqueTournament": {"id": 8}}}
+_var = [{"id": 108876, "incidentType": "varDecision", "incidentClass": "penaltyAwarded", "confirmed": False, "isHome": True,
+         "time": 87, "player": {"name": "Jude Bellingham", "fieldTranslations": {"nameTranslation": {"ar": "جود بيلينغهام"}}}},
+        {"id": 5, "incidentType": "varDecision", "incidentClass": "goalAwarded", "confirmed": False, "isHome": False, "time": 50},
+        {"id": 6, "incidentType": "inGamePenalty", "incidentClass": "missed", "isHome": False, "time": 30, "player": {"name": "Toni Martínez"}}]
+_tw = dict(calendrier.tweets_du_match(_e, _var, deja=["début"]))
+assert _tw["var:108876"].startswith("📺 الفار\n\nإلغاء ركلة جزاء لـريال مدريد بعد مراجعة الفار\nجود بيلينغهام 87'\n\nكلنا مع الفريق 🤍")
+assert "إلغاء هدف لـألافيس" in _tw["var:5"] and "💪" in _tw["var:5"], "but adverse refusé : bon pour le Real"
+assert _tw["penalty:6"].startswith("❌ ركلة جزاء ضائعة\n\nToni Martínez (ألافيس) 30'\n\nريال مدريد ينجو")
+# chiffres : statistiques et notes Sofascore réelles (Real-Celta, 21 nov.), 2 requêtes seulement à la mi-temps et à la fin
+_celta = json.loads((commun.BASE / "matchs" / "2026-11-21-celta-vigo" / "sofascore.json").read_text(encoding="utf-8"))
+_vrai_sofa = _mt.sofascore
+try:
+    _mt.sofascore = lambda chemin: _celta["statistics"] if chemin.endswith("/statistics") else _celta["lineups"]
+    _ch = calendrier.chiffres_match(1, True)
+    assert _ch.startswith("الاستحواذ: 64% - 36%\nالتسديدات: 24 - 8\nعلى المرمى: 7 - 4\n⭐ الأفضل في ريال مدريد: "), _ch
+    _mt.sofascore = lambda chemin: (_ for _ in ()).throw(OSError("refus"))
+    assert calendrier.chiffres_match(1, True) == "", "Sofascore muet : le tweet part sans chiffres"
+finally:
+    _mt.sofascore = _vrai_sofa
+_fin = dict(calendrier.tweets_du_match({**_e, "status": {"type": "finished", "code": 100}}, [], deja=["début"], chiffres="X: 1 - 2"))["fin"]
+assert "\n\nX: 1 - 2\n\n#ريال_مدريد_ألافيس" in _fin
+assert calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, []) and not calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, ["mi-temps"])
+# fin de match de la presse : écartée quand le direct a publié la sienne (« 🏁 » à 21:55, El Español « ⏱️ » à 21:56)
+_vrai_ld = calendrier.lire_direct
+try:
+    _cf = sqlite3.connect(":memory:")
+    t.connexion_threads(_cf)
+    _presse = ["⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو\n\n(إل إسبانيول)"]
+    calendrier.lire_direct = lambda: {"2026-11-28T20:00:00": {"cles": ["début", "fin"], "fin_a": commun.maintenant().isoformat(timespec="seconds")}}
+    assert t.controler_thread(_cf, 1, _presse) == ["doublon de la fin de match du direct"]
+    calendrier.lire_direct = lambda: {}
+    assert t.controler_thread(_cf, 1, _presse) == [], "pas de direct : la presse donne la fin"
+finally:
+    calendrier.lire_direct = _vrai_ld
+print("OK direct du match : VAR, chiffres, fin")

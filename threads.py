@@ -129,6 +129,20 @@ def est_fin_match(tweet):
     return tweet.lstrip().startswith("⏱️ نهاية المباراة")  # une par match : 28 nov., El Español puis Defensa Central (Claude : « NOUVEAU »)
 
 
+def fin_du_direct(con):
+    """Le direct du match a-t-il publié la fin d'un match ces 24 dernières heures ? (suivi dédié : direct.json ; repli du
+    passage principal : table tweets_match, clé « fin »)"""
+    from calendrier import lire_direct
+    depuis = maintenant() - timedelta(hours=24)
+    if any("fin" in s.get("cles", []) and datetime.fromisoformat(s.get("fin_a") or d) >= depuis for d, s in lire_direct().items()):
+        return True
+    try:
+        return bool(con.execute("SELECT 1 FROM tweets_match WHERE cle = 'fin' AND debut >= ?",
+                                ((depuis - timedelta(hours=3)).isoformat(timespec="seconds"),)).fetchone())
+    except sqlite3.OperationalError:  # table absente : jamais de direct par le passage principal
+        return False
+
+
 def convoques(tweet):
     """Noms des lignes de poste (« ▪️ الحراس: كورتوا، لونين ») : une liste complète en compte 18 à 26."""
     return sum(len([n for n in l.split(":", 1)[-1].split("،") if n.strip()])
@@ -260,6 +274,8 @@ def controler_thread(con, article_id, tweets, officiel=False, direct=()):
             if est_fin_match(json.loads(r[1])[0])), None)
         if deja:
             return motifs + [f"doublon de la fin de match de l'article {deja}"]
+        if fin_du_direct(con):  # 28 nov. : « 🏁 نهاية المباراة » du direct à 21:55, El Español « ⏱️ » à 21:56
+            return motifs + ["doublon de la fin de match du direct"]
     if est_compo(tweets[0]):  # une par média : jamais doublon de l'autre journal
         return motifs
     nouvelle = accroche(tweets[0])

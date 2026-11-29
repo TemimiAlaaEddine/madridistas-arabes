@@ -192,10 +192,52 @@ def contexte_but(r0, a0, r1, a1, pour_real, adversaire, buts_joueur, menee, tard
             else "المهمة صعبة، لكن ريال مدريد اعتاد العودة\n\nفاموس ريال! 💪")
 
 
-def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=()):
-    """[(clé, texte)] des tweets que l'état du match appelle, dans l'ordre : début, buts, cartons rouges et changements du Real (chronologiques),
-    mi-temps, reprise, fin. L'appelant écarte les clés déjà parties ; `deja` (clés déjà parties) sert à regrouper les
-    changements du Real faits à la même minute dans un seul tweet, sans republier ceux déjà tweetés."""
+# décisions de la VAR (incident Sofascore « varDecision ») : classe -> (phrase si la décision de l'arbitre est confirmée,
+# phrase si elle est annulée) ; isHome = équipe concernée. 28 nov. : penalty de Bellingham annulé (penaltyAwarded,
+# confirmed False, 87e), rien publié par le direct
+VAR = {"penaltyAwarded": ("ركلة جزاء مؤكدة لـ{eq} بعد مراجعة الفار", "إلغاء ركلة جزاء لـ{eq} بعد مراجعة الفار"),
+       "penaltyNotAwarded": ("لا ركلة جزاء لـ{eq} بعد مراجعة الفار", "ركلة جزاء لـ{eq} بعد مراجعة الفار"),
+       "goalAwarded": ("الهدف صحيح لـ{eq} بعد مراجعة الفار", "إلغاء هدف لـ{eq} بعد مراجعة الفار"),
+       "goalNotAwarded": ("لا هدف لـ{eq} بعد مراجعة الفار", "احتساب هدف لـ{eq} بعد مراجعة الفار")}
+VAR_POUR = {("penaltyAwarded", True), ("penaltyNotAwarded", False), ("goalAwarded", True), ("goalNotAwarded", False)}  # profite à l'équipe
+
+
+def chiffres_match(id_match, real_dom, equipe=SOFA_EQUIPE):
+    """Chiffres de Sofascore pour les tweets de mi-temps et de fin (2 requêtes, seulement à ces moments) : lignes en arabe,
+    équipe qui reçoit d'abord comme le score, et le joueur du Real le mieux noté. "" si Sofascore ne répond pas (le tweet part
+    sans)."""
+    import subprocess
+    from match import sofascore
+    try:  # jamais bloquant : une réponse inattendue de Sofascore laisse partir le tweet sans chiffres
+        stats = sofascore(f"event/{id_match}/statistics").get("statistics", [])
+        lineups = sofascore(f"event/{id_match}/lineups")
+        items = {it.get("key"): it for p in stats if p.get("period") == "ALL" for g in p.get("groups", [])
+                 for it in g.get("statisticsItems", [])}
+        notes = [(float(j["statistics"]["rating"]), joueur(j)) for j in (lineups.get("home" if real_dom else "away") or {}).get("players", [])
+                 if (j.get("statistics") or {}).get("rating")]
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, subprocess.SubprocessError) as err:
+        print(f"  ! chiffres du match illisibles ({err!r})")
+        return ""
+    lignes = [f"{titre}: {items[k].get('home')} - {items[k].get('away')}"
+              for k, titre in (("ballPossession", "الاستحواذ"), ("totalShotsOnGoal", "التسديدات"), ("shotsOnGoal", "على المرمى"))
+              if k in items]
+    if notes:
+        note, nom = max(notes)
+        lignes.append(f"⭐ الأفضل في ريال مدريد: {nom} ({note:.1f})")
+    return "\n".join(lignes)
+
+
+def chiffres_attendus(e, deja):
+    """Le tweet de mi-temps ou de fin va-t-il partir ? (les chiffres coûtent 2 requêtes : lus seulement alors)"""
+    return ((e["status"].get("code") == MI_TEMPS and "mi-temps" not in deja)
+            or (e["status"].get("type") == "finished" and "fin" not in deja))
+
+
+def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
+    """[(clé, texte)] des tweets que l'état du match appelle, dans l'ordre : début, buts, cartons rouges, décisions de la VAR,
+    penaltys manqués et changements du Real (chronologiques), mi-temps, reprise, fin. L'appelant écarte les clés déjà
+    parties ; `deja` (clés déjà parties) sert à regrouper les changements du Real faits à la même minute dans un seul tweet,
+    sans republier ceux déjà tweetés. `chiffres` (chiffres_match) : ajoutés aux tweets de mi-temps et de fin."""
     dom, ext = nom_arabe(e["homeTeam"]), nom_arabe(e["awayTeam"])
     real_dom = e["homeTeam"].get("id") == equipe
     adversaire = ext if real_dom else dom
@@ -241,6 +283,18 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=()):
             second = " (إنذار ثانٍ)" if i["incidentClass"] == "yellowRed" else ""
             suite = "ريال مدريد بعشرة لاعبين، وكلنا مع الفريق 🤍" if bool(i.get("isHome")) == real_dom else "ريال مدريد في تفوق عددي 💪"
             tweets.append((f"rouge:{cle}", f"🟥 بطاقة حمراء\n\n{joueur(i)} ({equipe}) {minute(i)}{second}\n\n{suite}{tag}"))
+        elif i.get("incidentType") == "varDecision" and i.get("incidentClass") in VAR:
+            confirme = bool(i.get("confirmed"))
+            concerne = dom if i.get("isHome") else ext
+            pour_real = ((i["incidentClass"], confirme) in VAR_POUR) == (bool(i.get("isHome")) == real_dom)
+            phrase = VAR[i["incidentClass"]][0 if confirme else 1].format(eq=concerne)
+            qui = f"{joueur(i)} {minute(i)}" if i.get("player") else minute(i)
+            suite = "💪" if pour_real else "كلنا مع الفريق 🤍"
+            tweets.append((f"var:{cle}", f"📺 الفار\n\n{phrase}\n{qui}\n\n{suite}{tag}"))
+        elif i.get("incidentType") == "inGamePenalty" and i.get("incidentClass") in ("missed", "saved"):
+            equipe_p = dom if i.get("isHome") else ext
+            suite = "ما زال الوقت أمامنا 💪" if bool(i.get("isHome")) == real_dom else "ريال مدريد ينجو 🤍"
+            tweets.append((f"penalty:{cle}", f"❌ ركلة جزاء ضائعة\n\n{joueur(i)} ({equipe_p}) {minute(i)}\n\n{suite}{tag}"))
         elif i.get("incidentType") == "substitution" and changements.get(minute(i), [None])[0] is i:  # Real seulement, un tweet par minute
             lot = changements[minute(i)]
             paires = "\n\n".join(f"🟢⬆️ {joueur({'player': c.get('playerIn')})}\n🔴⬇️ {joueur({'player': c.get('playerOut')})}"
@@ -249,14 +303,15 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=()):
             tweets.append(("changement:" + "+".join(cle_de(c) for c in lot), f"🔄 {titre} لريال مدريد {minute(i)}\n\n{paires}{tag}"))
     if statut.get("code") == MI_TEMPS:
         suite = "ريال مدريد في المقدمة 🤍" if real > adv else "ما زال أمامنا شوط كامل 💪" if real < adv else "الكلمة للشوط الثاني 💪"
-        tweets.append(("mi-temps", f"⏸️ نهاية الشوط الأول\n\n{score}\n\n{suite}{tag}"))
+        tweets.append(("mi-temps", f"⏸️ نهاية الشوط الأول\n\n{score}\n\n{suite}" + (f"\n\n{chiffres}" if chiffres else "") + tag))
     # reprise : seulement avant le 1er but ou carton du 2e acte (rattrapée plus tard, elle partirait après ses buts) ;
     # les changements faits à la pause sont datés de la 46e (Real-Celta) : ils ne comptent pas
     if statut.get("code") == 7 and not any(i.get("incidentType") in ("goal", "card") and (i.get("time") or 0) > 45 for i in incidents):
         tweets.append(("reprise", f"▶️ انطلاق الشوط الثاني\n\n{score}\n\nفاموس ريال! 💪{tag}"))
     if statut.get("type") == "finished":
         suite = "فوز ريال مدريد! هلا مدريد 🤍" if real > adv else "تعادل، والموسم طويل 💪" if real == adv else "خسارة مؤلمة، وسنعود أقوى 🤍"
-        tweets.append(("fin", f"🏁 نهاية المباراة\n\n{score}\n\n{suite}" + ("\n\n" + "\n".join(buts) if buts else "") + tag))
+        tweets.append(("fin", f"🏁 نهاية المباراة\n\n{score}\n\n{suite}" + ("\n\n" + "\n".join(buts) if buts else "")
+                       + (f"\n\n{chiffres}" if chiffres else "") + tag))
     return tweets
 
 
@@ -299,7 +354,8 @@ def suivre_match(con, utc=None):
     deja ={r[0] for r in con.execute("SELECT cle FROM tweets_match WHERE debut = ?", (m["debut"],))}
     deja |= set(lire_direct().get(m["debut"], {}).get("cles", []))  # déjà partis par le suivi dédié
     n = 0
-    for cle, texte in tweets_du_match(e, incidents, deja=deja):
+    ch = chiffres_match(e["id"], e["homeTeam"].get("id") == SOFA_EQUIPE) if chiffres_attendus(e, deja) else ""
+    for cle, texte in tweets_du_match(e, incidents, deja=deja, chiffres=ch):
         if cle in deja:
             continue
         try:
@@ -415,7 +471,8 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                     print(f"{h} {e['homeTeam']['name']} {cle_etat[1]}-{cle_etat[2]} {e['awayTeam']['name']}, "
                           f"« {e['status'].get('description')} » (code {cle_etat[0]})")
                 avant = cle_etat
-                for cle, texte in tweets_du_match(e, incidents, equipe, suivi["cles"]):
+                ch = chiffres_match(id_match, e["homeTeam"].get("id") == equipe) if chiffres_attendus(e, suivi["cles"]) else ""
+                for cle, texte in tweets_du_match(e, incidents, equipe, suivi["cles"], ch):
                     if cle in suivi["cles"]:
                         continue
                     if publier:
