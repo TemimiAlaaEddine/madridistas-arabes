@@ -12,6 +12,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',12,138853,18382);
 INSERT INTO "appels_claude" VALUES('2026-11-29T14','sonnet',5,59597,7497);
 INSERT INTO "appels_claude" VALUES('2026-11-29T15','sonnet',4,51087,9930);
 INSERT INTO "appels_claude" VALUES('2026-11-29T16','sonnet',5,58880,8573);
+INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',2,24830,8);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13206,6 +13207,8 @@ INSERT INTO "decisions" VALUES(139,'2026-11-29T15:51:08','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(140,'2026-11-29T16:01:34','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-identifica-problema-madrid-esta-fallando-fisico-suplentes-no-responden_347196_102.html','Defensa Central','Mourinho identifica el problema del Madrid: está fallando el físico y los suplentes no responden','opinion',1,1,2,1,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(141,'2026-11-29T16:05:56','POST_MATCH_24H','https://www.marca.com/radio/2026/11/29/estallido-arbitraje-soto-grado-real-madrid-alaves-roja-bellingham-vergueenza.html','Marca','Estallido tras el arbitraje de Soto Grado en el Real Madrid - Alavés y la roja a Bellingham: "Es una vergüenza..."','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(142,'2026-11-29T16:46:04','POST_MATCH_24H','https://cadenaser.com/nacional/2026/11/29/bellingham-rompe-su-silencio-tras-la-expulsion-ante-el-alaves-estoy-100-seguro-de-que-hubo-contacto-cadena-ser/','Cadena SER','Bellingham rompe su silencio tras la expulsión ante el Alavés: "Estoy 100% seguro de que hubo contacto"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(143,'2026-11-29T17:11:09','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/rayo-majadahonda-castilla-29-11-2026','Real Madrid CF (site officiel)','El Castilla empata frente al Rayo Majadahonda','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde');
+INSERT INTO "decisions" VALUES(144,'2026-11-29T17:11:09','POST_MATCH_24H','https://www.footmercato.net/a469174591291433967-jt-foot-mercato-nico-paz-commence-deja-a-agiter-le-mercato','Foot Mercato','JT Foot Mercato : Nico Paz commence déjà à agiter le mercato',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18084,4 +18087,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/konate
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-identifica-problema-madrid-esta-fallando-fisico-suplentes-no-responden_347196_102.html','Mourinho identifica el problema del Madrid: está fallando el físico y los suplentes no responden','2026-11-29T16:02:05');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/29/estallido-arbitraje-soto-grado-real-madrid-alaves-roja-bellingham-vergueenza.html','Estallido tras el arbitraje de Soto Grado en el Real Madrid - Alavés y la roja a Bellingham: "Es una vergüenza..."','2026-11-29T16:06:24');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/29/bellingham-rompe-su-silencio-tras-la-expulsion-ante-el-alaves-estoy-100-seguro-de-que-hubo-contacto-cadena-ser/','Bellingham rompe su silencio tras la expulsión ante el Alavés: "Estoy 100% seguro de que hubo contacto"','2026-11-29T16:46:04');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a469174591291433967-jt-foot-mercato-nico-paz-commence-deja-a-agiter-le-mercato','JT Foot Mercato : Nico Paz commence déjà à agiter le mercato','2026-11-29T17:11:09');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/rayo-majadahonda-castilla-29-11-2026','El Castilla empata frente al Rayo Majadahonda','2026-11-29T17:11:12');
 COMMIT;
