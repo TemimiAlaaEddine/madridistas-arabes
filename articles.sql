@@ -5,6 +5,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T06','sonnet',2,22577,3171);
 INSERT INTO "appels_claude" VALUES('2026-11-29T07','sonnet',6,71266,11356);
 INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',16,172234,19521);
 INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',8,92209,8789);
+INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',1,8141,264);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13073,6 +13074,8 @@ INSERT INTO "decisions" VALUES(106,'2026-11-29T09:05:57','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(107,'2026-11-29T09:31:14','POST_MATCH_24H','https://as.com/futbol/primera/jornada-electoral-bombazo-deportivo-f202611-n/','AS','Jornada electoral, bombazo deportivo','opinion',0,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(108,'2026-11-29T09:35:47','POST_MATCH_24H','https://as.com/futbol/primera/jornada-electoral-bombazo-deportivo-f202611-n/','AS','Jornada electoral, bombazo deportivo','opinion',0,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(109,'2026-11-29T09:51:09','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261129/real-madrid-hace-autocritica-sin-obviar-actuacion-soto-grado-inicio-espeso-juego-decisiones-mou/1003744476339_0.html','El Español','El Real Madrid hace autocrítica, pero sin obviar la actuación de Soto Grado: un inicio espeso, sin juego y las decisiones de Mou','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(110,'2026-11-29T10:11:03','POST_MATCH_24H','https://www.managingmadrid.com/115992/mourinho-explains-his-decision-to-take-arda-guler-out-of-the-game','Managing Madrid','Mourinho explains his decision to take Arda Güler out of the game',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(111,'2026-11-29T10:11:03','POST_MATCH_24H','https://www.hln.be/primera-division/wie-is-de-volgende-courtois-jose-mourinho-scherp-voor-arbitrage-na-nederlaag-real-madrid-en-rode-kaart-bellingham~a7cad3c8/','HLN','“Wie is de volgende? Courtois?”: José Mourinho scherp voor arbitrage na nederlaag Real Madrid en rode kaart Bellingham',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17886,4 +17889,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6783993062769091495-real-
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/zegereeks-van-thibaut-courtois-en-tienkoppig-real-madrid-komt-tot-een-eind-koninklijke-gaat-de-boot-in-na-blunders-van-dean-huijsen~a7cad3c8/','Zegereeks van Thibaut Courtois en tienkoppig Real Madrid komt tot een eind: ‘Koninklijke’ gaat de boot in na blunders van Dean Huijsen','2026-11-29T09:05:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/jornada-electoral-bombazo-deportivo-f202611-n/','Jornada electoral, bombazo deportivo','2026-11-29T09:35:52');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261129/real-madrid-hace-autocritica-sin-obviar-actuacion-soto-grado-inicio-espeso-juego-decisiones-mou/1003744476339_0.html','El Real Madrid hace autocrítica, pero sin obviar la actuación de Soto Grado: un inicio espeso, sin juego y las decisiones de Mou','2026-11-29T09:51:44');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/115992/mourinho-explains-his-decision-to-take-arda-guler-out-of-the-game','Mourinho explains his decision to take Arda Güler out of the game','2026-11-29T10:11:03');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/wie-is-de-volgende-courtois-jose-mourinho-scherp-voor-arbitrage-na-nederlaag-real-madrid-en-rode-kaart-bellingham~a7cad3c8/','“Wie is de volgende? Courtois?”: José Mourinho scherp voor arbitrage na nederlaag Real Madrid en rode kaart Bellingham','2026-11-29T10:11:03');
 COMMIT;
