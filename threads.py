@@ -39,7 +39,7 @@ REGLES = """- Tweet 1, l'accroche, écrit comme les comptes foot arabes les plus
     opinion et débat (🔥 نقاش, chroniques, 🧠 قراءة hors match précis) : aucun hashtag, la ligne n'existe pas ;
     sinon : #ريال_مدريد seul.
 - Étiquette de la ligne 1, selon le contenu :
-  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne (la limite de 240 caractères ne s'applique pas) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, heure de La Mecque si le texte la donne) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
+  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne (la limite de 240 caractères ne s'applique pas) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, heure de La Mecque si le texte la donne) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste avant la source et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
   section debats et autres opinions : « 🔥 نقاش | » avec une vraie question en accroche, et le dernier tweet du thread finit, sur sa propre ligne, par « ما رأيكم؟ 👇 ».
@@ -117,6 +117,12 @@ def est_compo(tweet):
 
 def est_liste(tweet):
     return tweet.lstrip().startswith("📝")  # « 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23)
+
+
+def est_apres_match(tweet):
+    """Déclaration d'un joueur ou de l'entraîneur du Real après le match, hors conférence (« 🗣️ بعد المباراة | », choix du
+    28 nov.) : jamais retenue par le direct de conférence."""
+    return tweet.lstrip().startswith("🗣️ بعد المباراة")
 
 
 def est_fin_match(tweet):
@@ -850,7 +856,8 @@ def vers_typefully(con, couvertures, dossier_couv):
                 print(f"  Typefully : article {t['article_id']} écarté ({motif})")
                 ecarter(con, t["article_id"], motif)
                 continue
-        elif direct and not est_officiel(t) and not est_liste(tweets[0]):  # la liste part dès qu'elle sort
+        elif direct and not est_officiel(t) and not est_liste(tweets[0]) and not est_apres_match(tweets[0]):
+            # la liste et les déclarations d'après-match (« 🗣️ بعد المباراة ») partent dès qu'elles sortent
             # la conférence d'abord : la file Typefully publie toutes les 5 min, une nouvelle y sortirait au milieu du direct ;
             # retenue, elle part au premier passage après le direct (le récapitulatif du club attend, lui, sa page complète)
             continue

@@ -368,6 +368,8 @@ def trier(items, deja=()):
             choix[i] = "opinion"
         elif it.get("recap_marca"):  # conférence d'après-match tirée du direct de Marca (choix du 28 nov.)
             choix[i] = "conference"
+        elif it.get("adversaire"):  # déclaration de l'adversaire sur le Real, déjà filtrée (choix du 28 nov.)
+            choix[i] = "info"
         elif it.get("officiel"):  # site du club, déjà filtré par rubrique : le tri a écarté le communiqué Tchouaméni (19 nov.)
             choix[i] = choix.get(i) or "info"
         # conférence de l'entraîneur : un seul thread, tiré de Marca ou AS (choix du 20 nov.) ; gardés d'office pour ne pas
@@ -1044,6 +1046,57 @@ def recaps_conference(items, chemin=DB):
     return nouveaux
 
 
+SUR_LE_REAL = re.compile(r"madrid|bernabeu|mourinho|vinicius|mbappe|bellingham|arbitr")
+
+
+def declarations_adversaire(utc=None, chemin=DB):
+    """Déclarations de l'adversaire (entraîneur ou joueur) sur le Real, de 48 h avant le match (sa conférence de la veille, plus
+    de 24 h avant un match du soir) à 24 h après, tirées du flux de Marca de son équipe : nos flux sont ceux du Real, et le
+    28 nov. ni Quique Sánchez Flores ni Tenaglia (Alavés) n'y figuraient. Gardées : titre avec une citation, et le Real, le
+    Bernabéu ou l'arbitrage dans le titre ou le chapeau. Articles de la forme de commun.collecter, marqués « adversaire » (club)."""
+    import feedparser
+    from calendrier import FICHIER
+    from commun import db, deja_vu
+    utc = utc or maintenant()
+    try:
+        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
+             if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
+             for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
+    con = db(chemin)
+    sortie = []
+    for club, coup_envoi in clubs.items():
+        slug = CONFIG.get("marca_equipes", {}).get(club) or plat(club).replace(" ", "-")
+        try:
+            entrees = feedparser.parse(f"https://e00-marca.uecdn.es/rss/futbol/{slug}.xml").entries
+        except Exception as err:  # noqa: BLE001 - flux en panne : rien cette fois
+            print(f"  ! flux Marca de {club} illisible ({err})")
+            continue
+        sortie += [it for it in (article_adversaire(x, club, coup_envoi) for x in entrees) if it and not deja_vu(con, it["cle"])]
+    con.close()
+    return sortie
+
+
+def article_adversaire(x, club, coup_envoi):
+    """Entrée du flux de Marca d'un adversaire -> article (forme de commun.collecter), ou None. Gardée : citation dans le
+    titre, publiée dans les 24 h ; avant le coup d'envoi, seulement si elle parle du Real (titre ou chapeau) ; après, toute
+    citation porte sur le match (« Quique: "Las cosas es imposible que sucedan si no las sueñas" », 28 nov., sans le Real
+    dans le titre ni le chapeau)."""
+    import calendar
+    titre, lien, resume = nettoyer(x.get("title", ""), 300), x.get("link", ""), nettoyer(x.get("summary", ""))
+    pub = x.get("published_parsed") or x.get("updated_parsed")
+    if not titre or not lien or not pub or time.time() - calendar.timegm(pub) > 24 * 3600:
+        return None
+    publie = datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None)
+    if not re.search(r"[\"“”«»]", titre) or (publie < coup_envoi and not SUR_LE_REAL.search(plat(f"{titre} {resume}"))):
+        return None
+    return {"cle": lien, "lien": lien, "titre": titre, "resume": resume, "source": "Marca", "auteur": nettoyer(x.get("author", ""), 80),
+            "texte_flux": resume, "image": "", "pays": "es", "autorise": False, "opinion": False, "officiel": False,
+            "publie": publie.isoformat(timespec="seconds"), "adversaire": club}
+
+
 # conférences du club : toujours sous /ruedas-de-prensa/ ; « /actualidad/mourinho-… » retenait aussi des actualités
 # (« Mourinho iguala a Leo Beenhakker… », 28 nov., jusqu'à 6 h)
 CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/")
@@ -1101,6 +1154,7 @@ def main():
         items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
                  if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it)]
         items += recaps_conference(items)
+        items += declarations_adversaire()
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
         items, doublons = dedoublonner(items)

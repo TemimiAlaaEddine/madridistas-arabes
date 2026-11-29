@@ -461,6 +461,14 @@ try:
     c.en_direct = lambda utc=None: False
     t.vers_typefully(con, {}, None)
     assert con.execute("SELECT typefully FROM threads WHERE article_id = 5").fetchone()[0] == "1", "parti après le direct"
+    # déclaration d'un joueur après le match (« 🗣️ بعد المباراة », choix du 28 nov.) : jamais retenue par le direct
+    con.execute("INSERT INTO articles VALUES (6, 'actus', 'info', 'AS', 'https://as.com/valverde', 't', NULL, NULL)")
+    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (6, ?, 'a_envoyer', '2026-11-23T12:00:00')",
+                (json.dumps(["🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»\n\n(آس)"]),))
+    c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
+    c.en_direct = lambda utc=None: True
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM threads WHERE article_id = 6").fetchone()[0] == "1", "partie pendant le direct"
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
      t.typefully_image) = vrais
