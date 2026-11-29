@@ -12,7 +12,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',12,138853,18382);
 INSERT INTO "appels_claude" VALUES('2026-11-29T14','sonnet',5,59597,7497);
 INSERT INTO "appels_claude" VALUES('2026-11-29T15','sonnet',4,51087,9930);
 INSERT INTO "appels_claude" VALUES('2026-11-29T16','sonnet',5,58880,8573);
-INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',3,33556,12);
+INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',4,42139,123);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13211,6 +13211,7 @@ INSERT INTO "decisions" VALUES(143,'2026-11-29T17:11:09','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(144,'2026-11-29T17:11:09','POST_MATCH_24H','https://www.footmercato.net/a469174591291433967-jt-foot-mercato-nico-paz-commence-deja-a-agiter-le-mercato','Foot Mercato','JT Foot Mercato : Nico Paz commence déjà à agiter le mercato',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(145,'2026-11-29T17:21:22','POST_MATCH_24H','https://www.vi.nl/nieuws/uitvallen-van-frenkie-de-jong-is-smetje-voor-indrukwekkend-barcelona','Voetbal International','Uitvallen van Frenkie de Jong is smetje voor indrukwekkend Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(146,'2026-11-29T17:21:22','POST_MATCH_24H','https://cadenaser.com/nacional/2026/11/29/deportivo-a-coruna-1-5-fc-barcelona-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Cadena SER','Deportivo A Coruña 1-5 FC Barcelona: resumen, resultado y goles del partido de la jornada 14 de LaLiga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(147,'2026-11-29T17:26:26','POST_MATCH_24H','https://www.managingmadrid.com/116003/bellingham-takes-accountability-for-his-red-card-against-alaves','Managing Madrid','Bellingham takes accountability for his red card against Alavés',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18093,4 +18094,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a469174591291433967-jt-foo
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/rayo-majadahonda-castilla-29-11-2026','El Castilla empata frente al Rayo Majadahonda','2026-11-29T17:11:12');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/uitvallen-van-frenkie-de-jong-is-smetje-voor-indrukwekkend-barcelona','Uitvallen van Frenkie de Jong is smetje voor indrukwekkend Barcelona','2026-11-29T17:21:22');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/29/deportivo-a-coruna-1-5-fc-barcelona-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Deportivo A Coruña 1-5 FC Barcelona: resumen, resultado y goles del partido de la jornada 14 de LaLiga','2026-11-29T17:21:22');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116003/bellingham-takes-accountability-for-his-red-card-against-alaves','Bellingham takes accountability for his red card against Alavés','2026-11-29T17:26:26');
 COMMIT;
