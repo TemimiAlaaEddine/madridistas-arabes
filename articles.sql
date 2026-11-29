@@ -8,7 +8,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',8,92209,8789);
 INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',6,58473,4727);
 INSERT INTO "appels_claude" VALUES('2026-11-29T11','sonnet',5,57800,6591);
 INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',6,63343,5869);
-INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',2,25502,6196);
+INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',3,33659,6397);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13130,6 +13130,7 @@ INSERT INTO "decisions" VALUES(122,'2026-11-29T12:31:17','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(123,'2026-11-29T12:41:02','POST_MATCH_24H','https://www.vi.nl/video/197-real-madrid-duels-mourinho-evenaart-beenhakker','Voetbal International','197 Real Madrid-duels: Mourinho evenaart Beenhakker',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(124,'2026-11-29T13:01:34','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/en-inglaterra-anuncian-alexander-arnold-ha-decidido-marcharse-madrid_347192_102.html','Defensa Central','En Inglaterra anuncian que Alexander Arnold ha decidido marcharse del Madrid','info',2,2,3,1,0,4,'REVIEW','rumeur importante d''une source peu sûre','garde');
 INSERT INTO "decisions" VALUES(125,'2026-11-29T13:01:34','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-vinicius-han-jugado-juntos-489-minutos-ninguno-ha-marcado-estando-otro-en-campo_347185_102.html','Defensa Central','Diomande y Vinicius han jugado juntos 489 minutos: no se han dado ninguna asistencia de gol entre ellos','opinion',1,2,2,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(126,'2026-11-29T13:05:52','POST_MATCH_24H','https://as.com/futbol/videos/la-respuesta-de-mourinho-al-contrariado-gesto-de-guler-cuando-fue-sustituido-por-espi-es-un-genio-mister-jose-f202611-v/','AS','La respuesta de Mourinho al contrariado gesto de Güler cuando fue sustituído por Espí: es un genio, ‘míster José’','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
