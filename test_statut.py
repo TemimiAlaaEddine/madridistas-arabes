@@ -104,4 +104,48 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         calendrier.FICHIER, calendrier.lire_direct = vrais_cal
 
+# 10. carte « Match » (avant, pendant, après) et agenda des 48 h, sur des données injectées
+import json
+c10 = sqlite3.connect(":memory:")
+c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT)")
+c10.execute("CREATE TABLE threads (article_id INTEGER, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+c10.execute("CREATE TABLE visuels_convocation (tweet_id TEXT, typefully TEXT, envoye TEXT)")
+for i, (journal, lien, date, tweet, envoye) in enumerate([
+        ("AS", "https://as.com/liste", "2026-11-27T12:40:00", "📝 القائمة | 23 لاعبًا", "2026-11-27T12:44:13"),
+        ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
+        ("Marca", "https://www.marca.com/x-directo.html#link-8193", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
+        ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "🗣️ بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
+    c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?)", (i, journal, lien, date))
+    c10.execute("INSERT INTO threads VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, json.dumps([tweet], ensure_ascii=False), date, envoye))
+c10.execute("INSERT INTO visuels_convocation VALUES ('1', '2', '2026-11-27T12:51:44')")
+_m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
+      {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
+_sessions = [{"journal": "Marca", "debut": "2026-11-28T22:10:00", "tweets": ["a", "b"], "fini": True}]
+_direct = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "but:2", "rouge:3", "var:4", "fin"], "fin_a": "2026-11-28T21:55:37"}}
+_suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "https://typefully.com/?d=1 ; 5 tweets joueurs en brouillon"}}
+_c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)
+_etat = {x["nom"]: (x["etat"], x["detail"]) for p in ("avant", "pendant", "apres") for x in _c[p]}
+assert _c["match"] == "Real Madrid vs Alavés" and _c["quand"] == "samedi 28/11 à 21:00", _c
+assert _etat["Liste des convoqués"][0] == "ok" and _etat["Visuel du club (convoqués)"][0] == "ok"
+assert _etat["Compositions probables"] == ("sans", "aucune") and _etat["Conférence d'avant-match"][0] == "sans"
+assert _etat["Direct du match"] == ("ok", "6 tweets : 2 buts, 1 carton rouge, 1 décision VAR"), _etat["Direct du match"]
+assert _etat["Fin du match"] == ("ok", "à 22:55")
+assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
+assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
+assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "1 tweet")
+assert _etat["Analyse et tweets joueurs"][1].startswith("thread d'analyse et 5 tweets joueurs")
+# avant le match suivant : tout est « à venir »
+_c = s.carte_match(c10, datetime(2026, 12, 1, 12, 0), [], {}, {}, _m)
+assert _c["match"] == "Real Sociedad vs Real Madrid" and all(x["etat"] in ("avenir", "sans") for p in ("avant", "pendant", "apres") for x in _c[p])
+# conférence d'après-match jamais lancée (28 nov., avant la correction) : ratée
+_c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct, _suivi, _m)
+assert [x["etat"] for x in _c["apres"] if x["nom"] == "Conférence d'après-match"] == ["rate"]
+# agenda : direct, coup d'envoi, conférences, analyse, revue du lundi, quota
+_ag = [q for _, q in s.agenda(datetime(2026, 12, 1, 12, 0), _m)]
+assert "Direct du match lancé (Real Sociedad vs Real Madrid)" in _ag and "Coup d'envoi : Real Sociedad vs Real Madrid" in _ag, _ag
+assert "Quota Typefully remis à zéro" not in _ag and len(s.agenda(datetime(2026, 11, 29, 2, 0), [])) == 2, "revue du lundi et quota"
+_html = s.match_html(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m),
+                     s.agenda(datetime(2026, 12, 1, 12, 0), _m))
+assert 'id="match"' in _html and 'id="agenda"' in _html and "Real Sociedad vs Real Madrid" in _html
+
 print("test_statut : OK")

@@ -10,10 +10,11 @@ import re
 import sqlite3
 import sys
 import urllib.request
+from collections import Counter
 from datetime import datetime, time, timedelta
 
 from calendrier import LIVE, POST, PRE, phase_et_match
-from commun import BASE, DB_PATH, e, maintenant, restaurer_base
+from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
 from threads import ENVOYES, heure_madrid
 
 SORTIE = BASE / "statut"
@@ -221,7 +222,7 @@ def repere(val, mediane):
 
 
 def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=BASE / "videos", connaissance=BASE / "connaissance.md",
-            alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True):
+            alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None):
     dec = heure_madrid(utc) - utc
     madrid = utc + dec
     j0 = datetime.combine(madrid.date(), time()) - dec  # minuit à Madrid, en UTC
@@ -495,7 +496,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
-            "alertes": alertes, "bloques": bloques, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc)}
+            "alertes": alertes, "bloques": bloques, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
+            "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club)}
 
 
 def conference_du_moment(utc):
@@ -700,6 +702,186 @@ GLOSSAIRE = [
 ]
 
 
+# --- carte « Match » et agenda (demande du 29 nov. : le 28 nov., l'utilisateur a dû demander où était la conférence)
+ETAPES = {"ok": ("e-ok", "fait"), "avenir": ("e-demande", "à venir"), "rate": ("e-bloque", "raté"), "sans": ("e-repos", "rien")}
+
+
+def etape(etat, nom, detail=""):
+    return {"etat": etat, "nom": nom, "detail": detail}
+
+
+def envois(con, motif, debut, fin, lien=None):
+    """Threads envoyés entre debut et fin dont le 1er tweet commence par motif (ou, avec lien, dont l'article a ce lien LIKE) :
+    [(heure d'envoi, journal)]."""
+    sql = (f"SELECT t.envoye, a.journal FROM threads t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
+           f" AND {'a.lien' if lien else 't.tweets'} LIKE ? AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
+    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, lien or f'["{motif}%', iso(debut), iso(fin))]
+
+
+def rubrique_adversaire(match):
+    """« %marca.com/futbol/alaves/% » : articles de la rubrique de l'adversaire chez Marca (generer_site.declarations_adversaire)."""
+    club = next((x.strip() for x in match.split(" vs ") if x.strip() != "Real Madrid"), "")
+    slug = CONFIG.get("marca_equipes", {}).get(club) or plat(club).replace(" ", "-")
+    return f"%marca.com/futbol/{slug}/%"
+
+
+def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
+    """Le match du moment (fini depuis moins de 26 h 30, sinon le prochain) et l'état de chaque étape, de l'avant à l'après :
+    convoqués, compositions probables, conférences et récapitulatifs, adversaire, direct, joueurs, analyse. None sans match.
+    Données déjà là : matchs.json, direct.json, conference.json, suivi_matchs.json et la base (aucune requête)."""
+    from calendrier import FICHIER, lire_direct
+    try:
+        import conference
+        matchs = matchs if matchs is not None else json.loads(FICHIER.read_text(encoding="utf-8"))
+        sessions = sessions if sessions is not None else conference.lire_etat()
+        direct = direct if direct is not None else lire_direct()
+        suivi = suivi if suivi is not None else json.loads((BASE / "suivi_matchs.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    ko = lambda m: datetime.fromisoformat(m["debut"])  # noqa: E731
+    recents = [m for m in matchs if timedelta(0) <= utc - ko(m) < timedelta(hours=26, minutes=30)]
+    prochains = sorted((m for m in matchs if ko(m) > utc), key=ko)
+    m = (recents or prochains or [None])[-1 if recents else 0]
+    if not m:
+        return None
+    k, avenir = ko(m), utc < ko(m)
+    hmm = lambda d: f"{heure_madrid(d):%H:%M}"  # noqa: E731
+    attendu = lambda: "avenir" if avenir else "rate"  # noqa: E731
+
+    avant = []
+    liste = envois(con, "📝", k - timedelta(hours=72), k)
+    avant.append(etape("ok", "Liste des convoqués", f"publiée le {hm(liste[0][0])}") if liste
+                 else etape(attendu(), "Liste des convoqués", "cherchée dans les 72 h avant le match" if avenir else "pas publiée"))
+    visuel = lignes(con, "SELECT envoye FROM visuels_convocation WHERE typefully != 'avant' AND envoye >= ? AND envoye < ?",
+                    iso(k - timedelta(hours=72)), iso(k))
+    avant.append(etape("ok", "Visuel du club (convoqués)", f"publié le {hm(datetime.fromisoformat(visuel[0][0]))}") if visuel
+                 else etape(attendu(), "Visuel du club (convoqués)", "dès que le club le publie sur X" if avenir else "pas publié"))
+    compos = envois(con, "التشكيلة المتوقعة", k - timedelta(hours=48), k)
+    avant.append(etape("ok", "Compositions probables", ", ".join(dict.fromkeys(j for _, j in compos))) if compos
+                 else etape("avenir" if avenir else "sans", "Compositions probables", "Marca et AS, dès leur publication" if avenir else "aucune"))
+    conf_av = [s for s in sessions if k - timedelta(hours=48) <= datetime.fromisoformat(s["debut"]) < k - timedelta(minutes=30)]
+    avant.append(conf_etape("Conférence d'avant-match", conf_av, "avenir" if avenir else "sans", "selon le calendrier du club"))
+    avant.append(recap_etape(con, "Récapitulatif d'avant-match", k - timedelta(hours=48), k, None, "avenir" if avenir else "sans"))
+    adv = envois(con, "", k - timedelta(hours=48), k, lien=rubrique_adversaire(m["match"]))
+    avant.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
+
+    pendant = []
+    d = direct.get(m["debut"]) or {}
+    cles = d.get("cles", []) or [r[0] for r in lignes(con, "SELECT cle FROM tweets_match WHERE debut = ?", m["debut"])]
+    if cles:
+        compte = Counter(c.split(":")[0] for c in cles)
+        noms = (("but", "but", "buts"), ("rouge", "carton rouge", "cartons rouges"), ("var", "décision VAR", "décisions VAR"),
+                ("penalty", "penalty manqué", "penaltys manqués"), ("changement", "changement", "changements"))
+        detail = ", ".join(f"{compte[c]} {p if compte[c] > 1 else s}" for c, s, p in noms if compte[c])
+        pendant.append(etape("ok", "Direct du match", f"{pluriel(len(cles), 'tweet')}" + (f" : {detail}" if detail else "")))
+    else:
+        pendant.append(etape(attendu(), "Direct du match", f"lancé vers {hmm(k - timedelta(minutes=15))}" if avenir else "aucun tweet"))
+    fin_a = datetime.fromisoformat(d["fin_a"]) if d.get("fin_a") else None
+    pendant.append(etape("ok", "Fin du match", f"à {hmm(fin_a)}" if fin_a else "publiée par le direct") if fin_a or "fin" in cles
+                   else etape("avenir" if utc < k + timedelta(hours=3) else "rate", "Fin du match", "vue par le direct"))
+
+    apres = []
+    fin = fin_a or k + timedelta(hours=2)
+    conf_ap = [s for s in sessions if k + timedelta(hours=1, minutes=30) <= datetime.fromisoformat(s["debut"]) < k + timedelta(hours=5)]
+    apres.append(conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(hours=1) else "rate",
+                            f"direct lancé vers {hmm(fin + timedelta(minutes=15))}"))
+    apres.append(recap_etape(con, "Récapitulatif d'après-match", k + timedelta(hours=1, minutes=30), k + timedelta(hours=26), fin,
+                             "avenir" if utc < fin + timedelta(hours=2) else "rate"))
+    joueurs = envois(con, "🗣️ بعد المباراة", k, k + timedelta(hours=26))
+    apres.append(etape("ok" if joueurs else "sans", "Déclarations des joueurs", pluriel(len(joueurs), "tweet") if joueurs else "aucune"))
+    adv = envois(con, "", k, k + timedelta(hours=26), lien=rubrique_adversaire(m["match"]))
+    apres.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
+    s = suivi.get(f"{m['match']} | {m['debut'][:10]}") or {}
+    if s.get("fait"):
+        joueurs_br = masquer(s.get("resultat", "")).split(" ; ", 1)[-1] if " ; " in s.get("resultat", "") else ""
+        apres.append(etape("ok", "Analyse et tweets joueurs", "thread d'analyse" + (f" et {joueurs_br}" if joueurs_br else "")
+                           + " dans Typefully, à relire et publier"))
+    elif s.get("essais"):
+        apres.append(etape("rate", "Analyse et tweets joueurs", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}"))
+    else:
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"vers {hmm(k + timedelta(hours=2, minutes=30))} (brouillons Typefully)"))
+    return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
+            "avant": avant, "pendant": pendant, "apres": apres}
+
+
+def conf_etape(nom, sessions, sinon, detail_sinon):
+    """État d'une conférence d'après les sessions du direct (conference.json)."""
+    tweets = [x for s in sessions for x in s.get("tweets", [])]
+    if tweets:
+        s = next(s for s in sessions if s.get("tweets"))
+        return etape("ok", nom, f"{pluriel(len(tweets), 'déclaration')} ({s.get('journal') or '?'}), direct à "
+                                f"{heure_madrid(datetime.fromisoformat(s['debut'])):%H:%M}")
+    if any(s.get("fini") for s in sessions):
+        return etape("rate", nom, "direct lancé, aucune déclaration publiée")
+    if sessions:
+        return etape("avenir", nom, "direct en cours")
+    return etape(sinon, nom, detail_sinon if sinon == "avenir" else "pas de direct lancé" if sinon == "rate" else "aucune")
+
+
+def recap_etape(con, nom, debut, fin, fin_match, sinon):
+    """Récapitulatif de conférence en base (direct de Marca ou d'AS, page du club) entre debut et fin, et son envoi sur X."""
+    r = lignes(con, "SELECT a.lien, a.journal, t.envoye FROM articles a LEFT JOIN threads t ON t.article_id = a.id"
+                    " WHERE (a.lien LIKE '%-directo.html#link-%' OR a.lien LIKE '%#rueda-de-prensa' OR a.lien LIKE '%/ruedas-de-prensa/%')"
+                    " AND a.date >= ? AND a.date < ? ORDER BY a.date LIMIT 1", iso(debut), iso(fin))
+    if not r:
+        return etape(sinon, nom, "Marca après le match, AS avant ; le club en repli" if sinon == "avenir" else "aucun")
+    lien, journal, envoye = r[0]
+    source = "club" if "/ruedas-de-prensa/" in lien else journal
+    if not envoye:
+        return etape("avenir", nom, f"{source} : rédigé, pas encore publié")
+    quand = datetime.fromisoformat(envoye)
+    delai = f", {round((quand - fin_match).total_seconds() / 60)} min après la fin du match" if fin_match else ""
+    return etape("ok", nom, f"{source}, publié à {heure_madrid(quand):%H:%M}{delai}")
+
+
+def agenda(utc, matchs=None, calendrier_club=None):
+    """Ce que le système fera seul dans les 48 h : [(heure UTC, quoi)], dans l'ordre. calendrier_club : page du calendrier du
+    club (conférences d'avant-match annoncées) ou None si illisible."""
+    from calendrier import FICHIER, conferences
+    try:
+        matchs = matchs if matchs is not None else json.loads(FICHIER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        matchs = []
+    fin, evts = utc + timedelta(hours=48), []
+    for m in matchs:
+        k = datetime.fromisoformat(m["debut"])
+        if utc < k + timedelta(hours=2, minutes=30) and k - timedelta(hours=72) < fin:
+            evts += [(k - timedelta(hours=72), f"Liste des convoqués cherchée ({m['match']})"),
+                     (k - timedelta(minutes=15), f"Direct du match lancé ({m['match']})"),
+                     (k, f"Coup d'envoi : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
+                     (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé 15 min après la fin"),
+                     (k + timedelta(hours=2, minutes=30), "Analyse d'après-match et tweets joueurs (brouillons Typefully)")]
+    try:
+        for h in conferences(calendrier_club, utc) if calendrier_club else []:
+            evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé (1 h 30 avant l'entraînement)"),
+                     (h, "Entraînement annoncé avec conférence de presse")]
+    except (ValueError, KeyError):
+        pass
+    madrid = heure_madrid(utc)
+    lundi = (madrid + timedelta(days=(7 - madrid.weekday()) % 7)).replace(hour=7, minute=0, second=0, microsecond=0)
+    evts.append((lundi - (heure_madrid(lundi) - lundi), "Revue des sources du lundi (issue GitHub)"))
+    debut_mois = (madrid.replace(day=1) + timedelta(days=32)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    evts.append((debut_mois - (heure_madrid(debut_mois) - debut_mois), "Quota Typefully remis à zéro"))
+    return sorted((h, quoi) for h, quoi in evts if utc <= h < fin)
+
+
+def match_html(c, evts):
+    if not c and not evts:
+        return ""
+    def liste(etapes):
+        return "".join(f'<li class="{ETAPES[x["etat"]][0]}"><i class="point" title="{ETAPES[x["etat"]][1]}"></i><span><b>{e(x["nom"])}</b>'
+                       f'<small>{e(x["detail"])}</small></span></li>' for x in etapes)
+    carte = (f'<section class="carte" id="match"><h2>Match <small>{e(c["match"])} · {e(c["quand"])} (Madrid)</small></h2>'
+             f'<div class="etapes">' + "".join(f'<div><h3>{t}</h3><ul>{liste(c[k])}</ul></div>'
+                                                for t, k in (("Avant", "avant"), ("Pendant", "pendant"), ("Après", "apres")))
+             + '</div><p class="legende">' + "".join(f'<span class="{v[0]}"><i class="point"></i>{v[1]}</span>' for v in ETAPES.values())
+             + '</p></section>') if c else ""
+    jours = lambda h: f"{JOURS[heure_madrid(h).weekday()]} {heure_madrid(h):%d/%m %H:%M}"  # noqa: E731
+    ag = (f'<section class="carte" id="agenda"><h2>Agenda <small>48 prochaines heures · heure de Madrid</small></h2><ul class="agenda">'
+          + "".join(f"<li><time>{e(jours(h))}</time> {e(quoi)}</li>" for h, quoi in evts) + "</ul></section>") if evts else ""
+    return f'<div class="match-agenda">{carte}{ag}</div>'
+
+
 def page(d):
     agents = d["agents"]
     eq = equipes(d.get("rythme"))
@@ -753,6 +935,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <noscript><p class="horaires">Sans JavaScript, la page ne calcule pas son ancienneté : si la mise à jour a plus de 30 min, le pipeline s'est peut-être arrêté.</p></noscript></div></header>
 <main>
 {zone_alertes(d["alertes"], d.get("indispo", []))}
+{match_html(d.get("match"), d.get("agenda", []))}
 <div class="kpis">{"".join(tuile(k) for k in d["kpi"])}</div>
 <p class="note-kpi">Chiffres d'aujourd'hui depuis minuit (heure de Madrid), comparés à hier à la même heure et à l'habituel (médiane des 7 jours précédents à la même heure).
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
@@ -807,6 +990,13 @@ text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}
 .n-panne{--c:var(--rouge)}.n-important{--c:var(--ambre)}.n-surveiller{--c:var(--jaune)}.n-decision{--c:var(--bleu)}
 .calme{margin:10px 0 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--vert) 12%,transparent);font-size:15px}
 .indispo{margin-top:12px;font-size:14px;color:var(--doux)}.indispo summary{cursor:pointer}.indispo ul{margin:6px 0 0;padding-inline-start:20px}
+.match-agenda{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.etapes h3{margin:4px 0 8px;font-size:14px;color:var(--doux)}
+.etapes ul,.agenda{list-style:none;margin:0;padding:0}.etapes li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--bord)}
+.etapes li .point{margin-top:5px;animation:none!important;box-shadow:none!important}.etapes li span{display:flex;flex-direction:column;min-width:0}
+.etapes li small{color:var(--doux);overflow-wrap:anywhere}.agenda li{padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
+.agenda time{display:block;font-weight:600;font-size:13px;color:var(--doux)}
+@media (max-width:900px){.match-agenda,.etapes{grid-template-columns:minmax(0,1fr)}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
 .kpi{padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}.kpi-nom{color:var(--doux);font-size:13px}
 .kpi strong{font-size:26px;line-height:1.2;overflow-wrap:anywhere}.delta{font-size:12px;color:var(--doux)}
@@ -935,9 +1125,16 @@ def main():
         brouillons = None
     if erreur_gh:
         indispo.append(f"API GitHub : {erreur_gh}.")
+    try:  # conférences d'avant-match annoncées, pour l'agenda (lecture simple, gratuite)
+        from calendrier import URL
+        from commun import lire_page
+        calendrier_club = lire_page(URL)
+    except OSError as err:
+        indispo.append(f"Calendrier du club illisible ({err}) : l'agenda n'a pas les conférences d'avant-match.")
+        calendrier_club = None
     con = sqlite3.connect(DB_PATH)
     d = donnees(con, utc, passages, revue, alertes_gh=alertes, revues=revues, quota=quota, brouillons=brouillons,
-                sante=sante, indispo=indispo, github_ok=erreur_gh is None)
+                sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club)
     con.close()
     SORTIE.mkdir(exist_ok=True)
     (SORTIE / "index.html").write_text(page(d), encoding="utf-8")
