@@ -3,7 +3,7 @@ CREATE TABLE appels_claude (heure TEXT, modele TEXT, appels INTEGER, entree INTE
 INSERT INTO "appels_claude" VALUES('2026-11-29T05','sonnet',3,30841,4361);
 INSERT INTO "appels_claude" VALUES('2026-11-29T06','sonnet',2,22577,3171);
 INSERT INTO "appels_claude" VALUES('2026-11-29T07','sonnet',6,71266,11356);
-INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',11,124079,15501);
+INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',12,131860,15557);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13050,6 +13050,7 @@ INSERT INTO "decisions" VALUES(97,'2026-11-29T08:21:01','POST_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(98,'2026-11-29T08:31:27','POST_MATCH_24H','https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','AS','Cisma con Vinicius','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(99,'2026-11-29T08:31:27','POST_MATCH_24H','https://www.footmercato.net/a5311328760505833231-real-madrid-tv-dezingue-larbitrage-apres-la-defaite-face-a-alaves','Foot Mercato','Real Madrid TV dézingue l’arbitrage après la défaite face à Alavés','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(100,'2026-11-29T08:35:57','POST_MATCH_24H','https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','AS','Cisma con Vinicius','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(101,'2026-11-29T08:41:14','POST_MATCH_24H','https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','AS','Cisma con Vinicius','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
