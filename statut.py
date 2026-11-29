@@ -501,7 +501,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
             "alertes": alertes, "bloques": bloques, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
-            "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club)}
+            "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "contenu": contenu(con, utc)}
 
 
 def tuile_bright_data(bright, madrid):
@@ -723,6 +723,7 @@ GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant."),
+    ("g-selection", "Sélection", "Politique éditoriale en observation depuis le 28 nov. (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Rien n'agit encore sur la publication : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
@@ -738,6 +739,78 @@ GLOSSAIRE = [
     ("g-video", "/video", "Dans Claude Code : prépare une vidéo verticale en scènes rythmées."),
     ("g-appliquer", "/appliquer", "Commentaire à écrire sous l'issue « Revue des sources » sur GitHub (pas dans Claude Code) : applique à config.json les flux et graphies cochés, liste les corrections de publications à faire à la main, et ferme l'issue. Seul ton compte peut le faire."),
 ]
+
+
+# --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
+TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
+         "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
+         "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
+         "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "📋 التشكيلة": "Composition officielle",
+         "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
+         "التشكيلة المتوقعة": "Composition probable"}
+OPINIONS = {"Lecture (opinion)", "Débat (opinion)"}
+
+
+def type_tweet(tweet):
+    """Type lisible d'un 1er tweet d'après son étiquette (« 🗣️ بيلينغهام | » -> Déclaration, « 🎙️ مؤتمر كورتوا | » ->
+    Conférence) ; étiquette brute si elle est inconnue."""
+    t = tweet.strip()
+    if t.startswith("التشكيلة المتوقعة"):
+        return TYPES["التشكيلة المتوقعة"]
+    etiquette = (re.match(r"(.{1,30}?)\s*\|", t) or [None, t[:20]])[1].strip()
+    if etiquette.startswith("🎙️ مؤتمر"):
+        etiquette = "🎙️ مؤتمر"
+    elif etiquette.startswith("🗣️") and etiquette != "🗣️ بعد المباراة":
+        etiquette = "🗣️"
+    return TYPES.get(etiquette, etiquette)
+
+
+def motif_court(statut):
+    """« bloqué : doublon du thread de l'article 813 » -> « doublon du thread » (motifs regroupés, sans les numéros)."""
+    m = statut.split(":", 1)[-1].strip()
+    return re.split(r" de l'article| \(|\s\d", m)[0].strip() or m
+
+
+def contenu(con, utc, direct=None, sessions=None):
+    """Publications des 7 derniers jours par type (threads envoyés, plus les tweets des directs de match et de conférence),
+    ce qui a été écarté ou bloqué (par motif), et les décisions de la sélection en observation (par phase)."""
+    from calendrier import lire_direct
+    depuis = utc - timedelta(days=7)
+    types = Counter(type_tweet(json.loads(tw)[0]) for (tw,) in lignes(
+        con, f"SELECT tweets FROM threads WHERE {ENVOYES} AND envoye >= ?", iso(depuis)) if json.loads(tw))
+    try:
+        import conference
+        direct = direct if direct is not None else lire_direct()
+        sessions = sessions if sessions is not None else conference.lire_etat()
+    except (OSError, ValueError):
+        direct, sessions = direct or {}, sessions or []
+    live = sum(len(s.get("cles", [])) for d, s in direct.items() if datetime.fromisoformat(d) >= depuis)
+    conf = sum(len(s.get("tweets", [])) for s in sessions if datetime.fromisoformat(s["debut"]) >= depuis)
+    rangs = types.most_common() + [(nom, n) for nom, n in (("Direct du match", live), ("Conférence en direct", conf)) if n]
+    ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM threads WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
+    decisions = {}
+    for phase, decision, n in lignes(con, "SELECT phase, decision, count(*) FROM decisions WHERE date >= ? GROUP BY 1, 2", iso(depuis)):
+        decisions.setdefault(phase, {})[decision] = n
+    opinions = sum(n for nom, n in types.items() if nom in OPINIONS)
+    return {"types": sorted(rangs, key=lambda r: -r[1]), "opinions": opinions, "total": sum(types.values()),
+            "ecartes": ecartes.most_common(), "decisions": decisions}
+
+
+def contenu_html(c):
+    if not c:
+        return ""
+    resume = (f"{c['total']} threads publiés en 7 jours, dont {c['opinions']} opinions "
+              f"({round(c['opinions'] / c['total'] * 100) if c['total'] else 0} %) ; en plus, les tweets des directs.")
+    phases = sorted(c["decisions"])
+    table = ("<div class=\"defile\"><table><thead><tr><th>Phase</th><th>Publier</th><th>À relire</th><th>Ignorer</th></tr></thead><tbody>"
+             + "".join(f"<tr><th>{e(p)}</th>" + "".join(f"<td>{c['decisions'][p].get(k, 0)}</td>" for k in ("PUBLISH", "REVIEW", "IGNORE"))
+                       + "</tr>" for p in phases) + "</tbody></table></div>") if phases else '<p class="vide">Aucune décision notée ces 7 jours.</p>'
+    return ('<div class="graphes contenu">'
+            f'<section class="carte" id="contenu"><h2>Contenu publié <small>par type, 7 jours</small></h2><p class="resume">{e(resume)}</p>'
+            + barres(c["types"], "Rien de publié ces 7 derniers jours.") + "</section>"
+            '<section class="carte"><h2>Écarté ou bloqué <small>par motif, 7 jours</small></h2>'
+            + barres(c["ecartes"], "Rien d'écarté ni de bloqué ces 7 derniers jours.")
+            + f'<h3>Sélection {q("g-selection", "sélection")} <small>en observation : elle n\'agit pas encore</small></h3>{table}</section></div>')
 
 
 # --- carte « Match » et agenda (demande du 29 nov. : le 28 nov., l'utilisateur a dû demander où était la conférence)
@@ -1029,6 +1102,9 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 {bloques_html(d.get("bloques", []))}
 <details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
+</details>
+<details class="replie" open><summary>Contenu publié <small>par type, écarté, sélection</small></summary>
+{contenu_html(d.get("contenu"))}
 </details>
 <details class="replie" open><summary>Organigramme et daily de l'équipe</summary>
 <section class="carte"><h2>Organigramme</h2><div class="organi"><div class="chef">👤 <b>Toi</b><small>rédacteur en chef · tu décides et tu publies</small></div>

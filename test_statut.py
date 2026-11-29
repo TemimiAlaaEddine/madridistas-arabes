@@ -188,7 +188,28 @@ with tempfile.TemporaryDirectory() as tmp:
     c11.close()
 assert s.tuile_claude(sqlite3.connect(":memory:"), datetime(2026, 11, 29, 10, 0), datetime(2026, 11, 28, 23, 0))["valeur"] == "0"
 # téléphone : sections secondaires repliables (dépliées sur ordinateur), lien d'aide qui déplie sa section
-assert html.count('<details class="replie"') == 4 and "details.replie" in s.JS
+assert html.count('<details class="replie"') == 5 and "details.replie" in s.JS
 assert "matchMedia('(max-width:640px)')" in s.JS
+
+# 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
+assert s.type_tweet("🧠 قراءة | x") == "Lecture (opinion)" and s.type_tweet("🗣️ بيلينغهام | «...»") == "Déclaration"
+assert s.type_tweet("🗣️ بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
+assert s.type_tweet("التشكيلة المتوقعة لريال مدريد") == "Composition probable" and s.type_tweet("🆕 جديد | x") == "🆕 جديد"
+assert s.motif_court("bloqué : doublon du thread de l'article 813") == "doublon du thread"
+assert s.motif_court("bloqué : quota Typefully") == "quota Typefully"
+c12 = sqlite3.connect(":memory:")
+c12.execute("CREATE TABLE threads (article_id INTEGER, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+c12.execute("CREATE TABLE decisions (date TEXT, phase TEXT, decision TEXT)")
+_now = datetime(2026, 11, 29, 12, 0)
+for i, (tw, st) in enumerate([("🧠 قراءة | a", "file"), ("🔥 نقاش | b", "file"), ("📰 خبر | c", "immédiat"),
+                              ("📰 خبر | d", "bloqué : doublon du thread de l'article 4"), ("📰 خبر | e", "bloqué : doublon du thread de l'article 9")]):
+    c12.execute("INSERT INTO threads VALUES (?, ?, ?, '2026-11-28T10:00:00', ?, '2026-11-28T10:05:00')",
+                (i, json.dumps([tw], ensure_ascii=False), st, "sans" if st.startswith("bloqué") else "1"))
+c12.executemany("INSERT INTO decisions VALUES ('2026-11-28T10:00:00', 'POST_MATCH_24H', ?)", [("PUBLISH",), ("IGNORE",), ("IGNORE",)])
+_ct = s.contenu(c12, _now, {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "fin"]}}, [{"debut": "2026-11-28T22:10:00", "tweets": ["x"]}])
+assert _ct["total"] == 3 and _ct["opinions"] == 2 and ("Direct du match", 3) in _ct["types"] and ("Conférence en direct", 1) in _ct["types"], _ct
+assert _ct["ecartes"] == [("doublon du thread", 2)] and _ct["decisions"] == {"POST_MATCH_24H": {"PUBLISH": 1, "IGNORE": 2}}
+_h = s.contenu_html(_ct)
+assert 'id="contenu"' in _h and "3 threads publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
 
 print("test_statut : OK")
