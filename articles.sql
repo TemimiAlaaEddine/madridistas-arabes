@@ -9,7 +9,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',6,58473,4727);
 INSERT INTO "appels_claude" VALUES('2026-11-29T11','sonnet',5,57800,6591);
 INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',6,63343,5869);
 INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',12,138853,18382);
-INSERT INTO "appels_claude" VALUES('2026-11-29T14','sonnet',2,26021,4506);
+INSERT INTO "appels_claude" VALUES('2026-11-29T14','sonnet',3,34350,4510);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13162,6 +13162,7 @@ INSERT INTO "decisions" VALUES(131,'2026-11-29T13:55:57','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(132,'2026-11-29T14:01:37','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/11/29/bellingham-100-seguro-hubo-contacto-ese-angulo-mostro-arbitro.html','Marca','Bellingham: "Estoy 100% seguro de que hubo contacto, no sé por qué ese ángulo no se mostró al árbitro"','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde');
 INSERT INTO "decisions" VALUES(133,'2026-11-29T14:01:37','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-olise-dos-nombres-pueden-influir-en-futuro-vinicius-en-real-madrid_347195_102.html','Defensa Central','Diomande y Olise, dos nombres que pueden influir en el futuro de Vinicius en el Real Madrid','opinion',1,1,2,0,0,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(134,'2026-11-29T14:01:37','POST_MATCH_24H','https://defensacentral.com/baloncesto/abalde-feliz-maledon-estan-tres-20-mejores-triplistas-acb-superan-47-acierto_347200_102.html','Defensa Central','Abalde, Feliz y Maledon están tres los 20 mejores triplistas de la ACB y superan el 47% de acierto',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(135,'2026-11-29T14:26:00','POST_MATCH_24H','https://www.footmercato.net/a6707521411625820611-la-corogne-barcelone-les-compositions-officielles','Foot Mercato','La Corogne - Barcelone : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18022,4 +18023,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Une-composi
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/abalde-feliz-maledon-estan-tres-20-mejores-triplistas-acb-superan-47-acierto_347200_102.html','Abalde, Feliz y Maledon están tres los 20 mejores triplistas de la ACB y superan el 47% de acierto','2026-11-29T14:01:37');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/29/bellingham-100-seguro-hubo-contacto-ese-angulo-mostro-arbitro.html','Bellingham: "Estoy 100% seguro de que hubo contacto, no sé por qué ese ángulo no se mostró al árbitro"','2026-11-29T14:02:11');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-olise-dos-nombres-pueden-influir-en-futuro-vinicius-en-real-madrid_347195_102.html','Diomande y Olise, dos nombres que pueden influir en el futuro de Vinicius en el Real Madrid','2026-11-29T14:02:11');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6707521411625820611-la-corogne-barcelone-les-compositions-officielles','La Corogne - Barcelone : les compositions officielles','2026-11-29T14:26:00');
 COMMIT;
