@@ -148,4 +148,29 @@ _html = s.match_html(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions,
                      s.agenda(datetime(2026, 12, 1, 12, 0), _m))
 assert 'id="match"' in _html and 'id="agenda"' in _html and "Real Sociedad vs Real Madrid" in _html
 
+# 11. coûts : tuile Bright Data (compteur officiel) et appels à Claude (compteur du projet, écrit à la fin du programme)
+import commun
+_t = s.tuile_bright_data((12, 600, 5000, 0.9), datetime(2026, 11, 15, 12, 0))
+assert _t["valeur"] == "600/5000" and "aujourd'hui : 12" in _t["comparaison"] and "~1200 en fin de mois (24 %)" in _t["comparaison"], _t
+assert s.tuile_bright_data((0, 4200, 5000, 6.0), datetime(2026, 11, 28, 12, 0))["repere"] == "surveiller"
+assert s.tuile_bright_data(None, datetime(2026, 11, 28))["valeur"] == "donnée indisponible"
+with tempfile.TemporaryDirectory() as tmp:
+    base = Path(tmp) / "a.db"
+    sqlite3.connect(base).close()
+    commun.APPELS.clear()
+    commun.APPELS.update({("2026-11-29T09", "sonnet"): [3, 30000, 900], ("2026-11-28T09", "sonnet"): [2, 1000, 10]})
+    commun.enregistrer_appels(base)
+    commun.APPELS[("2026-11-29T09", "sonnet")] = [1, 5000, 100]  # passage suivant, même heure : additionné
+    commun.enregistrer_appels(base)
+    assert not commun.APPELS
+    c11 = sqlite3.connect(base)
+    assert c11.execute("SELECT appels, entree FROM appels_claude WHERE heure = '2026-11-29T09'").fetchone() == (4, 35000)
+    _t = s.tuile_claude(c11, datetime(2026, 11, 29, 10, 0), datetime(2026, 11, 28, 23, 0))
+    assert _t["valeur"] == "4" and "hier à la même heure : 2" in _t["comparaison"] and "35 k tokens lus" in _t["comparaison"], _t
+    c11.close()
+assert s.tuile_claude(sqlite3.connect(":memory:"), datetime(2026, 11, 29, 10, 0), datetime(2026, 11, 28, 23, 0))["valeur"] == "0"
+# téléphone : sections secondaires repliables (dépliées sur ordinateur), lien d'aide qui déplie sa section
+assert html.count('<details class="replie"') == 4 and "details.replie" in s.JS
+assert "matchMedia('(max-width:640px)')" in s.JS
+
 print("test_statut : OK")

@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import urllib.request
 from collections import Counter
@@ -222,7 +223,8 @@ def repere(val, mediane):
 
 
 def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=BASE / "videos", connaissance=BASE / "connaissance.md",
-            alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None):
+            alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None,
+            bright=None):
     dec = heure_madrid(utc) - utc
     madrid = utc + dec
     j0 = datetime.combine(madrid.date(), time()) - dec  # minuit à Madrid, en UTC
@@ -480,6 +482,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     else:
         kpi.append({"nom": "Quota Typefully", "valeur": "donnée indisponible", "comparaison": "l'API Typefully n'a pas répondu",
                     "repere": None, "aide": "g-quota", "cle": "quota"})
+    kpi.append(tuile_bright_data(bright, madrid))
+    kpi.append(tuile_claude(con, utc, j0))
 
     # --- graphiques
     semaine = iso(j0 - timedelta(days=6))
@@ -498,6 +502,38 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
             "alertes": alertes, "bloques": bloques, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club)}
+
+
+def tuile_bright_data(bright, madrid):
+    """Tuile du quota Bright Data : compteur officiel de l'API (match.usage_bright_data : aujourd'hui, mois, quota, coût),
+    projeté en fin de mois comme celui de Typefully ; le direct du match, les conférences et leurs replis le consomment."""
+    if not bright:
+        return {"nom": "Quota Bright Data", "valeur": "donnée indisponible", "comparaison": "l'API Bright Data n'a pas répondu",
+                "repere": None, "aide": "g-bright", "cle": "bright"}
+    jour, mois, quota, cout = bright
+    fin_mois = (madrid.replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+    projection = round(mois / madrid.day * fin_mois.day) if madrid.day else mois
+    pct = round(projection / quota * 100) if quota else 0
+    return {"nom": "Quota Bright Data", "valeur": f"{mois}/{quota}",
+            "comparaison": f"aujourd'hui : {jour} · ~{projection} en fin de mois ({pct} %) · {cout:.2f} $ au tarif public",
+            "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-bright", "cle": "bright"}
+
+
+def tuile_claude(con, utc, j0):
+    """Tuile des appels à Claude depuis minuit (heure de Madrid), comparés à hier à la même heure ; tokens lus et répartition
+    par modèle. Table appels_claude (commun.enregistrer_appels) : seuls les appels du passage principal y arrivent (les
+    directs de conférence et l'analyse d'après-match ne sauvegardent pas la base)."""
+    h = lambda d: d.strftime("%Y-%m-%dT%H")  # noqa: E731
+    auj = lignes(con, "SELECT modele, sum(appels), sum(entree) FROM appels_claude WHERE heure >= ? GROUP BY 1 ORDER BY 2 DESC", h(j0))
+    hier = lignes(con, "SELECT sum(appels) FROM appels_claude WHERE heure >= ? AND heure <= ?", h(j0 - timedelta(days=1)),
+                  h(utc - timedelta(days=1)))
+    n = sum(r[1] for r in auj)
+    jetons = sum(r[2] for r in auj)
+    modeles = ", ".join(f"{m} {a}" for m, a, _ in auj)
+    return {"nom": "Appels à Claude", "valeur": str(n),
+            "comparaison": f"hier à la même heure : {(hier[0][0] if hier else 0) or 0} · {jetons // 1000} k tokens lus"
+                           + (f" · {modeles}" if modeles else "") + " · passage principal seulement",
+            "repere": "normal", "aide": "g-claude", "cle": "claude"}
 
 
 def conference_du_moment(utc):
@@ -687,6 +723,8 @@ GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant."),
+    ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
+    ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
     ("g-sitemap", "Sitemap", "Le plan du site qu'un journal publie pour les moteurs de recherche. Il sert à trouver les nouveaux articles quand le journal n'a pas de flux RSS."),
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),
@@ -941,14 +979,22 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
 {bloques_html(d.get("bloques", []))}
+<details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
+</details>
+<details class="replie" open><summary>Organigramme et daily de l'équipe</summary>
 <section class="carte"><h2>Organigramme</h2><div class="organi"><div class="chef">👤 <b>Toi</b><small>rédacteur en chef · tu décides et tu publies</small></div>
 <div class="branches">{organi}</div></div>
 <p class="legende">{"".join(f'<span class="e-{k}"><i class="point"></i>{v}</span>' for k, v in ETATS.items())}</p></section>
 <h2 class="titre-daily">Daily de l'équipe <small>hier · aujourd'hui · blocages</small></h2>
 {daily}
+</details>
+<details class="replie" open><summary>En cas de problème</summary>
 {PROBLEME.format(liens=liens_wf, gh=GH, qa=q('g-actions', 'GitHub Actions'))}
+</details>
+<details class="replie" id="aide-replie" open><summary>Aide et glossaire</summary>
 <section class="carte" id="glossaire"><h2>Aide</h2><p class="aide">Commandes : {commandes} · <a href="#g-appliquer">/appliquer</a></p><dl class="glossaire">{glossaire}</dl></section>
+</details>
 </main>
 <footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully · sans appel à Claude
 · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">architecture</a></footer>
@@ -990,13 +1036,22 @@ text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}
 .n-panne{--c:var(--rouge)}.n-important{--c:var(--ambre)}.n-surveiller{--c:var(--jaune)}.n-decision{--c:var(--bleu)}
 .calme{margin:10px 0 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--vert) 12%,transparent);font-size:15px}
 .indispo{margin-top:12px;font-size:14px;color:var(--doux)}.indispo summary{cursor:pointer}.indispo ul{margin:6px 0 0;padding-inline-start:20px}
-.match-agenda{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.match-agenda{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px}
 .etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.etapes h3{margin:4px 0 8px;font-size:14px;color:var(--doux)}
 .etapes ul,.agenda{list-style:none;margin:0;padding:0}.etapes li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--bord)}
 .etapes li .point{margin-top:5px;animation:none!important;box-shadow:none!important}.etapes li span{display:flex;flex-direction:column;min-width:0}
 .etapes li small{color:var(--doux);overflow-wrap:anywhere}.agenda li{padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
 .agenda time{display:block;font-weight:600;font-size:13px;color:var(--doux)}
 @media (max-width:900px){.match-agenda,.etapes{grid-template-columns:minmax(0,1fr)}}
+details.replie{margin:0;min-width:0}details.replie>:not(summary){margin:0 0 20px}details.replie>:not(summary):last-child{margin-bottom:0}
+details.replie>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:10px 4px}
+details.replie>summary::-webkit-details-marker{display:none}details.replie>summary::before{content:"▸ ";color:var(--doux)}
+details.replie[open]>summary::before{content:"▾ "}details.replie>summary small{font-weight:400;color:var(--doux);font-size:13px}
+@media (min-width:641px){details.replie>summary{display:none}}
+@media (max-width:640px){main{padding-left:12px!important;padding-right:12px!important}.carte{padding:12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px!important}.kpi strong{font-size:20px!important}
+.kpi .delta{font-size:11px}.note-kpi{display:none}.haut h1{font-size:20px}.liens-haut{font-size:13px}
+.etapes li{padding:4px 0}.etapes li small{font-size:12px}details.replie{border-top:1px solid var(--bord)}main{gap:12px}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
 .kpi{padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}.kpi-nom{color:var(--doux);font-size:13px}
 .kpi strong{font-size:26px;line-height:1.2;overflow-wrap:anywhere}.delta{font-size:12px;color:var(--doux)}
@@ -1079,6 +1134,10 @@ footer{text-align:center;color:var(--doux);font-size:13px;padding:0 16px 30px}
 """
 
 JS = """
+if(matchMedia('(max-width:640px)').matches){document.querySelectorAll('details.replie').forEach(d=>d.removeAttribute('open'));}
+function deplier(){const c=location.hash&&document.getElementById(location.hash.slice(1));
+if(c){const d=c.closest('details.replie');if(d&&!d.open){d.open=true;c.scrollIntoView();}}}
+addEventListener('hashchange',deplier);deplier();
 function age(){const now=Date.now();
 document.querySelectorAll('[data-age]').forEach(s=>{const v=s.dataset.age;if(!v)return;
 const m=Math.round((now-new Date(v.endsWith('Z')?v:v+'Z'))/60000);
@@ -1132,9 +1191,16 @@ def main():
     except OSError as err:
         indispo.append(f"Calendrier du club illisible ({err}) : l'agenda n'a pas les conférences d'avant-match.")
         calendrier_club = None
+    try:  # compteur officiel de Bright Data (clé BRIGHTDATA_API_TOKEN du job)
+        import match
+        bright = match.usage_bright_data()
+    except (ImportError, OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError) as err:
+        print(f"! compteur Bright Data illisible ({err})")
+        indispo.append(f"Quota Bright Data : donnée indisponible ({err}).")
+        bright = None
     con = sqlite3.connect(DB_PATH)
     d = donnees(con, utc, passages, revue, alertes_gh=alertes, revues=revues, quota=quota, brouillons=brouillons,
-                sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club)
+                sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club, bright=bright)
     con.close()
     SORTIE.mkdir(exist_ok=True)
     (SORTIE / "index.html").write_text(page(d), encoding="utf-8")

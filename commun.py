@@ -1,6 +1,7 @@
 """Fonctions communes : collecte RSS, déduplication, base des articles déjà vus, appel à Claude (abonnement,
 via Claude Code en mode `claude -p`), copie texte de la base pour git, identité du site (nom, rubriques, pays).
 Utilisé par generer_site.py, couvertures.py, threads.py et connaissance.py."""
+import atexit
 import calendar
 import html
 import json
@@ -285,7 +286,36 @@ def appeler_claude(prompt, modele=None, effort=None, outils=""):  # outils="Read
     u = sortie.get("usage", {})
     entree = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
     print(f"  (Claude {modele or 'défaut'} : {entree} tokens lus, {u.get('output_tokens', 0)} écrits)")
+    a = APPELS.setdefault((maintenant().strftime("%Y-%m-%dT%H"), modele or "défaut"), [0, 0, 0])
+    a[0], a[1], a[2] = a[0] + 1, a[1] + entree, a[2] + u.get("output_tokens", 0)
     return sortie.get("result", "")
+
+
+# appels à Claude de ce programme, par heure UTC et modèle : [appels, tokens lus, tokens écrits] ; écrits dans la base à la
+# fin du programme (le passage principal la sauvegarde à l'étape suivante : le tableau de bord les compte). Pas d'API d'usage
+# pour l'abonnement Claude : c'est le seul compteur.
+APPELS = {}
+
+
+@atexit.register
+def enregistrer_appels(chemin=None):
+    """Ajoute APPELS à la table appels_claude de la base (jamais bloquant : un compteur perdu ne casse rien)."""
+    chemin = chemin or DB_PATH
+    if not APPELS or not chemin.exists():
+        return
+    try:
+        con = sqlite3.connect(chemin, timeout=30)
+        con.execute("CREATE TABLE IF NOT EXISTS appels_claude (heure TEXT, modele TEXT, appels INTEGER, entree INTEGER, sortie INTEGER,"
+                    " PRIMARY KEY (heure, modele))")
+        for (heure, modele), (n, entree, sortie) in APPELS.items():
+            con.execute("INSERT INTO appels_claude VALUES (?, ?, ?, ?, ?) ON CONFLICT (heure, modele) DO UPDATE SET"
+                        " appels = appels + excluded.appels, entree = entree + excluded.entree, sortie = sortie + excluded.sortie",
+                        (heure, modele, n, entree, sortie))
+        con.commit()
+        con.close()
+        APPELS.clear()
+    except sqlite3.Error as err:
+        print(f"  ! compteur des appels à Claude non enregistré ({err})")
 
 
 def extraire_json(texte):

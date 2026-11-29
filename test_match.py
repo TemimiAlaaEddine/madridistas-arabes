@@ -140,5 +140,8 @@ m.subprocess.run, m.CONFIG = (lambda *a, **k: _rep(101)), {**m.CONFIG, "brightda
 assert m.quota_bright_data() == (101, 5000, 0.15) and "ALERTE" not in m.ligne_quota() and "(2 %)" in m.ligne_quota()
 m.subprocess.run = lambda *a, **k: _rep(4100)
 assert "ALERTE" in m.ligne_quota(), m.ligne_quota()
+# aujourd'hui (back_d0) en plus du mois, pour la tuile du tableau de bord
+m.subprocess.run = lambda *a, **k: _sp.CompletedProcess([], 0, b'{"z": {"back_m0": {"cost": 0.3, "reqs_unblocker": 210}, "back_d0": {"reqs_unblocker": 12}}}')
+assert m.usage_bright_data() == (12, 210, 5000, 0.3) and m.quota_bright_data() == (210, 5000, 0.3)
 m.subprocess.run = _vrai_run
 print("OK quota Bright Data")

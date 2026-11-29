@@ -139,11 +139,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install feedparser # importé par commun.py
+      - run: pip install feedparser pillow # feedparser : commun.py ; pillow : match.py (compteur Bright Data)
       - run: python statut.py
         env:
           GH_TOKEN: ${{ github.token }}
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }} # quota du mois (lecture seule)
+          BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # compteur officiel du mois (lecture seule)
           PYTHONIOENCODING: utf-8
       - uses: actions/upload-pages-artifact@v5
         with:

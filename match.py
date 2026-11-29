@@ -44,14 +44,21 @@ def bright_data(url):
     return r.stdout.decode("utf-8", "replace")
 
 
-def quota_bright_data():
-    """(requêtes du mois, quota, coût en $) de la zone mcp_unlocker, d'après l'API de Bright Data (compteur officiel, pas le
-    nôtre : il compte aussi les requêtes faites hors du projet). Quota de la clé gratuite : config.json « brightdata_quota_mois »."""
+def usage_bright_data():
+    """(requêtes d'aujourd'hui, requêtes du mois, quota, coût du mois en $) de la zone mcp_unlocker, d'après l'API de Bright
+    Data (compteur officiel, pas le nôtre : il compte tous les workflows, et aussi les requêtes faites hors du projet). Quota
+    de la clé gratuite : config.json « brightdata_quota_mois »."""
     r = subprocess.run(["curl", "-s", "-f", "-m", "60", "https://api.brightdata.com/zone/cost?zone=mcp_unlocker",
                         "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}"], capture_output=True, check=True,
                        creationflags=SANS_FENETRE)
-    mois = next(iter(json.loads(r.stdout).values()))["back_m0"]  # back_m0 : mois en cours (back_d0 : aujourd'hui)
-    return mois.get("reqs_unblocker", 0), CONFIG.get("brightdata_quota_mois", 5000), mois.get("cost", 0)
+    zone = next(iter(json.loads(r.stdout).values()))  # back_m0 : mois en cours, back_d0 : aujourd'hui
+    mois, jour = zone["back_m0"], zone.get("back_d0") or {}
+    return jour.get("reqs_unblocker", 0), mois.get("reqs_unblocker", 0), CONFIG.get("brightdata_quota_mois", 5000), mois.get("cost", 0)
+
+
+def quota_bright_data():
+    """(requêtes du mois, quota, coût en $) : voir usage_bright_data."""
+    return usage_bright_data()[1:]
 
 
 def ligne_quota():
