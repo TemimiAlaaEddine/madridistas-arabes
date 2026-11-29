@@ -121,6 +121,13 @@ jobs:
           if [ -s alerte.md ]; then
             gh issue create --title "Alerte : envoi en échec ($(date -u +'%Y-%m-%d %H:%M') UTC)" --body-file alerte.md
           fi
+      - name: "Ratés du jour de match : une issue par raté rattrapable (conférence, direct du match, analyse)"
+        if: always()
+        continue-on-error: true # une alerte impossible ne fait pas échouer le passage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: python alertes_match.py
 
   # tableau de bord de l'équipe (statut.py) sur GitHub Pages, même si le passage a échoué : c'est là qu'on le voit
   tableau:

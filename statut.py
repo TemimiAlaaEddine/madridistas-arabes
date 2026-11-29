@@ -903,7 +903,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                 ("penalty", "penalty manqué", "penaltys manqués"), ("changement", "changement", "changements"))
         detail = ", ".join(f"{compte[c]} {p if compte[c] > 1 else s}" for c, s, p in noms if compte[c])
         pendant.append(etape("ok", "Direct du match", f"{pluriel(len(cles), 'tweet')}" + (f" : {detail}" if detail else "")))
-    elif avenir:
+    elif avenir or utc < k + timedelta(minutes=10):  # 1er tweet à la 1re minute : pas de raté (ni d'alerte) avant 10 min
         pendant.append(etape("avenir", "Direct du match", f"lancé vers {hmm(k - timedelta(minutes=15))}"))
     elif utc < k + timedelta(hours=2, minutes=30):  # match encore en cours : le suivi peut repartir
         pendant.append(etape("rate", "Direct du match", "aucun tweet", "Relancer le suivi : les faits déjà passés sont rattrapés, rien ne part deux fois.",
@@ -919,7 +919,8 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     apres = []
     fin = fin_a or k + timedelta(hours=2)
     conf_ap = [s for s in sessions if k + timedelta(hours=1, minutes=30) <= datetime.fromisoformat(s["debut"]) < k + timedelta(hours=5)]
-    etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(hours=1) else "rate",
+    # direct lancé 15 min après la fin : rien 30 min après la fin, c'est raté (et une alerte part, alertes_match.py)
+    etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(minutes=30) else "rate",
                            f"direct lancé vers {hmm(fin + timedelta(minutes=15))}")
     if etat_conf["etat"] == "rate" and not conf_ap and utc < fin + timedelta(hours=3):  # pas lancé (28 nov.) : encore temps
         etat_conf.update(action="Lancer le direct : il attend la conférence 1 h 30 et rattrape les réponses déjà publiées.",

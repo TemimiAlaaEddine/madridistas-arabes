@@ -152,6 +152,25 @@ _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct,
                             {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 3, "resultat": "! délai"}}, _m))["Analyse et tweets joueurs"]
 assert _x["etat"] == "rate" and _x["bouton"][0] == "Relancer l'analyse" and "match%3A%20Real%20Madrid" in _x["bouton"][1]
 assert 'class="bouton"' in s.match_html(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m), [])
+# seuils : direct du match muet raté 10 min après le coup d'envoi ; conférence non lancée ratée 30 min après la fin
+assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 5), [], {}, {}, _m))["Direct du match"]["etat"] == "avenir"
+assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 20), [], _direct, {}, _m))["Conférence d'après-match"]["etat"] == "avenir"
+assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 27), [], _direct, {}, _m))["Conférence d'après-match"]["etat"] == "rate"
+
+# 13. alertes des ratés du jour de match (alertes_match.py) : une issue par raté rattrapable, une seule fois, fermée une fois rattrapé
+import alertes_match as am
+_carte = s.carte_match(c10, datetime(2026, 11, 28, 22, 40), [], _direct, {}, _m)  # 28 nov. : conférence pas lancée
+_al = am.rates(_carte, "proprio")
+assert len(_al) == 1 and _al[0][0] == "Raté : Conférence d'après-match — Real Madrid vs Alavés (samedi 28/11 à 21:00)", _al
+assert _al[0][1].startswith("@proprio **Conférence d'après-match**") and "Relancer%20%3A%20conf%C3%A9rence" in _al[0][1]
+assert am.rates(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)) == [], "tout va bien : aucune alerte"
+_ouv, _fer = [], []
+o, f = am.synchroniser(_al, [], lambda t, c: _ouv.append(t), lambda n: _fer.append(n))
+assert o == [_al[0][0]] and _ouv == [_al[0][0]] and not f
+o, f = am.synchroniser(_al, [(7, _al[0][0], "CLOSED")], lambda t, c: _ouv.append(t), lambda n: _fer.append(n))
+assert not o and len(_ouv) == 1, "déjà ouverte une fois (même fermée) : jamais deux fois"
+o, f = am.synchroniser([], [(7, _al[0][0], "OPEN"), (8, "Alerte : envoi en échec", "OPEN")], lambda t, c: _ouv.append(t), lambda n: _fer.append(n))
+assert _fer == [7] and f == [_al[0][0]], "rattrapée : fermée ; les autres issues ne sont pas touchées"
 # avant le match suivant : tout est « à venir »
 _c = s.carte_match(c10, datetime(2026, 12, 1, 12, 0), [], {}, {}, _m)
 assert _c["match"] == "Real Sociedad vs Real Madrid" and all(x["etat"] in ("avenir", "sans") for p in ("avant", "pendant", "apres") for x in _c[p])
