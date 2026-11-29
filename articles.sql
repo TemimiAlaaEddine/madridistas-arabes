@@ -12,7 +12,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',12,138853,18382);
 INSERT INTO "appels_claude" VALUES('2026-11-29T14','sonnet',5,59597,7497);
 INSERT INTO "appels_claude" VALUES('2026-11-29T15','sonnet',4,51087,9930);
 INSERT INTO "appels_claude" VALUES('2026-11-29T16','sonnet',5,58880,8573);
-INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',5,50950,127);
+INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',7,76112,563);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13214,6 +13214,7 @@ INSERT INTO "decisions" VALUES(146,'2026-11-29T17:21:22','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(147,'2026-11-29T17:26:26','POST_MATCH_24H','https://www.managingmadrid.com/116003/bellingham-takes-accountability-for-his-red-card-against-alaves','Managing Madrid','Bellingham takes accountability for his red card against Alavés',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(148,'2026-11-29T17:31:15','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Apres-sa-demonstration-face-au-deportivo-la-corogne-le-barca-s-echappe-en-tete-de-la-liga/1747240#at_medium=RSS_feeds','L''Equipe','Après sa démonstration face au Deportivo La Corogne, le Barça s''échappe en tête de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(149,'2026-11-29T17:31:15','POST_MATCH_24H','https://trivela.com.br/espanha/la-liga/lamine-yamal-raphinha-barcelona-deportivo-de-a-coruna-asterisco/','Trivela','Lamine Yamal consagra Raphinha e Barcelona domina Deportivo, mas com velho ‘asterisco’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(150,'2026-11-29T17:51:06','POST_MATCH_24H','https://defensacentral.com/actualidad/queda-clasificacion-liga-victoria-barcelona-en-riazor-madrid-es-tercero-6-puntos-lider_347211_102.html','Defensa Central','Así queda la clasificación de la Liga tras la victoria del Barcelona en Riazor: el Madrid es tercero a 6 puntos del líder','info',1,1,2,2,1,4,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18099,4 +18100,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/29/deportivo-a-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116003/bellingham-takes-accountability-for-his-red-card-against-alaves','Bellingham takes accountability for his red card against Alavés','2026-11-29T17:26:26');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Apres-sa-demonstration-face-au-deportivo-la-corogne-le-barca-s-echappe-en-tete-de-la-liga/1747240#at_medium=RSS_feeds','Après sa démonstration face au Deportivo La Corogne, le Barça s''échappe en tête de la Liga','2026-11-29T17:31:15');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/la-liga/lamine-yamal-raphinha-barcelona-deportivo-de-a-coruna-asterisco/','Lamine Yamal consagra Raphinha e Barcelona domina Deportivo, mas com velho ‘asterisco’','2026-11-29T17:31:15');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/queda-clasificacion-liga-victoria-barcelona-en-riazor-madrid-es-tercero-6-puntos-lider_347211_102.html','Así queda la clasificación de la Liga tras la victoria del Barcelona en Riazor: el Madrid es tercero a 6 puntos del líder','2026-11-29T17:51:12');
 COMMIT;
