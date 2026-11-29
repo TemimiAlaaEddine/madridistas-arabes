@@ -31,8 +31,9 @@ vrai_fin = c.tweet_de_fin
 c.tweet_de_fin = lambda utc, noms=None: "🎙️ نهاية"  # sans appel à Claude (nom arabe de l'adversaire)
 vrai_trouver, vrai_lire_direct = c.trouver_direct_as, c.lire_direct
 c.trouver_direct_as = lambda utc, vus: None  # pas de direct écrit d'AS : articles de Marca et d'AS
-vrai_annoncee = c.heure_annoncee_as
+vrai_annoncee, vrai_recap = c.heure_annoncee_as, c.recap_marca
 c.heure_annoncee_as = lambda utc: None  # pas d'heure annoncée par AS (testé plus bas) : jamais de lecture réseau
+c.recap_marca = lambda utc, bright=True: []  # Marca n'a pas publié la conférence (testé plus bas)
 vrai_recente = c.conference_recente
 c.conference_recente = lambda utc: False  # aucune conférence publiée depuis 30 h (testé plus bas)
 import calendrier
@@ -189,6 +190,13 @@ try:
     c.declarations = lambda j, depuis: []
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
     assert s["debut"] == (FIN - timedelta(minutes=10)).isoformat() and (horloge[0] - FIN) == c.ATTENTE_APRES and not s["tweets"]
+    # Marca publie la conférence d'un bloc, une fois finie : le direct s'arrête (vérifié toutes les 5 min), sans attendre 1 h 30
+    horloge[0] = FIN - timedelta(minutes=10)
+    publiee = FIN + timedelta(minutes=22)
+    c.recap_marca = lambda utc, bright=True: [{"publie": publiee.isoformat()}] if utc >= publiee and not bright else []
+    s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
+    assert publiee <= horloge[0] <= publiee + c.LECTURE_ATTENTE and s["fini"], horloge[0]
+    c.recap_marca = lambda utc, bright=True: []
     calendrier.FICHIER.write_text("[]", encoding="utf-8")
     print("OK attente après-match")
 
@@ -286,7 +294,7 @@ try:
 finally:
     c.declarations, c.lire_etat, c.deja_publies, c.tweet, generer_site.texte_complet, c.tweet_de_fin = vrai
     c.trouver_direct_as = vrai_trouver
-    c.heure_annoncee_as = vrai_annoncee
+    c.heure_annoncee_as, c.recap_marca = vrai_annoncee, vrai_recap
     c.conference_recente = vrai_recente
     calendrier.direct_actif = vrai_actif
     calendrier.FICHIER = vrai_fichier
@@ -305,13 +313,22 @@ assert e == [(_url + "#link-2", datetime(2026, 11, 28, 22, 29, 19, 94000), "Mour
               'Mourinho , en rueda de prensa, sobre Arda: "Me parece perfecto".\n\nPitos a Vinicius: "El responsable es el entrenador".')], e
 assert c.RECAP_MARCA.search(e[0][0])
 import commun
-vrais_recap = (commun.lire_page, c.apres_match)
+vrais_recap = (commun.lire_page, c.apres_match, calendrier.FICHIER)
 try:
+    calendrier.FICHIER = Path(_tmp.name) / "matchs_recap.json"
+    calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True}]),
+                                  encoding="utf-8")
     commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
     c.apres_match = lambda utc: True
     r = c.recap_marca(datetime(2026, 11, 28, 22, 35))
     assert len(r) == 1 and r[0]["recap_marca"] and r[0]["source"] == "Marca" and "mourinho" in r[0]["titre"].lower(), r
     assert c.recap_marca(datetime(2026, 11, 30, 22, 35)) == [], "direct d'un autre jour : ignoré"
+    # entrée d'avant-match qui cite la conférence de la veille (publiée moins de 1 h 30 après le coup d'envoi) : ignorée
+    calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T21:30:00", "heure_fixee": True}]),
+                                  encoding="utf-8")
+    assert c.recap_marca(datetime(2026, 11, 28, 23, 35)) == [], "publiée avant coup d'envoi + 1 h 30"
+    calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True}]),
+                                  encoding="utf-8")
     # pages refusées (403, comme AS aux adresses de GitHub) : relues via Bright Data
     import match
     import urllib.error
@@ -326,7 +343,7 @@ try:
     c.apres_match = lambda utc: False
     assert c.recap_marca(datetime(2026, 11, 28, 22, 35)) == [], "hors après-match : rien n'est lu"
 finally:
-    commun.lire_page, c.apres_match = vrais_recap
+    commun.lire_page, c.apres_match, calendrier.FICHIER = vrais_recap
 print("OK récapitulatif de Marca")
 
 # heure de la conférence annoncée dans le direct d'AS (23 nov., phrases exactes) ; jamais l'heure du match d'une autre phrase

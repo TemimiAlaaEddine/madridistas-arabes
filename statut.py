@@ -186,6 +186,27 @@ def expliquer(statut):
     return regle, (sens[0] if sens else "règle du contrôle qualité")
 
 
+def conference_manquee(con, utc):
+    """Match fini depuis 2 à 24 h (fin vue par le suivi du match, sinon coup d'envoi + 2 h) sans récapitulatif de la conférence
+    d'après-match en base (direct du match de Marca ou page /ruedas-de-prensa/ du club, publié après le coup d'envoi) : nom du
+    match, sinon None. 28 nov. : l'utilisateur a dû remarquer lui-même que la conférence n'était pas sortie."""
+    from calendrier import FICHIER, lire_direct
+    try:
+        matchs, direct = json.loads(FICHIER.read_text(encoding="utf-8")), lire_direct()
+    except (OSError, ValueError):
+        return None
+    for m in matchs:
+        debut = datetime.fromisoformat(m["debut"])
+        suivi = direct.get(m["debut"]) or {}
+        fin = datetime.fromisoformat(suivi["fin_a"]) if suivi.get("fin_a") else debut + timedelta(hours=2)
+        if not m.get("heure_fixee") or not timedelta(hours=2) <= utc - fin < timedelta(hours=24):
+            continue
+        if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%/ruedas-de-prensa/%')"
+                           " AND date >= ?", debut.isoformat(timespec="seconds")):
+            return m["match"]
+    return None
+
+
 def alerte(niveau, quoi, pourquoi, action, lien=None, texte_lien=None):
     return {"niveau": niveau, "quoi": quoi, "pourquoi": pourquoi, "action": action, "lien": lien, "texte_lien": texte_lien}
 
@@ -408,6 +429,12 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     if madrid.hour >= 12 and not any(ok(x) for (x,) in unes_rows) and not (unes_rows and all(x == "sans" for (x,) in unes_rows)):
         alertes.append(alerte("surveiller", "Aucune une de Marca ou AS publiée aujourd'hui.", "La fenêtre des unes (minuit-midi) est passée.",
                               MARCHES["unes"], wf, "Ouvrir le workflow"))
+    if manquee := conference_manquee(con, utc):
+        alertes.append(alerte("surveiller", f"Pas de récapitulatif de la conférence d'après-match ({manquee}).",
+                              "Ni le direct du match de Marca ni le site du club ne l'ont donnée 2 h après la fin du match.",
+                              "Regarde le journal du passage et du direct de conférence ; publie-la à la main si besoin.",
+                              f"{GH}/actions/workflows/conference_direct.yml",
+                              "Ouvrir le direct de conférence"))
     if madrid.hour >= 3 and r_auj == "pas publié cette nuit":
         alertes.append(alerte("surveiller", "Le résumé du jour « حصاد ريال مدريد » n'est pas parti cette nuit.",
                               "Il n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé.", MARCHES["resume"]))

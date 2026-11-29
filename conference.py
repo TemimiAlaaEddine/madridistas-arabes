@@ -147,18 +147,29 @@ def entrees_recap_marca(page, url):
     return sortie
 
 
-def recap_marca(utc):
+def recap_marca(utc, bright=True):
     """Articles (forme de commun.collecter) des conférences d'après-match du direct du match de Marca, pendant la fenêtre
-    d'après-match (apres_match), ou []. Page refusée : relue via Bright Data (comme AS aux adresses de GitHub, 28 nov.)."""
+    d'après-match (apres_match), ou []. Seules comptent les entrées publiées 1 h 30 au moins après le coup d'envoi : une entrée
+    d'avant-match qui cite la conférence de la veille (« el técnico comentó en rueda de prensa… ») n'en est pas une.
+    Page refusée : relue via Bright Data (comme AS aux adresses de GitHub, 28 nov.), sauf bright=False (direct : lu toutes
+    les 5 min, le passage principal paie déjà Bright Data)."""
+    from calendrier import FICHIER
     from commun import lire_page
     from match import bright_data
     if not apres_match(utc):
+        return []
+    try:
+        coup_envoi = max(d for d in (datetime.fromisoformat(m["debut"]) for m in json.loads(FICHIER.read_text(encoding="utf-8")))
+                         if d <= utc)
+    except (OSError, ValueError):
         return []
 
     def lire(u):
         try:
             return lire_page(u)
         except OSError:
+            if not bright:
+                raise
             return bright_data(u)
     try:
         jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
@@ -170,7 +181,8 @@ def recap_marca(utc):
     return [{"cle": lien, "lien": lien, "titre": f"{orateur}, en rueda de prensa tras el partido", "resume": texte[:300],
              "source": "Marca", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
              "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap_marca": True}
-            for lien, quand, orateur, texte in entrees if CONFIG.get("entraineur", "mourinho") in plat(orateur)]
+            for lien, quand, orateur, texte in entrees
+            if CONFIG.get("entraineur", "mourinho") in plat(orateur) and quand >= coup_envoi + APRES_MATCH[0]]
 
 
 def trouver_direct_as(utc, vus):
@@ -517,6 +529,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
     premiere = derniere = debut if suivi or tweets else None
     lecture_as, a_rattraper = None, False  # dernière lecture du direct écrit d'AS ; entrées encore à traiter
+    apres, verif_marca = apres_match(debut), None  # après-match : fin du direct quand Marca publie la conférence
 
     def suite(r, corps):
         """Réponse suivante d'un article relu, ou HORS (rien de nouveau : le texte actuel ne sera plus soumis à Claude)."""
@@ -533,6 +546,17 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
             break
         if premiere is not None and (instant - derniere >= SILENCE or instant - premiere >= DUREE_MAX):
             break
+        # après-match : Marca publie la conférence d'un bloc, une fois finie (28 nov., 22:29) ; elle est donc terminée, le direct
+        # s'arrête sans attendre 15 min de silence et le récapitulatif part aussitôt (lu toutes les 5 min, sans Bright Data)
+        if apres and not a_rattraper and (verif_marca is None or instant - verif_marca >= LECTURE_ATTENTE):
+            verif_marca = instant
+            try:
+                fini_marca = any(datetime.fromisoformat(r["publie"]) >= debut - FRAIS for r in recap_marca(instant, bright=False))
+            except (OSError, ValueError):
+                fini_marca = False
+            if fini_marca:
+                print(f"{instant:%H:%M:%S} conférence publiée en entier par Marca : fin du direct")
+                break
         h = instant.strftime("%H:%M:%S")
         try:
             nouvelles = []

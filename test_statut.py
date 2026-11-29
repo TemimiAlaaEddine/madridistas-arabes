@@ -84,4 +84,24 @@ finally:
 assert "CONFÉRENCE DE PRESSE" in s.phase_html(("POST_MATCH_24H", "Real Madrid vs Alavés"), "en direct")
 assert "CONFÉRENCE" not in s.phase_html(("POST_MATCH_24H", "Real Madrid vs Alavés"))
 
+# 9. conférence d'après-match sans récapitulatif 2 h après la fin du match : alerte (28 nov.)
+import calendrier
+import tempfile
+vrais_cal = (calendrier.FICHIER, calendrier.lire_direct)
+with tempfile.TemporaryDirectory() as tmp:
+    try:
+        calendrier.FICHIER = Path(tmp) / "matchs.json"
+        calendrier.FICHIER.write_text('[{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": true}]',
+                                      encoding="utf-8")
+        calendrier.lire_direct = lambda: {"2026-11-28T20:00:00": {"fin_a": "2026-11-28T21:55:37"}}
+        c9 = sqlite3.connect(":memory:")
+        c9.execute("CREATE TABLE articles (lien TEXT, date TEXT)")
+        assert s.conference_manquee(c9, datetime(2026, 11, 28, 23, 0)) is None, "1 h après la fin : trop tôt"
+        assert s.conference_manquee(c9, datetime(2026, 11, 29, 0, 0)) == "Real Madrid vs Alavés"
+        c9.execute("INSERT INTO articles VALUES ('https://www.marca.com/x-directo.html#link-8193', '2026-11-28T22:29:19')")
+        assert s.conference_manquee(c9, datetime(2026, 11, 29, 0, 0)) is None, "récapitulatif de Marca en base"
+        assert s.conference_manquee(c9, datetime(2026, 11, 30, 0, 0)) is None, "plus de 24 h : plus d'alerte"
+    finally:
+        calendrier.FICHIER, calendrier.lire_direct = vrais_cal
+
 print("test_statut : OK")
