@@ -33,6 +33,9 @@ FRAIS = timedelta(minutes=30)  # un article plus vieux ne lance pas de direct
 # fin du direct : 15 min sans nouvelle déclaration (direct écrit d'AS du 23 nov. : 4 min au plus entre deux réponses, 2 min
 # au changement d'orateur Courtois -> Mourinho)
 SILENCE = timedelta(minutes=15)
+# avant la première déclaration, le direct écrit d'AS n'est lu que toutes les 5 min (Bright Data si AS refuse la lecture) ;
+# les réponses manquées sont rattrapées une par minute, le premier tweet a au plus 5 min de retard
+LECTURE_ATTENTE = timedelta(minutes=5)
 # direct écrit d'AS (« Rueda de prensa de Mourinho y Courtois ... en directo ») : chaque réponse 1 à 2 min après, avec la
 # question ; listé sur sa page Real Madrid dès sa création ; la page du direct refuse le programme (403) : lue par Bright Data
 LISTE_AS = "https://as.com/noticias/real-madrid/"
@@ -103,8 +106,14 @@ def entrees_direct(page):
 
 
 def lire_direct(url):
+    """Entrées du direct écrit d'AS : lecture simple d'abord (gratuite), Bright Data seulement si AS la refuse (avant : Bright
+    Data à chaque minute, dès l'ouverture du direct, la veille au soir le 27 nov.)."""
+    from commun import lire_page
     from match import bright_data
-    return entrees_direct(bright_data(url))
+    try:
+        return entrees_direct(lire_page(url))
+    except OSError:
+        return entrees_direct(bright_data(url))
 
 
 LISTE_MARCA = "https://www.marca.com/futbol/real-madrid.html"
@@ -264,9 +273,46 @@ def conference_recente(utc):
     return any(est_conference(json.loads(tw)[0]) for (tw,) in lignes)
 
 
+# heure de la conférence annoncée dans le direct écrit d'AS : « que tendrá lugar alrededor de las 13:00 (franja peninsular) »
+# (23 nov., première entrée, 3 h avant) ; pas d'heure le 27 nov. : la règle de l'entraînement reste le repli
+# l'heure suit « rueda de prensa / comparecencia » dans la même phrase, ou « prevista / tendrá lugar » : jamais l'heure du match
+# d'une autre phrase (« el partido del sábado a las 21:00 ») ; « Está prevista para alrededor de las 13:00 » (23 nov.)
+HEURE_ANNONCEE = re.compile(r"(?:rueda de prensa|comparecencia)[^.]{0,120}?(?:alrededor de las|a partir de las|a las)\s*(\d{1,2})[:.](\d{2})"
+                            r"|(?:previst[oa]|tendrá lugar)\s+(?:para\s+)?(?:alrededor de\s+)?(?:las\s+)?(\d{1,2})[:.](\d{2})", re.I)
+APRES_ANNONCE = timedelta(hours=1)  # au-delà, l'heure annoncée ne sert plus (conférence retardée ou annonce fausse)
+
+
+def heure_annoncee_as(utc):
+    """Heure (UTC) de la conférence annoncée dans un direct écrit d'AS ouvert ces 12 dernières heures, ou None. Lecture simple
+    seulement : appelée à chaque passage les jours de conférence, une page refusée ne coûte pas de Bright Data."""
+    from commun import lire_page
+    from threads import heure_madrid
+    decalage = heure_madrid(utc) - utc  # heure de Madrid -> UTC (sans tzdata sous Windows)
+    try:
+        urls = list(dict.fromkeys(DIRECT_AS.findall(lire_page(LISTE_AS))))
+    except OSError:
+        return None
+    for url in urls:
+        try:
+            entrees = entrees_direct(lire_page(url))
+        except OSError:
+            continue
+        if not any(e[1] >= utc - VIEUX_DIRECT for e in entrees):
+            continue  # direct d'une autre conférence
+        for _, _, q, texte in reversed(entrees):  # la plus récente annonce d'abord
+            m = HEURE_ANNONCEE.search(f"{q} {texte}")
+            heure, minute = (int(m[1] or m[3]), int(m[2] or m[4])) if m else (99, 0)
+            if heure < 24 and minute < 60:
+                conf = heure_madrid(utc).replace(hour=heure, minute=minute, second=0, microsecond=0) - decalage
+                if conf > utc - APRES_ANNONCE:
+                    return conf
+    return None
+
+
 def a_lancer(utc=None, page=None):
     """Ce que le direct doit faire maintenant (le journal est toujours choisi à la première vraie déclaration) :
-    "auto <heure UTC>" : conférence d'avant-match annoncée, entraînement dans moins de 1 h 30 (surveillé dès le lancement),
+    "auto <heure UTC>" : conférence d'avant-match annoncée, entraînement dans moins de 1 h 30 (surveillé dès le lancement ;
+    heure = celle de la conférence si le direct d'AS la donne, sinon celle de l'entraînement : attente jusqu'à + 2 h 30),
     ou conférence d'après-match, heure de debut_apres_match passée depuis moins de 1 h 30 ;
     "auto" : une déclaration vient de paraître (après un match : seulement si elle vient de la salle de presse) ; "" : rien.
     Une session finie sans aucun tweet (faux départ) n'empêche pas d'en lancer une autre ; une session qui a tweeté bloque le
@@ -291,7 +337,9 @@ def a_lancer(utc=None, page=None):
         prevues = []
     proches = [h for h in prevues if utc < h <= utc + AVANCE]
     if proches:
-        return f"auto {proches[0].isoformat()}"
+        # toujours lancé avant l'entraînement : le calendrier le retire dès qu'il commence, attendre l'heure annoncée ferait
+        # perdre la conférence ; l'heure donnée par le direct d'AS, si elle existe, cale seulement l'attente (heure + 2 h 30)
+        return f"auto {(heure_annoncee_as(utc) or proches[0]).isoformat()}"
     salle = apres_match(utc)
     if not salle and conference_recente(utc):
         return ""
@@ -468,6 +516,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     etat.append(session)
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
     premiere = derniere = debut if suivi or tweets else None
+    lecture_as, a_rattraper = None, False  # dernière lecture du direct écrit d'AS ; entrées encore à traiter
 
     def suite(r, corps):
         """Réponse suivante d'un article relu, ou HORS (rien de nouveau : le texte actuel ne sera plus soumis à Claude)."""
@@ -488,13 +537,20 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         try:
             nouvelles = []
             try:  # direct écrit d'AS : une réponse par minute (rattrapage compris)
-                if not session.get("direct_as"):
+                # conférence pas commencée : lecture toutes les 5 min (LECTURE_ATTENTE), puis chaque minute ; chaque minute aussi
+                # tant que la lecture précédente a laissé des entrées à traiter (« ¡SALE COURTOIS! », HORS, avant la 1re réponse)
+                lire_as = (premiere is not None or a_rattraper or lecture_as is None
+                           or instant - lecture_as >= LECTURE_ATTENTE)
+                if lire_as:
+                    lecture_as = instant
+                if lire_as and not session.get("direct_as"):
                     session["direct_as"] = trouver_direct_as(instant, session["vus"])
-                if session["direct_as"]:
+                if lire_as and session["direct_as"]:
                     entrees = lire_direct(session["direct_as"])
                     # entrées de la séance (commentaires compris) : un direct qui avance sans réponse reconnue donne l'alerte
                     session["entrees"] = max(session.get("entrees", 0), sum(e[1] >= debut - FRAIS for e in entrees))
                     reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]]
+                    a_rattraper = len(reponses) > 1
                     nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
                                                                                           session["tweets"]))
                                  for e in reponses[:1]]

@@ -29,8 +29,10 @@ T0 = datetime(2026, 11, 23, 12, 0)
 vrai = (c.declarations, c.lire_etat, c.deja_publies, c.tweet, generer_site.texte_complet, c.tweet_de_fin)
 vrai_fin = c.tweet_de_fin
 c.tweet_de_fin = lambda utc, noms=None: "🎙️ نهاية"  # sans appel à Claude (nom arabe de l'adversaire)
-vrai_trouver = c.trouver_direct_as
+vrai_trouver, vrai_lire_direct = c.trouver_direct_as, c.lire_direct
 c.trouver_direct_as = lambda utc, vus: None  # pas de direct écrit d'AS : articles de Marca et d'AS
+vrai_annoncee = c.heure_annoncee_as
+c.heure_annoncee_as = lambda utc: None  # pas d'heure annoncée par AS (testé plus bas) : jamais de lecture réseau
 vrai_recente = c.conference_recente
 c.conference_recente = lambda utc: False  # aucune conférence publiée depuis 30 h (testé plus bas)
 import calendrier
@@ -270,10 +272,21 @@ try:
     c.lire_direct = lambda url: [x for x in c.entrees_direct(page_vide) if x[1] <= horloge[0]]
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert not s["tweets"] and s["alerte"].startswith("! ALERTE"), s
+    # attente de la conférence : direct lu toutes les 5 min (Bright Data si AS refuse), puis chaque minute dès la 1re réponse
+    horloge[0] = T0
+    page_tard = unite(40, 0, "", "Buenos días") + unite(41, 11, "¿El Alavés?", "Buen equipo") + unite(42, 12, "¿Vinicius?", "Juega")
+    lectures = []
+    c.lire_direct = lambda url: lectures.append(horloge[0]) or [x for x in c.entrees_direct(page_tard) if x[1] <= horloge[0]]
+    c.tweet_direct = lambda entree, fil, deja=(): f"🎙️ مؤتمر مورينيو | {entree[2]}"
+    s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
+    minutes = [int((x - T0).total_seconds() // 60) for x in lectures]
+    assert minutes[:4] == [0, 5, 10, 15] and minutes[4] == 16, minutes  # 1re réponse (min 11) vue à 15, la suivante à 16
+    assert s["tweets"] == ["🎙️ مؤتمر مورينيو | ¿El Alavés?", "🎙️ مؤتمر مورينيو | ¿Vinicius?"], s
     print("OK direct écrit d'AS")
 finally:
     c.declarations, c.lire_etat, c.deja_publies, c.tweet, generer_site.texte_complet, c.tweet_de_fin = vrai
     c.trouver_direct_as = vrai_trouver
+    c.heure_annoncee_as = vrai_annoncee
     c.conference_recente = vrai_recente
     calendrier.direct_actif = vrai_actif
     calendrier.FICHIER = vrai_fichier
@@ -316,12 +329,51 @@ finally:
     commun.lire_page, c.apres_match = vrais_recap
 print("OK récapitulatif de Marca")
 
+# heure de la conférence annoncée dans le direct d'AS (23 nov., phrases exactes) ; jamais l'heure du match d'une autre phrase
+import commun
+def _entree(i, quand, q, texte):
+    ms = int(quand.replace(tzinfo=timezone.utc).timestamp() * 1000)
+    return f'<div id="{i:032x}" data-sort-time="{ms}" class="ev-unit"><p class="ev-title">{q}</p><p>{texte}</p></div>\n'
+_d23 = (_entree(1, datetime(2026, 11, 23, 8, 55), "", "¡¡Saludos!! Aquí comienza la cobertura de la rueda de prensa de Mourinho y "
+                "Courtois , que tendrá lugar alrededor de las 13:00 (franja peninsular).") +
+        _entree(2, datetime(2026, 11, 23, 11, 11), "¡Habla Courtois!", "Está prevista para alrededor de las 13:00 (franja peninsular)."))
+_d27 = _entree(3, datetime(2026, 11, 26, 22, 31), "", "Bienvenidos a la rueda de prensa de José Mourinho. El partido, el sábado a las 21:00.")
+_vraie_page = commun.lire_page
+try:
+    for _page, _utc, _attendu in ((_d23, datetime(2026, 11, 23, 9, 30), datetime(2026, 11, 23, 12, 0)),
+                                  (_d27, datetime(2026, 11, 27, 7, 0), None)):
+        commun.lire_page = lambda u, _page=_page: '<a href="https://as.com/futbol/rueda-de-prensa-x-d/">' if u == c.LISTE_AS else _page
+        assert c.heure_annoncee_as(_utc) == _attendu, (c.heure_annoncee_as(_utc), _attendu)
+    # lancement toujours avant l'entraînement (le calendrier le retire dès qu'il commence) ; l'heure annoncée cale l'attente
+    commun.lire_page = lambda u: '<a href="https://as.com/futbol/rueda-de-prensa-x-d/">' if u == c.LISTE_AS else _d23
+    _cal = ('"dateTime":"2026-11-23T10:30:00.000Z","dateTxt":null,"eventLocation":"Ciudad Real Madrid",'
+            '"tv":{"html":"\\u003Cp>Rueda de prensa: sí, después del entrenamiento.\\u003C/p>"}')
+    _etat, c.lire_etat = c.lire_etat, lambda: []
+    _actif, calendrier.direct_actif = calendrier.direct_actif, lambda w="": False
+    try:
+        assert c.a_lancer(datetime(2026, 11, 23, 9, 30), page=_cal) == "auto 2026-11-23T12:00:00", "heure de la conférence"
+        commun.lire_page = lambda u: '<a href="https://as.com/futbol/rueda-de-prensa-x-d/">' if u == c.LISTE_AS else _d27
+        assert c.a_lancer(datetime(2026, 11, 23, 9, 30), page=_cal) == "auto 2026-11-23T10:30:00", "sans heure : l'entraînement"
+    finally:
+        c.lire_etat, calendrier.direct_actif = _etat, _actif
+finally:
+    commun.lire_page = _vraie_page
+print("OK heure annoncée par AS")
+
 # page de liste d'AS refusée (403 aux adresses de GitHub, 28 nov.) : relue via Bright Data
 import commun
 import match
 import urllib.error
 vrais_liste = (commun.lire_page, match.bright_data, c.lire_direct)
 try:
+    # page du direct : lecture simple d'abord, Bright Data seulement si AS la refuse
+    _direct = '<div id="' + "a" * 32 + '" data-sort-time="1795000000000" class="ev-unit"><p class="ev-title">¿Q?</p><p>R</p></div>'
+    bd = []
+    match.bright_data = lambda url: bd.append(url) or _direct
+    commun.lire_page = lambda url: _direct
+    assert vrai_lire_direct("https://as.com/x-d/")[0][2] == "¿Q?" and not bd, "lecture simple : pas de Bright Data"
+    commun.lire_page = lambda url: (_ for _ in ()).throw(urllib.error.HTTPError(url, 403, "Forbidden", None, None))
+    assert vrai_lire_direct("https://as.com/x-d/")[0][2] == "¿Q?" and bd == ["https://as.com/x-d/"], "refusée : Bright Data"
     def refus(url):
         raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
     commun.lire_page = refus
