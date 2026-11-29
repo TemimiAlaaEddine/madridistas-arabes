@@ -1062,8 +1062,9 @@ def declarations_adversaire(utc=None, chemin=DB):
         matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
+    depuis = CONFIG.get("adversaire_depuis", "")  # mise en service : pas les déclarations d'Alavés du 28 nov. (choix de l'utilisateur)
     clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
-             if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
+             if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24) and m["debut"] >= depuis
              for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
     con = db(chemin)
     sortie = []
