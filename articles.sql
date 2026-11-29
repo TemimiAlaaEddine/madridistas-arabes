@@ -7,7 +7,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',16,172234,19521);
 INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',8,92209,8789);
 INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',6,58473,4727);
 INSERT INTO "appels_claude" VALUES('2026-11-29T11','sonnet',5,57800,6591);
-INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',5,55190,5777);
+INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',6,63343,5869);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13114,6 +13114,7 @@ INSERT INTO "decisions" VALUES(119,'2026-11-29T12:15:55','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(120,'2026-11-29T12:21:04','POST_MATCH_24H','https://www.footmercato.net/a9021876619700855556-real-madrid-un-journaliste-espagnol-recadre-sechement-arda-guler','Foot Mercato','Real Madrid : un journaliste espagnol recadre sèchement Arda Güler','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(121,'2026-11-29T12:31:17','POST_MATCH_24H','https://as.com/futbol/videos/tenaglia-desvela-lo-primero-que-hara-al-llegar-a-casa-con-la-camiseta-de-mbappe-no-se-lava-va-directa-f202611-v/','AS','Tenaglia desvela lo primero que hará al llegar a casa con la camiseta de Mbappé: “No se lava, va directa...”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(122,'2026-11-29T12:31:17','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Maladresse-ou-malediction-avec-un-troisieme-echec-consecutif-dans-l-exercice-face-au-psg-le-fc-lorient-semble-maudit-sur-penalty/1747163#at_medium=RSS_feeds','L''Equipe','Maladresse ou malédiction ? Avec un troisième échec consécutif dans l''exercice face au PSG, le FC Lorient semble maudit sur penalty',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(123,'2026-11-29T12:41:02','POST_MATCH_24H','https://www.vi.nl/video/197-real-madrid-duels-mourinho-evenaart-beenhakker','Voetbal International','197 Real Madrid-duels: Mourinho evenaart Beenhakker',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17949,4 +17950,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Jose-mourin
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9021876619700855556-real-madrid-un-journaliste-espagnol-recadre-sechement-arda-guler','Real Madrid : un journaliste espagnol recadre sèchement Arda Güler','2026-11-29T12:21:29');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Maladresse-ou-malediction-avec-un-troisieme-echec-consecutif-dans-l-exercice-face-au-psg-le-fc-lorient-semble-maudit-sur-penalty/1747163#at_medium=RSS_feeds','Maladresse ou malédiction ? Avec un troisième échec consécutif dans l''exercice face au PSG, le FC Lorient semble maudit sur penalty','2026-11-29T12:31:17');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/tenaglia-desvela-lo-primero-que-hara-al-llegar-a-casa-con-la-camiseta-de-mbappe-no-se-lava-va-directa-f202611-v/','Tenaglia desvela lo primero que hará al llegar a casa con la camiseta de Mbappé: “No se lava, va directa...”','2026-11-29T12:31:36');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/197-real-madrid-duels-mourinho-evenaart-beenhakker','197 Real Madrid-duels: Mourinho evenaart Beenhakker','2026-11-29T12:41:02');
 COMMIT;
