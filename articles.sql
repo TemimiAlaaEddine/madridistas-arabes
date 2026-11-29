@@ -4,7 +4,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T05','sonnet',3,30841,4361);
 INSERT INTO "appels_claude" VALUES('2026-11-29T06','sonnet',2,22577,3171);
 INSERT INTO "appels_claude" VALUES('2026-11-29T07','sonnet',6,71266,11356);
 INSERT INTO "appels_claude" VALUES('2026-11-29T08','sonnet',16,172234,19521);
-INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',2,24074,4018);
+INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',3,32018,4219);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13066,6 +13066,7 @@ INSERT INTO "decisions" VALUES(102,'2026-11-29T08:45:59','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(103,'2026-11-29T08:51:03','POST_MATCH_24H','https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','AS','Cisma con Vinicius','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(104,'2026-11-29T08:55:58','POST_MATCH_24H','https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','AS','Cisma con Vinicius','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(105,'2026-11-29T09:01:29','POST_MATCH_24H','https://www.footmercato.net/a6783993062769091495-real-madrid-vinicius-jr-est-en-train-dentrainer-jose-mourinho-dans-sa-chute','Foot Mercato','Real Madrid : Vinicius Jr est en train d’entraîner José Mourinho dans sa chute !','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(106,'2026-11-29T09:05:57','POST_MATCH_24H','https://www.hln.be/primera-division/zegereeks-van-thibaut-courtois-en-tienkoppig-real-madrid-komt-tot-een-eind-koninklijke-gaat-de-boot-in-na-blunders-van-dean-huijsen~a7cad3c8/','HLN','Zegereeks van Thibaut Courtois en tienkoppig Real Madrid komt tot een eind: ‘Koninklijke’ gaat de boot in na blunders van Dean Huijsen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -17874,4 +17875,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-cabreo-de-mou-en-la-ba
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5311328760505833231-real-madrid-tv-dezingue-larbitrage-apres-la-defaite-face-a-alaves','Real Madrid TV dézingue l’arbitrage après la défaite face à Alavés','2026-11-29T08:31:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/cisma-con-vinicius-f202611-n/','Cisma con Vinicius','2026-11-29T08:56:28');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6783993062769091495-real-madrid-vinicius-jr-est-en-train-dentrainer-jose-mourinho-dans-sa-chute','Real Madrid : Vinicius Jr est en train d’entraîner José Mourinho dans sa chute !','2026-11-29T09:02:00');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/zegereeks-van-thibaut-courtois-en-tienkoppig-real-madrid-komt-tot-een-eind-koninklijke-gaat-de-boot-in-na-blunders-van-dean-huijsen~a7cad3c8/','Zegereeks van Thibaut Courtois en tienkoppig Real Madrid komt tot een eind: ‘Koninklijke’ gaat de boot in na blunders van Dean Huijsen','2026-11-29T09:05:57');
 COMMIT;
