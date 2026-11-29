@@ -8,7 +8,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T09','sonnet',8,92209,8789);
 INSERT INTO "appels_claude" VALUES('2026-11-29T10','sonnet',6,58473,4727);
 INSERT INTO "appels_claude" VALUES('2026-11-29T11','sonnet',5,57800,6591);
 INSERT INTO "appels_claude" VALUES('2026-11-29T12','sonnet',6,63343,5869);
-INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',11,130525,18378);
+INSERT INTO "appels_claude" VALUES('2026-11-29T13','sonnet',12,138853,18382);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13152,6 +13152,7 @@ INSERT INTO "decisions" VALUES(127,'2026-11-29T13:11:24','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(128,'2026-11-29T13:16:18','POST_MATCH_24H','https://www.footmercato.net/a8148369611249490997-mercato-3-cadors-europeens-viennent-de-se-positionner-sur-nico-paz','Foot Mercato','Mercato : 3 cadors européens viennent de se positionner sur Nico Paz','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(129,'2026-11-29T13:25:49','POST_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/las-criticas-que-recibio-federico-valverde-la-prensa-espanola-la-inesperada-derrota-real-madrid-deportivo-alaves-laliga-espana-n6065526','El Observador','Las críticas que recibió Federico Valverde de la prensa española tras la inesperada derrota de Real Madrid ante Deportivo Alavés por LaLiga de España','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(130,'2026-11-29T13:51:06','POST_MATCH_24H','https://www.footmercato.net/a5169439529488381776-real-madrid-la-mise-au-point-de-jude-bellingham-apres-son-expulsion-pour-simulation','Foot Mercato','Real Madrid : la mise au point de Jude Bellingham après son expulsion pour simulation','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(131,'2026-11-29T13:55:57','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Une-composition-marseillaise-sans-surprise-pour-son-deplacement-a-auxerre/1747171#at_medium=RSS_feeds','L''Equipe','Une composition marseillaise sans surprise pour son déplacement à Auxerre',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18006,4 +18007,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-mourinho-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8148369611249490997-mercato-3-cadors-europeens-viennent-de-se-positionner-sur-nico-paz','Mercato : 3 cadors européens viennent de se positionner sur Nico Paz','2026-11-29T13:16:45');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/las-criticas-que-recibio-federico-valverde-la-prensa-espanola-la-inesperada-derrota-real-madrid-deportivo-alaves-laliga-espana-n6065526','Las críticas que recibió Federico Valverde de la prensa española tras la inesperada derrota de Real Madrid ante Deportivo Alavés por LaLiga de España','2026-11-29T13:26:20');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5169439529488381776-real-madrid-la-mise-au-point-de-jude-bellingham-apres-son-expulsion-pour-simulation','Real Madrid : la mise au point de Jude Bellingham après son expulsion pour simulation','2026-11-29T13:51:33');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Une-composition-marseillaise-sans-surprise-pour-son-deplacement-a-auxerre/1747171#at_medium=RSS_feeds','Une composition marseillaise sans surprise pour son déplacement à Auxerre','2026-11-29T13:55:57');
 COMMIT;
