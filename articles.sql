@@ -15,6 +15,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-29T16','sonnet',5,58880,8573);
 INSERT INTO "appels_claude" VALUES('2026-11-29T17','sonnet',7,76112,563);
 INSERT INTO "appels_claude" VALUES('2026-11-29T18','sonnet',6,77218,12774);
 INSERT INTO "appels_claude" VALUES('2026-11-29T19','sonnet',5,59996,3579);
+INSERT INTO "appels_claude" VALUES('2026-11-29T20','sonnet',2,25624,625);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13249,6 +13250,7 @@ INSERT INTO "decisions" VALUES(154,'2026-11-29T18:21:03','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(155,'2026-11-29T19:11:03','POST_MATCH_24H','https://www.footmercato.net/a5985578960367071737-liga-la-menace-raphinha-plane-au-dessus-de-kylian-mbappe','Foot Mercato','Liga : la menace Raphinha plane au-dessus de Kylian Mbappé','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(156,'2026-11-29T19:31:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/okeke-sarr-entran-en-lista-15-maximos-taponadores-acb-junto-tavares_347205_102.html','Defensa Central','Okeke y Sarr entran en la lista de los 15 máximos taponadores de la ACB junto a Tavares',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(157,'2026-11-29T19:41:15','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-ha-visto-3-tarjetas-rojas-en-14-jornadas-ligas-es-tercer-equipo-con-mas-expulsiones-esta-temporada_347215_102.html','Defensa Central','El Madrid ha visto 3 tarjetas rojas en 14 jornadas de Ligas y es el tercer equipo con más expulsiones esta temporada','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(158,'2026-11-29T20:01:33','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-bernardo-silva-son-dos-factores-afectan-decision-nico-paz-sobre-su-vuelta-madrid_347199_102.html','Defensa Central','Arda Güler y Bernardo Silva son dos factores que afectan a la decisión de Nico Paz sobre su vuelta al Madrid','info',1,0,1,0,0,4,'IGNORE','déjà publiée','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18152,4 +18154,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/brahim
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5985578960367071737-liga-la-menace-raphinha-plane-au-dessus-de-kylian-mbappe','Liga : la menace Raphinha plane au-dessus de Kylian Mbappé','2026-11-29T19:11:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/okeke-sarr-entran-en-lista-15-maximos-taponadores-acb-junto-tavares_347205_102.html','Okeke y Sarr entran en la lista de los 15 máximos taponadores de la ACB junto a Tavares','2026-11-29T19:31:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-ha-visto-3-tarjetas-rojas-en-14-jornadas-ligas-es-tercer-equipo-con-mas-expulsiones-esta-temporada_347215_102.html','El Madrid ha visto 3 tarjetas rojas en 14 jornadas de Ligas y es el tercer equipo con más expulsiones esta temporada','2026-11-29T19:41:40');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-bernardo-silva-son-dos-factores-afectan-decision-nico-paz-sobre-su-vuelta-madrid_347199_102.html','Arda Güler y Bernardo Silva son dos factores que afectan a la decisión de Nico Paz sobre su vuelta al Madrid','2026-11-29T20:01:39');
 COMMIT;
