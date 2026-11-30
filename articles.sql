@@ -28,7 +28,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
 INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',6,49824,6978);
 INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',5,39272,827);
 INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
-INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',1,6342,56);
+INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',2,12670,112);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13348,6 +13348,7 @@ INSERT INTO "decisions" VALUES(195,'2026-11-30T09:06:27','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(196,'2026-11-30T09:06:27','WEEK_MODE','https://www.marca.com/tiramillas/politica/elecciones-generales/2026/11/30/alberto-nunez-feijoo-desata-jude-bellingham-primera-reaccion-ganar-elecciones-29n-noche-historia.html','Marca','Alberto Núñez Feijóo se desata a lo Jude Bellingham en su primera reacción tras ganar las elecciones del 29N: “Una noche para la historia”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(197,'2026-11-30T09:51:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/calendario-se-empina-madrid-en-diciembre-san-sebastian-coruna-6-partidos-en-total_347231_102.html','Defensa Central','El calendario se empina para el Madrid en diciembre: de San Sebastián a La Coruña y 6 partidos en total','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(198,'2026-11-30T10:16:06','WEEK_MODE','https://as.com/futbol/videos/valdano-llega-con-el-veredicto-final-al-penalti-anulado-a-bellingham-la-primera-frase-que-dice-es-una-de-sus-genialidades-f202611-v/','AS','Valdano llega con el veredicto ‘final’ al penalti anulado a Bellingham: la primera frase que dice es una de sus genialidades','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(199,'2026-11-30T10:25:50','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/no-puedes-insistir-en-lo-que-hizo-fracasar-a-los-ultimos-entrenadores-mourinho-en-el-foco-tras-la-ultima-derrota-del-madrid-en-liga-cadena-ser/','Cadena SER','"No puedes insistir en lo que hizo fracasar a los últimos entrenadores": Mourinho, en el foco tras la última derrota del Madrid en Liga','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18316,4 +18317,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/tiramillas/politica/elecciones-g
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116045/bellingham-suspended-for-wednesdays-match-against-real-sociedad','Bellingham suspended for Wednesday’s match against Real Sociedad','2026-11-30T09:06:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/calendario-se-empina-madrid-en-diciembre-san-sebastian-coruna-6-partidos-en-total_347231_102.html','El calendario se empina para el Madrid en diciembre: de San Sebastián a La Coruña y 6 partidos en total','2026-11-30T09:51:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/valdano-llega-con-el-veredicto-final-al-penalti-anulado-a-bellingham-la-primera-frase-que-dice-es-una-de-sus-genialidades-f202611-v/','Valdano llega con el veredicto ‘final’ al penalti anulado a Bellingham: la primera frase que dice es una de sus genialidades','2026-11-30T10:16:06');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/no-puedes-insistir-en-lo-que-hizo-fracasar-a-los-ultimos-entrenadores-mourinho-en-el-foco-tras-la-ultima-derrota-del-madrid-en-liga-cadena-ser/','"No puedes insistir en lo que hizo fracasar a los últimos entrenadores": Mourinho, en el foco tras la última derrota del Madrid en Liga','2026-11-30T10:25:50');
 COMMIT;
