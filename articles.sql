@@ -24,7 +24,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T01','sonnet',2,20490,3955);
 INSERT INTO "appels_claude" VALUES('2026-11-30T02','sonnet',2,20369,2923);
 INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
 INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',7,59378,4761);
-INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',1,6216,109);
+INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13121,6 +13121,13 @@ INSERT INTO "articles" VALUES(1077,'2026-11-30T05:05:58','debats','لا عقوب
 في نظر الكاتب، يرى المدرب البرتغالي أن لاعبيه فعلوا كل ما بوسعهم للفوز، وأن الوقت ليس وقت الإشارة إلى أحد. يريد أن يقف إلى جانبهم ويمنحهم الثقة ليعودوا بسرعة، وأن يحلّل الفريق أخطاءه ويطوي الصفحة بدل البحث عن مسؤول. وبعد المباراة تحمّل مورينيو المسؤولية علنًا: «المسؤولية مسؤوليتي، والقرارات قراراتي»، وقال إنه لم يرَ لاعبًا أفضل من البقية في الأداء الجماعي.
 
 ويقرّ المدرب، بحسب المقال، بما يجب إصلاحه، وأوله غياب النضارة البدنية وقلة الحضور في منطقة الجزاء أمام ألافيس. وتأتي مواجهة ريال سوسيداد فرصةً أولى لترجمة الرسالة داخل الملعب، بشخصية وحدّة وصورة مختلفة تمامًا. وكما قال: «خسرنا نقاطًا ما كان يجوز أن نخسرها، لكن الحياة تستمر وغدًا أعمل». بلا دراما ولا لوم.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/11/30/mourinho-cierra-filas-castigos-reproches.html','Mourinho cierra filas: ni castigos ni reproches','info','["mourinho"]','','','mourinho','مورينيو لا يريد مذنبين بعد ألافيس، بل مجموعة موحّدة تطوي الصفحة وتركّز على المباراة المقبلة','[]','{"fr": "Mourinho ferme les rangs après Alavés : ni sanctions ni reproches", "en": "Mourinho closes ranks after Alavés: no punishments, no blame", "es": "Mourinho cierra filas tras el Alavés: ni castigos ni reproches"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/29/6b0c92c770075.jpeg','[]');
+INSERT INTO "articles" VALUES(1078,'2026-11-30T05:44:46','actus','«لو لمسك لذهبت إلى المستشفى»: ما قاله مبابي لحارس ألافيس','كاميرات «DAZN» دخلت أرض الملعب وغرفة الاستراحة في مباراة البرنابيو. التقطت جدالًا حادًا مع الحارس، وتحذيرًا من الحكم لغولر، وحوارًا بين مبابي وكوناتي.','بثّت «DAZN» ما دار بين مبابي وحارس ألافيس سيفيرا خلال خسارة ريال مدريد 1-2 في البرنابيو، بحسب «آس». في الدقيقة 74 سقط سيفيرا محتجًا على احتكاك مع كوناتي عند ركنية، فاعترض مبابي قائلًا: «لم يلمسك. لو لمسك لانتهى بك الأمر في المستشفى».
+
+انتهت اللقطة ببطاقة صفراء لكوناتي، وأخرى لبيلينغهام بسبب الاحتجاج، وثالثة لسيفيرا لأنه واجه لاعبي الريال. لم يتطور الأمر، وفي نهاية المباراة تعانق الحارس وكوناتي بعدما شرح له المدافع أنه لمسه بيده فقط أثناء اللعب.
+
+لقطة أخرى لأردا غولر، الذي بدا منزعجًا من الحكم لأنه تجاهل أكثر من خطأ طالب به. ردّ سوتو غرادو محذرًا: «هذه آخر مرة تفعل فيها هذا». وتدخل لاعبو دكة البدلاء لتهدئة مورينيو الذي لم يفهم تعامل الحكم مع لاعبه.
+
+وفي استراحة ما بين الشوطين، التقطت الكاميرات حديثًا بين مبابي وكوناتي عن هدف ألافيس الأول. قال مبابي إنه ظنّ أن المدافع أبعد الكرة وإنها انحرفت قليلًا، فأجابه كوناتي بأنه انزلق. كما سُمع توني مارتينيز يقول إن الهدف له، لكنه رأى ماريانو يحتفل به فترك له الاحتفال.','Daniel López','دانييل لوبيز','AS','es','https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/','Mbappé: “Si te toca, terminas en el hospital”','info','["mbappe", "konate", "bellingham", "guler", "mourinho"]','','','mbappe','كاميرات DAZN التقطت مبابي يقول لحارس ألافيس سيفيرا إن كوناتي لم يلمسه، وإنه لو لمسه لانتهى في المستشفى.','[]','{"fr": "Mbappé au gardien d''Alavés : « S''il te touche, tu finis à l''hôpital »", "en": "Mbappé to the Alavés keeper: \"If he touches you, you end up in hospital\"", "es": "Mbappé al portero del Alavés: \"Si te toca, terminas en el hospital\""}','https://img.asmedia.epimg.net/resizer/v2/NRS3OQHRYFJVFCPETZJ7JRI7SA.jpg?auth=307d13ece48078da4f24fe672371f1054de754d6c9cef0c5ad379ed6670f55ef&width=1472&height=828&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -13305,6 +13312,8 @@ INSERT INTO "decisions" VALUES(178,'2026-11-30T05:41:13','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(179,'2026-11-30T05:51:16','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/hat-trick-soto-grado.html','Marca','El ''hat-trick'' de Soto Grado','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(180,'2026-11-30T06:01:39','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/11/30/vinicius-patata-caliente.html','Marca','Vinicius, patata caliente','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(181,'2026-11-30T06:01:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','Defensa Central','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(182,'2026-11-30T06:31:28','WEEK_MODE','https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/','AS','Mbappé: “Si te toca, terminas en el hospital”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(183,'2026-11-30T06:31:28','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/no-entiende-el-futbol-moderno-la-derrota-del-real-madrid-ante-el-alaves-reabre-el-debate-sobre-mbappe-cadena-ser/','Cadena SER','"No entiende el fútbol moderno": la derrota del Real Madrid ante el Alavés reabre el debate sobre Mbappé','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14062,6 +14071,7 @@ INSERT INTO "liens_x" VALUES('12286037','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12288515','https://x.com/ElMadridistAlaa/status/2127216437823770913','2026-11-30T01:41:35.512Z');
 INSERT INTO "liens_x" VALUES('12288815','https://x.com/ElMadridistAlaa/status/2127221588928213191','2026-11-30T02:02:03.690Z');
 INSERT INTO "liens_x" VALUES('12291445','https://x.com/ElMadridistAlaa/status/2127269286632927390','2026-11-30T05:11:35.673Z');
+INSERT INTO "liens_x" VALUES('12292601','https://x.com/ElMadridistAlaa/status/2127289543078674633','2026-11-30T06:32:05.235Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -14806,6 +14816,7 @@ INSERT INTO "page_facebook" VALUES(1074,'2026-11-29T23:02:15','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1075,'2026-11-30T01:41:37','1443899325477551_122117022465544862');
 INSERT INTO "page_facebook" VALUES(1076,'2026-11-30T02:02:06','1443899325477551_122117029839544862');
 INSERT INTO "page_facebook" VALUES(1077,'2026-11-30T05:11:39','1443899325477551_122117099871544862');
+INSERT INTO "page_facebook" VALUES(1078,'2026-11-30T06:32:06','1443899325477551_122117134323544862');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -15760,6 +15771,7 @@ INSERT INTO "threads" VALUES(1074,'["🧠 قراءة | 27 مراوغة ناجح�
 INSERT INTO "threads" VALUES(1075,'["🔄 ميركاتو | نيكو باز يميل إلى البقاء في كومو الصيف المقبل\n\nلريال مدريد خيار إعادة شراء بـ80 مليون يورو، لكنه صالح في 2027 فقط، وآرسنال وليفربول وتوتنهام مهتمة باللاعب.\n\n🟡 مفاوضات\n(مانيجينغ مدريد)\n\nكومو فاز على يوفنتوس 3-0 يوم الأحد. سجّل باز هدفًا من ركلة حرة وصنع آخر، وتصدّر المباراة بخمس تسديدات.\n\nمانشستر يونايتد حدّد باز كأحد البدائل إن رحل برونو فيرنانديش، وبوتشيتينو واللاعب يتشاركان الوكالة نفسها.\n\nلكنّ يونايتد قد لا يكون خياره الأول، ولعب دوري الأبطال سيؤثر في قراره.\n\n#نيكو_باز #ريال_مدريد", "✍️ مهدي حسن | Managing Madrid\n🔗 المصدر: https://www.managingmadrid.com/real-madrid-cf-transfer-talk/116030/nico-paz-continues-to-dazzle-serie-a-amidst-strong-interest-from-the-premier-league"]','immédiat','2026-11-30T01:41:28','12288515','2026-11-30T01:41:33');
 INSERT INTO "threads" VALUES(1076,'["📰 خبر | رحلتان متتاليتان إلى الباسك لأول مرة منذ 1985\n\nأنويتا يوم الأربعاء 2 ديسمبر، ثم سان ماميس يوم الأحد 6 ديسمبر.\n\n(مانيجينغ مدريد)\n\nفي 1985 زار الفريق الملكي سوسيداد وأتلتيك بفارق أربعة أيام.\n\nفاز 3-0 على سوسيداد في الدوري، ثم خسر 0-2 في بلباو بعد التمديد في إياب كأس الملك، رغم تقدمه 1-0 من الذهاب.\n\nأما آخر مرة جاءت فيها المباراتان في الدوري فكانت في مارس 1944.\n\nخسر مدريد 2-1 في أتوتشا، ثم فاز 2-1 في سان ماميس بعد أسبوع.\n\n#ريال_مدريد", "✍️ مهدي حسن | Managing Madrid\n🔗 المصدر: https://www.managingmadrid.com/real-madrid-cf-history/116041/back-to-back-in-the-basque-country-for-the-first-time-since-1985"]','immédiat','2026-11-30T02:01:52','12288815','2026-11-30T02:02:02');
 INSERT INTO "threads" VALUES(1077,'["🔥 نقاش | هل يكفي أن يحمي مورينيو لاعبيه بعد السقوط أمام ألافيس؟\n\nلا عقوبات ولا لوم في ريال مدريد، والمدرب يطلب من الجميع طيّ الصفحة قبل مواجهة ريال سوسيداد.\n\n(خويل ديل ريو - ماركا)\n\nيرى ديل ريو أن مورينيو لا يغيّر خارطة طريقه: الأهداف نفسها، والثقة نفسها في المجموعة، والرهان على وحدة غرفة الملابس.\n\nفي نظره، المدرب مقتنع بأن لاعبيه فعلوا كل ما بوسعهم للفوز، ولذلك لا يرى وقتًا للإشارة إلى أحد.\n\nبعد المباراة تحمّل مورينيو المسؤولية علنًا: «المسؤولية مسؤوليتي، والقرارات قراراتي».\n\nيعرف المدرب ما يجب إصلاحه: غياب النضارة البدنية وقلة الحضور في منطقة الجزاء أمام ألافيس. لكنه لا يريد أن يتحول التحليل إلى بحث عن مذنبين.\n\nريال سوسيداد هي الفرصة الأولى لترجمة الرسالة: شخصية وحدّة وصورة مختلفة تمامًا عمّا قدّمه الفريق أمام ألافيس.\n\nهل هذا هو الخطاب المناسب الآن؟\nما رأيكم؟ 👇", "✍️ خويل ديل ريو | Marca\n🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/11/30/mourinho-cierra-filas-castigos-reproches.html"]','immédiat','2026-11-30T05:11:25','12291445','2026-11-30T05:11:33');
+INSERT INTO "threads" VALUES(1078,'["📰 خبر | مبابي لحارس ألافيس: «لو لمسك لانتهى بك الأمر في المستشفى»\n\nكاميرات DAZN التقطت الحوار في الدقيقة 74، بعد سقوط سيفيرا إثر احتكاك مع كوناتي عند ركنية.\n\n(آس)\n\nانتهت اللقطة بصفراء لكوناتي وبيلينغهام وسيفيرا. وفي نهاية المباراة تعانق الحارس والمدافع، بعدما شرح له كوناتي أنه لمسه بيده فقط.\n\nغولر احتج على تجاهل أخطاء طالب بها، فردّ الحكم سوتو غرادو: «هذه آخر مرة تفعل فيها هذا». وتدخل لاعبو الدكة لتهدئة مورينيو.\n\n#ريال_مدريد_ألافيس #الليغا", "✍️ دانييل لوبيز | AS\n🔗 المصدر: https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/"]','immédiat','2026-11-30T06:31:52','12292601','2026-11-30T06:32:03');
 CREATE TABLE tweets_match (debut TEXT, cle TEXT, typefully TEXT, PRIMARY KEY (debut, cle));
 INSERT INTO "tweets_match" VALUES('2026-11-28T20:00:00','fin','12264112');
 CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT, PRIMARY KEY (jour, journal));
@@ -15792,7 +15804,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T06:11:02');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T06:31:53');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18245,4 +18257,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-otro-siempre-yo-de-gu
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/hat-trick-soto-grado.html','El ''hat-trick'' de Soto Grado','2026-11-30T05:51:24');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/11/30/vinicius-patata-caliente.html','Vinicius, patata caliente','2026-11-30T06:01:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','2026-11-30T06:01:39');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/no-entiende-el-futbol-moderno-la-derrota-del-real-madrid-ante-el-alaves-reabre-el-debate-sobre-mbappe-cadena-ser/','"No entiende el fútbol moderno": la derrota del Real Madrid ante el Alavés reabre el debate sobre Mbappé','2026-11-30T06:31:28');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/','Mbappé: “Si te toca, terminas en el hospital”','2026-11-30T06:31:52');
 COMMIT;
