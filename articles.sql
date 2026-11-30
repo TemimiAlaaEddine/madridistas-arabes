@@ -31,6 +31,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
 INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',9,72280,2597);
 INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',7,52765,3611);
 INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
+INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',1,6424,56);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13386,6 +13387,7 @@ INSERT INTO "decisions" VALUES(214,'2026-11-30T12:01:44','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(215,'2026-11-30T12:20:58','WEEK_MODE','https://www.marca.com/futbol/primera-division/2026/11/30/laliga-pone-horario-regreso-real-madrid-riazor-barca-real-sociedad.html','Marca','LaLiga pone horario al regreso del Real Madrid a Riazor y al Barça-Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(216,'2026-11-30T12:25:54','WEEK_MODE','https://as.com/futbol/el-madrid-recurre-con-la-imagen-no-ensenada-en-el-var-y-pocas-esperanzas-f202611-n/','AS','El Madrid recurre con la imagen no enseñada en el VAR y pocas esperanzas','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(217,'2026-11-30T12:25:54','WEEK_MODE','https://cadenaser.com/cataluna/2026/11/30/sique-rodriguez-el-barca-ha-marcat-22-gols-mes-que-el-madrid-de-vinicius-mbappe-bellingham-i-diomande-sercat/','Cadena SER','Sique Rodríguez: "El Barça ha marcat 22 gols més que el Madrid de Vinicius, Mbappé, Bellingham i Diomande"','opinion',1,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(218,'2026-11-30T13:01:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-mourinho-iguala-33-puntos-madrid-xabi-alonso-14-jornadas-liga-marca-mas-goles-pero-suma-mas-derrotas_347234_102.html','Defensa Central','El Madrid de Mourinho iguala los 33 puntos del Madrid de Xabi Alonso tras 14 jornadas de Liga: marca más goles, pero suma más derrotas','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18380,4 +18382,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/re
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/11/30/laliga-pone-horario-regreso-real-madrid-riazor-barca-real-sociedad.html','LaLiga pone horario al regreso del Real Madrid a Riazor y al Barça-Real Sociedad','2026-11-30T12:20:58');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/11/30/sique-rodriguez-el-barca-ha-marcat-22-gols-mes-que-el-madrid-de-vinicius-mbappe-bellingham-i-diomande-sercat/','Sique Rodríguez: "El Barça ha marcat 22 gols més que el Madrid de Vinicius, Mbappé, Bellingham i Diomande"','2026-11-30T12:25:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-madrid-recurre-con-la-imagen-no-ensenada-en-el-var-y-pocas-esperanzas-f202611-n/','El Madrid recurre con la imagen no enseñada en el VAR y pocas esperanzas','2026-11-30T12:26:17');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-mourinho-iguala-33-puntos-madrid-xabi-alonso-14-jornadas-liga-marca-mas-goles-pero-suma-mas-derrotas_347234_102.html','El Madrid de Mourinho iguala los 33 puntos del Madrid de Xabi Alonso tras 14 jornadas de Liga: marca más goles, pero suma más derrotas','2026-11-30T13:01:38');
 COMMIT;
