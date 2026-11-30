@@ -36,7 +36,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',6,56154,7023);
 INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',5,32594,644);
 INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
-INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',1,6549,56);
+INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',2,13066,112);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13444,6 +13444,7 @@ INSERT INTO "decisions" VALUES(244,'2026-11-30T16:56:06','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(245,'2026-11-30T17:26:01','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/11/30/mbappe-posa-com-trofeu-de-artilheiro-da-laliga-confira.ghtml','ge.globo','Mbappé posa com troféu de artilheiro da LaLiga; confira','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(246,'2026-11-30T17:26:01','WEEK_MODE','https://www.relevo.com/podcast/segunda-jugada-episodio-9-laliga.html','Relevo','‘Segunda Jugada’ (ep. 9): ¿puede decidirse LaLiga esta semana?','opinion',1,1,1,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(247,'2026-11-30T18:01:35','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-pierde-gol-lejos-bernabeu-afronta-dos-partidos-liga-seguidos-fuera-su-media-baja-2-tantos-por-encuentro_347252_102.html','Defensa Central','El Madrid pierde gol lejos del Bernabéu y afronta dos partidos de Liga seguidos fuera: su media baja a 2 tantos por encuentro','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(248,'2026-11-30T18:41:19','WEEK_MODE','https://www.marca.com/radio/2026/11/30/matias-prats-carga-mourinho-excusas-son-lamentables-mal-deportista.html','Marca','Matías Prats carga contra Mourinho: “Sus excusas son lamentables, de mal deportista”','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18479,4 +18480,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-agenda-2030-del-madri
 INSERT INTO "vus" VALUES('https://www.relevo.com/podcast/segunda-jugada-episodio-9-laliga.html','‘Segunda Jugada’ (ep. 9): ¿puede decidirse LaLiga esta semana?','2026-11-30T17:26:02');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/11/30/mbappe-posa-com-trofeu-de-artilheiro-da-laliga-confira.ghtml','Mbappé posa com troféu de artilheiro da LaLiga; confira','2026-11-30T17:26:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-pierde-gol-lejos-bernabeu-afronta-dos-partidos-liga-seguidos-fuera-su-media-baja-2-tantos-por-encuentro_347252_102.html','El Madrid pierde gol lejos del Bernabéu y afronta dos partidos de Liga seguidos fuera: su media baja a 2 tantos por encuentro','2026-11-30T18:01:35');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/matias-prats-carga-mourinho-excusas-son-lamentables-mal-deportista.html','Matías Prats carga contra Mourinho: “Sus excusas son lamentables, de mal deportista”','2026-11-30T18:41:19');
 COMMIT;
