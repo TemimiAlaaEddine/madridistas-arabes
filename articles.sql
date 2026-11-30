@@ -30,6 +30,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',5,39272,827);
 INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
 INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',9,72280,2597);
 INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',7,52765,3611);
+INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',1,6350,92);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13374,6 +13375,7 @@ INSERT INTO "decisions" VALUES(210,'2026-11-30T11:11:15','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(211,'2026-11-30T11:25:52','WEEK_MODE','https://www.footmercato.net/a2117661120558405513-le-deportivo-alaves-se-moque-du-real-madrid','Foot Mercato','Le Deportivo Alavés se moque du Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(212,'2026-11-30T11:36:01','WEEK_MODE','https://as.com/futbol/primera/raphinha-volvio-a-sacar-el-martillo-f202611-n/','AS','Raphinha volvió a sacar el martillo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(213,'2026-11-30T11:55:55','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/el-gol-de-mijatovic-que-acabo-con-32-anos-de-espera-asi-volvio-el-real-madrid-a-la-cima-de-europa-cadena-ser/','Cadena SER','El gol de Mijatovic que acabó con 32 años de espera: así volvió el Real Madrid a la cima de Europa','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(214,'2026-11-30T12:01:44','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/real-madrid-recurre-segunda-amarilla-bellingham.html','Marca','El Real Madrid recurre la segunda amarilla a Bellingham',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18361,4 +18363,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nueva-euroliga-t
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2117661120558405513-le-deportivo-alaves-se-moque-du-real-madrid','Le Deportivo Alavés se moque du Real Madrid','2026-11-30T11:25:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/raphinha-volvio-a-sacar-el-martillo-f202611-n/','Raphinha volvió a sacar el martillo','2026-11-30T11:36:01');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/el-gol-de-mijatovic-que-acabo-con-32-anos-de-espera-asi-volvio-el-real-madrid-a-la-cima-de-europa-cadena-ser/','El gol de Mijatovic que acabó con 32 años de espera: así volvió el Real Madrid a la cima de Europa','2026-11-30T11:56:20');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/real-madrid-recurre-segunda-amarilla-bellingham.html','El Real Madrid recurre la segunda amarilla a Bellingham','2026-11-30T12:01:44');
 COMMIT;
