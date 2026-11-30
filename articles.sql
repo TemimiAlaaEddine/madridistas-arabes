@@ -23,7 +23,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T00','sonnet',1,6090,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T01','sonnet',2,20490,3955);
 INSERT INTO "appels_claude" VALUES('2026-11-30T02','sonnet',2,20369,2923);
 INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
-INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',3,26506,3776);
+INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',4,32686,3832);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13299,6 +13299,7 @@ INSERT INTO "decisions" VALUES(173,'2026-11-30T04:51:05','WEEK_MODE','https://el
 INSERT INTO "decisions" VALUES(174,'2026-11-30T05:01:33','WEEK_MODE','https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','El País','Instantes de gloria','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(175,'2026-11-30T05:10:59','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/mourinho-cierra-filas-castigos-reproches.html','Marca','Mourinho cierra filas: ni castigos ni reproches','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(176,'2026-11-30T05:10:59','WEEK_MODE','https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','El País','Instantes de gloria',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(177,'2026-11-30T05:21:14','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-decidio-penalizar-huijsen-fallar-en-metropolitano-ahora-tiene-dos-caminos-repetir-reforzarle_347217_102.html','Defensa Central','Mourinho decidió penalizar a Huijsen tras fallar en el Metropolitano y ahora tiene dos caminos: repetir o reforzarle','opinion',1,1,2,1,1,4,'IGNORE','opinion de seconde main','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18234,4 +18235,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-transfer
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-history/116041/back-to-back-in-the-basque-country-for-the-first-time-since-1985','Back-to-back in the Basque Country for the first time since 1985','2026-11-30T02:01:52');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','Instantes de gloria','2026-11-30T05:10:59');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/mourinho-cierra-filas-castigos-reproches.html','Mourinho cierra filas: ni castigos ni reproches','2026-11-30T05:11:25');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-decidio-penalizar-huijsen-fallar-en-metropolitano-ahora-tiene-dos-caminos-repetir-reforzarle_347217_102.html','Mourinho decidió penalizar a Huijsen tras fallar en el Metropolitano y ahora tiene dos caminos: repetir o reforzarle','2026-11-30T05:21:14');
 COMMIT;
