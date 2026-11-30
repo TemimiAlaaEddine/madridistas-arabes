@@ -40,7 +40,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
 INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
-INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',2,21618,4846);
+INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',3,28451,4942);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13482,6 +13482,8 @@ INSERT INTO "decisions" VALUES(260,'2026-11-30T20:35:59','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(261,'2026-11-30T20:46:26','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/','Cadena SER','Vinícus y su bronca con Soto Grado en el Real Madrid - Alavés: "Siempre es igual. Para mí... Nunca es falta"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(262,'2026-11-30T21:56:02','WEEK_MODE','https://www.marca.com/radio/2026/11/30/propuesta-david-sanchez-hay-poner-pancarta-negreira-tambien-camp-nou.html','Marca','La ''propuesta'' de David Sánchez: "Hay que poner una pancarta de Negreira también en el Camp Nou"','opinion',0,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(263,'2026-11-30T22:11:12','WEEK_MODE','https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Defensa Central','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(264,'2026-11-30T22:21:05','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/republica-independiente-mbappe.html','Marca','La República Independiente de Mbappé','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(265,'2026-11-30T22:21:05','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Managing Madrid','Comparing Nico Paz and Arda Güler’s passing profiles','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18544,4 +18546,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-escena-completa-del-pe
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/','Vinícus y su bronca con Soto Grado en el Real Madrid - Alavés: "Siempre es igual. Para mí... Nunca es falta"','2026-11-30T20:46:51');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/propuesta-david-sanchez-hay-poner-pancarta-negreira-tambien-camp-nou.html','La ''propuesta'' de David Sánchez: "Hay que poner una pancarta de Negreira también en el Camp Nou"','2026-11-30T21:56:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','2026-11-30T22:11:48');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/republica-independiente-mbappe.html','La República Independiente de Mbappé','2026-11-30T22:21:05');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Comparing Nico Paz and Arda Güler’s passing profiles','2026-11-30T22:21:05');
 COMMIT;
