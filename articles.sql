@@ -32,7 +32,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',9,72280,2597);
 INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',7,52765,3611);
 INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
 INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',5,32263,619);
-INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',5,49622,7019);
+INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',6,56154,7023);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13409,6 +13409,7 @@ INSERT INTO "decisions" VALUES(225,'2026-11-30T14:06:03','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(226,'2026-11-30T14:31:31','WEEK_MODE','https://www.lagalerna.com/y-si-marc-marquez-fuera-madridismo-sobre-dos-ruedas/','La Galerna','¿Y si Marc Márquez fuera madridismo sobre dos ruedas?','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(227,'2026-11-30T14:31:31','WEEK_MODE','https://www.footmercato.net/a4722236786692142719-mbappe-et-lamine-yamal-recoivent-de-nouveaux-trophees','Foot Mercato','Mbappé et Lamine Yamal reçoivent de nouveaux trophées','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(228,'2026-11-30T14:31:31','WEEK_MODE','https://defensacentral.com/actualidad/madrid-recurre-roja-bellingham-comite-disciplina-piensa-llegar-hasta-final_347244_102.html','Defensa Central','El Madrid recurre la roja a Bellingham ante el Comité de Disciplina y piensa llegar hasta el final',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(229,'2026-11-30T14:41:07','WEEK_MODE','https://www.footmercato.net/a722126626539761806-le-tres-courtise-ibrahim-maza-prolonge-au-bayer-leverkusen','Foot Mercato','Le très courtisé Ibrahim Maza prolonge au Bayer Leverkusen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18421,4 +18422,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/11/30/mourinho-te-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-recurre-roja-bellingham-comite-disciplina-piensa-llegar-hasta-final_347244_102.html','El Madrid recurre la roja a Bellingham ante el Comité de Disciplina y piensa llegar hasta el final','2026-11-30T14:31:31');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/y-si-marc-marquez-fuera-madridismo-sobre-dos-ruedas/','¿Y si Marc Márquez fuera madridismo sobre dos ruedas?','2026-11-30T14:31:31');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4722236786692142719-mbappe-et-lamine-yamal-recoivent-de-nouveaux-trophees','Mbappé et Lamine Yamal reçoivent de nouveaux trophées','2026-11-30T14:31:53');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a722126626539761806-le-tres-courtise-ibrahim-maza-prolonge-au-bayer-leverkusen','Le très courtisé Ibrahim Maza prolonge au Bayer Leverkusen','2026-11-30T14:41:07');
 COMMIT;
