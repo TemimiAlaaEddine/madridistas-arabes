@@ -34,7 +34,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
 INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',5,32263,619);
 INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',6,56154,7023);
 INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',5,32594,644);
-INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',6,47672,2917);
+INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',7,54165,2971);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13432,6 +13432,7 @@ INSERT INTO "decisions" VALUES(239,'2026-11-30T16:16:36','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(240,'2026-11-30T16:26:19','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Ibrahim-maza-prolonge-jusqu-en-2031-avec-le-bayer-leverkusen/1747525#at_medium=RSS_feeds','L''Equipe','Ibrahim Maza prolonge jusqu''en 2031 avec le Bayer Leverkusen',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(241,'2026-11-30T16:31:15','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/fran-soto-a-dia-de-hoy-no-existe-relacion-con-el-real-madrid-cadena-ser/','Cadena SER','Fran Soto: "A día de hoy, no existe relación con el Real Madrid"','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(242,'2026-11-30T16:46:05','WEEK_MODE','https://as.com/futbol/primera/la-agenda-2030-del-madrid-f202611-n/','AS','La agenda 2030 del Madrid','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(243,'2026-11-30T16:51:14','WEEK_MODE','https://as.com/futbol/primera/la-agenda-2030-del-madrid-f202611-n/','AS','La agenda 2030 del Madrid','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15949,7 +15950,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T16:35:48');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T16:51:15');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
