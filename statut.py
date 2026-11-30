@@ -22,6 +22,7 @@ SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
 GH = f"https://github.com/{DEPOT}"
 ARCHITECTURE = "https://claude.ai/artifact/KDwticb78QjLtewstW3N5e"
+PROJET = "https://claude.ai/artifact/6ybnoakPkPmHAc9zTioJhv"
 RUBRIQUES = {"actus": "Actus", "tactique": "Tactique", "mercato": "Mercato", "club": "Club", "debats": "Débats"}
 JOURNAUX = {"marca": "Marca", "as": "AS"}
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -1096,7 +1097,7 @@ def page(d):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
 <style>{CSS}</style></head><body>
 <header class="haut"><div><h1>Statut de l'équipe</h1><p><bdi>المدريديستا علاء</bdi> · agents du site, de X et de la Page Facebook</p>
-<p class="liens-haut"><a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture du système →</a> · <a href="#glossaire">Aide</a> · <a href="#probleme">En cas de problème</a></p></div>
+<p class="liens-haut"><a href="{PROJET}" target="_blank" rel="noopener">Le projet →</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture du système →</a> · <a href="#glossaire">Aide</a> · <a href="#probleme">En cas de problème</a></p></div>
 <div class="etat-global e-{humeur[0]}" id="bandeau" data-genere="{d['genere']}" role="status">
 <p class="humeur"><i class="point"></i><a href="#traiter" id="humeur">{e(humeur[1])}</a></p>
 {phase_html(d.get("phase"), d.get("conference"))}
@@ -1132,7 +1133,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 </details>
 </main>
 <footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully · sans appel à Claude
-· <a href="{ARCHITECTURE}" target="_blank" rel="noopener">architecture</a></footer>
+· <a href="{PROJET}" target="_blank" rel="noopener">projet</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">architecture</a></footer>
 <script>{JS}</script></body></html>"""
 
 
