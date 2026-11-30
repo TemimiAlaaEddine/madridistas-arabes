@@ -38,7 +38,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
 INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
-INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',1,6517,214);
+INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',2,13206,427);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13454,6 +13454,8 @@ INSERT INTO "decisions" VALUES(252,'2026-11-30T19:51:25','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(253,'2026-11-30T19:51:25','WEEK_MODE','https://www.bbc.co.uk/sport/football/videos/c804wgpyddzqo?at_medium=RSS&at_campaign=rss','BBC Sport','Raphinha scores hat-trick in five-star Barcelona win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(254,'2026-11-30T19:56:11','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(255,'2026-11-30T20:01:27','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(256,'2026-11-30T20:05:59','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',1,2,2,2,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(257,'2026-11-30T20:05:59','WEEK_MODE','https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Trivela','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15974,7 +15976,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T19:51:26');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T20:06:01');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18494,4 +18496,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alexan
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/sombra-vinicius-enciende-mecha-ancelotti-fracasando-xabi-alonso-vergueenza-chelsea.html','La sombra de Vinicius enciende la mecha: "Ancelotti está fracasando y Xabi Alonso es la vergüenza del Chelsea"','2026-11-30T19:21:09');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/tiro-libre-puede-marcar-diferencia-entre-real-madrid-barcelona-blancos-parten-con-6-puntos-ventaja-porque-tiran-mas-mejor_347254_102.html','El tiro libre puede marcar la diferencia entre el Real Madrid y el Barcelona: los blancos parten con 6 puntos de ventaja porque tiran más y mejor','2026-11-30T19:31:57');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/videos/c804wgpyddzqo?at_medium=RSS&at_campaign=rss','Raphinha scores hat-trick in five-star Barcelona win','2026-11-30T19:51:25');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’','2026-11-30T20:05:59');
 COMMIT;
