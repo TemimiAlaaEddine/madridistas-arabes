@@ -41,6 +41,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
 INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',4,35199,4946);
+INSERT INTO "appels_claude" VALUES('2026-11-30T23','sonnet',2,11043,2138);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14258,6 +14259,8 @@ INSERT INTO "liens_x" VALUES('12311090','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12311474','https://x.com/ElMadridistAlaa/status/2127502343063408806','2026-11-30T20:37:40.697Z');
 INSERT INTO "liens_x" VALUES('12311652','https://x.com/ElMadridistAlaa/status/2127504690401484837','2026-11-30T20:47:00.341Z');
 INSERT INTO "liens_x" VALUES('12313218','https://x.com/ElMadridistAlaa/status/2127526069918126113','2026-11-30T22:11:57.739Z');
+INSERT INTO "liens_x" VALUES('12314159','https://x.com/ElMadridistAlaa/status/2127538607842058620','2026-11-30T23:01:46.816Z');
+INSERT INTO "liens_x" VALUES('12314163','https://x.com/ElMadridistAlaa/status/2127538698514563192','2026-11-30T23:02:08.531Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15031,6 +15034,7 @@ INSERT INTO "resumes" VALUES('2026-11-26','12221453');
 INSERT INTO "resumes" VALUES('2026-11-27','12245009');
 INSERT INTO "resumes" VALUES('2026-11-28','12264776');
 INSERT INTO "resumes" VALUES('2026-11-29','12285930');
+INSERT INTO "resumes" VALUES('2026-11-30','12314159');
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
@@ -16018,7 +16022,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 INSERT INTO "unes" VALUES('2026-12-01','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-01','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T22:51:02');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
