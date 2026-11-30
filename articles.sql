@@ -34,6 +34,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
 INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',5,32263,619);
 INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',6,56154,7023);
 INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',5,32594,644);
+INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',1,6711,109);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13417,6 +13418,9 @@ INSERT INTO "decisions" VALUES(232,'2026-11-30T15:16:22','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(233,'2026-11-30T15:16:22','WEEK_MODE','https://www.marca.com/futbol/real-sociedad/2026/11/30/zubeldia-sigue-baja-dos-dias-real-reciba-real-madrid.html','Marca','Zubeldia sigue de baja a dos días de que la Real reciba al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(234,'2026-11-30T15:51:19','WEEK_MODE','https://defensacentral.com/baloncesto/theo-maledon-tendra-reinventarse-barca-si-se-confirma-vuelta-facu-campazzo_347237_102.html','Defensa Central','Theo Maledon tendrá que reinventarse ante el Barça si se confirma la vuelta de Facu Campazzo',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(235,'2026-11-30T15:56:01','WEEK_MODE','https://www.managingmadrid.com/116051/mbappe-receives-his-second-pichichi-award','Managing Madrid','Mbappé receives his second Pichichi award',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(236,'2026-11-30T16:01:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-14-34-goles-madrid-en-liga-firma-41-tantos-equipo-mourinho_347250_102.html','Defensa Central','Mbappé ha marcado 14 de los 34 goles del Madrid en Liga y firma el 41 % de los tantos del equipo de Mourinho','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(237,'2026-11-30T16:01:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-marca-asiste-con-madrid-cada-128-minutos-mourinho-tiene-dificil-suplirle-no-se-note-real-sociedad_347248_102.html','Defensa Central','Bellingham marca o asiste con el Madrid cada 128 minutos: Mourinho tiene difícil suplirle y que no se note ante la Real Sociedad','opinion',1,2,2,1,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(238,'2026-11-30T16:01:45','WEEK_MODE','https://www.footmercato.net/a3077103163053282727-jt-foot-mercato-le-psg-a-deja-cible-son-prochain-renfort','Foot Mercato','JT Foot Mercato : le PSG a déjà ciblé son prochain renfort',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18436,4 +18440,7 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/11/30/
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1476853793935832501-real-madrid-jose-mourinho-commence-a-etre-plombe-par-les-problemes-dego','Real Madrid : José Mourinho commence à être plombé par les problèmes d’égo','2026-11-30T15:16:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/theo-maledon-tendra-reinventarse-barca-si-se-confirma-vuelta-facu-campazzo_347237_102.html','Theo Maledon tendrá que reinventarse ante el Barça si se confirma la vuelta de Facu Campazzo','2026-11-30T15:51:19');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116051/mbappe-receives-his-second-pichichi-award','Mbappé receives his second Pichichi award','2026-11-30T15:56:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3077103163053282727-jt-foot-mercato-le-psg-a-deja-cible-son-prochain-renfort','JT Foot Mercato : le PSG a déjà ciblé son prochain renfort','2026-11-30T16:01:45');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-14-34-goles-madrid-en-liga-firma-41-tantos-equipo-mourinho_347250_102.html','Mbappé ha marcado 14 de los 34 goles del Madrid en Liga y firma el 41 % de los tantos del equipo de Mourinho','2026-11-30T16:01:46');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-marca-asiste-con-madrid-cada-128-minutos-mourinho-tiene-dificil-suplirle-no-se-note-real-sociedad_347248_102.html','Bellingham marca o asiste con el Madrid cada 128 minutos: Mourinho tiene difícil suplirle y que no se note ante la Real Sociedad','2026-11-30T16:01:46');
 COMMIT;
