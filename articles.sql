@@ -24,6 +24,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T01','sonnet',2,20490,3955);
 INSERT INTO "appels_claude" VALUES('2026-11-30T02','sonnet',2,20369,2923);
 INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
 INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',7,59378,4761);
+INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',1,6216,109);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13302,6 +13303,8 @@ INSERT INTO "decisions" VALUES(176,'2026-11-30T05:10:59','WEEK_MODE','https://el
 INSERT INTO "decisions" VALUES(177,'2026-11-30T05:21:14','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-decidio-penalizar-huijsen-fallar-en-metropolitano-ahora-tiene-dos-caminos-repetir-reforzarle_347217_102.html','Defensa Central','Mourinho decidió penalizar a Huijsen tras fallar en el Metropolitano y ahora tiene dos caminos: repetir o reforzarle','opinion',1,1,2,1,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(178,'2026-11-30T05:41:13','WEEK_MODE','https://as.com/futbol/primera/el-otro-siempre-yo-de-guler-f202611-n/','AS','El otro ‘siempre yo’ de Güler','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(179,'2026-11-30T05:51:16','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/hat-trick-soto-grado.html','Marca','El ''hat-trick'' de Soto Grado','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(180,'2026-11-30T06:01:39','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/11/30/vinicius-patata-caliente.html','Marca','Vinicius, patata caliente','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(181,'2026-11-30T06:01:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','Defensa Central','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18240,4 +18243,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/mo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-decidio-penalizar-huijsen-fallar-en-metropolitano-ahora-tiene-dos-caminos-repetir-reforzarle_347217_102.html','Mourinho decidió penalizar a Huijsen tras fallar en el Metropolitano y ahora tiene dos caminos: repetir o reforzarle','2026-11-30T05:21:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-otro-siempre-yo-de-guler-f202611-n/','El otro ‘siempre yo’ de Güler','2026-11-30T05:41:13');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/hat-trick-soto-grado.html','El ''hat-trick'' de Soto Grado','2026-11-30T05:51:24');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/11/30/vinicius-patata-caliente.html','Vinicius, patata caliente','2026-11-30T06:01:39');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','2026-11-30T06:01:39');
 COMMIT;
