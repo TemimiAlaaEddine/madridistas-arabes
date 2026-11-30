@@ -40,6 +40,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
 INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
+INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',2,21618,4846);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13210,6 +13211,11 @@ INSERT INTO "articles" VALUES(1091,'2026-11-30T20:36:41','actus','«بالنسب
 ثم جاءت الجملة الأقوى: «الأمر نفسه دائمًا، بالنسبة لي لا يكون خطأً أبدًا». وأضاف أن الحكم يصفّر مخالفات كثيرة حين يتعلق الأمر بلاعب من ألافيس. أما الأرقام فتقول إن ألافيس ارتكب 11 خطأً مقابل 9 لريال مدريد، وإن كل فريق نال ثلاث بطاقات صفراء. عند الملكي أُنذر بيلينغهام وكوناتي وبرناردو سيلفا، وأُطرد بيلينغهام في الدقيقة 88 بداعي التمثيل.
 
 دافع سوتو غرادو عن قراره، وشرح للاعب أكثر من مرة أن معياره واحد للفريقين، لكنّ فينيسيوس لم يقتنع. وعلى الخط، احتجّ مورينيو على الحكم الرابع أكثر من مرة، وتدخل مساعده نونو سانتوس وعدد من اللاعبين لتهدئته. وبهذه الخسارة صار ريال مدريد متأخرًا بست نقاط عن برشلونة.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/','Vinícus y su bronca con Soto Grado en el Real Madrid - Alavés: "Siempre es igual. Para mí... Nunca es falta"','info','["vinicius", "mourinho", "bellingham"]','','','vinicius','احتج فينيسيوس بحدة على الحكم سوتو غرادو وقال له إن معياره ليس واحدًا في احتساب الأخطاء خلال الخسارة أمام ألافيس','[]','{"fr": "Vinicius à l''arbitre Soto Grado : « Pour moi, ce n''est jamais faute »", "en": "Vinicius to referee Soto Grado: \"For me, it''s never a foul\"", "es": "Vinicius a Soto Grado: «Para mí nunca es falta»"}','https://cadenaser.com/resizer/v2/VZOBIP6ECREDXOSOSNZ2M6HSKE.jpg?auth=bcd052969d2c598fb1b92b121e0708b754887f9c53075608391da2c4aedcb7ed&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1092,'2026-11-30T22:07:57','mercato','ميندي غاب عن 146 مباراة وكوكوريا عن 31 فقط','25 إصابة منذ 2019 دفعت النادي إلى تدعيم الجبهة اليسرى، والمنافسة الحالية قد تغلق الباب أمام الفرنسي.','غاب فيرلاند ميندي عن 146 مباراة مع ريال مدريد بسبب الإصابات، بينما لم يفقد مارك كوكوريا سوى 31 مباراة في مسيرته كلها. بهذه المقارنة يفتح كارلوس إيغيراس كاراسكو في «ديفينسا سنترال» ملف الظهير الأيسر الملكي. في نظره، تعرّض الفرنسي لـ25 إصابة منذ انضمامه عام 2019، وهذه الهشاشة هي ما أجبر النادي على تقوية الجبهة اليسرى في الميركاتو الصيفي الأخير.
+
+يذكّر إيغيراس بأن كاريراس وصل الموسم الماضي بنحو 50 مليون يورو ولم يعانِ مشكلات بدنية تُذكر، وأن كوكوريا جاء من تشيلسي مقابل 55 مليونًا إضافة إلى 5 ملايين متغيرات. أما اللاعب الإسباني فلم يتعرض إلا لإصابة خطيرة واحدة، جراحة في الكاحل موسم 2023/2024 أبعدته عن 17 مباراة، ثم لم يغب سوى عن خمس مباريات الموسم الماضي مع «البلوز».
+
+أما ميندي، وعمره 31 عامًا وعقده حتى 2028، فعاد إلى قائمة الفريق أمام ألافيس بعد أكثر من ستة أشهر على جراحة في وتر العضلة المستقيمة الفخذية، لكنه لم يلعب دقيقة. وقد استُبعد من قائمة دوري الأبطال لصالح سيرخيو مارتينيز. ويرى الكاتب أن المنافسة مع كاريراس وكوكوريا قد تغلق الباب أمامه نهائيًا.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','info','["mendy", "cucurella", "carreras", "trent", "dumfries", "valverde"]','','','mendy','غاب ميندي عن 146 مباراة بسبب الإصابات مقابل 31 فقط لكوكوريا في مسيرته كلها','[{"valeur": "146", "libelle": "مباراة غابها ميندي بسبب الإصابة"}, {"valeur": "31", "libelle": "مباراة غابها كوكوريا بسبب الإصابة"}, {"valeur": "25", "libelle": "إصابة تعرض لها ميندي"}]','{"fr": "Mendy a manqué 146 matchs sur blessure, Cucurella seulement 31", "en": "Mendy has missed 146 games through injury, Cucurella only 31", "es": "Mendy se ha perdido 146 partidos por lesión, Cucurella solo 31"}','https://defensacentral.com/uploads/s1/51/97/04/2/ferland-mendy-marc-cucurella.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -13475,6 +13481,7 @@ INSERT INTO "decisions" VALUES(259,'2026-11-30T20:31:28','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(260,'2026-11-30T20:35:59','WEEK_MODE','https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/','AS','La escena completa del penalti anulado a Bellingham desde la REFCAM: “Ya sé lo que tengo que hacer”','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(261,'2026-11-30T20:46:26','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/','Cadena SER','Vinícus y su bronca con Soto Grado en el Real Madrid - Alavés: "Siempre es igual. Para mí... Nunca es falta"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(262,'2026-11-30T21:56:02','WEEK_MODE','https://www.marca.com/radio/2026/11/30/propuesta-david-sanchez-hay-poner-pancarta-negreira-tambien-camp-nou.html','Marca','La ''propuesta'' de David Sánchez: "Hay que poner una pancarta de Negreira también en el Camp Nou"','opinion',0,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(263,'2026-11-30T22:11:12','WEEK_MODE','https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Defensa Central','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -13557,6 +13564,7 @@ INSERT INTO "faits" VALUES(77,1051,'2026-11-29T09:51:43','Le 28 novembre 2026, l
 INSERT INTO "faits" VALUES(78,1060,'2026-11-29T13:26:20','Le Real Madrid a perdu 1-2 contre Alavés au Bernabéu le 28 novembre 2026 ; Mbappé a marqué le but madrilène.');
 INSERT INTO "faits" VALUES(79,1073,'2026-11-29T19:41:40','Vinicius a écopé de quatre matchs de suspension après son expulsion contre Villarreal ; le recours du Real Madrid a été rejeté.');
 INSERT INTO "faits" VALUES(80,1086,'2026-11-30T14:31:53','Mbappé a reçu le trophée Pichichi de Marca pour la saison 2025/2026, avec 25 buts en Liga devant Muriqi (23) et Budimir (17).');
+INSERT INTO "faits" VALUES(81,1092,'2026-11-30T22:11:48','Ferland Mendy est revenu dans la liste du Real Madrid face à l''Alavés (1-2, 28 novembre 2026) après plus de six mois d''absence, sans jouer.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -14246,6 +14254,7 @@ INSERT INTO "liens_x" VALUES('12307544','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12311090','https://x.com/ElMadridistAlaa/status/2127495787022291367','2026-11-30T20:11:37.604Z');
 INSERT INTO "liens_x" VALUES('12311474','https://x.com/ElMadridistAlaa/status/2127502343063408806','2026-11-30T20:37:40.697Z');
 INSERT INTO "liens_x" VALUES('12311652','https://x.com/ElMadridistAlaa/status/2127504690401484837','2026-11-30T20:47:00.341Z');
+INSERT INTO "liens_x" VALUES('12313218','https://x.com/ElMadridistAlaa/status/2127526069918126113','2026-11-30T22:11:57.739Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15004,6 +15013,7 @@ INSERT INTO "page_facebook" VALUES(1088,'2026-11-30T16:56:51','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1089,'2026-11-30T20:11:39','1443899325477551_122117457279544862');
 INSERT INTO "page_facebook" VALUES(1090,'2026-11-30T20:37:42','1443899325477551_122117463345544862');
 INSERT INTO "page_facebook" VALUES(1091,'2026-11-30T20:47:06','1443899325477551_122117465451544862');
+INSERT INTO "page_facebook" VALUES(1092,'2026-11-30T22:11:59','1443899325477551_122117484291544862');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -15972,6 +15982,7 @@ INSERT INTO "threads" VALUES(1088,'["🔄 ميركاتو | ثمانية فقط �
 INSERT INTO "threads" VALUES(1089,'["📰 خبر | قناة ريال مدريد ترد بحدة على رئيس الحكام فران سوتو\n\nالبيان بُثّ على شاشة قناة النادي بعد تصريحاته الأخيرة عن الملكي.\n\n(آس)\n\nجاء الرد عبر قناة النادي نفسها، وبلهجة قاسية، بعد آخر ما قاله رئيس الحكام عن ريال مدريد.\n\n#ريال_مدريد", "✍️ RMTV | AS\n🔗 المصدر: https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/"]','immédiat','2026-11-30T20:11:28','12311090','2026-11-30T20:11:36');
 INSERT INTO "threads" VALUES(1090,'["📰 خبر | كاميرا الحكم تكشف لقطة ركلة جزاء بيلينغهام الملغاة\n\nنشرت دازن ثوانيَ من REFCAM تُظهر لحظة مراجعة الحكم للقطة، وحوارًا مع كيكي سانشيز فلوريس.\n\n(دازن)\n\nيظهر في المقطع الحكم وهو يراجع ركلة الجزاء المحتسبة لبيلينغهام قبل إلغائها.\n\nويتصدر المشهد عبارة «أعرف جيدًا ما عليّ فعله»، ضمن حوار مع كيكي سانشيز فلوريس.\n\n#بيلينغهام #ريال_مدريد", "✍️ DAZN | AS\n🔗 المصدر: https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/"]','immédiat','2026-11-30T20:36:19','12311474','2026-11-30T20:37:39');
 INSERT INTO "threads" VALUES(1091,'["🗣️ فينيسيوس | «بالنسبة لي لا يكون خطأً أبدًا»\n\nاحتج البرازيلي بحدة على الحكم سوتو غرادو بعد تدخل لم يُحتسب، خلال الخسارة 1-2 أمام ألافيس.\n\n(كادينا سير)\n\nألافيس ارتكب 11 خطأً مقابل 9 لريال مدريد، ونال كل فريق ثلاث بطاقات صفراء. أُنذر بيلينغهام وكوناتي وبرناردو سيلفا، وطُرد بيلينغهام في الدقيقة 88.\n\nشرح سوتو غرادو للاعب أكثر من مرة أن معياره واحد للفريقين، لكنّ فينيسيوس لم يقتنع. وعلى الخط، احتج مورينيو على الحكم الرابع وتدخل لاعبون لتهدئته.\n\n#ريال_مدريد_ألافيس #الليغا", "📰 Cadena SER\n🔗 المصدر: https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/"]','immédiat','2026-11-30T20:46:51','12311652','2026-11-30T20:46:58');
+INSERT INTO "threads" VALUES(1092,'["🔄 ميركاتو | ميندي أضاع 146 مباراة بسبب الإصابات وكوكوريا 31 فقط\n\nمقارنة تشرح لماذا دعّم ريال مدريد الجبهة اليسرى، وما ينتظر الفرنسي بعد عودته.\n\n(كارلوس إيغيراس - ديفينسا سنترال)\n\nيرى إيغيراس أن ميندي يعيش «كالفاريو» حقيقيًا منذ انضمامه عام 2019: 25 إصابة وغياب عن 146 مباراة مع الفريق.\n\nفي المقابل، غاب كوكوريا عن 31 مباراة فقط في مسيرته. إصابته الخطيرة الوحيدة كانت جراحة في الكاحل موسم 2023/2024، فاتته بسببها 17 مباراة مع تشيلسي.\n\nهشاشة ميندي دفعت النادي إلى التحرك: كاريراس جاء بنحو 50 مليون يورو، وكوكوريا بـ55 مليونًا مع 5 ملايين متغيرات.\n\nميندي (31 عامًا) عاد إلى قائمة ألافيس بعد أكثر من ستة أشهر دون أن يلعب، وغاب عن قائمة دوري الأبطال لصالح سيرخيو مارتينيز. في نظر إيغيراس، منافسة كاريراس وكوكوريا قد تغلق الباب أمامه نهائيًا.\n\n#ميندي #ريال_مدريد", "✍️ كارلوس إيغيراس كاراسكو | Defensa Central\n🔗 المصدر: https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html"]','immédiat','2026-11-30T22:11:48','12313218','2026-11-30T22:11:55');
 CREATE TABLE tweets_match (debut TEXT, cle TEXT, typefully TEXT, PRIMARY KEY (debut, cle));
 INSERT INTO "tweets_match" VALUES('2026-11-28T20:00:00','fin','12264112');
 CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT, PRIMARY KEY (jour, journal));
@@ -16006,7 +16017,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2026-12-01','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T21:51:18');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T22:11:49');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18532,4 +18543,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116066/madr
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/','La escena completa del penalti anulado a Bellingham desde la REFCAM: “Ya sé lo que tengo que hacer”','2026-11-30T20:36:20');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/vinicus-y-su-bronca-con-soto-grado-en-el-real-madrid-alaves-siempre-es-igual-para-mi-nunca-es-falta-cadena-ser/','Vinícus y su bronca con Soto Grado en el Real Madrid - Alavés: "Siempre es igual. Para mí... Nunca es falta"','2026-11-30T20:46:51');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/propuesta-david-sanchez-hay-poner-pancarta-negreira-tambien-camp-nou.html','La ''propuesta'' de David Sánchez: "Hay que poner una pancarta de Negreira también en el Camp Nou"','2026-11-30T21:56:02');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','2026-11-30T22:11:48');
 COMMIT;
