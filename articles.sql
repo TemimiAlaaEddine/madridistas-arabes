@@ -29,7 +29,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',6,49824,6978);
 INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',5,39272,827);
 INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
 INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',9,72280,2597);
-INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',1,6493,109);
+INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',2,12889,165);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13364,6 +13364,7 @@ INSERT INTO "decisions" VALUES(205,'2026-11-30T10:56:24','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(206,'2026-11-30T10:56:24','WEEK_MODE','https://as.com/futbol/el-madrid-no-ve-arreglo-al-arbitraje-mientras-no-entierre-el-negreirato-f202611-n/','AS','El Madrid no ve arreglo al arbitraje mientras no se entierre el Negreirato','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(207,'2026-11-30T11:01:46','WEEK_MODE','https://www.marca.com/radio/2026/11/30/mario-cortegana-senala-gran-problema-real-madrid-vendan-dos.html','Marca','Mario Cortegana señala el gran problema del Real Madrid: "Hasta que no vendan a uno de los dos..."','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(208,'2026-11-30T11:01:46','WEEK_MODE','https://www.footmercato.net/a8363064557320726253-son-ego-est-demesure-il-ne-comprend-pas-le-foot-moderne-kylian-mbappe-se-fait-encore-allumer-en-espagne','Foot Mercato','"Son égo est démesuré, il ne comprend pas le foot moderne" : Kylian Mbappé se fait encore allumer en Espagne','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(209,'2026-11-30T11:05:59','WEEK_MODE','https://www.lagalerna.com/jude-y-el-caso-de-la-imagenes-desapareciditas/','La Galerna','Jude y el caso de la imágenes desapareciditas','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15865,7 +15866,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T10:51:03');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T11:06:00');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18343,4 +18344,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/el-madrid-no-ve-arreglo-al-arbit
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-11-2026','El equipo se está entrenando','2026-11-30T10:56:41');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/mario-cortegana-senala-gran-problema-real-madrid-vendan-dos.html','Mario Cortegana señala el gran problema del Real Madrid: "Hasta que no vendan a uno de los dos..."','2026-11-30T11:01:46');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8363064557320726253-son-ego-est-demesure-il-ne-comprend-pas-le-foot-moderne-kylian-mbappe-se-fait-encore-allumer-en-espagne','"Son égo est démesuré, il ne comprend pas le foot moderne" : Kylian Mbappé se fait encore allumer en Espagne','2026-11-30T11:01:46');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/jude-y-el-caso-de-la-imagenes-desapareciditas/','Jude y el caso de la imágenes desapareciditas','2026-11-30T11:06:00');
 COMMIT;
