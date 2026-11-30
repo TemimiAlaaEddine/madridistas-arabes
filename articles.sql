@@ -28,7 +28,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
 INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',6,49824,6978);
 INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',5,39272,827);
 INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
-INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',5,31684,357);
+INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',7,52287,768);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13352,6 +13352,8 @@ INSERT INTO "decisions" VALUES(199,'2026-11-30T10:25:50','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(200,'2026-11-30T10:31:17','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/del-que-mal-defiende-al-que-bien-ataca-el-poderio-ofensivo-del-barca-que-deja-en-evidencia-al-real-madrid-cadena-ser/','Cadena SER','Del "qué mal defiende" al "qué bien ataca": el poderío ofensivo del Barça que deja en evidencia al Real Madrid','opinion',1,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(201,'2026-11-30T10:35:52','WEEK_MODE','https://www.vi.nl/nieuws/raphinha-nadert-club-van-100-en-komt-in-de-buurt-van-cristiano-ronaldo','Voetbal International','Raphinha nadert ''Club van 100'' en komt in de buurt van Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(202,'2026-11-30T10:46:06','WEEK_MODE','https://as.com/futbol/el-madrid-no-ve-arreglo-al-arbitraje-mientras-no-entierre-el-negreirato-f202611-n/','AS','El Madrid no ve arreglo al arbitraje mientras no se entierre el Negreirato','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(203,'2026-11-30T10:50:56','WEEK_MODE','https://as.com/futbol/el-madrid-no-ve-arreglo-al-arbitraje-mientras-no-entierre-el-negreirato-f202611-n/','AS','El Madrid no ve arreglo al arbitraje mientras no se entierre el Negreirato','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(204,'2026-11-30T10:50:56','WEEK_MODE','https://www.managingmadrid.com/116048/real-sociedads-aramburu-suspended-against-real-madrid','Managing Madrid','Real Sociedad’s Aramburu suspended against Real Madrid','info',1,1,1,2,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15850,7 +15852,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T10:35:53');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T10:51:03');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18323,4 +18325,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/valdano-llega-con-el-vere
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/no-puedes-insistir-en-lo-que-hizo-fracasar-a-los-ultimos-entrenadores-mourinho-en-el-foco-tras-la-ultima-derrota-del-madrid-en-liga-cadena-ser/','"No puedes insistir en lo que hizo fracasar a los últimos entrenadores": Mourinho, en el foco tras la última derrota del Madrid en Liga','2026-11-30T10:25:50');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/del-que-mal-defiende-al-que-bien-ataca-el-poderio-ofensivo-del-barca-que-deja-en-evidencia-al-real-madrid-cadena-ser/','Del "qué mal defiende" al "qué bien ataca": el poderío ofensivo del Barça que deja en evidencia al Real Madrid','2026-11-30T10:31:17');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/raphinha-nadert-club-van-100-en-komt-in-de-buurt-van-cristiano-ronaldo','Raphinha nadert ''Club van 100'' en komt in de buurt van Cristiano Ronaldo','2026-11-30T10:35:52');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116048/real-sociedads-aramburu-suspended-against-real-madrid','Real Sociedad’s Aramburu suspended against Real Madrid','2026-11-30T10:51:02');
 COMMIT;
