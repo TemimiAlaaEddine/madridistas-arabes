@@ -38,7 +38,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
 INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
-INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',4,33510,2343);
+INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',5,40133,2576);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13462,6 +13462,7 @@ INSERT INTO "decisions" VALUES(255,'2026-11-30T20:01:27','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(256,'2026-11-30T20:05:59','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',1,2,2,2,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(257,'2026-11-30T20:05:59','WEEK_MODE','https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Trivela','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(258,'2026-11-30T20:11:12','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(259,'2026-11-30T20:31:28','WEEK_MODE','https://www.managingmadrid.com/latest-news/116066/madrid-daily-real-madrid-challenge-bellinghams-dismissal-ahead-of-sociedad-trip','Managing Madrid','Madrid Daily: Real Madrid challenge Bellingham’s dismissal ahead of Sociedad trip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18507,4 +18508,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/tiro-libre-puede
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/videos/c804wgpyddzqo?at_medium=RSS&at_campaign=rss','Raphinha scores hat-trick in five-star Barcelona win','2026-11-30T19:51:25');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’','2026-11-30T20:05:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','2026-11-30T20:11:28');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116066/madrid-daily-real-madrid-challenge-bellinghams-dismissal-ahead-of-sociedad-trip','Madrid Daily: Real Madrid challenge Bellingham’s dismissal ahead of Sociedad trip','2026-11-30T20:31:28');
 COMMIT;
