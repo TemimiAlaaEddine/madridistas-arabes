@@ -38,6 +38,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
 INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
+INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',1,6517,214);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13452,6 +13453,7 @@ INSERT INTO "decisions" VALUES(251,'2026-11-30T19:31:57','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(252,'2026-11-30T19:51:25','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,1,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(253,'2026-11-30T19:51:25','WEEK_MODE','https://www.bbc.co.uk/sport/football/videos/c804wgpyddzqo?at_medium=RSS&at_campaign=rss','BBC Sport','Raphinha scores hat-trick in five-star Barcelona win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(254,'2026-11-30T19:56:11','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(255,'2026-11-30T20:01:27','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
