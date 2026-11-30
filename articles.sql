@@ -33,7 +33,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',7,52765,3611);
 INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
 INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',5,32263,619);
 INSERT INTO "appels_claude" VALUES('2026-11-30T14','sonnet',6,56154,7023);
-INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',4,26056,535);
+INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',5,32594,644);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13416,6 +13416,7 @@ INSERT INTO "decisions" VALUES(231,'2026-11-30T15:11:18','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(232,'2026-11-30T15:16:22','WEEK_MODE','https://www.footmercato.net/a1476853793935832501-real-madrid-jose-mourinho-commence-a-etre-plombe-par-les-problemes-dego','Foot Mercato','Real Madrid : José Mourinho commence à être plombé par les problèmes d’égo','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(233,'2026-11-30T15:16:22','WEEK_MODE','https://www.marca.com/futbol/real-sociedad/2026/11/30/zubeldia-sigue-baja-dos-dias-real-reciba-real-madrid.html','Marca','Zubeldia sigue de baja a dos días de que la Real reciba al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(234,'2026-11-30T15:51:19','WEEK_MODE','https://defensacentral.com/baloncesto/theo-maledon-tendra-reinventarse-barca-si-se-confirma-vuelta-facu-campazzo_347237_102.html','Defensa Central','Theo Maledon tendrá que reinventarse ante el Barça si se confirma la vuelta de Facu Campazzo',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(235,'2026-11-30T15:56:01','WEEK_MODE','https://www.managingmadrid.com/116051/mbappe-receives-his-second-pichichi-award','Managing Madrid','Mbappé receives his second Pichichi award',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18434,4 +18435,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/brahim
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/11/30/zubeldia-sigue-baja-dos-dias-real-reciba-real-madrid.html','Zubeldia sigue de baja a dos días de que la Real reciba al Real Madrid','2026-11-30T15:16:22');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1476853793935832501-real-madrid-jose-mourinho-commence-a-etre-plombe-par-les-problemes-dego','Real Madrid : José Mourinho commence à être plombé par les problèmes d’égo','2026-11-30T15:16:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/theo-maledon-tendra-reinventarse-barca-si-se-confirma-vuelta-facu-campazzo_347237_102.html','Theo Maledon tendrá que reinventarse ante el Barça si se confirma la vuelta de Facu Campazzo','2026-11-30T15:51:19');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116051/mbappe-receives-his-second-pichichi-award','Mbappé receives his second Pichichi award','2026-11-30T15:56:01');
 COMMIT;
