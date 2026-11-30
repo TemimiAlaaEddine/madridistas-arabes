@@ -37,6 +37,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T15','sonnet',5,32594,644);
 INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
 INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
+INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',1,6543,56);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13446,6 +13447,7 @@ INSERT INTO "decisions" VALUES(246,'2026-11-30T17:26:01','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(247,'2026-11-30T18:01:35','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-pierde-gol-lejos-bernabeu-afronta-dos-partidos-liga-seguidos-fuera-su-media-baja-2-tantos-por-encuentro_347252_102.html','Defensa Central','El Madrid pierde gol lejos del Bernabéu y afronta dos partidos de Liga seguidos fuera: su media baja a 2 tantos por encuentro','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(248,'2026-11-30T18:41:19','WEEK_MODE','https://www.marca.com/radio/2026/11/30/matias-prats-carga-mourinho-excusas-son-lamentables-mal-deportista.html','Marca','Matías Prats carga contra Mourinho: “Sus excusas son lamentables, de mal deportista”','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(249,'2026-11-30T18:51:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/alexander-arnold-da-asistencia-cada-492-minutos-supera-dumfries-como-alternativa-ofensiva-valverde_347253_102.html','Defensa Central','Alexander-Arnold da una asistencia cada 492 minutos y supera a Dumfries como alternativa ofensiva a Valverde','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(250,'2026-11-30T19:21:09','WEEK_MODE','https://www.marca.com/radio/2026/11/30/sombra-vinicius-enciende-mecha-ancelotti-fracasando-xabi-alonso-vergueenza-chelsea.html','Marca','La sombra de Vinicius enciende la mecha: "Ancelotti está fracasando y Xabi Alonso es la vergüenza del Chelsea"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15966,7 +15968,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T19:06:01');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T19:21:10');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18483,4 +18485,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/fut
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-pierde-gol-lejos-bernabeu-afronta-dos-partidos-liga-seguidos-fuera-su-media-baja-2-tantos-por-encuentro_347252_102.html','El Madrid pierde gol lejos del Bernabéu y afronta dos partidos de Liga seguidos fuera: su media baja a 2 tantos por encuentro','2026-11-30T18:01:35');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/matias-prats-carga-mourinho-excusas-son-lamentables-mal-deportista.html','Matías Prats carga contra Mourinho: “Sus excusas son lamentables, de mal deportista”','2026-11-30T18:41:19');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alexander-arnold-da-asistencia-cada-492-minutos-supera-dumfries-como-alternativa-ofensiva-valverde_347253_102.html','Alexander-Arnold da una asistencia cada 492 minutos y supera a Dumfries como alternativa ofensiva a Valverde','2026-11-30T18:51:18');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/sombra-vinicius-enciende-mecha-ancelotti-fracasando-xabi-alonso-vergueenza-chelsea.html','La sombra de Vinicius enciende la mecha: "Ancelotti está fracasando y Xabi Alonso es la vergüenza del Chelsea"','2026-11-30T19:21:09');
 COMMIT;
