@@ -25,6 +25,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T02','sonnet',2,20369,2923);
 INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
 INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',7,59378,4761);
 INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
+INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',1,6292,230);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13314,6 +13315,8 @@ INSERT INTO "decisions" VALUES(180,'2026-11-30T06:01:39','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(181,'2026-11-30T06:01:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','Defensa Central','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(182,'2026-11-30T06:31:28','WEEK_MODE','https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/','AS','Mbappé: “Si te toca, terminas en el hospital”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(183,'2026-11-30T06:31:28','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/no-entiende-el-futbol-moderno-la-derrota-del-real-madrid-ante-el-alaves-reabre-el-debate-sobre-mbappe-cadena-ser/','Cadena SER','"No entiende el fútbol moderno": la derrota del Real Madrid ante el Alavés reabre el debate sobre Mbappé','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(184,'2026-11-30T07:01:44','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/martin-vazquez-defiende-idea-mourinho-poner-vinicius-en-derecha-teniendo-espi_347222_102.html','Defensa Central','Martín Vázquez defiende la idea de Mourinho de poner a Vinicius en la derecha teniendo a Espí','opinion',1,1,2,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(185,'2026-11-30T07:01:44','WEEK_MODE','https://defensacentral.com/baloncesto/justin-robinson-gran-amenaza-barca-clasico-jugador-puede-poner-en-aprietos-real-madrid_347209_102.html','Defensa Central','Justin Robinson, la gran amenaza del Barça para el Clásico: el jugador que puede poner en aprietos al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18259,4 +18262,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/efecto-diomande-se-viene-abajo-con-presencia-vinicius-en-campo-en-banquillo_347207_102.html','El efecto Diomande se viene abajo con la presencia de Vinicius en el campo o en el banquillo','2026-11-30T06:01:39');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/no-entiende-el-futbol-moderno-la-derrota-del-real-madrid-ante-el-alaves-reabre-el-debate-sobre-mbappe-cadena-ser/','"No entiende el fútbol moderno": la derrota del Real Madrid ante el Alavés reabre el debate sobre Mbappé','2026-11-30T06:31:28');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mbappe-si-te-toca-terminas-en-el-hospital-f202611-n/','Mbappé: “Si te toca, terminas en el hospital”','2026-11-30T06:31:52');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/justin-robinson-gran-amenaza-barca-clasico-jugador-puede-poner-en-aprietos-real-madrid_347209_102.html','Justin Robinson, la gran amenaza del Barça para el Clásico: el jugador que puede poner en aprietos al Real Madrid','2026-11-30T07:01:44');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/martin-vazquez-defiende-idea-mourinho-poner-vinicius-en-derecha-teniendo-espi_347222_102.html','Martín Vázquez defiende la idea de Mourinho de poner a Vinicius en la derecha teniendo a Espí','2026-11-30T07:01:44');
 COMMIT;
