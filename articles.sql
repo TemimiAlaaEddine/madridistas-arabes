@@ -26,7 +26,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
 INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',7,59378,4761);
 INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
 INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',6,49824,6978);
-INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',1,6253,308);
+INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',2,12720,483);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13331,6 +13331,8 @@ INSERT INTO "decisions" VALUES(185,'2026-11-30T07:01:44','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(186,'2026-11-30T07:31:30','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-ordena-mejorar-cesped-bernabeu-forma-inmediata-jugar-tres-partidos-seguidos_347219_102.html','Defensa Central','Mourinho ordena mejorar el césped del Bernabéu de forma inmediata tras jugar tres partidos seguidos','info',1,1,1,1,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(187,'2026-11-30T07:50:57','WEEK_MODE','https://www.footmercato.net/a1709177575242274031-jose-mourinho-a-trouve-la-solution-pour-relancer-le-real-madrid','Foot Mercato','José Mourinho a trouvé la solution pour relancer le Real Madrid','info',1,1,2,1,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(188,'2026-11-30T08:01:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-puede-tener-oportunidad-gracias-expulsion-bellingham_347226_102.html','Defensa Central','Vinicius puede tener una oportunidad gracias a la expulsión de Bellingham','opinion',1,1,2,1,0,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(189,'2026-11-30T08:05:59','WEEK_MODE','https://www.marca.com/radio/2026/11/30/roberto-gomez-carga-mourinho-derrota-madrid-equivoco-alaves.html','Marca','Roberto Gómez carga contra Mourinho tras la derrota del Madrid: "Se equivocó en todo contra el Alavés"','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(190,'2026-11-30T08:05:59','WEEK_MODE','https://www.footmercato.net/a8139307699937229203-sil-te-touche-tu-seras-a-lhopital-quand-kylian-mbappe-recadre-le-gardien-dalaves','Foot Mercato','"S’il te touche, tu seras à l’hôpital" : quand Kylian Mbappé recadre le gardien d’Alavés',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15826,7 +15828,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T07:51:27');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T08:06:00');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18286,4 +18288,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/martin
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-ordena-mejorar-cesped-bernabeu-forma-inmediata-jugar-tres-partidos-seguidos_347219_102.html','Mourinho ordena mejorar el césped del Bernabéu de forma inmediata tras jugar tres partidos seguidos','2026-11-30T07:31:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1709177575242274031-jose-mourinho-a-trouve-la-solution-pour-relancer-le-real-madrid','José Mourinho a trouvé la solution pour relancer le Real Madrid','2026-11-30T07:51:26');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-puede-tener-oportunidad-gracias-expulsion-bellingham_347226_102.html','Vinicius puede tener una oportunidad gracias a la expulsión de Bellingham','2026-11-30T08:01:44');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8139307699937229203-sil-te-touche-tu-seras-a-lhopital-quand-kylian-mbappe-recadre-le-gardien-dalaves','"S’il te touche, tu seras à l’hôpital" : quand Kylian Mbappé recadre le gardien d’Alavés','2026-11-30T08:05:59');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/roberto-gomez-carga-mourinho-derrota-madrid-equivoco-alaves.html','Roberto Gómez carga contra Mourinho tras la derrota del Madrid: "Se equivocó en todo contra el Alavés"','2026-11-30T08:05:59');
 COMMIT;
