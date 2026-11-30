@@ -1,15 +1,5 @@
 [
  {
-  "match": "Real Madrid vs PSV",
-  "debut": "2026-11-24T20:00:00",
-  "heure_fixee": true
- },
- {
-  "match": "Real Madrid vs Alavés",
-  "debut": "2026-11-28T20:00:00",
-  "heure_fixee": true
- },
- {
   "match": "Real Sociedad vs Real Madrid",
   "debut": "2026-12-02T18:00:00",
   "heure_fixee": true
@@ -22,6 +12,16 @@
  {
   "match": "Arsenal vs Real Madrid",
   "debut": "2026-12-09T20:00:00",
+  "heure_fixee": true
+ },
+ {
+  "match": "Real Madrid vs Osasuna",
+  "debut": "2026-12-13T20:00:00",
+  "heure_fixee": true
+ },
+ {
+  "match": "Deportivo de A Coruña vs Real Madrid",
+  "debut": "2026-12-20T20:00:00",
   "heure_fixee": true
  }
 ]
