@@ -13,12 +13,6 @@
       "opinion": true
     },
     {
-      "nom": "Mundo Deportivo - Opinion",
-      "url": "https://www.mundodeportivo.com/rss/opinion",
-      "pays": "es",
-      "opinion": true
-    },
-    {
       "nom": "ABC - Real Madrid",
       "url": "https://www.abc.es/rss/2.0/deportes/real-madrid/",
       "pays": "es"
@@ -132,11 +126,6 @@
       "pays": "es"
     },
     {
-      "nom": "El Confidencial - Fútbol",
-      "url": "https://rss.elconfidencial.com/deportes/futbol/",
-      "pays": "es"
-    },
-    {
       "nom": "El Español - Real Madrid",
       "url": "https://www.elespanol.com/rss/organismos/real_madrid/",
       "pays": "es"
@@ -175,6 +164,17 @@
       "url": "https://defensacentral.com/uploads/feeds/feed_defensa-central_es.xml",
       "pays": "es",
       "exclure_titre": "reflexiona|afirma|concluye|asegura|señala|sentencia|opina|explica|analiza|cree que|considera|periodista|comentarista|tertuliano|exjugador|:\\s*[\"“«]"
+    },
+    {
+      "nom": "Onda Cero - Deportes",
+      "url": "https://www.ondacero.es/rss/8145.xml",
+      "pays": "es",
+      "opinion": true
+    },
+    {
+      "nom": "BBC Sport - Football",
+      "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",
+      "pays": "gb"
     }
   ],
   "mots_cles": [
@@ -409,7 +409,9 @@
     "Turkish Football": "تركيش فوتبول",
     "Hespress": "هسبريس",
     "Relevo": "ريليفو",
-    "Defensa Central": "ديفينسا سنترال"
+    "Defensa Central": "ديفينسا سنترال",
+    "Onda Cero - Deportes": "أوندا ثيرو",
+    "BBC Sport - Football": "بي بي سي سبورت"
   },
   "age_max_heures_site": 24,
   "max_lots_site": 5,
@@ -420,12 +422,29 @@
   "typefully_publish_at_actus": "now",
   "max_publications_heure": 8,
   "typefully_reserve": 150,
-  "marca_equipes": {"Athletic Club": "athletic"},
+  "marca_equipes": {
+    "Athletic Club": "athletic"
+  },
   "adversaire_depuis": "2026-11-29T00:00:00",
   "niveaux_sources": {
     "_": "fiabilité par journal : 1 = site du club (automatique), 2 = grande presse, 3 = par défaut, 4 = relais de seconde main",
-    "2": ["Marca", "AS", "Mundo Deportivo", "ABC", "The Guardian", "L'Equipe", "El País", "El Mundo", "El Confidencial", "Cadena SER", "COPE", "Relevo"],
-    "4": ["Defensa Central"]
+    "2": [
+      "Marca",
+      "AS",
+      "Mundo Deportivo",
+      "ABC",
+      "The Guardian",
+      "L'Equipe",
+      "El País",
+      "El Mundo",
+      "El Confidencial",
+      "Cadena SER",
+      "COPE",
+      "Relevo"
+    ],
+    "4": [
+      "Defensa Central"
+    ]
   },
   "seuil_doublon": 0.6,
   "facebook_lien_en_commentaire": true,
