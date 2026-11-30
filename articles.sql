@@ -38,7 +38,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T16','sonnet',9,75382,7833);
 INSERT INTO "appels_claude" VALUES('2026-11-30T17','sonnet',2,22254,305);
 INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
-INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',5,40133,2576);
+INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',7,60585,5064);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13201,6 +13201,9 @@ INSERT INTO "articles" VALUES(1089,'2026-11-30T19:43:55','actus','قناة ري�
 جاء الرد بعد التصريحات الأخيرة التي أدلى بها سوتو بشأن النادي. وقد اختارت القناة أن تعلن موقفها من خلال بثها المباشر، لا عبر وسيط آخر.
 
 ولم يتضمن النص المنشور تفاصيل إضافية عن مضمون البيان أو عباراته.','RMTV','RMTV','AS','es','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info','[]','','','','قناة ريال مدريد ترد بلهجة حادة على تصريحات رئيس الحكام فران سوتو في بيان بثته على شاشتها','[]','{"fr": "Real Madrid TV répond sèchement à Fran Soto après ses déclarations", "en": "Real Madrid TV hits back sharply at referees'' chief Fran Soto", "es": "Real Madrid TV responde con dureza a Fran Soto tras sus declaraciones"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261130%2F1244362_194156_still.0000001.jpg?auth=5b7bdd36a2f2d317a61713c95ed355de16353d1d3bee3ebd16dff8b469141fd3&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1090,'2026-11-30T20:30:56','actus','«أعرف جيدًا ما عليّ فعله»: كاميرا الحكم تروي لقطة ركلة جزاء بيلينغهام','ثوانٍ قليلة من كاميرا الحكم تُظهر لحظة مراجعة اللقطة، وتكشف حوارًا دار مع كيكي سانشيز فلوريس.','نشرت «دازن» مقطعًا من ثوانٍ قليلة التقطته كاميرا الحكم (REFCAM)، يُظهر اللحظة التي راجع فيها الحكم ركلة الجزاء المحتسبة لبيلينغهام، وهي الركلة التي أُلغيت لاحقًا، بحسب «آس».
+
+وتكشف اللقطات حوارًا دار بين الحكم وكيكي سانشيز فلوريس. وتتصدر عبارة «أعرف جيدًا ما عليّ فعله» عنوان المشهد كما نقلته الصحيفة.','DAZN','DAZN','AS','es','https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/','La escena completa del penalti anulado a Bellingham desde la REFCAM: “Ya sé lo que tengo que hacer”','info','["bellingham"]','','','bellingham','نشرت دازن مقطع كاميرا الحكم الذي يُظهر مراجعة ركلة الجزاء الملغاة لبيلينغهام وحوارًا مع كيكي سانشيز فلوريس','[]','{"fr": "La caméra de l''arbitre dévoile la scène du penalty annulé à Bellingham", "en": "The referee''s camera reveals the scene of Bellingham''s cancelled penalty", "es": "La cámara del árbitro revela la escena del penalti anulado a Bellingham"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fdiarioas%2Fimagenes%2F202611%2F30%2F1796070472_still.jpg?auth=19d6accbccb04520571579f88689bad82022442818730fd494cb02adef07412e&width=1472&height=828&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -13463,6 +13466,7 @@ INSERT INTO "decisions" VALUES(256,'2026-11-30T20:05:59','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(257,'2026-11-30T20:05:59','WEEK_MODE','https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Trivela','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(258,'2026-11-30T20:11:12','WEEK_MODE','https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','AS','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(259,'2026-11-30T20:31:28','WEEK_MODE','https://www.managingmadrid.com/latest-news/116066/madrid-daily-real-madrid-challenge-bellinghams-dismissal-ahead-of-sociedad-trip','Managing Madrid','Madrid Daily: Real Madrid challenge Bellingham’s dismissal ahead of Sociedad trip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(260,'2026-11-30T20:35:59','WEEK_MODE','https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/','AS','La escena completa del penalti anulado a Bellingham desde la REFCAM: “Ya sé lo que tengo que hacer”','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14232,6 +14236,7 @@ INSERT INTO "liens_x" VALUES('12304086','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12306911','https://x.com/ElMadridistAlaa/status/2127440454283362338','2026-11-30T16:31:45.254Z');
 INSERT INTO "liens_x" VALUES('12307544','https://x.com/ElMadridistAlaa/status/2127446764756373512','2026-11-30T16:56:49.774Z');
 INSERT INTO "liens_x" VALUES('12311090','https://x.com/ElMadridistAlaa/status/2127495787022291367','2026-11-30T20:11:37.604Z');
+INSERT INTO "liens_x" VALUES('12311474','https://x.com/ElMadridistAlaa/status/2127502343063408806','2026-11-30T20:37:40.697Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -14988,6 +14993,7 @@ INSERT INTO "page_facebook" VALUES(1086,'2026-11-30T14:32:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1087,'2026-11-30T16:31:46','1443899325477551_122117396577544862');
 INSERT INTO "page_facebook" VALUES(1088,'2026-11-30T16:56:51','1443899325477551_122117402013544862');
 INSERT INTO "page_facebook" VALUES(1089,'2026-11-30T20:11:39','1443899325477551_122117457279544862');
+INSERT INTO "page_facebook" VALUES(1090,'2026-11-30T20:37:42','1443899325477551_122117463345544862');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -15954,6 +15960,7 @@ INSERT INTO "threads" VALUES(1086,'["📰 خبر | مبابي يتسلّم جا�
 INSERT INTO "threads" VALUES(1087,'["🗣️ فران سوتو | «لا توجد علاقة مع ريال مدريد اليوم»\n\nرئيس لجنة الحكام تحدث في برشلونة عن العلاقة مع النادي الملكي وعن طرد بيلينغهام أمام ألافيس.\n\n(كادينا سير)\n\nسوتو: يتمنى علاقة أكثر سلاسة مع ريال مدريد وحوارًا مباشرًا، لكنه لا يريد أن يخدع أحدًا. ويقول إن أبواب اللجنة مفتوحة لكل الأندية التي تريد شرح لقطة أو مناقشة خطأ.\n\nبخصوص طرد بيلينغهام، اللقطات التي تراجعها اللجنة أسبوعيًا تحددها الليغا بتقرير يصلها كل اثنين، وفق سوتو. ولو كانت اللقطة ضمن القائمة لشرحتها اللجنة هذا الأسبوع.\n\n#ريال_مدريد", "📰 Cadena SER\n🔗 المصدر: https://cadenaser.com/nacional/2026/11/30/fran-soto-a-dia-de-hoy-no-existe-relacion-con-el-real-madrid-cadena-ser/"]','immédiat','2026-11-30T16:31:36','12306911','2026-11-30T16:31:43');
 INSERT INTO "threads" VALUES(1088,'["🔄 ميركاتو | ثمانية فقط من لاعبي ريال مدريد ينتهي عقدهم قبل 2030\n\nبعد تجديدات غولر وتشواميني وإبراهيم وكورتوا، يرى دي لا ريفا أن النادي يبني فريق الغد منذ الآن.\n\n(ماريو دي لا ريفا - آس)\n\nيذكّر دي لا ريفا بأن روديغر (33 عامًا) ينتهي عقده بنهاية الموسم وهو يجدد عامًا بعد عام.\n\nوفي 2028 ينتهي عقد ميندي وميليتاو وبرناردو سيلفا وكورتوا، الذي مدد موسمًا إضافيًا.\n\nوحتى 2029 يمتد عقد كامافينغا ورودريغو ومبابي.\n\nأما مبابي فهو على وشك بلوغ منتصف عقده البالغ خمس سنوات، بحسب دي لا ريفا.\n\nحتى 2030 يرتبط لونين وتياغو وإندريك وهاوسن وكوناتي ودمفريز.\n\nودمفريز (30 عامًا) هو الوحيد فوق 28 عامًا بين أصحاب العقود المتوسطة والطويلة.\n\nحتى 2031: إسبي وأسينسيو وكاريراس وإبراهيم وترينت وفالفيردي وبيلينغهام، والأخيران بانتظار الإعلان الرسمي.\n\nوحتى 2032: غولر وتشواميني وفينيسيوس وكوكوريا.\n\nديوماندي صاحب أطول عقد في الفريق، حتى 2033، وسيكون عمره 26 عامًا.\n\nويستحضر دي لا ريفا قول مورينيو: «في النادي عمل كبير على مستويات كثيرة لتنمية هيكل النادي وإعداده للسنوات العشر المقبلة».\n\n#ريال_مدريد", "✍️ ماريو دي لا ريفا | AS\n🔗 المصدر: https://as.com/futbol/primera/la-agenda-2030-del-madrid-f202611-n/"]','immédiat','2026-11-30T16:56:40','12307544','2026-11-30T16:56:48');
 INSERT INTO "threads" VALUES(1089,'["📰 خبر | قناة ريال مدريد ترد بحدة على رئيس الحكام فران سوتو\n\nالبيان بُثّ على شاشة قناة النادي بعد تصريحاته الأخيرة عن الملكي.\n\n(آس)\n\nجاء الرد عبر قناة النادي نفسها، وبلهجة قاسية، بعد آخر ما قاله رئيس الحكام عن ريال مدريد.\n\n#ريال_مدريد", "✍️ RMTV | AS\n🔗 المصدر: https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/"]','immédiat','2026-11-30T20:11:28','12311090','2026-11-30T20:11:36');
+INSERT INTO "threads" VALUES(1090,'["📰 خبر | كاميرا الحكم تكشف لقطة ركلة جزاء بيلينغهام الملغاة\n\nنشرت دازن ثوانيَ من REFCAM تُظهر لحظة مراجعة الحكم للقطة، وحوارًا مع كيكي سانشيز فلوريس.\n\n(دازن)\n\nيظهر في المقطع الحكم وهو يراجع ركلة الجزاء المحتسبة لبيلينغهام قبل إلغائها.\n\nويتصدر المشهد عبارة «أعرف جيدًا ما عليّ فعله»، ضمن حوار مع كيكي سانشيز فلوريس.\n\n#بيلينغهام #ريال_مدريد", "✍️ DAZN | AS\n🔗 المصدر: https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/"]','immédiat','2026-11-30T20:36:19','12311474','2026-11-30T20:37:39');
 CREATE TABLE tweets_match (debut TEXT, cle TEXT, typefully TEXT, PRIMARY KEY (debut, cle));
 INSERT INTO "tweets_match" VALUES('2026-11-28T20:00:00','fin','12264112');
 CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT, PRIMARY KEY (jour, journal));
@@ -15986,7 +15993,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T20:21:23');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T20:36:21');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18509,4 +18516,5 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/videos/c804wgpydd
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mbappe-konate-real-madrid-hospital/','Mbappé rebate simulação de adversário: ‘Se ele te acerta, você vai para o hospital’','2026-11-30T20:05:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/real-madrid-tv-contesta-con-dureza-a-fran-soto-tras-sus-declaraciones-sobre-el-club-f202611-v/','Real Madrid TV contesta con dureza a Fran Soto tras sus declaraciones sobre el club','2026-11-30T20:11:28');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116066/madrid-daily-real-madrid-challenge-bellinghams-dismissal-ahead-of-sociedad-trip','Madrid Daily: Real Madrid challenge Bellingham’s dismissal ahead of Sociedad trip','2026-11-30T20:31:28');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-escena-completa-del-penalti-anulado-a-bellingham-desde-la-refcam-ya-se-lo-que-tengo-que-hacer-f202611-v/','La escena completa del penalti anulado a Bellingham desde la REFCAM: “Ya sé lo que tengo que hacer”','2026-11-30T20:36:20');
 COMMIT;
