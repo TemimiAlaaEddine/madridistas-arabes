@@ -1093,10 +1093,10 @@ def page(d):
     glossaire = "".join(f'<div id="{i}"><dt>{e(t)}</dt><dd>{e(x)}</dd></div>' for i, t, x in GLOSSAIRE)
     commandes = " · ".join(f'<a href="#g-{c}">/{c}</a>' for c in ("sujets", "moderation", "angles", "script", "video"))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="300"><meta name="robots" content="noindex"><title>Statut de l'équipe</title>
+<meta http-equiv="refresh" content="300"><meta name="robots" content="noindex"><title>Régie</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
 <style>{CSS}</style></head><body>
-<header class="haut"><div><h1>Statut de l'équipe</h1><p><bdi>المدريديستا علاء</bdi> · agents du site, de X et de la Page Facebook</p>
+<header class="haut"><div><h1>Régie</h1><p><bdi>المدريديستا علاء</bdi> · agents de X et de la Page Facebook</p>
 <p class="liens-haut"><a href="{PROJET}" target="_blank" rel="noopener">Le projet →</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture du système →</a> · <a href="#glossaire">Aide</a> · <a href="#probleme">En cas de problème</a></p></div>
 <div class="etat-global e-{humeur[0]}" id="bandeau" data-genere="{d['genere']}" role="status">
 <p class="humeur"><i class="point"></i><a href="#traiter" id="humeur">{e(humeur[1])}</a></p>
