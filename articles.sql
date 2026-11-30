@@ -26,7 +26,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
 INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',7,59378,4761);
 INSERT INTO "appels_claude" VALUES('2026-11-30T06','sonnet',3,27092,3379);
 INSERT INTO "appels_claude" VALUES('2026-11-30T07','sonnet',6,49824,6978);
-INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',3,19123,539);
+INSERT INTO "appels_claude" VALUES('2026-11-30T08','sonnet',5,39272,827);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13335,6 +13335,7 @@ INSERT INTO "decisions" VALUES(189,'2026-11-30T08:05:59','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(190,'2026-11-30T08:05:59','WEEK_MODE','https://www.footmercato.net/a8139307699937229203-sil-te-touche-tu-seras-a-lhopital-quand-kylian-mbappe-recadre-le-gardien-dalaves','Foot Mercato','"S’il te touche, tu seras à l’hôpital" : quand Kylian Mbappé recadre le gardien d’Alavés',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(191,'2026-11-30T08:51:08','WEEK_MODE','https://www.lagalerna.com/feijoo-y-el-futbol/','La Galerna','Feijóo y el fútbol','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde');
 INSERT INTO "decisions" VALUES(192,'2026-11-30T08:51:08','WEEK_MODE','https://as.com/futbol/primera/la-montana-rusa-de-huijsen-f202611-n/','AS','La montaña rusa de Huijsen','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(193,'2026-11-30T08:56:04','WEEK_MODE','https://www.marca.com/futbol/real-sociedad/2026/11/30/aramburu-sancionado-real-madrid.html','Marca','Aramburu, sancionado ante el Real Madrid','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18294,4 +18295,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8139307699937229203-sil-t
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/roberto-gomez-carga-mourinho-derrota-madrid-equivoco-alaves.html','Roberto Gómez carga contra Mourinho tras la derrota del Madrid: "Se equivocó en todo contra el Alavés"','2026-11-30T08:05:59');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/feijoo-y-el-futbol/','Feijóo y el fútbol','2026-11-30T08:51:08');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-montana-rusa-de-huijsen-f202611-n/','La montaña rusa de Huijsen','2026-11-30T08:51:08');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/11/30/aramburu-sancionado-real-madrid.html','Aramburu, sancionado ante el Real Madrid','2026-11-30T08:56:10');
 COMMIT;
