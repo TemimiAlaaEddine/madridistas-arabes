@@ -40,7 +40,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T18','sonnet',3,19602,290);
 INSERT INTO "appels_claude" VALUES('2026-11-30T19','sonnet',4,26216,515);
 INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
-INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',3,28451,4942);
+INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',4,35199,4946);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13484,6 +13484,7 @@ INSERT INTO "decisions" VALUES(262,'2026-11-30T21:56:02','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(263,'2026-11-30T22:11:12','WEEK_MODE','https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Defensa Central','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','info',1,1,1,0,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(264,'2026-11-30T22:21:05','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/11/30/republica-independiente-mbappe.html','Marca','La República Independiente de Mbappé','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(265,'2026-11-30T22:21:05','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Managing Madrid','Comparing Nico Paz and Arda Güler’s passing profiles','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(266,'2026-11-30T22:31:23','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/11/30/6b0daa64e4d4d8e93d8b4578.html','El Mundo','Zabiri, el mago ''cántabro'' que aprieta en el Pichichi a Raphinha y Mbappé y deslumbra en LaLiga: "Es muy tranquilo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -16019,7 +16020,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2026-12-01','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T22:11:49');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T22:31:24');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18548,4 +18549,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/11/30/propuesta-david
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lesiones-mendy-multiplican-por-cuatro-cucurella-146-partidos-perdidos-frente-31_347260_102.html','Las lesiones de Mendy multiplican por cuatro las de Cucurella: 146 partidos perdidos frente a 31','2026-11-30T22:11:48');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/republica-independiente-mbappe.html','La República Independiente de Mbappé','2026-11-30T22:21:05');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Comparing Nico Paz and Arda Güler’s passing profiles','2026-11-30T22:21:05');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/11/30/6b0daa64e4d4d8e93d8b4578.html','Zabiri, el mago ''cántabro'' que aprieta en el Pichichi a Raphinha y Mbappé y deslumbra en LaLiga: "Es muy tranquilo"','2026-11-30T22:31:23');
 COMMIT;
