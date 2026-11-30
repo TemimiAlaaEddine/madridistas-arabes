@@ -23,6 +23,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T00','sonnet',1,6090,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T01','sonnet',2,20490,3955);
 INSERT INTO "appels_claude" VALUES('2026-11-30T02','sonnet',2,20369,2923);
 INSERT INTO "appels_claude" VALUES('2026-11-30T04','sonnet',2,12208,108);
+INSERT INTO "appels_claude" VALUES('2026-11-30T05','sonnet',1,6104,54);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13290,6 +13291,7 @@ INSERT INTO "decisions" VALUES(170,'2026-11-30T01:40:59','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(171,'2026-11-30T02:01:31','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-history/116041/back-to-back-in-the-basque-country-for-the-first-time-since-1985','Managing Madrid','Back-to-back in the Basque Country for the first time since 1985','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(172,'2026-11-30T04:41:23','WEEK_MODE','https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','El País','Instantes de gloria','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(173,'2026-11-30T04:51:05','WEEK_MODE','https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','El País','Instantes de gloria','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(174,'2026-11-30T05:01:33','WEEK_MODE','https://elpais.com/deportes/futbol/2026-11-30/instantes-de-gloria.html','El País','Instantes de gloria','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
