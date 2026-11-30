@@ -31,7 +31,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T09','sonnet',5,47693,4303);
 INSERT INTO "appels_claude" VALUES('2026-11-30T10','sonnet',9,72280,2597);
 INSERT INTO "appels_claude" VALUES('2026-11-30T11','sonnet',7,52765,3611);
 INSERT INTO "appels_claude" VALUES('2026-11-30T12','sonnet',5,35273,3297);
-INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',4,25770,563);
+INSERT INTO "appels_claude" VALUES('2026-11-30T13','sonnet',5,32263,619);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13391,6 +13391,7 @@ INSERT INTO "decisions" VALUES(218,'2026-11-30T13:01:37','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(219,'2026-11-30T13:06:15','WEEK_MODE','https://trivela.com.br/italia/milan-endrick-apesar-posicao-mourinho-janeiro/','Trivela','O Milan desistiu de Endrick após fala José Mourinho sobre o futuro do brasileiro?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(220,'2026-11-30T13:11:02','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/si-te-toca-vas-al-hospital-el-enfado-de-mbappe-con-sivera-cuando-el-real-madrid-buscaba-remontar-cadena-ser/','Cadena SER','"Si te toca, vas al hospital": el enfado de Mbappé con Sivera cuando el Real Madrid buscaba remontar',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(221,'2026-11-30T13:16:10','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261130/real-madrid-eleva-indignacion-deriva-arbitral-recurrira-sancion-bellingham-nuevo-plano/1003744477944_0.html','El Español','El Real Madrid eleva su indignación por la deriva arbitral y recurrirá la sanción a Bellingham con un nuevo plano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(222,'2026-11-30T13:21:28','WEEK_MODE','https://turkish-football.com/arda-guler-substitution-sparks-real-madrid-fury-as-mourinho-defends-call-after-shock-alaves-defeat/','Turkish Football','Arda Güler Substitution Sparks Real Madrid Fury as Mourinho Defends Call After Shock Alavés Defeat','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15898,7 +15899,7 @@ INSERT INTO "unes" VALUES('2026-11-29','as','[{"es": "¡VAYA PALO! Derrota grave
 INSERT INTO "unes" VALUES('2026-11-30','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓN. El club recurrirá la segunda amarilla a Bellingham para que esté en Anoeta", "ar": "غضب واستسلام. النادي سيستأنف البطاقة الصفراء الثانية ضد بيلينغهام ليتمكن من المشاركة في أنويتا", "fr": "Indignation et résignation. Le club fera appel du second carton jaune de Bellingham pour qu''il soit présent à Anoeta", "en": "Indignation and resignation. The club will appeal Bellingham''s second yellow card so that he can play at Anoeta"}]','12286037','122116980471544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T13:06:15');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T13:21:28');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18389,4 +18390,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/milan-endrick-apesar-posicao-mourinho-janeiro/','O Milan desistiu de Endrick após fala José Mourinho sobre o futuro do brasileiro?','2026-11-30T13:06:15');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/si-te-toca-vas-al-hospital-el-enfado-de-mbappe-con-sivera-cuando-el-real-madrid-buscaba-remontar-cadena-ser/','"Si te toca, vas al hospital": el enfado de Mbappé con Sivera cuando el Real Madrid buscaba remontar','2026-11-30T13:11:02');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261130/real-madrid-eleva-indignacion-deriva-arbitral-recurrira-sancion-bellingham-nuevo-plano/1003744477944_0.html','El Real Madrid eleva su indignación por la deriva arbitral y recurrirá la sanción a Bellingham con un nuevo plano','2026-11-30T13:16:10');
+INSERT INTO "vus" VALUES('https://turkish-football.com/arda-guler-substitution-sparks-real-madrid-fury-as-mourinho-defends-call-after-shock-alaves-defeat/','Arda Güler Substitution Sparks Real Madrid Fury as Mourinho Defends Call After Shock Alavés Defeat','2026-11-30T13:21:28');
 COMMIT;
