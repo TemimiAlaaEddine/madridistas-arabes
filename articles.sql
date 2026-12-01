@@ -52,7 +52,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T10','sonnet',4,34310,8444);
 INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',6,52686,7657);
 INSERT INTO "appels_claude" VALUES('2026-12-01T12','sonnet',6,52837,11016);
 INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',3,22387,4968);
-INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',9,78631,21379);
+INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13734,6 +13734,7 @@ INSERT INTO "decisions" VALUES(313,'2026-12-01T14:46:28','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(314,'2026-12-01T14:51:11','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(315,'2026-12-01T14:51:11','WEEK_MODE','https://cadenaser.com/cataluna/2026/12/01/sique-rodriguez-el-madrid-fa-entrar-el-futbol-en-una-altra-dimensio-la-de-la-realitat-parallela-sercat/','Cadena SER','Sique Rodríguez: "El Madrid fa entrar el futbol en una altra dimensió: la de la realitat paral·lela"','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(316,'2026-12-01T14:51:11','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-la-real-sociedad-en-directo-f202612-d/#rueda-de-prensa','AS','Rueda de prensa de Mourinho, en directo','conference',2,1,3,3,1,2,'PUBLISH','conférence','garde');
+INSERT INTO "decisions" VALUES(317,'2026-12-01T14:55:58','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14535,6 +14536,7 @@ INSERT INTO "liens_x" VALUES('12328063','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12330097','https://x.com/ElMadridistAlaa/status/2127765174438580635','2026-12-01T14:02:07.485Z');
 INSERT INTO "liens_x" VALUES('12331773','https://x.com/ElMadridistAlaa/status/2127777950498173035','2026-12-01T14:52:50.624Z');
 INSERT INTO "liens_x" VALUES('12331775','https://x.com/ElMadridistAlaa/status/2127777968881902003','2026-12-01T14:52:54.953Z');
+INSERT INTO "liens_x" VALUES('12331778','https://x.com/ElMadridistAlaa/status/2127778500170129418','2026-12-01T14:55:04.543Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
