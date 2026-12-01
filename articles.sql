@@ -59,6 +59,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',14,78930,4504);
 INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
 INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',11,78802,6661);
+INSERT INTO "appels_claude" VALUES('2026-12-01T21','sonnet',2,19361,200);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13981,6 +13982,7 @@ INSERT INTO "decisions" VALUES(435,'2026-12-01T20:16:27','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(436,'2026-12-01T20:21:07','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(437,'2026-12-01T20:25:51','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(438,'2026-12-01T20:46:19','PRE_MATCH_24H','https://www.footmercato.net/a8671021836306636348-kylian-mbappe-sen-prend-a-un-streamer-qui-avait-clashe-sa-copine','Foot Mercato','Kylian Mbappé s’en prend à un streamer qui avait clashé sa copine',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(439,'2026-12-01T21:05:55','PRE_MATCH_24H','https://www.ondacero.es/noticias/sociedad/mbappe-responde-xokas-llamar-rojaza-llorona-ester-exposito-puedo-estar-mas-orgulloso-ella_202612016b0f33cb50b7057c6d1b4819.html','Onda Cero','Mbappé responde a El Xokas tras llamar "rojaza" y "llorona" a Ester Expósito: "No puedo estar más orgulloso de ella"','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19255,4 +19257,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-confesion-de-mariano-s
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','2026-12-01T20:26:10');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/01/real-sociedad-real-madrid-alineaciones-probables.html','Real Sociedad - Real Madrid: Alineaciones probables','2026-12-01T20:36:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8671021836306636348-kylian-mbappe-sen-prend-a-un-streamer-qui-avait-clashe-sa-copine','Kylian Mbappé s’en prend à un streamer qui avait clashé sa copine','2026-12-01T20:46:19');
+INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/mbappe-responde-xokas-llamar-rojaza-llorona-ester-exposito-puedo-estar-mas-orgulloso-ella_202612016b0f33cb50b7057c6d1b4819.html','Mbappé responde a El Xokas tras llamar "rojaza" y "llorona" a Ester Expósito: "No puedo estar más orgulloso de ella"','2026-12-01T21:05:59');
 COMMIT;
