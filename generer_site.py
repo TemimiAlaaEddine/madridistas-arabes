@@ -29,7 +29,7 @@ from difflib import SequenceMatcher
 from html.parser import HTMLParser
 
 import threads
-from calendrier import match_en_cours, phase, suivre_match
+from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, GABARITS, NOM_SITE, PAYS, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, e,
                     extraire_json, lire_page, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
 from couvertures import generer_couvertures, vignette
@@ -1184,13 +1184,21 @@ def main():
                 items = []
             if tri:
                 gardes, ecartes = tri
-                try:  # politique éditoriale (selection.py) : observée, n'agit qu'une fois activée
+                decisions, moment = {}, phase()
+                try:  # politique éditoriale (selection.py) : active pour les opinions (1er déc.), observée pour le reste
                     import selection
                     con = connexion()
-                    selection.noter(con, gardes, ecartes, phase())
+                    decisions = selection.noter(con, gardes, ecartes, moment)
                     con.close()
                 except (sqlite3.Error, ValueError, KeyError) as err:  # la trace ne doit jamais bloquer la publication
                     print(f"  ! décisions non enregistrées ({err})")
+                # opinion IGNORE : pas rédigée ; pendant le match (« attend la fin du match ») pas marquée vue, retriée ensuite
+                refusees = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) == "IGNORE"]
+                gardes = [it for it in gardes if it not in refusees]
+                if moment != LIVE:
+                    marquer_vus(refusees, DB)
+                for it in refusees:
+                    print(f"    - sélection{' (reportée après le match)' if moment == LIVE else ''} : {journal(it)} | {it['titre'][:90]}")
                 marquer_vus(ecartes, DB)
                 print(f"  {len(gardes)} gardé(s), {len(ecartes)} écarté(s) :")
                 for it in ecartes:  # pour contrôler la qualité du tri dans le journal du passage

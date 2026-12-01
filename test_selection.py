@@ -38,7 +38,7 @@ print("OK phases")
 
 # fiabilité calculée par le code, jamais par le modèle
 assert s.fiabilite({"officiel": True, "source": "Real Madrid CF"}) == 1
-assert s.fiabilite({"source": "Marca - Opinion"}) == 2 and s.fiabilite({"source": "Defensa Central"}) == 4
+assert s.fiabilite({"source": "Marca - Opinion"}) == 2 and s.fiabilite({"source": "Defensa Central"}) == 3  # jugé comme les autres (1er déc.)
 assert s.fiabilite({"source": "Foot Mercato"}) == 3
 assert s.notes_valides({"importance": "2", "originalite": 9, "interet": -1, "urgence": 0}) == \
     {"importance": 2, "originalite": 3, "interet": 0, "urgence": 0}
