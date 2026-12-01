@@ -53,7 +53,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',6,52686,7657);
 INSERT INTO "appels_claude" VALUES('2026-12-01T12','sonnet',6,52837,11016);
 INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',3,22387,4968);
 INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
-INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',5,35572,9061);
+INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',6,40672,9473);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13784,6 +13784,8 @@ INSERT INTO "decisions" VALUES(325,'2026-12-01T15:11:34','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(326,'2026-12-01T15:11:34','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/01/6b0ee298e85ece18138b4588.html','El Mundo','El consejo de Mourino al árbitro del VAR: "Cállate, amigo, tranquilo. Tómate un café y me llamas cuando haya un error grave"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(327,'2026-12-01T15:16:57','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(328,'2026-12-01T15:16:57','WEEK_MODE','https://cadenaser.com/canarias/2026/12/01/alberto-gonzalez-rememora-la-noche-magica-de-jefte-ante-el-real-madrid-fue-un-antes-y-un-despues-para-el-ser-las-palmas/','Cadena SER','Alberto González rememora la noche mágica de Jefté ante el Real Madrid: "Fue un antes y un después para él"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(329,'2026-12-01T15:21:09','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(330,'2026-12-01T15:21:09','WEEK_MODE','https://www.footmercato.net/a5248614301689212134-real-madrid-jose-mourinho-le-pere-de-bellingham-a-vu-plus-que-ce-que-le-var-a-montre-a-larbitre','Foot Mercato','Real Madrid, José Mourinho : « le père de Bellingham a vu plus que ce que le VAR a montré à l’arbitre »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18971,4 +18973,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261201/mou
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116119/jose-mourinho-i-hope-justice-is-done-with-jude-bellingham','José Mourinho: “I hope justice is done with Jude Bellingham”','2026-12-01T15:11:34');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/01/6b0ee298e85ece18138b4588.html','El consejo de Mourino al árbitro del VAR: "Cállate, amigo, tranquilo. Tómate un café y me llamas cuando haya un error grave"','2026-12-01T15:11:34');
 INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/01/alberto-gonzalez-rememora-la-noche-magica-de-jefte-ante-el-real-madrid-fue-un-antes-y-un-despues-para-el-ser-las-palmas/','Alberto González rememora la noche mágica de Jefté ante el Real Madrid: "Fue un antes y un después para él"','2026-12-01T15:16:57');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5248614301689212134-real-madrid-jose-mourinho-le-pere-de-bellingham-a-vu-plus-que-ce-que-le-var-a-montre-a-larbitre','Real Madrid, José Mourinho : « le père de Bellingham a vu plus que ce que le VAR a montré à l’arbitre »','2026-12-01T15:21:09');
 COMMIT;
