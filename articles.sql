@@ -55,7 +55,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',3,22387,4968);
 INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
 INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
-INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',11,80541,11382);
+INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',12,85814,11436);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13889,6 +13889,7 @@ INSERT INTO "decisions" VALUES(379,'2026-12-01T17:41:23','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(380,'2026-12-01T17:41:23','WEEK_MODE','https://as.com/futbol/disciplina-mantiene-la-amarilla-a-bellingham-que-viaja-a-san-sebastian-f202612-n/','AS','Disciplina mantiene la amarilla a Bellingham, que viaja a San Sebastián',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(381,'2026-12-01T17:41:23','WEEK_MODE','https://cadenaser.com/nacional/2026/12/01/disciplina-rechaza-el-recurso-del-real-madrid-y-mantiene-la-sancion-a-jude-bellingham-ante-la-real-sociedad-cadena-ser/','Cadena SER','Disciplina rechaza el recurso del Real Madrid y mantiene la sanción a Jude Bellingham ante la Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(382,'2026-12-01T17:41:23','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/es-oficial-comite-disciplina-desestima-recurso-madrid-por-bellingham-ahora-toca-pronunciarse-apelacion_347300_102.html','Defensa Central','Es oficial: el Comité de Disciplina desestima el recurso del Madrid por Bellingham y ahora le toca pronunciarse a Apelación',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(383,'2026-12-01T17:46:23','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
