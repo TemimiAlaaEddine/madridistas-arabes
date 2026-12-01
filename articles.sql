@@ -61,6 +61,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
 INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',11,78802,6661);
 INSERT INTO "appels_claude" VALUES('2026-12-01T21','sonnet',11,94234,11641);
 INSERT INTO "appels_claude" VALUES('2026-12-01T22','sonnet',2,6151,294);
+INSERT INTO "appels_claude" VALUES('2026-12-01T23','sonnet',2,13823,1578);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14015,6 +14016,7 @@ INSERT INTO "decisions" VALUES(447,'2026-12-01T21:36:00','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(448,'2026-12-01T21:41:06','PRE_MATCH_24H','https://as.com/futbol/primera/mijatovic-lo-de-bellingham-fue-demasiado-f202612-n/','AS','Mijatovic: “Lo de Bellingham fue demasiado”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(449,'2026-12-01T22:31:23','PRE_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-ne-digere-toujours-pas-l-expulsion-de-jude-bellingham-contre-alaves-le-pere-de-bellingham-depuis-l-allemagne-a-vu-davantage-de-ch/20246789#at_medium=RSS_feeds','L''Equipe','Mourinho ne digère pas l''expulsion de Bellingham contre Alavés',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(450,'2026-12-01T22:31:23','PRE_MATCH_24H','https://as.com/futbol/el-alaves-no-esta-para-sorpresas-f202612-n/','AS','El Alavés no está para sorpresas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(451,'2026-12-01T23:01:38','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/-je-ne-peux-pas-etre-plus-fier-d-elle-kylian-mbappe-defend-sa-compagne-ester-exposito-violemment-critiquee-par-un-streamer-espagnol/1747857#at_medium=RSS_feeds','L''Equipe','« Je ne peux pas être plus fier d''elle » : Kylian Mbappé défend sa compagne Ester Exposito, violemment critiquée par un streamer espagnol',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14837,6 +14839,7 @@ INSERT INTO "liens_x" VALUES('12339182','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12339275','https://x.com/ElMadridistAlaa/status/2127877113021911274','2026-12-01T21:26:52.752Z');
 INSERT INTO "liens_x" VALUES('12339527','https://x.com/ElMadridistAlaa/status/2127880827585622483','2026-12-01T21:41:38.435Z');
 INSERT INTO "liens_x" VALUES('12340480','https://x.com/ElMadridistAlaa/status/2127893380969734401','2026-12-01T22:31:31.303Z');
+INSERT INTO "liens_x" VALUES('12340921','https://x.com/ElMadridistAlaa/status/2127901019762016578','2026-12-01T23:01:52.588Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15635,6 +15638,7 @@ INSERT INTO "resumes" VALUES('2026-11-27','12245009');
 INSERT INTO "resumes" VALUES('2026-11-28','12264776');
 INSERT INTO "resumes" VALUES('2026-11-29','12285930');
 INSERT INTO "resumes" VALUES('2026-11-30','12314159');
+INSERT INTO "resumes" VALUES('2026-12-01','12340921');
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
@@ -19313,4 +19317,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mijatovic-lo-de-bellingh
 INSERT INTO "vus" VALUES('https://as.com/futbol/alineacion-posible-del-real-madrid-contra-la-real-sociedad-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra la Real Sociedad en LaLiga EA Sports','2026-12-01T22:31:19');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-ne-digere-toujours-pas-l-expulsion-de-jude-bellingham-contre-alaves-le-pere-de-bellingham-depuis-l-allemagne-a-vu-davantage-de-ch/20246789#at_medium=RSS_feeds','Mourinho ne digère pas l''expulsion de Bellingham contre Alavés','2026-12-01T22:31:23');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-alaves-no-esta-para-sorpresas-f202612-n/','El Alavés no está para sorpresas','2026-12-01T22:31:23');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-je-ne-peux-pas-etre-plus-fier-d-elle-kylian-mbappe-defend-sa-compagne-ester-exposito-violemment-critiquee-par-un-streamer-espagnol/1747857#at_medium=RSS_feeds','« Je ne peux pas être plus fier d''elle » : Kylian Mbappé défend sa compagne Ester Exposito, violemment critiquée par un streamer espagnol','2026-12-01T23:01:38');
 COMMIT;
