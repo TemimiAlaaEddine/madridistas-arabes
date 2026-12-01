@@ -14321,6 +14321,7 @@ INSERT INTO "liens_x" VALUES('12320216','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12320219','https://x.com/ElMadridistAlaa/status/2127647639751852464','2026-12-01T06:15:04.881Z');
 INSERT INTO "liens_x" VALUES('12320375','https://x.com/ElMadridistAlaa/status/2127648899087352061','2026-12-01T06:20:05.164Z');
 INSERT INTO "liens_x" VALUES('12320859','https://x.com/ElMadridistAlaa/status/2127655188790206535','2026-12-01T06:45:04.685Z');
+INSERT INTO "liens_x" VALUES('12321267','https://x.com/ElMadridistAlaa/status/2127660221594317112','2026-12-01T07:05:04.612Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16091,7 +16092,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca','[{"es": "Mbappé repite Pichichi", "ar": "مبابي يتوّج بجائزة بيتشيتشي للمرة الثانية على التوالي", "fr": "Mbappé remporte à nouveau le Pichichi", "en": "Mbappé wins the Pichichi again"}]','12314549','122117500245544862');
 INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T06:51:11');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T07:05:54');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
