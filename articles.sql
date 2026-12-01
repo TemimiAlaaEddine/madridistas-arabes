@@ -45,7 +45,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T23','sonnet',4,23753,2601);
 INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',3,11377,288);
 INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 INSERT INTO "appels_claude" VALUES('2026-12-01T06','sonnet',6,51750,15915);
-INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',2,16280,3579);
+INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13539,6 +13539,7 @@ INSERT INTO "decisions" VALUES(277,'2026-12-01T06:01:33','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(278,'2026-12-01T06:11:09','WEEK_MODE','https://www.marca.com/radio/2026/12/01/david-sanchez-estalla-polemica-bellingham-basta-utilizar-comodin-negreira.html','Marca','David Sánchez estalla por la polémica de Bellingham: "Basta ya de utilizar el comodín de Negreira"','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(279,'2026-12-01T06:40:55','WEEK_MODE','https://cadenaser.com/nacional/2026/12/01/los-rivales-ya-lo-saben-el-punto-debil-del-real-madrid-de-mourinho-vuelve-a-quedar-al-descubierto-cadena-ser/','Cadena SER','"Los rivales ya lo saben": el punto débil del Real Madrid de Mourinho vuelve a quedar al descubierto','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(280,'2026-12-01T07:01:34','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diferencia-entre-diomande-vinicius-con-mismos-minutos-jugados-8-jugadas-gol-contra-5_347267_102.html','Defensa Central','La diferencia entre Diomande y Vinicius con los mismos minutos jugados: 8 jugadas de gol contra 5','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(281,'2026-12-01T07:21:04','WEEK_MODE','https://www.managingmadrid.com/116112/spanish-referees-president-fran-soto-as-things-stand-there-is-no-relationship-with-real-madrid','Managing Madrid','Spanish referees’ president Fran Soto: “As things stand, there is no relationship with Real Madrid”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -16092,7 +16093,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca','[{"es": "Mbappé repite Pichichi", "ar": "مبابي يتوّج بجائزة بيتشيتشي للمرة الثانية على التوالي", "fr": "Mbappé remporte à nouveau le Pichichi", "en": "Mbappé wins the Pichichi again"}]','12314549','122117500245544862');
 INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T07:05:54');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T07:21:04');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18636,4 +18637,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavi
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/01/david-sanchez-estalla-polemica-bellingham-basta-utilizar-comodin-negreira.html','David Sánchez estalla por la polémica de Bellingham: "Basta ya de utilizar el comodín de Negreira"','2026-12-01T06:11:10');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/los-rivales-ya-lo-saben-el-punto-debil-del-real-madrid-de-mourinho-vuelve-a-quedar-al-descubierto-cadena-ser/','"Los rivales ya lo saben": el punto débil del Real Madrid de Mourinho vuelve a quedar al descubierto','2026-12-01T06:41:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diferencia-entre-diomande-vinicius-con-mismos-minutos-jugados-8-jugadas-gol-contra-5_347267_102.html','La diferencia entre Diomande y Vinicius con los mismos minutos jugados: 8 jugadas de gol contra 5','2026-12-01T07:02:01');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116112/spanish-referees-president-fran-soto-as-things-stand-there-is-no-relationship-with-real-madrid','Spanish referees’ president Fran Soto: “As things stand, there is no relationship with Real Madrid”','2026-12-01T07:21:04');
 COMMIT;
