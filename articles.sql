@@ -47,7 +47,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 INSERT INTO "appels_claude" VALUES('2026-12-01T06','sonnet',6,51750,15915);
 INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
 INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',8,62292,14798);
-INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',6,43371,10191);
+INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',7,47712,10247);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13589,6 +13589,7 @@ INSERT INTO "decisions" VALUES(290,'2026-12-01T09:01:37','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(291,'2026-12-01T09:21:18','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-fichajes-en-enero-pero-no-en-julio-madrid-valora-reforzar-defensa-centro-campo_347273_102.html','Defensa Central','Mourinho descarta fichajes en enero, pero no en julio: el Madrid valora reforzar la defensa y el centro del campo','info',2,2,2,0,0,4,'REVIEW','rumeur importante d''une source peu sûre','garde');
 INSERT INTO "decisions" VALUES(292,'2026-12-01T09:31:29','WEEK_MODE','https://as.com/futbol/videos/duro-inicio-de-carreno-en-el-larguero-sobre-las-imagenes-del-var-del-penalti-a-bellingham-va-siendo-hora-de-que-seamos-serios-f202612-v/','AS','Duro inicio de Carreño en El Larguero sobre las imágenes del VAR del penalti a Bellingham: “Va siendo hora de que seamos serios...”','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(293,'2026-12-01T09:36:27','WEEK_MODE','https://as.com/futbol/videos/duro-inicio-de-carreno-en-el-larguero-sobre-las-imagenes-del-var-del-penalti-a-bellingham-va-siendo-hora-de-que-seamos-serios-f202612-v/','AS','Duro inicio de Carreño en El Larguero sobre las imágenes del VAR del penalti a Bellingham: “Va siendo hora de que seamos serios...”','opinion',1,1,1,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(294,'2026-12-01T09:41:08','WEEK_MODE','https://as.com/futbol/videos/duro-inicio-de-carreno-en-el-larguero-sobre-las-imagenes-del-var-del-penalti-a-bellingham-va-siendo-hora-de-que-seamos-serios-f202612-v/','AS','Duro inicio de Carreño en El Larguero sobre las imágenes del VAR del penalti a Bellingham: “Va siendo hora de que seamos serios...”','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
