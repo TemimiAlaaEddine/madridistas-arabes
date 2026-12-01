@@ -230,7 +230,7 @@ def noms_arabes(con):
 def construire_prompt(items, deja=(), noms=None):
     blocs = []
     for i, it in enumerate(items, 1):
-        mode = "traduction" if it.get("autorise") else "conférence" if it.get("type") == "conference" else "résumé"
+        mode = "traduction" if it.get("autorise") else ("conférence complète (récapitulatif)" if it.get("recap") else "conférence") if it.get("type") == "conference" else "résumé"
         ar = lambda n: f" (en arabe : {noms[slug(n)]})" if n and noms and slug(n) in noms else ""  # noqa: E731
         blocs.append(f"[{i}] Journal : {journal(it)}{ar(journal(it))}\nAuteur : {it['auteur'] or 'inconnu'}{ar(it['auteur'])}\nMode : {mode}\n"
                      f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
@@ -244,7 +244,9 @@ def deja_publies(chemin=DB, jours=2):
     la même information ni les mêmes propos (ex. une déclaration reprise par Marca et Foot Mercato).
     Titres d'origine seulement : moins de tokens que l'arabe, et Claude rapproche les langues tout seul."""
     con = connexion(chemin)
-    lignes = con.execute("SELECT titre_original FROM articles WHERE date >= date('now', ?)",
+    # sans les séances du club : même titre chaque jour (« El equipo se está entrenando »), celle de la veille faisait passer
+    # celle du jour pour déjà publiée, avec ses photos (23 et 27 nov., 1er déc.)
+    lignes = con.execute("SELECT titre_original FROM articles WHERE date >= date('now', ?) AND lien NOT LIKE '%/entrenamientos/%'",
                          (f"-{jours} days",)).fetchall()
     con.close()
     return [o for (o,) in lignes]

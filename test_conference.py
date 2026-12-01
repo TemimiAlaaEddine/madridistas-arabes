@@ -28,7 +28,7 @@ print("OK déclarations")
 T0 = datetime(2026, 11, 23, 12, 0)
 vrai = (c.declarations, c.lire_etat, c.deja_publies, c.tweet, generer_site.texte_complet, c.tweet_de_fin)
 vrai_fin = c.tweet_de_fin
-c.tweet_de_fin = lambda utc, noms=None: "🎙️ نهاية"  # sans appel à Claude (nom arabe de l'adversaire)
+c.tweet_de_fin = lambda utc, noms=None, mot="نهاية": f"🎙️ {mot}"  # sans appel à Claude (nom arabe de l'adversaire)
 vrai_trouver, vrai_lire_direct = c.trouver_direct_as, c.lire_direct
 c.trouver_direct_as = lambda utc, vus: None  # pas de direct écrit d'AS : articles de Marca et d'AS
 vrai_annoncee, vrai_recap = c.heure_annoncee_as, c.recap_marca
@@ -215,7 +215,7 @@ try:
         finally:
             calendrier.FICHIER, calendrier.nom_arabe_claude = vrai_cal
 
-    # publication : photo sur le 1er tweet seulement, puis le tweet de fin
+    # publication : tweet de début, chaque déclaration avec sa photo (demande du 1er déc.), puis le tweet de fin sans photo
     horloge[0] = T0
     c.deja_publies = lambda depuis: ([], [])
     c.declarations = lambda j, depuis: flux[max(k for k in flux if k <= (horloge[0] - T0).total_seconds() / 60)]
@@ -232,8 +232,8 @@ try:
         c.suivre("Marca", dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     finally:
         t.typefully_api, t.telecharger_image, t.typefully_image = vrais_t
-    assert [p.get("media_ids") for p in posts] == [["media1"], None, None, None], posts
-    assert posts[-1]["text"] == "🎙️ نهاية" and len(posts) == 4, "3 déclarations (0, 1, 3) puis la fin"
+    assert [p.get("media_ids") for p in posts] == [["media1"]] * 4 + [None], posts
+    assert posts[0]["text"] == "🎙️ بداية" and posts[-1]["text"] == "🎙️ نهاية" and len(posts) == 5, "début, 3 déclarations (0, 1, 3), fin"
     print("OK photo et fin")
 
     # direct écrit d'AS (23 nov.) : entrées lues dans la page (épinglée en double, classes en plus), une réponse par minute
@@ -261,7 +261,7 @@ try:
     lectures_flux = []  # repli : articles lus tant que le direct écrit n'a rien tweeté, plus ensuite
     c.declarations = lambda j, depuis: lectures_flux.append(horloge[0]) or []
     noms_fin = []
-    c.tweet_de_fin = lambda utc, noms=None: (noms_fin.append(noms), "🎙️ نهاية")[1]
+    c.tweet_de_fin = lambda utc, noms=None, mot="نهاية": (mot == "نهاية" and noms_fin.append(noms), f"🎙️ {mot}")[1]
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert s["tweets"] == ["🎙️ مؤتمر كورتوا | ¿Renovación?", "🎙️ مؤتمر كورتوا | ¿Balón de Oro?", "🎙️ مؤتمر مورينيو | ¿El PSV?"], s
     assert s["journal"] == "AS" and noms_fin == [["كورتوا", "مورينيو"]] and fils[-1][-1] == "¡AHORA, MOURINHO!"
@@ -498,6 +498,16 @@ try:
     c.en_direct = lambda utc=None: True
     t.vers_typefully(con, {}, None)
     assert con.execute("SELECT typefully FROM threads WHERE article_id = 6").fetchone()[0] == "1", "partie pendant le direct"
+    # conférence de l'adversaire (Matarazzo sur Marca, 1er déc.) pendant celle du Real suivie sur AS : retenue, jamais écartée
+    con.execute("INSERT INTO articles VALUES (7, 'actus', 'conference', 'Marca', 'https://www.marca.com/futbol/real-sociedad/matarazzo', 't', NULL, NULL)")
+    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (7, ?, 'a_envoyer', '2026-12-01T13:52:00')",
+                (json.dumps(["🗣️ ريال سوسيداد | ماتارازو: «تحتاج إلى أداء بأعلى مستوى»"]),))
+    c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully, statut FROM threads WHERE article_id = 7").fetchone()[:] == (None, "a_envoyer"), "retenue"
+    c.session_recente, c.en_direct = (lambda utc=None: {"journal": "AS", "liens": [], "fini": True}), (lambda utc=None: False)
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM threads WHERE article_id = 7").fetchone()[0] == "1", "partie après le direct"
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
      t.typefully_image) = vrais

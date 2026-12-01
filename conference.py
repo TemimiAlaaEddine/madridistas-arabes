@@ -114,9 +114,26 @@ def lire_direct(url):
     from commun import lire_page
     from match import bright_data
     try:
-        return entrees_direct(lire_page(url))
+        page = lire_page(url)
     except OSError:
-        return entrees_direct(bright_data(url))
+        page = bright_data(url)
+    PAGES[url] = page
+    return entrees_direct(page)
+
+
+PAGES = {}  # dernière page lue de chaque direct écrit d'AS : ses photos illustrent les tweets, sans relecture payante
+# photos seulement : pas les vignettes de vidéo (asmedia.epimg.net/les/…, entraînement du 1er déc.)
+PHOTO = re.compile(r'<img[^>]+src="(https://img\.asmedia\.epimg\.net/resizer/[^"]+)"')
+
+
+def photos_direct(page, depuis):
+    """Photos de la séance postées dans le direct écrit d'AS (Mourinho en salle de presse, 1er déc.), sans les avatars des
+    rédacteurs ; sinon la photo de la page (og:image). Les plus récentes d'abord."""
+    photos = [html.unescape(u) for _, ms, bloc in UNITE.findall(page)
+              if datetime.fromtimestamp(int(ms) / 1000, timezone.utc).replace(tzinfo=None) >= depuis
+              for u in PHOTO.findall(bloc.split('<div class="ev-foo')[0]) if "author-service" not in u]
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+    return list(dict.fromkeys(reversed(photos))) or ([html.unescape(og[1])] if og else [])
 
 
 LISTE_MARCA = "https://www.marca.com/futbol/real-madrid.html"
@@ -482,9 +499,9 @@ def tweet(titre, texte, deja, suite=False):
     return "DOUBLON" if "DOUBLON" in r[:20] else "HORS" if not r or r[:10].strip() == "HORS" else r
 
 
-def tweet_de_fin(utc, noms=None):
+def tweet_de_fin(utc, noms=None, mot="نهاية"):
     """« 🎙️ نهاية المؤتمر الصحفي لمورينيو قبل/بعد مباراة ريال مدريد و... » d'après matchs.json : un match commencé il y a moins
-    de 6 h -> conférence d'après-match, sinon celle d'avant le prochain match."""
+    de 6 h -> conférence d'après-match, sinon celle d'avant le prochain match. mot="بداية" : tweet de début."""
     from calendrier import FICHIER, nom_arabe_claude
     nom = CONFIG.get("entraineur", "mourinho")
     nom_ar = CONFIG.get("personnes", {}).get(nom, {}).get("nom", nom)
@@ -496,7 +513,7 @@ def tweet_de_fin(utc, noms=None):
     avant = [m for m in matchs if datetime.fromisoformat(m["debut"]) > utc]
     m, quand = (apres[-1], "بعد") if apres else (avant[0], "قبل") if avant else (None, "")
     noms = noms or [nom_ar]  # orateurs du direct (Mourinho et un joueur), sinon l'entraîneur
-    texte = "🎙️ نهاية المؤتمر الصحفي ل" + " و".join(noms)
+    texte = f"🎙️ {mot} المؤتمر الصحفي ل" + " و".join(noms)
     if m:
         equipes = [("ريال مدريد" if e.strip() == "Real Madrid" else nom_arabe_claude(e.strip())) for e in m["match"].split(" vs ")]
         texte += f" {quand} مباراة {' و'.join(equipes)}"
@@ -559,6 +576,21 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     premiere = derniere = debut if suivi or tweets else None
     lecture_as, a_rattraper, fin_as = None, False, False  # dernière lecture d'AS ; entrées encore à traiter ; fin annoncée
     apres, verif_marca = apres_match(debut), None  # après-match : fin du direct quand Marca publie la conférence
+
+    def poster(titre, texte, images=()):
+        """Tweet immédiat, avec sa photo s'il en a une ; il part sans elle si elle est refusée."""
+        print(f"{horloge():%H:%M:%S} >> {titre[:40]}{'' if publier else ' (à blanc)'}{' + photo' if images else ''}")
+        if not publier:
+            return
+        post = {"text": texte}
+        try:
+            media = threads.typefully_image(*threads.telecharger_image(images[0], f"conf-{len(session['tweets'])}")) if images else None
+            if media:
+                post["media_ids"] = [media]
+        except (OSError, ValueError, KeyError) as err:
+            print(f"  ! photo refusée ({err})")
+        threads.typefully_api("drafts", {"draft_title": titre, "publish_at": "now",
+                                         "platforms": {"x": {"enabled": True, "posts": [post]}}})
 
     def suite(r, corps):
         """Réponse suivante d'un article relu, ou HORS (rien de nouveau : le texte actuel ne sera plus soumis à Claude)."""
@@ -653,17 +685,13 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                     session["journal"] = j
                     print(f"{h} conférence commencée : suivie sur {j}")
                 premiere = premiere or derniere
-                if publier:
-                    post = {"text": texte}
-                    try:  # photo de l'article sur le 1er tweet de la conférence seulement ; il part sans elle si elle est refusée
-                        media = (threads.typefully_image(*threads.telecharger_image(it["image"], f"conf-{len(session['liens'])}"))
-                                 if it.get("image") and not session["tweets"] else None)
-                        if media:
-                            post["media_ids"] = [media]
-                    except (OSError, ValueError, KeyError) as err:
-                        print(f"{h} ! photo refusée ({err})")
-                    threads.typefully_api("drafts", {"draft_title": f"مؤتمر {titre[:80]}", "publish_at": "now",
-                                                     "platforms": {"x": {"enabled": True, "posts": [post]}}})
+                # photo : celles de la séance dans le direct écrit d'AS, une différente par tweet ; sinon celle de l'article
+                photos = (photos_direct(PAGES.get(session["direct_as"], ""), debut - FRAIS)
+                          if re.fullmatch(r"[0-9a-f]{32}", lien) else [it["image"]] if it.get("image") else [])
+                if not session["tweets"] and not session.get("annonce"):  # tweet de début (demande du 1er déc.)
+                    session["annonce"] = True
+                    poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
+                poster(f"مؤتمر {titre[:80]}", texte, photos[len(session["tweets"]) % len(photos):][:1] if photos else [])
                 session["tweets"].append(texte)
                 if re.fullmatch(r"[0-9a-f]{32}", lien):  # entrée du direct écrit d'AS : il fonctionne, plus besoin du repli
                     session["direct_ok"] = True
