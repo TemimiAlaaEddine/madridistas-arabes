@@ -59,7 +59,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',14,78930,4504);
 INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
 INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',11,78802,6661);
-INSERT INTO "appels_claude" VALUES('2026-12-01T21','sonnet',7,63842,8535);
+INSERT INTO "appels_claude" VALUES('2026-12-01T21','sonnet',8,69538,8745);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14000,6 +14000,8 @@ INSERT INTO "decisions" VALUES(441,'2026-12-01T21:21:53','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(442,'2026-12-01T21:26:07','PRE_MATCH_24H','https://as.com/futbol/primera/mijatovic-lo-de-bellingham-fue-demasiado-f202612-n/','AS','Mijatovic: “Lo de Bellingham fue demasiado”','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(443,'2026-12-01T21:26:07','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/01/6b0ef647fdddffa5708b45b1.html','El Mundo','La "reflexión" veraniega de Fede Valverde y un megacontrato después de la crisis: "Ha dado un salto mental muy positivo"','info',2,2,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(444,'2026-12-01T21:26:07','PRE_MATCH_24H','https://www.vi.nl/video/mourinho-sneert-weer-naar-arbitrage-zelfs-in-duitsland-konden-ze-het-beter-zien','Voetbal International','Mourinho sneert weer naar arbitrage: ''Zelfs in Duitsland konden ze het beter zien''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(445,'2026-12-01T21:31:24','PRE_MATCH_24H','https://as.com/futbol/primera/mijatovic-lo-de-bellingham-fue-demasiado-f202612-n/','AS','Mijatovic: “Lo de Bellingham fue demasiado”','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(446,'2026-12-01T21:31:24','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/01/neymar-le-lanza-un-dardo-a-mbappe-fue-una-de-las-mayores-tristezas-de-amistad-dentro-del-futbol-cadena-ser/','Cadena SER','Neymar le lanza un dardo a Mbappé: "Fue una de las mayores tristezas de amistad dentro del fútbol"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19286,4 +19288,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a3028168913224116566-real-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a307262781446134998-el-xokas-fracasse-kylian-mbappe-en-retour','El Xokas fracasse Kylian Mbappé en retour','2026-12-01T21:22:15');
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-sneert-weer-naar-arbitrage-zelfs-in-duitsland-konden-ze-het-beter-zien','Mourinho sneert weer naar arbitrage: ''Zelfs in Duitsland konden ze het beter zien''','2026-12-01T21:26:07');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/01/6b0ef647fdddffa5708b45b1.html','La "reflexión" veraniega de Fede Valverde y un megacontrato después de la crisis: "Ha dado un salto mental muy positivo"','2026-12-01T21:26:44');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/neymar-le-lanza-un-dardo-a-mbappe-fue-una-de-las-mayores-tristezas-de-amistad-dentro-del-futbol-cadena-ser/','Neymar le lanza un dardo a Mbappé: "Fue una de las mayores tristezas de amistad dentro del fútbol"','2026-12-01T21:31:24');
 COMMIT;
