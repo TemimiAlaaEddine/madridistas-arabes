@@ -503,6 +503,10 @@ page_marca = ('<meta data-ue-u="og:image" property="og:image" content="https://o
               '<img src="https://objetos-xlk.estaticos-marca.com/uploads/2026/11/27/onze2.jpeg">')
 assert g.image_compo({"source": "Marca", "lien": "x"}, page_marca) == "https://objetos-xlk.estaticos-marca.com/uploads/2026/11/27/onze2.jpeg"
 assert g.image_compo({"source": "Marca", "lien": "x"}, "<html></html>") == "", "introuvable : brouillon"
+page_png = ('<meta property="og:image" content="https://objetos-xlk.estaticos-marca.com/files/main/uploads/2026/12/01/affiche.jpeg">'
+            '<img src="https://objetos-xlk.estaticos-marca.com/uploads/2026/12/01/affiche.jpeg">'
+            '<img src="https://objetos-xlk.estaticos-marca.com/uploads/2026/12/01/onze.png">')
+assert g.image_compo({"source": "Marca", "lien": "x"}, page_png) == "https://objetos-xlk.estaticos-marca.com/uploads/2026/12/01/onze.png", "composition en PNG (1er déc.)"
 import calendrier
 with tempfile.TemporaryDirectory() as tmp:
     vrai_cal = (calendrier.FICHIER, calendrier.nom_arabe_claude, g.image_compo)
@@ -1372,10 +1376,9 @@ _entrees = [{"title": 'Quique: "Las cosas es imposible que sucedan si no las sue
              "published_parsed": _gm(_ko - timedelta(hours=2))},
             {"title": "Toni Martínez rompe su sequía", "link": "https://marca.com/sans-citation", "summary": "Madrid",
              "published_parsed": _gm(_ko + timedelta(hours=1))}]
-_vrais_adv = (_cal.FICHIER, _fp.parse, g.CONFIG.get("adversaire_depuis"))
+_vrais_adv = (_cal.FICHIER, _fp.parse)
 with tempfile.TemporaryDirectory() as _tmp:
     try:
-        g.CONFIG["adversaire_depuis"] = ""  # match fictif d'il y a 3 h, avant la mise en service
         _cal.FICHIER = Path(_tmp) / "matchs.json"
         _cal.FICHIER.write_text(json.dumps([{"match": "Athletic Club vs Real Madrid", "debut": _ko.isoformat(), "heure_fixee": True}]),
                                 encoding="utf-8")
@@ -1385,10 +1388,8 @@ with tempfile.TemporaryDirectory() as _tmp:
         assert sorted(x["lien"] for x in _adv) == ["https://marca.com/avant-real", "https://marca.com/q"], _adv
         assert _lus == ["https://e00-marca.uecdn.es/rss/futbol/athletic.xml"] and all(x["adversaire"] == "Athletic Club" for x in _adv)
         assert g.declarations_adversaire(_maint + timedelta(hours=30), Path(_tmp) / "a.db") == [], "plus de 24 h après le match"
-        g.CONFIG["adversaire_depuis"] = (_ko + timedelta(minutes=1)).isoformat()
-        assert g.declarations_adversaire(_maint, Path(_tmp) / "a.db") == [], "match d'avant la mise en service (Alavés, 28 nov.)"
     finally:
-        _cal.FICHIER, _fp.parse, g.CONFIG["adversaire_depuis"] = _vrais_adv
+        _cal.FICHIER, _fp.parse = _vrais_adv
 _comm = {**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "titre": "Noticias del Real Madrid | Web Oficial"}
 assert g.a_reessayer(_comm) and not g.a_reessayer({**_comm, "publie": vieux})  # page pas encore prête : relue au passage suivant
 appels, marques = [], []

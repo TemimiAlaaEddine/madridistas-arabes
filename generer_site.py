@@ -298,8 +298,9 @@ def image_compo(it, page=None):
         auth = urllib.parse.parse_qs(u.query).get("auth")
         return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode({"auth": auth[0]}))) if auth else it.get("image") or ""
     page = page if page is not None else lire_page(it["lien"])
-    affiche = re.search(r'property="og:image" content="[^"]*/(\w+)\.jpe?g', page)  # Marca : <meta data-ue-u="og:image" property=…
-    autres = [i for i in dict.fromkeys(re.findall(r"https://objetos-xlk\.estaticos-marca\.com/uploads/(\d{4}/\d{2}/\d{2}/\w+\.jpe?g)", page))
+    affiche = re.search(r'property="og:image" content="[^"]*/(\w+)\.(?:jpe?g|png)', page)  # Marca : <meta data-ue-u="og:image" property=…
+    # composition en PNG le 1er déc. (affiche en JPEG) : bloquée en brouillon quand seul le JPEG était cherché
+    autres = [i for i in dict.fromkeys(re.findall(r"https://objetos-xlk\.estaticos-marca\.com/uploads/(\d{4}/\d{2}/\d{2}/\w+\.(?:jpe?g|png))", page))
               if not affiche or affiche[1] not in i]
     return f"https://objetos-xlk.estaticos-marca.com/uploads/{autres[0]}" if autres else ""
 
@@ -1068,9 +1069,8 @@ def declarations_adversaire(utc=None, chemin=DB):
         matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    depuis = CONFIG.get("adversaire_depuis", "")  # mise en service : pas les déclarations d'Alavés du 28 nov. (choix de l'utilisateur)
     clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
-             if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24) and m["debut"] >= depuis
+             if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
              for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
     con = db(chemin)
     sortie = []

@@ -425,7 +425,6 @@
   "marca_equipes": {
     "Athletic Club": "athletic"
   },
-  "adversaire_depuis": "2026-11-29T00:00:00",
   "niveaux_sources": {
     "_": "fiabilité par journal : 1 = site du club (automatique), 2 = grande presse, 3 = par défaut, 4 = relais de seconde main",
     "2": [
