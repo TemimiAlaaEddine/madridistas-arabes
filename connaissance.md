@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 79
+Dernier fait relu : 81
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -43,6 +43,9 @@ Dernier fait relu : 79
 - 2026-11-27 : Brahim Díaz a officiellement prolongé son contrat avec le Real Madrid jusqu'au 30 juin 2031. Source : Real Madrid CF (site officiel).
 - 2026-11-28 : Thibaut Courtois a disputé son 350e match avec le Real Madrid contre le PSV, devenant le troisième gardien le plus utilisé de l'histoire du club. Source : HLN (Stephan Keygnaert).
 - 2026-11-29 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Source : Real Madrid CF (site officiel).
+- 2026-11-30 : Mbappé a reçu le trophée Pichichi de Marca pour la saison 2025-26 : 25 buts en Liga, devant Muriqi (23) et Budimir (17). Source : Foot Mercato.
+- 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Source : Defensa Central.
+- 2026-11-29 : Bellingham est suspendu pour le match contre la Real Sociedad (2 décembre 2026), après son expulsion (second jaune) contre l'Alavés. Source : Defensa Central (Alexis Rodríguez).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -103,6 +106,8 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-11-21, J13 : Real Madrid 2-1 Celta Vigo au Bernabéu, en revenant de 0-1. Pablo Durán ouvre le score pour le Celta (6e), Bellingham égalise (66e, sur une passe de Mbappé), Carlos Espí, entré en jeu, marque le but de la victoire (85e pour la plupart des sources, 86e selon Managing Madrid, Kiyan Sobhani). Mbappé a manqué un penalty en fin de première période (Foot Mercato, Aurélien Macedo ; AS, Luis Nieto). Sources : ESPN (Alex Kirkland), Marca (Miguel Ángel García, Joel del Río), Foot Mercato (Allan Brevi, Aurélien Macedo), Managing Madrid (Kiyan Sobhani ; passe de Mbappé, entrée en jeu d'Espí), AS (Luis Nieto, penalty manqué).
 - 2026-11-24 : Real Madrid 5-1 PSV en Ligue des champions (5e journée) au Bernabéu. Perisic ouvre le score pour le PSV sur penalty ; Valverde (50e), Bellingham (60e), Mbappé (64e, 84e) et Vinicius (87e, sur une passe de Bellingham) marquent pour le Real. Sources : Marca (MANUEL NOVIK), Defensa Central (David Jorquera, Alexis Rodríguez, Carlos Higueras Carrasco), ABC (Rubén Cañizares), Cadena SER (Jon Barco), Managing Madrid, ge.globo.
 - 2026-11-28 : Liga, Real Madrid 1-2 Alavés au Bernabéu, après dix victoires consécutives. Mbappé marque le but madrilène ; Ángel Pérez marque le second but de l'Alavés ; Bellingham est expulsé (second jaune) ; le Real termine avec 24 tirs pour un seul but. Sources : Marca (Alfredo Relaño), Managing Madrid (ClaudiaLamontagne ; Mehedi Hassan pour le but d'Ángel Pérez), El Español (dix victoires, expulsion de Bellingham), El Observador (but de Mbappé).
+- Calendrier de décembre 2026 : Real Sociedad (mer. 2, Anoeta, match avancé de la J23), Athletic (dim. 6, San Mamés), Arsenal (mer. 9, Londres, LDC), Osasuna (13, Bernabéu), Deportivo La Corogne (week-end du 20, Riazor), plus les 32es de finale de la Coupe du Roi (premier match du Real dans la compétition). Source : Defensa Central (Borja Díaz, 2026-11-30).
+- 2026-11-30 : après 5 journées de Ligue des champions, le Real Madrid est la seule équipe invaincue, avec 15 points. Source : Defensa Central (Borja Díaz).
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.

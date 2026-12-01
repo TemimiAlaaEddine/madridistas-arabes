@@ -46,13 +46,13 @@ Si `/script` arrive sans sujet (ou avec « propose-moi un sujet ») :
 ## 3. Écrire
 Règles communes :
 - Applique les règles de style du site, les mêmes que pour les articles automatiques : `STYLE` dans `generer_site.py` (écriture, titres, attributions, mots à éviter) et, pour un thread, `REGLES` dans `threads.py` (1er tweet qui nomme sa source, chaque tweet compréhensible seul, une attribution par tweet). Seule différence : la limite de 270 caractères. Relis le texte contre ces règles avant de le montrer.
-- Seulement des faits présents dans la base, dans connaissance.md ou dans une recherche web validée. Attribue les opinions (« selon Marca », « pour Sid Lowe ») et présente l'avis de l'utilisateur comme le sien (« قراءتي », « رأيي », « à mon avis »).
+- Seulement des faits présents dans la base, dans connaissance.md ou dans une recherche web validée. Attribue les opinions (« selon Marca », « pour Sid Lowe ») et présente l'avis de l'utilisateur comme le sien (« قراءتي », « رأيي », « à mon avis »). Pas de source pour ce que tout spectateur des matchs sait (remplacements, minutes jouées, calendrier, compositions, scores) : la citer sonne absurde (choix de l'utilisateur, 2026-12-01). La source reste pour les opinions, les citations et les statistiques qu'on ne voit pas en regardant le match (xG, duels, Opta).
 - Structure : une accroche qui donne envie de lire, le contexte, les points d'analyse (un fait ou un chiffre, puis ce qu'il veut dire), un avis tranché, et une question aux lecteurs pour lancer les commentaires.
 - Images : seulement des visuels libres de droits (schémas tactiques dessinés soi-même, photos de Wikimedia Commons). Jamais d'images de match ni de photos d'agence.
 
 **Thread X**
 - Un tweet par bloc, séparés par `---`. Les blocs sont réunis à l'envoi en **un seul tweet long** (X Premium, choix de l'utilisateur, 2026-11-22), un paragraphe par bloc, sans numérotation : le 1er bloc est ce qu'on lit avant « Afficher plus », garde-le sous 270 caractères. Vérifie avec `threads.longueur` de threads.py.
-- Le 1er tweet contient l'accroche et 🧵, sans hashtag : article d'opinion (choix de l'utilisateur, 2026-11-22). Pas de tweet de sources à la fin (choix de l'utilisateur, 2026-11-12) : les sources restent en bas du fichier, et chaque tweet cite déjà la sienne. Le dernier tweet est la question aux lecteurs.
+- Le 1er tweet contient l'accroche et 🧵, sans hashtag : article d'opinion (choix de l'utilisateur, 2026-11-22). Pas de tweet de sources à la fin (choix de l'utilisateur, 2026-11-12) : les sources restent en bas du fichier, et chaque tweet cite déjà la sienne quand elle est utile (voir plus haut : rien pour les faits évidents). Le dernier tweet est la question aux lecteurs.
 - De 8 tweets pour un sujet simple jusqu'à 30 pour une analyse longue, selon ce que demande l'utilisateur.
 - Propose 3 accroches de rechange.
 
