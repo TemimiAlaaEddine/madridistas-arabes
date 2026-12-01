@@ -55,7 +55,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',3,22387,4968);
 INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
 INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
-INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',13,91313,11737);
+INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13893,6 +13893,8 @@ INSERT INTO "decisions" VALUES(383,'2026-12-01T17:46:23','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(384,'2026-12-01T17:51:09','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(385,'2026-12-01T17:51:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/confirmado-mourinho-convoca-bellingham-san-sebastian-pero-deja-fuera-konate-endrick_347301_102.html','Defensa Central','Confirmado: Mourinho convoca a Bellingham para San Sebastián, pero deja fuera a Konaté y Endrick',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(386,'2026-12-01T17:51:09','WEEK_MODE','https://www.footmercato.net/a600451034658068381-real-madrid-ibrahima-konate-sest-blesse','Foot Mercato','Real Madrid : Ibrahima Konaté s’est blessé !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(387,'2026-12-01T17:56:25','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(388,'2026-12-01T17:56:25','WEEK_MODE','https://www.hln.be/primera-division/ik-zou-tegen-de-var-zeggen-dat-ze-moeten-zwijgen-en-koffie-moeten-drinken-jose-mourinho-is-nog-maar-eens-niet-mals-voor-arbitrage~a92a87bd/','HLN','“Ik zou tegen de VAR zeggen dat ze moeten zwijgen en koffie moeten drinken”: José Mourinho is (nog maar eens) niet mals voor arbitrage',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19131,4 +19133,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/disciplina-r
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-comite-disciplina-desestima-recurso-madrid-por-bellingham-ahora-toca-pronunciarse-apelacion_347300_102.html','Es oficial: el Comité de Disciplina desestima el recurso del Madrid por Bellingham y ahora le toca pronunciarse a Apelación','2026-12-01T17:41:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/confirmado-mourinho-convoca-bellingham-san-sebastian-pero-deja-fuera-konate-endrick_347301_102.html','Confirmado: Mourinho convoca a Bellingham para San Sebastián, pero deja fuera a Konaté y Endrick','2026-12-01T17:51:09');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a600451034658068381-real-madrid-ibrahima-konate-sest-blesse','Real Madrid : Ibrahima Konaté s’est blessé !','2026-12-01T17:51:09');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/ik-zou-tegen-de-var-zeggen-dat-ze-moeten-zwijgen-en-koffie-moeten-drinken-jose-mourinho-is-nog-maar-eens-niet-mals-voor-arbitrage~a92a87bd/','“Ik zou tegen de VAR zeggen dat ze moeten zwijgen en koffie moeten drinken”: José Mourinho is (nog maar eens) niet mals voor arbitrage','2026-12-01T17:56:25');
 COMMIT;
