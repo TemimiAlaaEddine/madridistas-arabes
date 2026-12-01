@@ -51,6 +51,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',9,63668,10597);
 INSERT INTO "appels_claude" VALUES('2026-12-01T10','sonnet',4,34310,8444);
 INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',6,52686,7657);
 INSERT INTO "appels_claude" VALUES('2026-12-01T12','sonnet',6,52837,11016);
+INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',1,4551,200);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13641,6 +13642,7 @@ INSERT INTO "decisions" VALUES(302,'2026-12-01T11:41:05','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(303,'2026-12-01T12:11:02','WEEK_MODE','https://defensacentral.com/actualidad/bellingham-huijsen-cristiano-ronaldo-sergio-ramos-reciben-mas-tarjetas-rojas-con-madrid-con-sus-otros-equipos_347282_102.html','Defensa Central','Bellingham, Huijsen, Cristiano Ronaldo y Sergio Ramos reciben más tarjetas rojas con el Madrid que con sus otros equipos','opinion',0,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(304,'2026-12-01T12:16:10','WEEK_MODE','https://www.footmercato.net/a4928261287177735482-la-situation-contractuelle-incroyable-des-joueurs-du-real-madrid','Foot Mercato','La situation contractuelle incroyable des joueurs du Real Madrid','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(305,'2026-12-01T12:41:02','WEEK_MODE','https://www.managingmadrid.com/kiyans-observations/116110/five-bullet-points-from-real-madrids-loss-to-alaves','Managing Madrid','Five Bullet Points From Real Madrid’s Loss To Alaves','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(306,'2026-12-01T13:41:25','WEEK_MODE','https://www.marca.com/futbol/real-sociedad/2026/12/01/oskarsson-entra-segunda-lista.html','Marca','Óskarsson entra ''a la segunda'' en la lista',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18793,4 +18795,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/12/01/
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/bellingham-huijsen-cristiano-ronaldo-sergio-ramos-reciben-mas-tarjetas-rojas-con-madrid-con-sus-otros-equipos_347282_102.html','Bellingham, Huijsen, Cristiano Ronaldo y Sergio Ramos reciben más tarjetas rojas con el Madrid que con sus otros equipos','2026-12-01T12:11:27');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4928261287177735482-la-situation-contractuelle-incroyable-des-joueurs-du-real-madrid','La situation contractuelle incroyable des joueurs du Real Madrid','2026-12-01T12:16:33');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/kiyans-observations/116110/five-bullet-points-from-real-madrids-loss-to-alaves','Five Bullet Points From Real Madrid’s Loss To Alaves','2026-12-01T12:41:35');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/12/01/oskarsson-entra-segunda-lista.html','Óskarsson entra ''a la segunda'' en la lista','2026-12-01T13:41:25');
 COMMIT;
