@@ -57,7 +57,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
 INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',14,78930,4504);
-INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',10,71013,11026);
+INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',11,76456,11080);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13954,6 +13954,7 @@ INSERT INTO "decisions" VALUES(418,'2026-12-01T19:31:32','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(419,'2026-12-01T19:35:56','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/01/mbappe-responde-xokas-insultar-ester-exposito.html','Marca','Mbappé responde a ''El Xokas'' por insultar a Ester Expósito','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(420,'2026-12-01T19:35:56','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(421,'2026-12-01T19:35:56','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Selon-neymar-son-depart-du-psg-est-en-partie-lie-a-kylian-mbappe-il-y-a-eu-des-tensions/1747809#at_medium=RSS_feeds','L''Equipe','Selon Neymar, son départ du PSG est en partie lié à Kylian Mbappé : « Il y a eu des tensions »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(422,'2026-12-01T19:41:18','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14768,6 +14769,7 @@ INSERT INTO "liens_x" VALUES('12335365','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12336409','https://x.com/ElMadridistAlaa/status/2127833082963402757','2026-12-01T18:31:55.220Z');
 INSERT INTO "liens_x" VALUES('12337335','https://x.com/ElMadridistAlaa/status/2127848965949558941','2026-12-01T19:35:04.857Z');
 INSERT INTO "liens_x" VALUES('12337378','https://x.com/ElMadridistAlaa/status/2127849308095676541','2026-12-01T19:36:23.582Z');
+INSERT INTO "liens_x" VALUES('12337340','https://x.com/ElMadridistAlaa/status/2127850224144331164','2026-12-01T19:40:04.780Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
