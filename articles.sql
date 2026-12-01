@@ -61,7 +61,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
 INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',11,78802,6661);
 INSERT INTO "appels_claude" VALUES('2026-12-01T21','sonnet',11,94234,11641);
 INSERT INTO "appels_claude" VALUES('2026-12-01T22','sonnet',2,6151,294);
-INSERT INTO "appels_claude" VALUES('2026-12-01T23','sonnet',6,45478,5489);
+INSERT INTO "appels_claude" VALUES('2026-12-01T23','sonnet',7,51189,5648);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14023,6 +14023,7 @@ INSERT INTO "decisions" VALUES(449,'2026-12-01T22:31:23','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(450,'2026-12-01T22:31:23','PRE_MATCH_24H','https://as.com/futbol/el-alaves-no-esta-para-sorpresas-f202612-n/','AS','El Alavés no está para sorpresas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(451,'2026-12-01T23:01:38','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/-je-ne-peux-pas-etre-plus-fier-d-elle-kylian-mbappe-defend-sa-compagne-ester-exposito-violemment-critiquee-par-un-streamer-espagnol/1747857#at_medium=RSS_feeds','L''Equipe','« Je ne peux pas être plus fier d''elle » : Kylian Mbappé défend sa compagne Ester Exposito, violemment critiquée par un streamer espagnol',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(452,'2026-12-01T23:41:12','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html','Marca','Rodrygo cambia el chip','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(453,'2026-12-01T23:51:46','PRE_MATCH_24H','https://www.managingmadrid.com/latest-news/116148/madrid-daily-konate-ruled-out-as-bellingham-awaits-appeal-before-real-sociedad','Managing Madrid','Madrid Daily: Konaté ruled out as Bellingham awaits appeal before Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19333,4 +19334,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-alaves-no-esta-para-sorpresas-f202612-n/','El Alavés no está para sorpresas','2026-12-01T22:31:23');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-je-ne-peux-pas-etre-plus-fier-d-elle-kylian-mbappe-defend-sa-compagne-ester-exposito-violemment-critiquee-par-un-streamer-espagnol/1747857#at_medium=RSS_feeds','« Je ne peux pas être plus fier d''elle » : Kylian Mbappé défend sa compagne Ester Exposito, violemment critiquée par un streamer espagnol','2026-12-01T23:01:38');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html','Rodrygo cambia el chip','2026-12-01T23:41:35');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116148/madrid-daily-konate-ruled-out-as-bellingham-awaits-appeal-before-real-sociedad','Madrid Daily: Konaté ruled out as Bellingham awaits appeal before Real Sociedad','2026-12-01T23:51:46');
 COMMIT;
