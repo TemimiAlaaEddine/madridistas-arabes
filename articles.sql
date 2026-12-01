@@ -46,7 +46,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',3,11377,288);
 INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 INSERT INTO "appels_claude" VALUES('2026-12-01T06','sonnet',6,51750,15915);
 INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
-INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',3,21532,6423);
+INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',4,25660,6477);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13554,6 +13554,7 @@ INSERT INTO "decisions" VALUES(281,'2026-12-01T07:21:04','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(282,'2026-12-01T08:01:39','WEEK_MODE','https://defensacentral.com/actualidad/madrid-ataca-mejor-en-champions-en-liga-36-goles-por-partido-en-europa-243-en-espana_347269_102.html','Defensa Central','El Madrid ataca mejor en Champions que en Liga: 3,6 goles por partido en Europa y 2,43 en España','opinion',1,2,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(283,'2026-12-01T08:01:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/dumfries-carreras-militao-camavinga-rotaciones-casi-obligatorias-mourinho_347270_102.html','Defensa Central','Dumfries, Carreras, Militao, Camavinga y las rotaciones casi obligatorias de Mourinho','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(284,'2026-12-01T08:16:19','WEEK_MODE','https://as.com/futbol/primera/mutiu-bellingham-es-una-version-mejorada-de-mi-f202612-n/','AS','Mutiu: “Bellingham es una versión mejorada de mí”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(285,'2026-12-01T08:21:20','WEEK_MODE','https://as.com/futbol/primera/mutiu-bellingham-es-una-version-mejorada-de-mi-f202612-n/','AS','Mutiu: “Bellingham es una versión mejorada de mí”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -16111,7 +16112,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca','[{"es": "Mbappé repite Pichichi", "ar": "مبابي يتوّج بجائزة بيتشيتشي للمرة الثانية على التوالي", "fr": "Mbappé remporte à nouveau le Pichichi", "en": "Mbappé wins the Pichichi again"}]','12314549','122117500245544862');
 INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T08:06:01');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T08:21:21');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
