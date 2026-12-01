@@ -58,7 +58,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
 INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',14,78930,4504);
 INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
-INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',2,19670,3796);
+INSERT INTO "appels_claude" VALUES('2026-12-01T20','sonnet',4,38106,4313);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13969,6 +13969,9 @@ INSERT INTO "decisions" VALUES(427,'2026-12-01T19:55:53','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(428,'2026-12-01T20:01:27','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(429,'2026-12-01T20:01:27','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/01/dani-garrido-muy-critico-con-el-cta-por-la-no-inclusion-del-posible-penalti-a-jude-bellingham-en-tiempo-de-revision-cadena-ser/','Cadena SER','Dani Garrido, muy crítico con el CTA por la no inclusión del posible penalti a Jude Bellingham en ''Tiempo de Revisión''','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(430,'2026-12-01T20:01:27','PRE_MATCH_24H','https://defensacentral.com/actualidad/reto-defensivo-courtois-real-sociedad-suma-76-remates-puerta-en-liga-14-mas-alaves_347292_102.html','Defensa Central','El reto defensivo para Courtois: la Real Sociedad suma 76 remates a puerta en Liga, 14 más que el Alavés','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(431,'2026-12-01T20:05:55','PRE_MATCH_24H','https://as.com/futbol/videos/la-confesion-de-mariano-sobre-por-que-ocurren-las-remontadas-del-real-madrid-no-tiene-desperdicio-f202612-v/','AS','La confesión de Mariano sobre el secreto de las remontadas del Real Madrid: no tiene desperdicio','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(432,'2026-12-01T20:05:55','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(433,'2026-12-01T20:05:55','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/01/mbappe-sale-en-defensa-de-ester-exposito-tras-los-insultos-del-xokas-cuando-veo-el-tipo-de-personas-que-la-critican-cadena-ser/','Cadena SER','Mbappé sale en defensa de Ester Expósito tras los insultos del Xokas: "Cuando veo el tipo de personas que la critican..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14784,6 +14787,7 @@ INSERT INTO "liens_x" VALUES('12336409','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12337335','https://x.com/ElMadridistAlaa/status/2127848965949558941','2026-12-01T19:35:04.857Z');
 INSERT INTO "liens_x" VALUES('12337378','https://x.com/ElMadridistAlaa/status/2127849308095676541','2026-12-01T19:36:23.582Z');
 INSERT INTO "liens_x" VALUES('12337340','https://x.com/ElMadridistAlaa/status/2127850224144331164','2026-12-01T19:40:04.780Z');
+INSERT INTO "liens_x" VALUES('12337802','https://x.com/ElMadridistAlaa/status/2127856516409778344','2026-12-01T20:05:05.082Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19233,4 +19237,6 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/sp/santos-e-regiao/futebol/times/
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261201/depor-anuncia-nuevos-jugadores-partido-leyendas-real-madrid-aniversario/1003744479977_0.html','El Dépor anuncia nuevos jugadores para el partido de leyendas contra el Real Madrid por su 120 aniversario','2026-12-01T19:46:14');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/dani-garrido-muy-critico-con-el-cta-por-la-no-inclusion-del-posible-penalti-a-jude-bellingham-en-tiempo-de-revision-cadena-ser/','Dani Garrido, muy crítico con el CTA por la no inclusión del posible penalti a Jude Bellingham en ''Tiempo de Revisión''','2026-12-01T20:01:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/reto-defensivo-courtois-real-sociedad-suma-76-remates-puerta-en-liga-14-mas-alaves_347292_102.html','El reto defensivo para Courtois: la Real Sociedad suma 76 remates a puerta en Liga, 14 más que el Alavés','2026-12-01T20:01:58');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/mbappe-sale-en-defensa-de-ester-exposito-tras-los-insultos-del-xokas-cuando-veo-el-tipo-de-personas-que-la-critican-cadena-ser/','Mbappé sale en defensa de Ester Expósito tras los insultos del Xokas: "Cuando veo el tipo de personas que la critican..."','2026-12-01T20:05:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-confesion-de-mariano-sobre-por-que-ocurren-las-remontadas-del-real-madrid-no-tiene-desperdicio-f202612-v/','La confesión de Mariano sobre el secreto de las remontadas del Real Madrid: no tiene desperdicio','2026-12-01T20:06:03');
 COMMIT;
