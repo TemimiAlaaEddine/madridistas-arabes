@@ -52,7 +52,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T10','sonnet',4,34310,8444);
 INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',6,52686,7657);
 INSERT INTO "appels_claude" VALUES('2026-12-01T12','sonnet',6,52837,11016);
 INSERT INTO "appels_claude" VALUES('2026-12-01T13','sonnet',3,22387,4968);
-INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',4,34909,6574);
+INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',5,39669,6723);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13676,6 +13676,7 @@ INSERT INTO "decisions" VALUES(307,'2026-12-01T13:56:09','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(308,'2026-12-01T13:56:09','WEEK_MODE','https://www.vi.nl/video/real-madrid-worstelt-met-hierarchie-mbappe-is-de-beste','Voetbal International','Real Madrid worstelt met hiërarchie: ''Mbappé is de beste''','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(309,'2026-12-01T14:01:50','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/es-oficial-sanchez-martinez-arbitrara-real-sociedad-real-madrid-catalan-avalos-barrera-estara-en-var_347293_102.html','Defensa Central','Es oficial: Sánchez Martínez arbitrará el Real Sociedad-Real Madrid y el catalán Ávalos Barrera estará en el VAR','info',1,1,1,1,1,4,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(310,'2026-12-01T14:31:52','WEEK_MODE','https://cadenaser.com/nacional/2026/12/01/pacojo-sobre-el-cuando-pierden-dan-la-mano-del-himno-antiguo-del-real-madrid-es-mejor-que-perder-y-en-alguna-ocasion-dar-la-nota-cadena-ser/','Cadena SER','Pacojó, sobre el ''cuando pierden dan la mano'' del himno antiguo del Real Madrid: "Es mejor que perder y en alguna ocasión dar la nota"','opinion',0,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(311,'2026-12-01T14:41:23','WEEK_MODE','https://defensacentral.com/baloncesto/lester-quinones-nadir-hifi-dos-exteriores-en-radar-madrid-si-nba-no-llama-su-puerta_347291_102.html','Defensa Central','Lester Quiñones y Nadir Hifi, dos exteriores en el radar del Madrid si la NBA no llama a su puerta',NULL,NULL,NULL,NULL,NULL,1,4,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18840,4 +18841,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-sociedad/2026/12/01/
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/real-madrid-worstelt-met-hierarchie-mbappe-is-de-beste','Real Madrid worstelt met hiërarchie: ''Mbappé is de beste''','2026-12-01T13:56:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-sanchez-martinez-arbitrara-real-sociedad-real-madrid-catalan-avalos-barrera-estara-en-var_347293_102.html','Es oficial: Sánchez Martínez arbitrará el Real Sociedad-Real Madrid y el catalán Ávalos Barrera estará en el VAR','2026-12-01T14:02:13');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/01/pacojo-sobre-el-cuando-pierden-dan-la-mano-del-himno-antiguo-del-real-madrid-es-mejor-que-perder-y-en-alguna-ocasion-dar-la-nota-cadena-ser/','Pacojó, sobre el ''cuando pierden dan la mano'' del himno antiguo del Real Madrid: "Es mejor que perder y en alguna ocasión dar la nota"','2026-12-01T14:32:20');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/lester-quinones-nadir-hifi-dos-exteriores-en-radar-madrid-si-nba-no-llama-su-puerta_347291_102.html','Lester Quiñones y Nadir Hifi, dos exteriores en el radar del Madrid si la NBA no llama a su puerta','2026-12-01T14:41:23');
 COMMIT;
