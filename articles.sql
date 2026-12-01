@@ -56,7 +56,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
 INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
 INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
-INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',5,26464,270);
+INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',6,31841,375);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13902,6 +13902,8 @@ INSERT INTO "decisions" VALUES(391,'2026-12-01T18:06:14','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(392,'2026-12-01T18:11:07','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(393,'2026-12-01T18:16:01','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(394,'2026-12-01T18:21:35','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(395,'2026-12-01T18:25:57','PRE_MATCH_24H','https://as.com/futbol/caso-bellingham-el-madrid-acusa-a-la-rfef-de-vulnerar-su-derecho-de-defensa-f202612-n/','AS','Caso Bellingham: el Madrid acusa a la RFEF de vulnerar su derecho de defensa','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(396,'2026-12-01T18:25:57','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
