@@ -42,6 +42,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',4,35199,4946);
 INSERT INTO "appels_claude" VALUES('2026-11-30T23','sonnet',4,23753,2601);
+INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',1,3794,176);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13487,6 +13488,7 @@ INSERT INTO "decisions" VALUES(264,'2026-11-30T22:21:05','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(265,'2026-11-30T22:21:05','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Managing Madrid','Comparing Nico Paz and Arda Güler’s passing profiles','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(266,'2026-11-30T22:31:23','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/11/30/6b0daa64e4d4d8e93d8b4578.html','El Mundo','Zabiri, el mago ''cántabro'' que aprieta en el Pichichi a Raphinha y Mbappé y deslumbra en LaLiga: "Es muy tranquilo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(267,'2026-11-30T23:51:06','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/por-que-al-arbitro-no-le-ponen-mas-que-una-imagen-para-decidir-sobre-el-penalti-de-bellingham-cadena-ser/','Cadena SER','¿Por qué al árbitro no le ponen más que una imagen para decidir sobre el penalti de Bellingham?','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(268,'2026-12-01T00:11:04','WEEK_MODE','https://www.managingmadrid.com/managing-madrid-editorials/116055/real-madrid-1-2-alaves-mourinho-defeat-analysis','Managing Madrid','Real Madrid’s 1-2 Defeat to Alavés: Mourinho’s Worries Realised in Bernabéu Slip-Up','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -16026,7 +16028,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca','[{"es": "Mbappé repite Pichichi", "ar": "مبابي يتوّج بجائزة بيتشيتشي للمرة الثانية على التوالي", "fr": "Mbappé remporte à nouveau le Pichichi", "en": "Mbappé wins the Pichichi again"}]','12314549','122117500245544862');
 INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-11-30T23:51:07');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T00:11:05');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -18557,4 +18559,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/11/30/re
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116080/comparing-nico-paz-and-arda-gulers-passing-profiles','Comparing Nico Paz and Arda Güler’s passing profiles','2026-11-30T22:21:05');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/11/30/6b0daa64e4d4d8e93d8b4578.html','Zabiri, el mago ''cántabro'' que aprieta en el Pichichi a Raphinha y Mbappé y deslumbra en LaLiga: "Es muy tranquilo"','2026-11-30T22:31:23');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/por-que-al-arbitro-no-le-ponen-mas-que-una-imagen-para-decidir-sobre-el-penalti-de-bellingham-cadena-ser/','¿Por qué al árbitro no le ponen más que una imagen para decidir sobre el penalti de Bellingham?','2026-11-30T23:51:06');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116055/real-madrid-1-2-alaves-mourinho-defeat-analysis','Real Madrid’s 1-2 Defeat to Alavés: Mourinho’s Worries Realised in Bernabéu Slip-Up','2026-12-01T00:11:04');
 COMMIT;
