@@ -47,7 +47,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 INSERT INTO "appels_claude" VALUES('2026-12-01T06','sonnet',6,51750,15915);
 INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
 INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',8,62292,14798);
-INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',5,39030,10045);
+INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',6,43371,10191);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13588,6 +13588,7 @@ INSERT INTO "decisions" VALUES(289,'2026-12-01T09:01:37','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(290,'2026-12-01T09:01:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-ha-llegado-conclusion-mbappe-debe-elegir-mejor-sus-disparos-74-remates-solo-15-goles-esperados_347271_102.html','Defensa Central','Mourinho ha llegado a la conclusión de que Mbappé debe elegir mejor sus disparos: 74 remates y solo 15 goles esperados','opinion',1,2,2,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(291,'2026-12-01T09:21:18','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-fichajes-en-enero-pero-no-en-julio-madrid-valora-reforzar-defensa-centro-campo_347273_102.html','Defensa Central','Mourinho descarta fichajes en enero, pero no en julio: el Madrid valora reforzar la defensa y el centro del campo','info',2,2,2,0,0,4,'REVIEW','rumeur importante d''une source peu sûre','garde');
 INSERT INTO "decisions" VALUES(292,'2026-12-01T09:31:29','WEEK_MODE','https://as.com/futbol/videos/duro-inicio-de-carreno-en-el-larguero-sobre-las-imagenes-del-var-del-penalti-a-bellingham-va-siendo-hora-de-que-seamos-serios-f202612-v/','AS','Duro inicio de Carreño en El Larguero sobre las imágenes del VAR del penalti a Bellingham: “Va siendo hora de que seamos serios...”','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(293,'2026-12-01T09:36:27','WEEK_MODE','https://as.com/futbol/videos/duro-inicio-de-carreno-en-el-larguero-sobre-las-imagenes-del-var-del-penalti-a-bellingham-va-siendo-hora-de-que-seamos-serios-f202612-v/','AS','Duro inicio de Carreño en El Larguero sobre las imágenes del VAR del penalti a Bellingham: “Va siendo hora de que seamos serios...”','opinion',1,1,1,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -16157,7 +16158,7 @@ INSERT INTO "unes" VALUES('2026-11-30','as','[{"es": "INDIGNACIÓN Y RESIGNACIÓ
 INSERT INTO "unes" VALUES('2026-12-01','marca','[{"es": "Mbappé repite Pichichi", "ar": "مبابي يتوّج بجائزة بيتشيتشي للمرة الثانية على التوالي", "fr": "Mbappé remporte à nouveau le Pichichi", "en": "Mbappé wins the Pichichi again"}]','12314549','122117500245544862');
 INSERT INTO "unes" VALUES('2026-12-01','as','[{"es": "EL MADRID SE HARTA", "ar": "ريال مدريد يفقد صبره", "fr": "Le Madrid en a assez", "en": "Madrid has had enough"}, {"es": "Ve inexplicable que el VAR interviniera en el penalti a Bellingham. Cree que hubo infracción y que al árbitro no le mostraron las imágenes que lo probarían (Fran Soto: «No hay relación CTA-club»)", "ar": "يرى أنه من غير المفهوم أن يتدخل الفار في ركلة الجزاء على بيلينغهام. ويعتقد أن المخالفة وقعت وأن الحكم لم تُعرض عليه الصور التي تثبت ذلك (فران سوتو: «لا علاقة بين لجنة التحكيم والنادي»)", "fr": "Il juge inexplicable que le VAR soit intervenu sur le penalty sur Bellingham. Il pense qu''il y avait faute et qu''on n''a pas montré à l''arbitre les images qui le prouveraient (Fran Soto : « Il n''y a aucun lien entre le CTA et le club »)", "en": "He finds it inexplicable that VAR intervened on the penalty on Bellingham. He believes there was a foul and that the referee was not shown the images that would prove it (Fran Soto: \"There is no relationship between the CTA and the club\")"}]','12314163','122117496657544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T09:21:45');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-01T09:36:28');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
