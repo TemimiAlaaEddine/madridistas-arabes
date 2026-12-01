@@ -69,6 +69,10 @@ assert s.noter(con, gardes, ecartes, cal.SEMAINE) == {"a": "PUBLISH", "b": "REVI
 lignes = con.execute("SELECT lien, fiabilite, originalite, decision, actuel, motif FROM decisions ORDER BY lien").fetchall()
 assert lignes[0][:5] == ("a", 2, 2, "PUBLISH", "garde") and lignes[2][3:5] == ("IGNORE", "ecarte") and lignes[1][2] is None
 print("OK trace des décisions")
+# déjà gardés (page refusée, Léo Lemaître 1er déc.) : repris sans nouveau tri ; écarté par le tri ou opinion IGNORE : retriés
+s.noter(con, [{"lien": "d", "source": "Marca", "titre": "W", "type": "opinion", "_tri": n(ori=1, inte=1)}], [], cal.LIVE)
+assert s.deja_gardes(con, {"a", "b", "c", "d", "z"}) == {"a": "opinion", "b": "info"}
+print("OK déjà triés")
 
 # relance JSON : une seule, avec l'erreur ; échec après relance = ValueError (pas de boucle de passage en passage)
 appels = []

@@ -1173,9 +1173,17 @@ def main():
             marquer_vus(compos, DB)
         if items and not args.test:
             candidats = items[:60]  # au-delà : triés au prochain passage
-            print(f"Tri de {len(candidats)} article(s) sur titre et chapeau...")
+            import selection
+            con = connexion()
+            repris = selection.deja_gardes(con, {it["lien"] for it in candidats})  # page refusée hier : pas retrié
+            con.close()
+            reprises = [it for it in candidats if it["lien"] in repris]
+            for it in reprises:
+                it["type"] = repris[it["lien"]]
+            candidats = [it for it in candidats if it not in reprises]
+            print(f"Tri de {len(candidats)} article(s) sur titre et chapeau ({len(reprises)} déjà trié(s), repris)...")
             try:
-                tri = trier(candidats, deja_publies())
+                tri = trier(candidats, deja_publies()) if candidats else ([], [])
             except ErreurClaude as err:  # rien n'est marqué comme vu : tout est repris au prochain passage
                 print(f"  ! Claude indisponible ({err}) : pas de rédaction cette fois")
                 panne, tri, items = True, None, []
@@ -1184,11 +1192,11 @@ def main():
                 items = []
             if tri:
                 gardes, ecartes = tri
+                gardes += reprises  # décision déjà notée au premier tri
                 decisions, moment = {}, phase()
                 try:  # politique éditoriale (selection.py) : active pour les opinions (1er déc.), observée pour le reste
-                    import selection
                     con = connexion()
-                    decisions = selection.noter(con, gardes, ecartes, moment)
+                    decisions = selection.noter(con, [it for it in gardes if it not in reprises], ecartes, moment)
                     con.close()
                 except (sqlite3.Error, ValueError, KeyError) as err:  # la trace ne doit jamais bloquer la publication
                     print(f"  ! décisions non enregistrées ({err})")

@@ -442,7 +442,8 @@ for i, mode, journal, lien in ((1, "conference", "Marca", "m1"), (2, "conference
     con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
                 (i, json.dumps(["🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | y\n\n(الباييس)"])))
 envois = []
-vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image)
+vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste)
+t.visuel_liste = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
 t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i: ("a.jpg", b"")), (lambda n, b: "m")
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
 t.reglage = lambda cle: "k"
@@ -508,7 +509,15 @@ try:
     c.session_recente, c.en_direct = (lambda utc=None: {"journal": "AS", "liens": [], "fini": True}), (lambda utc=None: False)
     t.vers_typefully(con, {}, None)
     assert con.execute("SELECT typefully FROM threads WHERE article_id = 7").fetchone()[0] == "1", "partie après le direct"
+    # « ✅ رسميًا » venu de la presse (arbitre désigné, Defensa Central, 1er déc.) : publié en « 📰 خبر », plus bloqué
+    con.execute("INSERT INTO articles VALUES (8, 'actus', 'info', 'Defensa Central', 'https://defensacentral.com/arbitro', 't', NULL, NULL)")
+    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (8, ?, 'a_envoyer', '2026-12-01T14:00:00')",
+                (json.dumps(["✅ رسميًا | سانشيز مارتينيز حكمًا للمباراة\n\n(ديفينسا سنترال)"]),))
+    del envois[:]
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully, statut FROM threads WHERE article_id = 8").fetchone()[:] == ("1", "immédiat"), "plus bloqué"
+    assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | سانشيز"), envois[-1]
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
-     t.typefully_image) = vrais
+     t.typefully_image, t.visuel_liste) = vrais
 print("OK passage pendant le direct")

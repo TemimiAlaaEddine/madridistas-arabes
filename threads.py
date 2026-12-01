@@ -895,6 +895,8 @@ def vers_typefully(con, couvertures, dossier_couv):
             if maintenant() - datetime.fromisoformat(t["cree"]) > timedelta(hours=24):  # pas de vieilles opinions au retour du quota
                 ecarter(con, t["article_id"], "quota Typefully")
             continue
+        if not (est_officiel(t) or recap):  # « officiel » réservé au site du club : la presse passe en خبر au lieu d'être bloquée
+            tweets[0] = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweets[0])  # (arbitre désigné, Defensa Central, 1er déc.)
         motifs = controler_thread(con, t["article_id"], tweets, est_officiel(t) or recap, deja_direct if conf else ())
         if est_compo(tweets[0]) and not t["image"]:  # brouillon : l'image de la composition est à choisir à la main
             motifs.append("image de la composition introuvable")

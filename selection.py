@@ -68,6 +68,18 @@ def connexion_decisions(con):
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT)""")
 
 
+def deja_gardes(con, liens, heures=6):
+    """{lien: type} des articles de `liens` déjà gardés par le tri depuis `heures` (6 h : attente d'une page refusée,
+    attente_page_heures) : ils reviennent à chaque passage tant que leur page est refusée (generer_site.a_reessayer) et ne
+    repassent plus par le tri (Léo Lemaître, L'Équipe en 403 : 69 tris le 1er déc.). Sauf une opinion IGNORE : reportée
+    pendant le match, elle doit être retriée."""
+    connexion_decisions(con)
+    depuis = (maintenant() - timedelta(hours=heures)).isoformat(timespec="seconds")
+    derniere = {lien: (type_, decision) for lien, type_, decision in con.execute(
+        "SELECT lien, type, decision FROM decisions WHERE actuel = 'garde' AND date >= ? ORDER BY id", (depuis,)) if lien in liens}
+    return {lien: t for lien, (t, d) in derniere.items() if t and not (t == "opinion" and d == "IGNORE")}
+
+
 def noter(con, gardes, ecartes, phase):
     """Enregistre la décision de chaque article trié (notes du tri dans it["_tri"]) ; actuel : ce que le tri actuel a fait
     (garde / ecarte), pour comparer pendant l'observation. Retourne {lien: décision}."""
