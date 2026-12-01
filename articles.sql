@@ -57,7 +57,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
 INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
 INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',14,78930,4504);
-INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',14,101184,11484);
+INSERT INTO "appels_claude" VALUES('2026-12-01T19','sonnet',15,106627,11538);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13959,6 +13959,7 @@ INSERT INTO "decisions" VALUES(423,'2026-12-01T19:46:08','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(424,'2026-12-01T19:46:08','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261201/depor-anuncia-nuevos-jugadores-partido-leyendas-real-madrid-aniversario/1003744479977_0.html','El Español','El Dépor anuncia nuevos jugadores para el partido de leyendas contra el Real Madrid por su 120 aniversario','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(425,'2026-12-01T19:46:08','PRE_MATCH_24H','https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/01/neymar-do-santos-revela-que-quase-foi-para-o-manchester-city-e-admite-atrito-com-mbappe-no-psg.ghtml','ge.globo','Neymar, do Santos, revela que quase foi para o Manchester City e admite atrito com Mbappé no PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(426,'2026-12-01T19:51:44','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(427,'2026-12-01T19:55:53','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
