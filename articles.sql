@@ -46,7 +46,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',3,11377,288);
 INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 INSERT INTO "appels_claude" VALUES('2026-12-01T06','sonnet',6,51750,15915);
 INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
-INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',2,17404,6369);
+INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',3,21532,6423);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13553,6 +13553,7 @@ INSERT INTO "decisions" VALUES(280,'2026-12-01T07:01:34','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(281,'2026-12-01T07:21:04','WEEK_MODE','https://www.managingmadrid.com/116112/spanish-referees-president-fran-soto-as-things-stand-there-is-no-relationship-with-real-madrid','Managing Madrid','Spanish referees’ president Fran Soto: “As things stand, there is no relationship with Real Madrid”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(282,'2026-12-01T08:01:39','WEEK_MODE','https://defensacentral.com/actualidad/madrid-ataca-mejor-en-champions-en-liga-36-goles-por-partido-en-europa-243-en-espana_347269_102.html','Defensa Central','El Madrid ataca mejor en Champions que en Liga: 3,6 goles por partido en Europa y 2,43 en España','opinion',1,2,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(283,'2026-12-01T08:01:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/dumfries-carreras-militao-camavinga-rotaciones-casi-obligatorias-mourinho_347270_102.html','Defensa Central','Dumfries, Carreras, Militao, Camavinga y las rotaciones casi obligatorias de Mourinho','opinion',1,1,1,0,1,4,'IGNORE','opinion de seconde main','garde');
+INSERT INTO "decisions" VALUES(284,'2026-12-01T08:16:19','WEEK_MODE','https://as.com/futbol/primera/mutiu-bellingham-es-una-version-mejorada-de-mi-f202612-n/','AS','Mutiu: “Bellingham es una versión mejorada de mí”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
