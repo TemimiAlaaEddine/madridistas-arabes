@@ -49,7 +49,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T07','sonnet',3,20362,3674);
 INSERT INTO "appels_claude" VALUES('2026-12-01T08','sonnet',8,62292,14798);
 INSERT INTO "appels_claude" VALUES('2026-12-01T09','sonnet',9,63668,10597);
 INSERT INTO "appels_claude" VALUES('2026-12-01T10','sonnet',4,34310,8444);
-INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',2,16910,3716);
+INSERT INTO "appels_claude" VALUES('2026-12-01T11','sonnet',4,33893,3774);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13612,6 +13612,7 @@ INSERT INTO "decisions" VALUES(296,'2026-12-01T10:01:38','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(297,'2026-12-01T10:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/rudiger-es-unico-jugador-madrid-puede-firmar-con-otro-equipo-dentro-30-dias-marcharse_347274_102.html','Defensa Central','Rudiger es el único jugador del Madrid que puede firmar con otro equipo dentro de 30 días para marcharse','info',2,2,2,0,1,4,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(298,'2026-12-01T10:11:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cta-rechaza-incluir-en-tiempo-revision-penalti-sobre-bellingham-alaves_347278_102.html','Defensa Central','El CTA rechaza incluir en ''Tiempo de Revisión'' el penalti sobre Bellingham ante el Alavés','info',1,2,2,1,1,4,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(299,'2026-12-01T11:01:36','WEEK_MODE','https://www.footmercato.net/a1942693899906453609-real-madrid-ca-tourne-au-calvaire-pour-une-recrue-estivale','Foot Mercato','Real Madrid : ça tourne au calvaire pour une recrue estivale','info',1,0,1,0,1,3,'IGNORE','déjà publiée','garde');
+INSERT INTO "decisions" VALUES(300,'2026-12-01T11:11:22','WEEK_MODE','https://cadenaser.com/canarias/2026/12/01/jefte-regresa-al-escenario-que-lo-convirtio-en-heroe-contra-el-real-madrid-ser-las-palmas/','Cadena SER','Jefté regresa al escenario que lo convirtió en héroe contra el Real Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18748,4 +18749,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6509950298816959777-liga-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rudiger-es-unico-jugador-madrid-puede-firmar-con-otro-equipo-dentro-30-dias-marcharse_347274_102.html','Rudiger es el único jugador del Madrid que puede firmar con otro equipo dentro de 30 días para marcharse','2026-12-01T10:02:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cta-rechaza-incluir-en-tiempo-revision-penalti-sobre-bellingham-alaves_347278_102.html','El CTA rechaza incluir en ''Tiempo de Revisión'' el penalti sobre Bellingham ante el Alavés','2026-12-01T10:11:38');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1942693899906453609-real-madrid-ca-tourne-au-calvaire-pour-une-recrue-estivale','Real Madrid : ça tourne au calvaire pour une recrue estivale','2026-12-01T11:02:03');
+INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/01/jefte-regresa-al-escenario-que-lo-convirtio-en-heroe-contra-el-real-madrid-ser-las-palmas/','Jefté regresa al escenario que lo convirtió en héroe contra el Real Madrid','2026-12-01T11:11:26');
 COMMIT;
