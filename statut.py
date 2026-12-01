@@ -16,7 +16,7 @@ from datetime import datetime, time, timedelta
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
-from threads import ENVOYES, heure_madrid
+from threads import ENVOYES, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
@@ -723,7 +723,7 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
-    ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant."),
+    ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure)."),
     ("g-selection", "Sélection", "Politique éditoriale en observation depuis le 28 nov. (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Rien n'agit encore sur la publication : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
@@ -1025,8 +1025,9 @@ def agenda(utc, matchs=None, calendrier_club=None):
     madrid = heure_madrid(utc)
     lundi = (madrid + timedelta(days=(7 - madrid.weekday()) % 7)).replace(hour=7, minute=0, second=0, microsecond=0)
     evts.append((lundi - (heure_madrid(lundi) - lundi), "Revue des sources du lundi (issue GitHub)"))
-    debut_mois = (madrid.replace(day=1) + timedelta(days=32)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    evts.append((debut_mois - (heure_madrid(debut_mois) - debut_mois), "Quota Typefully remis à zéro"))
+    mtl = heure_montreal(utc)
+    debut_mois = (mtl.replace(day=1) + timedelta(days=32)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    evts.append((debut_mois - (heure_montreal(debut_mois) - debut_mois), "Quota Typefully remis à zéro (minuit à Montréal)"))
     return sorted((h, quoi) for h, quoi in evts if utc <= h < fin)
 
 

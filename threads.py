@@ -479,6 +479,15 @@ def heure_madrid(utc):
     return utc + timedelta(hours=2 if dernier_dimanche(3) <= utc < dernier_dimanche(10) else 1)
 
 
+def heure_montreal(utc):
+    """Heure de Montréal depuis l'heure UTC (sans tzdata) : heure d'été du 2e dimanche de mars (2 h locale, 7 h UTC) au
+    1er dimanche de novembre (2 h locale, 6 h UTC). Le quota Typefully est remis à zéro le 1er du mois à minuit, à Montréal."""
+    def dimanche(mois, rang, h):
+        d = datetime(utc.year, mois, 1, h)
+        return d + timedelta(days=(6 - d.weekday()) % 7 + 7 * (rang - 1))
+    return utc - timedelta(hours=4 if dimanche(3, 2, 7) <= utc < dimanche(11, 1, 6) else 5)
+
+
 def resume_du_jour(con, utc=None):
     """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : au premier passage entre minuit et 3 h (heure de Madrid), les 3 sujets de la veille, choisis
     par Claude parmi les articles du site, publiés tout de suite dans Typefully (pas de lien). Une fois par jour."""

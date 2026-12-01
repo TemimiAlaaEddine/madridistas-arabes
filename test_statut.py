@@ -180,7 +180,7 @@ assert [x["etat"] for x in _c["apres"] if x["nom"] == "Conférence d'après-matc
 # agenda : direct, coup d'envoi, conférences, analyse, revue du lundi, quota
 _ag = [q for _, q in s.agenda(datetime(2026, 12, 1, 12, 0), _m)]
 assert "Direct du match lancé (Real Sociedad vs Real Madrid)" in _ag and "Coup d'envoi : Real Sociedad vs Real Madrid" in _ag, _ag
-assert "Quota Typefully remis à zéro" not in _ag and len(s.agenda(datetime(2026, 11, 29, 2, 0), [])) == 2, "revue du lundi et quota"
+assert "Quota Typefully remis à zéro" not in _ag and len(s.agenda(datetime(2026, 11, 29, 6, 0), [])) == 2, "revue du lundi et quota"
 _html = s.match_html(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m),
                      s.agenda(datetime(2026, 12, 1, 12, 0), _m))
 assert 'id="match"' in _html and 'id="agenda"' in _html and "Real Sociedad vs Real Madrid" in _html
@@ -238,4 +238,8 @@ _h = s.contenu_html(_ct)
 assert 'id="contenu"' in _h and "3 threads publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
 assert "les unes et le résumé du jour" in _h
 
+from datetime import datetime as _dt
+from threads import heure_montreal as _hm
+assert _hm(_dt(2026, 12, 1, 4, 59)) == _dt(2026, 11, 30, 23, 59) and _hm(_dt(2026, 7, 1, 4)) == _dt(2026, 7, 1, 0), "UTC-5 l'hiver, UTC-4 l'été"
+assert _hm(_dt(2026, 3, 8, 6, 59)).hour == 1 and _hm(_dt(2026, 3, 8, 7)).hour == 3 and _hm(_dt(2026, 11, 1, 6)).hour == 1, "changements d'heure"
 print("test_statut : OK")

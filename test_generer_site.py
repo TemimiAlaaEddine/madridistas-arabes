@@ -911,7 +911,7 @@ t.telecharger_image = lambda url, nom: (f"{nom}.webp", b"img")
 t.reglage = lambda cle: "k"
 t.graph_lire = lambda chemin, **p: {"name": "Peña"}
 t.typefully_api = lambda chemin, corps=None: {"publishing_quota": {"used": 450, "remaining": 550}}
-sante.maintenant = lambda: datetime(2026, 11, 16, 0)  # 15 jours écoulés : 30 par jour, 900 sur 30 jours
+sante.maintenant = lambda: datetime(2026, 11, 16, 5)  # minuit à Montréal, 15 jours écoulés : 30 par jour, 900 sur 30 jours
 _jour = datetime.now().strftime("%d-%m-%Y")
 _bonnes = {"article": '<meta property="og:title" content="Comunicado" />{"datePublished":"2026-11-19T11:36:00.000Z"}',
            "rubrique": f'<a href="/es-ES/noticias/club/comunicados/comunicado-{_jour}">'}
