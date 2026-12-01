@@ -14354,6 +14354,7 @@ INSERT INTO "liens_x" VALUES('12321267','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12322236','https://x.com/ElMadridistAlaa/status/2127675321122222499','2026-12-01T08:05:04.619Z');
 INSERT INTO "liens_x" VALUES('12322244','https://x.com/ElMadridistAlaa/status/2127676579769974837','2026-12-01T08:10:06.804Z');
 INSERT INTO "liens_x" VALUES('12322862','https://x.com/ElMadridistAlaa/status/2127680758861185216','2026-12-01T08:26:38.310Z');
+INSERT INTO "liens_x" VALUES('12323375','https://x.com/ElMadridistAlaa/status/2127687903803564217','2026-12-01T08:55:04.597Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
