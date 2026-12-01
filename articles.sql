@@ -43,7 +43,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',4,35199,4946);
 INSERT INTO "appels_claude" VALUES('2026-11-30T23','sonnet',4,23753,2601);
 INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',3,11377,288);
-INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',2,15740,3612);
+INSERT INTO "appels_claude" VALUES('2026-12-01T05','sonnet',3,19520,3726);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13499,6 +13499,7 @@ INSERT INTO "decisions" VALUES(269,'2026-12-01T00:21:13','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(270,'2026-12-01T00:41:10','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116104/set-piece-numbers-add-to-the-absurdity-of-the-alaves-defeat','Managing Madrid','Set piece numbers add to the absurdity of the Alavés defeat','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(271,'2026-12-01T05:21:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-marca-22-goles-menos-barcelona-en-liga-pero-en-champions-ambos-llevan-misma-cifra_347262_102.html','Defensa Central','El Madrid marca 22 goles menos que el Barcelona en Liga, pero en Champions ambos llevan la misma cifra','opinion',1,2,1,0,1,4,'IGNORE','opinion de seconde main','garde');
 INSERT INTO "decisions" VALUES(272,'2026-12-01T05:21:10','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/01/desvelan-palabras-soto-grado-expulsar-bellingham.html','Marca','Desvelan las palabras de Soto Grado, antes de expulsar a Bellingham: "Ya sé lo que tengo que hacer…"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(273,'2026-12-01T05:40:57','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/01/vinicius-harta-siempre-igual-mi-nunca-falta.html','Marca','Vinicius se harta: "Siempre es igual, para mí nunca es falta"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18576,4 +18577,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/madrid-vuelve-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116104/set-piece-numbers-add-to-the-absurdity-of-the-alaves-defeat','Set piece numbers add to the absurdity of the Alavés defeat','2026-12-01T00:41:10');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/01/desvelan-palabras-soto-grado-expulsar-bellingham.html','Desvelan las palabras de Soto Grado, antes de expulsar a Bellingham: "Ya sé lo que tengo que hacer…"','2026-12-01T05:21:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-marca-22-goles-menos-barcelona-en-liga-pero-en-champions-ambos-llevan-misma-cifra_347262_102.html','El Madrid marca 22 goles menos que el Barcelona en Liga, pero en Champions ambos llevan la misma cifra','2026-12-01T05:21:36');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/01/vinicius-harta-siempre-igual-mi-nunca-falta.html','Vinicius se harta: "Siempre es igual, para mí nunca es falta"','2026-12-01T05:40:57');
 COMMIT;
