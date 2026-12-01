@@ -56,7 +56,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T14','sonnet',10,83535,21433);
 INSERT INTO "appels_claude" VALUES('2026-12-01T15','sonnet',15,102614,21141);
 INSERT INTO "appels_claude" VALUES('2026-12-01T16','sonnet',17,116559,8909);
 INSERT INTO "appels_claude" VALUES('2026-12-01T17','sonnet',14,96765,11791);
-INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',9,52026,3882);
+INSERT INTO "appels_claude" VALUES('2026-12-01T18','sonnet',10,57462,4098);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13913,6 +13913,8 @@ INSERT INTO "decisions" VALUES(395,'2026-12-01T18:25:57','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(396,'2026-12-01T18:25:57','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(397,'2026-12-01T18:31:18','PRE_MATCH_24H','https://as.com/futbol/caso-bellingham-el-madrid-acusa-a-la-rfef-de-vulnerar-su-derecho-de-defensa-f202612-n/','AS','Caso Bellingham: el Madrid acusa a la RFEF de vulnerar su derecho de defensa','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(398,'2026-12-01T18:31:18','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,2,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(399,'2026-12-01T18:35:55','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Leo-lemaitre-touche-au-psoas-et-absent-du-16e-de-finale-de-la-coupe-du-monde-u17-de-l-equipe-de-france/1747702#at_medium=RSS_feeds','L''Equipe','Léo Lemaître touché au psoas et absent du 16e de finale de la Coupe du monde U17 de l''équipe de France','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(400,'2026-12-01T18:35:55','PRE_MATCH_24H','https://www.marca.com/futbol/2026/12/01/neymar-admite-bronca-mbappe-irse-psg-me-di-cuenta-actitudes-suyas.html','Marca','Neymar admite su bronca con Mbappé antes de irse del PSG: "Me di cuenta de ciertas actitudes suyas..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19157,4 +19159,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a600451034658068381-real-m
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/ik-zou-tegen-de-var-zeggen-dat-ze-moeten-zwijgen-en-koffie-moeten-drinken-jose-mourinho-is-nog-maar-eens-niet-mals-voor-arbitrage~a92a87bd/','“Ik zou tegen de VAR zeggen dat ze moeten zwijgen en koffie moeten drinken”: José Mourinho is (nog maar eens) niet mals voor arbitrage','2026-12-01T17:56:25');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/abalde-mejora-ofensivamente-con-pedro-martinez-en-relacion-scariolo-mete-mas-puntos-juega-mas-minutos-lanza-mejor-triples_347298_102.html','Abalde mejora ofensivamente con Pedro Martínez en relación a Scariolo: mete más puntos, juega más minutos y lanza mejor los triples','2026-12-01T18:01:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/caso-bellingham-el-madrid-acusa-a-la-rfef-de-vulnerar-su-derecho-de-defensa-f202612-n/','Caso Bellingham: el Madrid acusa a la RFEF de vulnerar su derecho de defensa','2026-12-01T18:31:43');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/01/neymar-admite-bronca-mbappe-irse-psg-me-di-cuenta-actitudes-suyas.html','Neymar admite su bronca con Mbappé antes de irse del PSG: "Me di cuenta de ciertas actitudes suyas..."','2026-12-01T18:35:55');
 COMMIT;
