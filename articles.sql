@@ -42,7 +42,7 @@ INSERT INTO "appels_claude" VALUES('2026-11-30T20','sonnet',9,82660,8672);
 INSERT INTO "appels_claude" VALUES('2026-11-30T21','sonnet',1,6688,56);
 INSERT INTO "appels_claude" VALUES('2026-11-30T22','sonnet',4,35199,4946);
 INSERT INTO "appels_claude" VALUES('2026-11-30T23','sonnet',4,23753,2601);
-INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',2,7594,232);
+INSERT INTO "appels_claude" VALUES('2026-12-01T00','sonnet',3,11377,288);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13490,6 +13490,7 @@ INSERT INTO "decisions" VALUES(266,'2026-11-30T22:31:23','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(267,'2026-11-30T23:51:06','WEEK_MODE','https://cadenaser.com/nacional/2026/11/30/por-que-al-arbitro-no-le-ponen-mas-que-una-imagen-para-decidir-sobre-el-penalti-de-bellingham-cadena-ser/','Cadena SER','¿Por qué al árbitro no le ponen más que una imagen para decidir sobre el penalti de Bellingham?','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(268,'2026-12-01T00:11:04','WEEK_MODE','https://www.managingmadrid.com/managing-madrid-editorials/116055/real-madrid-1-2-alaves-mourinho-defeat-analysis','Managing Madrid','Real Madrid’s 1-2 Defeat to Alavés: Mourinho’s Worries Realised in Bernabéu Slip-Up','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(269,'2026-12-01T00:21:13','WEEK_MODE','https://www.abc.es/deportes/real-madrid/madrid-vuelve-tirar-pelos-arbitraje-olvida-autocritica-20261130011316-nt.html','ABC','El Madrid se vuelve a tirar de los pelos por el arbitraje y se olvida de la autocrítica','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(270,'2026-12-01T00:41:10','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116104/set-piece-numbers-add-to-the-absurdity-of-the-alaves-defeat','Managing Madrid','Set piece numbers add to the absurdity of the Alavés defeat','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -18562,4 +18563,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-divisio
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/11/30/por-que-al-arbitro-no-le-ponen-mas-que-una-imagen-para-decidir-sobre-el-penalti-de-bellingham-cadena-ser/','¿Por qué al árbitro no le ponen más que una imagen para decidir sobre el penalti de Bellingham?','2026-11-30T23:51:06');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116055/real-madrid-1-2-alaves-mourinho-defeat-analysis','Real Madrid’s 1-2 Defeat to Alavés: Mourinho’s Worries Realised in Bernabéu Slip-Up','2026-12-01T00:11:04');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/madrid-vuelve-tirar-pelos-arbitraje-olvida-autocritica-20261130011316-nt.html','El Madrid se vuelve a tirar de los pelos por el arbitraje y se olvida de la autocrítica','2026-12-01T00:21:13');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116104/set-piece-numbers-add-to-the-absurdity-of-the-alaves-defeat','Set piece numbers add to the absurdity of the Alavés defeat','2026-12-01T00:41:10');
 COMMIT;
