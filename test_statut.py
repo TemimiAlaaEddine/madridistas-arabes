@@ -60,6 +60,8 @@ assert "Quota Typefully illisible" in html
 mauvais = dict(SANTE_OK, lignes=[("ko", "Jeton Facebook refusé (HTTP Error 400). À renouveler")])
 d, html = rendre([run(5)], (300, 1000, 400, False), mauvais)
 assert d["alertes"][0]["niveau"] == "important" and next(a for a in d["agents"] if a["id"] == "sante")["etat"] == "bloque"
+d, _ = rendre([run(5)], (300, 1000, 400, False), dict(mauvais, ouverte=False))  # issue fermée : plus d'alerte
+assert not any("Santé technique du lundi" in a["titre"] for a in d["alertes"]), d["alertes"]
 
 # 6. aucun jeton sur la page, même dans un message d'erreur
 assert s.masquer("HTTP 400 https://graph.facebook.com/me?access_token=EAABsecret123&fields=id") == "HTTP 400 https://graph.facebook.com/me?access_token=…&fields=id"

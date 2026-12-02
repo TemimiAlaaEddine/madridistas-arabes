@@ -115,7 +115,7 @@ def lire_github(depuis):
         revues = revues_ouvertes(api("issues?state=open&per_page=50"))
         rapport = next((i for i in api("issues?state=all&per_page=30") if i["title"].startswith("Revue des sources") and "pull_request" not in i), None)
         if rapport:
-            sante = {"numero": rapport["number"], "url": rapport["html_url"], "date": rapport["created_at"], "lignes": sante_issue(rapport.get("body"))}
+            sante = {"numero": rapport["number"], "url": rapport["html_url"], "date": rapport["created_at"], "ouverte": rapport["state"] == "open", "lignes": sante_issue(rapport.get("body"))}
     except (OSError, ValueError, KeyError) as err:
         erreur = masquer(str(err))
         print(f"  ! statut : API GitHub injoignable ({erreur}), tableau sans les passages")
@@ -422,7 +422,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     else:
         alertes.append(alerte("surveiller", "Quota Typefully illisible.", "La clé Typefully est peut-être refusée : sans elle, aucun thread ne part.",
                               "Si la tuile « Threads X » continue de monter, rien à faire. Sinon, renouvelle la clé TYPEFULLY_API_KEY."))
-    for et, texte in lignes_sante:
+    for et, texte in lignes_sante if (sante or {}).get("ouverte", True) else ():  # issue fermée = alerte lue, plus d'alerte
         if et in ("ko", "alerte"):
             alertes.append(alerte("important" if et == "ko" else "surveiller", f"Santé technique du lundi : {texte}",
                                   "Contrôle hebdomadaire de sante.py (jeton, quota, pages du club, unes).",
