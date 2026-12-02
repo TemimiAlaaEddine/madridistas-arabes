@@ -76,7 +76,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
-INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',4,39602,3804);
+INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',5,45160,3860);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14291,6 +14291,7 @@ INSERT INTO "decisions" VALUES(540,'2026-12-02T16:01:45','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(541,'2026-12-02T16:01:45','PRE_MATCH_24H','https://defensacentral.com/baloncesto/eli-ndiaye-solo-ha-jugado-dos-partidos-con-madrid-volvio-joventut-18-minutos-en-pista-triple-3-rebotes_347341_102.html','Defensa Central','Eli Ndiaye solo ha jugado dos partidos con el Madrid desde que volvió del Joventut: 18 minutos en pista, un triple y 3 rebotes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(542,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','El Español','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(543,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','BBC Sport','Bellingham appeal against diving dismissal rejected',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(544,'2026-12-02T16:36:09','PRE_MATCH_24H','https://www.elespanol.com/ciencia/20261202/leticia-martin-enjuto-psicologa-ambicion-autoexigencia-mourinho-mayor-fortaleza-dificulta-aceptar-error/1003744480335_0.html','El Español','Leticia Martín Enjuto, psicóloga: "La ambición y autoexigencia de Mourinho son su mayor fortaleza, pero le dificulta aceptar el error"','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40189,4 +40190,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/eli-ndiaye-solo-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','2026-12-02T16:02:15');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','Bellingham appeal against diving dismissal rejected','2026-12-02T16:26:00');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','2026-12-02T16:26:05');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/ciencia/20261202/leticia-martin-enjuto-psicologa-ambicion-autoexigencia-mourinho-mayor-fortaleza-dificulta-aceptar-error/1003744480335_0.html','Leticia Martín Enjuto, psicóloga: "La ambición y autoexigencia de Mourinho son su mayor fortaleza, pero le dificulta aceptar el error"','2026-12-02T16:36:09');
 COMMIT;
