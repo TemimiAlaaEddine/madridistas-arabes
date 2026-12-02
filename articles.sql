@@ -69,7 +69,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',8,67282,8846);
+INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',10,85805,11881);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13630,6 +13630,11 @@ INSERT INTO "articles" VALUES(1151,'2026-12-02T09:40:45','debats','«سيدفع 
 يعتبر المقال أن هذا ليس حادثًا معزولًا. فبحسبه، صار الإهانة تحية مقبولة، وصار الاحترام يُقرأ ضعفًا، وصار الأكثر أذى هو الأكثر تصفيقًا. ويذهب أبعد من ذلك حين يصف الجمهور المتحمس لهذا الخطاب بأنه عاد إلى العصر الحجري، ويرى أن بعض من جاؤوا ليحرّروا الجمهور من سطوة الإعلام التقليدي انتهوا إلى جمع أسوأ ما فيه، مع قدر أكبر من الغرور. وهم، في رأيه، يعرفون جيدًا كيف يحرّضون جزءًا من المدريديين على لاعبين بعينهم.
 
 ويشدد المقال على أن نقد مبابي بالحجة ممكن، وأن الرد على قلة الاحترام ممكن بالاحترام. أما التلميح إلى الدفع في ريازور فيراه تحريضًا على العنف، ويربطه بما سبق أن كُتب عن فينيسيوس تحت عنوان «في دائرة الضوء». ويختم بأن مبابي يتعرض لهجوم من الذين جاؤوا لمحاربة المنظومة، فيما تحاول المنظومة نفسها النيل من بيلينغهام.','','','La Galerna','es','https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','resume','["mbappe"]','','','','التهديد بالدفع في ريازور تحريض على العنف، والنقد بالحجة والاحترام ممكن دائمًا، كما يرى «لا غالرنا»','[]','{"fr": "Après les insultes d''El Xokas, La Galerna dénonce une dérive des réseaux autour de Mbappé", "en": "After El Xokas'' insults, La Galerna warns of a toxic drift on social media around Mbappé", "es": "Tras los insultos de El Xokas, La Galerna denuncia la deriva de las redes con Mbappé"}','https://www.lagalerna.com/wp-content/uploads/2020/12/Portanalisis-Portadas-diarios-deportivos-miercoles.jpg','[]');
+INSERT INTO "articles" VALUES(1152,'2026-12-02T09:40:41','tactique','فينيسيوس وديوماندي معًا: 5 مباريات فقط من 19 ومعضلة مورينيو','الإدارة تريد رؤية الثنائي أساسيًا، لكنّ مورينيو يسأل من سيدفع الثمن. تحليل صحيفة «آس» يضع الرقم والمعضلة أمام الجميع.','خمس مباريات فقط من أصل 19 شهدت وجود فينيسيوس وديوماندي معًا في التشكيلة الأساسية لريال مدريد. من هذا الرقم تنطلق صحيفة «آس» في تحليلها الذي نقلته «غلوبو إسبورتي»: الإدارة تريد أن ترى الثنائي أساسيًا، لكنّ مورينيو يجد صعوبة في جمع نجومه دون أن يختل توازن الفريق.
+
+في نظر التحليل، وجود الاثنين معًا يرفع المؤشرات الهجومية، لكنه في المقابل يضعف الاستحواذ والصلابة الدفاعية. وفي خطة 4-2-3-1، ومع جاهزية الجميع، سيدفع الثمن أردا غولر أو برناردو سيلفا: إما أن يخسر التركي مكانه، وإما أن يلعب إلى جانب تشواميني فيخرج البرتغالي. وتوضح الصحيفة أن رغبة الإدارة هذه ليست مهمة مُسندة رسميًا إلى المدرب، وإن كانت تضعه أمام تحدٍّ حقيقي. وتذكّر بأن ديوماندي، القادم من لايبزيغ بـ125 مليون يورو قد ترتفع إلى 140 مع المكافآت، هو أغلى صفقة في تاريخ النادي.
+
+النقاش عاد بقوة بعد الخسارة 1-2 أمام ألافيس في برنابيو. أبقى مورينيو فينيسيوس في الملعب، وأشرك ديوماندي من الدكة، ثم أخرج غولر. شرح المدرب أنه أراد فتح دفاع الخصم بلاعب على كل جانب، لأن فريقه كان يحتفظ بالكرة بسهولة لكنه يعجز عن الوصول إلى المنطقة. وقال بعد اللقاء: «المسؤولية مسؤوليتي، والقرارات قراراتي».','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','info','["vinicius", "diomande", "mourinho", "guler", "bernardo", "tchouameni"]','','','','الإدارة تريد فينيسيوس وديوماندي معًا، لكنّ مورينيو لا يجد من يضحّي به لإنجاح الثنائي','[{"valeur": "5 من 19", "libelle": "مباريات لعبها الثنائي أساسيين معًا"}, {"valeur": "125 م€", "libelle": "قيمة صفقة ديوماندي"}]','{"fr": "Vinicius et Diomande ensemble : le dilemme de Mourinho, selon AS", "en": "Vinicius and Diomande together: Mourinho''s dilemma, according to AS", "es": "Vinicius y Diomande juntos: el dilema de Mourinho, según AS"}','https://s2-ge.glbimg.com/sLE_th0rt7dh3OE7GpoJRxKdm_Y=/1280x0/filters:format(jpeg)/https://s04.video.glbimg.com/x720/15291131.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14121,6 +14126,7 @@ INSERT INTO "decisions" VALUES(485,'2026-12-02T09:06:11','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(486,'2026-12-02T09:11:04','PRE_MATCH_24H','https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','Foot Mercato','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(487,'2026-12-02T09:35:59','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','ge.globo','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(488,'2026-12-02T09:41:09','PRE_MATCH_24H','https://www.lagalerna.com/mbappe-y-los-australopitecos/','La Galerna','Mbappé y los australopitecos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(489,'2026-12-02T09:46:00','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','ge.globo','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','info',1,1,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14959,6 +14965,8 @@ INSERT INTO "liens_x" VALUES('12349703','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12350240','https://x.com/ElMadridistAlaa/status/2128042742874005796','2026-12-02T08:25:04.870Z');
 INSERT INTO "liens_x" VALUES('12350930','https://x.com/ElMadridistAlaa/status/2128052110495510809','2026-12-02T09:02:15.484Z');
 INSERT INTO "liens_x" VALUES('12350931','https://x.com/ElMadridistAlaa/status/2128052125808943428','2026-12-02T09:02:19.496Z');
+INSERT INTO "liens_x" VALUES('12351610','https://x.com/ElMadridistAlaa/status/2128062895955296256','2026-12-02T09:45:10.038Z');
+INSERT INTO "liens_x" VALUES('12351694','https://x.com/ElMadridistAlaa/status/2128063258498416950','2026-12-02T09:46:33.330Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15747,6 +15755,7 @@ INSERT INTO "page_facebook" VALUES(1142,'2026-12-02T00:21:39','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1147,'2026-12-02T08:02:20','1443899325477551_122118159009544862');
 INSERT INTO "page_facebook" VALUES(1149,'2026-12-02T09:02:22','1443899325477551_122118196857544862');
 INSERT INTO "page_facebook" VALUES(1150,'2026-12-02T09:02:32','1443899325477551_122118197181544862');
+INSERT INTO "page_facebook" VALUES(1152,'2026-12-02T09:46:36','1443899325477551_122118224313544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -36974,6 +36983,20 @@ INSERT INTO "posts" VALUES(1151,'🔥 نقاش | لا غالرنا | هل صار
 
 ما رأيكم؟ 👇','📰 La Galerna
 🔗 المصدر: https://www.lagalerna.com/mbappe-y-los-australopitecos/','file','2026-12-02T09:41:37','12351610','2026-12-02T09:41:45');
+INSERT INTO "posts" VALUES(1152,'🧠 قراءة | آس | هل يتّسع 4-2-3-1 لفينيسيوس وديوماندي معًا؟
+
+لعب الثنائي أساسيًا معًا في 5 مباريات فقط من أصل 19 هذا الموسم.
+
+الإدارة تريد أن تراهما معًا، لكنّ مورينيو يجد صعوبة في جمع نجومه دون أن يختل توازن الفريق، وهذا ما يرصده تحليل الصحيفة.
+
+في نظر التحليل، وجودهما معًا يرفع المؤشرات الهجومية، لكنه يضعف الاستحواذ والصلابة الدفاعية.
+
+وبخطة 4-2-3-1 ومع جاهزية الجميع، سيدفع الثمن أردا غولر أو برناردو سيلفا: إما أن يخسر التركي مكانه، وإما أن يلعب بجانب تشواميني فيخرج البرتغالي.
+
+النقاش اشتعل أمام ألافيس: أبقى مورينيو فينيسيوس، وأشرك ديوماندي من الدكة، ثم أخرج غولر. أراد فتح دفاع الخصم بلاعب على كل جناح، لأن فريقه كان يحتفظ بالكرة لكنه لا يصل إلى المنطقة.
+
+وقال بعد المباراة: «المسؤولية مسؤوليتي، والقرارات قراراتي».','📰 ge.globo
+🔗 المصدر: https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','immédiat','2026-12-02T09:46:25','12351694','2026-12-02T09:46:31');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39705,4 +39728,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/diomande-vi
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','2026-12-02T09:11:04');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','2026-12-02T09:36:07');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','2026-12-02T09:41:37');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','2026-12-02T09:46:25');
 COMMIT;
