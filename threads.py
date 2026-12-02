@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from commun import BASE, CONFIG, ErreurClaude, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
+from commun import BASE, CONFIG, ErreurClaude, detail, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -397,9 +397,9 @@ def vers_page(con, heures=24):
             try:
                 fb = graph_publier(page, envoi, champs, jeton)
             except urllib.error.HTTPError as err:
-                detail = err.read().decode("utf-8", "replace")[:300]
-                if envoi != "photos" or '"code":324' not in detail.replace(" ", ""):
-                    raise OSError(f"{err} {detail}") from err
+                raison = detail(err)
+                if envoi != "photos" or '"code":324' not in raison.replace(" ", ""):
+                    raise OSError(f"{err} {raison}") from err
                 # image refusée par Facebook (324, « Missing or invalid image file ») : sans photo, titres et lien de la source ;
                 # avant, cet article restait en tête de file et bloquait toute la Page (28 nov. : 5 h, 44 passages)
                 print(f"  ! Page Facebook : image de l'article {a['id']} refusée, publié sans photo")
@@ -407,9 +407,9 @@ def vers_page(con, heures=24):
                 fb = graph_publier(page, envoi, champs, jeton)
         except OSError as err:  # réseau coupé, jeton refusé (HTTPError est un OSError) : repris au prochain passage
             # Facebook explique son refus dans le corps de la réponse (jeton expiré, permission manquante...)
-            detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-            print(f"  ! Page Facebook : publication impossible ({err}) {detail}, reprise au prochain passage")
-            noter(con, "Page Facebook", f"{err} {detail}")
+            raison = detail(err)
+            print(f"  ! Page Facebook : publication impossible ({err}) {raison}, reprise au prochain passage")
+            noter(con, "Page Facebook", f"{err} {raison}")
             break
         post = str(fb.get("post_id") or fb.get("id") or "")
         con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
@@ -445,8 +445,8 @@ def commenter(post, texte, jeton):
         with urllib.request.urlopen(urllib.request.Request(f"{GRAPH}{post}/comments", corps), timeout=60) as rep:
             json.load(rep)
     except OSError as err:
-        detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-        print(f"  ! Page Facebook : commentaire non publié sous le post {post} ({err}) {detail}")
+        raison = detail(err)
+        print(f"  ! Page Facebook : commentaire non publié sous le post {post} ({err}) {raison}")
 
 
 def conference_entraineur(con, a):
@@ -522,9 +522,9 @@ def resume_du_jour(con, utc=None):
         d = typefully_api("drafts", {"draft_title": f"حصاد ريال مدريد {jour}", "publish_at": "now",
                                      "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}})
     except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
-        detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-        print(f"  ! résumé du jour : envoi impossible ({err}) {detail}, repris au prochain passage")
-        noter(con, "Résumé du jour", f"{err} {detail}")
+        raison = detail(err)
+        print(f"  ! résumé du jour : envoi impossible ({err}) {raison}, repris au prochain passage")
+        noter(con, "Résumé du jour", f"{err} {raison}")
         return 0
     con.execute("INSERT INTO resumes VALUES (?, ?)", (jour, str(d["id"])))
     con.commit()
@@ -666,10 +666,10 @@ def unes_du_jour(con, utc=None):
                 n += 1
             noter(con, f"Une de {nom}")
         except (OSError, ValueError, KeyError, ErreurClaude) as err:
-            detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-            print(f"  ! une de {nom} : pas encore publiée ({err}) {detail}, reprise au prochain passage")
+            raison = detail(err)
+            print(f"  ! une de {nom} : pas encore publiée ({err}) {raison}, reprise au prochain passage")
             if getattr(err, "code", None) != 404:  # 404 : la une n'est pas encore sortie, ce n'est pas une panne
-                noter(con, f"Une de {nom}", f"{err} {detail}")
+                noter(con, f"Une de {nom}", f"{err} {raison}")
     return n
 
 
@@ -931,9 +931,9 @@ def vers_typefully(con, couvertures, dossier_couv):
             d = typefully_api("drafts", corps)
         except (OSError, KeyError, ValueError) as err:  # réseau, clé refusée... : repris au prochain passage
             # Typefully explique son refus dans le corps de la réponse ; un tweet refusé ne bloque plus les suivants
-            detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-            print(f"  ! Typefully : envoi impossible pour l'article {t['article_id']} ({err}) {detail}, repris au prochain passage")
-            echec = f"{err} {detail}"
+            raison = detail(err)
+            print(f"  ! Typefully : envoi impossible pour l'article {t['article_id']} ({err}) {raison}, repris au prochain passage")
+            echec = f"{err} {raison}"
             continue
         statut = f"bloqué : {', '.join(motifs)}" if motifs else ("immédiat" if quand == "now" else "file")
         if motifs:
