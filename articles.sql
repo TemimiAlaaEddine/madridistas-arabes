@@ -78,7 +78,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
-INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',1,6226,372);
+INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',3,26040,1132);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14325,6 +14325,8 @@ INSERT INTO "decisions" VALUES(554,'2026-12-02T17:41:06','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(555,'2026-12-02T17:46:21','PRE_MATCH_24H','https://www.hln.be/primera-division/live-thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','HLN','LIVE. Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(556,'2026-12-02T18:01:37','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/real-madrid-real-comentarios-valoraciones.html','Marca','El uno a uno del Real Madrid ante la Real: comentarios y valoraciones','opinion',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde');
 INSERT INTO "decisions" VALUES(557,'2026-12-02T18:01:37','LIVE_MATCH','https://www.hln.be/primera-division/live-aftrap-kunnen-thibaut-courtois-en-real-madrid-opnieuw-aanhaken-met-een-zege-tegen-real-sociedad~a92a87bd/','HLN','LIVE. Aftrap! Kunnen Thibaut Courtois en Real Madrid opnieuw aanhaken met een zege tegen Real Sociedad?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(558,'2026-12-02T18:06:12','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/real-madrid-real-comentarios-valoraciones.html','Marca','El uno a uno del Real Madrid ante la Real: comentarios y valoraciones','opinion',1,1,2,2,1,2,'PUBLISH','urgent pendant le match','garde');
+INSERT INTO "decisions" VALUES(559,'2026-12-02T18:06:12','LIVE_MATCH','https://as.com/futbol/videos/el-dardo-de-real-madrid-tv-a-lamine-yamal-para-mandar-un-aviso-a-laliga-y-tebas-f202612-v/','AS','El dardo de Real Madrid TV a Lamine Yamal para mandar un aviso a LaLiga y Tebas','info',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40265,4 +40267,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/match-direct/championn
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','LIVE. Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?','2026-12-02T17:46:21');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-real-sociedad-real-madrid-jornada-liga-20261202182837-di.html','Estadísticas del Real Sociedad - Real Madrid de la jornada 23 de la Liga','2026-12-02T17:51:05');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-aftrap-kunnen-thibaut-courtois-en-real-madrid-opnieuw-aanhaken-met-een-zege-tegen-real-sociedad~a92a87bd/','LIVE. Aftrap! Kunnen Thibaut Courtois en Real Madrid opnieuw aanhaken met een zege tegen Real Sociedad?','2026-12-02T18:01:37');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/real-madrid-real-comentarios-valoraciones.html','El uno a uno del Real Madrid ante la Real: comentarios y valoraciones','2026-12-02T18:06:19');
 COMMIT;
