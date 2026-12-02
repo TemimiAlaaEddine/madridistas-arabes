@@ -81,7 +81,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
-INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',8,62969,6102);
+INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',10,84403,12077);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13822,6 +13822,18 @@ INSERT INTO "articles" VALUES(1181,'2026-12-02T21:18:48','actus','129 مبارا
 بهذا تجاوزت السلسلة الرقم السابق البالغ 115 مباراة، بين هدف خينتو عام 1969 وهدف أمانسيو عام 1972، بفارق 14 مباراة. ويخص الرقم الدوري المحلي وحده.
 
 أما هدف غولر فجاء في سياق مختلف: فريق مورينيو كان متقدمًا بهدفي كامافينغا وروديغر، وجاءت الضربة الحرة لتحسم اللقاء. وإلى جانب غولر كان فالفيردي، صاحب التسديدة القوية المعروفة، ومع ذلك طال الانتظار أكثر من ثلاث سنوات ونصف.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','info','["guler", "rodrygo", "camavinga", "rudiger", "valverde", "mourinho"]','','','','أنهى غولر صيامًا دام 129 مباراة في الدوري دون هدف مدريدي مباشر من ضربة حرة','[{"valeur": "129", "libelle": "مباراة دون هدف من ضربة حرة"}, {"valeur": "115", "libelle": "الرقم السابق بين 1969 و1972"}, {"valeur": "14", "libelle": "مباراة فارق عن الرقم السابق"}]','{"fr": "Güler met fin à 129 matchs sans coup franc direct marqué par le Real en Liga", "en": "Güler ends a 129-game Liga drought without a direct free-kick goal for Real Madrid", "es": "Güler pone fin a 129 partidos sin gol de falta directa del Real Madrid en Liga"}','https://defensacentral.com/uploads/s1/51/99/69/1/arda-gueler-real-madrid-racha-rodrygo.jpeg','[]');
+INSERT INTO "articles" VALUES(1182,'2026-12-02T21:35:01','tactique','117,6 كلم في الساعة: غولر صار مفتاح لعب مورينيو','الكرة الحرة التي سكنت شباك ريميرو لم تكن حظًا، فأرقامها تشرح الكثير. وما يفعله التركي بين اليمين والعمق يقول أكثر عن مكانته في فريق مورينيو.','غادرت كرة غولر الحرة قدمه بسرعة 117,6 كلم في الساعة ودارت 8,1 دورة في الثانية، من مسافة 24,5 مترًا. بهذه الأرقام يشرح دييغو بارغاس في «ديفينسا سنترال» لماذا لم يستطع ريميرو، حارس ريال سوسييداد، فعل شيء. بعض الخبراء لاموا الحارس على وقفة الجدار وجموده، لكن بارغاس يرى أن تسديدة بهذه القوة والالتفاف كانت ستفاجئ أي حارس، حتى مع جدار محكم.
+
+كان الهدف الخامس للتركي هذا الموسم، إلى جانب 11 تمريرة حاسمة. وصار ريال سوسييداد ضحيته المفضلة في إسبانيا: ثلاثة أهداف في تسع مباريات، أكثر من أي فريق آخر منذ وصوله، يليه سلتا وفياريال بهدفين لكل منهما. وكان قد سجّل مرتين في مرمى بايرن الموسم الماضي.
+
+في نظر بارغاس، غولر صار قائد أوركسترا لا غنى عنه لمورينيو، سواء لعب بيلينغهام أو برناردو سيلفا أم لا. لعب 11 مباراة من أصل 18 انطلاقًا من الجهة اليمنى، و7 فقط في العمق، ومع ذلك لم يتراجع تأثيره في بناء اللعب. فحين يبدأ من اليمين ينتهي به الأمر متحركًا نحو الوسط، تاركًا الرواق كله لفالفيردي. وهذا الحل يعتمده مورينيو بانتظام منذ مباراة الكامب نو.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/golazo-arda-guler-real-sociedad-en-cifras-disparo-1176-km-h-245-metros_347368_102.html','El golazo de Arda Güler a la Real Sociedad, en cifras: un disparo a 117,6 km/h desde 24,5 metros','info','["guler", "mourinho", "valverde", "bellingham", "bernardo"]','','','','غولر قائد أوركسترا لا غنى عنه لمورينيو، يلعب من اليمين كما يلعب من العمق ويترك الرواق لفالفيردي.','[{"valeur": "117,6 كلم/س", "libelle": "سرعة تسديدة غولر الحرة"}, {"valeur": "24,5 م", "libelle": "مسافة الركلة الحرة"}, {"valeur": "3", "libelle": "أهداف في 9 مباريات أمام سوسييداد"}]','{"fr": "Le coup franc de Güler en chiffres : 117,6 km/h depuis 24,5 mètres", "en": "Güler''s free kick in numbers: 117.6 km/h from 24.5 metres", "es": "El golazo de Güler en cifras: 117,6 km/h desde 24,5 metros"}','https://defensacentral.com/uploads/s1/51/99/71/1/gettyimages-2307897020-1024x755-1.jpeg','[]');
+INSERT INTO "articles" VALUES(1183,'2026-12-02T21:32:52','actus','فينيسيوس يعادل ميشيل: 130 هدفًا ويصعد إلى المركز الثاني عشر','هدف سان سيباستيان وضع البرازيلي في مصاف أسماء كبيرة من تاريخ النادي، وأمامه الآن أمانسيو في قائمة الهدافين.','سجّل فينيسيوس هدفه رقم 130 بقميص ريال مدريد، وهو الهدف الرابع في فوز الفريق 4-0 على ريال سوسييداد في سان سيباستيان، بحسب «ديفينسا سنترال». بهذا الرقم يعادل ميشيل ويحتل المركز الثاني عشر بين أفضل هدافي النادي عبر تاريخه.
+
+الهدف القادم سيجعله ينفرد بهذا المركز. وبعده يأتي أمانسيو برصيد 155 هدفًا، أي على بعد 25 هدفًا. أما بوتراغينيو، الذي يغلق قائمة العشرة الأوائل برصيد 171 هدفًا، فيبعد 41 هدفًا. ثم يأتي بيري بـ172 هدفًا، وخينتو بـ182، وهوغو سانشيز بـ207.
+
+وميشيل أحد أبناء جيل «لا كينتا ديل بويتري». وجاء هدف فينيسيوس بعد انطلاقة من الجهة اليسرى وإنهاء جيد في الأمتار الأخيرة.
+
+وأشركه مورينيو أساسيًا في المباراة، وهي بحسب الموقع مباراة جيدة له، إذ يحتاج المدرب البرتغالي إلى أفضل نسخة منه للمنافسة على كل البطولات حتى النهاية.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-iguala-michel-con-130-goles-ya-es-decimosegundo-jugador-con-mas-goles-en-historia-madrid_347369_102.html','Vinicius iguala a Míchel con 130 goles y ya es el decimosegundo jugador con más goles en la historia del Madrid','info','["vinicius", "mourinho"]','','','','فينيسيوس يعادل ميشيل بهدفه رقم 130 ويصعد إلى المركز الثاني عشر في هدافي ريال مدريد تاريخيًا.','[{"valeur": "130", "libelle": "هدف بقميص ريال مدريد"}, {"valeur": "12", "libelle": "مركزه بين هدافي النادي تاريخيًا"}, {"valeur": "25", "libelle": "هدفًا تفصله عن أمانسيو"}]','{"fr": "Vinicius égale Míchel avec 130 buts et devient le 12e meilleur buteur de l''histoire du Real", "en": "Vinicius equals Míchel with 130 goals, 12th on the Real Madrid all-time list", "es": "Vinicius iguala a Míchel con 130 goles y es el 12º máximo goleador del Madrid"}','https://defensacentral.com/uploads/s1/51/99/73/1/vinicius-real-madrid-michel-goleadores.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14470,6 +14482,8 @@ INSERT INTO "decisions" VALUES(642,'2026-12-02T21:16:08','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(643,'2026-12-02T21:21:17','POST_MATCH_24H','https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','AS','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(644,'2026-12-02T21:21:17','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','Defensa Central','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(645,'2026-12-02T21:31:50','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/quien-es-el-realizador-tengo-miedo-mourinho-carga-contra-laliga-y-muestra-sus-dudas-con-el-var-cadena-ser/','Cadena SER','"¿Quién es el realizador? Tengo miedo": Mourinho carga contra LaLiga y muestra sus dudas con el VAR',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(646,'2026-12-02T21:41:53','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/golazo-arda-guler-real-sociedad-en-cifras-disparo-1176-km-h-245-metros_347368_102.html','Defensa Central','El golazo de Arda Güler a la Real Sociedad, en cifras: un disparo a 117,6 km/h desde 24,5 metros','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(647,'2026-12-02T21:41:53','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-iguala-michel-con-130-goles-ya-es-decimosegundo-jugador-con-mas-goles-en-historia-madrid_347369_102.html','Defensa Central','Vinicius iguala a Míchel con 130 goles y ya es el decimosegundo jugador con más goles en la historia del Madrid','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14562,6 +14576,7 @@ INSERT INTO "faits" VALUES(87,1174,'2026-12-02T20:12:22','Liga, J23 : Real Socie
 INSERT INTO "faits" VALUES(88,1179,'2026-12-02T20:32:49','Real Sociedad 0-4 Real Madrid en Liga, à Anoeta : buts de Camavinga, Rüdiger, Vinicius et Güler (coup franc).');
 INSERT INTO "faits" VALUES(89,1180,'2026-12-02T21:06:26','Le 1er décembre 2026 (match contre la Real Sociedad), Mourinho a dirigé son 198e match avec le Real Madrid (145 victoires, 28 nuls, 25 défaites), devenant le 5e entraîneur le plus utilisé du club.');
 INSERT INTO "faits" VALUES(90,1181,'2026-12-02T21:21:44','Arda Güler a marqué sur coup franc direct à Saint-Sébastien (0-3 contre la Real Sociedad), mettant fin à 129 matchs de Liga sans but de coup franc direct pour le Real, depuis Rodrygo à Séville le 27 m');
+INSERT INTO "faits" VALUES(91,1183,'2026-12-02T21:42:38','Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15345,6 +15360,8 @@ INSERT INTO "liens_x" VALUES('12366212','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12366219','https://x.com/ElMadridistAlaa/status/2128234003937570927','2026-12-02T21:05:05.054Z');
 INSERT INTO "liens_x" VALUES('12366493','https://x.com/ElMadridistAlaa/status/2128234390715236746','2026-12-02T21:06:34.385Z');
 INSERT INTO "liens_x" VALUES('12366786','https://x.com/ElMadridistAlaa/status/2128238242088808835','2026-12-02T21:21:52.718Z');
+INSERT INTO "liens_x" VALUES('12367107','https://x.com/ElMadridistAlaa/status/2128243501406273978','2026-12-02T21:42:46.635Z');
+INSERT INTO "liens_x" VALUES('12367109','https://x.com/ElMadridistAlaa/status/2128243518447796363','2026-12-02T21:42:50.637Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16156,6 +16173,8 @@ INSERT INTO "page_facebook" VALUES(1175,'2026-12-02T20:12:49','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1176,'2026-12-02T20:12:55','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1180,'2026-12-02T21:06:36','1443899325477551_122118483255544862');
 INSERT INTO "page_facebook" VALUES(1181,'2026-12-02T21:21:51','bloqué : doublon de 1173');
+INSERT INTO "page_facebook" VALUES(1182,'2026-12-02T21:42:52','1443899325477551_122118492429544862');
+INSERT INTO "page_facebook" VALUES(1183,'2026-12-02T21:42:59','1443899325477551_122118492543544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37775,6 +37794,39 @@ INSERT INTO "posts" VALUES(1181,'📊 رقم | ديفينسا سنترال | 129
 
 #غولر #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','immédiat','2026-12-02T21:21:44','12366786','2026-12-02T21:21:51');
+INSERT INTO "posts" VALUES(1182,'🧠 قراءة | دييغو بارغاس - ديفينسا سنترال | غولر سدد بسرعة 117,6 كلم في الساعة
+
+كرة حرة من 24,5 مترًا ودورانها 8,1 في الثانية. لماذا لم يملك ريميرو أي رد؟
+
+بعض الخبراء لاموا الحارس على وقفة الجدار وجموده. لكن بارغاس يرى أن تسديدة بهذه القوة والالتفاف كانت ستفاجئ أي حارس، حتى مع جدار محكم.
+
+والأرقام تؤكد العلاقة الخاصة بين غولر وريال سوسييداد:
+▪️ 3 أهداف في 9 مباريات، أكثر من أي فريق آخر في إسبانيا
+▪️ سلتا وفياريال يليهما بهدفين لكل منهما
+▪️ الهدف الخامس هذا الموسم، مع 11 تمريرة حاسمة
+
+وفي نظره، غولر قائد أوركسترا لا غنى عنه لمورينيو، سواء لعب بيلينغهام أو برناردو سيلفا أم لا.
+
+لعب 11 مباراة من أصل 18 من الجهة اليمنى، و7 فقط في العمق. وحين يبدأ من اليمين ينتهي متحركًا نحو الوسط، تاركًا الرواق كله لفالفيردي.
+
+هذا الحل يعتمده مورينيو بانتظام منذ مباراة الكامب نو.
+
+#ريال_سوسييداد_ريال_مدريد #الليغا','✍️ دييغو بارغاس | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/golazo-arda-guler-real-sociedad-en-cifras-disparo-1176-km-h-245-metros_347368_102.html','immédiat','2026-12-02T21:42:38','12367107','2026-12-02T21:42:44');
+INSERT INTO "posts" VALUES(1183,'📊 رقم | ديفينسا سنترال | فينيسيوس يعادل ميشيل بـ130 هدفًا
+
+هدفه في سان سيباستيان جعله الثاني عشر في قائمة هدافي ريال مدريد تاريخيًا.
+
+الهدف القادم سيجعله ينفرد بالمركز الثاني عشر. وبعده أمانسيو برصيد 155 هدفًا، أي على بعد 25 هدفًا.
+
+أما بوتراغينيو، الذي يغلق قائمة العشرة الأوائل، فيملك 171 هدفًا:
+▪️ بوتراغينيو: 171
+▪️ بيري: 172
+▪️ خينتو: 182
+▪️ هوغو سانشيز: 207
+
+#فينيسيوس #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-iguala-michel-con-130-goles-ya-es-decimosegundo-jugador-con-mas-goles-en-historia-madrid_347369_102.html','immédiat','2026-12-02T21:42:38','12367109','2026-12-02T21:42:49');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40638,4 +40690,6 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','2026-12-02T21:21:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','2026-12-02T21:21:44');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/quien-es-el-realizador-tengo-miedo-mourinho-carga-contra-laliga-y-muestra-sus-dudas-con-el-var-cadena-ser/','"¿Quién es el realizador? Tengo miedo": Mourinho carga contra LaLiga y muestra sus dudas con el VAR','2026-12-02T21:31:50');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/golazo-arda-guler-real-sociedad-en-cifras-disparo-1176-km-h-245-metros_347368_102.html','El golazo de Arda Güler a la Real Sociedad, en cifras: un disparo a 117,6 km/h desde 24,5 metros','2026-12-02T21:42:38');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-iguala-michel-con-130-goles-ya-es-decimosegundo-jugador-con-mas-goles-en-historia-madrid_347369_102.html','Vinicius iguala a Míchel con 130 goles y ya es el decimosegundo jugador con más goles en la historia del Madrid','2026-12-02T21:42:38');
 COMMIT;
