@@ -103,6 +103,29 @@ def sauvegarder_base(chemin, dump=DUMP):
     return True
 
 
+def pousser(fichier, message, essais=3):
+    """Commit et push d'un fichier d'état (direct.json, conference.json) : le passage principal y voit les tweets déjà partis.
+    3 essais : un push raté sur le dernier tweet (« fin ») laissait le passage suivant le retweeter."""
+    git = lambda *args: subprocess.run(["git", *args], capture_output=True, timeout=60, check=True, cwd=BASE)
+    try:
+        git("add", fichier.name)
+        git("commit", "-q", "-m", message)
+        for i in range(essais):
+            try:
+                git("pull", "-q", "--rebase", "--autostash")
+                git("push", "-q")
+                return True
+            except subprocess.SubprocessError:
+                subprocess.run(["git", "rebase", "--abort"], capture_output=True, cwd=BASE)  # rebase raté : dépôt remis d'aplomb
+                if i < essais - 1:
+                    time.sleep(5)
+    except (OSError, subprocess.SubprocessError) as err:
+        print(f"  ! {fichier.name} non poussé ({err})")
+        return False
+    print(f"  ! {fichier.name} non poussé après {essais} essais")  # le tweet est parti ; seul le partage avec le passage principal tarde
+    return False
+
+
 # ---------- collecte ----------
 def nettoyer(texte, limite=400):
     texte = re.sub(r"<[^>]+>", " ", texte or "")

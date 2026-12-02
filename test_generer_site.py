@@ -35,36 +35,23 @@ with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
     assert g.enregistrer(reponses, items, db) == 2
     assert g.enregistrer(reponses, items, db) == 0  # même lien : pas de doublon
-    g.rendre_site(db, site)
-    a1 = (site / "a-1.html").read_text(encoding="utf-8")
-    assert "&lt;يجد&gt;" in a1 and "<يجد>" not in a1  # texte échappé
-    assert "Jesús Gallego" in a1 and "AS" in a1 and "https://ex.com/1" in a1
-    assert 'href="p-mourinho.html"' in a1 and "inconnu" not in a1
-    assert "ت" in (site / "debats.html").read_text(encoding="utf-8")
-    assert 'href="recherche.html"' in a1 and 'id="q"' in (site / "recherche.html").read_text(encoding="utf-8")
-    index = (site / "articles.js").read_text(encoding="utf-8")  # index de la recherche : titre arabe, auteur latin, personnes
-    assert "مورينيو <يجد> التوازن" in index and "Jesús Gallego" in index and "Mourinho encuentra" in index and "</" not in index
-    assert (site / "recherche.js").exists()
-    for f in ["index.html", "revue.html", "presse.html", "tactique.html", "j-jesus-gallego.html",
-              "p-mourinho.html", "pays-es.html", "style.css", "a-2.html"]:
-        assert (site / f).exists(), f
-    assert "ترجمة كاملة" in (site / "a-2.html").read_text(encoding="utf-8")
+    con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT section, personnes, mode FROM articles ORDER BY id")]; con.close()
+    assert lignes == [("tactique", '["mourinho"]', "resume"), ("debats", "[]", "traduction")], lignes
 print("OK")
 
 # alternance des pays : la presse étrangère n'attend pas derrière l'espagnole
 lot = [{"pays": "es", "n": 1}, {"pays": "es", "n": 2}, {"pays": "es", "n": 3}, {"pays": "gb", "n": 4}, {"pays": "br", "n": 5}]
 assert [x["n"] for x in g.alterner_pays(lot)] == [1, 4, 5, 2, 3]
 
-# article sans auteur dans le flux : nom trouvé par Claude, sinon pas de page journaliste
+# article sans auteur dans le flux : nom trouvé par Claude, sinon aucun
 with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
     sans = [{"lien": "https://ex.com/3", "titre": "T", "auteur": "", "source": "ge.globo", "pays": "br"},
             {"lien": "https://ex.com/4", "titre": "T2", "auteur": "", "source": "ge.globo", "pays": "br"}]
     assert g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن", "auteur": "Martín Fernandez", "auteur_ar": "م"},
                           {"id": 2, "titre": "ع2", "texte": "ن2"}], sans, db) == 2
-    g.rendre_site(db, site)
-    assert (site / "j-martin-fernandez.html").exists() and not (site / "j-auteur.html").exists()
-    assert "للكاتب" not in (site / "a-2.html").read_text(encoding="utf-8")
+    con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT auteur FROM articles ORDER BY id")]; con.close()
+    assert lignes == [("Martín Fernandez",), ("",)], lignes
 print("OK alternance + auteur")
 
 # rubriques d'opinion d'abord
@@ -84,59 +71,11 @@ with tempfile.TemporaryDirectory() as tmp:
               "source": "Marca - Opinion", "pays": "es"}]
     assert g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن", "auteur": "David Sánchez", "auteur_ar": "دافيد سانشيث",
                            "via": "راديو ماركا"}], radio, db) == 1
-    g.rendre_site(db, site)
-    page = (site / "a-1.html").read_text(encoding="utf-8")
-    assert "عن راديو ماركا" in page and "AINHOA SÁNCHEZ" in page and "دافيد سانشيث" in page
-    assert (site / "j-david-sanchez.html").exists() and not (site / "j-ainhoa-sanchez.html").exists()
+    con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT auteur, via, rapporteur FROM articles")]; con.close()
+    assert lignes == [("David Sánchez", "راديو ماركا", "AINHOA SÁNCHEZ")], lignes
 print("OK commentateur radio")
 
-# photos libres : licences acceptées et crédit affiché
-assert g.licence_libre("CC BY-SA 4.0") and g.licence_libre("CC BY 2.0") and g.licence_libre("CC0") and g.licence_libre("Public domain")
-assert not g.licence_libre("CC BY-NC 2.0") and not g.licence_libre("CC BY-ND 4.0") and not g.licence_libre("Fair use") and not g.licence_libre(None)
-with tempfile.TemporaryDirectory() as tmp:
-    db, site, credits = Path(tmp) / "a.db", Path(tmp) / "site", Path(tmp) / "photos.json"
-    credits.write_text('{"mourinho": {"fichier": "mourinho.jpg", "auteur": "Jane <Doe>", "licence": "CC BY-SA 4.0",'
-                       ' "licence_url": "https://cc.org/by-sa", "source": "https://commons.wikimedia.org/wiki/File:M.jpg"},'
-                       ' "mbappe": null}', encoding="utf-8")
-    g.enregistrer(reponses, items, db)
-    g.rendre_site(db, site, credits)
-    article, fiche = (site / "a-1.html").read_text(encoding="utf-8"), (site / "p-mourinho.html").read_text(encoding="utf-8")
-    assert 'src="photos/mourinho.jpg"' in fiche and "Jane &lt;Doe&gt;" in fiche and "CC BY-SA 4.0" in fiche and "File:M.jpg" in fiche
-    assert "photos/" not in article  # les articles ont une couverture, plus de photo de joueur
-    assert 'class="portrait"' in fiche
-    assert "<img" not in (site / "a-2.html").read_text(encoding="utf-8")  # article sans personne avec photo
-print("OK photos")
-
-# photo seulement pour le sujet principal (article sur Jacobo Ramón, absent de la liste : pas de photo d'Asencio)
-with tempfile.TemporaryDirectory() as tmp:
-    db, site, credits = Path(tmp) / "a.db", Path(tmp) / "site", Path(tmp) / "photos.json"
-    credits.write_text('{"asencio": {"fichier": "asencio.jpg", "auteur": "X", "licence": "CC BY-SA 2.0", "licence_url": "",'
-                       ' "source": "https://commons.wikimedia.org/wiki/File:A.jpg"}}', encoding="utf-8")
-    jr = [{"lien": "https://ex.com/13", "titre": "Should Real Madrid Bring Back Jacobo Ramon?", "auteur": "K", "source": "MM", "pays": "us"}]
-    g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن", "personnes": ["asencio"], "sujet": ""}], jr, db)
-    g.rendre_site(db, site, credits)
-    assert "<img" not in (site / "a-1.html").read_text(encoding="utf-8")
-    assert 'src="photos/asencio.jpg"' in (site / "p-asencio.html").read_text(encoding="utf-8")  # la page joueur garde sa photo
-print("OK sujet")
-
-# section actualités : jamais à la une, bloc dédié sur l'accueil, mention « خبر »
-with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
-    lot = [{"lien": "https://ex.com/a", "titre": "Opinion", "auteur": "A", "source": "AS", "pays": "es"},
-           {"lien": "https://ex.com/b", "titre": "Courtois lesionado", "auteur": "", "source": "Marca", "pays": "es"}]
-    g.enregistrer([{"id": 1, "section": "tactique", "titre": "رأي", "texte": "ن"},
-                   {"id": 2, "section": "actus", "titre": "إصابة كورتوا", "chapeau": "خبر قصير", "texte": "وفقًا لصحيفة ماركا"}], lot, db)
-    g.rendre_site(db, site)
-    accueil = (site / "index.html").read_text(encoding="utf-8")
-    une = accueil.split('class="a-la-une"')[1].split("</section>")[0]
-    assert "رأي" in une and "إصابة كورتوا" not in une
-    assert "آخر الأخبار" in accueil and "إصابة كورتوا" in accueil
-    article = (site / "a-2.html").read_text(encoding="utf-8")
-    assert ">خبر<" in article and "ملخص خبر نشرته Marca." in article and "مقال رأي" not in article
-    assert "إصابة كورتوا" in (site / "actus.html").read_text(encoding="utf-8")
-print("OK actualités")
-
-# anti-doublon : les actualités récentes sont données à Claude ; pages obsolètes supprimées
+# anti-doublon : les actualités récentes sont données à Claude
 with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
     g.enregistrer([{"id": 1, "section": "actus", "titre": "إصابة كورتوا", "texte": "ن"}],
@@ -145,23 +84,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert deja == ["Courtois lesionado"]
     assert "- Courtois lesionado" in g.construire_prompt([], deja)
     assert "(aucune)" in g.construire_prompt([])
-    site.mkdir()
-    (site / "a-99.html").write_text("vieux", encoding="utf-8")
-    g.rendre_site(db, site)
-    assert not (site / "a-99.html").exists() and (site / "a-1.html").exists()
 print("OK anti-doublon")
 
-# date affichée = date de publication de l'article d'origine
+# date enregistrée = date de publication de l'article d'origine
 with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
     g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن"}],
                   [{"lien": "https://ex.com/d", "titre": "T", "auteur": "A", "source": "AS", "pays": "es",
                     "publie": "2026-10-25T21:30:00"}], db)
-    g.rendre_site(db, site)
-    assert "25 أكتوبر 2026" in (site / "a-1.html").read_text(encoding="utf-8")
+    con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT date FROM articles")]; con.close()
+    assert lignes == [("2026-10-25T21:30:00",)], lignes
 print("OK date d'origine")
 
-# couvertures : citation, infographie (chiffres) ou titre d'information ; image affichée sur fiches et article
+# couvertures : citation, infographie (chiffres) ou titre d'information
 assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}, {"x": 1}]) == \
     [{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}]
 assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}]) == [] and g.chiffres_valides("n'importe quoi") == []
@@ -179,11 +114,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 'class="citation"' in c1 and "جملة &lt;قوية&gt;" in c1 and "<strong>أ</strong>" in c1 and "الصحافة الإسبانية" in c1
     assert 'class="chiffres"' in c2 and "<b>100</b>" in c2 and "<b>0,67</b>" in c2 and 'class="citation"' not in c2
     assert 'class="titre-actu"' in c3 and "خبر عاجل" in c3 and "#FEBE10" in c3
-    g.generer_couvertures = lambda arts, dossier: {a["id"]: f"a-{a['id']}-test.png" for a in arts}  # simule Edge
-    g.rendre_site(db, site)
-    assert 'src="couvertures/a-2-test-v.webp"' in (site / "index.html").read_text(encoding="utf-8")  # cartes : vignette
-    assert '<figure class="couverture"><img src="couvertures/a-1-test.png" alt="جملة &lt;قوية&gt;"' in \
-        (site / "a-1.html").read_text(encoding="utf-8")
 print("OK couvertures")
 assert g.chiffres_valides([{"valeur": "30 مليون دولار سنويًا", "libelle": "x"}, {"valeur": "1", "libelle": "y"}]) == []  # pas de valeur coupée
 print("OK valeurs longues")
@@ -474,14 +404,7 @@ assert g.threads.images_thread({"image": f"{r}ND_ENTRENAMIENTO_DB2?wid=1200", "g
 assert g.threads.images_thread({"image": "https://as.com/une.jpg", "galerie": None}) == ["https://as.com/une.jpg"]
 g.threads.CONFIG["max_images_tweet"] = 20
 assert len(g.threads.images_thread({"image": f"{r}ND_ENTRENAMIENTO_DB2?wid=1200", "galerie": json.dumps(p.galerie)})) == 5
-img = g.image_article({"image": "https://ex.com/img/une.jpg"}, "couv", "c.png")
-assert 'src="https://ex.com/img/une.jpg"' in img and "couvertures/c.png" in img and 'referrerpolicy="no-referrer"' in img
-assert 'src="couvertures/c.png"' in g.image_article({"image": ""}, "couv", "c.png") and g.image_article({}, "couv", None) == ""
 print("OK image principale")
-# fiches joueurs : liens DataMB du joueur (s'il a une page) et du club
-assert "K_Mbappe_Striker_stats" in g.liens_stats("mbappe") and "Real_Madrid_Team_stats" in g.liens_stats("mbappe")
-assert "Real_Madrid_Team_stats" in g.liens_stats("lunin") and "إحصاءات اللاعب" not in g.liens_stats("lunin")
-print("OK liens DataMB")
 # gardés d'office même si le tri les oublie : rubrique d'opinion, site du club (les compositions probables de Marca et AS
 # ne passent plus par le tri : publiées à part, sans Claude)
 g.appeler_claude = lambda prompt, *a: "[]"
@@ -552,7 +475,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert con.execute("SELECT mode FROM articles").fetchone() == ("conference",)
     con.close()
 print("OK conférences")
-# boutons X / Facebook : titres FR/EN/ES enregistrés, post Facebook et thread dans la page article
+# titres FR/EN/ES enregistrés (post Facebook)
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن", "tweets": ["فكرة"],
@@ -562,14 +485,7 @@ with tempfile.TemporaryDirectory() as tmp:
     a = con.execute("SELECT * FROM articles").fetchone()
     con.close()
     assert json.loads(a["titres_fb"]) == {"fr": "Mbappé <brille>", "en": "Mbappé shines", "es": "Mbappé brilla"}
-    g.THREADS.clear(); g.THREADS[a["id"]] = ["فكرة\n\n1/2", "📰 AS\n🔗 المصدر: https://as.com/fb\n\n2/2"]
-    p = g.page_article(a, [a])
-    assert "⚜️ Mbappé &lt;brille&gt;\n🇨🇦 Mbappé shines\n🇪🇸 Mbappé brilla\n\nhttps://as.com/fb" in p
-    assert 'data-ouvre="x-1"' in p and "ثريد (2)" in p and p.count('class="copier"') == 3 and 'data-pub="fb-1"' in p
-    assert "https://x.com/intent/post?text=%D9%81%D9%83%D8%B1%D8%A9%0A%0A1/2" in p  # 1er tweet seulement
-    g.THREADS.clear()
-    assert 'data-ouvre="x-1"' not in g.page_article(a, [a])  # pas de thread : seulement Facebook
-print("OK boutons X et Facebook")
+print("OK titres Facebook")
 # Typefully : brouillon X avec couverture sur le 1er tweet, threads d'avant l'ajout ignorés, échec réseau repris
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
@@ -1151,39 +1067,15 @@ with tempfile.TemporaryDirectory() as d:
     assert commun.restaurer_base(db, dump) and db.exists()
 print("OK sauvegarde de la base")
 
-# pagination des listes : 5 articles, 2 par page -> 3 pages reliées, anciennes pages en trop supprimées
-with tempfile.TemporaryDirectory() as d:
-    db, site = Path(d) / "a.db", Path(d) / "site"
-    g.enregistrer([{"id": i, "section": "debats", "titre": f"ت{i}", "texte": "ن", "auteur_ar": "ك"} for i in range(1, 6)],
-                  [{"lien": f"https://as.com/p{i}", "titre": "T", "auteur": "Ana", "source": "AS", "pays": "es"} for i in range(5)], db)
-    g.PAR_PAGE, avant = 2, g.PAR_PAGE
-    try:
-        site.mkdir()
-        (site / "debats--9.html").write_text("ancienne", encoding="utf-8")
-        g.rendre_site(db, site)
-    finally:
-        g.PAR_PAGE = avant
-    p1, p2, p3 = [(site / f).read_text(encoding="utf-8") for f in ("debats.html", "debats--2.html", "debats--3.html")]
-    assert 'href="debats--2.html" rel="next"' in p1 and 'rel="prev"' not in p1 and "صفحة 1 من 3" in p1
-    assert 'href="debats.html" rel="prev"' in p2 and 'href="debats--3.html" rel="next"' in p2
-    assert 'rel="next"' not in p3 and p3.count('class="carte') == 1
-    assert (site / "j-ana--3.html").exists() and not (site / "debats--4.html").exists() and not (site / "debats--9.html").exists()
-    assert 'class="pages"' not in (site / "tactique.html").read_text(encoding="utf-8")  # une seule page : pas de navigation
-print("OK pagination")
-
-# Bernabéu : une information rangée dans club reste présentée comme un خبر et ne fait pas la une
+# Bernabéu : une information rangée dans club reste une information (mode info)
 with tempfile.TemporaryDirectory() as d:
     db, site = Path(d) / "a.db", Path(d) / "site"
     g.enregistrer([{"id": 1, "section": "club", "titre": "NFL في البرنابيو", "texte": "ن"},
                    {"id": 2, "section": "tactique", "titre": "رأي", "texte": "ن"}],
                   [{"lien": "https://ser.com/nfl", "titre": "NFL", "auteur": "", "source": "Cadena SER", "pays": "es", "type": "info"},
                    {"lien": "https://ser.com/op", "titre": "Op", "auteur": "", "source": "Cadena SER", "pays": "es", "type": "opinion"}], db)
-    g.rendre_site(db, site)
-    nfl = (site / "a-1.html").read_text(encoding="utf-8")
-    assert 'class="nature">خبر<' in nfl and "ملخص خبر نشرته" in nfl and "مقال رأي" not in nfl
-    assert 'href="club.html"' in nfl  # rubrique club
-    accueil = (site / "index.html").read_text(encoding="utf-8")
-    assert accueil.index("رأي") < accueil.index("NFL في البرنابيو")  # la une (en haut) est l'opinion
+    con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT section, mode FROM articles ORDER BY id")]; con.close()
+    assert lignes == [("club", "info"), ("tactique", "resume")], lignes
     assert "Bernabéu" in g.PROMPT_TRI and "Bernabéu" in g.construire_prompt([])
 print("OK Bernabéu dans club")
 
@@ -1214,8 +1106,6 @@ with tempfile.TemporaryDirectory() as d:
     tweets = json.loads(con.execute("SELECT tweets FROM threads").fetchone()[0])
     con.close()
     assert "📰 Cadena SER" in tweets[-1] and "وكالات" not in tweets[-1]
-    g.rendre_site(db, site)
-    assert "وكالات" not in (site / "a-1.html").read_text(encoding="utf-8") and not list(site.glob("j-*.html"))
 print("OK auteur = une personne, sinon le journal")
 
 # nom arabe : celui de l'auteur du flux ; si Claude a renvoyé un autre nom latin, son arabe n'est pas repris
@@ -1260,8 +1150,6 @@ long_p = "Llegó del FC Tokyo con 18 años y encadenó cesiones cada verano hast
 p = g.Paragraphes()
 p.feed(f"<h2>Menú</h2><p>{long_p}</p><h3>Kubo</h3><p>corto</p><p>{long_p}</p><h2>Lo más leído</h2><h3>Otro artículo</h3>")
 assert p.morceaux == [long_p, "Kubo", long_p], p.morceaux
-# intertitres « ## » du texte arabe : rendus en <h2>, échappés, même collés au paragraphe suivant
-assert g.corps_html("فقرة\n\n## عنوان <b>\nفقرة 2\n\nسطر\nثانٍ") == "<p>فقرة</p><h2>عنوان &lt;b&gt;</h2><p>فقرة 2</p><p>سطر\nثانٍ</p>"
 print("OK intertitres")
 
 # style : le guide est dans le prompt, et plus aucun exemple n'invite à commencer par « يرى الكاتب »

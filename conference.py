@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 import feedparser
 
-from commun import BASE, CONFIG, ErreurClaude, appeler_claude, maintenant, plat
+from commun import BASE, CONFIG, ErreurClaude, appeler_claude, maintenant, plat, pousser
 
 ETAT = BASE / "conference.json"  # sessions de direct : journal suivi, articles déjà tweetés ; partagé avec le passage principal
 FLUX = {"Marca": ["https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml"],
@@ -523,12 +523,7 @@ def tweet_de_fin(utc, noms=None, mot="نهاية"):
 def sauver(etat, message):
     """Pousse conference.json dans le dépôt : le passage principal y voit le direct en cours et les articles déjà tweetés."""
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    try:
-        for cmd in (["git", "add", ETAT.name], ["git", "commit", "-q", "-m", message],
-                    ["git", "pull", "-q", "--rebase", "--autostash"], ["git", "push", "-q"]):
-            subprocess.run(cmd, capture_output=True, timeout=60, check=True, cwd=BASE)
-    except (OSError, subprocess.SubprocessError) as err:  # le tweet est parti ; seul le partage avec le passage principal tarde
-        print(f"  ! conference.json non poussé ({err})")
+    pousser(ETAT, message)
 
 
 def deja_publies(depuis):

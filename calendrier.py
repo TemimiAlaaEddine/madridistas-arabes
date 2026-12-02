@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 
-from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant
+from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, pousser
 
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
@@ -405,12 +405,7 @@ def direct_a_lancer(utc=None):
 
 def sauver_direct(message):
     """Pousse direct.json dans le dépôt (sur GitHub) : le passage principal y voit les tweets déjà partis."""
-    try:
-        for cmd in (["git", "add", "direct.json"], ["git", "commit", "-q", "-m", message],
-                    ["git", "pull", "-q", "--rebase", "--autostash"], ["git", "push", "-q"]):
-            subprocess.run(cmd, capture_output=True, timeout=60, check=True)
-    except (OSError, subprocess.SubprocessError) as err:  # le tweet est parti ; seul le partage avec le passage principal tarde
-        print(f"  ! direct.json non poussé ({err})")
+    pousser(DIRECT, message)
 
 
 def avec_incidents(e, incidents):

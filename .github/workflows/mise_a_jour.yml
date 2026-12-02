@@ -37,12 +37,10 @@ jobs:
           key: npm-${{ github.run_id }}
           restore-keys: npm-
       - run: npm install -g @anthropic-ai/claude-code
-      - name: Photos et couvertures déjà faites (évite de tout refaire)
+      - name: Couvertures déjà faites (évite de les refaire)
         uses: actions/cache@v6
         with:
-          path: |
-            site/photos
-            site/couvertures
+          path: site/couvertures
           key: images-${{ github.run_id }}
           restore-keys: images-
       - name: Collecte, rédaction, threads
@@ -63,7 +61,7 @@ jobs:
           python -c "import commun; commun.sauvegarder_base(commun.BASE / 'articles.db')"
           git config user.name "mise-a-jour"
           git config user.email "actions@users.noreply.github.com"
-          git add articles.sql photos.json
+          git add articles.sql
           git diff --cached --quiet || (git commit -m "Passage du $(date -u +'%Y-%m-%d %H:%M') UTC" && git pull --rebase && git push)
       - name: Suivi en direct à lancer ? (15 min avant le coup d'envoi ; une lecture par minute jusqu'à la fin)
         if: always()

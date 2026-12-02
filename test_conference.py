@@ -521,3 +521,33 @@ finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
      t.typefully_image, t.visuel_liste) = vrais
 print("OK passage pendant le direct")
+
+# commun.pousser : fichier d'état poussé même si un autre workflow a poussé entre-temps (pull --rebase), sinon False sans planter
+import subprocess
+import tempfile
+from pathlib import Path
+
+import commun
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    g = lambda cwd, *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, capture_output=True, check=True)
+    g(d, "init", "-q", "--bare", "o.git")
+    for nom in ("a", "b"):
+        g(d, "clone", "-q", "o.git", nom)
+        for k, v in (("user.name", "t"), ("user.email", "t@t")):
+            g(d / nom, "config", k, v)
+    (d / "a" / "autre.txt").write_text("x")
+    g(d / "a", "add", "."), g(d / "a", "commit", "-qm", "autre"), g(d / "a", "push", "-q", "origin", "HEAD")
+    vrai_base = commun.BASE
+    try:
+        commun.BASE = d / "b"
+        (d / "b" / "direct.json").write_text("{}")
+        g(d / "b", "commit", "-q", "--allow-empty", "-m", "base")  # branche locale existante
+        assert commun.pousser(d / "b" / "direct.json", "Direct : fin", essais=2), "poussé après rebase"
+        assert "Direct : fin" in g(d, "--git-dir", "o.git", "log", "--all", "--format=%s").stdout.decode()
+        (d / "b" / "direct.json").write_text('{"x": 1}')
+        subprocess.run(["git", "remote", "set-url", "origin", str(d / "absent.git")], cwd=d / "b", check=True)
+        assert commun.pousser(d / "b" / "direct.json", "Direct : but", essais=2) is False, "dépôt injoignable : False"
+    finally:
+        commun.BASE = vrai_base
+print("OK poussée des fichiers d'état")

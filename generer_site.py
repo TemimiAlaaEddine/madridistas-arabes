@@ -3,18 +3,17 @@
 
 Collecte (flux de config.json) -> articles (hors Google News) -> lecture du texte complet ->
 Claude rédige un résumé commenté (ou une traduction si la source a donné son
-autorisation : "autorisation": true dans config.json) -> articles.db -> pages HTML dans site/.
+autorisation : "autorisation": true dans config.json) -> articles.db -> threads X (Typefully) et Page Facebook.
+Le site n'est plus lu depuis le 28 nov. 2026 : plus de pages HTML (le résumé reste en base pour /script et l'audit).
 Dans git, la base est gardée en texte (articles.sql) : reconstruite au démarrage si elle est plus récente.
 
 Usage :
-  python generer_site.py            # collecte + rédaction + régénère le site
+  python generer_site.py            # collecte + rédaction + threads X et Page Facebook
   python generer_site.py --test     # montre les articles retenus, sans Claude
-  python generer_site.py --rendre   # régénère seulement les pages (après une retouche du CSS...)
-  python generer_site.py --threads  # régénère les pages, puis threads X (Typefully) et publications sur la Page Facebook
+  python generer_site.py --threads  # seulement les threads X (Typefully) et les publications sur la Page Facebook
 """
 import argparse
 import json
-import os
 import re
 import sqlite3
 import sys
@@ -30,17 +29,14 @@ from html.parser import HTMLParser
 
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
-from commun import (BASE, CONFIG, GABARITS, NOM_SITE, PAYS, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, e,
-                    extraire_json, lire_page, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
-from couvertures import generer_couvertures, vignette
+from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
+                    lire_page, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
 SITE = BASE / "site"
 FICHES = CONFIG.get("personnes", {})  # une fiche par personne : {"nom": arabe, "wikipedia": page, "photo": fichier Commons}
 PERSONNES = {k: f["nom"] for k, f in FICHES.items()}
-CREDITS = BASE / "photos.json"  # photos libres déjà récupérées : {cle: {fichier, auteur, licence...} ou null}
-UA = {"User-Agent": "MadridistasArabes/1.0 (projet personnel)"}  # Wikimedia refuse les requêtes sans User-Agent
 
 
 # ---------- texte complet de l'article ----------
@@ -502,477 +498,8 @@ def enregistrer(reponses, items, chemin=DB):
     return n
 
 
-# ---------- photos libres (Wikimedia Commons) ----------
-def licence_libre(nom):
-    """Licences réutilisables avec crédit : CC BY, CC BY-SA, CC0, domaine public (pas de NC/ND)."""
-    return bool(re.match(r"(CC BY(-SA)? \d|CC0|Public domain)", nom or "", re.I))
-
-
-def api(url, **params):
-    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
-
-
-def mettre_a_jour_photos(dossier=SITE / "photos"):
-    """Télécharge une fois la photo libre de chaque personne et note son crédit.
-
-    Photo choisie à la main ("photo" de sa fiche dans config, ex. en maillot du Real), sinon celle de sa page
-    Wikipédia ("wikipedia"). Changer le choix dans config.json suffit pour la remplacer."""
-    credits = json.loads(CREDITS.read_text(encoding="utf-8")) if CREDITS.exists() else {}
-    choisies = {k: f["photo"].removeprefix("File:").replace(" ", "_") for k, f in FICHES.items() if f.get("photo")}
-    a_faire = {k: f.get("wikipedia") for k, f in FICHES.items() if f.get("wikipedia") or f.get("photo")}
-    a_faire = {k: t for k, t in a_faire.items()
-               if k not in credits or (k in choisies and (credits[k] or {}).get("commons") != choisies[k])}
-    if not a_faire:
-        return
-    print(f"Photos : recherche de {len(a_faire)} photo(s) libre(s) sur Wikimedia Commons...")
-    try:
-        sans_choix = {k: t for k, t in a_faire.items() if k not in choisies}
-        q = api("https://en.wikipedia.org/w/api.php", action="query", titles="|".join(sans_choix.values()),
-                prop="pageprops", redirects=1, format="json", formatversion=2)["query"] if sans_choix else {}
-        renvois = {x["from"]: x["to"] for x in q.get("normalized", []) + q.get("redirects", [])}
-        images = {p["title"]: p.get("pageprops", {}).get("page_image_free") for p in q.get("pages", [])}
-        fichiers = {}
-        for k, titre in a_faire.items():
-            while titre in renvois:
-                titre = renvois[titre]
-            fichiers[k] = choisies.get(k) or images.get(titre)
-        noms = {f"File:{f.replace('_', ' ')}": k for k, f in fichiers.items() if f}
-        infos = api("https://commons.wikimedia.org/w/api.php", action="query", titles="|".join(noms), prop="imageinfo",
-                    iiprop="url|extmetadata", iiurlwidth=960, format="json", formatversion=2)["query"] if noms else {}
-    except Exception as err:  # noqa: BLE001 - réseau : on réessaiera au prochain passage
-        print(f"  ! photos indisponibles ({err})")
-        return
-    for k in a_faire:
-        if not fichiers.get(k):
-            credits[k] = None  # pas de photo libre sur Wikipédia
-    renvois = {x["from"]: x["to"] for x in infos.get("normalized", [])}
-    noms = {renvois.get(n, n): k for n, k in noms.items()}
-    dossier.mkdir(parents=True, exist_ok=True)
-    for page in infos.get("pages", []):
-        k = noms.get(page["title"])
-        if not k or not page.get("imageinfo"):
-            continue
-        info = page["imageinfo"][0]
-        meta = {n: str(v.get("value", "")) for n, v in info.get("extmetadata", {}).items()}
-        ia = re.search(r"chatgpt|midjourney|dall-?e|stable diffusion|ai[- ]generated",
-                       meta.get("Artist", "") + meta.get("ImageDescription", ""), re.I)
-        if not licence_libre(meta.get("LicenseShortName")) or ia:  # image générée par IA : pas une vraie photo
-            credits[k] = None
-            continue
-        fichier = f"{k}{os.path.splitext(urllib.parse.urlparse(info['thumburl']).path)[1].lower() or '.jpg'}"
-        time.sleep(1)  # Wikimedia renvoie 429 si les téléchargements s'enchaînent trop vite
-        try:
-            with urllib.request.urlopen(urllib.request.Request(info["thumburl"], headers=UA), timeout=30) as r:
-                (dossier / fichier).write_bytes(r.read())
-        except Exception as err:  # noqa: BLE001 - réessayé au prochain passage
-            print(f"  ! {k} : téléchargement impossible ({err})")
-            continue
-        credits[k] = {"fichier": fichier, "auteur": nettoyer(meta.get("Artist"), 120) or "مجهول",
-                      "licence": meta["LicenseShortName"], "licence_url": meta.get("LicenseUrl", ""),
-                      "source": info["descriptionurl"], "commons": fichiers[k]}
-    CREDITS.write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"  {sum(1 for c in credits.values() if c)} photo(s) libre(s) disponibles.")
-
-
-# ---------- rendu ----------
-CREDITS_PHOTOS = {}  # chargé par rendre_site
-COUVERTURES = {}  # id d'article -> fichier PNG, chargé par rendre_site
-THREADS = {}  # id d'article -> tweets du thread X, chargé par rendre_site
-
-# boutons X / Facebook : copier, coches, et mémoire « publié » propre au navigateur (site local, pas de serveur)
-JS = (GABARITS / "site.js").read_text(encoding="utf-8")
-JS_RECHERCHE = (GABARITS / "recherche.js").read_text(encoding="utf-8")
-SLOGAN = "صحافة العالم عن ريال مدريد، بالعربية"
-A_PROPOS = ("نختار لكم أبرز مقالات الرأي عن ريال مدريد في الصحافة الإسبانية والأوروبية وصحافة بلدان لاعبيه، "
-            "ونقدّمها بالعربية مع ذكر الكاتب والمصدر.")
-DESCRIPTIONS = {
-    "actus": "أهم أخبار ريال مدريد كما نقلتها الصحافة العالمية، باختصار ومع ذكر المصدر.",
-    "tactique": "قراءات في أسلوب اللعب والخطط وأداء اللاعبين.",
-    "mercato": "آراء المحللين في الصفقات والعقود وسياسة التعاقدات.",
-    "club": "المال والإدارة والملعب وعلاقات النادي بالمؤسسات.",
-    "debats": "القضايا الساخنة والجدل كما يراه كتّاب الرأي.",
-}
-MOIS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
-POLICES = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700'
-    '&family=Noto+Naskh+Arabic:wght@400;600&display=swap">'
-)
-VIDE = '<p class="vide">لا توجد مقالات بعد. عودوا قريبًا.</p>'
-
-CSS = (GABARITS / "style.css").read_text(encoding="utf-8")
-
-
 def slug(texte):
     return re.sub(r"[^a-z0-9]+", "-", plat(texte)).strip("-") or "auteur"
-
-
-def date_ar(iso):
-    d = datetime.fromisoformat(iso)
-    return f"{d.day} {MOIS[d.month - 1]} {d.year}"
-
-
-def nombre(n, un, deux, pluriel, singulier_acc):
-    """Accord du nom après un nombre en arabe (1, 2, 3-10, 11+)."""
-    return un if n == 1 else deux if n == 2 else f"{n} {pluriel}" if n <= 10 else f"{n} {singulier_acc}"
-
-
-def compte(n):
-    return nombre(n, "مقال واحد", "مقالان", "مقالات", "مقالًا")
-
-
-def duree(texte):
-    n = max(1, round(len(texte.split()) / 180))
-    return "قراءة في " + nombre(n, "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة")
-
-
-def logo(balise="a"):
-    premier, reste = NOM_SITE.split(" ", 1)
-    lien = ' href="index.html"' if balise == "a" else ""
-    return f'<{balise} class="logo"{lien}>{premier} <span>{reste}</span></{balise}>'
-
-
-def page(titre, corps, actif=None, image=""):
-    url = CONFIG.get("url_site", "").rstrip("/")  # les réseaux sociaux exigent une adresse d'image complète
-    partage = (f'<meta property="og:title" content="{e(titre)}"><meta property="og:image" content="{url}/{image}">'
-               '<meta name="twitter:card" content="summary_large_image">') if url and image else ""
-    liens = [("index", "الرئيسية"), *SECTIONS.items(), ("revue", "مراجعة الصحافة"), ("presse", "الصحافة العالمية"),
-             ("recherche", "بحث")]
-    courant = ' aria-current="page"'
-    nav = "".join(f'<a href="{k}.html"{courant if k == actif else ""}>{v}</a>' for k, v in liens)
-    pied_sections = "".join(f'<a href="{k}.html">{v}</a>' for k, v in SECTIONS.items())
-    return (
-        '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{e(titre)} | {NOM_SITE}</title><meta name="description" content="{SLOGAN}">{partage}'
-        f'<meta name="color-scheme" content="light dark">{POLICES}<link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head><body>'
-        '<a class="sauter" href="#contenu">انتقل إلى المحتوى</a>'
-        f'<header class="entete"><div class="bande"><div class="cadre"><span class="slogan">{SLOGAN}</span>'
-        f'<span>{date_ar(datetime.now().isoformat())}</span></div></div><div class="cadre marque">{logo()}</div></header>'
-        f'<nav class="menu" aria-label="الأقسام"><div class="cadre">{nav}</div></nav>'
-        f'<main id="contenu" class="cadre">{corps}</main>'
-        f'<footer class="pied"><div class="cadre"><div class="grille-pied"><div>{logo("div")}<p>{A_PROPOS}</p></div>'
-        f'<div><h2>الأقسام</h2>{pied_sections}<a href="revue.html">مراجعة الصحافة</a></div>'
-        '<div><h2>تنبيه</h2><p>الآراء المنشورة تعبّر عن أصحابها ولا تمثّل الموقع. '
-        'لكل مقال رابط إلى نصّه الأصلي في مصدره.</p></div></div>'
-        f'<div class="copyright">© {datetime.now().year} {NOM_SITE}</div></div></footer></body></html>'
-    )
-
-
-def rubrique(a):
-    return f'<a class="rubrique" href="{a["section"]}.html">{SECTIONS[a["section"]]}</a>'
-
-
-def puce_pays(a):
-    return f'<a class="puce" href="pays-{a["pays"]}.html">{PAYS.get(a["pays"], a["pays"])}</a>' if a["pays"] else ""
-
-
-def lien_auteur(a):
-    return f'<a class="auteur" href="j-{slug(a["auteur"])}.html">{e(a["auteur_ar"])}</a>' if a["auteur"] else ""
-
-
-def signature(a):
-    via = f'<span>عن {e(a["via"])}</span>' if a["via"] else ""
-    return (f'<div class="signature">{lien_auteur(a)}{via}<span>{e(a["journal"])}</span>{puce_pays(a)}'
-            f'<time datetime="{a["date"][:10]}">{date_ar(a["date"])}</time></div>')
-
-
-def image_article(a, classe, couv, alt=""):
-    """Image principale de l'article source (site local seulement), sinon la couverture générée ; repli sur elle si l'image
-    distante ne charge pas. Sans referrer : certains journaux bloquent leurs images affichées ailleurs."""
-    source, cl = (a["image"] if "image" in a.keys() else ""), (f'class="{classe}" ' if classe else "")
-    if not source:
-        return f'<img {cl}src="couvertures/{couv}" alt="{alt}" loading="lazy" decoding="async">' if couv else ""
-    repli = f" onerror=\"this.onerror=null;this.src='couvertures/{couv}'\"" if couv else ' onerror="this.remove()"'
-    return (f'<img {cl}src="{e(source)}" alt="{alt}" loading="lazy" decoding="async"'
-            f' referrerpolicy="no-referrer"{repli}>')
-
-
-def carte(a, classe="", niveau="h3"):
-    couv = COUVERTURES.get(a["id"])
-    image = image_article(a, "couv", vignette(couv) if couv else None)
-    return (f'<article class="carte {classe} s-{a["section"]}" data-id="{a["id"]}">{image}<div class="contenu">{rubrique(a)}'
-            f'<{niveau}><a class="titre" href="a-{a["id"]}.html">{e(a["titre"])}</a></{niveau}>'
-            f'<p class="resume">{e(a["chapeau"])}</p>{signature(a)}</div></article>')
-
-
-def grille(arts):
-    return '<div class="grille">' + "".join(carte(a) for a in arts) + "</div>"
-
-
-def bloc(titre, contenu, lien="", classe="bloc-or"):
-    plus = f'<a href="{lien}">عرض الكل ←</a>' if lien else ""
-    return f'<section class="bloc {classe}"><div class="bloc-tete"><h2>{titre}</h2>{plus}</div>{contenu}</section>'
-
-
-def photo(cle, classe="photo"):
-    """Photo libre d'une personne avec son crédit obligatoire (auteur, licence, lien vers Commons)."""
-    c = CREDITS_PHOTOS.get(cle)
-    if not c:
-        return ""
-    licence = (f'<a href="{e(c["licence_url"])}" rel="license noopener" target="_blank">{e(c["licence"])}</a>'
-               if c["licence_url"] else e(c["licence"]))
-    return (f'<figure class="{classe}"><img src="photos/{e(c["fichier"])}" alt="{e(PERSONNES.get(cle, ""))}" loading="lazy">'
-            f'<figcaption>الصورة: <bdi>{e(c["auteur"])}</bdi> · {licence} · '
-            f'<a href="{e(c["source"])}" target="_blank" rel="noopener">ويكيميديا كومنز</a></figcaption></figure>')
-
-
-def liens_stats(cle):
-    """Fiche d'une personne : liens vers ses stats DataMB et celles du club (consultées à la main, citées « DataMB »)."""
-    club, joueur = CONFIG.get("datamb_club"), FICHES.get(cle, {}).get("datamb")
-    liens = [f'<a href="{e(u)}" target="_blank" rel="noopener">{t}</a>' for u, t in ((joueur, "إحصاءات اللاعب"),
-             (club, "إحصاءات ريال مدريد")) if u]
-    return f'<p class="stats-ext">DataMB: {" · ".join(liens)}</p>' if liens else ""
-
-
-PAR_PAGE = CONFIG.get("articles_par_page", 30)
-
-
-def liste(nom, sur_titre, titre, arts, description="", actif=None, classe="", sous_titre="", visuel=""):
-    """Pages d'une liste, PAR_PAGE articles chacune : nom.html, puis nom--2.html... ({fichier: html}).
-    « -- » n'apparaît jamais dans un slug : pas de collision avec la page d'un autre journaliste."""
-    tete = (f'<header class="tete-liste {classe}">{visuel}<div><span class="sur-titre">{sur_titre}</span><h1>{e(titre)}</h1>'
-            f'{sous_titre}{f"<p>{description}</p>" if description else ""}<span class="compte">{compte(len(arts))}</span></div></header>')
-    tranches = [arts[i:i + PAR_PAGE] for i in range(0, len(arts), PAR_PAGE)] or [[]]
-    fichier = lambda n: f"{nom}.html" if n == 1 else f"{nom}--{n}.html"  # noqa: E731
-    pages = {}
-    for n, tranche in enumerate(tranches, 1):
-        nav = ""
-        if len(tranches) > 1:
-            prec = f'<a href="{fichier(n - 1)}" rel="prev">→ الصفحة السابقة</a>' if n > 1 else "<span></span>"
-            suiv = f'<a href="{fichier(n + 1)}" rel="next">الصفحة التالية ←</a>' if n < len(tranches) else "<span></span>"
-            nav = f'<nav class="pages" aria-label="الصفحات">{prec}<span>صفحة {n} من {len(tranches)}</span>{suiv}</nav>'
-        pages[fichier(n)] = page(titre if n == 1 else f"{titre} · صفحة {n}",
-                                 tete + (grille(tranche) if tranche else VIDE) + nav, actif)
-    return pages
-
-
-def fil(arts):
-    """Liste chronologique compacte (revue de presse, dernières nouvelles)."""
-    return '<ol class="fil">' + "".join(
-        f'<li class="s-{a["section"]}" data-id="{a["id"]}">{rubrique(a)}<a class="titre" href="a-{a["id"]}.html">{e(a["titre"])}</a>'
-        f'<p>{e(a["chapeau"])}</p>{signature(a)}</li>' for a in arts) + "</ol>"
-
-
-def page_accueil(arts):
-    if not arts:
-        return page("الرئيسية", VIDE, "index")
-    avis = [a for a in arts if a["section"] != "actus" and a["mode"] != "info"] or arts  # la une reste aux articles d'opinion
-    nouvelles = [a for a in arts if a["section"] == "actus" or a["mode"] == "info"]  # avec les infos du Bernabéu (club)
-    une, cote, suite = avis[0], avis[1:3], avis[3:12]
-    corps = (f'<section class="a-la-une" aria-label="أبرز المقالات">{carte(une, "une", "h2")}'
-             f'<div class="cote">{"".join(carte(a, "compacte") for a in cote)}</div></section>')
-    if nouvelles:
-        corps += bloc("آخر الأخبار", fil(nouvelles[:6]), "actus.html", "s-actus")
-    if suite:
-        corps += bloc("أحدث المقالات", grille(suite))
-    affiches = {a["id"] for a in avis[:12]}
-    for k, v in SECTIONS.items():
-        autres = [a for a in avis if a["section"] == k and a["id"] not in affiches][:3]
-        if autres:
-            corps += bloc(v, grille(autres), f"{k}.html", f"s-{k}")
-    pays, plumes = defaultdict(int), defaultdict(int)
-    for a in arts:
-        if a["pays"]:
-            pays[a["pays"]] += 1
-        if a["auteur"]:
-            plumes[(slug(a["auteur"]), a["auteur_ar"])] += 1
-    nuage_pays = "".join(f'<a href="pays-{p}.html">{PAYS.get(p, p)}<small>{n}</small></a>'
-                         for p, n in sorted(pays.items(), key=lambda x: -x[1]))
-    nuage_plumes = "".join(f'<a href="j-{s}.html">{e(nom)}<small>{n}</small></a>'
-                           for (s, nom), n in sorted(plumes.items(), key=lambda x: -x[1])[:12])
-    corps += (f'<div class="deux">{bloc("الصحافة العالمية", f"<div class=nuage>{nuage_pays}</div>", "presse.html")}'
-              f'{bloc("أقلام", f"<div class=nuage>{nuage_plumes}</div>")}</div>')
-    return page("الرئيسية", corps, "index")
-
-
-def copiable(texte, cle, compteur=""):
-    return (f'<li class="copiable" data-cle="{cle}"><pre class="a-copier" dir="auto">{e(texte)}</pre><div class="outils">'
-            f'<small>{compteur}</small><button type="button" class="copier">نسخ</button></div></li>')
-
-
-def fenetre(id_, titre, contenu):
-    return (f'<dialog id="{id_}" class="fenetre"><h2>{titre}</h2>{contenu}'
-            f'<label class="publie"><input type="checkbox" data-pub="{id_}"> تم النشر</label>'
-            '<form method="dialog"><button class="fermer">إغلاق</button></form></dialog>')
-
-
-LOGO_X = ('<svg viewBox="0 0 24 24" aria-label="X" role="img"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584'
-          '-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>')
-LOGO_FB = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 '
-           '5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0'
-           '-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103'
-           '-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 '
-           '9.101 11.647Z"/></svg>')
-
-
-def partage(a):
-    """Boutons X (thread tweet par tweet) et Facebook (titres FR/EN/ES + lien de la source), à copier-coller."""
-    i, couv, tweets = a["id"], COUVERTURES.get(a["id"]), THREADS.get(a["id"], [])
-    post = threads.post_facebook(a)
-    boutons = f'<button type="button" class="b-fb" data-ouvre="fb-{i}">{LOGO_FB}نشر على فيسبوك</button>'
-    fenetres = fenetre(f"fb-{i}", "منشور فيسبوك", f'<ul class="tweets">{copiable(post, f"fb-{i}")}</ul>')
-    if tweets:
-        image = f'<a class="bouton" href="couvertures/{couv}" download>تنزيل صورة التغريدة الأولى</a>' if couv else ""
-        # X pré-remplit seulement le 1er tweet (ni image ni suite du thread par lien)
-        image += (f'<a class="bouton b-x" href="https://x.com/intent/post?text={urllib.parse.quote(tweets[0])}" target="_blank"'
-                  f' rel="noopener">{LOGO_X}فتح X مع التغريدة الأولى</a>')
-        liste_tw = "".join(copiable(t, f"x-{i}-{n}", f"{threads.longueur(t)}/{threads.LIMITE_LONG if n == 1 else threads.LIMITE}")
-                           for n, t in enumerate(tweets, 1))
-        boutons = f'<button type="button" class="b-x" data-ouvre="x-{i}">{LOGO_X}ثريد ({len(tweets)})</button>' + boutons
-        fenetres += fenetre(f"x-{i}", "ثريد X", f'{image}<ol class="tweets">{liste_tw}</ol>')
-    return f'<div class="partage">{boutons}</div>{fenetres}'
-
-
-def corps_html(texte):
-    """Paragraphes de l'article ; une ligne qui commence par « ## » est un intertitre."""
-    lignes = [l.strip() for bloc in texte.split("\n\n") for l in (bloc.split("\n") if "## " in bloc else [bloc])]
-    return "".join(f"<h2>{e(l[3:].strip())}</h2>" if l.startswith("## ") else f"<p>{e(l)}</p>" for l in lignes if l)
-
-
-def page_article(a, arts):
-    paragraphes = corps_html(a["texte"])
-    tags = "".join(f'<a href="p-{p}.html">{e(PERSONNES[p])}</a>' for p in json.loads(a["personnes"]) if p in PERSONNES)
-    nom = f'{e(a["auteur_ar"])} (<bdi class="latin">{e(a["auteur"])}</bdi>)'
-    traduction = a["mode"] == "traduction"
-    badge = "ترجمة كاملة" if traduction else "ملخص وتعليق"
-    if a["section"] == "actus" or a["mode"] == "info":  # une information sur le Bernabéu est rangée dans club
-        badge = "خبر"
-        nature = "ترجمة تصريحات المؤتمر الصحفي كما نقلتها" if a["mode"] == "conference" else "ملخص خبر نشرته"
-        origine = f"{nature} {e(a['journal'])}" + (f" بقلم {nom}" if a["auteur"] else "")
-    elif a["via"]:  # avis d'un commentateur rapporté par un journaliste
-        par = f' بقلم <bdi class="latin">{e(a["rapporteur"])}</bdi>' if a["rapporteur"] else ""
-        origine = f"ملخص لآراء {nom} عن {e(a['via'])}، كما نقلها مقال{par} في {e(a['journal'])}"
-    else:
-        signe = f" للكاتب {nom}" if a["auteur"] else ""
-        nature = "ترجمة كاملة بإذن من المصدر" if traduction else "ملخص وتعليق على مقال رأي"
-        origine = f"{nature}{signe} في {e(a['journal'])}"
-    auteur = (f'<div class="auteur-bloc"><span class="avatar" aria-hidden="true">{e(a["auteur_ar"][:1])}</span>'
-              f'<div>{lien_auteur(a)}<bdi class="latin" dir="ltr">{e(a["auteur"])}</bdi></div></div>') if a["auteur"] else ""
-    via = f'<span>عن {e(a["via"])}</span>' if a["via"] else ""
-    infos = (f'<div class="infos">{via}<span>{e(a["journal"])}</span>{puce_pays(a)}'
-             f'<time datetime="{a["date"][:10]}">{date_ar(a["date"])}</time><span>{duree(a["texte"])}</span></div>')
-    couv = COUVERTURES.get(a["id"])
-    img = image_article(a, "", couv, e(a["citation"] or a["titre"]))
-    couverture = f'<figure class="couverture">{img}</figure>' if img else ""
-    proches = [x for x in arts if x["section"] == a["section"] and x["id"] != a["id"]][:3]
-    cote = (f'<aside class="proches"><h2>من القسم نفسه</h2>{"".join(carte(x, "compacte") for x in proches)}</aside>'
-            if proches else "")
-    corps = (
-        f'<div class="mise-en-page"><article class="lecture s-{a["section"]}">'
-        f'<div class="haut">{rubrique(a)}<span class="nature">{badge}</span></div>'
-        f'<h1>{e(a["titre"])}</h1><p class="chapeau">{e(a["chapeau"])}</p>'
-        f'<div class="tete-auteur">{auteur}{infos}</div>'
-        f'{partage(a)}{couverture}'
-        f'<div class="texte">{paragraphes}</div>'
-        f'{f"<div class=etiquettes><strong>في هذا المقال:</strong>{tags}</div>" if tags else ""}'
-        f'<aside class="source"><h2>المقال الأصلي</h2><p class="titre-original"><bdi dir="auto">{e(a["titre_original"])}</bdi></p>'
-        f'<p>{origine}.</p>'
-        f'<a class="bouton" href="{e(a["lien"])}" target="_blank" rel="noopener">اقرأ المقال الأصلي</a></aside>'
-        f"</article>{cote}</div>"
-    )
-    return page(a["titre"], corps, a["section"], f"couvertures/{couv}" if couv else "")
-
-
-def page_revue(arts, jours=14):
-    par_jour = defaultdict(list)
-    for a in arts:
-        par_jour[a["date"][:10]].append(a)
-    corps = ('<header class="tete-liste bloc-or"><span class="sur-titre">كل يوم</span><h1>مراجعة الصحافة</h1>'
-             "<p>ما كتبته الصحافة العالمية عن ريال مدريد، يومًا بيوم.</p></header>")
-    for jour in sorted(par_jour, reverse=True)[:jours]:
-        corps += (f'<section class="jour"><h2><time datetime="{jour}">{date_ar(jour)}</time>'
-                  f'<span>{compte(len(par_jour[jour]))}</span></h2>{fil(par_jour[jour])}</section>')
-    return page("مراجعة الصحافة", corps if arts else corps + VIDE, "revue")
-
-
-def page_presse(arts):
-    par_pays = defaultdict(list)
-    for a in arts:
-        if a["pays"]:
-            par_pays[a["pays"]].append(a)
-    tuiles = "".join(
-        f'<a class="tuile" href="pays-{p}.html"><strong>{PAYS.get(p, p)}</strong><span class="nb">{len(l)}</span>'
-        f'<small>{e("، ".join(sorted({a["journal"] for a in l})))}</small></a>'
-        for p, l in sorted(par_pays.items(), key=lambda x: -len(x[1])))
-    corps = ('<header class="tete-liste bloc-or"><span class="sur-titre">مصادرنا</span><h1>الصحافة العالمية</h1>'
-             "<p>الصحافة الإسبانية أولًا، ثم الأوروبية، ثم صحافة بلدان لاعبي ريال مدريد.</p></header>")
-    return page("الصحافة العالمية", corps + (f'<div class="tuiles">{tuiles}</div>' if tuiles else VIDE), "presse")
-
-
-def page_recherche():
-    corps = ('<header class="tete-liste bloc-or"><div><span class="sur-titre">الأرشيف</span><h1>بحث</h1>'
-             "<p>ابحث في العناوين والمقدّمات، وبأسماء الكتّاب والصحف واللاعبين.</p></div></header>"
-             '<form class="recherche" role="search" onsubmit="return false"><label for="q">كلمات البحث</label>'
-             '<input id="q" type="search" autocomplete="off" placeholder="مثال: فينيسيوس ماركا"></form>'
-             '<p id="nb" class="nb-resultats" role="status" aria-live="polite"></p><ol id="resultats" class="fil"></ol>'
-             '<noscript><p class="vide">البحث يحتاج إلى تفعيل جافاسكربت.</p></noscript>'
-             '<script src="articles.js"></script><script src="recherche.js"></script>')
-    return page("بحث", corps, "recherche")
-
-
-def donnees_recherche(arts):
-    """Index de la recherche (articles.js) : ce qui s'affiche dans un résultat, plus « x », cherché sans être affiché
-    (nom latin de l'auteur, titre d'origine, personnes citées). Sans le corps des articles : le fichier reste léger."""
-    index = [{"i": a["id"], "t": a["titre"], "c": a["chapeau"], "s": a["section"], "a": a["auteur_ar"] if a["auteur"] else "",
-              "j": a["journal"], "d": date_ar(a["date"]),
-              "x": " ".join([a["auteur"] or "", a["titre_original"] or "",
-                             *(PERSONNES[p] for p in json.loads(a["personnes"]) if p in PERSONNES)])} for a in arts]
-    # « </ » échappé : un titre contenant </script> ne peut pas fermer la balise si le fichier est un jour mis dans la page
-    return (f"const RUBRIQUES={json.dumps(SECTIONS, ensure_ascii=False)};\n"
-            f"const ARTICLES={json.dumps(index, ensure_ascii=False)};\n").replace("</", "<\\/")
-
-
-def rendre_site(chemin=DB, dossier=SITE, credits=CREDITS):
-    CREDITS_PHOTOS.clear()
-    if credits.exists():
-        CREDITS_PHOTOS.update({k: c for k, c in json.loads(credits.read_text(encoding="utf-8")).items() if c})
-    con = connexion(chemin)
-    arts = con.execute("SELECT * FROM articles ORDER BY date DESC, id DESC").fetchall()
-    threads.connexion_threads(con)
-    THREADS.clear()
-    THREADS.update({i: json.loads(t) for i, t in con.execute("SELECT article_id, tweets FROM threads")})
-    con.close()
-    dossier.mkdir(exist_ok=True)
-    COUVERTURES.clear()
-    # couverture seulement pour les articles sans image source (celle du journal sert au site et aux threads)
-    COUVERTURES.update(generer_couvertures([a for a in arts if not a["image"]], dossier))
-    fichiers = {"style.css": CSS, "site.js": JS, "index.html": page_accueil(arts),
-                "revue.html": page_revue(arts), "presse.html": page_presse(arts),
-                "recherche.html": page_recherche(), "recherche.js": JS_RECHERCHE, "articles.js": donnees_recherche(arts)}
-    par_section = defaultdict(list)
-    for a in arts:
-        par_section[a["section"]].append(a)
-    for k, v in SECTIONS.items():
-        fichiers.update(liste(k, "قسم", v, par_section[k], DESCRIPTIONS[k], k, f"s-{k}"))
-    groupes, entetes = defaultdict(list), {}  # pages d'étiquettes : journaliste, personne, pays
-
-    def ajouter(nom, a, *entete):
-        groupes[nom].append(a)
-        entetes.setdefault(nom, entete)  # le plus récent donne le titre (ex. nom arabe du journaliste)
-
-    for a in arts:
-        fichiers[f"a-{a['id']}.html"] = page_article(a, par_section[a["section"]])  # proches : sa rubrique seulement
-        if a["auteur"]:
-            ajouter(f"j-{slug(a['auteur'])}", a, "معلّق" if a["via"] else "كاتب رأي", a["auteur_ar"],
-                    f'<bdi class="latin" dir="ltr">{e(a["auteur"])}</bdi>', None)
-        for p in json.loads(a["personnes"]):
-            if p in PERSONNES:
-                ajouter(f"p-{p}", a, "ملف", PERSONNES[p], liens_stats(p), None, photo(p, "portrait"))
-        if a["pays"]:
-            ajouter(f"pays-{a['pays']}", a, "الصحافة العالمية", PAYS.get(a["pays"], a["pays"]), "", "presse")
-    for nom, liste_arts in groupes.items():
-        sur_titre, titre, sous, actif, *visuel = entetes[nom]
-        fichiers.update(liste(nom, sur_titre, titre, liste_arts, actif=actif, classe="bloc-or", sous_titre=sous,
-                              visuel="".join(visuel)))
-    for ancien in dossier.glob("*.html"):  # pages devenues inutiles (article supprimé, auteur renommé)
-        if ancien.name not in fichiers:
-            ancien.unlink()
-    for nom, contenu in fichiers.items():
-        (dossier / nom).write_text(contenu, encoding="utf-8")
-    return dossier / "index.html"
 
 
 DIRECT = re.compile(r"en directo|en vivo|minuto a minuto|en direct\b|as it happened|live blog|/live/|-directo-|canlı anlatım", re.I)
@@ -1145,17 +672,13 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")  # console Windows sans « chcp 65001 » : un titre arabe faisait planter le passage
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="montre les lots prévus, sans Claude")
-    ap.add_argument("--rendre", action="store_true", help="régénère seulement les pages")
-    ap.add_argument("--photos", action="store_true", help="récupère seulement les photos manquantes, puis régénère")
     ap.add_argument("--threads", action="store_true", help="seulement les threads X (Typefully) et les publications sur la Page Facebook")
     args = ap.parse_args()
 
-    panne = False  # Claude en panne : le site est quand même régénéré et les threads prêts envoyés, puis le passage échoue
+    panne = False  # Claude en panne : les threads prêts sont quand même envoyés, puis le passage échoue
     if restaurer_base(DB):
         print("Base reconstruite depuis articles.sql.")
-    if not args.rendre and not args.test and not args.threads:
-        mettre_a_jour_photos()
-    if not args.rendre and not args.photos and not args.threads:
+    if not args.threads:
         print("Collecte des flux...")
         # liens Google News = redirections : ni auteur ni texte lisible
         items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
@@ -1243,25 +766,21 @@ def main():
                 print(f"  {ajoutes} article(s) d'opinion retenu(s) sur {len(lot)}.")
         print(f"{total} article(s) ajouté(s) au site.")
 
-    index = rendre_site()
-    print(f"\n✅ Site : {index}")
-    if not args.rendre and not args.photos:
-        con = connexion()
-        print(f"Threads X : {threads.decouper(con)} préparé(s), "
-              f"{threads.vers_typefully(con, COUVERTURES, SITE / 'couvertures')} déposé(s) dans Typefully. "
-              f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
-              f"Unes Marca/AS : {threads.unes_du_jour(con)} publication(s). Adresses X relevées : {threads.liens_x(con)}. Tweets du match : {suivre_match(con)}.")
-        threads.noter(con, "Claude (rédaction)", "Claude n'a pas répondu (quota ou jeton)" if panne else None)
-        alerte = threads.alertes(con)
-        ALERTE.unlink(missing_ok=True)
-        if alerte:  # lu par le workflow, qui ouvre une issue GitHub
-            ALERTE.write_text(alerte + "\n", encoding="utf-8")
-            print(f"  ! alerte :\n{alerte}")
-        con.close()
+    # site plus lu depuis le 28 nov. : plus de pages HTML ; couverture faite à la demande pour un thread sans photo
+    con = connexion()
+    print(f"Threads X : {threads.decouper(con)} préparé(s), "
+          f"{threads.vers_typefully(con, {}, SITE / 'couvertures')} déposé(s) dans Typefully. "
+          f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
+          f"Unes Marca/AS : {threads.unes_du_jour(con)} publication(s). Adresses X relevées : {threads.liens_x(con)}. Tweets du match : {suivre_match(con)}.")
+    threads.noter(con, "Claude (rédaction)", "Claude n'a pas répondu (quota ou jeton)" if panne else None)
+    alerte = threads.alertes(con)
+    ALERTE.unlink(missing_ok=True)
+    if alerte:  # lu par le workflow, qui ouvre une issue GitHub
+        ALERTE.write_text(alerte + "\n", encoding="utf-8")
+        print(f"  ! alerte :\n{alerte}")
+    con.close()
     if panne:  # code d'erreur : le passage apparaît en rouge sur GitHub au lieu d'échouer en silence d'heure en heure
         raise SystemExit("Passage incomplet : Claude n'a pas répondu (quota ou jeton à vérifier).")
-    if hasattr(os, "startfile"):
-        os.startfile(index)
 
 
 if __name__ == "__main__":

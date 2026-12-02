@@ -25,28 +25,26 @@
 | `sources.py` | Revue des sources : santé des flux, rendement, sources à ajouter ou retirer |
 | `statut.py` | Régie (tableau de bord de l'équipe d'agents), publié sur GitHub Pages après chaque passage |
 | `faits.py` | Range dans `connaissance.md` les faits validés depuis le tableau de bord |
-| `gabarits/` | `style.css`, `site.js` et `recherche.js` (page « بحث ») du site, `couverture.css` des couvertures : à modifier directement, puis `lancer_site.bat --rendre` |
+| `gabarits/` | `couverture.css` des couvertures (image d'un thread dont l'article n'a pas de photo) |
 | `config.json` | Sources, personnes, réglages ; secrets dans `secrets.json` (hors git) |
 
 # Site (المدريديستا علاء)
 
 `lancer_site.bat` collecte les articles **signés**, lit leur texte complet, puis Claude
 rédige en arabe un **résumé** (120-200 mots pour une opinion, 2 citations courtes maximum : depuis le 28 nov. 2026, le site n'est plus lu, seul le thread X est publié ; le résumé reste en base pour /script et l'audit)
-avec le nom du journaliste, le journal et le lien vers l'original. Les pages sont dans `site\`.
+avec le nom du journaliste, le journal et le lien vers l'original. Depuis le 2 déc. 2026, plus aucune page HTML n'est générée.
 
 Le ton des textes se règle à un seul endroit : `STYLE` dans `generer_site.py` (articles, titres, chapeaux) et `REGLES`
 dans `threads.py` (threads X). Un article commence par son idée la plus forte, pas par « يرى الكاتب » ; les longs
 textes ont des intertitres (lignes « ## » dans le texte, affichées en sous-titres).
-Réponse de Claude illisible (JSON) : une relance qui lui donne l'erreur ; si elle échoue aussi, un tri illisible ne fait rien rédiger (articles repris au passage suivant) et un lot de rédaction est abandonné (plus de renvoi à Claude de passage en passage). Si Claude ne répond pas (quota, jeton expiré), le site est quand même régénéré, les threads prêts sont envoyés,
+Réponse de Claude illisible (JSON) : une relance qui lui donne l'erreur ; si elle échoue aussi, un tri illisible ne fait rien rédiger (articles repris au passage suivant) et un lot de rédaction est abandonné (plus de renvoi à Claude de passage en passage). Si Claude ne répond pas (quota, jeton expiré), les threads prêts sont quand même envoyés,
 et le passage se termine en erreur : rien n'est perdu, les articles sont repris au passage suivant.
 
 | Commande | Effet |
 |---|---|
-| `lancer_site.bat` | Collecte, rédige, régénère le site et l'ouvre |
+| `lancer_site.bat` | Collecte, rédige, envoie les threads X et les publications Facebook |
 | `lancer_site.bat --test` | Montre les articles signés retenus, sans Claude |
-| `lancer_site.bat --rendre` | Régénère seulement les pages |
-| `lancer_site.bat --photos` | Récupère seulement les photos manquantes, puis régénère |
-| `python test_generer_site.py` | Vérifie la génération (doit afficher OK) |
+| `python test_generer_site.py` | Vérifie le passage (doit afficher OK) |
 
 Réglages dans `config.json` :
 - `pays` de chaque flux (`es`, `gb`, `fr`, `br`, `ma`, `ci`...) : étiquette « presse de tel pays ».
@@ -55,35 +53,17 @@ Réglages dans `config.json` :
 - `"autorisation": true` sur un flux **seulement si le journal ou l'auteur t'a donné son accord** :
   ses articles sont alors traduits intégralement.
 - `personnes` : une fiche par joueur ou entraîneur (à mettre à jour à chaque mercato), par exemple
-  `"mbappe": {"nom": "مبابي", "wikipedia": "Kylian Mbappé", "photo": "File:….jpg"}`.
+  `"mbappe": {"nom": "مبابي"}` (les champs `wikipedia` et `photo` servaient aux photos du site, plus utilisées).
 - `noms_ar` : graphie arabe de chaque média (`"Marca": "ماركا"`), reprise telle quelle dans tous les textes. Pour un journaliste, la graphie la plus fréquente en base est utilisée d'office ; ajoute son nom latin ici pour en imposer une autre.
 - `max_articles_site` : articles envoyés à Claude par passage.
 - `attente_page_heures` (6 par défaut) : quand un journal refuse la lecture d'une page (AS, L'Équipe, par moments) et que son flux est trop court, l'article est réessayé à chaque passage pendant ce délai, puis rédigé à partir du flux. Même attente pour une conférence de presse du site du club (page créée avant la conférence et complétée pendant) : elle n'est rédigée qu'une fois longue d'au moins 3 000 caractères et plus modifiée depuis 15 minutes. Une page du club lue avec le titre générique du site (« … | Web Oficial », page pas encore prête) est relue au passage suivant au lieu d'être marquée comme vue.
-- `articles_par_page` (30 par défaut) : articles par page de rubrique, de journaliste, de joueur ou de pays ; au-delà, pages suivantes `actus--2.html`...
-
 Les articles déjà traités sont dans `articles.db`. Dans git, elle est gardée en texte (`articles.sql`, seules les nouvelles lignes s'ajoutent à chaque passage) et reconstruite automatiquement après un `git pull`.
-Recherche : la page « بحث » du menu cherche dans les titres, les chapeaux, les auteurs (nom arabe ou latin), les journaux, les titres d'origine et les joueurs cités. Tous les mots tapés doivent être présents ; un mot de une ou deux lettres (« آس ») doit être un mot entier. Elle ne cherche pas dans le corps des articles.
-Pour publier : dépose le contenu de `site\` sur Netlify (glisser-déposer) ou GitHub Pages.
-
-## Photos
-
-Photos des joueurs uniquement sous **licence libre** (Wikimedia Commons : CC BY, CC BY-SA, CC0,
-domaine public), avec le crédit obligatoire (auteur, licence, lien) affiché sous chaque photo.
-Jamais de photos d'articles de presse : elles appartiennent aux agences (Getty, EFE...).
-- Dans la fiche de chaque personne : `wikipedia` (page Wikipédia anglaise, sa photo libre est prise par défaut)
-  et, si tu veux choisir la photo toi-même (ex. en maillot du Real), `photo` (nom du fichier sur Wikimedia Commons).
-- `photos.json` garde les crédits ; `null` = pas de photo libre. Supprime une ligne pour la rechercher à nouveau.
-- Si tu modifies une photo (recadrage, filtre), indique-le dans son crédit : les licences CC BY et CC BY-SA l'exigent.
 
 ## Couvertures et infographies
 
-Chaque article a une couverture 1200×630 générée automatiquement (dossier `site\couvertures\`) :
+Un thread dont l'article n'a pas de photo source reçoit une couverture 1200×630, faite à la demande (dossier `site\couvertures\`) :
 phrase forte de l'article, ou **infographie** (2-3 chiffres clés) pour les articles chiffrés, ou titre pour une actualité.
 Elles sont rendues par Microsoft Edge (sans fenêtre) et refaites seulement si l'article change.
-Les articles n'affichent plus de photo de joueur ; les photos restent sur les pages joueurs.
-- Le site est à usage personnel, en local. Chaque article y affiche l'image principale de l'article source (balise `og:image` de sa page, sinon l'image de son flux RSS), chargée depuis le journal. La couverture n'est générée que pour les articles sans image source ; si l'image du journal ne charge pas, l'article s'affiche sans image. Les threads X reçoivent la même image (voir Typefully plus bas).
-- `url_site` dans `config.json` (ex. `https://madridistas-arabes.netlify.app`) : à renseigner une fois le site en ligne,
-  pour que la couverture s'affiche quand on partage un lien sur X, WhatsApp ou Facebook.
 
 ## Threads X et publications Facebook
 
