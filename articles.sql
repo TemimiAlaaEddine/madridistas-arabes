@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',5,55529,13406);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',6,62281,14063);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14397,6 +14397,12 @@ INSERT INTO "decisions" VALUES(599,'2026-12-02T20:11:21','LIVE_MATCH','https://d
 INSERT INTO "decisions" VALUES(600,'2026-12-02T20:11:21','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,1,1,3,'IGNORE','attend la fin du match','garde');
 INSERT INTO "decisions" VALUES(601,'2026-12-02T20:11:21','LIVE_MATCH','https://www.marca.com/futbol/laliga-ea-sports/real-sociedad-r-madrid/2026/12/02/01_0101_20261202_188_186-directo.html#link-20656','Marca','Mourinho, en rueda de prensa tras el partido','conference',2,2,3,2,1,2,'PUBLISH','conférence','garde');
 INSERT INTO "decisions" VALUES(602,'2026-12-02T20:11:21','LIVE_MATCH','https://www.abc.es/deportes/real-madrid/madrid-despeja-dudas-goleada-anoeta-20261202205605-nt.html','ABC','El Madrid despeja las dudas con una goleada en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(603,'2026-12-02T20:16:16','LIVE_MATCH','https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','AS','Mourinho amplía los registros','opinion',1,2,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(604,'2026-12-02T20:16:16','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','Marca','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','opinion',1,2,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(605,'2026-12-02T20:16:16','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-relance-avec-la-maniere-face-a-la-real-sociedad-camavinga-buteur/1748033#at_medium=RSS_feeds','L''Equipe','Le Real Madrid se relance avec la manière face à la Real Sociedad, Camavinga buteur','info',2,0,2,2,1,2,'PUBLISH','urgent pendant le match','garde');
+INSERT INTO "decisions" VALUES(606,'2026-12-02T20:16:16','LIVE_MATCH','https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','AS','Güler redime al Madrid','opinion',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(607,'2026-12-02T20:16:16','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','El Mundo','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad','opinion',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(608,'2026-12-02T20:16:16','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,2,2,1,1,3,'IGNORE','attend la fin du match','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15263,6 +15269,7 @@ INSERT INTO "liens_x" VALUES('12365155','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12365490','https://x.com/ElMadridistAlaa/status/2128219604845814257','2026-12-02T20:07:49.233Z');
 INSERT INTO "liens_x" VALUES('12365568','https://x.com/ElMadridistAlaa/status/2128220776675614958','2026-12-02T20:12:28.609Z');
 INSERT INTO "liens_x" VALUES('12365569','https://x.com/ElMadridistAlaa/status/2128220815552585837','2026-12-02T20:12:37.868Z');
+INSERT INTO "liens_x" VALUES('12365573','https://x.com/ElMadridistAlaa/status/2128221419674927321','2026-12-02T20:15:04.744Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
