@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',7,69244,14716);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',9,89903,15934);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14411,6 +14411,14 @@ INSERT INTO "decisions" VALUES(613,'2026-12-02T20:21:09','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(614,'2026-12-02T20:21:09','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,0,1,3,'IGNORE','attend la fin du match','garde');
 INSERT INTO "decisions" VALUES(615,'2026-12-02T20:21:09','LIVE_MATCH','https://www.bbc.co.uk/sport/football/articles/cqm2l1rlgkpwo?at_medium=RSS&at_campaign=rss','BBC Sport','Liverpool offer Mac Allister new deal - Thursday''s gossip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(616,'2026-12-02T20:21:09','LIVE_MATCH','https://as.com/futbol/videos/resumen-y-goles-del-real-sociedad-vs-real-madrid-de-laliga-ea-sports-f202612-v/','AS','Resumen y goles del Real Sociedad vs. Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(617,'2026-12-02T20:26:24','LIVE_MATCH','https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','AS','Mourinho amplía los registros','opinion',1,1,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(618,'2026-12-02T20:26:24','LIVE_MATCH','https://www.lagalerna.com/sanchez-martinez-en-el-real-sociedad-real-madrid/','La Galerna','Sánchez Martínez en el Real Sociedad - Real Madrid','opinion',0,1,1,0,1,3,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(619,'2026-12-02T20:26:24','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','Marca','Igual Mou tenía algo de razón con Vinicius...','opinion',1,2,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(620,'2026-12-02T20:26:24','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','Marca','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','opinion',1,2,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(621,'2026-12-02T20:26:24','LIVE_MATCH','https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','AS','Güler redime al Madrid','opinion',1,1,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(622,'2026-12-02T20:26:24','LIVE_MATCH','https://as.com/futbol/videos/el-recado-sin-filtro-de-mourinho-a-sanchez-flores-eso-se-hacia-en-el-siglo-xviii-f202612-v/','AS','El recado sin filtro de Mourinho a Sánchez flores: “Eso se hacía en el siglo XVIII...”','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde');
+INSERT INTO "decisions" VALUES(623,'2026-12-02T20:26:24','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','El Mundo','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad','opinion',1,1,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(624,'2026-12-02T20:26:24','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,0,1,3,'IGNORE','attend la fin du match','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40468,4 +40476,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/estadi
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/real-sociedad-r-madrid/2026/12/02/01_0101_20261202_188_186-directo.html#link-20656','Mourinho, en rueda de prensa tras el partido','2026-12-02T20:12:22');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqm2l1rlgkpwo?at_medium=RSS&at_campaign=rss','Liverpool offer Mac Allister new deal - Thursday''s gossip','2026-12-02T20:21:09');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-sociedad-vs-real-madrid-de-laliga-ea-sports-f202612-v/','Resumen y goles del Real Sociedad vs. Real Madrid de LaLiga EA Sports','2026-12-02T20:21:09');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','Las notas del Real Sociedad - Real Madrid','2026-12-02T20:26:24');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-recado-sin-filtro-de-mourinho-a-sanchez-flores-eso-se-hacia-en-el-siglo-xviii-f202612-v/','El recado sin filtro de Mourinho a Sánchez flores: “Eso se hacía en el siglo XVIII...”','2026-12-02T20:26:34');
 COMMIT;
