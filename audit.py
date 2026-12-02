@@ -1,9 +1,8 @@
 """Audit de conformité du lundi, ajouté à l'issue « Revue des sources » : Claude relit un échantillon de 20 publications
-de la semaine (threads X et posts Facebook) face à leur article, et signale les écarts. Ne modifie et ne supprime rien.
+de la semaine (tweets X et posts Facebook) face à leur article, et signale les écarts. Ne modifie et ne supprime rien.
 
     python audit.py
 """
-import json
 import random
 import sqlite3
 import sys
@@ -47,15 +46,15 @@ PUBLICATIONS
 def echantillon(con, graine):
     """Publications de la semaine tirées au hasard (même tirage pour une même semaine) : (repère, plateforme, texte, article)."""
     hasard = random.Random(graine)
-    t.connexion_threads(con)
-    threads = con.execute(f"SELECT article_id, tweets FROM threads WHERE {t.ENVOYES}"
-                          " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
+    t.connexion_posts(con)
+    tweets = con.execute(f"SELECT article_id, tweet FROM posts WHERE {t.ENVOYES}"
+                         " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
     try:
         facebook = con.execute("SELECT article_id FROM page_facebook WHERE coalesce(post, '') NOT LIKE 'bloqu%'"
                                " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
     except sqlite3.OperationalError:  # table créée au premier post Facebook
         facebook = []
-    choix = [("X", r[0], "\n---\n".join(json.loads(r[1]))) for r in hasard.sample(threads, min(NB_THREADS, len(threads)))]
+    choix = [("X", r[0], r[1]) for r in hasard.sample(tweets, min(NB_THREADS, len(tweets)))]
     for r in hasard.sample(facebook, min(NB_FACEBOOK, len(facebook))):
         a = con.execute("SELECT * FROM articles WHERE id = ?", (r[0],)).fetchone()
         if a:

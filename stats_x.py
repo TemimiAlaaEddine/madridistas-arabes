@@ -99,7 +99,7 @@ def posts(chemin, con):
         if m:
             par_status[m[1]] = (typefully, date)
     articles = {str(r["typefully"]): r for r in con.execute(
-        "SELECT t.typefully, a.section, a.mode, a.journal FROM threads t JOIN articles a ON a.id = t.article_id WHERE t.typefully IS NOT NULL")}
+        "SELECT t.typefully, a.section, a.mode, a.journal FROM posts t JOIN articles a ON a.id = t.article_id WHERE t.typefully IS NOT NULL")}
     autres = {}
     for table, colonne, nom in (("resumes", "typefully", "Résumé du jour"), ("unes", "x", "Une de journal")):
         if con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():

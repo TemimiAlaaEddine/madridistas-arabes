@@ -319,16 +319,17 @@ def conference_recente(utc):
         return True
     import sqlite3
     from commun import DB_PATH, restaurer_base
-    from threads import ENVOYES, est_conference
+    from threads import ENVOYES, connexion_posts, est_conference
     restaurer_base(DB_PATH)
     con = sqlite3.connect(DB_PATH)
     try:
-        lignes = con.execute(f"SELECT tweets FROM threads WHERE {ENVOYES} AND envoye >= ?",
+        connexion_posts(con)
+        lignes = con.execute(f"SELECT tweet FROM posts WHERE {ENVOYES} AND envoye >= ?",
                              ((utc - RECENTE).isoformat(timespec="seconds"),)).fetchall()
     except sqlite3.OperationalError:  # base vide (premier passage)
         lignes = []
     con.close()
-    return any(est_conference(json.loads(tw)[0]) for (tw,) in lignes)
+    return any(est_conference(tw) for (tw,) in lignes)
 
 
 # heure de la conférence annoncée dans le direct écrit d'AS : « que tendrá lugar alrededor de las 13:00 (franja peninsular) »
@@ -531,16 +532,17 @@ def deja_publies(depuis):
     première déclaration juste avant)."""
     import sqlite3
     from commun import DB_PATH, restaurer_base
-    from threads import ENVOYES
+    from threads import ENVOYES, connexion_posts
     restaurer_base(DB_PATH)
     con = sqlite3.connect(DB_PATH)
     try:
-        lignes = con.execute(f"SELECT a.lien, t.tweets FROM threads t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
+        connexion_posts(con)
+        lignes = con.execute(f"SELECT a.lien, t.tweet FROM posts t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
                              " AND a.mode = 'conference' AND t.envoye >= ?", (depuis.isoformat(timespec="seconds"),)).fetchall()
     except sqlite3.OperationalError:  # base vide (premier passage) : rien de publié
         lignes = []
     con.close()
-    return [l for l, _ in lignes], [json.loads(tw)[0] for _, tw in lignes]
+    return [l for l, _ in lignes], [tw for _, tw in lignes]
 
 
 def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, heure=None):

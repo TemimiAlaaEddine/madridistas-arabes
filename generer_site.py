@@ -150,20 +150,20 @@ Pour chaque article ci-dessous :
    - Mode conférence (conférence de presse d'un entraîneur, d'un sélectionneur ou d'un joueur du Real Madrid, section actus) : traduis fidèlement et intégralement toutes les déclarations présentes dans le texte de la personne qui tient la conférence, et celles d'un joueur du Real Madrid qui la partage avec elle, chacune sous le nom de qui parle (la limite de 15 mots ne s'applique pas), sans reprendre les phrases du journaliste. Présente-les par sujet : chaque sujet commence par la question ou le thème résumé en une ligne, suivi de ses réponses entre guillemets «» ; une réponse qui enchaîne plusieurs idées reste sous son sujet, sans être découpée en sujets inventés. Une phrase d'introduction : qui parle, quand, avant ou après quel match, avec au plus une phrase de contexte factuel tirée du texte (score, enjeu du match). Jamais de rumeur ni d'interprétation du journaliste (« aurait », « selon nos informations », tensions supposées) : ce que la source met au conditionnel n'entre pas dans un texte de conférence.
 4. N'ajoute aucun fait ni aucun avis absent des textes fournis. L'avis est celui de l'auteur, jamais celui du site, du média ou du club. Le style vivant ne change rien à cette règle : il porte sur la manière de dire, jamais sur ce qui est dit. Ne devine pas un nom que le texte ne donne pas.
 5. Auteur : s'il est indiqué « inconnu », cherche la signature dans le texte ; si tu ne la trouves pas, laisse "auteur" vide. L'auteur est toujours une personne : si l'article n'est signé que par le journal, une agence (EFE, Europa Press, AFP, Reuters) ou une mention comme « Redacción », laisse "auteur" et "auteur_ar" vides (le site citera seulement le journal). Donne le nom tel qu'il est écrit ("auteur") et translittéré en arabe ("auteur_ar") : si l'auteur est indiqué, recopie exactement ce nom dans "auteur" et translittère ce nom-là, jamais celui d'un autre article de la liste.
-   Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweets.
+   Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet.
    Si l'article rapporte surtout l'avis d'un commentateur (radio, télévision, podcast, entretien) plutôt que celui de son auteur, mets ce commentateur dans "auteur"/"auteur_ar", présente l'avis comme le sien, et indique en "via" le média où il s'est exprimé, en arabe (ex. : راديو ماركا). Sinon laisse "via" vide.
 6. Liste les personnes dont parle l'article, la principale en premier, uniquement parmi ces clés : {personnes}
    "sujet" : la clé de la personne dont l'article parle principalement, seulement si elle est dans cette liste ; sinon "" (ex. : article centré sur un joueur absent de la liste, ou sur le club en général).
 7. "citation" : la phrase la plus forte de ton texte arabe (idée centrale ou formule marquante), 8 à 20 mots, sans guillemets. Pour une information : le fait principal en une phrase.
 8. "chiffres" : seulement si l'article repose sur des chiffres marquants (statistiques, montants, records), jusqu'à 3 objets {{"valeur": "100", "libelle": "هدف بقميص ريال مدريد"}} : valeur courte (ex. "61,3%", "180 م€"), libellé arabe de 2 à 6 mots, tirés du texte. Sinon [].
-9. "tweets" : le thread X (Twitter) tiré de l'article (ton texte arabe et, pour une opinion, le texte source, plus complet), pour le compte « المدريديستا علاء » :
+9. "tweet" : le tweet X (Twitter) tiré de l'article (ton texte arabe et, pour une opinion, le texte source, plus complet), pour le compte « المدريديستا علاء » :
 {regles_tweets}
 10. "titres_fb" : ton titre arabe traduit pour un groupe Facebook de supporters à Montréal, une phrase courte et naturelle en français, en anglais et en espagnol, noms propres dans leur graphie latine usuelle. Pour une conférence de presse complète (page du site officiel du Real Madrid, ou conférence tirée d'un direct : « en rueda de prensa » du direct du match de Marca, direct écrit de la conférence d'AS), ajoute dans "titres_fb" les clés "conf_fr" et "conf_en" : la conférence pour la Page Facebook, en français et en anglais, ses 5 à 8 déclarations principales dans l'ordre, une par ligne commençant par « ▪️ », chacune avec le thème en quelques mots puis la déclaration entre guillemets, fidèle au texte, 1 500 caractères au plus.
 11. "faits" : au plus 2 faits durables établis par le texte, utiles à une mémoire de la saison, en français, une phrase courte chacun avec la date quand elle est connue. Seulement : score final et buteurs d'un match du Real Madrid, blessure ou absence de plus de deux semaines, transfert ou prolongation officiels, changement de système ou de poste d'un joueur, record ou distinction. Jamais de rumeur, d'avis ni de déclaration. Sinon [].
 
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
-[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "sujet": "mbappe", "citation": "...", "chiffres": [], "tweets": ["...", "..."], "titres_fb": {{"fr": "...", "en": "...", "es": "..."}}, "faits": []}}]
+[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "sujet": "mbappe", "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "es": "..."}}, "faits": []}}]
 Si aucun article ne convient, réponds [].
 
 DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
@@ -319,7 +319,7 @@ def enregistrer_compos(compos, chemin=DB):
     """Article et tweet de chaque composition probable : « التشكيلة المتوقعة لريال مدريد أمام ... حسب صحيفة «ماركا» » et son
     image, jamais présentée comme officielle (pas d'étiquette 📋, réservée à la composition officielle). Retourne le nombre ajouté."""
     con = connexion(chemin)
-    threads.connexion_threads(con)
+    threads.connexion_posts(con)
     now = maintenant().isoformat(timespec="seconds")
     n = 0
     for it in compos:
@@ -337,9 +337,7 @@ def enregistrer_compos(compos, chemin=DB):
             " VALUES (?,?,?,'',?,'','',?,?,?,?,'info','[]','','','',?,'[]','',?,'[]')",
             (it.get("publie") or now, "actus", texte, texte, journal(it), it.get("pays"), it["lien"], it["titre"], texte, image))
         if cur.rowcount:
-            tweets = threads.assembler({"auteur_ar": "", "auteur": "", "journal": journal(it), "lien": it["lien"]}, [texte])
-            con.execute("INSERT OR IGNORE INTO threads (article_id, tweets, statut, date) VALUES (?,?,?,?)",
-                        (cur.lastrowid, json.dumps(tweets, ensure_ascii=False), "a_envoyer", now))
+            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal(it), "lien": it["lien"]}, texte)
             n += 1
     con.commit()
     con.close()
@@ -486,13 +484,10 @@ def enregistrer(reponses, items, chemin=DB):
         n += cur.rowcount
         if cur.rowcount:
             noter_faits(con, cur.lastrowid, r.get("faits"), now)
-        tweets = cur.rowcount and threads.assembler(
-            {"auteur_ar": auteur_ar, "auteur": auteur, "journal": journal(it), "lien": it["lien"]},
-            r["tweets"] if isinstance(r.get("tweets"), list) else [])  # une chaîne serait découpée lettre par lettre
-        if tweets:  # sinon (absent, mal formé ou trop long) : threads.decouper le réécrira
-            threads.connexion_threads(con)
-            con.execute("INSERT OR IGNORE INTO threads (article_id, tweets, statut, date) VALUES (?,?,?,?)",
-                        (cur.lastrowid, json.dumps(tweets, ensure_ascii=False), "a_envoyer", now))
+        if cur.rowcount:  # tweet absent, mal formé ou trop long : threads.decouper le réécrira
+            threads.connexion_posts(con)
+            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": auteur_ar, "auteur": auteur, "journal": journal(it),
+                                                          "lien": it["lien"]}, r.get("tweet"))
     con.commit()
     con.close()
     return n
@@ -768,7 +763,7 @@ def main():
 
     # site plus lu depuis le 28 nov. : plus de pages HTML ; couverture faite à la demande pour un thread sans photo
     con = connexion()
-    print(f"Threads X : {threads.decouper(con)} préparé(s), "
+    print(f"Tweets X : {threads.decouper(con)} préparé(s), "
           f"{threads.vers_typefully(con, {}, SITE / 'couvertures')} déposé(s) dans Typefully. "
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
           f"Unes Marca/AS : {threads.unes_du_jour(con)} publication(s). Adresses X relevées : {threads.liens_x(con)}. Tweets du match : {suivre_match(con)}.")

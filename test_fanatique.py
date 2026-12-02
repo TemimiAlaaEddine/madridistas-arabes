@@ -27,7 +27,7 @@ print("OK référence et fichiers")
 
 # séparation : le ton fanatique (« ⭐ ») n'entre jamais dans le passage journalistique
 con = sqlite3.connect(":memory:")
-t.connexion_threads(con)
-assert "ton fanatique dans une publication journalistique" in t.controler_thread(con, 1, ["⭐ مدريديستا | الملكي لا يُهزم (ماركا)"])
-assert "ton fanatique dans une publication journalistique" not in t.controler_thread(con, 1, ["📰 خبر | مبابي يعود (ماركا)"])
+t.connexion_posts(con)
+assert "ton fanatique dans une publication journalistique" in t.controler_post(con, 1, "⭐ مدريديستا | الملكي لا يُهزم (ماركا)")
+assert "ton fanatique dans une publication journalistique" not in t.controler_post(con, 1, "📰 خبر | مبابي يعود (ماركا)")
 print("OK séparation")

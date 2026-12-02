@@ -98,14 +98,14 @@ with tempfile.TemporaryDirectory() as tmp:
     commun.DB_PATH, commun.restaurer_base = base, lambda chemin: False
     assert c.deja_publies(datetime(2026, 11, 23)) == ([], [])  # base vide
     con = g.connexion(base)
-    threads.connexion_threads(con)
+    threads.connexion_posts(con)
     for i, mode, statut, typefully, envoye in ((1, "conference", "immédiat", "5", "2026-11-23T12:00:00"),
                                                 (2, "conference", "bloqué : x", "6", "2026-11-23T12:00:00"),
                                                 (3, "info", "immédiat", "7", "2026-11-23T12:00:00"),
                                                 (4, "conference", "file", "8", "2026-11-22T12:00:00")):
         con.execute("INSERT INTO articles (id, mode, lien) VALUES (?, ?, ?)", (i, mode, f"l{i}"))
-        con.execute("INSERT INTO threads (article_id, tweets, statut, typefully, envoye, date) VALUES (?, ?, ?, ?, ?, 'd')",
-                    (i, json.dumps([f"t{i}", "suite"]), statut, typefully, envoye))
+        con.execute("INSERT INTO posts (article_id, tweet, statut, typefully, envoye, date) VALUES (?, ?, ?, ?, ?, 'd')",
+                    (i, f"t{i}", statut, typefully, envoye))
     con.commit()
     con.close()
     assert c.deja_publies(datetime(2026, 11, 23)) == (["l1"], ["t1"])

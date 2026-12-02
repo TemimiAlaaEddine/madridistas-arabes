@@ -9,7 +9,7 @@ Seulement là où il est demandé explicitement :
 - `/joueur` ;
 - une demande explicite de l'utilisateur (« mode fanatique », « tweet de supporter »).
 
-Jamais ailleurs : ni dans les articles et threads du passage automatique (`STYLE` de generer_site.py, `REGLES` de threads.py, qui restent sobres), ni dans le thread d'analyse de `/match`, ni dans une information, une déclaration, une composition, une conférence. Le passage automatique bloque en brouillon tout thread qui commence par « ⭐ » (`threads.controler_thread`).
+Jamais ailleurs : ni dans les articles et threads du passage automatique (`STYLE` de generer_site.py, `REGLES` de threads.py, qui restent sobres), ni dans le thread d'analyse de `/match`, ni dans une information, une déclaration, une composition, une conférence. Le passage automatique bloque en brouillon tout tweet qui commence par « ⭐ » (`threads.controler_post`).
 
 ## Distinction visuelle
 

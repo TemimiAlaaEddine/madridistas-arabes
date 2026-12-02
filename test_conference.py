@@ -435,12 +435,12 @@ print("OK liste d'AS via Bright Data")
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, section TEXT, mode TEXT, journal TEXT, lien TEXT, titre TEXT, image TEXT, galerie TEXT)")
-t.connexion_threads(con)
+t.connexion_posts(con)
 for i, mode, journal, lien in ((1, "conference", "Marca", "m1"), (2, "conference", "Marca", "m9"), (3, "conference", "AS", "a1"),
                                (4, "info", "El País", "p1")):
     con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
-                (i, json.dumps(["🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | y\n\n(الباييس)"])))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
+                (i, "🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | y\n\n(الباييس)"))
 envois = []
 vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste)
 t.visuel_liste = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
@@ -453,69 +453,69 @@ try:
     c.session_recente = lambda utc=None: {"journal": "Marca", "liens": ["m1"], "fini": False}
     c.en_direct = lambda utc=None: True
     assert t.vers_typefully(con, {}, None) == 0 and not envois
-    statuts = {r[0]: (r[1], r[2]) for r in con.execute("SELECT article_id, typefully, statut FROM threads")}
+    statuts = {r[0]: (r[1], r[2]) for r in con.execute("SELECT article_id, typefully, statut FROM posts")}
     assert statuts[1] == ("sans", "bloqué : publiée en direct") and statuts[3] == ("sans", "bloqué : conférence suivie sur Marca")
     assert statuts[2][0] is None and statuts[4][0] is None, "laissés au direct / retenus pendant le direct"
     # direct fini : la nouvelle retenue part, la déclaration que le direct a manquée aussi
     c.en_direct = lambda utc=None: False
     c.session_recente = lambda utc=None: {"journal": "Marca", "liens": ["m1"], "fini": True}
     t.vers_typefully(con, {}, None)
-    assert {r[0] for r in con.execute("SELECT article_id FROM threads WHERE typefully = '1'")} == {2, 4}
+    assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 4}
     # workflow lancé mais conference.json pas encore là : les articles de conférence de Marca/AS attendent le direct, les
     # autres nouvelles partent (la conférence n'a pas forcément commencé)
-    con.execute("UPDATE threads SET typefully = NULL, statut = 'a_envoyer'")
+    con.execute("UPDATE posts SET typefully = NULL, statut = 'a_envoyer'")
     c.session_recente, calendrier.direct_actif = (lambda utc=None: None), (lambda w="": True)
     assert t.vers_typefully(con, {}, None) == 1
-    assert {r[0] for r in con.execute("SELECT article_id FROM threads WHERE typefully = '1'")} == {4}
-    con.execute("UPDATE threads SET typefully = NULL, statut = 'a_envoyer'")
+    assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {4}
+    con.execute("UPDATE posts SET typefully = NULL, statut = 'a_envoyer'")
     # attente de la conférence (avant-match) : Marca/AS laissés au direct, les autres nouvelles partent ; un article jugé
     # hors conférence par le direct (interview télé) part aussi par le passage normal
     calendrier.direct_actif = lambda w="": True  # le workflow tourne, mais conference.json dit « en attente » : pas de rétention
     c.session_recente = lambda utc=None: {"journal": None, "liens": [], "vus": ["a1"], "fini": False}
     c.en_direct = lambda utc=None: False
     t.vers_typefully(con, {}, None)
-    assert {r[0] for r in con.execute("SELECT article_id FROM threads WHERE typefully = '1'")} == {3, 4}, \
+    assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {3, 4}, \
         "El País (4) et l'interview AS hors conférence (3) partent ; Marca (1, 2) attend le direct"
     # récapitulatif de la conférence d'après-match tiré du direct de Marca (28 nov.) : conférence suivie sur AS, il n'est pas
     # écarté ; retenu pendant le direct, il part après, comme celui du club
-    con.execute("UPDATE threads SET typefully = 'x'")  # le reste est déjà parti
+    con.execute("UPDATE posts SET typefully = 'x'")  # le reste est déjà parti
     con.execute("INSERT INTO articles VALUES (5, 'actus', 'conference', 'Marca', 'https://www.marca.com/x-directo.html#link-2', 't', NULL, NULL)")
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (5, ?, 'a_envoyer', '2026-11-23T12:00:00')",
-                (json.dumps(["🎙️ مؤتمر مورينيو | «ركلة الجزاء صعبة من مقاعد البدلاء»\n\n(ماركا)"]),))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (5, ?, 'a_envoyer', '2026-11-23T12:00:00')",
+                ("🎙️ مؤتمر مورينيو | «ركلة الجزاء صعبة من مقاعد البدلاء»\n\n(ماركا)",))
     calendrier.direct_actif = lambda w="": False
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
     c.en_direct = lambda utc=None: True
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 5").fetchone()[0] is None, "retenu, pas écarté"
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 5").fetchone()[0] is None, "retenu, pas écarté"
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": True}
     c.en_direct = lambda utc=None: False
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 5").fetchone()[0] == "1", "parti après le direct"
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 5").fetchone()[0] == "1", "parti après le direct"
     # déclaration d'un joueur après le match (« 🗣️ بعد المباراة », choix du 28 nov.) : jamais retenue par le direct
     con.execute("INSERT INTO articles VALUES (6, 'actus', 'info', 'AS', 'https://as.com/valverde', 't', NULL, NULL)")
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (6, ?, 'a_envoyer', '2026-11-23T12:00:00')",
-                (json.dumps(["🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»\n\n(آس)"]),))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (6, ?, 'a_envoyer', '2026-11-23T12:00:00')",
+                ("🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»\n\n(آس)",))
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
     c.en_direct = lambda utc=None: True
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 6").fetchone()[0] == "1", "partie pendant le direct"
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 6").fetchone()[0] == "1", "partie pendant le direct"
     # conférence de l'adversaire (Matarazzo sur Marca, 1er déc.) pendant celle du Real suivie sur AS : retenue, jamais écartée
     con.execute("INSERT INTO articles VALUES (7, 'actus', 'conference', 'Marca', 'https://www.marca.com/futbol/real-sociedad/matarazzo', 't', NULL, NULL)")
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (7, ?, 'a_envoyer', '2026-12-01T13:52:00')",
-                (json.dumps(["🗣️ ريال سوسيداد | ماتارازو: «تحتاج إلى أداء بأعلى مستوى»"]),))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (7, ?, 'a_envoyer', '2026-12-01T13:52:00')",
+                ("🗣️ ريال سوسيداد | ماتارازو: «تحتاج إلى أداء بأعلى مستوى»",))
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully, statut FROM threads WHERE article_id = 7").fetchone()[:] == (None, "a_envoyer"), "retenue"
+    assert con.execute("SELECT typefully, statut FROM posts WHERE article_id = 7").fetchone()[:] == (None, "a_envoyer"), "retenue"
     c.session_recente, c.en_direct = (lambda utc=None: {"journal": "AS", "liens": [], "fini": True}), (lambda utc=None: False)
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 7").fetchone()[0] == "1", "partie après le direct"
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 7").fetchone()[0] == "1", "partie après le direct"
     # « ✅ رسميًا » venu de la presse (arbitre désigné, Defensa Central, 1er déc.) : publié en « 📰 خبر », plus bloqué
     con.execute("INSERT INTO articles VALUES (8, 'actus', 'info', 'Defensa Central', 'https://defensacentral.com/arbitro', 't', NULL, NULL)")
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date) VALUES (8, ?, 'a_envoyer', '2026-12-01T14:00:00')",
-                (json.dumps(["✅ رسميًا | سانشيز مارتينيز حكمًا للمباراة\n\n(ديفينسا سنترال)"]),))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (8, ?, 'a_envoyer', '2026-12-01T14:00:00')",
+                ("✅ رسميًا | سانشيز مارتينيز حكمًا للمباراة\n\n(ديفينسا سنترال)",))
     del envois[:]
     t.vers_typefully(con, {}, None)
-    assert con.execute("SELECT typefully, statut FROM threads WHERE article_id = 8").fetchone()[:] == ("1", "immédiat"), "plus bloqué"
+    assert con.execute("SELECT typefully, statut FROM posts WHERE article_id = 8").fetchone()[:] == ("1", "immédiat"), "plus bloqué"
     assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | سانشيز"), envois[-1]
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,

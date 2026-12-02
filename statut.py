@@ -16,7 +16,7 @@ from datetime import datetime, time, timedelta
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
-from threads import ENVOYES, heure_madrid, heure_montreal
+from threads import ENVOYES, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
@@ -169,16 +169,16 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
 
 SERIES = {  # nom : (table, colonne de date, condition)
     "Articles collectés": ("articles", "date", "1"),
-    "Threads X": ("threads", "coalesce(envoye, date)", ENVOYES),
+    "Tweets X": ("posts", "coalesce(envoye, date)", ENVOYES),
     "Posts Facebook": ("page_facebook", "date", "1"),
 }
 
 # règle du Contrôleur (statut « bloqué : … ») → explication en clair
-REGLES = [("conférence", "conférence de presse déjà publiée en direct : un 2e thread ferait doublon"),
-          ("en direct", "conférence de presse déjà publiée en direct : un 2e thread ferait doublon"),
-          ("doublon", "même nouvelle qu'un thread déjà envoyé dans les 48 h"),
-          ("trop long", "un tweet dépasse la longueur permise"),
-          ("source absente", "le 1er tweet ne cite pas sa source"),
+REGLES = [("conférence", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
+          ("en direct", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
+          ("doublon", "même nouvelle qu'un tweet déjà envoyé dans les 48 h"),
+          ("trop long", "le tweet dépasse la longueur permise"),
+          ("source absente", "le tweet ne cite pas sa source"),
           ("engagement", "formule d'appel à l'engagement (« likez », « partagez »…)"),
           ("exclamation", "ton exagéré ou point d'exclamation")]
 
@@ -250,17 +250,17 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     a_valider = lignes(con, "SELECT f.id, date(f.date), f.fait, a.journal, a.lien FROM faits f LEFT JOIN articles a ON a.id = f.article_id "
                             "WHERE f.id > ? ORDER BY f.id LIMIT 60", int(relu.group(1)) if relu else 0)  # 60 par validation au plus
     faits_attente = (lignes(con, "SELECT count(*) FROM faits WHERE id > ?", int(relu.group(1)) if relu else 0) or [(0,)])[0][0]
-    th, ta = deux("threads", "coalesce(envoye, date)", ENVOYES)
-    imm = compter(con, "threads", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
-    bh, ba = deux("threads", "date", "statut LIKE 'bloqu%'")
+    th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)
+    imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
+    bh, ba = deux("posts", "date", "statut LIKE 'bloqu%'")
 
-    # threads bloqués des 48 h : seuls ceux déposés en brouillon et encore dans Typefully t'attendent (brouillons = ids encore
+    # tweets bloqués des 48 h : seuls ceux déposés en brouillon et encore dans Typefully t'attendent (brouillons = ids encore
     # en brouillon, None si illisible) ; « sans » (doublon, conférence déjà publiée) n'est jamais parti, rien à relire
     bloques, depuis48 = [], iso(utc - timedelta(hours=48))
     for date, statut, tf, journal, titre, lien in lignes(
-            con, "SELECT t.date, t.statut, t.typefully, a.journal, a.titre, a.lien FROM threads t LEFT JOIN articles a ON a.id = t.article_id "
+            con, "SELECT t.date, t.statut, t.typefully, a.journal, a.titre, a.lien FROM posts t LEFT JOIN articles a ON a.id = t.article_id "
                  "WHERE t.date >= ? AND t.statut LIKE 'bloqu%' ORDER BY t.date DESC", depuis48) or lignes(  # sans titre ni lien : comptés quand même
-            con, "SELECT date, statut, typefully, NULL, NULL, NULL FROM threads WHERE date >= ? AND statut LIKE 'bloqu%' ORDER BY date DESC", depuis48):
+            con, "SELECT date, statut, typefully, NULL, NULL, NULL FROM posts WHERE date >= ? AND statut LIKE 'bloqu%' ORDER BY date DESC", depuis48):
         regle, sens = expliquer(statut)
         if str(tf or "").isdigit():
             relire = brouillons is None or int(tf) in brouillons
@@ -310,7 +310,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         return f"{pluriel(len(lot), 'passage')}, {ok_} réussi{'s' if ok_ > 1 else ''}" if lot else "historique indisponible"
 
     detail_rub = ", ".join(f"{n} {RUBRIQUES.get(s, s).lower()}" for s, n in rubriques)
-    lien_bloques = ("Voir les threads bloqués", "#bloques") if bloques else None
+    lien_bloques = ("Voir les tweets bloqués", "#bloques") if bloques else None
     agents = [
         agent("collecteur", "📡", "Collecteur", "Lit les flux RSS, sitemaps et sites WordPress des journaux", "pipeline",
               [("Hier", pluriel(vh, "article", "repéré") + " dans les flux"), ("Aujourd'hui", pluriel(va, "article", "repéré"))],
@@ -324,7 +324,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque thread avant l'envoi : longueur, source, ton, doublons", "pipeline",
               [("Hier", pluriel(th + bh, "thread", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "thread", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'thread')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
-        agent("editeur_x", "𝕏", "Éditeur X", "Découpe les articles en threads et les dépose dans Typefully", "pipeline",
+        agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le dépose dans Typefully", "pipeline",
               [("Hier", pluriel(th, "thread", "envoyé")), ("Aujourd'hui", pluriel(ta, "thread", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
@@ -460,7 +460,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
 
     # --- chiffres : aujourd'hui jusqu'à maintenant, face à hier à la même heure et aux 7 jours précédents
     kpi = []
-    for nom, (table, col, cond), cle in zip(("Articles collectés", "Threads X", "Posts Facebook"), SERIES.values(), ("articles", "threads", "facebook")):
+    for nom, (table, col, cond), cle in zip(("Articles collectés", "Tweets X", "Posts Facebook"), SERIES.values(), ("articles", "posts", "facebook")):
         val = compter(con, table, col, j0, utc, cond)
         prec = [compter(con, table, col, j0 - timedelta(days=k), utc - timedelta(days=k), cond) for k in range(1, 8)]
         med = sorted(prec)[3]
@@ -773,13 +773,13 @@ def motif_court(statut):
 
 
 def contenu(con, utc, direct=None, sessions=None):
-    """Publications des 7 derniers jours par type (threads envoyés, plus les tweets des directs de match et de conférence, les
+    """Publications des 7 derniers jours par type (tweets des articles envoyés, plus ceux des directs de match et de conférence, les
     unes de Marca et AS et le résumé du jour),
     ce qui a été écarté ou bloqué (par motif), et les décisions de la sélection en observation (par phase)."""
     from calendrier import lire_direct
     depuis = utc - timedelta(days=7)
-    types = Counter(type_tweet(json.loads(tw)[0]) for (tw,) in lignes(
-        con, f"SELECT tweets FROM threads WHERE {ENVOYES} AND envoye >= ?", iso(depuis)) if json.loads(tw))
+    types = Counter(type_tweet(tw) for (tw,) in lignes(
+        con, f"SELECT tweet FROM posts WHERE {ENVOYES} AND envoye >= ?", iso(depuis)) if tw)
     try:
         import conference
         direct = direct if direct is not None else lire_direct()
@@ -795,7 +795,7 @@ def contenu(con, utc, direct=None, sessions=None):
     autres = (("Direct du match", live), ("Conférence en direct", conf), ("Unes de Marca et AS", unes[0][0] if unes else 0),
               ("Résumé du jour", resumes[0][0] if resumes else 0))
     rangs = types.most_common() + [(nom, n) for nom, n in autres if n]
-    ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM threads WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
+    ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM posts WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
     decisions = {}
     for phase, decision, n in lignes(con, "SELECT phase, decision, count(*) FROM decisions WHERE date >= ? GROUP BY 1, 2", iso(depuis)):
         decisions.setdefault(phase, {})[decision] = n
@@ -807,7 +807,7 @@ def contenu(con, utc, direct=None, sessions=None):
 def contenu_html(c):
     if not c:
         return ""
-    resume = (f"{c['total']} threads publiés en 7 jours, dont {c['opinions']} opinions "
+    resume = (f"{c['total']} tweets publiés en 7 jours, dont {c['opinions']} opinions "
               f"({round(c['opinions'] / c['total'] * 100) if c['total'] else 0} %) ; en plus, les tweets des directs, les unes et le résumé du jour.")
     phases = sorted(c["decisions"])
     table = ("<div class=\"defile\"><table><thead><tr><th>Phase</th><th>Publier</th><th>À relire</th><th>Ignorer</th></tr></thead><tbody>"
@@ -838,11 +838,11 @@ def commande(texte, titre, corps=""):
 
 
 def envois(con, motif, debut, fin, lien=None):
-    """Threads envoyés entre debut et fin dont le 1er tweet commence par motif (ou, avec lien, dont l'article a ce lien LIKE) :
+    """Tweets envoyés entre debut et fin qui commencent par motif (ou, avec lien, dont l'article a ce lien LIKE) :
     [(heure d'envoi, journal)]."""
-    sql = (f"SELECT t.envoye, a.journal FROM threads t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
-           f" AND {'a.lien' if lien else 't.tweets'} LIKE ? AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
-    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, lien or f'["{motif}%', iso(debut), iso(fin))]
+    sql = (f"SELECT t.envoye, a.journal FROM posts t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
+           f" AND {'a.lien' if lien else 't.tweet'} LIKE ? AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
+    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, lien or f'{motif}%', iso(debut), iso(fin))]
 
 
 def rubrique_adversaire(match):
@@ -985,7 +985,7 @@ def conf_etape(nom, sessions, sinon, detail_sinon):
 
 def recap_etape(con, nom, debut, fin, fin_match, sinon):
     """Récapitulatif de conférence en base (direct de Marca ou d'AS, page du club) entre debut et fin, et son envoi sur X."""
-    r = lignes(con, "SELECT a.lien, a.journal, t.envoye FROM articles a LEFT JOIN threads t ON t.article_id = a.id"
+    r = lignes(con, "SELECT a.lien, a.journal, t.envoye FROM articles a LEFT JOIN posts t ON t.article_id = a.id"
                     " WHERE (a.lien LIKE '%-directo.html#link-%' OR a.lien LIKE '%#rueda-de-prensa' OR a.lien LIKE '%/ruedas-de-prensa/%')"
                     " AND a.date >= ? AND a.date < ? ORDER BY a.date LIMIT 1", iso(debut), iso(fin))
     if not r:
@@ -1338,6 +1338,7 @@ def main():
         indispo.append(f"Quota Bright Data : donnée indisponible ({err}).")
         bright = None
     con = sqlite3.connect(DB_PATH)
+    connexion_posts(con)  # base pas encore convertie par le passage principal : table posts
     d = donnees(con, utc, passages, revue, alertes_gh=alertes, revues=revues, quota=quota, brouillons=brouillons,
                 sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club, bright=bright)
     con.close()

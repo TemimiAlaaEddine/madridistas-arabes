@@ -24,39 +24,39 @@ from difflib import SequenceMatcher
 from commun import BASE, CONFIG, ErreurClaude, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
 
 LIMITE = 280
-LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque thread devient un seul tweet
+LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
 SECRETS = BASE / "secrets.json"  # token et chat sur le PC, hors git ; sur GitHub : variables d'environnement
 URL = re.compile(r"https?://\S+")
 
-# règles communes : thread écrit avec l'article (generer_site) ou après coup (decouper)
-REGLES = """- Tweet 1, l'accroche, écrit comme les comptes foot arabes les plus suivis, sur plusieurs lignes courtes :
+# règles communes : tweet écrit avec l'article (generer_site) ou après coup (decouper)
+REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais comme une suite de tweets collés :
+- Début du tweet, ce qu'on lit avant « Afficher plus », écrit comme les comptes foot arabes les plus suivis, sur plusieurs lignes courtes :
   ligne 1 : UN émoji, son étiquette et « | » (liste plus bas), puis une accroche de 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais par « يرى الصحفي... » ni « وفقًا لـ... ».
   ligne vide, puis une ou deux phrases courtes : le détail qui donne envie de lire la suite (qui, quand, combien, pourquoi c'est important).
   ligne vide, puis la source seule entre parenthèses, sans « بحسب » ni guillemets : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion, (اسم المعلّق - راديو ماركا) pour un avis donné à la radio ou à la télévision.
-  dernière ligne : les hashtags (2 au plus, séparés par une espace), choisis d'après le sujet (choix de l'utilisateur, 2026-11-22) :
+- Suite du tweet, après la source : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, qui s'enchaînent comme un raisonnement (لكن، في المقابل، والأهم، لهذا...) : chaque paragraphe prolonge le précédent, sans redire l'accroche ni la source. Fidèle au texte, en gardant ses citations «» telles quelles. Les guillemets «» sont réservés aux mots que le texte cite lui-même, recopiés sans changement (une coupe se marque « … ») : une paraphrase, un discours indirect ou deux passages recollés s'écrivent sans guillemets (يرى براسين أن…). Une énumération (notes des joueurs, chiffres, noms) va à la ligne, chaque élément précédé de « ▪️ ». L'avis reste attribué à son auteur, par son nom de famille ou une tournure (في نظره، يذهب أبعد من ذلك) : n'écris jamais « الكاتب » ni « الصحفي », et ne recite pas le journal. Le dernier paragraphe porte la conclusion ou la phrase la plus marquante.
+- Dernière ligne du tweet : les hashtags (2 au plus, séparés par une espace), choisis d'après le sujet (choix de l'utilisateur, 2026-11-22) :
     match précis (composition, résultat, avant-match, analyse) : celui du match, les deux équipes en arabe, l'équipe qui reçoit d'abord, mots reliés par « _ » (#ريال_مدريد_سيلتا_فيغو), puis la compétition (#الليغا, #دوري_أبطال_أوروبا, #كأس_الملك, #السوبر_الإسباني), ou #الكلاسيكو contre le Barça ;
     un joueur au centre (blessure, retour, déclaration, prolongation, transfert) : son nom usuel en arabe (#مبابي, #فينيسيوس, #بيلينغهام) puis #ريال_مدريد ;
     opinion et débat (🔥 نقاش, chroniques, 🧠 قراءة hors match précis) : aucun hashtag, la ligne n'existe pas ;
     sinon : #ريال_مدريد seul.
 - Étiquette de la ligne 1, selon le contenu :
-  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne (la limite de 240 caractères ne s'applique pas) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, heure de La Mecque si le texte la donne) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
+  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, heure de La Mecque si le texte la donne) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste avant la source et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
-  section debats et autres opinions : « 🔥 نقاش | » avec une vraie question en accroche, et le dernier tweet du thread finit, sur sa propre ligne, par « ما رأيكم؟ 👇 ».
-- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : (ليكيب). La source est donnée une seule fois, au tweet 1 : les tweets suivants ne la redisent pas (pas de « بحسب ماركا » au tweet 2), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر ») et la liste des convoqués (« 📝 القائمة ») n'ont aucune source, ni ligne entre parenthèses ni média cité (choix de l'utilisateur, 2026-11-23).
-- Tweets suivants : chacun apporte du nouveau, sans redire l'accroche ni la source du tweet 1 ; fidèles au texte, une idée par tweet, en phrases courtes qui se comprennent sans le tweet d'avant, en gardant ses citations «» telles quelles. Les guillemets «» sont réservés aux mots que le texte cite lui-même, recopiés sans changement (une coupe se marque « … ») : une paraphrase, un discours indirect ou deux passages recollés s'écrivent sans guillemets (يرى براسين أن…). Deux ou trois lignes courtes valent mieux qu'un bloc ; une énumération (notes des joueurs, chiffres, noms) va à la ligne, chaque élément précédé de « ▪️ ». L'avis reste attribué à son auteur, par son nom de famille ou une tournure (في نظره، يذهب أبعد من ذلك) : n'écris jamais « الكاتب » ni « الصحفي », et ne recite pas le journal. Le dernier porte la conclusion ou la phrase la plus marquante.
-- Nombre de tweets : 2 ou 3 pour une information, 4 à 8 pour une opinion, pour une conférence de presse rapportée par Marca ou AS (le direct : un article par déclaration), UN seul tweet : « 🎙️ مؤتمر [nom] | » et la déclaration forte que l'article met en avant entre «», ligne vide, la question du journaliste traduite exactement si le texte la donne (sinon une phrase de contexte : le match, le sujet), puis la réponse traduite exactement entre «», puis les hashtags ; pour la conférence complète (le récapitulatif : page du site du club, ou article marqué « Mode : conférence complète », tiré du direct de Marca ou d'AS), au moins 4 et sans plafond (toutes ses déclarations fortes, une par tweet : la question du journaliste traduite exactement telle que le texte la donne, puis la réponse traduite exactement entre «» ; une question que le texte ne donne pas n'est jamais inventée, et la suite d'une même réponse reste sous sa question). Conférence de presse (choix de l'utilisateur, 2026-11-23) : traduction exacte des questions et des réponses, sans les résumer ni les couper, et la limite de 240 caractères par tweet ne s'applique pas.
-- Chaque tweet fait AU MAXIMUM 240 caractères, espaces et retours à la ligne compris. Pas de lien, pas de numérotation, aucun hashtag en dehors de la dernière ligne du tweet 1, pas d'intertitre « ## », aucun émoji en dehors de ceux prévus ci-dessus.
-- Les tweets sont réunis à l'envoi en un seul tweet long, un paragraphe chacun : le tweet 1 est ce qu'on lit avant « Afficher plus ».
+  section debats et autres opinions : « 🔥 نقاش | » avec une vraie question en accroche, et le tweet finit, sur sa propre ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
+- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : (ليكيب). La source est donnée une seule fois, au début du tweet : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر ») et la liste des convoqués (« 📝 القائمة ») n'ont aucune source, ni ligne entre parenthèses ni média cité (choix de l'utilisateur, 2026-11-23).
+- Longueur : pour une information, le début du tweet et un ou deux paragraphes au plus ; pour une opinion, trois à sept paragraphes ; pour une conférence de presse rapportée par Marca ou AS (le direct : un article par déclaration), seulement « 🎙️ مؤتمر [nom] | » et la déclaration forte que l'article met en avant entre «», ligne vide, la question du journaliste traduite exactement si le texte la donne (sinon une phrase de contexte : le match, le sujet), puis la réponse traduite exactement entre «», puis les hashtags ; pour la conférence complète (le récapitulatif : page du site du club, ou article marqué « Mode : conférence complète », tiré du direct de Marca ou d'AS), au moins 4 déclarations fortes et sans plafond, un paragraphe chacune : la question du journaliste traduite exactement telle que le texte la donne, puis la réponse traduite exactement entre «» ; une question que le texte ne donne pas n'est jamais inventée, et la suite d'une même réponse reste sous sa question. Conférence de presse (choix de l'utilisateur, 2026-11-23) : traduction exacte des questions et des réponses, sans les résumer ni les couper.
+- Pas de lien, pas de numérotation (« 1/3 »), aucun hashtag en dehors de la dernière ligne, pas d'intertitre « ## », aucun émoji en dehors de ceux prévus ci-dessus.
 - N'ajoute aucun fait ni avis absent du texte. Pas d'exagération ni de point d'exclamation."""
 
-PROMPT = """Tu prépares des threads X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
+PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 
-Pour chaque article, écris le thread :
+Pour chaque article, écris le tweet :
 {regles}
 
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après :
-[{{"id": 12, "tweets": ["...", "..."]}}]
+[{{"id": 12, "tweet": "..."}}]
 
 ARTICLES
 {articles}
@@ -85,8 +85,8 @@ LIGNE_TAGS = re.compile(r"(#\w+\s*)+")
 
 
 def tags_a_la_fin(texte):
-    """Lignes faites seulement de hashtags déplacées à la fin du tweet long, sans doublon : les règles les placent au tweet 1,
-    qui n'est plus que le premier paragraphe depuis le passage au tweet long (remarque de l'utilisateur, 2026-11-22)."""
+    """Lignes faites seulement de hashtags déplacées à la fin du tweet long, sans doublon : garde-fou si Claude en laisse
+    au milieu du texte (remarque de l'utilisateur, 2026-11-22)."""
     lignes = texte.split("\n")
     tags = [l.strip() for l in lignes if LIGNE_TAGS.fullmatch(l.strip())]
     if not tags:
@@ -95,14 +95,23 @@ def tags_a_la_fin(texte):
     return corps + "\n\n" + " ".join(dict.fromkeys(" ".join(tags).split()))
 
 
-def assembler(a, tweets):
-    """Réunit les tweets écrits par Claude en un seul tweet long, suivi du tweet de crédit (avec le lien) publié en réponse :
-    il peut être retiré à l'envoi et ajouté à la main. Conférence de presse : pas de source, donc pas de crédit.
-    None si c'est trop long pour X ou si le thread est vide."""
-    long = tags_a_la_fin("\n\n".join(t for t in (str(t).strip() for t in tweets) if t))
-    if not long or longueur(long) > LIMITE_LONG or longueur(credit(a)) > LIMITE:
+def preparer(a, tweet):
+    """(tweet, réponse) d'un article : le tweet long écrit par Claude, hashtags à la fin, et le crédit (avec le lien) publié
+    en réponse, qui peut être retiré à l'envoi et ajouté à la main. Conférence de presse et liste : pas de source, donc pas
+    de crédit (réponse None). None si le tweet est vide, n'est pas un texte ou est trop long pour X."""
+    tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
+    if not tweet or longueur(tweet) > LIMITE_LONG or longueur(credit(a)) > LIMITE:
         return None
-    return [long] if est_conference(long) or est_liste(long) else [long, credit(a)]
+    return tweet, None if est_conference(tweet) or est_liste(tweet) else credit(a)
+
+
+def enregistrer_post(con, article_id, a, tweet):
+    """Enregistre le tweet d'un article à envoyer ; False s'il est inutilisable (réécrit par decouper au passage suivant)."""
+    pret = preparer(a, tweet)
+    if pret:
+        con.execute("INSERT OR IGNORE INTO posts (article_id, tweet, reponse, statut, date) VALUES (?,?,?,?,?)",
+                    (article_id, *pret, "a_envoyer", maintenant().isoformat(timespec="seconds")))
+    return bool(pret)
 
 
 def est_conference(tweet):
@@ -149,19 +158,20 @@ def convoques(tweet):
                for l in tweet.splitlines() if l.startswith("▪️") and ":" in l)
 
 
-def connexion_threads(con):
-    con.execute("CREATE TABLE IF NOT EXISTS threads (article_id INTEGER PRIMARY KEY, tweets TEXT, statut TEXT, date TEXT)")
-    try:  # id du brouillon Typefully ; les threads d'avant l'ajout ne sont pas envoyés
-        con.execute("ALTER TABLE threads ADD COLUMN typefully TEXT")
-        con.execute("UPDATE threads SET typefully = 'avant'")
+def connexion_posts(con):
+    """Table posts : un tweet long par article et sa réponse (crédit avec le lien). typefully : id du brouillon ; envoye :
+    heure d'envoi (plafond de publications immédiates par heure)."""
+    con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT,"
+                " date TEXT, typefully TEXT, envoye TEXT)")
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'threads'").fetchone():
+        # ancienne table (liste de tweets, 2 déc. 2026) : le crédit, dernier élément avec le lien, devient la réponse
+        for article_id, tweets, *reste in con.execute("SELECT article_id, tweets, statut, date, typefully, envoye FROM threads").fetchall():
+            tweets = [str(x).strip() for x in json.loads(tweets or "[]")]
+            reponse = tweets.pop() if len(tweets) > 1 and URL.search(tweets[-1]) else None
+            con.execute("INSERT OR IGNORE INTO posts VALUES (?,?,?,?,?,?,?)",
+                        (article_id, tags_a_la_fin("\n\n".join(tweets)), reponse, *reste))
+        con.execute("DROP TABLE threads")
         con.commit()
-    except sqlite3.OperationalError:
-        pass  # colonne déjà présente
-    try:  # heure d'envoi à Typefully : plafond de publications immédiates par heure
-        con.execute("ALTER TABLE threads ADD COLUMN envoye TEXT")
-        con.commit()
-    except sqlite3.OperationalError:
-        pass
 
 
 def noter(con, envoi, erreur=None):
@@ -189,13 +199,12 @@ def alertes(con, seuil=3):
 APPATS = re.compile(r"ريتويت|رتويت|أعد التغريد|أعيدوا التغريد|تابعونا|تابع الحساب|فعّلوا التنبيهات")  # appel à l'engagement
 SOURCE = re.compile(r"\([^()\n]{2,80}\)")
 ETIQUETTE = re.compile(r"^[^|\n]{0,30}\|\s*")
-NUMERO = re.compile(r"\n\n\d+/\d+$")
 ENVOYES = "typefully IS NOT NULL AND typefully != 'avant' AND statut NOT LIKE 'bloqu%'"
 
 
 def accroche(texte):
-    """Première ligne d'un tweet, sans l'étiquette (« 🚨 عاجل | ») ni la ponctuation : ce qu'on compare entre deux threads."""
-    return normaliser_titre(ETIQUETTE.sub("", NUMERO.sub("", texte).strip().split("\n")[0]))
+    """Première ligne d'un tweet, sans l'étiquette (« 🚨 عاجل | ») ni la ponctuation : ce qu'on compare entre deux tweets."""
+    return normaliser_titre(ETIQUETTE.sub("", texte.strip().split("\n")[0]))
 
 
 def personnes_citees(texte):
@@ -243,56 +252,52 @@ def meme_nouvelle(ancien, nouveau):
         return True
 
 
-def controler_thread(con, article_id, tweets, officiel=False, direct=()):
-    """Motifs de blocage d'un thread avant envoi ([] : il peut partir). officiel : article du site du club, jamais un doublon
+def controler_post(con, article_id, tweet, officiel=False, direct=()):
+    """Motifs de blocage d'un tweet avant envoi ([] : il peut partir). officiel : article du site du club, jamais un doublon
     (la confirmation officielle part même si la presse a donné la nouvelle avant, ex. Tchouaméni le 19 nov.). direct : tweets
     du direct de conférence, absents de la base : chaque déclaration est un tweet à part, une seule fois (choix du 28 nov.)."""
     motifs = []
-    if longueur(tweets[0]) > LIMITE_LONG or any(longueur(x) > LIMITE for x in tweets[1:]):
+    if longueur(tweet) > LIMITE_LONG:
         motifs.append("tweet trop long")
-    if not SOURCE.search(tweets[0]) and not est_conference(tweets[0]) and not est_liste(tweets[0]) and not est_compo(tweets[0]):
-        motifs.append("source absente du 1er tweet")
-    if tweets[0].lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »
+    if not SOURCE.search(tweet) and not est_conference(tweet) and not est_liste(tweet) and not est_compo(tweet):
+        motifs.append("source absente")
+    if tweet.lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »
         motifs.append("✅ رسميًا hors site du club")
-    if tweets[0].lstrip().startswith("⭐"):  # « ⭐ » = module fanatique (fanatique.md), jamais dans une publication journalistique
+    if tweet.lstrip().startswith("⭐"):  # « ⭐ » = module fanatique (fanatique.md), jamais dans une publication journalistique
         motifs.append("ton fanatique dans une publication journalistique")
-    if any(APPATS.search(x) for x in tweets):
+    if APPATS.search(tweet):
         motifs.append("appel à l'engagement")
-    if est_liste(tweets[0]):  # une seule liste par match, la première COMPLÈTE (publiée deux fois le 23 nov.), même celle du club
-        if convoques(tweets[0]) < 18:  # Foot Mercato, 23 nov. : 8 noms seulement ; la liste complète arrive plus tard
+    recents = f"SELECT article_id, tweet FROM posts WHERE {ENVOYES} AND article_id != ?"
+    if est_liste(tweet):  # une seule liste par match, la première COMPLÈTE (publiée deux fois le 23 nov.), même celle du club
+        if convoques(tweet) < 18:  # Foot Mercato, 23 nov. : 8 noms seulement ; la liste complète arrive plus tard
             return motifs + ["doublon : liste incomplète"]
         deja = next((r[0] for r in con.execute(
-            f"SELECT article_id, tweets FROM threads WHERE {ENVOYES} AND article_id != ?"
-            " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,))
-            if est_liste(json.loads(r[1])[0])), None)
+            recents + " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,)) if est_liste(r[1])), None)
         if deja:
             return motifs + [f"doublon de la liste de l'article {deja}"]
-    if est_fin_match(tweets[0]):
+    if est_fin_match(tweet):
         deja = next((r[0] for r in con.execute(
-            f"SELECT article_id, tweets FROM threads WHERE {ENVOYES} AND article_id != ?"
-            " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,))
-            if est_fin_match(json.loads(r[1])[0])), None)
+            recents + " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,)) if est_fin_match(r[1])), None)
         if deja:
             return motifs + [f"doublon de la fin de match de l'article {deja}"]
         if fin_du_direct(con):  # 28 nov. : « 🏁 نهاية المباراة » du direct à 21:55, El Español « ⏱️ » à 21:56
             return motifs + ["doublon de la fin de match du direct"]
-    if est_compo(tweets[0]):  # une par média : jamais doublon de l'autre journal
+    if est_compo(tweet):  # une par média : jamais doublon de l'autre journal
         return motifs
-    nouvelle = accroche(tweets[0])
-    anciens = [(f"thread de l'article {r[0]}", json.loads(r[1])[0]) for r in con.execute(
-        f"SELECT article_id, tweets FROM threads WHERE {ENVOYES} AND article_id != ?"
-        " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-48 hours')", (article_id,))]
+    nouvelle = accroche(tweet)
+    anciens = [(f"tweet de l'article {r[0]}", r[1]) for r in con.execute(
+        recents + " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-48 hours')", (article_id,))]
     for quoi, ancien in anciens + [("tweet du direct", x) for x in direct]:
-        if not officiel and proche(nouvelle, accroche(ancien)) and meme_nouvelle(ancien, tweets[0]):
+        if not officiel and proche(nouvelle, accroche(ancien)) and meme_nouvelle(ancien, tweet):
             motifs.append(f"doublon du {quoi}")
             break
     return motifs
 
 
 def decouper(con, heures=24):
-    """Fait écrire par Claude les threads des articles récents qui n'en ont pas encore. Retourne le nombre créé."""
-    connexion_threads(con)
-    arts = con.execute("SELECT * FROM articles WHERE id NOT IN (SELECT article_id FROM threads)"
+    """Fait écrire par Claude le tweet des articles récents qui n'en ont pas encore. Retourne le nombre créé."""
+    connexion_posts(con)
+    arts = con.execute("SELECT * FROM articles WHERE id NOT IN (SELECT article_id FROM posts)"
                        " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?) ORDER BY (section = 'actus' OR mode = 'info') DESC, date DESC LIMIT ?",
                        (f"-{heures} hours", CONFIG.get("max_threads", 10))).fetchall()
     if not arts:
@@ -303,17 +308,13 @@ def decouper(con, heures=24):
         reponses, _ = appeler_json(PROMPT.format(regles=REGLES, articles="\n\n".join(blocs)), CONFIG.get("modele_redaction", "sonnet"),
                                    appel=appeler_claude)
     except (ValueError, ErreurClaude) as err:  # JSONDecodeError est un ValueError
-        print(f"  ! threads : pas de réponse utilisable ({err}), repris au prochain passage")
+        print(f"  ! tweets : pas de réponse utilisable ({err}), repris au prochain passage")
         return 0
     par_id = {a["id"]: a for a in arts}
     n = 0
     for r in reponses:
         a = par_id.get(r.get("id")) if isinstance(r, dict) else None
-        tweets = assembler(a, r["tweets"]) if a and isinstance(r.get("tweets"), list) else None  # une chaîne : lettre par lettre
-        if tweets:  # sinon (tweet trop long) : réécrit au prochain passage
-            con.execute("INSERT OR IGNORE INTO threads (article_id, tweets, statut, date) VALUES (?,?,?,?)", (a["id"], json.dumps(tweets, ensure_ascii=False),
-                        "a_envoyer", maintenant().isoformat(timespec="seconds")))
-            n += 1
+        n += bool(a) and enregistrer_post(con, a["id"], a, r.get("tweet"))  # sinon (trop long, absent) : réécrit au prochain passage
     con.commit()
     return n
 
@@ -447,10 +448,10 @@ def commenter(post, texte, jeton):
 
 def conference_entraineur(con, a):
     """Conférence de presse de l'entraîneur ("entraineur" dans config.json, mourinho par défaut), d'après l'étiquette du 1er
-    tweet de son thread : le club la publie en entier sur son site, seule cette version va sur la Page Facebook."""
+    son tweet : le club la publie en entier sur son site, seule cette version va sur la Page Facebook."""
     nom = CONFIG.get("personnes", {}).get(CONFIG.get("entraineur", "mourinho"), {}).get("nom")
-    r = con.execute("SELECT tweets FROM threads WHERE article_id = ?", (a["id"],)).fetchone() if a["mode"] == "conference" else None
-    return bool(nom and r and orateur(json.loads(r[0])[0]) == nom)
+    r = con.execute("SELECT tweet FROM posts WHERE article_id = ?", (a["id"],)).fetchone() if a["mode"] == "conference" else None
+    return bool(nom and r and orateur(r[0]) == nom)
 
 
 PROMPT_RESUME = """Tu prépares pour le compte X « المدريديستا علاء » le résumé quotidien « حصاد ريال مدريد » du {jour}, à partir des articles
@@ -458,12 +459,13 @@ publiés ce jour-là sur son site (liste plus bas).
 Choisis les 3 sujets qui comptent le plus pour un supporter (blessure, composition, résultat, transfert, polémique, opinion forte) ;
 un sujet traité par plusieurs articles ne compte qu'une fois. Varie les médias : à importance comparable, préfère un sujet d'un
 autre journal que les sujets déjà retenus, pour que le résumé ne cite pas trois fois le même.
-Thread de 4 tweets en arabe :
-- Tweet 1 : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les 3 sujets, une ligne vide, « #ريال_مدريد ».
-- Tweets 2 à 4, un sujet chacun : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, une ligne vide, puis la source entre parenthèses :
-  (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée.
-Chaque tweet fait AU MAXIMUM 240 caractères. Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent des articles.
-Réponds UNIQUEMENT avec un tableau JSON des 4 tweets, sans texte avant ni après : ["...", "...", "...", "..."]
+Un seul tweet long en arabe (X Premium) :
+- Début : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les 3 sujets.
+- Puis un paragraphe par sujet, séparés par une ligne vide : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, et la
+  source entre parenthèses en fin de paragraphe : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée.
+- Dernière ligne : « #ريال_مدريد ».
+Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent des articles.
+Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]
 
 ARTICLES
 {articles}
@@ -510,14 +512,13 @@ def resume_du_jour(con, utc=None):
     blocs = [f"- [{a['section']}, {'information' if a['section'] == 'actus' or a['mode'] == 'info' else 'opinion'}] {a['titre']} : {a['chapeau']}"
              f" (média : {a['journal']} ; auteur : {a['auteur_ar'] or a['auteur'] or 'non signé'})" for a in arts]
     try:
-        tweets = [str(x).strip() for x in extraire_json(appeler_claude(PROMPT_RESUME.format(jour=jour, articles="\n".join(blocs)),
-                                                                       CONFIG.get("modele_redaction", "sonnet")))]
-        if not 2 <= len(tweets) <= 5 or any(not x for x in tweets) or longueur("\n\n".join(tweets)) > LIMITE_LONG:
-            raise ValueError(f"thread inutilisable ({len(tweets)} tweets)")
-        posts = [{"text": tags_a_la_fin("\n\n".join(tweets))}]  # un seul tweet long
+        r = extraire_json(appeler_claude(PROMPT_RESUME.format(jour=jour, articles="\n".join(blocs)), CONFIG.get("modele_redaction", "sonnet")))
+        tweet = tags_a_la_fin(r[0].strip())
+        if not 2 <= tweet.count("▪️") <= 5 or longueur(tweet) > LIMITE_LONG:
+            raise ValueError(f"résumé inutilisable ({tweet.count('▪️')} sujets)")
         d = typefully_api("drafts", {"draft_title": f"حصاد ريال مدريد {jour}", "publish_at": "now",
-                                     "platforms": {"x": {"enabled": True, "posts": posts}}})
-    except (OSError, ValueError, KeyError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
+                                     "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}})
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
         detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
         print(f"  ! résumé du jour : envoi impossible ({err}) {detail}, repris au prochain passage")
         noter(con, "Résumé du jour", f"{err} {detail}")
@@ -673,13 +674,13 @@ TYPEFULLY = "https://api.typefully.com/v2/social-sets/{}/"
 
 
 def liens_x(con, max_appels=30):
-    """Adresse sur X de chaque publication Typefully des 3 derniers jours (threads, résumés du jour, unes), relevée une fois
+    """Adresse sur X de chaque publication Typefully des 3 derniers jours (tweets des articles, résumés du jour, unes), relevée une fois
     publiée : elle servira à croiser l'export des statistiques de X (Premium) avec la base. Table liens_x."""
     con.execute("CREATE TABLE IF NOT EXISTS liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         return 0
-    connexion_threads(con)
-    ids = [r[0] for r in con.execute(f"SELECT typefully FROM threads WHERE {ENVOYES} AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-3 days')")]
+    connexion_posts(con)
+    ids = [r[0] for r in con.execute(f"SELECT typefully FROM posts WHERE {ENVOYES} AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-3 days')")]
     for table, colonne in (("resumes", "typefully"), ("unes", "x")):
         if con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             ids += [r[0] for r in con.execute(f"SELECT {colonne} FROM {table} WHERE jour >= date('now', '-3 days')"
@@ -798,14 +799,13 @@ def typefully_image(nom, contenu):
     return None
 
 
-def sans_tweet_de_lien(tweets):
-    """Thread publié tout de suite : X refuse la publication immédiate d'un thread qui contient un lien (403 de Typefully).
-    Le dernier tweet (crédit + lien de la source) est retiré, l'auteur l'ajoute à la main sur X, et le reste est renuméroté.
-    Retourne (tweets, quand) ; si un lien reste ailleurs, le thread entier est programmé 2 minutes plus tard."""
-    reste = [NUMERO.sub("", x) for x in (tweets[:-1] if tweets and URL.search(tweets[-1]) else tweets)]
-    if not reste or any(URL.search(x) for x in reste):
-        return tweets, (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds")
-    return ([f"{x}\n\n{i}/{len(reste)}" for i, x in enumerate(reste, 1)] if len(reste) > 1 else reste), "now"
+def publication_immediate(tweet, reponse):
+    """X refuse la publication immédiate d'un post qui contient un lien (403 de Typefully) : la réponse (crédit + lien de la
+    source) est retirée, l'auteur l'ajoute à la main sur X. Retourne (textes, quand) ; si le tweet lui-même a un lien, tout
+    part 2 minutes plus tard."""
+    if URL.search(tweet):
+        return [x for x in (tweet, reponse) if x], (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds")
+    return [tweet], "now"
 
 
 def orateur(tweet):
@@ -837,17 +837,17 @@ def medias_thread(t, couvertures, dossier_couv):
 
 
 def ecarter(con, article_id, motif):
-    """Thread jamais déposé dans Typefully (« sans ») : rien à relire ni à supprimer à la main."""
-    con.execute("UPDATE threads SET typefully = 'sans', statut = ?, envoye = ? WHERE article_id = ?",
+    """Tweet jamais déposé dans Typefully (« sans ») : rien à relire ni à supprimer à la main."""
+    con.execute("UPDATE posts SET typefully = 'sans', statut = ?, envoye = ? WHERE article_id = ?",
                 (f"bloqué : {motif}", maintenant().isoformat(timespec="seconds"), article_id))
     con.commit()
 
 
 def vers_typefully(con, couvertures, dossier_couv):
-    """Dépose les nouveaux threads dans Typefully, la photo de l'article source sur le 1er tweet (sinon la couverture) :
-    au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
+    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture) et le crédit en
+    réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
     "next-free-slot" dans config.json, sinon en brouillons à publier à la main."""
-    connexion_threads(con)
+    connexion_posts(con)
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         print("  ! Typefully : TYPEFULLY_API_KEY ou typefully_social_set manquant, dépôt ignoré")
         return 0
@@ -865,17 +865,17 @@ def vers_typefully(con, couvertures, dossier_couv):
     hors = set(session.get("vus", [])) - set(session.get("liens", [])) if session else set()  # jugés hors conférence par le direct
     quota_bas = quota_typefully_bas()
     deja_direct = (session.get("tweets") or []) if session else []  # déclarations déjà tweetées par le direct
-    for t in con.execute("SELECT t.article_id, t.tweets, t.date AS cree, a.* FROM threads t JOIN articles a ON a.id = t.article_id"
+    for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
                          " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
-        tweets = json.loads(t["tweets"])
-        conf = t["mode"] == "conference" or est_conference(tweets[0])  # l'étiquette compte aussi : le tri a pu dire « info »
+        tweet, reponse = t["tweet"], t["reponse"]
+        conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
         # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
         recap = bool(conference.RECAP.search(t["lien"] or ""))
         # conférence suivie en direct (conference.py) : ses articles sont tweetés par le direct, l'autre journal est ignoré
         # conférence du Real seulement : « 🎙️ » ou l'entraîneur nommé ; l'adversaire (« 🗣️ ريال سوسيداد », Matarazzo, 1er déc.)
         # n'est jamais dans le direct, il part comme une nouvelle
-        du_real = est_conference(tweets[0]) or CONFIG.get("entraineur", "mourinho") in plat(f"{t['titre_original'] if 'titre_original' in t.keys() else ''} {t['lien']}")
+        du_real = est_conference(tweet) or CONFIG.get("entraineur", "mourinho") in plat(f"{t['titre_original'] if 'titre_original' in t.keys() else ''} {t['lien']}")
         if (suivie or direct or attente) and conf and du_real and t["journal"] in DIRECT and t["lien"] not in hors and not recap:
             if (direct or attente) and (not suivie or (t["journal"] == suivie["journal"] and t["lien"] not in suivie["liens"])):
                 continue  # le direct va le tweeter ; repris après le direct s'il l'a manqué
@@ -884,7 +884,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                 print(f"  Typefully : article {t['article_id']} écarté ({motif})")
                 ecarter(con, t["article_id"], motif)
                 continue
-        elif direct and not est_officiel(t) and not est_liste(tweets[0]) and not est_apres_match(tweets[0]):
+        elif direct and not est_officiel(t) and not est_liste(tweet) and not est_apres_match(tweet):
             # la liste et les déclarations d'après-match (« 🗣️ بعد المباراة ») partent dès qu'elles sortent
             # la conférence d'abord : la file Typefully publie toutes les 5 min, une nouvelle y sortirait au milieu du direct ;
             # retenue, elle part au premier passage après le direct (le récapitulatif du club attend, lui, sa page complète)
@@ -896,9 +896,9 @@ def vers_typefully(con, couvertures, dossier_couv):
                 ecarter(con, t["article_id"], "quota Typefully")
             continue
         if not (est_officiel(t) or recap):  # « officiel » réservé au site du club : la presse passe en خبر au lieu d'être bloquée
-            tweets[0] = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweets[0])  # (arbitre désigné, Defensa Central, 1er déc.)
-        motifs = controler_thread(con, t["article_id"], tweets, est_officiel(t) or recap, deja_direct if conf else ())
-        if est_compo(tweets[0]) and not t["image"]:  # brouillon : l'image de la composition est à choisir à la main
+            tweet = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweet)  # (arbitre désigné, Defensa Central, 1er déc.)
+        motifs = controler_post(con, t["article_id"], tweet, est_officiel(t) or recap, deja_direct if conf else ())
+        if est_compo(tweet) and not t["image"]:  # brouillon : l'image de la composition est à choisir à la main
             motifs.append("image de la composition introuvable")
         doublon = next((m for m in motifs if m.startswith("doublon")), None)
         if doublon:  # confirmé par Claude : pas de brouillon à supprimer à la main
@@ -906,17 +906,19 @@ def vers_typefully(con, couvertures, dossier_couv):
             ecarter(con, t["article_id"], doublon)
             continue
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
-        if quand == "now" and not motifs and not est_liste(tweets[0]) and con.execute(  # la liste n'attend jamais
-                "SELECT count(*) FROM threads WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
+        if quand == "now" and not motifs and not est_liste(tweet) and con.execute(  # la liste n'attend jamais
+                "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
         ).fetchone()[0] >= CONFIG.get("max_publications_heure", 8):
             plafond = True  # reporté au passage suivant, sans être bloqué
             continue
         try:
             # la liste part en texte seul ; le visuel du club a son propre post (visuel_liste)
-            medias = [] if est_liste(tweets[0]) else medias_thread(t, couvertures, dossier_couv)
+            medias = [] if est_liste(tweet) else medias_thread(t, couvertures, dossier_couv)
             if quand == "now" and not motifs:
-                tweets, quand = sans_tweet_de_lien(tweets)
-            posts = [{"text": tw} for tw in tweets]
+                textes, quand = publication_immediate(tweet, reponse)
+            else:
+                textes = [x for x in (tweet, reponse) if x]
+            posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
             if medias:
                 posts[0]["media_ids"] = medias
             titre = (f"⛔ {', '.join(motifs)} | " if motifs else "") + t["titre"]
@@ -925,7 +927,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                 corps["publish_at"] = quand or CONFIG["typefully_publish_at"]
             d = typefully_api("drafts", corps)
         except (OSError, KeyError, ValueError) as err:  # réseau, clé refusée... : repris au prochain passage
-            # Typefully explique son refus dans le corps de la réponse ; un thread refusé ne bloque plus les suivants
+            # Typefully explique son refus dans le corps de la réponse ; un tweet refusé ne bloque plus les suivants
             detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
             print(f"  ! Typefully : envoi impossible pour l'article {t['article_id']} ({err}) {detail}, repris au prochain passage")
             echec = f"{err} {detail}"
@@ -933,14 +935,14 @@ def vers_typefully(con, couvertures, dossier_couv):
         statut = f"bloqué : {', '.join(motifs)}" if motifs else ("immédiat" if quand == "now" else "file")
         if motifs:
             print(f"  ! Typefully : article {t['article_id']} mis en brouillon ({', '.join(motifs)})")
-        con.execute("UPDATE threads SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
+        con.execute("UPDATE posts SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
                     (str(d["id"]), statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
         con.commit()
         n += 1
     if plafond:
         print(f"  ! Typefully : plafond de {CONFIG.get('max_publications_heure', 8)} publications immédiates par heure atteint,"
               " la suite au prochain passage")
-    if n or echec:  # panne seulement si rien n'est passé : un thread refusé seul ne l'est pas
+    if n or echec:  # panne seulement si rien n'est passé : un tweet refusé seul ne l'est pas
         noter(con, "Typefully", None if n else echec)
     return n
 
@@ -1059,7 +1061,7 @@ def jeton_permanent(app_id, app_secret, jeton_court, page):
 
 
 def retirer(con, article_id):
-    """Retire la publication d'un article : supprime le post de la Page Facebook et donne l'adresse du thread X à supprimer
+    """Retire la publication d'un article : supprime le post de la Page Facebook et donne l'adresse du tweet X à supprimer
     à la main (Typefully ne supprime pas un tweet déjà publié). Retourne les lignes à afficher."""
     lignes = []
     connexion_page(con)
@@ -1071,13 +1073,13 @@ def retirer(con, article_id):
             lignes.append(f"Facebook : post {fb[0]} supprimé ({json.load(rep)})")
     else:
         lignes.append("Facebook : aucun post connu pour cet article (publié avant l'enregistrement des numéros, ou jamais publié)")
-    connexion_threads(con)
-    th = con.execute("SELECT typefully FROM threads WHERE article_id = ?", (article_id,)).fetchone()
+    connexion_posts(con)
+    th = con.execute("SELECT typefully FROM posts WHERE article_id = ?", (article_id,)).fetchone()
     if th and th[0] and th[0] != "avant":
         d = typefully_api(f"drafts/{th[0]}")
         lignes.append(f"X : à supprimer à la main : {d.get('x_published_url') or 'pas encore publié, brouillon Typefully ' + th[0]}")
     else:
-        lignes.append("X : aucun thread connu pour cet article")
+        lignes.append("X : aucun tweet connu pour cet article")
     return lignes
 
 

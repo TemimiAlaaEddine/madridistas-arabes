@@ -139,21 +139,34 @@ TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remp
 VISUEL, t.visuel_convocation = t.visuel_convocation, lambda depuis: None  # pas de lecture du fil X du club pendant les tests
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
-th = t.assembler(art, ["فكرة أولى", "فكرة ثانية"])
-assert len(th) == 2 and th[0] == "فكرة أولى\n\nفكرة ثانية" and "خوانما كاستانيو | Marca" in th[1] and "https://marca.com/a" in th[1]
-assert not t.NUMERO.search(th[0]) and not t.URL.search(th[0])  # pas de « i/n », le lien seulement dans la réponse
-assert t.assembler(art, ["🔄 ميركاتو | أ\n\nتفصيل\n\n(ماركا)\n#مبابي #ريال_مدريد", "ب #هاشتاغ_داخل_الجملة", "ج"])[0] == \
+tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
+assert tw == "فكرة أولى\n\nفكرة ثانية" and "خوانما كاستانيو | Marca" in rep and "https://marca.com/a" in rep
+assert not t.URL.search(tw)  # le lien seulement dans la réponse
+assert t.preparer(art, "🔄 ميركاتو | أ\n\nتفصيل\n\n(ماركا)\n#مبابي #ريال_مدريد\n\nب #هاشتاغ_داخل_الجملة\n\nج")[0] == \
     "🔄 ميركاتو | أ\n\nتفصيل\n\n(ماركا)\n\nب #هاشتاغ_داخل_الجملة\n\nج\n\n#مبابي #ريال_مدريد", "tags à la fin du tweet long"
 assert t.tags_a_la_fin("أ\n\n#ريال_مدريد\n\nب\n#ريال_مدريد") == "أ\n\nب\n\n#ريال_مدريد" and t.tags_a_la_fin("أ") == "أ"
-assert t.assembler(art, ["ب" * 290]) is not None  # au-delà de 280 : tweet long
-assert t.assembler(art, ["ب" * (t.LIMITE_LONG + 1)]) is None and t.assembler(art, []) is None
+assert t.preparer(art, "ب" * 290) is not None  # au-delà de 280 : tweet long
+assert t.preparer(art, "ب" * (t.LIMITE_LONG + 1)) is None and t.preparer(art, "") is None
+assert t.preparer(art, ["أ", "ب"]) is None, "une liste (ancien format thread) est refusée, pas recollée"
+# migration : l'ancienne table threads (liste de tweets) devient posts, le crédit avec le lien passe en réponse
+_m = sqlite3.connect(":memory:")
+_m.execute("CREATE TABLE threads (article_id INTEGER PRIMARY KEY, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+_m.executemany("INSERT INTO threads VALUES (?, ?, 'file', 'd', ?, 'e')", [
+    (1, json.dumps(["أ\n#ريال_مدريد", "ب", "📰 AS\n🔗 المصدر: https://as.com/1"]), "7"),  # vrai thread d'avant Premium
+    (2, json.dumps(["🎙️ مؤتمر مورينيو | «x»"]), None)])  # conférence : sans crédit
+t.connexion_posts(_m)
+t.connexion_posts(_m)  # deux fois sans effet
+assert _m.execute("SELECT * FROM posts ORDER BY article_id").fetchall() == [
+    (1, "أ\n\nب\n\n#ريال_مدريد", "📰 AS\n🔗 المصدر: https://as.com/1", "file", "d", "7", "e"),
+    (2, "🎙️ مؤتمر مورينيو | «x»", None, "file", "d", None, "e")]
+assert not _m.execute("SELECT 1 FROM sqlite_master WHERE name = 'threads'").fetchone()
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن"}],
                   [{"lien": "https://ex.com/t", "titre": "T", "auteur": "", "source": "Marca", "pays": "es"}], db)
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
-    t.appeler_claude = lambda prompt, *a: '[{"id": 1, "tweets": ["فكرة"]}, {"id": 99, "tweets": ["x"]}]'
+    t.appeler_claude = lambda prompt, *a: '[{"id": 1, "tweet": "فكرة"}, {"id": 99, "tweet": "x"}]'
     assert t.decouper(con) == 1 and t.decouper(con) == 0  # id inconnu ignoré, pas de second thread
     # Page Facebook : titres en message, lien à part (carte), une seule fois ; articles déjà là au 1er passage ignorés
     t.SECRETS = Path(tmp) / "aucun.json"  # ignore le secrets.json local (vrais jetons)
@@ -241,9 +254,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert con.execute("SELECT image FROM articles WHERE lien = 'https://ex.com/long'").fetchone()[0] == ""
     # conférence de l'entraîneur : la presse ne va pas sur la Page ; la page du club part d'un coup, en français, l'anglais en commentaire
     _club = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026"
-    g.enregistrer([{"id": 1, "section": "actus", "titre": "مورينيو عن فينيسيوس", "texte": "ن", "tweets": ["🎙️ مؤتمر مورينيو | «أ»\n\n(ماركا)"],
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "مورينيو عن فينيسيوس", "texte": "ن", "tweet": "🎙️ مؤتمر مورينيو | «أ»\n\n(ماركا)",
                     "titres_fb": {"fr": "Mourinho sur Vinicius", "en": "Mourinho on Vinicius", "es": "Mourinho sobre Vinicius"}},
-                   {"id": 2, "section": "actus", "titre": "مؤتمر مورينيو قبل سيلتا", "texte": "ن", "tweets": ["🎙️ مؤتمر مورينيو | «ب»\n\n(ريال مدريد)"],
+                   {"id": 2, "section": "actus", "titre": "مؤتمر مورينيو قبل سيلتا", "texte": "ن", "tweet": "🎙️ مؤتمر مورينيو | «ب»\n\n(ريال مدريد)",
                     "titres_fb": {"fr": "La conférence de Mourinho avant le Celta", "en": "Mourinho's press conference before Celta",
                                   "es": "La rueda de prensa de Mourinho", "conf_fr": "▪️ Vinicius : « Il jouera »", "conf_en": "▪️ Vinicius: \"He will play\""}}],
                   [{"lien": "https://www.marca.com/mou-vini", "titre": "Mou: Vinicius", "auteur": "", "source": "Marca", "pays": "es", "type": "conference"},
@@ -277,7 +290,7 @@ con.executemany("INSERT INTO articles VALUES (?, 'actus', 'info', ?, 'c', 'Marca
                 [("2026-11-15T22:30:00", "avant-veille"), ("2026-11-16T10:00:00", "veille"), ("2026-11-16T23:05:00", "aujourd'hui")])
 prompts, envois = [], []
 vrai = (t.appeler_claude, t.typefully_api, t.reglage)
-t.appeler_claude = lambda p, *a: (prompts.append(p), '["📌 حصاد ريال مدريد | 16 نوفمبر", "▪️ خبر\\n\\n(ماركا)"]')[1]
+t.appeler_claude = lambda p, *a: (prompts.append(p), '["📌 حصاد ريال مدريد | 16 نوفمبر\\n\\n#ريال_مدريد\\n\\n▪️ خبر (ماركا)\\n\\n▪️ رأي (آس)"]')[1]
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 7})[1]
 t.reglage = lambda cle: "k"
 t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1
@@ -288,7 +301,14 @@ try:
 finally:
     t.appeler_claude, t.typefully_api, t.reglage = vrai
 assert "veille" in prompts[0] and "avant-veille" not in prompts[0] and "aujourd'hui" not in prompts[0]
-assert envois[0]["publish_at"] == "now" and [p["text"] for p in envois[0]["platforms"]["x"]["posts"]] == ["📌 حصاد ريال مدريد | 16 نوفمبر\n\n▪️ خبر\n\n(ماركا)"]  # un seul tweet long
+assert envois[0]["publish_at"] == "now" and [p["text"] for p in envois[0]["platforms"]["x"]["posts"]] == ["📌 حصاد ريال مدريد | 16 نوفمبر\n\n▪️ خبر (ماركا)\n\n▪️ رأي (آس)\n\n#ريال_مدريد"]  # un seul tweet long, hashtag à la fin
+_vrai = t.appeler_claude
+try:  # un seul sujet : refusé (pas un résumé), repris au passage suivant
+    t.appeler_claude, t.typefully_api, t.reglage = (lambda p, *a: '["📌 حصاد ريال مدريد\\n\\n▪️ خبر"]'), (lambda *a: 1 / 0), (lambda cle: "k")
+    con.execute("DELETE FROM resumes")
+    assert t.resume_du_jour(con, datetime(2026, 11, 16, 23, 10)) == 0
+finally:
+    t.appeler_claude, t.typefully_api, t.reglage = vrai
 con.close()
 print("OK résumé du jour")
 
@@ -359,11 +379,11 @@ t_op = g.texte_complet({**long, "type": "opinion"})
 assert t_op.startswith("د" * 6500) and t_op.endswith("ف" * 1500) and "و" not in t_op
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
-    g.enregistrer([{"id": 1, "section": "actus", "titre": "ع", "texte": "ن", "auteur_ar": "كاتب", "tweets": ["خبر"]}],
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "ع", "texte": "ن", "auteur_ar": "كاتب", "tweet": "خبر"}],
                   [{"lien": "https://ex.com/w", "titre": "T", "auteur": "X", "source": "AS", "pays": "es"}], db)
     con = sqlite3.connect(db)
-    (tw,) = con.execute("SELECT tweets FROM threads").fetchone()
-    assert "خبر" in tw and "https://ex.com/w" in tw and "كاتب | AS" in tw
+    tw, rep = con.execute("SELECT tweet, reponse FROM posts").fetchone()
+    assert tw == "خبر" and "https://ex.com/w" in rep and "كاتب | AS" in rep
     con.close()
 print("OK économies Claude")
 # même info, sources en langues différentes : titre arabe quasi identique -> écarté (cas réel : fils de Casillas, 0,91)
@@ -443,12 +463,12 @@ with tempfile.TemporaryDirectory() as tmp:
         db = Path(tmp) / "a.db"
         assert g.enregistrer_compos(compos, db) == 2 and g.enregistrer_compos(compos, db) == 0, "une par média, une seule fois"
         con = g.connexion(db)
-        lignes = con.execute("SELECT a.titre, a.image, t.tweets FROM articles a JOIN threads t ON t.article_id = a.id ORDER BY a.id").fetchall()
+        lignes = con.execute("SELECT a.titre, a.image, t.tweet FROM articles a JOIN posts t ON t.article_id = a.id ORDER BY a.id").fetchall()
         assert lignes[0][0] == "التشكيلة المتوقعة لريال مدريد أمام ألافيس حسب صحيفة «ماركا»" and lignes[1][0].endswith("«آس»")
-        assert lignes[1][1] == "https://img/onze.jpg" and json.loads(lignes[1][2])[0] == lignes[1][0]
+        assert lignes[1][1] == "https://img/onze.jpg" and lignes[1][2] == lignes[1][0]
         # contrôles : ni « source absente », ni doublon de l'autre journal ; jamais l'étiquette de la composition officielle
-        t.connexion_threads(con)
-        assert t.controler_thread(con, 2, json.loads(lignes[1][2])) == [] and not lignes[0][0].startswith("📋")
+        t.connexion_posts(con)
+        assert t.controler_post(con, 2, lignes[1][2]) == [] and not lignes[0][0].startswith("📋")
         con.close()
         assert g.adversaire({"titre": "Alineación del Real Madrid contra el Betis", "lien": ""}, g.maintenant()) == "", "autre match : sans adversaire"
     finally:
@@ -478,7 +498,7 @@ print("OK conférences")
 # titres FR/EN/ES enregistrés (post Facebook)
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن", "tweets": ["فكرة"],
+    g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن", "tweet": "فكرة",
                     "titres_fb": {"fr": "Mbappé <brille>", "en": "Mbappé shines", "es": "Mbappé brilla", "it": "x"}}],
                   [{"lien": "https://as.com/fb", "titre": "T", "auteur": "", "source": "AS", "pays": "es"}], db)
     con = g.connexion(db)
@@ -489,12 +509,12 @@ print("OK titres Facebook")
 # Typefully : brouillon X avec couverture sur le 1er tweet, threads d'avant l'ajout ignorés, échec réseau repris
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "قديم", "texte": "ن", "tweets": ["قديم"]}],
+    g.enregistrer([{"id": 1, "section": "debats", "titre": "قديم", "texte": "ن", "tweet": "قديم"}],
                   [{"lien": "https://as.com/1", "titre": "T", "auteur": "", "source": "AS", "pays": "es"}], db)
     con = g.connexion(db)
-    con.execute("ALTER TABLE threads DROP COLUMN typefully")  # base d'avant l'ajout de Typefully
-    t.connexion_threads(con)  # ajoute la colonne : le thread existant est marqué « avant »
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "جديد", "texte": "ن", "tweets": ["فكرة (آس)"]}],
+    con.execute("UPDATE posts SET typefully = 'avant'")  # d'avant l'ajout de Typefully (marque gardée par la migration)
+    con.commit()
+    g.enregistrer([{"id": 1, "section": "debats", "titre": "جديد", "texte": "ن", "tweet": "فكرة (آس)"}],
                   [{"lien": "https://as.com/2", "titre": "T", "auteur": "", "source": "AS", "pays": "es"}], db)
     (Path(tmp) / "c.png").write_bytes(b"png")
     appels = []
@@ -510,9 +530,9 @@ with tempfile.TemporaryDirectory() as tmp:
     posts = corps["platforms"]["x"]["posts"]
     assert corps["publish_at"] == "next-free-slot"  # file d'attente : publié seul au prochain créneau
     assert chemin == "drafts" and corps["draft_title"] == "جديد" and posts[0]["media_ids"] == ["article-2-0.jpg"] and len(posts) == 2
-    assert dict(con.execute("SELECT article_id, typefully FROM threads").fetchall()) == {1: "avant", 2: "77"}
+    assert dict(con.execute("SELECT article_id, typefully FROM posts").fetchall()) == {1: "avant", 2: "77"}
     # photo de l'article refusée (pas une image, trop lourde, 403) : la couverture à la place
-    con.execute("UPDATE threads SET typefully = NULL WHERE article_id = 2")
+    con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def refuse(url, i):
         raise ValueError("pas une image")
     t.telecharger_image, appels[:] = refuse, []
@@ -524,17 +544,17 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         couvertures.generer_couvertures = vrai_gen
     assert faites == [False]
-    con.execute("UPDATE threads SET typefully = NULL WHERE article_id = 2")
+    con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def coupe(*a, **k):
         raise OSError("réseau coupé")
     t.typefully_api = coupe
     assert t.vers_typefully(con, {}, Path(tmp)) == 0
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 2").fetchone()[0] is None
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 2").fetchone()[0] is None
     # une nouvelle passe avant les opinions en attente et part tout de suite ; l'opinion garde la file
     t.typefully_api, appels[:] = (lambda chemin, corps=None: appels.append(corps) or {"id": len(appels)}), []
     t.CONFIG["typefully_publish_at_actus"] = "now"
     con.commit()  # libère la base pour enregistrer
-    g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر عاجل", "texte": "ن", "tweets": ["خبر (آس)"]}],
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر عاجل", "texte": "ن", "tweet": "خبر (آس)"}],
                   [{"lien": "https://as.com/3", "titre": "T3", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     try:
         assert t.vers_typefully(con, {2: "c.png", 3: "c.png"}, Path(tmp)) == 2
@@ -543,16 +563,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [c["draft_title"] for c in appels] == ["خبر عاجل", "جديد"] and appels[1]["publish_at"] == "next-free-slot"
     # publiée tout de suite, sans le tweet de crédit qui contient le lien (X refuse la publication immédiate avec lien)
     assert appels[0]["publish_at"] == "now" and [p["text"] for p in appels[0]["platforms"]["x"]["posts"]] == ["خبر (آس)"]
-    assert t.sans_tweet_de_lien(["أ\n\n1/3", "ب\n\n2/3", "📰 AS\n🔗 المصدر: https://as.com/1\n\n3/3"]) == (["أ\n\n1/2", "ب\n\n2/2"], "now")
+    assert t.publication_immediate("أ", "📰 AS\n🔗 المصدر: https://as.com/1") == (["أ"], "now")
+    assert t.publication_immediate("أ", None) == (["أ"], "now")
     from datetime import datetime as dt, timezone as tz
-    tw, quand = t.sans_tweet_de_lien(["انظر https://x.com/a\n\n1/2", "📰 AS\n🔗 https://as.com/1\n\n2/2"])
-    assert tw[0].startswith("انظر") and 60 < (dt.fromisoformat(quand) - dt.now(tz.utc)).total_seconds() <= 120  # lien ailleurs : programmé
-    # un thread refusé (403) ne bloque plus les suivants, et la raison donnée par Typefully est affichée
+    tw, quand = t.publication_immediate("انظر https://x.com/a", "📰 AS\n🔗 https://as.com/1")
+    assert len(tw) == 2 and 60 < (dt.fromisoformat(quand) - dt.now(tz.utc)).total_seconds() <= 120  # lien dans le tweet : programmé
+    # un tweet refusé (403) ne bloque plus les suivants, et la raison donnée par Typefully est affichée
     import contextlib
     import urllib.error
-    con.execute("UPDATE threads SET typefully = NULL WHERE article_id = 2")
+    con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     con.commit()
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "ثالث", "texte": "ن", "tweets": ["فكرة ثالثة (آس)"]}],
+    g.enregistrer([{"id": 1, "section": "debats", "titre": "ثالث", "texte": "ن", "tweet": "فكرة ثالثة (آس)"}],
                   [{"lien": "https://as.com/9", "titre": "T9", "auteur": "", "source": "AS", "pays": "es"}], db)
 
     def refuse_le_premier(chemin, corps=None):
@@ -563,11 +584,11 @@ with tempfile.TemporaryDirectory() as tmp:
     with contextlib.redirect_stdout(sortie):
         assert t.vers_typefully(con, {2: "c.png", 4: "c.png"}, Path(tmp)) == 1
     assert "raison du refus" in sortie.getvalue() and "article 2" in sortie.getvalue()
-    assert con.execute("SELECT typefully FROM threads WHERE article_id = 2").fetchone()[0] is None
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 2").fetchone()[0] is None
     # plafond de publications immédiates par heure : la nouvelle attend le passage suivant, sans être bloquée
-    con.execute("UPDATE threads SET typefully = '88' WHERE article_id = 2")
+    con.execute("UPDATE posts SET typefully = '88' WHERE article_id = 2")
     con.commit()
-    g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر ثان", "texte": "ن", "tweets": ["إصابة جديدة في التدريب (آس)"]}],
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر ثان", "texte": "ن", "tweet": "إصابة جديدة في التدريب (آس)"}],
                   [{"lien": "https://as.com/10", "titre": "T10", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/10'").fetchone()[0]
     t.typefully_api, appels[:] = (lambda chemin, corps=None: appels.append(corps) or {"id": 99}), []
@@ -576,17 +597,17 @@ with tempfile.TemporaryDirectory() as tmp:
         assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 0 and not appels  # une nouvelle est déjà partie il y a moins d'une heure
         # contrôle en échec : simple brouillon, sans date de publication, motif en tête du titre
         t.CONFIG["max_publications_heure"] = 8
-        con.execute("UPDATE threads SET tweets = ? WHERE article_id = ?", (json.dumps(["إصابة جديدة في التدريب! (آس)", "ريتويت"]), aid))
+        con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", ("إصابة جديدة في التدريب! (آس)\n\nريتويت", aid))
         assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1
     finally:
         t.CONFIG.pop("typefully_publish_at_actus")
         t.CONFIG.pop("max_publications_heure")
     assert "publish_at" not in appels[0] and appels[0]["draft_title"].startswith("⛔ appel à l'engagement")
-    assert appels[0]["platforms"]["x"]["posts"][0]["text"] == "إصابة جديدة في التدريب! (آس)"  # « ! » accepté depuis le 21 nov.
-    assert con.execute("SELECT statut FROM threads WHERE article_id = ?", (aid,)).fetchone()[0].startswith("bloqué")
+    assert appels[0]["platforms"]["x"]["posts"][0]["text"].startswith("إصابة جديدة في التدريب! (آس)")  # « ! » accepté depuis le 21 nov.
+    assert con.execute("SELECT statut FROM posts WHERE article_id = ?", (aid,)).fetchone()[0].startswith("bloqué")
     # quota Typefully sous la réserve : l'opinion attend le mois suivant (écartée après 24 h, pas de vieux arriéré), sans envoi
     con.commit()
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "رأي", "texte": "ن", "tweets": ["ماذا ينقص الفريق هذا الموسم؟ (آس)"]}],
+    g.enregistrer([{"id": 1, "section": "debats", "titre": "رأي", "texte": "ن", "tweet": "ماذا ينقص الفريق هذا الموسم؟ (آس)"}],
                   [{"lien": "https://as.com/12", "titre": "T12", "auteur": "", "source": "AS", "pays": "es"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/12'").fetchone()[0]
     t.CONFIG["typefully_reserve"] = 150
@@ -595,10 +616,10 @@ with tempfile.TemporaryDirectory() as tmp:
                                   else appels.append(corps) or {"id": 5}), []
     try:
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
-        assert not appels and con.execute("SELECT typefully FROM threads WHERE article_id = ?", (aid,)).fetchone()[0] is None
-        con.execute("UPDATE threads SET date = '2026-01-01T00:00:00' WHERE article_id = ?", (aid,))
+        assert not appels and con.execute("SELECT typefully FROM posts WHERE article_id = ?", (aid,)).fetchone()[0] is None
+        con.execute("UPDATE posts SET date = '2026-01-01T00:00:00' WHERE article_id = ?", (aid,))
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
-        assert not appels and con.execute("SELECT statut FROM threads WHERE article_id = ?", (aid,)).fetchone()[0] == "bloqué : quota Typefully"
+        assert not appels and con.execute("SELECT statut FROM posts WHERE article_id = ?", (aid,)).fetchone()[0] == "bloqué : quota Typefully"
         t.typefully_api = lambda chemin, corps=None: {"publishing_quota": {"remaining": 400}}
         assert not t.quota_typefully_bas()
     finally:
@@ -607,7 +628,7 @@ with tempfile.TemporaryDirectory() as tmp:
     noms = "▪️ الحراس: " + "، ".join(f"لاعب{i}" for i in range(23))
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن",
-                    "tweets": [f"📝 القائمة | قائمة المباراة\n\n{noms}\n\n#ريال_مدريد_بي_إس_في #دوري_أبطال_أوروبا"]}],
+                    "tweet": f"📝 القائمة | قائمة المباراة\n\n{noms}\n\n#ريال_مدريد_بي_إس_في #دوري_أبطال_أوروبا"}],
                   [{"lien": "https://as.com/11", "titre": "T11", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/11'").fetchone()[0]
     appels[:] = []
@@ -665,39 +686,39 @@ print("OK fenêtre de la convocation")
 
 # contrôles avant envoi : source, appel à l'engagement, doublon (les threads bloqués ne comptent pas)
 con = sqlite3.connect(":memory:")
-t.connexion_threads(con)
+t.connexion_posts(con)
 def envoye(i, accroche, statut="immédiat"):
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date, typefully, envoye) VALUES (?, ?, ?, ?, '1', ?)",
-                (i, json.dumps([f"{accroche}\n\n(ماركا)"]), statut, *[t.maintenant().isoformat(timespec="seconds")] * 2))
-assert t.controler_thread(con, 1, ["📰 خبر | مبابي يعود إلى التدريبات\n\n(ماركا)"]) == []
-assert t.controler_thread(con, 1, ["مبابي يعود إلى التدريبات"]) == ["source absente du 1er tweet"]
-assert t.controler_thread(con, 1, ["🎙️ مؤتمر مورينيو | «نحن جاهزون»"]) == []  # conférence : jamais de source
-assert t.assembler(art, ["🎙️ مؤتمر مورينيو | «نحن جاهزون»", "«الفريق بخير»"]) == ["🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»"]  # ni crédit ni lien
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully, envoye) VALUES (?, ?, ?, ?, '1', ?)",
+                (i, f"{accroche}\n\n(ماركا)", statut, *[t.maintenant().isoformat(timespec="seconds")] * 2))
+assert t.controler_post(con, 1, "📰 خبر | مبابي يعود إلى التدريبات\n\n(ماركا)") == []
+assert t.controler_post(con, 1, "مبابي يعود إلى التدريبات") == ["source absente"]
+assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
+assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"
          "▪️ الدفاع: ميليتاو، هاوسن، ترينت، كوناتي، كوكوريا، كاريراس، روديغر، دمفريز\n"
          "▪️ الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، غولر، برناردو، بيتارش\n"
          "▪️ الهجوم: فينيسيوس، مبابي، إسبي، إبراهيم، ديوماندي\n\nالغائبون: إندريك، ميندي، رودريغو، أسينسيو")
 assert t.convoques(liste) == 23
-assert t.assembler(art, [liste]) == [liste] and t.controler_thread(con, 1, [liste]) == []  # liste : sans source ni crédit
+assert t.preparer(art, liste) == (liste, None) and t.controler_post(con, 1, liste) == []  # liste : sans source ni crédit
 partielle = "📝 القائمة | إندريك خارج القائمة\n\n▪️ الحاضرون: مبابي، فينيسيوس، بيلينغهام، فالفيردي، كورتوا، كوناتي، دمفريز، ديوماندي"
-assert t.controler_thread(con, 1, [partielle]) == ["doublon : liste incomplète"]  # Foot Mercato, 23 nov.
-con.execute("INSERT INTO threads (article_id, tweets, statut, date, typefully, envoye) VALUES (2, ?, 'immédiat', ?, '1', ?)",
-            (json.dumps([liste]), *[t.maintenant().isoformat(timespec="seconds")] * 2))
-assert t.controler_thread(con, 3, [liste.replace("إندريك غائب", "دمفريز حاضر")], officiel=True) == ["doublon de la liste de l'article 2"]
-con.execute("DELETE FROM threads WHERE article_id = 2")
+assert t.controler_post(con, 1, partielle) == ["doublon : liste incomplète"]  # Foot Mercato, 23 nov.
+con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully, envoye) VALUES (2, ?, 'immédiat', ?, '1', ?)",
+            (liste, *[t.maintenant().isoformat(timespec="seconds")] * 2))
+assert t.controler_post(con, 3, liste.replace("إندريك غائب", "دمفريز حاضر"), officiel=True) == ["doublon de la liste de l'article 2"]
+con.execute("DELETE FROM posts WHERE article_id = 2")
 # fin de match : une seule, même si Claude voit un « fait nouveau » (28 nov. : El Español puis Defensa Central)
 envoye(4, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو")
-assert t.controler_thread(con, 5, ["⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في البرنابيو\n\n(ديفينسا سنترال)"]) == ["doublon de la fin de match de l'article 4"]
-con.execute("DELETE FROM threads WHERE article_id = 4")
-assert t.controler_thread(con, 1, ["📰 خبر | زلزال في برنابيو!\n\n(ماركا)"]) == []  # ton libre depuis le 21 nov.
-assert t.controler_thread(con, 1, ["📰 خبر | مبابي يعود\n\n(ماركا)", "ريتويت"]) == ["appel à l'engagement"]
+assert t.controler_post(con, 5, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في البرنابيو\n\n(ديفينسا سنترال)") == ["doublon de la fin de match de l'article 4"]
+con.execute("DELETE FROM posts WHERE article_id = 4")
+assert t.controler_post(con, 1, "📰 خبر | زلزال في برنابيو!\n\n(ماركا)") == []  # ton libre depuis le 21 nov.
+assert t.controler_post(con, 1, "📰 خبر | مبابي يعود\n\n(ماركا)\n\nريتويت") == ["appel à l'engagement"]
 envoye(10, "📰 خبر | مبابي يعود إلى التدريبات الجماعية مع الفريق")
 envoye(11, "📰 خبر | كورتوا يغيب عن مباراة السبت بسبب الإصابة", "bloqué : test")
 meme_nouvelle = t.meme_nouvelle
 t.meme_nouvelle = lambda ancien, nouveau: True  # Claude confirme le doublon
-assert t.controler_thread(con, 12, ["🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)"]) == ["doublon du thread de l'article 10"]
+assert t.controler_post(con, 12, "🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)") == ["doublon du tweet de l'article 10"]
 t.meme_nouvelle = lambda ancien, nouveau: False  # Claude y voit un fait nouveau (Nadal élu à 99,5 % le 21 nov.)
-assert t.controler_thread(con, 12, ["🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)"]) == []
+assert t.controler_post(con, 12, "🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)") == []
 t.meme_nouvelle = meme_nouvelle
 appeler = t.appeler_claude
 for reponse, attendu in (("NOUVEAU", False), ("DOUBLON", True), (t.ErreurClaude("quota"), True)):
@@ -709,8 +730,8 @@ for reponse, attendu in (("NOUVEAU", False), ("DOUBLON", True), (t.ErreurClaude(
     assert t.meme_nouvelle("أ", "ب") is attendu, reponse
 t.appeler_claude = appeler
 t.meme_nouvelle = lambda ancien, nouveau: True
-assert t.controler_thread(con, 12, ["📰 خبر | كورتوا يغيب عن مباراة السبت بسبب الإصابة\n\n(آس)"]) == []  # le bloqué ne compte pas
-assert t.controler_thread(con, 12, ["✅ رسميًا | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(ريال مدريد)"], officiel=True) == []  # confirmation du club
+assert t.controler_post(con, 12, "📰 خبر | كورتوا يغيب عن مباراة السبت بسبب الإصابة\n\n(آس)") == []  # le bloqué ne compte pas
+assert t.controler_post(con, 12, "✅ رسميًا | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(ريال مدريد)", officiel=True) == []  # confirmation du club
 assert t.est_officiel({"lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x"}) and not t.est_officiel({"lien": "https://www.marca.com/x"})
 # faux doublons du 19 nov. : autre joueur, ou mêmes lettres sans les mêmes mots
 assert not t.proche(t.accroche("🔄 ميركاتو | تشواميني يمدد عقده مع ريال مدريد حتى 2032"), t.accroche("🔄 ميركاتو | غولر يمدد عقده مع ريال مدريد حتى 2032"))
@@ -720,7 +741,7 @@ assert t.proche(t.accroche("📰 خبر | زيدان يؤكد غياب مباب�
 assert t.proche(t.accroche("ريال مدريد يراقب المدافع البرازيلي فيتاو لاعب مينيرو"), t.accroche("ريال مدريد يتابع المدافع البرازيلي فيتاو لاعب مينيرو"))
 for i, sujet in ((20, "فالفيردي"), (21, "رودريغو"), (22, "تشواميني")):
     envoye(i, f"🚨 عاجل | إصابة {sujet} في الركبة")
-assert t.controler_thread(con, 23, ["🚨 عاجل | غولر يمدد عقده حتى 2031\n\n(آس)"]) == []  # plus de plafond de 🚨
+assert t.controler_post(con, 23, "🚨 عاجل | غولر يمدد عقده حتى 2031\n\n(آس)") == []  # plus de plafond de 🚨
 con.close()
 print("OK contrôles avant envoi")
 
@@ -728,20 +749,20 @@ print("OK contrôles avant envoi")
 # fois : l'anti-doublon voit aussi les tweets du direct, absents de la base
 assert t.orateur("🎙️ مؤتمر مورينيو | «نص»") == t.orateur("🗣️ مورينيو | «نص آخر»") == "مورينيو" and t.orateur("بلا تسمية") == ""
 con = sqlite3.connect(":memory:")
-t.connexion_threads(con)
+t.connexion_posts(con)
 assert not hasattr(t, "conference_publiee")
 direct = ["🎙️ مؤتمر مورينيو | «لا أريد أحدًا، لا للدخول ولا للخروج»\n\nعن سوق الانتقالات"]
 t.meme_nouvelle = lambda ancien, nouveau: True
-assert t.controler_thread(con, 1, ["🎙️ مؤتمر مورينيو | «لا أريد أحدًا، لا للدخول ولا للخروج»"], direct=direct) == ["doublon du tweet du direct"]
-assert t.controler_thread(con, 1, ["🎙️ مؤتمر مورينيو | «رودريغو لن يلعب أمام أرسنال»"], direct=direct) == [], "autre déclaration : elle part"
+assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «لا أريد أحدًا، لا للدخول ولا للخروج»", direct=direct) == ["doublon du tweet du direct"]
+assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «رودريغو لن يلعب أمام أرسنال»", direct=direct) == [], "autre déclaration : elle part"
 t.meme_nouvelle = meme_nouvelle
 con.close()
 # ✅ réservé au site du club : sinon brouillon (23 nov. : deux listes de la presse « ✅ رسميًا »)
 con = sqlite3.connect(":memory:")
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, mode TEXT, lien TEXT)")
-t.connexion_threads(con)
-assert "✅ رسميًا hors site du club" in t.controler_thread(con, 1, ["✅ رسميًا | قائمة ريال مدريد (فوت ميركاتو)"])
-assert t.controler_thread(con, 1, ["✅ رسميًا | تجديد عقد كورتوا (ريال مدريد)"], officiel=True) == []
+t.connexion_posts(con)
+assert "✅ رسميًا hors site du club" in t.controler_post(con, 1, "✅ رسميًا | قائمة ريال مدريد (فوت ميركاتو)")
+assert t.controler_post(con, 1, "✅ رسميًا | تجديد عقد كورتوا (ريال مدريد)", officiel=True) == []
 con.close()
 print("OK conférences : une déclaration par tweet, et ✅")
 # conférence de l'entraîneur au tri : Marca/AS gardés d'office, les autres journaux écartés
@@ -762,8 +783,8 @@ con = sqlite3.connect(":memory:")
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY)")
 t.connexion_page(con)
 con.execute("INSERT INTO page_facebook VALUES (5, 'd', '42_7')")
-t.connexion_threads(con)
-con.execute("INSERT INTO threads (article_id, tweets, statut, date, typefully) VALUES (5, '[]', 'immédiat', 'd', '88')")
+t.connexion_posts(con)
+con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (5, '', 'immédiat', 'd', '88')")
 supprimes = []
 vrai = (t.urllib.request.urlopen, t.typefully_api, t.reglage)
 t.urllib.request.urlopen = lambda req, timeout=None: (supprimes.append((req.get_method(), req.full_url)), io.BytesIO(b'{"success": true}'))[1]
@@ -775,7 +796,7 @@ try:
 finally:
     t.urllib.request.urlopen, t.typefully_api, t.reglage = vrai
 assert supprimes == [("DELETE", t.GRAPH + "42_7?access_token=k")] and "https://x.com/ElMadridistAlaa/status/1" in lignes[1]
-assert vide[0].startswith("Facebook : aucun post") and vide[1] == "X : aucun thread connu pour cet article"
+assert vide[0].startswith("Facebook : aucun post") and vide[1] == "X : aucun tweet connu pour cet article"
 con.close()
 print("OK retrait")
 
@@ -908,10 +929,10 @@ maintenant_iso = t.maintenant().isoformat(timespec="seconds")
 for i in range(1, 21):
     con.execute("INSERT INTO articles VALUES (?, 'Marca', '', '', 'actus', 'نص', ?, ?, 'https://marca.com/x')",
                 (i, json.dumps({"fr": f"Titre {i}"}), "https://img/x.jpg" if i % 2 else ""))
-t.connexion_threads(con)
+t.connexion_posts(con)
 for i in range(1, 19):
-    con.execute("INSERT INTO threads (article_id, tweets, statut, date, typefully) VALUES (?, ?, ?, ?, ?)",
-                (i, json.dumps([f"تغريدة {i} (ماركا)"]), "bloqué : test" if i == 18 else "immédiat", maintenant_iso, "avant" if i == 17 else "9"))
+    con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (?, ?, ?, ?, ?)",
+                (i, f"تغريدة {i} (ماركا)", "bloqué : test" if i == 18 else "immédiat", maintenant_iso, "avant" if i == 17 else "9"))
 t.connexion_page(con)
 con.execute("DELETE FROM page_facebook")
 for i in (19, 20):
@@ -956,9 +977,9 @@ print("OK /moderation")
 
 # adresses X : relevées une fois publiées (threads envoyés, résumés, unes), une seule fois, ni brouillon bloqué ni une sans le Real
 con = sqlite3.connect(":memory:")
-t.connexion_threads(con)
+t.connexion_posts(con)
 maintenant_iso = t.maintenant().isoformat(timespec="seconds")
-con.executemany("INSERT INTO threads (article_id, tweets, statut, date, typefully) VALUES (?, '[]', ?, ?, ?)",
+con.executemany("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (?, '', ?, ?, ?)",
                 [(1, "immédiat", maintenant_iso, "11"), (2, "bloqué : test", maintenant_iso, "12"), (3, "file", maintenant_iso, "13")])
 con.execute("CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT)")
 con.execute("INSERT INTO resumes VALUES (date('now'), '21')")
@@ -1099,13 +1120,13 @@ for nom in ("Tomás Roncero", "Sid Lowe", "JUAN IGNACIO GARCÍA-OCHOA"):
 with tempfile.TemporaryDirectory() as d:
     db, site = Path(d) / "a.db", Path(d) / "site"
     g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر", "texte": "ن", "auteur": "Agencias", "auteur_ar": "وكالات",
-                    "tweets": ["تغريدة"]}],
+                    "tweet": "تغريدة"}],
                   [{"lien": "https://ser.com/x", "titre": "T", "auteur": "Redacción", "source": "Cadena SER", "pays": "es"}], db)
     con = g.connexion(db)
     assert tuple(con.execute("SELECT auteur, auteur_ar FROM articles").fetchone()) == ("", "")
-    tweets = json.loads(con.execute("SELECT tweets FROM threads").fetchone()[0])
+    (reponse,) = con.execute("SELECT reponse FROM posts").fetchone()
     con.close()
-    assert "📰 Cadena SER" in tweets[-1] and "وكالات" not in tweets[-1]
+    assert "📰 Cadena SER" in reponse and "وكالات" not in reponse
 print("OK auteur = une personne, sinon le journal")
 
 # nom arabe : celui de l'auteur du flux ; si Claude a renvoyé un autre nom latin, son arabe n'est pas repris
@@ -1355,12 +1376,12 @@ print("OK revue des sources")
 import statut
 from datetime import datetime as _dt
 con = sqlite3.connect(":memory:")
-t.connexion_threads(con)
+t.connexion_posts(con)
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT, journal TEXT)")
 con.executemany("INSERT INTO articles (date, section, journal) VALUES (?, ?, ?)",
                 [("2026-11-17T10:00:00", "actus", "Marca"), ("2026-11-16T22:30:00", "actus", "AS"),  # 23 h 30 à Madrid : hier
                  ("2026-11-16T12:00:00", "tactique", "AS")])
-con.executemany("INSERT INTO threads (article_id, tweets, statut, date, typefully) VALUES (?, '[]', ?, ?, ?)",
+con.executemany("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (?, '', ?, ?, ?)",
                 [(1, "immédiat", "2026-11-17T10:05:00", "11"), (2, "bloqué : test", "2026-11-17T10:06:00", "12"),
                  (3, "bloqué : doublon", "2026-11-17T10:07:00", "sans")])  # sans brouillon : rien à relire
 t.noter(con, "Typefully", "erreur 500")
@@ -1670,12 +1691,12 @@ assert calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, [
 _vrai_ld = calendrier.lire_direct
 try:
     _cf = sqlite3.connect(":memory:")
-    t.connexion_threads(_cf)
-    _presse = ["⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو\n\n(إل إسبانيول)"]
+    t.connexion_posts(_cf)
+    _presse = "⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو\n\n(إل إسبانيول)"
     calendrier.lire_direct = lambda: {"2026-11-28T20:00:00": {"cles": ["début", "fin"], "fin_a": commun.maintenant().isoformat(timespec="seconds")}}
-    assert t.controler_thread(_cf, 1, _presse) == ["doublon de la fin de match du direct"]
+    assert t.controler_post(_cf, 1, _presse) == ["doublon de la fin de match du direct"]
     calendrier.lire_direct = lambda: {}
-    assert t.controler_thread(_cf, 1, _presse) == [], "pas de direct : la presse donne la fin"
+    assert t.controler_post(_cf, 1, _presse) == [], "pas de direct : la presse donne la fin"
 finally:
     calendrier.lire_direct = _vrai_ld
 print("OK direct du match : VAR, chiffres, fin")

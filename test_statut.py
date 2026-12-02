@@ -110,7 +110,7 @@ with tempfile.TemporaryDirectory() as tmp:
 import json
 c10 = sqlite3.connect(":memory:")
 c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT)")
-c10.execute("CREATE TABLE threads (article_id INTEGER, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
 c10.execute("CREATE TABLE visuels_convocation (tweet_id TEXT, typefully TEXT, envoye TEXT)")
 for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("AS", "https://as.com/liste", "2026-11-27T12:40:00", "📝 القائمة | 23 لاعبًا", "2026-11-27T12:44:13"),
@@ -118,7 +118,7 @@ for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("Marca", "https://www.marca.com/x-directo.html#link-8193", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
         ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "🗣️ بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
     c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?)", (i, journal, lien, date))
-    c10.execute("INSERT INTO threads VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, json.dumps([tweet], ensure_ascii=False), date, envoye))
+    c10.execute("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, tweet, date, envoye))
 c10.execute("INSERT INTO visuels_convocation VALUES ('1', '2', '2026-11-27T12:51:44')")
 _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
@@ -219,13 +219,13 @@ assert s.type_tweet("التشكيلة المتوقعة لريال مدريد") =
 assert s.motif_court("bloqué : doublon du thread de l'article 813") == "doublon du thread"
 assert s.motif_court("bloqué : quota Typefully") == "quota Typefully"
 c12 = sqlite3.connect(":memory:")
-c12.execute("CREATE TABLE threads (article_id INTEGER, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+c12.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
 c12.execute("CREATE TABLE decisions (date TEXT, phase TEXT, decision TEXT)")
 _now = datetime(2026, 11, 29, 12, 0)
 for i, (tw, st) in enumerate([("🧠 قراءة | a", "file"), ("🔥 نقاش | b", "file"), ("📰 خبر | c", "immédiat"),
-                              ("📰 خبر | d", "bloqué : doublon du thread de l'article 4"), ("📰 خبر | e", "bloqué : doublon du thread de l'article 9")]):
-    c12.execute("INSERT INTO threads VALUES (?, ?, ?, '2026-11-28T10:00:00', ?, '2026-11-28T10:05:00')",
-                (i, json.dumps([tw], ensure_ascii=False), st, "sans" if st.startswith("bloqué") else "1"))
+                              ("📰 خبر | d", "bloqué : doublon du tweet de l'article 4"), ("📰 خبر | e", "bloqué : doublon du tweet de l'article 9")]):
+    c12.execute("INSERT INTO posts VALUES (?, ?, ?, '2026-11-28T10:00:00', ?, '2026-11-28T10:05:00')",
+                (i, tw, st, "sans" if st.startswith("bloqué") else "1"))
 c12.executemany("INSERT INTO decisions VALUES ('2026-11-28T10:00:00', 'POST_MATCH_24H', ?)", [("PUBLISH",), ("IGNORE",), ("IGNORE",)])
 c12.execute("CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT)")
 c12.executemany("INSERT INTO unes VALUES (?, ?, '[]', ?, NULL)", [("2026-11-28", "marca", "31"), ("2026-11-28", "as", "sans"),
@@ -234,10 +234,10 @@ c12.execute("CREATE TABLE resumes (jour TEXT, typefully TEXT)")
 c12.executemany("INSERT INTO resumes VALUES (?, ?)", [("2026-11-28", "40"), ("2026-11-27", "vide")])
 _ct = s.contenu(c12, _now, {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "fin"]}}, [{"debut": "2026-11-28T22:10:00", "tweets": ["x"]}])
 assert _ct["total"] == 3 and _ct["opinions"] == 2 and ("Direct du match", 3) in _ct["types"] and ("Conférence en direct", 1) in _ct["types"], _ct
-assert _ct["ecartes"] == [("doublon du thread", 2)] and _ct["decisions"] == {"POST_MATCH_24H": {"PUBLISH": 1, "IGNORE": 2}}
+assert _ct["ecartes"] == [("doublon du tweet", 2)] and _ct["decisions"] == {"POST_MATCH_24H": {"PUBLISH": 1, "IGNORE": 2}}
 assert ("Unes de Marca et AS", 2) in _ct["types"] and ("Résumé du jour", 1) in _ct["types"], "sans le Real, vide ou trop vieux : pas compté"
 _h = s.contenu_html(_ct)
-assert 'id="contenu"' in _h and "3 threads publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
+assert 'id="contenu"' in _h and "3 tweets publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
 assert "les unes et le résumé du jour" in _h
 
 from datetime import datetime as _dt

@@ -12,13 +12,13 @@ con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
 con.executescript("""
 CREATE TABLE liens_x (typefully TEXT, url TEXT, date TEXT);
-CREATE TABLE threads (article_id INTEGER, typefully TEXT);
+CREATE TABLE posts (article_id INTEGER, typefully TEXT);
 CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT, journal TEXT);
 CREATE TABLE unes (x TEXT);
 INSERT INTO liens_x VALUES ('10', 'https://x.com/ElMadridistAlaa/status/111', '2026-11-21T19:00:00.000Z'),
                            ('11', 'https://x.com/ElMadridistAlaa/status/222', '2026-11-23T08:30:00.000Z'),
                            ('12', 'https://x.com/ElMadridistAlaa/status/333', '2026-11-22T07:00:00.000Z');
-INSERT INTO threads VALUES (1, '10'), (2, '11');
+INSERT INTO posts VALUES (1, '10'), (2, '11');
 INSERT INTO articles VALUES (1, 'actus', 'info', 'Marca'), (2, 'debats', 'opinion', 'AS');
 INSERT INTO unes VALUES ('12');
 """)
