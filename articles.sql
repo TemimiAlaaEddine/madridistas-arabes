@@ -72,6 +72,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
+INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',2,18432,2944);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13652,6 +13653,15 @@ INSERT INTO "articles" VALUES(1155,'2026-12-02T11:19:07','debats','بطاقة ك
 النتيجة في نظره واضحة: ريال مدريد يتلقى بطاقة كل 3,38 مخالفة، مقابل 4,89 كمعدل عام في الليغا و6,21 لبرشلونة. وفي الدوريات الخمسة الكبرى يتصدر الفريق القائمة، يليه هال سيتي (3,67) ثم خيتافي (3,76). وعند توسيع المقارنة إلى 370 فريقًا من 24 دوريًا حتى الأول من ديسمبر 2026، لا يظهر فريق ينال البطاقة بعد مخالفات أقل من الميرينغي.
 
 لكنه لا يستعجل الحكم. 14 مباراة عينة صغيرة من الناحية الإحصائية، ولا يصح بعدُ الجزم بوجود انحياز تحكيمي ضد الفريق. غير أن صدارة قائمة من 370 فريقًا تمنح، بحسبه، بعض السند للشعور بأن الحكام يتشددون مع ريال مدريد في توزيع البطاقات. ويرى أن زيادة عدد المباريات ستسمح بتقدير النسبة بدقة أكبر وبمعرفة هل يستمر النمط.','','','La Galerna','es','https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','resume','[]','','','','لا فريق بين 370 في أوروبا ينال بطاقة بعد مخالفات أقل من ريال مدريد','[{"valeur": "3,38", "libelle": "مخالفة لكل بطاقة لريال مدريد"}, {"valeur": "6,21", "libelle": "مخالفة لكل بطاقة لبرشلونة"}, {"valeur": "370", "libelle": "فريق في 24 دوريًا أوروبيًا"}]','{"fr": "Le Real Madrid reçoit une carte toutes les 3,38 fautes, record européen", "en": "Real Madrid get a card every 3.38 fouls, the lowest ratio in Europe", "es": "El Real Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de Europa"}','https://www.lagalerna.com/wp-content/uploads/2026/12/bellingham-soto-grado-amarilla-alaves.png','[]');
+INSERT INTO "articles" VALUES(1156,'2026-12-02T12:11:02','actus','فيتسل ينتقد كورتوا: «إما أن تكون ملتزمًا أو لا تكون»','غياب حارس ريال مدريد عن دوري الأمم أثار انتقاد زميله السابق في المنتخب. فيتسل لا يشكك في مستواه، لكنه يرفض هذا النوع من الاتفاقات.','انتقد الدولي البلجيكي السابق أكسل فيتسل قرار حارس ريال مدريد تيبو كورتوا عدم المشاركة في دوري الأمم مع بلجيكا، في مقابلة مع «دازن» نُشرت مقتطفات منها يوم الأربعاء، بحسب «كادينا سير».
+
+كان كورتوا قد اتفق مع مدرب المنتخب مارك فان بومّل على الغياب عن دوري الأمم لتوزيع مجهوده البدني، على أن يعود في تصفيات كأس أوروبا. قال فيتسل: «إما أن تكون ملتزمًا مئة في المئة أو لا تكون». وأضاف أنه لو عُرض عليه اتفاق مماثل لرفضه، وأنه لا يؤيد هذا النوع من الترتيبات.
+
+في المقابل، لم يشكك لاعب نيس، الذي أنهى مسيرته الدولية بعد مونديال 2026، في قيمة زميله السابق. وقال إن كورتوا «أفضل حارس لدينا حاليًا، إن لم يكن الأفضل في العالم»، واصفًا الوضع بأنه ليس سهل الإدارة.
+
+وعودة كورتوا لا تضمن له مكانه الأساسي، فقد اعتمد فان بومّل في دوري الأمم على حارس مانشستر يونايتد سينه لامنس، الذي قدّم مباراتين لافتتين أمام إيطاليا وتركيا.
+
+وكان كورتوا قد جدّد عقده مع ريال مدريد قبل أيام حتى 2028. لعب 348 مباراة مع الفريق منذ 2018 وفاز بـ14 لقبًا، وخاض 115 مباراة مع المنتخب البلجيكي.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info','["courtois"]','','','','انتقد فيتسل غياب كورتوا عن دوري الأمم: إما أن تكون ملتزمًا مئة في المئة أو لا تكون','[{"valeur": "348", "libelle": "مباراة بقميص ريال مدريد"}, {"valeur": "14", "libelle": "لقبًا مع ريال مدريد"}, {"valeur": "115", "libelle": "مباراة مع بلجيكا"}]','{"fr": "Witsel critique Courtois : « Soit tu es engagé à 100 %, soit tu ne l''es pas »", "en": "Witsel criticizes Courtois: \"Either you are fully committed or you are not\"", "es": "Witsel critica a Courtois: \"O estás comprometido al cien por ciento o no lo estás\""}','https://cadenaser.com/resizer/v2/Q6B442AV25FG3A3EG7AILM7PTY.jpg?auth=b6aca185c3f9704f20d61de5f26c18c29291e313dda6a40aa447365c48b723f2&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14158,6 +14168,7 @@ INSERT INTO "decisions" VALUES(500,'2026-12-02T11:16:19','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(501,'2026-12-02T11:21:17','PRE_MATCH_24H','https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','La Galerna','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(502,'2026-12-02T11:21:17','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/mourinho-ante-el-mismo-puzle-sin-encajar-de-arbeloa-y-xabi-alonso-tiene-dificultades-para-que-mbappe-y-vinicius-jueguen-juntos-cadena-ser/','Cadena SER','Mourinho, ante el mismo puzle sin encajar de Arbeloa y Xabi Alonso: "Tiene dificultades para que Mbappé y Vinicius jueguen juntos"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(503,'2026-12-02T11:41:13','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','COPE','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(504,'2026-12-02T12:16:07','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Cadena SER','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info',1,2,1,0,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15001,6 +15012,7 @@ INSERT INTO "liens_x" VALUES('12351694','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12351891','https://x.com/ElMadridistAlaa/status/2128066904934015393','2026-12-02T10:01:05.469Z');
 INSERT INTO "liens_x" VALUES('12352560','https://x.com/ElMadridistAlaa/status/2128074730095993187','2026-12-02T10:32:08.379Z');
 INSERT INTO "liens_x" VALUES('12353637','https://x.com/ElMadridistAlaa/status/2128088041629847593','2026-12-02T11:25:04.869Z');
+INSERT INTO "liens_x" VALUES('12354816','https://x.com/ElMadridistAlaa/status/2128101022128341347','2026-12-02T12:16:36.884Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15791,6 +15803,7 @@ INSERT INTO "page_facebook" VALUES(1149,'2026-12-02T09:02:22','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1150,'2026-12-02T09:02:32','1443899325477551_122118197181544862');
 INSERT INTO "page_facebook" VALUES(1152,'2026-12-02T09:46:36','1443899325477551_122118224313544862');
 INSERT INTO "page_facebook" VALUES(1154,'2026-12-02T10:32:10','1443899325477551_122118248403544862');
+INSERT INTO "page_facebook" VALUES(1156,'2026-12-02T12:16:39','1443899325477551_122118309441544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37074,6 +37087,18 @@ INSERT INTO "posts" VALUES(1155,'🔥 نقاش | لا غالرنا | هل يعا
 
 ما رأيكم؟ 👇','📰 La Galerna
 🔗 المصدر: https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','file','2026-12-02T11:21:41','12353637','2026-12-02T11:21:50');
+INSERT INTO "posts" VALUES(1156,'🎤 مقابلة | دازن | فيتسل: «إما أن تكون ملتزمًا مئة في المئة أو لا تكون»
+
+الدولي البلجيكي السابق أكسل فيتسل ينتقد غياب كورتوا عن دوري الأمم، قبل عودته المنتظرة في تصفيات كأس أوروبا.
+
+الاتفاق كان بين كورتوا والمدرب فان بومّل لتوزيع مجهود الحارس. يقول فيتسل إنه لو عُرض عليه الأمر لرفض، ولا يؤيد هذا النوع من الترتيبات.
+
+لكنه لا يشكك في مستوى زميله السابق: كورتوا «أفضل حارس لدينا حاليًا، إن لم يكن الأفضل في العالم».
+
+وعودته لا تضمن له الأساسية، فقد اعتمد فان بومّل في دوري الأمم على لامنس، حارس مانشستر يونايتد.
+
+#كورتوا #ريال_مدريد','📰 Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','immédiat','2026-12-02T12:16:30','12354816','2026-12-02T12:16:35');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39821,4 +39846,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/verrader-van-het-l
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/mourinho-ante-el-mismo-puzle-sin-encajar-de-arbeloa-y-xabi-alonso-tiene-dificultades-para-que-mbappe-y-vinicius-jueguen-juntos-cadena-ser/','Mourinho, ante el mismo puzle sin encajar de Arbeloa y Xabi Alonso: "Tiene dificultades para que Mbappé y Vinicius jueguen juntos"','2026-12-02T11:21:17');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','2026-12-02T11:21:41');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','2026-12-02T11:41:13');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','2026-12-02T12:16:30');
 COMMIT;
