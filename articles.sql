@@ -75,7 +75,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
-INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',5,43060,6464);
+INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',6,48412,6468);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14270,6 +14270,7 @@ INSERT INTO "decisions" VALUES(532,'2026-12-02T15:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(533,'2026-12-02T15:21:16','PRE_MATCH_24H','https://as.com/futbol/internacional/vinicius-un-messi-para-brasil-f202612-n/','AS','Vinicius, un ‘Messi’ para Brasil',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(534,'2026-12-02T15:21:16','PRE_MATCH_24H','https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','AS','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(535,'2026-12-02T15:26:01','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','AS','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(536,'2026-12-02T15:32:14','PRE_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/02/compra-tus-entradas-athletic-bilbao-vs-real-madrid.html','Marca','Compra tus entradas para el Athletic Bilbao vs Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40132,4 +40133,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-gano-4-1-
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vinicius-un-messi-para-brasil-f202612-n/','Vinicius, un ‘Messi’ para Brasil','2026-12-02T15:21:16');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV','2026-12-02T15:21:16');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','2026-12-02T15:26:23');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/02/compra-tus-entradas-athletic-bilbao-vs-real-madrid.html','Compra tus entradas para el Athletic Bilbao vs Real Madrid','2026-12-02T15:32:14');
 COMMIT;
