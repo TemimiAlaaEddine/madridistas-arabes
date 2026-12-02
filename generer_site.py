@@ -153,7 +153,6 @@ Pour chaque article ci-dessous :
    Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet.
    Si l'article rapporte surtout l'avis d'un commentateur (radio, télévision, podcast, entretien) plutôt que celui de son auteur, mets ce commentateur dans "auteur"/"auteur_ar", présente l'avis comme le sien, et indique en "via" le média où il s'est exprimé, en arabe (ex. : راديو ماركا). Sinon laisse "via" vide.
 6. Liste les personnes dont parle l'article, la principale en premier, uniquement parmi ces clés : {personnes}
-   "sujet" : la clé de la personne dont l'article parle principalement, seulement si elle est dans cette liste ; sinon "" (ex. : article centré sur un joueur absent de la liste, ou sur le club en général).
 7. "citation" : la phrase la plus forte de ton texte arabe (idée centrale ou formule marquante), 8 à 20 mots, sans guillemets. Pour une information : le fait principal en une phrase.
 8. "chiffres" : seulement si l'article repose sur des chiffres marquants (statistiques, montants, records), jusqu'à 3 objets {{"valeur": "100", "libelle": "هدف بقميص ريال مدريد"}} : valeur courte (ex. "61,3%", "180 م€"), libellé arabe de 2 à 6 mots, tirés du texte. Sinon [].
 9. "tweet" : le tweet X (Twitter) tiré de l'article (ton texte arabe et, pour une opinion, le texte source, plus complet), pour le compte « المدريديستا علاء » :
@@ -163,7 +162,7 @@ Pour chaque article ci-dessous :
 
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
-[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "sujet": "mbappe", "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "es": "..."}}, "faits": []}}]
+[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "es": "..."}}, "faits": []}}]
 Si aucun article ne convient, réponds [].
 
 DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
@@ -475,7 +474,7 @@ def enregistrer(reponses, items, chemin=DB):
             (it.get("publie") or now, section, r["titre"], r.get("chapeau", ""), r["texte"], auteur, auteur_ar,
              journal(it), it.get("pays"), it["lien"], it["titre"], "traduction" if it.get("autorise") else "conference" if it.get("type") == "conference"
              else "info" if it.get("type") == "info" else "resume",
-             json.dumps(personnes), via, rapporteur, r.get("sujet") if r.get("sujet") in PERSONNES else "",
+             json.dumps(personnes), via, rapporteur, "",  # sujet : plus demandé à Claude (servait aux pages joueurs du site)
              str(r.get("citation") or "")[:200], json.dumps(chiffres_valides(r.get("chiffres")), ensure_ascii=False),
              # adresse entière ou rien : coupée à 500 caractères (HLN, 28 nov.), Facebook la refusait et bloquait la Page 5 h
              json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "", img if len(img := str(it.get("image") or "")) <= 2000 else "",

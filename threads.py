@@ -44,7 +44,7 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste après le détail et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
   section debats et autres opinions : « 🔥 نقاش | » avec une vraie question en accroche, et le tweet finit, sur sa propre ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
-- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : ليكيب. La source est donnée une seule fois, en ligne 1 : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر »), la liste des convoqués (« 📝 القائمة ») et toute déclaration autour d'un match (« 🗣️ », avant ou après le match) n'ont aucune source : ligne 1 avec un seul « | », sans média cité (choix de l'utilisateur, 2026-11-23 et 2026-12-02). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
+- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : ليكيب. La source est donnée une seule fois, en ligne 1 : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر »), la liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ », avant ou après le match), le résultat (« ⏱️ نهاية المباراة ») et la composition officielle (« 📋 التشكيلة ») n'ont aucune source : ligne 1 avec un seul « | », sans média cité (choix de l'utilisateur, 2026-11-23 et 2026-12-02). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
 - Longueur : pour une information, le début du tweet et un ou deux paragraphes au plus ; pour une opinion, trois à sept paragraphes ; pour une conférence de presse rapportée par Marca ou AS (le direct : un article par déclaration), seulement « 🎙️ مؤتمر [nom] | » et la déclaration forte que l'article met en avant entre «», ligne vide, la question du journaliste traduite exactement si le texte la donne (sinon une phrase de contexte : le match, le sujet), puis la réponse traduite exactement entre «», puis les hashtags ; pour la conférence complète (le récapitulatif : page du site du club, ou article marqué « Mode : conférence complète », tiré du direct de Marca ou d'AS), au moins 4 déclarations fortes et sans plafond, un paragraphe chacune : la question du journaliste traduite exactement telle que le texte la donne, puis la réponse traduite exactement entre «» ; une question que le texte ne donne pas n'est jamais inventée, et la suite d'une même réponse reste sous sa question. Conférence de presse (choix de l'utilisateur, 2026-11-23) : traduction exacte des questions et des réponses, sans les résumer ni les couper.
 - Pas de lien, pas de numérotation (« 1/3 »), aucun hashtag en dehors de la dernière ligne, pas d'intertitre « ## », aucun émoji en dehors de ceux prévus ci-dessus.
 - N'ajoute aucun fait ni avis absent du texte. Pas d'exagération ni de point d'exclamation."""
@@ -162,15 +162,6 @@ def connexion_posts(con):
     heure d'envoi (plafond de publications immédiates par heure)."""
     con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT,"
                 " date TEXT, typefully TEXT, envoye TEXT)")
-    if con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'threads'").fetchone():
-        # ancienne table (liste de tweets, 2 déc. 2026) : le crédit, dernier élément avec le lien, devient la réponse
-        for article_id, tweets, *reste in con.execute("SELECT article_id, tweets, statut, date, typefully, envoye FROM threads").fetchall():
-            tweets = [str(x).strip() for x in json.loads(tweets or "[]")]
-            reponse = tweets.pop() if len(tweets) > 1 and URL.search(tweets[-1]) else None
-            con.execute("INSERT OR IGNORE INTO posts VALUES (?,?,?,?,?,?,?)",
-                        (article_id, tags_a_la_fin("\n\n".join(tweets)), reponse, *reste))
-        con.execute("DROP TABLE threads")
-        con.commit()
 
 
 def noter(con, envoi, erreur=None):
@@ -259,7 +250,8 @@ def controler_post(con, article_id, tweet, officiel=False, direct=()):
     motifs = []
     if longueur(tweet) > LIMITE_LONG:
         motifs.append("tweet trop long")
-    sans_source = est_conference(tweet) or tweet.lstrip().startswith("🗣️")  # propos publics autour d'un match (choix du 2 déc.)
+    # propos publics autour d'un match, score et composition officielle : rien à sourcer (choix du 2 déc.)
+    sans_source = est_conference(tweet) or tweet.lstrip().startswith(("🗣️", "⏱️", "📋"))
     if not SOURCE.match(tweet.strip()) and not sans_source and not est_liste(tweet) and not est_compo(tweet):
         motifs.append("source absente")
     if tweet.lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »

@@ -148,18 +148,6 @@ assert t.tags_a_la_fin("أ\n\n#ريال_مدريد\n\nب\n#ريال_مدريد")
 assert t.preparer(art, "ب" * 290) is not None  # au-delà de 280 : tweet long
 assert t.preparer(art, "ب" * (t.LIMITE_LONG + 1)) is None and t.preparer(art, "") is None
 assert t.preparer(art, ["أ", "ب"]) is None, "une liste (ancien format thread) est refusée, pas recollée"
-# migration : l'ancienne table threads (liste de tweets) devient posts, le crédit avec le lien passe en réponse
-_m = sqlite3.connect(":memory:")
-_m.execute("CREATE TABLE threads (article_id INTEGER PRIMARY KEY, tweets TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
-_m.executemany("INSERT INTO threads VALUES (?, ?, 'file', 'd', ?, 'e')", [
-    (1, json.dumps(["أ\n#ريال_مدريد", "ب", "📰 AS\n🔗 المصدر: https://as.com/1"]), "7"),  # vrai thread d'avant Premium
-    (2, json.dumps(["🎙️ مؤتمر مورينيو | «x»"]), None)])  # conférence : sans crédit
-t.connexion_posts(_m)
-t.connexion_posts(_m)  # deux fois sans effet
-assert _m.execute("SELECT * FROM posts ORDER BY article_id").fetchall() == [
-    (1, "أ\n\nب\n\n#ريال_مدريد", "📰 AS\n🔗 المصدر: https://as.com/1", "file", "d", "7", "e"),
-    (2, "🎙️ مؤتمر مورينيو | «x»", None, "file", "d", None, "e")]
-assert not _m.execute("SELECT 1 FROM sqlite_master WHERE name = 'threads'").fetchone()
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن"}],
@@ -699,6 +687,8 @@ assert t.controler_post(con, 1, "🗣️ بعد المباراة | فالفير�
 assert t.controler_post(con, 1, "🗣️ ألافيس | كيكي: «سنقاتل»") == []
 assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد البقاء»") == ["source absente"]
 assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
+assert t.controler_post(con, 1, "📋 التشكيلة | كورتوا، كارفاخال، روديغر") == []  # composition officielle : rien à sourcer
+assert t.controler_post(con, 1, "⏱️ نهاية المباراة | ريال مدريد 2-0 خيتافي") == []  # score : rien à sourcer
 assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
 assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"

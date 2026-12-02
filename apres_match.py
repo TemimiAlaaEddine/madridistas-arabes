@@ -4,8 +4,8 @@
 Usage : python apres_match.py            (analyse le match fini, s'il y en a un)
         python apres_match.py --a-faire  (affiche le match à analyser, ou rien : le workflow n'installe Claude Code que si besoin)
 Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 2 h 30 après le coup d'envoi, Claude Code lance /match en
-mode automatique et écrit le thread et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
-Typefully (sans date : le thread, puis un brouillon par joueur, relus et publiés à la main ; choix du 29 nov.). Les observations que
+mode automatique et écrit l'analyse et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
+Typefully (sans date : l'analyse en un tweet long, puis un brouillon par joueur, relus et publiés à la main ; choix du 29 nov.). Les observations que
 l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
 Heure pas encore fixée : on attend 23 h 30 UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
@@ -33,15 +33,15 @@ ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
 OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
 CONSIGNE = ("/match --date {date}\n\nMode automatique (GitHub Actions) : personne ne répond. Lance `python match.py --date {date}`. "
-            "Thread X en arabe, construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes tirées des périodes et des phases) et 3 de /match. Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
+            "Un seul tweet long X en arabe, écrit comme un texte suivi (jamais une suite de tweets), construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes tirées des périodes et des phases) et 3 de /match. Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
             "dépose rien dans Typefully : écris seulement le fichier dans scripts/ (étape 4). Forme du fichier : le titre « # … » "
-            "et une ligne de contexte, puis une ligne « --- », puis les paragraphes séparés par des lignes « --- » (sans numérotation ; ils seront réunis en un seul tweet long),"
+            "et une ligne de contexte, puis une ligne « --- », puis les paragraphes du tweet séparés par des lignes « --- » (sans numérotation ; ils seront réunis en un seul tweet long), "
             "puis les sections « ## » (accroches, hashtags, sources). Graphiques : match.py en liste quelques-uns (chemin et "
-            "contenu) ; places-en 2 à 4 dans le thread, chacun sur sa propre ligne « [graphique: <chemin>] » à la fin du tweet "
+            "contenu) ; places-en 2 à 4 dans l'analyse, chacun sur sa propre ligne « [graphique: <chemin>] » à la fin du paragraphe "
             "dont il illustre le propos (un par paragraphe ; tous seront joints au tweet long). "
             "Écris aussi les tweets joueurs (étape 4 de /match, un tweet par joueur de la sélection de l'étape 6) dans "
             "scripts/<date>-joueurs-<adversaire>.md, même forme, posts longs de 500 à 1 000 caractères, avec la photo du joueur (ligne « [photo: <chemin>] », étape 4 de /match). "
-            "Termine ta réponse par les lignes « JOUEURS: scripts/<nom>.md » puis « FICHIER: scripts/<nom>.md » (le thread).")
+            "Termine ta réponse par les lignes « JOUEURS: scripts/<nom>.md » puis « FICHIER: scripts/<nom>.md » (l'analyse).")
 GRAPHIQUE = re.compile(r"^\[(?:graphique|photo):\s*([^\]]+?)\s*\]\s*$", re.M)  # photo : celle du joueur (tweets joueurs)
 
 
@@ -113,7 +113,7 @@ def lire_sortie(stdout):
 
 
 def analyser(m, observations=None, conso=None):
-    """Lien du brouillon Typefully du thread d'analyse (avec les observations de l'utilisateur s'il en a donné avant, sinon
+    """Lien du brouillon Typefully de l'analyse (avec les observations de l'utilisateur s'il en a donné avant, sinon
     sans ; choix du 29 nov. : toujours en brouillon, comme les tweets joueurs), ou ValueError avec la raison de l'échec.
     conso : dict rempli avec la consommation de Claude, même en cas d'échec (les tokens sont dépensés)."""
     exe = shutil.which("claude")
@@ -155,7 +155,7 @@ def joindre(post, chemins):
 
 
 def deposer_joueurs(m, sortie):
-    """Un brouillon Typefully par tweet joueur (sans numérotation ni date) ; jamais bloquant : le thread est déjà déposé."""
+    """Un brouillon Typefully par tweet joueur (sans numérotation ni date) ; jamais bloquant : l'analyse est déjà déposée."""
     f = re.search(r"JOUEURS:\s*(scripts/[^\s`*]+\.md)", sortie)
     if not f:
         return " ; tweets joueurs : fichier absent"
