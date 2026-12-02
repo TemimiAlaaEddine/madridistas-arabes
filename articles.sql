@@ -77,7 +77,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
-INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',6,48958,3592);
+INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',7,54428,3716);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14319,6 +14319,7 @@ INSERT INTO "decisions" VALUES(549,'2026-12-02T17:06:04','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(550,'2026-12-02T17:16:21','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-ante-real-sociedad-liga-20261202051500-nt.html','ABC','Alineación confirmada del Real Madrid ante la Real Sociedad para el partido de LaLiga hoy',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(551,'2026-12-02T17:21:04','PRE_MATCH_24H','https://as.com/futbol/videos/mariano-responde-a-los-que-le-acusaban-de-quedarse-en-el-madrid-por-dinero-ojo-a-lo-que-revela-sobre-una-oferta-f202612-v/','AS','Mariano responde a los que le acusaban de quedarse en el Madrid por dinero: ojo a lo que revela sobre una oferta','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(552,'2026-12-02T17:31:28','PRE_MATCH_24H','https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Foot Mercato','Booba cartonne Kylian Mbappé sur ses origines algériennes','info',1,1,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(553,'2026-12-02T17:36:14','PRE_MATCH_24H','https://www.lequipe.fr/Football/match-direct/championnat-d-espagne/2026-2027/real-sociedad-real-madrid-live/693305#at_medium=RSS_feeds','L''Equipe','Les compos de Real Sociedad - Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40255,4 +40256,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116192/real-sociedad-vs
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-ante-real-sociedad-liga-20261202051500-nt.html','Alineación confirmada del Real Madrid ante la Real Sociedad para el partido de LaLiga hoy','2026-12-02T17:16:21');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mariano-responde-a-los-que-le-acusaban-de-quedarse-en-el-madrid-por-dinero-ojo-a-lo-que-revela-sobre-una-oferta-f202612-v/','Mariano responde a los que le acusaban de quedarse en el Madrid por dinero: ojo a lo que revela sobre una oferta','2026-12-02T17:21:10');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Booba cartonne Kylian Mbappé sur ses origines algériennes','2026-12-02T17:31:53');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/match-direct/championnat-d-espagne/2026-2027/real-sociedad-real-madrid-live/693305#at_medium=RSS_feeds','Les compos de Real Sociedad - Real Madrid','2026-12-02T17:36:14');
 COMMIT;
