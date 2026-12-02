@@ -70,7 +70,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
-INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',5,33185,4302);
+INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14144,6 +14144,7 @@ INSERT INTO "decisions" VALUES(492,'2026-12-02T10:26:10','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(493,'2026-12-02T10:31:30','PRE_MATCH_24H','https://www.lagalerna.com/podemos-dejar-de-sufrir-por-la-liga-negreira/','La Galerna','Podemos dejar de sufrir por la Liga Negreira','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(494,'2026-12-02T10:31:30','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Cadena SER','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(495,'2026-12-02T10:51:26','PRE_MATCH_24H','https://www.hln.be/primera-division/nadat-zijn-lief-ester-exposito-huilbaby-werd-genoemd-real-spits-kylian-mbappe-belandt-in-open-oorlog-met-populaire-spaanse-streamer~ac91b985/','HLN','Nadat zijn lief Ester Expósito “huilbaby” werd genoemd: Real-spits Kylian Mbappé belandt in open oorlog met populaire Spaanse streamer',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(496,'2026-12-02T10:56:33','PRE_MATCH_24H','https://www.relevo.com/futbol/barca-atletico-real-sociedad-real-madrid-la-jornada-adelantada-que-puede-dejar-media-liga-vista-para-sentencia.html','Relevo','Barça-Atlético Real Sociedad-Real Madrid, la jornada adelantada que puede dejar media Liga vista para sentencia','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39784,4 +39785,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/podemos-dejar-de-sufrir-por-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','2026-12-02T10:32:01');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Inquietude-ou-simple-coup-de-mou-pourquoi-aurelien-tchouameni-a-ete-remplace-a-la-mi-temps-des-deux-derniers-matches-du-real-madrid/1747798#at_medium=RSS_feeds','Inquiétude ou simple coup de mou : pourquoi Aurélien Tchouaméni a été remplacé à la mi-temps des deux derniers matches du Real Madrid','2026-12-02T10:32:01');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/nadat-zijn-lief-ester-exposito-huilbaby-werd-genoemd-real-spits-kylian-mbappe-belandt-in-open-oorlog-met-populaire-spaanse-streamer~ac91b985/','Nadat zijn lief Ester Expósito “huilbaby” werd genoemd: Real-spits Kylian Mbappé belandt in open oorlog met populaire Spaanse streamer','2026-12-02T10:51:26');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/barca-atletico-real-sociedad-real-madrid-la-jornada-adelantada-que-puede-dejar-media-liga-vista-para-sentencia.html','Barça-Atlético Real Sociedad-Real Madrid, la jornada adelantada que puede dejar media Liga vista para sentencia','2026-12-02T10:56:33');
 COMMIT;
