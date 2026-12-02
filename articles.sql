@@ -83,7 +83,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
 INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',11,90435,12479);
 INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
-INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',3,28481,1581);
+INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',4,34633,1786);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14533,6 +14533,7 @@ INSERT INTO "decisions" VALUES(654,'2026-12-02T23:01:40','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(655,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116209/player-ratings-real-sociedad-0-4-real-madrid','Managing Madrid','Player Ratings: Real Sociedad 0–4 Real Madrid','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(656,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.footmercato.net/a3680050810641869107-real-madrid-jose-mourinho-a-encore-clashe-les-arbitres','Foot Mercato','Real Madrid : José Mourinho a encore clashé les arbitres','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(657,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-vainqueur-du-choc-face-a-l-atletico-de-madrid-avec-un-lamine-yamal-decisif-le-real-relegue-a-six-points/1748072#at_medium=RSS_feeds','L''Equipe','Le FC Barcelone vainqueur du choc face à l''Atlético de Madrid avec un Lamine Yamal décisif, le Real relégué à six points',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(658,'2026-12-02T23:11:05','POST_MATCH_24H','https://www.marca.com/radio/2026/12/02/kaka-irrumpe-operacion-endrick-le-llamado-explicarle-proyecto-milan.html','Marca','Kaká irrumpe en la operación Endrick: “Le ha llamado para explicarle el proyecto del Milan”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40797,4 +40798,5 @@ INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/e
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116209/player-ratings-real-sociedad-0-4-real-madrid','Player Ratings: Real Sociedad 0–4 Real Madrid','2026-12-02T23:01:40');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-vainqueur-du-choc-face-a-l-atletico-de-madrid-avec-un-lamine-yamal-decisif-le-real-relegue-a-six-points/1748072#at_medium=RSS_feeds','Le FC Barcelone vainqueur du choc face à l''Atlético de Madrid avec un Lamine Yamal décisif, le Real relégué à six points','2026-12-02T23:01:40');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3680050810641869107-real-madrid-jose-mourinho-a-encore-clashe-les-arbitres','Real Madrid : José Mourinho a encore clashé les arbitres','2026-12-02T23:01:45');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/kaka-irrumpe-operacion-endrick-le-llamado-explicarle-proyecto-milan.html','Kaká irrumpe en la operación Endrick: “Le ha llamado para explicarle el proyecto del Milan”','2026-12-02T23:11:05');
 COMMIT;
