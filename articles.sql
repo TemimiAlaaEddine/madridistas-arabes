@@ -68,7 +68,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
-INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',3,22666,3074);
+INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',4,27306,3078);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14089,6 +14089,7 @@ INSERT INTO "decisions" VALUES(474,'2026-12-02T07:51:16','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(475,'2026-12-02T08:01:44','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Marca','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(476,'2026-12-02T08:01:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/valverde-marca-mas-goles-en-champions-en-liga-anota-en-europa-cada-127-minutos-en-espana-cada-1014_347317_102.html','Defensa Central','Valverde marca más goles en Champions que en la Liga: anota en Europa cada 127 minutos y en España cada 1.014','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(477,'2026-12-02T08:05:56','PRE_MATCH_24H','https://www.footmercato.net/a5579464686123974651-la-nouvelle-provocation-du-streamer-espagnol-a-kylian-mbappe','Foot Mercato','La nouvelle provocation du streamer espagnol à Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(478,'2026-12-02T08:11:08','PRE_MATCH_24H','https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','HLN','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39598,4 +39599,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/neymar-desvela-como-se-ro
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-marca-mas-goles-en-champions-en-liga-anota-en-europa-cada-127-minutos-en-espana-cada-1014_347317_102.html','Valverde marca más goles en Champions que en la Liga: anota en Europa cada 127 minutos y en España cada 1.014','2026-12-02T08:01:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','2026-12-02T08:02:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5579464686123974651-la-nouvelle-provocation-du-streamer-espagnol-a-kylian-mbappe','La nouvelle provocation du streamer espagnol à Kylian Mbappé','2026-12-02T08:05:56');
+INSERT INTO "vus" VALUES('https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?','2026-12-02T08:11:08');
 COMMIT;
