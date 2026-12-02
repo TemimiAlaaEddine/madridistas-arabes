@@ -74,7 +74,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
-INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',6,56730,9702);
+INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',8,76130,12399);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13707,6 +13707,13 @@ INSERT INTO "articles" VALUES(1163,'2026-12-02T14:10:26','actus','ماستانت
 ويُذكر أن إندريك قد يغادر الفريق، لكن مورينيو يريد الاعتماد عليه حتى نهاية الموسم. وسواء رحل البرازيلي أم بقي، سيواصل ماستانتونو مشواره مع فيورنتينا. فالاثنان يلعبان في المركز نفسه تقريبًا لكن بخصائص مختلفة، إذ يستطيع إندريك اللعب رأس حربة، بينما يناسب ماستانتونو الجناح الأيمن أو مركز الوسط.
 
 ويشير الموقع إلى أنه لم يكن ليلعب كثيرًا مع مورينيو بسبب كثرة المنافسين في الهجوم، ومنهم فينيسيوس وديوماندي وإبراهيم دياز وغولر.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/mastantuono-no-volvera-madrid-en-enero-si-endrick-se-marcha-en-fiorentina-lleva-1107-minutos-4-goles_347345_102.html','Mastantuono no volverá al Madrid en enero si Endrick se marcha: en la Fiorentina lleva 1.107 minutos y 4 goles','info','["endrick", "mourinho", "vinicius", "diomande", "brahim", "guler"]','','','','ماستانتونو لن يعود إلى ريال مدريد في يناير، ومصير إندريك لن يغيّر ذلك.','[{"valeur": "1107", "libelle": "دقيقة لعب مع فيورنتينا"}, {"valeur": "4", "libelle": "أهداف في 15 مباراة"}, {"valeur": "277", "libelle": "دقيقة لكل هدف تقريبًا"}]','{"fr": "Mastantuono ne reviendra pas au Real Madrid en janvier, quoi qu''il arrive à Endrick", "en": "Mastantuono won''t return to Real Madrid in January, whatever happens with Endrick", "es": "Mastantuono no volverá al Real Madrid en enero, pase lo que pase con Endrick"}','https://defensacentral.com/uploads/s1/51/98/99/5/franco-mastantuono-endrick-real-madrid-fiorentina.jpeg','[]');
+INSERT INTO "articles" VALUES(1164,'2026-12-02T14:38:03','actus','مجموعة غاسول تنسحب من استثمار الـ55 مليون يورو في الدوري النسائي','المجموعة المستثمرة تقول إن الدعاوى التي رفعها ريال مدريد خلقت «مناخًا من عدم اليقين»، فيما تؤكد «ليغا إف» أن مشروعها مستمر.','أعلنت «ليغا إف»، الدوري الإسباني للسيدات، يوم الأربعاء أن اتفاق الاستثمار البالغ 55 مليون يورو مع مجموعة «غاسول16 فنتشرز» التابعة لباو غاسول لن يُنفَّذ، بحسب «كادينا سير». وترى المجموعة المستثمرة أن الإجراءات القضائية التي بدأها ريال مدريد ضدها تخلق مناخًا من عدم اليقين يمنع المضي في الصفقة.
+
+وعبّرت «ليغا إف» في بيان عن أسفها للقرار، وشكرت المجموعة على ثقتها والعمل المشترك خلال الأشهر الماضية. وأكدت أن مشروعها الاستراتيجي للنمو مستمر، وأنها تدرس حاليًا عروض تمويل أخرى، وأن خريطة الطريق لن تتغير.
+
+وكانت أندية الدوري النسائي قد وافقت في الجمعية العمومية يوم 29 يونيو، بأغلبية مؤهلة، على الاتفاق لأربعة مواسم. وصوّت ضده ريال سوسيداد وأتلتيك بيلباو وريال مدريد، وانضم إليهم إسبانيول لاحقًا. ورأى النادي الملكي أن الاتفاق لا يخدم نموذج نمو كرة القدم النسائية القائم على الاستدامة والشفافية والاستقلالية الكاملة للأندية.
+
+وكان الاتفاق يمثل أكبر استثمار خاص تتلقاه رابطة نسائية، على أن تُصرف الأموال خلال أربعة مواسم. وبحسب النص، عارض ريال مدريد العملية منذ البداية.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/la-liga-f-y-el-grupo-de-pau-gasol-confirman-la-ruptura-del-acuerdo-de-inversion-de-55-millones-cadena-ser/','La Liga F y el grupo de Pau Gasol confirman la ruptura del acuerdo de inversión de 55 millones','info','[]','','','','انهار اتفاق استثمار الـ55 مليون يورو في الدوري النسائي بعد الدعاوى القضائية التي رفعها ريال مدريد','[{"valeur": "55 م€", "libelle": "قيمة الاستثمار الملغى"}, {"valeur": "4", "libelle": "مواسم كان سيغطيها الاتفاق"}]','{"fr": "La Liga F perd l''investissement de 55 M€ du groupe de Pau Gasol après les actions en justice du Real Madrid", "en": "Pau Gasol''s group pulls out of the 55M euro Liga F deal after Real Madrid''s legal action", "es": "El grupo de Pau Gasol rompe el acuerdo de 55 millones con la Liga F tras las acciones judiciales del Real Madrid"}','https://cadenaser.com/resizer/v2/6GLVB6VBVNH2XOH4BCXLXXAX6Y.jpg?auth=b97f878051302f9a4cada04c064a17f88ea94ca6ee90c66738124e81dd26159b&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14236,6 +14243,8 @@ INSERT INTO "decisions" VALUES(523,'2026-12-02T14:01:50','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(524,'2026-12-02T14:01:50','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/apelacion-desestima-recurso-madrid-bellingham-jugara-anoeta-20261202145721-nt.html','ABC','Apelación desestima el recurso del Madrid por Bellingham, que no jugará en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(525,'2026-12-02T14:11:05','PRE_MATCH_24H','https://trivela.com.br/espanha/ozil-real-madrid-me-vejo-guler-mourinho/','Trivela','Özil se rende à joia do Real Madrid: ‘Me vejo nele no primeiro toque e na calma sob pressão’','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(526,'2026-12-02T14:21:04','PRE_MATCH_24H','https://defensacentral.com/actualidad/mastantuono-no-volvera-madrid-en-enero-si-endrick-se-marcha-en-fiorentina-lleva-1107-minutos-4-goles_347345_102.html','Defensa Central','Mastantuono no volverá al Madrid en enero si Endrick se marcha: en la Fiorentina lleva 1.107 minutos y 4 goles','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(527,'2026-12-02T14:46:22','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/la-liga-f-y-el-grupo-de-pau-gasol-confirman-la-ruptura-del-acuerdo-de-inversion-de-55-millones-cadena-ser/','Cadena SER','La Liga F y el grupo de Pau Gasol confirman la ruptura del acuerdo de inversión de 55 millones','info',1,2,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(528,'2026-12-02T14:46:22','PRE_MATCH_24H','https://www.managingmadrid.com/latest-news/116180/madrid-daily-ozil-praises-guler-as-bellinghams-suspension-stands','Managing Madrid','Madrid Daily: Özil praises Güler as Bellingham’s suspension stands',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15087,6 +15096,7 @@ INSERT INTO "liens_x" VALUES('12356305','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12357803','https://x.com/ElMadridistAlaa/status/2128127640523686150','2026-12-02T14:02:23.224Z');
 INSERT INTO "liens_x" VALUES('12358210','https://x.com/ElMadridistAlaa/status/2128129979951284560','2026-12-02T14:11:41.116Z');
 INSERT INTO "liens_x" VALUES('12358455','https://x.com/ElMadridistAlaa/status/2128132469266473225','2026-12-02T14:21:34.520Z');
+INSERT INTO "liens_x" VALUES('12358963','https://x.com/ElMadridistAlaa/status/2128138824559808800','2026-12-02T14:46:49.669Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15885,6 +15895,7 @@ INSERT INTO "page_facebook" VALUES(1160,'2026-12-02T13:11:57','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1161,'2026-12-02T14:02:25','1443899325477551_122118350667544862');
 INSERT INTO "page_facebook" VALUES(1162,'2026-12-02T14:11:42','1443899325477551_122118354219544862');
 INSERT INTO "page_facebook" VALUES(1163,'2026-12-02T14:21:36','1443899325477551_122118358425544862');
+INSERT INTO "page_facebook" VALUES(1164,'2026-12-02T14:46:52','1443899325477551_122118366201544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37266,6 +37277,16 @@ INSERT INTO "posts" VALUES(1163,'🔄 ميركاتو | ديفينسا سنترا
 
 #ماستانتونو #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/mastantuono-no-volvera-madrid-en-enero-si-endrick-se-marcha-en-fiorentina-lleva-1107-minutos-4-goles_347345_102.html','immédiat','2026-12-02T14:21:26','12358455','2026-12-02T14:21:32');
+INSERT INTO "posts" VALUES(1164,'📰 خبر | كادينا سير | انهيار استثمار الـ55 مليون يورو في الدوري النسائي
+
+مجموعة باو غاسول تتراجع عن الصفقة مع «ليغا إف»، وتربط قرارها بالدعاوى التي رفعها ريال مدريد.
+
+ترى المجموعة أن الإجراءات القضائية تخلق «مناخًا من عدم اليقين» يمنع المضي في العملية.
+
+لكن «ليغا إف» تؤكد أن مشروعها مستمر، وأنها تدرس عروض تمويل أخرى. وكانت الأندية قد أقرت الاتفاق في 29 يونيو، بينما رفضه ريال مدريد منذ البداية.
+
+#ريال_مدريد','📰 Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/la-liga-f-y-el-grupo-de-pau-gasol-confirman-la-ruptura-del-acuerdo-de-inversion-de-55-millones-cadena-ser/','immédiat','2026-12-02T14:46:42','12358963','2026-12-02T14:46:48');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40036,4 +40057,6 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/apelacion-dese
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-cae-diez-puestos-en-ranking-regateadores-liga-fue-numero-2022_347326_102.html','Vinicius cae diez puestos en el ranking de regateadores de la Liga: fue el número uno desde 2022','2026-12-02T14:02:16');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/ozil-real-madrid-me-vejo-guler-mourinho/','Özil se rende à joia do Real Madrid: ‘Me vejo nele no primeiro toque e na calma sob pressão’','2026-12-02T14:11:33');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mastantuono-no-volvera-madrid-en-enero-si-endrick-se-marcha-en-fiorentina-lleva-1107-minutos-4-goles_347345_102.html','Mastantuono no volverá al Madrid en enero si Endrick se marcha: en la Fiorentina lleva 1.107 minutos y 4 goles','2026-12-02T14:21:26');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116180/madrid-daily-ozil-praises-guler-as-bellinghams-suspension-stands','Madrid Daily: Özil praises Güler as Bellingham’s suspension stands','2026-12-02T14:46:22');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/la-liga-f-y-el-grupo-de-pau-gasol-confirman-la-ruptura-del-acuerdo-de-inversion-de-55-millones-cadena-ser/','La Liga F y el grupo de Pau Gasol confirman la ruptura del acuerdo de inversión de 55 millones','2026-12-02T14:46:42');
 COMMIT;
