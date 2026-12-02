@@ -79,7 +79,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',2,12296,173);
+INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',3,18453,404);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14337,6 +14337,8 @@ INSERT INTO "decisions" VALUES(565,'2026-12-02T18:46:58','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(566,'2026-12-02T18:51:08','LIVE_MATCH','https://www.hln.be/primera-division/live-ondanks-de-vele-kansen-voor-real-madrid-thibaut-courtois-en-co-gaan-met-0-0-stand-de-rust-in-tegen-sociedad~a92a87bd/','HLN','LIVE. Ondanks de vele kansen voor Real Madrid: Thibaut Courtois en co gaan met 0-0-stand de rust in tegen Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(567,'2026-12-02T19:06:14','LIVE_MATCH','https://www.hln.be/primera-division/live-kan-real-madrid-in-de-tweede-helft-wel-scoren-tegen-sociedad-thibaut-courtois-kent-voorlopig-een-rustige-avond~a92a87bd/','HLN','LIVE. Kan Real Madrid in de tweede helft wel scoren tegen Sociedad? Thibaut Courtois kent voorlopig een rustige avond',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(568,'2026-12-02T19:16:02','LIVE_MATCH','https://www.hln.be/primera-division/live-real-madrid-krijgt-wat-het-verdient-camavinga-knalt-de-0-1-keurig-voorbij-remiro~a92a87bd/','HLN','LIVE. Real Madrid krijgt wat het verdient: Camavinga knalt de 0-1 keurig voorbij Remiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(569,'2026-12-02T19:26:00','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/camavinga-encuentra-camino-gol-ano-despues.html','Marca','Camavinga encuentra el camino del gol un año después',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(570,'2026-12-02T19:26:00','LIVE_MATCH','https://www.marca.com/radio/2026/12/02/mbappe-vinicius-diomande-punto-mira-juega-kylian-mbappe-f-c-son-tres-inhabiles.html','Marca','Mbappé, Vinicius y Diomande, en el punto de mira: “Juega para el Kylian Mbappé F.C., y son tres inhábiles”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40288,4 +40290,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/critica-mourinh
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-ondanks-de-vele-kansen-voor-real-madrid-thibaut-courtois-en-co-gaan-met-0-0-stand-de-rust-in-tegen-sociedad~a92a87bd/','LIVE. Ondanks de vele kansen voor Real Madrid: Thibaut Courtois en co gaan met 0-0-stand de rust in tegen Sociedad','2026-12-02T18:51:08');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-kan-real-madrid-in-de-tweede-helft-wel-scoren-tegen-sociedad-thibaut-courtois-kent-voorlopig-een-rustige-avond~a92a87bd/','LIVE. Kan Real Madrid in de tweede helft wel scoren tegen Sociedad? Thibaut Courtois kent voorlopig een rustige avond','2026-12-02T19:06:14');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-real-madrid-krijgt-wat-het-verdient-camavinga-knalt-de-0-1-keurig-voorbij-remiro~a92a87bd/','LIVE. Real Madrid krijgt wat het verdient: Camavinga knalt de 0-1 keurig voorbij Remiro','2026-12-02T19:16:02');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/camavinga-encuentra-camino-gol-ano-despues.html','Camavinga encuentra el camino del gol un año después','2026-12-02T19:26:00');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/mbappe-vinicius-diomande-punto-mira-juega-kylian-mbappe-f-c-son-tres-inhabiles.html','Mbappé, Vinicius y Diomande, en el punto de mira: “Juega para el Kylian Mbappé F.C., y son tres inhábiles”','2026-12-02T19:26:00');
 COMMIT;
