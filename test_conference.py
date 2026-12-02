@@ -34,6 +34,8 @@ c.trouver_direct_as = lambda utc, vus: None  # pas de direct écrit d'AS : artic
 vrai_annoncee, vrai_recap = c.heure_annoncee_as, c.recap_marca
 c.heure_annoncee_as = lambda utc: None  # pas d'heure annoncée par AS (testé plus bas) : jamais de lecture réseau
 c.recap_marca = lambda utc, bright=True: []  # Marca n'a pas publié la conférence (testé plus bas)
+vrai_directs = c.directs_match
+c.directs_match = lambda utc: []  # pas de lecture réseau des directs du match (testé plus bas)
 vrai_recente = c.conference_recente
 c.conference_recente = lambda utc: False  # aucune conférence publiée depuis 30 h (testé plus bas)
 import calendrier
@@ -201,12 +203,22 @@ try:
     # Marca publie la conférence d'un bloc, une fois finie : le direct s'arrête (vérifié toutes les 5 min), sans attendre 1 h 30
     horloge[0] = FIN - timedelta(minutes=10)
     publiee = FIN + timedelta(minutes=22)
-    citation = {"publie": (FIN - timedelta(minutes=5)).isoformat(), "texte_flux": "Hoy hemos tenido un árbitro de verdad"}
-    c.recap_marca = lambda utc, bright=True: [citation] + ([{"publie": publiee.isoformat(), "texte_flux": "x" * c.RECAP_COMPLET}]
-                                                           if utc >= publiee and not bright else [])
+    c.recap_marca = lambda utc, bright=True: [{"publie": publiee.isoformat()}] if utc >= publiee and not bright else []
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
     assert publiee <= horloge[0] <= publiee + c.LECTURE_ATTENTE and s["fini"], horloge[0]
     c.recap_marca = lambda utc, bright=True: []
+    # 2 déc. : citations de la conférence dans le direct du match de Marca, tweetées une par minute ; l'interview télé est HORS
+    horloge[0] = FIN - timedelta(minutes=10)
+    citations = [("Marca", ("M#link-1", FIN + timedelta(minutes=8), "", "Mourinho, en Real Madrid TV"), []),
+                 ("Marca", ("M#link-2", FIN + timedelta(minutes=9), "", '"Árbitro de verdad", dice Mourinho en rueda de prensa'), [])]
+    vrais_m = (c.entrees_conference_match, c.tweet_direct)
+    c.entrees_conference_match = lambda directs, depuis: [x for x in citations if x[1][1] <= horloge[0]]
+    c.tweet_direct = lambda e, fil, deja: "HORS" if "TV" in e[3] else f"🎙️ مؤتمر مورينيو | {e[0]}"
+    try:
+        s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
+    finally:
+        c.entrees_conference_match, c.tweet_direct = vrais_m
+    assert s["tweets"] == ["🎙️ مؤتمر مورينيو | M#link-2"] and s["journal"] == "Marca" and "M#link-1" in s["vus"], s
     calendrier.FICHIER.write_text("[]", encoding="utf-8")
     print("OK attente après-match")
 
@@ -339,6 +351,13 @@ try:
                                   encoding="utf-8")
     commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
     c.apres_match = lambda utc: True
+    vrai_complet, c.RECAP_COMPLET = c.RECAP_COMPLET, 200
+    _citation = (f'<script type="application/ld+json">{json.dumps({"liveBlogUpdate": [dict(_ld["liveBlogUpdate"][0], articleBody="x")]})}'
+                 f'</script>' + _bloc('<p><strong>Mourinho</strong>, en rueda de prensa: "Árbitro de verdad".</p>'))
+    commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _citation
+    assert c.recap_marca(datetime(2026, 11, 28, 22, 35)) == [], "citation isolée (2 déc.) : pas la conférence entière"
+    c.RECAP_COMPLET = 50
+    commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
     r = c.recap_marca(datetime(2026, 11, 28, 22, 35))
     assert len(r) == 1 and r[0]["recap"] and r[0]["source"] == "Marca" and "mourinho" in r[0]["titre"].lower(), r
     assert c.recap_marca(datetime(2026, 11, 30, 22, 35)) == [], "direct d'un autre jour : ignoré"
@@ -363,7 +382,31 @@ try:
     assert c.recap_marca(datetime(2026, 11, 28, 22, 35)) == [], "hors après-match : rien n'est lu"
 finally:
     commun.lire_page, c.apres_match, calendrier.FICHIER = vrais_recap
+    c.RECAP_COMPLET = vrai_complet
 print("OK récapitulatif de Marca")
+
+# 2 déc. : conférence d'après-match lue dans les directs du match (Marca, AS) ; texte HTML (guillemets) apparié au JSON-LD par
+# son contenu malgré un bloc HTML de plus ; gardées : « prensa », ou l'entraîneur et une citation ; pas la conférence entière
+_ld2 = {"liveBlogUpdate": [
+    {"url": "x#link-3", "datePublished": "2026-12-02T20:09:52Z", "articleBody": "Hoy hemos tenido un árbitro de verdad, dice Mourinho en rueda de prensa."},
+    {"url": "x#link-2", "datePublished": "2026-12-02T20:05:00Z", "articleBody": "Güler lidera la goleada de los de Mourinho"},
+    {"url": "x#link-1", "datePublished": "2026-12-02T19:00:00Z", "articleBody": "Mourinho en rueda de prensa ayer"},
+    {"url": "x#link-4", "datePublished": "2026-12-02T20:30:00Z", "articleBody": "Mourinho, en rueda de prensa: " + "y" * c.RECAP_COMPLET}]}
+_page2 = (f'<script type="application/ld+json">{json.dumps(_ld2)}</script>' + _bloc("<p>Bloc sans JSON-LD</p>") +
+          _bloc('<p>"Hoy hemos tenido un árbitro de verdad", dice <strong>Mourinho</strong> en rueda de prensa.</p>'))
+_as2 = [("a1", datetime(2026, 12, 2, 20, 7), "Dardo de Mourinho", '"Los gatos se han asustado"'), ("a2", datetime(2026, 12, 2, 20, 8), "", "Fin")]
+_vrais2 = (commun.lire_page, c.lire_direct)
+try:
+    commun.lire_page, c.lire_direct = (lambda u: _page2), (lambda u: _as2)
+    e = c.entrees_marca(_page2, "M")
+    assert e[2] == ("M#link-3", datetime(2026, 12, 2, 20, 9, 52), "", '"Hoy hemos tenido un árbitro de verdad", dice Mourinho en rueda de prensa.'), e
+    r = c.entrees_conference_match([("Marca", "M"), ("AS", "A")], datetime(2026, 12, 2, 19, 40))
+    assert [(j, x[0]) for j, x, _ in r] == [("AS", "a1"), ("Marca", "M#link-3")], r
+    assert [f[0] for f in r[1][2]] == ["M#link-1", "M#link-2"], "fil : entrées précédentes du même direct"
+finally:
+    commun.lire_page, c.lire_direct = _vrais2
+c.directs_match = vrai_directs
+print("OK directs du match")
 
 # récapitulatif d'avant-match tiré du direct écrit d'AS (choix du 28 nov.) : session finie depuis moins de 6 h, hors après-match
 _s_as = {"journal": "AS", "debut": "2026-11-27T08:46:00", "direct_as": "https://as.com/futbol/rueda-de-prensa-alaves-d/", "fini": True}

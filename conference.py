@@ -204,7 +204,76 @@ def recap_marca(utc, bright=True):
              "source": "Marca", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
              "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap": True}
             for lien, quand, orateur, texte in entrees
-            if CONFIG.get("entraineur", "mourinho") in plat(orateur) and quand >= coup_envoi + APRES_MATCH[0]]
+            if CONFIG.get("entraineur", "mourinho") in plat(orateur) and quand >= coup_envoi + APRES_MATCH[0]
+            and len(texte) >= RECAP_COMPLET]  # 2 déc. : une citation de 100 caractères (20:09) n'est pas la conférence
+
+
+# directs du match listés par AS (match, réactions de Carrusel), hors direct de conférence (DIRECT_AS)
+MATCH_AS = re.compile(r"https://as\.com/futbol/[\w/-]*real-madrid[\w-]*-d/")
+CITATION = re.compile(r'["“«]')
+EN_SALLE = re.compile(r"prensa")  # « rueda de prensa », « sala de prensa », « conferencia de prensa » (texte sans accents)
+
+
+def entrees_marca(page, url):
+    """Toutes les entrées du direct du match de Marca : [(lien, publié UTC, "", texte)]. Heure et ancre dans le JSON-LD, texte
+    dans le HTML (il garde les guillemets), apparié par son contenu : 2 déc., 169 entrées JSON-LD pour 170 blocs HTML."""
+    net = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
+    cle = lambda t: re.sub(r"\W+", "", t).lower()[:200]
+    blocs = {cle(t): t for t in (net(b) for b in re.findall(r'<div class="ue-c-streamlive-comment__body">(.*?)</div>', page, re.S))}
+    sortie = []
+    for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            donnees = json.loads(bloc)
+        except ValueError:
+            continue
+        for x in (donnees if isinstance(donnees, list) else [donnees]):
+            for u in x.get("liveBlogUpdate") or []:
+                if not isinstance(u, dict) or not u.get("datePublished") or "#" not in u.get("url", ""):
+                    continue
+                quand = datetime.fromisoformat(u["datePublished"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None)
+                corps = u.get("articleBody", "")
+                sortie.append((f"{url}#{u['url'].rsplit('#', 1)[-1]}", quand, "", blocs.get(cle(corps), corps)))
+    return sorted(set(sortie), key=lambda e: e[1])
+
+
+def directs_match(utc):
+    """Directs du match du jour : [(journal, url)], Marca (lu sans Bright Data) puis AS (ceux qui ont une entrée de moins de 12 h)."""
+    from commun import lire_page
+    from match import bright_data
+    sortie = []
+    try:
+        jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
+        url = next((m[0] for m in DIRECT_MARCA.finditer(lire_page(LISTE_MARCA)) if m[1] in jours), None)
+        sortie += [("Marca", url)] if url else []
+    except OSError as err:
+        print(f"  ! liste de Marca illisible ({err})")
+    try:
+        liste = lire_page(LISTE_AS)
+    except OSError:
+        liste = bright_data(LISTE_AS)
+    for url in dict.fromkeys(MATCH_AS.findall(liste)):
+        if not DIRECT_AS.fullmatch(url) and any(e[1] >= utc - VIEUX_DIRECT for e in lire_direct(url)):
+            sortie.append(("AS", url))
+    return sortie
+
+
+def entrees_conference_match(directs, depuis):
+    """Entrées des directs du match qui peuvent venir de la conférence d'après-match (2 déc. : Marca y a mis « "Hoy hemos tenido
+    un árbitro de verdad", dice Mourinho en rueda de prensa » à 20:09, aucun direct de conférence ni article) : publiées depuis
+    `depuis`, avec « prensa », ou l'entraîneur nommé et une citation (une chronique qui le nomme retarderait d'une minute la
+    déclaration suivante) ; Claude écarte le reste (HORS : Real Madrid TV, chroniques).
+    [(journal, entrée (lien, publié, question, texte), fil des 8 entrées précédentes)], de la plus ancienne à la plus récente.
+    La conférence entière de Marca (RECAP_COMPLET) n'en est pas : elle finit le direct, le passage principal la publie."""
+    from commun import lire_page
+    nom = CONFIG.get("entraineur", "mourinho")
+    sortie = []
+    for journal, url in directs:
+        entrees = entrees_marca(lire_page(url), url) if journal == "Marca" else lire_direct(url)
+        for i, e in enumerate(entrees):
+            texte = plat(f"{e[2]} {e[3]}")
+            if e[1] >= depuis and (EN_SALLE.search(texte) or nom in texte and CITATION.search(e[3])) and not (journal == "Marca" and len(e[3]) >= RECAP_COMPLET):
+                sortie.append((journal, e, entrees[max(0, i - 8):i]))
+    return sorted(sortie, key=lambda x: x[1][1])
 
 
 def recap_as(utc):
@@ -435,7 +504,7 @@ Titre : {titre}
 
 
 PROMPT_DIRECT = """Tu écris en direct, pour le compte X « المدريديستا علاء » (supporters arabes du Real Madrid), un tweet sur une
-réponse donnée en conférence de presse du Real Madrid, d'après le direct écrit d'AS ci-dessous.
+réponse donnée en conférence de presse du Real Madrid, d'après le direct écrit (AS ou Marca) ci-dessous.
 
 Forme, en arabe :
 ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la phrase la plus forte de la réponse, traduite fidèlement entre «».
@@ -448,7 +517,8 @@ Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait 
 Noms arabes connus : {noms}
 
 L'orateur se déduit du fil : le direct annonce chaque orateur (« Y hasta aquí, Courtois. ¡LLEGA THE SPECIAL ONE! » : Mourinho
-parle ensuite). Si tu ne peux pas savoir qui parle, ou si l'entrée n'est pas une réponse de la conférence, réponds seulement HORS.
+parle ensuite). Si tu ne peux pas savoir qui parle, ou si l'entrée n'est pas une réponse de la conférence (une interview télé,
+Real Madrid TV, Movistar, DAZN, une chronique ou un commentaire du journaliste n'en sont pas), réponds seulement HORS.
 Ligne 1 : jamais une phrase déjà mise en avant par un tweet ci-dessous (prends une autre phrase forte de la réponse) ; si la
 réponse entière y est déjà, réponds seulement DOUBLON.
 Sinon, réponds UNIQUEMENT avec le texte du tweet.
@@ -613,9 +683,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         if apres and not a_rattraper and (verif_marca is None or instant - verif_marca >= LECTURE_ATTENTE):
             verif_marca = instant
             try:
-                # 2 déc. : une citation de 100 caractères à 20:09 (« Hoy hemos tenido un árbitro de verdad ») a coupé le direct à 6 min
-                fini_marca = any(datetime.fromisoformat(r["publie"]) >= debut - FRAIS and len(r["texte_flux"]) >= RECAP_COMPLET
-                                 for r in recap_marca(instant, bright=False))
+                fini_marca = any(datetime.fromisoformat(r["publie"]) >= debut - FRAIS for r in recap_marca(instant, bright=False))
             except (OSError, ValueError):
                 fini_marca = False
             if fini_marca:
@@ -630,7 +698,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 lire_as = (premiere is not None or a_rattraper or lecture_as is None
                            or instant - lecture_as >= LECTURE_ATTENTE)
                 if lire_as:
-                    lecture_as = instant
+                    lecture_as, a_rattraper = instant, False  # recalculé par les lectures ci-dessous
                 if lire_as and not session.get("direct_as"):
                     session["direct_as"] = trouver_direct_as(instant, session["vus"])
                 if lire_as and session["direct_as"]:
@@ -646,6 +714,18 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                                  for e in reponses[:1]]
             except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
                 print(f"{h} ! direct écrit d'AS illisible ({err!r})")
+            # après-match : la conférence passe dans les directs du match de Marca et d'AS (2 déc.), au même rythme que le direct
+            # écrit d'AS (toutes les 5 min avant la première déclaration) ; une entrée par minute, rattrapage compris
+            if apres and lire_as:
+                try:
+                    session["directs_match"] = session.get("directs_match") or directs_match(instant)
+                    restantes = [x for x in entrees_conference_match(session["directs_match"], debut - FRAIS)
+                                 if x[1][0] not in session["vus"]]
+                    a_rattraper = a_rattraper or len(restantes) > 1
+                    nouvelles += [(e[1], e[2] or e[3][:80], e[0], "", j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
+                                  for j, e, fil in restantes[:1]]
+                except (OSError, ValueError, subprocess.SubprocessError) as err:
+                    print(f"{h} ! directs du match illisibles ({err!r})")
             # articles de Marca et d'AS, aussi en repli tant que le direct écrit n'a rien tweeté (27 nov. : seule la page d'AS
             # était lue, son format avait changé, l'article de Marca de 10 h 31 n'a pas été vu)
             if not session.get("direct_ok"):
