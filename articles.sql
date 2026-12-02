@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',1,6700,638);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',3,31000,4743);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13772,6 +13772,11 @@ INSERT INTO "articles" VALUES(1172,'2026-12-02T19:52:10','tactique','غولر ي
 التحوّل بعد الاستراحة حمل، في نظر الصحيفة، توقيع أردا غولر. فقد مرّر كرة الركنية التي انتهت عند روديغر ليوسّع الفارق، ثم سدّد ركلة حرة بديعة تركت ريميرو في مكانه، ثم أرسل كرة في المساحة إلى فينيسيوس ليحسم المباراة بهجمة مرتدة. وقبل ذلك، كسر ديوماندي التوازن بجرأته وصنع هدف كامافينغا، وفتح الباب أمام النتيجة الكبيرة. وفي الشوط الأول كاد ريميرو يُبعد تسديدة فينيسيوس وكرة مبابي، وكاد ديوماندي يسجّل قبل أن يُنقذ خون مارتن الموقف على خط المرمى.
 
 وتشدّد الصحيفة على أن هذا الاستعراض الهجومي قام على صلابة دفاعية كاملة. فريق ريال سوسييداد معتاد على صناعة الفرص بكثرة، لكن ريال مدريد لم يمنحه شيئًا في منطقته، وقطع عليه طرق الإبداع وحصر خطره في أضيق الحدود.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','Güler ilumina a un Real Madrid que aniquila a la Real Sociedad en la segunda parte para apretar la lucha por el liderato','info','["guler", "camavinga", "diomande", "rudiger", "vinicius", "mbappe", "tchouameni", "huijsen"]','','','','لم يمنح ريال مدريد خصمه شيئًا في منطقته، وجاء الاكتساح في الشوط الثاني بتوقيع غولر','[]','{"fr": "Güler brille et le Real Madrid s''impose 4-0 à Anoeta", "en": "Güler shines as Real Madrid win 4-0 at Anoeta", "es": "Güler brilla y el Real Madrid golea 0-4 en Anoeta"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11416459.jpg?p=f:jpeg/w:1706/h:960&h=gMBZK0zs','[]');
+INSERT INTO "articles" VALUES(1173,'2026-12-02T20:03:43','actus','غولر ينهي أطول صيام في تاريخ ريال مدريد بالليغا','ركلة حرة من أنويتا أعادت للملكي هدفًا مباشرًا غاب أكثر من ثلاث سنوات، وكسرت رقمًا عمره أكثر من نصف قرن.','سجّل أردا غولر هدفًا مباشرًا من ركلة حرة في مرمى ريال سوسيداد على ملعب أنويتا، فأنهى صيامًا دام 129 مباراة متتالية في الليغا دون أن يهزّ الملكي الشباك بهذه الطريقة، بحسب «ماركا». وكان تسبب في الخطأ عند حدود المنطقة ثم تولى تنفيذه بنفسه، وفق ما كتبت «آس» التي وصفت لفة الكرة بالساحرة.
+
+آخر هدف مباشر من ركلة حرة في الدوري يحمل توقيع رودريغو، في مرمى إشبيلية يوم 27 مايو 2023 (2-1 للملكي). ومنذ ذلك اليوم مرّت 129 مباراة، وهو رقم يتجاوز 115 مباراة فصلت بين هدفي خينتو عام 1969 وأمانسيو عام 1972. أي أن غولر كسر رقمًا صمد أكثر من خمسين عامًا.
+
+وتضيف «ماركا» تفصيلًا مهمًا: غولر كان قد سجّل من ركلة حرة أمام إلتشي في 15 سبتمبر الماضي، لكن الهدف احتُسب بالخطأ في مرمى حارس إلتشي ماتياس ديتورو، فلم يدخل في رصيده ولم يُنهِ الصيام رسميًا. أما هذه المرة فلا لبس في نسبة الهدف إليه.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/02/arda-gueler-pone-racha-blanca-larga-historia.html','Arda Güler pone fin a la racha blanca más larga de su historia','info','["guler", "rodrygo"]','','','','غولر يسجل من ركلة حرة مباشرة ويُنهي صيامًا دام 129 مباراة في الليغا، وهو الأطول في تاريخ ريال مدريد','[{"valeur": "129", "libelle": "مباراة بلا هدف من ركلة حرة"}, {"valeur": "115", "libelle": "الرقم السابق بين 1969 و1972"}, {"valeur": "2023", "libelle": "آخر هدف مباشر، رودريغو"}]','{"fr": "Güler met fin à 129 matches sans coup franc direct marqué en Liga", "en": "Güler ends Real Madrid''s 129-match drought without a direct free-kick goal in LaLiga", "es": "Güler pone fin a 129 partidos sin gol de falta directa del Madrid en Liga"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/02/6b1076abddb3d.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14361,6 +14366,14 @@ INSERT INTO "decisions" VALUES(583,'2026-12-02T20:01:46','LIVE_MATCH','https://a
 INSERT INTO "decisions" VALUES(584,'2026-12-02T20:01:46','LIVE_MATCH','https://as.com/futbol/primera/polemica-analisis-y-reacciones-del-real-sociedad-real-madrid-de-laliga-ea-sports-f202612-d/','AS','Polémica, análisis y reacciones del Real Sociedad - Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(585,'2026-12-02T20:01:46','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/02/real-sociedad-0-4-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Cadena SER','Real Sociedad 0 - 4 Real Madrid: resumen, resultado y goles del partido de la jornada 14 de LaLiga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(586,'2026-12-02T20:01:46','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/madrid-golea-real-sociedad-en-segunda-mitad-estratosferica-liderada-por-arda-guler_347359_102.html','Defensa Central','El Madrid golea a la Real Sociedad en una segunda mitad estratosférica liderada por Arda Güler',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(587,'2026-12-02T20:07:14','LIVE_MATCH','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-real-sociedad-real-madrid-02-12-2026','Real Madrid CF (site officiel)','Goleada del Real Madrid en Anoeta','info',2,1,3,2,1,1,'PUBLISH','site du club','garde');
+INSERT INTO "decisions" VALUES(588,'2026-12-02T20:07:14','LIVE_MATCH','https://www.ondacero.es/deportes/futbol/que-bano-madrid-narracion-alberto-pereiro-contundente-victoria-blanca-real-sociedad-04_202612026b10781a50b7057c6d1c0631.html','Onda Cero','"¡Qué baño del Madrid!": la narración de Alberto Pereiro de la contundente victoria blanca ante la Real Sociedad (0-4)','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde');
+INSERT INTO "decisions" VALUES(589,'2026-12-02T20:07:14','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/arda-gueler-pone-racha-blanca-larga-historia.html','Marca','Arda Güler pone fin a la racha blanca más larga de su historia','info',1,3,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(590,'2026-12-02T20:07:14','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','Marca','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','opinion',1,2,2,0,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(591,'2026-12-02T20:07:14','LIVE_MATCH','https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','AS','Güler redime al Madrid','opinion',1,2,2,1,1,2,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(592,'2026-12-02T20:07:14','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,1,1,3,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(593,'2026-12-02T20:07:14','LIVE_MATCH','https://www.elobservador.com.uy/futbol-internacional/la-prensa-espanola-federico-valverde-la-goleada-real-madrid-real-sociedad-visita-no-fue-el-volcanico-siempre-pero-estar-estuvo-n6065946','El Observador','La prensa española sobre Federico Valverde en la goleada de Real Madrid a Real Sociedad de visita: "No fue el volcánico de siempre, pero sin estar, estuvo"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(594,'2026-12-02T20:07:14','LIVE_MATCH','https://trivela.com.br/espanha/la-liga/real-madrid-vitoria-real-sociedad-diferencial-barcelona/','Trivela','Real Madrid supera desfalques em grande vitória e mostra diferencial do Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14448,6 +14461,7 @@ INSERT INTO "faits" VALUES(82,1112,'2026-12-01T12:16:33','Tchouaméni et Brahim 
 INSERT INTO "faits" VALUES(83,1138,'2026-12-01T21:26:44','Aurélien Tchouaméni a vu sa prolongation de contrat jusqu''en 2032 annoncée officiellement par le Real Madrid.');
 INSERT INTO "faits" VALUES(84,1141,'2026-12-01T23:41:35','Rodrygo est blessé depuis mars 2026 (match contre Getafe) ; Mourinho n''attend pas son retour en Liga avant la fin de 2026.');
 INSERT INTO "faits" VALUES(85,1172,'2026-12-02T19:56:45','2 décembre 2026 : Real Sociedad 0-4 Real Madrid en Liga ; Camavinga, Rüdiger, Güler et Vinicius ont marqué.');
+INSERT INTO "faits" VALUES(86,1173,'2026-12-02T20:07:42','Le 2 décembre 2026, Arda Güler a marqué sur coup franc direct contre la Real Sociedad, mettant fin à 129 matches de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, 27 mai 202');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15222,6 +15236,7 @@ INSERT INTO "liens_x" VALUES('12360646','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12361599','https://x.com/ElMadridistAlaa/status/2128170288261316637','2026-12-02T16:51:51.225Z');
 INSERT INTO "liens_x" VALUES('12362520','https://x.com/ElMadridistAlaa/status/2128180397855199532','2026-12-02T17:32:01.492Z');
 INSERT INTO "liens_x" VALUES('12365155','https://x.com/ElMadridistAlaa/status/2128216851658535214','2026-12-02T19:56:52.837Z');
+INSERT INTO "liens_x" VALUES('12365490','https://x.com/ElMadridistAlaa/status/2128219604845814257','2026-12-02T20:07:49.233Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16028,6 +16043,7 @@ INSERT INTO "page_facebook" VALUES(1169,'2026-12-02T16:02:28','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1170,'2026-12-02T16:51:53','1443899325477551_122118408723544862');
 INSERT INTO "page_facebook" VALUES(1171,'2026-12-02T17:32:02','1443899325477551_122118417051544862');
 INSERT INTO "page_facebook" VALUES(1172,'2026-12-02T19:56:55','1443899325477551_122118469929544862');
+INSERT INTO "page_facebook" VALUES(1173,'2026-12-02T20:07:50','1443899325477551_122118471699544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37520,6 +37536,18 @@ INSERT INTO "posts" VALUES(1172,'🧠 قراءة | إل إسبانيول | غو�
 
 #ريال_سوسييداد_ريال_مدريد #الليغا','📰 El Español
 🔗 المصدر: https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','immédiat','2026-12-02T19:56:45','12365155','2026-12-02T19:56:51');
+INSERT INTO "posts" VALUES(1173,'📊 رقم | ماركا | غولر ينهي صيامًا دام 129 مباراة من الركلات الحرة
+
+هدف مباشر من ركلة حرة أمام ريال سوسيداد أعاد للملكي ما غاب أكثر من ثلاث سنوات في الليغا.
+
+آخر هدف من هذا النوع كان لرودريغو في مرمى إشبيلية يوم 27 مايو 2023. ومنذ ذلك اليوم مرّت 129 مباراة دون هدف مباشر من ركلة حرة.
+
+وهذا أطول صيام في تاريخ النادي بالدوري، فقد تجاوز 115 مباراة فصلت بين هدفي خينتو عام 1969 وأمانسيو عام 1972. أي أن غولر كسر رقمًا عمره أكثر من خمسين عامًا.
+
+وتضيف الصحيفة أن غولر سجّل من ركلة حرة أمام إلتشي في 15 سبتمبر، لكن الهدف احتُسب بالخطأ في مرمى الحارس ديتورو، فلم يُنهِ الصيام رسميًا. هذه المرة لا لبس في نسبة الهدف إليه.
+
+#غولر #ريال_مدريد','✍️ خويل ديل ريو | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/arda-gueler-pone-racha-blanca-larga-historia.html','immédiat','2026-12-02T20:07:42','12365490','2026-12-02T20:07:47');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40347,4 +40375,10 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/aprobados-y-suspensos-de
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/polemica-analisis-y-reacciones-del-real-sociedad-real-madrid-de-laliga-ea-sports-f202612-d/','Polémica, análisis y reacciones del Real Sociedad - Real Madrid de LaLiga EA Sports','2026-12-02T20:01:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/real-sociedad-0-4-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Real Sociedad 0 - 4 Real Madrid: resumen, resultado y goles del partido de la jornada 14 de LaLiga','2026-12-02T20:01:46');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-golea-real-sociedad-en-segunda-mitad-estratosferica-liderada-por-arda-guler_347359_102.html','El Madrid golea a la Real Sociedad en una segunda mitad estratosférica liderada por Arda Güler','2026-12-02T20:01:46');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/la-prensa-espanola-federico-valverde-la-goleada-real-madrid-real-sociedad-visita-no-fue-el-volcanico-siempre-pero-estar-estuvo-n6065946','La prensa española sobre Federico Valverde en la goleada de Real Madrid a Real Sociedad de visita: "No fue el volcánico de siempre, pero sin estar, estuvo"','2026-12-02T20:07:14');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/la-liga/real-madrid-vitoria-real-sociedad-diferencial-barcelona/','Real Madrid supera desfalques em grande vitória e mostra diferencial do Barcelona','2026-12-02T20:07:14');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-real-sociedad-real-madrid-02-12-2026','Goleada del Real Madrid en Anoeta','2026-12-02T20:07:42');
+INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/que-bano-madrid-narracion-alberto-pereiro-contundente-victoria-blanca-real-sociedad-04_202612026b10781a50b7057c6d1c0631.html','"¡Qué baño del Madrid!": la narración de Alberto Pereiro de la contundente victoria blanca ante la Real Sociedad (0-4)','2026-12-02T20:07:42');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/arda-gueler-pone-racha-blanca-larga-historia.html','Arda Güler pone fin a la racha blanca más larga de su historia','2026-12-02T20:07:42');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-golazo-de-falta-de-arda-guler-que-les-va-a-dejar-prendados-hipnotica-la-comba-del-turco-f202612-v/','El golazo de falta de Arda Güler que les va a dejar prendados: hipnótica la comba del turco','2026-12-02T20:07:42');
 COMMIT;
