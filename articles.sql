@@ -66,7 +66,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T00','sonnet',6,42540,7844);
 INSERT INTO "appels_claude" VALUES('2026-12-02T01','sonnet',1,4336,157);
 INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
-INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',2,17285,4347);
+INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',3,21786,4351);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14065,6 +14065,7 @@ INSERT INTO "decisions" VALUES(464,'2026-12-02T05:21:07','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(465,'2026-12-02T06:01:35','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-no-gana-18-partidos-con-bellingham-lesionado-sancionado-23-victorias-en-28-encuentros_347312_102.html','Defensa Central','El Madrid no gana el 18% de los partidos con Bellingham lesionado o sancionado: 23 victorias en 28 encuentros','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(466,'2026-12-02T06:01:35','PRE_MATCH_24H','https://defensacentral.com/actualidad/huijsen-konate-cucurella-valverde-son-cuatro-jugadores-madrid-mas-pases-dan-con-exito-en-liga-suman-2560_347310_102.html','Defensa Central','Huijsen, Konaté, Cucurella y Valverde son los cuatro jugadores del Madrid que más pases dan con éxito en la Liga: suman 2.560','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(467,'2026-12-02T06:01:35','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-real-sociedad-mourinho-apuesta-por-rudiger-vinicius-diomande_347311_102.html','Defensa Central','Posible alineación del Madrid contra la Real Sociedad: Mourinho apuesta por Rudiger, Vinicius y Diomande',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(468,'2026-12-02T06:11:08','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/clube-sueco-desperdica-vantagem-de-14-pontos-flerta-com-vexame-mas-e-campeao-na-ultima-rodada.ghtml','ge.globo','Clube sueco desperdiça vantagem de 14 pontos, flerta com vexame, mas é campeão na última rodada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14897,6 +14898,7 @@ INSERT INTO "liens_x" VALUES('12341489','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12342045','https://x.com/ElMadridistAlaa/status/2127921087761772908','2026-12-02T00:21:37.176Z');
 INSERT INTO "liens_x" VALUES('12342208','https://x.com/ElMadridistAlaa/status/2127991174468370501','2026-12-02T05:00:09.958Z');
 INSERT INTO "liens_x" VALUES('12346131','https://x.com/ElMadridistAlaa/status/2127999959492608479','2026-12-02T05:35:04.435Z');
+INSERT INTO "liens_x" VALUES('12346516','https://x.com/ElMadridistAlaa/status/2128007518840565799','2026-12-02T06:05:06.747Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19397,4 +19399,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/el-novie
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/huijsen-konate-cucurella-valverde-son-cuatro-jugadores-madrid-mas-pases-dan-con-exito-en-liga-suman-2560_347310_102.html','Huijsen, Konaté, Cucurella y Valverde son los cuatro jugadores del Madrid que más pases dan con éxito en la Liga: suman 2.560','2026-12-02T06:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-real-sociedad-mourinho-apuesta-por-rudiger-vinicius-diomande_347311_102.html','Posible alineación del Madrid contra la Real Sociedad: Mourinho apuesta por Rudiger, Vinicius y Diomande','2026-12-02T06:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-no-gana-18-partidos-con-bellingham-lesionado-sancionado-23-victorias-en-28-encuentros_347312_102.html','El Madrid no gana el 18% de los partidos con Bellingham lesionado o sancionado: 23 victorias en 28 encuentros','2026-12-02T06:02:05');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/clube-sueco-desperdica-vantagem-de-14-pontos-flerta-com-vexame-mas-e-campeao-na-ultima-rodada.ghtml','Clube sueco desperdiça vantagem de 14 pontos, flerta com vexame, mas é campeão na última rodada','2026-12-02T06:11:08');
 COMMIT;
