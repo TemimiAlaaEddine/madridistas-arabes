@@ -77,7 +77,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
-INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',4,29713,515);
+INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',6,48958,3592);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13759,6 +13759,11 @@ INSERT INTO "articles" VALUES(1170,'2026-12-02T16:30:54','actus','ريال مد�
 الهجوم: يان ديوماندي، فينيسيوس، مبابي.
 
 أما دكة البدلاء فتضم: لونين، مستري، ميليتاو، ترينت ألكسندر-أرنولد، ألفارو كاريراس، إسبي، برناردو سيلفا، إبراهيم دياز، ميندي، دمفريز وتياغو بيتارش.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','Once inicial del Real Madrid frente a la Real Sociedad','info','["mbappe", "courtois", "valverde", "rudiger", "huijsen", "cucurella", "tchouameni", "camavinga", "guler", "diomande", "vinicius"]','','','','أعلن ريال مدريد تشكيلته الرسمية أمام ريال سوسيداد في أنوييتا، بديوماندي وغولر ومبابي وفينيسيوس.','[]','{"fr": "Real Madrid à Anoeta : Diomande et Güler titulaires avec Mbappé et Vinicius", "en": "Real Madrid at Anoeta: Diomande and Güler start alongside Mbappé and Vinicius", "es": "Real Madrid en Anoeta: Diomande y Güler titulares junto a Mbappé y Vinicius"}','https://assets.realmadrid.com/is/image/realmadrid/5ND-ALEGRIA-VINICIUS--MBAPPE-_AV11219?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1171,'2026-12-02T17:28:53','actus','بوبا يهاجم مبابي: «أعتقد أنه جبان» ويحاسبه على أصوله الجزائرية','المغني الفرنسي يعود إلى استهداف نجم ريال مدريد، ويقول إن تجاهله لجذوره يكشف شخصيته أكثر مما تكشفها مهاراته.','هاجم المغني الفرنسي بوبا كيليان مبابي مجددًا، هذه المرة في برنامج «Rothen s''enflamme» على إذاعة «آر إم سي»، بحسب موقع «فوت ميركاتو». وشرح سبب استهدافه للاعب ريال مدريد: هو ليس مهووسًا بكرة القدم، فلم تبهره موهبة مبابي، ونظر إلى شخصيته وحضوره، وشعر دائمًا بأنه لا يصلح ليكون «قائدًا وبطلًا حقيقيًا».
+
+وأقرّ بوبا بأن مبابي لاعب كبير جدًا، لكنه قال: «أعتقد أنه جبان». وفي نظره، تنكّر اللاعب لأصوله يقول الكثير عن عقليته. وذكّر بأن مبابي من أصول كاميرونية وجزائرية، ومن بوندي في الضاحية 93، وأنه كان يأمل أن يجد فيه من يمثّل أبناء هذه الأحياء ويتكلم باسمهم عندما يلزم الأمر.
+
+ويأخذ عليه أنه لا يتحدث أبدًا عن الجزائر، بلد جدّيه من جهة الأم، حتى إن هناك من لا يعرف أنه جزائري. ويتذكر أنه لم ينشر ولو تغريدة لتهنئة الجزائر بعد تتويجها بكأس إفريقيا 2019. ويستغرب أن يقترب لاعب من سن الثلاثين دون أن يزور الجزائر، وهي على بعد ساعتين بالطائرة الخاصة، ويصف ذلك بأنه «غير واقعي بالكامل».','Maxime Barbaud','ماكسيم باربو','Foot Mercato','fr','https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Booba cartonne Kylian Mbappé sur ses origines algériennes','info','["mbappe"]','','','','قال بوبا إن مبابي لاعب كبير جدًا، لكنه يرى أنه جبان لأنه لا يتحدث عن أصوله الجزائرية','[]','{"fr": "Booba tacle à nouveau Mbappé sur ses origines algériennes", "en": "Booba takes aim at Mbappé again over his Algerian roots", "es": "Booba vuelve a cargar contra Mbappé por sus orígenes argelinos"}','https://assets-fr.imgfoot.com/media/cache/1200x675/kylian-mbappe-2627-7.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14313,6 +14318,7 @@ INSERT INTO "decisions" VALUES(548,'2026-12-02T16:56:04','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(549,'2026-12-02T17:06:04','PRE_MATCH_24H','https://www.managingmadrid.com/116192/real-sociedad-vs-real-madrid-2026-la-liga-live-online-stream','Managing Madrid','CONFIRMED lineups: Real Sociedad vs Real Madrid, 2026 La Liga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(550,'2026-12-02T17:16:21','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-ante-real-sociedad-liga-20261202051500-nt.html','ABC','Alineación confirmada del Real Madrid ante la Real Sociedad para el partido de LaLiga hoy',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(551,'2026-12-02T17:21:04','PRE_MATCH_24H','https://as.com/futbol/videos/mariano-responde-a-los-que-le-acusaban-de-quedarse-en-el-madrid-por-dinero-ojo-a-lo-que-revela-sobre-una-oferta-f202612-v/','AS','Mariano responde a los que le acusaban de quedarse en el Madrid por dinero: ojo a lo que revela sobre una oferta','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(552,'2026-12-02T17:31:28','PRE_MATCH_24H','https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Foot Mercato','Booba cartonne Kylian Mbappé sur ses origines algériennes','info',1,1,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15171,6 +15177,7 @@ INSERT INTO "liens_x" VALUES('12360014','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12360261','https://x.com/ElMadridistAlaa/status/2128152759291797765','2026-12-02T15:42:11.996Z');
 INSERT INTO "liens_x" VALUES('12360646','https://x.com/ElMadridistAlaa/status/2128157854003761644','2026-12-02T16:02:26.714Z');
 INSERT INTO "liens_x" VALUES('12361599','https://x.com/ElMadridistAlaa/status/2128170288261316637','2026-12-02T16:51:51.225Z');
+INSERT INTO "liens_x" VALUES('12362520','https://x.com/ElMadridistAlaa/status/2128180397855199532','2026-12-02T17:32:01.492Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15975,6 +15982,7 @@ INSERT INTO "page_facebook" VALUES(1167,'2026-12-02T15:26:36','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1168,'2026-12-02T15:42:14','1443899325477551_122118387177544862');
 INSERT INTO "page_facebook" VALUES(1169,'2026-12-02T16:02:28','1443899325477551_122118395991544862');
 INSERT INTO "page_facebook" VALUES(1170,'2026-12-02T16:51:53','1443899325477551_122118408723544862');
+INSERT INTO "page_facebook" VALUES(1171,'2026-12-02T17:32:02','1443899325477551_122118417051544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37439,6 +37447,18 @@ INSERT INTO "posts" VALUES(1170,'📋 التشكيلة | ريال مدريد أ�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','📰 Real Madrid CF (site officiel)
 🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','immédiat','2026-12-02T16:51:43','12361599','2026-12-02T16:51:49');
+INSERT INTO "posts" VALUES(1171,'📰 خبر | فوت ميركاتو | بوبا يهاجم مبابي: «أعتقد أنه جبان»
+
+المغني الفرنسي ضيف برنامج «Rothen s''enflamme» على «آر إم سي»، وعاد لانتقاد مبابي بسبب أصوله الجزائرية.
+
+يقول بوبا إنه لم ينبهر بموهبة اللاعب لأنه ليس مهووسًا بالكرة، بل نظر إلى شخصيته وحضوره، وشعر دائمًا بأنه لا يصلح ليكون «قائدًا وبطلًا حقيقيًا». ويقرّ في المقابل بأنه لاعب كبير جدًا.
+
+لكنه يرى أن تنكّر مبابي لأصوله يقول الكثير عن عقليته، ويأخذ عليه أنه لا يتحدث عن الجزائر، بلد جدّيه من جهة الأم، ولم ينشر تغريدة لتهنئتها بكأس إفريقيا 2019.
+
+ويستغرب بوبا أن يقترب لاعب من الثلاثين دون أن يزور الجزائر، وهي على بعد ساعتين بالطائرة الخاصة، ويصف ذلك بأنه «غير واقعي بالكامل».
+
+#مبابي #ريال_مدريد','✍️ ماكسيم باربو | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','immédiat','2026-12-02T17:31:53','12362520','2026-12-02T17:32:00');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40234,4 +40254,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6903573817804069379-real-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116192/real-sociedad-vs-real-madrid-2026-la-liga-live-online-stream','CONFIRMED lineups: Real Sociedad vs Real Madrid, 2026 La Liga','2026-12-02T17:06:04');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-ante-real-sociedad-liga-20261202051500-nt.html','Alineación confirmada del Real Madrid ante la Real Sociedad para el partido de LaLiga hoy','2026-12-02T17:16:21');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mariano-responde-a-los-que-le-acusaban-de-quedarse-en-el-madrid-por-dinero-ojo-a-lo-que-revela-sobre-una-oferta-f202612-v/','Mariano responde a los que le acusaban de quedarse en el Madrid por dinero: ojo a lo que revela sobre una oferta','2026-12-02T17:21:10');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Booba cartonne Kylian Mbappé sur ses origines algériennes','2026-12-02T17:31:53');
 COMMIT;
