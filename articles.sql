@@ -66,7 +66,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T00','sonnet',6,42540,7844);
 INSERT INTO "appels_claude" VALUES('2026-12-02T01','sonnet',1,4336,157);
 INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
-INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',3,21786,4351);
+INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14066,6 +14066,7 @@ INSERT INTO "decisions" VALUES(465,'2026-12-02T06:01:35','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(466,'2026-12-02T06:01:35','PRE_MATCH_24H','https://defensacentral.com/actualidad/huijsen-konate-cucurella-valverde-son-cuatro-jugadores-madrid-mas-pases-dan-con-exito-en-liga-suman-2560_347310_102.html','Defensa Central','Huijsen, Konaté, Cucurella y Valverde son los cuatro jugadores del Madrid que más pases dan con éxito en la Liga: suman 2.560','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(467,'2026-12-02T06:01:35','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-real-sociedad-mourinho-apuesta-por-rudiger-vinicius-diomande_347311_102.html','Defensa Central','Posible alineación del Madrid contra la Real Sociedad: Mourinho apuesta por Rudiger, Vinicius y Diomande',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(468,'2026-12-02T06:11:08','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/clube-sueco-desperdica-vantagem-de-14-pontos-flerta-com-vexame-mas-e-campeao-na-ultima-rodada.ghtml','ge.globo','Clube sueco desperdiça vantagem de 14 pontos, flerta com vexame, mas é campeão na última rodada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(469,'2026-12-02T06:31:21','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/el-cabreo-de-manu-carreno-con-el-cta-tras-esquivar-la-polemica-del-penalti-a-bellingham-hombre-por-favor-cadena-ser/','Cadena SER','El cabreo de Manu Carreño con el CTA tras esquivar la polémica del penalti a Bellingham: "Hombre, por favor"','opinion',1,1,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19400,4 +19401,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/huijsen-konate-c
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-real-sociedad-mourinho-apuesta-por-rudiger-vinicius-diomande_347311_102.html','Posible alineación del Madrid contra la Real Sociedad: Mourinho apuesta por Rudiger, Vinicius y Diomande','2026-12-02T06:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-no-gana-18-partidos-con-bellingham-lesionado-sancionado-23-victorias-en-28-encuentros_347312_102.html','El Madrid no gana el 18% de los partidos con Bellingham lesionado o sancionado: 23 victorias en 28 encuentros','2026-12-02T06:02:05');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/clube-sueco-desperdica-vantagem-de-14-pontos-flerta-com-vexame-mas-e-campeao-na-ultima-rodada.ghtml','Clube sueco desperdiça vantagem de 14 pontos, flerta com vexame, mas é campeão na última rodada','2026-12-02T06:11:08');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/el-cabreo-de-manu-carreno-con-el-cta-tras-esquivar-la-polemica-del-penalti-a-bellingham-hombre-por-favor-cadena-ser/','El cabreo de Manu Carreño con el CTA tras esquivar la polémica del penalti a Bellingham: "Hombre, por favor"','2026-12-02T06:31:21');
 COMMIT;
