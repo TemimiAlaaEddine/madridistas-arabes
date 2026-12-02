@@ -36,14 +36,18 @@ with tempfile.TemporaryDirectory() as tmp:
 
         # observations : notées pour l'analyse ; trop tard une fois l'analyse partie
         assert "l'analyse en tiendra compte" in c.executer(f"Observations : {CLE}", "Diomande a tout changé à gauche.", lanceur)
-        assert json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]["observations"] == "Diomande a tout changé à gauche."
+        assert json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]["observations"].endswith(" UTC] Diomande a tout changé à gauche.")
+        # un 2e envoi s'ajoute au premier
+        c.executer(f"Observations : {CLE}", "Vini éteint en 2e mi-temps.", lanceur)
+        obs = json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]["observations"]
+        assert "Diomande" in obs and obs.endswith(" UTC] Vini éteint en 2e mi-temps.") and obs.count(" UTC] ") == 2
         # relance de l'analyse : essais remis à zéro, observations gardées ; refus si elle est déjà faite
         suivi = json.loads(c.SUIVI.read_text(encoding="utf-8"))
         suivi[CLE].update(essais=3, dernier="2026-11-28T23:30", resultat="! délai")
         c.SUIVI.write_text(json.dumps(suivi), encoding="utf-8")
         assert "Analyse relancée" in c.executer("Relancer : analyse", f"match: {CLE}", lanceur) and lances[-1] == ("apres_match.yml",)
         s = json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]
-        assert s["essais"] == 0 and "dernier" not in s and s["observations"].startswith("Diomande")
+        assert s["essais"] == 0 and "dernier" not in s and "Diomande" in s["observations"]
         s["fait"] = True
         c.SUIVI.write_text(json.dumps({CLE: s}), encoding="utf-8")
         try:

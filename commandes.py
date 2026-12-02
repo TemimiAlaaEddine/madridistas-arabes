@@ -5,7 +5,7 @@ l'utilisateur veut pouvoir donner ses observations avant l'écriture de l'analys
   « Relancer : conférence »  corps « heure: <UTC ISO> »  -> direct de conférence (conference_direct.yml, journal auto)
   « Relancer : match »       corps « debut: <UTC ISO> »  -> suivi du match en direct (suivi_direct.yml)
   « Relancer : analyse »     corps « match: <clé> »      -> essais remis à zéro dans suivi_matchs.json, puis apres_match.yml
-  « Observations : <clé> »   corps = le texte            -> noté dans suivi_matchs.json, donné à Claude avant l'analyse
+  « Observations : <clé> »   corps = le texte            -> ajouté (avec l'heure) dans suivi_matchs.json, donné à Claude avant l'analyse
 
 Titre et corps arrivent par l'environnement (TITRE, CORPS), jamais dans une commande shell ; chaque paramètre est vérifié
 (format, match connu) avant de lancer quoi que ce soit. Le résumé (sortie standard) devient le commentaire de fermeture.
@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 from commun import BASE
 
@@ -85,7 +86,9 @@ def executer(titre, corps, lanceur=lancer):
             raise ValueError("observations vides")
         suivi = lire_suivi()
         s = suivi.setdefault(cle, {"fait": False, "essais": 0})
-        s["observations"] = texte[:MAX_OBSERVATIONS]
+        # chaque envoi s'ajoute aux précédents (bouton « Compléter mes observations »), heure UTC devant
+        note = f"[{datetime.now(timezone.utc):%H:%M} UTC] {texte}"
+        s["observations"] = "\n\n".join(filter(None, [s.get("observations"), note]))[:MAX_OBSERVATIONS]
         ecrire_suivi(suivi)
         if s.get("fait") or s.get("essais"):
             return (f"⚠️ Observations notées pour {cle}, mais l'analyse est déjà {'écrite' if s.get('fait') else 'en cours'} : "
