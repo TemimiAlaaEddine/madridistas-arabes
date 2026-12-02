@@ -143,6 +143,25 @@ def vignette(nom):
     return nom.removesuffix(".png") + "-v.webp"
 
 
+def capture(html, png, largeur, hauteur, travail):
+    """Page HTML -> PNG par Edge sans fenêtre (couvertures, graphiques d'après-match) ; True si l'image est faite.
+    Le fichier HTML et le profil Edge vont dans `travail`. TimeoutExpired si Edge ne rend pas la main en 90 s."""
+    src = travail / f"{png.stem}.html"
+    src.write_text(html, encoding="utf-8")
+    png.unlink(missing_ok=True)
+    try:
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={travail / 'profil'}",
+                        "--virtual-time-budget=5000", f"--window-size={largeur},{hauteur}", f"--screenshot={png}", src.as_uri()],
+                       capture_output=True, timeout=90, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        fin = time.time() + 60  # msedge.exe rend la main avant que son processus enfant ait écrit l'image
+        while not png.exists() and time.time() < fin:
+            time.sleep(0.5)
+        time.sleep(0.5)  # laisse finir l'écriture du fichier
+    finally:
+        src.unlink(missing_ok=True)
+    return png.exists()
+
+
 def generer_couvertures(arts, dossier, menage=True):
     """Rend chaque couverture en PNG avec Edge sans fenêtre (+ sa vignette) ; refaite seulement si son contenu change.
     menage : supprime les couvertures des articles absents de `arts` (False pour en ajouter une seule, ex. Typefully)."""
@@ -156,20 +175,10 @@ def generer_couvertures(arts, dossier, menage=True):
         doc = couverture_html(a)
         nom = f"a-{a['id']}-{hashlib.sha1(doc.encode()).hexdigest()[:8]}.png"
         if not (sortie / nom).exists():
-            src = sources / f"a-{a['id']}.html"
-            src.write_text(doc, encoding="utf-8")
             try:
-                subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                                f"--user-data-dir={sources / 'profil'}", "--virtual-time-budget=5000",
-                                "--window-size=1200,630", f"--screenshot={sortie / nom}", src.as_uri()],
-                               capture_output=True, timeout=90)
-                fin = time.time() + 60  # msedge.exe rend la main avant que son processus enfant ait écrit l'image
-                while not (sortie / nom).exists() and time.time() < fin:
-                    time.sleep(0.5)
-                time.sleep(0.5)  # laisse finir l'écriture du fichier
+                capture(doc, sortie / nom, 1200, 630, sources)
             except subprocess.TimeoutExpired:
                 print(f"  ! couverture de l'article {a['id']} : Edge trop lent, réessayé au prochain passage")
-            src.unlink(missing_ok=True)
         if (sortie / nom).exists():
             noms[a["id"]] = nom
             if not (sortie / vignette(nom)).exists():

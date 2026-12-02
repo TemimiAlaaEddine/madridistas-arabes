@@ -8,7 +8,7 @@ import sys
 from datetime import timedelta
 
 import threads as t
-from commun import maintenant
+from commun import detail, maintenant
 
 
 def commentaires(jours=2):
@@ -49,5 +49,4 @@ if __name__ == "__main__":
     try:
         print(afficher(commentaires(ap.parse_args().jours)))
     except OSError as err:
-        detail = err.read().decode("utf-8", "replace")[:200] if hasattr(err, "read") else ""
-        sys.exit(f"Facebook a refusé la lecture ({err} {detail}). Le jeton a-t-il pages_read_user_content ?")
+        sys.exit(f"Facebook a refusé la lecture ({err} {detail(err)}). Le jeton a-t-il pages_read_user_content ?")

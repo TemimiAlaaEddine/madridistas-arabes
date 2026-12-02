@@ -9,7 +9,7 @@ import sys
 
 import commun
 import threads as t
-from commun import DB_PATH, maintenant, restaurer_base
+from commun import DB_PATH, detail, maintenant, restaurer_base
 
 
 def quota_typefully():
@@ -20,10 +20,6 @@ def quota_typefully():
     ecoule = max(now.day - 1 + now.hour / 24, 1)  # jours écoulés dans le mois (1 au moins : début de mois trop bruité)
     projection = round(utilise / ecoule * calendar.monthrange(now.year, now.month)[1])
     return utilise, total, projection, bool(total and projection >= 0.8 * total)
-
-
-def detail(err):
-    return err.read().decode("utf-8", "replace")[:200] if hasattr(err, "read") else ""
 
 
 def pages_club():

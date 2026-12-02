@@ -280,6 +280,11 @@ def dedoublonner(items, seuil=0.72):
 
 
 # ---------- Claude ----------
+def detail(err):
+    """Explication jointe par l'API à son refus (corps de la réponse HTTP : jeton expiré, permission, texte refusé), sinon ""."""
+    return err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
+
+
 class ErreurClaude(RuntimeError):
     """Claude n'a pas répondu (quota, jeton expiré, délai dépassé) : le passage continue sans rédaction."""
 

@@ -6,14 +6,12 @@ couvertures. Couleurs validées (skill dataviz, fond #0a1628) : Real Madrid or, 
 """
 import json
 import shutil
-import subprocess
 import sys
-import time
 from html import escape as e
 from pathlib import Path
 
 import fotmob
-from couvertures import COUV_POLICES, EDGE
+from couvertures import COUV_POLICES, capture
 
 L, H = 1200, 900
 FOND, LIGNE, TEXTE, DOUX, GRILLE = "#0a1628", "#13233d", "#ffffff", "#9fb0c8", "#24344f"
@@ -189,21 +187,6 @@ def momentum(fm, noms):
     return legende((f"{noms[0]} (أعلى)", RM), (f"{noms[1]} (أسفل)", ADV)) + svg
 
 
-def rendre(html, png):
-    src = png.with_suffix(".html")
-    src.write_text(html, encoding="utf-8")
-    png.unlink(missing_ok=True)
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={png.parent / 'profil'}",
-                    "--virtual-time-budget=5000", f"--window-size={L},{H}", f"--screenshot={png}", src.as_uri()],
-                   capture_output=True, timeout=90, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    fin = time.time() + 60  # msedge.exe rend la main avant que son processus enfant ait écrit l'image
-    while not png.exists() and time.time() < fin:
-        time.sleep(0.5)
-    time.sleep(0.5)
-    src.unlink(missing_ok=True)
-    return png.exists()
-
-
 def generer(dossier):
     """Fait les PNG dans <dossier>/graphiques/ ; retourne [(fichier, ce qu'il montre)]."""
     d = json.loads((Path(dossier) / "sofascore.json").read_text(encoding="utf-8"))
@@ -235,7 +218,7 @@ def generer(dossier):
                             "momentum Opta minute par minute, périodes numérotées de la lecture du match, buts", "أوبتا"))
     faits = []
     for nom, titre, sous, corps, quoi, *source in a_faire:
-        if rendre(page(titre, sous, corps, *source), sortie / f"{nom}.png"):
+        if capture(page(titre, sous, corps, *source), sortie / f"{nom}.png", L, H, sortie):
             faits.append((f"{nom}.png", quoi))
     shutil.rmtree(sortie / "profil", ignore_errors=True)  # profil Edge jetable (~13 Mo)
     return faits

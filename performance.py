@@ -9,7 +9,7 @@ from datetime import timedelta
 from statistics import median
 
 import threads as t
-from commun import maintenant
+from commun import detail, maintenant
 
 TRANCHES = ((0, 7, "nuit (0-7 h)"), (7, 12, "matin (7-12 h)"), (12, 18, "après-midi (12-18 h)"), (18, 24, "soir (18-24 h)"))
 MIN_POSTS = 10  # en dessous, une médiane ne dit rien
@@ -91,8 +91,7 @@ def tableau(maintenant_utc=None):
         posts = posts_de(page, jeton, semaine, fin)
         posts_avant = posts_de(page, jeton, avant, semaine)
     except OSError as err:
-        detail = err.read().decode("utf-8", "replace")[:200] if hasattr(err, "read") else ""
-        return "\n".join(lignes + [f"❌ Statistiques illisibles ({err} {detail}). Le jeton a-t-il read_insights et pages_read_user_content ?"])
+        return "\n".join(lignes + [f"❌ Statistiques illisibles ({err} {detail(err)}). Le jeton a-t-il read_insights et pages_read_user_content ?"])
 
     def somme(metrique, depuis, jusqu):
         return sum(v for d, v in jours.get(metrique, []) if depuis.date().isoformat() < d <= jusqu.date().isoformat())

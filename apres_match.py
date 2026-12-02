@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import fanatique
+from commun import detail
 from calendrier import lire_direct
 from conference import MATCH_LONG
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
@@ -131,19 +132,26 @@ def analyser(m, observations=None, conso=None):
     if r.returncode != 0 or not fichier:
         raise ValueError((r.stderr or texte).strip()[-300:] or f"code {r.returncode}")
     tweets = tweets_du_fichier((BASE / fichier.group(1)).read_text(encoding="utf-8"))
-    post = {"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))}  # un seul tweet long, un paragraphe par bloc du fichier
-    ids = []
-    for c in [c for _, images in tweets for c in images][:CONFIG.get("max_images_tweet", 4)]:
-        try:
-            ids.append(typefully_image(Path(c).name, (BASE / c).read_bytes()))
-        except (OSError, KeyError, ValueError) as err:
-            print(f"! graphique {c} non joint : {err}")
-    if any(ids):  # image refusée ou pas prête à temps : le tweet part sans elle
-        post["media_ids"] = [x for x in ids if x]
+    post = joindre({"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))},  # un seul tweet long, un paragraphe par bloc du fichier
+                   [c for _, images in tweets for c in images][:CONFIG.get("max_images_tweet", 4)])
     d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})",
                                  "platforms": {"x": {"enabled": True, "posts": [post]}}})  # sans publish_at : brouillon, relu et publié à la main
     lien = f"https://typefully.com/?d={d['id']}&a={CONFIG['typefully_social_set']}"
     return lien + deposer_joueurs(m, texte)
+
+
+def joindre(post, chemins):
+    """Le post avec les images (graphiques, photo du joueur) envoyées à Typefully ; une image refusée ou pas prête à temps
+    est passée, le tweet part sans elle."""
+    ids = []
+    for c in chemins:
+        try:
+            ids.append(typefully_image(Path(c).name, (BASE / c).read_bytes()))
+        except (OSError, KeyError, ValueError) as err:
+            print(f"! image {c} non jointe : {err}")
+    if any(ids):
+        post["media_ids"] = [x for x in ids if x]
+    return post
 
 
 def deposer_joueurs(m, sortie):
@@ -155,15 +163,7 @@ def deposer_joueurs(m, sortie):
         tweets = tweets_du_fichier((BASE / f.group(1)).read_text(encoding="utf-8"))
         ref = reference_chiffres(m, [t for t, _ in tweets])
         for i, (t, images) in enumerate(tweets, 1):
-            post = {"text": t}
-            ids = []
-            for c in images:
-                try:
-                    ids.append(typefully_image(Path(c).name, (BASE / c).read_bytes()))
-                except (OSError, KeyError, ValueError) as err:
-                    print(f"! photo {c} non jointe : {err}")
-            if any(ids):  # photo refusée : le tweet part sans elle
-                post["media_ids"] = [x for x in ids if x]
+            post = joindre({"text": t}, images)
             # module fanatique (fanatique.md) : un chiffre absent des données lues est signalé dans le titre, rien n'est bloqué
             manque = fanatique.a_verifier(t, ref) if ref else []
             alerte = f"⛔ chiffres à vérifier : {', '.join(manque)} | " if manque else ""
@@ -205,8 +205,7 @@ def passage(utc=None):
         try:
             s["resultat"], s["fait"] = analyser(m, s.get("observations"), conso), True
         except (OSError, ValueError, KeyError) as err:
-            detail = err.read().decode("utf-8", "replace")[:300] if hasattr(err, "read") else ""
-            s["resultat"] = f"! {err} {detail}".strip()
+            s["resultat"] = f"! {err} {detail(err)}".strip()
         if conso:
             s["claude"] = conso
         print(f"{m['match']} ({date_madrid(m)}, essai {s['essais']}) : {s['resultat']}")
