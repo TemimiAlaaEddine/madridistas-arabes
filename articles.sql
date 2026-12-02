@@ -72,7 +72,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
-INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',5,42182,6070);
+INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',7,59720,8423);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13669,6 +13669,9 @@ INSERT INTO "articles" VALUES(1157,'2026-12-02T12:30:26','actus','ميلان ي�
 والعقبة الكبرى اسمها مورينيو، فهو لا يرغب في الاستغناء عن اللاعب في يناير، وقد يعارض رحيله ما لم تعطِ الإدارة الضوء الأخضر. أما إندريك نفسه فيميل، حسب المصادر ذاتها، إلى خوض تجربة الدوري الإيطالي.
 
 ويستعين ميلان بأسماء كبيرة لإقناعه. كشف فابريزيو رومانو في قناته على يوتيوب أن كاكا بدأ التواصل مع مواطنه بعد حضوره ديربي ميلانو، وذكر موقع «ميلان فايبز» أن مودريتش قد يؤدي دورًا مماثلًا. ويحضّر جيري كاردينالي، مالك النادي، اجتماعات مع وكالة «روك نيشن» التي تمثّل اللاعب.','Valentin Feuillette','فالنتان فوييت','Foot Mercato','fr','https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','info','["endrick", "mourinho"]','','','','ميلان يدرس عرضًا بـ70 مليون يورو لضم إندريك في يناير، ومورينيو لا يريد التخلي عنه.','[{"valeur": "70 م€", "libelle": "عرض ميلان المحتمل"}, {"valeur": "160", "libelle": "دقيقة لعبها إندريك هذا الموسم"}, {"valeur": "20", "libelle": "عامًا عمر اللاعب"}]','{"fr": "L''AC Milan prépare une offre de 70 M€ pour Endrick avec l''aide de Kaká et Modrić", "en": "AC Milan lining up a €70M bid for Endrick, with Kaká and Modrić helping", "es": "El AC Milan prepara una oferta de 70 M€ por Endrick con ayuda de Kaká y Modrić"}','https://assets-fr.imgfoot.com/media/cache/1200x675/endrick-real-banc-de-touche.jpg','[]');
+INSERT INTO "articles" VALUES(1158,'2026-12-02T12:37:10','actus','غافي وكوكوريا: مشهد غرفة الملابس الذي يكشفه وثائقي المنتخب','المقطع الدعائي لوثائقي عن كأس العالم يعرض لحظة من غرفة ملابس إسبانيا، فيها غافي وكوكوريا وخبر الانتقال إلى ريال مدريد.','ظهر في المقطع الدعائي لفيلم «فريق اسمه إسبانيا: أبطال العالم» مشهد صُوّر داخل غرفة ملابس المنتخب الإسباني خلال كأس العالم. يُظهر المشهد رد فعل غافي مع كوكوريا لحظة معرفة خبر انتقال الأخير إلى ريال مدريد، بحسب «آس».
+
+النص المنشور لا يصف ما قيل أو ما حدث في اللقطة، ويكتفي بالإشارة إلى أن المشهد جزء من المقطع الدعائي للوثائقي. لذلك تبقى تفاصيل رد الفعل في الفيديو نفسه، ولا يتضمن الخبر أكثر من ذلك.','','','AS','es','https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','info','["cucurella"]','','','','مقطع دعائي لوثائقي المنتخب يعرض رد فعل غافي مع كوكوريا لحظة معرفة خبر انتقاله إلى ريال مدريد','[]','{"fr": "Gavi et Cucurella : la scène du vestiaire de la Roja au moment du transfert au Real Madrid", "en": "Gavi and Cucurella: the Spain dressing-room scene when the Real Madrid move is revealed", "es": "Gavi y Cucurella: la escena del vestuario de la Selección cuando se entera del fichaje por el Real Madrid"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261202%2F1245101_122201_still.0000001.jpg?auth=68e32a2b42b59fe5de56142a27d6fb4a96bb94110a6d253aeca9676bcfe767e0&width=1472&height=828&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14178,6 +14181,8 @@ INSERT INTO "decisions" VALUES(503,'2026-12-02T11:41:13','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(504,'2026-12-02T12:16:07','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Cadena SER','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info',1,2,1,0,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(505,'2026-12-02T12:31:26','PRE_MATCH_24H','https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Foot Mercato','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde');
 INSERT INTO "decisions" VALUES(506,'2026-12-02T12:41:33','PRE_MATCH_24H','https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','HLN','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(507,'2026-12-02T12:46:10','PRE_MATCH_24H','https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','AS','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(508,'2026-12-02T12:46:10','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/campeao-olimpico-com-o-brasil-treinador-andre-jardine-deixa-o-shabab-al-ahli.ghtml','ge.globo','Campeão olímpico com o Brasil, treinador André Jardine deixa o Shabab Al-Ahli e fica livre',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15023,6 +15028,7 @@ INSERT INTO "liens_x" VALUES('12352560','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12353637','https://x.com/ElMadridistAlaa/status/2128088041629847593','2026-12-02T11:25:04.869Z');
 INSERT INTO "liens_x" VALUES('12354816','https://x.com/ElMadridistAlaa/status/2128101022128341347','2026-12-02T12:16:36.884Z');
 INSERT INTO "liens_x" VALUES('12355161','https://x.com/ElMadridistAlaa/status/2128104877184409808','2026-12-02T12:31:56.145Z');
+INSERT INTO "liens_x" VALUES('12355605','https://x.com/ElMadridistAlaa/status/2128108571825143888','2026-12-02T12:46:36.910Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15815,6 +15821,7 @@ INSERT INTO "page_facebook" VALUES(1152,'2026-12-02T09:46:36','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1154,'2026-12-02T10:32:10','1443899325477551_122118248403544862');
 INSERT INTO "page_facebook" VALUES(1156,'2026-12-02T12:16:39','1443899325477551_122118309441544862');
 INSERT INTO "page_facebook" VALUES(1157,'2026-12-02T12:31:57','1443899325477551_122118315945544862');
+INSERT INTO "page_facebook" VALUES(1158,'2026-12-02T12:46:37','1443899325477551_122118322593544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37120,6 +37127,14 @@ INSERT INTO "posts" VALUES(1157,'🔄 ميركاتو | فوت ميركاتو | �
 
 #إندريك #ريال_مدريد','✍️ فالنتان فوييت | Foot Mercato
 🔗 المصدر: https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','immédiat','2026-12-02T12:31:49','12355161','2026-12-02T12:31:54');
+INSERT INTO "posts" VALUES(1158,'📰 خبر | آس | مشهد غافي مع كوكوريا لحظة انتقاله إلى ريال مدريد
+
+المقطع الدعائي لوثائقي «فريق اسمه إسبانيا: أبطال العالم» يعرض اللقطة من داخل غرفة ملابس المنتخب خلال كأس العالم.
+
+لكن النص المنشور لا يصف ما قيل أو ما حدث في المشهد، وتبقى التفاصيل في الفيديو نفسه.
+
+#كوكوريا #ريال_مدريد','📰 AS
+🔗 المصدر: https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','immédiat','2026-12-02T12:46:30','12355605','2026-12-02T12:46:35');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39870,4 +39885,6 @@ INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/not
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','2026-12-02T12:16:30');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','2026-12-02T12:31:49');
 INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels','2026-12-02T12:41:33');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/campeao-olimpico-com-o-brasil-treinador-andre-jardine-deixa-o-shabab-al-ahli.ghtml','Campeão olímpico com o Brasil, treinador André Jardine deixa o Shabab Al-Ahli e fica livre','2026-12-02T12:46:10');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','2026-12-02T12:46:30');
 COMMIT;
