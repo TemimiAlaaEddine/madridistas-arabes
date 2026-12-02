@@ -83,6 +83,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
 INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',11,90435,12479);
 INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
+INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',3,28481,1581);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14528,6 +14529,10 @@ INSERT INTO "decisions" VALUES(650,'2026-12-02T22:31:22','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(651,'2026-12-02T22:31:22','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b108549e4d4d8ed148b4582.html','El Mundo','La cruzada de Mourinho contra "los gatos escondidos": "Se asustaron con las 10 victorias y querían acabar el trabajo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(652,'2026-12-02T22:31:22','POST_MATCH_24H','https://www.footmercato.net/a5229276089308417900-booba-clash-vinicius-jr-a-cause-de-mbappe','Foot Mercato','Booba clash Vinicius Jr à cause de Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(653,'2026-12-02T22:51:09','POST_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El Observador','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(654,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','L''Equipe','Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(655,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116209/player-ratings-real-sociedad-0-4-real-madrid','Managing Madrid','Player Ratings: Real Sociedad 0–4 Real Madrid','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(656,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.footmercato.net/a3680050810641869107-real-madrid-jose-mourinho-a-encore-clashe-les-arbitres','Foot Mercato','Real Madrid : José Mourinho a encore clashé les arbitres','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(657,'2026-12-02T23:01:40','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-vainqueur-du-choc-face-a-l-atletico-de-madrid-avec-un-lamine-yamal-decisif-le-real-relegue-a-six-points/1748072#at_medium=RSS_feeds','L''Equipe','Le FC Barcelone vainqueur du choc face à l''Atlético de Madrid avec un Lamine Yamal décisif, le Real relégué à six points',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15409,6 +15414,7 @@ INSERT INTO "liens_x" VALUES('12367107','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12367109','https://x.com/ElMadridistAlaa/status/2128243518447796363','2026-12-02T21:42:50.637Z');
 INSERT INTO "liens_x" VALUES('12367891','https://x.com/ElMadridistAlaa/status/2128255995763978259','2026-12-02T22:32:25.488Z');
 INSERT INTO "liens_x" VALUES('12368129','https://x.com/ElMadridistAlaa/status/2128260827740573728','2026-12-02T22:51:37.472Z');
+INSERT INTO "liens_x" VALUES('12368257','https://x.com/ElMadridistAlaa/status/2128263432189436345','2026-12-02T23:01:58.404Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -37930,6 +37936,7 @@ INSERT INTO "resumes" VALUES('2026-11-28','12264776');
 INSERT INTO "resumes" VALUES('2026-11-29','12285930');
 INSERT INTO "resumes" VALUES('2026-11-30','12314159');
 INSERT INTO "resumes" VALUES('2026-12-01','12340921');
+INSERT INTO "resumes" VALUES('2026-12-02','12368257');
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
@@ -40787,4 +40794,7 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5229276089308417900-booba
 INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-los-gatos-se-asustaron-con-tanta-victoria-consecutiva-f202612-n/','Mourinho: “Los gatos se asustaron con tanta victoria consecutiva”','2026-12-02T22:32:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/clasificacion-liga-victoria-madrid-en-anoeta-triunfo-barcelona-sobre-atletico-mourinho-son-segundos-con-36-puntos_347351_102.html','Clasificación de la Liga tras la victoria del Madrid en Anoeta y el triunfo del Barcelona sobre el Atlético: los de Mourinho son segundos con 36 puntos','2026-12-02T22:32:18');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','2026-12-02T22:51:29');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116209/player-ratings-real-sociedad-0-4-real-madrid','Player Ratings: Real Sociedad 0–4 Real Madrid','2026-12-02T23:01:40');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-vainqueur-du-choc-face-a-l-atletico-de-madrid-avec-un-lamine-yamal-decisif-le-real-relegue-a-six-points/1748072#at_medium=RSS_feeds','Le FC Barcelone vainqueur du choc face à l''Atlético de Madrid avec un Lamine Yamal décisif, le Real relégué à six points','2026-12-02T23:01:40');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3680050810641869107-real-madrid-jose-mourinho-a-encore-clashe-les-arbitres','Real Madrid : José Mourinho a encore clashé les arbitres','2026-12-02T23:01:45');
 COMMIT;
