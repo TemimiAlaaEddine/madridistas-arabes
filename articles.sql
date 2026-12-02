@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',9,89903,15934);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',11,113007,26636);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13792,6 +13792,21 @@ INSERT INTO "articles" VALUES(1176,'2026-12-02T20:09:52','actus','مورينيو
 التحكيم
 
 مورينيو: «اليوم كان لدينا حكم حقيقي». «نريد المزيد من الحكام مثل هذا».','','','Marca','es','https://www.marca.com/futbol/laliga-ea-sports/real-sociedad-r-madrid/2026/12/02/01_0101_20261202_188_186-directo.html#link-20656','Mourinho, en rueda de prensa tras el partido','conference','["mourinho"]','','','','قال مورينيو بعد المباراة إن الفريق حظي اليوم بحكم حقيقي وإنه يريد المزيد من الحكام مثله','[]','{"fr": "Mourinho après le match : « Aujourd''hui, on a eu un vrai arbitre »", "en": "Mourinho after the match: \"Today we had a real referee\"", "es": "Mourinho tras el partido: «Hoy hemos tenido un árbitro de verdad»", "conf_fr": "▪️ Arbitrage : « Aujourd''hui, nous avons eu un vrai arbitre. Plus d''arbitres comme celui-ci. »", "conf_en": "▪️ Refereeing: \"Today we had a real referee. More referees like this one.\""}','','[]');
+INSERT INTO "articles" VALUES(1177,'2026-12-02T20:06:48','tactique','مورينيو يوسّع خياراته بعد أن ردّ الريال على سقوط ألافيس','فريق هادئ في الشوط الأول وقاسٍ في الثاني، وغولر يسدّ فراغ بيلينغهام. أداء يرى فيه سيّيس عودة للمصداقية، وبدائل تزداد أمام المدرب.','بعد السقوط المفاجئ أمام ألافيس، ردّ ريال مدريد في سان سيباستيان بأداء مقنع، جماعيًا وفرديًا. هذا ما يراه خافيير سيّيس في «آس»: فريق هادئ في الشوط الأول، وقاسٍ في الثاني أمام ريال سوسيداد الغارق في أزمة هوية. وفي نظره، كانت المباراة ضربة على الطاولة أعادت للفريق مصداقيته.
+
+غاب بيلينغهام فسدّ غولر مكانه، وجاء ردّه رائعًا. وبحسب سيّيس، لم يعد موقع اللاعب التركي مهمًا لأن كرته تظهر في كل مكان. دخل روديغر بدل كوناتي، ودعّم مورينيو الوسط بكامافينغا، وتقاسم ديوماندي وفينيسيوس الجناحين. تشكيلة منطقية بدت حذرة، لكنها لم تجلب إلا الأخبار الجيدة. ولم يرهق مدريد نفسه في الضغط العالي، بل لعب بكتلة وسطى متماسكة، بينما لم يحمِ 4-1-4-1 فريقَ ماتارازو الذي افتقد الطاقة والتنظيم.
+
+ويتوقف سيّيس عند ثنائي تشواميني وكامافينغا، القريبين من بعضهما والمنتبهين للتغطية: لا يصلح في نظره لموسم كامل، لكنه يصلح لبعض المباريات. أمام مورينيو بدائل تكبر، وهو يوسّع أوراقه.','Javier Sillés','خافيير سيّيس','AS','es','https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','Mourinho amplía los registros','resume','["guler", "mourinho", "camavinga", "tchouameni", "diomande", "vinicius", "mbappe", "rudiger", "konate", "bellingham"]','','','','ريال مدريد استعاد صورته بأداء جماعي كامل، وأمام مورينيو بدائل تكبر','[]','{"fr": "Mourinho élargit ses options après la réponse du Real à Saint-Sébastien", "en": "Mourinho widens his options after Madrid''s answer in San Sebastián", "es": "Mourinho amplía sus opciones tras la respuesta del Madrid en San Sebastián"}','https://img.asmedia.epimg.net/resizer/v2/YGSNGT6SVRMFNNNDVLE6W5SDVA.jpg?auth=cbe7d534766fc44cfe1ab42c56a22abc215c91936bc6e87e9cbaf342c0920828&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1178,'2026-12-02T20:19:05','debats','هل كان مورينيو محقًا حين طلب الانتظار من فينيسيوس؟','من نظريات المؤامرة إلى أنويتا: يرى سيغيرو أن اللاعب البرازيلي يبدأ بالتخلص من حمله الثقيل. ويذكّر بأن خلف الملاحقة إنسانًا يحمل مشاكله.','لا لاعب في العالم يتعرض لملاحقة تشبه ما يعيشه فينيسيوس، حتى مع استثناء مبابي و«إل شوكاس»، بحسب سانتياغو سيغيرو في «ماركا». بداية الموسم السيئة فتحت الباب لكل نظرية مؤامرة، وأخفّها أن من يلعب ليس هو بل شبيهه أو ابن عمه بعد تجميل في الصيف. ولم يبقَ، بسخرية الكاتب، إلا القول إنه من الزواحف أو من الإلوميناتي.
+
+جذر المشكلة عند سيغيرو وُلد في الصيف، حين اعترف فينيسيوس بأنه لم يتدرب بما يكفي وربط ذلك بخيبة المونديال. كثيرون اعتبروه عذرًا. أما مورينيو فطلب الانتظار، وإيقاف اللاعب أربع مباريات في الليغا سمح بإطلاق ديوماندي الذي ردّ بمستوى عالٍ. وفي نظره، بدت المنافسة محفزًا لفينيسيوس.
+
+وفي أنويتا عاد فينيسيوس المزعج: راوغ مدافعه مرات لا تُحصى، ولم يوقفه فورت ولا زوبيلديا، وكرر مجهوده من الدقيقة الأولى إلى التسعين. ويذهب سيغيرو أبعد من ذلك: ربما لم يكن جاهزًا بدنيًا وبدأ يستعيد جاهزيته، فهو إنسان له حياة خارج الملعب. راتبه كبير، لكن حقيبته الأثقل، وهو الآن يبدأ بالتخفف منها.','SANTIAGO SIGUERO','سانتياغو سيغيرو','Marca','es','https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','Igual Mou tenía algo de razón con Vinicius...','resume','["vinicius", "mourinho", "diomande", "mbappe"]','','','','فينيسيوس يحمل أثقل حقيبة في الفريق، وفي أنويتا بدأ يتخفف منها','[]','{"fr": "Mourinho avait-il raison d''attendre Vinicius ?", "en": "Was Mourinho right to be patient with Vinicius?", "es": "¿Tenía razón Mourinho al pedir paciencia con Vinicius?"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/02/6b1079212f03d.jpeg','[]');
+INSERT INTO "articles" VALUES(1179,'2026-12-02T19:59:20','tactique','غولر يفرض نفسه: ثلاثة من أهداف مدريد الأربعة تحمل بصمته','بعد عرض أنويتا، يرجّح غارسيا-أوتشوا أن يفكر مورينيو مرتين قبل سحب غولر. ويتوقف عند كامافينغا وديوماندي وريميرو وكورتوا.','يرجّح خوان إغناسيو غارسيا-أوتشوا في «ماركا» أن يفكر مورينيو مرتين قبل أن يسحب غولر في المرة القادمة التي يتأخر فيها مدريد. فتبديل ألافيس أثار ضجة، وعرض اللاعب التركي في أنويتا يعزز الفكرة: هو منارة الفريق، يعرض نفسه دائمًا ويحسم. ثلاثة من أهداف الفريق الأربعة تحمل بصمته: صنع هدفين لروديغر وفينيسيوس، وسجل هدفًا رائعًا من ركلة حرة، ونال لقب أفضل لاعب.
+
+ويرى أن كامافينغا كان بحاجة إلى مباراة كهذه. اختاره مورينيو ليشغل مكان بيلينغهام، فقدّم أداءً أكثر من جيد. لن يكون لاعب التوازن والهدوء، لكنه بارع في دوره: شغل المساحات وكسر الخطوط وصنع التفوق بمراوغاته. وهدفه يلخصه: وسط يصل إلى الإنهاء من موقع المهاجم. أما ديوماندي فيلعب على اليمين رغم أنه ليس موقعه المثالي، لكن زملاءه يبحثون عنه أكثر، وهو الآن أخطر من فينيسيوس، ومن قدميه وُلد الهدف الأول.
+
+وفي المرمى، استقبل ريميرو أربعة أهداف لكنه لم يلعب سيئًا، وتصدى لمبابي ثلاث مرات، بينما أنقذ كورتوا كرة أوياسابال بتصدٍّ لا يقدر عليه إلا ثلاثة. ثم أراح مورينيو مبابي دون أن يسجل، ودخل إسبي ثماني دقائق بلا فرص.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','resume','["guler", "camavinga", "diomande", "courtois", "mbappe", "mourinho", "rudiger", "vinicius", "espi"]','','','','غولر منارة مدريد، يعرض نفسه دائمًا ويحسم، وثلاثة من أهدافه الأربعة تحمل بصمته','[]','{"fr": "Güler, le phare du Madrid : trois buts sur quatre portent sa marque", "en": "Güler, Madrid''s beacon: his mark on three of the four goals", "es": "Güler, el faro del Madrid: su sello en tres de los cuatro goles"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/02/6b10779ec4373.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14419,6 +14434,14 @@ INSERT INTO "decisions" VALUES(621,'2026-12-02T20:26:24','LIVE_MATCH','https://a
 INSERT INTO "decisions" VALUES(622,'2026-12-02T20:26:24','LIVE_MATCH','https://as.com/futbol/videos/el-recado-sin-filtro-de-mourinho-a-sanchez-flores-eso-se-hacia-en-el-siglo-xviii-f202612-v/','AS','El recado sin filtro de Mourinho a Sánchez flores: “Eso se hacía en el siglo XVIII...”','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde');
 INSERT INTO "decisions" VALUES(623,'2026-12-02T20:26:24','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','El Mundo','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad','opinion',1,1,2,0,1,2,'IGNORE','attend la fin du match','garde');
 INSERT INTO "decisions" VALUES(624,'2026-12-02T20:26:24','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,0,1,3,'IGNORE','attend la fin du match','garde');
+INSERT INTO "decisions" VALUES(625,'2026-12-02T20:31:39','POST_MATCH_24H','https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','AS','Mourinho amplía los registros','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(626,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.lagalerna.com/sanchez-martinez-en-el-real-sociedad-real-madrid/','La Galerna','Sánchez Martínez en el Real Sociedad - Real Madrid','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(627,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','Marca','Igual Mou tenía algo de razón con Vinicius...','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(628,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','Marca','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(629,'2026-12-02T20:31:39','POST_MATCH_24H','https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','AS','Güler redime al Madrid','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(630,'2026-12-02T20:31:39','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(631,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','El Mundo','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(632,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.relevo.com/futbol/liga-primera/real-sociedad-real-madrid-goleada.html','Relevo','Goleada del Real Madrid en Anoeta para aplacar las dudas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14508,6 +14531,7 @@ INSERT INTO "faits" VALUES(84,1141,'2026-12-01T23:41:35','Rodrygo est blessé de
 INSERT INTO "faits" VALUES(85,1172,'2026-12-02T19:56:45','2 décembre 2026 : Real Sociedad 0-4 Real Madrid en Liga ; Camavinga, Rüdiger, Güler et Vinicius ont marqué.');
 INSERT INTO "faits" VALUES(86,1173,'2026-12-02T20:07:42','Le 2 décembre 2026, Arda Güler a marqué sur coup franc direct contre la Real Sociedad, mettant fin à 129 matches de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, 27 mai 202');
 INSERT INTO "faits" VALUES(87,1174,'2026-12-02T20:12:22','Liga, J23 : Real Sociedad 0-4 Real Madrid, buts de Camavinga, Rüdiger, Güler et Vinícius.');
+INSERT INTO "faits" VALUES(88,1179,'2026-12-02T20:32:49','Real Sociedad 0-4 Real Madrid en Liga, à Anoeta : buts de Camavinga, Rüdiger, Vinicius et Güler (coup franc).');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -37637,6 +37661,57 @@ INSERT INTO "posts" VALUES(1176,'🎙️ مؤتمر مورينيو | «اليو�
 «نريد المزيد من الحكام مثل هذا».
 
 #ريال_سوسيداد_ريال_مدريد #الليغا',NULL,'immédiat','2026-12-02T20:12:22','12365569','2026-12-02T20:12:36');
+INSERT INTO "posts" VALUES(1177,'🧠 قراءة | خافيير سيّيس - آس | مورينيو يوسّع خياراته بعد ردّ سان سيباستيان
+
+ريال مدريد استعاد صورته أمام ريال سوسيداد بعد سقوط ألافيس. وغولر سدّ فراغ بيلينغهام.
+
+في نظر سيّيس، كان الفريق هادئًا في الشوط الأول وقاسيًا في الثاني، أمام خصم غارق في أزمة هوية.
+
+لم يرهق مدريد نفسه في الضغط العالي، بل لعب بكتلة وسطى متماسكة. وفي المقابل، لم يحمِ 4-1-4-1 فريقَ ماتارازو الذي افتقد الطاقة والتنظيم.
+
+وعن غولر، يرى أن موقعه لم يعد مهمًا لأن كرته تظهر في كل مكان.
+
+أما ثنائي تشواميني وكامافينغا فلا يصلح لموسم كامل، لكنه يصلح لبعض المباريات.
+
+الأهم عنده أن أمام مورينيو بدائل تكبر، وهو يوسّع أوراقه.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خافيير سيّيس | AS
+🔗 المصدر: https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
+INSERT INTO "posts" VALUES(1178,'🔥 نقاش | سانتياغو سيغيرو - ماركا | هل كان مورينيو محقًا في الصبر على فينيسيوس؟
+
+لا لاعب في العالم يتعرض لملاحقة مثله، في نظر سيغيرو. وبداية الموسم السيئة فتحت الباب لنظريات غريبة.
+
+أخفّها أن من يلعب شبيهه أو ابن عمه بعد تجميل في الصيف. أما جذر المشكلة فهو الصيف، حين اعترف اللاعب بأنه لم يتدرب بما يكفي.
+
+كثيرون رأوا ذلك عذرًا. لكن مورينيو قال إن عليهم الانتظار.
+
+وإيقاف فينيسيوس أربع مباريات سمح بإطلاق ديوماندي الذي ردّ بمستوى عالٍ، وبدا أن المنافسة حرّكته.
+
+وفي أنويتا عاد فينيسيوس المزعج: لم يوقفه فورت ولا زوبيلديا، وكرر مجهوده من الدقيقة الأولى إلى التسعين.
+
+ويذهب سيغيرو أبعد من ذلك: ربما لم يكن جاهزًا بدنيًا وبدأ يستعيد جاهزيته، فهو إنسان له حياة خارج الملعب. حقيبته الأثقل، وهو الآن يبدأ بالتخفف منها.
+
+ما رأيكم؟ 👇','✍️ سانتياغو سيغيرو | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
+INSERT INTO "posts" VALUES(1179,'🧠 قراءة | خوان إغناسيو غارسيا-أوتشوا - ماركا | غولر منارة مدريد: بصمته على ثلاثة أهداف
+
+بعد عرض أنويتا، يرجّح غارسيا-أوتشوا أن يفكر مورينيو مرتين قبل سحب غولر مجددًا.
+
+في نظره، هو الفريق الذي يعرض نفسه دائمًا ويحسم:
+▪️ صنع هدفًا لروديغر
+▪️ صنع هدفًا لفينيسيوس
+▪️ سجل هدفًا رائعًا من ركلة حرة ونال لقب أفضل لاعب
+
+وعن كامافينغا، يرى أنه لن يكون لاعب التوازن والهدوء، لكنه بارع في شغل المساحات وكسر الخطوط. وهدفه يلخصه: وسط يصل إلى الإنهاء من موقع المهاجم.
+
+أما ديوماندي، فيلعب على اليمين رغم أنه ليس موقعه المثالي، لكن زملاءه يبحثون عنه أكثر. وفي نظره هو الآن أخطر من فينيسيوس.
+
+وفي المرمى، تصدى ريميرو لمبابي ثلاث مرات، وأنقذ كورتوا كرة أوياسابال بتصدٍّ لا يقدر عليه إلا ثلاثة.
+
+ثم أراح مورينيو مبابي، ودخل إسبي ثماني دقائق بلا فرص.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40478,4 +40553,12 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqm2l1rl
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-sociedad-vs-real-madrid-de-laliga-ea-sports-f202612-v/','Resumen y goles del Real Sociedad vs. Real Madrid de LaLiga EA Sports','2026-12-02T20:21:09');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','Las notas del Real Sociedad - Real Madrid','2026-12-02T20:26:24');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-recado-sin-filtro-de-mourinho-a-sanchez-flores-eso-se-hacia-en-el-siglo-xviii-f202612-v/','El recado sin filtro de Mourinho a Sánchez flores: “Eso se hacía en el siglo XVIII...”','2026-12-02T20:26:34');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/sanchez-martinez-en-el-real-sociedad-real-madrid/','Sánchez Martínez en el Real Sociedad - Real Madrid','2026-12-02T20:31:39');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','Güler redime al Madrid','2026-12-02T20:31:39');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Uno por uno del Real Sociedad - Real Madrid: notas del partido','2026-12-02T20:31:39');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad','2026-12-02T20:31:39');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/real-sociedad-real-madrid-goleada.html','Goleada del Real Madrid en Anoeta para aplacar las dudas','2026-12-02T20:31:39');
+INSERT INTO "vus" VALUES('https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','Mourinho amplía los registros','2026-12-02T20:32:49');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','Igual Mou tenía algo de razón con Vinicius...','2026-12-02T20:32:49');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','2026-12-02T20:32:49');
 COMMIT;
