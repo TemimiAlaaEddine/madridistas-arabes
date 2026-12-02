@@ -74,6 +74,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
+INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',2,18940,3629);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13687,6 +13688,11 @@ INSERT INTO "articles" VALUES(1160,'2026-12-02T13:08:18','actus','تيرزيتش
 تغيّرت المباراة بعد الدقيقة 74، حين سجّل كارفاخال برأسه من ركنية لكروس. وبعد تسع دقائق حسم فينيسيوس اللقاء، لينتهي بهدفين لصفر ويرفع ريال مدريد لقبه الخامس عشر في الكأس ذات الأذنين.
 
 كانت تلك المباراة، في الأول من يونيو 2024، آخر ظهور لتيرزيتش على دكة فريق قبل وصوله إلى بيلباو. فقد أعلن رحيله عن دورتموند بعد اثني عشر يومًا فقط، وكان قد منح النادي كأس ألمانيا عام 2021. وبقي بعدها بعيدًا عن التدريب حتى قبل مشروع أتلتيك في الربيع الماضي.','Iván Martín','إيفان مارتن','Cadena SER','es','https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley','info','["courtois", "vinicius"]','','','','تيرزيتش يواجه ريال مدريد الأحد في سان ماميس بعد عامين ونصف من نهائي ويمبلي 2024','[{"valeur": "2-0", "libelle": "نتيجة نهائي ويمبلي 2024"}, {"valeur": "74", "libelle": "دقيقة هدف كارفاخال"}, {"valeur": "15", "libelle": "لقب أوروبي لريال مدريد"}]','{"fr": "Terzic retrouve le Real Madrid deux ans et demi après Wembley, cette fois avec l''Athletic", "en": "Terzic faces Real Madrid again, two and a half years after Wembley, now with Athletic", "es": "Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley"}','https://cadenaser.com/resizer/v2/L72BUJUXPFDORJ5TDX3UDTEMDQ.jpg?auth=56515aafb3513adb74345638c0669c9089dc191afc4cc96091ee7ec88fa6c980&quality=70&width=1200&height=675&focal=2890,621','[]');
+INSERT INTO "articles" VALUES(1161,'2026-12-02T14:00:00','tactique','فينيسيوس يهبط عشرة مراكز في ترتيب المراوغين بالليغا','كان الأول في الدوري منذ 2022، وصار اليوم الحادي عشر، وزميله ديوماندي يتقدم عليه داخل الفريق. فهل يعود البرازيلي بالدقائق أم من دكة البدلاء؟','فينيسيوس ما زال بين أكثر لاعبي الليغا مراوغةً، لكنه لم يعد في الصدارة التي اعتاد عليها. يقول دييغو بارغاس في «ديفينسا سنترال» إن البرازيلي يكمل 1,9 مراوغة في المباراة هذا الموسم حسب «ووسكورد»، فيحتل المركز الحادي عشر في الدوري، بينما صار ديوماندي أفضل مراوغي ريال مدريد بمعدل 3,1.
+
+في نظر بارغاس، المشكلة ليست أن فينيسيوس فقد قدرته على المراوغة، بل أن تفوقه لم يعد كما كان. ويستحضر الأرقام: 443 مراوغة ناجحة في الليغا منذ موسم 2021/22 حسب «ستات ميوز»، وهو الأفضل بين لاعبي الدوريات الخمسة الكبرى، وذروته 113 مراوغة في موسم 2022/23، ثم 92 في 2021/22 و79 في 2024/25. ويرى أن اللاعب عوّد الجماهير على نسخة لا تُوقف، وأن تلك النسخة صارت من الماضي، وإن كان الميرينغي يحلم باستعادة 90% منها على الأقل.
+
+ثم يطرح السؤال الذي يشغل النقاش الآن: هل يستعيد فينيسيوس مستواه بالدقائق داخل الملعب، أم يجلس على الدكة ويكسب مكانه تدريجيًا؟ ويذكّر بأن ريال مدريد فاز بكل مبارياته هذا الموسم دون فينيسيوس، وأن الهزائم الثلاث في الليغا جاءت بوجوده. ومع ذلك يتمسك مورينيو به، ويراهن على الثقة والوقت والتعافي البدني.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-cae-diez-puestos-en-ranking-regateadores-liga-fue-numero-2022_347326_102.html','Vinicius cae diez puestos en el ranking de regateadores de la Liga: fue el número uno desde 2022','info','["vinicius", "diomande", "mourinho"]','','','','فينيسيوس لم يتوقف عن المراوغة، لكنه لم يعد متفوقًا كما كان، وديوماندي يتقدم عليه داخل الفريق','[{"valeur": "1,9", "libelle": "مراوغة لفينيسيوس في المباراة"}, {"valeur": "3,1", "libelle": "مراوغة لديوماندي في المباراة"}, {"valeur": "443", "libelle": "مراوغة ناجحة منذ 2021/22"}]','{"fr": "Vinicius chute de dix places au classement des dribbleurs de la Liga", "en": "Vinicius drops ten places in the Liga dribbling rankings", "es": "Vinicius cae diez puestos en el ranking de regateadores de la Liga"}','https://defensacentral.com/uploads/s1/51/98/48/0/vinicius-13.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14211,6 +14217,9 @@ INSERT INTO "decisions" VALUES(518,'2026-12-02T13:36:04','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(519,'2026-12-02T13:51:22','PRE_MATCH_24H','https://www.hln.be/voetbal/hoeft-club-brugge-vanuit-italie-geen-winteroffensief-te-vrezen-voor-nicolo-tresoldi-ac-milan-richt-pijlen-in-januari-op-real-spits-endrick~a42e00ca/','HLN','Hoeft Club Brugge vanuit Italië geen winteroffensief te vrezen voor Nicolò Tresoldi? “AC Milan richt pijlen in januari op Real-spits Endrick”','info',1,1,1,1,0,3,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(520,'2026-12-02T13:51:22','PRE_MATCH_24H','https://cadenaser.com/cataluna/2026/12/02/alex-cano-i-ricardo-vaz-celebren-la-classificacio-historica-de-leuropa-i-el-reus-a-la-copa-volem-al-real-madrid-sercat/','Cadena SER','Àlex Cano i Ricardo Vaz celebren la classificació històrica de l''Europa i el Reus a la Copa: "Volem al Real Madrid"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(521,'2026-12-02T13:56:03','PRE_MATCH_24H','https://cadenaser.com/cataluna/2026/12/02/jaume-creixell-un-jugador-com-lamine-yamal-nomes-surt-cada-trenta-anys-sercat/','Cadena SER','Jaume Creixell: "Un jugador com Lamine Yamal només surt cada trenta anys"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(522,'2026-12-02T14:01:50','PRE_MATCH_24H','https://as.com/futbol/primera/el-otro-favorito-de-mbappe-f202612-n/','AS','El otro favorito de Mbappé','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(523,'2026-12-02T14:01:50','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-cae-diez-puestos-en-ranking-regateadores-liga-fue-numero-2022_347326_102.html','Defensa Central','Vinicius cae diez puestos en el ranking de regateadores de la Liga: fue el número uno desde 2022','info',1,1,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(524,'2026-12-02T14:01:50','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/apelacion-desestima-recurso-madrid-bellingham-jugara-anoeta-20261202145721-nt.html','ABC','Apelación desestima el recurso del Madrid por Bellingham, que no jugará en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15059,6 +15068,7 @@ INSERT INTO "liens_x" VALUES('12355161','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12355605','https://x.com/ElMadridistAlaa/status/2128108571825143888','2026-12-02T12:46:36.910Z');
 INSERT INTO "liens_x" VALUES('12356203','https://x.com/ElMadridistAlaa/status/2128113563185434884','2026-12-02T13:06:26.914Z');
 INSERT INTO "liens_x" VALUES('12356305','https://x.com/ElMadridistAlaa/status/2128114931816136984','2026-12-02T13:11:53.221Z');
+INSERT INTO "liens_x" VALUES('12357803','https://x.com/ElMadridistAlaa/status/2128127640523686150','2026-12-02T14:02:23.224Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15854,6 +15864,7 @@ INSERT INTO "page_facebook" VALUES(1157,'2026-12-02T12:31:57','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1158,'2026-12-02T12:46:37','1443899325477551_122118322593544862');
 INSERT INTO "page_facebook" VALUES(1159,'2026-12-02T13:06:27','1443899325477551_122118330261544862');
 INSERT INTO "page_facebook" VALUES(1160,'2026-12-02T13:11:57','1443899325477551_122118332139544862');
+INSERT INTO "page_facebook" VALUES(1161,'2026-12-02T14:02:25','1443899325477551_122118350667544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37189,6 +37200,24 @@ INSERT INTO "posts" VALUES(1160,'📰 خبر | كادينا سير | تيرزي�
 
 #أتلتيك_بيلباو_ريال_مدريد #الليغا','✍️ إيفان مارتن | Cadena SER
 🔗 المصدر: https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','immédiat','2026-12-02T13:11:43','12356305','2026-12-02T13:11:51');
+INSERT INTO "posts" VALUES(1161,'🧠 قراءة | دييغو بارغاس - ديفينسا سنترال | فينيسيوس لم يعد ملك المراوغة في الليغا
+
+يحتل المركز الحادي عشر بمعدل 1,9 مراوغة في المباراة، بعدما كان الأول منذ 2022. وداخل ريال مدريد يتقدم عليه ديوماندي.
+
+يرى بارغاس أن المشكلة ليست أن فينيسيوس فقد قدرته على المراوغة، بل أن تفوقه لم يعد كما كان. ديوماندي يسجل 3,1 مراوغة في المباراة، وهو الآن الأول في الفريق.
+
+لكن الأرقام التاريخية تذكّر بحجم ما كان عليه البرازيلي:
+▪️ 443 مراوغة ناجحة في الليغا منذ 2021/22، الأفضل في الدوريات الخمسة الكبرى
+▪️ 113 مراوغة في 2022/23
+▪️ 92 في 2021/22
+▪️ 79 في 2024/25
+
+في نظره، عوّد فينيسيوس الجماهير على نسخة لا تُوقف، وتلك النسخة صارت من الماضي، وإن كان الميرينغي يحلم باستعادة 90% منها.
+
+ويطرح السؤال المطروح الآن: هل يعود فينيسيوس بالدقائق داخل الملعب، أم يكسب مكانه تدريجيًا من دكة البدلاء؟
+
+والمفارقة أن ريال مدريد فاز بكل مبارياته هذا الموسم دون فينيسيوس، وأن الهزائم الثلاث في الليغا جاءت بوجوده. ومع ذلك يتمسك مورينيو به، ويراهن على الثقة والوقت والتعافي البدني.','✍️ دييغو بارغاس | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-cae-diez-puestos-en-ranking-regateadores-liga-fue-numero-2022_347326_102.html','immédiat','2026-12-02T14:02:16','12357803','2026-12-02T14:02:21');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39954,4 +39983,7 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/witsel-kritisch-op-plan-van-s
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/02/alex-cano-i-ricardo-vaz-celebren-la-classificacio-historica-de-leuropa-i-el-reus-a-la-copa-volem-al-real-madrid-sercat/','Àlex Cano i Ricardo Vaz celebren la classificació històrica de l''Europa i el Reus a la Copa: "Volem al Real Madrid"','2026-12-02T13:51:22');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/hoeft-club-brugge-vanuit-italie-geen-winteroffensief-te-vrezen-voor-nicolo-tresoldi-ac-milan-richt-pijlen-in-januari-op-real-spits-endrick~a42e00ca/','Hoeft Club Brugge vanuit Italië geen winteroffensief te vrezen voor Nicolò Tresoldi? “AC Milan richt pijlen in januari op Real-spits Endrick”','2026-12-02T13:51:28');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/02/jaume-creixell-un-jugador-com-lamine-yamal-nomes-surt-cada-trenta-anys-sercat/','Jaume Creixell: "Un jugador com Lamine Yamal només surt cada trenta anys"','2026-12-02T13:56:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-otro-favorito-de-mbappe-f202612-n/','El otro favorito de Mbappé','2026-12-02T14:01:50');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/apelacion-desestima-recurso-madrid-bellingham-jugara-anoeta-20261202145721-nt.html','Apelación desestima el recurso del Madrid por Bellingham, que no jugará en Anoeta','2026-12-02T14:01:50');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-cae-diez-puestos-en-ranking-regateadores-liga-fue-numero-2022_347326_102.html','Vinicius cae diez puestos en el ranking de regateadores de la Liga: fue el número uno desde 2022','2026-12-02T14:02:16');
 COMMIT;
