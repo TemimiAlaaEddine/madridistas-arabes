@@ -75,7 +75,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
-INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',3,24757,3701);
+INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',5,43060,6464);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13727,6 +13727,11 @@ INSERT INTO "articles" VALUES(1166,'2026-12-02T15:00:00','tactique','فالفي�
 أبرز تغيير في نظره يخص فالفيردي، الذي سيلعب مدافعًا أيمن. يؤكد أنطون ذلك بثقة، لأن مورينيو يعتبر الأوروغوياني أفضل من يشغل هذا المركز، بينما لم يكن يراه خيارًا هناك مطلع الموسم. وبذلك يعود تشواميني إلى محور الارتكاز، وقد يحلّ كوكوريا مكان كاريراس. أما في الوسط الهجومي فتتجه أغلب التوقعات إلى غولر في دور بيلينغهام، وديوماندي على الجناح الأيمن، ويبقى الباقي كما هو ما لم يفاجئ المدرب الجميع بتغيير تكتيكي.
 
 وفي الجهة الأخرى، لعب سوسيداد في الذهاب بتشكيلة تختلف عن التي واجه بها إشبيلية أخيرًا، وخسر أمامها 2-4، وقد يعدّل أسلوبه أمام مدريد. يتوقع أنطون مباراة متكافئة وبمستوى عالٍ، لكنه يذكّر بأن مورينيو مطالب بالنقاط الثلاث إذا أراد المنافسة على اللقب.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','resume','["valverde", "mourinho", "bellingham", "guler", "diomande", "tchouameni", "cucurella", "carreras", "mbappe"]','','','','مورينيو يرى فالفيردي أفضل من يشغل مركز المدافع الأيمن، وهو ما لم يكن يفكر فيه مطلع الموسم','[{"valeur": "4-1", "libelle": "فوز مدريد في الذهاب"}, {"valeur": "3", "libelle": "أهداف مبابي في تلك المباراة"}]','{"fr": "Valverde latéral droit : ce qui a changé au Real depuis le 4-1 d''août contre la Real Sociedad", "en": "Valverde at right-back: how Real Madrid have changed since the 4-1 win over Real Sociedad in August", "es": "Valverde de lateral derecho: qué ha cambiado en el Madrid desde el 4-1 a la Real Sociedad de agosto"}','https://defensacentral.com/uploads/s1/51/98/52/0/jugadores-realmadrid-celebracion-gol.jpeg','[]');
+INSERT INTO "articles" VALUES(1167,'2026-12-01T23:24:08','actus','أوليفاريس: هداف الليغا الذي مرّ من ريال مدريد إلى سوسييداد','قبل تسعين عامًا تقريبًا، سجّل مهاجم واحد 74 هدفًا بقميص الملكي، ثم ارتدى قميص ريال سوسييداد. هذه حكاية مانويل أوليفاريس.','استعرضت «آس» في معرض صور لاعبين ارتدوا قميصي ريال سوسييداد وريال مدريد، وكان بينهم مانويل أوليفاريس لابينيا، المهاجم الإسباني الذي ترك بصمته في ثلاثينيات القرن الماضي.
+
+قضى أوليفاريس مع الفريق الملكي المدة بين 1931 و1934، وسجّل خلالها 74 هدفًا. وكان عنصرًا أساسيًا في فوز النادي بأول لقبين له في الليغا، عامي 1932 و1933، إضافة إلى كأس إسبانيا عام 1934. وفي موسم 1932-33 تُوّج هدّافًا للبطولة برصيد 16 هدفًا في 14 مباراة، أي بمعدل يفوق هدفًا في المباراة الواحدة.
+
+ثم انتقل في موسم 1934-35 إلى ريال سوسييداد، الذي كان يُعرف وقتها باسم دونوستيا. لعب هناك 17 مباراة وسجّل 7 أهداف. كانت تجربته في سان سيباستيان أقصر من تجربته في مدريد، لكنه حافظ على سمعته كواحد من أنجع المهاجمين في جيله، وبقي اسمه مرتبطًا بالناديين معًا.','AS Fotografía','AS Fotografía','AS','es','https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','info','[]','','','','سجّل أوليفاريس 74 هدفًا مع ريال مدريد وكان هداف الليغا بـ16 هدفًا في موسم 1932-33','[{"valeur": "74", "libelle": "هدفًا بقميص ريال مدريد"}, {"valeur": "16", "libelle": "هدفًا في 14 مباراة ليغا"}, {"valeur": "7", "libelle": "أهداف مع سوسييداد"}]','{"fr": "Manuel Olivares, 74 buts avec le Real Madrid avant de jouer pour la Real Sociedad", "en": "Manuel Olivares: 74 goals for Real Madrid, then a spell at Real Sociedad", "es": "Manuel Olivares, 74 goles con el Real Madrid y un paso por la Real Sociedad"}','https://cloudfront-eu-central-1.images.arcpublishing.com/diarioas/ERLJALY26BKZPELJPF3NRDL2XQ.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14264,6 +14269,7 @@ INSERT INTO "decisions" VALUES(531,'2026-12-02T15:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(532,'2026-12-02T15:01:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','Defensa Central','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(533,'2026-12-02T15:21:16','PRE_MATCH_24H','https://as.com/futbol/internacional/vinicius-un-messi-para-brasil-f202612-n/','AS','Vinicius, un ‘Messi’ para Brasil',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(534,'2026-12-02T15:21:16','PRE_MATCH_24H','https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','AS','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(535,'2026-12-02T15:26:01','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','AS','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15118,6 +15124,7 @@ INSERT INTO "liens_x" VALUES('12358455','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12358963','https://x.com/ElMadridistAlaa/status/2128138824559808800','2026-12-02T14:46:49.669Z');
 INSERT INTO "liens_x" VALUES('12359193','https://x.com/ElMadridistAlaa/status/2128141256710885786','2026-12-02T14:56:29.572Z');
 INSERT INTO "liens_x" VALUES('12359333','https://x.com/ElMadridistAlaa/status/2128143407537439169','2026-12-02T15:05:05.282Z');
+INSERT INTO "liens_x" VALUES('12360014','https://x.com/ElMadridistAlaa/status/2128148829795160111','2026-12-02T15:26:35.145Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15918,6 +15925,7 @@ INSERT INTO "page_facebook" VALUES(1162,'2026-12-02T14:11:42','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1163,'2026-12-02T14:21:36','1443899325477551_122118358425544862');
 INSERT INTO "page_facebook" VALUES(1164,'2026-12-02T14:46:52','1443899325477551_122118366201544862');
 INSERT INTO "page_facebook" VALUES(1165,'2026-12-02T14:56:30','1443899325477551_122118371487544862');
+INSERT INTO "page_facebook" VALUES(1167,'2026-12-02T15:26:36','1443899325477551_122118380943544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37333,6 +37341,18 @@ INSERT INTO "posts" VALUES(1166,'🧠 قراءة | نانو أنطون - ديف�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ نانو أنطون | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','file','2026-12-02T15:02:12','12359333','2026-12-02T15:02:20');
+INSERT INTO "posts" VALUES(1167,'📰 خبر | آس | أوليفاريس: 74 هدفًا مع ريال مدريد ثم سوسييداد
+
+مهاجم الثلاثينيات مانويل أوليفاريس لعب للناديين، وكان هداف الليغا في موسم 1932-33.
+
+قضى أوليفاريس مع الملكي بين 1931 و1934، وسجّل 74 هدفًا. وكان أساسيًا في أول لقبين للنادي في الليغا، عامي 1932 و1933، إضافة إلى كأس إسبانيا 1934.
+
+وفي موسم 1932-33 تصدّر الهدافين برصيد 16 هدفًا في 14 مباراة.
+
+ثم انتقل في 1934-35 إلى ريال سوسييداد، الذي كان يُسمّى دونوستيا. لعب 17 مباراة وسجّل 7 أهداف، وبقي من أنجع مهاجمي جيله.
+
+#ريال_مدريد','✍️ AS Fotografía | AS
+🔗 المصدر: https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','immédiat','2026-12-02T15:26:23','12360014','2026-12-02T15:26:33');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40111,4 +40131,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','2026-12-02T15:02:12');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vinicius-un-messi-para-brasil-f202612-n/','Vinicius, un ‘Messi’ para Brasil','2026-12-02T15:21:16');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV','2026-12-02T15:21:16');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','2026-12-02T15:26:23');
 COMMIT;
