@@ -72,7 +72,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
-INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',2,18432,2944);
+INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',4,37207,5905);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13662,6 +13662,13 @@ INSERT INTO "articles" VALUES(1156,'2026-12-02T12:11:02','actus','فيتسل ي�
 وعودة كورتوا لا تضمن له مكانه الأساسي، فقد اعتمد فان بومّل في دوري الأمم على حارس مانشستر يونايتد سينه لامنس، الذي قدّم مباراتين لافتتين أمام إيطاليا وتركيا.
 
 وكان كورتوا قد جدّد عقده مع ريال مدريد قبل أيام حتى 2028. لعب 348 مباراة مع الفريق منذ 2018 وفاز بـ14 لقبًا، وخاض 115 مباراة مع المنتخب البلجيكي.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info','["courtois"]','','','','انتقد فيتسل غياب كورتوا عن دوري الأمم: إما أن تكون ملتزمًا مئة في المئة أو لا تكون','[{"valeur": "348", "libelle": "مباراة بقميص ريال مدريد"}, {"valeur": "14", "libelle": "لقبًا مع ريال مدريد"}, {"valeur": "115", "libelle": "مباراة مع بلجيكا"}]','{"fr": "Witsel critique Courtois : « Soit tu es engagé à 100 %, soit tu ne l''es pas »", "en": "Witsel criticizes Courtois: \"Either you are fully committed or you are not\"", "es": "Witsel critica a Courtois: \"O estás comprometido al cien por ciento o no lo estás\""}','https://cadenaser.com/resizer/v2/Q6B442AV25FG3A3EG7AILM7PTY.jpg?auth=b6aca185c3f9704f20d61de5f26c18c29291e313dda6a40aa447365c48b723f2&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1157,'2026-12-02T12:30:26','actus','ميلان يجنّد كاكا ومودريتش لإقناع إندريك بالرحيل','يعمل النادي الإيطالي منذ أسابيع على ضم المهاجم البرازيلي في يناير، ويدرس عرضًا بـ70 مليون يورو. لكنّ مورينيو لا يريد التفريط فيه.','يسعى ميلان إلى ضم المهاجم البرازيلي إندريك من ريال مدريد في الميركاتو الشتوي، بحسب موقع «فوت ميركاتو». وأعاد الفريق اللومباردي الملف إلى صدارة أولوياته بعد أن طُرح الصيف الماضي.
+
+لم يلعب إندريك (20 عامًا) هذا الموسم سوى 160 دقيقة مع الفريق الملكي، سجّل خلالها هدفًا حاسمًا في دوري الأبطال أمام روما. وحسب ما نقلت الصحافة الإيطالية والإسبانية، يدرس ميلان عرضًا بقيمة 70 مليون يورو للشراء النهائي، مع بند إعادة شراء لصالح ريال مدريد، على غرار صفقة نيكو باث مع كومو. ولا تزال تفاصيل مالية وتعاقدية كثيرة غير محسومة.
+
+والعقبة الكبرى اسمها مورينيو، فهو لا يرغب في الاستغناء عن اللاعب في يناير، وقد يعارض رحيله ما لم تعطِ الإدارة الضوء الأخضر. أما إندريك نفسه فيميل، حسب المصادر ذاتها، إلى خوض تجربة الدوري الإيطالي.
+
+ويستعين ميلان بأسماء كبيرة لإقناعه. كشف فابريزيو رومانو في قناته على يوتيوب أن كاكا بدأ التواصل مع مواطنه بعد حضوره ديربي ميلانو، وذكر موقع «ميلان فايبز» أن مودريتش قد يؤدي دورًا مماثلًا. ويحضّر جيري كاردينالي، مالك النادي، اجتماعات مع وكالة «روك نيشن» التي تمثّل اللاعب.','Valentin Feuillette','فالنتان فوييت','Foot Mercato','fr','https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','info','["endrick", "mourinho"]','','','','ميلان يدرس عرضًا بـ70 مليون يورو لضم إندريك في يناير، ومورينيو لا يريد التخلي عنه.','[{"valeur": "70 م€", "libelle": "عرض ميلان المحتمل"}, {"valeur": "160", "libelle": "دقيقة لعبها إندريك هذا الموسم"}, {"valeur": "20", "libelle": "عامًا عمر اللاعب"}]','{"fr": "L''AC Milan prépare une offre de 70 M€ pour Endrick avec l''aide de Kaká et Modrić", "en": "AC Milan lining up a €70M bid for Endrick, with Kaká and Modrić helping", "es": "El AC Milan prepara una oferta de 70 M€ por Endrick con ayuda de Kaká y Modrić"}','https://assets-fr.imgfoot.com/media/cache/1200x675/endrick-real-banc-de-touche.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14169,6 +14176,7 @@ INSERT INTO "decisions" VALUES(501,'2026-12-02T11:21:17','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(502,'2026-12-02T11:21:17','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/mourinho-ante-el-mismo-puzle-sin-encajar-de-arbeloa-y-xabi-alonso-tiene-dificultades-para-que-mbappe-y-vinicius-jueguen-juntos-cadena-ser/','Cadena SER','Mourinho, ante el mismo puzle sin encajar de Arbeloa y Xabi Alonso: "Tiene dificultades para que Mbappé y Vinicius jueguen juntos"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(503,'2026-12-02T11:41:13','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','COPE','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(504,'2026-12-02T12:16:07','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Cadena SER','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info',1,2,1,0,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(505,'2026-12-02T12:31:26','PRE_MATCH_24H','https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Foot Mercato','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15013,6 +15021,7 @@ INSERT INTO "liens_x" VALUES('12351891','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12352560','https://x.com/ElMadridistAlaa/status/2128074730095993187','2026-12-02T10:32:08.379Z');
 INSERT INTO "liens_x" VALUES('12353637','https://x.com/ElMadridistAlaa/status/2128088041629847593','2026-12-02T11:25:04.869Z');
 INSERT INTO "liens_x" VALUES('12354816','https://x.com/ElMadridistAlaa/status/2128101022128341347','2026-12-02T12:16:36.884Z');
+INSERT INTO "liens_x" VALUES('12355161','https://x.com/ElMadridistAlaa/status/2128104877184409808','2026-12-02T12:31:56.145Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15804,6 +15813,7 @@ INSERT INTO "page_facebook" VALUES(1150,'2026-12-02T09:02:32','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1152,'2026-12-02T09:46:36','1443899325477551_122118224313544862');
 INSERT INTO "page_facebook" VALUES(1154,'2026-12-02T10:32:10','1443899325477551_122118248403544862');
 INSERT INTO "page_facebook" VALUES(1156,'2026-12-02T12:16:39','1443899325477551_122118309441544862');
+INSERT INTO "page_facebook" VALUES(1157,'2026-12-02T12:31:57','1443899325477551_122118315945544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37099,6 +37109,16 @@ INSERT INTO "posts" VALUES(1156,'🎤 مقابلة | دازن | فيتسل: «إ
 
 #كورتوا #ريال_مدريد','📰 Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','immédiat','2026-12-02T12:16:30','12354816','2026-12-02T12:16:35');
+INSERT INTO "posts" VALUES(1157,'🔄 ميركاتو | فوت ميركاتو | ميلان يدرس 70 مليون يورو لضم إندريك
+
+يريد النادي الإيطالي المهاجم البرازيلي في يناير، وقد استعان بكاكا ومودريتش لإقناعه.
+
+🟡 مفاوضات
+
+لكن مورينيو لا يرغب في التخلي عنه في يناير، وقد يعارض رحيله دون ضوء أخضر من الإدارة. والعرض المطروح عرض شراء نهائي، مع بند إعادة شراء لصالح ريال مدريد.
+
+#إندريك #ريال_مدريد','✍️ فالنتان فوييت | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','immédiat','2026-12-02T12:31:49','12355161','2026-12-02T12:31:54');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39847,4 +39867,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/mourinho-ant
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','2026-12-02T11:21:41');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','2026-12-02T11:41:13');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','2026-12-02T12:16:30');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','2026-12-02T12:31:49');
 COMMIT;
