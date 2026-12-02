@@ -75,7 +75,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
-INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',6,48412,6468);
+INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',8,68148,9007);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13732,6 +13732,13 @@ INSERT INTO "articles" VALUES(1167,'2026-12-01T23:24:08','actus','أوليفار
 قضى أوليفاريس مع الفريق الملكي المدة بين 1931 و1934، وسجّل خلالها 74 هدفًا. وكان عنصرًا أساسيًا في فوز النادي بأول لقبين له في الليغا، عامي 1932 و1933، إضافة إلى كأس إسبانيا عام 1934. وفي موسم 1932-33 تُوّج هدّافًا للبطولة برصيد 16 هدفًا في 14 مباراة، أي بمعدل يفوق هدفًا في المباراة الواحدة.
 
 ثم انتقل في موسم 1934-35 إلى ريال سوسييداد، الذي كان يُعرف وقتها باسم دونوستيا. لعب هناك 17 مباراة وسجّل 7 أهداف. كانت تجربته في سان سيباستيان أقصر من تجربته في مدريد، لكنه حافظ على سمعته كواحد من أنجع المهاجمين في جيله، وبقي اسمه مرتبطًا بالناديين معًا.','AS Fotografía','AS Fotografía','AS','es','https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','info','[]','','','','سجّل أوليفاريس 74 هدفًا مع ريال مدريد وكان هداف الليغا بـ16 هدفًا في موسم 1932-33','[{"valeur": "74", "libelle": "هدفًا بقميص ريال مدريد"}, {"valeur": "16", "libelle": "هدفًا في 14 مباراة ليغا"}, {"valeur": "7", "libelle": "أهداف مع سوسييداد"}]','{"fr": "Manuel Olivares, 74 buts avec le Real Madrid avant de jouer pour la Real Sociedad", "en": "Manuel Olivares: 74 goals for Real Madrid, then a spell at Real Sociedad", "es": "Manuel Olivares, 74 goles con el Real Madrid y un paso por la Real Sociedad"}','https://cloudfront-eu-central-1.images.arcpublishing.com/diarioas/ERLJALY26BKZPELJPF3NRDL2XQ.jpg','[]');
+INSERT INTO "articles" VALUES(1168,'2026-12-02T15:30:58','actus','لابورتا عن غضب ريال مدريد: «ليهتموا بشؤونهم وليتركونا في حالنا»','سُئل رئيس برشلونة مرتين عن احتجاج الميرينغي على طرد بيلينغهام، فردّ مرة بضحكة ومرة بنصيحة.','ردّ خوان لابورتا، رئيس برشلونة، على غضب ريال مدريد من طرد جود بيلينغهام، وذلك قبل مباراة فريقه أمام أتلتيكو مدريد مساء الأربعاء في كامب نو، بحسب «كادينا سير». تحدث الرجل إلى الصحفيين قبل غداء الرؤساء الذي جمعه بإنريكي سيريزو، رئيس أتلتيكو.
+
+سأله الصحفيون عن لقطة بيلينغهام، فأجاب ضاحكًا إن اللاعب حين يجرّ قدمه فهذا دليل واضح. ثم سُئل مرة أخرى عن غضب النادي الملكي، فأكد أن برشلونة يسير في طريقه دون أن ينظر إلى ما يفعله غريمه. وقال إن فريقه في الصدارة ويقدّم كرة قدم جيدة، وإن هانزي فليك راضٍ جدًا عن لاعبيه. وأضاف: «ليهتموا بشؤونهم وليتركونا في حالنا».
+
+وتعود القصة إلى الدقائق الأخيرة من مباراة ريال مدريد وألافيس. سقط بيلينغهام داخل المنطقة، فاحتسب الحكم سيزار سوتو غرادو ركلة جزاء. لكنه عاد إلى الشاشة بعد تنبيه من تقنية الفيديو، فألغى القرار وأشهر في وجه اللاعب إنذارًا ثانيًا بداعي التمثيل. وبعد رفض استئناف ريال مدريد، سيغيب بيلينغهام عن مباراة ريال سوسيداد.
+
+أما برشلونة، فإن فوزه على أتلتيكو الليلة سيجعل الفارق بينهما ثماني نقاط، مع أفضلية فارق الأهداف.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','info','["bellingham"]','','','','لابورتا يردّ على غضب ريال مدريد من طرد بيلينغهام: ليهتموا بشؤونهم وليتركونا في حالنا','[]','{"fr": "Laporta sur la colère du Real Madrid : « Qu''ils s''occupent d''eux et nous laissent en paix »", "en": "Laporta on Real Madrid''s anger: \"Let them mind their own business and leave us alone\"", "es": "Laporta sobre el enfado del Real Madrid: «Que se ocupen de ellos y nos dejen en paz»"}','https://cadenaser.com/resizer/v2/VM4GCRYLB5DYPJVX2WHNKAZYJA.jpg?auth=a7738eb4b6f34626440a62032c63f3bec83ea456dc71aaa2db2c1a733a12da13&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14271,6 +14278,7 @@ INSERT INTO "decisions" VALUES(533,'2026-12-02T15:21:16','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(534,'2026-12-02T15:21:16','PRE_MATCH_24H','https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','AS','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(535,'2026-12-02T15:26:01','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','AS','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(536,'2026-12-02T15:32:14','PRE_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/02/compra-tus-entradas-athletic-bilbao-vs-real-madrid.html','Marca','Compra tus entradas para el Athletic Bilbao vs Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(537,'2026-12-02T15:41:40','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Cadena SER','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15126,6 +15134,7 @@ INSERT INTO "liens_x" VALUES('12358963','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12359193','https://x.com/ElMadridistAlaa/status/2128141256710885786','2026-12-02T14:56:29.572Z');
 INSERT INTO "liens_x" VALUES('12359333','https://x.com/ElMadridistAlaa/status/2128143407537439169','2026-12-02T15:05:05.282Z');
 INSERT INTO "liens_x" VALUES('12360014','https://x.com/ElMadridistAlaa/status/2128148829795160111','2026-12-02T15:26:35.145Z');
+INSERT INTO "liens_x" VALUES('12360261','https://x.com/ElMadridistAlaa/status/2128152759291797765','2026-12-02T15:42:11.996Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15927,6 +15936,7 @@ INSERT INTO "page_facebook" VALUES(1163,'2026-12-02T14:21:36','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1164,'2026-12-02T14:46:52','1443899325477551_122118366201544862');
 INSERT INTO "page_facebook" VALUES(1165,'2026-12-02T14:56:30','1443899325477551_122118371487544862');
 INSERT INTO "page_facebook" VALUES(1167,'2026-12-02T15:26:36','1443899325477551_122118380943544862');
+INSERT INTO "page_facebook" VALUES(1168,'2026-12-02T15:42:14','1443899325477551_122118387177544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37354,6 +37364,16 @@ INSERT INTO "posts" VALUES(1167,'📰 خبر | آس | أوليفاريس: 74 ه�
 
 #ريال_مدريد','✍️ AS Fotografía | AS
 🔗 المصدر: https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','immédiat','2026-12-02T15:26:23','12360014','2026-12-02T15:26:33');
+INSERT INTO "posts" VALUES(1168,'📰 خبر | كادينا سير | لابورتا يردّ على غضب ريال مدريد من طرد بيلينغهام
+
+رئيس برشلونة تحدث قبل مباراة أتلتيكو مدريد في كامب نو، وسُئل مرتين عن الموضوع.
+
+ضحك لابورتا أولًا وقال إن اللاعب حين يجرّ قدمه فهذا دليل واضح.
+
+ثم أكد أن برشلونة يسير في طريقه دون أن ينظر إلى غريمه: الفريق في الصدارة، وفليك راضٍ عن لاعبيه. وأضاف: «ليهتموا بشؤونهم وليتركونا في حالنا».
+
+#بيلينغهام #ريال_مدريد','📰 Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','immédiat','2026-12-02T15:42:01','12360261','2026-12-02T15:42:10');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40134,4 +40154,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vinicius-un-messi-
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-benfica-imita-al-real-madrid-con-la-venta-centralizada-de-los-derechos-de-tv-f202612-n/','El Benfica imita al Real Madrid con la venta centralizada de los derechos de TV','2026-12-02T15:21:16');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-vistieron-la-camiseta-de-la-real-sociedad-y-real-madrid-clone-f202612-f/','Jugadores que vistieron la camiseta de la Real Sociedad y Real Madrid','2026-12-02T15:26:23');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/02/compra-tus-entradas-athletic-bilbao-vs-real-madrid.html','Compra tus entradas para el Athletic Bilbao vs Real Madrid','2026-12-02T15:32:14');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','2026-12-02T15:42:01');
 COMMIT;
