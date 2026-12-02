@@ -73,7 +73,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
-INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',2,18053,2527);
+INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',4,37212,5398);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13680,6 +13680,13 @@ INSERT INTO "articles" VALUES(1159,'2026-12-02T12:52:24','actus','لجنة ال�
 وسيتابع بيلينغهام المباراة من مدرجات ملعب «ريالي أرينا»، فهو سافر مع بعثة الفريق إلى سان سيباستيان، كما أعلن مورينيو في المؤتمر الصحفي.
 
 ويمثل غيابه خسارة كبيرة للفريق الملكي، بسبب مستواه المرتفع الذي جعله عنصرًا لا غنى عنه في خطط المدرب البرتغالي. ويبقى على مورينيو أن يجد الحل، وقد يكون أردا غولر الخيار الأقرب لشغل مركز الصانع خلف رأس الحربة. فالتركي لعب بالفعل في مكان بيلينغهام أمام آيندهوفن في دوري الأبطال، يوم بدأ الإنجليزي المباراة على دكة البدلاء.','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','Apelación desestima el recurso del Madrid por Bellingham','info','["bellingham", "guler", "mourinho"]','','','','رفضت لجنة الاستئناف طعن ريال مدريد، وبيلينغهام سيغيب عن مباراة ريال سوسييداد بعد طرده أمام ألافيس.','[]','{"fr": "Le recours du Real Madrid rejeté : Bellingham manquera le match à la Real Sociedad", "en": "Appeal rejected: Bellingham will miss Real Madrid''s game at Real Sociedad", "es": "Apelación rechaza el recurso del Madrid: Bellingham se pierde el partido ante la Real Sociedad"}','https://img.asmedia.epimg.net/resizer/v2/UCMTJH7FGNIH7DEP3X3UFYHVJI.jpg?auth=981965d5381312d8ed29ac9646e8397cb217b189bdb5df03609603eb7b611282&width=1472&height=828&focal=2385%2C1225','[]');
+INSERT INTO "articles" VALUES(1160,'2026-12-02T13:08:18','actus','تيرزيتش يلتقي الميرينغي من جديد بعد عامين ونصف على ويمبلي','المدرب الألماني الذي أقلق ريال مدريد طويلًا في نهائي 2024 يواجهه الأحد من مقعد أتلتيك بيلباو. وفي سان ماميس، يريد نهاية مختلفة لقصته مع الفريق الملكي.','يستقبل أتلتيك بيلباو ريال مدريد يوم الأحد في سان ماميس، وعلى دكة أصحاب الأرض الألماني إدين تيرزيتش، بحسب «كادينا سير». هي المرة الأولى التي يواجه فيها الميرينغي منذ نهائي دوري أبطال أوروبا 2024 في ويمبلي، حين كان يدرّب بوروسيا دورتموند.
+
+في تلك الليلة فاجأ دورتموند فريق أنشيلوتي بلعب جريء وضغط قوي، واستغل المساحات خلف دفاع ريال مدريد وسرعة مهاجميه. وأتيحت له فرص واضحة: أديمي، لاعب برشلونة اليوم، انفرد بكورتوا قبل أن تضيق عليه الزاوية، وفولكروغ ارتطمت تسديدته بالقائم. في المقابل، بالكاد أزعج ريال مدريد الحارس كوبيل في الشوط الأول.
+
+تغيّرت المباراة بعد الدقيقة 74، حين سجّل كارفاخال برأسه من ركنية لكروس. وبعد تسع دقائق حسم فينيسيوس اللقاء، لينتهي بهدفين لصفر ويرفع ريال مدريد لقبه الخامس عشر في الكأس ذات الأذنين.
+
+كانت تلك المباراة، في الأول من يونيو 2024، آخر ظهور لتيرزيتش على دكة فريق قبل وصوله إلى بيلباو. فقد أعلن رحيله عن دورتموند بعد اثني عشر يومًا فقط، وكان قد منح النادي كأس ألمانيا عام 2021. وبقي بعدها بعيدًا عن التدريب حتى قبل مشروع أتلتيك في الربيع الماضي.','Iván Martín','إيفان مارتن','Cadena SER','es','https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley','info','["courtois", "vinicius"]','','','','تيرزيتش يواجه ريال مدريد الأحد في سان ماميس بعد عامين ونصف من نهائي ويمبلي 2024','[{"valeur": "2-0", "libelle": "نتيجة نهائي ويمبلي 2024"}, {"valeur": "74", "libelle": "دقيقة هدف كارفاخال"}, {"valeur": "15", "libelle": "لقب أوروبي لريال مدريد"}]','{"fr": "Terzic retrouve le Real Madrid deux ans et demi après Wembley, cette fois avec l''Athletic", "en": "Terzic faces Real Madrid again, two and a half years after Wembley, now with Athletic", "es": "Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley"}','https://cadenaser.com/resizer/v2/L72BUJUXPFDORJ5TDX3UDTEMDQ.jpg?auth=56515aafb3513adb74345638c0669c9089dc191afc4cc96091ee7ec88fa6c980&quality=70&width=1200&height=675&focal=2890,621','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14195,6 +14202,9 @@ INSERT INTO "decisions" VALUES(509,'2026-12-02T12:51:12','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(510,'2026-12-02T13:01:37','PRE_MATCH_24H','https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','AS','Apelación desestima el recurso del Madrid por Bellingham','info',2,1,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde');
 INSERT INTO "decisions" VALUES(511,'2026-12-02T13:01:37','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-mejora-en-posicion-jude-bellingham-8-goles-asistencias-jugando-como-mediapunta_347323_102.html','Defensa Central','Arda Güler mejora en la posición de Jude Bellingham: 8 goles o asistencias jugando como mediapunta','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(512,'2026-12-02T13:01:37','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-quien-debe-ocupar-lugar-bellingham-contra-real-sociedad_347334_102.html','Defensa Central','Vota en la encuesta, ¿quién debe ocupar el lugar de Bellingham contra la Real Sociedad?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(513,'2026-12-02T13:11:19','PRE_MATCH_24H','https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','Cadena SER','Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(514,'2026-12-02T13:11:19','PRE_MATCH_24H','https://www.footmercato.net/a5718247898783124072-real-madrid-suspension-confirmee-pour-jude-bellingham','Foot Mercato','Real Madrid : suspension confirmée pour Jude Bellingham',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(515,'2026-12-02T13:11:19','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/confirmado-comite-apelacion-rechaza-recurso-real-madrid-bellingham-no-jugara-en-anoeta_347338_102.html','Defensa Central','Confirmado: el Comité de Apelación rechaza el recurso del Real Madrid y Bellingham no jugará en Anoeta',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15042,6 +15052,7 @@ INSERT INTO "liens_x" VALUES('12354816','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12355161','https://x.com/ElMadridistAlaa/status/2128104877184409808','2026-12-02T12:31:56.145Z');
 INSERT INTO "liens_x" VALUES('12355605','https://x.com/ElMadridistAlaa/status/2128108571825143888','2026-12-02T12:46:36.910Z');
 INSERT INTO "liens_x" VALUES('12356203','https://x.com/ElMadridistAlaa/status/2128113563185434884','2026-12-02T13:06:26.914Z');
+INSERT INTO "liens_x" VALUES('12356305','https://x.com/ElMadridistAlaa/status/2128114931816136984','2026-12-02T13:11:53.221Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15836,6 +15847,7 @@ INSERT INTO "page_facebook" VALUES(1156,'2026-12-02T12:16:39','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1157,'2026-12-02T12:31:57','1443899325477551_122118315945544862');
 INSERT INTO "page_facebook" VALUES(1158,'2026-12-02T12:46:37','1443899325477551_122118322593544862');
 INSERT INTO "page_facebook" VALUES(1159,'2026-12-02T13:06:27','1443899325477551_122118330261544862');
+INSERT INTO "page_facebook" VALUES(1160,'2026-12-02T13:11:57','1443899325477551_122118332139544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37159,6 +37171,18 @@ INSERT INTO "posts" VALUES(1159,'📰 خبر | آس | الاستئناف يرف�
 
 #بيلينغهام #ريال_مدريد','✍️ خوسيه فيليكس دياث | AS
 🔗 المصدر: https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','immédiat','2026-12-02T13:06:18','12356203','2026-12-02T13:06:25');
+INSERT INTO "posts" VALUES(1160,'📰 خبر | كادينا سير | تيرزيتش يواجه ريال مدريد من جديد بعد ويمبلي
+
+الأحد في سان ماميس، يلتقي مدرب أتلتيك بيلباو الفريق الملكي لأول مرة منذ نهائي دوري الأبطال 2024.
+
+يومها كان تيرزيتش يدرّب دورتموند، وأقلق ريال مدريد في الشوط الأول: أديمي انفرد بكورتوا، وفولكروغ سدد في القائم.
+
+لكن المباراة تغيّرت بعد الدقيقة 74، حين سجّل كارفاخال برأسه من ركنية كروس، وأضاف فينيسيوس الثاني بعد تسع دقائق. انتهى النهائي 2-0 ورفع ريال مدريد لقبه الخامس عشر.
+
+كانت تلك آخر مباراة لتيرزيتش على دكة فريق قبل بيلباو، فقد أعلن رحيله عن دورتموند بعد اثني عشر يومًا.
+
+#أتلتيك_بيلباو_ريال_مدريد #الليغا','✍️ إيفان مارتن | Cadena SER
+🔗 المصدر: https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','immédiat','2026-12-02T13:11:43','12356305','2026-12-02T13:11:51');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39915,4 +39939,7 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/02/la-sd-huesca-c
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-mejora-en-posicion-jude-bellingham-8-goles-asistencias-jugando-como-mediapunta_347323_102.html','Arda Güler mejora en la posición de Jude Bellingham: 8 goles o asistencias jugando como mediapunta','2026-12-02T13:01:37');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-quien-debe-ocupar-lugar-bellingham-contra-real-sociedad_347334_102.html','Vota en la encuesta, ¿quién debe ocupar el lugar de Bellingham contra la Real Sociedad?','2026-12-02T13:01:37');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','Apelación desestima el recurso del Madrid por Bellingham','2026-12-02T13:06:18');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5718247898783124072-real-madrid-suspension-confirmee-pour-jude-bellingham','Real Madrid : suspension confirmée pour Jude Bellingham','2026-12-02T13:11:19');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/confirmado-comite-apelacion-rechaza-recurso-real-madrid-bellingham-no-jugara-en-anoeta_347338_102.html','Confirmado: el Comité de Apelación rechaza el recurso del Real Madrid y Bellingham no jugará en Anoeta','2026-12-02T13:11:19');
+INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley','2026-12-02T13:11:44');
 COMMIT;
