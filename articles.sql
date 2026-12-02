@@ -76,7 +76,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
-INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',5,45160,3860);
+INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',7,64107,6460);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13745,6 +13745,19 @@ INSERT INTO "articles" VALUES(1169,'2026-12-02T16:00:00','mercato','رودريغ
 يذكّر الكاتب بأن اللاعب ابن 25 عامًا خاض 297 مباراة بالقميص الأبيض، سجّل فيها 71 هدفًا وصنع 57. وكان أفضل في أوروبا، بـ26 هدفًا و16 تمريرة حاسمة في 69 مباراة بدوري الأبطال. لكنه في نظره محبوب في النادي وليس له مكان واسع اليوم. فأمامه لاعبون كثيرون على الجناحين، وإن جرّبه مورينيو مهاجمًا أو خلف المهاجم فالمنافسة أشد مع مبابي وبيلينغهام. ويضيف أن التجديد يحتاج إلى هدوء، فالرجل عائد من إصابة خطيرة، وكان قبلها يعاني إرهاقًا ذهنيًا أبعده عن الفريق أسابيع.
 
 بقيمة سوقية تبلغ 45 مليون يورو، سيجد رودريغو من يريده إن استعاد مستوى معقولًا. ويرى بارغاس أن مستقبله سيُحسم بين يناير ويونيو. فإن أعطى الفريق شيئًا مفيدًا، درس النادي التجديد بشرط أن تناسب مطالبه المالية دوره الجديد. وإن أخفق أو تعثر الاتفاق المالي، فلن يتساهل معه كما تساهل مع فينيسيوس، بل سيطلب منه البحث عن فريق قبل نهاية عقده.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','info','["rodrygo", "mourinho", "vinicius", "mbappe", "bellingham"]','','','','مستقبل رودريغو سيُحسم بين يناير ويونيو: تجديد إن أقنع، وبيع إن أخفق أو تعثر الاتفاق المالي','[{"valeur": "297", "libelle": "مباراة بقميص ريال مدريد"}, {"valeur": "71", "libelle": "هدفًا مع الفريق الملكي"}, {"valeur": "45 م€", "libelle": "قيمته السوقية الحالية"}]','{"fr": "Rodrygo : renouvellement ou vente, six mois pour décider de son avenir", "en": "Rodrygo: renewal or sale, six months to decide his future", "es": "Rodrygo: renovación o venta, seis meses para decidir su futuro"}','https://defensacentral.com/uploads/s1/51/98/73/8/rodrygo-11.jpeg','[]');
+INSERT INTO "articles" VALUES(1170,'2026-12-02T16:30:54','actus','ريال مدريد أمام سوسيداد: ديوماندي وغولر أساسيان إلى جانب مبابي وفينيسيوس','ينزل الفريق الملكي إلى ملعب أنوييتا بهجوم يضم مبابي وفينيسيوس وديوماندي، وبأردا غولر في الوسط. ويبدأ لونين وميليتاو وترينت على دكة البدلاء.','أعلن ريال مدريد رسميًا تشكيلته الأساسية لمواجهة ريال سوسيداد، ضمن الجولة 23 من الدوري الإسباني. تقام المباراة على ملعب أنوييتا في الساعة 19:00 بتوقيت إسبانيا، أي 21:00 بتوقيت مكة المكرمة.
+
+التشكيلة الأساسية:
+
+الحارس: كورتوا.
+
+الدفاع: فالفيردي، روديغر، هاوسن، كوكوريا.
+
+الوسط: تشواميني، كامافينغا، أردا غولر.
+
+الهجوم: يان ديوماندي، فينيسيوس، مبابي.
+
+أما دكة البدلاء فتضم: لونين، مستري، ميليتاو، ترينت ألكسندر-أرنولد، ألفارو كاريراس، إسبي، برناردو سيلفا، إبراهيم دياز، ميندي، دمفريز وتياغو بيتارش.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','Once inicial del Real Madrid frente a la Real Sociedad','info','["mbappe", "courtois", "valverde", "rudiger", "huijsen", "cucurella", "tchouameni", "camavinga", "guler", "diomande", "vinicius"]','','','','أعلن ريال مدريد تشكيلته الرسمية أمام ريال سوسيداد في أنوييتا، بديوماندي وغولر ومبابي وفينيسيوس.','[]','{"fr": "Real Madrid à Anoeta : Diomande et Güler titulaires avec Mbappé et Vinicius", "en": "Real Madrid at Anoeta: Diomande and Güler start alongside Mbappé and Vinicius", "es": "Real Madrid en Anoeta: Diomande y Güler titulares junto a Mbappé y Vinicius"}','https://assets.realmadrid.com/is/image/realmadrid/5ND-ALEGRIA-VINICIUS--MBAPPE-_AV11219?wid=1200&hei=675','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14292,6 +14305,9 @@ INSERT INTO "decisions" VALUES(541,'2026-12-02T16:01:45','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(542,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','El Español','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(543,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','BBC Sport','Bellingham appeal against diving dismissal rejected',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(544,'2026-12-02T16:36:09','PRE_MATCH_24H','https://www.elespanol.com/ciencia/20261202/leticia-martin-enjuto-psicologa-ambicion-autoexigencia-mourinho-mayor-fortaleza-dificulta-aceptar-error/1003744480335_0.html','El Español','Leticia Martín Enjuto, psicóloga: "La ambición y autoexigencia de Mourinho son su mayor fortaleza, pero le dificulta aceptar el error"','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(545,'2026-12-02T16:51:24','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','Real Madrid CF (site officiel)','Once inicial del Real Madrid frente a la Real Sociedad','info',2,1,3,3,1,1,'PUBLISH','site du club','garde');
+INSERT INTO "decisions" VALUES(546,'2026-12-02T16:51:24','PRE_MATCH_24H','https://www.hln.be/primera-division/thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','HLN','Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(547,'2026-12-02T16:51:24','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/es-oficial-rudiger-camavinga-arda-guler-enganche-titulares-contra-real-sociedad_347350_102.html','Defensa Central','Es oficial: Rüdiger, Camavinga y Arda Güler de enganche, titulares contra la Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15149,6 +15165,7 @@ INSERT INTO "liens_x" VALUES('12359333','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12360014','https://x.com/ElMadridistAlaa/status/2128148829795160111','2026-12-02T15:26:35.145Z');
 INSERT INTO "liens_x" VALUES('12360261','https://x.com/ElMadridistAlaa/status/2128152759291797765','2026-12-02T15:42:11.996Z');
 INSERT INTO "liens_x" VALUES('12360646','https://x.com/ElMadridistAlaa/status/2128157854003761644','2026-12-02T16:02:26.714Z');
+INSERT INTO "liens_x" VALUES('12361599','https://x.com/ElMadridistAlaa/status/2128170288261316637','2026-12-02T16:51:51.225Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15952,6 +15969,7 @@ INSERT INTO "page_facebook" VALUES(1165,'2026-12-02T14:56:30','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1167,'2026-12-02T15:26:36','1443899325477551_122118380943544862');
 INSERT INTO "page_facebook" VALUES(1168,'2026-12-02T15:42:14','1443899325477551_122118387177544862');
 INSERT INTO "page_facebook" VALUES(1169,'2026-12-02T16:02:28','1443899325477551_122118395991544862');
+INSERT INTO "page_facebook" VALUES(1170,'2026-12-02T16:51:53','1443899325477551_122118408723544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37403,6 +37421,19 @@ INSERT INTO "posts" VALUES(1169,'🔄 ميركاتو | دييغو بارغاس -
 
 ويذهب أبعد من ذلك: إن أعطى الفريق شيئًا بين يناير ويونيو، فقد يُدرس التجديد إذا ناسبت مطالبه دوره الجديد. وإن لم ينجح أو لم يحصل اتفاق مالي، فلن يتساهل معه النادي كما تساهل مع فينيسيوس، وسيطلب منه البحث عن فريق قبل نهاية عقده.','✍️ دييغو بارغاس | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','immédiat','2026-12-02T16:02:15','12360646','2026-12-02T16:02:25');
+INSERT INTO "posts" VALUES(1170,'📋 التشكيلة | ريال مدريد أمام ريال سوسيداد في أنوييتا
+
+المباراة ضمن الجولة 23 من الدوري، وتنطلق 21:00 بتوقيت مكة المكرمة.
+
+▪️ الحارس: كورتوا
+▪️ الدفاع: فالفيردي، روديغر، هاوسن، كوكوريا
+▪️ الوسط: تشواميني، كامافينغا، أردا غولر
+▪️ الهجوم: ديوماندي، فينيسيوس، مبابي
+
+دكة البدلاء: لونين، مستري، ميليتاو، ترينت، كاريراس، إسبي، برناردو سيلفا، إبراهيم دياز، ميندي، دمفريز، تياغو بيتارش.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','📰 Real Madrid CF (site officiel)
+🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','immédiat','2026-12-02T16:51:43','12361599','2026-12-02T16:51:49');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40191,4 +40222,7 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rodryg
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','Bellingham appeal against diving dismissal rejected','2026-12-02T16:26:00');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','2026-12-02T16:26:05');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/ciencia/20261202/leticia-martin-enjuto-psicologa-ambicion-autoexigencia-mourinho-mayor-fortaleza-dificulta-aceptar-error/1003744480335_0.html','Leticia Martín Enjuto, psicóloga: "La ambición y autoexigencia de Mourinho son su mayor fortaleza, pero le dificulta aceptar el error"','2026-12-02T16:36:09');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?','2026-12-02T16:51:24');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-rudiger-camavinga-arda-guler-enganche-titulares-contra-real-sociedad_347350_102.html','Es oficial: Rüdiger, Camavinga y Arda Güler de enganche, titulares contra la Real Sociedad','2026-12-02T16:51:24');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','Once inicial del Real Madrid frente a la Real Sociedad','2026-12-02T16:51:43');
 COMMIT;
