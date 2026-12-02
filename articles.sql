@@ -81,7 +81,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
-INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',4,31099,2626);
+INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',5,36970,2682);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14459,6 +14459,7 @@ INSERT INTO "decisions" VALUES(638,'2026-12-02T20:56:26','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(639,'2026-12-02T21:01:46','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-insiste-guerra-var-realizador-partido-criterio-20261203214457-nt.html','ABC','Mourinho insiste en su guerra con el VAR: «¿Quién es el realizador del partido? ¿Con qué criterio elige las imágenes?»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(640,'2026-12-02T21:06:07','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Real Madrid CF (site officiel)','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','info',1,1,1,0,1,1,'PUBLISH','site du club','garde');
 INSERT INTO "decisions" VALUES(641,'2026-12-02T21:11:19','POST_MATCH_24H','https://www.theguardian.com/football/2026/dec/02/european-football-real-madrid-sociedad-barcelona-atletico-la-liga','The Guardian','European football: Real Madrid bounce back with second-half blitz at Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(642,'2026-12-02T21:16:08','POST_MATCH_24H','https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','Foot Mercato','Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40607,4 +40608,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/mourinho
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-insiste-guerra-var-realizador-partido-criterio-20261203214457-nt.html','Mourinho insiste en su guerra con el VAR: «¿Quién es el realizador del partido? ¿Con qué criterio elige las imágenes?»','2026-12-02T21:01:46');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','2026-12-02T21:06:26');
 INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/02/european-football-real-madrid-sociedad-barcelona-atletico-la-liga','European football: Real Madrid bounce back with second-half blitz at Real Sociedad','2026-12-02T21:11:19');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !','2026-12-02T21:16:08');
 COMMIT;
