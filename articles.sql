@@ -68,6 +68,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
+INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',2,18130,2836);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13601,6 +13602,13 @@ INSERT INTO "articles" VALUES(1146,'2026-12-02T07:00:00','debats','لماذا ا
 في نظره، المشكلة في التناقض. فاللاعب ابن لا فابريكا جزء من يوميات الفريق الأول ويحضر في كل قائمة، ومع ذلك لا يحظى بثقة المدرب. وفي عهد أربيلوا، الذي منحه فرصة الظهور الأول والاستمرارية، كان الوضع مختلفًا: 817 دقيقة في 16 مباراة الموسم الماضي، منها 597 في الليغا و220 في دوري الأبطال، مع أداء لافت أمام مانشستر سيتي.
 
 ويذكّر الكاتب بكلام مورينيو في مؤتمر صحفي مع بداية الموسم، حين قال إنه يحب اللاعب كثيرًا واستبعد رحيله، وإن بيتارش بعد تعافيه «سيكون جزءًا من المجموعة، وسيحصل على دقائقه». يذهب مينغوال إلى أن هذا الكلام لا يطابق ما يجري في الملعب، وهو ما يجعل الرد على أسئلة الجماهير أصعب.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/desaparicion-thiago-pitarch-con-mourinho-solo-ha-jugado-minuto-disputar-817-con-arbeloa_347306_102.html','La desaparición de Thiago Pitarch con Mourinho: solo ha jugado un minuto tras disputar 817 con Arbeloa','resume','["pitarch", "mourinho"]','','','pitarch','بيتارش لعب دقيقة واحدة فقط مع مورينيو بعد أن خاض 817 دقيقة مع أربيلوا الموسم الماضي','[{"valeur": "1", "libelle": "دقيقة لعبها هذا الموسم"}, {"valeur": "817", "libelle": "دقيقة مع أربيلوا"}, {"valeur": "16", "libelle": "مباراة الموسم الماضي"}]','{"fr": "Thiago Pitarch : une seule minute avec Mourinho, contre 817 avec Arbeloa", "en": "Thiago Pitarch: one minute under Mourinho after 817 under Arbeloa", "es": "Thiago Pitarch: un solo minuto con Mourinho tras 817 con Arbeloa"}','https://defensacentral.com/uploads/s1/51/98/20/2/pitarch-madrid-mourinho-futbol.jpeg','[]');
+INSERT INTO "articles" VALUES(1147,'2026-12-02T07:56:51','actus','أوزيل: «ما زال جزء من قلبي في البرنابيو»','النجم الألماني السابق يتحدث عن حياته بعد الاعتزال، ويرى في غولر شيئًا من لعبه، ويستعيد ليلة كامب نو في أبريل 2012.','قال مسعود أوزيل، لاعب ريال مدريد السابق، إن جزءًا من قلبه ما زال في البرنابيو، وذلك في حوار مع «ماركا» أجراه خوان إغناسيو غارسيا-أوتشوا. اللاعب الألماني، المولود في غيلزنكيرشن عام 1988، اعتزل بعد إصابة في الظهر، ويتابع كرة القدم اليوم من بعيد.
+
+يجلس أوزيل أمام التلفاز كأي مشجع مدريدي عندما يلعب الفريق مباريات كبيرة، ويفعل الشيء نفسه مع أرسنال، لكنه لا يشاهد الكرة كل أسبوع. ويخطط لزيارة البرنابيو الجديد وحضور مباراة هناك عندما يسمح وقته. وعن ذوقه في المشاهدة يقول: «الكرة تحتاج إلى السحر لا إلى الرياضيات»، فهو يترك المباراة إذا امتلأت بتمريرات أفقية بلا هدف ولم يجرؤ أحد على مواجهة المدافع.
+
+يرى أوزيل في أردا غولر صاحب رؤية خاصة للتمريرة الحاسمة، ويقول إنه يجد نفسه في قدمه اليسرى ولمسته الأولى وهدوئه تحت الضغط، مع فارق أن غولر أكثر مباشرة في البحث عن المرمى. ويمدح أيضًا غريزة جود بيلينغهام في اختيار لحظة الهجوم على المساحات.
+
+وإذا عاد به الزمن إلى يوم واحد، فسيختار 21 أبريل 2012 في كامب نو: فاز ريال مدريد 2-1 على برشلونة، وصنع أوزيل هدف الفوز لكريستيانو رونالدو، وكاد الفريق يحسم لقب الليغا تلك الليلة.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','info','["guler", "bellingham"]','','','','أوزيل يقول إن جزءًا من قلبه ما زال في البرنابيو، ويرى في غولر شيئًا من لعبه','[]','{"fr": "Özil : « Un morceau de mon cœur reste au Bernabéu »", "en": "Özil: \"A piece of my heart is still in the Bernabéu\"", "es": "Özil: \"Un pedazo de mi corazón sigue en el Bernabéu\""}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/27/6b0936b293db1.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14078,6 +14086,8 @@ INSERT INTO "decisions" VALUES(471,'2026-12-02T07:01:28','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(472,'2026-12-02T07:36:02','PRE_MATCH_24H','https://as.com/futbol/videos/carreno-no-da-credito-cuando-le-cuentan-la-explicacion-que-da-el-cta-a-por-que-solo-mostraron-una-toma-a-soto-grado-en-el-var-f202612-v/','AS','Carreño no da crédito cuando le cuentan la explicación que da el CTA a por qué solo mostraron una toma a Soto Grado en el VAR','opinion',1,0,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(473,'2026-12-02T07:46:10','PRE_MATCH_24H','https://as.com/futbol/videos/neymar-desvela-como-se-rompio-su-relacion-con-mbappe-en-el-psg-f202612-v/','AS','Neymar desvela cómo se rompió su relación con Mbappé en el PSG',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(474,'2026-12-02T07:51:16','PRE_MATCH_24H','https://www.hln.be/voetbal/hoeft-club-brugge-vanuit-italie-geen-winteroffensief-te-vrezen-voor-nicolo-tresoldi-ac-milan-richt-pijlen-in-januari-op-real-spits-endrick~a42e00ca/','HLN','Hoeft Club Brugge vanuit Italië geen winteroffensief te vrezen voor Nicolò Tresoldi? “AC Milan richt pijlen in januari op Real-spits Endrick”','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(475,'2026-12-02T08:01:44','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Marca','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(476,'2026-12-02T08:01:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/valverde-marca-mas-goles-en-champions-en-liga-anota-en-europa-cada-127-minutos-en-espana-cada-1014_347317_102.html','Defensa Central','Valverde marca más goles en Champions que en la Liga: anota en Europa cada 127 minutos y en España cada 1.014','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14912,6 +14922,7 @@ INSERT INTO "liens_x" VALUES('12342208','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12346131','https://x.com/ElMadridistAlaa/status/2127999959492608479','2026-12-02T05:35:04.435Z');
 INSERT INTO "liens_x" VALUES('12346516','https://x.com/ElMadridistAlaa/status/2128007518840565799','2026-12-02T06:05:06.747Z');
 INSERT INTO "liens_x" VALUES('12347738','https://x.com/ElMadridistAlaa/status/2128022609900302494','2026-12-02T07:05:04.832Z');
+INSERT INTO "liens_x" VALUES('12349703','https://x.com/ElMadridistAlaa/status/2128037021499429049','2026-12-02T08:02:17.935Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15697,6 +15708,7 @@ INSERT INTO "page_facebook" VALUES(1138,'2026-12-01T21:26:54','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1139,'2026-12-01T21:41:39','1443899325477551_122117939409544862');
 INSERT INTO "page_facebook" VALUES(1141,'2026-12-01T23:41:46','1443899325477551_122117962311544862');
 INSERT INTO "page_facebook" VALUES(1142,'2026-12-02T00:21:39','1443899325477551_122117968443544862');
+INSERT INTO "page_facebook" VALUES(1147,'2026-12-02T08:02:20','1443899325477551_122118159009544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -36853,6 +36865,18 @@ INSERT INTO "posts" VALUES(1146,'🔥 نقاش | لماذا اختفى بيتا�
 هل يستحق بيتارش فرصة أكبر مع مورينيو؟
 ما رأيكم؟ 👇','✍️ دييغو مينغوال | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/desaparicion-thiago-pitarch-con-mourinho-solo-ha-jugado-minuto-disputar-817-con-arbeloa_347306_102.html','file','2026-12-02T07:01:58','12347738','2026-12-02T07:02:06');
+INSERT INTO "posts" VALUES(1147,'🎤 مقابلة | ماركا | أوزيل: «ما زال جزء من قلبي في البرنابيو»
+
+النجم الألماني السابق يتحدث عن حياته بعد الاعتزال، وعن غولر الذي يرى فيه شيئًا من لعبه.
+
+يجلس أوزيل أمام التلفاز عندما يلعب الريال مباريات كبيرة، ويخطط لزيارة البرنابيو الجديد وحضور مباراة هناك. وعن ذوقه في الكرة يقول: «الكرة تحتاج إلى السحر لا إلى الرياضيات».
+
+يرى في غولر رؤية خاصة للتمريرة الحاسمة، ويجد نفسه في قدمه اليسرى ولمسته الأولى وهدوئه تحت الضغط، لكنه يقول إن غولر أكثر مباشرة في البحث عن المرمى.
+
+أما أجمل أيامه بالقميص الأبيض، فهو 21 أبريل 2012 في كامب نو: فوز 2-1 على برشلونة، وأوزيل صنع هدف الفوز لرونالدو.
+
+#ريال_مدريد','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','immédiat','2026-12-02T08:02:07','12349703','2026-12-02T08:02:16');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39570,4 +39594,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-solo-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/desaparicion-thiago-pitarch-con-mourinho-solo-ha-jugado-minuto-disputar-817-con-arbeloa_347306_102.html','La desaparición de Thiago Pitarch con Mourinho: solo ha jugado un minuto tras disputar 817 con Arbeloa','2026-12-02T07:01:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/carreno-no-da-credito-cuando-le-cuentan-la-explicacion-que-da-el-cta-a-por-que-solo-mostraron-una-toma-a-soto-grado-en-el-var-f202612-v/','Carreño no da crédito cuando le cuentan la explicación que da el CTA a por qué solo mostraron una toma a Soto Grado en el VAR','2026-12-02T07:36:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/neymar-desvela-como-se-rompio-su-relacion-con-mbappe-en-el-psg-f202612-v/','Neymar desvela cómo se rompió su relación con Mbappé en el PSG','2026-12-02T07:46:10');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-marca-mas-goles-en-champions-en-liga-anota-en-europa-cada-127-minutos-en-espana-cada-1014_347317_102.html','Valverde marca más goles en Champions que en la Liga: anota en Europa cada 127 minutos y en España cada 1.014','2026-12-02T08:01:44');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','2026-12-02T08:02:07');
 COMMIT;
