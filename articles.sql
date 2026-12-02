@@ -76,7 +76,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
-INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',2,19549,3379);
+INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',4,39602,3804);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14289,6 +14289,8 @@ INSERT INTO "decisions" VALUES(538,'2026-12-02T15:51:33','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(539,'2026-12-02T15:51:33','PRE_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-02/la-empresa-de-pau-gasol-retira-la-inversion-prevista-de-55-millones-de-euros-en-la-liga-f-por-la-oposicion-del-real-madrid.html','El País','La empresa de Pau Gasol retira la inversión prevista de 55 millones de euros en la Liga F por la oposición del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(540,'2026-12-02T16:01:45','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Defensa Central','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','info',2,2,2,0,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde');
 INSERT INTO "decisions" VALUES(541,'2026-12-02T16:01:45','PRE_MATCH_24H','https://defensacentral.com/baloncesto/eli-ndiaye-solo-ha-jugado-dos-partidos-con-madrid-volvio-joventut-18-minutos-en-pista-triple-3-rebotes_347341_102.html','Defensa Central','Eli Ndiaye solo ha jugado dos partidos con el Madrid desde que volvió del Joventut: 18 minutos en pista, un triple y 3 rebotes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(542,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','El Español','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(543,'2026-12-02T16:26:00','PRE_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','BBC Sport','Bellingham appeal against diving dismissal rejected',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40185,4 +40187,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-g
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/la-empresa-de-pau-gasol-retira-la-inversion-prevista-de-55-millones-de-euros-en-la-liga-f-por-la-oposicion-del-real-madrid.html','La empresa de Pau Gasol retira la inversión prevista de 55 millones de euros en la Liga F por la oposición del Real Madrid','2026-12-02T15:51:33');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/eli-ndiaye-solo-ha-jugado-dos-partidos-con-madrid-volvio-joventut-18-minutos-en-pista-triple-3-rebotes_347341_102.html','Eli Ndiaye solo ha jugado dos partidos con el Madrid desde que volvió del Joventut: 18 minutos en pista, un triple y 3 rebotes','2026-12-02T16:01:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','2026-12-02T16:02:15');
+INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss','Bellingham appeal against diving dismissal rejected','2026-12-02T16:26:00');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261202/naybet-manjarin-guardado-xisco-suman-partido-leyendas-depor-real-madrid/1003744481312_0.html','Naybet, Manjarín, Guardado y Xisco se suman al partido de leyendas del Dépor contra el Real Madrid','2026-12-02T16:26:05');
 COMMIT;
