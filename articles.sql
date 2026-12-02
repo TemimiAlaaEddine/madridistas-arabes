@@ -69,7 +69,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',3,24666,5173);
+INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',4,29353,5229);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14113,6 +14113,7 @@ INSERT INTO "decisions" VALUES(482,'2026-12-02T09:01:29','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(483,'2026-12-02T09:01:29','PRE_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Defensa Central','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(484,'2026-12-02T09:01:29','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-esta-muy-molesto-con-cta-por-no-incluir-jugada-bellingham-en-tiempo-revision_347319_102.html','Defensa Central','El Madrid está muy molesto con el CTA por no incluir la jugada de Bellingham en Tiempo de Revisión',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(485,'2026-12-02T09:06:11','PRE_MATCH_24H','https://www.relevo.com/futbol/liga-primera/diomande-vinicius-banda-izquierda.html','Relevo','Yan Diomande amenaza el trono de Vinícius en la banda izquierda','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(486,'2026-12-02T09:11:04','PRE_MATCH_24H','https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','Foot Mercato','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39678,4 +39679,5 @@ INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/barca-atletico
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucurella-se-queda-solo-en-anoeta-sin-bellingham-mourinho-pierde-sus-maximos-recuperadores-en-liga_347320_102.html','Cucurella se queda solo en Anoeta: sin Bellingham, Mourinho pierde a uno de sus máximos recuperadores en Liga','2026-12-02T09:02:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','2026-12-02T09:02:08');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/diomande-vinicius-banda-izquierda.html','Yan Diomande amenaza el trono de Vinícius en la banda izquierda','2026-12-02T09:06:11');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','2026-12-02T09:11:04');
 COMMIT;
