@@ -65,6 +65,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-01T23','sonnet',7,51189,5648);
 INSERT INTO "appels_claude" VALUES('2026-12-02T00','sonnet',6,42540,7844);
 INSERT INTO "appels_claude" VALUES('2026-12-02T01','sonnet',1,4336,157);
 INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
+INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',1,4338,56);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14049,6 +14050,7 @@ INSERT INTO "decisions" VALUES(460,'2026-12-02T04:41:12','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(461,'2026-12-02T04:41:12','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/rodrygo-muda-postura-impressiona-mourinho-e-recebe-elogio-mudou-o-chip.ghtml','ge.globo','Rodrygo muda postura, impressiona Mourinho e recebe elogio: "Mudou o chip"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(462,'2026-12-02T04:41:12','PRE_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-02/jon-martin-el-chaval-listo-de-lasarte-al-que-a-veces-le-puede-la-valentia.html','El País','Jon Martín, el chaval listo de Lasarte al que a veces le puede la valentía',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(463,'2026-12-02T04:51:36','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Inquietude-ou-simple-coup-de-mou-pourquoi-aurelien-tchouameni-a-ete-remplace-a-la-mi-temps-des-deux-derniers-matches-du-real-madrid/1747798#at_medium=RSS_feeds','L''Equipe','Inquiétude ou simple coup de mou : pourquoi Aurélien Tchouaméni a été remplacé à la mi-temps des deux derniers matches du Real Madrid','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(464,'2026-12-02T05:21:07','PRE_MATCH_24H','https://defensacentral.com/actualidad/huijsen-ha-jugado-1565-minutos-con-rudiger-736-con-militao-madrid-encaja-mas-goles-con-espanol-brasileno_347304_102.html','Defensa Central','Huijsen ha jugado 1.565 minutos con Rudiger y 736 con Militao: el Madrid encaja más goles con el español y el brasileño','opinion',1,1,1,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -19373,4 +19375,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/alineacion-real-madrid-ante-real-sociedad-partido-20261202051500-nt.html','Alineación del Real Madrid ante la Real Sociedad para el partido de LaLiga hoy','2026-12-02T04:31:40');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/rodrygo-muda-postura-impressiona-mourinho-e-recebe-elogio-mudou-o-chip.ghtml','Rodrygo muda postura, impressiona Mourinho e recebe elogio: "Mudou o chip"','2026-12-02T04:41:12');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/jon-martin-el-chaval-listo-de-lasarte-al-que-a-veces-le-puede-la-valentia.html','Jon Martín, el chaval listo de Lasarte al que a veces le puede la valentía','2026-12-02T04:41:12');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/huijsen-ha-jugado-1565-minutos-con-rudiger-736-con-militao-madrid-encaja-mas-goles-con-espanol-brasileno_347304_102.html','Huijsen ha jugado 1.565 minutos con Rudiger y 736 con Militao: el Madrid encaja más goles con el español y el brasileño','2026-12-02T05:21:07');
 COMMIT;
