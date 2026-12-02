@@ -79,7 +79,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',3,18453,404);
+INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',4,24598,592);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14339,6 +14339,7 @@ INSERT INTO "decisions" VALUES(567,'2026-12-02T19:06:14','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(568,'2026-12-02T19:16:02','LIVE_MATCH','https://www.hln.be/primera-division/live-real-madrid-krijgt-wat-het-verdient-camavinga-knalt-de-0-1-keurig-voorbij-remiro~a92a87bd/','HLN','LIVE. Real Madrid krijgt wat het verdient: Camavinga knalt de 0-1 keurig voorbij Remiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(569,'2026-12-02T19:26:00','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/02/camavinga-encuentra-camino-gol-ano-despues.html','Marca','Camavinga encuentra el camino del gol un año después',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(570,'2026-12-02T19:26:00','LIVE_MATCH','https://www.marca.com/radio/2026/12/02/mbappe-vinicius-diomande-punto-mira-juega-kylian-mbappe-f-c-son-tres-inhabiles.html','Marca','Mbappé, Vinicius y Diomande, en el punto de mira: “Juega para el Kylian Mbappé F.C., y son tres inhábiles”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(571,'2026-12-02T19:31:32','LIVE_MATCH','https://www.hln.be/primera-division/live-boeken-toe-voor-real-sociedad-arda-guler-zet-courtois-en-co-op-heerlijke-wijze-op-0-3~a92a87bd/','HLN','LIVE. Boeken toe voor Real Sociedad: Arda Güler zet Courtois en co op héérlijke wijze op 0-3',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40292,4 +40293,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-kan-real-madr
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-real-madrid-krijgt-wat-het-verdient-camavinga-knalt-de-0-1-keurig-voorbij-remiro~a92a87bd/','LIVE. Real Madrid krijgt wat het verdient: Camavinga knalt de 0-1 keurig voorbij Remiro','2026-12-02T19:16:02');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/camavinga-encuentra-camino-gol-ano-despues.html','Camavinga encuentra el camino del gol un año después','2026-12-02T19:26:00');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/mbappe-vinicius-diomande-punto-mira-juega-kylian-mbappe-f-c-son-tres-inhabiles.html','Mbappé, Vinicius y Diomande, en el punto de mira: “Juega para el Kylian Mbappé F.C., y son tres inhábiles”','2026-12-02T19:26:00');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-boeken-toe-voor-real-sociedad-arda-guler-zet-courtois-en-co-op-heerlijke-wijze-op-0-3~a92a87bd/','LIVE. Boeken toe voor Real Sociedad: Arda Güler zet Courtois en co op héérlijke wijze op 0-3','2026-12-02T19:31:32');
 COMMIT;
