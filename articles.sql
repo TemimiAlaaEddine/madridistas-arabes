@@ -72,7 +72,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
-INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',7,59720,8423);
+INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14183,6 +14183,7 @@ INSERT INTO "decisions" VALUES(505,'2026-12-02T12:31:26','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(506,'2026-12-02T12:41:33','PRE_MATCH_24H','https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','HLN','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(507,'2026-12-02T12:46:10','PRE_MATCH_24H','https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','AS','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(508,'2026-12-02T12:46:10','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/campeao-olimpico-com-o-brasil-treinador-andre-jardine-deixa-o-shabab-al-ahli.ghtml','ge.globo','Campeão olímpico com o Brasil, treinador André Jardine deixa o Shabab Al-Ahli e fica livre',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(509,'2026-12-02T12:51:12','PRE_MATCH_24H','https://cadenaser.com/aragon/2026/12/02/la-sd-huesca-cerrara-el-ano-en-casa-con-el-real-madrid-castilla-el-domingo-dia-20-radio-huesca/','Cadena SER','La SD Huesca cerrará el año en casa con el Real Madrid Castilla el domingo día 20',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39887,4 +39888,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4829074061530742045-kaka-
 INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels','2026-12-02T12:41:33');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/campeao-olimpico-com-o-brasil-treinador-andre-jardine-deixa-o-shabab-al-ahli.ghtml','Campeão olímpico com o Brasil, treinador André Jardine deixa o Shabab Al-Ahli e fica livre','2026-12-02T12:46:10');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','2026-12-02T12:46:30');
+INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/02/la-sd-huesca-cerrara-el-ano-en-casa-con-el-real-madrid-castilla-el-domingo-dia-20-radio-huesca/','La SD Huesca cerrará el año en casa con el Real Madrid Castilla el domingo día 20','2026-12-02T12:51:12');
 COMMIT;
