@@ -71,7 +71,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
-INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',3,14720,703);
+INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',5,33657,3826);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13647,6 +13647,11 @@ INSERT INTO "articles" VALUES(1154,'2026-12-02T10:26:55','debats','«جبن مح
 القصة معروفة: احتسب سوتو غرادو ركلة جزاء للريال، ثم ألغاها بعد العودة إلى تقنية الـVAR وأشهر ثاني بطاقة صفراء للاعب الإنجليزي. وبحسب موقع الاتحاد الإسباني، تختار الليغا اللقطات الست الخاصة بالدرجتين الأولى والثانية عبر نظام ذكاء اصطناعي، وهذه اللقطة لم يخترها النظام.
 
 في نظر إيتورالدي، هذا ليس عذرًا. اللجنة تملك صلاحية اختيار أي لقطة إضافة إلى ما تختاره الليغا، وبعد كل هذا الجدل كان عليها أن تختارها وتشرح المسار كاملًا. أما اللجنة نفسها، فقد قالت لبرنامج «إل لارغيرو» إن غرفة الـVAR تستبعد الكاميرات البعيدة أو المحجوبة، وإنها أبقت على خمس أو ست كاميرات واضحة من أصل 20 في البرنابيو. وترى اللجنة أن الركلة غير صحيحة، وأن فيغيروا باسكيز أصاب حين نبّه سوتو غرادو، وأنه لا توجد ركلة جزاء حتى مع وجود احتكاك.','Iturralde González','إتورالدي غونزاليس','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','info','["bellingham"]','كاروسيل ديبورتيفو','','','الاحتماء بالذكاء الاصطناعي للّيغا جبن محض، واللجنة تملك صلاحية اختيار اللقطة وشرحها','[{"valeur": "20", "libelle": "كاميرا في البرنابيو"}, {"valeur": "5 أو 6", "libelle": "كاميرات صالحة للدراسة"}]','{"fr": "Iturralde González sur l''action de Bellingham : « s''abriter derrière l''IA de la Liga, c''est de la lâcheté »", "en": "Iturralde González on the Bellingham play: hiding behind LaLiga''s AI is \"pure cowardice\"", "es": "Iturralde González sobre la jugada de Bellingham: escudarse en la IA de LaLiga es \"pura cobardía\""}','https://cadenaser.com/resizer/v2/CHCFU5S2RNE2HK54FXT3BZASWE.jpg?auth=8e09906e771cbb70b2a440eca627de0de727b29762f6f79b9cab831a1ea9df69&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1155,'2026-12-02T11:19:07','debats','بطاقة كل 3,38 مخالفة: ريال مدريد الأكثر عقابًا في أوروبا','إحصاء شمل 370 فريقًا في 24 دوريًا يضع الميرينغي في المقدمة. فهل هو انحياز تحكيمي، أم مجرد إحساس يلازم المشجعين؟','يبدأ تحليل نشرته «لا غالرنا» من سؤال يطرحه كل مشجع ملكي: هل يتساهل الحكام مع خصوم ريال مدريد، ثم يسارعون إلى إشهار البطاقة في وجه لاعبيه؟ صاحب التحليل، وهو غير موقّع باسمه، جمع أرقام الليغا هذا الموسم وحسب لكل فريق عدد المخالفات اللازمة للحصول على بطاقة، مع احتساب الحمراء المباشرة بصفراوين.
+
+النتيجة في نظره واضحة: ريال مدريد يتلقى بطاقة كل 3,38 مخالفة، مقابل 4,89 كمعدل عام في الليغا و6,21 لبرشلونة. وفي الدوريات الخمسة الكبرى يتصدر الفريق القائمة، يليه هال سيتي (3,67) ثم خيتافي (3,76). وعند توسيع المقارنة إلى 370 فريقًا من 24 دوريًا حتى الأول من ديسمبر 2026، لا يظهر فريق ينال البطاقة بعد مخالفات أقل من الميرينغي.
+
+لكنه لا يستعجل الحكم. 14 مباراة عينة صغيرة من الناحية الإحصائية، ولا يصح بعدُ الجزم بوجود انحياز تحكيمي ضد الفريق. غير أن صدارة قائمة من 370 فريقًا تمنح، بحسبه، بعض السند للشعور بأن الحكام يتشددون مع ريال مدريد في توزيع البطاقات. ويرى أن زيادة عدد المباريات ستسمح بتقدير النسبة بدقة أكبر وبمعرفة هل يستمر النمط.','','','La Galerna','es','https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','resume','[]','','','','لا فريق بين 370 في أوروبا ينال بطاقة بعد مخالفات أقل من ريال مدريد','[{"valeur": "3,38", "libelle": "مخالفة لكل بطاقة لريال مدريد"}, {"valeur": "6,21", "libelle": "مخالفة لكل بطاقة لبرشلونة"}, {"valeur": "370", "libelle": "فريق في 24 دوريًا أوروبيًا"}]','{"fr": "Le Real Madrid reçoit une carte toutes les 3,38 fautes, record européen", "en": "Real Madrid get a card every 3.38 fouls, the lowest ratio in Europe", "es": "El Real Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de Europa"}','https://www.lagalerna.com/wp-content/uploads/2026/12/bellingham-soto-grado-amarilla-alaves.png','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14150,6 +14155,8 @@ INSERT INTO "decisions" VALUES(497,'2026-12-02T11:01:52','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(498,'2026-12-02T11:01:52','PRE_MATCH_24H','https://defensacentral.com/actualidad/estrada-fernandez-reclama-audios-previos-deciden-imagen-van-usar-en-var-en-penalti-bellingham_347322_102.html','Defensa Central','Estrada Fernández reclama los audios previos que deciden la imagen que van a usar en el VAR en el penalti de Bellingham','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(499,'2026-12-02T11:06:15','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261202/cta-esquiva-jugada-bellingham-tiempo-revision-escuda-ia-mantiene-no-penalti/1003744480422_0.html','El Español','El CTA esconde la jugada de Bellingham en ''Tiempo de Revisión'', se escuda en la IA y mantiene que no hay penalti',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(500,'2026-12-02T11:16:19','PRE_MATCH_24H','https://www.hln.be/primera-division/verrader-van-het-land-dat-je-te-eten-geeft-kylian-mbappe-en-liefje-ester-exposito-verwikkeld-in-felle-ruzie-met-populaire-spaanse-streamer~ac91b985/','HLN','“Verrader van het land dat je te eten geeft”: Kylian Mbappé en liefje Ester Expósito verwikkeld in felle ruzie met populaire Spaanse streamer',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(501,'2026-12-02T11:21:17','PRE_MATCH_24H','https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','La Galerna','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(502,'2026-12-02T11:21:17','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/mourinho-ante-el-mismo-puzle-sin-encajar-de-arbeloa-y-xabi-alonso-tiene-dificultades-para-que-mbappe-y-vinicius-jueguen-juntos-cadena-ser/','Cadena SER','Mourinho, ante el mismo puzle sin encajar de Arbeloa y Xabi Alonso: "Tiene dificultades para que Mbappé y Vinicius jueguen juntos"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -37051,6 +37058,20 @@ INSERT INTO "posts" VALUES(1154,'🔥 نقاش | إيتورالدي غونسال
 
 ما رأيكم؟ 👇','✍️ إتورالدي غونزاليس | Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','immédiat','2026-12-02T10:32:01','12352560','2026-12-02T10:32:06');
+INSERT INTO "posts" VALUES(1155,'🔥 نقاش | لا غالرنا | هل يعاقب الحكام ريال مدريد أكثر من غيره؟
+
+بطاقة واحدة كل 3,38 مخالفة. ولا فريق بين 370 في أوروبا يتلقاها بعدد أقل من المخالفات.
+
+التحليل حسب أرقام الليغا هذا الموسم، ويحتسب الحمراء المباشرة بصفراوين. معدل الليغا العام بطاقة كل 4,89 مخالفة، وبرشلونة بطاقة كل 6,21.
+
+وفي الدوريات الخمسة الكبرى يتصدر الميرينغي القائمة أيضًا، يليه هال سيتي (3,67) ثم خيتافي (3,76).
+
+لكن التحليل نفسه يتحفظ: 14 مباراة عينة صغيرة، ولا يصح بعدُ الجزم بانحياز تحكيمي.
+
+ومع ذلك، فصدارة قائمة من 370 فريقًا تمنح في نظره بعض السند للإحساس بأن الحكام متشددون مع ريال مدريد في البطاقات.
+
+ما رأيكم؟ 👇','📰 La Galerna
+🔗 المصدر: https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','file','2026-12-02T11:21:41','12353637','2026-12-02T11:21:50');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39795,4 +39816,6 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/pintxos-y-preguntas-antes-de
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/estrada-fernandez-reclama-audios-previos-deciden-imagen-van-usar-en-var-en-penalti-bellingham_347322_102.html','Estrada Fernández reclama los audios previos que deciden la imagen que van a usar en el VAR en el penalti de Bellingham','2026-12-02T11:01:52');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261202/cta-esquiva-jugada-bellingham-tiempo-revision-escuda-ia-mantiene-no-penalti/1003744480422_0.html','El CTA esconde la jugada de Bellingham en ''Tiempo de Revisión'', se escuda en la IA y mantiene que no hay penalti','2026-12-02T11:06:15');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/verrader-van-het-land-dat-je-te-eten-geeft-kylian-mbappe-en-liefje-ester-exposito-verwikkeld-in-felle-ruzie-met-populaire-spaanse-streamer~ac91b985/','“Verrader van het land dat je te eten geeft”: Kylian Mbappé en liefje Ester Expósito verwikkeld in felle ruzie met populaire Spaanse streamer','2026-12-02T11:16:19');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/mourinho-ante-el-mismo-puzle-sin-encajar-de-arbeloa-y-xabi-alonso-tiene-dificultades-para-que-mbappe-y-vinicius-jueguen-juntos-cadena-ser/','Mourinho, ante el mismo puzle sin encajar de Arbeloa y Xabi Alonso: "Tiene dificultades para que Mbappé y Vinicius jueguen juntos"','2026-12-02T11:21:17');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-madrid-recibe-una-tarjeta-cada-338-faltas-la-cifra-mas-baja-de-toda-europa/','El Madrid recibe una tarjeta cada 3,38 faltas, la cifra más baja de toda Europa','2026-12-02T11:21:41');
 COMMIT;
