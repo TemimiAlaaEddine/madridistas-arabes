@@ -68,7 +68,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
-INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',4,27306,3078);
+INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13609,6 +13609,11 @@ INSERT INTO "articles" VALUES(1147,'2026-12-02T07:56:51','actus','أوزيل: «
 يرى أوزيل في أردا غولر صاحب رؤية خاصة للتمريرة الحاسمة، ويقول إنه يجد نفسه في قدمه اليسرى ولمسته الأولى وهدوئه تحت الضغط، مع فارق أن غولر أكثر مباشرة في البحث عن المرمى. ويمدح أيضًا غريزة جود بيلينغهام في اختيار لحظة الهجوم على المساحات.
 
 وإذا عاد به الزمن إلى يوم واحد، فسيختار 21 أبريل 2012 في كامب نو: فاز ريال مدريد 2-1 على برشلونة، وصنع أوزيل هدف الفوز لكريستيانو رونالدو، وكاد الفريق يحسم لقب الليغا تلك الليلة.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','info','["guler", "bellingham"]','','','','أوزيل يقول إن جزءًا من قلبه ما زال في البرنابيو، ويرى في غولر شيئًا من لعبه','[]','{"fr": "Özil : « Un morceau de mon cœur reste au Bernabéu »", "en": "Özil: \"A piece of my heart is still in the Bernabéu\"", "es": "Özil: \"Un pedazo de mi corazón sigue en el Bernabéu\""}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/27/6b0936b293db1.jpeg','[]');
+INSERT INTO "articles" VALUES(1148,'2026-12-02T08:17:18','tactique','ثمانية أيام وإصابتان عضليتان: إنذار مبكر لمورينيو','نجا ريال مدريد من الإصابات معظم الموسم، لكن غياب إندريك وكوناتي يفتح سؤال الأحمال مع جدول لا يرحم.','ثمانية أيام فقط فصلت بين إصابتين عضليتين ضربتا ريال مدريد: إندريك في 23 نوفمبر وكوناتي في 1 ديسمبر. يرى بورخا دياث في «ديفينسا سنترال» أن الفريق تفادى الإصابات طوال الموسم، لكن نهاية العام بدأت تكشف الحدود، وعلى مورينيو أن يضبط دقائق لاعبيه قبل أن تمتلئ العيادة.
+
+في نظره، الجدول يزيد الخطر: أربع مباريات في الليغا ومباراة في دوري الأبطال وأخرى في كأس الملك قبل نهاية 2026. وكوناتي خامس أكثر اللاعبين مشاركة مع المدرب بـ1395 دقيقة، بعد مبابي (1703) وكورتوا (1620) وبيلينغهام (1535) وفالفيردي (1397). حاول مورينيو إراحته أمام آيندهوفن، لكنه احتاجه مع بداية الشوط الثاني، وقد تكون مشاكله مع فرنسا في فترة التوقف الدولي أضافت عبئًا. أما إندريك فلم يلعب سوى 160 دقيقة، وبدأ أساسيًا مرة واحدة أمام إشبيلية، وكان من أوائل التبديلات عند الحاجة إلى العودة في النتيجة، بل تجاوز كارلوس إسبي صاحب 92 دقيقة.
+
+يذهب دياث إلى أن التدوير صار ضرورة. المباريات ستأتي كل ثلاثة أيام بدءًا من ريال سوسيداد، وغياب كوناتي وإيقاف بيلينغهام يمنحان راحة قسرية لاثنين من أكثر اللاعبين جهدًا. والأهم أن الفريق متأخر بست نقاط عن برشلونة، فلا مجال لتفريط جديد قبل نهاية العام.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','resume','["mourinho", "konate", "endrick", "bellingham", "mbappe", "courtois", "valverde", "espi"]','','','mourinho','ثمانية أيام فقط فصلت بين إصابتي إندريك وكوناتي، وعلى مورينيو أن يضبط الأحمال ويعتمد التدوير.','[{"valeur": "8", "libelle": "أيام بين الإصابتين"}, {"valeur": "1395", "libelle": "دقيقة لكوناتي هذا الموسم"}, {"valeur": "160", "libelle": "دقيقة لإندريك قبل إصابته"}]','{"fr": "Endrick et Konaté blessés en huit jours : un avertissement pour Mourinho", "en": "Endrick and Konaté injured within eight days: a warning for Mourinho", "es": "Las lesiones de Endrick y Konaté en ocho días, un aviso para Mourinho"}','https://defensacentral.com/uploads/s1/51/98/34/2/endrick-konate-lesion.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14090,6 +14095,8 @@ INSERT INTO "decisions" VALUES(475,'2026-12-02T08:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(476,'2026-12-02T08:01:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/valverde-marca-mas-goles-en-champions-en-liga-anota-en-europa-cada-127-minutos-en-espana-cada-1014_347317_102.html','Defensa Central','Valverde marca más goles en Champions que en la Liga: anota en Europa cada 127 minutos y en España cada 1.014','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(477,'2026-12-02T08:05:56','PRE_MATCH_24H','https://www.footmercato.net/a5579464686123974651-la-nouvelle-provocation-du-streamer-espagnol-a-kylian-mbappe','Foot Mercato','La nouvelle provocation du streamer espagnol à Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(478,'2026-12-02T08:11:08','PRE_MATCH_24H','https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','HLN','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(479,'2026-12-02T08:21:16','PRE_MATCH_24H','https://turkish-football.com/jose-mourinho-eyeing-number-10-role-for-arda-guler-in-real-madrid-clash-against-real-sociedad/','Turkish Football','Jose Mourinho Eyeing Number 10 Role for Arda Güler in Real Madrid Clash Against Real Sociedad','info',1,1,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(480,'2026-12-02T08:21:16','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Defensa Central','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','opinion',2,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -36879,6 +36886,25 @@ INSERT INTO "posts" VALUES(1147,'🎤 مقابلة | ماركا | أوزيل: «
 
 #ريال_مدريد','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','immédiat','2026-12-02T08:02:07','12349703','2026-12-02T08:02:16');
+INSERT INTO "posts" VALUES(1148,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | ثمانية أيام وإصابتان عضليتان: إنذار مبكر لمورينيو
+
+إندريك أصيب في 23 نوفمبر وكوناتي في 1 ديسمبر. وأمام ريال مدريد أربع مباريات ليغا ومباراة أوروبية وأخرى في الكأس قبل نهاية العام.
+
+يرى دياث أن الفريق نجا من الإصابات معظم الموسم، لكن نهاية 2026 بدأت تكشف الحدود، وعلى مورينيو أن يضبط الأحمال قبل أن تمتلئ العيادة.
+
+كوناتي خامس أكثر اللاعبين مشاركة:
+▪️ مبابي: 1703 دقائق
+▪️ كورتوا: 1620
+▪️ بيلينغهام: 1535
+▪️ فالفيردي: 1397
+▪️ كوناتي: 1395
+
+حاول مورينيو إراحة المدافع الفرنسي أمام آيندهوفن، لكنه احتاجه مع بداية الشوط الثاني. أما إندريك فلعب 160 دقيقة فقط، وبدأ أساسيًا مرة واحدة أمام إشبيلية، وكان من أوائل التبديلات عندما يحتاج الفريق إلى العودة في النتيجة.
+
+في نظر دياث، التدوير صار ضرورة مع مباراة كل ثلاثة أيام. غياب كوناتي وإيقاف بيلينغهام يفرضان راحة قسرية لاثنين من أكثر اللاعبين جهدًا.
+
+والفريق متأخر بست نقاط عن برشلونة، فلا مجال لتفريط جديد قبل نهاية العام.','✍️ بورخا دياث | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','file','2026-12-02T08:21:44','12350240','2026-12-02T08:21:50');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39600,4 +39626,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-marca-m
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/mesut-oezil-pedazo-mi-corazon-sigue-bernabeu.html','Mesut Özil: "Un pedazo de mi corazón sigue en el Bernabéu"','2026-12-02T08:02:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5579464686123974651-la-nouvelle-provocation-du-streamer-espagnol-a-kylian-mbappe','La nouvelle provocation du streamer espagnol à Kylian Mbappé','2026-12-02T08:05:56');
 INSERT INTO "vus" VALUES('https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?','2026-12-02T08:11:08');
+INSERT INTO "vus" VALUES('https://turkish-football.com/jose-mourinho-eyeing-number-10-role-for-arda-guler-in-real-madrid-clash-against-real-sociedad/','Jose Mourinho Eyeing Number 10 Role for Arda Güler in Real Madrid Clash Against Real Sociedad','2026-12-02T08:21:44');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','2026-12-02T08:21:44');
 COMMIT;
