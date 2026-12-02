@@ -17,8 +17,20 @@
     "resultat": "https://typefully.com/?d=12264517&a=360421 ; 5 tweets joueurs en brouillon"
   },
   "Real Sociedad vs Real Madrid | 2026-12-02": {
-    "fait": false,
-    "essais": 0,
-    "observations": "Premier mi-temps: \nmanque de rythme. \nManque de profondeur dans l'attaque.\nManque de solutions dans les 10 corners du Real Madrid.\nLe duo Valverde Diomande à droite manque de synchronisation."
+    "fait": true,
+    "essais": 1,
+    "observations": "Premier mi-temps: \nmanque de rythme. \nManque de profondeur dans l'attaque.\nManque de solutions dans les 10 corners du Real Madrid.\nLe duo Valverde Diomande à droite manque de synchronisation.",
+    "dernier": "2026-12-02T20:33",
+    "resultat": "https://typefully.com/?d=12365980&a=360421 ; 4 tweets joueurs en brouillon",
+    "claude": {
+      "lus": 1191048,
+      "ecrits": 19253,
+      "tours": 27,
+      "minutes": 4.6,
+      "cout_usd": 0.62,
+      "modeles": [
+        "claude-sonnet-5-5"
+      ]
+    }
   }
 }
