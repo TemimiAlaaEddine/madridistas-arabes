@@ -81,7 +81,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
-INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',1,5897,238);
+INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',3,25198,2400);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13808,6 +13808,13 @@ INSERT INTO "articles" VALUES(1179,'2026-12-02T19:59:20','tactique','غولر ي
 ويرى أن كامافينغا كان بحاجة إلى مباراة كهذه. اختاره مورينيو ليشغل مكان بيلينغهام، فقدّم أداءً أكثر من جيد. لن يكون لاعب التوازن والهدوء، لكنه بارع في دوره: شغل المساحات وكسر الخطوط وصنع التفوق بمراوغاته. وهدفه يلخصه: وسط يصل إلى الإنهاء من موقع المهاجم. أما ديوماندي فيلعب على اليمين رغم أنه ليس موقعه المثالي، لكن زملاءه يبحثون عنه أكثر، وهو الآن أخطر من فينيسيوس، ومن قدميه وُلد الهدف الأول.
 
 وفي المرمى، استقبل ريميرو أربعة أهداف لكنه لم يلعب سيئًا، وتصدى لمبابي ثلاث مرات، بينما أنقذ كورتوا كرة أوياسابال بتصدٍّ لا يقدر عليه إلا ثلاثة. ثم أراح مورينيو مبابي دون أن يسجل، ودخل إسبي ثماني دقائق بلا فرص.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','resume','["guler", "camavinga", "diomande", "courtois", "mbappe", "mourinho", "rudiger", "vinicius", "espi"]','','','','غولر منارة مدريد، يعرض نفسه دائمًا ويحسم، وثلاثة من أهدافه الأربعة تحمل بصمته','[]','{"fr": "Güler, le phare du Madrid : trois buts sur quatre portent sa marque", "en": "Güler, Madrid''s beacon: his mark on three of the four goals", "es": "Güler, el faro del Madrid: su sello en tres de los cuatro goles"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/02/6b10779ec4373.jpeg','[]');
+INSERT INTO "articles" VALUES(1180,'2026-12-02T19:45:35','actus','مورينيو يتخطى بينهاكر ويصبح خامس الأكثر مباريات على دكة الميرينغي','بلغ البرتغالي المباراة رقم 198 مع الفريق الملكي أمام ريال سوسيداد. وبقي أمامه أربعة أسماء فقط في قائمة مدربي النادي.','خاض جوزيه مورينيو أمام ريال سوسيداد مباراته رقم 198 مدربًا لريال مدريد، وتجاوز بذلك الهولندي ليو بينهاكر، ليصبح خامس المدربين الأكثر إشرافًا على الفريق، بحسب ما نشره الموقع الرسمي للنادي.
+
+حصيلة البرتغالي 145 فوزًا و28 تعادلًا و25 هزيمة. وفي الترتيب يتقدم عليه ميغيل مونيوز (605 مباريات) وأنشيلوتي (353) وزيدان (263) وديل بوسكي (246).
+
+وتتوزع مباريات مورينيو على النحو التالي: 129 في الدوري، و41 في دوري أبطال أوروبا، و24 في كأس الملك، وأربع في السوبر الإسباني. أما رصيده من الألقاب مع الفريق فثلاثة: الدوري وكأس الملك والسوبر الإسباني، لقب من كل بطولة.
+
+وكان بينهاكر قد درّب ريال مدريد بين 1986 و1989، ثم في 1992، وفاز معه بثلاثة ألقاب في الدوري ولقب في كأس الملك ولقبين في السوبر الإسباني.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','info','["mourinho"]','','','','مورينيو يخوض مباراته رقم 198 مع ريال مدريد ويصبح خامس المدربين الأكثر مباريات في تاريخ النادي','[{"valeur": "198", "libelle": "مباراة مع ريال مدريد"}, {"valeur": "145", "libelle": "فوزًا في حصيلة مورينيو"}, {"valeur": "605", "libelle": "مباراة لمونيوز، الأول في القائمة"}]','{"fr": "Mourinho devient le 5e entraîneur avec le plus de matchs au Real Madrid", "en": "Mourinho becomes Real Madrid''s 5th most-capped manager", "es": "Mourinho ya es el quinto entrenador con más partidos en el Real Madrid"}','https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J14-RM-ALAVES-MOURINHO-5-MAS-PARTIDOS_HE19800?wid=1200&hei=675','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14450,6 +14457,7 @@ INSERT INTO "decisions" VALUES(636,'2026-12-02T20:51:14','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(637,'2026-12-02T20:51:14','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/mourinho-explota-por-la-sancion-a-bellingham-hoy-ha-estado-en-la-carcel-sin-ser-culpable-cadena-ser/','Cadena SER','Mourinho explota por la sanción a Bellingham: "Jude ha estado en la cárcel sin ser culpable"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(638,'2026-12-02T20:56:26','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-02/mourinho-agita-la-teoria-de-una-mano-negra-arbitral-contra-el-real-madrid-se-han-asustado-con-tantas-victorias.html','El País','Mourinho agita la teoría de una mano negra arbitral contra el Real Madrid: “Se han asustado con tantas victorias”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(639,'2026-12-02T21:01:46','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-insiste-guerra-var-realizador-partido-criterio-20261203214457-nt.html','ABC','Mourinho insiste en su guerra con el VAR: «¿Quién es el realizador del partido? ¿Con qué criterio elige las imágenes?»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(640,'2026-12-02T21:06:07','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Real Madrid CF (site officiel)','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','info',1,1,1,0,1,1,'PUBLISH','site du club','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14540,6 +14548,7 @@ INSERT INTO "faits" VALUES(85,1172,'2026-12-02T19:56:45','2 décembre 2026 : Rea
 INSERT INTO "faits" VALUES(86,1173,'2026-12-02T20:07:42','Le 2 décembre 2026, Arda Güler a marqué sur coup franc direct contre la Real Sociedad, mettant fin à 129 matches de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, 27 mai 202');
 INSERT INTO "faits" VALUES(87,1174,'2026-12-02T20:12:22','Liga, J23 : Real Sociedad 0-4 Real Madrid, buts de Camavinga, Rüdiger, Güler et Vinícius.');
 INSERT INTO "faits" VALUES(88,1179,'2026-12-02T20:32:49','Real Sociedad 0-4 Real Madrid en Liga, à Anoeta : buts de Camavinga, Rüdiger, Vinicius et Güler (coup franc).');
+INSERT INTO "faits" VALUES(89,1180,'2026-12-02T21:06:26','Le 1er décembre 2026 (match contre la Real Sociedad), Mourinho a dirigé son 198e match avec le Real Madrid (145 victoires, 28 nuls, 25 défaites), devenant le 5e entraîneur le plus utilisé du club.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15320,6 +15329,8 @@ INSERT INTO "liens_x" VALUES('12365569','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12365573','https://x.com/ElMadridistAlaa/status/2128221419674927321','2026-12-02T20:15:04.744Z');
 INSERT INTO "liens_x" VALUES('12366211','https://x.com/ElMadridistAlaa/status/2128231485497045156','2026-12-02T20:55:04.598Z');
 INSERT INTO "liens_x" VALUES('12366212','https://x.com/ElMadridistAlaa/status/2128232799530635754','2026-12-02T21:00:17.878Z');
+INSERT INTO "liens_x" VALUES('12366219','https://x.com/ElMadridistAlaa/status/2128234003937570927','2026-12-02T21:05:05.054Z');
+INSERT INTO "liens_x" VALUES('12366493','https://x.com/ElMadridistAlaa/status/2128234390715236746','2026-12-02T21:06:34.385Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16129,6 +16140,7 @@ INSERT INTO "page_facebook" VALUES(1172,'2026-12-02T19:56:55','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1173,'2026-12-02T20:07:50','1443899325477551_122118471699544862');
 INSERT INTO "page_facebook" VALUES(1175,'2026-12-02T20:12:49','1443899325477551_122118472701544862');
 INSERT INTO "page_facebook" VALUES(1176,'2026-12-02T20:12:55','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(1180,'2026-12-02T21:06:36','1443899325477551_122118483255544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37722,6 +37734,20 @@ INSERT INTO "posts" VALUES(1179,'🧠 قراءة | خوان إغناسيو غا�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','file','2026-12-02T20:32:49','12366219','2026-12-02T20:51:35');
+INSERT INTO "posts" VALUES(1180,'📊 رقم | ريال مدريد | مورينيو يصبح خامس الأكثر مباريات مدربًا للفريق
+
+خاض البرتغالي أمام ريال سوسيداد مباراته رقم 198 على دكة الميرينغي، وتخطى ليو بينهاكر.
+
+حصيلته 145 فوزًا و28 تعادلًا و25 هزيمة. ويتقدم عليه فقط:
+▪️ ميغيل مونيوز: 605 مباريات
+▪️ أنشيلوتي: 353 مباراة
+▪️ زيدان: 263 مباراة
+▪️ ديل بوسكي: 246 مباراة
+
+ومباريات مورينيو توزعت بين 129 في الدوري و41 في دوري الأبطال و24 في كأس الملك وأربع في السوبر الإسباني. أما ألقابه فثلاثة: الدوري وكأس الملك والسوبر.
+
+#مورينيو #ريال_مدريد','📰 Real Madrid CF (site officiel)
+🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','immédiat','2026-12-02T21:06:26','12366493','2026-12-02T21:06:33');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40578,4 +40604,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/gonzalez-fuerte
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/mourinho-explota-por-la-sancion-a-bellingham-hoy-ha-estado-en-la-carcel-sin-ser-culpable-cadena-ser/','Mourinho explota por la sanción a Bellingham: "Jude ha estado en la cárcel sin ser culpable"','2026-12-02T20:51:14');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/mourinho-agita-la-teoria-de-una-mano-negra-arbitral-contra-el-real-madrid-se-han-asustado-con-tantas-victorias.html','Mourinho agita la teoría de una mano negra arbitral contra el Real Madrid: “Se han asustado con tantas victorias”','2026-12-02T20:56:26');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-insiste-guerra-var-realizador-partido-criterio-20261203214457-nt.html','Mourinho insiste en su guerra con el VAR: «¿Quién es el realizador del partido? ¿Con qué criterio elige las imágenes?»','2026-12-02T21:01:46');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','2026-12-02T21:06:26');
 COMMIT;
