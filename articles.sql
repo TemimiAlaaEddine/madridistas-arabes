@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',11,113007,26636);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',13,134113,27558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14442,6 +14442,8 @@ INSERT INTO "decisions" VALUES(629,'2026-12-02T20:31:39','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(630,'2026-12-02T20:31:39','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','Defensa Central','Uno por uno del Real Sociedad - Real Madrid: notas del partido','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(631,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b10798be9cf4a1d7a8b459e.html','El Mundo','Güler pone el criterio y una parábola de ciencia ficción para golear a la Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(632,'2026-12-02T20:31:39','POST_MATCH_24H','https://www.relevo.com/futbol/liga-primera/real-sociedad-real-madrid-goleada.html','Relevo','Goleada del Real Madrid en Anoeta para aplacar las dudas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(633,'2026-12-02T20:36:28','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/mourinho-rescata-gatos-han-asustado-querian-acabar-trabajo.html','Marca','Mourinho rescata a los gatos: "Se han asustado y querían acabar el trabajo"','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde');
+INSERT INTO "decisions" VALUES(634,'2026-12-02T20:36:28','POST_MATCH_24H','https://cadenaser.com/euskadi/2026/12/02/la-real-recibe-una-goleada-sonrojante-del-real-madrid-en-anoeta-0-4-radio-san-sebastian/','Cadena SER','La Real recibe una goleada sonrojante del Real Madrid en Anoeta (0-4)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40561,4 +40563,6 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/real-socied
 INSERT INTO "vus" VALUES('https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','Mourinho amplía los registros','2026-12-02T20:32:49');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','Igual Mou tenía algo de razón con Vinicius...','2026-12-02T20:32:49');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."','2026-12-02T20:32:49');
+INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/02/la-real-recibe-una-goleada-sonrojante-del-real-madrid-en-anoeta-0-4-radio-san-sebastian/','La Real recibe una goleada sonrojante del Real Madrid en Anoeta (0-4)','2026-12-02T20:36:28');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/mourinho-rescata-gatos-han-asustado-querian-acabar-trabajo.html','Mourinho rescata a los gatos: "Se han asustado y querían acabar el trabajo"','2026-12-02T20:36:37');
 COMMIT;
