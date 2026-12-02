@@ -76,6 +76,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
+INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',2,19549,3379);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13739,6 +13740,11 @@ INSERT INTO "articles" VALUES(1168,'2026-12-02T15:30:58','actus','لابورتا
 وتعود القصة إلى الدقائق الأخيرة من مباراة ريال مدريد وألافيس. سقط بيلينغهام داخل المنطقة، فاحتسب الحكم سيزار سوتو غرادو ركلة جزاء. لكنه عاد إلى الشاشة بعد تنبيه من تقنية الفيديو، فألغى القرار وأشهر في وجه اللاعب إنذارًا ثانيًا بداعي التمثيل. وبعد رفض استئناف ريال مدريد، سيغيب بيلينغهام عن مباراة ريال سوسيداد.
 
 أما برشلونة، فإن فوزه على أتلتيكو الليلة سيجعل الفارق بينهما ثماني نقاط، مع أفضلية فارق الأهداف.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','info','["bellingham"]','','','','لابورتا يردّ على غضب ريال مدريد من طرد بيلينغهام: ليهتموا بشؤونهم وليتركونا في حالنا','[]','{"fr": "Laporta sur la colère du Real Madrid : « Qu''ils s''occupent d''eux et nous laissent en paix »", "en": "Laporta on Real Madrid''s anger: \"Let them mind their own business and leave us alone\"", "es": "Laporta sobre el enfado del Real Madrid: «Que se ocupen de ellos y nos dejen en paz»"}','https://cadenaser.com/resizer/v2/VM4GCRYLB5DYPJVX2WHNKAZYJA.jpg?auth=a7738eb4b6f34626440a62032c63f3bec83ea456dc71aaa2db2c1a733a12da13&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1169,'2026-12-02T16:00:00','mercato','رودريغو بين التجديد والبيع: ستة أشهر تحدد مستقبله','يقترب البرازيلي من العودة بعد تسعة أشهر من الإصابة، لكن مكانه في هجوم مورينيو غير مضمون. وإن لم ينجح، فلن يجد من النادي ما وجده فينيسيوس.','مرّت تسعة أشهر على قطع الرباط الصليبي الأمامي وتمزق الغضروف الخارجي في ركبة رودريغو اليمنى أمام خيتافي في برنابيو. ومع ذلك يرى دييغو بارغاس في «ديفينسا سنترال» أن الأصعب لم يأتِ بعد. فعقد البرازيلي ينتهي بعد سنة ونصف، والنادي سيختار الصيف المقبل بين التجديد والبيع. ومورينيو كان قد أوضح أنه لن يشارك قبل يناير.
+
+يذكّر الكاتب بأن اللاعب ابن 25 عامًا خاض 297 مباراة بالقميص الأبيض، سجّل فيها 71 هدفًا وصنع 57. وكان أفضل في أوروبا، بـ26 هدفًا و16 تمريرة حاسمة في 69 مباراة بدوري الأبطال. لكنه في نظره محبوب في النادي وليس له مكان واسع اليوم. فأمامه لاعبون كثيرون على الجناحين، وإن جرّبه مورينيو مهاجمًا أو خلف المهاجم فالمنافسة أشد مع مبابي وبيلينغهام. ويضيف أن التجديد يحتاج إلى هدوء، فالرجل عائد من إصابة خطيرة، وكان قبلها يعاني إرهاقًا ذهنيًا أبعده عن الفريق أسابيع.
+
+بقيمة سوقية تبلغ 45 مليون يورو، سيجد رودريغو من يريده إن استعاد مستوى معقولًا. ويرى بارغاس أن مستقبله سيُحسم بين يناير ويونيو. فإن أعطى الفريق شيئًا مفيدًا، درس النادي التجديد بشرط أن تناسب مطالبه المالية دوره الجديد. وإن أخفق أو تعثر الاتفاق المالي، فلن يتساهل معه كما تساهل مع فينيسيوس، بل سيطلب منه البحث عن فريق قبل نهاية عقده.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','info','["rodrygo", "mourinho", "vinicius", "mbappe", "bellingham"]','','','','مستقبل رودريغو سيُحسم بين يناير ويونيو: تجديد إن أقنع، وبيع إن أخفق أو تعثر الاتفاق المالي','[{"valeur": "297", "libelle": "مباراة بقميص ريال مدريد"}, {"valeur": "71", "libelle": "هدفًا مع الفريق الملكي"}, {"valeur": "45 م€", "libelle": "قيمته السوقية الحالية"}]','{"fr": "Rodrygo : renouvellement ou vente, six mois pour décider de son avenir", "en": "Rodrygo: renewal or sale, six months to decide his future", "es": "Rodrygo: renovación o venta, seis meses para decidir su futuro"}','https://defensacentral.com/uploads/s1/51/98/73/8/rodrygo-11.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14281,6 +14287,8 @@ INSERT INTO "decisions" VALUES(536,'2026-12-02T15:32:14','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(537,'2026-12-02T15:41:40','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Cadena SER','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(538,'2026-12-02T15:51:33','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-nico-paz-comparados-por-sus-lesiones-6-partidos-perdidos-turco-2-argentino-en-ultimos-18-meses_347343_102.html','Defensa Central','Arda Güler y Nico Paz comparados por sus lesiones: 6 partidos perdidos del turco y 2 del argentino en los últimos 18 meses','opinion',0,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(539,'2026-12-02T15:51:33','PRE_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-02/la-empresa-de-pau-gasol-retira-la-inversion-prevista-de-55-millones-de-euros-en-la-liga-f-por-la-oposicion-del-real-madrid.html','El País','La empresa de Pau Gasol retira la inversión prevista de 55 millones de euros en la Liga F por la oposición del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(540,'2026-12-02T16:01:45','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Defensa Central','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','info',2,2,2,0,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde');
+INSERT INTO "decisions" VALUES(541,'2026-12-02T16:01:45','PRE_MATCH_24H','https://defensacentral.com/baloncesto/eli-ndiaye-solo-ha-jugado-dos-partidos-con-madrid-volvio-joventut-18-minutos-en-pista-triple-3-rebotes_347341_102.html','Defensa Central','Eli Ndiaye solo ha jugado dos partidos con el Madrid desde que volvió del Joventut: 18 minutos en pista, un triple y 3 rebotes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15137,6 +15145,7 @@ INSERT INTO "liens_x" VALUES('12359193','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12359333','https://x.com/ElMadridistAlaa/status/2128143407537439169','2026-12-02T15:05:05.282Z');
 INSERT INTO "liens_x" VALUES('12360014','https://x.com/ElMadridistAlaa/status/2128148829795160111','2026-12-02T15:26:35.145Z');
 INSERT INTO "liens_x" VALUES('12360261','https://x.com/ElMadridistAlaa/status/2128152759291797765','2026-12-02T15:42:11.996Z');
+INSERT INTO "liens_x" VALUES('12360646','https://x.com/ElMadridistAlaa/status/2128157854003761644','2026-12-02T16:02:26.714Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15939,6 +15948,7 @@ INSERT INTO "page_facebook" VALUES(1164,'2026-12-02T14:46:52','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1165,'2026-12-02T14:56:30','1443899325477551_122118371487544862');
 INSERT INTO "page_facebook" VALUES(1167,'2026-12-02T15:26:36','1443899325477551_122118380943544862');
 INSERT INTO "page_facebook" VALUES(1168,'2026-12-02T15:42:14','1443899325477551_122118387177544862');
+INSERT INTO "page_facebook" VALUES(1169,'2026-12-02T16:02:28','1443899325477551_122118395991544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37376,6 +37386,20 @@ INSERT INTO "posts" VALUES(1168,'📰 خبر | كادينا سير | لابور�
 
 #بيلينغهام #ريال_مدريد','📰 Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','immédiat','2026-12-02T15:42:01','12360261','2026-12-02T15:42:10');
+INSERT INTO "posts" VALUES(1169,'🔄 ميركاتو | دييغو بارغاس - ديفينسا سنترال | رودريغو بين التجديد والبيع
+
+عقده ينتهي بعد سنة ونصف، ومورينيو أعلن أنه لن يلعب قبل يناير. والنادي سيحسم قراره الصيف المقبل.
+
+مرّت تسعة أشهر على إصابته بقطع الرباط الصليبي أمام خيتافي. وهو يقترب من العودة بعد أكثر من عشرة أشهر من الغياب.
+
+لكن بارغاس يرى أن مكانه ضيق. فأمامه لاعبون كثيرون على الجناحين، وإن لعب مهاجمًا أو خلف المهاجم فالمنافسة أشد مع مبابي وبيلينغهام.
+
+والأرقام تقف في صفه: 297 مباراة و71 هدفًا و57 تمريرة حاسمة، وفي دوري الأبطال 26 هدفًا و16 تمريرة في 69 مباراة.
+
+في المقابل، يذكّر بأنه عاد من إصابة خطيرة، وكان قبلها يعاني إرهاقًا ذهنيًا أبعده عن الفريق أسابيع. وقيمته السوقية 45 مليون يورو، فسيجد من يريده إن استعاد مستواه.
+
+ويذهب أبعد من ذلك: إن أعطى الفريق شيئًا بين يناير ويونيو، فقد يُدرس التجديد إذا ناسبت مطالبه دوره الجديد. وإن لم ينجح أو لم يحصل اتفاق مالي، فلن يتساهل معه النادي كما تساهل مع فينيسيوس، وسيطلب منه البحث عن فريق قبل نهاية عقده.','✍️ دييغو بارغاس | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','immédiat','2026-12-02T16:02:15','12360646','2026-12-02T16:02:25');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40159,4 +40183,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/02/compr
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/joan-laporta-el-enfado-en-el-real-madrid-que-cada-palo-aguante-su-vela-que-se-ocupen-de-ellos-y-que-nos-dejen-en-paz-cadena-ser/','Joan Laporta: "¿El enfado en el Real Madrid? Que cada palo aguante su vela. Que se ocupen de ellos y nos dejen en paz"','2026-12-02T15:42:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-nico-paz-comparados-por-sus-lesiones-6-partidos-perdidos-turco-2-argentino-en-ultimos-18-meses_347343_102.html','Arda Güler y Nico Paz comparados por sus lesiones: 6 partidos perdidos del turco y 2 del argentino en los últimos 18 meses','2026-12-02T15:51:33');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-02/la-empresa-de-pau-gasol-retira-la-inversion-prevista-de-55-millones-de-euros-en-la-liga-f-por-la-oposicion-del-real-madrid.html','La empresa de Pau Gasol retira la inversión prevista de 55 millones de euros en la Liga F por la oposición del Real Madrid','2026-12-02T15:51:33');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/eli-ndiaye-solo-ha-jugado-dos-partidos-con-madrid-volvio-joventut-18-minutos-en-pista-triple-3-rebotes_347341_102.html','Eli Ndiaye solo ha jugado dos partidos con el Madrid desde que volvió del Joventut: 18 minutos en pista, un triple y 3 rebotes','2026-12-02T16:01:45');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rodrygo-acaba-contrato-en-2028-madrid-contempla-dos-opciones-venta-en-2027-renovacion_347335_102.html','Rodrygo acaba contrato en 2028 y el Madrid contempla dos opciones: venta en 2027 o renovación','2026-12-02T16:02:15');
 COMMIT;
