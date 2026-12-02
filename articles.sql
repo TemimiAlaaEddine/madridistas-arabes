@@ -72,7 +72,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
-INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',4,37207,5905);
+INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',5,42182,6070);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14177,6 +14177,7 @@ INSERT INTO "decisions" VALUES(502,'2026-12-02T11:21:17','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(503,'2026-12-02T11:41:13','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','COPE','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(504,'2026-12-02T12:16:07','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Cadena SER','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','info',1,2,1,0,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(505,'2026-12-02T12:31:26','PRE_MATCH_24H','https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Foot Mercato','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde');
+INSERT INTO "decisions" VALUES(506,'2026-12-02T12:41:33','PRE_MATCH_24H','https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','HLN','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39868,4 +39869,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-madrid-recibe-una-tarjeta
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/fernando-morientes-senala-circo-entrenadores-arbitros-me-creere-digan-les-han-beneficiado-20261202_3486228.html','Fernando Morientes señala el "circo" de los entrenadores con los árbitros: "Me los creeré cuando digan que les han beneficiado"','2026-12-02T11:41:13');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/criticas-a-courtois-desde-belgica-por-no-jugar-la-nations-league-o-estas-o-no-estas-cadena-ser/','Críticas a Courtois desde Bélgica por no jugar la Nations League: "O estás o no estás"','2026-12-02T12:16:30');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4829074061530742045-kaka-modric-ancelotti-lac-milan-sort-le-grand-jeu-pour-convaincre-endrick','Kaká, Modric, Ancelotti… l’AC Milan sort le grand jeu pour convaincre Endrick','2026-12-02T12:31:49');
+INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/of-je-bent-all-in-of-je-bent-het-niet-axel-witsel-geen-voorstander-van-regeling-thibaut-courtois-bij-rode-duivels~a7ef9d93/','“Of je bent all-in, of je bent het niet”: Axel Witsel “geen voorstander” van regeling Thibaut Courtois bij Rode Duivels','2026-12-02T12:41:33');
 COMMIT;
