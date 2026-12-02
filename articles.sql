@@ -69,6 +69,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
+INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',2,19975,5117);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13614,6 +13615,16 @@ INSERT INTO "articles" VALUES(1148,'2026-12-02T08:17:18','tactique','ثماني�
 في نظره، الجدول يزيد الخطر: أربع مباريات في الليغا ومباراة في دوري الأبطال وأخرى في كأس الملك قبل نهاية 2026. وكوناتي خامس أكثر اللاعبين مشاركة مع المدرب بـ1395 دقيقة، بعد مبابي (1703) وكورتوا (1620) وبيلينغهام (1535) وفالفيردي (1397). حاول مورينيو إراحته أمام آيندهوفن، لكنه احتاجه مع بداية الشوط الثاني، وقد تكون مشاكله مع فرنسا في فترة التوقف الدولي أضافت عبئًا. أما إندريك فلم يلعب سوى 160 دقيقة، وبدأ أساسيًا مرة واحدة أمام إشبيلية، وكان من أوائل التبديلات عند الحاجة إلى العودة في النتيجة، بل تجاوز كارلوس إسبي صاحب 92 دقيقة.
 
 يذهب دياث إلى أن التدوير صار ضرورة. المباريات ستأتي كل ثلاثة أيام بدءًا من ريال سوسيداد، وغياب كوناتي وإيقاف بيلينغهام يمنحان راحة قسرية لاثنين من أكثر اللاعبين جهدًا. والأهم أن الفريق متأخر بست نقاط عن برشلونة، فلا مجال لتفريط جديد قبل نهاية العام.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','resume','["mourinho", "konate", "endrick", "bellingham", "mbappe", "courtois", "valverde", "espi"]','','','mourinho','ثمانية أيام فقط فصلت بين إصابتي إندريك وكوناتي، وعلى مورينيو أن يضبط الأحمال ويعتمد التدوير.','[{"valeur": "8", "libelle": "أيام بين الإصابتين"}, {"valeur": "1395", "libelle": "دقيقة لكوناتي هذا الموسم"}, {"valeur": "160", "libelle": "دقيقة لإندريك قبل إصابته"}]','{"fr": "Endrick et Konaté blessés en huit jours : un avertissement pour Mourinho", "en": "Endrick and Konaté injured within eight days: a warning for Mourinho", "es": "Las lesiones de Endrick y Konaté en ocho días, un aviso para Mourinho"}','https://defensacentral.com/uploads/s1/51/98/34/2/endrick-konate-lesion.jpeg','[]');
+INSERT INTO "articles" VALUES(1149,'2026-12-02T09:00:00','tactique','كوكوريا يبقى وحيدًا في أنويتا بعد غياب بيلينغهام','غياب الإنجليزي لا يترك فراغًا في الهجوم فقط. الأرقام تقول إنه أحد لاعبَين اثنين فقط من الفريق بين أفضل 50 في التدخلات.','يدخل ريال مدريد مباراة الأربعاء أمام ريال سوسيداد من دون بيلينغهام، وهنا يرى دييغو بارغاس في «ديفينسا سنترال» أن الخسارة لا تقف عند الجانب الهجومي. فبحسب «سوفاسكور»، بيلينغهام وكوكوريا هما اللاعبان الوحيدان في الفريق ضمن أفضل 50 لاعبًا في الليغا من حيث التدخلات لاستخلاص الكرة.
+
+يتصدر كوكوريا القائمة داخل الفريق بـ38 تدخلًا، ويحتل المركز السابع في الدوري. أما بيلينغهام فله 27 تدخلًا ويأتي في المركز 23. بعدهما يظهر كوناتي (20) وديوماندي وهاوسن (18 لكل منهما) وغولر (16)، وكلهم خارج أول 50. وبحسب بيانات «ستات ميوز» و«فوت موب»، يتصدر الإنجليزي كذلك استعادة الكرة في الفريق بـ68، يليه كوكوريا بـ66.
+
+يعتقد الكاتب أن مورينيو لن يجد بديلًا يجمع بين صناعة اللعب في الهجوم والاستخلاص في الدفاع، وأن المهمة ستكون جماعية. وفي نظره، فإن غولر هو الأقرب إلى هذا الدور، وقد يغيّر منطقة تحركه في أنويتا ليسد الفراغ خلف المهاجمين. ويضيف أن الضغط كبير بعد التعثر أمام ألافيس، وأن إهدار نقاط جديدة في سان سيباستيان سيكون مؤلمًا.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/cucurella-se-queda-solo-en-anoeta-sin-bellingham-mourinho-pierde-sus-maximos-recuperadores-en-liga_347320_102.html','Cucurella se queda solo en Anoeta: sin Bellingham, Mourinho pierde a uno de sus máximos recuperadores en Liga','info','["cucurella", "bellingham", "guler", "konate", "diomande", "huijsen", "mourinho"]','','','','لا يوجد بديل لبيلينغهام قادر على الجمع بين صناعة اللعب في الهجوم واستخلاص الكرة في الدفاع.','[{"valeur": "38", "libelle": "تدخلًا لكوكوريا في الليغا"}, {"valeur": "27", "libelle": "تدخلًا لبيلينغهام في الليغا"}, {"valeur": "68", "libelle": "كرة استعادها بيلينغهام"}]','{"fr": "Sans Bellingham, Cucurella reste seul au front défensif à Anoeta", "en": "Without Bellingham, Cucurella is left alone defensively at Anoeta", "es": "Sin Bellingham, Cucurella se queda solo en Anoeta"}','https://defensacentral.com/uploads/s1/51/98/32/2/snot.jpeg','[]');
+INSERT INTO "articles" VALUES(1150,'2026-12-02T09:00:00','tactique','غولر وديوماندي في تشكيلة نوفمبر المثالية بحسب سوفاسكور','لاعبان من ريال مدريد بين أفضل أداء في الدوريات الخمسة الكبرى. والكاتب يرى أن مورينيو سيواصل الاعتماد عليهما.','دخل أردا غولر ويان ديوماندي تشكيلة الشهر المثالية للدوريات الخمسة الكبرى في نوفمبر بحسب «سوفاسكور»، الأول بمتوسط تقييم 8,38 والثاني بـ8,00. وإلى جانبهما في القائمة لامين يامال وخوليان ألفاريز ونميتشا وميتلشتات وآخرون. هذا ما يرصده نانو أنطون في «ديفينسا سنترال»، ويرى فيه دليلًا على بداية قوية لديوماندي وعلى استمرار غولر في مستوى عالٍ.
+
+يشير الكاتب إلى أن الإيفواري لم يسجل في الشهر نفسه سوى هدف واحد مع الفريق الملكي، بينما قدّم غولر خمس تمريرات حاسمة وسجل هدفين. وفي نظره، ظُلم ديوماندي منذ التعاقد معه، حين انتُقد النادي لدفع 125 مليون يورو ثابتة و15 مليونًا متغيرة، لكنه أثبت من البداية أنه لا يتردد في المراوغة والمواجهة وسجّل أهدافًا جميلة. أما غولر فقد انتظر دوره وتنافس حتى أقنع الجميع، وأصبح في نظر اللاعبين والجهاز الفني والنادي أساسيًا لا نقاش فيه.
+
+ويتوقع أن يواصل مورينيو الاعتماد عليهما. وضع ديوماندي يبقى مرهونًا بما سيحدث مع فينيسيوس، لكنه سيلعب في أغلب المباريات. أما غولر فسيتنقل بين جناح أيمن زائف وصانع ألعاب ومحور مزدوج حسب ظروف المباراة.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','info','["guler", "diomande", "mourinho", "vinicius"]','','','','غولر لم يعد موضع شك، فهو أساسي في فريق مورينيو ويرفع مستوى زملائه.','[{"valeur": "8,38", "libelle": "متوسط تقييم غولر في نوفمبر"}, {"valeur": "8,00", "libelle": "متوسط تقييم ديوماندي في نوفمبر"}, {"valeur": "125 م€", "libelle": "ثمن ديوماندي الثابت"}]','{"fr": "Güler et Diomande dans l''équipe type de novembre de Sofascore", "en": "Güler and Diomande named in Sofascore''s team of the month for November", "es": "Güler y Diomande, en el once ideal de noviembre de Sofascore"}','https://defensacentral.com/uploads/s1/51/98/28/2/arda-guler-yan-diomande-realmadrid.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14097,6 +14108,10 @@ INSERT INTO "decisions" VALUES(477,'2026-12-02T08:05:56','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(478,'2026-12-02T08:11:08','PRE_MATCH_24H','https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','HLN','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(479,'2026-12-02T08:21:16','PRE_MATCH_24H','https://turkish-football.com/jose-mourinho-eyeing-number-10-role-for-arda-guler-in-real-madrid-clash-against-real-sociedad/','Turkish Football','Jose Mourinho Eyeing Number 10 Role for Arda Güler in Real Madrid Clash Against Real Sociedad','info',1,1,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(480,'2026-12-02T08:21:16','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Defensa Central','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','opinion',2,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(481,'2026-12-02T09:01:29','PRE_MATCH_24H','https://www.ondacero.es/deportes/futbol/barca-atletico-flick-pueden-dar-golpe-definitivo_202612026b0f6c53c0d5c85b96cc56ad.html','Onda Cero','Barça - Atlético: los de Flick pueden dar el golpe definitivo','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde');
+INSERT INTO "decisions" VALUES(482,'2026-12-02T09:01:29','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/cucurella-se-queda-solo-en-anoeta-sin-bellingham-mourinho-pierde-sus-maximos-recuperadores-en-liga_347320_102.html','Defensa Central','Cucurella se queda solo en Anoeta: sin Bellingham, Mourinho pierde a uno de sus máximos recuperadores en Liga','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(483,'2026-12-02T09:01:29','PRE_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Defensa Central','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(484,'2026-12-02T09:01:29','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-esta-muy-molesto-con-cta-por-no-incluir-jugada-bellingham-en-tiempo-revision_347319_102.html','Defensa Central','El Madrid está muy molesto con el CTA por no incluir la jugada de Bellingham en Tiempo de Revisión',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14933,6 +14948,8 @@ INSERT INTO "liens_x" VALUES('12346516','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12347738','https://x.com/ElMadridistAlaa/status/2128022609900302494','2026-12-02T07:05:04.832Z');
 INSERT INTO "liens_x" VALUES('12349703','https://x.com/ElMadridistAlaa/status/2128037021499429049','2026-12-02T08:02:17.935Z');
 INSERT INTO "liens_x" VALUES('12350240','https://x.com/ElMadridistAlaa/status/2128042742874005796','2026-12-02T08:25:04.870Z');
+INSERT INTO "liens_x" VALUES('12350930','https://x.com/ElMadridistAlaa/status/2128052110495510809','2026-12-02T09:02:15.484Z');
+INSERT INTO "liens_x" VALUES('12350931','https://x.com/ElMadridistAlaa/status/2128052125808943428','2026-12-02T09:02:19.496Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15719,6 +15736,8 @@ INSERT INTO "page_facebook" VALUES(1139,'2026-12-01T21:41:39','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1141,'2026-12-01T23:41:46','1443899325477551_122117962311544862');
 INSERT INTO "page_facebook" VALUES(1142,'2026-12-02T00:21:39','1443899325477551_122117968443544862');
 INSERT INTO "page_facebook" VALUES(1147,'2026-12-02T08:02:20','1443899325477551_122118159009544862');
+INSERT INTO "page_facebook" VALUES(1149,'2026-12-02T09:02:22','1443899325477551_122118196857544862');
+INSERT INTO "page_facebook" VALUES(1150,'2026-12-02T09:02:32','1443899325477551_122118197181544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -36906,6 +36925,30 @@ INSERT INTO "posts" VALUES(1148,'🧠 قراءة | بورخا دياث - ديف�
 
 والفريق متأخر بست نقاط عن برشلونة، فلا مجال لتفريط جديد قبل نهاية العام.','✍️ بورخا دياث | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','file','2026-12-02T08:21:44','12350240','2026-12-02T08:21:50');
+INSERT INTO "posts" VALUES(1149,'🧠 قراءة | دييغو بارغاس - ديفينسا سنترال | غياب بيلينغهام يترك كوكوريا وحيدًا في التدخلات
+
+هما اللاعبان الوحيدان من ريال مدريد بين أفضل 50 في الليغا. وأنويتا ستكون أول اختبار من دون الإنجليزي.
+
+كوكوريا يتصدر الفريق بـ38 تدخلًا ويحتل المركز السابع في الدوري، وبيلينغهام ثالث وعشرون بـ27 تدخلًا. بعدهما يأتي كوناتي بـ20 تدخلًا، ثم ديوماندي وهاوسن بـ18 لكل منهما، وغولر بـ16.
+
+والأهم أن بيلينغهام يتصدر الفريق في استعادة الكرة بـ68، يليه كوكوريا بـ66.
+
+في نظر بارغاس، لا يوجد بديل قادر على تغطية ما كان يقدمه الإنجليزي هجومًا ودفاعًا. لذلك ستكون المهمة جماعية، وغولر هو الأقرب إلى سد الفراغ بتغيير منطقة تحركه.
+
+ويرى أن إهدار نقاط جديدة في أنويتا بعد التعثر أمام ألافيس سيكون مؤلمًا.','✍️ دييغو بارغاس | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/cucurella-se-queda-solo-en-anoeta-sin-bellingham-mourinho-pierde-sus-maximos-recuperadores-en-liga_347320_102.html','immédiat','2026-12-02T09:02:08','12350930','2026-12-02T09:02:13');
+INSERT INTO "posts" VALUES(1150,'🧠 قراءة | نانو أنطون - ديفينسا سنترال | غولر وديوماندي في تشكيلة نوفمبر المثالية
+
+اختارت «سوفاسكور» لاعبَين من ريال مدريد بين أفضل أداء في الدوريات الخمسة الكبرى: غولر بتقييم 8,38 وديوماندي بـ8,00.
+
+الإيفواري سجل هدفًا واحدًا فقط مع الفريق الملكي في الشهر نفسه. أما غولر فقدّم خمس تمريرات حاسمة وسجل هدفين.
+
+لكن أنطون يرى أن ديوماندي ظُلم منذ صفقته، حين انتُقد النادي بسبب 125 مليون يورو ثابتة و15 مليونًا متغيرة. ومنذ البداية أثبت أنه لا يتردد في المراوغة والمواجهة.
+
+أما غولر، ففي نظره انتظر دوره حتى أقنع الجميع، وأصبح أساسيًا في عيون اللاعبين والجهاز الفني والنادي.
+
+ويتوقع أن يواصل مورينيو الاعتماد عليهما: ديوماندي سيلعب في أغلب المباريات، وغولر سيتنقل بين جناح أيمن زائف وصانع ألعاب ومحور مزدوج.','✍️ نانو أنطون | Defensa Central
+🔗 المصدر: https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','immédiat','2026-12-02T09:02:08','12350931','2026-12-02T09:02:17');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39629,4 +39672,8 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5579464686123974651-la-no
 INSERT INTO "vus" VALUES('https://www.hln.be/cercle-brugge/ooit-een-ongeleid-projectiel-nu-mag-hij-van-zinedine-zidane-meetrainen-met-les-bleus-en-kylian-mbappe-wie-is-cercle-sensatie-steve-ngoura~abcd5983/','Ooit een ongeleid projectiel, nu mag hij van Zinédine Zidane meetrainen met ‘Les Bleus’ en Kylian Mbappé: wie is Cercle-sensatie Steve Ngoura?','2026-12-02T08:11:08');
 INSERT INTO "vus" VALUES('https://turkish-football.com/jose-mourinho-eyeing-number-10-role-for-arda-guler-in-real-madrid-clash-against-real-sociedad/','Jose Mourinho Eyeing Number 10 Role for Arda Güler in Real Madrid Clash Against Real Sociedad','2026-12-02T08:21:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lesiones-musculares-endrick-konate-en-ocho-dias-mandan-aviso-mourinho_347321_102.html','Las lesiones musculares de Endrick y Konaté en ocho días mandan un aviso a Mourinho','2026-12-02T08:21:44');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-esta-muy-molesto-con-cta-por-no-incluir-jugada-bellingham-en-tiempo-revision_347319_102.html','El Madrid está muy molesto con el CTA por no incluir la jugada de Bellingham en Tiempo de Revisión','2026-12-02T09:01:29');
+INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/barca-atletico-flick-pueden-dar-golpe-definitivo_202612026b0f6c53c0d5c85b96cc56ad.html','Barça - Atlético: los de Flick pueden dar el golpe definitivo','2026-12-02T09:02:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucurella-se-queda-solo-en-anoeta-sin-bellingham-mourinho-pierde-sus-maximos-recuperadores-en-liga_347320_102.html','Cucurella se queda solo en Anoeta: sin Bellingham, Mourinho pierde a uno de sus máximos recuperadores en Liga','2026-12-02T09:02:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','2026-12-02T09:02:08');
 COMMIT;
