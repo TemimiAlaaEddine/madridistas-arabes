@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 81
+Dernier fait relu : 84
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -18,7 +18,7 @@ Dernier fait relu : 81
 - 2026-11-10 : Endrick, environ 140 minutes et 1 but (contre la Roma) en 7 matchs toutes compétitions ; 84 minutes en Liga. Les totaux varient de 140 à 156 minutes selon les sources. Sources : Marca (Jesús Mata, José Luis Hurtado), Trivela.
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
 - Novembre 2026 : Mourinho refuse publiquement un départ d'Endrick en janvier (« qu'ils oublient », « qui le veut devra se battre avec moi », TNT Sports). Sources : Trivela (Pedro Ramos), Marca (Joel del Río).
-- 2026-11-13 : Rodrygo, blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars. Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon).
+- 2026-11-13 : Rodrygo, blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars. Mourinho n'attend pas son retour en Liga avant la fin de 2026 (2026-12-01). Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon).
 - 2026-11-13 : Asencio, atteint d'une fracture de stress au tibia droit, a été opéré le 1er octobre selon Marca (JOEL DEL RÍO) ; Defensa Central (Carlos Higueras Carrasco, 2026-11-25) date l'opération de septembre 2026 et précise qu'il n'a pas encore joué cette saison. Sources : Marca (JOEL DEL RÍO), Defensa Central (Carlos Higueras Carrasco).
 - 2026-11-13 : Thiago Pitarch a fait ses débuts avec l'Espagne U21 lors de la victoire 2-0 contre le Japon, avec Espi également entré en jeu. Source : Managing Madrid (Hridyam Arora).
 - 2026-11-15 : Latif Issman, milieu de l'UD Logroñés, a signé avec le Real Madrid en novembre 2026 et rejoindra le Castilla l'été prochain. Source : Marca (NACHO LABARGA).
@@ -29,7 +29,7 @@ Dernier fait relu : 81
 - 2026-11-17 : Endrick a marqué et débuté titulaire lors de la victoire 7-0 du Brésil face à Singapour en match amical. Source : Cadena SER.
 - 2026-11-18 : Le Real Madrid a annoncé officiellement le 18 novembre 2026 la prolongation du contrat d'Arda Güler jusqu'au 30 juin 2032. Source : Real Madrid CF (site officiel).
 - 2026-11-19 : Arda Güler a été nommé Jeune joueur révélation de la Ligue des champions 2025-2026 par l'UEFA. Source : ABC (Miguel Zarza).
-- 2026-11-19 : Le Real Madrid a officialisé le 19 novembre 2026 la prolongation d'Aurélien Tchouaméni jusqu'au 30 juin 2032, comme Arda Güler (contrat jusqu'en 2032, novembre 2026). Sources : Marca (NACHO LABARGA), AS (Frédéric Hermel).
+- 2026-11-19 : Le Real Madrid a officialisé le 19 novembre 2026 la prolongation d'Aurélien Tchouaméni jusqu'au 30 juin 2032, comme Arda Güler (contrat jusqu'en 2032, novembre 2026). Sources : Marca (NACHO LABARGA), AS (Frédéric Hermel), El Mundo (Abraham P. Romero), Foot Mercato (Max Franco Sanchez).
 - 2026-11-19 : Jude Bellingham a remporté le prix Mahou Five-Star Player d'octobre 2026, mois où le Real Madrid a gagné ses cinq matchs. Source : Managing Madrid (Kiyan Sobhani).
 - Avant la J13 (Celta, 2026-11-21) : Arda Güler est 2e de la Liga aux grosses occasions créées (14). Source : Opta (« أوبتا », fait d'avant-match lu sur FotMob) ; validé par l'utilisateur le 2026-11-22.
 - 2026-11-24 : Endrick est blessé et sera absent environ 2 à 3 semaines (novembre 2026). Source : Defensa Central (Borja Díaz).
