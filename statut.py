@@ -746,7 +746,7 @@ GLOSSAIRE = [
 TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
          "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
-         "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "📋 التشكيلة": "Composition officielle",
+         "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
          "التشكيلة المتوقعة": "Composition probable"}
 OPINIONS = {"Lecture (opinion)", "Débat (opinion)"}

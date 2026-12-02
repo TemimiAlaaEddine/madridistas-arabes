@@ -692,6 +692,13 @@ def envoye(i, accroche, statut="immédiat"):
                 (i, f"{accroche}\n\n(ماركا)", statut, *[t.maintenant().isoformat(timespec="seconds")] * 2))
 assert t.controler_post(con, 1, "📰 خبر | مبابي يعود إلى التدريبات\n\n(ماركا)") == []
 assert t.controler_post(con, 1, "مبابي يعود إلى التدريبات") == ["source absente"]
+assert t.controler_post(con, 1, "📰 خبر | ماركا | مبابي يعود إلى التدريبات\n\nتفصيل") == []  # source en ligne 1 (2 déc.)
+assert t.controler_post(con, 1, "📰 خبر | مبابي يعود إلى التدريبات\n\nتفصيل") == ["source absente"]  # un seul « | »
+# déclarations autour d'un match sans source, interview hors match avec (choix du 2 déc.)
+assert t.controler_post(con, 1, "🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»") == []
+assert t.controler_post(con, 1, "🗣️ ألافيس | كيكي: «سنقاتل»") == []
+assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد البقاء»") == ["source absente"]
+assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
 assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
 assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"
@@ -717,6 +724,9 @@ envoye(11, "📰 خبر | كورتوا يغيب عن مباراة السبت ب�
 meme_nouvelle = t.meme_nouvelle
 t.meme_nouvelle = lambda ancien, nouveau: True  # Claude confirme le doublon
 assert t.controler_post(con, 12, "🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)") == ["doublon du tweet de l'article 10"]
+# source en ligne 1 (« étiquette | source | accroche », 2 déc.) : comptée comme source, ignorée par l'anti-doublon
+assert t.controler_post(con, 12, "🚨 عاجل | آس | مبابي يعود إلى التدريبات الجماعية مع الفريق") == ["doublon du tweet de l'article 10"]
+assert t.accroche("🔥 نقاش | غيّيرمو راي - ماركا | هل أخطأ مورينيو؟") == t.accroche("🔥 نقاش | هل أخطأ مورينيو؟")
 t.meme_nouvelle = lambda ancien, nouveau: False  # Claude y voit un fait nouveau (Nadal élu à 99,5 % le 21 nov.)
 assert t.controler_post(con, 12, "🚨 عاجل | مبابي يعود إلى التدريبات الجماعية مع الفريق\n\n(آس)") == []
 t.meme_nouvelle = meme_nouvelle
@@ -1176,9 +1186,9 @@ print("OK intertitres")
 # style : le guide est dans le prompt, et plus aucun exemple n'invite à commencer par « يرى الكاتب »
 pr = g.construire_prompt([])
 assert g.STYLE in pr and "{style}" not in pr and "jamais par « يرى الكاتب" in pr and "(يرى الكاتب...)" not in pr
-assert "Ne commence jamais par « يرى الصحفي" in g.threads.REGLES
+assert "Ne commence jamais l'accroche par « يرى الصحفي" in g.threads.REGLES
 assert all(code in g.threads.REGLES for code in ("🚨 عاجل |", "✅ رسميًا |", "🔄 ميركاتو |", "🧠 قراءة |", "🔥 نقاش |"))
-assert "(اسم الكاتب - ماركا)" in g.threads.REGLES and "ne garde que le média d'origine" in g.threads.REGLES  # source entre parenthèses, sans chaîne
+assert "| غيّيرمو راي - ماركا |" in g.threads.REGLES and "ne garde que le média d'origine" in g.threads.REGLES  # source en ligne 1, sans chaîne
 print("OK style")
 
 # Claude en panne : erreur rattrapable (plus de sys.exit au milieu d'un passage), threads repris plus tard
