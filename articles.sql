@@ -67,7 +67,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T01','sonnet',1,4336,157);
 INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
-INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',3,21552,4550);
+INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',4,26011,4630);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14076,6 +14076,7 @@ INSERT INTO "decisions" VALUES(469,'2026-12-02T06:31:21','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(470,'2026-12-02T07:01:28','PRE_MATCH_24H','https://defensacentral.com/actualidad/desaparicion-thiago-pitarch-con-mourinho-solo-ha-jugado-minuto-disputar-817-con-arbeloa_347306_102.html','Defensa Central','La desaparición de Thiago Pitarch con Mourinho: solo ha jugado un minuto tras disputar 817 con Arbeloa','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(471,'2026-12-02T07:01:28','PRE_MATCH_24H','https://defensacentral.com/baloncesto/nick-smith-solo-provoca-12-faltas-por-partido-en-euroliga-esta-muy-lejos-maledon-feliz-campazzo_347307_102.html','Defensa Central','Nick Smith solo provoca 1,2 faltas por partido en Euroliga y está muy lejos de Maledon, Feliz y Campazzo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(472,'2026-12-02T07:36:02','PRE_MATCH_24H','https://as.com/futbol/videos/carreno-no-da-credito-cuando-le-cuentan-la-explicacion-que-da-el-cta-a-por-que-solo-mostraron-una-toma-a-soto-grado-en-el-var-f202612-v/','AS','Carreño no da crédito cuando le cuentan la explicación que da el CTA a por qué solo mostraron una toma a Soto Grado en el VAR','opinion',1,0,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(473,'2026-12-02T07:46:10','PRE_MATCH_24H','https://as.com/futbol/videos/neymar-desvela-como-se-rompio-su-relacion-con-mbappe-en-el-psg-f202612-v/','AS','Neymar desvela cómo se rompió su relación con Mbappé en el PSG',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39567,4 +39568,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/el-cabreo-de
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-solo-provoca-12-faltas-por-partido-en-euroliga-esta-muy-lejos-maledon-feliz-campazzo_347307_102.html','Nick Smith solo provoca 1,2 faltas por partido en Euroliga y está muy lejos de Maledon, Feliz y Campazzo','2026-12-02T07:01:28');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/desaparicion-thiago-pitarch-con-mourinho-solo-ha-jugado-minuto-disputar-817-con-arbeloa_347306_102.html','La desaparición de Thiago Pitarch con Mourinho: solo ha jugado un minuto tras disputar 817 con Arbeloa','2026-12-02T07:01:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/carreno-no-da-credito-cuando-le-cuentan-la-explicacion-que-da-el-cta-a-por-que-solo-mostraron-una-toma-a-soto-grado-en-el-var-f202612-v/','Carreño no da crédito cuando le cuentan la explicación que da el CTA a por qué solo mostraron una toma a Soto Grado en el VAR','2026-12-02T07:36:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/neymar-desvela-como-se-rompio-su-relacion-con-mbappe-en-el-psg-f202612-v/','Neymar desvela cómo se rompió su relación con Mbappé en el PSG','2026-12-02T07:46:10');
 COMMIT;
