@@ -75,6 +75,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
 INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
+INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',2,19332,3427);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13721,6 +13722,11 @@ INSERT INTO "articles" VALUES(1165,'2026-12-02T14:49:00','actus','بعد خسا�
 يحتاج الميرينغي إلى الفوز ليستفيد من المواجهة المباشرة بين برشلونة وأتلتيكو مدريد. في المقابل، يستقبله سوسيداد بعد ثلاث هزائم متتالية، وهي الأولى من نوعها منذ تولى ماتارازو تدريبه. ويغيب عن الملكي بيلينغهام للإيقاف، وأسينسيو ورودريغو للإصابة الطويلة، وإندريك لإصابة عضلية.
 
 ومن أنويتا تبدأ رحلة من ثلاث مباريات صعبة خارج الديار أمام سوسيداد وأتلتيك بلباو وآرسنال، في شهر ديسمبر لن يلعب فيه الفريق سوى مباراة واحدة في البرنابيو.','','','El Observador','uy','https://www.elobservador.com.uy/futbol-internacional/el-saludo-federico-valverde-florentino-perez-que-visito-al-plantel-real-madrid-antes-del-partido-este-miercoles-y-la-derrota-alaves-mira-el-video-n6065903','El saludo de Federico Valverde con Florentino Pérez, que visitó al plantel de Real Madrid antes del partido de este miércoles y tras la derrota ante Alavés; mirá el video','info','["florentino", "valverde"]','','','','زار فلورنتينو بيريز بعثة ريال مدريد في سان سيباستيان قبل مواجهة سوسيداد وصافح اللاعبين والجهاز الفني','[]','{"fr": "Après la défaite contre Alavés, Florentino Pérez rend visite aux joueurs à Saint-Sébastien", "en": "After the Alavés defeat, Florentino Pérez visits the players in San Sebastián", "es": "Tras la derrota ante el Alavés, Florentino Pérez visita a los jugadores en San Sebastián"}','https://media.elobservador.com.uy/p/907f0703b6b55b05c10e0f41d8503df4/adjuntos/362/imagenes/100/791/0100791417/1200x675/452x297:472x317/florentino-perez-y-federico-valverde.png','[]');
+INSERT INTO "articles" VALUES(1166,'2026-12-02T15:00:00','tactique','فالفيردي مدافعًا أيمن: هكذا تغيّر مدريد مورينيو منذ أغسطس','فاز الفريق الملكي 4-1 على ريال سوسيداد في الذهاب، لكن تشكيلة أنوييتا ستبدو مختلفة. غياب بيلينغهام وحده لا يشرح كل التغييرات.','ثلاثية لمبابي في الدقائق 40 و60 و80، وهدف لفينيسيوس في الدقيقة السادسة: هكذا فاز ريال مدريد 4-1 على ريال سوسيداد في 26 أغسطس. يعود نانو أنطون في «ديفينسا سنترال» إلى تلك الليلة ليقارنها بمباراة اليوم في أنوييتا، ويرى أن فريق مورينيو الذي سينزل إلى الملعب في السابعة مساءً غير الفريق الذي لعب في برنابيو. فبيلينغهام غائب بسبب الإنذار الثاني أمام ألافيس.
+
+أبرز تغيير في نظره يخص فالفيردي، الذي سيلعب مدافعًا أيمن. يؤكد أنطون ذلك بثقة، لأن مورينيو يعتبر الأوروغوياني أفضل من يشغل هذا المركز، بينما لم يكن يراه خيارًا هناك مطلع الموسم. وبذلك يعود تشواميني إلى محور الارتكاز، وقد يحلّ كوكوريا مكان كاريراس. أما في الوسط الهجومي فتتجه أغلب التوقعات إلى غولر في دور بيلينغهام، وديوماندي على الجناح الأيمن، ويبقى الباقي كما هو ما لم يفاجئ المدرب الجميع بتغيير تكتيكي.
+
+وفي الجهة الأخرى، لعب سوسيداد في الذهاب بتشكيلة تختلف عن التي واجه بها إشبيلية أخيرًا، وخسر أمامها 2-4، وقد يعدّل أسلوبه أمام مدريد. يتوقع أنطون مباراة متكافئة وبمستوى عالٍ، لكنه يذكّر بأن مورينيو مطالب بالنقاط الثلاث إذا أراد المنافسة على اللقب.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','resume','["valverde", "mourinho", "bellingham", "guler", "diomande", "tchouameni", "cucurella", "carreras", "mbappe"]','','','','مورينيو يرى فالفيردي أفضل من يشغل مركز المدافع الأيمن، وهو ما لم يكن يفكر فيه مطلع الموسم','[{"valeur": "4-1", "libelle": "فوز مدريد في الذهاب"}, {"valeur": "3", "libelle": "أهداف مبابي في تلك المباراة"}]','{"fr": "Valverde latéral droit : ce qui a changé au Real depuis le 4-1 d''août contre la Real Sociedad", "en": "Valverde at right-back: how Real Madrid have changed since the 4-1 win over Real Sociedad in August", "es": "Valverde de lateral derecho: qué ha cambiado en el Madrid desde el 4-1 a la Real Sociedad de agosto"}','https://defensacentral.com/uploads/s1/51/98/52/0/jugadores-realmadrid-celebracion-gol.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14254,6 +14260,8 @@ INSERT INTO "decisions" VALUES(527,'2026-12-02T14:46:22','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(528,'2026-12-02T14:46:22','PRE_MATCH_24H','https://www.managingmadrid.com/latest-news/116180/madrid-daily-ozil-praises-guler-as-bellinghams-suspension-stands','Managing Madrid','Madrid Daily: Özil praises Güler as Bellingham’s suspension stands',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(529,'2026-12-02T14:55:52','PRE_MATCH_24H','https://as.com/futbol/videos/laporta-carga-contra-el-real-madrid-que-hablen-de-ellos-que-ya-tienen-bastante-f202612-v/','AS','Laporta carga contra el Real Madrid: “Que hablen de ellos que ya tienen bastante”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(530,'2026-12-02T14:55:52','PRE_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/el-saludo-federico-valverde-florentino-perez-que-visito-al-plantel-real-madrid-antes-del-partido-este-miercoles-y-la-derrota-alaves-mira-el-video-n6065903','El Observador','El saludo de Federico Valverde con Florentino Pérez, que visitó al plantel de Real Madrid antes del partido de este miércoles y tras la derrota ante Alavés; mirá el video','info',1,2,2,2,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(531,'2026-12-02T15:01:44','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mbappe-llega-en-racha-san-sebastian-ha-marcado-en-9-10-ultimos-partidos-madrid-entre-liga-champions_347330_102.html','Defensa Central','Mbappé llega en racha a San Sebastián: ha marcado en 9 de los 10 últimos partidos del Madrid entre Liga y Champions','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(532,'2026-12-02T15:01:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','Defensa Central','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -37308,6 +37316,20 @@ INSERT INTO "posts" VALUES(1165,'📰 خبر | إل أوبسرفادور | فل�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','📰 El Observador
 🔗 المصدر: https://www.elobservador.com.uy/futbol-internacional/el-saludo-federico-valverde-florentino-perez-que-visito-al-plantel-real-madrid-antes-del-partido-este-miercoles-y-la-derrota-alaves-mira-el-video-n6065903','immédiat','2026-12-02T14:56:20','12359193','2026-12-02T14:56:27');
+INSERT INTO "posts" VALUES(1166,'🧠 قراءة | نانو أنطون - ديفينسا سنترال | فالفيردي مدافعًا أيمن أمام ريال سوسيداد
+
+فاز مدريد 4-1 على سوسيداد في أغسطس، لكن تشكيلة اليوم في أنوييتا مختلفة تمامًا. فما الذي تغيّر منذ ذلك اليوم؟
+
+يذكّر أنطون بأن مبابي سجّل ثلاثية في تلك المباراة وفينيسيوس هدفًا، وأن مورينيو بدأ بكورتوا ودمفريز وكوناتي وهاوسن وكاريراس وفالفيردي وبرناردو سيلفا وغولر وبيلينغهام وفينيسيوس ومبابي.
+
+لكن اليوم يغيب بيلينغهام بسبب الإنذار الثاني أمام ألافيس. وفي نظر أنطون، التغيير الأبرز أن فالفيردي سيلعب مدافعًا أيمن، لأن مورينيو يراه أفضل من يشغل هذا المركز، وهو ما لم يكن يفكر فيه مطلع الموسم.
+
+وعلى هذا الأساس يعود تشواميني إلى محور الارتكاز، وقد يحلّ كوكوريا مكان كاريراس. وفي الأمام يتجه غولر إلى دور بيلينغهام، وديوماندي إلى الجناح الأيمن.
+
+ويرى أن المباراة ستكون متكافئة وبمستوى عالٍ، لكن مورينيو مطالب بالنقاط الثلاث إذا أراد المنافسة على اللقب.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ نانو أنطون | Defensa Central
+🔗 المصدر: https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','file','2026-12-02T15:02:12','12359333','2026-12-02T15:02:20');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40082,4 +40104,6 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116180/madr
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/la-liga-f-y-el-grupo-de-pau-gasol-confirman-la-ruptura-del-acuerdo-de-inversion-de-55-millones-cadena-ser/','La Liga F y el grupo de Pau Gasol confirman la ruptura del acuerdo de inversión de 55 millones','2026-12-02T14:46:42');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/laporta-carga-contra-el-real-madrid-que-hablen-de-ellos-que-ya-tienen-bastante-f202612-v/','Laporta carga contra el Real Madrid: “Que hablen de ellos que ya tienen bastante”','2026-12-02T14:56:20');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-saludo-federico-valverde-florentino-perez-que-visito-al-plantel-real-madrid-antes-del-partido-este-miercoles-y-la-derrota-alaves-mira-el-video-n6065903','El saludo de Federico Valverde con Florentino Pérez, que visitó al plantel de Real Madrid antes del partido de este miércoles y tras la derrota ante Alavés; mirá el video','2026-12-02T14:56:20');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-llega-en-racha-san-sebastian-ha-marcado-en-9-10-ultimos-partidos-madrid-entre-liga-champions_347330_102.html','Mbappé llega en racha a San Sebastián: ha marcado en 9 de los 10 últimos partidos del Madrid entre Liga y Champions','2026-12-02T15:01:44');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-gano-4-1-real-sociedad-hace-cuatro-meses-diferencias-ha-introducido-mourinho-ese-partido-hoy_347328_102.html','El Madrid ganó 4-1 a la Real Sociedad hace cuatro meses: las diferencias que ha introducido Mourinho desde ese partido y el de hoy','2026-12-02T15:02:12');
 COMMIT;
