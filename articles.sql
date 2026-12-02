@@ -78,7 +78,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
-INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',7,50645,1148);
+INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',9,70387,1705);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14331,6 +14331,7 @@ INSERT INTO "decisions" VALUES(560,'2026-12-02T18:11:20','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(561,'2026-12-02T18:16:15','LIVE_MATCH','https://www.hln.be/primera-division/live-real-madrid-en-real-sociedad-houden-elkaar-in-evenwicht-in-openingsfase-zonder-kansen~a92a87bd/','HLN','LIVE. Real Madrid en Real Sociedad houden elkaar in evenwicht in openingsfase zonder kansen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(562,'2026-12-02T18:26:03','LIVE_MATCH','https://www.hln.be/primera-division/live-eerste-kans-is-voor-real-madrid-sociedad-doelman-remiro-houdt-pegel-van-vinicius-uit-zijn-doel-met-knappe-redding~a92a87bd/','HLN','LIVE. Eerste kans is voor Real Madrid: Sociedad-doelman Remiro houdt pegel van Vinicius uit zijn doel met knappe redding',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(563,'2026-12-02T18:31:55','LIVE_MATCH','https://www.hln.be/primera-division/live-real-madrid-aast-op-het-openingsdoelpunt-sociedad-doelman-remiro-houdt-mbappe-van-de-0-1~a92a87bd/','HLN','LIVE. Real Madrid aast op het openingsdoelpunt: Sociedad-doelman Remiro houdt Mbappé van de 0-1',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(564,'2026-12-02T18:35:56','LIVE_MATCH','https://www.hln.be/voetbal/het-maakt-mij-echt-verdrietig-neymar-praat-vrijuit-over-verzuurde-relatie-met-maatje-van-weleer-kylian-mbappe~a9efcead/','HLN','“Het maakt mij echt verdrietig”: Neymar praat vrijuit over verzuurde relatie met maatje van weleer Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40276,4 +40277,6 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-twente-op-bezoek-bij-
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-real-madrid-en-real-sociedad-houden-elkaar-in-evenwicht-in-openingsfase-zonder-kansen~a92a87bd/','LIVE. Real Madrid en Real Sociedad houden elkaar in evenwicht in openingsfase zonder kansen','2026-12-02T18:16:15');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-eerste-kans-is-voor-real-madrid-sociedad-doelman-remiro-houdt-pegel-van-vinicius-uit-zijn-doel-met-knappe-redding~a92a87bd/','LIVE. Eerste kans is voor Real Madrid: Sociedad-doelman Remiro houdt pegel van Vinicius uit zijn doel met knappe redding','2026-12-02T18:26:03');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-real-madrid-aast-op-het-openingsdoelpunt-sociedad-doelman-remiro-houdt-mbappe-van-de-0-1~a92a87bd/','LIVE. Real Madrid aast op het openingsdoelpunt: Sociedad-doelman Remiro houdt Mbappé van de 0-1','2026-12-02T18:31:55');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/het-maakt-mij-echt-verdrietig-neymar-praat-vrijuit-over-verzuurde-relatie-met-maatje-van-weleer-kylian-mbappe~a9efcead/','“Het maakt mij echt verdrietig”: Neymar praat vrijuit over verzuurde relatie met maatje van weleer Kylian Mbappé','2026-12-02T18:35:56');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-dardo-de-real-madrid-tv-a-lamine-yamal-para-mandar-un-aviso-a-laliga-y-tebas-f202612-v/','El dardo de Real Madrid TV a Lamine Yamal para mandar un aviso a LaLiga y Tebas','2026-12-02T18:36:03');
 COMMIT;
