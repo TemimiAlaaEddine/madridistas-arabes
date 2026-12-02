@@ -81,7 +81,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
-INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',7,57055,5938);
+INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',8,62969,6102);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14469,6 +14469,7 @@ INSERT INTO "decisions" VALUES(641,'2026-12-02T21:11:19','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(642,'2026-12-02T21:16:08','POST_MATCH_24H','https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','Foot Mercato','Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(643,'2026-12-02T21:21:17','POST_MATCH_24H','https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','AS','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(644,'2026-12-02T21:21:17','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','Defensa Central','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(645,'2026-12-02T21:31:50','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/quien-es-el-realizador-tengo-miedo-mourinho-carga-contra-laliga-y-muestra-sus-dudas-con-el-var-cadena-ser/','Cadena SER','"¿Quién es el realizador? Tengo miedo": Mourinho carga contra LaLiga y muestra sus dudas con el VAR',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40636,4 +40637,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4385698302755774978-real-
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/rueda-de-prensa-mourinho-post-real-sociedad-rm-02-12-2026','Mourinho: “El equipo ha hecho un partido fantástico”','2026-12-02T21:21:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','2026-12-02T21:21:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','2026-12-02T21:21:44');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/quien-es-el-realizador-tengo-miedo-mourinho-carga-contra-laliga-y-muestra-sus-dudas-con-el-var-cadena-ser/','"¿Quién es el realizador? Tengo miedo": Mourinho carga contra LaLiga y muestra sus dudas con el VAR','2026-12-02T21:31:50');
 COMMIT;
