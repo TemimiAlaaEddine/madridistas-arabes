@@ -69,7 +69,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',10,85805,11881);
+INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13635,6 +13635,11 @@ INSERT INTO "articles" VALUES(1152,'2026-12-02T09:40:41','tactique','فينيس�
 في نظر التحليل، وجود الاثنين معًا يرفع المؤشرات الهجومية، لكنه في المقابل يضعف الاستحواذ والصلابة الدفاعية. وفي خطة 4-2-3-1، ومع جاهزية الجميع، سيدفع الثمن أردا غولر أو برناردو سيلفا: إما أن يخسر التركي مكانه، وإما أن يلعب إلى جانب تشواميني فيخرج البرتغالي. وتوضح الصحيفة أن رغبة الإدارة هذه ليست مهمة مُسندة رسميًا إلى المدرب، وإن كانت تضعه أمام تحدٍّ حقيقي. وتذكّر بأن ديوماندي، القادم من لايبزيغ بـ125 مليون يورو قد ترتفع إلى 140 مع المكافآت، هو أغلى صفقة في تاريخ النادي.
 
 النقاش عاد بقوة بعد الخسارة 1-2 أمام ألافيس في برنابيو. أبقى مورينيو فينيسيوس في الملعب، وأشرك ديوماندي من الدكة، ثم أخرج غولر. شرح المدرب أنه أراد فتح دفاع الخصم بلاعب على كل جانب، لأن فريقه كان يحتفظ بالكرة بسهولة لكنه يعجز عن الوصول إلى المنطقة. وقال بعد اللقاء: «المسؤولية مسؤوليتي، والقرارات قراراتي».','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','info','["vinicius", "diomande", "mourinho", "guler", "bernardo", "tchouameni"]','','','','الإدارة تريد فينيسيوس وديوماندي معًا، لكنّ مورينيو لا يجد من يضحّي به لإنجاح الثنائي','[{"valeur": "5 من 19", "libelle": "مباريات لعبها الثنائي أساسيين معًا"}, {"valeur": "125 م€", "libelle": "قيمة صفقة ديوماندي"}]','{"fr": "Vinicius et Diomande ensemble : le dilemme de Mourinho, selon AS", "en": "Vinicius and Diomande together: Mourinho''s dilemma, according to AS", "es": "Vinicius y Diomande juntos: el dilema de Mourinho, según AS"}','https://s2-ge.glbimg.com/sLE_th0rt7dh3OE7GpoJRxKdm_Y=/1280x0/filters:format(jpeg)/https://s04.video.glbimg.com/x720/15291131.jpg','[]');
+INSERT INTO "articles" VALUES(1153,'2026-12-02T09:49:17','debats','«مملّ جدًا»: روميرو يطلب من ريال مدريد أن ينسى التحكيم','يرى معلّق إذاعي أن مشكلة الفريق الملكي في الليغا تُحسم على أرض الملعب لا في غرفة الـVAR. وفي نظره، الفارق مع برشلونة وأتلتيكو هو الملف الذي يستحق الغضب.','«مملّ جدًا» أن يجعل ريال مدريد من التحكيم والـVAR عنوان مشاكله في الليغا. هذا ما يقوله أنطونيو روميرو، معلّق مباريات الفريق الملكي في كادينا سير، خلال برنامج «إل لارغيرو».
+
+يتفق روميرو مع مورينيو ومع النبرة التي اعتمدها في مؤتمره الصحفي قبل مواجهة ريال سوسيداد، ويرى أن لقطة بيلينغهام أمام ألافيس ليست ضربة جزاء. لذلك يعتبر الطرد سليمًا إذا رأى الحكم أن اللاعب تمثّل السقوط. وكان سوتو غرادو قد احتسب الجزاء أولًا والنتيجة 1-2، ثم تراجع بعد نداء من الـVAR وطرد اللاعب بإنذار ثانٍ. رفضت اللجنة طعن النادي، ويبدو أن اللاعب الإنجليزي سيغيب عن مباراة ريال سوسيداد.
+
+في نظره، سيكون من الخطأ أن يواصل ريال مدريد التركيز على التحكيم بدل اللعب، وعلى الفارق الذي ما زال يفصله عن برشلونة وأتلتيكو مدريد. وفي المقابل نقل برنامج «إل لارغيرو» عن مصادر في لجنة التحكيم أن اللقطة ليست جزاءً، وأن فيغيروا فاسكيز أصاب حين نبّه الحكم. وبحسب هيكتور غونزاليس، اعتُمدت خمس أو ست كاميرات صالحة من أصل 20 في البرنابيو، وعُرضت أفضل لقطة على الحكم.','Antonio Romero','أنطونيو روميرو','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','resume','["bellingham", "mourinho"]','كادينا سير','','','سيكون من الخطأ أن يواصل ريال مدريد التركيز على التحكيم بدل اللعب والفارق مع برشلونة وأتلتيكو','[]','{"fr": "Antonio Romero : « Le Real Madrid ferait mieux de regarder l''écart avec le Barça et l''Atlético que l''arbitrage »", "en": "Antonio Romero: Real Madrid should focus on the gap to Barça and Atlético, not on refereeing", "es": "Antonio Romero: el Real Madrid haría mal en centrarse en el arbitraje y no en la diferencia con Barça y Atlético"}','https://cadenaser.com/resizer/v2/AUNDJTW72FCPNABGNVFZXKRQCY.jpg?auth=c061ca3ddc81ade39105907c87407ce620a08e7e05bdf650ef6a9783819af012&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14127,6 +14132,7 @@ INSERT INTO "decisions" VALUES(486,'2026-12-02T09:11:04','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(487,'2026-12-02T09:35:59','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','ge.globo','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(488,'2026-12-02T09:41:09','PRE_MATCH_24H','https://www.lagalerna.com/mbappe-y-los-australopitecos/','La Galerna','Mbappé y los australopitecos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(489,'2026-12-02T09:46:00','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','ge.globo','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','info',1,1,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(490,'2026-12-02T09:56:02','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','Cadena SER','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -36997,6 +37003,20 @@ INSERT INTO "posts" VALUES(1152,'🧠 قراءة | آس | هل يتّسع 4-2-3-
 
 وقال بعد المباراة: «المسؤولية مسؤوليتي، والقرارات قراراتي».','📰 ge.globo
 🔗 المصدر: https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','immédiat','2026-12-02T09:46:25','12351694','2026-12-02T09:46:31');
+INSERT INTO "posts" VALUES(1153,'🔥 نقاش | أنطونيو روميرو - كادينا سير | هل يضيّع ريال مدريد وقته في الحديث عن التحكيم؟
+
+معلّق مباريات الفريق الملكي في كادينا سير يصف غضب النادي من الـVAR بأنه «مملّ جدًا». كان ذلك بعد طرد بيلينغهام أمام ألافيس.
+
+يتفق روميرو مع مورينيو، ويرى أن لقطة بيلينغهام ليست ضربة جزاء. لذلك يعتبر الطرد سليمًا إذا رأى الحكم أن اللاعب تمثّل السقوط.
+
+لكنه يذهب أبعد من ذلك: في نظره، الأهم أن يلتفت ريال مدريد إلى الفارق الذي ما زال يفصله عن برشلونة وأتلتيكو مدريد، لا إلى غرفة الـVAR.
+
+في المقابل، نقل برنامج «إل لارغيرو» عن مصادر في لجنة التحكيم أن اللقطة ليست جزاءً، وأن الـVAR أصاب حين نبّه الحكم. من 20 كاميرا في البرنابيو، اعتُمدت خمس أو ست كاميرات صالحة، وعُرضت أفضل لقطة على سوتو غرادو.
+
+ويبقى رأي روميرو واضحًا: الدفاع عن النفس في ملف التحكيم لا يعوّض الفارق داخل الملعب.
+
+ما رأيكم؟ 👇','✍️ أنطونيو روميرو | Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','file','2026-12-02T09:56:27','12351891','2026-12-02T09:56:40');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39729,4 +39749,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9152515513223005590-lespa
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','2026-12-02T09:36:07');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','2026-12-02T09:41:37');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','2026-12-02T09:46:25');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','2026-12-02T09:56:27');
 COMMIT;
