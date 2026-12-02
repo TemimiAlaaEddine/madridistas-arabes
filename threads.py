@@ -197,8 +197,6 @@ def alertes(con, seuil=3):
 # contrôles avant envoi : les contenus partent sans relecture, ce qui échoue part en brouillon (X) ou n'est pas publié (Facebook)
 APPATS = re.compile(r"ريتويت|رتويت|أعد التغريد|أعيدوا التغريد|تابعونا|تابع الحساب|فعّلوا التنبيهات")  # appel à l'engagement
 SOURCE = re.compile(r"^[^|\n]{1,40}\|[^|\n]{2,80}\|")  # ligne 1 « étiquette | source | accroche » (choix du 2 déc.)
-# shortcut: tweets écrits avant le 2 déc. avec la source entre parenthèses, encore en file ; à retirer après quelques jours
-SOURCE_AVANT = re.compile(r"\([^()\n]{2,80}\)")
 ETIQUETTE = re.compile(r"^[^|\n]{0,30}\|\s*")
 ENVOYES = "typefully IS NOT NULL AND typefully != 'avant' AND statut NOT LIKE 'bloqu%'"
 
@@ -262,7 +260,7 @@ def controler_post(con, article_id, tweet, officiel=False, direct=()):
     if longueur(tweet) > LIMITE_LONG:
         motifs.append("tweet trop long")
     sans_source = est_conference(tweet) or tweet.lstrip().startswith("🗣️")  # propos publics autour d'un match (choix du 2 déc.)
-    if not SOURCE.match(tweet.strip()) and not SOURCE_AVANT.search(tweet) and not sans_source and not est_liste(tweet) and not est_compo(tweet):
+    if not SOURCE.match(tweet.strip()) and not sans_source and not est_liste(tweet) and not est_compo(tweet):
         motifs.append("source absente")
     if tweet.lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »
         motifs.append("✅ رسميًا hors site du club")

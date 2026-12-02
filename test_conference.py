@@ -440,7 +440,7 @@ for i, mode, journal, lien in ((1, "conference", "Marca", "m1"), (2, "conference
                                (4, "info", "El País", "p1")):
     con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
-                (i, "🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | y\n\n(الباييس)"))
+                (i, "🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | الباييس | y"))
 envois = []
 vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste)
 t.visuel_liste = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
@@ -494,7 +494,7 @@ try:
     # déclaration d'un joueur après le match (« 🗣️ بعد المباراة », choix du 28 nov.) : jamais retenue par le direct
     con.execute("INSERT INTO articles VALUES (6, 'actus', 'info', 'AS', 'https://as.com/valverde', 't', NULL, NULL)")
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (6, ?, 'a_envoyer', '2026-11-23T12:00:00')",
-                ("🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»\n\n(آس)",))
+                ("🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»",))
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
     c.en_direct = lambda utc=None: True
     t.vers_typefully(con, {}, None)
@@ -512,11 +512,11 @@ try:
     # « ✅ رسميًا » venu de la presse (arbitre désigné, Defensa Central, 1er déc.) : publié en « 📰 خبر », plus bloqué
     con.execute("INSERT INTO articles VALUES (8, 'actus', 'info', 'Defensa Central', 'https://defensacentral.com/arbitro', 't', NULL, NULL)")
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (8, ?, 'a_envoyer', '2026-12-01T14:00:00')",
-                ("✅ رسميًا | سانشيز مارتينيز حكمًا للمباراة\n\n(ديفينسا سنترال)",))
+                ("✅ رسميًا | ديفينسا سنترال | سانشيز مارتينيز حكمًا للمباراة",))
     del envois[:]
     t.vers_typefully(con, {}, None)
     assert con.execute("SELECT typefully, statut FROM posts WHERE article_id = 8").fetchone()[:] == ("1", "immédiat"), "plus bloqué"
-    assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | سانشيز"), envois[-1]
+    assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | ديفينسا سنترال | سانشيز"), envois[-1]
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
      t.typefully_image, t.visuel_liste) = vrais
