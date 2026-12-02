@@ -73,7 +73,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
-INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',1,5148,107);
+INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',2,18053,2527);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13673,6 +13673,13 @@ INSERT INTO "articles" VALUES(1157,'2026-12-02T12:30:26','actus','ميلان ي�
 INSERT INTO "articles" VALUES(1158,'2026-12-02T12:37:10','actus','غافي وكوكوريا: مشهد غرفة الملابس الذي يكشفه وثائقي المنتخب','المقطع الدعائي لوثائقي عن كأس العالم يعرض لحظة من غرفة ملابس إسبانيا، فيها غافي وكوكوريا وخبر الانتقال إلى ريال مدريد.','ظهر في المقطع الدعائي لفيلم «فريق اسمه إسبانيا: أبطال العالم» مشهد صُوّر داخل غرفة ملابس المنتخب الإسباني خلال كأس العالم. يُظهر المشهد رد فعل غافي مع كوكوريا لحظة معرفة خبر انتقال الأخير إلى ريال مدريد، بحسب «آس».
 
 النص المنشور لا يصف ما قيل أو ما حدث في اللقطة، ويكتفي بالإشارة إلى أن المشهد جزء من المقطع الدعائي للوثائقي. لذلك تبقى تفاصيل رد الفعل في الفيديو نفسه، ولا يتضمن الخبر أكثر من ذلك.','','','AS','es','https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','Desvelan la reacción de Gavi con Cucurella cuando se entera de su fichaje por el Real Madrid','info','["cucurella"]','','','','مقطع دعائي لوثائقي المنتخب يعرض رد فعل غافي مع كوكوريا لحظة معرفة خبر انتقاله إلى ريال مدريد','[]','{"fr": "Gavi et Cucurella : la scène du vestiaire de la Roja au moment du transfert au Real Madrid", "en": "Gavi and Cucurella: the Spain dressing-room scene when the Real Madrid move is revealed", "es": "Gavi y Cucurella: la escena del vestuario de la Selección cuando se entera del fichaje por el Real Madrid"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261202%2F1245101_122201_still.0000001.jpg?auth=68e32a2b42b59fe5de56142a27d6fb4a96bb94110a6d253aeca9676bcfe767e0&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1159,'2026-12-02T12:52:24','actus','لجنة الاستئناف ترفض طعن ريال مدريد وبيلينغهام يغيب عن سوسييداد','انتهت قضية طرد بيلينغهام أمام ألافيس بقرار يُبقي العقوبة كما هي. ويبحث مورينيو الآن عن بديل لنجمه في مباراة اليوم.','رفضت لجنة الاستئناف طعن ريال مدريد على طرد جود بيلينغهام أمام ألافيس، وبذلك سيغيب اللاعب الإنجليزي عن مباراة اليوم أمام ريال سوسييداد، حسب ما ذكرت «آس» قبل صدور أي إعلان رسمي. وبحسب الصحيفة، يعرف النادي القرار مسبقًا، ولن يلجأ إلى محكمة التحكيم الرياضي (TAD).
+
+وكانت لجنة الانضباط قد أعلنت أمس عقوبة المباراة الواحدة بحق بيلينغهام، فأعلن ريال مدريد أنه سيتوجه إلى لجنة الاستئناف. واليوم أيدت اللجنة قرار الانضباط.
+
+وسيتابع بيلينغهام المباراة من مدرجات ملعب «ريالي أرينا»، فهو سافر مع بعثة الفريق إلى سان سيباستيان، كما أعلن مورينيو في المؤتمر الصحفي.
+
+ويمثل غيابه خسارة كبيرة للفريق الملكي، بسبب مستواه المرتفع الذي جعله عنصرًا لا غنى عنه في خطط المدرب البرتغالي. ويبقى على مورينيو أن يجد الحل، وقد يكون أردا غولر الخيار الأقرب لشغل مركز الصانع خلف رأس الحربة. فالتركي لعب بالفعل في مكان بيلينغهام أمام آيندهوفن في دوري الأبطال، يوم بدأ الإنجليزي المباراة على دكة البدلاء.','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','Apelación desestima el recurso del Madrid por Bellingham','info','["bellingham", "guler", "mourinho"]','','','','رفضت لجنة الاستئناف طعن ريال مدريد، وبيلينغهام سيغيب عن مباراة ريال سوسييداد بعد طرده أمام ألافيس.','[]','{"fr": "Le recours du Real Madrid rejeté : Bellingham manquera le match à la Real Sociedad", "en": "Appeal rejected: Bellingham will miss Real Madrid''s game at Real Sociedad", "es": "Apelación rechaza el recurso del Madrid: Bellingham se pierde el partido ante la Real Sociedad"}','https://img.asmedia.epimg.net/resizer/v2/UCMTJH7FGNIH7DEP3X3UFYHVJI.jpg?auth=981965d5381312d8ed29ac9646e8397cb217b189bdb5df03609603eb7b611282&width=1472&height=828&focal=2385%2C1225','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -15034,6 +15041,7 @@ INSERT INTO "liens_x" VALUES('12353637','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12354816','https://x.com/ElMadridistAlaa/status/2128101022128341347','2026-12-02T12:16:36.884Z');
 INSERT INTO "liens_x" VALUES('12355161','https://x.com/ElMadridistAlaa/status/2128104877184409808','2026-12-02T12:31:56.145Z');
 INSERT INTO "liens_x" VALUES('12355605','https://x.com/ElMadridistAlaa/status/2128108571825143888','2026-12-02T12:46:36.910Z');
+INSERT INTO "liens_x" VALUES('12356203','https://x.com/ElMadridistAlaa/status/2128113563185434884','2026-12-02T13:06:26.914Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15827,6 +15835,7 @@ INSERT INTO "page_facebook" VALUES(1154,'2026-12-02T10:32:10','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1156,'2026-12-02T12:16:39','1443899325477551_122118309441544862');
 INSERT INTO "page_facebook" VALUES(1157,'2026-12-02T12:31:57','1443899325477551_122118315945544862');
 INSERT INTO "page_facebook" VALUES(1158,'2026-12-02T12:46:37','1443899325477551_122118322593544862');
+INSERT INTO "page_facebook" VALUES(1159,'2026-12-02T13:06:27','1443899325477551_122118330261544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37140,6 +37149,16 @@ INSERT INTO "posts" VALUES(1158,'📰 خبر | آس | مشهد غافي مع ك�
 
 #كوكوريا #ريال_مدريد','📰 AS
 🔗 المصدر: https://as.com/futbol/videos/desvelan-la-reaccion-de-gavi-con-cucurella-cuando-se-entera-de-su-fichaje-por-el-real-madrid-f202612-v/','immédiat','2026-12-02T12:46:30','12355605','2026-12-02T12:46:35');
+INSERT INTO "posts" VALUES(1159,'📰 خبر | آس | الاستئناف يرفض طعن ريال مدريد: بيلينغهام خارج مباراة سوسييداد
+
+قرار اللجنة يُبقي عقوبة المباراة الواحدة على الإنجليزي بعد طرده أمام ألافيس، حسب ما ذكرت الصحيفة قبل أي إعلان رسمي.
+
+ولن يلجأ النادي إلى محكمة التحكيم الرياضي. سيتابع بيلينغهام مباراة اليوم من المدرجات، بعدما سافر مع البعثة إلى سان سيباستيان.
+
+وفي المقابل، يبحث مورينيو عن حل لهذا الغياب، وقد يكون أردا غولر الخيار الأقرب لمركز الصانع، كما فعل أمام آيندهوفن في دوري الأبطال.
+
+#بيلينغهام #ريال_مدريد','✍️ خوسيه فيليكس دياث | AS
+🔗 المصدر: https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','immédiat','2026-12-02T13:06:18','12356203','2026-12-02T13:06:25');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39895,4 +39914,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/desvelan-la-reaccion-de-g
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/02/la-sd-huesca-cerrara-el-ano-en-casa-con-el-real-madrid-castilla-el-domingo-dia-20-radio-huesca/','La SD Huesca cerrará el año en casa con el Real Madrid Castilla el domingo día 20','2026-12-02T12:51:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-mejora-en-posicion-jude-bellingham-8-goles-asistencias-jugando-como-mediapunta_347323_102.html','Arda Güler mejora en la posición de Jude Bellingham: 8 goles o asistencias jugando como mediapunta','2026-12-02T13:01:37');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-quien-debe-ocupar-lugar-bellingham-contra-real-sociedad_347334_102.html','Vota en la encuesta, ¿quién debe ocupar el lugar de Bellingham contra la Real Sociedad?','2026-12-02T13:01:37');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/apelacion-desestima-el-recurso-del-madrid-por-bellingham-f202612-n/','Apelación desestima el recurso del Madrid por Bellingham','2026-12-02T13:06:18');
 COMMIT;
