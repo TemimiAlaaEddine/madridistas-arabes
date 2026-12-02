@@ -1288,6 +1288,8 @@ if((now-new Date(b.dataset.genere))/60000>30){b.className='etat-global e-bloque'
 document.getElementById('humeur').textContent="Données périmées : le pipeline s'est peut-être arrêté";
 document.getElementById('alerte-perimee').hidden=false;const c=document.getElementById('calme');if(c)c.hidden=true;}}
 age();setInterval(age,30000);
+// retour sur un onglet resté ouvert (mobile surtout) : page de plus de 10 min rechargée plutôt qu'affichée « périmée »
+addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-new Date(document.getElementById('bandeau').dataset.genere))/60000>10)location.reload();});
 const F=document.getElementById('form-faits');
 if(F){F.querySelectorAll('[data-tout]').forEach(b=>b.onclick=()=>F.querySelectorAll('input[name=fait]').forEach(c=>c.checked=b.dataset.tout==='1'));
 F.addEventListener('submit',ev=>{ev.preventDefault();
