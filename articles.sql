@@ -69,7 +69,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',6,47799,5862);
+INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',8,67282,8846);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13625,6 +13625,11 @@ INSERT INTO "articles" VALUES(1150,'2026-12-02T09:00:00','tactique','غولر و
 يشير الكاتب إلى أن الإيفواري لم يسجل في الشهر نفسه سوى هدف واحد مع الفريق الملكي، بينما قدّم غولر خمس تمريرات حاسمة وسجل هدفين. وفي نظره، ظُلم ديوماندي منذ التعاقد معه، حين انتُقد النادي لدفع 125 مليون يورو ثابتة و15 مليونًا متغيرة، لكنه أثبت من البداية أنه لا يتردد في المراوغة والمواجهة وسجّل أهدافًا جميلة. أما غولر فقد انتظر دوره وتنافس حتى أقنع الجميع، وأصبح في نظر اللاعبين والجهاز الفني والنادي أساسيًا لا نقاش فيه.
 
 ويتوقع أن يواصل مورينيو الاعتماد عليهما. وضع ديوماندي يبقى مرهونًا بما سيحدث مع فينيسيوس، لكنه سيلعب في أغلب المباريات. أما غولر فسيتنقل بين جناح أيمن زائف وصانع ألعاب ومحور مزدوج حسب ظروف المباراة.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','Arda Güler y Diomande, en el 11 ideal de las cinco grandes ligas del mes de noviembre para Sofascore','info','["guler", "diomande", "mourinho", "vinicius"]','','','','غولر لم يعد موضع شك، فهو أساسي في فريق مورينيو ويرفع مستوى زملائه.','[{"valeur": "8,38", "libelle": "متوسط تقييم غولر في نوفمبر"}, {"valeur": "8,00", "libelle": "متوسط تقييم ديوماندي في نوفمبر"}, {"valeur": "125 م€", "libelle": "ثمن ديوماندي الثابت"}]','{"fr": "Güler et Diomande dans l''équipe type de novembre de Sofascore", "en": "Güler and Diomande named in Sofascore''s team of the month for November", "es": "Güler y Diomande, en el once ideal de noviembre de Sofascore"}','https://defensacentral.com/uploads/s1/51/98/28/2/arda-guler-yan-diomande-realmadrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1151,'2026-12-02T09:40:45','debats','«سيدفع الثمن في ريازور»: حين يصبح التهديد مادة للمحتوى','يوتيوبر يهاجم شريكة مبابي ثم يلمّح إلى أن النجم الفرنسي «سيدفع الثمن» في ريازور. موقع «لا غالرنا» يرى في ذلك علامة على انحدار أوسع في لغة الشبكات الاجتماعية.','يبدأ موقع «لا غالرنا» مقاله من واقعة محددة: اليوتيوبر المعروف باسم شوكاس نعت إستر إكسبوسيتو، شريكة كيليان مبابي، بالحمراء والباكية. ردّ مبابي دفاعًا عنها بأسلوب هادئ، فجاء ردّ شوكاس كما يرد طفل بلا تربية، في نظر المقال: تباهى بأنه «جعل مبابي نفسه يرقص»، ثم قال إن اللاعب «سيدفع الثمن» في ريازور أمام ديبورتيفو بعد نحو عشرين يومًا.
+
+يعتبر المقال أن هذا ليس حادثًا معزولًا. فبحسبه، صار الإهانة تحية مقبولة، وصار الاحترام يُقرأ ضعفًا، وصار الأكثر أذى هو الأكثر تصفيقًا. ويذهب أبعد من ذلك حين يصف الجمهور المتحمس لهذا الخطاب بأنه عاد إلى العصر الحجري، ويرى أن بعض من جاؤوا ليحرّروا الجمهور من سطوة الإعلام التقليدي انتهوا إلى جمع أسوأ ما فيه، مع قدر أكبر من الغرور. وهم، في رأيه، يعرفون جيدًا كيف يحرّضون جزءًا من المدريديين على لاعبين بعينهم.
+
+ويشدد المقال على أن نقد مبابي بالحجة ممكن، وأن الرد على قلة الاحترام ممكن بالاحترام. أما التلميح إلى الدفع في ريازور فيراه تحريضًا على العنف، ويربطه بما سبق أن كُتب عن فينيسيوس تحت عنوان «في دائرة الضوء». ويختم بأن مبابي يتعرض لهجوم من الذين جاؤوا لمحاربة المنظومة، فيما تحاول المنظومة نفسها النيل من بيلينغهام.','','','La Galerna','es','https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','resume','["mbappe"]','','','','التهديد بالدفع في ريازور تحريض على العنف، والنقد بالحجة والاحترام ممكن دائمًا، كما يرى «لا غالرنا»','[]','{"fr": "Après les insultes d''El Xokas, La Galerna dénonce une dérive des réseaux autour de Mbappé", "en": "After El Xokas'' insults, La Galerna warns of a toxic drift on social media around Mbappé", "es": "Tras los insultos de El Xokas, La Galerna denuncia la deriva de las redes con Mbappé"}','https://www.lagalerna.com/wp-content/uploads/2020/12/Portanalisis-Portadas-diarios-deportivos-miercoles.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14115,6 +14120,7 @@ INSERT INTO "decisions" VALUES(484,'2026-12-02T09:01:29','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(485,'2026-12-02T09:06:11','PRE_MATCH_24H','https://www.relevo.com/futbol/liga-primera/diomande-vinicius-banda-izquierda.html','Relevo','Yan Diomande amenaza el trono de Vinícius en la banda izquierda','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(486,'2026-12-02T09:11:04','PRE_MATCH_24H','https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','Foot Mercato','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(487,'2026-12-02T09:35:59','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','ge.globo','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(488,'2026-12-02T09:41:09','PRE_MATCH_24H','https://www.lagalerna.com/mbappe-y-los-australopitecos/','La Galerna','Mbappé y los australopitecos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -36952,6 +36958,22 @@ INSERT INTO "posts" VALUES(1150,'🧠 قراءة | نانو أنطون - ديف�
 
 ويتوقع أن يواصل مورينيو الاعتماد عليهما: ديوماندي سيلعب في أغلب المباريات، وغولر سيتنقل بين جناح أيمن زائف وصانع ألعاب ومحور مزدوج.','✍️ نانو أنطون | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/arda-guler-diomande-en-11-ideal-cinco-grandes-ligas-mes-noviembre-sofascore_347318_102.html','immédiat','2026-12-02T09:02:08','12350931','2026-12-02T09:02:17');
+INSERT INTO "posts" VALUES(1151,'🔥 نقاش | لا غالرنا | هل صار التهديد مادة للمحتوى؟
+
+يوتيوبر يهاجم شريكة مبابي، ثم يلمّح إلى أن اللاعب «سيدفع الثمن» في ريازور بعد نحو عشرين يومًا.
+
+الواقعة بدأت حين نعت شوكاس إستر إكسبوسيتو بالحمراء والباكية، فردّ مبابي دفاعًا عنها بأسلوب هادئ. جاء جواب اليوتيوبر ساخرًا: «He puesto a bailar hasta a Mbappé».
+
+في نظر المقال، لم يعد الاحترام مطلوبًا في الشبكات: الإهانة صارت تحية، ومن لا ينحاز لمعسكر يُتهم بالضعف.
+
+لكنه لا يتوقف عند شوكاس. يذهب أبعد من ذلك حين يقول إن بعض من جاؤوا لتحرير الجمهور من سطوة الإعلام التقليدي جمعوا أسوأ ما فيه، وزادوه غرورًا.
+
+والأخطر في رأيه أن هؤلاء يعرفون كيف يحرّضون جزءًا من المدريديين على لاعبين بعينهم.
+
+المقال لا يمنع نقد مبابي، بل يؤكد أن النقد بالحجة ممكن، وأن الرد على قلة الاحترام ممكن بالاحترام. أما التلميح بالدفع في ريازور، فيعدّه تحريضًا على العنف.
+
+ما رأيكم؟ 👇','📰 La Galerna
+🔗 المصدر: https://www.lagalerna.com/mbappe-y-los-australopitecos/','file','2026-12-02T09:41:37','12351610','2026-12-02T09:41:45');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39682,4 +39704,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-dioma
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/diomande-vinicius-banda-izquierda.html','Yan Diomande amenaza el trono de Vinícius en la banda izquierda','2026-12-02T09:06:11');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9152515513223005590-lespagne-sinterroge-sur-vinicius-et-diomande-manchester-united-na-plus-le-droit-a-lerreur','L’Espagne s’interroge sur Vinicius et Diomandé, Manchester United n’a plus le droit à l’erreur','2026-12-02T09:11:04');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/ozil-destaca-obsessao-de-cristiano-ronaldo-por-gols-e-brinca-comigo-teria-chegado-aos-mil-ha-tres-anos.ghtml','Özil destaca obsessão de Cristiano Ronaldo por gols e brinca: "Comigo, teria chegado aos mil há três anos"','2026-12-02T09:36:07');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','2026-12-02T09:41:37');
 COMMIT;
