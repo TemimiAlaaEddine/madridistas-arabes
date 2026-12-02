@@ -82,7 +82,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
 INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',11,90435,12479);
-INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',2,22691,7780);
+INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13865,6 +13865,13 @@ INSERT INTO "articles" VALUES(1185,'2026-12-02T22:27:54','actus','مدريد و�
 كان ريال مدريد قد تراجع إلى المركز الثالث بعد خسارته أمام ألافيس 1-2، وتجاوزه أتلتيكو الذي فاز على إلتشي 2-3 في الجولة 14. أما بقية المراكز الأولى فهي: بيتيس رابعًا بـ27 نقطة، ثم إشبيلية بـ22 نقطة، وريال سوسيداد سادسًا بـ22 نقطة أيضًا.
 
 ويرى الموقع أن صراع اللقب يعود إلى ثنائية الفريقين الكلاسيكية المعتادة.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/clasificacion-liga-victoria-madrid-en-anoeta-triunfo-barcelona-sobre-atletico-mourinho-son-segundos-con-36-puntos_347351_102.html','Clasificación de la Liga tras la victoria del Madrid en Anoeta y el triunfo del Barcelona sobre el Atlético: los de Mourinho son segundos con 36 puntos','info','["mourinho"]','','','','ريال مدريد ثانيًا في الليغا بـ36 نقطة وبرشلونة يتصدر بـ42 بعد فوزه على أتلتيكو','[{"valeur": "36", "libelle": "نقطة لريال مدريد في الوصافة"}, {"valeur": "6", "libelle": "نقاط فارق عن برشلونة"}, {"valeur": "42", "libelle": "نقطة لبرشلونة المتصدر"}]','{"fr": "Liga : le Real Madrid est deuxième avec 36 points, à six du Barça", "en": "La Liga: Real Madrid second with 36 points, six behind Barça", "es": "LaLiga: el Real Madrid es segundo con 36 puntos, a seis del Barça"}','https://defensacentral.com/uploads/s1/51/99/85/0/gol-madrid-real-sociedad.jpeg','[]');
+INSERT INTO "articles" VALUES(1186,'2026-12-02T22:33:00','actus','فالفيردي يهدي قميصًا لمشجعة أوروغوايانية وسط جماهير سوسييداد','ظنّ مشجعو الفريق المضيف أن الهدية لهم، لكن كابتن أوروغواي كان يقصد مشجعة ترتدي قميص بينارول.','أثناء الإحماء قبل مباراة ريال مدريد وريال سوسييداد في أنويتا، ركض فيدي فالفيردي نحو أحد المدرجات وفي يده قميص، بحسب ما نقلت صحيفة «إل أوبسرفادور» الأوروغوايانية.
+
+انتظر مشجعو الفريق المضيف أن تكون الهدية لهم. لكن فالفيردي أشار بدقة إلى مصوّر كان قريبًا منه ليسلّم القميص إلى سيدة في المدرج، ترتدي قميص بينارول وتحمل علم أوروغواي. تسلّمت المشجعة القميص وهي متأثرة، وصاحت وسط التصفيق: «¡Vamo'' Uruguay! ¡Vamo'' Valverde, loco!»، بينما هتف المرافقون لها من أبناء بلدها باسم النادي.
+
+وانتهت المباراة التي أُقيمت يوم الثلاثاء بفوز ريال مدريد 4-0، بأهداف كامافينغا وروديغر وفينيسيوس وغولر. وقد قُدّمت المباراة ضمن الجولة 23 من الليغا بسبب مشاركة الفريقين في السوبر الإسباني. وبهذا الفوز رفع الفريق الملكي رصيده إلى 36 نقطة، وبقي الملاحق الوحيد لبرشلونة المتصدر.
+
+لعب فالفيردي أساسيًا في مركز الظهير الأيمن، وحمل شارة القيادة. ولم يشارك مباشرة في الأهداف، لكن لفتته قبل صافرة البداية كانت من أكثر لحظات اليوم تداولًا.','','','El Observador','uy','https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','info','["valverde", "camavinga", "rudiger", "vinicius", "guler"]','','','','فالفيردي أهدى قميصًا لمشجعة ترتدي قميص بينارول في مدرجات أنويتا، وسط ترقّب الجماهير المحلية','[]','{"fr": "Valverde offre un maillot à une supportrice uruguayenne dans les tribunes d''Anoeta", "en": "Valverde gives a shirt to an Uruguayan fan in the stands at Anoeta", "es": "Valverde regala una camiseta a una hincha uruguaya en las gradas de Anoeta"}','https://media.elobservador.com.uy/p/ab0b4f72d892707fde1762ef37e8cef9/adjuntos/362/imagenes/100/791/0100791523/1200x675/smart/20261202-la-joven-tenia-una-camiseta-penarol-y-federico-valverde-le-regalo-su-casaca-calentamiento-previo-real-madrid.jpg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14520,6 +14527,7 @@ INSERT INTO "decisions" VALUES(649,'2026-12-02T22:31:22','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(650,'2026-12-02T22:31:22','POST_MATCH_24H','https://defensacentral.com/actualidad/clasificacion-liga-victoria-madrid-en-anoeta-triunfo-barcelona-sobre-atletico-mourinho-son-segundos-con-36-puntos_347351_102.html','Defensa Central','Clasificación de la Liga tras la victoria del Madrid en Anoeta y el triunfo del Barcelona sobre el Atlético: los de Mourinho son segundos con 36 puntos','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(651,'2026-12-02T22:31:22','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/02/6b108549e4d4d8ed148b4582.html','El Mundo','La cruzada de Mourinho contra "los gatos escondidos": "Se asustaron con las 10 victorias y querían acabar el trabajo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(652,'2026-12-02T22:31:22','POST_MATCH_24H','https://www.footmercato.net/a5229276089308417900-booba-clash-vinicius-jr-a-cause-de-mbappe','Foot Mercato','Booba clash Vinicius Jr à cause de Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(653,'2026-12-02T22:51:09','POST_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El Observador','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14613,6 +14621,7 @@ INSERT INTO "faits" VALUES(88,1179,'2026-12-02T20:32:49','Real Sociedad 0-4 Real
 INSERT INTO "faits" VALUES(89,1180,'2026-12-02T21:06:26','Le 1er décembre 2026 (match contre la Real Sociedad), Mourinho a dirigé son 198e match avec le Real Madrid (145 victoires, 28 nuls, 25 défaites), devenant le 5e entraîneur le plus utilisé du club.');
 INSERT INTO "faits" VALUES(90,1181,'2026-12-02T21:21:44','Arda Güler a marqué sur coup franc direct à Saint-Sébastien (0-3 contre la Real Sociedad), mettant fin à 129 matchs de Liga sans but de coup franc direct pour le Real, depuis Rodrygo à Séville le 27 m');
 INSERT INTO "faits" VALUES(91,1183,'2026-12-02T21:42:38','Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club.');
+INSERT INTO "faits" VALUES(92,1186,'2026-12-02T22:51:29','Le 1er décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta (buts de Camavinga, Rüdiger, Vinicius et Güler) et compte 36 points.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15399,6 +15408,7 @@ INSERT INTO "liens_x" VALUES('12366786','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12367107','https://x.com/ElMadridistAlaa/status/2128243501406273978','2026-12-02T21:42:46.635Z');
 INSERT INTO "liens_x" VALUES('12367109','https://x.com/ElMadridistAlaa/status/2128243518447796363','2026-12-02T21:42:50.637Z');
 INSERT INTO "liens_x" VALUES('12367891','https://x.com/ElMadridistAlaa/status/2128255995763978259','2026-12-02T22:32:25.488Z');
+INSERT INTO "liens_x" VALUES('12368129','https://x.com/ElMadridistAlaa/status/2128260827740573728','2026-12-02T22:51:37.472Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16214,6 +16224,7 @@ INSERT INTO "page_facebook" VALUES(1182,'2026-12-02T21:42:52','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1183,'2026-12-02T21:42:59','1443899325477551_122118492543544862');
 INSERT INTO "page_facebook" VALUES(1184,'2026-12-02T22:32:27','1443899325477551_122118500025544862');
 INSERT INTO "page_facebook" VALUES(1185,'2026-12-02T22:32:36','1443899325477551_122118500151544862');
+INSERT INTO "page_facebook" VALUES(1186,'2026-12-02T22:51:41','1443899325477551_122118505851544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37891,6 +37902,18 @@ INSERT INTO "posts" VALUES(1185,'📊 رقم | ديفينسا سنترال | 6 �
 
 #ريال_مدريد','✍️ كارلوس إيغيراس كاراسكو | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/clasificacion-liga-victoria-madrid-en-anoeta-triunfo-barcelona-sobre-atletico-mourinho-son-segundos-con-36-puntos_347351_102.html','immédiat','2026-12-02T22:32:17','12367891','2026-12-02T22:32:23');
+INSERT INTO "posts" VALUES(1186,'📰 خبر | إل أوبسرفادور | فالفيردي يهدي قميصًا لمشجعة أوروغوايانية في أنويتا
+
+ركض كابتن أوروغواي نحو أحد المدرجات أثناء الإحماء قبل مواجهة ريال سوسييداد، وفي يده قميص.
+
+انتظر مشجعو الفريق المضيف أن تكون الهدية لهم، لكن فالفيردي أشار إلى المصوّر ليسلّمها إلى سيدة ترتدي قميص بينارول وتحمل علم أوروغواي.
+
+تأثرت المشجعة وصاحت: «¡Vamo'' Uruguay! ¡Vamo'' Valverde, loco!»، وهتف رفاقها من أبناء بلدها باسم النادي.
+
+ولعب فالفيردي المباراة أساسيًا في مركز الظهير الأيمن بشارة القيادة، وانتهت بفوز ريال مدريد 4-0.
+
+#فالفيردي #ريال_مدريد','📰 El Observador
+🔗 المصدر: https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','immédiat','2026-12-02T22:51:29','12368129','2026-12-02T22:51:36');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40763,4 +40786,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-divisio
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5229276089308417900-booba-clash-vinicius-jr-a-cause-de-mbappe','Booba clash Vinicius Jr à cause de Mbappé','2026-12-02T22:31:22');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-los-gatos-se-asustaron-con-tanta-victoria-consecutiva-f202612-n/','Mourinho: “Los gatos se asustaron con tanta victoria consecutiva”','2026-12-02T22:32:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/clasificacion-liga-victoria-madrid-en-anoeta-triunfo-barcelona-sobre-atletico-mourinho-son-segundos-con-36-puntos_347351_102.html','Clasificación de la Liga tras la victoria del Madrid en Anoeta y el triunfo del Barcelona sobre el Atlético: los de Mourinho son segundos con 36 puntos','2026-12-02T22:32:18');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','2026-12-02T22:51:29');
 COMMIT;
