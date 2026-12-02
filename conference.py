@@ -36,6 +36,7 @@ SILENCE = timedelta(minutes=15)
 # avant la première déclaration, le direct écrit d'AS n'est lu que toutes les 5 min (Bright Data si AS refuse la lecture) ;
 # les réponses manquées sont rattrapées une par minute, le premier tweet a au plus 5 min de retard
 LECTURE_ATTENTE = timedelta(minutes=5)
+RECAP_COMPLET = 1000  # caractères : conférence entière dans le direct de Marca (28 nov.), pas une citation isolée
 # fin de la conférence annoncée par le direct écrit d'AS : « ¡FINALIZA LA RUEDA DE PRENSA! » (23 nov.), « Y hasta aquí la rueda
 # de prensa » (27 nov.) ; jamais « la rueda de prensa de Courtois » (un autre orateur suit, 23 nov.)
 FIN_AS = re.compile(r"(?:finaliza|termina|acaba|hasta aqu[ií]|fin de)\s+(?:la\s+)?rueda de prensa(?!\s+de\b)", re.I)
@@ -612,7 +613,9 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         if apres and not a_rattraper and (verif_marca is None or instant - verif_marca >= LECTURE_ATTENTE):
             verif_marca = instant
             try:
-                fini_marca = any(datetime.fromisoformat(r["publie"]) >= debut - FRAIS for r in recap_marca(instant, bright=False))
+                # 2 déc. : une citation de 100 caractères à 20:09 (« Hoy hemos tenido un árbitro de verdad ») a coupé le direct à 6 min
+                fini_marca = any(datetime.fromisoformat(r["publie"]) >= debut - FRAIS and len(r["texte_flux"]) >= RECAP_COMPLET
+                                 for r in recap_marca(instant, bright=False))
             except (OSError, ValueError):
                 fini_marca = False
             if fini_marca:

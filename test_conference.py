@@ -193,7 +193,9 @@ try:
     # Marca publie la conférence d'un bloc, une fois finie : le direct s'arrête (vérifié toutes les 5 min), sans attendre 1 h 30
     horloge[0] = FIN - timedelta(minutes=10)
     publiee = FIN + timedelta(minutes=22)
-    c.recap_marca = lambda utc, bright=True: [{"publie": publiee.isoformat()}] if utc >= publiee and not bright else []
+    citation = {"publie": (FIN - timedelta(minutes=5)).isoformat(), "texte_flux": "Hoy hemos tenido un árbitro de verdad"}
+    c.recap_marca = lambda utc, bright=True: [citation] + ([{"publie": publiee.isoformat(), "texte_flux": "x" * c.RECAP_COMPLET}]
+                                                           if utc >= publiee and not bright else [])
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
     assert publiee <= horloge[0] <= publiee + c.LECTURE_ATTENTE and s["fini"], horloge[0]
     c.recap_marca = lambda utc, bright=True: []
