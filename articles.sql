@@ -77,7 +77,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
-INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',9,65585,4001);
+INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -40260,4 +40260,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mariano-responde-a-los-qu
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Booba cartonne Kylian Mbappé sur ses origines algériennes','2026-12-02T17:31:53');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/match-direct/championnat-d-espagne/2026-2027/real-sociedad-real-madrid-live/693305#at_medium=RSS_feeds','Les compos de Real Sociedad - Real Madrid','2026-12-02T17:36:14');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','LIVE. Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?','2026-12-02T17:46:21');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-real-sociedad-real-madrid-jornada-liga-20261202182837-di.html','Estadísticas del Real Sociedad - Real Madrid de la jornada 23 de la Liga','2026-12-02T17:51:05');
 COMMIT;
