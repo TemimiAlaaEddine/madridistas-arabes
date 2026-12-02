@@ -165,8 +165,21 @@
   "journal": null,
   "debut": "2026-12-02T20:08:48",
   "liens": [],
-  "vus": [],
+  "vus": [
+   "https://as.com/futbol/mourinho-los-gatos-se-asustaron-con-tanta-victoria-consecutiva-f202612-n/",
+   "https://as.com/futbol/mourinho-los-gatos-se-asustaron-con-tanta-victoria-consecutiva-f202612-n/"
+  ],
   "tweets": [],
-  "fini": false
+  "fini": true,
+  "direct_as": null,
+  "relus": {
+   "https://as.com/futbol/mourinho-los-gatos-se-asustaron-con-tanta-victoria-consecutiva-f202612-n/": {
+    "titre": "Mourinho: “Los gatos se asustaron con tanta victoria consecutiva”",
+    "journal": "AS",
+    "long": 1981,
+    "vu": "2026-12-02T20:11:59"
+   }
+  },
+  "fin": "2026-12-02T20:14:07"
  }
 ]
