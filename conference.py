@@ -568,7 +568,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     suivi = None if journal == "auto" else journal
     # liens : tweetés ou doublons (le passage principal les écarte) ; vus : tous ceux déjà lus, HORS compris
     session = {"journal": suivi, "debut": debut.isoformat(timespec="seconds"), "liens": liens, "vus": list(liens),
-               "tweets": tweets, "fini": False}
+               "tweets": list(tweets), "fini": False}  # tweets : ceux du passage principal seuls
     etat.append(session)
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
     premiere = derniere = debut if suivi or tweets else None
@@ -700,7 +700,8 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:  # lecture ou envoi raté : minute suivante
             print(f"{h} ! {err!r} : réessayé dans {INTERVALLE} s")
         dormir(INTERVALLE)
-    if session["tweets"]:  # la conférence a été tweetée : on annonce sa fin
+    # 2 déc. : le seul tweet était celui du passage principal (deja_publies), et un tweet de fin est parti sans conférence suivie
+    if len(session["tweets"]) > len(tweets):  # ce direct a tweeté la conférence : on annonce sa fin
         fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
         try:
             if publier:

@@ -131,6 +131,14 @@ try:
     sauvegardes = []
     def dormir(s):
         horloge[0] += timedelta(seconds=s)
+    # seul le tweet du passage principal, rien de plus : pas de tweet de fin (2 déc.)
+    fins = []
+    c.tweet_de_fin, vieux_flux = (lambda utc, noms=None, mot="نهاية": fins.append(mot) or "🎙️"), flux.copy()
+    flux.clear(); flux[0] = []
+    c.suivre("Marca", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
+    assert fins == [], fins
+    flux.update(vieux_flux); horloge[0] = T0
+    c.tweet_de_fin = lambda utc, noms=None, mot="نهاية": f"🎙️ {mot}"
     s = c.suivre("Marca", publier=False, dormir=dormir, horloge=lambda: horloge[0],
                  sauvegarder=lambda etat, m: sauvegardes.append((m, json.dumps(etat[-1]))))
     assert s["tweets"] == ["🎙️ مؤتمر مورينيو | «0»", "🎙️ مؤتمر مورينيو | «1»", "🎙️ مؤتمر مورينيو | «3»"], s["tweets"]
