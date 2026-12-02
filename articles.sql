@@ -70,6 +70,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
+INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',1,4848,94);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14133,6 +14134,7 @@ INSERT INTO "decisions" VALUES(487,'2026-12-02T09:35:59','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(488,'2026-12-02T09:41:09','PRE_MATCH_24H','https://www.lagalerna.com/mbappe-y-los-australopitecos/','La Galerna','Mbappé y los australopitecos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(489,'2026-12-02T09:46:00','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','ge.globo','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','info',1,1,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(490,'2026-12-02T09:56:02','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','Cadena SER','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(491,'2026-12-02T10:11:01','PRE_MATCH_24H','https://www.managingmadrid.com/116166/real-madrid-announce-squad-for-la-liga-match-against-real-sociedad','Managing Madrid','Real Madrid announce squad for La Liga match against Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39751,4 +39753,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mbappe-y-los-australopitecos/','Mbappé y los australopitecos','2026-12-02T09:41:37');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/02/real-madrid-quer-vini-jr-e-diomande-juntos-e-mourinho-vive-dilema-diz-jornal.ghtml','Real Madrid quer Vini Jr. e Diomande juntos, e Mourinho vive dilema, diz jornal','2026-12-02T09:46:25');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','2026-12-02T09:56:27');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116166/real-madrid-announce-squad-for-la-liga-match-against-real-sociedad','Real Madrid announce squad for La Liga match against Real Sociedad','2026-12-02T10:11:01');
 COMMIT;
