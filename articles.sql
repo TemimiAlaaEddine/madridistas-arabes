@@ -81,7 +81,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
-INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',5,36970,2682);
+INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',7,57055,5938);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13815,6 +13815,13 @@ INSERT INTO "articles" VALUES(1180,'2026-12-02T19:45:35','actus','مورينيو
 وتتوزع مباريات مورينيو على النحو التالي: 129 في الدوري، و41 في دوري أبطال أوروبا، و24 في كأس الملك، وأربع في السوبر الإسباني. أما رصيده من الألقاب مع الفريق فثلاثة: الدوري وكأس الملك والسوبر الإسباني، لقب من كل بطولة.
 
 وكان بينهاكر قد درّب ريال مدريد بين 1986 و1989، ثم في 1992، وفاز معه بثلاثة ألقاب في الدوري ولقب في كأس الملك ولقبين في السوبر الإسباني.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','info','["mourinho"]','','','','مورينيو يخوض مباراته رقم 198 مع ريال مدريد ويصبح خامس المدربين الأكثر مباريات في تاريخ النادي','[{"valeur": "198", "libelle": "مباراة مع ريال مدريد"}, {"valeur": "145", "libelle": "فوزًا في حصيلة مورينيو"}, {"valeur": "605", "libelle": "مباراة لمونيوز، الأول في القائمة"}]','{"fr": "Mourinho devient le 5e entraîneur avec le plus de matchs au Real Madrid", "en": "Mourinho becomes Real Madrid''s 5th most-capped manager", "es": "Mourinho ya es el quinto entrenador con más partidos en el Real Madrid"}','https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J14-RM-ALAVES-MOURINHO-5-MAS-PARTIDOS_HE19800?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1181,'2026-12-02T21:18:48','actus','129 مباراة انتظرها ريال مدريد قبل هدف مباشر من ضربة حرة','أنهى غولر صيامًا طويلًا في الدوري، وتجاوز رقمًا يعود إلى زمن خينتو وأمانسيو.','سجّل أردا غولر هدفًا رائعًا من ضربة حرة مباشرة في سان سيباستيان، جعل النتيجة 0-3 أمام ريال سوسيداد، وأنهى بذلك صيامًا دام 129 مباراة في الدوري، بحسب موقع «ديفينسا سنترال». خدع اللاعب التركي الحارس ريميرو وفاجأ جماهير ملعب ريالي أرينا.
+
+آخر هدف مدريدي من ضربة حرة مباشرة في الليغا يعود إلى 27 مايو 2023، حين سجله رودريغو في مرمى إشبيلية على ملعب رامون سانتشيز بيثخوان. كان الفريق يتأخر يومها بقيادة أنشيلوتي، وجاءت تلك التسديدة بهدف التعادل.
+
+بهذا تجاوزت السلسلة الرقم السابق البالغ 115 مباراة، بين هدف خينتو عام 1969 وهدف أمانسيو عام 1972، بفارق 14 مباراة. ويخص الرقم الدوري المحلي وحده.
+
+أما هدف غولر فجاء في سياق مختلف: فريق مورينيو كان متقدمًا بهدفي كامافينغا وروديغر، وجاءت الضربة الحرة لتحسم اللقاء. وإلى جانب غولر كان فالفيردي، صاحب التسديدة القوية المعروفة، ومع ذلك طال الانتظار أكثر من ثلاث سنوات ونصف.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','info','["guler", "rodrygo", "camavinga", "rudiger", "valverde", "mourinho"]','','','','أنهى غولر صيامًا دام 129 مباراة في الدوري دون هدف مدريدي مباشر من ضربة حرة','[{"valeur": "129", "libelle": "مباراة دون هدف من ضربة حرة"}, {"valeur": "115", "libelle": "الرقم السابق بين 1969 و1972"}, {"valeur": "14", "libelle": "مباراة فارق عن الرقم السابق"}]','{"fr": "Güler met fin à 129 matchs sans coup franc direct marqué par le Real en Liga", "en": "Güler ends a 129-game Liga drought without a direct free-kick goal for Real Madrid", "es": "Güler pone fin a 129 partidos sin gol de falta directa del Real Madrid en Liga"}','https://defensacentral.com/uploads/s1/51/99/69/1/arda-gueler-real-madrid-racha-rodrygo.jpeg','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14460,6 +14467,8 @@ INSERT INTO "decisions" VALUES(639,'2026-12-02T21:01:46','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(640,'2026-12-02T21:06:07','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Real Madrid CF (site officiel)','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','info',1,1,1,0,1,1,'PUBLISH','site du club','garde');
 INSERT INTO "decisions" VALUES(641,'2026-12-02T21:11:19','POST_MATCH_24H','https://www.theguardian.com/football/2026/dec/02/european-football-real-madrid-sociedad-barcelona-atletico-la-liga','The Guardian','European football: Real Madrid bounce back with second-half blitz at Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(642,'2026-12-02T21:16:08','POST_MATCH_24H','https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','Foot Mercato','Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(643,'2026-12-02T21:21:17','POST_MATCH_24H','https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','AS','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(644,'2026-12-02T21:21:17','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','Defensa Central','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14551,6 +14560,7 @@ INSERT INTO "faits" VALUES(86,1173,'2026-12-02T20:07:42','Le 2 décembre 2026, A
 INSERT INTO "faits" VALUES(87,1174,'2026-12-02T20:12:22','Liga, J23 : Real Sociedad 0-4 Real Madrid, buts de Camavinga, Rüdiger, Güler et Vinícius.');
 INSERT INTO "faits" VALUES(88,1179,'2026-12-02T20:32:49','Real Sociedad 0-4 Real Madrid en Liga, à Anoeta : buts de Camavinga, Rüdiger, Vinicius et Güler (coup franc).');
 INSERT INTO "faits" VALUES(89,1180,'2026-12-02T21:06:26','Le 1er décembre 2026 (match contre la Real Sociedad), Mourinho a dirigé son 198e match avec le Real Madrid (145 victoires, 28 nuls, 25 défaites), devenant le 5e entraîneur le plus utilisé du club.');
+INSERT INTO "faits" VALUES(90,1181,'2026-12-02T21:21:44','Arda Güler a marqué sur coup franc direct à Saint-Sébastien (0-3 contre la Real Sociedad), mettant fin à 129 matchs de Liga sans but de coup franc direct pour le Real, depuis Rodrygo à Séville le 27 m');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -16143,6 +16153,7 @@ INSERT INTO "page_facebook" VALUES(1173,'2026-12-02T20:07:50','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1175,'2026-12-02T20:12:49','1443899325477551_122118472701544862');
 INSERT INTO "page_facebook" VALUES(1176,'2026-12-02T20:12:55','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1180,'2026-12-02T21:06:36','1443899325477551_122118483255544862');
+INSERT INTO "page_facebook" VALUES(1181,'2026-12-02T21:21:51','bloqué : doublon de 1173');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37750,6 +37761,18 @@ INSERT INTO "posts" VALUES(1180,'📊 رقم | ريال مدريد | مورين�
 
 #مورينيو #ريال_مدريد','📰 Real Madrid CF (site officiel)
 🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','immédiat','2026-12-02T21:06:26','12366493','2026-12-02T21:06:33');
+INSERT INTO "posts" VALUES(1181,'📊 رقم | ديفينسا سنترال | 129 مباراة دون هدف مباشر من ضربة حرة
+
+غولر أنهى الصيام بهدف رائع في مرمى ريميرو أمام ريال سوسيداد، وجعل النتيجة 0-3.
+
+آخر هدف مدريدي من ضربة حرة مباشرة في الليغا سجله رودريغو في مرمى إشبيلية يوم 27 مايو 2023، وكان الفريق بقيادة أنشيلوتي.
+
+بهذا تجاوزت السلسلة الرقم السابق البالغ 115 مباراة، بين هدف خينتو عام 1969 وهدف أمانسيو عام 1972، بفارق 14 مباراة. والرقم يخص الدوري المحلي وحده.
+
+والمفارقة أن في الفريق مسددين كبارًا، منهم فالفيردي، ومع ذلك طال الانتظار أكثر من ثلاث سنوات ونصف.
+
+#غولر #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','immédiat','2026-12-02T21:21:44','12366786','2026-12-02T21:21:51');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40609,4 +40632,7 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-insis
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-5o-entrenador-con-mas-partidos-en-el-real-madrid-28-11-2026','Mourinho se convierte en el 5º entrenador con más partidos en el Real Madrid','2026-12-02T21:06:26');
 INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/02/european-football-real-madrid-sociedad-barcelona-atletico-la-liga','European football: Real Madrid bounce back with second-half blitz at Real Sociedad','2026-12-02T21:11:19');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !','2026-12-02T21:16:08');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/rueda-de-prensa-mourinho-post-real-sociedad-rm-02-12-2026','Mourinho: “El equipo ha hecho un partido fantástico”','2026-12-02T21:21:14');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/aprobados-y-suspensos-del-real-madrid-contra-la-real-sociedad-con-todos-ustedes-la-zurda-de-oro-f202612-n/','Aprobados y suspensos del Real Madrid contra la Real Sociedad: con todos ustedes, la ‘Zurda de Oro’','2026-12-02T21:21:17');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-llevaba-mas-dos-anos-sin-marcar-gol-falta-directa-129-partidos-gol-guler-rodrygo-en-2023_347367_102.html','El Madrid llevaba más de dos años sin marcar un gol de falta directa: 129 partidos desde el gol de Güler al de Rodrygo en 2023','2026-12-02T21:21:44');
 COMMIT;
