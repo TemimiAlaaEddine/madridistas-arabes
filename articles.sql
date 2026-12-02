@@ -77,6 +77,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',10,83767,6318);
 INSERT INTO "appels_claude" VALUES('2026-12-02T14','sonnet',10,96017,16162);
 INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
+INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',1,5602,77);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14309,6 +14310,7 @@ INSERT INTO "decisions" VALUES(545,'2026-12-02T16:51:24','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(546,'2026-12-02T16:51:24','PRE_MATCH_24H','https://www.hln.be/primera-division/thibaut-courtois-uiteraard-in-doel-bij-real-madrid-kan-de-koninklijke-profiteren-van-onderling-duel-tussen-barcelona-en-atletico-madrid~a92a87bd/','HLN','Thibaut Courtois uiteraard in doel bij Real Madrid: kan de Koninklijke ‘profiteren’ van onderling duel tussen Barcelona en Atlético Madrid?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(547,'2026-12-02T16:51:24','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/es-oficial-rudiger-camavinga-arda-guler-enganche-titulares-contra-real-sociedad_347350_102.html','Defensa Central','Es oficial: Rüdiger, Camavinga y Arda Güler de enganche, titulares contra la Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(548,'2026-12-02T16:56:04','PRE_MATCH_24H','https://www.footmercato.net/a6903573817804069379-real-sociedad-real-madrid-les-compositions-officielles','Foot Mercato','Real Sociedad - Real Madrid : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(549,'2026-12-02T17:06:04','PRE_MATCH_24H','https://www.managingmadrid.com/116192/real-sociedad-vs-real-madrid-2026-la-liga-live-online-stream','Managing Madrid','CONFIRMED lineups: Real Sociedad vs Real Madrid, 2026 La Liga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40227,4 +40229,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/thibaut-courtois-u
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-rudiger-camavinga-arda-guler-enganche-titulares-contra-real-sociedad_347350_102.html','Es oficial: Rüdiger, Camavinga y Arda Güler de enganche, titulares contra la Real Sociedad','2026-12-02T16:51:24');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026','Once inicial del Real Madrid frente a la Real Sociedad','2026-12-02T16:51:43');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6903573817804069379-real-sociedad-real-madrid-les-compositions-officielles','Real Sociedad - Real Madrid : les compositions officielles','2026-12-02T16:56:04');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116192/real-sociedad-vs-real-madrid-2026-la-liga-live-online-stream','CONFIRMED lineups: Real Sociedad vs Real Madrid, 2026 La Liga','2026-12-02T17:06:04');
 COMMIT;
