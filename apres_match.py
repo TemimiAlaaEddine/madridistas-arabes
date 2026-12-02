@@ -20,11 +20,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import fanatique
+from calendrier import lire_direct
+from conference import MATCH_LONG
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
 BASE = Path(__file__).parent
 SUIVI = BASE / "suivi_matchs.json"
 ATTENTE = timedelta(hours=2, minutes=30)  # coup d'envoi + 2 h 30 : match fini, stats publiées
+APRES_FIN = timedelta(minutes=35)  # fin réelle vue par le suivi du match + 35 min : stats publiées
 ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
 OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
@@ -45,10 +48,16 @@ def cle(m):
     return f"{m['match']} | {m['debut'][:10]}"
 
 
-def moment(m):
-    """Quand lancer l'analyse (UTC) : coup d'envoi + 2 h 30, ou 23 h 30 UTC le jour même si l'heure n'est pas fixée."""
+def moment(m, direct=None):
+    """Quand lancer l'analyse (UTC) : coup d'envoi + 2 h 30, ou 23 h 30 UTC le jour même si l'heure n'est pas fixée.
+    Prolongation (direct.json du suivi du match) : pas avant la fin vue + 35 min ; suivi pas fini, coup d'envoi + MATCH_LONG
+    (suivi planté), comme conference.a_lancer."""
     d = datetime.fromisoformat(m["debut"])
-    return (d if m["heure_fixee"] else d.replace(hour=21, minute=0)) + ATTENTE
+    t = (d if m["heure_fixee"] else d.replace(hour=21, minute=0)) + ATTENTE
+    s = (direct or {}).get(m["debut"]) or {}
+    if s.get("fin_a"):
+        return max(t, datetime.fromisoformat(s["fin_a"]) + APRES_FIN)
+    return max(t, d + MATCH_LONG) if s and not s.get("fini") else t
 
 
 def date_madrid(m):
@@ -56,12 +65,13 @@ def date_madrid(m):
     return (heure_madrid(d) if m["heure_fixee"] else d).date().isoformat()
 
 
-def a_analyser(matchs, suivi, utc):
+def a_analyser(matchs, suivi, utc, direct=None):
     """Matchs finis depuis moins de 2 jours, pas encore analysés, moins de 3 essais, dernier essai il y a 30 min au moins."""
     def pret(s):
         return not s.get("fait") and s.get("essais", 0) < ESSAIS and (
             "dernier" not in s or utc - datetime.fromisoformat(s["dernier"]) >= ESPACEMENT)
-    return [m for m in matchs if utc - timedelta(days=2) < moment(m) <= utc and pret(suivi.get(cle(m), {}))]
+    direct = lire_direct() if direct is None else direct
+    return [m for m in matchs if utc - timedelta(days=2) < moment(m, direct) <= utc and pret(suivi.get(cle(m), {}))]
 
 
 def tweets_du_fichier(texte):

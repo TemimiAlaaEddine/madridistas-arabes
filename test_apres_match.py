@@ -9,6 +9,15 @@ osasuna = {"match": "Real Madrid vs Osasuna", "debut": "2026-12-13T00:00:00", "h
 matchs = [celta, psv, osasuna]
 
 assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 15)) == [], "trop tôt (2 h 15 après le coup d'envoi)"
+# prolongation : le suivi du match (direct.json) n'a pas vu la fin, ou l'a vue tard
+_long = {"2026-11-21T20:00:00": {"cles": ["début"], "fini": False}}
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 30), _long) == [], "suivi pas fini : prolongation en cours"
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 30), _long) == [celta], "suivi planté : coup d'envoi + 3 h 30"
+_fin = {"2026-11-21T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-21T22:50:00"}}
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 0), _fin) == [], "fin à 22:50 : pas avant 23:25"
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 25), _fin) == [celta]
+_tot = {"2026-11-21T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-21T21:50:00"}}
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 15), _tot) == [], "fin normale : jamais avant 2 h 30"
 assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 30)) == [celta]
 assert a.a_analyser(matchs, {a.cle(celta): {"fait": True, "essais": 1}}, datetime(2026, 11, 21, 23)) == [], "déjà fait"
 assert a.a_analyser(matchs, {a.cle(celta): {"fait": False, "essais": 3}}, datetime(2026, 11, 21, 23)) == [], "3 essais au plus"

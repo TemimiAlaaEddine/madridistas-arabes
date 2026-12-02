@@ -448,7 +448,7 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
     suivi = etat.setdefault(debut, {"cles": [], "fini": False})
     e = id_match = None
     avant, incidents, pause_faite, lire_statut = None, [], False, True
-    while horloge() < t0 + timedelta(hours=2, minutes=45) and not suivi["fini"]:
+    while horloge() < t0 + timedelta(hours=3, minutes=15) and not suivi["fini"]:  # prolongation et tirs au but : ~2 h 50
         h = horloge().strftime("%H:%M:%S")
         try:
             if id_match is None:
