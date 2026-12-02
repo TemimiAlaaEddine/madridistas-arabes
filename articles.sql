@@ -67,7 +67,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T01','sonnet',1,4336,157);
 INSERT INTO "appels_claude" VALUES('2026-12-02T04','sonnet',4,26372,520);
 INSERT INTO "appels_claude" VALUES('2026-12-02T05','sonnet',2,17878,3444);
 INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
-INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',4,26011,4630);
+INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14077,6 +14077,7 @@ INSERT INTO "decisions" VALUES(470,'2026-12-02T07:01:28','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(471,'2026-12-02T07:01:28','PRE_MATCH_24H','https://defensacentral.com/baloncesto/nick-smith-solo-provoca-12-faltas-por-partido-en-euroliga-esta-muy-lejos-maledon-feliz-campazzo_347307_102.html','Defensa Central','Nick Smith solo provoca 1,2 faltas por partido en Euroliga y está muy lejos de Maledon, Feliz y Campazzo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(472,'2026-12-02T07:36:02','PRE_MATCH_24H','https://as.com/futbol/videos/carreno-no-da-credito-cuando-le-cuentan-la-explicacion-que-da-el-cta-a-por-que-solo-mostraron-una-toma-a-soto-grado-en-el-var-f202612-v/','AS','Carreño no da crédito cuando le cuentan la explicación que da el CTA a por qué solo mostraron una toma a Soto Grado en el VAR','opinion',1,0,1,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 0, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(473,'2026-12-02T07:46:10','PRE_MATCH_24H','https://as.com/futbol/videos/neymar-desvela-como-se-rompio-su-relacion-con-mbappe-en-el-psg-f202612-v/','AS','Neymar desvela cómo se rompió su relación con Mbappé en el PSG',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(474,'2026-12-02T07:51:16','PRE_MATCH_24H','https://www.hln.be/voetbal/hoeft-club-brugge-vanuit-italie-geen-winteroffensief-te-vrezen-voor-nicolo-tresoldi-ac-milan-richt-pijlen-in-januari-op-real-spits-endrick~a42e00ca/','HLN','Hoeft Club Brugge vanuit Italië geen winteroffensief te vrezen voor Nicolò Tresoldi? “AC Milan richt pijlen in januari op Real-spits Endrick”','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
