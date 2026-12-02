@@ -79,7 +79,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T15','sonnet',9,73722,9260);
 INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
-INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',8,56770,1559);
+INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13766,6 +13766,11 @@ INSERT INTO "articles" VALUES(1171,'2026-12-02T17:28:53','actus','بوبا يه�
 وأقرّ بوبا بأن مبابي لاعب كبير جدًا، لكنه قال: «أعتقد أنه جبان». وفي نظره، تنكّر اللاعب لأصوله يقول الكثير عن عقليته. وذكّر بأن مبابي من أصول كاميرونية وجزائرية، ومن بوندي في الضاحية 93، وأنه كان يأمل أن يجد فيه من يمثّل أبناء هذه الأحياء ويتكلم باسمهم عندما يلزم الأمر.
 
 ويأخذ عليه أنه لا يتحدث أبدًا عن الجزائر، بلد جدّيه من جهة الأم، حتى إن هناك من لا يعرف أنه جزائري. ويتذكر أنه لم ينشر ولو تغريدة لتهنئة الجزائر بعد تتويجها بكأس إفريقيا 2019. ويستغرب أن يقترب لاعب من سن الثلاثين دون أن يزور الجزائر، وهي على بعد ساعتين بالطائرة الخاصة، ويصف ذلك بأنه «غير واقعي بالكامل».','Maxime Barbaud','ماكسيم باربو','Foot Mercato','fr','https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','Booba cartonne Kylian Mbappé sur ses origines algériennes','info','["mbappe"]','','','','قال بوبا إن مبابي لاعب كبير جدًا، لكنه يرى أنه جبان لأنه لا يتحدث عن أصوله الجزائرية','[]','{"fr": "Booba tacle à nouveau Mbappé sur ses origines algériennes", "en": "Booba takes aim at Mbappé again over his Algerian roots", "es": "Booba vuelve a cargar contra Mbappé por sus orígenes argelinos"}','https://assets-fr.imgfoot.com/media/cache/1200x675/kylian-mbappe-2627-7.jpg','[]');
+INSERT INTO "articles" VALUES(1172,'2026-12-02T19:52:10','tactique','غولر يقود ريال مدريد إلى 0-4 في أنويتا بشوط ثانٍ كاسح','جاء الفوز على ريال سوسييداد ردًّا قويًّا بعد شكوك مباراة ألافيس، وقرّب الفريق أكثر من صدارة الليغا. وفي نظر الصحيفة، كان اللاعب التركي هو الذي ضبط إيقاع الشوط الثاني.','اختبار أنويتا كان يبدو فخًّا لريال مدريد بعد الشكوك التي تركتها مباراة ألافيس، لكنه انتهى بفوز كبير 0-4. هكذا وصفت صحيفة «إل إسبانيول» الليلة، معتبرة أن الفريق الملكي خرج من سان سيباستيان بثلاث نقاط تشدّ سباق الصدارة إلى أقصاه، بعد شوط ثانٍ اجتاح فيه ريال سوسييداد.
+
+التحوّل بعد الاستراحة حمل، في نظر الصحيفة، توقيع أردا غولر. فقد مرّر كرة الركنية التي انتهت عند روديغر ليوسّع الفارق، ثم سدّد ركلة حرة بديعة تركت ريميرو في مكانه، ثم أرسل كرة في المساحة إلى فينيسيوس ليحسم المباراة بهجمة مرتدة. وقبل ذلك، كسر ديوماندي التوازن بجرأته وصنع هدف كامافينغا، وفتح الباب أمام النتيجة الكبيرة. وفي الشوط الأول كاد ريميرو يُبعد تسديدة فينيسيوس وكرة مبابي، وكاد ديوماندي يسجّل قبل أن يُنقذ خون مارتن الموقف على خط المرمى.
+
+وتشدّد الصحيفة على أن هذا الاستعراض الهجومي قام على صلابة دفاعية كاملة. فريق ريال سوسييداد معتاد على صناعة الفرص بكثرة، لكن ريال مدريد لم يمنحه شيئًا في منطقته، وقطع عليه طرق الإبداع وحصر خطره في أضيق الحدود.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','Güler ilumina a un Real Madrid que aniquila a la Real Sociedad en la segunda parte para apretar la lucha por el liderato','info','["guler", "camavinga", "diomande", "rudiger", "vinicius", "mbappe", "tchouameni", "huijsen"]','','','','لم يمنح ريال مدريد خصمه شيئًا في منطقته، وجاء الاكتساح في الشوط الثاني بتوقيع غولر','[]','{"fr": "Güler brille et le Real Madrid s''impose 4-0 à Anoeta", "en": "Güler shines as Real Madrid win 4-0 at Anoeta", "es": "Güler brilla y el Real Madrid golea 0-4 en Anoeta"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11416459.jpg?p=f:jpeg/w:1706/h:960&h=gMBZK0zs','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14343,6 +14348,11 @@ INSERT INTO "decisions" VALUES(571,'2026-12-02T19:31:32','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(572,'2026-12-02T19:36:33','LIVE_MATCH','https://www.hln.be/primera-division/live-het-wordt-een-ware-afstraffing-voor-sociedad-vinicius-legt-de-vierde-treffer-voor-real-madrid-in-doel~a92a87bd/','HLN','LIVE. Het wordt een ware afstraffing voor Sociedad: Vinicius legt de vierde treffer voor Real Madrid in doel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(573,'2026-12-02T19:46:13','LIVE_MATCH','https://www.footmercato.net/a901698693764461115-real-madrid-le-magnifique-coup-franc-darda-guler-face-a-la-real-sociedad','Foot Mercato','Real Madrid : le magnifique coup franc d’Arda Güler face à la Real Sociedad','info',1,1,2,2,1,3,'PUBLISH','urgent pendant le match','garde');
 INSERT INTO "decisions" VALUES(574,'2026-12-02T19:51:48','LIVE_MATCH','https://as.com/futbol/videos/como-reventar-un-partido-en-un-momento-absolutamente-tremendo-lo-que-se-invento-diomande-f202612-v/','AS','Cómo reventar un partido en un momento: absolutamente tremendo lo que se inventó Diomande',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(575,'2026-12-02T19:56:13','LIVE_MATCH','https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','El Español','Güler ilumina a un Real Madrid que aniquila a la Real Sociedad en la segunda parte para apretar la lucha por el liderato','info',2,2,3,3,1,3,'PUBLISH','urgent pendant le match','garde');
+INSERT INTO "decisions" VALUES(576,'2026-12-02T19:56:13','LIVE_MATCH','https://www.footmercato.net/a2949530068286649722-liga-le-real-madrid-ecrase-la-sociedad-avec-un-vinicius-jr-buteur','Foot Mercato','Liga : le Real Madrid écrase la Sociedad avec un Vinicius Jr buteur',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(577,'2026-12-02T19:56:13','LIVE_MATCH','https://www.hln.be/primera-division/een-zorgeloze-avond-voor-real-madrid-en-thibaut-courtois-de-koninklijke-deelt-pandoering-uit-op-bezoek-bij-real-sociedad~a92a87bd/','HLN','Een zorgeloze avond voor Real Madrid en Thibaut Courtois: de ‘Koninklijke’ deelt pandoering uit op bezoek bij Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(578,'2026-12-02T19:56:13','LIVE_MATCH','https://www.vi.nl/nieuws/real-madrid-loopt-na-stroeve-start-over-real-sociedad-heen','Voetbal International','Real Madrid loopt na stroeve start over Real Sociedad heen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(579,'2026-12-02T19:56:13','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/02/real-sociedad-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Cadena SER','Real Sociedad - Real Madrid: resumen, resultado y goles del partido de la jornada 14 de LaLiga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14429,6 +14439,7 @@ INSERT INTO "faits" VALUES(81,1092,'2026-11-30T22:11:48','Ferland Mendy est reve
 INSERT INTO "faits" VALUES(82,1112,'2026-12-01T12:16:33','Tchouaméni et Brahim Díaz ont récemment prolongé leur contrat avec le Real Madrid.');
 INSERT INTO "faits" VALUES(83,1138,'2026-12-01T21:26:44','Aurélien Tchouaméni a vu sa prolongation de contrat jusqu''en 2032 annoncée officiellement par le Real Madrid.');
 INSERT INTO "faits" VALUES(84,1141,'2026-12-01T23:41:35','Rodrygo est blessé depuis mars 2026 (match contre Getafe) ; Mourinho n''attend pas son retour en Liga avant la fin de 2026.');
+INSERT INTO "faits" VALUES(85,1172,'2026-12-02T19:56:45','2 décembre 2026 : Real Sociedad 0-4 Real Madrid en Liga ; Camavinga, Rüdiger, Güler et Vinicius ont marqué.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15202,6 +15213,7 @@ INSERT INTO "liens_x" VALUES('12360261','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12360646','https://x.com/ElMadridistAlaa/status/2128157854003761644','2026-12-02T16:02:26.714Z');
 INSERT INTO "liens_x" VALUES('12361599','https://x.com/ElMadridistAlaa/status/2128170288261316637','2026-12-02T16:51:51.225Z');
 INSERT INTO "liens_x" VALUES('12362520','https://x.com/ElMadridistAlaa/status/2128180397855199532','2026-12-02T17:32:01.492Z');
+INSERT INTO "liens_x" VALUES('12365155','https://x.com/ElMadridistAlaa/status/2128216851658535214','2026-12-02T19:56:52.837Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16007,6 +16019,7 @@ INSERT INTO "page_facebook" VALUES(1168,'2026-12-02T15:42:14','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1169,'2026-12-02T16:02:28','1443899325477551_122118395991544862');
 INSERT INTO "page_facebook" VALUES(1170,'2026-12-02T16:51:53','1443899325477551_122118408723544862');
 INSERT INTO "page_facebook" VALUES(1171,'2026-12-02T17:32:02','1443899325477551_122118417051544862');
+INSERT INTO "page_facebook" VALUES(1172,'2026-12-02T19:56:55','1443899325477551_122118469929544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37483,6 +37496,22 @@ INSERT INTO "posts" VALUES(1171,'📰 خبر | فوت ميركاتو | بوبا 
 
 #مبابي #ريال_مدريد','✍️ ماكسيم باربو | Foot Mercato
 🔗 المصدر: https://www.footmercato.net/a2313144624727472479-booba-cartonne-kylian-mbappe-sur-ses-origines-algeriennes','immédiat','2026-12-02T17:31:53','12362520','2026-12-02T17:32:00');
+INSERT INTO "posts" VALUES(1172,'🧠 قراءة | إل إسبانيول | غولر يحوّل أنويتا إلى استعراض ملكي
+
+0-4 في سان سيباستيان، وشوط ثانٍ كاسح حمل توقيع اللاعب التركي.
+
+في نظر الصحيفة، بدأت العاصفة مع ديوماندي: جرأته في المراوغة فتحت الطريق، ومرّر كرة متقنة قابلها كامافينغا بتسديدة في الشباك فسجّل الهدف الأول.
+
+بعدها جاء دور غولر. مرّر كرة الركنية التي انتهت عند روديغر، ثم سدّد ركلة حرة تركت ريميرو جامدًا في مكانه.
+
+ولم ينتهِ الأمر هنا، فقد أرسل كرة في المساحة إلى فينيسيوس ليحسم المباراة بهجمة مرتدة.
+
+والأهم أن هذا الاستعراض قام على صلابة دفاعية. ريال سوسييداد معتاد على صناعة الفرص بكثرة، لكن ريال مدريد لم يمنحه شيئًا في منطقته وقطع عليه طرق الإبداع.
+
+النتيجة: ثلاث نقاط تشدّ سباق الصدارة إلى أقصاه.
+
+#ريال_سوسييداد_ريال_مدريد #الليغا','📰 El Español
+🔗 المصدر: https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','immédiat','2026-12-02T19:56:45','12365155','2026-12-02T19:56:51');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -37503,6 +37532,7 @@ CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefull
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-28T20:00:00','2026-11-28T21:56:34','Ended','1-2',NULL);
+INSERT INTO "suivi_match" VALUES('2026-12-02T18:00:00','2026-12-02T19:57:00','Ended','0-4',NULL);
 CREATE TABLE tweets_match (debut TEXT, cle TEXT, typefully TEXT, PRIMARY KEY (debut, cle));
 INSERT INTO "tweets_match" VALUES('2026-11-28T20:00:00','fin','12264112');
 CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT, PRIMARY KEY (jour, journal));
@@ -40300,4 +40330,9 @@ INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-boeken-toe-vo
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-het-wordt-een-ware-afstraffing-voor-sociedad-vinicius-legt-de-vierde-treffer-voor-real-madrid-in-doel~a92a87bd/','LIVE. Het wordt een ware afstraffing voor Sociedad: Vinicius legt de vierde treffer voor Real Madrid in doel','2026-12-02T19:36:33');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a901698693764461115-real-madrid-le-magnifique-coup-franc-darda-guler-face-a-la-real-sociedad','Real Madrid : le magnifique coup franc d’Arda Güler face à la Real Sociedad','2026-12-02T19:46:22');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/como-reventar-un-partido-en-un-momento-absolutamente-tremendo-lo-que-se-invento-diomande-f202612-v/','Cómo reventar un partido en un momento: absolutamente tremendo lo que se inventó Diomande','2026-12-02T19:51:48');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2949530068286649722-liga-le-real-madrid-ecrase-la-sociedad-avec-un-vinicius-jr-buteur','Liga : le Real Madrid écrase la Sociedad avec un Vinicius Jr buteur','2026-12-02T19:56:13');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/een-zorgeloze-avond-voor-real-madrid-en-thibaut-courtois-de-koninklijke-deelt-pandoering-uit-op-bezoek-bij-real-sociedad~a92a87bd/','Een zorgeloze avond voor Real Madrid en Thibaut Courtois: de ‘Koninklijke’ deelt pandoering uit op bezoek bij Real Sociedad','2026-12-02T19:56:13');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-loopt-na-stroeve-start-over-real-sociedad-heen','Real Madrid loopt na stroeve start over Real Sociedad heen','2026-12-02T19:56:13');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/real-sociedad-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-cadena-ser/','Real Sociedad - Real Madrid: resumen, resultado y goles del partido de la jornada 14 de LaLiga','2026-12-02T19:56:13');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261202/guler-ilumina-real-madrid-aniquila-sociedad-segunda-parte-apretar-lucha-liderato/1003744481507_0.html','Güler ilumina a un Real Madrid que aniquila a la Real Sociedad en la segunda parte para apretar la lucha por el liderato','2026-12-02T19:56:45');
 COMMIT;
