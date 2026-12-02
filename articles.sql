@@ -80,7 +80,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T16','sonnet',8,69650,6591);
 INSERT INTO "appels_claude" VALUES('2026-12-02T17','sonnet',10,79025,4005);
 INSERT INTO "appels_claude" VALUES('2026-12-02T18','sonnet',12,97327,1869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T19','sonnet',10,78559,5474);
-INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',14,139953,27614);
+INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',15,145846,27993);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14445,6 +14445,8 @@ INSERT INTO "decisions" VALUES(632,'2026-12-02T20:31:39','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(633,'2026-12-02T20:36:28','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/mourinho-rescata-gatos-han-asustado-querian-acabar-trabajo.html','Marca','Mourinho rescata a los gatos: "Se han asustado y querían acabar el trabajo"','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde');
 INSERT INTO "decisions" VALUES(634,'2026-12-02T20:36:28','POST_MATCH_24H','https://cadenaser.com/euskadi/2026/12/02/la-real-recibe-una-goleada-sonrojante-del-real-madrid-en-anoeta-0-4-radio-san-sebastian/','Cadena SER','La Real recibe una goleada sonrojante del Real Madrid en Anoeta (0-4)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(635,'2026-12-02T20:41:31','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/analisis-partido-diomande-contra-real-sociedad-80-minutos-jugados-3-regates-completados-disparo-puerta-en-buen-partido-centrocampista-madrid_347362_102.html','Defensa Central','Análisis del partido de Diomande contra la Real Sociedad: 80 minutos jugados, 3 regates completados y un disparo a puerta en un buen partido del centrocampista del Madrid','opinion',1,1,2,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(636,'2026-12-02T20:51:14','POST_MATCH_24H','https://www.marca.com/radio/2026/12/02/gonzalez-fuertes-carga-mourinho-ver-veces-acaba-banquillo-sanchez-martinez.html','Marca','González Fuertes carga contra Mourinho: "A ver cuántas veces acaba en el banquillo con Sánchez Martínez…"','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(637,'2026-12-02T20:51:14','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/mourinho-explota-por-la-sancion-a-bellingham-hoy-ha-estado-en-la-carcel-sin-ser-culpable-cadena-ser/','Cadena SER','Mourinho explota por la sanción a Bellingham: "Jude ha estado en la cárcel sin ser culpable"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -37679,7 +37681,7 @@ INSERT INTO "posts" VALUES(1177,'🧠 قراءة | خافيير سيّيس - آ�
 الأهم عنده أن أمام مورينيو بدائل تكبر، وهو يوسّع أوراقه.
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خافيير سيّيس | AS
-🔗 المصدر: https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
+🔗 المصدر: https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','file','2026-12-02T20:32:49','12366211','2026-12-02T20:51:23');
 INSERT INTO "posts" VALUES(1178,'🔥 نقاش | سانتياغو سيغيرو - ماركا | هل كان مورينيو محقًا في الصبر على فينيسيوس؟
 
 لا لاعب في العالم يتعرض لملاحقة مثله، في نظر سيغيرو. وبداية الموسم السيئة فتحت الباب لنظريات غريبة.
@@ -37695,7 +37697,7 @@ INSERT INTO "posts" VALUES(1178,'🔥 نقاش | سانتياغو سيغيرو -
 ويذهب سيغيرو أبعد من ذلك: ربما لم يكن جاهزًا بدنيًا وبدأ يستعيد جاهزيته، فهو إنسان له حياة خارج الملعب. حقيبته الأثقل، وهو الآن يبدأ بالتخفف منها.
 
 ما رأيكم؟ 👇','✍️ سانتياغو سيغيرو | Marca
-🔗 المصدر: https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','file','2026-12-02T20:32:49','12366212','2026-12-02T20:51:29');
 INSERT INTO "posts" VALUES(1179,'🧠 قراءة | خوان إغناسيو غارسيا-أوتشوا - ماركا | غولر منارة مدريد: بصمته على ثلاثة أهداف
 
 بعد عرض أنويتا، يرجّح غارسيا-أوتشوا أن يفكر مورينيو مرتين قبل سحب غولر مجددًا.
@@ -37714,7 +37716,7 @@ INSERT INTO "posts" VALUES(1179,'🧠 قراءة | خوان إغناسيو غا�
 ثم أراح مورينيو مبابي، ودخل إسبي ثماني دقائق بلا فرص.
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
-🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','a_envoyer','2026-12-02T20:32:49',NULL,NULL);
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','file','2026-12-02T20:32:49','12366219','2026-12-02T20:51:35');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40567,4 +40569,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/vo
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/02/la-real-recibe-una-goleada-sonrojante-del-real-madrid-en-anoeta-0-4-radio-san-sebastian/','La Real recibe una goleada sonrojante del Real Madrid en Anoeta (0-4)','2026-12-02T20:36:28');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/mourinho-rescata-gatos-han-asustado-querian-acabar-trabajo.html','Mourinho rescata a los gatos: "Se han asustado y querían acabar el trabajo"','2026-12-02T20:36:37');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/analisis-partido-diomande-contra-real-sociedad-80-minutos-jugados-3-regates-completados-disparo-puerta-en-buen-partido-centrocampista-madrid_347362_102.html','Análisis del partido de Diomande contra la Real Sociedad: 80 minutos jugados, 3 regates completados y un disparo a puerta en un buen partido del centrocampista del Madrid','2026-12-02T20:41:31');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/gonzalez-fuertes-carga-mourinho-ver-veces-acaba-banquillo-sanchez-martinez.html','González Fuertes carga contra Mourinho: "A ver cuántas veces acaba en el banquillo con Sánchez Martínez…"','2026-12-02T20:51:14');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/mourinho-explota-por-la-sancion-a-bellingham-hoy-ha-estado-en-la-carcel-sin-ser-culpable-cadena-ser/','Mourinho explota por la sanción a Bellingham: "Jude ha estado en la cárcel sin ser culpable"','2026-12-02T20:51:14');
 COMMIT;
