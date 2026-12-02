@@ -73,7 +73,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
 INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',6,38589,3882);
 INSERT INTO "appels_claude" VALUES('2026-12-02T12','sonnet',8,64676,8427);
-INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',5,42347,5487);
+INSERT INTO "appels_claude" VALUES('2026-12-02T13','sonnet',7,60877,5995);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14207,6 +14207,7 @@ INSERT INTO "decisions" VALUES(514,'2026-12-02T13:11:19','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(515,'2026-12-02T13:11:19','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/confirmado-comite-apelacion-rechaza-recurso-real-madrid-bellingham-no-jugara-en-anoeta_347338_102.html','Defensa Central','Confirmado: el Comité de Apelación rechaza el recurso del Real Madrid y Bellingham no jugará en Anoeta',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(516,'2026-12-02T13:16:12','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/02/bellingham-queda-fuera.html','Marca','Bellingham se queda fuera',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(517,'2026-12-02T13:16:12','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/jude-bellingham-tampoco-recibe-el-indulto-de-apelacion-y-cumplira-sancion-en-anoeta-cadena-ser/','Cadena SER','Jude Bellingham tampoco recibe el indulto de Apelación y cumplirá sanción en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(518,'2026-12-02T13:36:04','PRE_MATCH_24H','https://www.vi.nl/nieuws/witsel-kritisch-op-plan-van-speciaal-geval-courtois-voor-mij-kan-dat-niet','Voetbal International','Witsel kritisch op plan van ''speciaal geval'' Courtois: ''Voor mij kan dat niet''','info',1,0,1,0,1,3,'IGNORE','déjà publiée','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39946,4 +39947,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/confir
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/02/terzic-vuelve-a-cruzarse-con-el-real-madrid-dos-anos-y-medio-despues-de-wembley-radio-bilbao/','Terzic vuelve a cruzarse con el Real Madrid dos años y medio después de Wembley','2026-12-02T13:11:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/02/bellingham-queda-fuera.html','Bellingham se queda fuera','2026-12-02T13:16:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/jude-bellingham-tampoco-recibe-el-indulto-de-apelacion-y-cumplira-sancion-en-anoeta-cadena-ser/','Jude Bellingham tampoco recibe el indulto de Apelación y cumplirá sanción en Anoeta','2026-12-02T13:16:12');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/witsel-kritisch-op-plan-van-speciaal-geval-courtois-voor-mij-kan-dat-niet','Witsel kritisch op plan van ''speciaal geval'' Courtois: ''Voor mij kan dat niet''','2026-12-02T13:36:11');
 COMMIT;
