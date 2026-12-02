@@ -70,7 +70,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T06','sonnet',4,26212,4555);
 INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
-INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',2,9665,98);
+INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',4,28287,4204);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13641,6 +13641,11 @@ INSERT INTO "articles" VALUES(1153,'2026-12-02T09:49:17','debats','«مملّ ج
 يتفق روميرو مع مورينيو ومع النبرة التي اعتمدها في مؤتمره الصحفي قبل مواجهة ريال سوسيداد، ويرى أن لقطة بيلينغهام أمام ألافيس ليست ضربة جزاء. لذلك يعتبر الطرد سليمًا إذا رأى الحكم أن اللاعب تمثّل السقوط. وكان سوتو غرادو قد احتسب الجزاء أولًا والنتيجة 1-2، ثم تراجع بعد نداء من الـVAR وطرد اللاعب بإنذار ثانٍ. رفضت اللجنة طعن النادي، ويبدو أن اللاعب الإنجليزي سيغيب عن مباراة ريال سوسيداد.
 
 في نظره، سيكون من الخطأ أن يواصل ريال مدريد التركيز على التحكيم بدل اللعب، وعلى الفارق الذي ما زال يفصله عن برشلونة وأتلتيكو مدريد. وفي المقابل نقل برنامج «إل لارغيرو» عن مصادر في لجنة التحكيم أن اللقطة ليست جزاءً، وأن فيغيروا فاسكيز أصاب حين نبّه الحكم. وبحسب هيكتور غونزاليس، اعتُمدت خمس أو ست كاميرات صالحة من أصل 20 في البرنابيو، وعُرضت أفضل لقطة على الحكم.','Antonio Romero','أنطونيو روميرو','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','resume','["bellingham", "mourinho"]','كادينا سير','','','سيكون من الخطأ أن يواصل ريال مدريد التركيز على التحكيم بدل اللعب والفارق مع برشلونة وأتلتيكو','[]','{"fr": "Antonio Romero : « Le Real Madrid ferait mieux de regarder l''écart avec le Barça et l''Atlético que l''arbitrage »", "en": "Antonio Romero: Real Madrid should focus on the gap to Barça and Atlético, not on refereeing", "es": "Antonio Romero: el Real Madrid haría mal en centrarse en el arbitraje y no en la diferencia con Barça y Atlético"}','https://cadenaser.com/resizer/v2/AUNDJTW72FCPNABGNVFZXKRQCY.jpg?auth=c061ca3ddc81ade39105907c87407ce620a08e7e05bdf650ef6a9783819af012&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1154,'2026-12-02T10:26:55','debats','«جبن محض»: إيتورالدي يهاجم لجنة الحكام بسبب لقطة بيلينغهام','اللقطة لم تدخل حلقة «وقت المراجعة»، والحكم السابق يرى أن الاحتماء بخوارزمية الليغا لا يبرّر ذلك.','«التخفّي وراء الذكاء الاصطناعي الخاص بالليغا جبن محض». بهذه العبارة هاجم الحكم السابق إيتورالدي غونساليس، في برنامج «كاروسيل ديبورتيفو» على إذاعة كادينا سير، قرار لجنة الحكام إبعاد لقطة بيلينغهام أمام ألافيس عن «وقت المراجعة».
+
+القصة معروفة: احتسب سوتو غرادو ركلة جزاء للريال، ثم ألغاها بعد العودة إلى تقنية الـVAR وأشهر ثاني بطاقة صفراء للاعب الإنجليزي. وبحسب موقع الاتحاد الإسباني، تختار الليغا اللقطات الست الخاصة بالدرجتين الأولى والثانية عبر نظام ذكاء اصطناعي، وهذه اللقطة لم يخترها النظام.
+
+في نظر إيتورالدي، هذا ليس عذرًا. اللجنة تملك صلاحية اختيار أي لقطة إضافة إلى ما تختاره الليغا، وبعد كل هذا الجدل كان عليها أن تختارها وتشرح المسار كاملًا. أما اللجنة نفسها، فقد قالت لبرنامج «إل لارغيرو» إن غرفة الـVAR تستبعد الكاميرات البعيدة أو المحجوبة، وإنها أبقت على خمس أو ست كاميرات واضحة من أصل 20 في البرنابيو. وترى اللجنة أن الركلة غير صحيحة، وأن فيغيروا باسكيز أصاب حين نبّه سوتو غرادو، وأنه لا توجد ركلة جزاء حتى مع وجود احتكاك.','Iturralde González','إتورالدي غونزاليس','Cadena SER','es','https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','info','["bellingham"]','كاروسيل ديبورتيفو','','','الاحتماء بالذكاء الاصطناعي للّيغا جبن محض، واللجنة تملك صلاحية اختيار اللقطة وشرحها','[{"valeur": "20", "libelle": "كاميرا في البرنابيو"}, {"valeur": "5 أو 6", "libelle": "كاميرات صالحة للدراسة"}]','{"fr": "Iturralde González sur l''action de Bellingham : « s''abriter derrière l''IA de la Liga, c''est de la lâcheté »", "en": "Iturralde González on the Bellingham play: hiding behind LaLiga''s AI is \"pure cowardice\"", "es": "Iturralde González sobre la jugada de Bellingham: escudarse en la IA de LaLiga es \"pura cobardía\""}','https://cadenaser.com/resizer/v2/CHCFU5S2RNE2HK54FXT3BZASWE.jpg?auth=8e09906e771cbb70b2a440eca627de0de727b29762f6f79b9cab831a1ea9df69&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14136,6 +14141,8 @@ INSERT INTO "decisions" VALUES(489,'2026-12-02T09:46:00','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(490,'2026-12-02T09:56:02','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','Cadena SER','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(491,'2026-12-02T10:11:01','PRE_MATCH_24H','https://www.managingmadrid.com/116166/real-madrid-announce-squad-for-la-liga-match-against-real-sociedad','Managing Madrid','Real Madrid announce squad for La Liga match against Real Sociedad',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(492,'2026-12-02T10:26:10','PRE_MATCH_24H','https://www.managingmadrid.com/116169/real-sociedad-vs-real-madrid-2026-la-liga-lineups','Managing Madrid','Real Sociedad vs Real Madrid, 2026 La Liga: Predicted lineups',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(493,'2026-12-02T10:31:30','PRE_MATCH_24H','https://www.lagalerna.com/podemos-dejar-de-sufrir-por-la-liga-negreira/','La Galerna','Podemos dejar de sufrir por la Liga Negreira','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
+INSERT INTO "decisions" VALUES(494,'2026-12-02T10:31:30','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Cadena SER','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -14977,6 +14984,7 @@ INSERT INTO "liens_x" VALUES('12350931','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12351610','https://x.com/ElMadridistAlaa/status/2128062895955296256','2026-12-02T09:45:10.038Z');
 INSERT INTO "liens_x" VALUES('12351694','https://x.com/ElMadridistAlaa/status/2128063258498416950','2026-12-02T09:46:33.330Z');
 INSERT INTO "liens_x" VALUES('12351891','https://x.com/ElMadridistAlaa/status/2128066904934015393','2026-12-02T10:01:05.469Z');
+INSERT INTO "liens_x" VALUES('12352560','https://x.com/ElMadridistAlaa/status/2128074730095993187','2026-12-02T10:32:08.379Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -15766,6 +15774,7 @@ INSERT INTO "page_facebook" VALUES(1147,'2026-12-02T08:02:20','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1149,'2026-12-02T09:02:22','1443899325477551_122118196857544862');
 INSERT INTO "page_facebook" VALUES(1150,'2026-12-02T09:02:32','1443899325477551_122118197181544862');
 INSERT INTO "page_facebook" VALUES(1152,'2026-12-02T09:46:36','1443899325477551_122118224313544862');
+INSERT INTO "page_facebook" VALUES(1154,'2026-12-02T10:32:10','1443899325477551_122118248403544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37021,6 +37030,20 @@ INSERT INTO "posts" VALUES(1153,'🔥 نقاش | أنطونيو روميرو - �
 
 ما رأيكم؟ 👇','✍️ أنطونيو روميرو | Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','file','2026-12-02T09:56:27','12351891','2026-12-02T09:56:40');
+INSERT INTO "posts" VALUES(1154,'🔥 نقاش | إيتورالدي غونساليس - كاروسيل ديبورتيفو | هل تحتمي لجنة الحكام بالذكاء الاصطناعي؟
+
+لقطة بيلينغهام أمام ألافيس لم تدخل «وقت المراجعة». الحكم السابق إيتورالدي غونساليس لا يقبل التبرير.
+
+يقول إيتورالدي: «التخفّي وراء الذكاء الاصطناعي الخاص بالليغا جبن محض». في نظره، اللجنة تملك صلاحية اختيار أي لقطة إضافة إلى ما تختاره الليغا.
+
+ويذهب أبعد من ذلك: ما دام الجدل قد اشتعل، فكان على اللجنة أن تختار اللقطة وتشرح المسار كاملًا.
+
+والخلفية معروفة. سوتو غرادو احتسب ركلة جزاء للريال، ثم ألغاها بعد العودة إلى الـVAR وأشهر ثاني بطاقة صفراء لبيلينغهام.
+
+أما اللجنة، فقالت لبرنامج «إل لارغيرو» إن الـVAR أبقى على خمس أو ست كاميرات واضحة من أصل 20 في البرنابيو. وهي ترى أنه حتى مع وجود احتكاك لن تكون هناك ركلة جزاء.
+
+ما رأيكم؟ 👇','✍️ إتورالدي غونزاليس | Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','immédiat','2026-12-02T10:32:01','12352560','2026-12-02T10:32:06');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39756,4 +39779,7 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/el-real-madrid-haria-muy-mal-en-seguir-centrando-su-atencion-en-el-arbitraje-y-no-en-la-diferencia-de-futbol-con-barca-y-atletico-cadena-ser/','"El Real Madrid haría muy mal en seguir centrando su atención en el arbitraje y no en la diferencia de fútbol con Barça y Atlético"','2026-12-02T09:56:27');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116166/real-madrid-announce-squad-for-la-liga-match-against-real-sociedad','Real Madrid announce squad for La Liga match against Real Sociedad','2026-12-02T10:11:01');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116169/real-sociedad-vs-real-madrid-2026-la-liga-lineups','Real Sociedad vs Real Madrid, 2026 La Liga: Predicted lineups','2026-12-02T10:26:10');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/podemos-dejar-de-sufrir-por-la-liga-negreira/','Podemos dejar de sufrir por la Liga Negreira','2026-12-02T10:31:30');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/iturralde-gonzalez-sobre-la-decision-del-cta-escudarse-en-la-inteligencia-artificial-de-laliga-es-pura-cobardia-cadena-ser/','Iturralde González, sobre la decisión del CTA: "Escudarse en la inteligencia artificial de LaLiga es pura cobardía"','2026-12-02T10:32:01');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Inquietude-ou-simple-coup-de-mou-pourquoi-aurelien-tchouameni-a-ete-remplace-a-la-mi-temps-des-deux-derniers-matches-du-real-madrid/1747798#at_medium=RSS_feeds','Inquiétude ou simple coup de mou : pourquoi Aurélien Tchouaméni a été remplacé à la mi-temps des deux derniers matches du Real Madrid','2026-12-02T10:32:01');
 COMMIT;
