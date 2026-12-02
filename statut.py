@@ -102,10 +102,12 @@ def lire_github(depuis):
     dernier rapport du lundi (santé) ; vides si l'API ne répond pas, avec la raison dans `erreur`."""
     passages, revue, alertes, revues, sante, erreur = [], None, [], [], None, None
     try:
-        for page in range(1, 6):
-            lot = api(f"actions/workflows/mise_a_jour.yml/runs?per_page=100&page={page}&created=%3E%3D{depuis:%Y-%m-%dT%H:%M:%SZ}")["workflow_runs"]
-            passages += lot
-            if len(lot) < 100:
+        # sans le filtre « created » de l'API : il passe par un index en retard (~1 h 30 le 2 déc.), d'où une fausse « panne »
+        borne = f"{depuis:%Y-%m-%dT%H:%M:%SZ}"
+        for page in range(1, 11):  # 2 jours à un passage toutes les 5 min ≈ 6 pages
+            lot = api(f"actions/workflows/mise_a_jour.yml/runs?per_page=100&page={page}")["workflow_runs"]
+            passages += [p for p in lot if p["created_at"] >= borne]
+            if len(lot) < 100 or lot[-1]["created_at"] < borne:
                 break
         revue = (api("actions/workflows/revue_sources.yml/runs?per_page=1")["workflow_runs"] or [None])[0]
         workflows = api("actions/workflows?per_page=100")["workflows"]
