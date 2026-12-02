@@ -71,7 +71,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T07','sonnet',5,30588,4856);
 INSERT INTO "appels_claude" VALUES('2026-12-02T08','sonnet',6,45694,6869);
 INSERT INTO "appels_claude" VALUES('2026-12-02T09','sonnet',13,105805,14970);
 INSERT INTO "appels_claude" VALUES('2026-12-02T10','sonnet',6,38071,4466);
-INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',2,9823,601);
+INSERT INTO "appels_claude" VALUES('2026-12-02T11','sonnet',3,14720,703);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14149,6 +14149,7 @@ INSERT INTO "decisions" VALUES(496,'2026-12-02T10:56:33','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(497,'2026-12-02T11:01:52','PRE_MATCH_24H','https://www.lagalerna.com/pintxos-y-preguntas-antes-de-anoeta/','La Galerna','Pintxos y preguntas antes de Anoeta','opinion',0,1,1,1,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(498,'2026-12-02T11:01:52','PRE_MATCH_24H','https://defensacentral.com/actualidad/estrada-fernandez-reclama-audios-previos-deciden-imagen-van-usar-en-var-en-penalti-bellingham_347322_102.html','Defensa Central','Estrada Fernández reclama los audios previos que deciden la imagen que van a usar en el VAR en el penalti de Bellingham','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(499,'2026-12-02T11:06:15','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261202/cta-esquiva-jugada-bellingham-tiempo-revision-escuda-ia-mantiene-no-penalti/1003744480422_0.html','El Español','El CTA esconde la jugada de Bellingham en ''Tiempo de Revisión'', se escuda en la IA y mantiene que no hay penalti',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(500,'2026-12-02T11:16:19','PRE_MATCH_24H','https://www.hln.be/primera-division/verrader-van-het-land-dat-je-te-eten-geeft-kylian-mbappe-en-liefje-ester-exposito-verwikkeld-in-felle-ruzie-met-populaire-spaanse-streamer~ac91b985/','HLN','“Verrader van het land dat je te eten geeft”: Kylian Mbappé en liefje Ester Expósito verwikkeld in felle ruzie met populaire Spaanse streamer',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -39793,4 +39794,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/barca-atletico-real-soci
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/pintxos-y-preguntas-antes-de-anoeta/','Pintxos y preguntas antes de Anoeta','2026-12-02T11:01:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/estrada-fernandez-reclama-audios-previos-deciden-imagen-van-usar-en-var-en-penalti-bellingham_347322_102.html','Estrada Fernández reclama los audios previos que deciden la imagen que van a usar en el VAR en el penalti de Bellingham','2026-12-02T11:01:52');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261202/cta-esquiva-jugada-bellingham-tiempo-revision-escuda-ia-mantiene-no-penalti/1003744480422_0.html','El CTA esconde la jugada de Bellingham en ''Tiempo de Revisión'', se escuda en la IA y mantiene que no hay penalti','2026-12-02T11:06:15');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/verrader-van-het-land-dat-je-te-eten-geeft-kylian-mbappe-en-liefje-ester-exposito-verwikkeld-in-felle-ruzie-met-populaire-spaanse-streamer~ac91b985/','“Verrader van het land dat je te eten geeft”: Kylian Mbappé en liefje Ester Expósito verwikkeld in felle ruzie met populaire Spaanse streamer','2026-12-02T11:16:19');
 COMMIT;
