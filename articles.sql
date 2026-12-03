@@ -96,6 +96,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
+INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',2,21556,2986);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14027,11 +14028,17 @@ INSERT INTO "articles" VALUES(1210,'2026-12-03T12:27:19','debats','14 مواجه
 يسرد لوبيز الحلقات بالترتيب. بدأت بسؤاله عن سبب عدم إعادة ركلة الجزاء في إشبيلية بعد إهدار مبابي، ثم تلميحاته قبل مباراة إلتشي وقبل الديربي، وهجومه الشديد على الحكم أورتيز أرياس بعد الديربي. بعدها جاءت مقاطعته المؤتمر عقب طرد فينيسيوس أمام فياريال، ثم استعارة «القط المختبئ» في 14 أكتوبر، حين عُرف إيقاف فينيسيوس أربع مباريات قبل المباراة بأقل من ساعتين.
 
 آخر الفصول كان في سان سيباستيان، بعد أن أبقت لجنة الاستئناف على عقوبة بيلينغهام. قال مورينيو: «القطط خافت من كثرة الانتصارات المتتالية»، وسأل عن المخرج التلفزيوني ومعيار اختياره للقطات التي يراها حكم الفيديو. وفي رأي لوبيز، بدأ مورينيو شرطيًا طيبًا وانتهى شرطيًا شرسًا، رغم تأكيده أنه يثق في نزاهة كل الحكام.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','De poli bueno... a poli malo','resume','["mourinho", "bellingham", "vinicius", "mbappe"]','','','','بدأ مورينيو شرطيًا طيبًا وانتهى شرطيًا شرسًا، وسبعة أشهر لم تغيّر طبعه','[{"valeur": "14", "libelle": "مواجهة حادة مع الحكام والصحافة"}, {"valeur": "175", "libelle": "يومًا منذ توقيعه مع ريال مدريد"}, {"valeur": "4", "libelle": "مباريات إيقاف فينيسيوس"}]','{"fr": "14 clashs en 175 jours : le Mourinho apaisé n''a duré qu''un été", "en": "14 clashes in 175 days: the calm Mourinho was an illusion", "es": "14 enfrentamientos en 175 días: el Mourinho sereno era un espejismo"}','https://img.asmedia.epimg.net/resizer/v2/KXJCLE2LTJHH3ABRIV4AUTG5PA.JPG?auth=b18bb84b6fe10ad3d78a8b531a9821f871439500370704a9f6275656f605442f&width=1472&height=828&focal=931%2C219','[]');
+INSERT INTO "articles" VALUES(1211,'2026-12-03T13:00:00','tactique','35% فقط من الدقائق: هل بقي لترينت مكان مع مورينيو؟','بعد الفوز على ريال سوسيداد انشغل الجميع بغولر وديوماندي، لكن لاعبًا آخر عاد إلى دكة البدلاء، وشائعات رحيله تكبر في إنجلترا.','بعد الفوز في ملعب «ريالي أرينا» تحدث الجميع عن غولر وديوماندي وكامافينغا وفينيسيوس. أما دييغو مينغوال في «ديفينسا سنترال» فيتوقف عند لاعب غاب عن الصورة: ترينت ألكسندر-أرنولد، الذي لم يلعب مرة أخرى، بينما تتصاعد في إنجلترا أحاديث عن عودته المحتملة إلى الدوري الإنجليزي.
+
+يعتمد مينغوال على الأرقام. في الليغا لعب ترينت 413 دقيقة من أصل 1350 ممكنة بعد 15 جولة، أي 35% فقط. وفي نظره يضعه ذلك في المرتبة الثالثة على الجبهة اليمنى عند مورينيو، فدمفريز لعب 457 دقيقة، وفالفيردي 1104 دقائق، وإن كان جزء كبير منها في الوسط. شارك ترينت أمام إسبانيول ومالاغا وبيتيس وإلتشي وفياريال وبرشلونة وراسينغ وسيلتا فيغو، وجلس احتياطيًا أمام ريال سوسيداد مرتين وأمام رايو فايكانو وأتلتيكو مدريد وإشبيلية وفالنسيا. وأمام ألافيس لم يكن ضمن القائمة أصلًا.
+
+وفي دوري أبطال أوروبا الصورة أسوأ: مباراة واحدة من خمس في مرحلة الدوري، بواقع 79 دقيقة من 450، وكانت أمام إنتر في الجولة الأولى. ويلاحظ مينغوال أنه لعبها في الوسط بسبب الغيابات، أي أنه لم يظهر بعد هذا الموسم في القارة ظهيرًا أيمن. ومن هنا يصف مستقبله في ريال مدريد بأنه مجهول.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','info','["trent", "mourinho", "dumfries", "valverde"]','','','','لعب ترينت 35% فقط من دقائق الليغا مع مورينيو، ومستقبله في ريال مدريد غامض','[{"valeur": "35%", "libelle": "من دقائق الليغا"}, {"valeur": "413", "libelle": "دقيقة من أصل 1350"}, {"valeur": "79", "libelle": "دقيقة من 450 في الأبطال"}]','{"fr": "Trent Alexander-Arnold n''a joué que 35% des minutes de Liga avec Mourinho : quel avenir ?", "en": "Trent Alexander-Arnold has played just 35% of La Liga minutes under Mourinho: what future?", "es": "Trent Alexander-Arnold solo ha jugado el 35% de los minutos en Liga con Mourinho: ¿qué futuro?"}','https://defensacentral.com/uploads/s1/52/00/42/5/arnold-madrid-mourinho-premier.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 10h (2 h)','2026-12-03T09:02:07','POST_MATCH_24H',331,3,7,17,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 12h (2 h)','2026-12-03T11:02:12','POST_MATCH_24H',330,6,6,19,1);
+INSERT INTO "creneaux" VALUES('2026-12-03 14h (2 h)','2026-12-03T13:02:17','POST_MATCH_24H',329,8,5,20,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14741,6 +14748,7 @@ INSERT INTO "decisions" VALUES(703,'2026-12-03T12:31:33','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(704,'2026-12-03T12:31:33','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Cadena SER','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','info',2,1,2,1,0,2,'PUBLISH','information (importance 2, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(705,'2026-12-03T12:36:11','POST_MATCH_24H','https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','AS','De poli bueno... a poli malo','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(706,'2026-12-03T12:36:11','POST_MATCH_24H','https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Voetbal International','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(707,'2026-12-03T13:01:51','POST_MATCH_24H','https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Defensa Central','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15654,6 +15662,7 @@ INSERT INTO "liens_x" VALUES('12380588','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12380918','https://x.com/ElMadridistAlaa/status/2128465527580623044','2026-12-03T12:25:04.595Z');
 INSERT INTO "liens_x" VALUES('12381088','https://x.com/ElMadridistAlaa/status/2128468046427951144','2026-12-03T12:35:05.180Z');
 INSERT INTO "liens_x" VALUES('12381195','https://x.com/ElMadridistAlaa/status/2128469302491939001','2026-12-03T12:40:04.603Z');
+INSERT INTO "liens_x" VALUES('12381876','https://x.com/ElMadridistAlaa/status/2128474940357927231','2026-12-03T13:02:25.966Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16481,6 +16490,7 @@ INSERT INTO "page_facebook" VALUES(1202,'2026-12-03T10:03:02','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1204,'2026-12-03T10:46:37','1443899325477551_122118824373544862');
 INSERT INTO "page_facebook" VALUES(1206,'2026-12-03T11:52:01','1443899325477551_122118852381544862');
 INSERT INTO "page_facebook" VALUES(1207,'2026-12-03T12:06:36','1443899325477551_122118860991544862');
+INSERT INTO "page_facebook" VALUES(1211,'2026-12-03T13:02:28','1443899325477551_122118886047544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -16524,6 +16534,9 @@ INSERT INTO "plan_opinions" VALUES(39,'https://www.marca.com/radio/2026/12/02/go
 INSERT INTO "plan_opinions" VALUES(40,'https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','2026-12-03 12h (2 h)','choisie',5,'Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100');
 INSERT INTO "plan_opinions" VALUES(41,'https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','2026-12-03 12h (2 h)','expirée',NULL,'Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !');
 INSERT INTO "plan_opinions" VALUES(42,'https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','2026-12-03 12h (2 h)','expirée',NULL,'Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut');
+INSERT INTO "plan_opinions" VALUES(43,'https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','2026-12-03 14h (2 h)','choisie',6,'De poli bueno... a poli malo');
+INSERT INTO "plan_opinions" VALUES(44,'https://cadenaser.com/nacional/2026/12/02/dani-garrido-sobre-las-palabras-de-mourinho-decir-que-bellingham-ha-estado-en-la-carcel-creo-que-hay-similes-un-poco-mejores-que-ese-cadena-ser/','2026-12-03 14h (2 h)','expirée',NULL,'Dani Garrido, sobre las palabras de Mourinho: "Decir que Bellingham ha estado en la cárcel... Creo que hay símiles un poco mejores que ese"');
+INSERT INTO "plan_opinions" VALUES(45,'https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','2026-12-03 14h (2 h)','expirée',NULL,'"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -38547,6 +38560,18 @@ INSERT INTO "posts" VALUES(1210,'🔥 نقاش | سيرجيو لوبيز - آس 
 
 ما رأيكم؟ 👇','✍️ سيرجيو لوبيز | AS
 🔗 المصدر: https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','file','2026-12-03T12:36:36','12381195','2026-12-03T12:36:45');
+INSERT INTO "posts" VALUES(1211,'🧠 قراءة | دييغو مينغوال - ديفينسا سنترال | ترينت لعب 35% فقط من دقائق الليغا مع مورينيو
+
+413 دقيقة من أصل 1350 بعد 15 جولة. وغاب عن مباراة سوسيداد مرة أخرى بينما تكبر شائعات عودته إلى إنجلترا.
+
+يرى مينغوال أن هذه الأرقام تجعله الخيار الثالث على الجبهة اليمنى عند مورينيو. دمفريز لعب 457 دقيقة، وفالفيردي 1104 دقائق، وإن كان جزء منها في الوسط.
+
+لعب ترينت أمام إسبانيول ومالاغا وبيتيس وإلتشي وفياريال وبرشلونة وراسينغ وسيلتا. وجلس احتياطيًا أمام سوسيداد مرتين ورايو وأتلتيكو وإشبيلية وفالنسيا، ولم يُستدعَ أمام ألافيس.
+
+لكن الصورة في دوري الأبطال أسوأ: مباراة واحدة من خمس، بواقع 79 دقيقة من 450، وكانت أمام إنتر.
+
+والأهم في نظر مينغوال أنه لعبها في الوسط بسبب الغيابات، ولم يظهر بعد هذا الموسم في القارة ظهيرًا أيمن. لهذا يبقى مستقبله في ريال مدريد غامضًا.','✍️ دييغو مينغوال | Defensa Central
+🔗 المصدر: https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','immédiat','2026-12-03T13:02:17','12381876','2026-12-03T13:02:24');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41475,4 +41500,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-reino-improbable-de-arda-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','2026-12-03T12:32:03');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''','2026-12-03T12:36:11');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','De poli bueno... a poli malo','2026-12-03T12:36:36');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','2026-12-03T13:02:17');
 COMMIT;
