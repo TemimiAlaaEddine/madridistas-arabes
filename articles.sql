@@ -102,7 +102,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
 INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',2,14576,135);
 INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
-INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',4,37994,2689);
+INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14106,6 +14106,16 @@ INSERT INTO "articles" VALUES(1222,'2026-12-03T19:12:38','actus','ديبورتي
 وكان النادي قد أكد قبل ذلك حضور لاعبين بينهم المدرب الحالي لمنتخب الأرجنتين ليونيل سكالوني، الذي لعب ثماني سنوات بقميص ديبورتيفو، إلى جانب فاليرون وباوليتا وكاباديلا ونايبت وغواردادو وغيرهم.
 
 تنطلق المباراة عند 16:30 ضمن يوم احتفالي كامل. أما التذاكر فمجانية لمشتركي ديبورتيفو، وبخمسة يوروهات للجمهور العام.','','','El Español','es','https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','info','[]','','','','ديبورتيفو يعلن تسعة أسماء جديدة في مباراة الأساطير أمام قدامى ريال مدريد يوم 8 ديسمبر في ريازور','[{"valeur": "120", "libelle": "عامًا على تأسيس ديبورتيفو"}, {"valeur": "2-1", "libelle": "فوز ديبورتيفو في برنابيو 2002"}, {"valeur": "5 €", "libelle": "سعر التذكرة للجمهور العام"}]','{"fr": "Deportivo annonce neuf nouveaux noms pour le match de légendes contre le Real Madrid", "en": "Deportivo add nine more names to the legends match against Real Madrid", "es": "El Dépor suma nueve nombres más al partido de leyendas contra el Real Madrid"}','https://s3.elespanol.com/k/imgp/cms/elespanol/7410497.jpg?p=f:jpeg/c:773:435:nowe:104:9/w:1706/h:960&h=ltV5YJtc','[]');
+INSERT INTO "articles" VALUES(1223,'2026-12-03T19:30:00','tactique','إسبي يتفوق على مبابي في معدل الأهداف والتسديدات كل 90 دقيقة','ثلاثة أهداف في 80 دقيقة فقط، لكنّ المقارنة على أساس 90 دقيقة تقلب الصورة. فما الذي تقوله الأرقام عن إسبي ومبابي؟','يرى بورخا دياث في «ديفينسا سنترال» أن المقارنة العادلة بين كارلوس إسبي ومبابي لا تقوم على عدد الأهداف الإجمالي، بل على المردود في كل 90 دقيقة. فمبابي سجّل 14 هدفًا في الدوري، بينما لعب إسبي 80 دقيقة فقط وسجّل ثلاثة. لكنّ المعدل يضع الفالنسي في المقدمة: 2,72 هدف مقابل 0,92 لمبابي، ويتصدر أيضًا الأهداف المتوقعة (1,13) والتسديدات (8,14). ويذكّر الكاتب بأن مورينيو نفسه حذّر من أن هذه الفعالية ستتراجع لو لعب إسبي أكثر.
+
+مبابي، في نظره، يصنع الكثير: 4,83 تسديدة في المباراة وهدف متوقع واحد كل 90 دقيقة. هذا يعني أنه يخلق الفرص باستمرار، لكنه يعني أيضًا أن هناك مباريات لم يكن فيها دقيقًا، ولو زادت دقته لارتفعت حصيلته. أما إسبي فبدأ الموسم بهدف أنقذ الفريق أمام إسبانيول، وكرر ذلك أمام إلتشي، وساهم في العودة أمام سيلتا. وفي التسديدات يبتعد عن أقرب ملاحقيه، كالاترافا لاعب ليفانتي، الذي توقف عند ست.
+
+ويذهب الكاتب أبعد من ذلك حين يقارنه بلامين يامال: 0,58 هدف متوقع و0,83 هدف لكل 90 دقيقة للاعب برشلونة، و1,54 تسديدة على المرمى مقابل 5,04 لإسبي. خلاصة دياث أن يامال يحتاج إلى دقائق كثيرة ليؤثر، بينما يتفوق عليه إسبي في اللحظات القليلة التي لعبها.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos','resume','["espi", "mbappe"]','','','','في كل 90 دقيقة يسجل إسبي 2,72 هدف مقابل 0,92 لمبابي','[{"valeur": "2,72", "libelle": "هدف لإسبي كل 90 دقيقة"}, {"valeur": "0,92", "libelle": "هدف لمبابي كل 90 دقيقة"}, {"valeur": "8,14", "libelle": "تسديدة لإسبي كل 90 دقيقة"}]','{"fr": "Espí devance Mbappé : 2,72 buts par 90 minutes contre 0,92", "en": "Espí outscores Mbappé per 90 minutes: 2.72 goals against 0.92", "es": "Espí supera a Mbappé por cada 90 minutos: 2,72 goles contra 0,92"}','https://defensacentral.com/uploads/s1/52/00/90/5/espi-mbappe-goles.jpeg','[]');
+INSERT INTO "articles" VALUES(1224,'2026-12-03T19:30:00','debats','مورينيو يضع أتلتيك قبل أرسنال: الدوري لا يحتمل تعثرًا آخر','بـ15 نقطة في دوري الأبطال، يملك الريال هامشًا أمام أرسنال، لكنه لا يملكه في الدوري. وهذا ما يحدد أولويات مورينيو خلال الأيام القادمة.','يقول كارلوس إيغيراس كاراسكو في «ديفينسا سنترال» إن حسابات ريال مدريد واضحة: إذا كان لا بد من تعثر في أحد المشوارين القادمين، فسيكون في لندن. فبعد الفوز 4-0 على ريال سوسيداد، الذي أعاد الفريق إلى المركز الثاني عقب خسارة ألافيس 1-2، تنتظره زيارتان صعبتان: أتلتيك بيلباو يوم الأحد 6 ديسمبر، وأرسنال يوم الأربعاء 9 ديسمبر.
+
+في دوري الأبطال يملك الريال 15 نقطة، وبحسب الكاتب يستطيع تحمّل خطأ في الإمارات والبقاء ضمن الثمانية الأوائل، إذا فاز على لاسك وشاختار وبلغ 21 نقطة. أما في الدوري فالوضع مختلف: 36 نقطة مقابل 42 لبرشلونة، الذي فاز على أتلتيكو مدريد 2-1. ويرى الكاتب أن مورينيو يعتبر أن فريقًا فاز بكل شيء باستثناء الكلاسيكو لا يسمح بتعثر جديد، ولهذا تصبح مباراة سان ماميس أهم، وتبدو مباراة أرسنال هي التي يمكن التفريط فيها.
+
+أتلتيك ثامن في الترتيب ويغيب عنه غوركا غورويثا ومارون سانادي وداني فيفيان، بينما تعادل أرسنال أربع مرات متتالية وخرج من كأس الرابطة في أكتوبر. وسيعود بيلينغهام بعد غيابه عن أنويتا بسبب الطرد أمام ألافيس. أما مورينيو فعاد للحديث عن «القطط المختبئة» ليندد بحملة تريد، بحسبه، كسر سلسلة الانتصارات.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','resume','["mourinho", "bellingham"]','','','','إذا كان لا بد من تعثر في أحد المشوارين، فالأقرب أن يكون أمام أرسنال','[{"valeur": "15", "libelle": "نقطة للريال في دوري الأبطال"}, {"valeur": "36", "libelle": "نقطة للريال في الدوري"}, {"valeur": "42", "libelle": "نقطة لبرشلونة في الصدارة"}]','{"fr": "Mourinho priorise l''Athletic sur Arsenal : la Liga ne permet plus de faux pas", "en": "Mourinho puts Athletic ahead of Arsenal: no room for another league slip", "es": "Mourinho prioriza al Athletic sobre el Arsenal: en Liga no hay margen"}','https://defensacentral.com/uploads/s1/52/00/82/6/jose-mourinho-explica-jugadores.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14855,6 +14865,8 @@ INSERT INTO "decisions" VALUES(734,'2026-12-03T18:46:49','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(735,'2026-12-03T19:06:45','POST_MATCH_24H','https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Trivela','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(736,'2026-12-03T19:11:09','POST_MATCH_24H','https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Foot Mercato','Milan : Kaka a tout fait pour Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(737,'2026-12-03T19:16:14','POST_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Español','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
+INSERT INTO "decisions" VALUES(738,'2026-12-03T19:31:23','POST_MATCH_24H','https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','Defensa Central','Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(739,'2026-12-03T19:31:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Defensa Central','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38841,6 +38853,37 @@ INSERT INTO "posts" VALUES(1222,'📰 خبر | إل إسبانيول | ديبو�
 
 #ريال_مدريد','📰 El Español
 🔗 المصدر: https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','immédiat','2026-12-03T19:16:35','12390786','2026-12-03T19:16:45');
+INSERT INTO "posts" VALUES(1223,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | إسبي يتفوق على مبابي في معدل الأهداف كل 90 دقيقة
+
+ثلاثة أهداف في 80 دقيقة فقط، لكنّ إسبي يقلب المقارنة: 2,72 هدف كل 90 دقيقة مقابل 0,92 لمبابي.
+
+يرى دياث أن العدل في المقارنة يقتضي النظر إلى المردود في كل 90 دقيقة لا إلى المجموع. وفي هذا المقياس يتصدر إسبي الدوري في الأهداف والتسديدات والأهداف المتوقعة.
+
+▪️ إسبي: 2,72 هدف، 1,13 هدف متوقع، 8,14 تسديدة
+▪️ مبابي: 0,92 هدف، 4,83 تسديدة، هدف متوقع واحد
+
+لكن مورينيو نفسه حذّر من أن فعالية إسبي ستتراجع لو لعب دقائق أكثر. وفي المقابل، يرى دياث أن مبابي يخلق الفرص باستمرار، غير أن هناك مباريات لم يكن فيها دقيقًا.
+
+ويذهب أبعد من ذلك بمقارنته بلامين يامال: 0,58 هدف متوقع للاعب برشلونة مقابل 1,13 لإسبي، و1,54 تسديدة على المرمى مقابل 5,04.
+
+خلاصة دياث أن إسبي يتفوق على يامال في اللحظات القليلة التي لعبها.','✍️ بورخا دياث | Defensa Central
+🔗 المصدر: https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','file','2026-12-03T19:32:18','12391103','2026-12-03T19:32:25');
+INSERT INTO "posts" VALUES(1224,'🔥 نقاش | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | هل يستطيع الريال تحمّل تعثر في لندن؟
+
+أتلتيك يوم 6 ديسمبر ثم أرسنال يوم 9 ديسمبر. ومورينيو، في نظر إيغيراس، حسم أيهما الأهم.
+
+في دوري الأبطال يملك الريال 15 نقطة، ويستطيع تحمّل خطأ أمام أرسنال والبقاء ضمن الثمانية الأوائل إذا فاز على لاسك وشاختار.
+
+لكن الدوري قصة أخرى: 36 نقطة للريال مقابل 42 لبرشلونة، الذي فاز على أتلتيكو مدريد 2-1.
+
+لهذا يرى إيغيراس أن مورينيو يعطي الأولوية لمباراة أتلتيك في سان ماميس، فالفريق لا يحتمل تعثرًا آخر بعد خسارة ألافيس.
+
+والأتلتيك يصل ثامنًا مع غياب غورويثا وسانادي وفيفيان، بينما يعود بيلينغهام بعد الإيقاف.
+
+ويذهب إيغيراس إلى أن المباراة التي يمكن التفريط فيها، إن لزم الأمر، هي مباراة الإنجليز.
+
+ما رأيكم؟ 👇','✍️ كارلوس إيغيراس كاراسكو | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','file','2026-12-03T19:32:18','12391105','2026-12-03T19:32:31');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41800,4 +41843,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-aur
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','2026-12-03T19:06:45');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Milan : Kaka a tout fait pour Endrick','2026-12-03T19:11:09');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','2026-12-03T19:16:35');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos','2026-12-03T19:32:18');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','2026-12-03T19:32:18');
 COMMIT;
