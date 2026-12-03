@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',11,102620,12233);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13944,6 +13944,15 @@ INSERT INTO "articles" VALUES(1197,'2026-12-03T08:26:10','tactique','هجوم ر
 في الشوط الأول ضد سوسيداد، وبرغم رتابته، رأى الكاتب ديوماندي يحمل العبء الهجومي من اليمين، وغولر ملتصقًا به، وفالفيردي مستقرًا في دور الظهير الجناح، ومبابي ينزل أحيانًا إلى الجهة نفسها. وعلى اليسار يلمح «براعم خضراء»: فينيسيوس لم يستعد مستواه الأفضل، لكنه صار يراوغ ويسجل من جديد. الهدفان الأولان جاءا من اليمين، تمريرة ديوماندي إلى كامافينغا وركنية غولر إلى روديغر، أما الثالث والرابع فمن اليسار، ضربة حرة غولر وتمريرته إلى فينيسيوس.
 
 يذكّر الكاتب بعقد كامل مال فيه الفريق إلى اليسار مع كروس ومارسيلو وبنزيما ورونالدو. وفي نظره، إذا استعاد فينيسيوس مستواه وثبّت ديوماندي مكانه، فسيكسب الفريق ما لا يُقدَّر بثمن في كرة القدم: ألا يعرف الخصم من أين سيُهاجم.','Juan Casillas Bayo','خوان كاسياس بايو','ABC','es','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','El Madrid gira a la derecha','resume','["diomande", "guler", "vinicius", "valverde", "mbappe", "camavinga", "rudiger", "bellingham", "rodrygo"]','','','','إذا استعاد فينيسيوس مستواه وثبّت ديوماندي مكانه، فسيكسب الفريق ما لا يُقدَّر بثمن: ألا يعرف الخصم من أين سيُهاجم.','[]','{"fr": "Le Real Madrid attaque désormais par la droite, et c''est une bonne nouvelle", "en": "Real Madrid now attack down the right, and that''s good news", "es": "El Real Madrid gira a la derecha en ataque y es una buena noticia"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/diomande-U30761601510PGs-1200x630@diario_abc.jpg','[]');
+INSERT INTO "articles" VALUES(1198,'2026-12-03T08:32:29','actus','أويارزابال بعد الخسارة أمام ريال مدريد: «لدينا أسباب للإيمان»','رأى أويارزابال أن الشوط الأول كان متكافئًا، وأن الهدف السريع بعد الاستراحة غيّر كل شيء. ورغم الخسارة الثقيلة، دعا زملاءه إلى التمسك بمشروعهم.','تحدث ميكل أويارزابال أمام كاميرات «موفيستار» بعد خسارة ريال سوسيداد 0-4 أمام ريال مدريد في أنويتا، ضمن الجولة 23 من الليغا التي قُدّمت بسبب تزامنها مع السوبر الإسباني، بحسب «آس».
+
+قال أويارزابال إن فريقه خرج متعادلًا سلبيًا من الشوط الأول، وإن ريال مدريد لم يصنع الكثير من الفرص، ولا هو صنع. وأقرّ بأن الفريق عانى هجوميًا، لكنه كان حاضرًا في المباراة. في نظره، الهدف الأول السريع ثم الهدفان اللذان تلاه «يقتلون» المباراة، ومن الصعب قلب الوضع بعدها.
+
+وأضاف أن على الفريق أن يطوي الصفحة، فالمباريات تأتي كل ثلاثة أو أربعة أيام ولا وقت للنظر إلى الخلف. وهناك مباراة مهمة بعد ثلاثة أيام تتطلب جهدًا كبيرًا.
+
+وعن مشكلة الفريق، أوضح أن ريال سوسيداد يصنع الفرص في معظم المباريات، لكنه يعاني أكثر دفاعيًا، وأن هذا الأسلوب هو ما منحه رصيدًا في الموسم الماضي. وختم بدعوة إلى مواصلة الثقة في العملية وفي المدرب، لأن «لدينا أسباب تدعونا للإيمان».
+
+وتحدث أيضًا عن المباراة المقبلة، فوصفها بالحاسمة إن أراد الفريق أن يكون في المقدمة.','Marta Gonzalo','مارتا غونثالو','AS','es','https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','info','[]','','','','أويارزابال يدعو إلى مواصلة الثقة في العملية والمدرب رغم الخسارة 0-4 أمام ريال مدريد في أنويتا','[]','{"fr": "Oyarzabal après le 0-4 contre le Real Madrid : « Nous avons des raisons de croire »", "en": "Oyarzabal after the 4-0 loss to Real Madrid: \"We have reasons to believe\"", "es": "Oyarzabal tras el 0-4 ante el Real Madrid: \"Tenemos motivos para creer\""}','https://img.asmedia.epimg.net/resizer/v2/4X7S4DHA55P47PTDIXMTCW7XE4.jpg?auth=2f153f6285f1ea16937e8fe1a9fc89c86773b130562b2cfce2d93d96bd1f9cea&width=1472&height=828&focal=885%2C486','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14635,6 +14644,7 @@ INSERT INTO "decisions" VALUES(682,'2026-12-03T08:31:35','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(683,'2026-12-03T08:36:17','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','ABC','El Madrid gira a la derecha','opinion',1,2,1,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(684,'2026-12-03T08:41:15','POST_MATCH_24H','https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','AS','Oyarzabal: “Tenemos motivos para creer”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Real Sociedad)','garde',NULL);
 INSERT INTO "decisions" VALUES(685,'2026-12-03T08:51:06','POST_MATCH_24H','https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Turkish Football','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(686,'2026-12-03T08:56:38','POST_MATCH_24H','https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','La Galerna','Las normas de la casa de Tebas','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15534,6 +15544,7 @@ INSERT INTO "liens_x" VALUES('12375492','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12375610','https://x.com/ElMadridistAlaa/status/2128400497409470507','2026-12-03T08:06:37.391Z');
 INSERT INTO "liens_x" VALUES('12376007','https://x.com/ElMadridistAlaa/status/2128406920986083506','2026-12-03T08:32:08.949Z');
 INSERT INTO "liens_x" VALUES('12376085','https://x.com/ElMadridistAlaa/status/2128408904724107741','2026-12-03T08:40:04.626Z');
+INSERT INTO "liens_x" VALUES('buffer:6b112ee2030186430d8312e6','https://twitter.com/ElMadridistAlaa/status/2128413208058663328','2026-12-03T08:57:08');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16354,6 +16365,7 @@ INSERT INTO "page_facebook" VALUES(1189,'2026-12-03T04:32:06','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1193,'2026-12-03T07:17:10','1443899325477551_122118714423544862');
 INSERT INTO "page_facebook" VALUES(1195,'2026-12-03T08:06:38','1443899325477551_122118734565544862');
 INSERT INTO "page_facebook" VALUES(1196,'2026-12-03T08:32:10','1443899325477551_122118747621544862');
+INSERT INTO "page_facebook" VALUES(1198,'2026-12-03T08:57:12','1443899325477551_122118761751544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38226,6 +38238,18 @@ INSERT INTO "posts" VALUES(1197,'🧠 قراءة | خوان كاسياس باي�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خوان كاسياس بايو | ABC
 🔗 المصدر: https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','file','2026-12-03T08:36:42','12376085','2026-12-03T08:36:49');
+INSERT INTO "posts" VALUES(1198,'🗣️ ريال سوسيداد | أويارزابال: «لدينا أسباب تدعونا للإيمان»
+
+تحدث أويارزابال لـ«موفيستار» بعد الخسارة 0-4 أمام ريال مدريد في أنويتا.
+
+يرى أن الشوط الأول كان متكافئًا، وأن الهدف السريع ثم الهدفين التاليين جعلا العودة صعبة.
+
+لكنه شدد على طيّ الصفحة، فالمباراة المقبلة بعد ثلاثة أيام ولا وقت للالتفات إلى الخلف.
+
+ويقر بأن الفريق يصنع الفرص هجوميًا لكنه يعاني دفاعيًا، ويدعو إلى مواصلة الثقة في العملية وفي المدرب.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ مارتا غونثالو | AS
+🔗 المصدر: https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','immédiat','2026-12-03T08:57:02','buffer:6b112ee2030186430d8312e6','2026-12-03T08:57:08');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41132,4 +41156,6 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','2026-12-03T08:31:59');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','El Madrid gira a la derecha','2026-12-03T08:36:42');
 INSERT INTO "vus" VALUES('https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho','2026-12-03T08:51:06');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','Las normas de la casa de Tebas','2026-12-03T08:56:38');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','2026-12-03T08:57:02');
 COMMIT;
