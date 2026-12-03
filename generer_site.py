@@ -593,21 +593,32 @@ def declarations_adversaire(utc=None, chemin=DB):
     clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
              if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
              for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
+    import calendar
     con = db(chemin)
     sortie = []
     for club, coup_envoi in clubs.items():
-        slug = CONFIG.get("marca_equipes", {}).get(club) or plat(club).replace(" ", "-")
-        try:
-            entrees = feedparser.parse(f"https://e00-marca.uecdn.es/rss/futbol/{slug}.xml").entries
-        except Exception as err:  # noqa: BLE001 - flux en panne : rien cette fois
-            print(f"  ! flux Marca de {club} illisible ({err})")
-            continue
-        sortie += [it for it in (article_adversaire(x, club, coup_envoi) for x in entrees) if it and not deja_vu(con, it["cle"])]
+        # AS en 2e source (2 déc.) : le flux Marca de la Real Sociedad était figé au 5 nov. et Matarazzo n'était que chez AS
+        flux = {"Marca": "https://e00-marca.uecdn.es/rss/futbol/"
+                         f"{CONFIG.get('marca_equipes', {}).get(club) or plat(club).replace(' ', '-')}.xml",
+                "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/"
+                      f"{CONFIG.get('as_equipes', {}).get(club) or plat(club).replace(' ', '_') + '_a'}/"}
+        for source, url in flux.items():
+            try:
+                entrees = feedparser.parse(url).entries
+            except Exception as err:  # noqa: BLE001 - flux en panne : rien cette fois
+                print(f"  ! flux {source} de {club} illisible ({err})")
+                continue
+            dates = [calendar.timegm(p) for x in entrees if (p := x.get("published_parsed") or x.get("updated_parsed"))]
+            # flux figé ou vide : signalé au tableau de bord (table echecs), effacé dès qu'il reprend
+            threads.noter(con, f"Flux {source} de {club}", None if dates and time.time() - max(dates) < 7 * 86400 else
+                          "aucun article depuis plus de 7 jours : déclarations de l'adversaire manquées (corriger l'adresse dans config.json, "
+                          f"{'marca_equipes' if source == 'Marca' else 'as_equipes'})")
+            sortie += [it for it in (article_adversaire(x, club, coup_envoi, source) for x in entrees) if it and not deja_vu(con, it["cle"])]
     con.close()
     return sortie
 
 
-def article_adversaire(x, club, coup_envoi):
+def article_adversaire(x, club, coup_envoi, source="Marca"):
     """Entrée du flux de Marca d'un adversaire -> article (forme de commun.collecter), ou None. Gardée : citation dans le
     titre, publiée dans les 24 h ; avant le coup d'envoi, seulement si elle parle du Real (titre ou chapeau) ; après, toute
     citation porte sur le match (« Quique: "Las cosas es imposible que sucedan si no las sueñas" », 28 nov., sans le Real
@@ -620,7 +631,11 @@ def article_adversaire(x, club, coup_envoi):
     publie = datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None)
     if not re.search(r"[\"“”«»]", titre) or (publie < coup_envoi and not SUR_LE_REAL.search(plat(f"{titre} {resume}"))):
         return None
-    return {"cle": lien, "lien": lien, "titre": titre, "resume": resume, "source": "Marca", "auteur": nettoyer(x.get("author", ""), 80),
+    # le tag d'AS mêle les propos du Real (« Mourinho: "..." », « El recado de Mourinho a Sánchez Flores: "..." ») :
+    # orateur = début du titre jusqu'à la citation ou au « : »
+    if set(re.findall(r"[a-z]+", plat(re.split(r"[:\"“”«»,]", titre)[0]))) & set(FICHES):
+        return None
+    return {"cle": lien, "lien": lien, "titre": titre, "resume": resume, "source": source, "auteur": nettoyer(x.get("author", ""), 80),
             "texte_flux": resume, "image": "", "pays": "es", "autorise": False, "opinion": False, "officiel": False,
             "publie": publie.isoformat(timespec="seconds"), "adversaire": club}
 

@@ -94,6 +94,8 @@ def noter(con, gardes, ecartes, phase):
             decision, motif = "IGNORE", "écarté par le tri"
         else:
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme)
+        if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
+            motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
                     " confirme, fiabilite, decision, motif, actuel) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",

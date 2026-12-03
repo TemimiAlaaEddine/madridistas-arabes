@@ -425,6 +425,9 @@
   "marca_equipes": {
     "Athletic Club": "athletic"
   },
+  "as_equipes": {
+    "Athletic Club": "athletic_a"
+  },
   "niveaux_sources": {
     "_": "fiabilité par journal : 1 = site du club (automatique), 2 = grande presse, 3 = par défaut, 4 = relais de seconde main",
     "2": [

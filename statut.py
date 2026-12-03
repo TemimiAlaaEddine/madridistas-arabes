@@ -841,9 +841,12 @@ def commande(texte, titre, corps=""):
 
 def envois(con, motif, debut, fin, lien=None):
     """Tweets envoyés entre debut et fin qui commencent par motif (ou, avec lien, dont l'article a ce lien LIKE) :
-    [(heure d'envoi, journal)]."""
+    [(heure d'envoi, journal)]. Avec lien (adversaire), aussi les articles que le tri a marqués « déclaration de l'adversaire »
+    (AS, dont les liens ne disent pas le club)."""
+    filtre = ("(a.lien LIKE ? OR a.lien IN (SELECT lien FROM decisions WHERE motif LIKE '%déclaration de l''adversaire%'))"
+              if lien else "t.tweet LIKE ?")
     sql = (f"SELECT t.envoye, a.journal FROM posts t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
-           f" AND {'a.lien' if lien else 't.tweet'} LIKE ? AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
+           f" AND {filtre} AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
     return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, lien or f'{motif}%', iso(debut), iso(fin))]
 
 

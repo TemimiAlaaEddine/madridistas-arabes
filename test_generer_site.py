@@ -1292,10 +1292,24 @@ with tempfile.TemporaryDirectory() as _tmp:
         _cal.FICHIER.write_text(json.dumps([{"match": "Athletic Club vs Real Madrid", "debut": _ko.isoformat(), "heure_fixee": True}]),
                                 encoding="utf-8")
         _lus = []
-        _fp.parse = lambda url: _lus.append(url) or type("F", (), {"entries": _entrees})()
+        # AS en 2e source (2 déc.) : son tag mêle les propos du Real (Mourinho écarté) ; un flux figé est signalé (table echecs)
+        _as = [{"title": 'Iñaki Williams: "Hemos sufrido"', "link": "https://as.com/as-x", "summary": "", "published_parsed": _gm(_ko + timedelta(hours=1))},
+               {"title": 'El recado de Mourinho a Sánchez Flores: "Siglo XVIII"', "link": "https://as.com/mou", "summary": "",
+                "published_parsed": _gm(_ko + timedelta(hours=1))},
+               {"title": 'Iñaki Williams: "Partido duro"', "link": "https://as.com/vieux", "summary": "", "published_parsed": _gm(_ko - timedelta(days=9))}]
+        _flux = {"https://e00-marca.uecdn.es/rss/futbol/athletic.xml": _entrees,
+                 "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_club_a/": [_as[0], _as[1]]}
+        _fp.parse = lambda url: _lus.append(url) or type("F", (), {"entries": _flux[url]})()
         _adv = g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
-        assert sorted(x["lien"] for x in _adv) == ["https://marca.com/avant-real", "https://marca.com/q"], _adv
-        assert _lus == ["https://e00-marca.uecdn.es/rss/futbol/athletic.xml"] and all(x["adversaire"] == "Athletic Club" for x in _adv)
+        assert sorted(x["lien"] for x in _adv) == ["https://as.com/as-x", "https://marca.com/avant-real", "https://marca.com/q"], _adv
+        assert _lus == list(_flux) and all(x["adversaire"] == "Athletic Club" for x in _adv)
+        assert {x["lien"]: x["source"] for x in _adv}["https://as.com/as-x"] == "AS"
+        _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_club_a/"] = [_as[2]]
+        g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
+        _cx = sqlite3.connect(Path(_tmp) / "a.db")
+        _pannes = [r[0] for r in _cx.execute("SELECT envoi FROM echecs")]
+        _cx.close()
+        assert _pannes == ["Flux AS de Athletic Club"], _pannes
         assert g.declarations_adversaire(_maint + timedelta(hours=30), Path(_tmp) / "a.db") == [], "plus de 24 h après le match"
     finally:
         _cal.FICHIER, _fp.parse = _vrais_adv
