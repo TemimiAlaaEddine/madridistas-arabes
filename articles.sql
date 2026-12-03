@@ -101,7 +101,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
 INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
 INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',2,14576,135);
-INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',2,23715,5558);
+INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14842,6 +14842,7 @@ INSERT INTO "decisions" VALUES(730,'2026-12-03T17:22:41','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(731,'2026-12-03T17:41:03','POST_MATCH_24H','https://as.com/futbol/internacional/espiritu-de-endrick-y-casemiro-f202612-n/','AS','Espíritu de ‘Endrick’ y ‘Casemiro’',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(732,'2026-12-03T18:01:53','POST_MATCH_24H','https://defensacentral.com/actualidad/analisis-diomande-dumfries-cucurella-espi-bernardo-silva-konate-goles-asistencias-minutos-6-fichajes-madrid-mourinho_347409_102.html','Defensa Central','Análisis de Diomande, Dumfries, Cucurella, Espí, Bernardo Silva y Konaté: goles, asistencias y minutos de los 6 fichajes del Madrid de Mourinho','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(733,'2026-12-03T18:01:53','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','Defensa Central','Mourinho mejora a Simeone: el Real Madrid ya es el equipo que menos encaja de la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(734,'2026-12-03T18:46:49','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','L''Equipe','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41764,4 +41765,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ac-milan-schakelt-kaka-in-om-
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/espiritu-de-endrick-y-casemiro-f202612-n/','Espíritu de ‘Endrick’ y ‘Casemiro’','2026-12-03T17:41:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/analisis-diomande-dumfries-cucurella-espi-bernardo-silva-konate-goles-asistencias-minutos-6-fichajes-madrid-mourinho_347409_102.html','Análisis de Diomande, Dumfries, Cucurella, Espí, Bernardo Silva y Konaté: goles, asistencias y minutos de los 6 fichajes del Madrid de Mourinho','2026-12-03T18:02:34');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','Mourinho mejora a Simeone: el Real Madrid ya es el equipo que menos encaja de la Liga','2026-12-03T18:02:34');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver','2026-12-03T18:46:49');
 COMMIT;
