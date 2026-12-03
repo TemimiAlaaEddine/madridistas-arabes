@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',2,20647,3008);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',4,41658,5618);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13923,6 +13923,15 @@ INSERT INTO "articles" VALUES(1194,'2026-12-03T08:00:00','tactique','غولر ك
 ويستشهد دياث بمباراة ريال سوسييداد. فمع غياب بيلينغهام عاد غولر إلى مركز صانع الألعاب الذي أثار جدلًا بعد الشوط الأول أمام PSV. سجّل هدفًا مباشرًا من ركلة حرة، وهو الأول للفريق في الليغا منذ 129 مباراة، وصنع هدفين لروديغر وفينيسيوس، ومرّر خمس تمريرات مفتاحية بدقة 91%، وتسبب في الركلة الحرة التي جاء منها الهدف الثالث.
 
 وعلى مستوى الأرقام، سجّل غولر هذا الموسم خمسة أهداف وصنع 11، وهو في طريقه لتجاوز حصيلة الموسم الماضي: 20 مشاركة مباشرة (6 أهداف و14 تمريرة حاسمة)، وهي حصيلة كروس نفسها في أفضل مواسمه 2016-2017. لكن الفرق في نظره أن غولر يلعب أقرب إلى الجناح ومرمى الخصم، بينما تراجع كروس تدريجيًا إلى قاعدة اللعب.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100','resume','["guler", "bellingham", "rudiger", "vinicius"]','','','','غولر كلّف 30 مليونًا وتجاوزت قيمته 100، ويسير على خطى كروس مع فارق في المركز','[{"valeur": "30 م€", "libelle": "ثمن انتقال غولر"}, {"valeur": "+100 م€", "libelle": "قيمته الحالية"}, {"valeur": "91%", "libelle": "دقة تمريراته أمام سوسييداد"}]','{"fr": "Arda Güler, le nouveau Kroos ? Payé 30 M€, il en vaut désormais plus de 100", "en": "Arda Güler, the new Kroos? Signed for €30m, now worth over €100m", "es": "¿Arda Güler, el nuevo Kroos? Costó 30 millones y ahora vale más de 100"}','https://defensacentral.com/uploads/s1/52/00/05/0/guler-kroos-precio-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1195,'2026-12-03T08:00:30','actus','لماذا كان غولر يرفض البيتزا في تدريبات ريال مدريد؟','سرّ صغير رافق أيام أردا غولر الأولى في مدريد، وانكشف مصادفة على مائدة عشاء. بيلينغهام يحكي كيف فهم السبب.','كشف جود بيلينغهام السبب الحقيقي الذي جعل أردا غولر يرفض البيتزا في أيامه الأولى مع ريال مدريد، بحسب ما نقلت صحيفة «فاناتيك» التركية. القصة طريفة، وتعود إلى الفترة التي وصل فيها اللاعب التركي إلى النادي.
+
+يحكي بيلينغهام أن غولر كان خجولًا في البداية. حين تُقدَّم البيتزا بين حصتي التدريب، لا يأكل منها، ويقول إنه شبعان وإن معدته ستؤلمه إن أكل. كرر العذر نفسه مرتين، دون أن يلفت الانتباه إلى نفسه.
+
+اللغز انحلّ في عشاء خرجا إليه معًا. أراد غولر طلب بيتزا، لكنه سأل العاملين أولًا إن كانت حلالًا. يقول بيلينغهام: «في تلك اللحظة فهمت الموقف».
+
+ثم سأله مباشرة إن كان هذا هو سبب امتناعه عن البيتزا في التدريب، وخاطبه بنبرة الأخ الأكبر: لماذا لم تخبرنا؟
+
+وهي حكاية من كواليس غرفة الملابس، تكشف جانبًا إنسانيًا من بدايات غولر في العاصمة الإسبانية.','Emre Sarigul','إمري ساريغول','Turkish Football','tr','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info','["guler", "bellingham"]','','','','اكتشف بيلينغهام أن غولر كان يرفض البيتزا في التدريب لأنه يسأل أولًا إن كانت حلالًا','[]','{"fr": "Bellingham révèle pourquoi Güler refusait la pizza à l''entraînement", "en": "Bellingham reveals why Güler turned down pizza at training", "es": "Bellingham revela por qué Güler rechazaba la pizza en los entrenamientos"}','https://turkish-football.com/wp-content/uploads/2023/09/Screenshot-2023-09-26-at-12.23.27.png','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14607,6 +14616,8 @@ INSERT INTO "decisions" VALUES(675,'2026-12-03T07:16:06','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(676,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Foot Mercato','Real Madrid : ils en ont tous marre de José Mourinho !','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',NULL);
 INSERT INTO "decisions" VALUES(677,'2026-12-03T07:51:50','POST_MATCH_24H','https://as.com/futbol/videos/el-dardo-de-roncero-nada-mas-conocer-el-resultado-del-barca-atletico-que-va-a-escocer-f202612-v/','AS','El ‘dardo’ de Roncero nada más conocer el resultado del Barça-Atlético que va a escocer','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(678,'2026-12-03T08:01:45','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','Defensa Central','Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(679,'2026-12-03T08:06:07','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Voetbal International','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(680,'2026-12-03T08:06:07','POST_MATCH_24H','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Turkish Football','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -15499,6 +15510,8 @@ INSERT INTO "liens_x" VALUES('12372082','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12372408','https://x.com/ElMadridistAlaa/status/2128357313748902224','2026-12-03T05:15:04.320Z');
 INSERT INTO "liens_x" VALUES('12374635','https://x.com/ElMadridistAlaa/status/2128388004976955895','2026-12-03T07:16:58.892Z');
 INSERT INTO "liens_x" VALUES('12374640','https://x.com/ElMadridistAlaa/status/2128388771414691911','2026-12-03T07:20:04.416Z');
+INSERT INTO "liens_x" VALUES('12375492','https://x.com/ElMadridistAlaa/status/2128400097318998187','2026-12-03T08:05:04.774Z');
+INSERT INTO "liens_x" VALUES('12375610','https://x.com/ElMadridistAlaa/status/2128400497409470507','2026-12-03T08:06:37.391Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16317,6 +16330,7 @@ INSERT INTO "page_facebook" VALUES(1185,'2026-12-02T22:32:36','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1186,'2026-12-02T22:51:41','1443899325477551_122118505851544862');
 INSERT INTO "page_facebook" VALUES(1189,'2026-12-03T04:32:06','1443899325477551_122118638469544862');
 INSERT INTO "page_facebook" VALUES(1193,'2026-12-03T07:17:10','1443899325477551_122118714423544862');
+INSERT INTO "page_facebook" VALUES(1195,'2026-12-03T08:06:38','1443899325477551_122118734565544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38151,6 +38165,18 @@ INSERT INTO "posts" VALUES(1194,'🧠 قراءة | بورخا دياث - ديف�
 
 لكن الفرق أن غولر يلعب أقرب إلى الجناح ومرمى الخصم، بينما تراجع كروس مع الوقت إلى قاعدة اللعب. وإن سار على الدرب نفسه وقدّم النتائج ذاتها، فسيكون حسب دياث صفقة رخيصة أخرى بـ30 مليونًا فقط.','✍️ بورخا دياث | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','file','2026-12-03T08:02:10','12375492','2026-12-03T08:02:16');
+INSERT INTO "posts" VALUES(1195,'📰 خبر | فاناتيك | بيلينغهام يكشف سرّ رفض غولر للبيتزا
+
+القصة تعود إلى أيام أردا غولر الأولى في ريال مدريد، حين كان يتجنب البيتزا بين حصتي التدريب.
+
+يقول بيلينغهام إن غولر كان خجولًا في البداية. كلما قُدمت البيتزا بين الحصتين لم يأكل منها، وكان يقول إنه شبعان وإن معدته ستؤلمه. كرر العذر مرتين.
+
+لكن اللغز انحلّ في عشاء خرجا إليه معًا. أراد غولر طلب بيتزا، فسأل العاملين أولًا إن كانت حلالًا. يقول بيلينغهام: «في تلك اللحظة فهمت الموقف».
+
+عندها سأله مباشرة إن كان هذا هو السبب، ثم أضاف: «لماذا لم تخبرنا؟»
+
+#غولر #ريال_مدريد','✍️ إمري ساريغول | Turkish Football
+🔗 المصدر: https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','immédiat','2026-12-03T08:06:28','12375610','2026-12-03T08:06:35');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41051,4 +41077,6 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/mourinho-y-el-gato-escondido
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Real Madrid : ils en ont tous marre de José Mourinho !','2026-12-03T07:16:50');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-dardo-de-roncero-nada-mas-conocer-el-resultado-del-barca-atletico-que-va-a-escocer-f202612-v/','El ‘dardo’ de Roncero nada más conocer el resultado del Barça-Atlético que va a escocer','2026-12-03T07:51:50');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100','2026-12-03T08:02:10');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','2026-12-03T08:06:29');
+INSERT INTO "vus" VALUES('https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','2026-12-03T08:06:29');
 COMMIT;
