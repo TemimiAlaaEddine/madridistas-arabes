@@ -98,7 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
-INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',1,7327,323);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',2,14373,385);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14788,6 +14788,7 @@ INSERT INTO "decisions" VALUES(716,'2026-12-03T14:51:46','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(717,'2026-12-03T15:02:24','POST_MATCH_24H','https://defensacentral.com/actualidad/mbappe-tiene-peor-record-liga-ha-fallado-17-ocasiones-claras-gol-lidera-ranking-con-8-mas-raphinha_347403_102.html','Defensa Central','Mbappé tiene el peor récord de la Liga: ha fallado 17 ocasiones claras de gol y lidera el ranking con 8 más que Raphinha','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(718,'2026-12-03T15:02:24','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','ge.globo','Endrick pede para deixar o Real Madrid e quer jogar no Milan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(719,'2026-12-03T15:02:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Defensa Central','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(720,'2026-12-03T15:06:10','POST_MATCH_24H','https://www.marca.com/radio/2026/12/03/corrillo-mourinho-utiliza-var-alimentar-relato-conspiracion-simeone-manda-mensaje-club.html','Marca','El Corrillo: "Mourinho utiliza el VAR para alimentar un relato de conspiración y Simeone manda un mensaje al club"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41617,4 +41618,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/en
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-tiene-peor-record-liga-ha-fallado-17-ocasiones-claras-gol-lidera-ranking-con-8-mas-raphinha_347403_102.html','Mbappé tiene el peor récord de la Liga: ha fallado 17 ocasiones claras de gol y lidera el ranking con 8 más que Raphinha','2026-12-03T15:02:24');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','Endrick pede para deixar o Real Madrid e quer jogar no Milan','2026-12-03T15:02:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico','2026-12-03T15:02:24');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/03/corrillo-mourinho-utiliza-var-alimentar-relato-conspiracion-simeone-manda-mensaje-club.html','El Corrillo: "Mourinho utiliza el VAR para alimentar un relato de conspiración y Simeone manda un mensaje al club"','2026-12-03T15:06:10');
 COMMIT;
