@@ -5,7 +5,8 @@ Usage : python apres_match.py            (analyse le match fini, s'il y en a un)
         python apres_match.py --a-faire  (affiche le match à analyser, ou rien : le workflow n'installe Claude Code que si besoin)
 Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 2 h 30 après le coup d'envoi, Claude Code lance /match en
 mode automatique et écrit l'analyse et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
-Typefully (sans date : l'analyse en un tweet long, puis un brouillon par joueur, relus et publiés à la main ; choix du 29 nov.). Les observations que
+Typefully : l'analyse en un tweet long, programmée le lendemain du match à 8 h (heure de Madrid) si l'utilisateur ne l'a pas
+publiée avant (choix du 2 déc.), puis un brouillon par joueur, sans date, relu et publié à la main (choix du 29 nov.). Les observations que
 l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
 Heure pas encore fixée : on attend 23 h 30 UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
@@ -66,6 +67,15 @@ def date_madrid(m):
     return (heure_madrid(d) if m["heure_fixee"] else d).date().isoformat()
 
 
+def publication(m, maintenant):
+    """Date de publication de l'analyse (ISO avec le décalage de Madrid) : le lendemain du match à 8 h, heure de Madrid ;
+    None si cette heure est déjà passée (analyse rattrapée tard) : l'analyse reste alors un brouillon sans date."""
+    lendemain = datetime.fromisoformat(date_madrid(m)) + timedelta(days=1)
+    decalage = heure_madrid(lendemain.replace(hour=7)) - lendemain.replace(hour=7)  # +1 h ou +2 h (heure d'été) à 7 h UTC
+    quand = lendemain.replace(hour=8, tzinfo=timezone(decalage))
+    return quand.isoformat() if quand > maintenant else None
+
+
 def a_analyser(matchs, suivi, utc, direct=None):
     """Matchs finis depuis moins de 2 jours, pas encore analysés, moins de 3 essais, dernier essai il y a 30 min au moins."""
     def pret(s):
@@ -114,7 +124,7 @@ def lire_sortie(stdout):
 
 def analyser(m, observations=None, conso=None):
     """Lien du brouillon Typefully de l'analyse (avec les observations de l'utilisateur s'il en a donné avant, sinon
-    sans ; choix du 29 nov. : toujours en brouillon, comme les tweets joueurs), ou ValueError avec la raison de l'échec.
+    sans ; programmée le lendemain à 8 h de Madrid, voir publication), ou ValueError avec la raison de l'échec.
     conso : dict rempli avec la consommation de Claude, même en cas d'échec (les tokens sont dépensés)."""
     exe = shutil.which("claude")
     if not exe:
@@ -134,8 +144,11 @@ def analyser(m, observations=None, conso=None):
     tweets = tweets_du_fichier((BASE / fichier.group(1)).read_text(encoding="utf-8"))
     post = joindre({"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))},  # un seul tweet long, un paragraphe par bloc du fichier
                    [c for _, images in tweets for c in images][:CONFIG.get("max_images_tweet", 4)])
-    d = typefully_api("drafts", {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})",
-                                 "platforms": {"x": {"enabled": True, "posts": [post]}}})  # sans publish_at : brouillon, relu et publié à la main
+    corps = {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})", "platforms": {"x": {"enabled": True, "posts": [post]}}}
+    quand = publication(m, datetime.now(timezone.utc))
+    if quand:  # programmé : relu et modifiable jusque-là ; publié à la main avant, il ne repart pas une deuxième fois
+        corps["publish_at"] = quand
+    d = typefully_api("drafts", corps)
     lien = f"https://typefully.com/?d={d['id']}&a={CONFIG['typefully_social_set']}"
     return lien + deposer_joueurs(m, texte)
 

@@ -28,6 +28,12 @@ assert a.a_analyser(matchs, {}, datetime(2026, 12, 13, 23, 30)) == [osasuna]
 _essai = {a.cle(celta): {"fait": False, "essais": 1, "dernier": "2026-11-21T22:30"}}
 assert a.a_analyser(matchs, _essai, datetime(2026, 11, 21, 22, 55)) == [], "30 min au moins entre deux essais"
 assert a.a_analyser(matchs, _essai, datetime(2026, 11, 21, 23, 0)) == [celta]
+from datetime import timezone
+_soir = datetime(2026, 11, 21, 23, 0, tzinfo=timezone.utc)
+assert a.publication(celta, _soir) == "2026-11-22T08:00:00+01:00", "lendemain 8 h, heure d'hiver"
+assert a.publication({**celta, "debut": "2026-10-03T19:00:00"}, _soir.replace(month=10, day=3)) == "2026-10-04T08:00:00+02:00", "heure d'été"
+assert a.publication(celta, datetime(2026, 11, 22, 7, 5, tzinfo=timezone.utc)) is None, "8 h passée : brouillon sans date"
+assert a.publication({**celta, "debut": "2026-11-21T23:30:00"}, _soir) == "2026-11-23T08:00:00+01:00", "match fini après minuit à Madrid"
 assert a.date_madrid(celta) == "2026-11-21" and a.date_madrid({**celta, "debut": "2026-11-21T23:30:00"}) == "2026-11-22", "date de Madrid"
 
 
