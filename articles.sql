@@ -97,7 +97,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
-INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',2,21883,3631);
+INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',3,29051,3687);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14773,6 +14773,7 @@ INSERT INTO "decisions" VALUES(710,'2026-12-03T13:11:36','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(711,'2026-12-03T13:21:40','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','ge.globo','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(712,'2026-12-03T13:51:05','POST_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html','Marca','El Athletic se prepara para recibir al Real Madrid sin Vivian','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(713,'2026-12-03T14:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Defensa Central','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','info',1,1,2,1,0,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4);
+INSERT INTO "decisions" VALUES(714,'2026-12-03T14:12:08','POST_MATCH_24H','https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Trivela','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41579,4 +41580,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/mo
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números','2026-12-03T13:21:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html','El Athletic se prepara para recibir al Real Madrid sin Vivian','2026-12-03T13:51:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','2026-12-03T14:02:15');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’','2026-12-03T14:12:08');
 COMMIT;
