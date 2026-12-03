@@ -102,7 +102,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
 INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',2,14576,135);
 INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
-INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',2,14841,246);
+INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',4,37994,2689);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14099,6 +14099,13 @@ INSERT INTO "articles" VALUES(1221,'2026-12-03T18:00:00','tactique','13 هدفً
 ويلاحظ رودريغيز أن الأرقام لا تتغير كثيرًا بين البرنابيو والخارج: ست أهداف في سبع مباريات على أرضه، وسبعة في سبع خارجها، أي أقل من هدف في المباراة في الحالتين. وكان الفريق قد تلقى هدفًا أمام سيلتا وهدفين أمام ألافيس في مباراتيه السابقتين في الليغا، ثم عاد وانتصر على سيلتا قبل أن يخسر أمام ألافيس.
 
 وفي نظره، بدت مباراة أنويتا بعد تلك الخسارة أشبه بنهائي، والفريق تعامل معها بجدية وفاز 4-0 بشوط ثانٍ رائع. والهدف الآن مواصلة الطريق نفسه وانتزاع النقاط الثلاث أمام أتلتيك بلباو في سان مامس.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','Mourinho mejora a Simeone: el Real Madrid ya es el equipo que menos encaja de la Liga','resume','["mourinho"]','','','','ريال مدريد مورينيو أقل فرق الليغا استقبالًا للأهداف: 13 هدفًا في 15 مباراة، بمعدل 0,87','[{"valeur": "13", "libelle": "هدفًا تلقاها في 15 مباراة"}, {"valeur": "0,87", "libelle": "هدف يتلقاه في المباراة"}, {"valeur": "17", "libelle": "هدفًا تلقاها برشلونة"}]','{"fr": "13 buts encaissés en 15 matchs : la défense de Mourinho dépasse l''Atlético de Simeone", "en": "13 goals conceded in 15 games: Mourinho''s defence beats Simeone''s Atlético", "es": "13 goles en 15 partidos: la defensa de Mourinho supera al Atlético de Simeone"}','https://defensacentral.com/uploads/s1/52/00/62/2/mourinho-simeone-real-madrid-trabajo-defensivo.jpeg','[]');
+INSERT INTO "articles" VALUES(1222,'2026-12-03T19:12:38','actus','ديبورتيفو يستعيد «السنتيناريازو» بمباراة أساطير أمام ريال مدريد','قبل خمسة أيام من احتفال النادي الغاليسي بعيده الـ120، أعلن ديبورتيفو تسعة أسماء جديدة في مباراة الأساطير على ملعب ريازور. اللقاء يعيد إلى الأذهان ليلة 2002 في برنابيو.','أعلن ديبورتيفو لاكورونيا تسعة أسماء جديدة تنضم إلى مباراة الأساطير أمام قدامى ريال مدريد، المقررة الثلاثاء 8 ديسمبر على ملعب ريازور، بحسب ما نشرته «إل إسبانيول». والأسماء هي والتر باندياني وألبرتو لوبو وديوغو سالومو وأليكس بيرغانتينوس ومانويل بابلو ولاوري وسيرخيو غونزاليس ونando، إضافة إلى المدرب ميغيل أنخيل لوتينا الذي قاد الفريق بين 2007 و2011.
+
+ويحمل اللقاء بعدًا عاطفيًا خاصًا، فهو يذكّر بـ«السنتيناريازو»، نهائي كأس الملك الذي فاز به ديبورتيفو على ريال مدريد في برنابيو يوم 6 مارس 2002، بالتزامن مع مئوية النادي الملكي. انتهت تلك المباراة 2-1 للفريق الغاليسي بهدفين لسيرخيو غونزاليس، المدرج ضمن الأسماء الجديدة، ولدييغو تريستان.
+
+وكان النادي قد أكد قبل ذلك حضور لاعبين بينهم المدرب الحالي لمنتخب الأرجنتين ليونيل سكالوني، الذي لعب ثماني سنوات بقميص ديبورتيفو، إلى جانب فاليرون وباوليتا وكاباديلا ونايبت وغواردادو وغيرهم.
+
+تنطلق المباراة عند 16:30 ضمن يوم احتفالي كامل. أما التذاكر فمجانية لمشتركي ديبورتيفو، وبخمسة يوروهات للجمهور العام.','','','El Español','es','https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','info','[]','','','','ديبورتيفو يعلن تسعة أسماء جديدة في مباراة الأساطير أمام قدامى ريال مدريد يوم 8 ديسمبر في ريازور','[{"valeur": "120", "libelle": "عامًا على تأسيس ديبورتيفو"}, {"valeur": "2-1", "libelle": "فوز ديبورتيفو في برنابيو 2002"}, {"valeur": "5 €", "libelle": "سعر التذكرة للجمهور العام"}]','{"fr": "Deportivo annonce neuf nouveaux noms pour le match de légendes contre le Real Madrid", "en": "Deportivo add nine more names to the legends match against Real Madrid", "es": "El Dépor suma nueve nombres más al partido de leyendas contra el Real Madrid"}','https://s3.elespanol.com/k/imgp/cms/elespanol/7410497.jpg?p=f:jpeg/c:773:435:nowe:104:9/w:1706/h:960&h=ltV5YJtc','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14847,6 +14854,7 @@ INSERT INTO "decisions" VALUES(733,'2026-12-03T18:01:53','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(734,'2026-12-03T18:46:49','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','L''Equipe','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(735,'2026-12-03T19:06:45','POST_MATCH_24H','https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Trivela','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(736,'2026-12-03T19:11:09','POST_MATCH_24H','https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Foot Mercato','Milan : Kaka a tout fait pour Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(737,'2026-12-03T19:16:14','POST_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Español','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15772,6 +15780,7 @@ INSERT INTO "liens_x" VALUES('12386810','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12386817','https://x.com/ElMadridistAlaa/status/2128522151854854641','2026-12-03T16:10:04.896Z');
 INSERT INTO "liens_x" VALUES('12389324','https://x.com/ElMadridistAlaa/status/2128551092502008235','2026-12-03T18:05:04.871Z');
 INSERT INTO "liens_x" VALUES('12389332','https://x.com/ElMadridistAlaa/status/2128552350302581006','2026-12-03T18:10:04.769Z');
+INSERT INTO "liens_x" VALUES('12390786','https://x.com/ElMadridistAlaa/status/2128569148125143249','2026-12-03T19:16:46.790Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16604,6 +16613,7 @@ INSERT INTO "page_facebook" VALUES(1214,'2026-12-03T14:02:24','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1215,'2026-12-03T14:52:19','1443899325477551_122118916413544862');
 INSERT INTO "page_facebook" VALUES(1216,'2026-12-03T15:11:59','1443899325477551_122118920709544862');
 INSERT INTO "page_facebook" VALUES(1217,'2026-12-03T15:56:46','1443899325477551_122118942339544862');
+INSERT INTO "page_facebook" VALUES(1222,'2026-12-03T19:16:49','1443899325477551_122118994395544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38819,6 +38829,18 @@ INSERT INTO "posts" VALUES(1221,'🧠 قراءة | أليكسيس رودريغي
 
 يرى رودريغيز أن أنويتا بعد الخسارة أمام ألافيس بدت كأنها نهائي، وأن الفريق خاضها بجدية وفاز 4-0 بشوط ثانٍ رائع، والمطلوب الآن مواصلة الطريق نفسه أمام أتلتيك بلباو في سان مامس.','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','file','2026-12-03T18:02:34','12389332','2026-12-03T18:03:20');
+INSERT INTO "posts" VALUES(1222,'📰 خبر | إل إسبانيول | ديبورتيفو يعلن تسعة أسماء جديدة في مباراة الأساطير أمام ريال مدريد
+
+اللقاء يقام الثلاثاء 8 ديسمبر في ريازور ضمن احتفال النادي بعيده الـ120.
+
+من الأسماء الجديدة باندياني ومانويل بابلو وسيرخيو غونزاليس ونando، إضافة إلى المدرب لوتينا، وقد سبق أن أُعلن حضور سكالوني وفاليرون وباوليتا ونايبت.
+
+والمباراة تعيد ذكرى «السنتيناريازو»، نهائي كأس الملك الذي فاز به ديبورتيفو 2-1 على ريال مدريد في برنابيو يوم 6 مارس 2002، بهدفي سيرخيو غونزاليس ودييغو تريستان.
+
+تنطلق المباراة عند 16:30، والتذاكر مجانية للمشتركين وبخمسة يوروهات للجمهور العام.
+
+#ريال_مدريد','📰 El Español
+🔗 المصدر: https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','immédiat','2026-12-03T19:16:35','12390786','2026-12-03T19:16:45');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41777,4 +41799,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver','2026-12-03T18:46:49');
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','2026-12-03T19:06:45');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Milan : Kaka a tout fait pour Endrick','2026-12-03T19:11:09');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','2026-12-03T19:16:35');
 COMMIT;
