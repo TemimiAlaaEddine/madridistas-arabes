@@ -94,7 +94,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
-INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',2,21113,3004);
+INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',3,27875,3066);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14703,6 +14703,7 @@ INSERT INTO "decisions" VALUES(695,'2026-12-03T10:11:05','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(696,'2026-12-03T10:21:21','POST_MATCH_24H','https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Onda Cero','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
 INSERT INTO "decisions" VALUES(697,'2026-12-03T10:46:05','POST_MATCH_24H','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Managing Madrid','Camavinga: “It was important to bounce back after our last game”','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(698,'2026-12-03T11:01:49','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Defensa Central','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(699,'2026-12-03T11:16:23','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Cadena SER','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41360,4 +41361,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momento-lider-de-mbapp
 INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','2026-12-03T10:21:25');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','2026-12-03T10:46:30');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','2026-12-03T11:02:12');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','2026-12-03T11:16:23');
 COMMIT;
