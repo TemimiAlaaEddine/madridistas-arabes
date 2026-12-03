@@ -92,7 +92,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
-INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',4,41277,5043);
+INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13968,6 +13968,11 @@ INSERT INTO "articles" VALUES(1200,'2026-12-03T09:06:04','actus','إندريك �
 وجهته المفضلة هي ميلان. فمالك النادي جيري كاردينال يلاحقه منذ الصيف الماضي، وهو مستعد لتقديم عرض بقيمة 60 مليون يورو في يناير. كما يقبل ميلان بمنحه الراتب نفسه الذي يتقاضاه في مدريد، والجميع داخل النادي الإيطالي متفق على ضمه، من المدرب روبن أموريم إلى المدير الرياضي الجديد ماركوس كروشيه.
 
 ويبقى أمام ريال مدريد خياران: إجباره على البقاء مع خطر زيادة إحباطه، أو قبض مبلغ مالي كبير.','Aurélien Léger-Moëc','أورليان ليجيه-مويك','Foot Mercato','fr','https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Endrick a demandé à quitter le Real Madrid !','info','["endrick", "mourinho"]','','','','إندريك أبلغ مورينيو برغبته في الرحيل في يناير، وميلان جاهز بعرض يقارب 60 مليون يورو','[{"valeur": "60 م€", "libelle": "عرض ميلان المحتمل"}, {"valeur": "3", "libelle": "مباريات غابها بسبب الإصابة"}]','{"fr": "Endrick aurait demandé à quitter le Real Madrid en janvier", "en": "Endrick reportedly asks to leave Real Madrid in January", "es": "Endrick habría pedido salir del Real Madrid en enero"}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine395520-1920x1080.jpg','[]');
+INSERT INTO "articles" VALUES(1201,'2026-12-03T09:19:38','tactique','11,4 لمسة داخل منطقة الخصم: فينيسيوس يسبق يامال وديوماندي','رغم موسم صعب وصافرات استهجان في برنابيو، تقول الأرقام إن الجناح البرازيلي ما زال أكثر أجنحة الليغا حضورًا في منطقة الخصم قياسًا بدقائق اللعب.','يسجّل فينيسيوس 11,4 لمسة داخل منطقة الخصم كل 90 دقيقة، وهو رقم يضعه أمام لامين يامال (11,1) ونيكو ويليامز (8,7) وزميله ديوماندي (7,8). هكذا يقرأ أليكسيس رودريغيز في موقع «ديفينسا سنترال» حضور جناح ريال مدريد، ويرى أنه يبقى خطرًا دائمًا على المدافعين، أيًّا كانت حالته الفنية.
+
+في مجموع اللمسات يتقدّم يامال بـ152 لمسة مقابل 101 لفينيسيوس و79 لديوماندي. لكنّ البرازيلي يتفوق حين تُقاس الأرقام بالدقائق التي لعبها. وفي نظر رودريغيز، هذا يعني أن فينيسيوس لا يلتصق بالخط الجانبي، بل «يعيش» قرب المنطقة، وهو ما يخدم فريق مورينيو. ويذكّر بأن أنشيلوتي نجح في استثمار فينيسيوس من الداخل، وكان ذلك من مفاتيح التتويج بدوري الأبطال الخامس عشر.
+
+ويقرّ الكاتب بأن الموسم ليس سهلًا على اللاعب، فقسم من الجماهير ينتقده، ونادرًا ما تمر مباراة دون صفير في برنابيو. ومع ذلك يثق به زملاؤه، وقد سجّل الهدف الرابع في الفوز 4-0 على ريال سوسيداد، بعد 90 دقيقة وأربع تسديدات (اثنتان على المرمى) وفرصتين صنعهما. وبحسبه، تحسّن أداؤه مع الوقت، وأصبح مؤثرًا في نقاط مهمة في سباق الليغا.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','resume','["vinicius", "diomande"]','','','','فينيسيوس يسجّل 11,4 لمسة داخل منطقة الخصم كل 90 دقيقة، متقدمًا على لامين يامال بـ11,1','[{"valeur": "11,4", "libelle": "لمسة في منطقة الخصم كل 90 دقيقة"}, {"valeur": "11,1", "libelle": "معدل لامين يامال"}, {"valeur": "7,8", "libelle": "معدل ديوماندي"}]','{"fr": "Vinicius devance Lamine Yamal pour les touches de balle dans la surface adverse", "en": "Vinicius ahead of Lamine Yamal for touches in the opposition box", "es": "Vinicius supera a Lamine Yamal en toques en el área rival"}','https://defensacentral.com/uploads/s1/52/00/22/8/diomande-vinicius-lamine-yamal-real-madrid.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14663,6 +14668,9 @@ INSERT INTO "decisions" VALUES(685,'2026-12-03T08:51:06','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(686,'2026-12-03T08:56:38','POST_MATCH_24H','https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','La Galerna','Las normas de la casa de Tebas','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(687,'2026-12-03T09:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Defensa Central','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(688,'2026-12-03T09:11:25','POST_MATCH_24H','https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Foot Mercato','Endrick a demandé à quitter le Real Madrid !','info',2,1,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6);
+INSERT INTO "decisions" VALUES(689,'2026-12-03T09:21:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Defensa Central','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(690,'2026-12-03T09:21:23','POST_MATCH_24H','https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-esta-creciendo-con-mourinho-cuando-no-juega-como-pivote-defensivo_347386_102.html','Defensa Central','Los expertos en fútbol coinciden: Camavinga está creciendo con Mourinho cuando no juega como pivote defensivo','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(691,'2026-12-03T09:21:23','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/03/6b112b0efc6c834f7e8b45c1.html','El Mundo','La empresa de Pau Gasol retira la inversión de 55 millones en la Liga F tras la denuncia del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38308,6 +38316,16 @@ INSERT INTO "posts" VALUES(1200,'🔄 ميركاتو | غازيتا ديلو س�
 
 #إندريك #ريال_مدريد','✍️ أورليان ليجيه-مويك | Foot Mercato
 🔗 المصدر: https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','immédiat','2026-12-03T09:11:46','12376967','2026-12-03T09:11:50');
+INSERT INTO "posts" VALUES(1201,'🧠 قراءة | أليكسيس رودريغيز - ديفينسا سنترال | فينيسيوس يسبق يامال في لمسات منطقة الخصم
+
+11,4 لمسة كل 90 دقيقة داخل منطقة الخصم، مقابل 11,1 للامين يامال. وديوماندي يسجّل 7,8.
+
+في المجموع يتقدم يامال بـ152 لمسة مقابل 101 لفينيسيوس و79 لديوماندي. لكن حين تُقاس الأرقام بالدقائق، يعود التفوق للبرازيلي.
+
+في نظر رودريغيز، هذا يعني أن فينيسيوس لا يكتفي بالوقوف على الجناح، بل يتحرك قرب المنطقة، وهو ما يخدم فريق مورينيو. ويذكّر بأن أنشيلوتي استثمره من الداخل، وكان ذلك من مفاتيح التتويج بدوري الأبطال الخامس عشر.
+
+الموسم ليس سهلًا عليه، وقسم من برنابيو يصفّر له. لكنه سجّل الهدف الرابع أمام ريال سوسيداد، بأربع تسديدات (اثنتان على المرمى) وفرصتين صنعهما.','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','file','2026-12-03T09:21:48','12377213','2026-12-03T09:21:56');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41218,4 +41236,7 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-normas-de-la-casa-de-teb
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','2026-12-03T08:57:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','2026-12-03T09:02:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Endrick a demandé à quitter le Real Madrid !','2026-12-03T09:11:46');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-esta-creciendo-con-mourinho-cuando-no-juega-como-pivote-defensivo_347386_102.html','Los expertos en fútbol coinciden: Camavinga está creciendo con Mourinho cuando no juega como pivote defensivo','2026-12-03T09:21:23');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/03/6b112b0efc6c834f7e8b45c1.html','La empresa de Pau Gasol retira la inversión de 55 millones en la Liga F tras la denuncia del Real Madrid','2026-12-03T09:21:23');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','2026-12-03T09:21:48');
 COMMIT;
