@@ -273,6 +273,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         bloques.append({"quand": hm(datetime.fromisoformat(date)), "journal": journal or "?", "titre": titre or "", "lien": lien,
                         "regle": regle, "sens": sens, "action": action, "relire": relire})
     b48 = sum(b["relire"] for b in bloques)
+    ecartees = opinions_ecartees(con, depuis48)
 
     pfh, pfa = deux("page_facebook", "date")
     xh, xa = deux("liens_x", "date")
@@ -503,7 +504,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
-            "alertes": alertes, "bloques": bloques, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
+            "alertes": alertes, "bloques": bloques, "ecartees": ecartees,"indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "contenu": contenu(con, utc)}
 
 
@@ -660,6 +661,29 @@ def bloques_html(bloques):
             f'<th>Ton action</th></tr></thead><tbody>{rangs}</tbody></table></div></section>')
 
 
+def opinions_ecartees(con, depuis):
+    """Opinions refusées par la sélection (active depuis le 1er déc.) : jamais rédigées, donc absentes de posts. Dernière
+    décision par lien : une opinion reportée pendant le match est retriée ensuite."""
+    return [{"quand": hm(datetime.fromisoformat(date)), "journal": journal or "?", "titre": titre or "", "lien": lien, "motif": motif or ""}
+            for date, journal, titre, lien, motif in lignes(
+                con, "SELECT date, journal, titre, lien, motif FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
+                     " AND type = 'opinion' AND actuel = 'garde' AND decision = 'IGNORE' AND date >= ? ORDER BY id DESC", depuis)]
+
+
+def ecartees_html(ecartees):
+    titre = f'Opinions écartées par la sélection {q("g-selection", "sélection")} <small>48 h · {len(ecartees)}</small>'
+    if not ecartees:
+        return f'<section class="carte" id="ecartees"><h2>{titre}</h2><p class="aide">Aucune opinion écartée ces dernières 48 h.</p></section>'
+    rangs = "".join(
+        f'<tr><td>{e(o["quand"])}</td><td>{e(o["journal"])}</td><td><bdi>'
+        + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
+        + f'</bdi></td><td>{e(o["motif"])}</td></tr>' for o in ecartees)
+    return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>'
+            '<p class="aide">Jamais rédigées, rien à faire. Si une opinion méritait d\'être publiée, lance /script sur son lien.</p>'
+            f'<div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Motif</th></tr></thead>'
+            f'<tbody>{rangs}</tbody></table></div></section>')
+
+
 def colonnes(etiquettes, series, pas, resume, vide):
     """Graphique en colonnes groupées, en HTML (sans script) ; le tableau des chiffres sert de version accessible."""
     valeurs = [x for v in series.values() for x in v if x is not None]
@@ -726,7 +750,7 @@ GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure)."),
-    ("g-selection", "Sélection", "Politique éditoriale en observation depuis le 28 nov. (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Rien n'agit encore sur la publication : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
+    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées »). Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
@@ -820,7 +844,7 @@ def contenu_html(c):
             + barres(c["types"], "Rien de publié ces 7 derniers jours.") + "</section>"
             '<section class="carte"><h2>Écarté ou bloqué <small>par motif, 7 jours</small></h2>'
             + barres(c["ecartes"], "Rien d'écarté ni de bloqué ces 7 derniers jours.")
-            + f'<h3>Sélection {q("g-selection", "sélection")} <small>en observation : elle n\'agit pas encore</small></h3>{table}</section></div>')
+            + f'<h3>Sélection {q("g-selection", "sélection")} <small>active pour les opinions, en observation pour les infos</small></h3>{table}</section></div>')
 
 
 # --- carte « Match » et agenda (demande du 29 nov. : le 28 nov., l'utilisateur a dû demander où était la conférence)
@@ -1118,6 +1142,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
 {bloques_html(d.get("bloques", []))}
+{ecartees_html(d.get("ecartees", []))}
 <details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
 </details>

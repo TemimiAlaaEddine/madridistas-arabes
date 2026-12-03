@@ -242,6 +242,23 @@ assert ("Unes de Marca et AS", 2) in _ct["types"] and ("Résumé du jour", 1) in
 _h = s.contenu_html(_ct)
 assert 'id="contenu"' in _h and "3 tweets publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
 assert "les unes et le résumé du jour" in _h
+assert "active pour les opinions, en observation pour les infos" in _h
+
+# 13. opinions écartées par la sélection (48 h) : dernière décision par lien, opinions gardées par le tri seulement
+c13 = sqlite3.connect(":memory:")
+c13.execute("CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, lien TEXT, journal TEXT, titre TEXT, type TEXT, decision TEXT, motif TEXT, actuel TEXT)")
+c13.executemany("INSERT INTO decisions (date, lien, journal, titre, type, decision, motif, actuel) VALUES (?,?,?,?,?,?,?,?)", [
+    ("2026-12-02T10:00:00", "u1", "AS", "Opinion faible", "opinion", "IGNORE", "opinion peu originale (originalité 1, intérêt 2)", "garde"),
+    ("2026-12-02T10:00:00", "u2", "Marca", "Reportée", "opinion", "IGNORE", "attend la fin du match", "garde"),
+    ("2026-12-02T12:00:00", "u2", "Marca", "Reportée", "opinion", "PUBLISH", "opinion originale", "garde"),  # retriée puis publiée
+    ("2026-12-02T10:00:00", "u3", "AS", "Info", "info", "IGNORE", "déjà publiée", "garde"),
+    ("2026-12-02T10:00:00", "u4", "AS", "Écartée par le tri", "opinion", "IGNORE", "écarté par le tri", "ecarte"),
+    ("2026-11-29T10:00:00", "u5", "AS", "Trop vieille", "opinion", "IGNORE", "x", "garde")])
+_oe = s.opinions_ecartees(c13, "2026-11-30T12:00:00")
+assert [o["lien"] for o in _oe] == ["u1"], _oe
+_h13 = s.ecartees_html(_oe)
+assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "48 h · 1" in _h13
+assert "Aucune opinion écartée" in s.ecartees_html([])
 
 from datetime import datetime as _dt
 from threads import heure_montreal as _hm
