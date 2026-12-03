@@ -95,7 +95,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
-INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',6,67978,9568);
+INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14022,6 +14022,11 @@ INSERT INTO "articles" VALUES(1209,'2026-12-03T12:30:50','tactique','غولر ل
 في نظر الكاتب، لا يحب الجمهور غولر لأنه يُسكت السخفاء فقط، فهذه مهمة ينافسه عليها ديوماندي أيضًا. هناك سبب آخر: وجه فتى وسط وجوه صارمة يوقظ غريزة الحماية. ويستحضر الكاتب عند رؤيته الشاعر ت. س. إليوت، لأن غولر لا يحتاج إلى القوة البدنية ليُلاحَظ. بعض اللاعبين يملؤون الملعب، وبعضهم مثله يغيّرون الطريقة التي نرى بها الملعب. وسط منظومة من التغطيات والآليات الجاهزة، يخلط الأوراق ويوزعها من جديد بتمريرة بينية أو تسديدة تعيد ضبط المسافة بين الممكن والمستحيل.
 
 يقرّ الكاتب بأن المتشككين، وقد قلّ عددهم، يرون أن أمامه العمل الأقل رومانسية: أن يحافظ طوال تسعين دقيقة على ما تنتجه موهبته في لحظة. أما أنصاره فيراهنون على أن مورينيو إن لم يتردد معه، فسيحوّل الجمال من حدث عابر إلى طريقة لعب. وتوقعه الأخير: حين يوشك ريال مدريد على الانهيار أمام خصومه، سيكون غولر من يسنده. «ما دام غولر في الملعب، فستكون هناك ليغا».','','','La Galerna','es','https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','El reino improbable de Arda Güler','resume','["guler", "mourinho", "diomande"]','','','','ما دام غولر في الملعب فستكون هناك ليغا، وهو من سيسند ريال مدريد حين يوشك على الانهيار','[]','{"fr": "Güler ne s''impose pas par la force, il change notre regard sur le terrain", "en": "Güler doesn''t impose himself by force, he changes how we see the pitch", "es": "Güler no se impone por la fuerza, cambia cómo vemos el campo"}','https://www.lagalerna.com/wp-content/uploads/2026/09/guler.jpeg','[]');
+INSERT INTO "articles" VALUES(1210,'2026-12-03T12:27:19','debats','14 مواجهة في 175 يومًا: مورينيو الهادئ كان وهمًا','عرض الماء على الصحفيين في يوليو، وانتهى بمقاطعة مؤتمر وحكايات «القطط». هل تغيّر مورينيو يومًا؟','أربع عشرة مواجهة مع الحكام والصحافة في 175 يومًا فقط، بينها مقاطعة مؤتمر صحفي. بهذا الحساب يردّ سيرجيو لوبيز في «آس» على من ظنّ أن مورينيو عاد أكثر هدوءًا. في نظره، صورة المدرب المتزن التي ظهرت في 28 يوليو، حين عرض الماء على الصحفيين تحت حرّ مدريد، كانت وهمًا، فالدم الحار ما زال في عروقه.
+
+يسرد لوبيز الحلقات بالترتيب. بدأت بسؤاله عن سبب عدم إعادة ركلة الجزاء في إشبيلية بعد إهدار مبابي، ثم تلميحاته قبل مباراة إلتشي وقبل الديربي، وهجومه الشديد على الحكم أورتيز أرياس بعد الديربي. بعدها جاءت مقاطعته المؤتمر عقب طرد فينيسيوس أمام فياريال، ثم استعارة «القط المختبئ» في 14 أكتوبر، حين عُرف إيقاف فينيسيوس أربع مباريات قبل المباراة بأقل من ساعتين.
+
+آخر الفصول كان في سان سيباستيان، بعد أن أبقت لجنة الاستئناف على عقوبة بيلينغهام. قال مورينيو: «القطط خافت من كثرة الانتصارات المتتالية»، وسأل عن المخرج التلفزيوني ومعيار اختياره للقطات التي يراها حكم الفيديو. وفي رأي لوبيز، بدأ مورينيو شرطيًا طيبًا وانتهى شرطيًا شرسًا، رغم تأكيده أنه يثق في نزاهة كل الحكام.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','De poli bueno... a poli malo','resume','["mourinho", "bellingham", "vinicius", "mbappe"]','','','','بدأ مورينيو شرطيًا طيبًا وانتهى شرطيًا شرسًا، وسبعة أشهر لم تغيّر طبعه','[{"valeur": "14", "libelle": "مواجهة حادة مع الحكام والصحافة"}, {"valeur": "175", "libelle": "يومًا منذ توقيعه مع ريال مدريد"}, {"valeur": "4", "libelle": "مباريات إيقاف فينيسيوس"}]','{"fr": "14 clashs en 175 jours : le Mourinho apaisé n''a duré qu''un été", "en": "14 clashes in 175 days: the calm Mourinho was an illusion", "es": "14 enfrentamientos en 175 días: el Mourinho sereno era un espejismo"}','https://img.asmedia.epimg.net/resizer/v2/KXJCLE2LTJHH3ABRIV4AUTG5PA.JPG?auth=b18bb84b6fe10ad3d78a8b531a9821f871439500370704a9f6275656f605442f&width=1472&height=828&focal=931%2C219','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14734,6 +14739,8 @@ INSERT INTO "decisions" VALUES(701,'2026-12-03T12:06:01','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(702,'2026-12-03T12:21:10','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Defensa Central','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(703,'2026-12-03T12:31:33','POST_MATCH_24H','https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','La Galerna','El reino improbable de Arda Güler','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(704,'2026-12-03T12:31:33','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Cadena SER','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','info',2,1,2,1,0,2,'PUBLISH','information (importance 2, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(705,'2026-12-03T12:36:11','POST_MATCH_24H','https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','AS','De poli bueno... a poli malo','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(706,'2026-12-03T12:36:11','POST_MATCH_24H','https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Voetbal International','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15645,6 +15652,7 @@ INSERT INTO "liens_x" VALUES('12379158','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12380226','https://x.com/ElMadridistAlaa/status/2128457210170917196','2026-12-03T11:51:58.754Z');
 INSERT INTO "liens_x" VALUES('12380588','https://x.com/ElMadridistAlaa/status/2128460884922311116','2026-12-03T12:06:34.842Z');
 INSERT INTO "liens_x" VALUES('12380918','https://x.com/ElMadridistAlaa/status/2128465527580623044','2026-12-03T12:25:04.595Z');
+INSERT INTO "liens_x" VALUES('12381088','https://x.com/ElMadridistAlaa/status/2128468046427951144','2026-12-03T12:35:05.180Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -38522,6 +38530,22 @@ INSERT INTO "posts" VALUES(1209,'🧠 قراءة | لا غالرنا | «ما د
 
 وتوقع المقال أن يكون غولر من يسند الفريق حين يوشك على الانهيار: «ما دام غولر في الملعب، فستكون هناك ليغا».','📰 La Galerna
 🔗 المصدر: https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','file','2026-12-03T12:32:03','12381088','2026-12-03T12:32:11');
+INSERT INTO "posts" VALUES(1210,'🔥 نقاش | سيرجيو لوبيز - آس | هل كان مورينيو الهادئ مجرد وهم؟
+
+يحصي لوبيز 14 حلقة من المواجهات مع الحكام والصحافة منذ عودة مورينيو، بينها مقاطعة مؤتمر، وكل ذلك في 175 يومًا فقط.
+
+يعود لوبيز إلى 28 يوليو، حين عرض مورينيو الماء على الصحفيين تحت الحرّ. في نظره، تلك الصورة الهادئة كانت وهمًا، لأن الدم الحار ما زال في عروقه.
+
+بدأت الحلقات بسؤال عن ركلة الجزاء في إشبيلية، ثم تلميحات قبل إلتشي والديربي، وهجوم شديد على الحكم أورتيز أرياس. بعدها جاءت مقاطعة المؤتمر بعد طرد فينيسيوس أمام فياريال.
+
+في 14 أكتوبر ظهرت استعارة «القط المختبئ»، بعد أن عُرف إيقاف فينيسيوس أربع مباريات قبل المباراة بأقل من ساعتين.
+
+وفي سان سيباستيان، بعد إبقاء الاستئناف على عقوبة بيلينغهام، قال مورينيو: «القطط خافت من كثرة الانتصارات المتتالية».
+
+يذهب لوبيز أبعد من ذلك: مورينيو بدأ شرطيًا طيبًا وانتهى شرطيًا شرسًا، رغم تأكيده أنه يثق في نزاهة كل الحكام.
+
+ما رأيكم؟ 👇','✍️ سيرجيو لوبيز | AS
+🔗 المصدر: https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','file','2026-12-03T12:36:36','12381195','2026-12-03T12:36:45');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41448,4 +41472,6 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/03/6b11
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','2026-12-03T12:21:35');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','El reino improbable de Arda Güler','2026-12-03T12:32:03');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','2026-12-03T12:32:03');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''','2026-12-03T12:36:11');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','De poli bueno... a poli malo','2026-12-03T12:36:36');
 COMMIT;
