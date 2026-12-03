@@ -371,7 +371,7 @@ def suivre_match(con, utc=None):
             continue
         try:
             ident = threads.publier_x("direct", texte, typefully=lambda: threads.typefully_api("drafts", {
-                "draft_title": f"{cle} {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}))
+                "draft_title": f"{cle} {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}), con=con)
         except (OSError, KeyError) as err:  # repris au passage suivant, dans l'ordre
             print(f"  ! suivi du match : tweet « {cle} » impossible ({err}), repris au prochain passage")
             threads.noter(con, "Suivi du match", str(err))
@@ -484,7 +484,7 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                     if publier:
                         threads.publier_x("direct", texte, typefully=lambda: threads.typefully_api("drafts", {
                             "draft_title": f"{cle} {e['homeTeam']['name']}-{e['awayTeam']['name']}", "publish_at": "now",
-                            "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}))
+                            "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}), relais=suivi.setdefault("relais", []))
                     print(f"{h} >> tweet « {cle} »{'' if publier else ' (à blanc, non publié)'} :\n   " + texte.replace("\n", "\n   "))
                     suivi["cles"].append(cle)
                     suivi["fini"] = cle == "fin"

@@ -149,7 +149,7 @@ MARCHES = {
     "redacteur": "Le système réessaie à chaque passage. Au 3e échec de suite, une issue « Alerte : envoi en échec » s'ouvre avec l'erreur : lis-la dans l'onglet Actions.",
     "memoire": "Va dans « À faire » : décoche les faits faux, puis « Valider sur GitHub » et « Submit new issue ».",
     "controleur": "Ouvre la liste « Threads bloqués » plus bas : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
-    "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde la tuile « Quota Typefully » (quota épuisé ?) puis l'erreur dans l'onglet Actions.",
+    "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde les tuiles « Quota Typefully » (quota épuisé ?) et « Buffer » (compte X déconnecté ?), puis l'erreur dans l'onglet Actions.",
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "resume": "Le résumé n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : si tu y tiens, rédige-le avec /script.",
     "unes": "Si tu veux les publier : onglet Actions → « Mise à jour du site et threads » → Run workflow, case « Publier tout de suite les unes ».",
@@ -327,7 +327,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque thread avant l'envoi : longueur, source, ton, doublons", "pipeline",
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'thread')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
-        agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le dépose dans Typefully", "pipeline",
+        agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
               [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
@@ -362,7 +362,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     for id_, emoji, nom, role in [("sources", "🧭", "Revue des sources", "Santé des flux, rendement, sources à ajouter ou retirer"),
                                   ("performance", "📊", "Analyste Facebook", "Semaine comparée, posts par format et par heure"),
                                   ("audit", "⚖️", "Auditeur", "Relit 20 publications tirées au hasard face à leur article"),
-                                  ("sante", "🩺", "Santé technique", "Jeton Facebook, quota Typefully, pannes en cours")]:
+                                  ("sante", "🩺", "Santé technique", "Jeton Facebook, quota Typefully, compte X dans Buffer, pannes en cours")]:
         en_attente = [f"issue n° {r['numero']} : " + (f"{pluriel(r['a_decider'], 'décision')} à cocher, puis commente /appliquer" if r["a_decider"]
                        else "ouverte sans décision à cocher, à fermer une fois lue") for r in revues] if id_ == "sources" else []
         bloc = [] if reussi else ["dernier rapport en échec : voir l'onglet Actions"]
@@ -489,6 +489,10 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     else:
         kpi.append({"nom": "Quota Typefully", "valeur": "donnée indisponible", "comparaison": "l'API Typefully n'a pas répondu",
                     "repere": None, "aide": "g-quota", "cle": "quota"})
+    tuile, a_buffer = buffer_regie(con, utc)
+    if tuile:
+        kpi.append(tuile)
+    alertes.extend(a_buffer)
     kpi.append(tuile_bright_data(bright, madrid))
     kpi.append(tuile_claude(con, utc, j0))
 
@@ -524,6 +528,58 @@ def tuile_bright_data(bright, madrid):
     return {"nom": "Quota Bright Data", "valeur": f"{mois}/{quota}",
             "comparaison": f"aujourd'hui : {jour} · ~{projection} en fin de mois ({pct} %) · {cout:.2f} $ au tarif public",
             "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-bright", "cle": "bright"}
+
+
+def relais_buffer(con, depuis, direct=None, sessions=None):
+    """Publications de Buffer reprises par Typefully depuis `depuis` (UTC) : table relais_buffer (passage principal) et listes
+    « relais » de direct.json et conference.json (direct et conférences, hors base) ; [(date, catégorie, erreur)]."""
+    from calendrier import lire_direct
+    import conference
+    try:
+        direct = direct if direct is not None else lire_direct()
+        sessions = sessions if sessions is not None else conference.lire_etat()
+    except (OSError, ValueError):
+        direct, sessions = {}, []
+    notes = [n for s in [*direct.values(), *sessions] if isinstance(s, dict) for n in s.get("relais", [])]
+    d = iso(depuis)
+    return sorted([(n["date"], n["categorie"], n.get("erreur", "")) for n in notes if n.get("date", "") >= d]
+                  + list(lignes(con, "SELECT date, categorie, erreur FROM relais_buffer WHERE date >= ?", d)), reverse=True)
+
+
+def buffer_regie(con, utc, direct=None, sessions=None):
+    """(tuile, alertes) de Buffer : dernier état noté par le passage principal (threads.etat_buffer, au plus toutes les 6 h)
+    et relais par Typefully des 48 h. Rien si Buffer n'est pas configuré."""
+    if not CONFIG.get("buffer_canal"):
+        return None, []
+    etat = lignes(con, "SELECT date, deconnecte, envoyes, reste, total, erreur FROM etat_buffer ORDER BY date DESC LIMIT 1")
+    relais = relais_buffer(con, utc - timedelta(hours=48), direct, sessions)
+    alertes, lien = [], ("https://publish.buffer.com", "Ouvrir Buffer")
+    if relais:
+        cats = ", ".join(sorted({c for _, c, _ in relais}))
+        alertes.append(alerte("surveiller", f"{pluriel(len(relais), 'publication')} de Buffer reprise(s) par Typefully en 48 h ({cats}).",
+                              f"Elles sont parties quand même, mais sur le quota Typefully. Dernière erreur : {relais[0][2][:120]}",
+                              "Rien si c'est isolé. Si ça se répète : vérifie la clé BUFFER_API_KEY et le canal X dans Buffer.", *lien))
+    if not etat:
+        return {"nom": "Buffer", "valeur": "donnée indisponible", "comparaison": "pas encore lu par le passage principal (toutes les 6 h)",
+                "repere": None, "aide": "g-buffer", "cle": "buffer"}, alertes
+    date, deconnecte, envoyes, reste, total, erreur = etat[0]
+    lu = f"lu à {hm(datetime.fromisoformat(date))}"
+    if erreur:
+        alertes.append(alerte("surveiller", "Buffer illisible au dernier contrôle.", f"La clé est peut-être refusée ({erreur[:120]}) : "
+                              "chaque publication passerait alors par Typefully.", "Vérifie la clé BUFFER_API_KEY (secret GitHub).", *lien))
+        return {"nom": "Buffer", "valeur": "donnée indisponible", "comparaison": f"Buffer n'a pas répondu ({lu})",
+                "repere": "surveiller", "aide": "g-buffer", "cle": "buffer"}, alertes
+    if deconnecte:
+        alertes.append(alerte("important", "Le compte X est déconnecté dans Buffer.", "Le direct, les conférences, la liste, les compos, "
+                              "les unes et le résumé passent par Typefully et consomment son quota.", "Reconnecte le canal X dans Buffer.", *lien))
+    bas = bool(total) and reste is not None and reste < total * 0.2
+    if bas:
+        alertes.append(alerte("surveiller", f"Plus que {reste} requêtes Buffer sur {total} (30 jours glissants).",
+                              "À zéro, Buffer refuse tout et Typefully prend le relais.", "Rien à faire : le compteur se reconstitue jour après jour.", *lien))
+    return {"nom": "Buffer", "valeur": f"{envoyes}/100 aujourd'hui",
+            "comparaison": f"requêtes restantes : {reste if reste is not None else '?'}/{total or 1000} sur 30 jours · "
+                           f"{len(relais)} relais par Typefully en 48 h · {lu}",
+            "repere": "surveiller" if deconnecte or bas or relais else "normal", "aide": "g-buffer", "cle": "buffer"}, alertes
 
 
 def tuile_claude(con, utc, j0):
@@ -753,6 +809,7 @@ GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure)."),
+    ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes et résumé du jour partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 6 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
     ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées »). Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
@@ -1166,7 +1223,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <section class="carte" id="glossaire"><h2>Aide</h2><p class="aide">Commandes : {commandes} · <a href="#g-appliquer">/appliquer</a></p><dl class="glossaire">{glossaire}</dl></section>
 </details>
 </main>
-<footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully · sans appel à Claude
+<footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully (Buffer lu par le passage principal) · sans appel à Claude
 · <a href="{PROJET}" target="_blank" rel="noopener">projet</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">architecture</a></footer>
 <script>{JS}</script></body></html>"""
 

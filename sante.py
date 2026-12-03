@@ -97,6 +97,18 @@ def sante(con):
         except (OSError, ValueError) as err:
             lignes.append(f"- ❌ Typefully injoignable ({err} {detail(err)}).")
 
+    if t.reglage("buffer_api_key") and t.CONFIG.get("buffer_canal"):
+        try:  # une requête par semaine sur les 1 000 que Buffer permet par 30 jours
+            c = t.buffer_api("query($c: ChannelId!) { channel(input: {id: $c}) { isDisconnected isLocked } }", {"c": t.CONFIG["buffer_canal"]})["channel"]
+            reste = t.QUOTA_BUFFER.get("reste", "?")
+            if c["isDisconnected"] or c["isLocked"]:
+                lignes.append("- ❌ Buffer : compte X déconnecté, le direct, les conférences et les unes passent par Typefully. "
+                              "Reconnecte le canal X dans Buffer.")
+            else:
+                lignes.append(f"- ✅ Buffer : compte X connecté, {reste} requêtes restantes sur {t.QUOTA_BUFFER.get('total', 1000)} (30 jours).")
+        except (OSError, ValueError, KeyError, t.BufferIncertain) as err:
+            lignes.append(f"- ❌ Buffer injoignable ({err} {detail(err)}) : vérifie la clé BUFFER_API_KEY (secret GitHub).")
+
     lignes += pages_club()
     lignes += unes_frontpages()
 

@@ -70,6 +70,36 @@ try:
     t.CONFIG["buffer_categories"] = []
     assert selection.autres_publies(c, *j, direct, []) == 6
     print("OK opinions : catégories Buffer hors quota")
+
+    # relais noté pour la régie : dans la base (passage principal) ou dans la liste du direct / de la conférence
+    t.reglage = lambda cle: "cle-test" if cle == "buffer_api_key" else None
+    t.CONFIG["buffer_categories"] = ["direct"]
+    t.buffer_api = faux([ValueError("post refusé"), ValueError("refusé"), {"createPost": {"post": {"id": "b3", "status": "sent"}}}])
+    t.publier_x("direct", "⚽", typefully=par_typefully, con=con)
+    notes = []
+    t.publier_x("direct", "⚽", typefully=par_typefully, relais=notes)
+    t.publier_x("direct", "⚽ 4", typefully=par_typefully, relais=notes)  # parti par Buffer : rien de noté
+    assert con.execute("SELECT categorie, erreur FROM relais_buffer").fetchall() == [("direct", "post refusé")]
+    assert [n["erreur"] for n in notes] == ["refusé"]
+    print("OK relais notés")
+
+    # état de Buffer : une requête au plus toutes les 6 h ; posts comptés depuis minuit à Madrid
+    utc = datetime(2026, 12, 6, 12)
+    t.QUOTA_BUFFER.update(reste=150, total=1000)
+    t.buffer_api = faux([{"channel": {"isDisconnected": False, "isLocked": False}, "posts": {"edges": [
+        {"node": {"sentAt": "2026-12-06T10:00:00.000Z"}}, {"node": {"sentAt": "2026-12-05T23:30:00.000Z"}},  # 00 h 30 à Madrid
+        {"node": {"sentAt": "2026-12-05T22:00:00Z"}}]}}])
+    assert t.etat_buffer(con, utc) and not t.etat_buffer(con, utc.replace(hour=15))  # 2e lecture : faux() lèverait StopIteration
+    assert con.execute("SELECT deconnecte, envoyes, reste FROM etat_buffer").fetchone() == (0, 2, 150)
+    import statut
+    tuile, alertes = statut.buffer_regie(con, utc, {"m": {"relais": [{"date": "2026-12-06T09:00:00", "categorie": "direct", "erreur": "e"}]}}, [])
+    assert tuile["valeur"] == "2/100 aujourd'hui" and tuile["repere"] == "surveiller", tuile
+    assert [a["quoi"][:20] for a in alertes] == ["1 publication de Buf", "Plus que 150 requête"], alertes
+    t.buffer_api = faux([{"channel": {"isDisconnected": True, "isLocked": False}, "posts": {"edges": []}}])
+    t.etat_buffer(con, utc.replace(hour=19))
+    _, alertes = statut.buffer_regie(con, utc.replace(hour=19), {}, [])
+    assert any("déconnecté" in a["quoi"] for a in alertes)
+    print("OK état de Buffer dans la régie")
 finally:
     t.buffer_api, t.reglage = vrai_api, vrai_reglage
 print("test_buffer : OK")

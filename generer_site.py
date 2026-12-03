@@ -927,6 +927,10 @@ def main():
             print(f"Plan des opinions (observation) : heure fixe {cle} notée")
     except (sqlite3.Error, ValueError, KeyError, OSError) as err:
         print(f"  ! plan des opinions non noté ({err})")
+    try:  # état de Buffer pour la régie (au plus toutes les 6 h)
+        threads.etat_buffer(con)
+    except sqlite3.Error as err:
+        print(f"  ! état de Buffer non noté ({err})")
     print(f"Tweets X : {threads.decouper(con)} préparé(s), "
           f"{threads.vers_typefully(con, {}, SITE / 'couvertures')} déposé(s) dans Typefully. "
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "

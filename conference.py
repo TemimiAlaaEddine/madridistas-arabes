@@ -661,7 +661,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 print(f"  ! photo refusée ({err})")
             return threads.typefully_api("drafts", {"draft_title": titre, "publish_at": "now",
                                                     "platforms": {"x": {"enabled": True, "posts": [post]}}})
-        threads.publier_x("conference", texte, images[:1], par_typefully)
+        threads.publier_x("conference", texte, images[:1], par_typefully, relais=session.setdefault("relais", []))
 
     def suite(r, corps):
         """Réponse suivante d'un article relu, ou HORS (rien de nouveau : le texte actuel ne sera plus soumis à Claude)."""
@@ -793,7 +793,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         try:
             if publier:
                 threads.publier_x("conference", fin, typefully=lambda: threads.typefully_api("drafts", {
-                    "draft_title": "نهاية المؤتمر", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}}))
+                    "draft_title": "نهاية المؤتمر", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}}), relais=session.setdefault("relais", []))
             print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
         except (OSError, KeyError) as err:
             print(f"! tweet de fin impossible ({err})")

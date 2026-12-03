@@ -787,6 +787,9 @@ CREER_BUFFER = """mutation($i: CreatePostInput!) { createPost(input: $i) {
   ... on PostActionSuccess { post { id status externalLink } } ... on MutationError { message } } }"""
 
 
+QUOTA_BUFFER = {}  # dernier compteur lu dans les en-têtes de Buffer : {reste, total}
+
+
 class BufferIncertain(Exception):
     """Buffer n'a pas répondu (délai, coupure) : le post est peut-être parti quand même."""
 
@@ -797,6 +800,8 @@ def buffer_api(requete, variables):
     try:
         with urllib.request.urlopen(req, timeout=30) as rep:
             r = json.load(rep)
+            if rep.headers.get("x-ratelimit-remaining"):  # requêtes restantes sur 30 jours glissants, données par chaque réponse
+                QUOTA_BUFFER.update(reste=int(rep.headers["x-ratelimit-remaining"]), total=int(rep.headers.get("x-ratelimit-limit") or 1000))
     except urllib.error.HTTPError:  # réponse reçue (429, 401...) : rien n'est parti
         raise
     except OSError as err:
@@ -832,10 +837,12 @@ def publier_buffer(texte, images=()):
     return r["post"]
 
 
-def publier_x(categorie, texte, images=(), typefully=None, con=None):
+def publier_x(categorie, texte, images=(), typefully=None, con=None, relais=None):
     """Tweet seul publié tout de suite : par Buffer si `categorie` est dans "buffer_categories" (config.json), sinon (ou si
     Buffer échoue) par `typefully`, fonction sans argument qui publie et retourne le brouillon Typefully. Retourne l'identifiant
-    à enregistrer : « buffer:<id> » ou celui du brouillon. `con` : l'adresse X du post Buffer est notée tout de suite (liens_x)."""
+    à enregistrer : « buffer:<id> » ou celui du brouillon. `con` : l'adresse X du post Buffer est notée tout de suite (liens_x).
+    Un relais par Typefully est noté pour la régie : table relais_buffer si `con`, sinon dans la liste `relais` (direct.json,
+    conference.json, que le passage principal ne sauvegarde pas dans la base)."""
     if categorie in CONFIG.get("buffer_categories", []) and reglage("buffer_api_key") and CONFIG.get("buffer_canal"):
         try:
             post = publier_buffer(texte, images)
@@ -846,7 +853,45 @@ def publier_x(categorie, texte, images=(), typefully=None, con=None):
             return ident
         except (OSError, ValueError, KeyError, BufferIncertain) as err:
             print(f"  ! Buffer : {categorie} non publié ({err}) {detail(err)}, relais par Typefully")
+            note = {"date": maintenant().isoformat(timespec="seconds"), "categorie": categorie, "erreur": str(err)[:200]}
+            if con is not None:
+                con.execute("CREATE TABLE IF NOT EXISTS relais_buffer (date TEXT, categorie TEXT, erreur TEXT)")
+                con.execute("INSERT INTO relais_buffer VALUES (:date, :categorie, :erreur)", note)
+            if relais is not None:
+                relais.append(note)
     return str(typefully()["id"])
+
+
+ETAT_BUFFER = 6  # heures entre deux lectures : la régie tourne à chaque passage (~140 par jour), Buffer n'en permet que 1 000 par mois
+
+
+def etat_buffer(con, utc=None):
+    """Note dans la table etat_buffer, au plus toutes les 6 h et en une requête : canal X connecté, posts envoyés depuis minuit
+    (heure de Madrid, limite de 100 par jour), requêtes restantes sur 30 jours. Retourne True si Buffer a été lu."""
+    if not (reglage("buffer_api_key") and CONFIG.get("buffer_canal")):
+        return False
+    utc = utc or maintenant()
+    con.execute("CREATE TABLE IF NOT EXISTS etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT)")
+    der = con.execute("SELECT max(date) FROM etat_buffer").fetchone()[0]
+    if der and datetime.fromisoformat(der) > utc - timedelta(hours=ETAT_BUFFER):
+        return False
+    madrid = heure_madrid(utc)
+    minuit = utc - (madrid - madrid.replace(hour=0, minute=0, second=0, microsecond=0))
+    ligne = [utc.isoformat(timespec="seconds"), None, None, None, None, None]
+    try:
+        d = buffer_api("query($o: OrganizationId!, $c: ChannelId!) { channel(input: {id: $c}) { isDisconnected isLocked } "
+                       "posts(first: 100, input: {organizationId: $o, filter: {channelIds: [$c], status: [sent]}}) { edges { node { sentAt } } } }",
+                       {"o": CONFIG["buffer_organisation"], "c": CONFIG["buffer_canal"]})
+        ligne[1] = int(bool(d["channel"]["isDisconnected"] or d["channel"]["isLocked"]))
+        ligne[2] = sum(datetime.fromisoformat(e["node"]["sentAt"].replace("Z", "+00:00")).replace(tzinfo=None) >= minuit
+                       for e in d["posts"]["edges"] if e["node"].get("sentAt"))
+        ligne[3], ligne[4] = QUOTA_BUFFER.get("reste"), QUOTA_BUFFER.get("total")
+    except (OSError, ValueError, KeyError, TypeError, BufferIncertain) as err:
+        ligne[5] = f"{err} {detail(err)}"[:200]
+    con.execute("INSERT INTO etat_buffer VALUES (?, ?, ?, ?, ?, ?)", ligne)
+    con.execute("DELETE FROM etat_buffer WHERE date < ?", ((utc - timedelta(days=30)).isoformat(timespec="seconds"),))
+    con.commit()
+    return True
 
 
 def typefully_image(nom, contenu):
@@ -1114,7 +1159,7 @@ def visuel_liste(con):
         return typefully_api("drafts", {"draft_title": "📋 قائمة ريال مدريد (visuel du club)", "publish_at": "now",
                                         "platforms": {"x": {"enabled": True, "posts": [{"text": texte, "media_ids": [media]}]}}})
     try:
-        ident = publier_x("liste", texte, [trouve[1]], par_typefully)
+        ident = publier_x("liste", texte, [trouve[1]], par_typefully, con)
     except (OSError, KeyError, ValueError) as err:  # repris au passage suivant
         print(f"  ! Typefully : visuel de la convocation non envoyé ({err})")
         return
