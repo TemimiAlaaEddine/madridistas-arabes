@@ -92,6 +92,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
+INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',2,20634,2503);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13953,9 +13954,17 @@ INSERT INTO "articles" VALUES(1198,'2026-12-03T08:32:29','actus','أويارزا
 وعن مشكلة الفريق، أوضح أن ريال سوسيداد يصنع الفرص في معظم المباريات، لكنه يعاني أكثر دفاعيًا، وأن هذا الأسلوب هو ما منحه رصيدًا في الموسم الماضي. وختم بدعوة إلى مواصلة الثقة في العملية وفي المدرب، لأن «لدينا أسباب تدعونا للإيمان».
 
 وتحدث أيضًا عن المباراة المقبلة، فوصفها بالحاسمة إن أراد الفريق أن يكون في المقدمة.','Marta Gonzalo','مارتا غونثالو','AS','es','https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','info','[]','','','','أويارزابال يدعو إلى مواصلة الثقة في العملية والمدرب رغم الخسارة 0-4 أمام ريال مدريد في أنويتا','[]','{"fr": "Oyarzabal après le 0-4 contre le Real Madrid : « Nous avons des raisons de croire »", "en": "Oyarzabal after the 4-0 loss to Real Madrid: \"We have reasons to believe\"", "es": "Oyarzabal tras el 0-4 ante el Real Madrid: \"Tenemos motivos para creer\""}','https://img.asmedia.epimg.net/resizer/v2/4X7S4DHA55P47PTDIXMTCW7XE4.jpg?auth=2f153f6285f1ea16937e8fe1a9fc89c86773b130562b2cfce2d93d96bd1f9cea&width=1472&height=828&focal=885%2C486','[]');
+INSERT INTO "articles" VALUES(1199,'2026-12-03T09:00:00','actus','كورتوا ثانيًا في سباق جائزة زامورا بمعدل 0,86 هدف في المباراة','حارس ريال مدريد يطارد أوبلاك على لقب أقل الحراس استقبالًا للأهداف، وهو لعب مباراة أقل من حارس أتلتيكو. والشباك النظيفة أمام سوسييداد رفعت حظوظه أكثر.','استقبل تيبو كورتوا 12 هدفًا في 14 مباراة بالدوري الإسباني، أي بمعدل 0,86 هدف في المباراة، ما يضعه في المركز الثاني بسباق جائزة زامورا هذا الموسم، بحسب موقع «ديفينسا سنترال».
+
+يتقدم عليه يان أوبلاك، حارس أتلتيكو مدريد، الذي استقبل 14 هدفًا في 15 مباراة بمعدل 0,93. وبقي الحارس البلجيكي في المركز الثاني لأنه لعب مباراة أقل منه. بعدهما يأتي رادو حارس سيلتا بـ14 هدفًا في 14 مباراة (1,00)، ثم ألفارو فاليس حارس بيتيس بـ17 هدفًا في 14 مباراة (1,21)، وسيفيرا حارس ألافيس خامسًا بـ19 هدفًا في 14 مباراة (1,36).
+
+وجاءت الشباك النظيفة أمام ريال سوسييداد في الفوز بأربعة أهداف دون رد. وأعطى الموقع أهمية لهذه النقطة، لأن الفريق استقبل أربعة أهداف في آخر ثلاث مباريات على ملعب سانتياغو برنابيو، ومورينيو يعلّق أهمية كبيرة على الحفاظ على نظافة الشباك.
+
+وسبق لكورتوا أن فاز بجائزة زامورا ثلاث مرات. ويشترط للفوز بها خوض 28 مباراة على الأقل، بمعدل 60 دقيقة في كل واحدة منها، وقد قطع الحارس نصف هذا الشرط.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','info','["courtois", "mourinho"]','','','','كورتوا ثانيًا في سباق جائزة زامورا بمعدل 0,86 هدف في المباراة، بعد أوبلاك الذي لعب مباراة أكثر','[{"valeur": "0,86", "libelle": "هدف مستقبل في المباراة"}, {"valeur": "12", "libelle": "هدفًا في 14 مباراة"}, {"valeur": "3", "libelle": "جوائز زامورا سابقة"}]','{"fr": "Courtois, deuxième de la course au trophée Zamora avec 0,86 but encaissé par match", "en": "Courtois is second in the Zamora Trophy race with 0.86 goals conceded per game", "es": "Courtois, segundo en la carrera por el Zamora con 0,86 goles encajados por partido"}','https://defensacentral.com/uploads/s1/52/00/14/9/courtois-real-madrid-zamora-portero.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
+INSERT INTO "creneaux" VALUES('2026-12-03 10h (2 h)','2026-12-03T09:02:07','POST_MATCH_24H',331,3,7,17,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14645,6 +14654,7 @@ INSERT INTO "decisions" VALUES(683,'2026-12-03T08:36:17','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(684,'2026-12-03T08:41:15','POST_MATCH_24H','https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','AS','Oyarzabal: “Tenemos motivos para creer”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Real Sociedad)','garde',NULL);
 INSERT INTO "decisions" VALUES(685,'2026-12-03T08:51:06','POST_MATCH_24H','https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Turkish Football','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(686,'2026-12-03T08:56:38','POST_MATCH_24H','https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','La Galerna','Las normas de la casa de Tebas','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(687,'2026-12-03T09:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Defensa Central','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15545,6 +15555,7 @@ INSERT INTO "liens_x" VALUES('12375610','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12376007','https://x.com/ElMadridistAlaa/status/2128406920986083506','2026-12-03T08:32:08.949Z');
 INSERT INTO "liens_x" VALUES('12376085','https://x.com/ElMadridistAlaa/status/2128408904724107741','2026-12-03T08:40:04.626Z');
 INSERT INTO "liens_x" VALUES('buffer:6b112ee2030186430d8312e6','https://twitter.com/ElMadridistAlaa/status/2128413208058663328','2026-12-03T08:57:08');
+INSERT INTO "liens_x" VALUES('12376724','https://x.com/ElMadridistAlaa/status/2128414495295123592','2026-12-03T09:02:14.744Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16366,6 +16377,7 @@ INSERT INTO "page_facebook" VALUES(1193,'2026-12-03T07:17:10','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1195,'2026-12-03T08:06:38','1443899325477551_122118734565544862');
 INSERT INTO "page_facebook" VALUES(1196,'2026-12-03T08:32:10','1443899325477551_122118747621544862');
 INSERT INTO "page_facebook" VALUES(1198,'2026-12-03T08:57:12','1443899325477551_122118761751544862');
+INSERT INTO "page_facebook" VALUES(1199,'2026-12-03T09:02:16','1443899325477551_122118764325544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -16396,6 +16408,16 @@ INSERT INTO "plan_opinions" VALUES(26,'https://defensacentral.com/real-madrid-no
 INSERT INTO "plan_opinions" VALUES(27,'https://www.elespanol.com/ciencia/20261202/leticia-martin-enjuto-psicologa-ambicion-autoexigencia-mourinho-mayor-fortaleza-dificulta-aceptar-error/1003744480335_0.html','2026-12-03 06h (2 h)','expirée',NULL,'Leticia Martín Enjuto, psicóloga: "La ambición y autoexigencia de Mourinho son su mayor fortaleza, pero le dificulta aceptar el error"');
 INSERT INTO "plan_opinions" VALUES(28,'https://www.marca.com/futbol/real-madrid/2026/12/02/real-madrid-real-comentarios-valoraciones.html','2026-12-03 06h (2 h)','expirée',NULL,'El uno a uno del Real Madrid ante la Real: comentarios y valoraciones');
 INSERT INTO "plan_opinions" VALUES(29,'https://cadenaser.com/nacional/2026/12/03/por-que-mourinho-habla-de-gatos-escondidos-para-criticar-a-los-arbitros-el-refran-portugues-que-lo-explica-todo-cadena-ser/','2026-12-03 08h (2 h)','choisie',4,'¿Por qué Mourinho habla de ''gatos escondidos'' para criticar a los árbitros? El refrán portugués que lo explica todo');
+INSERT INTO "plan_opinions" VALUES(30,'https://www.lagalerna.com/mourinho-y-el-gato-escondido/','2026-12-03 10h (2 h)','choisie',5,'Mourinho y el gato escondido');
+INSERT INTO "plan_opinions" VALUES(31,'https://www.ondacero.es/deportes/futbol/que-bano-madrid-narracion-alberto-pereiro-contundente-victoria-blanca-real-sociedad-04_202612026b10781a50b7057c6d1c0631.html','2026-12-03 10h (2 h)','expirée',NULL,'"¡Qué baño del Madrid!": la narración de Alberto Pereiro de la contundente victoria blanca ante la Real Sociedad (0-4)');
+INSERT INTO "plan_opinions" VALUES(32,'https://www.lagalerna.com/0-4-guler-el-hombre-que-podra-reinar/','2026-12-03 10h (2 h)','expirée',NULL,'0-4: Güler, el hombre que podrá reinar');
+INSERT INTO "plan_opinions" VALUES(33,'https://as.com/opinion/mourinho-amplia-los-registros-f202612-n/','2026-12-03 10h (2 h)','expirée',NULL,'Mourinho amplía los registros');
+INSERT INTO "plan_opinions" VALUES(34,'https://www.lagalerna.com/sanchez-martinez-en-el-real-sociedad-real-madrid/','2026-12-03 10h (2 h)','expirée',NULL,'Sánchez Martínez en el Real Sociedad - Real Madrid');
+INSERT INTO "plan_opinions" VALUES(35,'https://www.marca.com/futbol/real-madrid/opinion/2026/12/02/igual-mou-tenia-razon-vinicius.html','2026-12-03 10h (2 h)','expirée',NULL,'Igual Mou tenía algo de razón con Vinicius...');
+INSERT INTO "plan_opinions" VALUES(36,'https://www.marca.com/futbol/real-madrid/2026/12/02/volvere-quitar-gueler-volvere-quitar-gueler-volvere-quitar-gueler-volvere.html','2026-12-03 10h (2 h)','expirée',NULL,'"No volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a quitar a Güler, no volveré a..."');
+INSERT INTO "plan_opinions" VALUES(37,'https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','2026-12-03 10h (2 h)','expirée',NULL,'Güler redime al Madrid');
+INSERT INTO "plan_opinions" VALUES(38,'https://defensacentral.com/real-madrid-noticias/analisis-partido-diomande-contra-real-sociedad-80-minutos-jugados-3-regates-completados-disparo-puerta-en-buen-partido-centrocampista-madrid_347362_102.html','2026-12-03 10h (2 h)','expirée',NULL,'Análisis del partido de Diomande contra la Real Sociedad: 80 minutos jugados, 3 regates completados y un disparo a puerta en un buen partido del centrocampista del Madrid');
+INSERT INTO "plan_opinions" VALUES(39,'https://www.marca.com/radio/2026/12/02/gonzalez-fuertes-carga-mourinho-ver-veces-acaba-banquillo-sanchez-martinez.html','2026-12-03 10h (2 h)','expirée',NULL,'González Fuertes carga contra Mourinho: "A ver cuántas veces acaba en el banquillo con Sánchez Martínez…"');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -38250,6 +38272,18 @@ INSERT INTO "posts" VALUES(1198,'🗣️ ريال سوسيداد | أويارز�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ مارتا غونثالو | AS
 🔗 المصدر: https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','immédiat','2026-12-03T08:57:02','buffer:6b112ee2030186430d8312e6','2026-12-03T08:57:08');
+INSERT INTO "posts" VALUES(1199,'📊 رقم | ديفينسا سنترال | كورتوا ثانيًا في سباق جائزة زامورا
+
+استقبل 12 هدفًا فقط في 14 مباراة بالدوري، بمعدل 0,86 في المباراة.
+
+يتقدم عليه أوبلاك بمعدل 0,93 بعد 15 مباراة، لكن حارس ريال مدريد لعب مباراة أقل منه. ويأتي بعدهما رادو حارس سيلتا بمعدل 1,00، ثم ألفارو فاليس حارس بيتيس بـ1,21.
+
+والشباك النظيفة أمام ريال سوسييداد في الفوز 4-0 تحسّن المعدل، خصوصًا أن الفريق استقبل أربعة أهداف في آخر ثلاث مباريات على ملعبه.
+
+وسبق لكورتوا أن فاز بالجائزة ثلاث مرات. ويشترط للفوز بها خوض 28 مباراة على الأقل، وقد قطع نصف الطريق.
+
+#كورتوا #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','immédiat','2026-12-03T09:02:07','12376724','2026-12-03T09:02:13');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41158,4 +41192,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juan-casillas-
 INSERT INTO "vus" VALUES('https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho','2026-12-03T08:51:06');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','Las normas de la casa de Tebas','2026-12-03T08:56:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','2026-12-03T08:57:02');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','2026-12-03T09:02:07');
 COMMIT;
