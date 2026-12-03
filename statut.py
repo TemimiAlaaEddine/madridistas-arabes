@@ -1,5 +1,5 @@
 """Tableau de bord de l'équipe d'agents : alertes classées par gravité, chiffres comparés à hier, graphiques, « daily » de
-chaque agent et aide. Lit la base, l'historique GitHub Actions, l'issue du lundi et l'API Typefully, sans appel à Claude.
+chaque agent et aide. Lit la base, l'historique GitHub Actions, l'issue du lundi, l'API Typefully et l'état de Buffer noté par le passage principal, sans appel à Claude.
 Publié sur GitHub Pages après chaque passage.
 
     python statut.py        → statut/index.html
@@ -333,9 +333,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
-        agent("resume", "📌", "Résumé du jour", "Thread « حصاد ريال مدريد » : les 3 sujets de la veille, après minuit", "pipeline",
+        agent("resume", "📌", "Résumé du jour", "Tweet « حصاد ريال مدريد » : les 3 sujets de la veille, après minuit, publié par Buffer", "pipeline",
               [("Hier", r_hier or "aucune trace"), ("Aujourd'hui", r_auj)], panne("Résumé du jour"), actif=r_auj == "publié sur X"),
-        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi", "pipeline",
+        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Buffer (en thread : Typefully)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
               [("Hier", pluriel(xh, "adresse", "relevée")), ("Aujourd'hui", pluriel(xa, "adresse", "relevée"))], actif=xa > 0),
@@ -423,10 +423,10 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
             alertes.append(alerte("important" if pct >= 100 else "surveiller",
                                   f"Quota Typefully projeté à {pct} % : {utilise}/{total} publications, ~{projection} en fin de mois au rythme actuel.",
                                   f"Au-delà de {total}, Typefully n'accepte plus de publication jusqu'au 1er du mois suivant.",
-                                  "Décide si on ralentit les envois (moins de threads) ou si tu passes à une offre supérieure.",
+                                  "Décide si on ralentit les envois (seuil de la sélection), si on confie d'autres catégories à Buffer, ou si tu passes à une offre supérieure.",
                                   "https://typefully.com", "Ouvrir Typefully"))
     else:
-        alertes.append(alerte("surveiller", "Quota Typefully illisible.", "La clé Typefully est peut-être refusée : sans elle, aucun thread ne part.",
+        alertes.append(alerte("surveiller", "Quota Typefully illisible.", "La clé Typefully est peut-être refusée : sans elle, les infos, les opinions et les threads ne partent plus (Buffer continue pour le direct, les conférences, la liste, les compos, les unes et le résumé).",
                               "Si la tuile « Threads X » continue de monter, rien à faire. Sinon, renouvelle la clé TYPEFULLY_API_KEY."))
     for et, texte in lignes_sante if (sante or {}).get("ouverte", True) else ():  # issue fermée = alerte lue, plus d'alerte
         if et in ("ko", "alerte"):
@@ -794,7 +794,7 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <h3>Suspendre toutes les publications</h3>
 <ol class="etapes"><li>Ouvre chacun des 4 workflows qui publient : {liens}.</li>
 <li>Sur chaque page, bouton « ··· » en haut à droite → <b>Disable workflow</b>. Plus rien ne part à partir du passage suivant.</li>
-<li>Les threads déjà <b>programmés</b> dans Typefully partent quand même : retire-les de la file dans <a href="https://typefully.com" target="_blank" rel="noopener">Typefully</a>.</li>
+<li>Les threads déjà <b>programmés</b> dans Typefully partent quand même : retire-les de la file dans <a href="https://typefully.com" target="_blank" rel="noopener">Typefully</a>. Rien n'attend dans Buffer : il publie tout de suite.</li>
 <li>Pendant la pause, cron-job.org signalera des erreurs : c'est attendu.</li></ol>
 <h3>Relancer</h3>
 <ol class="etapes"><li>Sur les mêmes pages : <b>Enable workflow</b>.</li>
@@ -808,9 +808,9 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 GLOSSAIRE = [
     ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
-    ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure)."),
+    ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure). Ce qui part par Buffer n'y compte pas, sauf les relais (voir Buffer) ; en décembre, la projection reste haute quelques jours, car le rythme compte les jours d'avant Buffer (3 déc.)."),
     ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes et résumé du jour partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 6 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
-    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées »). Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 5 décembre, `python selection.py`)."),
+    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées »). Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 7 décembre, `python selection.py`)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
