@@ -97,6 +97,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
+INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',2,21883,3631);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14045,6 +14046,11 @@ INSERT INTO "articles" VALUES(1213,'2026-12-03T13:07:16','debats','موريني�
 يستعرض لارا المحطات واحدة واحدة. مع توتنهام عام 2020 قال مورينيو: «أنا غير راضٍ عن الـVAR، لا عن الحكم». ومع روما في 2022 وجّه سهامه إلى بانتي بعد الخسارة أمام فيورنتينا. ومع فنربخشة في نوفمبر 2024 سخر من الحكم كاراأوغلان وقهوته وشايه التركي بعد الفوز على طرابزون سبور. ثم عاد إلى بنفيكا فهاجم الحكام والـVAR بعد التعادل أمام ريو آفي.
 
 ومع ريال مدريد رفع نبرته أكثر، وأدخل الآن طرفًا جديدًا في القصة هو مخرج البث. ويذهب لارا إلى أنه لن يكون الأخير، فالمؤكد أن الموسم المقبل سيحمل حلقة جديدة.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Mourinho vs VAR: una batalla que viene de lejos y que continuará','resume','["mourinho"]','','','','فقد مورينيو إيمانه بالـVAR تدريجيًا في كل بلد مرّ به، وفي مدريد أدخل المخرج طرفًا جديدًا في المعركة','[]','{"fr": "Mourinho contre le VAR : une bataille de huit ans qui va continuer", "en": "Mourinho vs VAR: an eight-year battle that is far from over", "es": "Mourinho contra el VAR: una batalla de ocho años que continuará"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/03/6b1164df3879e.jpeg','[]');
+INSERT INTO "articles" VALUES(1214,'2026-12-03T14:00:00','tactique','ثلاثة تغييرات في بيلباو: بيلينغهام وحده مضمون','رباعية أنوئتا فتحت على مورينيو أسئلة لم تكن في حسابه قبل زيارة سان ماميس. برناردو سيلفا وكوناتي خرجا من دائرة اليقين.','ثلاثة تغييرات كان مورينيو يفكر فيها لمباراة أتلتيك بيلباو، لكن الفوز 4-0 على ريال سوسيداد لم يُبقِ منها مؤكدًا سوى واحد، كما يرى أليكسيس رودريغيز في «ديفينسا سنترال». عودة بيلينغهام إلى التشكيلة محسومة بعد انتهاء إيقافه، أما برناردو سيلفا وكوناتي فلم يعد مكانهما مضمونًا.
+
+في نظره، غولر هو السبب الأول: شارك في ثلاثة من الأهداف الأربعة، سجّل هدفًا رائعًا وصنع اثنين، وصار لا يُمَسّ. وصنع ديوماندي هدف كامافينغا الافتتاحي ولعب 80 دقيقة، ولعب فينيسيوس المباراة كاملة وسجّل الهدف الرابع. ويصبح من الصعب، بحسبه، إبعادهما عن التشكيلة أمام أتلتيك.
+
+المعضلة أن إشراك بيلينغهام إلى جانب فينيسيوس وديوماندي وغولر ومبابي يغيّر منطقة الوسط، وهنا يتعقّد دخول برناردو الذي بدّل غولر في الدقيقة 80 بعد أن حُسمت المباراة. أما كوناتي فمشاركته مشكوك فيها بسبب إجهاد في عضلة الساق، لكن النادي غير قلق كثيرًا لأن روديغر يمنح الدفاع الضمانات. ولا يبقى مؤكدًا في رأي رودريغيز إلا تغيير واحد.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','info','["mourinho", "bellingham", "bernardo", "konate", "guler", "diomande", "vinicius", "rudiger", "camavinga", "mbappe"]','','','','ثلاثة تغييرات كان مورينيو يخطط لها في بيلباو، والمؤكد منها الآن هو عودة بيلينغهام فقط','[]','{"fr": "Mourinho avait prévu trois changements à Bilbao : seul le retour de Bellingham est sûr", "en": "Mourinho had three changes in mind for Bilbao: only Bellingham''s return is certain", "es": "Mourinho pensaba en tres cambios en Bilbao: solo el regreso de Bellingham es seguro"}','https://defensacentral.com/uploads/s1/52/00/44/5/mourinho-bellingham-real-madrid-san-mames.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14766,6 +14772,7 @@ INSERT INTO "decisions" VALUES(709,'2026-12-03T13:11:36','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(710,'2026-12-03T13:11:36','POST_MATCH_24H','https://defensacentral.com/actualidad/yan-diomande-mira-ojos-lamine-yamal-regatea-mismo-jugador-barca-doble-vinicius_347396_102.html','Defensa Central','Yan Diomande mira a los ojos a Lamine Yamal: regatea lo mismo que el jugador del Barça y el doble que Vinicius','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(711,'2026-12-03T13:21:40','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','ge.globo','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(712,'2026-12-03T13:51:05','POST_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html','Marca','El Athletic se prepara para recibir al Real Madrid sin Vivian','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
+INSERT INTO "decisions" VALUES(713,'2026-12-03T14:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Defensa Central','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','info',1,1,2,1,0,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15682,6 +15689,7 @@ INSERT INTO "liens_x" VALUES('12381195','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12381876','https://x.com/ElMadridistAlaa/status/2128474940357927231','2026-12-03T13:02:25.966Z');
 INSERT INTO "liens_x" VALUES('12382172','https://x.com/ElMadridistAlaa/status/2128478117861954032','2026-12-03T13:15:06.356Z');
 INSERT INTO "liens_x" VALUES('12382174','https://x.com/ElMadridistAlaa/status/2128479371099099466','2026-12-03T13:20:05.107Z');
+INSERT INTO "liens_x" VALUES('12383565','https://x.com/ElMadridistAlaa/status/2128490029374976486','2026-12-03T14:02:23.557Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16510,6 +16518,7 @@ INSERT INTO "page_facebook" VALUES(1204,'2026-12-03T10:46:37','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1206,'2026-12-03T11:52:01','1443899325477551_122118852381544862');
 INSERT INTO "page_facebook" VALUES(1207,'2026-12-03T12:06:36','1443899325477551_122118860991544862');
 INSERT INTO "page_facebook" VALUES(1211,'2026-12-03T13:02:28','1443899325477551_122118886047544862');
+INSERT INTO "page_facebook" VALUES(1214,'2026-12-03T14:02:24','1443899325477551_122118902739544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38619,6 +38628,22 @@ INSERT INTO "posts" VALUES(1213,'🔥 نقاش | ميغيل أنخيل لارا 
 
 ما رأيكم؟ 👇','✍️ ميغيل أنخيل لارا | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','file','2026-12-03T13:12:16','12382174','2026-12-03T13:12:32');
+INSERT INTO "posts" VALUES(1214,'🧠 قراءة | أليكسيس رودريغيز - ديفينسا سنترال | ثلاثة تغييرات في بيلباو.. واحد فقط مؤكد
+
+مورينيو كان يخطط لثلاثة تغييرات أمام أتلتيك، لكن الفوز 4-0 على سوسيداد غيّر الحسابات. بيلينغهام عائد، أما برناردو سيلفا وكوناتي فمكانهما لم يعد مضمونًا.
+
+السبب الأول في نظر رودريغيز هو غولر: شارك في ثلاثة من الأهداف الأربعة، سجّل هدفًا وصنع اثنين، وأصبح لا يُمَسّ.
+
+والأمر نفسه مع الجناحين. ديوماندي صنع هدف كامافينغا الافتتاحي ولعب 80 دقيقة، وفينيسيوس لعب المباراة كاملة وسجّل الهدف الرابع. يصعب أن يغيبا عن التشكيلة في سان ماميس.
+
+لكن عودة بيلينغهام تعقّد المعادلة. إشراكه مع فينيسيوس وديوماندي وغولر ومبابي يغيّر منطقة الوسط، ولهذا يصعب دخول برناردو الذي بدّل غولر في الدقيقة 80 في أنوئتا.
+
+وفي الدفاع، كوناتي مشكوك في مشاركته بسبب إجهاد في عضلة الساق. لكن النادي غير قلق كثيرًا، لأن روديغر يمنح الخط الخلفي الضمانات.
+
+والنتيجة في رأي رودريغيز أن تغييرًا واحدًا فقط مؤكد، أما الاثنان الآخران فمعلّقان بعد 4-0.
+
+#أتلتيك_بيلباو_ريال_مدريد #الليغا','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','immédiat','2026-12-03T14:02:15','12383565','2026-12-03T14:02:21');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41553,4 +41578,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/co
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Mourinho vs VAR: una batalla que viene de lejos y que continuará','2026-12-03T13:12:16');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números','2026-12-03T13:21:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html','El Athletic se prepara para recibir al Real Madrid sin Vivian','2026-12-03T13:51:10');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','2026-12-03T14:02:15');
 COMMIT;
