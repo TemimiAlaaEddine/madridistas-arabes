@@ -601,6 +601,11 @@ def declarations_adversaire(utc=None, chemin=DB):
     import calendar
     con = db(chemin)
     sortie = []
+    con.execute("CREATE TABLE IF NOT EXISTS echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER)")
+    # club sorti de la fenêtre du match : son flux n'est plus lu, sa panne ne serait jamais effacée
+    for (envoi,) in con.execute("SELECT envoi FROM echecs WHERE envoi LIKE 'Flux % de %'").fetchall():
+        if envoi.split(" de ", 1)[1] not in clubs:
+            threads.noter(con, envoi)
     for club, coup_envoi in clubs.items():
         # AS en 2e source (2 déc.) : le flux Marca de la Real Sociedad était figé au 5 nov. et Matarazzo n'était que chez AS
         flux = {"Marca": "https://e00-marca.uecdn.es/rss/futbol/"

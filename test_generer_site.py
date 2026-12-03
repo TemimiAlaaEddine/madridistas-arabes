@@ -1330,6 +1330,9 @@ with tempfile.TemporaryDirectory() as _tmp:
         _cx.close()
         _flux["https://e00-marca.uecdn.es/rss/futbol/athletic.xml"] = _entrees
         assert g.declarations_adversaire(_maint + timedelta(hours=30), Path(_tmp) / "a.db") == [], "plus de 24 h après le match"
+        _cx = sqlite3.connect(Path(_tmp) / "a.db")
+        assert [r[0] for r in _cx.execute("SELECT envoi FROM echecs")] == [], "pannes des flux effacées après la fenêtre du match"
+        _cx.close()
         # déclarations des joueurs (2 déc.) : interviews retranscrites dans les directs du match, orateur sûr seulement
         _apres = _ko + timedelta(hours=2)
         _m_url = "https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/02/01-directo.html"
