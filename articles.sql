@@ -87,6 +87,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',9,75654,4597);
 INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',4,31162,3781);
 INSERT INTO "appels_claude" VALUES('2026-12-03T01','sonnet',2,19640,3643);
 INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
+INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',2,20213,3126);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13886,6 +13887,13 @@ INSERT INTO "articles" VALUES(1188,'2026-12-03T01:22:22','tactique','غولر ص
 وفي صناعة اللعب من التمريرات، تصدر فالفيردي القائمة بـ0.38 من قيمة التهديد المتوقع، ودخل سبعة لاعبين آخرين من ريال مدريد قائمة العشرة الأوائل. وجاء ديوماندي ثانيًا بـ0.31، وصنع فرصتين في 79 دقيقة، وراوغ ثلاث مرات، وهو رقم ساواه بيناط توريينتس من الفريق المضيف.
 
 أما فينيسيوس فتفوق على لاعبي الفريقين بـ12 انطلاقة بالكرة نحو الأمام و43 لمسة في الثلث الأخير، وتبعه غولر بـ39 لمسة. واقتسم مع مبابي صدارة الأهداف المتوقعة دون ركلات الجزاء، بقيمة 0.47 لكل منهما. في المقابل، حضر لاعبو ريال سوسييداد بسبعة أسماء بين أول عشرة في الأفعال الدفاعية، وتصدرهم خون مارتين بـ11 فعلًا.','Mehedi Hassan','مهدي حسن','Managing Madrid','us','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','resume','["guler", "camavinga", "valverde", "diomande", "vinicius", "mbappe", "rudiger"]','','','','لم يخلق أي لاعب فرصًا أكثر من غولر أمام ريال سوسييداد، وفينيسيوس تصدر الانطلاقات والمس في الثلث الأخير','[{"valeur": "5", "libelle": "تسديدات صنعها غولر"}, {"valeur": "14", "libelle": "تمريرة متقدمة لكامافينغا"}, {"valeur": "0.38", "libelle": "تهديد متوقع لفالفيردي من التمريرات"}]','{"fr": "Real Sociedad 0-4 Real Madrid : Güler a créé cinq tirs, personne n''a fait mieux", "en": "Real Sociedad 0-4 Real Madrid: Güler set up five shots, no one created more", "es": "Real Sociedad 0-4 Real Madrid: Güler creó cinco tiros y nadie generó más"}','https://platform.managingmadrid.com/wp-content/uploads/sites/103/2026/12/gettyimages-2307900901.jpg?quality=90&strip=all&crop=0%2C10.729191477999%2C100%2C78.541617044001&w=1200','[]');
+INSERT INTO "articles" VALUES(1189,'2026-12-02T20:41:33','actus','ماتازارو: «لست قلقًا، فهذا الفريق يملك شخصية مذهلة»','أربع هزائم متتالية لريال سوسيداد، ومدربه يرى أن الحل في إعادة الضبط والنظر إلى خمس مباريات مهمة تنتظره.','قال مدرب ريال سوسيداد بيليغرينو ماتازارو إنه غير قلق بعد الخسارة 0-4 أمام ريال مدريد في الجولة 25 من الليغا، بحسب «آس». وصمد فريقه أمام الملكي حتى نهاية الشوط الأول، ثم انهار في الثاني.
+
+أقرّ ماتازارو بأن فريقه لم يفعل ما يكفي في الهجوم ليشكّل خطرًا على ريال مدريد، وبأنه كان بحاجة إلى استحواذ أكبر وسيطرة أطول على المباراة. وفي نظره جاء الهدف الأول مبكرًا وسهلًا، فاندفع الفريق إلى الأمام وضغط أعلى وفتح المساحات، وريال مدريد يعاقب في مثل هذه المساحات. أما الأهداف الثلاثة التالية فجاءت من كرات ثابتة: اثنان من كرات ثابتة دفاعية، والأخير من هجمة مرتدة بعد كرة ثابتة لسوسيداد.
+
+وعن البطاقات الصفراء قال إنها جاءت بسهولة وبسرعة، لكنه وصف ذلك بأنه رأي شخصي، ولم يجد ما ينتقده في أداء الحكم.
+
+وعن سلسلة الهزائم الأربع قال إن اللاعبين هادئون ومركّزون، وإنهم دخلوا المباراة بتوتر زائد ورغبة مفرطة جعلت هجومهم متردّدًا. ثم عدّد المباريات الخمس المقبلة: فياريال يوم السبت، ثم تورينسي في الدوري الأوروبي، ثم خيتافي على أرضه، ثم الكأس، ثم برشلونة. وأكد أن مجموعته متماسكة، وأن بعض اللاعبين غير راضين عن قلة مشاركتهم، وهذا أمر طبيعي في رأيه.','Marta Gonzalo','مارتا غونثالو','AS','es','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info','[]','','','','ماتازارو غير قلق بعد الخسارة 0-4 أمام ريال مدريد، ويرى أن فريقه يملك شخصية قوية','[{"valeur": "0-4", "libelle": "نتيجة ريال سوسيداد أمام ريال مدريد"}, {"valeur": "4", "libelle": "هزائم متتالية لريال سوسيداد"}]','{"fr": "Matarazzo après le 0-4 : « Je ne suis pas inquiet, cette équipe a un caractère incroyable »", "en": "Matarazzo after the 0-4 loss: \"I''m not worried, this team has incredible character\"", "es": "Matarazzo tras el 0-4: «No estoy preocupado, este equipo tiene un carácter increíble»"}','https://img.asmedia.epimg.net/resizer/v2/NJ3AIGDSTVOWBG3ZSU6TC5EWDY.jpg?auth=12f576b432050992cfb642c5abdb7c48226fcbb4fd66314da419f796d16a2fc3&width=1472&height=828&focal=2553%2C936','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14553,7 +14561,9 @@ INSERT INTO "decisions" VALUES(661,'2026-12-03T00:11:18','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(662,'2026-12-03T00:21:18','POST_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','BBC Sport','Real Madrid thrash Real Sociedad to keep pressure on Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(663,'2026-12-03T00:51:17','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','Cadena SER','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(664,'2026-12-03T01:31:26','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','Managing Madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde');
+INSERT INTO "decisions" VALUES(665,'2026-12-03T04:31:31','POST_MATCH_24H','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','AS','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · déclaration de l''adversaire (Real Sociedad)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',1,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',0);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -15437,6 +15447,7 @@ INSERT INTO "liens_x" VALUES('12368129','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12368257','https://x.com/ElMadridistAlaa/status/2128263432189436345','2026-12-02T23:01:58.404Z');
 INSERT INTO "liens_x" VALUES('12368613','https://x.com/ElMadridistAlaa/status/2128270938877964793','2026-12-02T23:31:48.262Z');
 INSERT INTO "liens_x" VALUES('12368686','https://x.com/ElMadridistAlaa/status/2128273395121062248','2026-12-02T23:41:33.872Z');
+INSERT INTO "liens_x" VALUES('12371954','https://x.com/ElMadridistAlaa/status/2128346499016962476','2026-12-03T04:32:03.151Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16253,6 +16264,7 @@ INSERT INTO "page_facebook" VALUES(1183,'2026-12-02T21:42:59','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1184,'2026-12-02T22:32:27','1443899325477551_122118500025544862');
 INSERT INTO "page_facebook" VALUES(1185,'2026-12-02T22:32:36','1443899325477551_122118500151544862');
 INSERT INTO "page_facebook" VALUES(1186,'2026-12-02T22:51:41','1443899325477551_122118505851544862');
+INSERT INTO "page_facebook" VALUES(1189,'2026-12-03T04:32:06','1443899325477551_122118638469544862');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -37973,6 +37985,18 @@ INSERT INTO "posts" VALUES(1188,'🧠 قراءة | مهدي حسن - مانيج�
 
 #ريال_سوسييداد_ريال_مدريد #الليغا','✍️ مهدي حسن | Managing Madrid
 🔗 المصدر: https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','file','2026-12-03T01:31:54','12369960','2026-12-03T01:32:01');
+INSERT INTO "posts" VALUES(1189,'🗣️ ريال سوسيداد | ماتازارو: «لست قلقًا»
+
+مدرب ريال سوسيداد تحدث بعد الخسارة 0-4 أمام ريال مدريد، وقال إن فريقه صمد حتى نهاية الشوط الأول ثم انهار في الثاني.
+
+يرى ماتازارو أن فريقه لم يفعل ما يكفي في الهجوم، وأن الهدف الأول جاء مبكرًا وسهلًا. بعدها اندفع الفريق إلى الأمام وفتح المساحات، والملكي يعاقب في مثل هذه المساحات. أما الأهداف الثلاثة التالية فجاءت من كرات ثابتة.
+
+وعن سلسلة الهزائم الأربع قال إن لاعبيه هادئون ومركّزون، وإنهم دخلوا المباراة بتوتر زائد. وأمامه خمس مباريات مهمة: فياريال، تورينسي، خيتافي، الكأس، ثم برشلونة.
+
+«لست قلقًا لأن هذا الفريق يملك شخصية مذهلة».
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ مارتا غونثالو | AS
+🔗 المصدر: https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','immédiat','2026-12-03T04:31:55','12371954','2026-12-03T04:32:01');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40858,4 +40882,5 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqgm3n3j
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','2026-12-03T00:51:44');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','2026-12-03T01:31:54');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-relance-avec-la-maniere-face-a-la-real-sociedad-camavinga-buteur/1748033#at_medium=RSS_feeds','Le Real Madrid se relance avec la manière face à la Real Sociedad, Camavinga buteur','2026-12-03T02:01:34');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','2026-12-03T04:31:55');
 COMMIT;
