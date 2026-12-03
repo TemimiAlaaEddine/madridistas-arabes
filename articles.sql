@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',4,41658,5618);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',5,48143,5680);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14618,6 +14618,7 @@ INSERT INTO "decisions" VALUES(677,'2026-12-03T07:51:50','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(678,'2026-12-03T08:01:45','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','Defensa Central','Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(679,'2026-12-03T08:06:07','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Voetbal International','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(680,'2026-12-03T08:06:07','POST_MATCH_24H','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Turkish Football','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(681,'2026-12-03T08:11:12','POST_MATCH_24H','https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Voetbal International','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -41079,4 +41080,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-dardo-de-roncero-nada-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100','2026-12-03T08:02:10');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','2026-12-03T08:06:29');
 INSERT INTO "vus" VALUES('https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','2026-12-03T08:06:29');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','2026-12-03T08:11:12');
 COMMIT;
