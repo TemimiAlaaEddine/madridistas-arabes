@@ -14575,7 +14575,7 @@ INSERT INTO "decisions" VALUES(664,'2026-12-03T01:31:26','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(665,'2026-12-03T04:31:31','POST_MATCH_24H','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','AS','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · déclaration de l''adversaire (Real Sociedad)','garde');
 INSERT INTO "decisions" VALUES(666,'2026-12-03T04:41:46','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El País','El extraño placer de aplaudir a Mbappé','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',5,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',6,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -15464,6 +15464,7 @@ INSERT INTO "liens_x" VALUES('12371954','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12369531','https://x.com/ElMadridistAlaa/status/2128353552607387999','2026-12-03T05:00:07.671Z');
 INSERT INTO "liens_x" VALUES('12369960','https://x.com/ElMadridistAlaa/status/2128354797808148575','2026-12-03T05:05:04.461Z');
 INSERT INTO "liens_x" VALUES('12372082','https://x.com/ElMadridistAlaa/status/2128356055688368541','2026-12-03T05:10:04.458Z');
+INSERT INTO "liens_x" VALUES('12372408','https://x.com/ElMadridistAlaa/status/2128357313748902224','2026-12-03T05:15:04.320Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
