@@ -90,7 +90,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
-INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',5,37139,5734);
+INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14599,8 +14599,8 @@ INSERT INTO "decisions" VALUES(673,'2026-12-03T07:06:01','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(674,'2026-12-03T07:06:01','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','ge.globo','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(675,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.lagalerna.com/mourinho-y-el-gato-escondido/','La Galerna','Mourinho y el gato escondido','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(676,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Foot Mercato','Real Madrid : ils en ont tous marre de José Mourinho !','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',NULL);
+INSERT INTO "decisions" VALUES(677,'2026-12-03T07:51:50','POST_MATCH_24H','https://as.com/futbol/videos/el-dardo-de-roncero-nada-mas-conocer-el-resultado-del-barca-atletico-que-va-a-escocer-f202612-v/','AS','El ‘dardo’ de Roncero nada más conocer el resultado del Barça-Atlético que va a escocer','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',25,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -41026,4 +41026,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7095508931356704018-neyma
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"','2026-12-03T07:06:01');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mourinho-y-el-gato-escondido/','Mourinho y el gato escondido','2026-12-03T07:16:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Real Madrid : ils en ont tous marre de José Mourinho !','2026-12-03T07:16:50');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-dardo-de-roncero-nada-mas-conocer-el-resultado-del-barca-atletico-que-va-a-escocer-f202612-v/','El ‘dardo’ de Roncero nada más conocer el resultado del Barça-Atlético que va a escocer','2026-12-03T07:51:50');
 COMMIT;
