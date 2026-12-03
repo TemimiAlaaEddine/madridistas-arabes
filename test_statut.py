@@ -62,6 +62,11 @@ d, html = rendre([run(5)], (300, 1000, 400, False), mauvais)
 assert d["alertes"][0]["niveau"] == "important" and next(a for a in d["agents"] if a["id"] == "sante")["etat"] == "bloque"
 d, _ = rendre([run(5)], (300, 1000, 400, False), dict(mauvais, ouverte=False))  # issue fermée : plus d'alerte
 assert not any("Santé technique du lundi" in a["titre"] for a in d["alertes"]), d["alertes"]
+# quota du rapport d'un autre mois : ligne cachée (le compteur Typefully est repassé à zéro le 1er) ; même mois : gardée
+_q = dict(SANTE_OK, lignes=[("alerte", "Quota Typefully : 903 publications sur 1000 ce mois-ci")])
+_ag = lambda d: str(next(a for a in d["agents"] if a["id"] == "sante"))
+assert "903" not in _ag(rendre([run(5)], (300, 1000, 400, False), dict(_q, date="2026-10-26T18:21:00Z"))[0])
+assert "903" in _ag(rendre([run(5)], (300, 1000, 400, False), dict(_q, date="2026-11-16T18:21:00Z"))[0])
 
 # 6. aucun jeton sur la page, même dans un message d'erreur
 assert s.masquer("HTTP 400 https://graph.facebook.com/me?access_token=EAABsecret123&fields=id") == "HTTP 400 https://graph.facebook.com/me?access_token=…&fields=id"

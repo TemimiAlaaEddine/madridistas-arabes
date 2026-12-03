@@ -355,6 +355,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     else:
         reussi, dernier_rapport = True, "historique indisponible"
     lignes_sante = (sante or {}).get("lignes", [])
+    if (sante or {}).get("date") and f"{datetime.fromisoformat(sante['date'].rstrip('Z')) + dec:%Y-%m}" != f"{madrid:%Y-%m}":
+        # quota du mois du rapport : faux après le 1er (le 3 déc., « 903 sur 1000 » de novembre) ; la tuile Typefully a le vrai
+        lignes_sante = [(et, t) for et, t in lignes_sante if "Quota Typefully" not in t]
     lien_rapport = (f"Lire le rapport (issue n° {sante['numero']})", sante["url"]) if sante else None
     for id_, emoji, nom, role in [("sources", "🧭", "Revue des sources", "Santé des flux, rendement, sources à ajouter ou retirer"),
                                   ("performance", "📊", "Analyste Facebook", "Semaine comparée, posts par format et par heure"),
