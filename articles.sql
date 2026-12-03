@@ -96,7 +96,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
-INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',2,21556,2986);
+INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',4,45524,8431);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14033,6 +14033,18 @@ INSERT INTO "articles" VALUES(1211,'2026-12-03T13:00:00','tactique','35% فقط 
 يعتمد مينغوال على الأرقام. في الليغا لعب ترينت 413 دقيقة من أصل 1350 ممكنة بعد 15 جولة، أي 35% فقط. وفي نظره يضعه ذلك في المرتبة الثالثة على الجبهة اليمنى عند مورينيو، فدمفريز لعب 457 دقيقة، وفالفيردي 1104 دقائق، وإن كان جزء كبير منها في الوسط. شارك ترينت أمام إسبانيول ومالاغا وبيتيس وإلتشي وفياريال وبرشلونة وراسينغ وسيلتا فيغو، وجلس احتياطيًا أمام ريال سوسيداد مرتين وأمام رايو فايكانو وأتلتيكو مدريد وإشبيلية وفالنسيا. وأمام ألافيس لم يكن ضمن القائمة أصلًا.
 
 وفي دوري أبطال أوروبا الصورة أسوأ: مباراة واحدة من خمس في مرحلة الدوري، بواقع 79 دقيقة من 450، وكانت أمام إنتر في الجولة الأولى. ويلاحظ مينغوال أنه لعبها في الوسط بسبب الغيابات، أي أنه لم يظهر بعد هذا الموسم في القارة ظهيرًا أيمن. ومن هنا يصف مستقبله في ريال مدريد بأنه مجهول.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','info','["trent", "mourinho", "dumfries", "valverde"]','','','','لعب ترينت 35% فقط من دقائق الليغا مع مورينيو، ومستقبله في ريال مدريد غامض','[{"valeur": "35%", "libelle": "من دقائق الليغا"}, {"valeur": "413", "libelle": "دقيقة من أصل 1350"}, {"valeur": "79", "libelle": "دقيقة من 450 في الأبطال"}]','{"fr": "Trent Alexander-Arnold n''a joué que 35% des minutes de Liga avec Mourinho : quel avenir ?", "en": "Trent Alexander-Arnold has played just 35% of La Liga minutes under Mourinho: what future?", "es": "Trent Alexander-Arnold solo ha jugado el 35% de los minutos en Liga con Mourinho: ¿qué futuro?"}','https://defensacentral.com/uploads/s1/52/00/42/5/arnold-madrid-mourinho-premier.jpeg','[]');
+INSERT INTO "articles" VALUES(1212,'2026-12-03T13:07:29','tactique','ركنيات ريال مدريد: سبعة أهداف تستحق الدراسة','تجاوز الميرينغي في موسم واحد حصيلة الموسم الماضي كله من الركنيات. فما الذي تغيّر في ملعب التدريب؟','سبعة أهداف من ركنيات هذا الموسم، أي أكثر من الستة التي سجلها ريال مدريد طوال الموسم الماضي. من هذا الرقم ينطلق خويل ديل ريو في «ماركا» ليقول إن فريق مورينيو بدأ يتحول إلى مرجع في الكرات الثابتة، على غرار آرسنال وأتلتيكو وإنتر، بعدما كان أداؤه في هذا الجانب متواضعًا.
+
+ويضيف أن الفريق سجل ثمانية أهداف من كرات ثابتة، دون احتساب ركلات الجزاء، في الدوريات الأوروبية الكبرى. وبهذه الحصيلة يتقاسم مع باريس سان جيرمان وليتشي المركز الثاني، خلف أوغسبورغ صاحب عشرة أهداف.
+
+وفي نظره، يبدأ التفسير من قدم أردا غولر، بجودة تنفيذه ودقة كراته وقدرته على إيجاد مناطق الرأسية. لكنّ الخطورة لا تقوم على الضربة وحدها، فهناك عمل مدروس خلف الكواليس لتنسيق حركة المهاجمين وفتح المساحات ونصب الحواجز ومساعدة الرأسيين على حسم الالتحامات الهوائية. ويؤكد أن الجهاز الفني يراجع هذه الحالات يوميًا في فالديبيباس.
+
+ويرى ديل ريو أن الكرة الثابتة صارت ميزة تنافسية كبيرة في كرة قدم تضيق فيها المساحات وتُحسم المباريات بالتفاصيل، وأن ركنيات الملكي باتت تستحق أن يتوقف المنافسون عندها.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','Los córners del Real Madrid ya son dignos de estudio','resume','["guler", "mourinho"]','','','','سجّل ريال مدريد سبعة أهداف من الركنيات هذا الموسم، أكثر من الستة التي أحرزها طوال الموسم الماضي','[{"valeur": "7", "libelle": "أهداف من ركنيات هذا الموسم"}, {"valeur": "6", "libelle": "أهداف ركنيات الموسم الماضي"}, {"valeur": "8", "libelle": "أهداف من كرات ثابتة"}]','{"fr": "Les corners du Real Madrid : sept buts, déjà plus que toute la saison dernière", "en": "Real Madrid''s corners: seven goals, already more than all of last season", "es": "Los córners del Real Madrid: siete goles, más que en toda la temporada pasada"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/03/6b1163452b130.jpeg','[]');
+INSERT INTO "articles" VALUES(1213,'2026-12-03T13:07:16','debats','مورينيو والـVAR: حرب عمرها ثماني سنوات ولن تنتهي','من الترحيب بالتقنية عام 2018 إلى الهجوم على مخرج البث في أنويتا. رحلة غضب مرّت بخمس دول.','في 2018 رحّب مورينيو بالـVAR وقال إنه يحب أن تُتخذ القرارات الصحيحة. بعد ثماني سنوات ونصف، يرصد ميغيل أنخيل لارا في «ماركا» كيف تآكل هذا الإيمان في كل محطة مرّ بها، من إنجلترا وإيطاليا إلى تركيا والبرتغال وإسبانيا. وفي نظره، فإن ما جرى في قاعة الصحافة في أنويتا حلقة جديدة من معركة قديمة، خصمها الحقيقي من يديرون الـVAR لا التقنية نفسها.
+
+يستعرض لارا المحطات واحدة واحدة. مع توتنهام عام 2020 قال مورينيو: «أنا غير راضٍ عن الـVAR، لا عن الحكم». ومع روما في 2022 وجّه سهامه إلى بانتي بعد الخسارة أمام فيورنتينا. ومع فنربخشة في نوفمبر 2024 سخر من الحكم كاراأوغلان وقهوته وشايه التركي بعد الفوز على طرابزون سبور. ثم عاد إلى بنفيكا فهاجم الحكام والـVAR بعد التعادل أمام ريو آفي.
+
+ومع ريال مدريد رفع نبرته أكثر، وأدخل الآن طرفًا جديدًا في القصة هو مخرج البث. ويذهب لارا إلى أنه لن يكون الأخير، فالمؤكد أن الموسم المقبل سيحمل حلقة جديدة.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Mourinho vs VAR: una batalla que viene de lejos y que continuará','resume','["mourinho"]','','','','فقد مورينيو إيمانه بالـVAR تدريجيًا في كل بلد مرّ به، وفي مدريد أدخل المخرج طرفًا جديدًا في المعركة','[]','{"fr": "Mourinho contre le VAR : une bataille de huit ans qui va continuer", "en": "Mourinho vs VAR: an eight-year battle that is far from over", "es": "Mourinho contra el VAR: una batalla de ocho años que continuará"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/03/6b1164df3879e.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14749,6 +14761,9 @@ INSERT INTO "decisions" VALUES(704,'2026-12-03T12:31:33','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(705,'2026-12-03T12:36:11','POST_MATCH_24H','https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','AS','De poli bueno... a poli malo','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(706,'2026-12-03T12:36:11','POST_MATCH_24H','https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Voetbal International','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(707,'2026-12-03T13:01:51','POST_MATCH_24H','https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Defensa Central','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(708,'2026-12-03T13:11:36','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','Marca','Los córners del Real Madrid ya son dignos de estudio','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(709,'2026-12-03T13:11:36','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Marca','Mourinho vs VAR: una batalla que viene de lejos y que continuará','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(710,'2026-12-03T13:11:36','POST_MATCH_24H','https://defensacentral.com/actualidad/yan-diomande-mira-ojos-lamine-yamal-regatea-mismo-jugador-barca-doble-vinicius_347396_102.html','Defensa Central','Yan Diomande mira a los ojos a Lamine Yamal: regatea lo mismo que el jugador del Barça y el doble que Vinicius','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38572,6 +38587,34 @@ INSERT INTO "posts" VALUES(1211,'🧠 قراءة | دييغو مينغوال - �
 
 والأهم في نظر مينغوال أنه لعبها في الوسط بسبب الغيابات، ولم يظهر بعد هذا الموسم في القارة ظهيرًا أيمن. لهذا يبقى مستقبله في ريال مدريد غامضًا.','✍️ دييغو مينغوال | Defensa Central
 🔗 المصدر: https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','immédiat','2026-12-03T13:02:17','12381876','2026-12-03T13:02:24');
+INSERT INTO "posts" VALUES(1212,'🧠 قراءة | خويل ديل ريو - ماركا | ركنيات الميرينغي صارت سلاحًا يُدرَّس
+
+سبعة أهداف من الركنيات هذا الموسم، أكثر من الستة التي سجلها الفريق في الموسم الماضي كله.
+
+يرى ديل ريو أن ريال مدريد مورينيو بدأ يدخل نادي المتخصصين في الكرات الثابتة، مثل آرسنال وأتلتيكو وإنتر.
+
+ولديه ثمانية أهداف من كرات ثابتة، دون ركلات الجزاء، في الدوريات الأوروبية الكبرى. يتقاسم بها مع باريس سان جيرمان وليتشي المركز الثاني، خلف أوغسبورغ صاحب عشرة أهداف.
+
+والتفسير في نظره يبدأ من قدم أردا غولر: جودة التنفيذ ودقة الكرات وإيجاد مناطق الرأسية.
+
+لكنّ الأمر لا يتوقف عند الضربة. هناك عمل محدد لتنسيق حركة المهاجمين وفتح المساحات ونصب الحواجز ومساعدة الرأسيين في الالتحامات الهوائية، ويُراجع يوميًا في فالديبيباس.
+
+والنتيجة، بحسب ديل ريو، ميزة تنافسية كبيرة في كرة تتقلص فيها المساحات وتُحسم المباريات بالتفاصيل.','✍️ خويل ديل ريو | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','file','2026-12-03T13:12:16','12382172','2026-12-03T13:12:26');
+INSERT INTO "posts" VALUES(1213,'🔥 نقاش | ميغيل أنخيل لارا - ماركا | كيف تحوّل مورينيو من مرحّب بالـVAR إلى خصمه؟
+
+في 2018 قال إنه يحب أن تُتخذ القرارات العادلة. بعد ثماني سنوات ونصف، وصلت معركته إلى قاعة الصحافة في أنويتا.
+
+يرى لارا أن الإيمان بالتقنية تآكل في كل محطة: إنجلترا وإيطاليا وتركيا والبرتغال وإسبانيا.
+
+مع توتنهام عام 2020 قال مورينيو: «أنا غير راضٍ عن الـVAR، لا عن الحكم». ومع روما في 2022 وجّه الاتهام إلى بانتي بعد الخسارة أمام فيورنتينا.
+
+وفي فنربخشة سخر من الحكم كاراأوغلان وقهوته وشايه التركي، ثم هاجم الحكام والـVAR مع بنفيكا بعد التعادل أمام ريو آفي.
+
+ومع ريال مدريد رفع النبرة وأدخل طرفًا جديدًا هو مخرج البث. ويقول لارا إنه لن يكون الأخير، فالمؤكد أن الموسم المقبل سيحمل حلقة جديدة.
+
+ما رأيكم؟ 👇','✍️ ميغيل أنخيل لارا | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','file','2026-12-03T13:12:16','12382174','2026-12-03T13:12:32');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41501,4 +41544,7 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/endrick-ya-h
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/lamine-yamal-neemt-bijzonder-record-over-van-mbappe-hij-is-niet-te-stoppen','Lamine Yamal neemt bijzonder record over van Mbappé: ''Hij is niet te stoppen''','2026-12-03T12:36:11');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','De poli bueno... a poli malo','2026-12-03T12:36:36');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-solo-ha-jugado-35-minutos-con-mourinho-en-liga-su-futuro-en-madrid-es-incognita_347394_102.html','Alexander Arnold solo ha jugado el 35% de los minutos con Mourinho en Liga y su futuro en el Madrid es una incógnita','2026-12-03T13:02:17');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-mira-ojos-lamine-yamal-regatea-mismo-jugador-barca-doble-vinicius_347396_102.html','Yan Diomande mira a los ojos a Lamine Yamal: regatea lo mismo que el jugador del Barça y el doble que Vinicius','2026-12-03T13:11:36');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','Los córners del Real Madrid ya son dignos de estudio','2026-12-03T13:12:16');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Mourinho vs VAR: una batalla que viene de lejos y que continuará','2026-12-03T13:12:16');
 COMMIT;
