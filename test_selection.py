@@ -79,6 +79,14 @@ assert s.noter(con, [{"lien": "j", "source": "AS", "titre": "X", "type": "info",
                [], cal.POST) == {"j": "PUBLISH", "k": "PUBLISH"}
 assert "déclaration de l'adversaire (Athletic Club)" in con.execute("SELECT motif FROM decisions WHERE lien = 'k'").fetchone()[0]
 print("OK déclarations d'après-match")
+# 3 déc. : déclaration de l'adversaire et blessure d'un joueur du Real publiées quelles que soient les notes
+assert s.noter(con, [{"lien": "adv", "source": "AS", "titre": "Matarazzo", "type": "info", "adversaire": "Real Sociedad", "_tri": n(imp=1)},
+                     {"lien": "bl", "source": "Marca", "titre": "Konaté, baja", "type": "info", "_tri": {**n(imp=1), "blessure": True, "score": 6}},
+                     {"lien": "an", "source": "AS", "titre": "Özil", "type": "info", "_tri": {**n(imp=0), "blessure": False, "score": 2}}],
+               [], cal.SEMAINE) == {"adv": "PUBLISH", "bl": "PUBLISH", "an": "IGNORE"}
+assert con.execute("SELECT motif FROM decisions WHERE lien = 'adv'").fetchone()[0] == "toujours publiée · déclaration de l'adversaire (Real Sociedad)"
+assert con.execute("SELECT score FROM decisions WHERE lien = 'bl'").fetchone()[0] == 6, "note 0-10 des infos gardée"
+print("OK adversaire et blessures")
 
 # relance JSON : une seule, avec l'erreur ; échec après relance = ValueError (pas de boucle de passage en passage)
 appels = []

@@ -105,6 +105,10 @@ def noter(con, gardes, ecartes, phase):
             decision, motif = "IGNORE", "écarté par le tri"
         elif it.get("joueur"):  # interview d'après-match d'un joueur du Real : chacune part, comme la conférence (2 déc.)
             decision, motif = "PUBLISH", "déclaration d'un joueur après le match"
+        elif it.get("adversaire"):  # déclaration de l'adversaire : chacune part, quelles que soient les notes (choix du 3 déc.)
+            decision, motif = "PUBLISH", "toujours publiée"
+        elif it.get("type") == "info" and r.get("blessure") is True:  # Konaté noté importance 1 et écarté (1er déc.) : choix du 3 déc.
+            decision, motif = "PUBLISH", "blessure, absence ou retour d'un joueur du Real"
         else:
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
