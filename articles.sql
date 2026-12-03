@@ -98,7 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
-INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',8,73552,4508);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',9,80689,4570);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14803,6 +14803,7 @@ INSERT INTO "decisions" VALUES(722,'2026-12-03T15:11:21','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(723,'2026-12-03T15:16:52','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/03/lucas-castro-el-canterano-del-deportivo-que-elimino-al-celta-de-la-copa-del-rey-en-el-momento-del-gol-me-volvi-loco-radio-coruna/','Cadena SER','Lucas Castro, el canterano del Deportivo que eliminó al Celta de la Copa del Rey: "En el momento del gol me volví loco"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(724,'2026-12-03T15:26:08','POST_MATCH_24H','https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','AS','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',5);
 INSERT INTO "decisions" VALUES(725,'2026-12-03T15:31:34','POST_MATCH_24H','https://www.footmercato.net/a1722434373627191635-jt-foot-mercato-terrible-coup-dur-pour-le-barca','Foot Mercato','JT Foot Mercato : terrible coup dur pour le Barça',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(726,'2026-12-03T15:51:20','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/cambio-rol-carreras-dumfries-ser-titulares-con-mourinho-no-superar-1000-minutos-entre-dos_347398_102.html','Defensa Central','El cambio de rol de Carreras y Dumfries: de ser titulares con Mourinho a no superar los 1.000 minutos entre los dos','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41652,4 +41653,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/un-10-histor
 INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/03/lucas-castro-el-canterano-del-deportivo-que-elimino-al-celta-de-la-copa-del-rey-en-el-momento-del-gol-me-volvi-loco-radio-coruna/','Lucas Castro, el canterano del Deportivo que eliminó al Celta de la Copa del Rey: "En el momento del gol me volví loco"','2026-12-03T15:16:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','2026-12-03T15:26:15');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1722434373627191635-jt-foot-mercato-terrible-coup-dur-pour-le-barca','JT Foot Mercato : terrible coup dur pour le Barça','2026-12-03T15:31:34');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cambio-rol-carreras-dumfries-ser-titulares-con-mourinho-no-superar-1000-minutos-entre-dos_347398_102.html','El cambio de rol de Carreras y Dumfries: de ser titulares con Mourinho a no superar los 1.000 minutos entre los dos','2026-12-03T15:51:20');
 COMMIT;
