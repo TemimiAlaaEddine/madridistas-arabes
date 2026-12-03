@@ -14106,6 +14106,7 @@ INSERT INTO "creneaux" VALUES('2026-12-03 12h (2 h)','2026-12-03T11:02:12','POST
 INSERT INTO "creneaux" VALUES('2026-12-03 14h (2 h)','2026-12-03T13:02:17','POST_MATCH_24H',329,8,5,20,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 16h (2 h)','2026-12-03T15:02:24','POST_MATCH_24H',328,11,4,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 18h (2 h)','2026-12-03T17:01:38','POST_MATCH_24H',327,13,3,24,1);
+INSERT INTO "creneaux" VALUES('2026-12-03 20h (2 h)','2026-12-03T19:01:48','POST_MATCH_24H',326,13,2,21,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -16650,6 +16651,11 @@ INSERT INTO "plan_opinions" VALUES(46,'https://defensacentral.com/real-madrid-no
 INSERT INTO "plan_opinions" VALUES(47,'https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','2026-12-03 16h (2 h)','expirée',NULL,'TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid');
 INSERT INTO "plan_opinions" VALUES(48,'https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','2026-12-03 18h (2 h)','choisie',5,'El Madrid gira a la derecha');
 INSERT INTO "plan_opinions" VALUES(49,'https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','2026-12-03 18h (2 h)','expirée',NULL,'El extraño placer de aplaudir a Mbappé');
+INSERT INTO "plan_opinions" VALUES(50,'https://defensacentral.com/actualidad/analisis-diomande-dumfries-cucurella-espi-bernardo-silva-konate-goles-asistencias-minutos-6-fichajes-madrid-mourinho_347409_102.html','2026-12-03 20h (2 h)','choisie',6,'Análisis de Diomande, Dumfries, Cucurella, Espí, Bernardo Silva y Konaté: goles, asistencias y minutos de los 6 fichajes del Madrid de Mourinho');
+INSERT INTO "plan_opinions" VALUES(51,'https://defensacentral.com/real-madrid-noticias/madrid-sigue-jugando-mejor-segundas-partes-marco-4-goles-en-solo-26-minutos-contra-real-retoques-mourinho_347379_102.html','2026-12-03 20h (2 h)','expirée',NULL,'El Madrid sigue jugando mejor las segundas partes: marcó 4 goles en solo 26 minutos contra la Real tras los retoques de Mourinho');
+INSERT INTO "plan_opinions" VALUES(52,'https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-bellingham-rudiger-camavinga-cogieron-testigo-goleador-madrid-sin-sus-maximos-realizadores_347378_102.html','2026-12-03 20h (2 h)','expirée',NULL,'Ni Mbappé ni Bellingham: Rüdiger y Camavinga cogieron el testigo goleador del Madrid sin sus máximos realizadores');
+INSERT INTO "plan_opinions" VALUES(53,'https://defensacentral.com/real-madrid-noticias/21-goles-mbappe-11-asistencias-arda-guler-lista-maximos-goleadores-asistentes-madrid-esta-temporada_347364_102.html','2026-12-03 20h (2 h)','expirée',NULL,'De los 21 goles de Mbappé a las 11 asistencias de Arda Güler: la lista de máximos goleadores y asistentes del Madrid esta temporada');
+INSERT INTO "plan_opinions" VALUES(54,'https://defensacentral.com/actualidad/arda-guler-reivindica-su-protagonismo-despues-minuto-60-alaves-quito-mourinho-frente-real-firmo-gol-dos-asistencias_347372_102.html','2026-12-03 20h (2 h)','expirée',4,'Arda Güler reivindica su protagonismo después del minuto 60: ante el Alavés le quitó Mourinho y frente a la Real firmó un gol y dos asistencias');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
