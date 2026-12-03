@@ -96,7 +96,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
-INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',4,45524,8431);
+INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',5,52599,8435);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14764,6 +14764,7 @@ INSERT INTO "decisions" VALUES(707,'2026-12-03T13:01:51','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(708,'2026-12-03T13:11:36','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','Marca','Los córners del Real Madrid ya son dignos de estudio','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(709,'2026-12-03T13:11:36','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Marca','Mourinho vs VAR: una batalla que viene de lejos y que continuará','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(710,'2026-12-03T13:11:36','POST_MATCH_24H','https://defensacentral.com/actualidad/yan-diomande-mira-ojos-lamine-yamal-regatea-mismo-jugador-barca-doble-vinicius_347396_102.html','Defensa Central','Yan Diomande mira a los ojos a Lamine Yamal: regatea lo mismo que el jugador del Barça y el doble que Vinicius','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
+INSERT INTO "decisions" VALUES(711,'2026-12-03T13:21:40','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','ge.globo','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15679,6 +15680,7 @@ INSERT INTO "liens_x" VALUES('12381088','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12381195','https://x.com/ElMadridistAlaa/status/2128469302491939001','2026-12-03T12:40:04.603Z');
 INSERT INTO "liens_x" VALUES('12381876','https://x.com/ElMadridistAlaa/status/2128474940357927231','2026-12-03T13:02:25.966Z');
 INSERT INTO "liens_x" VALUES('12382172','https://x.com/ElMadridistAlaa/status/2128478117861954032','2026-12-03T13:15:06.356Z');
+INSERT INTO "liens_x" VALUES('12382174','https://x.com/ElMadridistAlaa/status/2128479371099099466','2026-12-03T13:20:05.107Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -41548,4 +41550,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-mira-ojos-lamine-yamal-regatea-mismo-jugador-barca-doble-vinicius_347396_102.html','Yan Diomande mira a los ojos a Lamine Yamal: regatea lo mismo que el jugador del Barça y el doble que Vinicius','2026-12-03T13:11:36');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/corners-real-madrid-son-dignos-estudio.html','Los córners del Real Madrid ya son dignos de estudio','2026-12-03T13:12:16');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/mourinho-vs-var-batalla-viene-lejos-continuara.html','Mourinho vs VAR: una batalla que viene de lejos y que continuará','2026-12-03T13:12:16');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/raphinha-e-yamal-formam-dupla-mais-decisiva-das-grandes-ligas-europeias-veja-numeros.ghtml','Raphinha e Yamal formam dupla mais decisiva das grandes ligas europeias; veja números','2026-12-03T13:21:40');
 COMMIT;
