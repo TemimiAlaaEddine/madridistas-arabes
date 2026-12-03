@@ -93,7 +93,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
-INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',6,65200,7477);
+INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13984,6 +13984,13 @@ INSERT INTO "articles" VALUES(1203,'2026-12-03T10:03:35','tactique','روديغ�
 يتوقف تافيرو أولًا عند روديغر، صاحب الهدف الثالث هذا الموسم في 711 دقيقة فقط. هو في نظره سلاح سري: لا يلعب كثيرًا، لكنه حين يلعب يترك أثره، وأهدافه نتاج حاجة وتدريب لا صدفة. ثم كامافينغا الذي افتتح التسجيل بعد عرضية ديوماندي، وأنهى المباراة بدقة تمرير بلغت 90% وخمس استعادات للكرة. أما تشواميني فكان الجدار الذي ثبّت الإيقاع حين تعثّر الفريق: 64 تمريرة بدقة 93%، وستة احتكاكات رابحة من ثمانية.
 
 ويضيف أن فينيسيوس جاء «بونص» الأمسية: سجّل الهدف الرابع بعد تمريرة من غولر، وهو هدفه الثالث هذا الموسم. وخلاصة ما يراه أن الفريق ردّ على سقطته كما ينبغي، بثنائي وسط أعاد التوازن ومدافع من خارج التشكيلة الأساسية ظهر في الوقت المناسب.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','La rebelión de Anoeta','resume','["rudiger", "camavinga", "tchouameni", "vinicius", "mourinho", "diomande", "guler", "bernardo", "valverde"]','','','','روديغر لا يلعب كثيرًا، لكنه حين يلعب يتحول إلى سلاح سري للفريق الملكي','[{"valeur": "711", "libelle": "دقيقة لروديغر لتسجيل هدفه الثالث"}, {"valeur": "93%", "libelle": "دقة تمريرات تشواميني"}, {"valeur": "5", "libelle": "استعادات للكرة لكامافينغا"}]','{"fr": "Rüdiger, Camavinga et Tchouaméni, le trio qui a relevé le Real à Anoeta", "en": "Rüdiger, Camavinga and Tchouaméni: the trio who lifted Real Madrid at Anoeta", "es": "Rüdiger, Camavinga y Tchouaméni: el trío que levantó al Madrid en Anoeta"}','https://img.asmedia.epimg.net/resizer/v2/45KILVY5LRDKRE7S36HY2WURXU.JPG?auth=9c0ce2219b3ccc1c388578d464cc2fe1c70a0829f7ddeaa78ee3379d21c00b91&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1204,'2026-12-03T10:38:49','actus','كامافينغا: الأهم كان رفع رؤوسنا بعد الهزيمة الأخيرة','سجّل الفرنسي هدفًا في الفوز برباعية على ريال سوسيداد، وروى كيف جاء الهدف وماذا طلب مورينيو من اللاعبين في الاستراحة.','عبّر إدواردو كامافينغا عن ارتياحه بعد فوز ريال مدريد على ريال سوسيداد برباعية نظيفة، وقد سجّل فيها هدفًا بنفسه، بحسب «مانيجينغ مدريد». نال اللاعب الفرنسي فرصة جديدة في التشكيلة الأساسية وقدّم أداءً جيدًا.
+
+قال كامافينغا إن الأهم، كما هي العادة، هو الفوز. وأضاف أنه لا يسجّل كثيرًا في الموسم الواحد، لذلك عليه أن يستمتع بهذا الهدف. لكنّ الأهم عنده في تلك الليلة كان رفع الرأس بعد الخسارة في المباراة السابقة، «وقد فعلنا ذلك». وذكّر بأن الفريق سجّل أربعة أهداف ولم تهتز شباكه.
+
+وكشف أن مورينيو طلب منهم في الاستراحة الاقتراب أكثر من المنطقة. وروى أنه رأى ديوماندي، الذي يكثر من هذه التحركات، فلم يفكر طويلًا لأنه كان يعرف أن زميله سيعيد الكرة. ركض نحو المنطقة ورأى الكرة تأتي ببطء شديد والحارس يتحرك بسرعة، فكانت لمسته الأولى جيدة وسجّل.
+
+يزور ريال مدريد أتلتيك بيلباو يوم الأحد، ومن المرجح أن يعود كامافينغا إلى دكة البدلاء.','Lucas Navarrete','لوكاس نافاريتي','Managing Madrid','us','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','info','["camavinga", "diomande", "mourinho"]','','','','كامافينغا: الأهم كان رفع رؤوسنا بعد الهزيمة في المباراة الماضية، وقد فعلنا ذلك بأربعة أهداف دون أن نستقبل شيئًا','[]','{"fr": "Camavinga : « L''important était de relever la tête après la défaite »", "en": "Camavinga: \"The important thing was to lift our heads after the defeat\"", "es": "Camavinga: \"Lo importante era levantar la cabeza tras la derrota\""}','https://platform.managingmadrid.com/wp-content/uploads/sites/103/2026/12/gettyimages-2307895018.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14687,6 +14694,7 @@ INSERT INTO "decisions" VALUES(693,'2026-12-03T10:02:23','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(694,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','AS','La rebelión de Anoeta','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(695,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','AS','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(696,'2026-12-03T10:21:21','POST_MATCH_24H','https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Onda Cero','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
+INSERT INTO "decisions" VALUES(697,'2026-12-03T10:46:05','POST_MATCH_24H','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Managing Madrid','Camavinga: “It was important to bounce back after our last game”','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -14785,6 +14793,7 @@ INSERT INTO "faits" VALUES(91,1183,'2026-12-02T21:42:38','Vinicius a marqué son
 INSERT INTO "faits" VALUES(92,1186,'2026-12-02T22:51:29','Le 1er décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta (buts de Camavinga, Rüdiger, Vinicius et Güler) et compte 36 points.');
 INSERT INTO "faits" VALUES(93,1190,'2026-12-03T04:42:09','Real Sociedad 0-4 Real Madrid en Liga, le 2 décembre 2026, quatre jours après la défaite 1-2 contre Alavés.');
 INSERT INTO "faits" VALUES(94,1196,'2026-12-03T08:31:59','Le 2 décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta ; Diomande a offert à Camavinga le premier but (51e).');
+INSERT INTO "faits" VALUES(95,1204,'2026-12-03T10:46:30','Real Sociedad 0-4 Real Madrid en Liga : Camavinga a marqué l''un des quatre buts.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15592,6 +15601,7 @@ INSERT INTO "liens_x" VALUES('12376967','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12377213','https://x.com/ElMadridistAlaa/status/2128420229260988774','2026-12-03T09:25:04.616Z');
 INSERT INTO "liens_x" VALUES('12377941','https://x.com/ElMadridistAlaa/status/2128429784674017475','2026-12-03T10:03:00.036Z');
 INSERT INTO "liens_x" VALUES('12378196','https://x.com/ElMadridistAlaa/status/2128434070489375220','2026-12-03T10:20:04.637Z');
+INSERT INTO "liens_x" VALUES('buffer:6b114888fef4679ca1039102','https://twitter.com/ElMadridistAlaa/status/2128440748093677883','2026-12-03T10:46:33');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16416,6 +16426,7 @@ INSERT INTO "page_facebook" VALUES(1198,'2026-12-03T08:57:12','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1199,'2026-12-03T09:02:16','1443899325477551_122118764325544862');
 INSERT INTO "page_facebook" VALUES(1200,'2026-12-03T09:11:55','1443899325477551_122118769251544862');
 INSERT INTO "page_facebook" VALUES(1202,'2026-12-03T10:03:02','1443899325477551_122118805323544862');
+INSERT INTO "page_facebook" VALUES(1204,'2026-12-03T10:46:37','1443899325477551_122118824373544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38386,6 +38397,20 @@ INSERT INTO "posts" VALUES(1203,'🧠 قراءة | فرناندو س. تافير
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ فرناندو س. تافيرو | AS
 🔗 المصدر: https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','file','2026-12-03T10:16:40','12378196','2026-12-03T10:16:46');
+INSERT INTO "posts" VALUES(1204,'🗣️ بعد المباراة | كامافينغا: «الأهم كان رفع رؤوسنا بعد الهزيمة»
+
+سجّل الفرنسي هدفًا في الفوز 4-0 على ريال سوسيداد، وروى كيف جاء الهدف بعد توجيه مورينيو في الاستراحة.
+
+قال كامافينغا إن الأهم دائمًا هو الفوز، وإنه لا يسجّل كثيرًا في الموسم، لذلك عليه أن يستمتع بهذا الهدف.
+
+لكنّ ما يهمه أكثر هو ردّ الفعل بعد الخسارة الأخيرة: سجّل الفريق أربعة أهداف ولم يستقبل أي هدف.
+
+وعن الهدف، قال إن مورينيو طلب منهم في الاستراحة الاقتراب أكثر من المنطقة. رأى ديوماندي، الذي يكثر من هذه التحركات، فعرف أنه سيعيد الكرة، فركض نحو المنطقة.
+
+رأى الكرة تأتي ببطء شديد والحارس يتحرك بسرعة، فكانت لمسته الأولى جيدة وسجّل.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ لوكاس نافاريتي | Managing Madrid
+🔗 المصدر: https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','immédiat','2026-12-03T10:46:30','buffer:6b114888fef4679ca1039102','2026-12-03T10:46:33');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41304,4 +41329,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinici
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','La rebelión de Anoeta','2026-12-03T10:16:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','2026-12-03T10:16:40');
 INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','2026-12-03T10:21:25');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','2026-12-03T10:46:30');
 COMMIT;
