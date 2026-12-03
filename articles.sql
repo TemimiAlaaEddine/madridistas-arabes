@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',10,96090,12048);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',11,102620,12233);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14634,6 +14634,7 @@ INSERT INTO "decisions" VALUES(681,'2026-12-03T08:11:12','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(682,'2026-12-03T08:31:35','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Defensa Central','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(683,'2026-12-03T08:36:17','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','ABC','El Madrid gira a la derecha','opinion',1,2,1,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(684,'2026-12-03T08:41:15','POST_MATCH_24H','https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','AS','Oyarzabal: “Tenemos motivos para creer”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Real Sociedad)','garde',NULL);
+INSERT INTO "decisions" VALUES(685,'2026-12-03T08:51:06','POST_MATCH_24H','https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Turkish Football','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41130,4 +41131,5 @@ INSERT INTO "vus" VALUES('https://turkish-football.com/jude-bellingham-opens-up-
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','2026-12-03T08:11:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','2026-12-03T08:31:59');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','El Madrid gira a la derecha','2026-12-03T08:36:42');
+INSERT INTO "vus" VALUES('https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho','2026-12-03T08:51:06');
 COMMIT;
