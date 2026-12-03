@@ -95,6 +95,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
+INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',2,21753,2943);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14004,6 +14005,13 @@ INSERT INTO "articles" VALUES(1206,'2026-12-03T11:18:48','actus','تيفيز ي�
 لكن كالديرون غادر الرئاسة بشكل مفاجئ في يناير 2009. تولّى فلورنتينو بيريز المنصب وجلب كريستيانو رونالدو، وسقط عقد تيفيز، وبعد أسبوع جاءه مانشستر سيتي.
 
 وفي سياق متصل، أكد ليونيل ميسي حضوره مباراة وداع تيفيز، بينما يأمل المهاجم السابق في إقناع كريستيانو ونادي النصر بالحضور أيضًا، ما قد يجمع الثنائي في مباراة واحدة لأول مرة.','Víctor Martín J.','فيكتور مارتن ج.','AS','es','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info','["florentino"]','','','','كان تيفيز على وشك ارتداء قميص ريال مدريد عام 2008، لكن رحيل كالديرون أسقط العقد المبدئي','[]','{"fr": "Tevez révèle qu''il avait signé un précontrat avec le Real Madrid en 2008", "en": "Tevez reveals he had signed a pre-contract with Real Madrid in 2008", "es": "Tevez revela que tenía un precontrato firmado con el Real Madrid en 2008"}','https://img.asmedia.epimg.net/resizer/v2/VRXUVBXYAZEB7PQDJIDCVI2ZCY.jpg?auth=733d817d8a4f40305b852a57dd72e723ef385ef486581aea89ca588c05540ae1&width=1472&height=828&focal=224%2C24','[]');
+INSERT INTO "articles" VALUES(1207,'2026-12-03T11:59:44','actus','تسع ساعات نوم ووجبة مسموحة في الأسبوع: هكذا يحافظ بيلينغهام على جسده','أربع وجبات بمواعيد ثابتة وثلاث وجبات خفيفة، مع استثناء واحد في الأسبوع. تفاصيل الروتين الذي يقف خلف لياقة نجم الميرينغي.','يعتمد جود بيلينغهام نظامًا غذائيًا صارمًا للحفاظ على لياقته: أربع وجبات يوميًا وثلاث وجبات خفيفة وقرابة تسع ساعات من النوم، بحسب ما كشفت «إل موندو». ويتناول نجم ريال مدريد وجباته في مواعيد ثابتة: 10:00 و14:00 و18:45 و20:45، ولا يغيّرها إلا عندما تفرض المباريات ذلك.
+
+تقوم الوجبات على البروتين الخالي من الدهون والكربوهيدرات المعقدة والخضار. ومن أساسياتها الشوفان والأرز والكينوا والدجاج والديك الرومي ولحم الخنزير، مع كميات معتدلة من الخبز والسمك. أما الوجبات الخفيفة فمن الزبادي مع بذور الشيا والفاكهة والكاكاو الخالص. ويبتعد عن السكريات المكررة والدهون المشبعة، ويضيف زيت جوز الهند وطحالب دقيقة مثل السبيرولينا. وهو يقطع في المتوسط 13 كيلومترًا في كل مباراة.
+
+يحق له كسر النظام مرة واحدة في الأسبوع على الأكثر. طبقه المفضل الفاصوليا بصلصة الطماطم (baked beans) من الفطور الإنجليزي، وتدخل في الاستثناءات أحيانًا البيتزا والبرغر وحلويات مثل «أبل كرامبل». وهو يعترف بأنه مدمن على لعبة GTA VI، لكنه لا يضحّي بساعات راحته.
+
+أشرف على النظام أخصائي التغذية ألبرتو ماستروماتيو، المعروف بتعاونه الطويل مع كريم بنزيما. غير أن هذا التعاون لم يدم أكثر من سنة بقليل، إذ تولّت والدة اللاعب بعض تفاصيل الروتين بعد حديثها معه، فبيلينغهام لم يكن مرتاحًا لكثرة القواعد، بحسب الصحيفة.','Lorenzo Nicolao','لورينزو نيكولاو','El Mundo','es','https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','info','["bellingham"]','','','','يحق لبيلينغهام كسر نظامه الغذائي مرة واحدة في الأسبوع، وينام قرابة تسع ساعات يوميًا','[{"valeur": "4", "libelle": "وجبات يوميًا"}, {"valeur": "9", "libelle": "ساعات نوم تقريبًا"}, {"valeur": "13 كم", "libelle": "متوسط الركض في المباراة"}]','{"fr": "Bellingham : quatre repas, neuf heures de sommeil et un seul écart par semaine", "en": "Bellingham''s strict routine: four meals, nine hours of sleep and one cheat meal a week", "es": "Bellingham: cuatro comidas, nueve horas de sueño y un solo capricho a la semana"}','https://e01-phantom-elmundo.uecdn.es/829e1de318216882f467dd4a5da9e484/crop/92x16/3057x1993/resize/1200/f/webp/assets/multimedia/imagenes/2026/12/03/17962989011678.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14712,6 +14720,7 @@ INSERT INTO "decisions" VALUES(697,'2026-12-03T10:46:05','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(698,'2026-12-03T11:01:49','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Defensa Central','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(699,'2026-12-03T11:16:23','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Cadena SER','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(700,'2026-12-03T11:51:27','POST_MATCH_24H','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','AS','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
+INSERT INTO "decisions" VALUES(701,'2026-12-03T12:06:01','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','El Mundo','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15621,6 +15630,7 @@ INSERT INTO "liens_x" VALUES('12378196','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b114888fef4679ca1039102','https://twitter.com/ElMadridistAlaa/status/2128440748093677883','2026-12-03T10:46:33');
 INSERT INTO "liens_x" VALUES('12379158','https://x.com/ElMadridistAlaa/status/2128445395319783839','2026-12-03T11:05:04.746Z');
 INSERT INTO "liens_x" VALUES('12380226','https://x.com/ElMadridistAlaa/status/2128457210170917196','2026-12-03T11:51:58.754Z');
+INSERT INTO "liens_x" VALUES('12380588','https://x.com/ElMadridistAlaa/status/2128460884922311116','2026-12-03T12:06:34.842Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16447,6 +16457,7 @@ INSERT INTO "page_facebook" VALUES(1200,'2026-12-03T09:11:55','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1202,'2026-12-03T10:03:02','1443899325477551_122118805323544862');
 INSERT INTO "page_facebook" VALUES(1204,'2026-12-03T10:46:37','1443899325477551_122118824373544862');
 INSERT INTO "page_facebook" VALUES(1206,'2026-12-03T11:52:01','1443899325477551_122118852381544862');
+INSERT INTO "page_facebook" VALUES(1207,'2026-12-03T12:06:36','1443899325477551_122118860991544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38461,6 +38472,16 @@ INSERT INTO "posts" VALUES(1206,'📰 خبر | آس | تيفيز: كان لدي 
 
 #ريال_مدريد','✍️ فيكتور مارتن ج. | AS
 🔗 المصدر: https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','immédiat','2026-12-03T11:51:48','12380226','2026-12-03T11:51:57');
+INSERT INTO "posts" VALUES(1207,'📰 خبر | إل موندو | بيلينغهام: أربع وجبات وتسع ساعات نوم يوميًا
+
+نظام صارم لنجم ريال مدريد، بمواعيد ثابتة واستثناء واحد فقط في الأسبوع.
+
+يتناول وجباته في العاشرة والثانية ظهرًا و18:45 و20:45، وتقوم على البروتين الخالي من الدهون والكربوهيدرات المعقدة والخضار، مع ثلاث وجبات خفيفة من الزبادي والشيا والكاكاو الخالص.
+
+لكن النظام لا يخلو من متعة: يُسمح له بكسره مرة في الأسبوع، وطبقه المفضل الفاصوليا بصلصة الطماطم. وكان أخصائي التغذية ماستروماتيو، المعروف بعمله مع بنزيما، يشرف عليه، لكن التعاون لم يدم أكثر من سنة بقليل، وتولّت والدته بعض تفاصيل الروتين.
+
+#بيلينغهام #ريال_مدريد','✍️ لورينزو نيكولاو | El Mundo
+🔗 المصدر: https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','immédiat','2026-12-03T12:06:28','12380588','2026-12-03T12:06:33');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41383,4 +41404,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116233/camavinga-real-m
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','2026-12-03T11:02:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','2026-12-03T11:16:23');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','2026-12-03T11:51:48');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','2026-12-03T12:06:28');
 COMMIT;
