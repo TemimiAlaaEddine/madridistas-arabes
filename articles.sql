@@ -98,6 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',1,7327,323);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14064,6 +14065,7 @@ INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST
 INSERT INTO "creneaux" VALUES('2026-12-03 10h (2 h)','2026-12-03T09:02:07','POST_MATCH_24H',331,3,7,17,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 12h (2 h)','2026-12-03T11:02:12','POST_MATCH_24H',330,6,6,19,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 14h (2 h)','2026-12-03T13:02:17','POST_MATCH_24H',329,8,5,20,1);
+INSERT INTO "creneaux" VALUES('2026-12-03 16h (2 h)','2026-12-03T15:02:24','POST_MATCH_24H',328,11,4,22,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14783,6 +14785,9 @@ INSERT INTO "decisions" VALUES(713,'2026-12-03T14:01:48','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(714,'2026-12-03T14:12:08','POST_MATCH_24H','https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Trivela','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(715,'2026-12-03T14:21:17','POST_MATCH_24H','https://www.marca.com/coches-y-motos/coches/2026/12/03/chicas-real-madrid-reciben-coches-escogido-jugadora.html','Marca','Las chicas del Real Madrid reciben sus coches: cuál ha escogido cada jugadora',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(716,'2026-12-03T14:51:46','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Marca','Endrick se planta','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(717,'2026-12-03T15:02:24','POST_MATCH_24H','https://defensacentral.com/actualidad/mbappe-tiene-peor-record-liga-ha-fallado-17-ocasiones-claras-gol-lidera-ranking-con-8-mas-raphinha_347403_102.html','Defensa Central','Mbappé tiene el peor récord de la Liga: ha fallado 17 ocasiones claras de gol y lidera el ranking con 8 más que Raphinha','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(718,'2026-12-03T15:02:24','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','ge.globo','Endrick pede para deixar o Real Madrid e quer jogar no Milan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(719,'2026-12-03T15:02:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Defensa Central','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16578,6 +16583,8 @@ INSERT INTO "plan_opinions" VALUES(42,'https://www.lequipe.fr/Football/Article/K
 INSERT INTO "plan_opinions" VALUES(43,'https://as.com/futbol/primera/de-poli-bueno-a-poli-malo-f202612-n/','2026-12-03 14h (2 h)','choisie',6,'De poli bueno... a poli malo');
 INSERT INTO "plan_opinions" VALUES(44,'https://cadenaser.com/nacional/2026/12/02/dani-garrido-sobre-las-palabras-de-mourinho-decir-que-bellingham-ha-estado-en-la-carcel-creo-que-hay-similes-un-poco-mejores-que-ese-cadena-ser/','2026-12-03 14h (2 h)','expirée',NULL,'Dani Garrido, sobre las palabras de Mourinho: "Decir que Bellingham ha estado en la cárcel... Creo que hay símiles un poco mejores que ese"');
 INSERT INTO "plan_opinions" VALUES(45,'https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','2026-12-03 14h (2 h)','expirée',NULL,'"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros');
+INSERT INTO "plan_opinions" VALUES(46,'https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','2026-12-03 16h (2 h)','choisie',5,'Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig');
+INSERT INTO "plan_opinions" VALUES(47,'https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','2026-12-03 16h (2 h)','expirée',NULL,'TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -41607,4 +41614,7 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’','2026-12-03T14:12:08');
 INSERT INTO "vus" VALUES('https://www.marca.com/coches-y-motos/coches/2026/12/03/chicas-real-madrid-reciben-coches-escogido-jugadora.html','Las chicas del Real Madrid reciben sus coches: cuál ha escogido cada jugadora','2026-12-03T14:21:17');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Endrick se planta','2026-12-03T14:52:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-tiene-peor-record-liga-ha-fallado-17-ocasiones-claras-gol-lidera-ranking-con-8-mas-raphinha_347403_102.html','Mbappé tiene el peor récord de la Liga: ha fallado 17 ocasiones claras de gol y lidera el ranking con 8 más que Raphinha','2026-12-03T15:02:24');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','Endrick pede para deixar o Real Madrid e quer jogar no Milan','2026-12-03T15:02:24');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico','2026-12-03T15:02:24');
 COMMIT;
