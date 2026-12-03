@@ -93,7 +93,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
-INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',4,43943,7469);
+INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',6,65200,7477);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14686,6 +14686,7 @@ INSERT INTO "decisions" VALUES(692,'2026-12-03T10:02:23','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(693,'2026-12-03T10:02:23','POST_MATCH_24H','https://cadenaser.com/video/nacional/2026/12/03/el-barca-gana-al-atleti-con-susto-incluido-y-el-real-madrid-golea-en-anoeta-cadena-ser/','Cadena SER','El Barça gana al Atleti con susto incluido y el Real Madrid golea en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(694,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','AS','La rebelión de Anoeta','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(695,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','AS','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
+INSERT INTO "decisions" VALUES(696,'2026-12-03T10:21:21','POST_MATCH_24H','https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Onda Cero','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15590,6 +15591,7 @@ INSERT INTO "liens_x" VALUES('12376724','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12376967','https://x.com/ElMadridistAlaa/status/2128416919044898865','2026-12-03T09:11:52.556Z');
 INSERT INTO "liens_x" VALUES('12377213','https://x.com/ElMadridistAlaa/status/2128420229260988774','2026-12-03T09:25:04.616Z');
 INSERT INTO "liens_x" VALUES('12377941','https://x.com/ElMadridistAlaa/status/2128429784674017475','2026-12-03T10:03:00.036Z');
+INSERT INTO "liens_x" VALUES('12378196','https://x.com/ElMadridistAlaa/status/2128434070489375220','2026-12-03T10:20:04.637Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -41301,4 +41303,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/03/el-bar
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','2026-12-03T10:02:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','La rebelión de Anoeta','2026-12-03T10:16:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','2026-12-03T10:16:40');
+INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','2026-12-03T10:21:25');
 COMMIT;
