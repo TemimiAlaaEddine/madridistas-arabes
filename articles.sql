@@ -92,7 +92,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
-INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',2,20634,2503);
+INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',4,41277,5043);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13961,6 +13961,13 @@ INSERT INTO "articles" VALUES(1199,'2026-12-03T09:00:00','actus','كورتوا �
 وجاءت الشباك النظيفة أمام ريال سوسييداد في الفوز بأربعة أهداف دون رد. وأعطى الموقع أهمية لهذه النقطة، لأن الفريق استقبل أربعة أهداف في آخر ثلاث مباريات على ملعب سانتياغو برنابيو، ومورينيو يعلّق أهمية كبيرة على الحفاظ على نظافة الشباك.
 
 وسبق لكورتوا أن فاز بجائزة زامورا ثلاث مرات. ويشترط للفوز بها خوض 28 مباراة على الأقل، بمعدل 60 دقيقة في كل واحدة منها، وقد قطع الحارس نصف هذا الشرط.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','info','["courtois", "mourinho"]','','','','كورتوا ثانيًا في سباق جائزة زامورا بمعدل 0,86 هدف في المباراة، بعد أوبلاك الذي لعب مباراة أكثر','[{"valeur": "0,86", "libelle": "هدف مستقبل في المباراة"}, {"valeur": "12", "libelle": "هدفًا في 14 مباراة"}, {"valeur": "3", "libelle": "جوائز زامورا سابقة"}]','{"fr": "Courtois, deuxième de la course au trophée Zamora avec 0,86 but encaissé par match", "en": "Courtois is second in the Zamora Trophy race with 0.86 goals conceded per game", "es": "Courtois, segundo en la carrera por el Zamora con 0,86 goles encajados por partido"}','https://defensacentral.com/uploads/s1/52/00/14/9/courtois-real-madrid-zamora-portero.jpeg','[]');
+INSERT INTO "articles" VALUES(1200,'2026-12-03T09:06:04','actus','إندريك يطلب من مورينيو السماح له بالرحيل في يناير','المهاجم البرازيلي ابتعد عن حساباته داخل الفريق، وميلان جاهز بعرض يقارب 60 مليون يورو. فهل يوافق النادي الملكي أم يتمسك به رغم رغبته؟','ذكرت صحيفة «لا غازيتا ديلو سبورت» الإيطالية يوم الخميس أن إندريك قرر مغادرة ريال مدريد في ميركاتو يناير. وحسب ما نقلته عنها «فوت ميركاتو»، أبلغ اللاعب مورينيو برغبته في الرحيل بأسرع وقت ممكن.
+
+غاب المهاجم البرازيلي (20 عامًا) عن آخر ثلاث مباريات للفريق بسبب إصابة في أعلى الفخذ، لكنه يدرك أنه لم يكن ليحصل على دقائق كثيرة في كل الأحوال، فمكانه في ترتيب الهجوم الذي وضعه مورينيو متأخر. والمدرب البرتغالي يحاول مع ذلك طمأنته بتصريحات إيجابية، وأكد أكثر من مرة أنه لن يفرّط فيه في الشتاء. أما إندريك فلم يغلق يومًا باب الرحيل إذا لم يتحسن وضعه.
+
+وجهته المفضلة هي ميلان. فمالك النادي جيري كاردينال يلاحقه منذ الصيف الماضي، وهو مستعد لتقديم عرض بقيمة 60 مليون يورو في يناير. كما يقبل ميلان بمنحه الراتب نفسه الذي يتقاضاه في مدريد، والجميع داخل النادي الإيطالي متفق على ضمه، من المدرب روبن أموريم إلى المدير الرياضي الجديد ماركوس كروشيه.
+
+ويبقى أمام ريال مدريد خياران: إجباره على البقاء مع خطر زيادة إحباطه، أو قبض مبلغ مالي كبير.','Aurélien Léger-Moëc','أورليان ليجيه-مويك','Foot Mercato','fr','https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Endrick a demandé à quitter le Real Madrid !','info','["endrick", "mourinho"]','','','','إندريك أبلغ مورينيو برغبته في الرحيل في يناير، وميلان جاهز بعرض يقارب 60 مليون يورو','[{"valeur": "60 م€", "libelle": "عرض ميلان المحتمل"}, {"valeur": "3", "libelle": "مباريات غابها بسبب الإصابة"}]','{"fr": "Endrick aurait demandé à quitter le Real Madrid en janvier", "en": "Endrick reportedly asks to leave Real Madrid in January", "es": "Endrick habría pedido salir del Real Madrid en enero"}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine395520-1920x1080.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14655,6 +14662,7 @@ INSERT INTO "decisions" VALUES(684,'2026-12-03T08:41:15','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(685,'2026-12-03T08:51:06','POST_MATCH_24H','https://turkish-football.com/mesut-ozil-shares-advice-for-arda-guler-and-reflects-on-real-madrid-and-jose-mourinho/','Turkish Football','Mesut Ozil Shares Advice for Arda Güler and Reflects on Real Madrid and Jose Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(686,'2026-12-03T08:56:38','POST_MATCH_24H','https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','La Galerna','Las normas de la casa de Tebas','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(687,'2026-12-03T09:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Defensa Central','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(688,'2026-12-03T09:11:25','POST_MATCH_24H','https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Foot Mercato','Endrick a demandé à quitter le Real Madrid !','info',2,1,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15556,6 +15564,7 @@ INSERT INTO "liens_x" VALUES('12376007','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12376085','https://x.com/ElMadridistAlaa/status/2128408904724107741','2026-12-03T08:40:04.626Z');
 INSERT INTO "liens_x" VALUES('buffer:6b112ee2030186430d8312e6','https://twitter.com/ElMadridistAlaa/status/2128413208058663328','2026-12-03T08:57:08');
 INSERT INTO "liens_x" VALUES('12376724','https://x.com/ElMadridistAlaa/status/2128414495295123592','2026-12-03T09:02:14.744Z');
+INSERT INTO "liens_x" VALUES('12376967','https://x.com/ElMadridistAlaa/status/2128416919044898865','2026-12-03T09:11:52.556Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16378,6 +16387,7 @@ INSERT INTO "page_facebook" VALUES(1195,'2026-12-03T08:06:38','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1196,'2026-12-03T08:32:10','1443899325477551_122118747621544862');
 INSERT INTO "page_facebook" VALUES(1198,'2026-12-03T08:57:12','1443899325477551_122118761751544862');
 INSERT INTO "page_facebook" VALUES(1199,'2026-12-03T09:02:16','1443899325477551_122118764325544862');
+INSERT INTO "page_facebook" VALUES(1200,'2026-12-03T09:11:55','1443899325477551_122118769251544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38284,6 +38294,20 @@ INSERT INTO "posts" VALUES(1199,'📊 رقم | ديفينسا سنترال | ك�
 
 #كورتوا #ريال_مدريد','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','immédiat','2026-12-03T09:02:07','12376724','2026-12-03T09:02:13');
+INSERT INTO "posts" VALUES(1200,'🔄 ميركاتو | غازيتا ديلو سبورت | إندريك يطلب الرحيل عن ريال مدريد في يناير
+
+أبلغ المهاجم البرازيلي مورينيو برغبته في المغادرة بأسرع وقت، حسب ما ذكرت الصحيفة الإيطالية.
+
+غاب إندريك عن آخر 3 مباريات بسبب إصابة في أعلى الفخذ، لكنه يعرف أن مكانه في ترتيب الهجوم متأخر على أي حال. ومورينيو أكد أكثر من مرة أنه لن يفرّط فيه في الشتاء.
+
+لكن اللاعب لم يغلق يومًا باب الرحيل إذا لم يتحسن وضعه، وميلان يلاحقه منذ الصيف. مالك النادي كاردينال جاهز بعرض قيمته 60 مليون يورو، وبالراتب نفسه الذي يتقاضاه في مدريد، وأموريم وكروشيه متفقان على ضمه.
+
+يبقى القرار بيد ريال مدريد: إجباره على البقاء مع خطر زيادة إحباطه، أو قبض مبلغ كبير.
+
+🟡 مفاوضات
+
+#إندريك #ريال_مدريد','✍️ أورليان ليجيه-مويك | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','immédiat','2026-12-03T09:11:46','12376967','2026-12-03T09:11:50');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41193,4 +41217,5 @@ INSERT INTO "vus" VALUES('https://turkish-football.com/mesut-ozil-shares-advice-
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-normas-de-la-casa-de-tebas/','Las normas de la casa de Tebas','2026-12-03T08:56:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oyarzabal-tenemos-motivos-para-creer-f202612-n/','Oyarzabal: “Tenemos motivos para creer”','2026-12-03T08:57:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-ha-encajado-12-goles-en-14-partidos-liga-es-candidato-ganar-trofeo-zamora-esta-temporada_347383_102.html','Courtois ha encajado 12 goles en 14 partidos de Liga y es candidato a ganar el trofeo Zamora esta temporada','2026-12-03T09:02:07');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5812782998718360526-endrick-a-demande-a-quitter-le-real-madrid','Endrick a demandé à quitter le Real Madrid !','2026-12-03T09:11:46');
 COMMIT;
