@@ -93,6 +93,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
+INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',2,21335,3739);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13973,6 +13974,11 @@ INSERT INTO "articles" VALUES(1201,'2026-12-03T09:19:38','tactique','11,4 لمس
 في مجموع اللمسات يتقدّم يامال بـ152 لمسة مقابل 101 لفينيسيوس و79 لديوماندي. لكنّ البرازيلي يتفوق حين تُقاس الأرقام بالدقائق التي لعبها. وفي نظر رودريغيز، هذا يعني أن فينيسيوس لا يلتصق بالخط الجانبي، بل «يعيش» قرب المنطقة، وهو ما يخدم فريق مورينيو. ويذكّر بأن أنشيلوتي نجح في استثمار فينيسيوس من الداخل، وكان ذلك من مفاتيح التتويج بدوري الأبطال الخامس عشر.
 
 ويقرّ الكاتب بأن الموسم ليس سهلًا على اللاعب، فقسم من الجماهير ينتقده، ونادرًا ما تمر مباراة دون صفير في برنابيو. ومع ذلك يثق به زملاؤه، وقد سجّل الهدف الرابع في الفوز 4-0 على ريال سوسيداد، بعد 90 دقيقة وأربع تسديدات (اثنتان على المرمى) وفرصتين صنعهما. وبحسبه، تحسّن أداؤه مع الوقت، وأصبح مؤثرًا في نقاط مهمة في سباق الليغا.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','resume','["vinicius", "diomande"]','','','','فينيسيوس يسجّل 11,4 لمسة داخل منطقة الخصم كل 90 دقيقة، متقدمًا على لامين يامال بـ11,1','[{"valeur": "11,4", "libelle": "لمسة في منطقة الخصم كل 90 دقيقة"}, {"valeur": "11,1", "libelle": "معدل لامين يامال"}, {"valeur": "7,8", "libelle": "معدل ديوماندي"}]','{"fr": "Vinicius devance Lamine Yamal pour les touches de balle dans la surface adverse", "en": "Vinicius ahead of Lamine Yamal for touches in the opposition box", "es": "Vinicius supera a Lamine Yamal en toques en el área rival"}','https://defensacentral.com/uploads/s1/52/00/22/8/diomande-vinicius-lamine-yamal-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1202,'2026-12-03T09:53:49','tactique','لأول مرة هذا الموسم، فينيسيوس يبقى فوق العشب أكثر من مبابي','كان مبابي أساسيًا في المباريات العشرين كلها، ولم يخرج قبل فينيسيوس ولو مرة واحدة. في أنويتا تغيّر ذلك، والنتيجة كانت محسومة.','خرج مبابي في الدقيقة 83 من مباراة أنويتا، وأكمل فينيسيوس الدقائق التسعين: 90 مقابل 83. هي المرة الأولى هذا الموسم التي يلعب فيها البرازيلي وقتًا أطول من الفرنسي. هكذا يقرأ بورخا دياث المشهد في موقع «ديفينسا سنترال»، ويرى أن مورينيو رسم التراتبية منذ البداية حين جعل مبابي نجمه الأول، وأن فينيسيوس كان الأسهل استبدالًا، إذ خرج سبع مرات قبل نهاية المباراة.
+
+يذكّر دياث بأن مبابي أساسي في المباريات العشرين، ولعب 90 دقيقة في كل منها عدا ثلاث. أمام إشبيلية خرج في الدقيقة 85 والنتيجة 4-1، وأمام لايبزيغ في الدقيقة 88 وبالنتيجة نفسها. أما أمام ريال سوسيداد فكان أبكر خروج، في الدقيقة 83 والفريق متقدم 4-0. والجديد أنه غادر هذه المرة دون أن يسجل أو يصنع، بعدما سجل ثنائية أمام إشبيلية وهدفًا مع تمريرة حاسمة أمام لايبزيغ. في المقابل، كان فينيسيوس قد سجّل الهدف الرابع وبقي في الملعب.
+
+يضيف دياث أن مبابي لم يلعب أقل من فينيسيوس في أي مباراة سابقة: أمام إشبيلية كان البرازيلي موقوفًا، وأمام لايبزيغ خرج في الدقيقة 70 بينما بقي الفرنسي حتى 88. والحصيلة أن مبابي لعب 1786 دقيقة هذا الموسم مقابل 1185 لفينيسيوس، أي بفارق 601 دقيقة. ويقرّ بأن النتيجة كانت محسومة، لكنه يعدّ القرار لافتًا لأنه الأول من نوعه.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','info','["mbappe", "vinicius", "mourinho"]','','','','للمرة الأولى هذا الموسم يخرج مبابي قبل فينيسيوس: الدقيقة 83 مقابل 90 في أنويتا','[{"valeur": "90 - 83", "libelle": "دقائق فينيسيوس ومبابي في أنويتا"}, {"valeur": "1786", "libelle": "دقيقة لعبها مبابي هذا الموسم"}, {"valeur": "1185", "libelle": "دقيقة لعبها فينيسيوس"}]','{"fr": "Pour la première fois cette saison, Vinicius joue plus longtemps que Mbappé : 90 minutes contre 83 à Anoeta", "en": "For the first time this season, Vinicius plays more minutes than Mbappé: 90 to 83 at Anoeta", "es": "Por primera vez esta temporada, Vinicius juega más minutos que Mbappé: 90 a 83 en Anoeta"}','https://defensacentral.com/uploads/s1/52/00/24/8/vinicius-mbappe-minutos.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14671,6 +14677,8 @@ INSERT INTO "decisions" VALUES(688,'2026-12-03T09:11:25','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(689,'2026-12-03T09:21:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Defensa Central','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(690,'2026-12-03T09:21:23','POST_MATCH_24H','https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-esta-creciendo-con-mourinho-cuando-no-juega-como-pivote-defensivo_347386_102.html','Defensa Central','Los expertos en fútbol coinciden: Camavinga está creciendo con Mourinho cuando no juega como pivote defensivo','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(691,'2026-12-03T09:21:23','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/03/6b112b0efc6c834f7e8b45c1.html','El Mundo','La empresa de Pau Gasol retira la inversión de 55 millones en la Liga F tras la denuncia del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(692,'2026-12-03T10:02:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Defensa Central','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
+INSERT INTO "decisions" VALUES(693,'2026-12-03T10:02:23','POST_MATCH_24H','https://cadenaser.com/video/nacional/2026/12/03/el-barca-gana-al-atleti-con-susto-incluido-y-el-real-madrid-golea-en-anoeta-cadena-ser/','Cadena SER','El Barça gana al Atleti con susto incluido y el Real Madrid golea en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15574,6 +15582,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b112ee2030186430d8312e6','https://twitter.
 INSERT INTO "liens_x" VALUES('12376724','https://x.com/ElMadridistAlaa/status/2128414495295123592','2026-12-03T09:02:14.744Z');
 INSERT INTO "liens_x" VALUES('12376967','https://x.com/ElMadridistAlaa/status/2128416919044898865','2026-12-03T09:11:52.556Z');
 INSERT INTO "liens_x" VALUES('12377213','https://x.com/ElMadridistAlaa/status/2128420229260988774','2026-12-03T09:25:04.616Z');
+INSERT INTO "liens_x" VALUES('12377941','https://x.com/ElMadridistAlaa/status/2128429784674017475','2026-12-03T10:03:00.036Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16397,6 +16406,7 @@ INSERT INTO "page_facebook" VALUES(1196,'2026-12-03T08:32:10','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1198,'2026-12-03T08:57:12','1443899325477551_122118761751544862');
 INSERT INTO "page_facebook" VALUES(1199,'2026-12-03T09:02:16','1443899325477551_122118764325544862');
 INSERT INTO "page_facebook" VALUES(1200,'2026-12-03T09:11:55','1443899325477551_122118769251544862');
+INSERT INTO "page_facebook" VALUES(1202,'2026-12-03T10:03:02','1443899325477551_122118805323544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38327,6 +38337,27 @@ INSERT INTO "posts" VALUES(1201,'🧠 قراءة | أليكسيس رودريغي
 
 الموسم ليس سهلًا عليه، وقسم من برنابيو يصفّر له. لكنه سجّل الهدف الرابع أمام ريال سوسيداد، بأربع تسديدات (اثنتان على المرمى) وفرصتين صنعهما.','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','file','2026-12-03T09:21:48','12377213','2026-12-03T09:21:56');
+INSERT INTO "posts" VALUES(1202,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | فينيسيوس يلعب أكثر من مبابي لأول مرة هذا الموسم
+
+في أنويتا خرج مبابي في الدقيقة 83، وأكمل فينيسيوس المباراة كاملة: 90 مقابل 83.
+
+يرى دياث أن مورينيو رسم التراتبية منذ البداية، فمبابي هو النجم الأول، وفينيسيوس هو من كان يُستبدل غالبًا، سبع مرات حتى الآن.
+
+لكن مبابي أساسي في المباريات العشرين كلها، ولعب 90 دقيقة في كل منها عدا ثلاث. خرج أمام إشبيلية في الدقيقة 85 وأمام لايبزيغ في 88، وكلتاهما بنتيجة 4-1، وأمام سوسيداد في 83 والفريق متقدم 4-0.
+
+والجديد أنه خرج هذه المرة دون أن يسجل أو يصنع، بينما سجل فينيسيوس الهدف الرابع وبقي في الملعب.
+
+في أي مباراة سابقة لم يلعب مبابي أقل من فينيسيوس: أمام إشبيلية كان البرازيلي موقوفًا، وأمام لايبزيغ خرج في الدقيقة 70 وبقي الفرنسي حتى 88.
+
+الحصيلة هذا الموسم:
+▪️ مبابي: 1786 دقيقة
+▪️ فينيسيوس: 1185 دقيقة
+▪️ الفارق: 601 دقيقة لصالح الفرنسي
+
+ويعترف دياث بأن النتيجة كانت محسومة، لكنه يعدّ القرار لافتًا لأنه الأول من نوعه.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ بورخا دياث | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','immédiat','2026-12-03T10:02:52','12377941','2026-12-03T10:02:58');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41240,4 +41271,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5812782998718360526-endri
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-esta-creciendo-con-mourinho-cuando-no-juega-como-pivote-defensivo_347386_102.html','Los expertos en fútbol coinciden: Camavinga está creciendo con Mourinho cuando no juega como pivote defensivo','2026-12-03T09:21:23');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/03/6b112b0efc6c834f7e8b45c1.html','La empresa de Pau Gasol retira la inversión de 55 millones en la Liga F tras la denuncia del Real Madrid','2026-12-03T09:21:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','2026-12-03T09:21:48');
+INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/03/el-barca-gana-al-atleti-con-susto-incluido-y-el-real-madrid-golea-en-anoeta-cadena-ser/','El Barça gana al Atleti con susto incluido y el Real Madrid golea en Anoeta','2026-12-03T10:02:23');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','2026-12-03T10:02:52');
 COMMIT;
