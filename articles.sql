@@ -105,6 +105,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
 INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
 INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
+INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',3,21746,2393);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14133,6 +14134,7 @@ INSERT INTO "creneaux" VALUES('2026-12-03 16h (2 h)','2026-12-03T15:02:24','POST
 INSERT INTO "creneaux" VALUES('2026-12-03 18h (2 h)','2026-12-03T17:01:38','POST_MATCH_24H',327,13,3,24,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 20h (2 h)','2026-12-03T19:01:48','POST_MATCH_24H',326,13,2,21,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 21h (3 h)','2026-12-03T20:31:32','WEEK_MODE',325,14,1,0,0);
+INSERT INTO "creneaux" VALUES('2026-12-04 00h (3 h)','2026-12-03T23:01:37','WEEK_MODE',325,0,11,0,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14880,6 +14882,7 @@ INSERT INTO "decisions" VALUES(741,'2026-12-03T21:21:20','WEEK_MODE','https://ge
 INSERT INTO "decisions" VALUES(742,'2026-12-03T21:51:19','WEEK_MODE','https://cadenaser.com/nacional/2026/12/03/el-real-madrid-arrolla-al-barca-en-el-primer-clasico-europeo-de-la-temporada-con-una-exhibicion-desde-el-triple-cadena-ser/','Cadena SER','El Real Madrid arrolla al Barça en el primer Clásico europeo de la temporada con una exhibición desde el triple',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(743,'2026-12-03T21:51:19','WEEK_MODE','https://www.bbc.co.uk/sport/football/articles/cwj3kvxxp4k7o?at_medium=RSS&at_campaign=rss','BBC Sport','Endrick asks to leave Real Madrid - Friday''s gossip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(744,'2026-12-03T21:51:19','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','Defensa Central','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(745,'2026-12-03T23:01:37','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','Cadena SER','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15810,6 +15813,8 @@ INSERT INTO "liens_x" VALUES('12390786','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12391103','https://x.com/ElMadridistAlaa/status/2128573742372864195','2026-12-03T19:35:05.010Z');
 INSERT INTO "liens_x" VALUES('12391105','https://x.com/ElMadridistAlaa/status/2128575000248799602','2026-12-03T19:40:04.881Z');
 INSERT INTO "liens_x" VALUES('12391577','https://x.com/ElMadridistAlaa/status/2128581291646017906','2026-12-03T20:05:04.904Z');
+INSERT INTO "liens_x" VALUES('buffer:6b11f4e27afdbbee1478c8ff','https://twitter.com/ElMadridistAlaa/status/2128625807459291243','2026-12-03T23:01:55');
+INSERT INTO "liens_x" VALUES('buffer:6b11f4f39026e6ba10296398','https://twitter.com/ElMadridistAlaa/status/2128625884475129979','2026-12-03T23:02:14');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -38954,6 +38959,7 @@ INSERT INTO "resumes" VALUES('2026-11-29','12285930');
 INSERT INTO "resumes" VALUES('2026-11-30','12314159');
 INSERT INTO "resumes" VALUES('2026-12-01','12340921');
 INSERT INTO "resumes" VALUES('2026-12-02','12368257');
+INSERT INTO "resumes" VALUES('2026-12-03','buffer:6b11f4e27afdbbee1478c8ff');
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
@@ -38997,7 +39003,7 @@ INSERT INTO "unes" VALUES('2026-12-02','as','[{"es": "SUPERLIGA antes de la Supe
 INSERT INTO "unes" VALUES('2026-12-03','marca','[{"es": "GÜLERÍA, GÜLERÍA — Arda lidera la goleada del Madrid y corona su actuación con un libre directo magistral. Los blancos reaccionan tras la derrota ante el Alavés y aplastan en la segunda mitad", "ar": "غولرية، غولرية — أردا غولر يقود الفوز الكاسح لريال مدريد ويتوّج أداءه بركلة حرة مباشرة رائعة. الفريق الأبيض يرد على الخسارة أمام ألافيس ويسحق منافسه في الشوط الثاني", "fr": "GÜLERÍA, GÜLERÍA — Arda Güler mène la déroute du Real Madrid et couronne sa prestation par un coup franc direct magistral. Les Merengues réagissent après la défaite contre Alavés et écrasent leur adversaire en seconde période", "en": "GÜLERÍA, GÜLERÍA — Arda Güler leads Real Madrid''s rout and crowns his performance with a masterful direct free kick. Los Blancos react to the defeat against Alavés and crush their opponents in the second half"}, {"es": "Real Sociedad 0-4 Real Madrid: El turco dirige un recital de los de Mou en Anoeta", "ar": "ريال سوسيداد 0-4 ريال مدريد: التركي (أردا غولر) يقود عرضاً رائعاً لفريق مورينيو في أنويتا", "fr": "Real Sociedad 0-4 Real Madrid : le Turc (Arda Güler) dirige un récital des hommes de Mourinho à Anoeta", "en": "Real Sociedad 0-4 Real Madrid: The Turk (Arda Güler) conducts a recital by Mourinho''s men at Anoeta"}, {"es": "EUROLIGA 20.45 REAL MADRID-BARCELONA: Clásico europeo marcado por las bajas: Abalde, Maledon, Punter, Makoundou...", "ar": "الدوري الأوروبي للسلة 20:45 ريال مدريد - برشلونة: كلاسيكو أوروبي تطغى عليه الغيابات: أبالدي، مالدون، بانتر، ماكوندو...", "fr": "EUROLIGUE 20h45 REAL MADRID-BARCELONE : un Clásico européen marqué par les absences : Abalde, Maledon, Punter, Makoundou...", "en": "EUROLEAGUE 20:45 REAL MADRID-BARCELONA: European Clásico marked by absences: Abalde, Maledon, Punter, Makoundou..."}]','12368613','122118514815544862');
 INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler. El turco lidera una victoria redentora del Madrid con un tanto, dos asistencias y un curso de dirección", "ar": "ريال مدريد يحتضن أردا غولر: النجم التركي يقود فوزًا تصحيحيًا لمدريد بهدف وتمريرتين حاسمتين ودرس في القيادة", "fr": "Le Madrid embrasse Güler : le Turc mène une victoire rédemptrice du Madrid avec un but, deux passes décisives et une leçon de direction", "en": "Madrid embraces Güler: the Turk leads a redemptive Madrid victory with a goal, two assists and a masterclass in leadership"}, {"es": "Mourinho vuelve a cargar contra el arbitraje del duelo ante el Alavés: «Los gatos se asustaron con tanta victoria seguida»", "ar": "مورينيو يهاجم مجددًا التحكيم في مباراة ألافيس: «القطط خافت من كثرة الانتصارات المتتالية»", "fr": "Mourinho s''en prend de nouveau à l''arbitrage du match contre Alavés : « Les chats ont pris peur face à tant de victoires consécutives »", "en": "Mourinho again lashes out at the refereeing of the match against Alavés: \"The cats got scared by so many wins in a row\""}, {"es": "R. Sociedad-R. Madrid 0-4", "ar": "ريال سوسيداد 0-4 ريال مدريد", "fr": "Real Sociedad-Real Madrid 0-4", "en": "Real Sociedad-Real Madrid 0-4"}, {"es": "Otro clásico en un puño: El Barça aventaja al Madrid tras 350 enfrentamientos (Euroliga, Madrid-Barcelona 20:45)", "ar": "كلاسيكو آخر على المحك: برشلونة يتقدم على مدريد بعد 350 مواجهة (يوروليغ، مدريد-برشلونة 20:45)", "fr": "Un autre clasico à portée de main : le Barça devance le Madrid après 350 confrontations (Euroligue, Madrid-Barcelone 20h45)", "en": "Another clasico in a fist: Barça lead Madrid after 350 meetings (EuroLeague, Madrid-Barcelona 20:45)"}]','12368686','122118516687544862');
 INSERT INTO "unes" VALUES('2026-12-04','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-04','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-03T22:51:19');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
@@ -41905,4 +41911,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/el-real-madrid-arrolla-al-barca-en-el-primer-clasico-europeo-de-la-temporada-con-una-exhibicion-desde-el-triple-cadena-ser/','El Real Madrid arrolla al Barça en el primer Clásico europeo de la temporada con una exhibición desde el triple','2026-12-03T21:51:19');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cwj3kvxxp4k7o?at_medium=RSS&at_campaign=rss','Endrick asks to leave Real Madrid - Friday''s gossip','2026-12-03T21:51:19');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga','2026-12-03T21:51:19');
+INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo','2026-12-03T23:01:37');
 COMMIT;
