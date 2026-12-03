@@ -650,15 +650,18 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         print(f"{horloge():%H:%M:%S} >> {titre[:40]}{'' if publier else ' (à blanc)'}{' + photo' if images else ''}")
         if not publier:
             return
-        post = {"text": texte}
-        try:
-            media = threads.typefully_image(*threads.telecharger_image(images[0], f"conf-{len(session['tweets'])}")) if images else None
-            if media:
-                post["media_ids"] = [media]
-        except (OSError, ValueError, KeyError) as err:
-            print(f"  ! photo refusée ({err})")
-        threads.typefully_api("drafts", {"draft_title": titre, "publish_at": "now",
-                                         "platforms": {"x": {"enabled": True, "posts": [post]}}})
+
+        def par_typefully():
+            post = {"text": texte}
+            try:
+                media = threads.typefully_image(*threads.telecharger_image(images[0], f"conf-{len(session['tweets'])}")) if images else None
+                if media:
+                    post["media_ids"] = [media]
+            except (OSError, ValueError, KeyError) as err:
+                print(f"  ! photo refusée ({err})")
+            return threads.typefully_api("drafts", {"draft_title": titre, "publish_at": "now",
+                                                    "platforms": {"x": {"enabled": True, "posts": [post]}}})
+        threads.publier_x("conference", texte, images[:1], par_typefully)
 
     def suite(r, corps):
         """Réponse suivante d'un article relu, ou HORS (rien de nouveau : le texte actuel ne sera plus soumis à Claude)."""
@@ -789,8 +792,8 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
         try:
             if publier:
-                threads.typefully_api("drafts", {"draft_title": "نهاية المؤتمر", "publish_at": "now",
-                                                 "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}})
+                threads.publier_x("conference", fin, typefully=lambda: threads.typefully_api("drafts", {
+                    "draft_title": "نهاية المؤتمر", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}}))
             print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
         except (OSError, KeyError) as err:
             print(f"! tweet de fin impossible ({err})")

@@ -509,14 +509,14 @@ def resume_du_jour(con, utc=None):
         tweet = tags_a_la_fin(r[0].strip())
         if not 2 <= tweet.count("▪️") <= 5 or longueur(tweet) > LIMITE_LONG:
             raise ValueError(f"résumé inutilisable ({tweet.count('▪️')} sujets)")
-        d = typefully_api("drafts", {"draft_title": f"حصاد ريال مدريد {jour}", "publish_at": "now",
-                                     "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}})
+        ident = publier_x("resume", tweet, con=con, typefully=lambda: typefully_api("drafts", {
+            "draft_title": f"حصاد ريال مدريد {jour}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
     except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
         raison = detail(err)
         print(f"  ! résumé du jour : envoi impossible ({err}) {raison}, repris au prochain passage")
         noter(con, "Résumé du jour", f"{err} {raison}")
         return 0
-    con.execute("INSERT INTO resumes VALUES (?, ?)", (jour, str(d["id"])))
+    con.execute("INSERT INTO resumes VALUES (?, ?)", (jour, ident))
     con.commit()
     noter(con, "Résumé du jour")
     return 1
@@ -637,14 +637,17 @@ def unes_du_jour(con, utc=None):
             if reste_x:
                 tweets = tweets_une(f"📰 غلاف {nom_ar} | {JOURS_AR[jour.weekday()]} {jour.day} {MOIS_AR[jour.month - 1]}\n\n",
                                     [f"▪️ {t['ar']}" for t in titres])
-                media = typefully_image(*image)
-                if not media:
-                    raise ValueError("image pas prête dans Typefully")
-                posts = [{"text": tw} for tw in tweets]
-                posts[0]["media_ids"] = [media]
-                d = typefully_api("drafts", {"draft_title": f"غلاف {nom_ar} {jour}", "publish_at": "now",
-                                             "platforms": {"x": {"enabled": True, "posts": posts}}})
-                con.execute("UPDATE unes SET x = ? WHERE jour = ? AND journal = ?", (str(d["id"]), *cle))
+                def par_typefully():
+                    media = typefully_image(*image)
+                    if not media:
+                        raise ValueError("image pas prête dans Typefully")
+                    posts = [{"text": tw} for tw in tweets]
+                    posts[0]["media_ids"] = [media]
+                    return typefully_api("drafts", {"draft_title": f"غلاف {nom_ar} {jour}", "publish_at": "now",
+                                                    "platforms": {"x": {"enabled": True, "posts": posts}}})
+                # une en plusieurs tweets (thread) : Typefully, Buffer ne publie ici qu'un tweet seul
+                ident = publier_x("une", tweets[0], [url], par_typefully, con) if len(tweets) == 1 else str(par_typefully()["id"])
+                con.execute("UPDATE unes SET x = ? WHERE jour = ? AND journal = ?", (ident, *cle))
                 con.commit()
                 n += 1
             if reste_fb:
@@ -680,7 +683,8 @@ def liens_x(con, max_appels=30):
                                               f" AND {colonne} IS NOT NULL AND {colonne} NOT IN ('sans', 'vide')")]
     deja = {r[0] for r in con.execute("SELECT typefully FROM liens_x")}
     n = 0
-    for i in [i for i in dict.fromkeys(ids) if i not in deja][:max_appels]:
+    # « buffer:… » : adresse notée à la publication (publier_x), rien à demander à Typefully
+    for i in [i for i in dict.fromkeys(ids) if i not in deja and not str(i).startswith("buffer:")][:max_appels]:
         try:
             d = typefully_api(f"drafts/{i}")
         except (OSError, ValueError) as err:  # sans gravité : repris au prochain passage
@@ -774,6 +778,75 @@ def images_thread(t):
             vues.add(cle)
             urls.append(u)
     return urls[:CONFIG.get("max_images_tweet", 4)]
+
+
+# --- Buffer (gratuit, relié au compte X le 3 déc.) : publications immédiates des catégories de "buffer_categories" (direct,
+# conférences, déclarations, liste, compos, unes, résumé), hors quota Typefully ; Typefully reste le secours
+BUFFER = "https://api.buffer.com"
+CREER_BUFFER = """mutation($i: CreatePostInput!) { createPost(input: $i) {
+  ... on PostActionSuccess { post { id status externalLink } } ... on MutationError { message } } }"""
+
+
+class BufferIncertain(Exception):
+    """Buffer n'a pas répondu (délai, coupure) : le post est peut-être parti quand même."""
+
+
+def buffer_api(requete, variables):
+    req = urllib.request.Request(BUFFER, json.dumps({"query": requete, "variables": variables}).encode(),
+                                 {"Authorization": f"Bearer {reglage('buffer_api_key')}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as rep:
+            r = json.load(rep)
+    except urllib.error.HTTPError:  # réponse reçue (429, 401...) : rien n'est parti
+        raise
+    except OSError as err:
+        raise BufferIncertain(str(err)) from err
+    if r.get("errors"):
+        raise ValueError(r["errors"][0].get("message", "erreur Buffer"))
+    return r["data"]
+
+
+def deja_sur_buffer(texte):
+    """Post du même texte parmi les 10 derniers envoyés par Buffer, ou None."""
+    d = buffer_api("query($o: OrganizationId!, $c: ChannelId!) { posts(first: 10, input: {organizationId: $o, filter: "
+                   "{channelIds: [$c], status: [sent, sending]}}) { edges { node { id text externalLink } } } }",
+                   {"o": CONFIG["buffer_organisation"], "c": CONFIG["buffer_canal"]})
+    return next((e["node"] for e in d["posts"]["edges"] if (e["node"]["text"] or "").strip() == texte.strip()), None)
+
+
+def publier_buffer(texte, images=()):
+    """Publie tout de suite par Buffer (images : adresses publiques, Buffer va les chercher) ; retourne {id, externalLink}."""
+    corps = {"channelId": CONFIG["buffer_canal"], "text": texte, "schedulingType": "automatic", "mode": "shareNow",
+             "assets": [{"image": {"url": u}} for u in images]}
+    try:
+        r = buffer_api(CREER_BUFFER, {"i": corps})["createPost"]
+    except BufferIncertain:
+        post = deja_sur_buffer(texte)  # parti malgré la coupure : pas de doublon par Typefully
+        if post:
+            return post
+        raise
+    if "post" not in r:
+        raise ValueError(r.get("message") or "post refusé par Buffer")
+    if r["post"]["status"] == "error":
+        raise ValueError("Buffer : publication en erreur")
+    return r["post"]
+
+
+def publier_x(categorie, texte, images=(), typefully=None, con=None):
+    """Tweet seul publié tout de suite : par Buffer si `categorie` est dans "buffer_categories" (config.json), sinon (ou si
+    Buffer échoue) par `typefully`, fonction sans argument qui publie et retourne le brouillon Typefully. Retourne l'identifiant
+    à enregistrer : « buffer:<id> » ou celui du brouillon. `con` : l'adresse X du post Buffer est notée tout de suite (liens_x)."""
+    if categorie in CONFIG.get("buffer_categories", []) and reglage("buffer_api_key") and CONFIG.get("buffer_canal"):
+        try:
+            post = publier_buffer(texte, images)
+            ident = f"buffer:{post['id']}"
+            if con is not None and post.get("externalLink"):
+                con.execute("CREATE TABLE IF NOT EXISTS liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
+                con.execute("INSERT OR IGNORE INTO liens_x VALUES (?, ?, ?)", (ident, post["externalLink"], maintenant().isoformat(timespec="seconds")))
+            return ident
+        except (OSError, ValueError, KeyError, BufferIncertain) as err:
+            print(f"  ! Buffer : {categorie} non publié ({err}) {detail(err)}, relais par Typefully")
+    return str(typefully()["id"])
 
 
 def typefully_image(nom, contenu):
@@ -907,20 +980,33 @@ def vers_typefully(con, couvertures, dossier_couv):
             plafond = True  # reporté au passage suivant, sans être bloqué
             continue
         try:
-            # la liste part en texte seul ; le visuel du club a son propre post (visuel_liste)
-            medias = [] if est_liste(tweet) else medias_thread(t, couvertures, dossier_couv)
             if quand == "now" and not motifs:
                 textes, quand = publication_immediate(tweet, reponse)
             else:
                 textes = [x for x in (tweet, reponse) if x]
-            posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
-            if medias:
-                posts[0]["media_ids"] = medias
-            titre = (f"⛔ {', '.join(motifs)} | " if motifs else "") + t["titre"]
-            corps = {"draft_title": titre[:500], "platforms": {"x": {"enabled": True, "posts": posts}}}
-            if not motifs and (quand or CONFIG.get("typefully_publish_at")):  # bloqué : simple brouillon, publié à la main
-                corps["publish_at"] = quand or CONFIG["typefully_publish_at"]
-            d = typefully_api("drafts", corps)
+
+            def par_typefully():
+                # la liste part en texte seul ; le visuel du club a son propre post (visuel_liste)
+                medias = [] if est_liste(tweet) else medias_thread(t, couvertures, dossier_couv)
+                posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
+                if medias:
+                    posts[0]["media_ids"] = medias
+                titre = (f"⛔ {', '.join(motifs)} | " if motifs else "") + t["titre"]
+                corps = {"draft_title": titre[:500], "platforms": {"x": {"enabled": True, "posts": posts}}}
+                if not motifs and (quand or CONFIG.get("typefully_publish_at")):  # bloqué : simple brouillon, publié à la main
+                    corps["publish_at"] = quand or CONFIG["typefully_publish_at"]
+                return typefully_api("drafts", corps)
+            categorie = ("liste" if est_liste(tweet) else "compo" if est_compo(tweet) else "conference" if conf
+                         else "declaration" if tweet.lstrip().startswith("🗣") else None)
+            urls = [] if est_liste(tweet) else images_thread(t)
+            # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
+            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste et interview
+            # tirée d'un direct, qui partent sans image)
+            if categorie and not motifs and quand == "now" and len(textes) == 1 and (
+                    urls or est_liste(tweet) or "?joueur#" in (t["lien"] or "")):
+                ident = publier_x(categorie, textes[0], urls, par_typefully, con)
+            else:
+                ident = str(par_typefully()["id"])
         except (OSError, KeyError, ValueError) as err:  # réseau, clé refusée... : repris au prochain passage
             # Typefully explique son refus dans le corps de la réponse ; un tweet refusé ne bloque plus les suivants
             raison = detail(err)
@@ -931,7 +1017,7 @@ def vers_typefully(con, couvertures, dossier_couv):
         if motifs:
             print(f"  ! Typefully : article {t['article_id']} mis en brouillon ({', '.join(motifs)})")
         con.execute("UPDATE posts SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
-                    (str(d["id"]), statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
+                    (ident, statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
         con.commit()
         n += 1
     if plafond:
@@ -1019,17 +1105,20 @@ def visuel_liste(con):
             return
     if not trouve or con.execute("SELECT 1 FROM visuels_convocation WHERE tweet_id = ?", (trouve[0],)).fetchone():
         return
-    try:
+    texte = "📋 قائمة ريال مدريد\n\n#ريال_مدريد"
+
+    def par_typefully():
         media = typefully_image(*telecharger_image(trouve[1], f"convocation-{trouve[0]}"))
         if not media:  # image pas prête chez Typefully : sans elle, ce post n'a pas lieu d'être
             raise ValueError("image pas prête")
-        d = typefully_api("drafts", {"draft_title": "📋 قائمة ريال مدريد (visuel du club)", "publish_at": "now",
-                                     "platforms": {"x": {"enabled": True, "posts": [
-                                         {"text": "📋 قائمة ريال مدريد\n\n#ريال_مدريد", "media_ids": [media]}]}}})
+        return typefully_api("drafts", {"draft_title": "📋 قائمة ريال مدريد (visuel du club)", "publish_at": "now",
+                                        "platforms": {"x": {"enabled": True, "posts": [{"text": texte, "media_ids": [media]}]}}})
+    try:
+        ident = publier_x("liste", texte, [trouve[1]], par_typefully)
     except (OSError, KeyError, ValueError) as err:  # repris au passage suivant
         print(f"  ! Typefully : visuel de la convocation non envoyé ({err})")
         return
-    con.execute("INSERT INTO visuels_convocation VALUES (?, ?, ?)", (trouve[0], str(d["id"]), maintenant().isoformat(timespec="seconds")))
+    con.execute("INSERT INTO visuels_convocation VALUES (?, ?, ?)", (trouve[0], ident, maintenant().isoformat(timespec="seconds")))
     con.commit()
     print("  Typefully : visuel de la convocation publié")
 
@@ -1070,7 +1159,11 @@ def retirer(con, article_id):
         lignes.append("Facebook : aucun post connu pour cet article (publié avant l'enregistrement des numéros, ou jamais publié)")
     connexion_posts(con)
     th = con.execute("SELECT typefully FROM posts WHERE article_id = ?", (article_id,)).fetchone()
-    if th and th[0] and th[0] != "avant":
+    if th and th[0] and th[0].startswith("buffer:"):  # publié par Buffer : adresse notée à la publication
+        url = con.execute("SELECT url FROM liens_x WHERE typefully = ?", (th[0],)).fetchone() if con.execute(
+            "SELECT 1 FROM sqlite_master WHERE name = 'liens_x'").fetchone() else None
+        lignes.append(f"X : à supprimer à la main : {url[0] if url else 'publié par Buffer (' + th[0] + '), adresse inconnue'}")
+    elif th and th[0] and th[0] != "avant":
         d = typefully_api(f"drafts/{th[0]}")
         lignes.append(f"X : à supprimer à la main : {d.get('x_published_url') or 'pas encore publié, brouillon Typefully ' + th[0]}")
     else:

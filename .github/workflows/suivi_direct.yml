@@ -38,6 +38,7 @@ jobs:
         env:
           BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # Sofascore refuse les serveurs de GitHub
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: 1
         run: |

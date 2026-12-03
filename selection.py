@@ -13,7 +13,7 @@ import math
 import re
 from datetime import datetime, timedelta
 
-from calendrier import DUREE, LIVE, POST, PRE, SEMAINE
+from calendrier import DUREE, LIVE, POST, PRE
 from commun import CONFIG, maintenant
 
 NOTES = ("importance", "originalite", "interet", "urgence")
@@ -122,11 +122,12 @@ def noter(con, gardes, ecartes, phase):
 # --- plan des opinions, EN OBSERVATION (3 déc.) : moins de publications sans perdre de matière. Les opinions attendent dans
 # une salle d'attente ; à heures fixes (selon le mode), les mieux notées (score 0-10) partent, dans la limite du jour ; les
 # notes de match d'après-match font un seul post. Rien n'est publié : chaque choix est noté dans plan_opinions.
-# Cible : 33 publications par jour EN MOYENNE (quota Typefully 1000/mois), donc ~28 en semaine et ~45 autour d'un match.
-# shortcut: cibles et « autres attendus » mesurés du 25 nov. au 2 déc. (semaine ≈ 17, veille ≈ 37, jour de match ≈ 50 sans
-# opinion), et le mode du moment vaut pour toute la journée ; à recalibrer au bilan
-CIBLES = {SEMAINE: (28, 17), PRE: (45, 37), LIVE: (45, 50), POST: (45, 40)}  # mode -> (publications visées, autres attendus)
+# Limite calculée, jamais fixée (choix du 3 déc.) : quota Typefully restant du mois, moins la réserve, moins les autres
+# publications prévues pour chaque jour restant selon son type (match, veille, lendemain, semaine ; moyennes mesurées sur
+# l'historique) ; le reste est la part des opinions, répartie sur les jours restants. Un jour de match chargé se paie donc
+# sur les jours de semaine. Conférence et direct restent tels quels (refus des paquets, 3 déc.).
 EXPIRATION = timedelta(hours=12)
+HISTORIQUE = 21  # jours de mesure des autres publications par type de jour
 NOTES_MATCH = re.compile(r"(?i)uno (a|por) uno|aprobados y suspensos|player ratings|\bratings\b|\bnotas\b|\bnotes\b|pagelle|calificaciones")
 
 
@@ -146,30 +147,109 @@ def connexion_plan(con):
     con.execute("CREATE TABLE IF NOT EXISTS plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT)")
 
 
-def autres_publies(con, minuit):
-    """Publications du jour (depuis `minuit`, UTC) qui ne sont pas des opinions : infos, direct, conférences, unes, résumé."""
+OPINION = "article_id IN (SELECT id FROM articles WHERE section != 'actus' AND mode != 'info')"  # même règle que threads.vers_typefully
+
+
+def directs_et_sessions():
+    """(direct.json, sessions de conférence), lus une fois ; vides si illisibles."""
     from calendrier import lire_direct
-    from threads import ENVOYES
     import conference
-    depuis, jour = minuit.isoformat(timespec="seconds"), (minuit + timedelta(hours=12)).date().isoformat()
-    n = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND article_id NOT IN "
-                    "(SELECT id FROM articles WHERE section != 'actus' AND mode != 'info')", (depuis,)).fetchone()[0]
-    for table, col in (("unes", "x"), ("resumes", "typefully")):
-        n += con.execute(f"SELECT count(*) FROM {table} WHERE jour = ? AND {col} IS NOT NULL AND {col} NOT IN ('sans', 'vide', 'avant')",
-                         (jour,)).fetchone()[0]
     try:
-        n += sum(len(s.get("cles", [])) for d, s in lire_direct().items() if d >= depuis)
-        n += sum(len(s.get("tweets", [])) for s in conference.lire_etat() if s["debut"] >= depuis)
-    except (OSError, ValueError, KeyError):
-        pass
+        return lire_direct(), conference.lire_etat()
+    except (OSError, ValueError):
+        return {}, []
+
+
+# début des tweets de chaque catégorie publiée par Buffer (threads.publier_x) : hors quota Typefully, donc pas comptés
+PREFIXES_BUFFER = {"liste": "📝", "compo": "التشكيلة المتوقعة", "conference": "🎙", "declaration": "🗣"}
+
+
+def autres_publies(con, debut, fin, direct=None, sessions=None):
+    """Publications Typefully entre `debut` et `fin` (UTC, un jour de Madrid) qui ne sont pas des opinions : infos, direct,
+    conférences, unes, résumé du jour ; sans les catégories passées par Buffer ("buffer_categories"), historique compris, puisque
+    c'est l'avenir qu'on estime."""
+    from threads import ENVOYES
+    if direct is None:
+        direct, sessions = directs_et_sessions()
+    buffer = set(CONFIG.get("buffer_categories", []))
+    de, a, jour = debut.isoformat(timespec="seconds"), fin.isoformat(timespec="seconds"), (debut + timedelta(hours=12)).date().isoformat()
+    sauf = "".join(f" AND coalesce(tweet, '') NOT LIKE '{p}%'" for c, p in PREFIXES_BUFFER.items() if c in buffer)
+    n = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND envoye < ? AND NOT {OPINION}{sauf}", (de, a)).fetchone()[0]
+    for table, col, cat in (("unes", "x", "une"), ("resumes", "typefully", "resume")):
+        if cat not in buffer:
+            n += con.execute(f"SELECT count(*) FROM {table} WHERE jour = ? AND {col} IS NOT NULL AND {col} NOT IN ('sans', 'vide', 'avant')",
+                             (jour,)).fetchone()[0]
+    if "direct" not in buffer:
+        n += sum(len(s.get("cles", [])) for d, s in direct.items() if de <= d < a)
+    if "conference" not in buffer:
+        n += sum(len(s.get("tweets", [])) for s in sessions if de <= s.get("debut", "") < a)
     return n
 
 
-def planifier(con, utc=None, autres=None):
-    """Une heure fixe atteinte (une seule fois par heure fixe) : choisit les opinions qui partiraient. Retourne la clé de
-    l'heure fixe traitée, ou None (pendant le match, ou heure fixe déjà traitée). `autres` : pour les tests."""
-    from calendrier import dernier_coup_envoi, phase
+def jours_de_match():
+    """Dates (heure de Madrid) des matchs connus : matchs.json (à venir) et direct.json (suivis)."""
+    import json
+    from calendrier import FICHIER, lire_direct
     from threads import heure_madrid
+    try:
+        debuts = [m["debut"] for m in json.loads(FICHIER.read_text(encoding="utf-8"))]
+    except (OSError, ValueError):
+        debuts = []
+    return {heure_madrid(datetime.fromisoformat(d)).date() for d in [*debuts, *lire_direct()]}
+
+
+def type_jour(jour, matchs):
+    if jour in matchs:
+        return "match"
+    if jour + timedelta(days=1) in matchs:
+        return "veille"
+    return "lendemain" if jour - timedelta(days=1) in matchs else "semaine"
+
+
+def moyennes_autres(con, minuit, aujourdhui, matchs):
+    """Autres publications par type de jour, en moyenne sur les HISTORIQUE derniers jours (jours sans aucune donnée ignorés).
+    Un type jamais vu prend la moyenne de tous les jours."""
+    direct, sessions = directs_et_sessions()
+    par_type = {}
+    for k in range(1, HISTORIQUE + 1):
+        n = autres_publies(con, minuit - timedelta(days=k), minuit - timedelta(days=k - 1), direct, sessions)
+        if n:
+            par_type.setdefault(type_jour(aujourdhui - timedelta(days=k), matchs), []).append(n)
+    tous = [n for ns in par_type.values() for n in ns]
+    defaut = sum(tous) / len(tous) if tous else 0
+    return {t: (sum(par_type[t]) / len(par_type[t]) if par_type.get(t) else defaut) for t in ("match", "veille", "lendemain", "semaine")}
+
+
+def quota_simule(con, utc):
+    """Quota Typefully restant, corrigé pour l'observation : comme si les opinions vraiment publiées ce mois avaient été
+    celles du plan (sinon le plan paierait les opinions que le tri actuel publie)."""
+    from threads import ENVOYES, heure_montreal, typefully_api
+    reste = (typefully_api("").get("publishing_quota") or {}).get("remaining")
+    if reste is None:
+        raise ValueError("quota Typefully illisible")
+    mtl = heure_montreal(utc)
+    debut_mois = (utc - (mtl - mtl.replace(day=1, hour=0, minute=0, second=0, microsecond=0))).isoformat(timespec="seconds")
+    reelles = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND {OPINION}", (debut_mois,)).fetchone()[0]
+    plan = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE date >= ?", (debut_mois,)).fetchone()[0]
+    return reste + reelles - plan
+
+
+def part_opinions(reste, deja, moyennes, matchs, aujourdhui, heure, jours_restants):
+    """(enveloppe des opinions jusqu'à la fin du mois, part qui reste pour aujourd'hui). `reste` : quota restant moins la
+    réserve ; `deja` : autres publications déjà parties aujourd'hui ; la journée en cours compte au prorata des heures restantes."""
+    prevues = max(0, moyennes[type_jour(aujourdhui, matchs)] - deja)
+    prevues += sum(moyennes[type_jour(aujourdhui + timedelta(days=k), matchs)] for k in range(1, jours_restants))
+    enveloppe = reste - prevues
+    fraction = (24 - heure) / 24
+    return enveloppe, max(0, enveloppe * fraction / (jours_restants - 1 + fraction))
+
+
+def planifier(con, utc=None, autres=None, quota=None):
+    """Une heure fixe atteinte (une seule fois par heure fixe) : choisit les opinions qui partiraient. Retourne la clé de
+    l'heure fixe traitée, ou None (pendant le match, ou heure fixe déjà traitée). `autres`, `quota` : pour les tests."""
+    import calendar
+    from calendrier import dernier_coup_envoi, phase
+    from threads import heure_madrid, heure_montreal
     utc = utc or maintenant()
     connexion_plan(con)
     phase_ = phase(utc)
@@ -203,12 +283,15 @@ def planifier(con, utc=None, autres=None):
     seules = sorted((o for o in attente if o not in notes), key=lambda o: -(o[1] if o[1] is not None else -1))
     groupe_pret = notes and depuis_match is not None and depuis_match >= DUREE + timedelta(hours=2)
 
-    cible, attendus = CIBLES[phase_]
-    deja = autres_publies(con, minuit) if autres is None else autres
-    choisis_jour = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE cle LIKE ?", (f"{local:%Y-%m-%d}%",)).fetchone()[0]
-    budget_jour = cible - max(deja, attendus) - choisis_jour
+    aujourdhui, matchs = local.date(), jours_de_match()
+    reste = (quota_simule(con, utc) if quota is None else quota) - CONFIG.get("typefully_reserve", 0)
+    deja = autres_publies(con, minuit, minuit + timedelta(days=1)) if autres is None else autres
+    mtl = heure_montreal(utc)  # le mois du quota suit l'heure de Montréal
+    jours_restants = calendar.monthrange(mtl.year, mtl.month)[1] - mtl.day + 1
+    enveloppe, part = part_opinions(reste, deja, moyennes_autres(con, minuit, aujourdhui, matchs), matchs, aujourdhui,
+                                    local.hour, jours_restants)
     restants = math.ceil((24 - local.hour) / pas)
-    budget = max(0, math.ceil(budget_jour / restants)) if budget_jour > 0 else 0
+    budget = math.ceil(round(part / restants, 6)) if part >= 0.5 else 0  # moins d'une demi-opinion : rien ; round : 15,000…02 -> 15
     choix = []
     if groupe_pret and budget:
         choix.append(("groupe", notes))
@@ -221,7 +304,8 @@ def planifier(con, utc=None, autres=None):
                         [(l, cle, etat, s, t) for l, s, t in lot])
     con.executemany("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) VALUES (?,?,'expirée',?,?)",
                     [(l, cle, s, t) for l, s, t in expirees])
-    con.execute("INSERT INTO creneaux VALUES (?,?,?,?,?,?,?,?)", (cle, now, phase_, cible, deja, budget_jour, len(attente), len(choix)))
+    # cible : enveloppe des opinions jusqu'à la fin du mois ; budget : part restante du jour
+    con.execute("INSERT INTO creneaux VALUES (?,?,?,?,?,?,?,?)", (cle, now, phase_, round(enveloppe), deja, round(part), len(attente), len(choix)))
     con.commit()
     return cle
 
@@ -239,10 +323,10 @@ def rapport_plan(con, jours=3):
     for jour, modes, plan, autres in con.execute(
             "SELECT substr(cle, 1, 10), group_concat(DISTINCT phase), sum(choisis), max(autres) FROM creneaux WHERE date >= ? GROUP BY 1", (depuis,)):
         lignes.append(f"{jour}  {modes[:28]:28} {plan:5} {reels.get(jour, 0):5} {autres:6}")
-    lignes += ["", "Heures fixes : attente → choisies (budget restant du jour)"]
-    for cle, phase_, attente, choisis, budget in con.execute(
-            "SELECT cle, phase, attente, choisis, budget FROM creneaux WHERE date >= ? ORDER BY date", (depuis,)):
-        lignes.append(f"  {cle:22} {phase_:15} {attente:3} → {choisis} (budget {budget})")
+    lignes += ["", "Heures fixes : attente → choisies (part restante du jour, enveloppe des opinions jusqu'à la fin du mois)"]
+    for cle, phase_, attente, choisis, budget, enveloppe in con.execute(
+            "SELECT cle, phase, attente, choisis, budget, cible FROM creneaux WHERE date >= ? ORDER BY date", (depuis,)):
+        lignes.append(f"  {cle:22} {phase_:15} {attente:3} → {choisis} (part du jour {budget}, enveloppe {enveloppe})")
         for etat, score, titre in con.execute("SELECT etat, score, titre FROM plan_opinions WHERE creneau = ? AND etat != 'expirée'", (cle,)):
             lignes.append(f"      {etat:8} {score if score is not None else '?':>2}/10  {(titre or '')[:80]}")
     return "\n".join(lignes)

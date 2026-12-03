@@ -1,0 +1,75 @@
+"""Tests de la publication par Buffer (threads.publier_x), avec un faux Buffer : jamais d'appel réel."""
+import sqlite3
+import sys
+import urllib.error
+from datetime import datetime
+
+import selection
+import threads as t
+
+sys.stdout.reconfigure(encoding="utf-8")
+vrai_api, vrai_reglage = t.buffer_api, t.reglage
+t.reglage = lambda cle: "cle-test" if cle == "buffer_api_key" else None
+t.CONFIG.update(buffer_categories=["direct", "liste"], buffer_canal="canal", buffer_organisation="org")
+appels, typefully = [], []
+par_typefully = lambda: typefully.append(1) or {"id": 77}
+
+
+def faux(reponses):
+    """Faux buffer_api : chaque appel prend la réponse suivante (exception levée, ou données renvoyées)."""
+    it = iter(reponses)
+
+    def api(requete, variables):
+        appels.append(requete.split("(")[0].strip())
+        r = next(it)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    return api
+
+
+try:
+    con = sqlite3.connect(":memory:")
+    # 1. publié par Buffer : identifiant « buffer: », adresse X notée tout de suite, Typefully jamais appelé
+    t.buffer_api = faux([{"createPost": {"post": {"id": "b1", "status": "sent", "externalLink": "https://x.com/u/status/1"}}}])
+    assert t.publier_x("direct", "⚽ هدف", typefully=par_typefully, con=con) == "buffer:b1" and not typefully
+    assert con.execute("SELECT url FROM liens_x WHERE typefully = 'buffer:b1'").fetchone()[0] == "https://x.com/u/status/1"
+    # 2. Buffer refuse (limite, image introuvable, 429) : Typefully prend le relais
+    t.buffer_api = faux([{"createPost": {"message": "Failed to fetch image dimensions: Not Found"}}])
+    assert t.publier_x("liste", "📝 القائمة", ["https://x/img.jpg"], par_typefully) == "77" and len(typefully) == 1
+    t.buffer_api = faux([urllib.error.HTTPError("https://api.buffer.com", 429, "Too Many Requests", {}, None)])
+    assert t.publier_x("direct", "⚽", typefully=par_typefully) == "77" and len(typefully) == 2
+    # 3. coupure réseau mais le post est parti : retrouvé dans Buffer, pas de doublon par Typefully
+    appels.clear()
+    t.buffer_api = faux([t.BufferIncertain("timed out"),
+                         {"posts": {"edges": [{"node": {"id": "x", "text": "autre"}}, {"node": {"id": "b2", "text": "⚽ هدف ثانٍ \n"}}]}}])
+    assert t.publier_x("direct", "⚽ هدف ثانٍ", typefully=par_typefully) == "buffer:b2" and len(typefully) == 2
+    assert appels == ["mutation", "query"]
+    # 4. coupure réseau et rien dans Buffer : Typefully
+    t.buffer_api = faux([t.BufferIncertain("timed out"), {"posts": {"edges": []}}])
+    assert t.publier_x("direct", "⚽ 3", typefully=par_typefully) == "77" and len(typefully) == 3
+    # 5. catégorie non confiée à Buffer, ou pas de clé : Typefully directement
+    t.buffer_api = faux([])
+    assert t.publier_x("une", "📰", typefully=par_typefully) == "77" and len(typefully) == 4
+    t.reglage = lambda cle: None
+    assert t.publier_x("direct", "⚽", typefully=par_typefully) == "77" and len(typefully) == 5
+    print("OK publication par Buffer, relais Typefully")
+
+    # calcul des opinions : ce qui passe par Buffer ne consomme pas le quota Typefully
+    c = sqlite3.connect(":memory:")
+    c.executescript("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, typefully TEXT, envoye TEXT);"
+                    "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT); CREATE TABLE unes (jour TEXT, x TEXT);"
+                    "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
+    c.executemany("INSERT INTO posts VALUES (?, ?, 'immédiat', '1', '2026-12-05T10:00:00')",
+                  [(1, "📰 خبر | x"), (2, "📝 القائمة | x"), (3, "🗣️ بعد المباراة | x")])
+    c.execute("INSERT INTO unes VALUES ('2026-12-05', '12')")
+    direct = {"2026-12-05T15:00:00": {"cles": ["début", "fin"]}}
+    j = (datetime(2026, 12, 5), datetime(2026, 12, 6))
+    t.CONFIG["buffer_categories"] = ["liste", "direct", "une"]
+    assert selection.autres_publies(c, *j, direct, []) == 2, "l'info et la déclaration ; ni la liste, ni la une, ni le direct"
+    t.CONFIG["buffer_categories"] = []
+    assert selection.autres_publies(c, *j, direct, []) == 6
+    print("OK opinions : catégories Buffer hors quota")
+finally:
+    t.buffer_api, t.reglage = vrai_api, vrai_reglage
+print("test_buffer : OK")

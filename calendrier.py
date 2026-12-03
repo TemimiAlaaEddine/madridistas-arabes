@@ -370,13 +370,13 @@ def suivre_match(con, utc=None):
         if cle in deja:
             continue
         try:
-            d = threads.typefully_api("drafts", {"draft_title": f"{cle} {m['match']}", "publish_at": "now",
-                                                 "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}})
+            ident = threads.publier_x("direct", texte, typefully=lambda: threads.typefully_api("drafts", {
+                "draft_title": f"{cle} {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}))
         except (OSError, KeyError) as err:  # repris au passage suivant, dans l'ordre
             print(f"  ! suivi du match : tweet « {cle} » impossible ({err}), repris au prochain passage")
             threads.noter(con, "Suivi du match", str(err))
             return n
-        con.execute("INSERT INTO tweets_match VALUES (?, ?, ?)", (m["debut"], cle, str(d["id"])))
+        con.execute("INSERT INTO tweets_match VALUES (?, ?, ?)", (m["debut"], cle, ident))
         con.commit()
         n += 1
     if n:
@@ -482,8 +482,9 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                     if cle in suivi["cles"]:
                         continue
                     if publier:
-                        threads.typefully_api("drafts", {"draft_title": f"{cle} {e['homeTeam']['name']}-{e['awayTeam']['name']}",
-                                                         "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}})
+                        threads.publier_x("direct", texte, typefully=lambda: threads.typefully_api("drafts", {
+                            "draft_title": f"{cle} {e['homeTeam']['name']}-{e['awayTeam']['name']}", "publish_at": "now",
+                            "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}))
                     print(f"{h} >> tweet « {cle} »{'' if publier else ' (à blanc, non publié)'} :\n   " + texte.replace("\n", "\n   "))
                     suivi["cles"].append(cle)
                     suivi["fini"] = cle == "fin"

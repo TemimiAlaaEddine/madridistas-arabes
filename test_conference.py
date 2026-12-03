@@ -8,6 +8,7 @@ import conference as c
 import generer_site
 import threads as t
 t.CONFIG["typefully_reserve"] = 0  # pas de lecture du quota Typefully dans les tests
+t.CONFIG["buffer_categories"] = []  # jamais de vraie publication par Buffer dans les tests (vraie clé dans secrets.json)
 
 sys.stdout.reconfigure(encoding="utf-8")
 

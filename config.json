@@ -418,10 +418,13 @@
   "max_threads": 10,
   "max_images_tweet": 20,
   "typefully_social_set": 360421,
+  "buffer_organisation": "6b11158c03f7d88dbc462cae",
+  "buffer_canal": "6b1115e28541f09ecb2bca43",
+  "buffer_categories": ["direct", "conference", "declaration", "liste", "compo", "une", "resume"],
   "typefully_publish_at": "next-free-slot",
   "typefully_publish_at_actus": "now",
   "max_publications_heure": 8,
-  "typefully_reserve": 150,
+  "typefully_reserve": 50,
   "marca_equipes": {
     "Athletic Club": "athletic"
   },

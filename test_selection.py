@@ -107,33 +107,48 @@ print("OK rapport")
 assert s.score_valide({"score": "12"}) == 10 and s.score_valide({}) is None
 assert s.pas_creneau(cal.SEMAINE, None) == 3 and s.pas_creneau(cal.PRE, None) == 2 and s.pas_creneau(cal.LIVE, None) is None
 assert s.pas_creneau(cal.POST, timedelta(hours=4)) == 1 and s.pas_creneau(cal.POST, timedelta(hours=8)) == 2
+# part des opinions : quota restant moins les autres publications prévues selon le type de chaque jour restant
+from datetime import date as _date
+_j = _date(2026, 12, 5)
+_moy = {"match": 50, "veille": 30, "lendemain": 25, "semaine": 15}
+assert [s.type_jour(_j + timedelta(days=k), {_date(2026, 12, 6)}) for k in range(4)] == ["veille", "match", "lendemain", "semaine"]
+# veille + match + lendemain + semaine = 120 prévues ; 200 - 120 = 80 pour 4 jours entiers -> 20 aujourd'hui
+assert s.part_opinions(200, 0, _moy, {_date(2026, 12, 6)}, _j, 0, 4) == (80, 20)
+assert s.part_opinions(200, 40, _moy, {_date(2026, 12, 6)}, _j, 0, 4) == (110, 27.5), "veille déjà au-delà de sa moyenne"
+assert s.part_opinions(100, 0, _moy, {_date(2026, 12, 6)}, _j, 0, 4)[1] == 0, "les jours de match mangent tout"
+import conference as _conf
 with tempfile.TemporaryDirectory() as tmp:
-    vrai = (cal.FICHIER, cal.lire_direct)
+    vrai = (cal.FICHIER, cal.lire_direct, _conf.lire_etat)
     cal.FICHIER = Path(tmp) / "matchs.json"
     cal.FICHIER.write_text(json.dumps([{"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T20:00:00", "heure_fixee": True}]),
                            encoding="utf-8")
     cal.lire_direct = lambda: {}
+    _conf.lire_etat = lambda: []
     try:
         assert cal.dernier_coup_envoi(datetime(2026, 12, 3)) == datetime(2026, 12, 2, 20) and cal.dernier_coup_envoi(datetime(2026, 12, 1)) is None
         cp = sqlite3.connect(":memory:")
+        cp.executescript("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, typefully TEXT, envoye TEXT);"
+                         "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT); CREATE TABLE unes (jour TEXT, x TEXT);"
+                         "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
+        reserve = commun.CONFIG.get("typefully_reserve", 0)
         op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(), "score": score}}
-        # semaine, 11 h à Madrid : heure fixe de 9 h (3 h) ; 28 visées - 17 autres attendus = 11 pour 5 heures fixes -> 3
+        # semaine, 11 h à Madrid, dernier jour du mois : 15 opinions possibles pour 5 heures fixes -> 3 à celle de 9 h
         s.noter(cp, [op("a", 8), op("b", 3), op("c", None), op("d", 6)], [], cal.SEMAINE)
-        assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10) == "2026-11-30 09h (3 h)"
+        assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10, quota=reserve + 15) == "2026-11-30 09h (3 h)"
         assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d", "b"]
-        assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10) is None, "une seule fois par heure fixe"
-        assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0) is None, "rien pendant le match"
+        assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10, quota=reserve + 15) is None, "une seule fois par heure fixe"
+        assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0, quota=reserve + 15) is None, "rien pendant le match"
         # après-match : la reportée du match reste, l'avant-papier expire, les notes de match attendent ~2 h après la fin
         s.noter(cp, [op("pre", 9)], [], cal.PRE)
         s.noter(cp, [op("live", 7)], [], cal.LIVE)
         s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
-        assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0)
+        assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0, quota=reserve + 100)
         etats = dict(cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien IN ('pre', 'live', 'c')"))
         assert etats == {"pre": "expirée", "live": "choisie", "c": "expirée"}, etats
         assert not cp.execute("SELECT 1 FROM plan_opinions WHERE lien LIKE 'n%'").fetchone(), "notes : trop tôt"
-        assert s.planifier(cp, datetime(2026, 12, 3, 0, 40), autres=0)
+        assert s.planifier(cp, datetime(2026, 12, 3, 0, 40), autres=0, quota=reserve + 100)
         assert [r for r in cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien LIKE 'n%' ORDER BY lien")] == [("n1", "groupe"), ("n2", "groupe")]
         assert cp.execute("SELECT choisis FROM creneaux ORDER BY date DESC").fetchone()[0] == 1, "les notes groupées font un seul post"
     finally:
-        cal.FICHIER, cal.lire_direct = vrai
+        cal.FICHIER, cal.lire_direct, _conf.lire_etat = vrai
 print("OK plan des opinions")
