@@ -90,7 +90,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
-INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',1,5984,265);
+INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',2,12155,320);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14585,8 +14585,10 @@ INSERT INTO "decisions" VALUES(669,'2026-12-03T06:01:32','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(670,'2026-12-03T06:01:32','POST_MATCH_24H','https://www.vi.nl/pro/crisis-nu-op-het-veld-het-gaat-weer-over-voetbal-bij-vitesse','Voetbal International','Crisis nu op het veld: het gaat weer over voetbal bij Vitesse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(671,'2026-12-03T06:51:22','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/por-que-mourinho-habla-de-gatos-escondidos-para-criticar-a-los-arbitros-el-refran-portugues-que-lo-explica-todo-cadena-ser/','Cadena SER','¿Por qué Mourinho habla de ''gatos escondidos'' para criticar a los árbitros? El refrán portugués que lo explica todo','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(672,'2026-12-03T07:01:38','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-reivindica-su-protagonismo-despues-minuto-60-alaves-quito-mourinho-frente-real-firmo-gol-dos-asistencias_347372_102.html','Defensa Central','Arda Güler reivindica su protagonismo después del minuto 60: ante el Alavés le quitó Mourinho y frente a la Real firmó un gol y dos asistencias','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(673,'2026-12-03T07:06:01','POST_MATCH_24H','https://www.footmercato.net/a7095508931356704018-neymar-va-signer-un-nouveau-contrat','Foot Mercato','Neymar va signer un nouveau contrat !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(674,'2026-12-03T07:06:01','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','ge.globo','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',16,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',17,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -40977,4 +40979,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/21-gol
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/crisis-nu-op-het-veld-het-gaat-weer-over-voetbal-bij-vitesse','Crisis nu op het veld: het gaat weer over voetbal bij Vitesse','2026-12-03T06:01:32');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/por-que-mourinho-habla-de-gatos-escondidos-para-criticar-a-los-arbitros-el-refran-portugues-que-lo-explica-todo-cadena-ser/','¿Por qué Mourinho habla de ''gatos escondidos'' para criticar a los árbitros? El refrán portugués que lo explica todo','2026-12-03T06:51:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-reivindica-su-protagonismo-despues-minuto-60-alaves-quito-mourinho-frente-real-firmo-gol-dos-asistencias_347372_102.html','Arda Güler reivindica su protagonismo después del minuto 60: ante el Alavés le quitó Mourinho y frente a la Real firmó un gol y dos asistencias','2026-12-03T07:01:38');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7095508931356704018-neymar-va-signer-un-nouveau-contrat','Neymar va signer un nouveau contrat !','2026-12-03T07:06:01');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"','2026-12-03T07:06:01');
 COMMIT;
