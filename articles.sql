@@ -95,7 +95,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
-INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',2,21753,2943);
+INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',4,43098,6118);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14012,6 +14012,11 @@ INSERT INTO "articles" VALUES(1207,'2026-12-03T11:59:44','actus','تسع ساع�
 يحق له كسر النظام مرة واحدة في الأسبوع على الأكثر. طبقه المفضل الفاصوليا بصلصة الطماطم (baked beans) من الفطور الإنجليزي، وتدخل في الاستثناءات أحيانًا البيتزا والبرغر وحلويات مثل «أبل كرامبل». وهو يعترف بأنه مدمن على لعبة GTA VI، لكنه لا يضحّي بساعات راحته.
 
 أشرف على النظام أخصائي التغذية ألبرتو ماستروماتيو، المعروف بتعاونه الطويل مع كريم بنزيما. غير أن هذا التعاون لم يدم أكثر من سنة بقليل، إذ تولّت والدة اللاعب بعض تفاصيل الروتين بعد حديثها معه، فبيلينغهام لم يكن مرتاحًا لكثرة القواعد، بحسب الصحيفة.','Lorenzo Nicolao','لورينزو نيكولاو','El Mundo','es','https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','info','["bellingham"]','','','','يحق لبيلينغهام كسر نظامه الغذائي مرة واحدة في الأسبوع، وينام قرابة تسع ساعات يوميًا','[{"valeur": "4", "libelle": "وجبات يوميًا"}, {"valeur": "9", "libelle": "ساعات نوم تقريبًا"}, {"valeur": "13 كم", "libelle": "متوسط الركض في المباراة"}]','{"fr": "Bellingham : quatre repas, neuf heures de sommeil et un seul écart par semaine", "en": "Bellingham''s strict routine: four meals, nine hours of sleep and one cheat meal a week", "es": "Bellingham: cuatro comidas, nueve horas de sueño y un solo capricho a la semana"}','https://e01-phantom-elmundo.uecdn.es/829e1de318216882f467dd4a5da9e484/crop/92x16/3057x1993/resize/1200/f/webp/assets/multimedia/imagenes/2026/12/03/17962989011678.jpg','[]');
+INSERT INTO "articles" VALUES(1208,'2026-12-03T12:14:16','tactique','غولر يصنع نحو ضعف فرص بيلينغهام وهو يلعب من اليمين','54 فرصة مقابل 30 في الليغا. فكيف نجح مورينيو في جمع اللاعبين معًا دون أن يخسر أحدهما مساحته؟','بـ54 فرصة صنعها في الليغا، يتصدر أردا غولر الترتيب العام، بينما يقف بيلينغهام عند 30. هذه المقارنة يقدّمها أليكسيس رودريغيز في موقع «ديفينسا سنترال» بالاستناد إلى أرقام «فوت موب»، ويرى أن الفارق يتّسع أكثر عند احتساب الدقائق: خمس فرص كل 90 دقيقة للتركي مقابل 2.4 للإنجليزي. وخلف غولر يأتي لامين يامال بـ45 فرصة، ثم إينييغو فيسينتي لاعب راسينغ سانتاندير بـ41، فيما يحتل بيلينغهام المركز السادس.
+
+في نظر رودريغيز، مورينيو وجد الوصفة. فقد أشرك غولر أكثر من مرة على الجناح الأيمن، ومن هناك يمرّر الكرات البينية ويسدد ويغيّر اتجاه اللعب، دون أن يكون جناحًا تقليديًا. وهذه الحرية في الحركة تسمح لبيلينغهام بالظهور في مناطق أكثر مركزية، فيصل إلى منطقة الجزاء ويباغت المدافعين.
+
+ويستشهد الكاتب بمباراة ريال سوسيداد، حيث غاب بيلينغهام بسبب عقوبة أثارت غضبًا كبيرًا داخل أروقة النادي. لعب غولر خلف المهاجم وسجّل هدفًا وصنع هدفين، أي شارك في ثلاثة من أهداف الفريق الأربعة. ويخلص إلى أن التشكيلة تملك بدائل قوية، وأن المدرب البرتغالي عرف كيف يجعل اللاعبين يلعبان معًا بأفضل صورة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','resume','["guler", "bellingham", "mourinho"]','','','','غولر يصنع خمس فرص كل 90 دقيقة مقابل 2.4 لبيلينغهام، ويتصدر الليغا وهو يلعب من اليمين','[{"valeur": "54", "libelle": "فرصة صنعها غولر في الليغا"}, {"valeur": "5", "libelle": "فرص كل 90 دقيقة لغولر"}, {"valeur": "30", "libelle": "فرصة صنعها بيلينغهام"}]','{"fr": "Güler crée presque deux fois plus d''occasions que Bellingham en Liga", "en": "Güler creates almost twice as many chances as Bellingham in LaLiga", "es": "Güler genera casi el doble de ocasiones que Bellingham en LaLiga"}','https://defensacentral.com/uploads/s1/52/00/40/5/arda-gueler-real-madrid-bellingham-estadisticas.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14721,6 +14726,7 @@ INSERT INTO "decisions" VALUES(698,'2026-12-03T11:01:49','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(699,'2026-12-03T11:16:23','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Cadena SER','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(700,'2026-12-03T11:51:27','POST_MATCH_24H','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','AS','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 INSERT INTO "decisions" VALUES(701,'2026-12-03T12:06:01','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','El Mundo','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(702,'2026-12-03T12:21:10','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Defensa Central','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38482,6 +38488,18 @@ INSERT INTO "posts" VALUES(1207,'📰 خبر | إل موندو | بيلينغه�
 
 #بيلينغهام #ريال_مدريد','✍️ لورينزو نيكولاو | El Mundo
 🔗 المصدر: https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','immédiat','2026-12-03T12:06:28','12380588','2026-12-03T12:06:33');
+INSERT INTO "posts" VALUES(1208,'🧠 قراءة | أليكسيس رودريغيز - ديفينسا سنترال | غولر يصنع 5 فرص كل 90 دقيقة مقابل 2.4 لبيلينغهام
+
+غولر يتصدر الليغا بـ54 فرصة مصنوعة، وبيلينغهام سادس بـ30. والفارق يتسع أكثر عند احتساب الدقائق.
+
+يأتي بعده لامين يامال بـ45 فرصة ثم إينييغو فيسينتي بـ41. والأهم في نظر رودريغيز أن هذه الأرقام تأتي من لاعب يُشركه مورينيو غالبًا على الجناح الأيمن، دون أن يكون جناحًا تقليديًا.
+
+من هناك يمرّر ويسدد ويغيّر اتجاه اللعب. وهذه الحرية تسمح لبيلينغهام بالتمركز أكثر في العمق، فيصل إلى منطقة الجزاء ويباغت المدافعين.
+
+وأمام ريال سوسيداد، ومع غياب بيلينغهام بسبب العقوبة، لعب غولر خلف المهاجم وسجّل هدفًا وصنع هدفين، فشارك في ثلاثة من الأهداف الأربعة.
+
+يخلص رودريغيز إلى أن الفريق يملك بدائل قوية، وأن مورينيو عرف كيف يجعل الاثنين يلعبان معًا بأفضل صورة.','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','file','2026-12-03T12:21:35','12380918','2026-12-03T12:21:42');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41405,4 +41423,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bel
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','2026-12-03T11:16:23');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','2026-12-03T11:51:48');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','2026-12-03T12:06:28');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','2026-12-03T12:21:35');
 COMMIT;
