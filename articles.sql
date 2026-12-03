@@ -84,7 +84,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
 INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',11,90435,12479);
 INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
 INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',9,75654,4597);
-INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',2,11012,605);
+INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',4,31162,3781);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13874,6 +13874,11 @@ INSERT INTO "articles" VALUES(1186,'2026-12-02T22:33:00','actus','فالفيرد
 وانتهت المباراة التي أُقيمت يوم الثلاثاء بفوز ريال مدريد 4-0، بأهداف كامافينغا وروديغر وفينيسيوس وغولر. وقد قُدّمت المباراة ضمن الجولة 23 من الليغا بسبب مشاركة الفريقين في السوبر الإسباني. وبهذا الفوز رفع الفريق الملكي رصيده إلى 36 نقطة، وبقي الملاحق الوحيد لبرشلونة المتصدر.
 
 لعب فالفيردي أساسيًا في مركز الظهير الأيمن، وحمل شارة القيادة. ولم يشارك مباشرة في الأهداف، لكن لفتته قبل صافرة البداية كانت من أكثر لحظات اليوم تداولًا.','','','El Observador','uy','https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','El gran gesto de Federico Valverde con una hincha uruguaya en el estadio de Real Sociedad; mirá el video','info','["valverde", "camavinga", "rudiger", "vinicius", "guler"]','','','','فالفيردي أهدى قميصًا لمشجعة ترتدي قميص بينارول في مدرجات أنويتا، وسط ترقّب الجماهير المحلية','[]','{"fr": "Valverde offre un maillot à une supportrice uruguayenne dans les tribunes d''Anoeta", "en": "Valverde gives a shirt to an Uruguayan fan in the stands at Anoeta", "es": "Valverde regala una camiseta a una hincha uruguaya en las gradas de Anoeta"}','https://media.elobservador.com.uy/p/ab0b4f72d892707fde1762ef37e8cef9/adjuntos/362/imagenes/100/791/0100791523/1200x675/smart/20261202-la-joven-tenia-una-camiseta-penarol-y-federico-valverde-le-regalo-su-casaca-calentamiento-previo-real-madrid.jpg','[]');
+INSERT INTO "articles" VALUES(1187,'2026-12-03T00:42:16','debats','«رواية استباقية»: صحفيو إل لارغيرو يهاجمون مورينيو بعد الـ0-4','فاز الملكي برباعية في أنويتا، لكن كلام مورينيو عن الـVAR سرق الأضواء. أما صحفيو إذاعة كادينا سير فيرون فيه خطة أبعد من لحظة غضب.','بعد الفوز 0-4 على ريال سوسيداد، تحدّث الجميع عن كلام مورينيو لا عن الأهداف. في برنامج «إل لارغيرو» على إذاعة كادينا سير، اتفق عدد من الصحفيين على أن المدرب البرتغالي اختار الوقت الخطأ لفتح ملف التحكيم من جديد. فقد هاجم الـVAR ومخرج المباراة، وشكّك في اختيار اللقطات التي عُرضت.
+
+خافيير هيراييس وصف أداء مورينيو بالمؤسف، وقال إنه لم يعجبه شرحه لطرد بيلينغهام. أنطونيو روميرو رأى كلامه سخيفًا ومثيرًا للشفقة، لأنه ينقل النقاش من أداء الفريق في الشوط الثاني إلى تصريحاته. أما خوردي مارتي فذهب أبعد، واعتبر أن حديث مورينيو عن «القطط المختبئة» يجعله شريكًا لفلورنتينو في فكرة أن الدوري «مشوّه».
+
+جوليو بوليدو يقرأ المشهد كرواية استباقية: إذا فاز برشلونة باللقب، يُقال إن الملكي لم يُترك ليفوز. تاباليرا وصف الوضع بالخطير، وداني غاريدو رأى خطورة في تحديد مخرج المباراة هدفًا أمام الجمهور، وإيتورالدي غونزاليس قال إن الغاية هي الضغط على الحكام.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','resume','["mourinho", "bellingham", "florentino"]','','','','يرى صحفيو إل لارغيرو أن مورينيو يبني رواية استباقية تحسبًا لفوز برشلونة بالدوري، ويضغط بها على الحكام.','[{"valeur": "0-4", "libelle": "فوز الملكي على ريال سوسيداد"}, {"valeur": "6", "libelle": "نقاط تفصل الملكي عن برشلونة"}]','{"fr": "« Un récit préventif » : les journalistes d''El Larguero critiquent Mourinho après le 0-4", "en": "\"A preventive narrative\": El Larguero journalists criticise Mourinho after the 4-0 win", "es": "«Un relato preventivo»: los periodistas de El Larguero critican a Mourinho tras el 0-4"}','https://cadenaser.com/resizer/v2/26B6PRI3WVEE3BOHIWNEO3RE7U.jpg?auth=96b500676be4371d79d9f5d1d50f4d0600684c41db4ba02cd937abf1124e0f9e&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14539,6 +14544,7 @@ INSERT INTO "decisions" VALUES(659,'2026-12-02T23:21:13','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(660,'2026-12-02T23:51:05','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/simeone-resignado-ante-la-inferioridad-con-el-barca-nos-falta-tener-un-ronaldo-un-messi-un-yamal-o-un-mbappe-cadena-ser/','Cadena SER','Simeone, resignado ante la inferioridad con el Barça: "Nos falta tener un Ronaldo, un Messi, un Yamal o un Mbappé"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(661,'2026-12-03T00:11:18','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-apres-la-victoire-du-real-madrid-contre-la-real-sociedad-camavinga-s-est-parfaitement-adapte-au-match/20246854#at_medium=RSS_feeds','L''Equipe','Mourinho : «Camavinga s''est parfaitement adapté au match»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(662,'2026-12-03T00:21:18','POST_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','BBC Sport','Real Madrid thrash Real Sociedad to keep pressure on Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(663,'2026-12-03T00:51:17','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','Cadena SER','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -37928,6 +37934,20 @@ INSERT INTO "posts" VALUES(1186,'📰 خبر | إل أوبسرفادور | فا�
 
 #فالفيردي #ريال_مدريد','📰 El Observador
 🔗 المصدر: https://www.elobservador.com.uy/futbol-internacional/el-gran-gesto-federico-valverde-una-hincha-uruguaya-el-estadio-real-sociedad-mira-el-video-n6065964','immédiat','2026-12-02T22:51:29','12368129','2026-12-02T22:51:36');
+INSERT INTO "posts" VALUES(1187,'🔥 نقاش | كادينا سير | هل يبني مورينيو رواية استباقية ضد الحكام؟
+
+بعد الفوز 0-4 على ريال سوسيداد، تحدث الجميع عن هجوم مورينيو على الـVAR ومخرج المباراة لا عن الأهداف.
+
+في برنامج «إل لارغيرو» اتفق صحفيون على أن التوقيت خاطئ. يرى هيراييس أن أداء مورينيو كان «مؤسفًا»، ولم يعجبه شرحه لطرد بيلينغهام. أما روميرو فيقول إن ما يحققه هو أن يتحدث الناس عن تصريحاته بدل الشوط الثاني الرائع للملكي.
+
+لكن مارتي يذهب أبعد: حديث مورينيو عن «القطط المختبئة» يجعله شريكًا لفلورنتينو في القول إن الدوري مشوّه.
+
+وفي نظر بوليدو، المسألة خطة واضحة: رواية تُبنى مسبقًا في حال فاز برشلونة باللقب، حتى يُقال إن الملكي لم يُترك ليفوز.
+
+أما إيتورالدي غونزاليس فيرى أن الهدف هو الضغط على الحكام وإظهار الفريق دائمًا في صورة المتضرر.
+
+ما رأيكم؟ 👇','📰 Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','file','2026-12-03T00:51:44','12369531','2026-12-03T00:51:51');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40810,4 +40830,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/dani-garrido
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/simeone-resignado-ante-la-inferioridad-con-el-barca-nos-falta-tener-un-ronaldo-un-messi-un-yamal-o-un-mbappe-cadena-ser/','Simeone, resignado ante la inferioridad con el Barça: "Nos falta tener un Ronaldo, un Messi, un Yamal o un Mbappé"','2026-12-02T23:51:05');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-apres-la-victoire-du-real-madrid-contre-la-real-sociedad-camavinga-s-est-parfaitement-adapte-au-match/20246854#at_medium=RSS_feeds','Mourinho : «Camavinga s''est parfaitement adapté au match»','2026-12-03T00:11:18');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','Real Madrid thrash Real Sociedad to keep pressure on Barcelona','2026-12-03T00:21:18');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','2026-12-03T00:51:44');
 COMMIT;
