@@ -72,6 +72,17 @@ def phase_et_match(utc=None):
     return SEMAINE, None
 
 
+def dernier_coup_envoi(utc=None):
+    """Coup d'envoi (UTC) du dernier match commencé, d'après matchs.json et direct.json, ou None."""
+    utc = utc or maintenant()
+    try:
+        debuts = [m["debut"] for m in json.loads(FICHIER.read_text(encoding="utf-8"))]
+    except (OSError, ValueError):
+        debuts = []
+    passes = [d for d in map(datetime.fromisoformat, [*debuts, *lire_direct()]) if d <= utc]
+    return max(passes, default=None)
+
+
 def match_courant(utc):
     """Le match de matchs.json en cours (du coup d'envoi à 2 h 30 après, heure fixée seulement), sinon None."""
     try:

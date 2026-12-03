@@ -102,3 +102,38 @@ print("OK relance JSON")
 r = s.rapport(con)
 assert "observation" in r and "REVIEW  AS | U (notes du tri absentes ou invalides)" in r, r
 print("OK rapport")
+
+# plan des opinions (observation, 3 déc.) : heures fixes selon le mode, les mieux notées d'abord, notes de match groupées
+assert s.score_valide({"score": "12"}) == 10 and s.score_valide({}) is None
+assert s.pas_creneau(cal.SEMAINE, None) == 3 and s.pas_creneau(cal.PRE, None) == 2 and s.pas_creneau(cal.LIVE, None) is None
+assert s.pas_creneau(cal.POST, timedelta(hours=4)) == 1 and s.pas_creneau(cal.POST, timedelta(hours=8)) == 2
+with tempfile.TemporaryDirectory() as tmp:
+    vrai = (cal.FICHIER, cal.lire_direct)
+    cal.FICHIER = Path(tmp) / "matchs.json"
+    cal.FICHIER.write_text(json.dumps([{"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T20:00:00", "heure_fixee": True}]),
+                           encoding="utf-8")
+    cal.lire_direct = lambda: {}
+    try:
+        assert cal.dernier_coup_envoi(datetime(2026, 12, 3)) == datetime(2026, 12, 2, 20) and cal.dernier_coup_envoi(datetime(2026, 12, 1)) is None
+        cp = sqlite3.connect(":memory:")
+        op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(), "score": score}}
+        # semaine, 11 h à Madrid : heure fixe de 9 h (3 h) ; 28 visées - 17 autres attendus = 11 pour 5 heures fixes -> 3
+        s.noter(cp, [op("a", 8), op("b", 3), op("c", None), op("d", 6)], [], cal.SEMAINE)
+        assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10) == "2026-11-30 09h (3 h)"
+        assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d", "b"]
+        assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10) is None, "une seule fois par heure fixe"
+        assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0) is None, "rien pendant le match"
+        # après-match : la reportée du match reste, l'avant-papier expire, les notes de match attendent ~2 h après la fin
+        s.noter(cp, [op("pre", 9)], [], cal.PRE)
+        s.noter(cp, [op("live", 7)], [], cal.LIVE)
+        s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
+        assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0)
+        etats = dict(cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien IN ('pre', 'live', 'c')"))
+        assert etats == {"pre": "expirée", "live": "choisie", "c": "expirée"}, etats
+        assert not cp.execute("SELECT 1 FROM plan_opinions WHERE lien LIKE 'n%'").fetchone(), "notes : trop tôt"
+        assert s.planifier(cp, datetime(2026, 12, 3, 0, 40), autres=0)
+        assert [r for r in cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien LIKE 'n%' ORDER BY lien")] == [("n1", "groupe"), ("n2", "groupe")]
+        assert cp.execute("SELECT choisis FROM creneaux ORDER BY date DESC").fetchone()[0] == 1, "les notes groupées font un seul post"
+    finally:
+        cal.FICHIER, cal.lire_direct = vrai
+print("OK plan des opinions")

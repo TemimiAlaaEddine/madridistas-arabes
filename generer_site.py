@@ -265,8 +265,9 @@ Pour chaque article gardé, note de 0 à 3, sans complaisance (la plupart des ar
 - "interet" : envie d'un supporter arabe du Real de le lire (0 aucune, 3 sujet dont tout le monde parle) ;
 - "urgence" : perd-il sa valeur s'il attend quelques heures ? (0 non, 3 oui, ex. composition officielle, résultat) ;
 et "confirme" : false si l'information n'est qu'une rumeur ou au conditionnel, sinon true.
+Pour une opinion seulement, ajoute "score" de 0 à 10 : ce qu'un supporter qui analyse peut en tirer pour prendre position (0-2 redite ou simple compte rendu, 3-4 sujet déjà vu sans angle neuf, 5-6 avis argumenté ou angle propre, 7-8 thèse forte, analyse tactique ou chiffres inédits, 9-10 exclusivité ou texte qui fera débat) ; un sujet déjà publié n'est pas une redite si l'article y porte un regard propre ; sers-toi de toute l'échelle.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true}}]
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6}}]
 
 DÉJÀ PUBLIÉ
 {deja}
@@ -908,6 +909,12 @@ def main():
 
     # site plus lu depuis le 28 nov. : plus de pages HTML ; couverture faite à la demande pour un thread sans photo
     con = connexion()
+    try:  # plan des opinions en observation (3 déc.) : ne publie rien, n'empêche jamais le passage
+        import selection
+        if (cle := selection.planifier(con)):
+            print(f"Plan des opinions (observation) : heure fixe {cle} notée")
+    except (sqlite3.Error, ValueError, KeyError, OSError) as err:
+        print(f"  ! plan des opinions non noté ({err})")
     print(f"Tweets X : {threads.decouper(con)} préparé(s), "
           f"{threads.vers_typefully(con, {}, SITE / 'couvertures')} déposé(s) dans Typefully. "
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
