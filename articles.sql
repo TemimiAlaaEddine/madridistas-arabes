@@ -90,7 +90,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
-INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',2,12155,320);
+INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',5,37139,5734);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13907,6 +13907,16 @@ INSERT INTO "articles" VALUES(1191,'2026-12-03T04:30:01','debats','لماذا ص
 لكن الكاتب يحذّر من فخ سهل: لا يصحّ تحميل عالم المنصات الرقمية وحده مسؤولية كل شيء. فكرة القدم كانت غارقة في الكراهية وسوء الأخلاق قبل ظهور من يحوّلها إلى تجارة، والتوتر كان دائمًا وسيلة رابحة لكسب العيش، حتى داخل الصحافة. في نظره، السؤال الحقيقي ليس من يستفيد من الاحتقان، بل من يدفع الفاتورة في النهاية، وبين متابعي «إل شوكاس» آلاف الفتيان الذين يقررون أي نوع من الرجال سيصبحون.
 
 ومن هنا تأتي قيمة رد مبابي عنده. فهو ليس دفاعًا عن امرأة تحتاج إلى من يدافع عنها، بل رسالة من لاعب يحبه ملايين المراهقين بأن الفخر بامرأة تعيش حريتها لا ينقص من الرجل شيئًا. ويرى أن تعليق المشجعين خصومتهم لتحية هذا الموقف انتصار جماعي صغير. وسيأتي وقت يتمنون فيه لمبابي أسوأ الحظوظ أمام المرمى، أما اليوم فيستحق التصفيق، «وهو على أي حال لا يضيف نقاطًا في الترتيب».','Rafa Cabeleira','رافا كابيليرا','El País','es','https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El extraño placer de aplaudir a Mbappé','resume','["mbappe"]','','','','رد مبابي على الإساءة لشريكته جمع المدريديين وخصومهم، وهذا في نظر كابيليرا انتصار جماعي صغير على الاحتقان','[]','{"fr": "Pourquoi même les rivaux du Real applaudissent le tweet de Mbappé", "en": "Why even Real Madrid''s rivals are applauding Mbappé''s tweet", "es": "Por qué hasta los rivales del Madrid aplauden el tuit de Mbappé"}','https://imagenes.elpais.com/resizer/ml47sIkEKn0_fWj64xFx9vSB98Q=/arc-anglerfish-eu-central-1-prod-prisa/public/DS6BXTAC4BEUTFQXKEWIOKDSWA.png','[]');
+INSERT INTO "articles" VALUES(1192,'2026-12-03T07:15:24','debats','مورينيو يقول ما أراد المدريديون صراخه منذ عقود','بعد مباراة أنويتا، يرى مقال في «لا غالرنا» أن المدرب البرتغالي فتح النوافذ في ناد صامت، وأن الصحافة هي التي ترفض النظر إلى ما يشير إليه.','في نظر صاحب المقال في «لا غالرنا»، صار لريال مدريد صوت أخيرًا. فمورينيو يقول أمام الميكروفونات، منذ أشهر قليلة، ما تمنّى المشجعون صراخه منذ عقود. ويرى أن مؤتمر ما بعد مباراة سوسيداد أعاد «مورينيو القديم»، الذي يصف رائحة الكرة الإسبانية كما هي، ويتوقع أن تنهال العقوبات عليه بسبب ذلك.
+
+يعدّد المقال أسباب الغضب: تدخّل الـVAR في مباراة ألافيس، وتحكيم يُدار من خارج الملعب، وبيلينغهام الذي عوقب ثلاث مرات، واحدة في الملعب واثنتان خارجه. ثم يتوقف عند سؤال مورينيو عن المخرج الذي يختار صورة الـVAR: «من هو؟». وفي نظره لن يسأل أي صحفي حاضر هذا السؤال، وسيكتفي الجميع بالإشارة إلى المدرب. فهناك «قطط» مختبئة في الـVAR وفي الشركة المنتجة وفي لجنة التحكيم، وهناك أيضًا «قطط كسولة» في الصحافة.
+
+ويستعيد الكاتب حلقة إذاعية قديمة ليقول إنه يرغب بدوره في شتم كثيرين علنًا، وفي مقدمتهم من حوّلوا كرة القدم إلى ساحة استقطاب وكراهية. ويختم بأن هؤلاء، منذ اكتشاف سيك رودريغيز، يواصلون الحديث عن ريال مدريد كل يوم ليغطّوا على فضيحة برشلونة.','','','La Galerna','es','https://www.lagalerna.com/mourinho-y-el-gato-escondido/','Mourinho y el gato escondido','resume','["mourinho", "bellingham"]','','','','مورينيو يقول أمام الميكروفونات ما تمنّى المشجعون صراخه منذ عقود، والصحافة ترفض أن تسأل عن المخرج','[]','{"fr": "Mourinho dit ce que les madridistas voulaient crier depuis des décennies, selon La Galerna", "en": "Mourinho says what Madridistas have wanted to shout for decades, writes La Galerna", "es": "Mourinho dice lo que los madridistas querían gritar desde hace décadas, según La Galerna"}','','[]');
+INSERT INTO "articles" VALUES(1193,'2026-12-03T07:14:10','debats','بعد رباعية أنويتا، انقلب معلقون إسبان على مورينيو','بدل أن يدور الحديث عن فوز ريال مدريد على سوسيداد، انشغل الإعلام الإسباني بكلمات المدرب عن الحكم وكاميرا الـVAR.','فاز ريال مدريد على ريال سوسيداد برباعية نظيفة في أنويتا، بعدما كان مطالبًا بالفوز للضغط على برشلونة قبل مواجهته أتلتيكو. لكن فوز برشلونة 2-1 على الأتلتيكو أبقى الفارق ست نقاط. هذا ما يرويه ماتيو مارغريت في «فوت ميركاتو»، قبل أن يشير إلى أن مورينيو فضّل مرة أخرى مهاجمة الهيئات والتحكيم، بعد رفض طعون النادي في بطاقة بيلينغهام الحمراء.
+
+وفي نظر الكاتب، ما أثار الاستياء ليس الفوز بل لهجة المدرب. وينقل رد فعل جوزيب بيدريرول، مقدم «إل تشيرينغيتو»، الذي قال إن الـVAR هو من يختار الصور لا المخرج، وإن مورينيو «يجعل من نفسه أضحوكة». وصرّح بيدريرول أيضًا: «أحب مورينيو، لكنني لا أحب هذا المورينيو».
+
+وفي إذاعة «أوندا ثيرو»، عبّر معلق لم يُذكر اسمه عن الاستياء ذاته. فهو يرى أن ظهور مورينيو أسبوعًا بعد أسبوع كأنه حَكَم العدالة الكروية أمر مستفز، ويصفه بأنه مدرب جيد، لكنه «شخص مضرّ بكرة القدم». ويذكّر بأن ريال مدريد كان قادرًا على الفوز بسبعة أو ثمانية أهداف.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Real Madrid : ils en ont tous marre de José Mourinho !','info','["mourinho", "bellingham"]','','','','بعد الفوز الكبير في أنويتا، انتقد معلقون إسبان لهجة مورينيو تجاه الحكم والـVAR','[{"valeur": "4-0", "libelle": "فوز ريال مدريد في أنويتا"}, {"valeur": "6", "libelle": "نقاط تفصله عن برشلونة"}]','{"fr": "Après le 4-0 à Anoeta, des éditorialistes espagnols critiquent le ton de Mourinho", "en": "After the 4-0 at Anoeta, Spanish pundits turn on Mourinho''s tone", "es": "Tras el 0-4 en Anoeta, voces del periodismo español critican el tono de Mourinho"}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine494374-1920x1080.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14587,8 +14597,10 @@ INSERT INTO "decisions" VALUES(671,'2026-12-03T06:51:22','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(672,'2026-12-03T07:01:38','POST_MATCH_24H','https://defensacentral.com/actualidad/arda-guler-reivindica-su-protagonismo-despues-minuto-60-alaves-quito-mourinho-frente-real-firmo-gol-dos-asistencias_347372_102.html','Defensa Central','Arda Güler reivindica su protagonismo después del minuto 60: ante el Alavés le quitó Mourinho y frente a la Real firmó un gol y dos asistencias','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(673,'2026-12-03T07:06:01','POST_MATCH_24H','https://www.footmercato.net/a7095508931356704018-neymar-va-signer-un-nouveau-contrat','Foot Mercato','Neymar va signer un nouveau contrat !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(674,'2026-12-03T07:06:01','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','ge.globo','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(675,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.lagalerna.com/mourinho-y-el-gato-escondido/','La Galerna','Mourinho y el gato escondido','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(676,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Foot Mercato','Real Madrid : ils en ont tous marre de José Mourinho !','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',18,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',19,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -15478,6 +15490,7 @@ INSERT INTO "liens_x" VALUES('12369531','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12369960','https://x.com/ElMadridistAlaa/status/2128354797808148575','2026-12-03T05:05:04.461Z');
 INSERT INTO "liens_x" VALUES('12372082','https://x.com/ElMadridistAlaa/status/2128356055688368541','2026-12-03T05:10:04.458Z');
 INSERT INTO "liens_x" VALUES('12372408','https://x.com/ElMadridistAlaa/status/2128357313748902224','2026-12-03T05:15:04.320Z');
+INSERT INTO "liens_x" VALUES('12374635','https://x.com/ElMadridistAlaa/status/2128388004976955895','2026-12-03T07:16:58.892Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16295,6 +16308,7 @@ INSERT INTO "page_facebook" VALUES(1184,'2026-12-02T22:32:27','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1185,'2026-12-02T22:32:36','1443899325477551_122118500151544862');
 INSERT INTO "page_facebook" VALUES(1186,'2026-12-02T22:51:41','1443899325477551_122118505851544862');
 INSERT INTO "page_facebook" VALUES(1189,'2026-12-03T04:32:06','1443899325477551_122118638469544862');
+INSERT INTO "page_facebook" VALUES(1193,'2026-12-03T07:17:10','1443899325477551_122118714423544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38085,6 +38099,34 @@ INSERT INTO "posts" VALUES(1191,'🔥 نقاش | رافا كابيليرا - إ�
 
 ما رأيكم؟ 👇','✍️ رافا كابيليرا | El País
 🔗 المصدر: https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','file','2026-12-03T05:02:26','12372408','2026-12-03T05:02:34');
+INSERT INTO "posts" VALUES(1192,'🔥 نقاش | لا غالرنا | هل يقول مورينيو ما سكت عنه الجميع؟
+
+بعد رباعية أنويتا، يرى مقال أن ريال مدريد وجد صوته أخيرًا. والمدرب يقول ما أراد المشجعون صراخه منذ عقود.
+
+في هذه القراءة، تُستعاد شكاوى ألافيس كلها: الـVAR الذي أعاد التحكيم من خارج الملعب، وبيلينغهام الذي عوقب ثلاث مرات، واحدة في الملعب واثنتان خارجه.
+
+ثم يأتي سؤال مورينيو عن المخرج الذي يختار صورة الـVAR: «من هو؟». لا أحد من الصحفيين الحاضرين، في نظر المقال، سيحقق في الأمر، وسيكتفون بالإشارة إلى المدرب.
+
+ولهذا يتحدث المقال عن «قطط» مختبئة في الـVAR والشركة المنتجة ولجنة التحكيم، وعن قطط كسولة في الصحافة أيضًا.
+
+ويذهب أبعد من ذلك: كل من يتحدث عن ريال مدريد يوميًا، منذ اكتشاف سيك رودريغيز، يغطي على فضيحة برشلونة.
+
+ما رأيكم؟ 👇','📰 La Galerna
+🔗 المصدر: https://www.lagalerna.com/mourinho-y-el-gato-escondido/','file','2026-12-03T07:16:50','12374640','2026-12-03T07:17:06');
+INSERT INTO "posts" VALUES(1193,'🔥 نقاش | ماتيو مارغريت - فوت ميركاتو | هل أفسد مورينيو فرحة الفوز على سوسيداد؟
+
+فاز ريال مدريد 4-0 في أنويتا، لكن حديث ما بعد المباراة دار حول الحكم والـVAR وكلمات المدرب، لا حول الأداء.
+
+في هذه القراءة، فضّل مورينيو مرة أخرى مهاجمة الهيئات بعد رفض طعون النادي في بطاقة بيلينغهام الحمراء. وبقي الفارق ست نقاط عن برشلونة بعد فوزه 2-1 على أتلتيكو.
+
+لكن ردود الفعل لم تتأخر. بيدريرول، مقدم «إل تشيرينغيتو»، يقول إن الـVAR هو من يختار الصور لا المخرج، وإن المدرب «يجعل من نفسه أضحوكة».
+
+ويضيف: «أحب مورينيو، لكنني لا أحب هذا المورينيو».
+
+وفي «أوندا ثيرو»، وصف معلق لم يُذكر اسمه المدرب بأنه جيد، لكنه شخص مضرّ بكرة القدم. وذكّر بأن الفريق كان قادرًا على الفوز بسبعة أو ثمانية أهداف.
+
+ما رأيكم؟ 👇','✍️ ماتيو مارغريت | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','immédiat','2026-12-03T07:16:50','12374635','2026-12-03T07:16:57');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40981,4 +41023,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/por-que-mour
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-reivindica-su-protagonismo-despues-minuto-60-alaves-quito-mourinho-frente-real-firmo-gol-dos-asistencias_347372_102.html','Arda Güler reivindica su protagonismo después del minuto 60: ante el Alavés le quitó Mourinho y frente a la Real firmó un gol y dos asistencias','2026-12-03T07:01:38');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7095508931356704018-neymar-va-signer-un-nouveau-contrat','Neymar va signer un nouveau contrat !','2026-12-03T07:06:01');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/03/mourinho-critica-arbitragem-da-laliga-e-insinua-perseguicao-ao-real-madrid-gatos-escondidos.ghtml','Mourinho critica arbitragem da LaLiga e insinua perseguição ao Real Madrid: "Gatos escondidos"','2026-12-03T07:06:01');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/mourinho-y-el-gato-escondido/','Mourinho y el gato escondido','2026-12-03T07:16:50');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Real Madrid : ils en ont tous marre de José Mourinho !','2026-12-03T07:16:50');
 COMMIT;
