@@ -14600,7 +14600,7 @@ INSERT INTO "decisions" VALUES(674,'2026-12-03T07:06:01','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(675,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.lagalerna.com/mourinho-y-el-gato-escondido/','La Galerna','Mourinho y el gato escondido','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(676,'2026-12-03T07:16:06','POST_MATCH_24H','https://www.footmercato.net/a6315770508343037324-real-madrid-ils-en-ont-tous-marre-de-jose-mourinho','Foot Mercato','Real Madrid : ils en ont tous marre de José Mourinho !','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',24,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',25,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
