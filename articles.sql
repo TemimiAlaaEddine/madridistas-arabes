@@ -94,7 +94,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
-INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',3,27875,3066);
+INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13997,6 +13997,13 @@ INSERT INTO "articles" VALUES(1205,'2026-12-03T11:00:00','tactique','ثلاث ه
 الأرقام عنده حاسمة. لعب الإيفواري 20 مباراة و1168 دقيقة، بدأ 12 منها أساسيًا ودخل بديلًا في 8، وسجّل 4 أهداف وصنع 5. أما الهزائم أمام بيتيس وأتلتيكو مدريد وألافيس فجاءت كلها وهو على الدكة. وفي نظره، هذا يعني أن الفريق لا يشعر بغياب نجومه بالقدر نفسه حين يكون ديوماندي في الملعب.
 
 ويذهب الكاتب إلى أن الجهاز الفني يعرف ذلك جيدًا، وأن المهم أن يكون اللاعب فوق أرض الملعب، يمينًا كان أم يسارًا، لأن عطاءه في الدفاع والهجوم يصنع الفارق في المنافسة على الألقاب في إسبانيا وأوروبا.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','resume','["diomande", "mourinho", "camavinga", "bellingham", "vinicius", "guler"]','','','','الفريق لم يخسر هذا الموسم وديوماندي أساسي، فكل الهزائم الثلاث جاءت وهو على دكة البدلاء','[{"valeur": "3", "libelle": "هزائم وديوماندي على الدكة"}, {"valeur": "1168", "libelle": "دقيقة بقميص ريال مدريد"}, {"valeur": "4 + 5", "libelle": "أهداف وتمريرات حاسمة"}]','{"fr": "Trois défaites, toujours avec Diomande sur le banc : est-il le talisman du Real ?", "en": "Three defeats, all with Diomande on the bench: is he Real Madrid''s talisman?", "es": "Tres derrotas, todas con Diomande en el banquillo: ¿es el talismán del Madrid?"}','https://defensacentral.com/uploads/s1/52/00/34/6/diomande-madrid-futbol-liga.jpeg','[]');
+INSERT INTO "articles" VALUES(1206,'2026-12-03T11:18:48','actus','تيفيز يكشف: وقّعت عقدًا مبدئيًا مع ريال مدريد قبل رحيل كالديرون','صفقة سقطت عام 2008 في اللحظة الأخيرة، بعدما تغيّر رئيس النادي وتغيّر معه كل شيء.','كشف اللاعب الأرجنتيني السابق كارلوس تيفيز أنه وقّع عقدًا مبدئيًا مع ريال مدريد عام 2008، لكن الاتفاق سقط، بحسب ما نقلت «آس». جاء الحديث خلال ظهوره على قناة «دافو شينيزي» في منصة «تويتش»، حيث تحدّث أيضًا عن مباراة اعتزاله المقررة في 20 ديسمبر على ملعب «لا بومبونيرا».
+
+وقال تيفيز إنه كان غاضبًا من أليكس فيرغسون لأنه «كذب عليّ في وجهي»، وإن الاتفاق مع الملكي كان قد أُنجز مع الرئيس رامون كالديرون. وبحسب روايته، زاره بيدرغ ميياتوفيتش، المدير الرياضي للنادي آنذاك، في منزله، ووقّعا على انضمامه إلى مدريد عند انتهاء عقده مع مانشستر يونايتد.
+
+لكن كالديرون غادر الرئاسة بشكل مفاجئ في يناير 2009. تولّى فلورنتينو بيريز المنصب وجلب كريستيانو رونالدو، وسقط عقد تيفيز، وبعد أسبوع جاءه مانشستر سيتي.
+
+وفي سياق متصل، أكد ليونيل ميسي حضوره مباراة وداع تيفيز، بينما يأمل المهاجم السابق في إقناع كريستيانو ونادي النصر بالحضور أيضًا، ما قد يجمع الثنائي في مباراة واحدة لأول مرة.','Víctor Martín J.','فيكتور مارتن ج.','AS','es','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info','["florentino"]','','','','كان تيفيز على وشك ارتداء قميص ريال مدريد عام 2008، لكن رحيل كالديرون أسقط العقد المبدئي','[]','{"fr": "Tevez révèle qu''il avait signé un précontrat avec le Real Madrid en 2008", "en": "Tevez reveals he had signed a pre-contract with Real Madrid in 2008", "es": "Tevez revela que tenía un precontrato firmado con el Real Madrid en 2008"}','https://img.asmedia.epimg.net/resizer/v2/VRXUVBXYAZEB7PQDJIDCVI2ZCY.jpg?auth=733d817d8a4f40305b852a57dd72e723ef385ef486581aea89ca588c05540ae1&width=1472&height=828&focal=224%2C24','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14704,6 +14711,7 @@ INSERT INTO "decisions" VALUES(696,'2026-12-03T10:21:21','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(697,'2026-12-03T10:46:05','POST_MATCH_24H','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Managing Madrid','Camavinga: “It was important to bounce back after our last game”','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(698,'2026-12-03T11:01:49','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Defensa Central','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(699,'2026-12-03T11:16:23','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Cadena SER','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(700,'2026-12-03T11:51:27','POST_MATCH_24H','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','AS','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15612,6 +15620,7 @@ INSERT INTO "liens_x" VALUES('12377941','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12378196','https://x.com/ElMadridistAlaa/status/2128434070489375220','2026-12-03T10:20:04.637Z');
 INSERT INTO "liens_x" VALUES('buffer:6b114888fef4679ca1039102','https://twitter.com/ElMadridistAlaa/status/2128440748093677883','2026-12-03T10:46:33');
 INSERT INTO "liens_x" VALUES('12379158','https://x.com/ElMadridistAlaa/status/2128445395319783839','2026-12-03T11:05:04.746Z');
+INSERT INTO "liens_x" VALUES('12380226','https://x.com/ElMadridistAlaa/status/2128457210170917196','2026-12-03T11:51:58.754Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16437,6 +16446,7 @@ INSERT INTO "page_facebook" VALUES(1199,'2026-12-03T09:02:16','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1200,'2026-12-03T09:11:55','1443899325477551_122118769251544862');
 INSERT INTO "page_facebook" VALUES(1202,'2026-12-03T10:03:02','1443899325477551_122118805323544862');
 INSERT INTO "page_facebook" VALUES(1204,'2026-12-03T10:46:37','1443899325477551_122118824373544862');
+INSERT INTO "page_facebook" VALUES(1206,'2026-12-03T11:52:01','1443899325477551_122118852381544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38441,6 +38451,16 @@ INSERT INTO "posts" VALUES(1205,'🧠 قراءة | دييغو مينغوال - �
 
 ما رأيكم؟ 👇','✍️ دييغو مينغوال | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','file','2026-12-03T11:02:12','12379158','2026-12-03T11:02:19');
+INSERT INTO "posts" VALUES(1206,'📰 خبر | آس | تيفيز: كان لدي عقد مبدئي مع ريال مدريد
+
+كارلوس تيفيز كشف أنه وقّع مع الملكي عام 2008، قبل أن يسقط الاتفاق برحيل الرئيس كالديرون.
+
+قال تيفيز في «تويتش» إن ميياتوفيتش، المدير الرياضي حينها، زاره في منزله ووقّعا على انضمامه عند انتهاء عقده مع يونايتد.
+
+لكن كالديرون غادر الرئاسة في يناير 2009، وتولى فلورنتينو بيريز المنصب وجلب كريستيانو رونالدو. وبعد أسبوع، جاءه مانشستر سيتي.
+
+#ريال_مدريد','✍️ فيكتور مارتن ج. | AS
+🔗 المصدر: https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','immédiat','2026-12-03T11:51:48','12380226','2026-12-03T11:51:57');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41362,4 +41382,5 @@ INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/guia-repsol-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','2026-12-03T10:46:30');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','2026-12-03T11:02:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/arda-guler-reivindica-en-anoeta-un-puesto-en-el-real-madrid-de-las-jerarquias-esta-siendo-la-solucion-para-todo-cadena-ser/','Arda Güler reivindica en Anoeta un puesto en "el Real Madrid de las jerarquías": "Está siendo la solución para todo"','2026-12-03T11:16:23');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','2026-12-03T11:51:48');
 COMMIT;
