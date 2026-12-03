@@ -97,7 +97,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
-INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',4,36101,3691);
+INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14051,6 +14051,13 @@ INSERT INTO "articles" VALUES(1214,'2026-12-03T14:00:00','tactique','ثلاثة 
 في نظره، غولر هو السبب الأول: شارك في ثلاثة من الأهداف الأربعة، سجّل هدفًا رائعًا وصنع اثنين، وصار لا يُمَسّ. وصنع ديوماندي هدف كامافينغا الافتتاحي ولعب 80 دقيقة، ولعب فينيسيوس المباراة كاملة وسجّل الهدف الرابع. ويصبح من الصعب، بحسبه، إبعادهما عن التشكيلة أمام أتلتيك.
 
 المعضلة أن إشراك بيلينغهام إلى جانب فينيسيوس وديوماندي وغولر ومبابي يغيّر منطقة الوسط، وهنا يتعقّد دخول برناردو الذي بدّل غولر في الدقيقة 80 بعد أن حُسمت المباراة. أما كوناتي فمشاركته مشكوك فيها بسبب إجهاد في عضلة الساق، لكن النادي غير قلق كثيرًا لأن روديغر يمنح الدفاع الضمانات. ولا يبقى مؤكدًا في رأي رودريغيز إلا تغيير واحد.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','info','["mourinho", "bellingham", "bernardo", "konate", "guler", "diomande", "vinicius", "rudiger", "camavinga", "mbappe"]','','','','ثلاثة تغييرات كان مورينيو يخطط لها في بيلباو، والمؤكد منها الآن هو عودة بيلينغهام فقط','[]','{"fr": "Mourinho avait prévu trois changements à Bilbao : seul le retour de Bellingham est sûr", "en": "Mourinho had three changes in mind for Bilbao: only Bellingham''s return is certain", "es": "Mourinho pensaba en tres cambios en Bilbao: solo el regreso de Bellingham es seguro"}','https://defensacentral.com/uploads/s1/52/00/44/5/mourinho-bellingham-real-madrid-san-mames.jpeg','[]');
+INSERT INTO "articles" VALUES(1215,'2026-12-03T14:48:59','actus','إندريك يطالب بدور أكبر وخروجه في يناير لم يعد مستبعدًا','مورينيو يريد بقاءه، لكن المهاجم البرازيلي لا يقبل بدور ثانوي. وأندية إيطالية بدأت تضغط للتعاقد معه.','مستقبل إندريك مع ريال مدريد بات مفتوحًا على كل الاحتمالات، بحسب «ماركا». المهاجم البرازيلي يريد دورًا أكبر ولا يقبل بمكانة ثانوية، ورحيله في ميركاتو يناير لم يعد سيناريو مستبعدًا.
+
+مورينيو يعتمد عليه ويرغب في بقائه ضمن التشكيلة، لكنّ رغبة المدرب تصطدم بحاجة اللاعب إلى دقائق لعب واستمرارية تساعده على مواصلة تطوره. وقد تحدث الطرفان أكثر من مرة في فالديبيباس عن وضعه وتوقعاته.
+
+داخل النادي، يرى المسؤولون أن موهبة إندريك فوق الشك، لكنهم يعتبرون أن المكان الأساسي في ريال مدريد لا يُنتزع بالاسم أو بالإمكانات، بل بالعمل والمنافسة اليومية. ويذكّر وضعه بحالة نيكو باث، اللاعب الموهوب الذي لا يملك بدوره ضمان التواجد أساسيًا مع الفريق الأبيض.
+
+الفارق في التوقعات: اللاعب يريد اللعب ليواصل تقدمه، والجهاز الفني يرى أن عليه أن يجد مكانه تدريجيًا دون المطالبة بمكانة لم يرسخها بعد. القرار لم يُتخذ، والأيام المقبلة ستكشف إن كان الطرفان سيجدان نقطة التقاء. في الأثناء، تضغط أندية عدة من الدوري الإيطالي للحصول على خدماته في الميركاتو المقبل.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Endrick se planta','info','["endrick", "mourinho"]','','','','إندريك يريد دورًا أكبر في ريال مدريد، ورحيله في ميركاتو يناير لم يعد سيناريو مستبعدًا','[]','{"fr": "Endrick veut plus de temps de jeu, un départ en janvier n''est plus exclu", "en": "Endrick wants a bigger role and a January exit is no longer ruled out", "es": "Endrick exige más protagonismo y una salida en enero ya no se descarta"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/03/6b11801e8db36.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14775,6 +14782,7 @@ INSERT INTO "decisions" VALUES(712,'2026-12-03T13:51:05','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(713,'2026-12-03T14:01:48','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Defensa Central','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','info',1,1,2,1,0,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4);
 INSERT INTO "decisions" VALUES(714,'2026-12-03T14:12:08','POST_MATCH_24H','https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Trivela','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(715,'2026-12-03T14:21:17','POST_MATCH_24H','https://www.marca.com/coches-y-motos/coches/2026/12/03/chicas-real-madrid-reciben-coches-escogido-jugadora.html','Marca','Las chicas del Real Madrid reciben sus coches: cuál ha escogido cada jugadora',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(716,'2026-12-03T14:51:46','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Marca','Endrick se planta','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15693,6 +15701,7 @@ INSERT INTO "liens_x" VALUES('12381876','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12382172','https://x.com/ElMadridistAlaa/status/2128478117861954032','2026-12-03T13:15:06.356Z');
 INSERT INTO "liens_x" VALUES('12382174','https://x.com/ElMadridistAlaa/status/2128479371099099466','2026-12-03T13:20:05.107Z');
 INSERT INTO "liens_x" VALUES('12383565','https://x.com/ElMadridistAlaa/status/2128490029374976486','2026-12-03T14:02:23.557Z');
+INSERT INTO "liens_x" VALUES('12385216','https://x.com/ElMadridistAlaa/status/2128502581588836407','2026-12-03T14:52:16.136Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16522,6 +16531,7 @@ INSERT INTO "page_facebook" VALUES(1206,'2026-12-03T11:52:01','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1207,'2026-12-03T12:06:36','1443899325477551_122118860991544862');
 INSERT INTO "page_facebook" VALUES(1211,'2026-12-03T13:02:28','1443899325477551_122118886047544862');
 INSERT INTO "page_facebook" VALUES(1214,'2026-12-03T14:02:24','1443899325477551_122118902739544862');
+INSERT INTO "page_facebook" VALUES(1215,'2026-12-03T14:52:19','1443899325477551_122118916413544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38647,6 +38657,18 @@ INSERT INTO "posts" VALUES(1214,'🧠 قراءة | أليكسيس رودريغي
 
 #أتلتيك_بيلباو_ريال_مدريد #الليغا','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','immédiat','2026-12-03T14:02:15','12383565','2026-12-03T14:02:21');
+INSERT INTO "posts" VALUES(1215,'🔄 ميركاتو | ماركا | إندريك يطالب بدور أكبر ورحيله في يناير وارد
+
+مورينيو يريد بقاء المهاجم البرازيلي، لكنه يحتاج إلى دقائق لعب واستمرارية. والنادي يرى أن عليه أن يكسب مكانه.
+
+الطرفان تحدثا أكثر من مرة في فالديبيباس عن وضعه وتوقعاته، والقرار لم يُتخذ بعد.
+
+لكن أندية عدة من الدوري الإيطالي تضغط للتعاقد معه في الميركاتو المقبل.
+
+🟡 مفاوضات
+
+#إندريك #ريال_مدريد','✍️ خويل ديل ريو | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','immédiat','2026-12-03T14:52:07','12385216','2026-12-03T14:52:14');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41584,4 +41606,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/03/athle
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-tenia-en-mente-3-posibles-cambios-jugar-en-bilbao-ahora-duda-bellingham-es-seguro-pero-bernardo-silva-konate-no_347395_102.html','Mourinho tenía en mente 3 posibles cambios para jugar en Bilbao y ahora duda: Bellingham es seguro, pero Bernardo Silva y Konaté no','2026-12-03T14:02:15');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/desabafo-simeone-atletico-de-madrid-o-que-falta-desafiar-barcelona-real-madrid/','Simeone desabafa no Atlético de Madrid: ‘Precisamos ter um Cristiano Ronaldo, Messi ou Mbappé’','2026-12-03T14:12:08');
 INSERT INTO "vus" VALUES('https://www.marca.com/coches-y-motos/coches/2026/12/03/chicas-real-madrid-reciben-coches-escogido-jugadora.html','Las chicas del Real Madrid reciben sus coches: cuál ha escogido cada jugadora','2026-12-03T14:21:17');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Endrick se planta','2026-12-03T14:52:08');
 COMMIT;
