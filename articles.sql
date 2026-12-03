@@ -100,6 +100,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
 INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
+INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',1,7318,131);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14826,6 +14827,7 @@ INSERT INTO "decisions" VALUES(726,'2026-12-03T15:51:20','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(727,'2026-12-03T15:56:14','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','El Español','El padre de Thibaut Courtois recupera las cuatro bicicletas de alta gama valoradas en 30.000 euros que le habían robado','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 INSERT INTO "decisions" VALUES(728,'2026-12-03T16:01:32','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/real-madrid-es-rey-balon-parado-despues-goles-rudiger-arda-guler-en-anoeta_347406_102.html','Defensa Central','El Real Madrid es el rey del balón parado después de los goles de Rüdiger y Arda Güler en Anoeta','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(729,'2026-12-03T16:01:32','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-ha-convocado-7-canteranos-castilla-31-partidos-ninguno-ha-tenido-minutos_347405_102.html','Defensa Central','Mourinho ha convocado a 7 canteranos del Castilla a 31 partidos y ninguno ha tenido minutos','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
+INSERT INTO "decisions" VALUES(730,'2026-12-03T17:22:41','POST_MATCH_24H','https://www.vi.nl/nieuws/ac-milan-schakelt-kaka-in-om-endrick-te-overtuigen-van-transfer','Voetbal International','''AC Milan schakelt Kaká in om Endrick te overtuigen van transfer''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41717,4 +41719,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cambio
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','El padre de Thibaut Courtois recupera las cuatro bicicletas de alta gama valoradas en 30.000 euros que le habían robado','2026-12-03T15:56:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-es-rey-balon-parado-despues-goles-rudiger-arda-guler-en-anoeta_347406_102.html','El Real Madrid es el rey del balón parado después de los goles de Rüdiger y Arda Güler en Anoeta','2026-12-03T16:02:14');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-ha-convocado-7-canteranos-castilla-31-partidos-ninguno-ha-tenido-minutos_347405_102.html','Mourinho ha convocado a 7 canteranos del Castilla a 31 partidos y ninguno ha tenido minutos','2026-12-03T16:02:14');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ac-milan-schakelt-kaka-in-om-endrick-te-overtuigen-van-transfer','''AC Milan schakelt Kaká in om Endrick te overtuigen van transfer''','2026-12-03T17:22:41');
 COMMIT;
