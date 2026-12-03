@@ -1045,10 +1045,10 @@ def vers_typefully(con, couvertures, dossier_couv):
                          else "declaration" if tweet.lstrip().startswith("🗣") else None)
             urls = [] if est_liste(tweet) else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
-            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste et interview
-            # tirée d'un direct, qui partent sans image)
+            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview
+            # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or est_liste(tweet) or "?joueur#" in (t["lien"] or "")):
+                    urls or est_liste(tweet) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
