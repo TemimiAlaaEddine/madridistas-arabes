@@ -88,6 +88,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',4,31162,3781);
 INSERT INTO "appels_claude" VALUES('2026-12-03T01','sonnet',2,19640,3643);
 INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
+INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13899,6 +13900,11 @@ INSERT INTO "articles" VALUES(1190,'2026-12-02T22:33:09','tactique','مبابي 
 يذكّر ديغور بأن هذا الفوز السهل جاء بعد أربعة أيام فقط من الخسارة المفاجئة أمام ألافيس (1-2) يوم السبت. وفي نظره، جاء الرد من اللاعبين الذين يحيطون بمبابي: أردا غولر ويان ديوماندي وفينيسيوس، وقد قدّم الثلاثة مباراة لامعة.
 
 ويرى أن هذا الحضور يكشف عمق الموارد التي يملكها ريال مدريد. وبحسبه، فإن فريقًا يجد الحلول عند أكثر من لاعب يستطيع أن يطمح إلى الأهداف الكبرى، حتى في ليلة لا يسجّل فيها مبابي.','Damien Degorre','داميان ديغور','L''Equipe','fr','https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut','resume','["mbappe", "guler", "diomande", "vinicius"]','','','','الفريق الملكي لا يعيش على مبابي وحده، فحوله لاعبون قادرون على حمل المباراة','[]','{"fr": "Mbappé n''est pas seul : Güler, Diomandé et Vinicius portent le Real à Anoeta", "en": "Mbappé is not alone: Güler, Diomandé and Vinicius lift Real Madrid at Anoeta", "es": "Mbappé no está solo: Güler, Diomandé y Vinicius llevan al Madrid en Anoeta"}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
+INSERT INTO "articles" VALUES(1191,'2026-12-03T04:30:01','debats','لماذا صفّق حتى خصوم الريال لتغريدة مبابي؟','نادرًا ما يتفق مدريدي ومناهض للنادي على شيء، لكن رد نجم الريال على هجوم مؤثر شهير على شريكته جمع الفريقين. فهل هي هدنة عابرة أم درس أبعد من الملعب؟','تغريدة واحدة من كيليان مبابي كانت كافية لصنع شيء يشبه الهدنة بين المدريديين وخصومهم. يرى رافا كابيليرا في «إل باييس» أن اتفاق مشجع للريال مع مشجع ضده أمر نادر في الكرة الإسبانية، بعد عقود من الخلافات التحكيمية والخنادق العاطفية. السبب رد اللاعب على المؤثر «إل شوكاس»، الذي خصّص جزءًا كبيرًا من بثه لشتم الممثلة إستر إكسبوسيتو، شريكة مبابي، بسبب قناعاتها السياسية، واختزل نجاحاتها في شكلها. ردّ مبابي: «عندما أرى نوعية الناس الذين ينتقدونها، لا يمكنني أن أكون أكثر فخرًا بها».
+
+لكن الكاتب يحذّر من فخ سهل: لا يصحّ تحميل عالم المنصات الرقمية وحده مسؤولية كل شيء. فكرة القدم كانت غارقة في الكراهية وسوء الأخلاق قبل ظهور من يحوّلها إلى تجارة، والتوتر كان دائمًا وسيلة رابحة لكسب العيش، حتى داخل الصحافة. في نظره، السؤال الحقيقي ليس من يستفيد من الاحتقان، بل من يدفع الفاتورة في النهاية، وبين متابعي «إل شوكاس» آلاف الفتيان الذين يقررون أي نوع من الرجال سيصبحون.
+
+ومن هنا تأتي قيمة رد مبابي عنده. فهو ليس دفاعًا عن امرأة تحتاج إلى من يدافع عنها، بل رسالة من لاعب يحبه ملايين المراهقين بأن الفخر بامرأة تعيش حريتها لا ينقص من الرجل شيئًا. ويرى أن تعليق المشجعين خصومتهم لتحية هذا الموقف انتصار جماعي صغير. وسيأتي وقت يتمنون فيه لمبابي أسوأ الحظوظ أمام المرمى، أما اليوم فيستحق التصفيق، «وهو على أي حال لا يضيف نقاطًا في الترتيب».','Rafa Cabeleira','رافا كابيليرا','El País','es','https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El extraño placer de aplaudir a Mbappé','resume','["mbappe"]','','','','رد مبابي على الإساءة لشريكته جمع المدريديين وخصومهم، وهذا في نظر كابيليرا انتصار جماعي صغير على الاحتقان','[]','{"fr": "Pourquoi même les rivaux du Real applaudissent le tweet de Mbappé", "en": "Why even Real Madrid''s rivals are applauding Mbappé''s tweet", "es": "Por qué hasta los rivales del Madrid aplauden el tuit de Mbappé"}','https://imagenes.elpais.com/resizer/ml47sIkEKn0_fWj64xFx9vSB98Q=/arc-anglerfish-eu-central-1-prod-prisa/public/DS6BXTAC4BEUTFQXKEWIOKDSWA.png','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14569,7 +14575,7 @@ INSERT INTO "decisions" VALUES(664,'2026-12-03T01:31:26','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(665,'2026-12-03T04:31:31','POST_MATCH_24H','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','AS','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · déclaration de l''adversaire (Real Sociedad)','garde');
 INSERT INTO "decisions" VALUES(666,'2026-12-03T04:41:46','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El País','El extraño placer de aplaudir a Mbappé','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',3,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',4,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -15455,6 +15461,7 @@ INSERT INTO "liens_x" VALUES('12368257','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12368613','https://x.com/ElMadridistAlaa/status/2128270938877964793','2026-12-02T23:31:48.262Z');
 INSERT INTO "liens_x" VALUES('12368686','https://x.com/ElMadridistAlaa/status/2128273395121062248','2026-12-02T23:41:33.872Z');
 INSERT INTO "liens_x" VALUES('12371954','https://x.com/ElMadridistAlaa/status/2128346499016962476','2026-12-03T04:32:03.151Z');
+INSERT INTO "liens_x" VALUES('12369531','https://x.com/ElMadridistAlaa/status/2128353552607387999','2026-12-03T05:00:07.671Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -38016,6 +38023,22 @@ INSERT INTO "posts" VALUES(1190,'🧠 قراءة | داميان ديغور - ل�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ داميان ديغور | L''Equipe
 🔗 المصدر: https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','file','2026-12-03T04:42:09','12372082','2026-12-03T04:42:17');
+INSERT INTO "posts" VALUES(1191,'🔥 نقاش | رافا كابيليرا - إل باييس | هل يستحق مبابي تصفيق خصوم الريال؟
+
+تغريدة واحدة من مبابي صنعت ما يشبه الهدنة بين المدريديين وخصومهم، بعد هجوم «إل شوكاس» على شريكته إستر إكسبوسيتو.
+
+المؤثر شتمها بسبب قناعاتها السياسية واختزل نجاحاتها في شكلها. ردّ مبابي: «Cuando veo el tipo de personas que la critican, no puedo estar más orgulloso de ella».
+
+لكن كابيليرا يحذّر من فخ: لا يصحّ تحميل المنصات الرقمية وحدها كل شيء، فالكرة كانت غارقة في الكراهية قبل ظهورها، والاحتقان كان دائمًا تجارة رابحة، حتى في الصحافة.
+
+والسؤال في نظره ليس من يستفيد من التوتر، بل من يدفع الثمن. وبين متابعي «إل شوكاس» آلاف الفتيان الذين يقررون أي رجال سيصبحون.
+
+لهذا يرى أن لرد مبابي قيمة خاصة: لاعب يحبه ملايين المراهقين يقول لهم إن الفخر بامرأة حرة لا ينقص من الرجل شيئًا.
+
+ويقرّ بأن تعليق المشجعين خصومتهم انتصار جماعي صغير. سيأتي وقت يتمنون فيه لمبابي أسوأ الحظوظ أمام المرمى، لكن اليوم يستحق التصفيق، «وهو على أي حال لا يضيف نقاطًا في الترتيب».
+
+ما رأيكم؟ 👇','✍️ رافا كابيليرا | El País
+🔗 المصدر: https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','file','2026-12-03T05:02:26','12372408','2026-12-03T05:02:34');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40903,4 +40926,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-ana
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-relance-avec-la-maniere-face-a-la-real-sociedad-camavinga-buteur/1748033#at_medium=RSS_feeds','Le Real Madrid se relance avec la manière face à la Real Sociedad, Camavinga buteur','2026-12-03T02:01:34');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','2026-12-03T04:31:55');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut','2026-12-03T04:42:09');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El extraño placer de aplaudir a Mbappé','2026-12-03T05:02:26');
 COMMIT;
