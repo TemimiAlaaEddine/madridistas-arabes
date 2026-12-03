@@ -86,6 +86,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
 INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',9,75654,4597);
 INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',4,31162,3781);
 INSERT INTO "appels_claude" VALUES('2026-12-03T01','sonnet',2,19640,3643);
+INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -40856,4 +40857,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','Real Madrid thrash Real Sociedad to keep pressure on Barcelona','2026-12-03T00:21:18');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','2026-12-03T00:51:44');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','2026-12-03T01:31:54');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-relance-avec-la-maniere-face-a-la-real-sociedad-camavinga-buteur/1748033#at_medium=RSS_feeds','Le Real Madrid se relance avec la manière face à la Real Sociedad, Camavinga buteur','2026-12-03T02:01:34');
 COMMIT;
