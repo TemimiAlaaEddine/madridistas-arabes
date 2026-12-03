@@ -735,9 +735,11 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 # article complété au fil de la conférence (AS après le PSV, 24 nov.) : relu chaque minute tant qu'il grandit,
                 # 15 min au plus sans changement (coût Bright Data quand la page est refusée)
                 for lien, r in session.get("relus", {}).items():
+                    page = {"lien": lien, "texte_flux": "", "type": "conference"}
                     if (session["journal"] in (None, r["journal"]) and instant - datetime.fromisoformat(r["vu"]) < SILENCE
-                            and len(corps := texte_complet({"lien": lien, "texte_flux": "", "type": "conference"})) > r["long"]):
+                            and len(corps := texte_complet(page)) > r["long"]):
                         r["vu"] = instant.isoformat(timespec="seconds")
+                        r["image"] = page.get("image") or r.get("image", "")
                         nouvelles.append((instant, r["titre"], lien, "", r["journal"], lambda r=r, corps=corps: suite(r, corps)))
             if not nouvelles:  # signe de vie dans le journal du workflow
                 print(f"{h} en attente de la conférence (jusqu'à {limite:%H:%M} UTC)" if premiere is None else
@@ -751,7 +753,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 if not rediger:
                     corps = texte_complet(it)
                     session.setdefault("relus", {})[lien] = {"titre": titre, "journal": j, "long": len(corps),
-                                                             "vu": instant.isoformat(timespec="seconds")}
+                                                             "vu": instant.isoformat(timespec="seconds"), "image": it.get("image", "")}
                 texte = rediger() if rediger else tweet(titre, corps, session["tweets"])
                 if texte == "HORS":
                     print(f"{h} hors conférence, laissé au passage normal : {titre[:80]}")
@@ -765,9 +767,11 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                     session["journal"] = j
                     print(f"{h} conférence commencée : suivie sur {j}")
                 premiere = premiere or derniere
-                # photo : celles de la séance dans le direct écrit d'AS, une différente par tweet ; sinon celle de l'article
+                # photo : celles de la séance dans le direct écrit d'AS, une différente par tweet ; sinon celle de l'article, gardée
+                # aussi pour ses relectures (2 déc. : 10 tweets de l'article d'AS relu, tous sans photo)
+                image = it.get("image") or session.get("relus", {}).get(lien, {}).get("image", "")
                 photos = (photos_direct(PAGES.get(session["direct_as"], ""), debut - FRAIS)
-                          if re.fullmatch(r"[0-9a-f]{32}", lien) else [it["image"]] if it.get("image") else [])
+                          if re.fullmatch(r"[0-9a-f]{32}", lien) else [image] if image else [])
                 if not session["tweets"] and not session.get("annonce"):  # tweet de début (demande du 1er déc.)
                     session["annonce"] = True
                     poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])

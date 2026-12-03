@@ -13,6 +13,7 @@ Usage :
   python generer_site.py --threads  # seulement les threads X (Typefully) et les publications sur la Page Facebook
 """
 import argparse
+import html
 import json
 import re
 import sqlite3
@@ -647,6 +648,65 @@ SIGNATURE_AS = re.compile(r"([A-ZÀ-Þ][\w'’\-]+(?: (?:de |del |van |da )?[A-Z
 ORATEUR_MARCA = re.compile(r"\s*([A-ZÀ-Þ][\w'’.\- ]{1,40}?)\s*,\s*en\s+([^:]{2,30}):\s*([\"“«].+)", re.S)
 
 
+def photo_principale(page):
+    """(adresse, légende) de la photo principale d'une page : og:image et le texte alternatif de son <img> (AS : légende
+    d'agence, « Real Madrid coach Jose Mourinho before… »), sinon la première <figure> (Marca : alt et figcaption)."""
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+    if og:
+        img = re.search(rf'<img[^>]+{re.escape(og[1].split("?")[0].rsplit("/", 1)[-1])}[^>]*>', page)
+        alt = re.search(r'alt="([^"]*)"', img[0]) if img else None
+        return html.unescape(og[1]), html.unescape(alt[1]) if alt else ""
+    fig = re.search(r"<figure.*?</figure>", page, re.S)
+    src = re.search(r'src="(https?://[^"]+)"', fig[0]) if fig else None
+    if not src:
+        return "", ""
+    alt, cap = re.search(r'alt="([^"]*)"', fig[0]), re.search(r"<figcaption.*?</figcaption>", fig[0], re.S)
+    return html.unescape(src[1]), html.unescape(f"{alt[1] if alt else ''} {re.sub(r'<[^>]+>', ' ', cap[0]) if cap else ''}")
+
+
+def nom_cle(nom):
+    """Mot qui désigne l'orateur dans une légende ou un titre : sa clé FICHES (« Antonio Rüdiger » -> rudiger), sinon son nom."""
+    mots = re.findall(r"[a-z]+", plat(nom))
+    return next((k for k in FICHES if k in mots), mots[-1] if mots else "")
+
+
+def montre(legende, nom):
+    """La légende nomme-t-elle l'orateur avant toute autre personne du Real ? « Real Madrid coach Jose Mourinho… » ne montre
+    pas Camavinga ; « Camavinga adelanta al Madrid tras una jugada de Diomande » le montre."""
+    texte, cle = plat(legende), nom_cle(nom)
+    trouve = cle and re.search(rf"\b{cle}\b", texte)
+    return bool(trouve) and not any((x := re.search(rf"\b{k}\b", texte)) and x.start() < trouve.start() for k in FICHES if k != cle)
+
+
+def photo_article(con, nom, depuis, essais=3):
+    """Photo d'un article vu depuis le coup d'envoi dont le titre nomme l'orateur (« Camavinga encuentra el camino del gol »,
+    Marca, 2 déc.), si sa légende le montre (montre) ; "" sinon. Au plus `essais` pages lues : lecture simple (gratuite),
+    Bright Data seulement pour une page refusée (choix du 3 déc.), donc au plus `essais` requêtes par déclaration."""
+    import subprocess
+    from commun import lire_page
+    from match import bright_data
+    cle = nom_cle(nom)
+    # titres qui le nomment avant tout autre du Real, ceux qui commencent par lui d'abord (« Camavinga encuentra el camino
+    # del gol » avant « Le Real Madrid se relance… Camavinga buteur »)
+    vus = [(plat(t).find(cle), l) for l, t in con.execute("SELECT cle, titre FROM vus WHERE date >= ? ORDER BY date DESC",
+                                                         (depuis.isoformat(timespec="seconds"),))
+           if montre(t or "", nom) and "?joueur#" not in l]
+    liens = [l for _, l in sorted(vus, key=lambda x: x[0])][:essais]
+    for lien in liens:
+        try:
+            try:
+                page = lire_page(lien)
+            except OSError:
+                page = bright_data(lien)
+        except (OSError, ValueError, subprocess.SubprocessError) as err:
+            print(f"  ! page illisible, même via Bright Data ({lien[:60]} : {err})")
+            continue
+        url, legende = photo_principale(page)
+        if url and montre(legende, nom):
+            return url
+    return ""
+
+
 def declarations_joueurs(utc=None, chemin=DB):
     """Déclarations d'après-match des joueurs (Real : « 🗣️ بعد المباراة », adversaire : marquées « adversaire ») tirées des
     directs écrits du match de Marca et d'AS, de 1 h 40 à 5 h après le coup d'envoi. Retenues seulement si l'orateur est sûr :
@@ -683,6 +743,7 @@ def declarations_joueurs(utc=None, chemin=DB):
         # « ?joueur » : pas confondu avec un récapitulatif de conférence (« -directo.html#link- », conference.RECAP)
         entrees = ([(e[0].replace("#", "?joueur#", 1), e[1], e[3]) for e in conference.entrees_marca(page, url)] if source == "Marca"
                    else [(f"{url}?joueur#{e[0]}", e[1], e[3]) for e in conference.entrees_direct(page)])
+        principale = photo_principale(page)
         for lien, quand, texte in entrees:
             if quand < coup_envoi + timedelta(hours=1, minutes=40) or deja_vu(con, lien):
                 continue
@@ -697,7 +758,10 @@ def declarations_joueurs(utc=None, chemin=DB):
             if not camp or (camp == "real" and (entraineur in plat(nom) or "entrenador" in plat(role))):
                 continue
             it = {"cle": lien, "lien": lien, "titre": f"{nom}: {citation[:150]}", "resume": citation[:300], "source": source,
-                  "auteur": "", "texte_flux": f"{nom} ({role}, en {media}), après le match {m['match']} :\n{citation}", "image": "",
+                  "auteur": "", "texte_flux": f"{nom} ({role}, en {media}), après le match {m['match']} :\n{citation}",
+                  # photo (choix du 3 déc.) : celle du direct, sinon celle d'un article sur lui, seulement si sa légende le
+                  # nomme d'abord (2 déc. : la photo du direct d'AS était Mourinho) ; sinon aucune (threads.medias_thread)
+                  "image": principale[0] if montre(principale[1], nom) else photo_article(con, nom, coup_envoi),
                   "pays": "es", "autorise": False, "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"),
                   "extrait": True}
             it.update(joueur=True) if camp == "real" else it.update(adversaire=camp)

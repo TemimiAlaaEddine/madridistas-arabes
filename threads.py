@@ -820,6 +820,8 @@ def medias_thread(t, couvertures, dossier_couv):
         except (OSError, ValueError) as err:
             print(f"  ! Typefully : image de l'article refusée ({err})")
     medias = [m for m in medias if m]
+    if "?joueur#" in ((t["lien"] if "lien" in t.keys() else "") or ""):  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
+        return medias
     couv = couvertures.get(t["article_id"])
     if not medias and not couv:  # pas de couverture d'avance pour un article avec image : faite à la demande
         from couvertures import generer_couvertures

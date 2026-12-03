@@ -155,14 +155,18 @@ try:
     c.declarations = lambda j, depuis: [(T0, "Mourinho: «vegas»", "a1", "")]
     corps = lambda: "Q1R1" + ("Q2R2" if horloge[0] >= T0 + timedelta(minutes=3) else "") + ("Q3R3" if horloge[0] >= T0 + timedelta(minutes=5) else "")
     lectures = []
-    generer_site.texte_complet = lambda it: lectures.append(horloge[0]) or corps()
+    generer_site.texte_complet = lambda it: lectures.append(horloge[0]) or it.update(image="https://as.com/p.jpg") or corps()
     def tweet_relu(titre, texte, deja, suite=False):
         reste = [r for r in ("R1", "R2", "R3") if r in texte and r not in deja]
         return reste[0] if reste else "DOUBLON"
     c.tweet = tweet_relu
     c.deja_publies = lambda depuis: ([], [])
-    s = c.suivre("AS", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
+    import contextlib, io as _io
+    with contextlib.redirect_stdout(_sortie := _io.StringIO()):
+        s = c.suivre("AS", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert s["tweets"] == ["R1", "R2", "R3"], s["tweets"]
+    # 2 déc. : les réponses tirées des relectures gardent la photo de l'article (10 tweets d'AS partis sans photo)
+    assert _sortie.getvalue().count("+ photo") == 4, "début et 3 réponses, avec la photo de l'article"
     assert max(lectures) - T0 <= timedelta(minutes=5 + 15), "plus relu 15 min après le dernier ajout"
     print("OK article complété")
 

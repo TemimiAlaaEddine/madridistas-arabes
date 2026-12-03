@@ -1341,6 +1341,47 @@ with tempfile.TemporaryDirectory() as _tmp:
             assert not any(conference.RECAP.search(x["lien"]) for x in _j), "jamais pris pour un récapitulatif de conférence"
             assert g.texte_complet(_j[0]).startswith("Güler (jugador del Real Madrid, en DAZN)"), "texte de l'entrée, pas la page"
             assert g.declarations_joueurs(_ko + timedelta(hours=6), Path(_tmp) / "j.db") == [], "plus de 5 h après le coup d'envoi"
+            # photo (3 déc.) : celle du direct, sinon d'un article, seulement si la légende nomme d'abord l'orateur
+            assert not g.montre("Real Madrid coach Jose Mourinho before the match", "Camavinga"), "2 déc. : Mourinho pour Camavinga"
+            assert g.montre("Camavinga adelanta al Madrid tras una jugada individual de Diomande.", "Camavinga")
+            assert g.montre("Antonio Rüdiger celebra su gol", "Rüdiger") and not g.montre("Rüdiger y Camavinga", "Camavinga")
+            assert g.montre("Oyarzabal, durante el partido", "Oyarzabal") and not g.montre("Vinicius y Oyarzabal", "Oyarzabal")
+            _fig = '<figure><img src="https://m.es/c.jpg" alt="Camavinga marca"><figcaption>Camavinga marca</figcaption></figure>'
+            _og = '<meta property="og:image" content="https://as.com/r/MOU.jpg?a=1"><img alt="Real Madrid coach Jose Mourinho" src="https://as.com/r/MOU.jpg?w=1">'
+            assert g.photo_principale(_og) == ("https://as.com/r/MOU.jpg?a=1", "Real Madrid coach Jose Mourinho")
+            assert g.photo_principale(_fig)[0] == "https://m.es/c.jpg" and g.photo_principale("<p>rien</p>") == ("", "")
+            _cv = sqlite3.connect(":memory:")
+            _cv.execute("CREATE TABLE vus (cle TEXT, titre TEXT, date TEXT)")
+            _cv.executemany("INSERT INTO vus VALUES (?, ?, ?)", [
+                ("https://lequipe.fr/m", "Mourinho : «Camavinga s'est adapté»", "2026-12-02T23:00:00"),  # Mourinho d'abord
+                ("https://fm.net/c", "Real Madrid : Eduardo Camavinga fait taire tout le monde", "2026-12-02T21:00:00"),
+                ("https://marca.com/c", "Camavinga encuentra el camino del gol", "2026-12-02T19:26:00"),
+                ("https://marca.com/v", "Camavinga y su gol", "2026-12-01T19:00:00")])  # avant le coup d'envoi
+            _lues = []
+            commun.lire_page = lambda u: _lues.append(u) or (_fig if u == "https://marca.com/c" else _og)
+            assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "https://m.es/c.jpg"
+            assert _lues == ["https://marca.com/c"], "le titre qui commence par lui, lu en premier"
+            commun.lire_page = lambda u: _og
+            assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "", "aucune légende ne le montre"
+            # page refusée : relue via Bright Data (choix du 3 déc.)
+            import match as _match
+            _vrai_bd = _match.bright_data
+            def _refus(u):
+                raise OSError("403")
+            commun.lire_page, _match.bright_data = _refus, lambda u: _fig
+            try:
+                assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "https://m.es/c.jpg"
+            finally:
+                _match.bright_data = _vrai_bd
+            # image : la photo choisie si elle existe, sinon rien, jamais la couverture générée
+            _vrais_img = (t.telecharger_image, t.typefully_image)
+            t.telecharger_image, t.typefully_image = (lambda u, i: ("a.jpg", b"")), (lambda n, b: "media-" + n)
+            try:
+                _ligne = {"article_id": 7, "galerie": "[]", "lien": f"{_as_url}?joueur#b"}
+                assert t.medias_thread({**_ligne, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "ni photo ni couverture"
+                assert t.medias_thread({**_ligne, "image": "https://img.as/p.jpg"}, {}, Path(_tmp)) == ["media-a.jpg"]
+            finally:
+                t.telecharger_image, t.typefully_image = _vrais_img
         finally:
             commun.lire_page, conference.entrees_marca, conference.entrees_direct = _vrais_j
     finally:
