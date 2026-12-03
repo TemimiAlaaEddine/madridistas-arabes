@@ -98,7 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
-INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',2,14373,385);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',4,37963,3880);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14059,6 +14059,15 @@ INSERT INTO "articles" VALUES(1215,'2026-12-03T14:48:59','actus','إندريك �
 داخل النادي، يرى المسؤولون أن موهبة إندريك فوق الشك، لكنهم يعتبرون أن المكان الأساسي في ريال مدريد لا يُنتزع بالاسم أو بالإمكانات، بل بالعمل والمنافسة اليومية. ويذكّر وضعه بحالة نيكو باث، اللاعب الموهوب الذي لا يملك بدوره ضمان التواجد أساسيًا مع الفريق الأبيض.
 
 الفارق في التوقعات: اللاعب يريد اللعب ليواصل تقدمه، والجهاز الفني يرى أن عليه أن يجد مكانه تدريجيًا دون المطالبة بمكانة لم يرسخها بعد. القرار لم يُتخذ، والأيام المقبلة ستكشف إن كان الطرفان سيجدان نقطة التقاء. في الأثناء، تضغط أندية عدة من الدوري الإيطالي للحصول على خدماته في الميركاتو المقبل.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','Endrick se planta','info','["endrick", "mourinho"]','','','','إندريك يريد دورًا أكبر في ريال مدريد، ورحيله في ميركاتو يناير لم يعد سيناريو مستبعدًا','[]','{"fr": "Endrick veut plus de temps de jeu, un départ en janvier n''est plus exclu", "en": "Endrick wants a bigger role and a January exit is no longer ruled out", "es": "Endrick exige más protagonismo y una salida en enero ya no se descarta"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/03/6b11801e8db36.jpeg','[]');
+INSERT INTO "articles" VALUES(1216,'2026-12-03T15:05:33','actus','ميلان يعرض على إندريك القميص رقم 10 وبند إعادة شراء','عرض إيطالي بـ60 مليون يورو وراتب خمسة ملايين في الموسم، والقرار الآن بيد فلورنتينو بيريز ومورينيو.','عرض ميلان على إندريك قميص رقم 10 في مساعٍ لضمه في يناير، بحسب ما أكده الصحفي الإيطالي ألبرتو تشيروتي لإذاعة «كادينا سير». ويطلب المهاجم البرازيلي الرحيل عن ريال مدريد، وقد أبلغ النادي برغبته.
+
+يبلغ العرض 60 مليون يورو مع متغيرات، إضافة إلى خمسة ملايين يورو للاعب عن كل موسم طوال خمسة مواسم. والرقم 10 يحمل رمزية كبيرة في ميلان، فهو قميص جياني ريفيرا، أول إيطالي يفوز بالكرة الذهبية. وتقدّر قيمة الصفقة بنحو 70 مليون يورو، مع بند إعادة شراء لمصلحة ريال مدريد يُفعَّل في صيف 2027 أو بعده بعام. وقال تشيروتي إن التفاؤل كبير في إيطاليا وفي ميلان.
+
+وأضاف أن لاعبًا سابقًا ارتدى قميص ريال مدريد صار طرفًا أساسيًا في المفاوضات، وهو من نصح إندريك بالانتقال إلى ميلان.
+
+من جهته، نقل موقع «مانيجينغ مدريد» عن فابريزيو رومانو أن إندريك حسم اختياره لميلان إن سمح له ريال مدريد بالرحيل. وبحسب الخبر، يتمتع اللاعب بعلاقة ممتازة مع مورينيو الذي يريد بقاء الجميع، لكنه يريد اللعب أكثر.
+
+ويبقى القرار بيد فلورنتينو بيريز ومورينيو، وكان المدرب البرتغالي قال سابقًا عن سوق يناير: «لا أريد أحدًا، لا للدخول ولا للخروج».','Sergio Bojart','سيرجيو بوجارت','Cadena SER','es','https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','info','["endrick", "mourinho", "florentino"]','','','','ميلان يعرض على إندريك القميص رقم 10 و60 مليون يورو مع بند إعادة شراء لريال مدريد','[{"valeur": "60 م€", "libelle": "عرض ميلان مع المتغيرات"}, {"valeur": "70 م€", "libelle": "القيمة التقديرية للصفقة"}, {"valeur": "10", "libelle": "رقم القميص المعروض على إندريك"}]','{"fr": "Le Milan offre le numéro 10 à Endrick, avec une clause de rachat pour le Real", "en": "Milan offer Endrick the number 10 shirt, with a buy-back clause for Real Madrid", "es": "El Milan le ofrece a Endrick el dorsal 10 y una cláusula de recompra para el Madrid"}','https://cadenaser.com/resizer/v2/4ZNPL26WLBBP3PRX4AH277ANLY.jpg?auth=da5de81a11a08c889a4c4837acf5ebed3f9b94d5d2fedb1643bfde159a2c118c&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14789,6 +14798,8 @@ INSERT INTO "decisions" VALUES(717,'2026-12-03T15:02:24','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(718,'2026-12-03T15:02:24','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','ge.globo','Endrick pede para deixar o Real Madrid e quer jogar no Milan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(719,'2026-12-03T15:02:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Defensa Central','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(720,'2026-12-03T15:06:10','POST_MATCH_24H','https://www.marca.com/radio/2026/12/03/corrillo-mourinho-utiliza-var-alimentar-relato-conspiracion-simeone-manda-mensaje-club.html','Marca','El Corrillo: "Mourinho utiliza el VAR para alimentar un relato de conspiración y Simeone manda un mensaje al club"','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(721,'2026-12-03T15:11:21','POST_MATCH_24H','https://www.managingmadrid.com/116236/endrick-awaits-real-madrids-approval-for-move-to-ac-milan','Managing Madrid','Endrick awaits Real Madrid’s approval for move to AC Milan','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(722,'2026-12-03T15:11:21','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Cadena SER','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15708,6 +15719,7 @@ INSERT INTO "liens_x" VALUES('12382172','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12382174','https://x.com/ElMadridistAlaa/status/2128479371099099466','2026-12-03T13:20:05.107Z');
 INSERT INTO "liens_x" VALUES('12383565','https://x.com/ElMadridistAlaa/status/2128490029374976486','2026-12-03T14:02:23.557Z');
 INSERT INTO "liens_x" VALUES('12385216','https://x.com/ElMadridistAlaa/status/2128502581588836407','2026-12-03T14:52:16.136Z');
+INSERT INTO "liens_x" VALUES('12385717','https://x.com/ElMadridistAlaa/status/2128507539260338256','2026-12-03T15:11:58.112Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16538,6 +16550,7 @@ INSERT INTO "page_facebook" VALUES(1207,'2026-12-03T12:06:36','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1211,'2026-12-03T13:02:28','1443899325477551_122118886047544862');
 INSERT INTO "page_facebook" VALUES(1214,'2026-12-03T14:02:24','1443899325477551_122118902739544862');
 INSERT INTO "page_facebook" VALUES(1215,'2026-12-03T14:52:19','1443899325477551_122118916413544862');
+INSERT INTO "page_facebook" VALUES(1216,'2026-12-03T15:11:59','1443899325477551_122118920709544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38677,6 +38690,18 @@ INSERT INTO "posts" VALUES(1215,'🔄 ميركاتو | ماركا | إندريك
 
 #إندريك #ريال_مدريد','✍️ خويل ديل ريو | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/03/endrick-planta.html','immédiat','2026-12-03T14:52:07','12385216','2026-12-03T14:52:14');
+INSERT INTO "posts" VALUES(1216,'🔄 ميركاتو | كادينا سير | ميلان يعرض على إندريك القميص رقم 10
+
+عرض بـ60 مليون يورو وخمسة ملايين للاعب في الموسم طوال خمسة مواسم، بحسب الصحفي ألبرتو تشيروتي.
+
+الصفقة تقدّر بنحو 70 مليون يورو، مع بند إعادة شراء لمصلحة ريال مدريد يُفعَّل في صيف 2027 أو بعده بعام. ويقول تشيروتي إن لاعبًا سابقًا ارتدى قميص ريال مدريد صار طرفًا أساسيًا في المفاوضات.
+
+لكن مورينيو قال سابقًا عن سوق يناير: «لا أريد أحدًا، لا للدخول ولا للخروج». والقرار الآن بيد فلورنتينو بيريز ومورينيو.
+
+🟡 مفاوضات
+
+#إندريك #ريال_مدريد','✍️ سيرجيو بوجارت | Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','immédiat','2026-12-03T15:11:46','12385717','2026-12-03T15:11:56');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41619,4 +41644,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-tiene-peo
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/03/endrick-pede-para-deixar-o-real-madrid-e-quer-jogar-no-milan.ghtml','Endrick pede para deixar o Real Madrid e quer jogar no Milan','2026-12-03T15:02:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/abalde-deja-agujero-en-defensa-real-madrid-pedro-martinez-busca-antidoto-robinson-en-clasico_347402_102.html','Abalde deja un agujero en la defensa del Real Madrid: Pedro Martínez busca antídoto para Robinson en el Clásico','2026-12-03T15:02:24');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/03/corrillo-mourinho-utiliza-var-alimentar-relato-conspiracion-simeone-manda-mensaje-club.html','El Corrillo: "Mourinho utiliza el VAR para alimentar un relato de conspiración y Simeone manda un mensaje al club"','2026-12-03T15:06:10');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116236/endrick-awaits-real-madrids-approval-for-move-to-ac-milan','Endrick awaits Real Madrid’s approval for move to AC Milan','2026-12-03T15:11:46');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','2026-12-03T15:11:46');
 COMMIT;
