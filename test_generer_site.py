@@ -688,7 +688,12 @@ assert t.controler_post(con, 1, "🗣️ ألافيس | كيكي: «سنقاتل
 assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد البقاء»") == ["source absente"]
 assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
 assert t.controler_post(con, 1, "📋 التشكيلة | كورتوا، كارفاخال، روديغر") == []  # composition officielle : rien à sourcer
-assert t.controler_post(con, 1, "⏱️ نهاية المباراة | ريال مدريد 2-0 خيتافي") == []  # score : rien à sourcer
+import calendrier as _cal_fin
+_vrai_direct, _cal_fin.lire_direct = _cal_fin.lire_direct, dict  # sans direct du jour : le vrai direct.json bloquait en doublon
+try:
+    assert t.controler_post(con, 1, "⏱️ نهاية المباراة | ريال مدريد 2-0 خيتافي") == []  # score : rien à sourcer
+finally:
+    _cal_fin.lire_direct = _vrai_direct
 assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
 assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"
@@ -1298,13 +1303,13 @@ with tempfile.TemporaryDirectory() as _tmp:
                 "published_parsed": _gm(_ko + timedelta(hours=1))},
                {"title": 'Iñaki Williams: "Partido duro"', "link": "https://as.com/vieux", "summary": "", "published_parsed": _gm(_ko - timedelta(days=9))}]
         _flux = {"https://e00-marca.uecdn.es/rss/futbol/athletic.xml": _entrees,
-                 "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_club_a/": [_as[0], _as[1]]}
+                 "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/": [_as[0], _as[1]]}
         _fp.parse = lambda url: _lus.append(url) or type("F", (), {"entries": _flux[url]})()
         _adv = g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
         assert sorted(x["lien"] for x in _adv) == ["https://as.com/as-x", "https://marca.com/avant-real", "https://marca.com/q"], _adv
         assert _lus == list(_flux) and all(x["adversaire"] == "Athletic Club" for x in _adv)
         assert {x["lien"]: x["source"] for x in _adv}["https://as.com/as-x"] == "AS"
-        _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_club_a/"] = [_as[2]]
+        _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/"] = [_as[2]]
         g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
         _cx = sqlite3.connect(Path(_tmp) / "a.db")
         _pannes = [r[0] for r in _cx.execute("SELECT envoi FROM echecs")]
