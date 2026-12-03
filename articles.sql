@@ -98,7 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
-INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',9,80689,4570);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14068,6 +14068,13 @@ INSERT INTO "articles" VALUES(1216,'2026-12-03T15:05:33','actus','ميلان ي�
 من جهته، نقل موقع «مانيجينغ مدريد» عن فابريزيو رومانو أن إندريك حسم اختياره لميلان إن سمح له ريال مدريد بالرحيل. وبحسب الخبر، يتمتع اللاعب بعلاقة ممتازة مع مورينيو الذي يريد بقاء الجميع، لكنه يريد اللعب أكثر.
 
 ويبقى القرار بيد فلورنتينو بيريز ومورينيو، وكان المدرب البرتغالي قال سابقًا عن سوق يناير: «لا أريد أحدًا، لا للدخول ولا للخروج».','Sergio Bojart','سيرجيو بوجارت','Cadena SER','es','https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','info','["endrick", "mourinho", "florentino"]','','','','ميلان يعرض على إندريك القميص رقم 10 و60 مليون يورو مع بند إعادة شراء لريال مدريد','[{"valeur": "60 م€", "libelle": "عرض ميلان مع المتغيرات"}, {"valeur": "70 م€", "libelle": "القيمة التقديرية للصفقة"}, {"valeur": "10", "libelle": "رقم القميص المعروض على إندريك"}]','{"fr": "Le Milan offre le numéro 10 à Endrick, avec une clause de rachat pour le Real", "en": "Milan offer Endrick the number 10 shirt, with a buy-back clause for Real Madrid", "es": "El Milan le ofrece a Endrick el dorsal 10 y una cláusula de recompra para el Madrid"}','https://cadenaser.com/resizer/v2/4ZNPL26WLBBP3PRX4AH277ANLY.jpg?auth=da5de81a11a08c889a4c4837acf5ebed3f9b94d5d2fedb1643bfde159a2c118c&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1217,'2026-12-03T15:52:03','actus','والد كورتوا يسترد دراجاته الأربع بعد أسبوعين من السرقة','عثرت الشرطة الهولندية على الدراجات في ماستريخت، وتبلغ قيمتها نحو 30 ألف يورو. لكنّ إحداها تحمل ذكرى لقب بلجيكي قديم.','استعاد تيري كورتوا، والد حارس ريال مدريد تيبو كورتوا، دراجاته الهوائية الأربع الفاخرة التي سُرقت قبل أسبوعين في بلجيكا، بحسب «إل إسبانيول» التي نقلت الخبر عن التلفزيون الإقليمي البلجيكي «تي في ليمبورغ». عثرت عليها الشرطة الهولندية خلال تفتيش منزل في مدينة ماستريخت جنوب هولندا، وتبلغ قيمتها نحو 30 ألف يورو.
+
+وقعت السرقة ليلة 18 إلى 19 نوفمبر في موقف السيارات التابع للمبنى الذي يقيم فيه الأب. وبعد تقديم البلاغ، نشر تيري صور الدراجات على مواقع التواصل لعل أحدًا يدلّ عليها. وحسب ما ذكرت القناة، جرت العملية بتعاون بين الشرطتين البلجيكية والهولندية، وانتهت بعدة اعتقالات، دون كشف هوية الموقوفين أو تفاصيل أخرى.
+
+تضم الدراجات المستردة اثنتين من طراز «بيناريلو X3»، ودراجة «تريك ماداون SLR 9»، ودراجة «ريدلي نواه فاست». والأخيرة استخدمها الدراجي الدنماركي ويليام بلوم ليفي من فريق «أونو-إكس موبيليتي» في موسم 2025.
+
+كان الأب قد قال بعد السرقة إن إحدى الدراجات تعود إلى عام 2011، حين فاز ابنه بالدوري البلجيكي مع جينك، وهو من أوائل ألقابه الكبرى.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','El padre de Thibaut Courtois recupera las cuatro bicicletas de alta gama valoradas en 30.000 euros que le habían robado','info','["courtois"]','','','','استعاد والد كورتوا دراجاته الأربع المسروقة، وقيمتها نحو 30 ألف يورو، بعد العثور عليها في ماستريخت الهولندية','[{"valeur": "30 000 €", "libelle": "قيمة الدراجات الأربع"}, {"valeur": "4", "libelle": "دراجات فاخرة جرى استردادها"}]','{"fr": "Le père de Courtois récupère les quatre vélos volés, d''une valeur de 30 000 euros", "en": "Courtois'' father recovers his four stolen bikes worth 30,000 euros", "es": "El padre de Courtois recupera las cuatro bicicletas robadas valoradas en 30.000 euros"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11417228.jpg?p=f:jpeg/w:1706/h:960&h=fuh08h3O','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14804,6 +14811,7 @@ INSERT INTO "decisions" VALUES(723,'2026-12-03T15:16:52','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(724,'2026-12-03T15:26:08','POST_MATCH_24H','https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','AS','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',5);
 INSERT INTO "decisions" VALUES(725,'2026-12-03T15:31:34','POST_MATCH_24H','https://www.footmercato.net/a1722434373627191635-jt-foot-mercato-terrible-coup-dur-pour-le-barca','Foot Mercato','JT Foot Mercato : terrible coup dur pour le Barça',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(726,'2026-12-03T15:51:20','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/cambio-rol-carreras-dumfries-ser-titulares-con-mourinho-no-superar-1000-minutos-entre-dos_347398_102.html','Defensa Central','El cambio de rol de Carreras y Dumfries: de ser titulares con Mourinho a no superar los 1.000 minutos entre los dos','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(727,'2026-12-03T15:56:14','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','El Español','El padre de Thibaut Courtois recupera las cuatro bicicletas de alta gama valoradas en 30.000 euros que le habían robado','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15724,6 +15732,7 @@ INSERT INTO "liens_x" VALUES('12382174','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12383565','https://x.com/ElMadridistAlaa/status/2128490029374976486','2026-12-03T14:02:23.557Z');
 INSERT INTO "liens_x" VALUES('12385216','https://x.com/ElMadridistAlaa/status/2128502581588836407','2026-12-03T14:52:16.136Z');
 INSERT INTO "liens_x" VALUES('12385717','https://x.com/ElMadridistAlaa/status/2128507539260338256','2026-12-03T15:11:58.112Z');
+INSERT INTO "liens_x" VALUES('12386671','https://x.com/ElMadridistAlaa/status/2128518801524392042','2026-12-03T15:56:43.206Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16555,6 +16564,7 @@ INSERT INTO "page_facebook" VALUES(1211,'2026-12-03T13:02:28','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1214,'2026-12-03T14:02:24','1443899325477551_122118902739544862');
 INSERT INTO "page_facebook" VALUES(1215,'2026-12-03T14:52:19','1443899325477551_122118916413544862');
 INSERT INTO "page_facebook" VALUES(1216,'2026-12-03T15:11:59','1443899325477551_122118920709544862');
+INSERT INTO "page_facebook" VALUES(1217,'2026-12-03T15:56:46','1443899325477551_122118942339544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38706,6 +38716,16 @@ INSERT INTO "posts" VALUES(1216,'🔄 ميركاتو | كادينا سير | م�
 
 #إندريك #ريال_مدريد','✍️ سيرجيو بوجارت | Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','immédiat','2026-12-03T15:11:46','12385717','2026-12-03T15:11:56');
+INSERT INTO "posts" VALUES(1217,'📰 خبر | إل إسبانيول | والد كورتوا يستعيد دراجاته الأربع المسروقة
+
+عثرت الشرطة الهولندية عليها في ماستريخت، وقيمتها نحو 30 ألف يورو. سُرقت من مرأب منزل الأب ليلة 18 إلى 19 نوفمبر في بلجيكا.
+
+جرى العثور عليها خلال تفتيش منزل بتعاون بين شرطتي بلجيكا وهولندا. وحسب ما ذكر تلفزيون «تي في ليمبورغ»، انتهت العملية بعدة اعتقالات دون كشف هوية الموقوفين.
+
+لكنّ القيمة المادية ليست كل شيء. فإحدى الدراجات تعود إلى عام 2011، حين فاز تيبو كورتوا بالدوري البلجيكي مع جينك، وكان الأب قد قال إنها تحمل له ذكرى خاصة.
+
+#ريال_مدريد','📰 El Español
+🔗 المصدر: https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','immédiat','2026-12-03T15:56:35','12386671','2026-12-03T15:56:41');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41654,4 +41674,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/03/lucas-castro-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','2026-12-03T15:26:15');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1722434373627191635-jt-foot-mercato-terrible-coup-dur-pour-le-barca','JT Foot Mercato : terrible coup dur pour le Barça','2026-12-03T15:31:34');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cambio-rol-carreras-dumfries-ser-titulares-con-mourinho-no-superar-1000-minutos-entre-dos_347398_102.html','El cambio de rol de Carreras y Dumfries: de ser titulares con Mourinho a no superar los 1.000 minutos entre los dos','2026-12-03T15:51:20');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261203/padre-thibaut-courtois-recupera-bicicletas-alta-gama-valoradas-euros-robado/1003744482835_0.html','El padre de Thibaut Courtois recupera las cuatro bicicletas de alta gama valoradas en 30.000 euros que le habían robado','2026-12-03T15:56:35');
 COMMIT;
