@@ -95,7 +95,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
 INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
-INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',4,43098,6118);
+INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',6,67978,9568);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14017,6 +14017,11 @@ INSERT INTO "articles" VALUES(1208,'2026-12-03T12:14:16','tactique','غولر ي
 في نظر رودريغيز، مورينيو وجد الوصفة. فقد أشرك غولر أكثر من مرة على الجناح الأيمن، ومن هناك يمرّر الكرات البينية ويسدد ويغيّر اتجاه اللعب، دون أن يكون جناحًا تقليديًا. وهذه الحرية في الحركة تسمح لبيلينغهام بالظهور في مناطق أكثر مركزية، فيصل إلى منطقة الجزاء ويباغت المدافعين.
 
 ويستشهد الكاتب بمباراة ريال سوسيداد، حيث غاب بيلينغهام بسبب عقوبة أثارت غضبًا كبيرًا داخل أروقة النادي. لعب غولر خلف المهاجم وسجّل هدفًا وصنع هدفين، أي شارك في ثلاثة من أهداف الفريق الأربعة. ويخلص إلى أن التشكيلة تملك بدائل قوية، وأن المدرب البرتغالي عرف كيف يجعل اللاعبين يلعبان معًا بأفضل صورة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','resume','["guler", "bellingham", "mourinho"]','','','','غولر يصنع خمس فرص كل 90 دقيقة مقابل 2.4 لبيلينغهام، ويتصدر الليغا وهو يلعب من اليمين','[{"valeur": "54", "libelle": "فرصة صنعها غولر في الليغا"}, {"valeur": "5", "libelle": "فرص كل 90 دقيقة لغولر"}, {"valeur": "30", "libelle": "فرصة صنعها بيلينغهام"}]','{"fr": "Güler crée presque deux fois plus d''occasions que Bellingham en Liga", "en": "Güler creates almost twice as many chances as Bellingham in LaLiga", "es": "Güler genera casi el doble de ocasiones que Bellingham en LaLiga"}','https://defensacentral.com/uploads/s1/52/00/40/5/arda-gueler-real-madrid-bellingham-estadisticas.jpeg','[]');
+INSERT INTO "articles" VALUES(1209,'2026-12-03T12:30:50','tactique','غولر لا يفرض نفسه بالقوة بل يغيّر نظرتنا إلى الملعب','مقال مدريدي يستعين بالشاعر ت. س. إليوت ليشرح لماذا يمنح أردا غولر المشجعين شعورًا بالطمأنينة، وما الذي ينتظره من مورينيو.','يفتتح مقال في موقع «لا غالرنا» بمشهد من سان سباستيان: الكاميرا على وجه أردا غولر الجامد قبل تنفيذ الركلة الحرة، وخلف الكاتب صوت مشجع معادٍ يسخر من اللاعب ويشبّهه ببيلي إليوت. ثم جاءت تسديدة اليسرى، وساد الصمت الذي يحتفل به المدريديون في لحظات العدالة القليلة.
+
+في نظر الكاتب، لا يحب الجمهور غولر لأنه يُسكت السخفاء فقط، فهذه مهمة ينافسه عليها ديوماندي أيضًا. هناك سبب آخر: وجه فتى وسط وجوه صارمة يوقظ غريزة الحماية. ويستحضر الكاتب عند رؤيته الشاعر ت. س. إليوت، لأن غولر لا يحتاج إلى القوة البدنية ليُلاحَظ. بعض اللاعبين يملؤون الملعب، وبعضهم مثله يغيّرون الطريقة التي نرى بها الملعب. وسط منظومة من التغطيات والآليات الجاهزة، يخلط الأوراق ويوزعها من جديد بتمريرة بينية أو تسديدة تعيد ضبط المسافة بين الممكن والمستحيل.
+
+يقرّ الكاتب بأن المتشككين، وقد قلّ عددهم، يرون أن أمامه العمل الأقل رومانسية: أن يحافظ طوال تسعين دقيقة على ما تنتجه موهبته في لحظة. أما أنصاره فيراهنون على أن مورينيو إن لم يتردد معه، فسيحوّل الجمال من حدث عابر إلى طريقة لعب. وتوقعه الأخير: حين يوشك ريال مدريد على الانهيار أمام خصومه، سيكون غولر من يسنده. «ما دام غولر في الملعب، فستكون هناك ليغا».','','','La Galerna','es','https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','El reino improbable de Arda Güler','resume','["guler", "mourinho", "diomande"]','','','','ما دام غولر في الملعب فستكون هناك ليغا، وهو من سيسند ريال مدريد حين يوشك على الانهيار','[]','{"fr": "Güler ne s''impose pas par la force, il change notre regard sur le terrain", "en": "Güler doesn''t impose himself by force, he changes how we see the pitch", "es": "Güler no se impone por la fuerza, cambia cómo vemos el campo"}','https://www.lagalerna.com/wp-content/uploads/2026/09/guler.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14727,6 +14732,8 @@ INSERT INTO "decisions" VALUES(699,'2026-12-03T11:16:23','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(700,'2026-12-03T11:51:27','POST_MATCH_24H','https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','AS','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 INSERT INTO "decisions" VALUES(701,'2026-12-03T12:06:01','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','El Mundo','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(702,'2026-12-03T12:21:10','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Defensa Central','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(703,'2026-12-03T12:31:33','POST_MATCH_24H','https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','La Galerna','El reino improbable de Arda Güler','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(704,'2026-12-03T12:31:33','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Cadena SER','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','info',2,1,2,1,0,2,'PUBLISH','information (importance 2, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38501,6 +38508,20 @@ INSERT INTO "posts" VALUES(1208,'🧠 قراءة | أليكسيس رودريغي
 
 يخلص رودريغيز إلى أن الفريق يملك بدائل قوية، وأن مورينيو عرف كيف يجعل الاثنين يلعبان معًا بأفضل صورة.','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','file','2026-12-03T12:21:35','12380918','2026-12-03T12:21:42');
+INSERT INTO "posts" VALUES(1209,'🧠 قراءة | لا غالرنا | «ما دام غولر في الملعب، فستكون هناك ليغا»
+
+مقال مدريدي يبدأ من ركلة حرة في سان سباستيان وصوت معادٍ سخر من غولر قبل أن تسكته التسديدة.
+
+يرى المقال أن غولر لا يحتاج إلى القوة البدنية ليفرض نفسه. بعض اللاعبين يملؤون الملعب، وهو يغيّر الطريقة التي نرى بها الملعب.
+
+وسط منظومة من التغطيات والآليات الجاهزة، يخلط الأوراق بتمريرة بينية أو تسديدة تعيد ضبط المسافة بين الممكن والمستحيل.
+
+لكن المتشككين، وقد قلّ عددهم، يقولون إن أمامه العمل الأصعب: أن يحافظ طوال تسعين دقيقة على ما تنتجه موهبته في لحظة.
+
+والرهان هنا على مورينيو: إن لم يتردد معه، سيتحول الجمال من حدث عابر إلى طريقة لعب.
+
+وتوقع المقال أن يكون غولر من يسند الفريق حين يوشك على الانهيار: «ما دام غولر في الملعب، فستكون هناك ليغا».','📰 La Galerna
+🔗 المصدر: https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','file','2026-12-03T12:32:03','12381088','2026-12-03T12:32:11');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41425,4 +41446,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/arda-guler-r
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/tevez-tenia-precontrato-con-el-madrid-pero-se-cayo-f202612-n/','Tevez: “Tenía precontrato con el Madrid, pero se cayó”','2026-12-03T11:51:48');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/03/6b115152fdddffc6058b459d.html','La estricta dieta de Bellingham para mantener su físico: cuatro comidas al día, tres tentempiés y nueve horas de sueño','2026-12-03T12:06:28');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-genera-casi-doble-oportunidades-bellingham-aunque-juegue-escorado-derecha_347393_102.html','Arda Güler genera casi el doble de oportunidades que Bellingham aunque juegue escorado a la derecha','2026-12-03T12:21:35');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-reino-improbable-de-arda-guler/','El reino improbable de Arda Güler','2026-12-03T12:32:03');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/endrick-ya-ha-comunicado-su-decision-quiere-dejar-el-real-madrid-en-enero-y-unirse-a-un-equipo-que-crea-en-el-como-es-el-ac-milan-cadena-ser/','Endrick ya ha comunicado su decisión: "Quiere dejar el Real Madrid en enero y unirse a un equipo que crea en él, como es el AC Milan"','2026-12-03T12:32:03');
 COMMIT;
