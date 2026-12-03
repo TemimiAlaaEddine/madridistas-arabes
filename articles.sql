@@ -38999,7 +38999,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2026-12-04','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-03T21:51:19');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-03T22:11:09');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
