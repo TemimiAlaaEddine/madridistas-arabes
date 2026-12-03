@@ -87,7 +87,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',9,75654,4597);
 INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',4,31162,3781);
 INSERT INTO "appels_claude" VALUES('2026-12-03T01','sonnet',2,19640,3643);
 INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
-INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',2,20213,3126);
+INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13894,6 +13894,11 @@ INSERT INTO "articles" VALUES(1189,'2026-12-02T20:41:33','actus','ماتازار
 وعن البطاقات الصفراء قال إنها جاءت بسهولة وبسرعة، لكنه وصف ذلك بأنه رأي شخصي، ولم يجد ما ينتقده في أداء الحكم.
 
 وعن سلسلة الهزائم الأربع قال إن اللاعبين هادئون ومركّزون، وإنهم دخلوا المباراة بتوتر زائد ورغبة مفرطة جعلت هجومهم متردّدًا. ثم عدّد المباريات الخمس المقبلة: فياريال يوم السبت، ثم تورينسي في الدوري الأوروبي، ثم خيتافي على أرضه، ثم الكأس، ثم برشلونة. وأكد أن مجموعته متماسكة، وأن بعض اللاعبين غير راضين عن قلة مشاركتهم، وهذا أمر طبيعي في رأيه.','Marta Gonzalo','مارتا غونثالو','AS','es','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info','[]','','','','ماتازارو غير قلق بعد الخسارة 0-4 أمام ريال مدريد، ويرى أن فريقه يملك شخصية قوية','[{"valeur": "0-4", "libelle": "نتيجة ريال سوسيداد أمام ريال مدريد"}, {"valeur": "4", "libelle": "هزائم متتالية لريال سوسيداد"}]','{"fr": "Matarazzo après le 0-4 : « Je ne suis pas inquiet, cette équipe a un caractère incroyable »", "en": "Matarazzo after the 0-4 loss: \"I''m not worried, this team has incredible character\"", "es": "Matarazzo tras el 0-4: «No estoy preocupado, este equipo tiene un carácter increíble»"}','https://img.asmedia.epimg.net/resizer/v2/NJ3AIGDSTVOWBG3ZSU6TC5EWDY.jpg?auth=12f576b432050992cfb642c5abdb7c48226fcbb4fd66314da419f796d16a2fc3&width=1472&height=828&focal=2553%2C936','[]');
+INSERT INTO "articles" VALUES(1190,'2026-12-02T22:33:09','tactique','مبابي ليس وحده: غولر وديوماندي وفينيسيوس يرفعون سقف الملكي','لم يسجّل مبابي في أنويتا، ومع ذلك خرج ريال مدريد بأربعة أهداف. فمن حمل الفريق بعد السقوط أمام ألافيس؟','لم يسجّل مبابي في أنويتا، ومع ذلك فاز ريال مدريد على ريال سوسيداد برباعية نظيفة مساء الأربعاء. من هذه الفكرة ينطلق داميان ديغور في «ليكيب»: الفريق الملكي لا يعيش على نجمه الفرنسي وحده، وما جرى في سان سيباستيان يثبت ذلك.
+
+يذكّر ديغور بأن هذا الفوز السهل جاء بعد أربعة أيام فقط من الخسارة المفاجئة أمام ألافيس (1-2) يوم السبت. وفي نظره، جاء الرد من اللاعبين الذين يحيطون بمبابي: أردا غولر ويان ديوماندي وفينيسيوس، وقد قدّم الثلاثة مباراة لامعة.
+
+ويرى أن هذا الحضور يكشف عمق الموارد التي يملكها ريال مدريد. وبحسبه، فإن فريقًا يجد الحلول عند أكثر من لاعب يستطيع أن يطمح إلى الأهداف الكبرى، حتى في ليلة لا يسجّل فيها مبابي.','Damien Degorre','داميان ديغور','L''Equipe','fr','https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut','resume','["mbappe", "guler", "diomande", "vinicius"]','','','','الفريق الملكي لا يعيش على مبابي وحده، فحوله لاعبون قادرون على حمل المباراة','[]','{"fr": "Mbappé n''est pas seul : Güler, Diomandé et Vinicius portent le Real à Anoeta", "en": "Mbappé is not alone: Güler, Diomandé and Vinicius lift Real Madrid at Anoeta", "es": "Mbappé no está solo: Güler, Diomandé y Vinicius llevan al Madrid en Anoeta"}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT);
@@ -14562,8 +14567,9 @@ INSERT INTO "decisions" VALUES(662,'2026-12-03T00:21:18','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(663,'2026-12-03T00:51:17','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/esta-creando-un-relato-por-si-el-barca-gana-laliga-las-claves-de-la-estrategia-de-mourinho-para-presionar-a-los-arbitros-cadena-ser/','Cadena SER','"Está creando un relato por si el Barça gana LaLiga": las claves de la estrategia de Mourinho para presionar a los árbitros','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(664,'2026-12-03T01:31:26','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','Managing Madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde');
 INSERT INTO "decisions" VALUES(665,'2026-12-03T04:31:31','POST_MATCH_24H','https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','AS','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · déclaration de l''adversaire (Real Sociedad)','garde');
+INSERT INTO "decisions" VALUES(666,'2026-12-03T04:41:46','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-03/el-extrano-placer-de-aplaudir-a-mbappe.html','El País','El extraño placer de aplaudir a Mbappé','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',1,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',0);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',2,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',0);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -14657,6 +14663,7 @@ INSERT INTO "faits" VALUES(89,1180,'2026-12-02T21:06:26','Le 1er décembre 2026 
 INSERT INTO "faits" VALUES(90,1181,'2026-12-02T21:21:44','Arda Güler a marqué sur coup franc direct à Saint-Sébastien (0-3 contre la Real Sociedad), mettant fin à 129 matchs de Liga sans but de coup franc direct pour le Real, depuis Rodrygo à Séville le 27 m');
 INSERT INTO "faits" VALUES(91,1183,'2026-12-02T21:42:38','Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club.');
 INSERT INTO "faits" VALUES(92,1186,'2026-12-02T22:51:29','Le 1er décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta (buts de Camavinga, Rüdiger, Vinicius et Güler) et compte 36 points.');
+INSERT INTO "faits" VALUES(93,1190,'2026-12-03T04:42:09','Real Sociedad 0-4 Real Madrid en Liga, le 2 décembre 2026, quatre jours après la défaite 1-2 contre Alavés.');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -37997,6 +38004,18 @@ INSERT INTO "posts" VALUES(1189,'🗣️ ريال سوسيداد | ماتازا�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ مارتا غونثالو | AS
 🔗 المصدر: https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','immédiat','2026-12-03T04:31:55','12371954','2026-12-03T04:32:01');
+INSERT INTO "posts" VALUES(1190,'🧠 قراءة | داميان ديغور - ليكيب | مبابي لم يسجّل في أنويتا والملكي فاز 4-0
+
+بعد خسارة ألافيس بأربعة أيام، جاء الرد من غولر وديوماندي وفينيسيوس.
+
+يبدأ ديغور من فكرة بسيطة: ريال مدريد لا يعيش على مبابي وحده. فالفوز برباعية على ريال سوسيداد جاء من دون هدف للنجم الفرنسي.
+
+لكن في نظره، المهم أن اللاعبين المحيطين به قدّموا مباراة لامعة، وهذا ما يكشف عمق الموارد المتاحة للفريق.
+
+ويذهب أبعد من ذلك: فريق يجد الحلول عند أكثر من لاعب يستطيع أن يطمح إلى الأهداف الكبرى.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ داميان ديغور | L''Equipe
+🔗 المصدر: https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','file','2026-12-03T04:42:09','12372082','2026-12-03T04:42:17');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -40883,4 +40902,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/esta-creando
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116225/top-10-players-real-sociedad-0-4-real-madrid','TOP 10 PLAYERS: Real Sociedad 0–4 Real Madrid','2026-12-03T01:31:54');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-relance-avec-la-maniere-face-a-la-real-sociedad-camavinga-buteur/1748033#at_medium=RSS_feeds','Le Real Madrid se relance avec la manière face à la Real Sociedad, Camavinga buteur','2026-12-03T02:01:34');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/matarazzo-no-estoy-preocupado-porque-este-equipo-tiene-un-caracter-increible-f202612-n/','Matarazzo: “No estoy preocupado porque este equipo tiene un carácter increíble”','2026-12-03T04:31:55');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut','2026-12-03T04:42:09');
 COMMIT;
