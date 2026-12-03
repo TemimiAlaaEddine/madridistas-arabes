@@ -102,7 +102,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',11,103372,7072);
 INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
 INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',2,14576,135);
 INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
-INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',1,7446,242);
+INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',2,14841,246);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14846,6 +14846,7 @@ INSERT INTO "decisions" VALUES(732,'2026-12-03T18:01:53','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(733,'2026-12-03T18:01:53','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','Defensa Central','Mourinho mejora a Simeone: el Real Madrid ya es el equipo que menos encaja de la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(734,'2026-12-03T18:46:49','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','L''Equipe','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(735,'2026-12-03T19:06:45','POST_MATCH_24H','https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Trivela','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(736,'2026-12-03T19:11:09','POST_MATCH_24H','https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Foot Mercato','Milan : Kaka a tout fait pour Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41775,4 +41776,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/analisis-diomand
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-mejora-simeone-real-madrid-ya-es-equipo-menos-encaja-liga_347401_102.html','Mourinho mejora a Simeone: el Real Madrid ya es el equipo que menos encaja de la Liga','2026-12-03T18:02:34');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-aurait-annonce-a-jose-mourinho-qu-il-souhaiterait-quitter-le-real-madrid-des-le-mercato-d-hiver/1748273#at_medium=RSS_feeds','Endrick aurait annoncé à José Mourinho qu''il souhaiterait quitter le Real Madrid dès le mercato d''hiver','2026-12-03T18:46:49');
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/endrick-quer-sair-real-madrid-preferencia-milan-grande-acerto-brasileiro/','Endrick fora do Real Madrid? Por que preferência pelo Milan é grande acerto do brasileiro','2026-12-03T19:06:45');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a9034112805650855172-milan-lintervention-de-kaka-dans-le-dossier-endrick-se-confirme','Milan : Kaka a tout fait pour Endrick','2026-12-03T19:11:09');
 COMMIT;
