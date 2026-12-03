@@ -265,9 +265,12 @@ Pour chaque article gardé, note de 0 à 3, sans complaisance (la plupart des ar
 - "interet" : envie d'un supporter arabe du Real de le lire (0 aucune, 3 sujet dont tout le monde parle) ;
 - "urgence" : perd-il sa valeur s'il attend quelques heures ? (0 non, 3 oui, ex. composition officielle, résultat) ;
 et "confirme" : false si l'information n'est qu'une rumeur ou au conditionnel, sinon true.
-Pour une opinion seulement, ajoute "score" de 0 à 10 : ce qu'un supporter qui analyse peut en tirer pour prendre position (0-2 redite ou simple compte rendu, 3-4 sujet déjà vu sans angle neuf, 5-6 avis argumenté ou angle propre, 7-8 thèse forte, analyse tactique ou chiffres inédits, 9-10 exclusivité ou texte qui fera débat) ; un sujet déjà publié n'est pas une redite si l'article y porte un regard propre ; sers-toi de toute l'échelle.
+Ajoute aussi "score" de 0 à 10, en te servant de toute l'échelle :
+- pour une opinion : ce qu'un supporter qui analyse peut en tirer pour prendre position (0-2 redite ou simple compte rendu, 3-4 sujet déjà vu sans angle neuf, 5-6 avis argumenté ou angle propre, 7-8 thèse forte, analyse tactique ou chiffres inédits, 9-10 exclusivité ou texte qui fera débat) ; un sujet déjà publié n'est pas une redite si l'article y porte un regard propre ;
+- pour une info : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, 7-8 nouvelle importante : blessure d'un titulaire, décision du club, 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
+Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6}}]
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]
 
 DÉJÀ PUBLIÉ
 {deja}
@@ -604,6 +607,7 @@ def declarations_adversaire(utc=None, chemin=DB):
                          f"{CONFIG.get('marca_equipes', {}).get(club) or plat(club).replace(' ', '-')}.xml",
                 "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/"
                       f"{CONFIG.get('as_equipes', {}).get(club) or plat(club).replace(' ', '_') + '_a'}/"}
+        frais = {}
         for source, url in flux.items():
             try:
                 entrees = feedparser.parse(url).entries
@@ -611,11 +615,14 @@ def declarations_adversaire(utc=None, chemin=DB):
                 print(f"  ! flux {source} de {club} illisible ({err})")
                 continue
             dates = [calendar.timegm(p) for x in entrees if (p := x.get("published_parsed") or x.get("updated_parsed"))]
-            # flux figé ou vide : signalé au tableau de bord (table echecs), effacé dès qu'il reprend
-            threads.noter(con, f"Flux {source} de {club}", None if dates and time.time() - max(dates) < 7 * 86400 else
+            frais[source] = bool(dates) and time.time() - max(dates) < 7 * 86400
+            sortie += [it for it in (article_adversaire(x, club, coup_envoi, source) for x in entrees) if it and not deja_vu(con, it["cle"])]
+        # flux figé ou vide : signalé au tableau de bord (table echecs), effacé dès qu'il reprend ;
+        # Marca figé n'est pas signalé quand AS tourne (3 déc. : flux Real Sociedad, Atlético, Barça abandonnés par Marca)
+        for source, ok in frais.items():
+            threads.noter(con, f"Flux {source} de {club}", None if ok or (source == "Marca" and frais.get("AS")) else
                           "aucun article depuis plus de 7 jours : déclarations de l'adversaire manquées (corriger l'adresse dans config.json, "
                           f"{'marca_equipes' if source == 'Marca' else 'as_equipes'})")
-            sortie += [it for it in (article_adversaire(x, club, coup_envoi, source) for x in entrees) if it and not deja_vu(con, it["cle"])]
     con.close()
     return sortie
 

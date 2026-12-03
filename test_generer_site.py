@@ -1316,6 +1316,19 @@ with tempfile.TemporaryDirectory() as _tmp:
         _pannes = [r[0] for r in _cx.execute("SELECT envoi FROM echecs")]
         _cx.close()
         assert _pannes == ["Flux AS de Athletic Club"], _pannes
+        # Marca figé, AS vivant : rien au tableau de bord ; les deux figés : les deux signalés
+        _flux["https://e00-marca.uecdn.es/rss/futbol/athletic.xml"] = [_as[2]]
+        _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/"] = [_as[0]]
+        g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
+        _cx = sqlite3.connect(Path(_tmp) / "a.db")
+        assert [r[0] for r in _cx.execute("SELECT envoi FROM echecs")] == []
+        _cx.close()
+        _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/"] = [_as[2]]
+        g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
+        _cx = sqlite3.connect(Path(_tmp) / "a.db")
+        assert sorted(r[0] for r in _cx.execute("SELECT envoi FROM echecs")) == ["Flux AS de Athletic Club", "Flux Marca de Athletic Club"]
+        _cx.close()
+        _flux["https://e00-marca.uecdn.es/rss/futbol/athletic.xml"] = _entrees
         assert g.declarations_adversaire(_maint + timedelta(hours=30), Path(_tmp) / "a.db") == [], "plus de 24 h après le match"
         # déclarations des joueurs (2 déc.) : interviews retranscrites dans les directs du match, orateur sûr seulement
         _apres = _ko + timedelta(hours=2)
