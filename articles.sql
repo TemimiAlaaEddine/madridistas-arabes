@@ -103,6 +103,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T16','sonnet',2,23810,5591);
 INSERT INTO "appels_claude" VALUES('2026-12-03T17','sonnet',2,14576,135);
 INSERT INTO "appels_claude" VALUES('2026-12-03T18','sonnet',3,31173,5653);
 INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
+INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14116,6 +14117,11 @@ INSERT INTO "articles" VALUES(1224,'2026-12-03T19:30:00','debats','موريني�
 في دوري الأبطال يملك الريال 15 نقطة، وبحسب الكاتب يستطيع تحمّل خطأ في الإمارات والبقاء ضمن الثمانية الأوائل، إذا فاز على لاسك وشاختار وبلغ 21 نقطة. أما في الدوري فالوضع مختلف: 36 نقطة مقابل 42 لبرشلونة، الذي فاز على أتلتيكو مدريد 2-1. ويرى الكاتب أن مورينيو يعتبر أن فريقًا فاز بكل شيء باستثناء الكلاسيكو لا يسمح بتعثر جديد، ولهذا تصبح مباراة سان ماميس أهم، وتبدو مباراة أرسنال هي التي يمكن التفريط فيها.
 
 أتلتيك ثامن في الترتيب ويغيب عنه غوركا غورويثا ومارون سانادي وداني فيفيان، بينما تعادل أرسنال أربع مرات متتالية وخرج من كأس الرابطة في أكتوبر. وسيعود بيلينغهام بعد غيابه عن أنويتا بسبب الطرد أمام ألافيس. أما مورينيو فعاد للحديث عن «القطط المختبئة» ليندد بحملة تريد، بحسبه، كسر سلسلة الانتصارات.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','resume','["mourinho", "bellingham"]','','','','إذا كان لا بد من تعثر في أحد المشوارين، فالأقرب أن يكون أمام أرسنال','[{"valeur": "15", "libelle": "نقطة للريال في دوري الأبطال"}, {"valeur": "36", "libelle": "نقطة للريال في الدوري"}, {"valeur": "42", "libelle": "نقطة لبرشلونة في الصدارة"}]','{"fr": "Mourinho priorise l''Athletic sur Arsenal : la Liga ne permet plus de faux pas", "en": "Mourinho puts Athletic ahead of Arsenal: no room for another league slip", "es": "Mourinho prioriza al Athletic sobre el Arsenal: en Liga no hay margen"}','https://defensacentral.com/uploads/s1/52/00/82/6/jose-mourinho-explica-jugadores.jpeg','[]');
+INSERT INTO "articles" VALUES(1225,'2026-12-03T20:00:00','tactique','فينيسيوس ليس أكثر من يخسر الكرة، وإبراهيم الأعلى معدلًا','في مجموع الليغا يسبق أربعة لاعبين البرازيلي في خسارة الكرة، لكن الترتيب ينقلب حين تُحسب الخسارات بالدقائق.','لا يتصدر فينيسيوس قائمة لاعبي ريال مدريد الأكثر خسارة للكرة، خلافًا لما يظنه كثيرون. هذا ما يستخلصه أليكسيس رودريغيز في «ديفينسا سنترال» من أرقام StatsHub: ففي مجموع الليغا يتقدم مبابي وديوماندي وبيلينغهام وغولر على البرازيلي. وفي نظره، تتيح هذه المقارنة قراءة هفوات الهجوم الملكي دون تحميلها للاعب واحد.
+
+يتغير الترتيب عندما تُقاس الأرقام بالدقائق. هنا يملك إبراهيم أعلى معدل في الفريق، بنحو ثلاث خسارات كل 90 دقيقة. يوضح رودريغيز أن ذلك لا يعني أنه يضيّع ثلاث كرات في كل مباراة، لكنه رقم لا يصبّ في صالحه. فالمجموع وحده لا يصلح للمقارنة بين لاعبين نالوا فرصًا ودقائق متفاوتة.
+
+ويذهب أبعد من ذلك: الخسارة تحتاج إلى سياق. فاستلام الكرة وظهر اللاعب للمرمى بين الخطوط، أو التقدم بها نحو المنطقة، أو محاولة تجاوز مدافع، كلها مواقف تعرّض صاحبها لفقدانها. والأهم عنده أين ومتى تقع الخسارة، وهو ما يهم مورينيو أكثر من غيره، فخسارة قرب منطقة الخصم لا تكلّف ما تكلّفه خسارة تمنحه انطلاقة مرتدة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','Mbappé, Diomande, Bellingham y Arda Güler pierden más balones que Vinicius: Brahim tiene la media más alta','resume','["vinicius", "brahim", "mbappe", "diomande", "bellingham", "guler", "mourinho"]','','','','فينيسيوس ليس أكثر لاعبي ريال مدريد خسارة للكرة، فمبابي وديوماندي وبيلينغهام وغولر يسبقونه في مجموع الليغا','[]','{"fr": "Vinicius n''est pas le joueur du Real qui perd le plus de ballons, Brahim a la moyenne la plus élevée", "en": "Vinicius is not Real Madrid''s biggest ball loser, Brahim has the highest average", "es": "Vinicius no es quien más balones pierde en el Madrid, Brahim tiene la media más alta"}','https://defensacentral.com/uploads/s1/52/01/16/4/vinicius-brahim-perdidas-datos.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14867,6 +14873,7 @@ INSERT INTO "decisions" VALUES(736,'2026-12-03T19:11:09','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(737,'2026-12-03T19:16:14','POST_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Español','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 INSERT INTO "decisions" VALUES(738,'2026-12-03T19:31:23','POST_MATCH_24H','https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','Defensa Central','Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(739,'2026-12-03T19:31:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Defensa Central','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(740,'2026-12-03T20:01:31','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','Defensa Central','Mbappé, Diomande, Bellingham y Arda Güler pierden más balones que Vinicius: Brahim tiene la media más alta','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38886,6 +38893,18 @@ INSERT INTO "posts" VALUES(1224,'🔥 نقاش | كارلوس إيغيراس ك�
 
 ما رأيكم؟ 👇','✍️ كارلوس إيغيراس كاراسكو | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','file','2026-12-03T19:32:18','12391105','2026-12-03T19:32:31');
+INSERT INTO "posts" VALUES(1225,'🧠 قراءة | أليكسيس رودريغيز - ديفينسا سنترال | فينيسيوس ليس أكثر لاعبي ريال مدريد خسارة للكرة
+
+أربعة لاعبين يسبقونه في مجموع الليغا بحسب StatsHub، وإبراهيم يملك أعلى معدل في الفريق.
+
+يتقدم مبابي وديوماندي وبيلينغهام وغولر على البرازيلي في عدد الكرات الضائعة. وفي نظر رودريغيز، تتيح المقارنة قراءة أخطاء الهجوم الملكي دون تحميلها للاعب واحد.
+
+لكن الترتيب يتغير حين تُحسب الخسارات بالدقائق: إبراهيم يخسر الكرة نحو ثلاث مرات كل 90 دقيقة، وهو أعلى معدل في الفريق. ويوضح رودريغيز أن ذلك لا يعني ثلاث كرات في كل مباراة، لكنه رقم لا يخدم اللاعب.
+
+والأهم عنده هو السياق. استلام الكرة وظهر اللاعب للمرمى بين الخطوط، أو التقدم بها نحو المنطقة، أو محاولة تجاوز مدافع، كلها مواقف تعرّض صاحبها لفقدانها.
+
+لهذا يهم مورينيو مكان الخسارة وتوقيتها أكثر من عددها: خسارة قرب منطقة الخصم لا تكلّف ما تكلّفه خسارة تمنحه انطلاقة مرتدة.','✍️ أليكسيس رودريغيز | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','file','2026-12-03T20:01:55','12391577','2026-12-03T20:02:02');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41847,4 +41866,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9034112805650855172-milan
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261203/depor-suma-pandiani-manuel-pablo-nombres-partido-leyendas-real-madrid/1003744483247_0.html','El Dépor suma a Pandiani, Manuel Pablo y otros siete nombres al partido de leyendas contra el Real Madrid','2026-12-03T19:16:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos','2026-12-03T19:32:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen','2026-12-03T19:32:18');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','Mbappé, Diomande, Bellingham y Arda Güler pierden más balones que Vinicius: Brahim tiene la media más alta','2026-12-03T20:01:55');
 COMMIT;
