@@ -98,7 +98,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',5,49018,5475);
 INSERT INTO "appels_claude" VALUES('2026-12-03T12','sonnet',8,92190,12817);
 INSERT INTO "appels_claude" VALUES('2026-12-03T13','sonnet',7,74558,8650);
 INSERT INTO "appels_claude" VALUES('2026-12-03T14','sonnet',6,57892,6686);
-INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',5,45149,3884);
+INSERT INTO "appels_claude" VALUES('2026-12-03T15','sonnet',7,66438,4375);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14801,6 +14801,7 @@ INSERT INTO "decisions" VALUES(720,'2026-12-03T15:06:10','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(721,'2026-12-03T15:11:21','POST_MATCH_24H','https://www.managingmadrid.com/116236/endrick-awaits-real-madrids-approval-for-move-to-ac-milan','Managing Madrid','Endrick awaits Real Madrid’s approval for move to AC Milan','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(722,'2026-12-03T15:11:21','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Cadena SER','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(723,'2026-12-03T15:16:52','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/03/lucas-castro-el-canterano-del-deportivo-que-elimino-al-celta-de-la-copa-del-rey-en-el-momento-del-gol-me-volvi-loco-radio-coruna/','Cadena SER','Lucas Castro, el canterano del Deportivo que eliminó al Celta de la Copa del Rey: "En el momento del gol me volví loco"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(724,'2026-12-03T15:26:08','POST_MATCH_24H','https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','AS','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41648,4 +41649,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/03/corrillo-mourin
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116236/endrick-awaits-real-madrids-approval-for-move-to-ac-milan','Endrick awaits Real Madrid’s approval for move to AC Milan','2026-12-03T15:11:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/un-10-historico-para-endrick-el-milan-le-ofrece-el-dorsal-de-gianni-rivera-primer-italiano-en-ganar-el-balon-de-oro-cadena-ser/','Un ''10'' histórico para Endrick: el Milan le ofrece el dorsal de Gianni Rivera, primer italiano en ganar el Balón de Oro','2026-12-03T15:11:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/03/lucas-castro-el-canterano-del-deportivo-que-elimino-al-celta-de-la-copa-del-rey-en-el-momento-del-gol-me-volvi-loco-radio-coruna/','Lucas Castro, el canterano del Deportivo que eliminó al Celta de la Copa del Rey: "En el momento del gol me volví loco"','2026-12-03T15:16:52');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-quique-a-mourinho-tras-acusarlo-de-dieciochesco-que-lleva-vitoria-horar-aplaudiendo-a-rabiar-f202612-v/','La respuesta de Quique a Mourinho tras acusarlo de dieciochesco que lleva Vitoria horar aplaudiendo a rabiar','2026-12-03T15:26:15');
 COMMIT;
