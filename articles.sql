@@ -14620,6 +14620,8 @@ INSERT INTO "decisions" VALUES(679,'2026-12-03T08:06:07','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(680,'2026-12-03T08:06:07','POST_MATCH_24H','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Turkish Football','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(681,'2026-12-03T08:11:12','POST_MATCH_24H','https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Voetbal International','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
+CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
+INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
