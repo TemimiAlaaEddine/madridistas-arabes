@@ -93,7 +93,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
-INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',3,28081,3850);
+INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',4,43943,7469);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13979,6 +13979,11 @@ INSERT INTO "articles" VALUES(1202,'2026-12-03T09:53:49','tactique','لأول م
 يذكّر دياث بأن مبابي أساسي في المباريات العشرين، ولعب 90 دقيقة في كل منها عدا ثلاث. أمام إشبيلية خرج في الدقيقة 85 والنتيجة 4-1، وأمام لايبزيغ في الدقيقة 88 وبالنتيجة نفسها. أما أمام ريال سوسيداد فكان أبكر خروج، في الدقيقة 83 والفريق متقدم 4-0. والجديد أنه غادر هذه المرة دون أن يسجل أو يصنع، بعدما سجل ثنائية أمام إشبيلية وهدفًا مع تمريرة حاسمة أمام لايبزيغ. في المقابل، كان فينيسيوس قد سجّل الهدف الرابع وبقي في الملعب.
 
 يضيف دياث أن مبابي لم يلعب أقل من فينيسيوس في أي مباراة سابقة: أمام إشبيلية كان البرازيلي موقوفًا، وأمام لايبزيغ خرج في الدقيقة 70 بينما بقي الفرنسي حتى 88. والحصيلة أن مبابي لعب 1786 دقيقة هذا الموسم مقابل 1185 لفينيسيوس، أي بفارق 601 دقيقة. ويقرّ بأن النتيجة كانت محسومة، لكنه يعدّ القرار لافتًا لأنه الأول من نوعه.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','info','["mbappe", "vinicius", "mourinho"]','','','','للمرة الأولى هذا الموسم يخرج مبابي قبل فينيسيوس: الدقيقة 83 مقابل 90 في أنويتا','[{"valeur": "90 - 83", "libelle": "دقائق فينيسيوس ومبابي في أنويتا"}, {"valeur": "1786", "libelle": "دقيقة لعبها مبابي هذا الموسم"}, {"valeur": "1185", "libelle": "دقيقة لعبها فينيسيوس"}]','{"fr": "Pour la première fois cette saison, Vinicius joue plus longtemps que Mbappé : 90 minutes contre 83 à Anoeta", "en": "For the first time this season, Vinicius plays more minutes than Mbappé: 90 to 83 at Anoeta", "es": "Por primera vez esta temporada, Vinicius juega más minutos que Mbappé: 90 a 83 en Anoeta"}','https://defensacentral.com/uploads/s1/52/00/24/8/vinicius-mbappe-minutos.jpeg','[]');
+INSERT INTO "articles" VALUES(1203,'2026-12-03T10:03:35','tactique','روديغر وكامافينغا وتشواميني: ثلاثي أعاد الاعتبار في أنوتا','غابوا عن الصورة أمام ألافيس، ثم عادوا ليصنعوا رباعية ريال سوسيداد. فما الذي قدّمه كل واحد منهم؟','ثلاثة لاعبين مرّوا مرور الكرام في الهزيمة أمام ألافيس، ثم عادوا في أنوتا ليقودوا الفوز برباعية. هكذا يقرأ فرناندو س. تافيرو في «آس» مباراة ريال سوسيداد: فوز جماعي لم يشأ مورينيو أن ينسبه إلى أحد، فاختار أن «يحتضن الجميع».
+
+يتوقف تافيرو أولًا عند روديغر، صاحب الهدف الثالث هذا الموسم في 711 دقيقة فقط. هو في نظره سلاح سري: لا يلعب كثيرًا، لكنه حين يلعب يترك أثره، وأهدافه نتاج حاجة وتدريب لا صدفة. ثم كامافينغا الذي افتتح التسجيل بعد عرضية ديوماندي، وأنهى المباراة بدقة تمرير بلغت 90% وخمس استعادات للكرة. أما تشواميني فكان الجدار الذي ثبّت الإيقاع حين تعثّر الفريق: 64 تمريرة بدقة 93%، وستة احتكاكات رابحة من ثمانية.
+
+ويضيف أن فينيسيوس جاء «بونص» الأمسية: سجّل الهدف الرابع بعد تمريرة من غولر، وهو هدفه الثالث هذا الموسم. وخلاصة ما يراه أن الفريق ردّ على سقطته كما ينبغي، بثنائي وسط أعاد التوازن ومدافع من خارج التشكيلة الأساسية ظهر في الوقت المناسب.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','La rebelión de Anoeta','resume','["rudiger", "camavinga", "tchouameni", "vinicius", "mourinho", "diomande", "guler", "bernardo", "valverde"]','','','','روديغر لا يلعب كثيرًا، لكنه حين يلعب يتحول إلى سلاح سري للفريق الملكي','[{"valeur": "711", "libelle": "دقيقة لروديغر لتسجيل هدفه الثالث"}, {"valeur": "93%", "libelle": "دقة تمريرات تشواميني"}, {"valeur": "5", "libelle": "استعادات للكرة لكامافينغا"}]','{"fr": "Rüdiger, Camavinga et Tchouaméni, le trio qui a relevé le Real à Anoeta", "en": "Rüdiger, Camavinga and Tchouaméni: the trio who lifted Real Madrid at Anoeta", "es": "Rüdiger, Camavinga y Tchouaméni: el trío que levantó al Madrid en Anoeta"}','https://img.asmedia.epimg.net/resizer/v2/45KILVY5LRDKRE7S36HY2WURXU.JPG?auth=9c0ce2219b3ccc1c388578d464cc2fe1c70a0829f7ddeaa78ee3379d21c00b91&width=1472&height=828&smart=true','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -38360,6 +38365,25 @@ INSERT INTO "posts" VALUES(1202,'🧠 قراءة | بورخا دياث - ديف�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ بورخا دياث | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','immédiat','2026-12-03T10:02:52','12377941','2026-12-03T10:02:58');
+INSERT INTO "posts" VALUES(1203,'🧠 قراءة | فرناندو س. تافيرو - آس | روديغر وكامافينغا وتشواميني: ثلاثي أعاد الاعتبار في أنوتا
+
+غابوا عن الصورة أمام ألافيس، ثم عادوا ليصنعوا الرباعية. تافيرو يقرأ دور كل واحد منهم.
+
+مورينيو لم يشأ أن يخص أحدًا بالثناء، بل أراد أن «يحتضن الجميع». قبل المباراة قال للاعبين: «لسنا الفريق الذي خسر أمام ألافيس، نحن الفريق الذي فاز عشر مباريات متتالية».
+
+يبدأ تافيرو بروديغر: هدفه الثالث هذا الموسم جاء في 711 دقيقة فقط، وفي نظره هو سلاح سري، لا يلعب كثيرًا لكنه يحسم حين يلعب. وأهدافه نتاج حاجة وتدريب لا صدفة.
+
+ثم كامافينغا، الذي افتتح التسجيل بعد عرضية ديوماندي. أنهى المباراة بدقة تمرير 90% وخمس استعادات للكرة، ويصفه بلاعب وسط يتحرك من منطقة إلى أخرى ويزداد تعافيًا يومًا بعد يوم.
+
+أما تشواميني فكان الجدار حين تعثّر الفريق:
+▪️ 64 تمريرة بدقة 93%
+▪️ ستة احتكاكات رابحة من ثمانية
+▪️ خمس استعادات وثلاث اعتراضات
+
+وفي الختام يضع فينيسيوس «بونص» الأمسية: هدفه الرابع جاء بعد تمريرة من غولر، وهو الثالث له هذا الموسم.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ فرناندو س. تافيرو | AS
+🔗 المصدر: https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','file','2026-12-03T10:16:40','12378196','2026-12-03T10:16:46');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41275,4 +41299,6 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/futbol-femenino
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-supera-lamine-yamal-diomande-ningun-extremo-liga-pisa-area-rival-tanto-como_347387_102.html','Vinicius supera a Lamine Yamal y a Diomande: ningún extremo de la Liga pisa el área rival tanto como él','2026-12-03T09:21:48');
 INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/03/el-barca-gana-al-atleti-con-susto-incluido-y-el-real-madrid-golea-en-anoeta-cadena-ser/','El Barça gana al Atleti con susto incluido y el Real Madrid golea en Anoeta','2026-12-03T10:02:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','2026-12-03T10:02:52');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','La rebelión de Anoeta','2026-12-03T10:16:40');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','2026-12-03T10:16:40');
 COMMIT;
