@@ -1316,6 +1316,33 @@ with tempfile.TemporaryDirectory() as _tmp:
         _cx.close()
         assert _pannes == ["Flux AS de Athletic Club"], _pannes
         assert g.declarations_adversaire(_maint + timedelta(hours=30), Path(_tmp) / "a.db") == [], "plus de 24 h après le match"
+        # déclarations des joueurs (2 déc.) : interviews retranscrites dans les directs du match, orateur sûr seulement
+        _apres = _ko + timedelta(hours=2)
+        _m_url = "https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/02/01-directo.html"
+        _as_url = "https://as.com/futbol/primera/athletic-real-madrid-en-directo-f202612-d/"
+        _pages = {conference.LISTE_MARCA: _m_url, conference.LISTE_AS: _as_url}
+        _vrais_j = (commun.lire_page, conference.entrees_marca, conference.entrees_direct)
+        try:
+            commun.lire_page = lambda u: _pages.get(u, u)
+            conference.entrees_marca = lambda page, url: [
+                (f"{url}#link-1", _apres, "", 'Güler , en DAZN: "Estoy muy feliz"'),
+                (f"{url}#link-2", _apres, "", 'Mourinho , en Real Madrid TV: "Gran partido"'),  # entraîneur : sa conférence suffit
+                (f"{url}#link-3", _apres, "", 'Roncero , en Radio Marca: "Qué golazo"')]  # pas un joueur du Real
+            conference.entrees_direct = lambda page: [
+                ("a", _apres, "", "“Hemos sufrido”. Iñaki Williams , capitán del Athletic Club, en Movistar"),
+                ("b", _apres, "", "“Muy contento, el gol es para mi madre”. Camavinga , jugador del Real Madrid, en RMTV"),
+                ("c", _apres, "", "Gran victoria del equipo, muy serio."),  # sans signature
+                ("d", _ko + timedelta(minutes=30), "", "“Vamos”. Camavinga , jugador del Real Madrid, en RMTV")]  # pendant le match
+            _j = g.declarations_joueurs(_ko + timedelta(hours=2, minutes=30), Path(_tmp) / "j.db")
+            assert {x["lien"]: (x.get("joueur"), x.get("adversaire"), x["titre"]) for x in _j} == {
+                f"{_m_url}?joueur#link-1": (True, None, 'Güler: "Estoy muy feliz"'),
+                f"{_as_url}?joueur#a": (None, "Athletic Club", "Iñaki Williams: “Hemos sufrido”."),
+                f"{_as_url}?joueur#b": (True, None, "Camavinga: “Muy contento, el gol es para mi madre”.")}, _j
+            assert not any(conference.RECAP.search(x["lien"]) for x in _j), "jamais pris pour un récapitulatif de conférence"
+            assert g.texte_complet(_j[0]).startswith("Güler (jugador del Real Madrid, en DAZN)"), "texte de l'entrée, pas la page"
+            assert g.declarations_joueurs(_ko + timedelta(hours=6), Path(_tmp) / "j.db") == [], "plus de 5 h après le coup d'envoi"
+        finally:
+            commun.lire_page, conference.entrees_marca, conference.entrees_direct = _vrais_j
     finally:
         _cal.FICHIER, _fp.parse = _vrais_adv
 _comm = {**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "titre": "Noticias del Real Madrid | Web Oficial"}

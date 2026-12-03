@@ -89,7 +89,7 @@ class Paragraphes(HTMLParser):
 def texte_complet(it):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion)."""
-    if it.get("recap"):  # conférence déjà extraite d'un direct (conference.recap_marca, recap_as) : la page est tout le direct
+    if it.get("recap") or it.get("extrait"):  # extrait d'un direct (conférence, interview d'après-match) : la page est tout le direct
         return it["texte_flux"][:12000]
     page = ""
     try:
@@ -364,7 +364,7 @@ def trier(items, deja=()):
             choix[i] = "opinion"
         elif it.get("recap"):  # conférence tirée d'un direct : Marca après le match, AS avant (choix du 28 nov.)
             choix[i] = "conference"
-        elif it.get("adversaire"):  # déclaration de l'adversaire sur le Real, déjà filtrée (choix du 28 nov.)
+        elif it.get("adversaire") or it.get("joueur"):  # déclaration de l'adversaire (28 nov.) ou d'un joueur (2 déc.), déjà filtrée
             choix[i] = "info"
         elif it.get("officiel"):  # site du club, déjà filtré par rubrique : le tri a écarté le communiqué Tchouaméni (19 nov.)
             choix[i] = choix.get(i) or "info"
@@ -640,6 +640,72 @@ def article_adversaire(x, club, coup_envoi, source="Marca"):
             "publie": publie.isoformat(timespec="seconds"), "adversaire": club}
 
 
+# interviews d'après-match retranscrites dans les directs du match (2 déc. : Camavinga, Rüdiger et Oyarzabal n'étaient que
+# dans le direct d'AS, aucun article) : AS signe en fin d'entrée (« Camavinga , jugador del Real Madrid, en RMTV ») ;
+# Marca nomme en tête (« Mourinho , en Real Madrid TV: "…" »)
+SIGNATURE_AS = re.compile(r"([A-ZÀ-Þ][\w'’\-]+(?: (?:de |del |van |da )?[A-ZÀ-Þ][\w'’\-]+){0,2})\s*,\s*([^,.]{3,60}?),\s*en\s+([\w ]{2,25}?)\.?\s*$")
+ORATEUR_MARCA = re.compile(r"\s*([A-ZÀ-Þ][\w'’.\- ]{1,40}?)\s*,\s*en\s+([^:]{2,30}):\s*([\"“«].+)", re.S)
+
+
+def declarations_joueurs(utc=None, chemin=DB):
+    """Déclarations d'après-match des joueurs (Real : « 🗣️ بعد المباراة », adversaire : marquées « adversaire ») tirées des
+    directs écrits du match de Marca et d'AS, de 1 h 40 à 5 h après le coup d'envoi. Retenues seulement si l'orateur est sûr :
+    signature d'AS avec son club, ou joueur du Real (FICHES) nommé en tête chez Marca ; jamais l'entraîneur du Real (sa
+    conférence a son propre circuit). Lecture simple seulement (gratuite) : page refusée, rien ce passage-là."""
+    import conference
+    from calendrier import FICHIER
+    from commun import db, deja_vu, lire_page
+    utc = utc or maintenant()
+    try:
+        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    m = next((m for m in matchs if timedelta(hours=1, minutes=40) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=5)), None)
+    if not m:
+        return []
+    coup_envoi = datetime.fromisoformat(m["debut"])
+    adverse = next((x.strip() for x in m["match"].split(" vs ") if x.strip() != "Real Madrid"), "")
+
+    def lire(u):
+        try:
+            return lire_page(u)
+        except OSError as err:
+            print(f"  ! direct illisible, déclarations des joueurs au prochain passage ({u[:60]} : {err})")
+            return ""
+    jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
+    directs = [("Marca", x[0]) for x in conference.DIRECT_MARCA.finditer(lire(conference.LISTE_MARCA)) if x[1] in jours][:1]
+    directs += [("AS", u) for u in dict.fromkeys(conference.MATCH_AS.findall(lire(conference.LISTE_AS))) if not conference.DIRECT_AS.fullmatch(u)]
+    entraineur = CONFIG.get("entraineur", "mourinho")
+    con = db(chemin)
+    sortie = []
+    for source, url in directs:
+        page = lire(url)
+        # « ?joueur » : pas confondu avec un récapitulatif de conférence (« -directo.html#link- », conference.RECAP)
+        entrees = ([(e[0].replace("#", "?joueur#", 1), e[1], e[3]) for e in conference.entrees_marca(page, url)] if source == "Marca"
+                   else [(f"{url}?joueur#{e[0]}", e[1], e[3]) for e in conference.entrees_direct(page)])
+        for lien, quand, texte in entrees:
+            if quand < coup_envoi + timedelta(hours=1, minutes=40) or deja_vu(con, lien):
+                continue
+            camp = None
+            if source == "AS" and (s := SIGNATURE_AS.search(texte)):
+                nom, role, media = s[1].strip(), s[2].strip(), s[3].strip()
+                camp = "real" if "real madrid" in plat(role) else adverse if plat(adverse) in plat(role) else None
+                citation = texte[:s.start()].strip()
+            elif source == "Marca" and (o := ORATEUR_MARCA.match(texte)):
+                nom, role, media, citation = o[1].strip(), "jugador del Real Madrid", o[2].strip(), o[3].strip()
+                camp = "real" if set(re.findall(r"[a-z]+", plat(nom))) & set(FICHES) else None
+            if not camp or (camp == "real" and (entraineur in plat(nom) or "entrenador" in plat(role))):
+                continue
+            it = {"cle": lien, "lien": lien, "titre": f"{nom}: {citation[:150]}", "resume": citation[:300], "source": source,
+                  "auteur": "", "texte_flux": f"{nom} ({role}, en {media}), après le match {m['match']} :\n{citation}", "image": "",
+                  "pays": "es", "autorise": False, "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"),
+                  "extrait": True}
+            it.update(joueur=True) if camp == "real" else it.update(adversaire=camp)
+            sortie.append(it)
+    con.close()
+    return sortie
+
+
 # conférences du club : toujours sous /ruedas-de-prensa/ ; « /actualidad/mourinho-… » retenait aussi des actualités
 # (« Mourinho iguala a Leo Beenhakker… », 28 nov., jusqu'à 6 h)
 CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/")
@@ -694,6 +760,7 @@ def main():
                  if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it)]
         items += recaps_conference(items)
         items += declarations_adversaire()
+        items += declarations_joueurs()
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
         items, doublons = dedoublonner(items)

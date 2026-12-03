@@ -73,6 +73,12 @@ print("OK trace des décisions")
 s.noter(con, [{"lien": "d", "source": "Marca", "titre": "W", "type": "opinion", "_tri": n(ori=1, inte=1)}], [], cal.LIVE)
 assert s.deja_gardes(con, {"a", "b", "c", "d", "z"}) == {"a": "opinion", "b": "info"}
 print("OK déjà triés")
+# interview d'après-match d'un joueur (2 déc.) : part quelles que soient les notes ; adversaire : repère dans le motif
+assert s.noter(con, [{"lien": "j", "source": "AS", "titre": "X", "type": "info", "joueur": True, "_tri": n(imp=0, inte=0)},
+                     {"lien": "k", "source": "AS", "titre": "Y", "type": "info", "adversaire": "Athletic Club", "_tri": n(imp=2)}],
+               [], cal.POST) == {"j": "PUBLISH", "k": "PUBLISH"}
+assert "déclaration de l'adversaire (Athletic Club)" in con.execute("SELECT motif FROM decisions WHERE lien = 'k'").fetchone()[0]
+print("OK déclarations d'après-match")
 
 # relance JSON : une seule, avec l'erreur ; échec après relance = ValueError (pas de boucle de passage en passage)
 appels = []

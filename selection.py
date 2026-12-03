@@ -92,6 +92,8 @@ def noter(con, gardes, ecartes, phase):
         confirme = r.get("confirme") is not False
         if actuel == "ecarte":
             decision, motif = "IGNORE", "écarté par le tri"
+        elif it.get("joueur"):  # interview d'après-match d'un joueur du Real : chacune part, comme la conférence (2 déc.)
+            decision, motif = "PUBLISH", "déclaration d'un joueur après le match"
         else:
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
