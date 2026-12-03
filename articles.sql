@@ -84,7 +84,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-02T20','sonnet',16,151657,28344);
 INSERT INTO "appels_claude" VALUES('2026-12-02T21','sonnet',11,90435,12479);
 INSERT INTO "appels_claude" VALUES('2026-12-02T22','sonnet',4,42975,10359);
 INSERT INTO "appels_claude" VALUES('2026-12-02T23','sonnet',9,75654,4597);
-INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',1,5474,419);
+INSERT INTO "appels_claude" VALUES('2026-12-03T00','sonnet',2,11012,605);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14538,6 +14538,7 @@ INSERT INTO "decisions" VALUES(658,'2026-12-02T23:11:05','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(659,'2026-12-02T23:21:13','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/dani-garrido-sobre-las-palabras-de-mourinho-decir-que-bellingham-ha-estado-en-la-carcel-creo-que-hay-similes-un-poco-mejores-que-ese-cadena-ser/','Cadena SER','Dani Garrido, sobre las palabras de Mourinho: "Decir que Bellingham ha estado en la cárcel... Creo que hay símiles un poco mejores que ese"','opinion',1,2,2,1,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde');
 INSERT INTO "decisions" VALUES(660,'2026-12-02T23:51:05','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/02/simeone-resignado-ante-la-inferioridad-con-el-barca-nos-falta-tener-un-ronaldo-un-messi-un-yamal-o-un-mbappe-cadena-ser/','Cadena SER','Simeone, resignado ante la inferioridad con el Barça: "Nos falta tener un Ronaldo, un Messi, un Yamal o un Mbappé"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
 INSERT INTO "decisions" VALUES(661,'2026-12-03T00:11:18','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-apres-la-victoire-du-real-madrid-contre-la-real-sociedad-camavinga-s-est-parfaitement-adapte-au-match/20246854#at_medium=RSS_feeds','L''Equipe','Mourinho : «Camavinga s''est parfaitement adapté au match»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte');
+INSERT INTO "decisions" VALUES(662,'2026-12-03T00:21:18','POST_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','BBC Sport','Real Madrid thrash Real Sociedad to keep pressure on Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
@@ -40808,4 +40809,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/02/kaka-irrumpe-op
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/dani-garrido-sobre-las-palabras-de-mourinho-decir-que-bellingham-ha-estado-en-la-carcel-creo-que-hay-similes-un-poco-mejores-que-ese-cadena-ser/','Dani Garrido, sobre las palabras de Mourinho: "Decir que Bellingham ha estado en la cárcel... Creo que hay símiles un poco mejores que ese"','2026-12-02T23:21:20');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/02/simeone-resignado-ante-la-inferioridad-con-el-barca-nos-falta-tener-un-ronaldo-un-messi-un-yamal-o-un-mbappe-cadena-ser/','Simeone, resignado ante la inferioridad con el Barça: "Nos falta tener un Ronaldo, un Messi, un Yamal o un Mbappé"','2026-12-02T23:51:05');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-apres-la-victoire-du-real-madrid-contre-la-real-sociedad-camavinga-s-est-parfaitement-adapte-au-match/20246854#at_medium=RSS_feeds','Mourinho : «Camavinga s''est parfaitement adapté au match»','2026-12-03T00:11:18');
+INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss','Real Madrid thrash Real Sociedad to keep pressure on Barcelona','2026-12-03T00:21:18');
 COMMIT;
