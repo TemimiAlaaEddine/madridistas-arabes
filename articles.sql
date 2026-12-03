@@ -93,7 +93,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
-INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',2,21335,3739);
+INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',3,28081,3850);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14679,6 +14679,8 @@ INSERT INTO "decisions" VALUES(690,'2026-12-03T09:21:23','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(691,'2026-12-03T09:21:23','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/03/6b112b0efc6c834f7e8b45c1.html','El Mundo','La empresa de Pau Gasol retira la inversión de 55 millones en la Liga F tras la denuncia del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(692,'2026-12-03T10:02:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-jugo-por-primera-vez-en-toda-temporada-mas-minutos-mbappe-90-83-en-anoeta_347388_102.html','Defensa Central','Vinicius jugó por primera vez en toda la temporada más minutos que Mbappé: 90 - 83 en Anoeta','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(693,'2026-12-03T10:02:23','POST_MATCH_24H','https://cadenaser.com/video/nacional/2026/12/03/el-barca-gana-al-atleti-con-susto-incluido-y-el-real-madrid-golea-en-anoeta-cadena-ser/','Cadena SER','El Barça gana al Atleti con susto incluido y el Real Madrid golea en Anoeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(694,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/primera/la-rebelion-de-anoeta-f202612-n/','AS','La rebelión de Anoeta','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(695,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','AS','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
