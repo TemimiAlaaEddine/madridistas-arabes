@@ -89,7 +89,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T01','sonnet',2,19640,3643);
 INSERT INTO "appels_claude" VALUES('2026-12-03T02','sonnet',1,13080,195);
 INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
-INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',1,6142,162);
+INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14581,8 +14581,9 @@ INSERT INTO "decisions" VALUES(667,'2026-12-03T06:01:32','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(668,'2026-12-03T06:01:32','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-bellingham-rudiger-camavinga-cogieron-testigo-goleador-madrid-sin-sus-maximos-realizadores_347378_102.html','Defensa Central','Ni Mbappé ni Bellingham: Rüdiger y Camavinga cogieron el testigo goleador del Madrid sin sus máximos realizadores','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',NULL);
 INSERT INTO "decisions" VALUES(669,'2026-12-03T06:01:32','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/21-goles-mbappe-11-asistencias-arda-guler-lista-maximos-goleadores-asistentes-madrid-esta-temporada_347364_102.html','Defensa Central','De los 21 goles de Mbappé a las 11 asistencias de Arda Güler: la lista de máximos goleadores y asistentes del Madrid esta temporada','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',NULL);
 INSERT INTO "decisions" VALUES(670,'2026-12-03T06:01:32','POST_MATCH_24H','https://www.vi.nl/pro/crisis-nu-op-het-veld-het-gaat-weer-over-voetbal-bij-vitesse','Voetbal International','Crisis nu op het veld: het gaat weer over voetbal bij Vitesse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(671,'2026-12-03T06:51:22','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/03/por-que-mourinho-habla-de-gatos-escondidos-para-criticar-a-los-arbitros-el-refran-portugues-que-lo-explica-todo-cadena-ser/','Cadena SER','¿Por qué Mourinho habla de ''gatos escondidos'' para criticar a los árbitros? El refrán portugués que lo explica todo','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',14,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux Marca de Real Sociedad',15,'2026-12-03T04:31:26','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, marca_equipes)',1);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -40970,4 +40971,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-bellingham-rudiger-camavinga-cogieron-testigo-goleador-madrid-sin-sus-maximos-realizadores_347378_102.html','Ni Mbappé ni Bellingham: Rüdiger y Camavinga cogieron el testigo goleador del Madrid sin sus máximos realizadores','2026-12-03T06:01:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/21-goles-mbappe-11-asistencias-arda-guler-lista-maximos-goleadores-asistentes-madrid-esta-temporada_347364_102.html','De los 21 goles de Mbappé a las 11 asistencias de Arda Güler: la lista de máximos goleadores y asistentes del Madrid esta temporada','2026-12-03T06:01:32');
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/crisis-nu-op-het-veld-het-gaat-weer-over-voetbal-bij-vitesse','Crisis nu op het veld: het gaat weer over voetbal bij Vitesse','2026-12-03T06:01:32');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/por-que-mourinho-habla-de-gatos-escondidos-para-criticar-a-los-arbitros-el-refran-portugues-que-lo-explica-todo-cadena-ser/','¿Por qué Mourinho habla de ''gatos escondidos'' para criticar a los árbitros? El refrán portugués que lo explica todo','2026-12-03T06:51:22');
 COMMIT;
