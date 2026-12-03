@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',7,68202,8754);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',9,89636,11847);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13939,6 +13939,11 @@ INSERT INTO "articles" VALUES(1196,'2026-12-03T08:23:05','actus','ديوماند
 بهذه التمريرة يرفع ديوماندي رصيده إلى 5 تمريرات حاسمة في 20 مباراة بقميص الميرينغي. وتشير الصحيفة إلى أن هذا الرقم يقرّبه من أعلى حصيلة سجّلها في مسيرته، وهي التي حققها مع لايبزيغ، وأن الجماهير المدريدية تتفاءل برؤيته قريبًا منها.
 
 وكان الفوز قد أعاد الفريق إلى طريق الانتصارات بعد ما حدث أمام ألافيس، وأعاد إليه إحساسه الجيد.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','resume','["diomande", "camavinga"]','','','','ديوماندي يصنع هدف كامافينغا في الدقيقة 51 ويرفع رصيده إلى 5 تمريرات حاسمة في 20 مباراة مع ريال مدريد','[{"valeur": "5", "libelle": "تمريرات حاسمة بقميص ريال مدريد"}, {"valeur": "20", "libelle": "مباراة مع الفريق الملكي"}, {"valeur": "51''", "libelle": "دقيقة هدف كامافينغا"}]','{"fr": "Diomande délivre sa 5e passe décisive en 20 matchs avec le Real Madrid", "en": "Diomande reaches 5 assists in 20 games for Real Madrid", "es": "Diomande suma 5 asistencias en 20 partidos con el Real Madrid"}','https://defensacentral.com/uploads/s1/52/00/08/9/diomande-madrid-futbol-liga.jpeg','[]');
+INSERT INTO "articles" VALUES(1197,'2026-12-03T08:26:10','tactique','هجوم ريال مدريد يتجه يمينًا بعد موسم من الازدحام على اليسار','في مباراة سوسيداد لم يأتِ الخطر من الجهة التي اعتادها الملكي. فهل بدأ الفريق يكسب ما كان ينقصه، أي عنصر المفاجأة؟','الميرينغي مال إلى اليمين. هذه هي الملاحظة التي يخرج بها خوان كاسياس بايو في مقاله بصحيفة «آ بي ثي» بعد الفوز على ريال سوسيداد، ويقصد بها إيقاع الهجمات لا السياسة. يذكّر بموسم مبابي الأول، حين كان فينيسيوس وزميله الفرنسي ورودريغو وبيلينغهام يزدحمون على الجهة اليسرى، والجهة الأخرى شبه مهجورة، حتى صارت مادة للسخرية على الإنترنت.
+
+في الشوط الأول ضد سوسيداد، وبرغم رتابته، رأى الكاتب ديوماندي يحمل العبء الهجومي من اليمين، وغولر ملتصقًا به، وفالفيردي مستقرًا في دور الظهير الجناح، ومبابي ينزل أحيانًا إلى الجهة نفسها. وعلى اليسار يلمح «براعم خضراء»: فينيسيوس لم يستعد مستواه الأفضل، لكنه صار يراوغ ويسجل من جديد. الهدفان الأولان جاءا من اليمين، تمريرة ديوماندي إلى كامافينغا وركنية غولر إلى روديغر، أما الثالث والرابع فمن اليسار، ضربة حرة غولر وتمريرته إلى فينيسيوس.
+
+يذكّر الكاتب بعقد كامل مال فيه الفريق إلى اليسار مع كروس ومارسيلو وبنزيما ورونالدو. وفي نظره، إذا استعاد فينيسيوس مستواه وثبّت ديوماندي مكانه، فسيكسب الفريق ما لا يُقدَّر بثمن في كرة القدم: ألا يعرف الخصم من أين سيُهاجم.','Juan Casillas Bayo','خوان كاسياس بايو','ABC','es','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','El Madrid gira a la derecha','resume','["diomande", "guler", "vinicius", "valverde", "mbappe", "camavinga", "rudiger", "bellingham", "rodrygo"]','','','','إذا استعاد فينيسيوس مستواه وثبّت ديوماندي مكانه، فسيكسب الفريق ما لا يُقدَّر بثمن: ألا يعرف الخصم من أين سيُهاجم.','[]','{"fr": "Le Real Madrid attaque désormais par la droite, et c''est une bonne nouvelle", "en": "Real Madrid now attack down the right, and that''s good news", "es": "El Real Madrid gira a la derecha en ataque y es una buena noticia"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/diomande-U30761601510PGs-1200x630@diario_abc.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14627,6 +14632,7 @@ INSERT INTO "decisions" VALUES(679,'2026-12-03T08:06:07','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(680,'2026-12-03T08:06:07','POST_MATCH_24H','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Turkish Football','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(681,'2026-12-03T08:11:12','POST_MATCH_24H','https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Voetbal International','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(682,'2026-12-03T08:31:35','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Defensa Central','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
+INSERT INTO "decisions" VALUES(683,'2026-12-03T08:36:17','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','ABC','El Madrid gira a la derecha','opinion',1,2,1,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38201,6 +38207,22 @@ INSERT INTO "posts" VALUES(1196,'📊 رقم | ديفينسا سنترال | د�
 
 #ديوماندي #ريال_مدريد','✍️ دييغو مينغوال | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','immédiat','2026-12-03T08:31:59','12376007','2026-12-03T08:32:07');
+INSERT INTO "posts" VALUES(1197,'🧠 قراءة | خوان كاسياس بايو - آ بي ثي | ريال مدريد بدأ يهاجم من اليمين
+
+ضد ريال سوسيداد لم تأتِ الخطورة من اليسار كعادة الفريق. كاسياس يرى في ذلك خبرًا جيدًا.
+
+يذكّر بموسم مبابي الأول، حين كان فينيسيوس ومبابي ورودريغو وبيلينغهام يزدحمون على الجهة اليسرى، والجهة الأخرى شبه مهجورة.
+
+أما أمام سوسيداد، ففي الشوط الأول حمل ديوماندي العبء الهجومي من اليمين، وغولر بجانبه، وفالفيردي ظهير جناح، ومبابي ينزل أحيانًا إلى الجهة نفسها.
+
+الهدفان الأولان جاءا من اليمين: تمريرة ديوماندي إلى كامافينغا، وركنية غولر إلى روديغر. والثالث والرابع من اليسار: ضربة حرة غولر، ثم تمريرته إلى فينيسيوس.
+
+فينيسيوس لم يستعد مستواه الأفضل بعد، لكنه في نظره يُظهر «براعم خضراء»: يراوغ ويسجل من جديد.
+
+بعد عقد مال فيه الفريق إلى اليسار مع كروس ومارسيلو وبنزيما ورونالدو، يرى كاسياس أن عودة فينيسيوس وتثبيت ديوماندي سيمنحان الفريق ما يساوي الكثير: عنصر المفاجأة.
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ خوان كاسياس بايو | ABC
+🔗 المصدر: https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','file','2026-12-03T08:36:42','12376085','2026-12-03T08:36:49');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41105,4 +41127,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlo
 INSERT INTO "vus" VALUES('https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','2026-12-03T08:06:29');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','2026-12-03T08:11:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','2026-12-03T08:31:59');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-madrid-gira-derecha-20261203092256-nt.html','El Madrid gira a la derecha','2026-12-03T08:36:42');
 COMMIT;
