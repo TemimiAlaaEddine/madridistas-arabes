@@ -4,10 +4,9 @@ Seule source des règles du ton fanatique (P3 de l'audit du 28 nov. 2026). Contr
 
 ## Quand il s'applique
 
-Seulement là où il est demandé explicitement :
-- les tweets joueurs d'après-match (`/match`, étape 4, et `apres_match.py` sur GitHub) ;
-- `/joueur` ;
-- une demande explicite de l'utilisateur (« mode fanatique », « tweet de supporter »).
+Seulement sur demande explicite de l'utilisateur (« mode fanatique », « tweet de supporter »).
+
+Les tweets joueurs (`/match`, `apres_match.py`, `/joueur`) ne l'utilisent plus depuis le 2026-12-02 : ton « supporter qui analyse », comme le thread d'analyse (voir le skill match). Ils gardent de ce module l'étiquette « ⭐ أداء | », la règle des émojis, les règles « Faits » et le contrôle `fanatique.py`.
 
 Jamais ailleurs : ni dans les articles et threads du passage automatique (`STYLE` de generer_site.py, `REGLES` de threads.py, qui restent sobres), ni dans le thread d'analyse de `/match` (ton « supporter qui analyse », voir le skill match), ni dans une information, une déclaration, une composition, une conférence. Le passage automatique bloque en brouillon tout tweet qui commence par « ⭐ » (`threads.controler_post`).
 

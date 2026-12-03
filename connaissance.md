@@ -154,7 +154,7 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 - 2026-11-28 : Le 28 novembre 2026, le Real Madrid s'incline 1-2 contre l'Alavés au Bernabéu (but de Mbappé) et voit sa série de 10 victoires s'arrêter. Source : La Galerna.
 
 ## Préférences pour les scripts
-- 2026-12-02 : thread d'analyse Real Sociedad 0-4 jugé « académique, sérieux, pas moi ». Ton choisi parmi 3 essais : « supporter qui analyse » (je, avis assumé, un chiffre par idée, fierté sans exagération, pas de précautions de chercheur). Écartés : « direct et sec », « fier et provocateur ».
+- 2026-12-02 : thread d'analyse Real Sociedad 0-4 jugé « académique, sérieux, pas moi ». Ton choisi parmi 3 essais : « supporter qui analyse » (je, avis assumé, un chiffre par idée, fierté sans exagération, pas de précautions de chercheur). Écartés : « direct et sec », « fier et provocateur ». Même ton pour les tweets joueurs (/match, /joueur), qui quittent le module fanatique.
 - 2026-11-08 : utiliser les stats WhoScored (notes, passes clés, dribbles, système de jeu) pour l'analyse des matchs. Source à citer : Opta (« أوبتا »), le fournisseur des données de WhoScored et de FotMob, jamais WhoScored ni FotMob (2026-11-22).
 - 2026-11-08, méthode d'analyse tactique de l'utilisateur, à appliquer dans tous les scripts d'analyse :
   - Lire un match à travers 8 phases. Avec ballon : 1. construction (sortie de balle, relance), 2. transition offensive (de la récupération à l'attaque rapide), 3. attaque placée (face à un bloc organisé), 4. coups de pied arrêtés offensifs. Sans ballon : 5. pression haute, 6. transition défensive (repli ou contre-pressing après la perte), 7. défense basse (bloc bas, protection de la surface), 8. coups de pied arrêtés défensifs.
