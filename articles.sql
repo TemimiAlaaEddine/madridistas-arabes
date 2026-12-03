@@ -94,6 +94,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
 INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',13,123531,14974);
 INSERT INTO "appels_claude" VALUES('2026-12-03T09','sonnet',6,62346,8326);
 INSERT INTO "appels_claude" VALUES('2026-12-03T10','sonnet',8,86189,10690);
+INSERT INTO "appels_claude" VALUES('2026-12-03T11','sonnet',2,21113,3004);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13991,10 +13992,16 @@ INSERT INTO "articles" VALUES(1204,'2026-12-03T10:38:49','actus','كامافين
 وكشف أن مورينيو طلب منهم في الاستراحة الاقتراب أكثر من المنطقة. وروى أنه رأى ديوماندي، الذي يكثر من هذه التحركات، فلم يفكر طويلًا لأنه كان يعرف أن زميله سيعيد الكرة. ركض نحو المنطقة ورأى الكرة تأتي ببطء شديد والحارس يتحرك بسرعة، فكانت لمسته الأولى جيدة وسجّل.
 
 يزور ريال مدريد أتلتيك بيلباو يوم الأحد، ومن المرجح أن يعود كامافينغا إلى دكة البدلاء.','Lucas Navarrete','لوكاس نافاريتي','Managing Madrid','us','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','info','["camavinga", "diomande", "mourinho"]','','','','كامافينغا: الأهم كان رفع رؤوسنا بعد الهزيمة في المباراة الماضية، وقد فعلنا ذلك بأربعة أهداف دون أن نستقبل شيئًا','[]','{"fr": "Camavinga : « L''important était de relever la tête après la défaite »", "en": "Camavinga: \"The important thing was to lift our heads after the defeat\"", "es": "Camavinga: \"Lo importante era levantar la cabeza tras la derrota\""}','https://platform.managingmadrid.com/wp-content/uploads/sites/103/2026/12/gettyimages-2307895018.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200','[]');
+INSERT INTO "articles" VALUES(1205,'2026-12-03T11:00:00','tactique','ثلاث هزائم وديوماندي على الدكة: هل هو تعويذة الملكي؟','لا بيلينغهام ولا فينيسيوس ولا غولر. أرقام الموسم تقود دييغو مينغوال إلى اسم آخر، هو الجناح الإيفواري الذي لم يخسر الفريق وهو أساسي.','خسر ريال مدريد ثلاث مباريات هذا الموسم، وفي المباريات الثلاث بدأ يان ديوماندي من دكة البدلاء. هذه هي الملاحظة التي ينطلق منها دييغو مينغوال في «ديفينسا سنترال»، بعد فوز الفريق في معقل ريال سوسيداد. مورينيو تحدث بعد المباراة عن المجموعة، وقال إنه لا يريد الحديث عن لاعبين بعينهم، وإن الفريق الذي فاز عشر مرات متتالية هو الفريق الحقيقي، لا الذي خسر أمام ألافيس. لكنّ مينغوال يرى أن اسم ديوماندي يجب أن يكون في مقدمة الأسماء، لا بسبب هذه المباراة وحدها، وإن كانت تمريرته هي التي صنعت هدف كامافينغا الأول.
+
+الأرقام عنده حاسمة. لعب الإيفواري 20 مباراة و1168 دقيقة، بدأ 12 منها أساسيًا ودخل بديلًا في 8، وسجّل 4 أهداف وصنع 5. أما الهزائم أمام بيتيس وأتلتيكو مدريد وألافيس فجاءت كلها وهو على الدكة. وفي نظره، هذا يعني أن الفريق لا يشعر بغياب نجومه بالقدر نفسه حين يكون ديوماندي في الملعب.
+
+ويذهب الكاتب إلى أن الجهاز الفني يعرف ذلك جيدًا، وأن المهم أن يكون اللاعب فوق أرض الملعب، يمينًا كان أم يسارًا، لأن عطاءه في الدفاع والهجوم يصنع الفارق في المنافسة على الألقاب في إسبانيا وأوروبا.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','resume','["diomande", "mourinho", "camavinga", "bellingham", "vinicius", "guler"]','','','','الفريق لم يخسر هذا الموسم وديوماندي أساسي، فكل الهزائم الثلاث جاءت وهو على دكة البدلاء','[{"valeur": "3", "libelle": "هزائم وديوماندي على الدكة"}, {"valeur": "1168", "libelle": "دقيقة بقميص ريال مدريد"}, {"valeur": "4 + 5", "libelle": "أهداف وتمريرات حاسمة"}]','{"fr": "Trois défaites, toujours avec Diomande sur le banc : est-il le talisman du Real ?", "en": "Three defeats, all with Diomande on the bench: is he Real Madrid''s talisman?", "es": "Tres derrotas, todas con Diomande en el banquillo: ¿es el talismán del Madrid?"}','https://defensacentral.com/uploads/s1/52/00/34/6/diomande-madrid-futbol-liga.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 10h (2 h)','2026-12-03T09:02:07','POST_MATCH_24H',331,3,7,17,1);
+INSERT INTO "creneaux" VALUES('2026-12-03 12h (2 h)','2026-12-03T11:02:12','POST_MATCH_24H',330,6,6,19,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14695,6 +14702,7 @@ INSERT INTO "decisions" VALUES(694,'2026-12-03T10:11:05','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(695,'2026-12-03T10:11:05','POST_MATCH_24H','https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','AS','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(696,'2026-12-03T10:21:21','POST_MATCH_24H','https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Onda Cero','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
 INSERT INTO "decisions" VALUES(697,'2026-12-03T10:46:05','POST_MATCH_24H','https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Managing Madrid','Camavinga: “It was important to bounce back after our last game”','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(698,'2026-12-03T11:01:49','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Defensa Central','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16467,6 +16475,9 @@ INSERT INTO "plan_opinions" VALUES(36,'https://www.marca.com/futbol/real-madrid/
 INSERT INTO "plan_opinions" VALUES(37,'https://as.com/futbol/primera/guler-redime-al-madrid-f202612-n/','2026-12-03 10h (2 h)','expirée',NULL,'Güler redime al Madrid');
 INSERT INTO "plan_opinions" VALUES(38,'https://defensacentral.com/real-madrid-noticias/analisis-partido-diomande-contra-real-sociedad-80-minutos-jugados-3-regates-completados-disparo-puerta-en-buen-partido-centrocampista-madrid_347362_102.html','2026-12-03 10h (2 h)','expirée',NULL,'Análisis del partido de Diomande contra la Real Sociedad: 80 minutos jugados, 3 regates completados y un disparo a puerta en un buen partido del centrocampista del Madrid');
 INSERT INTO "plan_opinions" VALUES(39,'https://www.marca.com/radio/2026/12/02/gonzalez-fuertes-carga-mourinho-ver-veces-acaba-banquillo-sanchez-martinez.html','2026-12-03 10h (2 h)','expirée',NULL,'González Fuertes carga contra Mourinho: "A ver cuántas veces acaba en el banquillo con Sánchez Martínez…"');
+INSERT INTO "plan_opinions" VALUES(40,'https://defensacentral.com/actualidad/arda-guler-va-camino-convertirse-en-nuevo-kroos-costo-30-millones-ahora-vale-mas-100_347380_102.html','2026-12-03 12h (2 h)','choisie',5,'Arda Güler va camino de convertirse en el nuevo Kroos: costó 30 millones y ahora vale más de 100');
+INSERT INTO "plan_opinions" VALUES(41,'https://www.footmercato.net/a4385698302755774978-real-madrid-eduardo-camavinga-fait-enfin-taire-tout-le-monde','2026-12-03 12h (2 h)','expirée',NULL,'Real Madrid : Eduardo Camavinga fait enfin taire tout le monde !');
+INSERT INTO "plan_opinions" VALUES(42,'https://www.lequipe.fr/Football/Article/Kylian-mbappe-n-est-pas-seul-avec-arda-guler-yan-diomande-et-vinicius-brillants-contre-la-real-sociedad-le-real-madrid-montre-qu-il-a-les-ressources-pour-viser-haut/1748074#at_medium=RSS_feeds','2026-12-03 12h (2 h)','expirée',NULL,'Kylian Mbappé n''est pas seul : avec Arda Güler, Yan Diomandé et Vinicius brillants contre la Real Sociedad, le Real Madrid montre qu''il a les ressources pour viser haut');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -38411,6 +38422,23 @@ INSERT INTO "posts" VALUES(1204,'🗣️ بعد المباراة | كامافي�
 
 #ريال_سوسيداد_ريال_مدريد #الليغا','✍️ لوكاس نافاريتي | Managing Madrid
 🔗 المصدر: https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','immédiat','2026-12-03T10:46:30','buffer:6b114888fef4679ca1039102','2026-12-03T10:46:33');
+INSERT INTO "posts" VALUES(1205,'🧠 قراءة | دييغو مينغوال - ديفينسا سنترال | هل ديوماندي هو تعويذة ريال مدريد هذا الموسم؟
+
+ثلاث هزائم للملكي في الموسم، وفي الثلاث بدأ الإيفواري المباراة على الدكة. مينغوال يرى أن اسمه يسبق بيلينغهام وفينيسيوس وغولر.
+
+بعد الفوز على ريال سوسيداد، تحدث مورينيو عن المجموعة ورفض الحديث عن لاعبين بعينهم. لكن مينغوال يذكّر بأن تمريرة ديوماندي صنعت هدف كامافينغا الأول.
+
+الأرقام عنده واضحة:
+▪️ 20 مباراة و1168 دقيقة
+▪️ 12 مباراة أساسيًا و8 بديلًا
+▪️ 4 أهداف و5 تمريرات حاسمة
+
+الهزائم أمام بيتيس وأتلتيكو مدريد وألافيس جاءت كلها وهو على الدكة. وفي نظره، الفريق لا يشعر بغياب نجومه بالقدر نفسه حين يكون ديوماندي في الملعب.
+
+لذلك يذهب مينغوال إلى أن الجهاز الفني يعرف قيمته، وأن المهم أن يكون فوق الملعب يمينًا أو يسارًا، لأن عطاءه في الدفاع والهجوم حاسم للمنافسة على كل الألقاب.
+
+ما رأيكم؟ 👇','✍️ دييغو مينغوال | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','file','2026-12-03T11:02:12','12379158','2026-12-03T11:02:19');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41330,4 +41358,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-rebelion-de-anoeta-f2
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momento-lider-de-mbappe-que-dejo-a-vinicius-con-esta-cara-guler-no-sabia-donde-meterse-f202612-v/','El ‘momento líder’ de Mbappé que dejó a Vinicius con esta cara: Güler no sabía donde meterse','2026-12-03T10:16:40');
 INSERT INTO "vus" VALUES('https://www.ondacero.es/noticias/sociedad/guia-repsol-anuncia-280-nuevos-soletes-lugares-brindar-celebrar-fiestas_202612036b11404acbdd9a279d90600f.html','Guía Repsol anuncia 280 nuevos Soletes, lugares para brindar y celebrar las fiestas','2026-12-03T10:21:25');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116233/camavinga-real-madrid-real-sociedad-2026-quotes','Camavinga: “It was important to bounce back after our last game”','2026-12-03T10:46:30');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bellingham-ni-vinicius-ni-arda-guler-yan-diomande-es-talisman-con-madrid-no-pierde-esta-temporada_347391_102.html','Ni Bellingham, ni Vinicius ni Arda Güler: Yan Diomande es el talismán con el que el Madrid no pierde esta temporada','2026-12-03T11:02:12');
 COMMIT;
