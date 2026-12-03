@@ -91,7 +91,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T04','sonnet',4,39084,6091);
 INSERT INTO "appels_claude" VALUES('2026-12-03T05','sonnet',1,14612,2961);
 INSERT INTO "appels_claude" VALUES('2026-12-03T06','sonnet',2,12101,224);
 INSERT INTO "appels_claude" VALUES('2026-12-03T07','sonnet',6,43457,5796);
-INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',5,48143,5680);
+INSERT INTO "appels_claude" VALUES('2026-12-03T08','sonnet',7,68202,8754);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -13932,6 +13932,13 @@ INSERT INTO "articles" VALUES(1195,'2026-12-03T08:00:30','actus','لماذا ك�
 ثم سأله مباشرة إن كان هذا هو سبب امتناعه عن البيتزا في التدريب، وخاطبه بنبرة الأخ الأكبر: لماذا لم تخبرنا؟
 
 وهي حكاية من كواليس غرفة الملابس، تكشف جانبًا إنسانيًا من بدايات غولر في العاصمة الإسبانية.','Emre Sarigul','إمري ساريغول','Turkish Football','tr','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info','["guler", "bellingham"]','','','','اكتشف بيلينغهام أن غولر كان يرفض البيتزا في التدريب لأنه يسأل أولًا إن كانت حلالًا','[]','{"fr": "Bellingham révèle pourquoi Güler refusait la pizza à l''entraînement", "en": "Bellingham reveals why Güler turned down pizza at training", "es": "Bellingham revela por qué Güler rechazaba la pizza en los entrenamientos"}','https://turkish-football.com/wp-content/uploads/2023/09/Screenshot-2023-09-26-at-12.23.27.png','[]');
+INSERT INTO "articles" VALUES(1196,'2026-12-03T08:23:05','actus','ديوماندي يصنع هدف كامافينغا ويصل إلى 5 تمريرات حاسمة في 20 مباراة','عاد الإيفواري إلى التشكيلة الأساسية في أنويتا، وكسر التعادل السلبي بتمريرة جاءت بعد انطلاقة فردية. رقمه مع الملكي يقترب من أفضل حصيلة له في لايبزيغ.','قدّم الإيفواري يان ديوماندي تمريرة حاسمة لهدف الافتتاح في فوز ريال مدريد 4-0 على ريال سوسيداد أمس في أنويتا، بحسب موقع «ديفينسا سنترال». وعاد اللاعب إلى التشكيلة الأساسية في هذه المباراة.
+
+كانت النتيجة 0-0 حين انطلق ديوماندي في الدقيقة 51 بمجهود فردي مميز، ثم مرّر الكرة إلى كامافينغا الذي سدّدها في شباك ريميرو. وجاء هذا الهدف ليفتح الطريق أمام الفريق.
+
+بهذه التمريرة يرفع ديوماندي رصيده إلى 5 تمريرات حاسمة في 20 مباراة بقميص الميرينغي. وتشير الصحيفة إلى أن هذا الرقم يقرّبه من أعلى حصيلة سجّلها في مسيرته، وهي التي حققها مع لايبزيغ، وأن الجماهير المدريدية تتفاءل برؤيته قريبًا منها.
+
+وكان الفوز قد أعاد الفريق إلى طريق الانتصارات بعد ما حدث أمام ألافيس، وأعاد إليه إحساسه الجيد.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','resume','["diomande", "camavinga"]','','','','ديوماندي يصنع هدف كامافينغا في الدقيقة 51 ويرفع رصيده إلى 5 تمريرات حاسمة في 20 مباراة مع ريال مدريد','[{"valeur": "5", "libelle": "تمريرات حاسمة بقميص ريال مدريد"}, {"valeur": "20", "libelle": "مباراة مع الفريق الملكي"}, {"valeur": "51''", "libelle": "دقيقة هدف كامافينغا"}]','{"fr": "Diomande délivre sa 5e passe décisive en 20 matchs avec le Real Madrid", "en": "Diomande reaches 5 assists in 20 games for Real Madrid", "es": "Diomande suma 5 asistencias en 20 partidos con el Real Madrid"}','https://defensacentral.com/uploads/s1/52/00/08/9/diomande-madrid-futbol-liga.jpeg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14619,6 +14626,7 @@ INSERT INTO "decisions" VALUES(678,'2026-12-03T08:01:45','POST_MATCH_24H','https
 INSERT INTO "decisions" VALUES(679,'2026-12-03T08:06:07','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Voetbal International','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(680,'2026-12-03T08:06:07','POST_MATCH_24H','https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Turkish Football','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(681,'2026-12-03T08:11:12','POST_MATCH_24H','https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Voetbal International','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(682,'2026-12-03T08:31:35','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Defensa Central','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -14716,6 +14724,7 @@ INSERT INTO "faits" VALUES(90,1181,'2026-12-02T21:21:44','Arda Güler a marqué 
 INSERT INTO "faits" VALUES(91,1183,'2026-12-02T21:42:38','Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club.');
 INSERT INTO "faits" VALUES(92,1186,'2026-12-02T22:51:29','Le 1er décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta (buts de Camavinga, Rüdiger, Vinicius et Güler) et compte 36 points.');
 INSERT INTO "faits" VALUES(93,1190,'2026-12-03T04:42:09','Real Sociedad 0-4 Real Madrid en Liga, le 2 décembre 2026, quatre jours après la défaite 1-2 contre Alavés.');
+INSERT INTO "faits" VALUES(94,1196,'2026-12-03T08:31:59','Le 2 décembre 2026, le Real Madrid a battu la Real Sociedad 4-0 à Anoeta ; Diomande a offert à Camavinga le premier but (51e).');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -15515,6 +15524,7 @@ INSERT INTO "liens_x" VALUES('12374635','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12374640','https://x.com/ElMadridistAlaa/status/2128388771414691911','2026-12-03T07:20:04.416Z');
 INSERT INTO "liens_x" VALUES('12375492','https://x.com/ElMadridistAlaa/status/2128400097318998187','2026-12-03T08:05:04.774Z');
 INSERT INTO "liens_x" VALUES('12375610','https://x.com/ElMadridistAlaa/status/2128400497409470507','2026-12-03T08:06:37.391Z');
+INSERT INTO "liens_x" VALUES('12376007','https://x.com/ElMadridistAlaa/status/2128406920986083506','2026-12-03T08:32:08.949Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -16334,6 +16344,7 @@ INSERT INTO "page_facebook" VALUES(1186,'2026-12-02T22:51:41','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1189,'2026-12-03T04:32:06','1443899325477551_122118638469544862');
 INSERT INTO "page_facebook" VALUES(1193,'2026-12-03T07:17:10','1443899325477551_122118714423544862');
 INSERT INTO "page_facebook" VALUES(1195,'2026-12-03T08:06:38','1443899325477551_122118734565544862');
+INSERT INTO "page_facebook" VALUES(1196,'2026-12-03T08:32:10','1443899325477551_122118747621544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -38180,6 +38191,16 @@ INSERT INTO "posts" VALUES(1195,'📰 خبر | فاناتيك | بيلينغها
 
 #غولر #ريال_مدريد','✍️ إمري ساريغول | Turkish Football
 🔗 المصدر: https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','immédiat','2026-12-03T08:06:28','12375610','2026-12-03T08:06:35');
+INSERT INTO "posts" VALUES(1196,'📊 رقم | ديفينسا سنترال | ديوماندي يصنع هدف كامافينغا ويبلغ 5 تمريرات حاسمة
+
+الإيفواري عاد إلى التشكيلة الأساسية أمام ريال سوسيداد، وكسر التعادل السلبي في الدقيقة 51.
+
+انطلق بمجهود فردي مميز ثم مرّر الكرة إلى كامافينغا الذي سدّدها في شباك ريميرو، وانتهت المباراة 4-0 للملكي.
+
+بهذه التمريرة يرفع ديوماندي رصيده إلى 5 تمريرات حاسمة في 20 مباراة بقميص ريال مدريد، وهو رقم يقرّبه من أعلى حصيلة له، تلك التي حققها مع لايبزيغ.
+
+#ديوماندي #ريال_مدريد','✍️ دييغو مينغوال | Defensa Central
+🔗 المصدر: https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','immédiat','2026-12-03T08:31:59','12376007','2026-12-03T08:32:07');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -41083,4 +41104,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-va-ca
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ook-na-zege-op-oorlogspad-bellingham-zat-onschuldig-in-de-gevangenis','Mourinho ook na zege op oorlogspad: ''Bellingham zat onschuldig in de gevangenis''','2026-12-03T08:06:29');
 INSERT INTO "vus" VALUES('https://turkish-football.com/jude-bellingham-opens-up-on-arda-guler-pizza-confession-why-didnt-you-tell-us/','Jude Bellingham Opens Up on Arda Güler Pizza Confession: “Why Didn’t You Tell Us?”','2026-12-03T08:06:29');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/spanje-loopt-nu-al-vooruit-op-nieuwe-titel-barca-flick-moet-alleen-nog-tekenen','Spanje loopt nu al vooruit op nieuwe titel Barça: ''Flick moet alleen nog tekenen''','2026-12-03T08:11:12');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-lleva-en-20-partidos-con-madrid-5-asistencias-suma-mitad-pases-gol-dio-en-leipzig_347381_102.html','Diomande lleva en 20 partidos con el Madrid 5 asistencias y suma la mitad de pases de gol que dio en el Leipzig','2026-12-03T08:31:59');
 COMMIT;
