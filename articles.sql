@@ -112,7 +112,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T02','sonnet',2,11414,8);
 INSERT INTO "appels_claude" VALUES('2026-12-04T05','sonnet',3,25555,2719);
 INSERT INTO "appels_claude" VALUES('2026-12-04T06','sonnet',1,5842,121);
 INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',5,47464,6093);
-INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',6,52955,6968);
+INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14975,6 +14975,7 @@ INSERT INTO "decisions" VALUES(767,'2026-12-04T08:21:23','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(768,'2026-12-04T08:21:23','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/mbappe-les-pide-gueler-vinicius-levanten-le-obedecen-instante.html','Marca','El poder de Mbappé: les pide a Güler y Vinicius que se levanten y le obedecen al instante',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(769,'2026-12-04T08:26:15','WEEK_MODE','https://www.footmercato.net/a9074830135562321779-le-real-madrid-va-vendre-endrick','Foot Mercato','Le Real Madrid va vendre Endrick !','info',2,1,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5);
 INSERT INTO "decisions" VALUES(770,'2026-12-04T08:41:18','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gatos-mourinho-barriga.html','Marca','Los gatos de Mourinho en la barriga','opinion',1,1,2,0,1,2,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(771,'2026-12-04T08:51:27','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html','Marca','La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39230,7 +39231,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T08:36:06');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T08:51:27');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42162,4 +42163,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-genera-d
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/mbappe-les-pide-gueler-vinicius-levanten-le-obedecen-instante.html','El poder de Mbappé: les pide a Güler y Vinicius que se levanten y le obedecen al instante','2026-12-04T08:21:23');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9074830135562321779-le-real-madrid-va-vendre-endrick','Le Real Madrid va vendre Endrick !','2026-12-04T08:26:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gatos-mourinho-barriga.html','Los gatos de Mourinho en la barriga','2026-12-04T08:41:19');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html','La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo','2026-12-04T08:51:27');
 COMMIT;
