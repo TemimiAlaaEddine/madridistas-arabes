@@ -107,6 +107,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
 INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',5,45422,5521);
+INSERT INTO "appels_claude" VALUES('2026-12-04T01','sonnet',1,13659,3916);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14135,6 +14136,11 @@ INSERT INTO "articles" VALUES(1227,'2026-12-04T00:38:54','debats','من هو ا�
 في نظره، من الطبيعي أن يشعر ريال مدريد بأنه لا يتنافس في ظروف متكافئة منذ انكشاف القضية. ويسأل ماذا كان سيقال في برشلونة لو أن فلورنتينو هو من دفع، ثم يجيب بنفسه: كانوا سيخيّمون في ساحة «سول». ويرى أن من يريدون من الناس أن ينسوا أن برشلونة دفع أكثر من خمسة عشر عامًا لنائب رئيس لجنة الحكام وهو في منصبه، كانوا سيقيّدون أنفسهم بتمثالَي الأسدين لو انعكست الأدوار.
 
 ويغلق المقال بجملة موجهة إلى من يسأل عن هوية القط: إن كان السؤال جادًّا، فالقط هو أنت.','Juanma Rodríguez','خوانما رودريغيث','ABC','es','https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','resume','["mourinho", "florentino"]','','','','حين يسأل أحدهم من هو القط الذي يقصده مورينيو، فالمرشحون عندي بالمئات، والقط في النهاية هو السائل نفسه','[]','{"fr": "ABC : « Qui est le chat de Mourinho ? Si tu poses la question, c''est toi »", "en": "ABC: \"Who is Mourinho''s cat? If you have to ask, it''s you\"", "es": "ABC: «¿Quién es el gato? Si lo preguntas en serio, el gato eres tú»"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/arbitros-realmadrid-U27765501280jMY-1200x630@diario_abc.jpg','[]');
+INSERT INTO "articles" VALUES(1228,'2026-12-04T00:31:07','tactique','مورينيو يعود إلى «الإسمنت»: هل كان أنويتا نقطة التحول؟','تسع مباريات مرت دون محورين دفاعيين، ثم أعاده المدرب في أنويتا فخرج الفريق بشباك نظيفة. فهل هي بداية مرحلة جديدة أم مجرد حل مؤقت؟','تسع مباريات متتالية لعبها ريال مدريد دون محورين دفاعيين، منذ روما، قبل أن يعيد مورينيو الثنائي تشواميني وكامافينغا إلى الوسط في أنويتا. ماركو رويث، في صحيفة «آس»، يرى أن هذه المباراة ستُسجَّل نقطة تحول في الموسم، لكن بالاتجاه المعاكس لروما. هناك اقتنع المدرب بأن محورًا مختلطًا، لاعب قطع وآخر يجيد التمرير، يحسّن الهجوم والدفاع. ثم جاء الكلاسيكو بتشواميني وبرناردو سيلفا ليعزز الفكرة، ومعه عشرة انتصارات متتالية حتى أوقفها ألافيس.
+
+يذكّر رويث بأن الفريق سافر إلى سان سيباستيان وظهره إلى الحائط، وأن أي تعثر كان سيفتح أزمة حقيقية. لذلك اختار مورينيو الحل الأكثر أمانًا: محوران دفاعيان، والرهان كله على ثلاثي ديوماندي ومبابي وفينيسيوس بتمريرات غولر. حتى فالفيردي لم يتقدم كعادته. والفكرة في نظره واضحة: الانتصار مضمون إذا بقيت الشباك نظيفة، وهو ما حققه الفريق في مباراتين فقط من آخر إحدى عشرة. وبهذه الشبكة الأمنية تحرر المهاجمون، فأنهى فينيسيوس اللقاء بثماني مراوغات ناجحة، ثلاثة أضعاف معدله هذا الموسم، وقلب ديوماندي الملعب نحو جانبه حتى خرجت منه هجمة هدف كامافينغا، الذي حوّله مورينيو إلى لاعب الوسط الشامل الذي أراده حين فكر في إنزو فيرنانديز.
+
+أدى تشواميني وكامافينغا المهمة بجدية: 64 و45 تمريرة ناجحة، وخمس استعادات لكل منهما، وأربع التحامات رابحة للأول واثنان للثاني. ويختم رويث بأن مباراة سان ماميس هي التي ستكشف هل كان أنويتا نقطة تحول فعلًا أم لا.','Marco Ruiz','ماركو رويث','AS','es','https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','Mourinho vuelve a la teoría del cemento','resume','["mourinho", "tchouameni", "camavinga", "vinicius", "diomande", "mbappe", "guler", "valverde", "bernardo"]','','','','عاد مورينيو إلى المحورين الدفاعيين في أنويتا، فتحرر الهجوم وخرج الفريق بشباك نظيفة، وسان ماميس سيحسم الحكم','[{"valeur": "9", "libelle": "مباريات دون محورين دفاعيين"}, {"valeur": "8", "libelle": "مراوغات ناجحة لفينيسيوس"}, {"valeur": "2 من 11", "libelle": "مباريات بشباك نظيفة قبل أنويتا"}]','{"fr": "Mourinho revient au double pivot défensif : Anoeta, un vrai tournant ?", "en": "Mourinho goes back to a double defensive pivot: was Anoeta the turning point?", "es": "Mourinho vuelve al doble pivote defensivo: ¿fue Anoeta el punto de inflexión?"}','https://img.asmedia.epimg.net/resizer/v2/X5WRNR3B4JMZDICZYZOJXK5GXQ.jpg?auth=b4d0b7e64a0a3bcd720a31b97613c72ccd95ba868a3c2c566998f1155192793d&width=1472&height=828&focal=3208%2C656','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -38988,6 +38994,25 @@ INSERT INTO "posts" VALUES(1227,'🔥 نقاش | خوانما رودريغيث -
 
 ما رأيكم؟ 👇','✍️ خوانما رودريغيث | ABC
 🔗 المصدر: https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','file','2026-12-04T00:55:10','12396124','2026-12-04T00:55:50');
+INSERT INTO "posts" VALUES(1228,'🧠 قراءة | ماركو رويث - آس | هل كان أنويتا نقطة تحول مورينيو؟
+
+عاد مورينيو إلى المحورين الدفاعيين، تشواميني وكامافينغا، بعد تسع مباريات من الغياب. وكانت النتيجة شباكًا نظيفة وهجومًا أكثر حرية.
+
+يرى رويث أن أنويتا قد يُسجَّل نقطة تحول، لكن بعكس ما حدث في روما. هناك اقتنع المدرب بمحور مختلط يجمع القطع والتمرير، وجاء الكلاسيكو بتشواميني وبرناردو سيلفا ليؤكد الفكرة، ومعه عشرة انتصارات متتالية حتى أوقفها ألافيس.
+
+لكن الفريق سافر إلى سان سيباستيان وظهره إلى الحائط، وأي تعثر كان سيفتح أزمة. لذلك اختار مورينيو الأمان: محوران دفاعيان والرهان على ثلاثي ديوماندي ومبابي وفينيسيوس بتمريرات غولر. والفكرة في نظر رويث بسيطة: الانتصار مضمون إذا بقيت الشباك نظيفة، وهو ما حققه الفريق في مباراتين فقط من آخر إحدى عشرة.
+
+وبهذه الشبكة الأمنية تحرر المهاجمون:
+▪️ فينيسيوس أنهى اللقاء بثماني مراوغات ناجحة، ثلاثة أضعاف معدله هذا الموسم
+▪️ ديوماندي قلب الملعب نحو جانبه حتى خرجت منه هجمة الهدف
+▪️ كامافينغا سجّل، وحوّله مورينيو إلى لاعب الوسط الشامل الذي أراده
+
+وفي الأرقام، مرر تشواميني 64 تمريرة ناجحة وكامافينغا 45، وسجّل كل منهما خمس استعادات للكرة.
+
+ويبقى السؤال معلقًا حتى سان ماميس: هل كان أنويتا نقطة تحول فعلًا أم لا؟
+
+#ريال_سوسيداد_ريال_مدريد #الليغا','✍️ ماركو رويث | AS
+🔗 المصدر: https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','file','2026-12-04T01:15:45','12396488','2026-12-04T01:18:54');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39051,7 +39076,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T00:55:10');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T01:15:45');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -41961,4 +41986,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/03/1-0-el-
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','El tercer ‘top’ de Güler','2026-12-04T00:21:09');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','2026-12-04T00:32:01');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','2026-12-04T00:55:10');
+INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','Mourinho vuelve a la teoría del cemento','2026-12-04T01:15:45');
 COMMIT;
