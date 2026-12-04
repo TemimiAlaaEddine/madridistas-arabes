@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 92
+Dernier fait relu : 95
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -111,7 +111,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-11-28 : Liga, Real Madrid 1-2 Alavés au Bernabéu, après dix victoires consécutives. Mbappé marque le but madrilène ; Ángel Pérez marque le second but de l'Alavés ; Bellingham est expulsé (second jaune) ; le Real termine avec 24 tirs pour un seul but. Sources : Marca (Alfredo Relaño), Managing Madrid (ClaudiaLamontagne ; Mehedi Hassan pour le but d'Ángel Pérez), El Español (dix victoires, expulsion de Bellingham), El Observador (but de Mbappé).
 - Calendrier de décembre 2026 : Real Sociedad (mer. 2, Anoeta, match avancé de la J23), Athletic (dim. 6, San Mamés), Arsenal (mer. 9, Londres, LDC), Osasuna (13, Bernabéu), Deportivo La Corogne (week-end du 20, Riazor), plus les 32es de finale de la Coupe du Roi (premier match du Real dans la compétition). Source : Defensa Central (Borja Díaz, 2026-11-30).
 - 2026-11-30 : après 5 journées de Ligue des champions, le Real Madrid est la seule équipe invaincue, avec 15 points. Source : Defensa Central (Borja Díaz).
-- 2026-12-02 : Liga (J23, match avancé), Real Sociedad 0-4 Real Madrid à Anoeta. Camavinga, Rüdiger, Vinicius et Güler (sur coup franc) marquent ; le Real compte 36 points. El Observador et le site officiel du Real datent le match du 1er décembre. Sources : El Español, La Galerna, Marca (JUAN IGNACIO GARCÍA-OCHOA), El Observador (buteurs, 36 points).
+- 2026-12-02 : Liga (J23, match avancé), Real Sociedad 0-4 Real Madrid à Anoeta, quatre jours après la défaite 1-2 contre l'Alavés. Camavinga ouvre le score (51e, sur une offrande de Diomande), puis Rüdiger, Vinicius et Güler (sur coup franc) marquent ; le Real compte 36 points. El Observador et le site officiel du Real datent le match du 1er décembre. Sources : El Español, La Galerna, Marca (JUAN IGNACIO GARCÍA-OCHOA), El Observador (buteurs, 36 points), L'Equipe (Damien Degorre), Defensa Central (Diego Mengual ; passe de Diomande, 51e), Managing Madrid (Lucas Navarrete).
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
@@ -147,6 +147,7 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 
 ## À classer
 
+| 2 déc. | Liga | Real Sociedad (ext.) | 4-0 | Camavinga 51', Rüdiger, Güler (coup franc), Vinicius |
 - 2026-11-28 : Le 28 novembre 2026, le Real Madrid a perdu 1-2 face à l'Alavés au Bernabéu (buts : Toni Martínez 22', Ángel Pérez 61', Mbappé 70'), mettant fin à une série de dix matchs sans défaite. Source : El Español.
 - 2026-11-28 : Le 28 novembre 2026, le Real Madrid a perdu 1-2 contre Alavés au Bernabéu en Liga ; Mbappé a marqué pour le Real, Toni Martínez et Ángel Pérez pour Alavés. Source : Defensa Central (David Jorquera).
 - 2026-11-28 : Le 28 novembre 2026 (14e journée de Liga), le Real Madrid s’est incliné 1-2 face à l’Alavés : Toni Martínez (21'), Ángel Pérez (60') ; but de Mbappé (68'). Source : AS (Luis Nieto).
