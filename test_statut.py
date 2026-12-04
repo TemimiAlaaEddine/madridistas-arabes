@@ -281,3 +281,29 @@ plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
 assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS
 print("test_statut plan : OK")
+
+# opinions perdues (choisies, jamais rédigées) et expirées : carte des écartées, tuile et alerte
+c = sqlite3.connect(":memory:")
+c.execute("CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER)")
+c.execute("CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT)")
+c.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, lien TEXT)")
+c.execute("CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, lien TEXT, journal TEXT, titre TEXT, type TEXT, decision TEXT, motif TEXT, actuel TEXT)")
+_U = datetime(2026, 12, 5, 12, 0)
+c.executemany("INSERT INTO creneaux (cle, date, choisis) VALUES (?, ?, ?)", [
+    ("2026-12-05 09h (3 h)", "2026-12-05T08:00:00", 2),   # p1 rédigée, p2 fusionnée : rien de perdu
+    ("2026-12-05 12h (3 h)", "2026-12-05T10:55:00", 1),   # p3 jamais rédigée : perdue
+    ("2026-12-05 13h (3 h)", "2026-12-05T11:50:00", 1),   # trop récente : le passage rédige peut-être encore
+    ("2026-12-03 09h (3 h)", "2026-12-03T08:00:00", 1)])  # avant l'activation du plan : ignorée
+c.executemany("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) VALUES (?,?,?,?,?)", [
+    ("p1", "2026-12-05 09h (3 h)", "groupe", 7, "Notes AS"), ("p2", "2026-12-05 09h (3 h)", "groupe", 6, "Notes Marca"),
+    ("p3", "2026-12-05 12h (3 h)", "choisie", 8, "Perdue"), ("p4", "2026-12-05 13h (3 h)", "choisie", 8, "En cours"),
+    ("p5", "2026-12-03 09h (3 h)", "choisie", 8, "Observation"), ("p6", "2026-12-05 09h (3 h)", "expirée", 4, "Trop vieille")])
+c.execute("INSERT INTO articles (lien) VALUES ('p1')")
+c.execute("INSERT INTO decisions (date, lien, journal, titre, type, decision, motif, actuel) VALUES ('2026-12-05T02:00:00', 'p3', 'AS', 'Perdue', 'opinion', 'PUBLISH', 'x', 'garde')")
+_p = s.opinions_perdues(c, _U)
+assert [o["lien"] for o in _p] == ["p3"] and _p[0]["journal"] == "AS" and "heure fixe 12h" in _p[0]["motif"], _p
+_oe = s.opinions_ecartees(c, s.iso(_U - timedelta(hours=48)), _p)
+assert [o["lien"] for o in _oe] == ["p3", "p6"] and "expirée en salle d'attente (note 4/10)" == _oe[1]["motif"], _oe
+_t = s.plan_opinions(c, _U, s.heure_madrid(_U), _p)
+assert _t["etat"] == "attente" and "1 opinion choisie(s) jamais rédigée(s)" in str(_t), _t
+print("test_statut perdues : OK")

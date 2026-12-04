@@ -151,6 +151,7 @@ MARCHES = {
     "controleur": "Ouvre la liste « Threads bloqués » plus bas : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
     "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde les tuiles « Quota Typefully » (quota épuisé ?) et « Buffer » (compte X déconnecté ?), puis l'erreur dans l'onglet Actions.",
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
+    "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible, ou rédaction qui a rejeté l'article.",
     "resume": "Le résumé n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : si tu y tiens, rédige-le avec /script.",
     "unes": "Si tu veux les publier : onglet Actions → « Mise à jour du site et threads » → Run workflow, case « Publier tout de suite les unes ».",
     "archiviste": "Rien : les adresses manquantes sont relevées aux passages suivants.",
@@ -273,7 +274,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         bloques.append({"quand": hm(datetime.fromisoformat(date)), "journal": journal or "?", "titre": titre or "", "lien": lien,
                         "regle": regle, "sens": sens, "action": action, "relire": relire})
     b48 = sum(b["relire"] for b in bloques)
-    ecartees = opinions_ecartees(con, depuis48)
+    perdues = opinions_perdues(con, utc)
+    ecartees = opinions_ecartees(con, depuis48, perdues)
 
     pfh, pfa = deux("page_facebook", "date")
     xh, xa = deux("liens_x", "date")
@@ -330,7 +332,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
               [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
-        plan_opinions(con, utc, madrid),
+        plan_opinions(con, utc, madrid, perdues),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
@@ -455,6 +457,10 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
                               (f"{pluriel(r['a_decider'], 'décision')} à prendre." if r["a_decider"] else "à lire puis fermer."),
                               "Les sources ajoutées ou retirées changent ce que le Collecteur lit.", "Suis les étapes de la section « À faire ».",
                               "#a-faire", "Voir les étapes"))
+    if perdues:
+        alertes.append(alerte("surveiller", f"{pluriel(len(perdues), 'opinion')} choisie(s) par le plan jamais rédigée(s) (48 h).",
+                              "Une opinion choisie quitte la salle d'attente : si sa rédaction échoue, elle n'est pas reprise.",
+                              MARCHES["plan"], "#ecartees", "Voir la liste"))
     if faits_attente:
         alertes.append(alerte("decision", f"{pluriel(faits_attente, 'fait')} noté(s) par la Mémoire à valider.",
                               "Les faits validés vont dans connaissance.md, que les agents relisent pour ne pas se tromper.",
@@ -721,17 +727,27 @@ def bloques_html(bloques):
             f'<th>Ton action</th></tr></thead><tbody>{rangs}</tbody></table></div></section>')
 
 
-def opinions_ecartees(con, depuis):
-    """Opinions refusées par la sélection (active depuis le 1er déc.) : jamais rédigées, donc absentes de posts. Dernière
-    décision par lien : une opinion reportée pendant le match est retriée ensuite."""
-    return [{"quand": hm(datetime.fromisoformat(date)), "journal": journal or "?", "titre": titre or "", "lien": lien, "motif": motif or ""}
-            for date, journal, titre, lien, motif in lignes(
-                con, "SELECT date, journal, titre, lien, motif FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
-                     " AND type = 'opinion' AND actuel = 'garde' AND decision = 'IGNORE' AND date >= ? ORDER BY id DESC", depuis)]
+def opinions_ecartees(con, depuis, perdues=()):
+    """Opinions jamais publiées (48 h), les plus récentes d'abord : refusées par la sélection (active depuis le 1er déc.,
+    dernière décision par lien ; pendant le match, toujours refusées), expirées en salle d'attente sans être choisies (plan,
+    3 déc. : plus de 16 h ou changement de mode) et `perdues` (choisies, jamais rédigées : opinions_perdues)."""
+    refusees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien, "motif": motif or ""}
+                for date, journal, titre, lien, motif in lignes(
+                    con, "SELECT date, journal, titre, lien, motif FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
+                         " AND type = 'opinion' AND actuel = 'garde' AND decision = 'IGNORE' AND date >= ?", depuis)]
+    expirees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien,
+                 "motif": "expirée en salle d'attente" + (f" (note {score}/10)" if score is not None else "")}
+                for lien, date, titre, score, journal in lignes(
+                    con, "SELECT p.lien, max(c.date), p.titre, p.score, (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1)"
+                         " FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau WHERE p.etat = 'expirée' AND c.date >= ? GROUP BY p.lien",
+                    max(depuis, PLAN_ACTIF))]
+    toutes = sorted(refusees + expirees + list(perdues), key=lambda o: o["date"], reverse=True)
+    return [dict(o, quand=hm(datetime.fromisoformat(o["date"]))) for o in toutes]
 
 
 def ecartees_html(ecartees):
-    titre = f'Opinions écartées par la sélection {q("g-selection", "sélection")} <small>48 h · {len(ecartees)}</small>'
+    titre = (f'Opinions écartées {q("g-selection", "sélection")} {q("g-plan", "plan des opinions")} '
+             f'<small>48 h · {len(ecartees)}</small>')
     if not ecartees:
         return f'<section class="carte" id="ecartees"><h2>{titre}</h2><p class="aide">Aucune opinion écartée ces dernières 48 h.</p></section>'
     rangs = "".join(
@@ -739,7 +755,8 @@ def ecartees_html(ecartees):
         + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
         + f'</bdi></td><td>{e(o["motif"])}</td></tr>' for o in ecartees)
     return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>'
-            '<p class="aide">Jamais rédigées, rien à faire. Si une opinion méritait d\'être publiée, lance /script sur son lien.</p>'
+            '<p class="aide">Refusées par la sélection, expirées en salle d\'attente sans être choisies, ou choisies mais jamais rédigées. '
+            'Rien à faire, sauf si une opinion méritait d\'être publiée : lance /script sur son lien.</p>'
             f'<div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Motif</th></tr></thead>'
             f'<tbody>{rangs}</tbody></table></div></section>')
 
@@ -830,7 +847,28 @@ GLOSSAIRE = [
 ]
 
 
-def plan_opinions(con, utc, madrid):
+PLAN_ACTIF = "2026-12-04T02:17:00"  # plan des opinions actif (UTC) : avant, les heures fixes n'étaient qu'observées
+
+
+def opinions_perdues(con, utc):
+    """Opinions choisies à une heure fixe (48 h, depuis l'activation) dont l'heure fixe n'a produit aucun article : la
+    salle d'attente les a rendues (selection.choisies), la rédaction a échoué ou les a rejetées. Par heure fixe et non par
+    lien : une fusion (« 🗞️ الصحافة », notes des joueurs) ne garde qu'un lien sur plusieurs, c'est normal. 30 min de
+    battement : la rédaction se fait dans le passage de l'heure fixe."""
+    depuis = max(iso(utc - timedelta(hours=48)), PLAN_ACTIF)
+    lots = {}
+    for cle, date, lien, titre, journal, ecrit in lignes(
+            con, "SELECT c.cle, c.date, p.lien, p.titre, (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1),"
+                 " EXISTS (SELECT 1 FROM articles WHERE lien = p.lien) FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau"
+                 " WHERE p.etat IN ('choisie', 'groupe') AND c.date >= ? AND c.date < ? ORDER BY c.date",
+            depuis, iso(utc - timedelta(minutes=30))):
+        lots.setdefault(cle, []).append((date, lien, titre, journal, ecrit))
+    return [{"quand": hm(datetime.fromisoformat(date)), "date": date, "journal": journal or "?", "titre": titre or "", "lien": lien,
+             "motif": f"choisie à l'heure fixe {cle[11:14]}, jamais rédigée"}
+            for cle, lot in lots.items() if not any(ecrit for *_, ecrit in lot) for date, lien, titre, journal, _ in lot]
+
+
+def plan_opinions(con, utc, madrid, perdues=()):
     """Tuile du plan des opinions (actif depuis le 3 déc.) : choisies par jour, salle d'attente, prochaine heure fixe ou raison
     du repos (match, nuit, soir de match). Sans elle, une journée sans opinion ressemble à une panne."""
     from calendrier import dernier_coup_envoi, phase
@@ -854,7 +892,9 @@ def plan_opinions(con, utc, madrid):
     return agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
                  "fait rédiger les mieux notées dans le plafond du mode", "pipeline",
                  [("Hier", pluriel(choisies(madrid.date() - timedelta(days=1)), "opinion", "choisie")),
-                  ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}")], actif=not repos)
+                  ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}")],
+                 attente=[f"{pluriel(len(perdues), 'opinion')} choisie(s) jamais rédigée(s) (48 h)"] if perdues else [],
+                 actif=not repos, lien=("Voir la liste", "#ecartees") if perdues else None)
 
 
 # --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
