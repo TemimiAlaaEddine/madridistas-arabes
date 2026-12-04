@@ -782,7 +782,8 @@ def images_thread(t):
 
 
 # --- Buffer (gratuit, relié au compte X le 3 déc.) : publications immédiates des catégories de "buffer_categories" (direct,
-# conférences, déclarations, liste, compos, unes, résumé), hors quota Typefully ; Typefully reste le secours
+# conférences, déclarations, liste, compos, unes, résumé, nouvelles immédiates depuis le 4 déc.), hors quota Typefully ;
+# Typefully reste le secours
 BUFFER = "https://api.buffer.com"
 CREER_BUFFER = """mutation($i: CreatePostInput!) { createPost(input: $i) {
   ... on PostActionSuccess { post { id status externalLink } } ... on MutationError { message } } }"""
@@ -838,13 +839,26 @@ def publier_buffer(texte, images=()):
     return r["post"]
 
 
+def reste_buffer(con=None):
+    """Requêtes Buffer restantes sur 30 jours : compteur de ce passage, sinon dernier relevé de etat_buffer (6 h au plus), sinon 1 000."""
+    if QUOTA_BUFFER.get("reste") is None and con is not None:
+        try:
+            der = con.execute("SELECT reste FROM etat_buffer WHERE reste IS NOT NULL ORDER BY date DESC LIMIT 1").fetchone()
+        except sqlite3.OperationalError:  # table pas encore créée
+            der = None
+        return der[0] if der else 1000
+    return QUOTA_BUFFER.get("reste", 1000)
+
+
 def publier_x(categorie, texte, images=(), typefully=None, con=None, relais=None):
     """Tweet seul publié tout de suite : par Buffer si `categorie` est dans "buffer_categories" (config.json), sinon (ou si
     Buffer échoue) par `typefully`, fonction sans argument qui publie et retourne le brouillon Typefully. Retourne l'identifiant
     à enregistrer : « buffer:<id> » ou celui du brouillon. `con` : l'adresse X du post Buffer est notée tout de suite (liens_x).
     Un relais par Typefully est noté pour la régie : table relais_buffer si `con`, sinon dans la liste `relais` (direct.json,
     conference.json, que le passage principal ne sauvegarde pas dans la base)."""
-    if categorie in CONFIG.get("buffer_categories", []) and reglage("buffer_api_key") and CONFIG.get("buffer_canal"):
+    # requêtes Buffer du mois presque épuisées (1 000 sur 30 jours, offre gratuite) : la marge va au direct, aux conférences, à la liste
+    garde = categorie == "nouvelle" and reste_buffer(con) <= CONFIG.get("buffer_reserve", 0)
+    if categorie in CONFIG.get("buffer_categories", []) and reglage("buffer_api_key") and CONFIG.get("buffer_canal") and not garde:
         try:
             post = publier_buffer(texte, images)
             ident = f"buffer:{post['id']}"
@@ -1052,7 +1066,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                     corps["publish_at"] = quand or CONFIG["typefully_publish_at"]
                 return typefully_api("drafts", corps)
             categorie = ("liste" if est_liste(tweet) else "compo" if est_compo(tweet) else "conference" if conf
-                         else "declaration" if tweet.lstrip().startswith("🗣") else None)
+                         else "declaration" if tweet.lstrip().startswith("🗣") else "nouvelle" if nouvelle else None)
             urls = [] if est_liste(tweet) else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
             # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview

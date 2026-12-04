@@ -54,6 +54,23 @@ try:
     assert t.publier_x("une", "📰", typefully=par_typefully) == "77" and len(typefully) == 4
     t.reglage = lambda cle: None
     assert t.publier_x("direct", "⚽", typefully=par_typefully) == "77" and len(typefully) == 5
+    # 6. nouvelle : Buffer tant qu'il reste plus de "buffer_reserve" requêtes (compteur du passage, sinon dernier relevé)
+    t.reglage = lambda cle: "cle-test" if cle == "buffer_api_key" else None
+    t.CONFIG.update(buffer_categories=["nouvelle"], buffer_reserve=100)
+    t.buffer_api = faux([{"createPost": {"post": {"id": "n1", "status": "sent"}}}])
+    t.QUOTA_BUFFER.clear()
+    assert t.publier_x("nouvelle", "📰 خبر", typefully=par_typefully) == "buffer:n1" and len(typefully) == 5
+    t.QUOTA_BUFFER.update(reste=100, total=1000)
+    assert t.publier_x("nouvelle", "📰 خبر", typefully=par_typefully) == "77" and len(typefully) == 6
+    t.QUOTA_BUFFER.clear()
+    con.execute("CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT)")
+    con.execute("INSERT INTO etat_buffer VALUES ('2026-12-04T10:00:00', 0, 3, 80, 1000, NULL)")
+    assert t.publier_x("nouvelle", "📰 خبر", typefully=par_typefully, con=con) == "77" and len(typefully) == 7
+    t.buffer_api = faux([{"createPost": {"post": {"id": "d1", "status": "sent"}}}])
+    t.CONFIG["buffer_categories"] = ["nouvelle", "direct"]
+    assert t.publier_x("direct", "⚽", typefully=par_typefully, con=con) == "buffer:d1"  # la réserve sert au direct
+    con.execute("DROP TABLE etat_buffer")
+    t.QUOTA_BUFFER.clear()
     print("OK publication par Buffer, relais Typefully")
 
     # calcul des opinions : ce qui passe par Buffer ne consomme pas le quota Typefully
@@ -68,6 +85,8 @@ try:
     j = (datetime(2026, 12, 5), datetime(2026, 12, 6))
     t.CONFIG["buffer_categories"] = ["liste", "direct", "une"]
     assert selection.autres_publies(c, *j, direct, []) == 2, "l'info et la déclaration ; ni la liste, ni la une, ni le direct"
+    t.CONFIG["buffer_categories"] = ["liste", "direct", "une", "declaration", "nouvelle"]
+    assert selection.autres_publies(c, *j, direct, []) == 0, "l'info immédiate est partie par Buffer"
     t.CONFIG["buffer_categories"] = []
     assert selection.autres_publies(c, *j, direct, []) == 6
     print("OK opinions : catégories Buffer hors quota")

@@ -240,6 +240,8 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
     buffer = set(CONFIG.get("buffer_categories", []))
     de, a, jour = debut.isoformat(timespec="seconds"), fin.isoformat(timespec="seconds"), (debut + timedelta(hours=12)).date().isoformat()
     sauf = "".join(f" AND coalesce(tweet, '') NOT LIKE '{p}%'" for c, p in PREFIXES_BUFFER.items() if c in buffer)
+    if "nouvelle" in buffer:  # nouvelle publiée tout de suite = celle que Buffer prend (threads.publier_x)
+        sauf += " AND statut != 'immédiat'"
     n = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND envoye < ? AND NOT {OPINION}{sauf}", (de, a)).fetchone()[0]
     for table, col, cat in (("unes", "x", "une"), ("resumes", "typefully", "resume")):
         if cat not in buffer:
