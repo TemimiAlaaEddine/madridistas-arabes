@@ -108,7 +108,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
 INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',5,45422,5521);
 INSERT INTO "appels_claude" VALUES('2026-12-04T01','sonnet',1,13659,3916);
-INSERT INTO "appels_claude" VALUES('2026-12-04T02','sonnet',1,5707,4);
+INSERT INTO "appels_claude" VALUES('2026-12-04T02','sonnet',2,11414,8);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14907,6 +14907,7 @@ INSERT INTO "decisions" VALUES(747,'2026-12-04T00:31:37','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(748,'2026-12-04T00:54:49','WEEK_MODE','https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','ABC','Estaba el señor Don Gato','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(749,'2026-12-04T00:54:49','WEEK_MODE','https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','AS','Mourinho vuelve a la teoría del cemento','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(750,'2026-12-04T02:01:39','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/jogo/09-12-2026/Arsenal-realmadrid.ghtml','ge.globo','Arsenal x Real Madrid - Liga dos Campeões 2026/2027 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(751,'2026-12-04T02:11:01','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/13-12-2026/realmadrid-Osasuna.ghtml','ge.globo','Real Madrid x Osasuna - Campeonato Espanhol 2026/27 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39081,7 +39082,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T01:51:12');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T02:11:01');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -41993,4 +41994,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-fe
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','2026-12-04T00:55:10');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','Mourinho vuelve a la teoría del cemento','2026-12-04T01:15:45');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/jogo/09-12-2026/Arsenal-realmadrid.ghtml','Arsenal x Real Madrid - Liga dos Campeões 2026/2027 - globoesporte.com','2026-12-04T02:01:39');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/13-12-2026/realmadrid-Osasuna.ghtml','Real Madrid x Osasuna - Campeonato Espanhol 2026/27 - globoesporte.com','2026-12-04T02:11:01');
 COMMIT;
