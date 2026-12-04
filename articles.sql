@@ -14155,6 +14155,7 @@ INSERT INTO "creneaux" VALUES('2026-12-03 20h (2 h)','2026-12-03T19:01:48','POST
 INSERT INTO "creneaux" VALUES('2026-12-03 21h (3 h)','2026-12-03T20:31:32','WEEK_MODE',325,14,1,0,0);
 INSERT INTO "creneaux" VALUES('2026-12-04 00h (3 h)','2026-12-03T23:01:37','WEEK_MODE',325,0,11,0,0);
 INSERT INTO "creneaux" VALUES('2026-12-04 03h (3 h)','2026-12-04T02:01:39','WEEK_MODE',328,0,10,4,2);
+INSERT INTO "creneaux" VALUES('2026-12-04 06h (3 h)','2026-12-04T05:01:44','WEEK_MODE',291,0,8,0,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -15843,6 +15844,7 @@ INSERT INTO "liens_x" VALUES('12391577','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b11f4e27afdbbee1478c8ff','https://twitter.com/ElMadridistAlaa/status/2128625807459291243','2026-12-03T23:01:55');
 INSERT INTO "liens_x" VALUES('buffer:6b11f4f39026e6ba10296398','https://twitter.com/ElMadridistAlaa/status/2128625884475129979','2026-12-03T23:02:14');
 INSERT INTO "liens_x" VALUES('buffer:6b11f763f33bd5fbb843d72d','https://twitter.com/ElMadridistAlaa/status/2128628498747068861','2026-12-03T23:12:37');
+INSERT INTO "liens_x" VALUES('12395822','https://x.com/ElMadridistAlaa/status/2128715939328012731','2026-12-04T05:00:07.357Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
