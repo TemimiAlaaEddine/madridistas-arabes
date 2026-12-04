@@ -6,7 +6,7 @@ from datetime import datetime
 
 import selection
 import threads as t
-t.opinions_retenues = lambda: False  # retenue de nuit (3 déc.) : testée dans test_selection, pas selon l'heure
+t.opinions_retenues = lambda utc=None: False  # retenue de nuit (3 déc.) : testée dans test_selection, pas selon l'heure
 
 sys.stdout.reconfigure(encoding="utf-8")
 vrai_api, vrai_reglage = t.buffer_api, t.reglage

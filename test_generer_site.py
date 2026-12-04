@@ -13,7 +13,7 @@ import generer_site as g
 conference.lire_etat = lambda: []  # jamais le vrai conference.json : un direct en cours retient les threads (28 nov.)
 import threads as _t
 _t.CONFIG["typefully_reserve"] = 0  # pas de lecture du quota Typefully dans les tests (testé à part)
-_t.opinions_retenues = lambda: False  # retenue de nuit et du soir de match (3 déc.) : testée à part, pas selon l'heure du test
+_t.opinions_retenues = lambda utc=None: False  # retenue de nuit et du soir de match (3 déc.) : testée à part, pas selon l'heure du test
 _t.CONFIG["buffer_categories"] = []  # jamais de vraie publication par Buffer dans les tests (vraie clé dans secrets.json)
 
 sys.stdout.reconfigure(encoding="utf-8")

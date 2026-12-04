@@ -175,6 +175,17 @@ def choisies(con, cle):
     return [json.loads(item) for _, _, item in lignes]
 
 
+def noter_rejetees(con, liens):
+    """Opinions choisies seules (pas les notes groupées, faites pour être fusionnées) qu'une rédaction lisible n'a pas gardées :
+    rejetées par Claude (hors sujet…) ou fusionnées avec une autre. Notées « rejetée » pour que la régie ne les compte pas
+    comme perdues (rédaction en panne)."""
+    connexion_plan(con)
+    marques = ",".join("?" * len(liens))
+    con.execute("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) SELECT lien, creneau, 'rejetée', score, titre"
+                f" FROM plan_opinions WHERE etat = 'choisie' AND lien IN ({marques}) AND lien NOT IN (SELECT lien FROM articles)", list(liens))
+    con.commit()
+
+
 OPINION = "article_id IN (SELECT id FROM articles WHERE section != 'actus' AND mode != 'info')"  # même règle que threads.vers_typefully
 
 

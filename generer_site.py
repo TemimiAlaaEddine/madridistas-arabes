@@ -834,6 +834,13 @@ def traiter_lot(lot):
         return None
     n = enregistrer(reponses, lot)
     marquer_vus(lot, DB)
+    try:  # régie : une opinion du plan rejetée par la rédaction n'est pas « perdue »
+        import selection
+        con = connexion()
+        selection.noter_rejetees(con, [it["lien"] for it in lot])
+        con.close()
+    except sqlite3.Error as err:
+        print(f"  ! opinions rejetées non notées ({err})")
     return n
 
 

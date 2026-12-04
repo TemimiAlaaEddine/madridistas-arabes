@@ -307,3 +307,11 @@ assert [o["lien"] for o in _oe] == ["p3", "p6"] and "expirée en salle d'attente
 _t = s.plan_opinions(c, _U, s.heure_madrid(_U), _p)
 assert _t["etat"] == "attente" and "1 opinion choisie(s) jamais rédigée(s)" in str(_t), _t
 print("test_statut perdues : OK")
+
+# opinion choisie puis rejetée par une rédaction lisible : notée, plus comptée comme perdue
+import selection as _sel
+_sel.noter_rejetees(c, ["p3", "p1"])  # p1 a un article : rien à noter
+assert s.opinions_perdues(c, _U) == [], s.opinions_perdues(c, _U)
+_oe = s.opinions_ecartees(c, s.iso(_U - timedelta(hours=48)))
+assert [(o["lien"], o["motif"][:20]) for o in _oe] == [("p3", "choisie, rejetée ou "), ("p6", "expirée en salle d'a")], _oe
+print("test_statut rejetées : OK")
