@@ -116,6 +116,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
+INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',1,5945,182);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15019,6 +15020,7 @@ INSERT INTO "decisions" VALUES(785,'2026-12-04T11:41:45','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(786,'2026-12-04T11:46:17','WEEK_MODE','https://www.abc.es/deportes/real-madrid/real-madrid-blinda-capitan-valverde-renovado-2031-20261204123510-nt.html','ABC','El Real Madrid blinda a su capitán: Valverde, renovado hasta 2031',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(787,'2026-12-04T11:51:09','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/es-oficial-se-confirmo-el-acuerdo-renovacion-contrato-federico-valverde-real-madrid-mira-cuando-firmo-n6066148','El Observador','Es oficial: se confirmó el acuerdo de renovación de contrato de Federico Valverde con Real Madrid; mirá hasta cuándo firmó',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(788,'2026-12-04T11:51:09','WEEK_MODE','https://trivela.com.br/espanha/clausula-contrato-upamecano-bayern-de-munique-empolga-barcelona/','Trivela','A claúsula no contrato de Upamecano no Bayern de Munique que empolga Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(789,'2026-12-04T12:01:48','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/angel-perez-alaves-seleccion-espanola.html','Relevo','La explosión definitiva de Ángel Pérez',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42278,4 +42280,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-madrid-a
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-blinda-capitan-valverde-renovado-2031-20261204123510-nt.html','El Real Madrid blinda a su capitán: Valverde, renovado hasta 2031','2026-12-04T11:46:17');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/es-oficial-se-confirmo-el-acuerdo-renovacion-contrato-federico-valverde-real-madrid-mira-cuando-firmo-n6066148','Es oficial: se confirmó el acuerdo de renovación de contrato de Federico Valverde con Real Madrid; mirá hasta cuándo firmó','2026-12-04T11:51:09');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/clausula-contrato-upamecano-bayern-de-munique-empolga-barcelona/','A claúsula no contrato de Upamecano no Bayern de Munique que empolga Barcelona','2026-12-04T11:51:09');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/angel-perez-alaves-seleccion-espanola.html','La explosión definitiva de Ángel Pérez','2026-12-04T12:01:48');
 COMMIT;
