@@ -287,6 +287,7 @@ c = sqlite3.connect(":memory:")
 c.execute("CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER)")
 c.execute("CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT)")
 c.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, lien TEXT)")
+c.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")  # créée avec plan_opinions (selection.connexion_plan)
 c.execute("CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, lien TEXT, journal TEXT, titre TEXT, type TEXT, decision TEXT, motif TEXT, actuel TEXT)")
 _U = datetime(2026, 12, 5, 12, 0)
 c.executemany("INSERT INTO creneaux (cle, date, choisis) VALUES (?, ?, ?)", [
@@ -315,3 +316,9 @@ assert s.opinions_perdues(c, _U) == [], s.opinions_perdues(c, _U)
 _oe = s.opinions_ecartees(c, s.iso(_U - timedelta(hours=48)))
 assert [(o["lien"], o["motif"][:20]) for o in _oe] == [("p3", "choisie, rejetée ou "), ("p6", "expirée en salle d'a")], _oe
 print("test_statut rejetées : OK")
+
+# opinion choisie revenue en attente (page refusée) : réessayée, pas perdue
+c.execute("DELETE FROM plan_opinions WHERE etat = 'rejetée'")
+c.execute("INSERT INTO attente_opinions VALUES ('p3', '2026-12-05T11:00:00', '{}')")
+assert s.opinions_perdues(c, _U) == [], s.opinions_perdues(c, _U)
+print("test_statut page refusée : OK")

@@ -856,6 +856,7 @@ def opinions_perdues(con, utc):
     """Opinions choisies à une heure fixe (48 h, depuis l'activation) dont l'heure fixe n'a produit aucun article : la
     salle d'attente les a rendues (selection.choisies), et la rédaction n'a jamais répondu (Claude en panne, réponse illisible).
     Une opinion rejetée ou fusionnée par une rédaction lisible est notée « rejetée » (selection.noter_rejetees) : pas perdue.
+    Une opinion revenue en attente (page refusée, selection.reprises) n'est pas perdue non plus : elle sera réessayée.
     Par heure fixe et non par lien : une fusion ne garde qu'un lien sur plusieurs. 30 min de battement : la rédaction se fait
     dans le passage de l'heure fixe."""
     depuis = max(iso(utc - timedelta(hours=48)), PLAN_ACTIF)
@@ -863,7 +864,7 @@ def opinions_perdues(con, utc):
     for cle, date, lien, titre, journal, ecrit in lignes(
             con, "SELECT c.cle, c.date, p.lien, p.titre, (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1),"
                  " EXISTS (SELECT 1 FROM articles WHERE lien = p.lien) OR EXISTS (SELECT 1 FROM plan_opinions r WHERE r.lien = p.lien"
-                 " AND r.etat = 'rejetée') FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau"
+                 " AND r.etat = 'rejetée') OR EXISTS (SELECT 1 FROM attente_opinions WHERE lien = p.lien) FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau"
                  " WHERE p.etat IN ('choisie', 'groupe') AND c.date >= ? AND c.date < ? ORDER BY c.date",
             depuis, iso(utc - timedelta(minutes=30))):
         lots.setdefault(cle, []).append((date, lien, titre, journal, ecrit))

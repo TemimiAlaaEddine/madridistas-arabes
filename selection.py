@@ -171,8 +171,20 @@ def choisies(con, cle):
                          " WHERE p.creneau = ? AND p.etat IN ('groupe', 'choisie') ORDER BY p.etat = 'choisie', p.id", (cle,)).fetchall()
     con.execute("DELETE FROM attente_opinions WHERE lien IN (SELECT lien FROM plan_opinions WHERE creneau = ?)", (cle,))
     con.commit()
-    # shortcut: une rédaction en panne perd les choisies de l'heure fixe ; à reprendre si ça arrive souvent
-    return [json.loads(item) for _, _, item in lignes]
+    # shortcut: une rédaction en panne perd les choisies de l'heure fixe (signalé par la régie) ; à reprendre si ça arrive souvent
+    return [{**json.loads(item), "plan": True} for _, _, item in lignes]
+
+
+def reprises(con):
+    """Opinions déjà choisies remises en attente (page refusée : generer_site.traiter_lot) : reprises à chaque passage, sans
+    attendre une heure fixe ni repasser par le plafond (déjà comptées), jusqu'à ce que la page soit lue ou que l'attente de
+    page (attente_page_heures) soit finie : alors rédigées avec le flux."""
+    connexion_plan(con)
+    lignes = con.execute("SELECT lien, item FROM attente_opinions WHERE lien IN"
+                         " (SELECT lien FROM plan_opinions WHERE etat IN ('groupe', 'choisie'))").fetchall()
+    con.executemany("DELETE FROM attente_opinions WHERE lien = ?", [(l,) for l, _ in lignes])
+    con.commit()
+    return [{**json.loads(item), "plan": True} for _, item in lignes]
 
 
 def noter_rejetees(con, liens):

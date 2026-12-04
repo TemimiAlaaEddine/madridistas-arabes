@@ -153,6 +153,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d"]
         assert [it["lien"] for it in s.choisies(cp, "2026-11-30 09h (3 h)")] == ["a", "d"], "articles entiers, à rédiger"
         assert {l for (l,) in cp.execute("SELECT lien FROM attente_opinions")} == {"b", "c"}, "les choisies quittent l'attente"
+        # page refusée : la choisie « a » revient en attente, reprise au passage suivant sans heure fixe, une seule fois
+        s.mettre_en_attente(cp, [op("a", 8)])
+        assert [(it["lien"], it["plan"]) for it in s.reprises(cp)] == [("a", True)] and s.reprises(cp) == [], "reprise une fois"
+        assert {l for (l,) in cp.execute("SELECT lien FROM attente_opinions")} == {"b", "c"}, "b et c attendent toujours leur heure fixe"
         assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10, quota=reserve + 15) is None, "une seule fois par heure fixe"
         assert s.planifier(cp, datetime(2026, 11, 30, 4), autres=10, quota=reserve + 15) is None, "5 h à Madrid : la nuit"
         assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0, quota=reserve + 15) is None, "rien pendant le match"

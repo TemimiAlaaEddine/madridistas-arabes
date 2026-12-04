@@ -794,11 +794,14 @@ def opinions_du_plan():
     import selection
     con = connexion()
     try:
+        reprises = selection.reprises(con)  # choisies plus tôt, page refusée : reprises avant l'heure fixe
+        if reprises:
+            print(f"Plan des opinions : {len(reprises)} opinion(s) choisie(s) reprise(s) (page refusée au dernier essai)")
         cle = selection.planifier(con)
         choisies = selection.choisies(con, cle) if cle else []
         if cle:
             print(f"Plan des opinions : heure fixe {cle}, {len(choisies)} opinion(s) choisie(s)")
-        return choisies
+        return reprises + choisies
     except (sqlite3.Error, ValueError, KeyError, OSError) as err:  # n'empêche jamais le passage ; elles restent en attente
         print(f"  ! plan des opinions ({err})")
         return []
@@ -816,6 +819,12 @@ def traiter_lot(lot):
         motif = "page du club encore en cours de rédaction" if it.get("officiel") else "page refusée"
         print(f"  {motif}, nouvel essai au prochain passage : {journal(it)} | {it['titre'][:80]}")
     lot = [it for it in lot if it not in reportes]
+    plan = [it for it in reportes if it.get("plan")]  # sortie de la salle d'attente : sans ça, perdue (déjà vue par la collecte)
+    if plan:
+        import selection
+        con = connexion()
+        selection.mettre_en_attente(con, [{k: v for k, v in it.items() if k != "texte"} for it in plan])
+        con.close()
     if not lot:
         return 0
     con = connexion()
