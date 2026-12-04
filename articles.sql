@@ -116,7 +116,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
-INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',1,5945,182);
+INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',2,11909,246);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15021,6 +15021,7 @@ INSERT INTO "decisions" VALUES(786,'2026-12-04T11:46:17','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(787,'2026-12-04T11:51:09','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/es-oficial-se-confirmo-el-acuerdo-renovacion-contrato-federico-valverde-real-madrid-mira-cuando-firmo-n6066148','El Observador','Es oficial: se confirmó el acuerdo de renovación de contrato de Federico Valverde con Real Madrid; mirá hasta cuándo firmó',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(788,'2026-12-04T11:51:09','WEEK_MODE','https://trivela.com.br/espanha/clausula-contrato-upamecano-bayern-de-munique-empolga-barcelona/','Trivela','A claúsula no contrato de Upamecano no Bayern de Munique que empolga Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(789,'2026-12-04T12:01:48','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/angel-perez-alaves-seleccion-espanola.html','Relevo','La explosión definitiva de Ángel Pérez',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(790,'2026-12-04T12:21:13','WEEK_MODE','https://www.managingmadrid.com/116256/official-fede-valverde-signs-contract-extension-with-real-madrid','Managing Madrid','OFFICIAL: Fede Valverde signs contract extension with Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39330,7 +39331,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T12:06:04');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T12:21:13');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42281,4 +42282,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-bl
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/es-oficial-se-confirmo-el-acuerdo-renovacion-contrato-federico-valverde-real-madrid-mira-cuando-firmo-n6066148','Es oficial: se confirmó el acuerdo de renovación de contrato de Federico Valverde con Real Madrid; mirá hasta cuándo firmó','2026-12-04T11:51:09');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/clausula-contrato-upamecano-bayern-de-munique-empolga-barcelona/','A claúsula no contrato de Upamecano no Bayern de Munique que empolga Barcelona','2026-12-04T11:51:09');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/angel-perez-alaves-seleccion-espanola.html','La explosión definitiva de Ángel Pérez','2026-12-04T12:01:48');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116256/official-fede-valverde-signs-contract-extension-with-real-madrid','OFFICIAL: Fede Valverde signs contract extension with Real Madrid','2026-12-04T12:21:13');
 COMMIT;
