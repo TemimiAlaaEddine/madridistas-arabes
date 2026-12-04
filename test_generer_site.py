@@ -1337,7 +1337,8 @@ with tempfile.TemporaryDirectory() as _tmp:
         _cx.close()
         # déclarations des joueurs (2 déc.) : interviews retranscrites dans les directs du match, orateur sûr seulement
         _apres = _ko + timedelta(hours=2)
-        _m_url = "https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/02/01-directo.html"
+        # date du direct = jour du passage testé (le code ne lit que les directs du jour ou de la veille ; écrite en dur, le test cassait le 4 déc.)
+        _m_url = f"https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/{_ko + timedelta(hours=2, minutes=30):%Y/%m/%d}/01-directo.html"
         _as_url = "https://as.com/futbol/primera/athletic-real-madrid-en-directo-f202612-d/"
         _pages = {conference.LISTE_MARCA: _m_url, conference.LISTE_AS: _as_url}
         _vrais_j = (commun.lire_page, conference.entrees_marca, conference.entrees_direct)
