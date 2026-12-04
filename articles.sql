@@ -122,7 +122,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T14','sonnet',11,89008,9512);
 INSERT INTO "appels_claude" VALUES('2026-12-04T15','sonnet',6,56208,6719);
 INSERT INTO "appels_claude" VALUES('2026-12-04T16','sonnet',5,31736,430);
 INSERT INTO "appels_claude" VALUES('2026-12-04T17','sonnet',1,14849,2875);
-INSERT INTO "appels_claude" VALUES('2026-12-04T18','sonnet',3,28451,3218);
+INSERT INTO "appels_claude" VALUES('2026-12-04T18','sonnet',5,49635,3936);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15143,6 +15143,7 @@ INSERT INTO "decisions" VALUES(830,'2026-12-04T16:52:02','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(831,'2026-12-04T18:01:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/jacobo-ramon-supera-konate-bastoni-en-porcentaje-pases-progresivos-974-frente-34-812_347457_102.html','Defensa Central','Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos: 97,4 frente a 34 y 81,2','opinion',1,2,1,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(832,'2026-12-04T18:01:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-multiplica-sus-asistencias-con-mourinho-lleva-5-en-solo-14-partidos-liga-con-xabi-alonso-arbeloa-dio-4-en-todo-ano_347455_102.html','Defensa Central','Bellingham multiplica sus asistencias con Mourinho: lleva 5 en solo 14 partidos de Liga, con Xabi Alonso y Arbeloa dio 4 en todo el año','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(833,'2026-12-04T18:41:55','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/rayan-admite-sonho-de-jogar-pelo-real-madrid-porque-cristiano-ronaldo-jogava-la.ghtml','ge.globo','Rayan admite sonho de jogar pelo Real Madrid: "Porque Cristiano Ronaldo jogava lá"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(834,'2026-12-04T18:49:00','WEEK_MODE','https://www.marca.com/futbol/barcelona/2026/12/04/deco-gatos-mourinho-estan.html','Marca','Deco: "¿Los gatos de Mourinho? Yo no sé dónde están..."','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42593,4 +42594,5 @@ INSERT INTO "vus" VALUES('https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f2
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jacobo-ramon-supera-konate-bastoni-en-porcentaje-pases-progresivos-974-frente-34-812_347457_102.html','Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos: 97,4 frente a 34 y 81,2','2026-12-04T18:01:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-multiplica-sus-asistencias-con-mourinho-lleva-5-en-solo-14-partidos-liga-con-xabi-alonso-arbeloa-dio-4-en-todo-ano_347455_102.html','Bellingham multiplica sus asistencias con Mourinho: lleva 5 en solo 14 partidos de Liga, con Xabi Alonso y Arbeloa dio 4 en todo el año','2026-12-04T18:01:47');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/rayan-admite-sonho-de-jogar-pelo-real-madrid-porque-cristiano-ronaldo-jogava-la.ghtml','Rayan admite sonho de jogar pelo Real Madrid: "Porque Cristiano Ronaldo jogava lá"','2026-12-04T18:42:21');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/barcelona/2026/12/04/deco-gatos-mourinho-estan.html','Deco: "¿Los gatos de Mourinho? Yo no sé dónde están..."','2026-12-04T18:49:07');
 COMMIT;
