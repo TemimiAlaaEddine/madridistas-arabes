@@ -115,7 +115,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',5,47464,6093);
 INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
-INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',4,35875,6883);
+INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',5,41902,6887);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15009,6 +15009,8 @@ INSERT INTO "decisions" VALUES(775,'2026-12-04T10:56:17','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(776,'2026-12-04T11:11:41','WEEK_MODE','https://as.com/futbol/primera/oficial-valverde-hasta-2031-f202612-n/','AS','Oficial: Valverde, hasta 2031','info',2,2,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',7);
 INSERT INTO "decisions" VALUES(777,'2026-12-04T11:11:41','WEEK_MODE','https://www.footmercato.net/a4849925358117855561-le-real-madrid-blinde-federico-valverde','Foot Mercato','Le Real Madrid blinde Federico Valverde',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(778,'2026-12-04T11:11:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/manu-carreno-recuerda-que-simeone-es-quien-ha-recortado-la-distancia-del-atleti-con-el-real-madrid-y-el-barca-cadena-ser/','Cadena SER','Manu Carreño recuerda que "Simeone es quien ha recortado la distancia del Atleti con el Real Madrid y el Barça"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(779,'2026-12-04T11:16:14','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/valverde-2031-real-madrid-renueva-capitan-proximo-lustro.html','Marca','Valverde 2031: el Real Madrid renueva a su capitán para el próximo lustro',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(780,'2026-12-04T11:16:14','WEEK_MODE','https://www.footmercato.net/a8270408618724075997-ethan-mbappe-devoile-son-joueur-prefere-chez-les-bleus','Foot Mercato','Ethan Mbappé dévoile son joueur préféré chez les Bleus',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42258,4 +42260,6 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunic
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4849925358117855561-le-real-madrid-blinde-federico-valverde','Le Real Madrid blinde Federico Valverde','2026-12-04T11:11:41');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/manu-carreno-recuerda-que-simeone-es-quien-ha-recortado-la-distancia-del-atleti-con-el-real-madrid-y-el-barca-cadena-ser/','Manu Carreño recuerda que "Simeone es quien ha recortado la distancia del Atleti con el Real Madrid y el Barça"','2026-12-04T11:11:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oficial-valverde-hasta-2031-f202612-n/','Oficial: Valverde, hasta 2031','2026-12-04T11:12:10');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/valverde-2031-real-madrid-renueva-capitan-proximo-lustro.html','Valverde 2031: el Real Madrid renueva a su capitán para el próximo lustro','2026-12-04T11:16:14');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8270408618724075997-ethan-mbappe-devoile-son-joueur-prefere-chez-les-bleus','Ethan Mbappé dévoile son joueur préféré chez les Bleus','2026-12-04T11:16:14');
 COMMIT;
