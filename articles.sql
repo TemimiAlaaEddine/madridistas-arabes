@@ -106,6 +106,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
 INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
+INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',1,5628,62);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14883,6 +14884,7 @@ INSERT INTO "decisions" VALUES(742,'2026-12-03T21:51:19','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(743,'2026-12-03T21:51:19','WEEK_MODE','https://www.bbc.co.uk/sport/football/articles/cwj3kvxxp4k7o?at_medium=RSS&at_campaign=rss','BBC Sport','Endrick asks to leave Real Madrid - Friday''s gossip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(744,'2026-12-03T21:51:19','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','Defensa Central','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(745,'2026-12-03T23:01:37','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','Cadena SER','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(746,'2026-12-04T00:21:09','WEEK_MODE','https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','AS','El tercer ‘top’ de Güler','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -41913,4 +41915,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/03/el-real-madr
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cwj3kvxxp4k7o?at_medium=RSS&at_campaign=rss','Endrick asks to leave Real Madrid - Friday''s gossip','2026-12-03T21:51:19');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga','2026-12-03T21:51:19');
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo','2026-12-03T23:01:37');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','El tercer ‘top’ de Güler','2026-12-04T00:21:09');
 COMMIT;
