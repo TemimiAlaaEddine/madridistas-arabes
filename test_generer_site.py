@@ -660,7 +660,8 @@ print("OK Typefully")
 
 # fenêtre de la convocation : 72 h avant le coup d'envoi, jamais avant la fin du match précédent
 with tempfile.TemporaryDirectory() as tmp:
-    base, t.BASE = t.BASE, Path(tmp)
+    import calendrier as _cal_conv
+    fichier_conv, _cal_conv.FICHIER = _cal_conv.FICHIER, Path(tmp) / "matchs.json"  # lu par calendrier.lire_matchs
     try:
         (Path(tmp) / "matchs.json").write_text(json.dumps([{"debut": "2027-02-04T19:00:00"}, {"debut": "2027-02-08T20:00:00"},
                                                           {"debut": "2027-02-10T20:00:00"}]), encoding="utf-8")
@@ -672,7 +673,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert t.fenetre_convocation(maintenant=a("2027-02-08T23:00:00")) is None  # moins de 8 h après le match du 8
         assert t.fenetre_convocation(maintenant=a("2027-02-09T05:00:00")) == datetime(2027, 2, 9, 4)  # 8 h après le coup d'envoi du 8
     finally:
-        t.BASE = base
+        _cal_conv.FICHIER = fichier_conv
 print("OK fenêtre de la convocation")
 
 # contrôles avant envoi : source, appel à l'engagement, doublon (les threads bloqués ne comptent pas)

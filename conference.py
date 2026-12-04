@@ -171,12 +171,12 @@ def recap_marca(utc, bright=True):
     d'avant-match qui cite la conférence de la veille (« el técnico comentó en rueda de prensa… ») n'en est pas une.
     Page refusée : relue via Bright Data (comme AS aux adresses de GitHub, 28 nov.), sauf bright=False (direct : lu toutes
     les 5 min, le passage principal paie déjà Bright Data)."""
-    from calendrier import FICHIER
+    from calendrier import lire_matchs
     from commun import lire_page, lire_page_secours
     if not apres_match(utc):
         return []
     try:
-        coup_envoi = max(d for d in (datetime.fromisoformat(m["debut"]) for m in json.loads(FICHIER.read_text(encoding="utf-8")))
+        coup_envoi = max(d for d in (datetime.fromisoformat(m["debut"]) for m in lire_matchs())
                          if d <= utc)
     except (OSError, ValueError):
         return []
@@ -324,9 +324,9 @@ def en_direct(utc=None):
 
 def apres_match(utc):
     """Un match de matchs.json a-t-il commencé il y a 1 h 30 à 4 h ? (fenêtre de la conférence d'après-match)"""
-    from calendrier import FICHIER
+    from calendrier import lire_matchs
     try:
-        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return False
     return any(APRES_MATCH[0] <= utc - datetime.fromisoformat(m["debut"]) < APRES_MATCH[1] for m in matchs)
@@ -336,9 +336,9 @@ def debut_apres_match(utc):
     """Heure (UTC) de lancement du direct d'après-match si elle est passée depuis moins de 1 h 30, sinon None : fin réelle
     + 15 min, ou coup d'envoi + 2 h 30 sans fin vue par le suivi du match ; rien tant que le suivi du match n'a pas vu la fin.
     Heure de match fixée seulement."""
-    from calendrier import FICHIER, lire_direct
+    from calendrier import lire_direct, lire_matchs
     try:
-        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return None
     direct = lire_direct()
@@ -557,11 +557,11 @@ def tweet(titre, texte, deja, suite=False):
 def tweet_de_fin(utc, noms=None, mot="نهاية"):
     """« 🎙️ نهاية المؤتمر الصحفي لمورينيو قبل/بعد مباراة ريال مدريد و... » d'après matchs.json : un match commencé il y a moins
     de 6 h -> conférence d'après-match, sinon celle d'avant le prochain match. mot="بداية" : tweet de début."""
-    from calendrier import FICHIER, nom_arabe_claude
+    from calendrier import nom_arabe_claude, lire_matchs
     nom = CONFIG.get("entraineur", "mourinho")
     nom_ar = CONFIG.get("personnes", {}).get(nom, {}).get("nom", nom)
     try:
-        matchs = sorted(json.loads(FICHIER.read_text(encoding="utf-8")), key=lambda m: m["debut"])
+        matchs = lire_matchs()
     except (OSError, ValueError):
         matchs = []
     apres = [m for m in matchs if timedelta(0) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=6)]

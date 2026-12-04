@@ -24,6 +24,26 @@ MATCH = re.compile(r'"description":\{"plaintext":"([^"]+)"\},"week":[^,]*,"weekA
                    r'"dateTxt":[^,]*,"isScheduled":(true|false),"status":"pre_match"')
 
 
+GARDE = timedelta(days=3)  # matchs passés gardés dans matchs.json : analyse rattrapée 2 jours, déclarations de l'adversaire 24 h
+
+
+def lire_matchs():
+    """Matchs de matchs.json (à venir, et passés depuis moins de GARDE), du plus ancien au plus récent ; [] s'il est illisible.
+    Seule lecture du fichier dans le projet."""
+    try:
+        return sorted(json.loads(FICHIER.read_text(encoding="utf-8")), key=lambda m: m["debut"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
+def avec_recents(nouveaux, anciens, utc):
+    """Calendrier à écrire : les prochains matchs du site du club, plus les matchs passés depuis moins de GARDE (le site ne
+    montre que ceux à venir ; direct.json n'a pas leur nom). Avant : un match du dimanche disparaissait à la revue du lundi."""
+    vus = {m["debut"] for m in nouveaux}
+    recents = [m for m in anciens if m["debut"] not in vus and utc - GARDE <= datetime.fromisoformat(m["debut"]) <= utc]
+    return sorted(recents + nouveaux, key=lambda m: m["debut"])
+
+
 def prochains(page, apres, n=5):
     vus = {(nom, date[:19], fixe == "true") for nom, date, fixe in MATCH.findall(page)}  # chaque match apparaît deux fois
     matchs = sorted((d, nom, fixe) for nom, d, fixe in vus if datetime.fromisoformat(d) > apres)
@@ -57,7 +77,7 @@ def phase_et_match(utc=None):
     match du dimanche reste connu après le calendrier du lundi, sans son nom)."""
     utc = utc or maintenant()
     try:
-        matchs = {m["debut"]: (m.get("heure_fixee", True), m.get("match")) for m in json.loads(FICHIER.read_text(encoding="utf-8"))}
+        matchs = {m["debut"]: (m.get("heure_fixee", True), m.get("match")) for m in lire_matchs()}
     except (OSError, ValueError):
         matchs = {}
     for debut in lire_direct():
@@ -76,7 +96,7 @@ def dernier_coup_envoi(utc=None):
     """Coup d'envoi (UTC) du dernier match commencé, d'après matchs.json et direct.json, ou None."""
     utc = utc or maintenant()
     try:
-        debuts = [m["debut"] for m in json.loads(FICHIER.read_text(encoding="utf-8"))]
+        debuts = [m["debut"] for m in lire_matchs()]
     except (OSError, ValueError):
         debuts = []
     passes = [d for d in map(datetime.fromisoformat, [*debuts, *lire_direct()]) if d <= utc]
@@ -86,7 +106,7 @@ def dernier_coup_envoi(utc=None):
 def match_courant(utc):
     """Le match de matchs.json en cours (du coup d'envoi à 2 h 30 après, heure fixée seulement), sinon None."""
     try:
-        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return None
     return next((m for m in matchs if m["heure_fixee"] and datetime.fromisoformat(m["debut"]) <= utc
@@ -523,6 +543,7 @@ elif __name__ == "__main__":
     if not matchs:
         print(f"⚠️ {probleme} : matchs.json gardé tel quel.")
     else:
+        matchs = avec_recents(matchs, lire_matchs(), maintenant())
         FICHIER.write_text(json.dumps(matchs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for m in matchs:
             h = heure_madrid(datetime.fromisoformat(m["debut"]))

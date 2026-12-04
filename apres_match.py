@@ -22,7 +22,7 @@ from pathlib import Path
 
 import fanatique
 from commun import detail
-from calendrier import lire_direct
+from calendrier import lire_direct, lire_matchs
 from conference import MATCH_LONG
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
@@ -202,7 +202,7 @@ def reference_chiffres(m, tweets):
 
 
 def charger():
-    matchs = json.loads((BASE / "matchs.json").read_text(encoding="utf-8"))
+    matchs = lire_matchs()
     suivi = json.loads(SUIVI.read_text(encoding="utf-8")) if SUIVI.exists() else {}
     return matchs, suivi
 

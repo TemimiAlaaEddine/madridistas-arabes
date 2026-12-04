@@ -1118,8 +1118,9 @@ def fenetre_convocation(heures=72, maintenant=maintenant):
     """Début de la fenêtre où le club peut publier la convocation du prochain match de matchs.json : 72 h avant le coup
     d'envoi (Supercoupe à l'étranger : liste publiée avant le voyage, environ 48 h avant), jamais avant la fin du match
     précédent (coup d'envoi + 8 h, choix de l'utilisateur du 24 nov.). None hors fenêtre."""
+    from calendrier import lire_matchs
     try:
-        debuts = sorted(datetime.fromisoformat(m["debut"]) for m in json.loads((BASE / "matchs.json").read_text(encoding="utf-8")))
+        debuts = sorted(datetime.fromisoformat(m["debut"]) for m in lire_matchs())
     except (OSError, ValueError, KeyError):
         return None
     now = maintenant()

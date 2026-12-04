@@ -254,11 +254,10 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
 
 def jours_de_match():
     """Dates (heure de Madrid) des matchs connus : matchs.json (à venir) et direct.json (suivis)."""
-    import json
-    from calendrier import FICHIER, lire_direct
+    from calendrier import lire_direct, lire_matchs
     from threads import heure_madrid
     try:
-        debuts = [m["debut"] for m in json.loads(FICHIER.read_text(encoding="utf-8"))]
+        debuts = [m["debut"] for m in lire_matchs()]
     except (OSError, ValueError):
         debuts = []
     return {heure_madrid(datetime.fromisoformat(d)).date() for d in [*debuts, *lire_direct()]}

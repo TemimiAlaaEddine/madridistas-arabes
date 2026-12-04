@@ -178,3 +178,12 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         cal.FICHIER, cal.lire_direct, _conf.lire_etat = vrai
 print("OK plan des opinions")
+
+# calendrier : les matchs passés depuis moins de 3 jours restent dans matchs.json à la revue du lundi (avant : perdus)
+import calendrier as _calr
+_nouveaux = [{"match": "A vs Real Madrid", "debut": "2026-12-06T15:15:00", "heure_fixee": True}]
+_anciens = [{"match": "Real Madrid vs X", "debut": "2026-11-28T20:00:00"}, {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00"},
+            {"match": "A vs Real Madrid", "debut": "2026-12-06T15:15:00", "heure_fixee": False}]
+_ecrits = _calr.avec_recents(_nouveaux, _anciens, datetime(2026, 12, 3, 6))
+assert [m["debut"] for m in _ecrits] == ["2026-12-02T18:00:00", "2026-12-06T15:15:00"] and _ecrits[1]["heure_fixee"], _ecrits
+print("OK matchs récents gardés")

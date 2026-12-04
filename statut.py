@@ -196,9 +196,9 @@ def conference_manquee(con, utc):
     """Match fini depuis 2 à 24 h (fin vue par le suivi du match, sinon coup d'envoi + 2 h) sans récapitulatif de la conférence
     d'après-match en base (direct du match de Marca ou page /ruedas-de-prensa/ du club, publié après le coup d'envoi) : nom du
     match, sinon None. 28 nov. : l'utilisateur a dû remarquer lui-même que la conférence n'était pas sortie."""
-    from calendrier import FICHIER, lire_direct
+    from calendrier import lire_direct, lire_matchs
     try:
-        matchs, direct = json.loads(FICHIER.read_text(encoding="utf-8")), lire_direct()
+        matchs, direct = lire_matchs(), lire_direct()
     except (OSError, ValueError):
         return None
     for m in matchs:
@@ -1019,10 +1019,10 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     """Le match du moment (fini depuis moins de 26 h 30, sinon le prochain) et l'état de chaque étape, de l'avant à l'après :
     convoqués, compositions probables, conférences et récapitulatifs, adversaire, direct, joueurs, analyse. None sans match.
     Données déjà là : matchs.json, direct.json, conference.json, suivi_matchs.json et la base (aucune requête)."""
-    from calendrier import FICHIER, lire_direct
+    from calendrier import lire_direct, lire_matchs
     try:
         import conference
-        matchs = matchs if matchs is not None else json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = matchs if matchs is not None else lire_matchs()
         sessions = sessions if sessions is not None else conference.lire_etat()
         direct = direct if direct is not None else lire_direct()
         suivi = suivi if suivi is not None else json.loads((BASE / "suivi_matchs.json").read_text(encoding="utf-8"))
@@ -1165,9 +1165,9 @@ def recap_etape(con, nom, debut, fin, fin_match, sinon):
 def agenda(utc, matchs=None, calendrier_club=None):
     """Ce que le système fera seul dans les 48 h : [(heure UTC, quoi)], dans l'ordre. calendrier_club : page du calendrier du
     club (conférences d'avant-match annoncées) ou None si illisible."""
-    from calendrier import FICHIER, conferences
+    from calendrier import conferences, lire_matchs
     try:
-        matchs = matchs if matchs is not None else json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = matchs if matchs is not None else lire_matchs()
     except (OSError, ValueError):
         matchs = []
     fin, evts = utc + timedelta(hours=48), []

@@ -300,9 +300,9 @@ def image_compo(it, page=None):
 
 def adversaire(it, utc):
     """Nom arabe de l'adversaire du prochain match de matchs.json, si le titre ou le lien le nomme ; sinon ""."""
-    from calendrier import FICHIER, nom_arabe_claude
+    from calendrier import nom_arabe_claude, lire_matchs
     try:
-        matchs = sorted(json.loads(FICHIER.read_text(encoding="utf-8")), key=lambda m: m["debut"])
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return ""
     m = next((m for m in matchs if datetime.fromisoformat(m["debut"]) > utc), None)
@@ -581,11 +581,11 @@ def declarations_adversaire(utc=None, chemin=DB):
     28 nov. ni Quique Sánchez Flores ni Tenaglia (Alavés) n'y figuraient. Gardées : titre avec une citation, et le Real, le
     Bernabéu ou l'arbitrage dans le titre ou le chapeau. Articles de la forme de commun.collecter, marqués « adversaire » (club)."""
     import feedparser
-    from calendrier import FICHIER
+    from calendrier import lire_matchs
     from commun import db, deja_vu
     utc = utc or maintenant()
     try:
-        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return []
     clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
@@ -715,11 +715,11 @@ def declarations_joueurs(utc=None, chemin=DB):
     signature d'AS avec son club, ou joueur du Real (FICHES) nommé en tête chez Marca ; jamais l'entraîneur du Real (sa
     conférence a son propre circuit). Lecture simple seulement (gratuite) : page refusée, rien ce passage-là."""
     import conference
-    from calendrier import FICHIER
+    from calendrier import lire_matchs
     from commun import db, deja_vu, lire_page
     utc = utc or maintenant()
     try:
-        matchs = json.loads(FICHIER.read_text(encoding="utf-8"))
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return []
     m = next((m for m in matchs if timedelta(hours=1, minutes=40) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=5)), None)
