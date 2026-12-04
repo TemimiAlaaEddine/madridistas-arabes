@@ -262,7 +262,7 @@ c13.executemany("INSERT INTO decisions (date, lien, journal, titre, type, decisi
 _oe = s.opinions_ecartees(c13, "2026-11-30T12:00:00")
 assert [o["lien"] for o in _oe] == ["u1"], _oe
 _h13 = s.ecartees_html(_oe)
-assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "1 écartée" in _h13
+assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "Voir 1 opinion écartée" in _h13 and "refusées par la sélection 1" in _h13
 assert "Aucune opinion écartée" in s.ecartees_html([])
 import sqlite3 as _sq
 _cp = _sq.connect(":memory:")
@@ -276,7 +276,8 @@ _cp.executemany("INSERT INTO posts VALUES (?,?,?,?,?,?)", [(1, "🧠 قراءة 
 _op = s.opinions_publiees(_cp, "2026-11-30T12:00:00")
 assert [o["lien"] for o in _op] == ["p1"] and _op[0]["titre"] == "Opinión", _op
 _h = s.ecartees_html(_oe, _op)
-assert "1 publiée · 1 écartée" in _h and 'href="p1"' in _h and "<h3>Écartées</h3>" in _h, _h
+assert "<b>1</b> publiées" in _h and 'href="p1"' in _h and "🧠" in _h and "Aucune opinion publiée" in s.ecartees_html(_oe), _h
+assert "plafond <b>2/6 en 24 h (semaine)</b>" in s.ecartees_html(_oe, _op, "2/6 en 24 h (semaine)")
 
 from datetime import datetime as _dt
 from threads import heure_montreal as _hm
@@ -292,7 +293,7 @@ con.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, it
 con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=20)))])
 plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
-assert "6 en semaine · 8 après un match · 3 avant" in str(plan), plan
+assert "6 en semaine · 8 après un match · 3 avant" in str(plan) and plan["plafond"], plan
 assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS
 print("test_statut plan : OK")
 

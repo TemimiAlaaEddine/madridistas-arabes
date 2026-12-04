@@ -333,7 +333,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
               [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
-        plan_opinions(con, utc, madrid, perdues),
+        (plan := plan_opinions(con, utc, madrid, perdues)),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
@@ -519,7 +519,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
-            "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
+            "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "plafond": plan.get("plafond"), "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "contenu": contenu(con, utc)}
 
 
@@ -732,19 +732,20 @@ def opinions_ecartees(con, depuis, perdues=()):
     """Opinions jamais publiées (48 h), les plus récentes d'abord : refusées par la sélection (active depuis le 1er déc.,
     dernière décision par lien ; pendant le match, toujours refusées), expirées en salle d'attente sans être choisies (plan,
     3 déc. : plus de 16 h ou changement de mode), choisies puis rejetées ou fusionnées par la rédaction, et `perdues` (choisies, jamais rédigées : opinions_perdues)."""
-    refusees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien, "motif": motif or ""}
+    refusees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien, "motif": motif or "", "cat": "refusées par la sélection"}
                 for date, journal, titre, lien, motif in lignes(
                     con, "SELECT date, journal, titre, lien, motif FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
                          " AND type = 'opinion' AND actuel = 'garde' AND decision = 'IGNORE' AND date >= ?", depuis)]
     motifs = {"expirée": "expirée en salle d'attente", "rejetée": "choisie, rejetée ou fusionnée par la rédaction"}
-    expirees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien,
+    cats = {"expirée": "expirées en attente", "rejetée": "rejetées par la rédaction"}
+    expirees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien, "cat": cats[etat],
                  "motif": motifs[etat] + (f" (note {score}/10)" if score is not None else "")}
                 for lien, etat, date, titre, score, journal in lignes(
                     con, "SELECT p.lien, p.etat, max(c.date), p.titre, p.score, (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1)"
                          " FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau WHERE p.etat IN ('expirée', 'rejetée') AND c.date >= ?"
                          " GROUP BY p.lien, p.etat",
                     max(depuis, PLAN_ACTIF))]
-    toutes = sorted(refusees + expirees + list(perdues), key=lambda o: o["date"], reverse=True)
+    toutes = sorted(refusees + expirees + [dict(o, cat="jamais rédigées") for o in perdues], key=lambda o: o["date"], reverse=True)
     return [dict(o, quand=hm(datetime.fromisoformat(o["date"]))) for o in toutes]
 
 
@@ -757,25 +758,27 @@ def opinions_publiees(con, depuis):
     return [r for r in rangs if r["type"] in OPINIONS]
 
 
-def ecartees_html(ecartees, publiees=()):
-    titre = (f'Opinions publiées et écartées {q("g-selection", "sélection")} {q("g-plan", "plan des opinions")} '
-             f'<small>48 h · {pluriel(len(publiees), "publiée")} · {pluriel(len(ecartees), "écartée")}</small>')
-    pub = ('<h3>Publiées</h3><div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Type</th></tr></thead><tbody>'
-           + "".join(f'<tr><td>{e(o["quand"])}</td><td>{e(o["journal"])}</td><td><bdi>'
-                     + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
-                     + f'</bdi></td><td>{e(o["type"])}</td></tr>' for o in publiees)
-           + '</tbody></table></div><h3>Écartées</h3>') if publiees else '<p class="aide">Aucune opinion publiée ces dernières 48 h.</p>'
-    if not ecartees:
-        return f'<section class="carte" id="ecartees"><h2>{titre}</h2>{pub}<p class="aide">Aucune opinion écartée ces dernières 48 h.</p></section>'
-    rangs = "".join(
-        f'<tr><td>{e(o["quand"])}</td><td>{e(o["journal"])}</td><td><bdi>'
-        + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
-        + f'</bdi></td><td>{e(o["motif"])}</td></tr>' for o in ecartees)
-    return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>{pub}'
-            '<p class="aide">Écartées : refusées par la sélection, expirées en salle d\'attente sans être choisies, choisies puis rejetées ou fusionnées par la rédaction, ou choisies mais jamais rédigées. '
-            'Rien à faire, sauf si une opinion méritait d\'être publiée : lance /script sur son lien.</p>'
-            f'<div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Motif</th></tr></thead>'
-            f'<tbody>{rangs}</tbody></table></div></section>')
+def ecartees_html(ecartees, publiees=(), plafond=None):
+    """Bandeau de 3 chiffres, écartées résumées par motif, listes repliées (demande du 4 déc. : carte trop chargée)."""
+    titre = f'Opinions publiées et écartées {q("g-selection", "sélection")} {q("g-plan", "plan des opinions")} <small>48 h</small>'
+    chiffres = (f'<p class="chiffres-op"><span><b>{len(publiees)}</b> publiées</span><span><b>{len(ecartees)}</b> écartées</span>'
+                + (f'<span>plafond <b>{e(plafond)}</b></span>' if plafond else "") + "</p>")
+    motifs = Counter(o.get("cat", "autres") for o in ecartees)
+    resume = ('<p class="aide">Écartées : ' + " · ".join(f"{e(c)} {n}" for c, n in motifs.most_common()) + "</p>") if motifs else ""
+
+    def liste(rangs, quoi, derniere):
+        if not rangs:
+            return f'<p class="vide">Aucune opinion {quoi} ces dernières 48 h.</p>'
+        corps = "".join(
+            f'<tr><td class="nowrap">{e(o["quand"])}<br><small>{e(o["journal"])}</small></td><td><bdi>'
+            + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
+            + f'</bdi></td><td>{derniere(o)}</td></tr>' for o in rangs)
+        return (f'<details><summary>Voir {pluriel(len(rangs), "opinion", quoi)}</summary><div class="defile"><table><tbody>{corps}</tbody></table></div></details>')
+
+    icone = lambda o: f'<span title="{e(o["type"])}" aria-label="{e(o["type"])}">{ICONES.get(o["type"], "•")}</span>'
+    return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>{chiffres}{resume}'
+            + liste(publiees, "publiée", icone) + liste(ecartees, "écartée", lambda o: f'<small>{e(o["motif"])}</small>')
+            + '<p class="aide">Rien à faire, sauf si une opinion écartée méritait d’être publiée : lance /script sur son lien.</p></section>')
 
 
 def colonnes(etiquettes, series, pas, resume, vide):
@@ -864,6 +867,7 @@ GLOSSAIRE = [
 ]
 
 
+MODES = {"WEEK_MODE": "semaine", "POST_MATCH_24H": "après-match", "PRE_MATCH_24H": "avant-match"}
 PLAN_ACTIF = "2026-12-04T02:17:00"  # plan des opinions actif (UTC) : avant, les heures fixes n'étaient qu'observées
 
 
@@ -912,20 +916,22 @@ def plan_opinions(con, utc, madrid, perdues=()):
     regle = (f"{plafonds.get('WEEK_MODE')} en semaine · {plafonds.get('POST_MATCH_24H')} après un match · "
              f"{plafonds.get('PRE_MATCH_24H')} avant · 0 pendant le match, la nuit et le soir du match")
     if plafond is None or repos:
-        mode = "0 maintenant (repos)"
+        mode, compteur = "0 maintenant (repos)", "repos (0)"
     else:  # même calcul que selection.plan_opinions : plafond sur 24 h glissantes, débloqué au fil de la journée
         pris = (lignes(con, "SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE phase = ? AND date >= ?",
                        phase_, iso(utc - timedelta(hours=24))) or [(0,)])[0][0]
         permis = round(plafond * min(1, (heure_fixe(madrid.hour, pas) - DEBUT_JOUR + pas) / (24 - DEBUT_JOUR)))
         mode = f"mode {phase_} : {pris}/{plafond} en 24 h, {permis} permise(s) à cette heure"
+        compteur = f"{pris}/{plafond} en 24 h ({MODES.get(phase_, phase_)})"
     auj = pluriel(choisies(madrid.date()), "opinion", "choisie")
-    return agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
+    tuile = agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
                  "fait rédiger les mieux notées dans le plafond du mode", "pipeline",
                  [("Hier", pluriel(choisies(madrid.date() - timedelta(days=1)), "opinion", "choisie")),
                   ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}"),
                   ("Plafond", f"{regle} · {mode}")],
                  attente=[f"{pluriel(len(perdues), 'opinion')} choisie(s) jamais rédigée(s) (48 h)"] if perdues else [],
                  actif=not repos, lien=("Voir la liste", "#ecartees") if perdues else None)
+    return dict(tuile, plafond=compteur)  # repris dans la carte des opinions publiées et écartées
 
 
 # --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
@@ -935,6 +941,7 @@ TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opini
          "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
          "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
+ICONES = {v: k.split()[0] for k, v in TYPES.items()}  # « Lecture (opinion) » -> 🧠
 OPINIONS = {"Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
 
 
@@ -1302,7 +1309,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
 {bloques_html(d.get("bloques", []))}
-{ecartees_html(d.get("ecartees", []), d.get("publiees", []))}
+{ecartees_html(d.get("ecartees", []), d.get("publiees", []), d.get("plafond"))}
 <details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
 </details>
@@ -1410,6 +1417,7 @@ border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.n
 .legende{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--doux);font-size:13px;margin:14px 0 0}
 .legende span{display:flex;align-items:center;gap:6px}
 .graphes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.chiffres-op{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 4px;font-size:15px}.chiffres-op b{font-size:22px;margin-right:4px}.nowrap{white-space:nowrap}
 .resume{margin:6px 0 8px;color:var(--doux);font-size:14px}.vide{color:var(--doux);font-size:14px;margin:10px 0 0}
 .legende-g{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--doux)}.legende-g span{display:flex;align-items:center;gap:5px}
 .legende-g i{width:10px;height:10px;border-radius:3px;display:inline-block}
