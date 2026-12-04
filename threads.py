@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from commun import BASE, CONFIG, ErreurClaude, detail, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
+from commun import BASE, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -958,11 +958,9 @@ def ecarter(con, article_id, motif):
 
 
 def opinions_retenues(utc=None):
-    """Aucune opinion pendant le match, la nuit (minuit-6 h, Madrid) ni le soir d'un match (lendemain 6 h) : choix du 3 déc."""
-    from calendrier import LIVE, POST, dernier_coup_envoi, phase
-    utc = utc or maintenant()
-    phase_, debut, madrid = phase(utc), dernier_coup_envoi(utc), heure_madrid(utc)
-    return phase_ == LIVE or madrid.hour < 6 or bool(phase_ == POST and debut and madrid.date() == heure_madrid(debut).date())
+    """Opinions retenues (pas envoyées à Typefully) : règle du plan, selection.au_repos."""
+    from selection import au_repos
+    return au_repos(utc)
 
 
 def vers_typefully(con, couvertures, dossier_couv):
@@ -1013,7 +1011,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             # retenue, elle part au premier passage après le direct (le récapitulatif du club attend, lui, sa page complète)
             continue
         # une nouvelle part tout de suite ; une opinion attend le prochain créneau de la file (toutes les 5 min, 24 h sur 24)
-        nouvelle = t["section"] == "actus" or t["mode"] == "info"
+        nouvelle = est_nouvelle(t)
         if retenir and not nouvelle:
             continue
         if quota_bas and not nouvelle:  # la réserve du mois va aux nouvelles, au direct et aux conférences

@@ -46,6 +46,14 @@ PAYS = {
 }
 
 
+NOUVELLE_SQL = "(section = 'actus' OR mode = 'info')"  # même règle qu'est_nouvelle, pour une requête sur articles
+
+
+def est_nouvelle(article):
+    """Nouvelle (part tout de suite, hors plan des opinions) ou opinion : seule règle du projet (envoi, plan, statistiques X)."""
+    return article["section"] == "actus" or article["mode"] == "info"
+
+
 def maintenant():
     """Heure UTC, comme le « now » de SQLite auquel les dates de la base sont comparées (sur un PC, l'heure locale
     décalait de plusieurs heures les fenêtres « dernières 24 h »)."""

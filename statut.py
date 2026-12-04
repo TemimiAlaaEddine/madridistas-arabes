@@ -877,7 +877,7 @@ def plan_opinions(con, utc, madrid, perdues=()):
     """Tuile du plan des opinions (actif depuis le 3 déc.) : choisies par jour, salle d'attente, prochaine heure fixe ou raison
     du repos (match, nuit, soir de match). Sans elle, une journée sans opinion ressemble à une panne."""
     from calendrier import dernier_coup_envoi, phase
-    from selection import DEBUT_JOUR, EXPIRATION, pas_creneau
+    from selection import DEBUT_JOUR, EXPIRATION, heure_fixe, pas_creneau
     from threads import opinions_retenues
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
 
@@ -886,12 +886,12 @@ def plan_opinions(con, utc, madrid, perdues=()):
     attente = (lignes(con, "SELECT count(*) FROM attente_opinions WHERE date >= ?", iso(utc - EXPIRATION)) or [(0,)])[0][0]
     repos = opinions_retenues(utc)
     if repos:
-        prochaine = ("au repos (match en cours), reprise demain 6 h" if phase_ == LIVE else
-                     "au repos (nuit), reprise à 6 h" if madrid.hour < DEBUT_JOUR else "au repos (soir de match), reprise demain 6 h")
+        prochaine = (f"au repos (match en cours), reprise demain {DEBUT_JOUR} h" if phase_ == LIVE else
+                     f"au repos (nuit), reprise à {DEBUT_JOUR} h" if madrid.hour < DEBUT_JOUR else f"au repos (soir de match), reprise demain {DEBUT_JOUR} h")
     else:
         pas = pas_creneau(phase_, utc - debut if debut else None)
-        h = DEBUT_JOUR + ((madrid.hour - DEBUT_JOUR) // pas + 1) * pas
-        prochaine = f"prochaine heure fixe : {h} h" if h < 24 else "prochaine heure fixe : demain 6 h"
+        h = heure_fixe(madrid.hour, pas) + pas
+        prochaine = f"prochaine heure fixe : {h} h" if h < 24 else f"prochaine heure fixe : demain {DEBUT_JOUR} h"
     plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
     auj = pluriel(choisies(madrid.date()), "opinion", "choisie") + (f" (plafond du mode : {plafond})" if plafond is not None else "")
     return agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "

@@ -15,7 +15,7 @@ import re
 from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
-from commun import CONFIG, maintenant
+from commun import CONFIG, NOUVELLE_SQL, maintenant
 
 NOTES = ("importance", "originalite", "interet", "urgence")
 
@@ -147,6 +147,21 @@ def pas_creneau(phase_, depuis_coup_envoi):
     return 2 if phase_ == PRE else 3
 
 
+def au_repos(utc=None):
+    """Aucune opinion pendant le match, la nuit (minuit-DEBUT_JOUR, heure de Madrid) ni le soir d'un match (reprise le lendemain
+    à DEBUT_JOUR) : choix du 3 déc. Seule copie de la règle : plan, envoi à Typefully (threads) et régie (statut)."""
+    from calendrier import dernier_coup_envoi, phase
+    from threads import heure_madrid
+    utc = utc or maintenant()
+    phase_, debut, local = phase(utc), dernier_coup_envoi(utc), heure_madrid(utc)
+    return phase_ == LIVE or local.hour < DEBUT_JOUR or bool(phase_ == POST and debut and local.date() == heure_madrid(debut).date())
+
+
+def heure_fixe(heure, pas):
+    """Heure fixe en cours à `heure` (heure de Madrid), comptée depuis DEBUT_JOUR : 6, 9, 12… en semaine (pas de 3 h)."""
+    return DEBUT_JOUR + (heure - DEBUT_JOUR) // pas * pas
+
+
 def connexion_plan(con):
     connexion_decisions(con)
     con.execute("CREATE TABLE IF NOT EXISTS creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER,"
@@ -198,7 +213,7 @@ def noter_rejetees(con, liens):
     con.commit()
 
 
-OPINION = "article_id IN (SELECT id FROM articles WHERE section != 'actus' AND mode != 'info')"  # même règle que threads.vers_typefully
+OPINION = f"article_id IN (SELECT id FROM articles WHERE NOT {NOUVELLE_SQL})"  # commun.est_nouvelle
 
 
 def directs_et_sessions():
@@ -303,11 +318,9 @@ def planifier(con, utc=None, autres=None, quota=None):
     depuis_match = utc - debut if debut else None
     pas = pas_creneau(phase_, depuis_match)
     local = heure_madrid(utc)
-    if pas is None or local.hour < DEBUT_JOUR:  # rien pendant le match ni la nuit (3 déc.)
+    if pas is None or au_repos(utc):
         return None
-    if phase_ == POST and debut and local.date() == heure_madrid(debut).date():  # après un match : à partir du lendemain 6 h
-        return None
-    h = DEBUT_JOUR + (local.hour - DEBUT_JOUR) // pas * pas  # heures fixes comptées depuis 6 h : 6, 9, 12… en semaine
+    h = heure_fixe(local.hour, pas)
     cle = f"{local:%Y-%m-%d} {h:02d}h ({pas} h)"
     if con.execute("SELECT 1 FROM creneaux WHERE cle = ?", (cle,)).fetchone():
         return None
@@ -374,8 +387,7 @@ def rapport_plan(con, jours=3):
     depuis = (maintenant() - timedelta(days=jours)).isoformat(timespec="seconds")
     lignes = [f"Plan des opinions (observation), {jours} derniers jours", "",
               "Jour        Mode(s)                      Plan  Réel  Autres", ]
-    reels = dict(con.execute(f"SELECT substr(envoye, 1, 10), count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND article_id IN "
-                             "(SELECT id FROM articles WHERE section != 'actus' AND mode != 'info') GROUP BY 1", (depuis,)).fetchall())
+    reels = dict(con.execute(f"SELECT substr(envoye, 1, 10), count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND {OPINION} GROUP BY 1", (depuis,)).fetchall())
     for jour, modes, plan, autres in con.execute(
             "SELECT substr(cle, 1, 10), group_concat(DISTINCT phase), sum(choisis), max(autres) FROM creneaux WHERE date >= ? GROUP BY 1", (depuis,)):
         lignes.append(f"{jour}  {modes[:28]:28} {plan:5} {reels.get(jour, 0):5} {autres:6}")

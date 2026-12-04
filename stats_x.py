@@ -14,7 +14,7 @@ from pathlib import Path
 from statistics import median
 
 import performance
-from commun import DB_PATH, db, restaurer_base
+from commun import DB_PATH, db, est_nouvelle, restaurer_base
 
 DEBUT_LONG = datetime(2026, 11, 22, 22)  # UTC : premier passage après le passage au tweet long (commit 793af78)
 STATUS = re.compile(r"/status/(\d+)")
@@ -114,7 +114,7 @@ def posts(chemin, con):
         if "🔗" in texte and "المصدر" in texte:
             genre = "Réponse (lien de la source)"
         elif a:
-            genre = "Nouvelle" if a["section"] == "actus" or a["mode"] == "info" else "Opinion"
+            genre = "Nouvelle" if est_nouvelle(a) else "Opinion"
         elif str(typefully) in autres:
             genre = autres[str(typefully)]
         elif texte.startswith("⭐"):
