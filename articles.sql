@@ -117,7 +117,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
 INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
-INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',1,6110,199);
+INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',2,12033,203);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15039,6 +15039,7 @@ INSERT INTO "decisions" VALUES(795,'2026-12-04T12:36:00','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(796,'2026-12-04T12:46:05','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-04/sorteo-de-la-copa-del-rey-cruces-y-partidos-de-la-tercera-ronda.html','El País','Sorteo de la Copa del Rey: cruces y partidos de la tercera ronda: Zaragoza - Barcelona, Real Ávila - Real Madrid y Arosa - Atlético',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(797,'2026-12-04T13:01:42','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-xabi-alonso-espejo-mourinho-en-san-mames-58-posesion-mas-pases-tiros-solo-4-faltas_347438_102.html','Defensa Central','El Madrid de Xabi Alonso, un espejo para el de Mourinho en San Mamés: 58% de posesión, más pases y tiros y solo 4 faltas','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(798,'2026-12-04T13:01:42','WEEK_MODE','https://www.vi.nl/nieuws/dolle-vreugde-bij-amateurteams-die-het-in-beker-opnemen-tegen-real-en-atletico','Voetbal International','Dolle vreugde bij amateurteams die het in beker opnemen tegen Real en Atlético',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(799,'2026-12-04T13:11:29','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-toma-medida-barcelona-ha-ganado-ultimos-5-clasicos-en-euroliga_347448_102.html','Defensa Central','El Madrid le toma la medida al Barcelona: le ha ganado los últimos 5 Clásicos en la Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42322,4 +42323,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/zaragoza-bar
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-04/sorteo-de-la-copa-del-rey-cruces-y-partidos-de-la-tercera-ronda.html','Sorteo de la Copa del Rey: cruces y partidos de la tercera ronda: Zaragoza - Barcelona, Real Ávila - Real Madrid y Arosa - Atlético','2026-12-04T12:46:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-xabi-alonso-espejo-mourinho-en-san-mames-58-posesion-mas-pases-tiros-solo-4-faltas_347438_102.html','El Madrid de Xabi Alonso, un espejo para el de Mourinho en San Mamés: 58% de posesión, más pases y tiros y solo 4 faltas','2026-12-04T13:01:42');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dolle-vreugde-bij-amateurteams-die-het-in-beker-opnemen-tegen-real-en-atletico','Dolle vreugde bij amateurteams die het in beker opnemen tegen Real en Atlético','2026-12-04T13:01:42');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-toma-medida-barcelona-ha-ganado-ultimos-5-clasicos-en-euroliga_347448_102.html','El Madrid le toma la medida al Barcelona: le ha ganado los últimos 5 Clásicos en la Euroliga','2026-12-04T13:11:29');
 COMMIT;
