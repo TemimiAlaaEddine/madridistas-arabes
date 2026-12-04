@@ -120,7 +120,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
 INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',8,57127,3469);
 INSERT INTO "appels_claude" VALUES('2026-12-04T14','sonnet',11,89008,9512);
 INSERT INTO "appels_claude" VALUES('2026-12-04T15','sonnet',6,56208,6719);
-INSERT INTO "appels_claude" VALUES('2026-12-04T16','sonnet',1,6448,62);
+INSERT INTO "appels_claude" VALUES('2026-12-04T16','sonnet',2,12815,194);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15118,6 +15118,7 @@ INSERT INTO "decisions" VALUES(823,'2026-12-04T15:51:18','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(824,'2026-12-04T15:51:18','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/barcelona-se-dispara-precio-nuevo-camp-nou-3000-millones-en-total-pago-anual-130_347453_102.html','Defensa Central','Al Barcelona se le dispara el precio del nuevo Camp Nou: 3.000 millones en total y un pago anual de 130',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(825,'2026-12-04T16:01:42','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-marca-12-goles-por-partido-en-champions-pero-no-mejora-sus-cifras-ano-pasado-en-liga-ocurre-contrario_347443_102.html','Defensa Central','Mbappé marca 1,2 goles por partido en Champions, pero no mejora sus cifras del año pasado: en Liga le ocurre lo contrario','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(826,'2026-12-04T16:01:42','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/ivan-helguera-anos-siempre-socios-negocios-no-salido-bien-bancos-complicados-dt/1003744484326_0.html','El Español','Iván Helguera, 51 años: "Siempre he tenido socios en los negocios y no ha salido bien. Los bancos también son complicados"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(827,'2026-12-04T16:11:50','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/04/time-da-4a-divisao-da-espanha-comemora-jogo-contra-o-real-madrid-na-copa-do-rei-confira.ghtml','ge.globo','Time da 4ª divisão da Espanha comemora jogo contra o Real Madrid na Copa do Rei; confira',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42531,4 +42532,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/numeros-campazzo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/barcelona-se-dispara-precio-nuevo-camp-nou-3000-millones-en-total-pago-anual-130_347453_102.html','Al Barcelona se le dispara el precio del nuevo Camp Nou: 3.000 millones en total y un pago anual de 130','2026-12-04T15:51:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-marca-12-goles-por-partido-en-champions-pero-no-mejora-sus-cifras-ano-pasado-en-liga-ocurre-contrario_347443_102.html','Mbappé marca 1,2 goles por partido en Champions, pero no mejora sus cifras del año pasado: en Liga le ocurre lo contrario','2026-12-04T16:01:42');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/ivan-helguera-anos-siempre-socios-negocios-no-salido-bien-bancos-complicados-dt/1003744484326_0.html','Iván Helguera, 51 años: "Siempre he tenido socios en los negocios y no ha salido bien. Los bancos también son complicados"','2026-12-04T16:01:42');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/04/time-da-4a-divisao-da-espanha-comemora-jogo-contra-o-real-madrid-na-copa-do-rei-confira.ghtml','Time da 4ª divisão da Espanha comemora jogo contra o Real Madrid na Copa do Rei; confira','2026-12-04T16:11:50');
 COMMIT;
