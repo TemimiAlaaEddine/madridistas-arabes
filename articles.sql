@@ -118,7 +118,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
 INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
 INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',8,57127,3469);
-INSERT INTO "appels_claude" VALUES('2026-12-04T14','sonnet',8,61960,6522);
+INSERT INTO "appels_claude" VALUES('2026-12-04T14','sonnet',9,68113,6526);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15076,6 +15076,7 @@ INSERT INTO "decisions" VALUES(809,'2026-12-04T14:11:41','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(810,'2026-12-04T14:21:36','WEEK_MODE','https://www.hln.be/voetbal/real-madrid-legt-aanvoerder-valverde-vast-tot-2031-endrick-heeft-mourinho-laten-weten-dat-hij-weg-wil-bij-de-koninklijke~a42e00ca/','HLN','Real Madrid legt aanvoerder Valverde vast tot 2031 - “Endrick heeft Mourinho laten weten dat hij weg wil bij de Koninklijke”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(811,'2026-12-04T14:31:33','WEEK_MODE','https://defensacentral.com/actualidad/adam-wharton-sigue-en-radar-real-madrid-mientras-crystal-palace-es-colista-premier-con-7-puntos-en-13-jornadas_347452_102.html','Defensa Central','Adam Wharton sigue en el radar del Real Madrid mientras el Crystal Palace es colista de la Premier con 7 puntos en 13 jornadas','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(812,'2026-12-04T14:31:33','WEEK_MODE','https://www.marca.com/futbol/primera-division/2026/12/04/tebas-real-madrid-creado-estilo-victimismo-egocentrismo.html','Marca','Tebas: "El Real Madrid ha creado un estilo de victimismo y egocentrismo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(813,'2026-12-04T14:46:24','WEEK_MODE','https://www.footmercato.net/a929652087699982740-lille-ethan-mbappe-bruno-genesio-ma-dit-au-milieu-tu-oublies','Foot Mercato','Lille, Ethan Mbappé : « Bruno Genesio m’a dit : ''au milieu, tu oublies’ »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42424,4 +42425,5 @@ INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/not
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/real-madrid-legt-aanvoerder-valverde-vast-tot-2031-endrick-heeft-mourinho-laten-weten-dat-hij-weg-wil-bij-de-koninklijke~a42e00ca/','Real Madrid legt aanvoerder Valverde vast tot 2031 - “Endrick heeft Mourinho laten weten dat hij weg wil bij de Koninklijke”','2026-12-04T14:21:36');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/04/tebas-real-madrid-creado-estilo-victimismo-egocentrismo.html','Tebas: "El Real Madrid ha creado un estilo de victimismo y egocentrismo"','2026-12-04T14:31:33');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/adam-wharton-sigue-en-radar-real-madrid-mientras-crystal-palace-es-colista-premier-con-7-puntos-en-13-jornadas_347452_102.html','Adam Wharton sigue en el radar del Real Madrid mientras el Crystal Palace es colista de la Premier con 7 puntos en 13 jornadas','2026-12-04T14:31:56');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a929652087699982740-lille-ethan-mbappe-bruno-genesio-ma-dit-au-milieu-tu-oublies','Lille, Ethan Mbappé : « Bruno Genesio m’a dit : ''au milieu, tu oublies’ »','2026-12-04T14:46:24');
 COMMIT;
