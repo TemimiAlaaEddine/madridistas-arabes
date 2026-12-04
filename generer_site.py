@@ -136,6 +136,7 @@ Pour chaque article ci-dessous :
    - À ignorer : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; garde la composition officielle), directs et faits de jeu pendant un match, autres clubs ou autres sports (y compris le basket du Real Madrid).{match}
    - Information sur le Bernabéu, à garder : travaux, recettes, et les événements organisés dans le stade (ex. le match de NFL au Bernabéu, un concert). Seulement au Bernabéu : un match de NFL dans un autre stade reste à ignorer.
    - Doublons : si plusieurs articles de cette liste rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, et même si leurs titres mettent en avant des angles différents, ex. deux articles sur la même conférence de presse), fusionne-les en un seul article : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média. Si ce fait ou ces propos sont déjà dans la liste « DÉJÀ PUBLIÉ » plus bas, ignore-les.
+   - Regroupement d'opinions (choix de l'utilisateur, 2026-12-03) : si plusieurs opinions de cette liste portent sur le même sujet (le même match, le même joueur, le même débat), fusionne-les en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente dans le texte l'avis de chaque auteur (les 2 ou 3 plus forts, un paragraphe chacun), chacun nommé avec son média. Les notes des joueurs d'un même match (uno a uno, aprobados y suspensos, player ratings) données par plusieurs médias se fusionnent de même en un seul article : pour chaque joueur, ses notes côte à côte avec le média de chacune. Deux opinions sur des sujets différents restent deux articles.
    - Source officielle prioritaire : si l'un des doublons vient du site officiel du Real Madrid, réponds avec son id et présente le fait comme annoncé officiellement par le club (أعلن ريال مدريد رسميًا...), sauf pour une séance d'entraînement : c'est un compte rendu, pas une annonce, donc ni « رسميًا » ni « أعلن ». Un communiqué officiel du club (« Comunicado oficial ») se publie même si la presse a déjà rapporté le fait dans « DÉJÀ PUBLIÉ » : c'est la confirmation officielle, que tu présentes comme telle.
 2. Classe-le dans une section : actus pour toute information, sauf celles sur le Bernabéu, qui vont dans club ; pour une opinion : tactique (jeu, système, rendement des joueurs), mercato (transferts, contrats, recrutement), club (finances, présidence, stade, institutions, droits TV), debats (polémiques et actualité commentée).
 3. Rédige en arabe standard moderne, dans la langue vivante de la bonne presse sportive arabe : celle d'un journaliste qui raconte à des supporters, pas celle d'un compte rendu ni d'une traduction.
@@ -788,6 +789,23 @@ def declarations_joueurs(utc=None, chemin=DB):
 CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/")
 
 
+def opinions_du_plan():
+    """Heure fixe atteinte (selection.planifier) : les opinions choisies, notes de match groupées d'abord (un seul lot, un post)."""
+    import selection
+    con = connexion()
+    try:
+        cle = selection.planifier(con)
+        choisies = selection.choisies(con, cle) if cle else []
+        if cle:
+            print(f"Plan des opinions : heure fixe {cle}, {len(choisies)} opinion(s) choisie(s)")
+        return choisies
+    except (sqlite3.Error, ValueError, KeyError, OSError) as err:  # n'empêche jamais le passage ; elles restent en attente
+        print(f"  ! plan des opinions ({err})")
+        return []
+    finally:
+        con.close()
+
+
 def traiter_lot(lot):
     """Lit les articles, fait rédiger Claude, enregistre. Retourne le nombre d'articles ajoutés (None si réponse illisible)."""
     with ThreadPoolExecutor(8) as ex:  # pages lues en même temps : un site lent ne bloque plus tout le lot
@@ -876,13 +894,21 @@ def main():
                     con.close()
                 except (sqlite3.Error, ValueError, KeyError) as err:  # la trace ne doit jamais bloquer la publication
                     print(f"  ! décisions non enregistrées ({err})")
-                # opinion IGNORE : pas rédigée ; pendant le match (« attend la fin du match ») pas marquée vue, retriée ensuite
+                # opinion IGNORE : pas rédigée ; pendant le match aussi écartée (3 déc. : souvent sur la 1re mi-temps, périmée après)
                 refusees = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) == "IGNORE"]
                 gardes = [it for it in gardes if it not in refusees]
-                if moment != LIVE:
-                    marquer_vus(refusees, DB)
+                marquer_vus(refusees, DB)
                 for it in refusees:
-                    print(f"    - sélection{' (reportée après le match)' if moment == LIVE else ''} : {journal(it)} | {it['titre'][:90]}")
+                    print(f"    - sélection{' (pendant le match)' if moment == LIVE else ''} : {journal(it)} | {it['titre'][:90]}")
+                # opinion retenue : salle d'attente du plan (3 déc.) ; rédigée seulement si une heure fixe la choisit
+                attendues = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) in ("PUBLISH", "REVIEW")]
+                if attendues:
+                    con = connexion()
+                    selection.mettre_en_attente(con, attendues)
+                    con.close()
+                    marquer_vus(attendues, DB)
+                    gardes = [it for it in gardes if it not in attendues]
+                    print(f"  {len(attendues)} opinion(s) en attente du plan")
                 marquer_vus(ecartes, DB)
                 print(f"  {len(gardes)} gardé(s), {len(ecartes)} écarté(s) :")
                 for it in ecartes:  # pour contrôler la qualité du tri dans le journal du passage
@@ -893,6 +919,8 @@ def main():
                     marquer_vus(retenues, DB)
                     items = [it for it in items if it not in retenues]
                     print(f"  quota Typefully bas : {len(retenues)} opinion(s) non rédigée(s)")
+        if not args.test:
+            items = opinions_du_plan() + items
         taille = CONFIG.get("max_articles_site", 8)
         lots = [items[i:i + taille] for i in range(0, len(items), taille)][:CONFIG.get("max_lots_site", 5)]
         reste = len(items) - sum(len(lot) for lot in lots)  # repris au prochain passage
@@ -921,12 +949,6 @@ def main():
 
     # site plus lu depuis le 28 nov. : plus de pages HTML ; couverture faite à la demande pour un thread sans photo
     con = connexion()
-    try:  # plan des opinions en observation (3 déc.) : ne publie rien, n'empêche jamais le passage
-        import selection
-        if (cle := selection.planifier(con)):
-            print(f"Plan des opinions (observation) : heure fixe {cle} notée")
-    except (sqlite3.Error, ValueError, KeyError, OSError) as err:
-        print(f"  ! plan des opinions non noté ({err})")
     try:  # état de Buffer pour la régie (au plus toutes les 6 h)
         threads.etat_buffer(con)
     except sqlite3.Error as err:

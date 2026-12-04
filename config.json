@@ -425,6 +425,7 @@
   "typefully_publish_at_actus": "now",
   "max_publications_heure": 8,
   "typefully_reserve": 50,
+  "plafond_opinions": {"WEEK_MODE": 6, "POST_MATCH_24H": 8, "PRE_MATCH_24H": 3},
   "marca_equipes": {
     "Athletic Club": "athletic"
   },

@@ -9,6 +9,7 @@
 Mode observation (28 nov.) : chaque décision est enregistrée dans la table `decisions` (motif
 compris), le tri actuel décide seul de ce qui est publié. Comparer les deux pendant une semaine (python selection.py), calibrer, puis coder l'activation avec l'utilisateur.
 """
+import json
 import math
 import re
 from datetime import datetime, timedelta
@@ -44,13 +45,15 @@ def decider(type_, notes, fiab, phase, confirme=True):
     if notes is None:
         return "REVIEW", "notes du tri absentes ou invalides"
     imp, ori, inte, urg = (notes[k] for k in NOTES)
+    if type_ == "opinion" and phase == LIVE:  # aucune opinion pendant le match (3 déc.) : souvent sur la 1re mi-temps, écartée
+        return "IGNORE", "opinion pendant le match"
     if phase == LIVE:  # pendant le match : seulement ce qui ne peut pas attendre
         return ("PUBLISH", "urgent pendant le match") if urg >= 2 or imp == 3 else ("IGNORE", "attend la fin du match")
     if type_ == "opinion":
-        seuil = 1 if phase == POST else 2  # après un match, les analyses sont attendues
         if fiab == 4:
             return "IGNORE", "opinion de seconde main"
-        if ori >= 2 and inte >= seuil:
+        # 3 déc. : plus d'opinions en semaine et après le match (le plafond du mode limite), moins avant le match
+        if (ori >= 2 and inte >= 2) or (phase != PRE and min(ori, inte) >= 1 and ori + inte >= 3):
             return "PUBLISH", f"opinion originale (originalité {ori}, intérêt {inte})"
         return "IGNORE", f"opinion peu originale ou peu utile (originalité {ori}, intérêt {inte})"
     # information
@@ -82,8 +85,7 @@ def score_valide(r):
 def deja_gardes(con, liens, heures=6):
     """{lien: type} des articles de `liens` déjà gardés par le tri depuis `heures` (6 h : attente d'une page refusée,
     attente_page_heures) : ils reviennent à chaque passage tant que leur page est refusée (generer_site.a_reessayer) et ne
-    repassent plus par le tri (Léo Lemaître, L'Équipe en 403 : 69 tris le 1er déc.). Sauf une opinion IGNORE : reportée
-    pendant le match, elle doit être retriée."""
+    repassent plus par le tri (Léo Lemaître, L'Équipe en 403 : 69 tris le 1er déc.). Sauf une opinion IGNORE (jamais reprise)."""
     connexion_decisions(con)
     depuis = (maintenant() - timedelta(hours=heures)).isoformat(timespec="seconds")
     derniere = {lien: (type_, decision) for lien, type_, decision in con.execute(
@@ -123,14 +125,15 @@ def noter(con, gardes, ecartes, phase):
     return sortie
 
 
-# --- plan des opinions, EN OBSERVATION (3 déc.) : moins de publications sans perdre de matière. Les opinions attendent dans
-# une salle d'attente ; à heures fixes (selon le mode), les mieux notées (score 0-10) partent, dans la limite du jour ; les
-# notes de match d'après-match font un seul post. Rien n'est publié : chaque choix est noté dans plan_opinions.
+# --- plan des opinions, ACTIF depuis le 3 déc. : moins de publications sans perdre de matière. Les opinions retenues attendent
+# dans une salle d'attente (attente_opinions) ; à heures fixes (selon le mode, de 6 h à minuit), les mieux notées (score 0-10)
+# sont rédigées et publiées, dans la limite du plafond du mode ; les notes de match d'après-match font un seul post.
 # Limite calculée, jamais fixée (choix du 3 déc.) : quota Typefully restant du mois, moins la réserve, moins les autres
 # publications prévues pour chaque jour restant selon son type (match, veille, lendemain, semaine ; moyennes mesurées sur
 # l'historique) ; le reste est la part des opinions, répartie sur les jours restants. Un jour de match chargé se paie donc
 # sur les jours de semaine. Conférence et direct restent tels quels (refus des paquets, 3 déc.).
-EXPIRATION = timedelta(hours=12)
+EXPIRATION = timedelta(hours=16)  # une opinion d'un match de 14 h (fin ~16 h 30) attend le lendemain 6 h
+DEBUT_JOUR = 6  # aucune opinion de minuit à 6 h, heure de Madrid (3 déc.)
 HISTORIQUE = 21  # jours de mesure des autres publications par type de jour
 NOTES_MATCH = re.compile(r"(?i)uno (a|por) uno|aprobados y suspensos|player ratings|\bratings\b|\bnotas\b|\bnotes\b|pagelle|calificaciones")
 
@@ -149,6 +152,27 @@ def connexion_plan(con):
     con.execute("CREATE TABLE IF NOT EXISTS creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER,"
                 " budget INTEGER, attente INTEGER, choisis INTEGER)")
     con.execute("CREATE TABLE IF NOT EXISTS plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
+
+
+def mettre_en_attente(con, items):
+    """Opinions retenues par la sélection, gardées entières (flux, notes du tri) pour être rédigées à l'heure fixe qui les choisit."""
+    connexion_plan(con)
+    now = maintenant()
+    con.executemany("INSERT OR REPLACE INTO attente_opinions VALUES (?,?,?)",
+                    [(it["lien"], now.isoformat(timespec="seconds"), json.dumps(it, ensure_ascii=False, default=str)) for it in items])
+    con.execute("DELETE FROM attente_opinions WHERE date < ?", ((now - 3 * EXPIRATION).isoformat(timespec="seconds"),))
+    con.commit()
+
+
+def choisies(con, cle):
+    """Articles choisis à l'heure fixe `cle`, notes de match groupées d'abord (même lot : fusionnées en un post)."""
+    lignes = con.execute("SELECT p.lien, p.etat, a.item FROM plan_opinions p JOIN attente_opinions a ON a.lien = p.lien"
+                         " WHERE p.creneau = ? AND p.etat IN ('groupe', 'choisie') ORDER BY p.etat = 'choisie', p.id", (cle,)).fetchall()
+    con.execute("DELETE FROM attente_opinions WHERE lien IN (SELECT lien FROM plan_opinions WHERE creneau = ?)", (cle,))
+    con.commit()
+    # shortcut: une rédaction en panne perd les choisies de l'heure fixe ; à reprendre si ça arrive souvent
+    return [json.loads(item) for _, _, item in lignes]
 
 
 OPINION = "article_id IN (SELECT id FROM articles WHERE section != 'actus' AND mode != 'info')"  # même règle que threads.vers_typefully
@@ -224,18 +248,13 @@ def moyennes_autres(con, minuit, aujourdhui, matchs):
     return {t: (sum(par_type[t]) / len(par_type[t]) if par_type.get(t) else defaut) for t in ("match", "veille", "lendemain", "semaine")}
 
 
-def quota_simule(con, utc):
-    """Quota Typefully restant, corrigé pour l'observation : comme si les opinions vraiment publiées ce mois avaient été
-    celles du plan (sinon le plan paierait les opinions que le tri actuel publie)."""
-    from threads import ENVOYES, heure_montreal, typefully_api
+def quota_restant():
+    """Quota Typefully restant du mois (plan actif depuis le 3 déc. : plus de correction d'observation)."""
+    from threads import typefully_api
     reste = (typefully_api("").get("publishing_quota") or {}).get("remaining")
     if reste is None:
         raise ValueError("quota Typefully illisible")
-    mtl = heure_montreal(utc)
-    debut_mois = (utc - (mtl - mtl.replace(day=1, hour=0, minute=0, second=0, microsecond=0))).isoformat(timespec="seconds")
-    reelles = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND {OPINION}", (debut_mois,)).fetchone()[0]
-    plan = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE date >= ?", (debut_mois,)).fetchone()[0]
-    return reste + reelles - plan
+    return reste
 
 
 def part_opinions(reste, deja, moyennes, matchs, aujourdhui, heure, jours_restants):
@@ -249,7 +268,7 @@ def part_opinions(reste, deja, moyennes, matchs, aujourdhui, heure, jours_restan
 
 
 def planifier(con, utc=None, autres=None, quota=None):
-    """Une heure fixe atteinte (une seule fois par heure fixe) : choisit les opinions qui partiraient. Retourne la clé de
+    """Une heure fixe atteinte (une seule fois par heure fixe) : choisit les opinions à rédiger et publier. Retourne la clé de
     l'heure fixe traitée, ou None (pendant le match, ou heure fixe déjà traitée). `autres`, `quota` : pour les tests."""
     import calendar
     from calendrier import dernier_coup_envoi, phase
@@ -260,10 +279,13 @@ def planifier(con, utc=None, autres=None, quota=None):
     debut = dernier_coup_envoi(utc)
     depuis_match = utc - debut if debut else None
     pas = pas_creneau(phase_, depuis_match)
-    if pas is None:
-        return None
     local = heure_madrid(utc)
-    cle = f"{local:%Y-%m-%d} {local.hour // pas * pas:02d}h ({pas} h)"
+    if pas is None or local.hour < DEBUT_JOUR:  # rien pendant le match ni la nuit (3 déc.)
+        return None
+    if phase_ == POST and debut and local.date() == heure_madrid(debut).date():  # après un match : à partir du lendemain 6 h
+        return None
+    h = DEBUT_JOUR + (local.hour - DEBUT_JOUR) // pas * pas  # heures fixes comptées depuis 6 h : 6, 9, 12… en semaine
+    cle = f"{local:%Y-%m-%d} {h:02d}h ({pas} h)"
     if con.execute("SELECT 1 FROM creneaux WHERE cle = ?", (cle,)).fetchone():
         return None
     minuit_local = local.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -273,12 +295,13 @@ def planifier(con, utc=None, autres=None, quota=None):
     attente, expirees = [], []
     for lien, titre, ph, date, score in con.execute(
             "SELECT lien, titre, phase, date, score FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
-            " AND type = 'opinion' AND actuel = 'garde' AND date >= ? ORDER BY id", ((utc - 2 * EXPIRATION).isoformat(timespec="seconds"),)):
+            " AND type = 'opinion' AND actuel = 'garde' AND decision IN ('PUBLISH', 'REVIEW') AND date >= ?"
+            " AND lien IN (SELECT lien FROM attente_opinions) ORDER BY id", ((utc - 2 * EXPIRATION).isoformat(timespec="seconds"),)):
         if lien in vus:
             continue
         vieille = utc - datetime.fromisoformat(date) > EXPIRATION
-        # changement de mode : périmée (un avant-papier après le coup d'envoi), sauf une opinion arrivée pendant le match
-        if vieille or (ph != phase_ and not (ph == LIVE and phase_ == POST)):
+        # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match)
+        if vieille or ph != phase_:
             expirees.append((lien, score, titre))
         else:
             attente.append((lien, score, titre))
@@ -288,7 +311,7 @@ def planifier(con, utc=None, autres=None, quota=None):
     groupe_pret = notes and depuis_match is not None and depuis_match >= DUREE + timedelta(hours=2)
 
     aujourdhui, matchs = local.date(), jours_de_match()
-    reste = (quota_simule(con, utc) if quota is None else quota) - CONFIG.get("typefully_reserve", 0)
+    reste = (quota_restant() if quota is None else quota) - CONFIG.get("typefully_reserve", 0)
     deja = autres_publies(con, minuit, minuit + timedelta(days=1)) if autres is None else autres
     mtl = heure_montreal(utc)  # le mois du quota suit l'heure de Montréal
     jours_restants = calendar.monthrange(mtl.year, mtl.month)[1] - mtl.day + 1
@@ -296,6 +319,12 @@ def planifier(con, utc=None, autres=None, quota=None):
                                     local.hour, jours_restants)
     restants = math.ceil((24 - local.hour) / pas)
     budget = math.ceil(round(part / restants, 6)) if part >= 0.5 else 0  # moins d'une demi-opinion : rien ; round : 15,000…02 -> 15
+    plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
+    if plafond is not None:  # plafond du mode (3 déc.) réparti sur 6 h-minuit ; le quota reste la limite dure
+        choisis = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE phase = ? AND date >= ?",
+                              (phase_, (utc - timedelta(hours=24)).isoformat(timespec="seconds"))).fetchone()[0]
+        permis = round(plafond * min(1, (h - DEBUT_JOUR + pas) / (24 - DEBUT_JOUR)))
+        budget = min(budget, max(0, permis - choisis))
     choix = []
     if groupe_pret and budget:
         choix.append(("groupe", notes))

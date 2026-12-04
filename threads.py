@@ -42,9 +42,10 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
 - Étiquette de la ligne 1, selon le contenu :
   « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, heure de La Mecque si le texte la donne) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» publique autour d'un match (avant ou après, télé, zone mixte) ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎤 مقابلة | » interview accordée à un média en dehors d'un match (entretien, podcast, émission) : « 🎤 مقابلة | إل باييس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste après le détail et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
+  article qui regroupe les avis de plusieurs auteurs sur un même sujet (choix de l'utilisateur, 2026-12-03) : « 🗞️ الصحافة | » puis l'accroche du sujet, puis un paragraphe par auteur commençant par « ▪️ [nom] - [média]: » ; notes des joueurs regroupées de plusieurs médias : « 📊 تقييمات اللاعبين | » puis le match, puis une ligne par joueur « ▪️ [joueur]: » suivie de ses notes avec le média de chacune ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
   section debats et autres opinions : « 🔥 نقاش | » avec une vraie question en accroche, et le tweet finit, sur sa propre ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
-- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : ليكيب. La source est donnée une seule fois, en ligne 1 : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر »), la liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ », avant ou après le match), le résultat (« ⏱️ نهاية المباراة ») et la composition officielle (« 📋 التشكيلة ») n'ont aucune source : ligne 1 avec un seul « | », sans média cité (choix de l'utilisateur, 2026-11-23 et 2026-12-02). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
+- Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : ليكيب. La source est donnée une seule fois, en ligne 1 : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour une information venue d'un autre média. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Exception : une conférence de presse (« 🎙️ مؤتمر »), la liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ », avant ou après le match), le résultat (« ⏱️ نهاية المباراة »), la composition officielle (« 📋 التشكيلة ») et les regroupements (« 🗞️ الصحافة », « 📊 تقييمات اللاعبين » : chaque avis ou note porte son auteur et son média dans le texte) n'ont aucune source : ligne 1 avec un seul « | », sans média cité (choix de l'utilisateur, 2026-11-23 et 2026-12-02). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
 - Longueur : pour une information, le début du tweet et un ou deux paragraphes au plus ; pour une opinion, trois à sept paragraphes ; pour une conférence de presse rapportée par Marca ou AS (le direct : un article par déclaration), seulement « 🎙️ مؤتمر [nom] | » et la déclaration forte que l'article met en avant entre «», ligne vide, la question du journaliste traduite exactement si le texte la donne (sinon une phrase de contexte : le match, le sujet), puis la réponse traduite exactement entre «», puis les hashtags ; pour la conférence complète (le récapitulatif : page du site du club, ou article marqué « Mode : conférence complète », tiré du direct de Marca ou d'AS), au moins 4 déclarations fortes et sans plafond, un paragraphe chacune : la question du journaliste traduite exactement telle que le texte la donne, puis la réponse traduite exactement entre «» ; une question que le texte ne donne pas n'est jamais inventée, et la suite d'une même réponse reste sous sa question. Conférence de presse (choix de l'utilisateur, 2026-11-23) : traduction exacte des questions et des réponses, sans les résumer ni les couper.
 - Pas de lien, pas de numérotation (« 1/3 »), aucun hashtag en dehors de la dernière ligne, pas d'intertitre « ## », aucun émoji en dehors de ceux prévus ci-dessus.
 - N'ajoute aucun fait ni avis absent du texte. Pas d'exagération ni de point d'exclamation."""
@@ -956,6 +957,14 @@ def ecarter(con, article_id, motif):
     con.commit()
 
 
+def opinions_retenues(utc=None):
+    """Aucune opinion pendant le match, la nuit (minuit-6 h, Madrid) ni le soir d'un match (lendemain 6 h) : choix du 3 déc."""
+    from calendrier import LIVE, POST, dernier_coup_envoi, phase
+    utc = utc or maintenant()
+    phase_, debut, madrid = phase(utc), dernier_coup_envoi(utc), heure_madrid(utc)
+    return phase_ == LIVE or madrid.hour < 6 or bool(phase_ == POST and debut and madrid.date() == heure_madrid(debut).date())
+
+
 def vers_typefully(con, couvertures, dossier_couv):
     """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture) et le crédit en
     réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
@@ -975,6 +984,7 @@ def vers_typefully(con, couvertures, dossier_couv):
     attente = bool(session and not session.get("fini") and not session.get("journal")) or (
         (session is None or session.get("fini")) and direct_actif("conference_direct.yml"))
     direct = conference.en_direct()
+    retenir = opinions_retenues()
     hors = set(session.get("vus", [])) - set(session.get("liens", [])) if session else set()  # jugés hors conférence par le direct
     quota_bas = quota_typefully_bas()
     deja_direct = (session.get("tweets") or []) if session else []  # déclarations déjà tweetées par le direct
@@ -1004,6 +1014,8 @@ def vers_typefully(con, couvertures, dossier_couv):
             continue
         # une nouvelle part tout de suite ; une opinion attend le prochain créneau de la file (toutes les 5 min, 24 h sur 24)
         nouvelle = t["section"] == "actus" or t["mode"] == "info"
+        if retenir and not nouvelle:
+            continue
         if quota_bas and not nouvelle:  # la réserve du mois va aux nouvelles, au direct et aux conférences
             if maintenant() - datetime.fromisoformat(t["cree"]) > timedelta(hours=24):  # pas de vieilles opinions au retour du quota
                 ecarter(con, t["article_id"], "quota Typefully")

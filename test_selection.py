@@ -52,7 +52,12 @@ assert s.decider("conference", None, 2, cal.SEMAINE)[0] == "PUBLISH", "chaque d�
 assert s.decider("info", None, 2, cal.SEMAINE)[0] == "REVIEW", "notes absentes : relecture"
 assert s.decider("info", n(imp=1, urg=1), 2, cal.LIVE)[0] == "IGNORE" and s.decider("info", n(urg=3), 2, cal.LIVE)[0] == "PUBLISH"
 assert s.decider("opinion", n(ori=2, inte=2), 2, cal.SEMAINE)[0] == "PUBLISH"
-assert s.decider("opinion", n(ori=1, inte=3), 2, cal.SEMAINE)[0] == "IGNORE", "opinion qui n'apporte rien"
+# 3 déc. : plus d'opinions en semaine et après le match, moins avant, aucune pendant le match
+assert s.decider("opinion", n(ori=1, inte=2), 2, cal.SEMAINE)[0] == "PUBLISH" and s.decider("opinion", n(ori=1, inte=2), 2, cal.POST)[0] == "PUBLISH"
+assert s.decider("opinion", n(ori=1, inte=2), 2, cal.PRE)[0] == "IGNORE" and s.decider("opinion", n(ori=2, inte=2), 2, cal.PRE)[0] == "PUBLISH"
+assert s.decider("opinion", n(ori=1, inte=1), 2, cal.SEMAINE)[0] == "IGNORE", "opinion qui n'apporte rien"
+assert s.decider("opinion", n(ori=0, inte=3), 2, cal.SEMAINE)[0] == "IGNORE", "redite"
+assert s.decider("opinion", n(ori=3, inte=3, urg=3, imp=3), 2, cal.LIVE)[0] == "IGNORE", "aucune opinion pendant le match"
 assert s.decider("opinion", n(ori=2, inte=1), 2, cal.POST)[0] == "PUBLISH", "après un match, les analyses sont attendues"
 assert s.decider("opinion", n(ori=3, inte=3), 4, cal.SEMAINE)[0] == "IGNORE", "seconde main"
 assert s.decider("info", n(imp=2), 3, cal.SEMAINE, confirme=False)[0] == "REVIEW", "rumeur importante, source peu sûre"
@@ -139,22 +144,31 @@ with tempfile.TemporaryDirectory() as tmp:
                          "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT); CREATE TABLE unes (jour TEXT, x TEXT);"
                          "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
         reserve = commun.CONFIG.get("typefully_reserve", 0)
-        op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(), "score": score}}
-        # semaine, 11 h à Madrid, dernier jour du mois : 15 opinions possibles pour 5 heures fixes -> 3 à celle de 9 h
+        op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(ori=2, inte=2), "score": score}}
+        # semaine, 11 h à Madrid : le quota en permettrait 3, le plafond (6 sur 6 h-minuit) en permet 2 à l'heure fixe de 9 h
         s.noter(cp, [op("a", 8), op("b", 3), op("c", None), op("d", 6)], [], cal.SEMAINE)
+        s.noter(cp, [{**op("z", 10), "_tri": {**n(ori=1, inte=1), "score": 10}}], [], cal.SEMAINE)  # écartée par la sélection : jamais choisie
+        s.mettre_en_attente(cp, [op(l, 0) for l in "abcd"])
         assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10, quota=reserve + 15) == "2026-11-30 09h (3 h)"
-        assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d", "b"]
+        assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d"]
+        assert [it["lien"] for it in s.choisies(cp, "2026-11-30 09h (3 h)")] == ["a", "d"], "articles entiers, à rédiger"
+        assert {l for (l,) in cp.execute("SELECT lien FROM attente_opinions")} == {"b", "c"}, "les choisies quittent l'attente"
         assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10, quota=reserve + 15) is None, "une seule fois par heure fixe"
+        assert s.planifier(cp, datetime(2026, 11, 30, 4), autres=10, quota=reserve + 15) is None, "5 h à Madrid : la nuit"
         assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0, quota=reserve + 15) is None, "rien pendant le match"
-        # après-match : la reportée du match reste, l'avant-papier expire, les notes de match attendent ~2 h après la fin
+        # après-match : l'opinion du match (3 déc.) et l'avant-papier expirent, les notes de match attendent ~2 h après la fin
         s.noter(cp, [op("pre", 9)], [], cal.PRE)
         s.noter(cp, [op("live", 7)], [], cal.LIVE)
         s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
-        assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0, quota=reserve + 100)
+        s.mettre_en_attente(cp, [op(l, 0) for l in ("pre", "live", "n1", "n2")])
+        import threads as _th
+        assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 18)) and _th.opinions_retenues(datetime(2026, 12, 2, 22, 40)), "match, soir du match"
+        assert _th.opinions_retenues(datetime(2026, 11, 30, 4)) and not _th.opinions_retenues(datetime(2026, 12, 3, 5, 10)), "nuit ; lendemain 6 h"
+        assert s.planifier(cp, datetime(2026, 12, 2, 22, 40), autres=0, quota=reserve + 100) is None, "soir du match : rien (3 déc.)"
+        assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0, quota=reserve + 100) is None, "la nuit : rien (3 déc.)"
+        assert s.planifier(cp, datetime(2026, 12, 3, 5, 10), autres=0, quota=reserve + 100) == "2026-12-03 06h (2 h)", "première à 6 h"
         etats = dict(cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien IN ('pre', 'live', 'c')"))
-        assert etats == {"pre": "expirée", "live": "choisie", "c": "expirée"}, etats
-        assert not cp.execute("SELECT 1 FROM plan_opinions WHERE lien LIKE 'n%'").fetchone(), "notes : trop tôt"
-        assert s.planifier(cp, datetime(2026, 12, 3, 0, 40), autres=0, quota=reserve + 100)
+        assert etats == {"pre": "expirée", "c": "expirée"}, etats
         assert [r for r in cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien LIKE 'n%' ORDER BY lien")] == [("n1", "groupe"), ("n2", "groupe")]
         assert cp.execute("SELECT choisis FROM creneaux ORDER BY date DESC").fetchone()[0] == 1, "les notes groupées font un seul post"
     finally:
