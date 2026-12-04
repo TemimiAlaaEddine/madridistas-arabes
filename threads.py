@@ -840,7 +840,7 @@ def publier_buffer(texte, images=()):
 
 
 def reste_buffer(con=None):
-    """Requêtes Buffer restantes sur 30 jours : compteur de ce passage, sinon dernier relevé de etat_buffer (6 h au plus), sinon 1 000."""
+    """Requêtes Buffer restantes sur 30 jours : compteur de ce passage, sinon dernier relevé de etat_buffer (12 h au plus), sinon 1 000."""
     if QUOTA_BUFFER.get("reste") is None and con is not None:
         try:
             der = con.execute("SELECT reste FROM etat_buffer WHERE reste IS NOT NULL ORDER BY date DESC LIMIT 1").fetchone()
@@ -877,11 +877,11 @@ def publier_x(categorie, texte, images=(), typefully=None, con=None, relais=None
     return str(typefully()["id"])
 
 
-ETAT_BUFFER = 6  # heures entre deux lectures : la régie tourne à chaque passage (~140 par jour), Buffer n'en permet que 1 000 par mois
+ETAT_BUFFER = 12  # heures entre deux lectures : la régie tourne à chaque passage (~140 par jour), Buffer n'en permet que 1 000 par mois
 
 
 def etat_buffer(con, utc=None):
-    """Note dans la table etat_buffer, au plus toutes les 6 h et en une requête : canal X connecté, posts envoyés depuis minuit
+    """Note dans la table etat_buffer, au plus toutes les 12 h et en une requête : canal X connecté, posts envoyés depuis minuit
     (heure de Madrid, limite de 100 par jour), requêtes restantes sur 30 jours. Retourne True si Buffer a été lu."""
     if not (reglage("buffer_api_key") and CONFIG.get("buffer_canal")):
         return False
