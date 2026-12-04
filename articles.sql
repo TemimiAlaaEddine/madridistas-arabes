@@ -108,6 +108,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
 INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',5,45422,5521);
 INSERT INTO "appels_claude" VALUES('2026-12-04T01','sonnet',1,13659,3916);
+INSERT INTO "appels_claude" VALUES('2026-12-04T02','sonnet',1,5707,4);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14152,6 +14153,7 @@ INSERT INTO "creneaux" VALUES('2026-12-03 18h (2 h)','2026-12-03T17:01:38','POST
 INSERT INTO "creneaux" VALUES('2026-12-03 20h (2 h)','2026-12-03T19:01:48','POST_MATCH_24H',326,13,2,21,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 21h (3 h)','2026-12-03T20:31:32','WEEK_MODE',325,14,1,0,0);
 INSERT INTO "creneaux" VALUES('2026-12-04 00h (3 h)','2026-12-03T23:01:37','WEEK_MODE',325,0,11,0,0);
+INSERT INTO "creneaux" VALUES('2026-12-04 03h (3 h)','2026-12-04T02:01:39','WEEK_MODE',328,0,10,4,2);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -14904,6 +14906,7 @@ INSERT INTO "decisions" VALUES(746,'2026-12-04T00:21:09','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(747,'2026-12-04T00:31:37','WEEK_MODE','https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','ABC','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(748,'2026-12-04T00:54:49','WEEK_MODE','https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','ABC','Estaba el señor Don Gato','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(749,'2026-12-04T00:54:49','WEEK_MODE','https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','AS','Mourinho vuelve a la teoría del cemento','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(750,'2026-12-04T02:01:39','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/jogo/09-12-2026/Arsenal-realmadrid.ghtml','ge.globo','Arsenal x Real Madrid - Liga dos Campeões 2026/2027 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16749,6 +16752,8 @@ INSERT INTO "plan_opinions" VALUES(75,'https://trivela.com.br/italia/endrick-que
 INSERT INTO "plan_opinions" VALUES(76,'https://defensacentral.com/actualidad/carlos-espi-desafia-mbappe-lidera-liga-en-goles-tiros-goles-esperados-por-cada-90-minutos_347411_102.html','2026-12-03 21h (3 h)','expirée',5,'Carlos Espí desafía a Mbappé: lidera la Liga en goles, tiros y goles esperados por cada 90 minutos');
 INSERT INTO "plan_opinions" VALUES(77,'https://defensacentral.com/real-madrid-noticias/mourinho-da-prioridad-athletic-por-encima-arsenal-15-puntos-en-champions-permiten-tropiezo-pero-en-liga-no-hay-margen_347408_102.html','2026-12-03 21h (3 h)','expirée',6,'Mourinho le da prioridad al Athletic por encima del Arsenal: los 15 puntos en Champions permiten un tropiezo, pero en Liga no hay margen');
 INSERT INTO "plan_opinions" VALUES(78,'https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','2026-12-03 21h (3 h)','expirée',5,'Mbappé, Diomande, Bellingham y Arda Güler pierden más balones que Vinicius: Brahim tiene la media más alta');
+INSERT INTO "plan_opinions" VALUES(79,'https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','2026-12-04 03h (3 h)','choisie',6,'Mourinho vuelve a la teoría del cemento');
+INSERT INTO "plan_opinions" VALUES(80,'https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','2026-12-04 03h (3 h)','choisie',5,'Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -41987,4 +41992,5 @@ INSERT INTO "vus" VALUES('https://as.com/opinion/el-tercer-top-de-guler-f202612-
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','2026-12-04T00:32:01');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','2026-12-04T00:55:10');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','Mourinho vuelve a la teoría del cemento','2026-12-04T01:15:45');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/jogo/09-12-2026/Arsenal-realmadrid.ghtml','Arsenal x Real Madrid - Liga dos Campeões 2026/2027 - globoesporte.com','2026-12-04T02:01:39');
 COMMIT;
