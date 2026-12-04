@@ -39694,6 +39694,7 @@ CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, env
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
 INSERT INTO "visuels_convocation" VALUES('2127815653956690367','12335282','2026-12-01T17:27:23');
+CREATE TABLE visuels_onze (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
