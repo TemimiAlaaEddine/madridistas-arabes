@@ -223,6 +223,7 @@ assert "matchMedia('(max-width:640px)')" in s.JS
 # 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
 assert s.type_tweet("🧠 قراءة | x") == "Lecture (opinion)" and s.type_tweet("🗣️ بيلينغهام | «...»") == "Déclaration"
 assert s.type_tweet("🗣️ بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
+assert s.type_tweet("📋 التشكيلة الرسمية أمام ريال سوسيداد\n\nن") == "Composition officielle"
 assert s.type_tweet("التشكيلة المتوقعة لريال مدريد") == "Composition probable" and s.type_tweet("🆕 جديد | x") == "🆕 جديد"
 assert s.motif_court("bloqué : doublon du thread de l'article 813") == "doublon du thread"
 assert s.motif_court("bloqué : quota Typefully") == "quota Typefully"

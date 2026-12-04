@@ -40,7 +40,7 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
     opinion et débat (🔥 نقاش, chroniques, 🧠 قراءة hors match précis) : aucun hashtag, la ligne n'existe pas ;
     sinon : #ريال_مدريد seul.
 - Étiquette de la ligne 1, selon le contenu :
-  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne, jamais les chaînes qui diffusent le match ni l'heure du coup d'envoi (choix du 4 déc.) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة | » composition officielle (une ligne par ligne de jeu, jamais l'heure du coup d'envoi, choix du 4 déc.) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» publique autour d'un match (avant ou après, télé, zone mixte) ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎤 مقابلة | » interview accordée à un média en dehors d'un match (entretien, podcast, émission) : « 🎤 مقابلة | إل باييس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
+  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne, jamais les chaînes qui diffusent le match ni l'heure du coup d'envoi (choix du 4 déc.) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » composition officielle, ligne 1 seule et sans « | » (ex. « 📋 التشكيلة الرسمية أمام ريال سوسيداد »), puis une accroche (le choix fort : un retour, un absent, une surprise) et une ou deux phrases de contexte, jamais la liste des joueurs (une image les montre à leur place) ni l'heure du coup d'envoi (choix du 4 déc.) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» publique autour d'un match (avant ou après, télé, zone mixte) ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎤 مقابلة | » interview accordée à un média en dehors d'un match (entretien, podcast, émission) : « 🎤 مقابلة | إل باييس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste après le détail et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
   article qui regroupe les avis de plusieurs auteurs sur un même sujet (choix de l'utilisateur, 2026-12-03) : « 🗞️ الصحافة | » puis l'accroche du sujet, puis un paragraphe par auteur commençant par « ▪️ [nom] - [média]: » ; notes des joueurs regroupées de plusieurs médias : « 📊 تقييمات اللاعبين | » puis le match, puis une ligne par joueur « ▪️ [joueur]: » suivie de ses notes avec le média de chacune ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
@@ -129,8 +129,8 @@ def est_liste(tweet):
 
 
 def est_onze(tweet):
-    """Composition officielle (« 📋 التشكيلة | ») : comme la liste, texte seul tout de suite ; le visuel du club a son propre
-    post (visuel_onze, choix de l'utilisateur du 4 déc.)."""
+    """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : part avec l'image du terrain (onze.py) ; le visuel du club a
+    son propre post (visuel_onze, choix de l'utilisateur du 4 déc.)."""
     return tweet.lstrip().startswith("📋 التشكيلة")
 
 
@@ -1058,6 +1058,12 @@ def vers_typefully(con, couvertures, dossier_couv):
             print(f"  Typefully : article {t['article_id']} écarté ({doublon})")
             ecarter(con, t["article_id"], doublon)
             continue
+        terrain = None  # composition officielle : le texte part avec l'image des titulaires à leur place (onze.py, choix du 4 déc.)
+        if est_onze(tweet) and not motifs:
+            import onze
+            terrain = onze.image(dossier_couv)
+            if not terrain and onze.attendre():
+                continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         if quand == "now" and not motifs and not (est_liste(tweet) or est_onze(tweet)) and con.execute(  # liste et onze n'attendent jamais
                 "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
@@ -1072,7 +1078,10 @@ def vers_typefully(con, couvertures, dossier_couv):
 
             def par_typefully():
                 # la liste et le onze partent en texte seul ; le visuel du club a son propre post (visuel_liste, visuel_onze)
-                medias = [] if est_liste(tweet) or est_onze(tweet) else medias_thread(t, couvertures, dossier_couv)
+                if est_liste(tweet) or est_onze(tweet):
+                    medias = [m for m in [terrain and typefully_image(terrain.name, terrain.read_bytes())] if m]
+                else:
+                    medias = medias_thread(t, couvertures, dossier_couv)
                 posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
                 if medias:
                     posts[0]["media_ids"] = medias
@@ -1088,7 +1097,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview
             # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or est_liste(tweet) or est_onze(tweet) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+                    urls or est_liste(tweet) or (est_onze(tweet) and not terrain) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])

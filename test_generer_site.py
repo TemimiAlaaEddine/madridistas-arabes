@@ -141,6 +141,8 @@ import threads as t
 TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remplacent sans la remettre
 VISUEL, t.visuel_convocation = t.visuel_convocation, lambda depuis, mots=None: None  # pas de lecture du fil X du club pendant les tests
 FENETRE_ONZE, t.fenetre_onze = t.fenetre_onze, lambda: None  # ni de recherche du onze, quelle que soit l'heure du test
+import onze as _onze
+_onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
 tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
@@ -656,7 +658,8 @@ with tempfile.TemporaryDirectory() as tmp:
             t.visuel_bright_data = vrai_bd
     finally:
         t.visuel_convocation, t.fenetre_convocation = (lambda depuis, mots=None: None), fenetre
-    # composition officielle : comme la liste, le texte seul tout de suite, puis le visuel du onze du club dans son propre post
+    # composition officielle : le texte attend l'image du terrain (positions confirmées) et part avec elle ; le visuel du onze
+    # du club part dans son propre post
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن",
                     "tweet": "📋 التشكيلة | ريال مدريد أمام سيلتا\n\n▪️ الحارس: كورتوا\n\n#ريال_مدريد"}],
@@ -669,15 +672,22 @@ with tempfile.TemporaryDirectory() as tmp:
     try:
         t.fenetre_onze = lambda: t.maintenant() - t.timedelta(minutes=10)
         t.visuel_convocation = lambda depuis, mots=None: vus.append(mots) or ("333", image)
+        _onze.attendre = lambda *a: True  # match dans moins de 3 h, positions pas confirmées : le texte attend
+        t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
+        assert not [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
+        terrain = Path(tmp) / "onze-x.png"
+        terrain.write_bytes(b"png")
+        _onze.image = lambda dossier=None, utc=None: terrain
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
         onze = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة الرسمية")]
         texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
         assert len(onze) == 1 and onze[0]["platforms"]["x"]["posts"][0]["media_ids"] == [image] and t.ONZE in vus
-        assert len(texte) == 1 and "media_ids" not in texte[0]["platforms"]["x"]["posts"][0]  # texte seul
+        assert len(texte) == 1 and texte[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["onze-x.png"]  # avec l'image du terrain
         t.vers_typefully(con, {}, Path(tmp))
         assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة الرسمية")]) == 1  # une fois par match
     finally:
         t.visuel_convocation, t.fenetre_onze = (lambda depuis, mots=None: None), (lambda: None)
+        _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)
     assert t.du_mot("📋✅ ¡Nuestro XI inicial!\n🆚 \n@RealSociedad\n\n👉 \n@UnicajaBanco", t.ONZE)  # post du club, 2 déc.
     assert t.du_mot("✅ ¡NUESTRO ONCE! 🆚 @RCCelta", t.ONZE) and t.du_mot("📋 Alineación", t.ONZE)
     assert not t.du_mot("¡Nuestros convocados!", t.ONZE) and not t.du_mot("Oncenario", t.ONZE)
