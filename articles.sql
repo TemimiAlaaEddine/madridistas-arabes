@@ -120,7 +120,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
 INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',8,57127,3469);
 INSERT INTO "appels_claude" VALUES('2026-12-04T14','sonnet',11,89008,9512);
 INSERT INTO "appels_claude" VALUES('2026-12-04T15','sonnet',6,56208,6719);
-INSERT INTO "appels_claude" VALUES('2026-12-04T16','sonnet',3,19120,256);
+INSERT INTO "appels_claude" VALUES('2026-12-04T16','sonnet',4,25457,368);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15121,6 +15121,7 @@ INSERT INTO "decisions" VALUES(825,'2026-12-04T16:01:42','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(826,'2026-12-04T16:01:42','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/ivan-helguera-anos-siempre-socios-negocios-no-salido-bien-bancos-complicados-dt/1003744484326_0.html','El Español','Iván Helguera, 51 años: "Siempre he tenido socios en los negocios y no ha salido bien. Los bancos también son complicados"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(827,'2026-12-04T16:11:50','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/04/time-da-4a-divisao-da-espanha-comemora-jogo-contra-o-real-madrid-na-copa-do-rei-confira.ghtml','ge.globo','Time da 4ª divisão da Espanha comemora jogo contra o Real Madrid na Copa do Rei; confira',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(828,'2026-12-04T16:41:13','WEEK_MODE','https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html','Marca','Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro','opinion',0,2,1,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(829,'2026-12-04T16:46:11','WEEK_MODE','https://www.managingmadrid.com/116259/real-madrid-draw-avila-in-copa-del-reys-round-of-32','Managing Madrid','Real Madrid draw Ávila in Copa del Rey’s Round of 32',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42536,4 +42537,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/ivan-helguera-anos-siempre-socios-negocios-no-salido-bien-bancos-complicados-dt/1003744484326_0.html','Iván Helguera, 51 años: "Siempre he tenido socios en los negocios y no ha salido bien. Los bancos también son complicados"','2026-12-04T16:01:42');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/04/time-da-4a-divisao-da-espanha-comemora-jogo-contra-o-real-madrid-na-copa-do-rei-confira.ghtml','Time da 4ª divisão da Espanha comemora jogo contra o Real Madrid na Copa do Rei; confira','2026-12-04T16:11:50');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html','Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro','2026-12-04T16:41:13');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116259/real-madrid-draw-avila-in-copa-del-reys-round-of-32','Real Madrid draw Ávila in Copa del Rey’s Round of 32','2026-12-04T16:46:11');
 COMMIT;
