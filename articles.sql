@@ -113,7 +113,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T05','sonnet',3,25555,2719);
 INSERT INTO "appels_claude" VALUES('2026-12-04T06','sonnet',1,5842,121);
 INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',5,47464,6093);
 INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
-INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',1,5850,62);
+INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14979,6 +14979,7 @@ INSERT INTO "decisions" VALUES(769,'2026-12-04T08:26:15','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(770,'2026-12-04T08:41:18','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gatos-mourinho-barriga.html','Marca','Los gatos de Mourinho en la barriga','opinion',1,1,2,0,1,2,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(771,'2026-12-04T08:51:27','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html','Marca','La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(772,'2026-12-04T09:01:37','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-pasa-marcar-cada-544-minutos-con-arbeloa-xabi-alonso-hacerlo-cada-231-con-mourinho_347433_102.html','Defensa Central','Arda Güler pasa de marcar cada 544 minutos con Arbeloa y Xabi Alonso a hacerlo cada 231 con Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(773,'2026-12-04T09:11:11','WEEK_MODE','https://www.hln.be/beker-van-belgie/hij-maakt-nooit-een-normale-goal-genki-haraguchi-scoorde-op-het-wk-van-2018-tegen-de-rode-duivels-maar-is-nu-de-smaakmaker-bij-beerschot~a10a6df4/','HLN','“Hij maakt nooit een normale goal”: Genki Haraguchi scoorde op het WK van 2018 tegen de Rode Duivels, maar is nu de smaakmaker bij Beerschot',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42168,4 +42169,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9074830135562321779-le-re
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gatos-mourinho-barriga.html','Los gatos de Mourinho en la barriga','2026-12-04T08:41:19');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html','La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo','2026-12-04T08:51:27');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-pasa-marcar-cada-544-minutos-con-arbeloa-xabi-alonso-hacerlo-cada-231-con-mourinho_347433_102.html','Arda Güler pasa de marcar cada 544 minutos con Arbeloa y Xabi Alonso a hacerlo cada 231 con Mourinho','2026-12-04T09:01:37');
+INSERT INTO "vus" VALUES('https://www.hln.be/beker-van-belgie/hij-maakt-nooit-een-normale-goal-genki-haraguchi-scoorde-op-het-wk-van-2018-tegen-de-rode-duivels-maar-is-nu-de-smaakmaker-bij-beerschot~a10a6df4/','“Hij maakt nooit een normale goal”: Genki Haraguchi scoorde op het WK van 2018 tegen de Rode Duivels, maar is nu de smaakmaker bij Beerschot','2026-12-04T09:11:11');
 COMMIT;
