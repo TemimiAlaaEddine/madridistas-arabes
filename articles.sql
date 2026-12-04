@@ -111,7 +111,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T01','sonnet',1,13659,3916);
 INSERT INTO "appels_claude" VALUES('2026-12-04T02','sonnet',2,11414,8);
 INSERT INTO "appels_claude" VALUES('2026-12-04T05','sonnet',3,25555,2719);
 INSERT INTO "appels_claude" VALUES('2026-12-04T06','sonnet',1,5842,121);
-INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',2,19571,2800);
+INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',3,25357,2804);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14941,6 +14941,7 @@ INSERT INTO "decisions" VALUES(758,'2026-12-04T07:01:42','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(759,'2026-12-04T07:01:42','WEEK_MODE','https://defensacentral.com/actualidad/huijsen-sorprende-por-su-dimension-ofensiva-firma-numeros-organizador-supera-mayoria-especialistas_347425_102.html','Defensa Central','Huijsen sorprende por su dimensión ofensiva: firma números de organizador y supera a la mayoría de los especialistas','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(760,'2026-12-04T07:01:42','WEEK_MODE','https://defensacentral.com/actualidad/mireia-roig-destaca-madurez-arda-guler-liderar-real-madrid-con-solo-21-anos_347424_102.html','Defensa Central','Mireia Roig destaca la madurez de Arda Güler para liderar al Real Madrid con solo 21 años','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(761,'2026-12-04T07:01:42','WEEK_MODE','https://defensacentral.com/baloncesto/luwawu-cabarrot-reclama-mas-protagonismo-en-madrid-superar-maledon-feliz-como-maximo-anotador-en-liga_347421_102.html','Defensa Central','Luwawu-Cabarrot reclama más protagonismo en el Madrid tras superar a Maledon y a Feliz como máximo anotador en Liga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(762,'2026-12-04T07:25:55','WEEK_MODE','https://www.footmercato.net/a2289717370485952137-lalgerie-a-fait-une-offre-pour-jorge-sampaoli','Foot Mercato','L’Algérie a fait une offre à Jorge Sampaoli !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42068,4 +42069,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/huijsen-sorprend
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mireia-roig-destaca-madurez-arda-guler-liderar-real-madrid-con-solo-21-anos_347424_102.html','Mireia Roig destaca la madurez de Arda Güler para liderar al Real Madrid con solo 21 años','2026-12-04T07:01:42');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/luwawu-cabarrot-reclama-mas-protagonismo-en-madrid-superar-maledon-feliz-como-maximo-anotador-en-liga_347421_102.html','Luwawu-Cabarrot reclama más protagonismo en el Madrid tras superar a Maledon y a Feliz como máximo anotador en Liga','2026-12-04T07:01:42');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8152446474766968031-real-madrid-quand-mbappe-donne-un-ordre-a-vinicius-et-guler','Real Madrid : quand Mbappé donne un ordre à Vinicius et Güler','2026-12-04T07:02:05');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2289717370485952137-lalgerie-a-fait-une-offre-pour-jorge-sampaoli','L’Algérie a fait une offre à Jorge Sampaoli !','2026-12-04T07:25:55');
 COMMIT;
