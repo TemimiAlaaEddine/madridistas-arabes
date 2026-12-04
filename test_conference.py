@@ -500,8 +500,8 @@ for i, mode, journal, lien in ((1, "conference", "Marca", "m1"), (2, "conference
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
                 (i, "🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | الباييس | y"))
 envois = []
-vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste)
-t.visuel_liste = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
+vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste, t.visuel_onze)
+t.visuel_liste = t.visuel_onze = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
 t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i: ("a.jpg", b"")), (lambda n, b: "m")
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
 t.reglage = lambda cle: "k"
@@ -577,7 +577,7 @@ try:
     assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | ديفينسا سنترال | سانشيز"), envois[-1]
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
-     t.typefully_image, t.visuel_liste) = vrais
+     t.typefully_image, t.visuel_liste, t.visuel_onze) = vrais
 print("OK passage pendant le direct")
 
 # commun.pousser : fichier d'état poussé même si un autre workflow a poussé entre-temps (pull --rebase), sinon False sans planter

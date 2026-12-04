@@ -128,6 +128,12 @@ def est_liste(tweet):
     return tweet.lstrip().startswith("📝")  # « 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23)
 
 
+def est_onze(tweet):
+    """Composition officielle (« 📋 التشكيلة | ») : comme la liste, texte seul tout de suite ; le visuel du club a son propre
+    post (visuel_onze, choix de l'utilisateur du 4 déc.)."""
+    return tweet.lstrip().startswith("📋 التشكيلة")
+
+
 def est_apres_match(tweet):
     """Déclaration d'un joueur ou de l'entraîneur du Real après le match, hors conférence (« 🗣️ بعد المباراة | », choix du
     28 nov.) : jamais retenue par le direct de conférence."""
@@ -750,8 +756,17 @@ def telecharger_image(url, article_id):
 FIL_CLUB = "https://syndication.twitter.com/srv/timeline-profile/screen-name/realmadrid"
 
 
-def visuel_convocation(depuis):
-    """(id du post, image) du dernier post « ¡Nuestros convocados! » de @realmadrid publié après `depuis` (UTC), sinon None.
+CONVOCADOS = ("convocados",)  # « ¡Nuestros convocados! »
+ONZE = ("once", "alineación", "alineacion", "xi")  # post du onze de @realmadrid (« ¡Nuestro once! », « XI inicial »)
+
+
+def du_mot(texte, mots):
+    return any(re.search(rf"\b{m}\b", (texte or "").lower()) for m in mots)
+
+
+def visuel_convocation(depuis, mots=CONVOCADOS):
+    """(id du post, image) du dernier post de @realmadrid avec un des `mots` (« ¡Nuestros convocados! » par défaut) publié
+    après `depuis` (UTC), sinon None.
     Lu sur la page publique d'intégration du fil (20 derniers posts, sans compte ni Bright Data, moins d'une seconde) :
     pas une API officielle, X peut la couper."""
     page = lire_page(FIL_CLUB)
@@ -762,7 +777,7 @@ def visuel_convocation(depuis):
     for e in json.loads(donnees.group(1))["props"]["pageProps"]["timeline"]["entries"]:
         tw = e.get("content", {}).get("tweet", {})
         medias = tw.get("extended_entities", tw.get("entities", {})).get("media", [])
-        if ("convocados" in (tw.get("full_text") or tw.get("text") or "").lower() and medias
+        if (du_mot(tw.get("full_text") or tw.get("text"), mots) and medias
                 and datetime.strptime(tw["created_at"], "%a %b %d %H:%M:%S %z %Y") >= limite):
             return tw["id_str"], medias[0]["media_url_https"] + "?name=orig"
     return None
@@ -986,6 +1001,7 @@ def vers_typefully(con, couvertures, dossier_couv):
         print("  ! Typefully : TYPEFULLY_API_KEY ou typefully_social_set manquant, dépôt ignoré")
         return 0
     visuel_liste(con)  # le visuel du club d'abord : il sort avant la liste en texte
+    visuel_onze(con)
     n, plafond, echec = 0, False, None
     import conference
     from calendrier import direct_actif
@@ -1043,7 +1059,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             ecarter(con, t["article_id"], doublon)
             continue
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
-        if quand == "now" and not motifs and not est_liste(tweet) and con.execute(  # la liste n'attend jamais
+        if quand == "now" and not motifs and not (est_liste(tweet) or est_onze(tweet)) and con.execute(  # liste et onze n'attendent jamais
                 "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
         ).fetchone()[0] >= CONFIG.get("max_publications_heure", 8):
             plafond = True  # reporté au passage suivant, sans être bloqué
@@ -1055,8 +1071,8 @@ def vers_typefully(con, couvertures, dossier_couv):
                 textes = [x for x in (tweet, reponse) if x]
 
             def par_typefully():
-                # la liste part en texte seul ; le visuel du club a son propre post (visuel_liste)
-                medias = [] if est_liste(tweet) else medias_thread(t, couvertures, dossier_couv)
+                # la liste et le onze partent en texte seul ; le visuel du club a son propre post (visuel_liste, visuel_onze)
+                medias = [] if est_liste(tweet) or est_onze(tweet) else medias_thread(t, couvertures, dossier_couv)
                 posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
                 if medias:
                     posts[0]["media_ids"] = medias
@@ -1067,12 +1083,12 @@ def vers_typefully(con, couvertures, dossier_couv):
                 return typefully_api("drafts", corps)
             categorie = ("liste" if est_liste(tweet) else "compo" if est_compo(tweet) else "conference" if conf
                          else "declaration" if tweet.lstrip().startswith("🗣") else "nouvelle" if nouvelle else None)
-            urls = [] if est_liste(tweet) else images_thread(t)
+            urls = [] if est_liste(tweet) or est_onze(tweet) else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
             # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview
             # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or est_liste(tweet) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+                    urls or est_liste(tweet) or est_onze(tweet) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
@@ -1107,7 +1123,7 @@ def bright_data_api(chemin, corps=None):
     return json.loads(subprocess.run(commande, capture_output=True, check=True, timeout=130).stdout)
 
 
-def visuel_bright_data(depuis):
+def visuel_bright_data(depuis, mots=CONVOCADOS):
     """Secours de visuel_convocation quand X refuse sa page d'intégration : mêmes posts lus par Bright Data (1 à 2 min,
     une quinzaine de posts facturés). (id du post, image) ou None."""
     jour = maintenant()
@@ -1124,7 +1140,7 @@ def visuel_bright_data(depuis):
         posts = bright_data_api(f"snapshot/{snap}?format=json")
     trouves = sorted((p for p in posts if isinstance(p, dict) and p.get("photos") and p.get("id")
                       and (p.get("date_posted") or "") >= depuis.isoformat()
-                      and "convocados" in (p.get("description") or "").lower()), key=lambda p: p["date_posted"])
+                      and du_mot(p.get("description"), mots)), key=lambda p: p["date_posted"])
     return (str(trouves[-1]["id"]), trouves[-1]["photos"][0] + "?name=orig") if trouves else None
 
 
@@ -1145,52 +1161,73 @@ def fenetre_convocation(heures=72, maintenant=maintenant):
     return debut if now >= debut else None
 
 
-def visuel_liste(con):
-    """1er post de la convocation : le visuel « convocados » de @realmadrid avec une ligne, publié dès que le club le sort
-    (vérifié à chaque passage), une fois par post du club. La liste en texte suit quand elle arrive (« 📝 القائمة »)."""
-    con.execute("DROP TABLE IF EXISTS convocations")  # ancienne version (recherche par Bright Data, 23 nov.)
-    con.execute("CREATE TABLE IF NOT EXISTS visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
-    debut = fenetre_convocation()
-    if not debut or con.execute("SELECT 1 FROM visuels_convocation WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
+def fenetre_onze(maintenant=maintenant):
+    """Début de la recherche du visuel du onze : de 1 h 20 à 55 min avant le coup d'envoi d'un match de matchs.json (le club
+    le publie vers 1 h avant ; choix de l'utilisateur du 4 déc.). None hors fenêtre."""
+    from calendrier import lire_matchs
+    try:
+        debuts = [datetime.fromisoformat(m["debut"]) for m in lire_matchs()]
+    except (OSError, ValueError, KeyError):
+        return None
+    now = maintenant()
+    return next((d - timedelta(minutes=80) for d in debuts if d - timedelta(minutes=80) <= now <= d - timedelta(minutes=55)), None)
+
+
+def visuel_club(con, table, cle, debut, mots, texte, categorie, minutes):
+    """Post du visuel d'un post de @realmadrid (image du dernier post avec un des `mots`, publié après `debut`) avec la ligne
+    `texte`, une fois par match (table `table`). Une vérification toutes les `minutes` au plus (0 : à chaque passage) : la page
+    d'intégration de X, et Bright Data seulement si X refuse."""
+    con.execute(f"CREATE TABLE IF NOT EXISTS {table} (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
+    if not debut or con.execute(f"SELECT 1 FROM {table} WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
         return  # hors fenêtre, ou visuel de ce match déjà publié
-    # une vérification par quart d'heure (quelques minutes de retard ne gênent pas, choix de l'utilisateur du 24 nov.) :
-    # la page d'intégration de X, et Bright Data seulement si X refuse ; 14 min et non 15 : les passages dérivent de
-    # quelques secondes, une vérification ne doit pas glisser au passage suivant
-    con.execute("DROP TABLE IF EXISTS secours_convocation")
-    con.execute("DROP TABLE IF EXISTS pause_x")  # versions du 24 nov. matin
     con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
-    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = 'visuel'").fetchone()
-    if dernier and dernier[0] > (maintenant() - timedelta(minutes=14)).isoformat():
+    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = ?", (cle,)).fetchone()
+    if minutes and dernier and dernier[0] > (maintenant() - timedelta(minutes=minutes)).isoformat():
         return
-    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES ('visuel', ?)", (maintenant().isoformat(timespec="seconds"),))
+    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES (?, ?)", (cle, maintenant().isoformat(timespec="seconds")))
     con.commit()
     try:
-        trouve = visuel_convocation(debut)
+        trouve = visuel_convocation(debut, mots)
     except (OSError, ValueError, KeyError) as err:  # refus de X (429) ou page changée : Bright Data en plan B
-        print(f"  ! visuel de la convocation : page d'intégration de X refusée ({err}), recherche par Bright Data")
+        print(f"  ! visuel du club ({cle}) : page d'intégration de X refusée ({err}), recherche par Bright Data")
         try:
-            trouve = visuel_bright_data(debut)
+            trouve = visuel_bright_data(debut, mots)
         except Exception as err2:  # noqa: BLE001 - Bright Data en panne ou quota épuisé : vérification suivante
-            print(f"  ! visuel de la convocation : Bright Data aussi en échec ({err2})")
+            print(f"  ! visuel du club ({cle}) : Bright Data aussi en échec ({err2})")
             return
-    if not trouve or con.execute("SELECT 1 FROM visuels_convocation WHERE tweet_id = ?", (trouve[0],)).fetchone():
+    if not trouve or con.execute(f"SELECT 1 FROM {table} WHERE tweet_id = ?", (trouve[0],)).fetchone():
         return
-    texte = "📋 قائمة ريال مدريد\n\n#ريال_مدريد"
 
     def par_typefully():
-        media = typefully_image(*telecharger_image(trouve[1], f"convocation-{trouve[0]}"))
+        media = typefully_image(*telecharger_image(trouve[1], f"{cle}-{trouve[0]}"))
         if not media:  # image pas prête chez Typefully : sans elle, ce post n'a pas lieu d'être
             raise ValueError("image pas prête")
-        return typefully_api("drafts", {"draft_title": "📋 قائمة ريال مدريد (visuel du club)", "publish_at": "now",
+        return typefully_api("drafts", {"draft_title": f"{texte.splitlines()[0]} (visuel du club)", "publish_at": "now",
                                         "platforms": {"x": {"enabled": True, "posts": [{"text": texte, "media_ids": [media]}]}}})
     try:
-        ident = publier_x("liste", texte, [trouve[1]], par_typefully, con)
+        ident = publier_x(categorie, texte, [trouve[1]], par_typefully, con)
     except (OSError, KeyError, ValueError) as err:  # repris au passage suivant
-        print(f"  ! Typefully : visuel de la convocation non envoyé ({err})")
+        print(f"  ! Typefully : visuel du club ({cle}) non envoyé ({err})")
         return
-    con.execute("INSERT INTO visuels_convocation VALUES (?, ?, ?)", (trouve[0], ident, maintenant().isoformat(timespec="seconds")))
+    con.execute(f"INSERT INTO {table} VALUES (?, ?, ?)", (trouve[0], ident, maintenant().isoformat(timespec="seconds")))
     con.commit()
-    print("  Typefully : visuel de la convocation publié")
+    print(f"  Typefully : visuel du club ({cle}) publié")
+
+
+def visuel_liste(con):
+    """Visuel « convocados » de @realmadrid avec une ligne, publié dès que le club le sort, une fois par match ; la liste en
+    texte a son propre post (« 📝 القائمة »). Une vérification par quart d'heure (quelques minutes de retard ne gênent pas,
+    choix de l'utilisateur du 24 nov. ; 14 min et non 15 : les passages dérivent de quelques secondes)."""
+    con.execute("DROP TABLE IF EXISTS convocations")  # ancienne version (recherche par Bright Data, 23 nov.)
+    con.execute("DROP TABLE IF EXISTS secours_convocation")
+    con.execute("DROP TABLE IF EXISTS pause_x")  # versions du 24 nov. matin
+    visuel_club(con, "visuels_convocation", "visuel", fenetre_convocation(), CONVOCADOS, "📋 قائمة ريال مدريد\n\n#ريال_مدريد", "liste", 14)
+
+
+def visuel_onze(con):
+    """Visuel du onze de @realmadrid avec une ligne, une fois par match ; la composition en texte a son propre post
+    (« 📋 التشكيلة »). Vérifié à chaque passage de sa fenêtre courte (fenetre_onze) : le visuel ne doit pas arriver en retard."""
+    visuel_club(con, "visuels_onze", "onze", fenetre_onze(), ONZE, "📋 التشكيلة الرسمية لريال مدريد\n\n#ريال_مدريد", "compo", 0)
 
 
 def graph_lire(chemin, **params):
