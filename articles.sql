@@ -115,7 +115,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',5,47464,6093);
 INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
-INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',5,41902,6887);
+INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',6,47925,7032);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15011,6 +15011,8 @@ INSERT INTO "decisions" VALUES(777,'2026-12-04T11:11:41','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(778,'2026-12-04T11:11:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/manu-carreno-recuerda-que-simeone-es-quien-ha-recortado-la-distancia-del-atleti-con-el-real-madrid-y-el-barca-cadena-ser/','Cadena SER','Manu Carreño recuerda que "Simeone es quien ha recortado la distancia del Atleti con el Real Madrid y el Barça"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(779,'2026-12-04T11:16:14','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/valverde-2031-real-madrid-renueva-capitan-proximo-lustro.html','Marca','Valverde 2031: el Real Madrid renueva a su capitán para el próximo lustro',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(780,'2026-12-04T11:16:14','WEEK_MODE','https://www.footmercato.net/a8270408618724075997-ethan-mbappe-devoile-son-joueur-prefere-chez-les-bleus','Foot Mercato','Ethan Mbappé dévoile son joueur préféré chez les Bleus',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(781,'2026-12-04T11:21:35','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/real-madrid-continua-blindando-futuro-fede-valverde-suma-lista-ultimas-renovaciones/1003744483770_0.html','El Español','El Real Madrid continúa blindando su futuro y Fede Valverde se suma a la lista de las últimas renovaciones',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(782,'2026-12-04T11:21:35','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/fede-valverde-renueva-su-contrato-con-el-real-madrid-hasta-2031-cadena-ser/','Cadena SER','Fede Valverde renueva su contrato con el Real Madrid hasta 2031',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39320,7 +39322,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T11:05:49');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T11:21:35');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42262,4 +42264,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/manu-carreno
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/oficial-valverde-hasta-2031-f202612-n/','Oficial: Valverde, hasta 2031','2026-12-04T11:12:10');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/valverde-2031-real-madrid-renueva-capitan-proximo-lustro.html','Valverde 2031: el Real Madrid renueva a su capitán para el próximo lustro','2026-12-04T11:16:14');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8270408618724075997-ethan-mbappe-devoile-son-joueur-prefere-chez-les-bleus','Ethan Mbappé dévoile son joueur préféré chez les Bleus','2026-12-04T11:16:14');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/real-madrid-continua-blindando-futuro-fede-valverde-suma-lista-ultimas-renovaciones/1003744483770_0.html','El Real Madrid continúa blindando su futuro y Fede Valverde se suma a la lista de las últimas renovaciones','2026-12-04T11:21:35');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/fede-valverde-renueva-su-contrato-con-el-real-madrid-hasta-2031-cadena-ser/','Fede Valverde renueva su contrato con el Real Madrid hasta 2031','2026-12-04T11:21:35');
 COMMIT;
