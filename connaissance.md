@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 95
+Dernier fait relu : 97
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -48,6 +48,7 @@ Dernier fait relu : 95
 - 2026-11-29 : Bellingham est suspendu pour le match contre la Real Sociedad (2 décembre 2026), après son expulsion (second jaune) contre l'Alavés. Source : Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Arda Güler a marqué sur coup franc direct contre la Real Sociedad (0-3 à Saint-Sébastien), mettant fin à 129 matchs de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, à Séville, le 27 mai). Sources : Marca (JOEL DEL RÍO), Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club. Source : Defensa Central (Alexis Rodríguez).
+- 2026-12-04 : Le Real Madrid a officialisé le 4 décembre 2026 la prolongation du contrat de Federico Valverde jusqu'au 30 juin 2031. Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
