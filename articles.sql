@@ -115,7 +115,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T07','sonnet',5,47464,6093);
 INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
-INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',8,59907,7099);
+INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',9,65791,7103);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15015,6 +15015,7 @@ INSERT INTO "decisions" VALUES(781,'2026-12-04T11:21:35','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(782,'2026-12-04T11:21:35','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/fede-valverde-renueva-su-contrato-con-el-real-madrid-hasta-2031-cadena-ser/','Cadena SER','Fede Valverde renueva su contrato con el Real Madrid hasta 2031',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(783,'2026-12-04T11:32:00','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/sete-refeicoes-e-nove-horas-de-sono-bellingham-segue-rotina-regrada-para-manter-o-fisico.ghtml','ge.globo','Sete refeições e nove horas de sono: Bellingham segue rotina regrada para manter o físico',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(784,'2026-12-04T11:35:58','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/real-madrid-anuncia-renovacao-de-contrato-com-valverde-ate-2031.ghtml','ge.globo','Real Madrid anuncia renovação de contrato com Valverde até 2031',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(785,'2026-12-04T11:41:45','WEEK_MODE','https://defensacentral.com/actualidad/oficial-madrid-anuncia-renovacion-fede-valverde-hasta-ano-2031_347444_102.html','Defensa Central','Oficial: el Madrid anuncia la renovación de Fede Valverde hasta el año 2031',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42270,4 +42271,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/rea
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/fede-valverde-renueva-su-contrato-con-el-real-madrid-hasta-2031-cadena-ser/','Fede Valverde renueva su contrato con el Real Madrid hasta 2031','2026-12-04T11:21:35');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/sete-refeicoes-e-nove-horas-de-sono-bellingham-segue-rotina-regrada-para-manter-o-fisico.ghtml','Sete refeições e nove horas de sono: Bellingham segue rotina regrada para manter o físico','2026-12-04T11:32:00');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/04/real-madrid-anuncia-renovacao-de-contrato-com-valverde-ate-2031.ghtml','Real Madrid anuncia renovação de contrato com Valverde até 2031','2026-12-04T11:35:58');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-madrid-anuncia-renovacion-fede-valverde-hasta-ano-2031_347444_102.html','Oficial: el Madrid anuncia la renovación de Fede Valverde hasta el año 2031','2026-12-04T11:41:45');
 COMMIT;
