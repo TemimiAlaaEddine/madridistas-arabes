@@ -116,7 +116,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
-INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',5,33424,2672);
+INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',7,53840,3141);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15031,6 +15031,8 @@ INSERT INTO "decisions" VALUES(789,'2026-12-04T12:01:48','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(790,'2026-12-04T12:21:13','WEEK_MODE','https://www.managingmadrid.com/116256/official-fede-valverde-signs-contract-extension-with-real-madrid','Managing Madrid','OFFICIAL: Fede Valverde signs contract extension with Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(791,'2026-12-04T12:26:02','WEEK_MODE','https://www.marca.com/futbol/copa-rey/2026/12/04/avila-real-madrid-zaragoza-barca.html','Marca','Ávila-Real Madrid y Zaragoza- Barça','info',2,1,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(792,'2026-12-04T12:26:02','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/04/sorteo-de-la-copa-del-rey-el-avila-jugara-contra-el-real-madrid-ser-avila/','Cadena SER','Sorteo de la Copa del Rey: El Ávila jugará contra el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(793,'2026-12-04T12:31:30','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','El Español','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
+INSERT INTO "decisions" VALUES(794,'2026-12-04T12:31:30','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Defensa Central','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42308,4 +42310,6 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/angel-perez
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116256/official-fede-valverde-signs-contract-extension-with-real-madrid','OFFICIAL: Fede Valverde signs contract extension with Real Madrid','2026-12-04T12:21:13');
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/04/sorteo-de-la-copa-del-rey-el-avila-jugara-contra-el-real-madrid-ser-avila/','Sorteo de la Copa del Rey: El Ávila jugará contra el Real Madrid','2026-12-04T12:26:02');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/04/avila-real-madrid-zaragoza-barca.html','Ávila-Real Madrid y Zaragoza- Barça','2026-12-04T12:26:23');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey','2026-12-04T12:31:30');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','2026-12-04T12:31:34');
 COMMIT;
