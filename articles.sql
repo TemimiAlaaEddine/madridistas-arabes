@@ -116,7 +116,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
-INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',8,59820,3145);
+INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15034,6 +15034,7 @@ INSERT INTO "decisions" VALUES(792,'2026-12-04T12:26:02','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(793,'2026-12-04T12:31:30','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','El Español','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(794,'2026-12-04T12:31:30','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Defensa Central','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(795,'2026-12-04T12:36:00','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/zaragoza-barca-real-avila-real-madrid-arosa-atletico-consulta-las-eliminatorias-tras-el-sorteo-de-dieciseisavos-de-copa-del-rey-cadena-ser/','Cadena SER','Zaragoza-Barça, Real Ávila-Real Madrid, Arosa-Atlético...: consulta las eliminatorias tras el sorteo de dieciseisavos de Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(796,'2026-12-04T12:46:05','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-04/sorteo-de-la-copa-del-rey-cruces-y-partidos-de-la-tercera-ronda.html','El País','Sorteo de la Copa del Rey: cruces y partidos de la tercera ronda: Zaragoza - Barcelona, Real Ávila - Real Madrid y Arosa - Atlético',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42314,4 +42315,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/04/avila
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey','2026-12-04T12:31:30');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','2026-12-04T12:31:34');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/zaragoza-barca-real-avila-real-madrid-arosa-atletico-consulta-las-eliminatorias-tras-el-sorteo-de-dieciseisavos-de-copa-del-rey-cadena-ser/','Zaragoza-Barça, Real Ávila-Real Madrid, Arosa-Atlético...: consulta las eliminatorias tras el sorteo de dieciseisavos de Copa del Rey','2026-12-04T12:36:00');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-04/sorteo-de-la-copa-del-rey-cruces-y-partidos-de-la-tercera-ronda.html','Sorteo de la Copa del Rey: cruces y partidos de la tercera ronda: Zaragoza - Barcelona, Real Ávila - Real Madrid y Arosa - Atlético','2026-12-04T12:46:05');
 COMMIT;
