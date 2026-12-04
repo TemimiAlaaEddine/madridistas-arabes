@@ -13,10 +13,11 @@ import subprocess
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -188,7 +189,57 @@ def lire_pages(flux):
 
 def lire_page(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
+        return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")  # ex. presse turque en windows-1254
+
+
+REFUS = (401, 403, 429)  # le site refuse la lecture (325 refus en 4 jours, fin nov. : tous des 403) ; 404, 500, délai : pas de relecture
+_quota_bright = []
+
+
+def quota_bright_ok():
+    """Projection du mois sous 80 % du quota Bright Data (compteur officiel, lu une fois par processus) ; vrai s'il est illisible."""
+    if not _quota_bright:
+        try:
+            from match import usage_bright_data
+            _, mois, quota, _ = usage_bright_data()
+            now = datetime.now(timezone.utc)
+            _quota_bright.append(mois / now.day * calendar.monthrange(now.year, now.month)[1] < 0.8 * quota)
+        except Exception as err:  # noqa: BLE001 - compteur illisible : la relecture reste permise, la régie le signale
+            print(f"  ! quota Bright Data illisible ({err}) : relectures permises")
+            _quota_bright.append(True)
+    return _quota_bright[0]
+
+
+def lire_page_secours(url, une_fois=False):
+    """Page lue simplement (gratuit) ; refusée par le site (REFUS), relue par Bright Data (payant), seule règle du projet.
+    `une_fois` (pages d'articles, redemandées à chaque passage tant qu'elles sont refusées : 69 essais pour un article de
+    L'Équipe fin nov.) : une seule relecture par lien, notée dans la table relus_bright, et seulement si le quota du mois le
+    permet ; sinon l'erreur d'origine remonte. Sans `une_fois` (directs, listes de conférence, relus chaque minute) : toujours.
+    Bright Data en échec : ValueError (réponse vide) ou subprocess.CalledProcessError."""
+    try:
+        return lire_page(url)
+    except urllib.error.HTTPError as err:
+        if err.code not in REFUS:
+            raise
+        if not une_fois:
+            import match
+            return match.bright_data(url)
+        con = sqlite3.connect(DB_PATH, timeout=30)  # appelée depuis plusieurs fils (generer_site.traiter_lot)
+        try:
+            con.execute("CREATE TABLE IF NOT EXISTS relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER)")
+            if con.execute("SELECT 1 FROM relus_bright WHERE lien = ?", (url,)).fetchone() or not quota_bright_ok():
+                raise
+            con.execute("INSERT INTO relus_bright VALUES (?, ?, 0)", (url, maintenant().isoformat(timespec="seconds")))
+            con.execute("DELETE FROM relus_bright WHERE date < ?", ((maintenant() - timedelta(days=7)).isoformat(timespec="seconds"),))
+            con.commit()
+            import match
+            page = match.bright_data(url)
+            con.execute("UPDATE relus_bright SET ok = 1 WHERE lien = ?", (url,))
+            con.commit()
+            print(f"  page refusée ({err.code}), relue par Bright Data : {url[:70]}")
+            return page
+        finally:
+            con.close()
 
 
 def lire_flux(flux):

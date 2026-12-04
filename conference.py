@@ -112,12 +112,8 @@ def entrees_direct(page):
 def lire_direct(url):
     """Entrées du direct écrit d'AS : lecture simple d'abord (gratuite), Bright Data seulement si AS la refuse (avant : Bright
     Data à chaque minute, dès l'ouverture du direct, la veille au soir le 27 nov.)."""
-    from commun import lire_page
-    from match import bright_data
-    try:
-        page = lire_page(url)
-    except OSError:
-        page = bright_data(url)
+    from commun import lire_page_secours
+    page = lire_page_secours(url)
     PAGES[url] = page
     return entrees_direct(page)
 
@@ -176,8 +172,7 @@ def recap_marca(utc, bright=True):
     Page refusée : relue via Bright Data (comme AS aux adresses de GitHub, 28 nov.), sauf bright=False (direct : lu toutes
     les 5 min, le passage principal paie déjà Bright Data)."""
     from calendrier import FICHIER
-    from commun import lire_page
-    from match import bright_data
+    from commun import lire_page, lire_page_secours
     if not apres_match(utc):
         return []
     try:
@@ -187,12 +182,7 @@ def recap_marca(utc, bright=True):
         return []
 
     def lire(u):
-        try:
-            return lire_page(u)
-        except OSError:
-            if not bright:
-                raise
-            return bright_data(u)
+        return lire_page_secours(u) if bright else lire_page(u)
     try:
         jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
         url = next((m[0] for m in DIRECT_MARCA.finditer(lire(LISTE_MARCA)) if m[1] in jours), None)
@@ -238,8 +228,7 @@ def entrees_marca(page, url):
 
 def directs_match(utc):
     """Directs du match du jour : [(journal, url)], Marca (lu sans Bright Data) puis AS (ceux qui ont une entrée de moins de 12 h)."""
-    from commun import lire_page
-    from match import bright_data
+    from commun import lire_page, lire_page_secours
     sortie = []
     try:
         jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
@@ -247,10 +236,7 @@ def directs_match(utc):
         sortie += [("Marca", url)] if url else []
     except OSError as err:
         print(f"  ! liste de Marca illisible ({err})")
-    try:
-        liste = lire_page(LISTE_AS)
-    except OSError:
-        liste = bright_data(LISTE_AS)
+    liste = lire_page_secours(LISTE_AS)
     for url in dict.fromkeys(MATCH_AS.findall(liste)):
         if not DIRECT_AS.fullmatch(url) and any(e[1] >= utc - VIEUX_DIRECT for e in lire_direct(url)):
             sortie.append(("AS", url))
@@ -304,12 +290,9 @@ def recap_as(utc):
 def trouver_direct_as(utc, vus):
     """URL du direct écrit d'AS sur une conférence, listé sur sa page Real Madrid, ou None. Un vieux direct encore listé va
     dans `vus` : il ne coûte pas une requête Bright Data par minute."""
-    from commun import lire_page
-    from match import bright_data
-    try:
-        liste = lire_page(LISTE_AS)
-    except OSError:  # 28 nov. : 403 d'AS aux adresses de GitHub pendant toute la conférence (lu le 27) ; requête payante seulement alors
-        liste = bright_data(LISTE_AS)
+    from commun import lire_page_secours
+    # 28 nov. : 403 d'AS aux adresses de GitHub pendant toute la conférence (lu le 27) ; requête payante seulement alors
+    liste = lire_page_secours(LISTE_AS)
     for url in dict.fromkeys(DIRECT_AS.findall(liste)):
         if url not in vus:
             if any(e[1] >= utc - VIEUX_DIRECT for e in lire_direct(url)):

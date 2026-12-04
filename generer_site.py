@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
-                    lire_page, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
+                    lire_page, lire_page_secours, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
@@ -94,17 +94,9 @@ def texte_complet(it):
         return it["texte_flux"][:12000]
     page = ""
     try:
-        req = urllib.request.Request(it["lien"], headers={"User-Agent": "Mozilla/5.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                brut = r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")  # ex. presse turque en windows-1254
-        except urllib.error.HTTPError:
-            # conférence d'après-PSV (24 nov.) : AS refusait sa page (403), Claude n'a vu que le titre (interview Movistar) et a
-            # répondu HORS ; seulement pour une conférence : relire chaque page refusée épuiserait le quota Bright Data
-            if it.get("type") != "conference":
-                raise
-            from match import bright_data
-            brut = bright_data(it["lien"])
+        # page refusée : relue par Bright Data ; une conférence toujours (après le PSV, 24 nov., AS refusait la sienne et Claude
+        # n'a vu que le titre), un autre article une seule fois (relu à chaque passage tant qu'il est refusé : a_reessayer)
+        brut = lire_page_secours(it["lien"], une_fois=it.get("type") != "conference")
         p = Paragraphes()
         p.feed(brut)
         page = "\n".join(p.morceaux)
@@ -697,8 +689,7 @@ def photo_article(con, nom, depuis, essais=3):
     Marca, 2 déc.), si sa légende le montre (montre) ; "" sinon. Au plus `essais` pages lues : lecture simple (gratuite),
     Bright Data seulement pour une page refusée (choix du 3 déc.), donc au plus `essais` requêtes par déclaration."""
     import subprocess
-    from commun import lire_page
-    from match import bright_data
+    from commun import lire_page_secours
     cle = nom_cle(nom)
     # titres qui le nomment avant tout autre du Real, ceux qui commencent par lui d'abord (« Camavinga encuentra el camino
     # del gol » avant « Le Real Madrid se relance… Camavinga buteur »)
@@ -708,10 +699,7 @@ def photo_article(con, nom, depuis, essais=3):
     liens = [l for _, l in sorted(vus, key=lambda x: x[0])][:essais]
     for lien in liens:
         try:
-            try:
-                page = lire_page(lien)
-            except OSError:
-                page = bright_data(lien)
+            page = lire_page_secours(lien)
         except (OSError, ValueError, subprocess.SubprocessError) as err:
             print(f"  ! page illisible, même via Bright Data ({lien[:60]} : {err})")
             continue

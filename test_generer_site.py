@@ -1387,7 +1387,7 @@ with tempfile.TemporaryDirectory() as _tmp:
             import match as _match
             _vrai_bd = _match.bright_data
             def _refus(u):
-                raise OSError("403")
+                raise urllib.error.HTTPError(u, 403, "Forbidden", None, None)
             commun.lire_page, _match.bright_data = _refus, lambda u: _fig
             try:
                 assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "https://m.es/c.jpg"
