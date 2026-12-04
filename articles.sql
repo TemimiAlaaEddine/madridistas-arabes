@@ -117,7 +117,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
 INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',9,65809,3221);
-INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',3,18165,354);
+INSERT INTO "appels_claude" VALUES('2026-12-04T13','sonnet',4,24150,531);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15042,6 +15042,7 @@ INSERT INTO "decisions" VALUES(798,'2026-12-04T13:01:42','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(799,'2026-12-04T13:11:29','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-toma-medida-barcelona-ha-ganado-ultimos-5-clasicos-en-euroliga_347448_102.html','Defensa Central','El Madrid le toma la medida al Barcelona: le ha ganado los últimos 5 Clásicos en la Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(800,'2026-12-04T13:21:26','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Apres-arda-guler-et-aurelien-tchouameni-le-real-madrid-prolonge-un-autre-cadre-federico-valverde-signe-jusqu-en-2031/1748422#at_medium=RSS_feeds','L''Equipe','Après Arda Güler et Aurélien Tchouaméni, le Real Madrid prolonge un autre cadre : Federico Valverde signe jusqu''en 2031',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(801,'2026-12-04T13:21:26','WEEK_MODE','https://www.footmercato.net/a3275586017998020966-ethan-mbappe-lache-ses-verites-sur-ses-debuts-dans-lombre-de-son-grand-frere-kylian','Foot Mercato','Ethan Mbappé lâche ses vérités sur ses débuts dans l’ombre de son grand frère Kylian',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(802,'2026-12-04T13:31:32','WEEK_MODE','https://www.lagalerna.com/viva-el-amor-cholista/','La Galerna','Viva el amor cholista','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42328,4 +42329,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dolle-vreugde-bij-amateurteam
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-toma-medida-barcelona-ha-ganado-ultimos-5-clasicos-en-euroliga_347448_102.html','El Madrid le toma la medida al Barcelona: le ha ganado los últimos 5 Clásicos en la Euroliga','2026-12-04T13:11:29');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Apres-arda-guler-et-aurelien-tchouameni-le-real-madrid-prolonge-un-autre-cadre-federico-valverde-signe-jusqu-en-2031/1748422#at_medium=RSS_feeds','Après Arda Güler et Aurélien Tchouaméni, le Real Madrid prolonge un autre cadre : Federico Valverde signe jusqu''en 2031','2026-12-04T13:21:26');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3275586017998020966-ethan-mbappe-lache-ses-verites-sur-ses-debuts-dans-lombre-de-son-grand-frere-kylian','Ethan Mbappé lâche ses vérités sur ses débuts dans l’ombre de son grand frère Kylian','2026-12-04T13:21:26');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/viva-el-amor-cholista/','Viva el amor cholista','2026-12-04T13:31:32');
 COMMIT;
