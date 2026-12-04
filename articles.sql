@@ -125,7 +125,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T17','sonnet',1,14849,2875);
 INSERT INTO "appels_claude" VALUES('2026-12-04T18','sonnet',5,49635,3936);
 INSERT INTO "appels_claude" VALUES('2026-12-04T19','sonnet',7,65518,8011);
 INSERT INTO "appels_claude" VALUES('2026-12-04T20','sonnet',2,21526,3183);
-INSERT INTO "appels_claude" VALUES('2026-12-04T23','sonnet',4,33014,5073);
+INSERT INTO "appels_claude" VALUES('2026-12-04T23','sonnet',6,47138,6188);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15185,6 +15185,7 @@ INSERT INTO "decisions" VALUES(838,'2026-12-04T19:31:22','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(839,'2026-12-04T19:41:23','WEEK_MODE','https://as.com/futbol/primera/endrick-ya-sabe-que-no-hay-opcion-a-su-salida-en-enero-del-real-madrid-f202612-n/','AS','Endrick ya sabe que no hay opción a su salida en enero del Real Madrid','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(840,'2026-12-04T20:01:34','WEEK_MODE','https://defensacentral.com/actualidad/madrid-ha-perdido-25-sus-partidos-liga-lejos-bernabeu-antes-visitar-san-mames_347461_102.html','Defensa Central','El Madrid ha perdido el 25% de sus partidos de Liga lejos del Bernabéu antes de visitar San Mamés','opinion',1,2,2,1,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(841,'2026-12-04T23:01:46','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/04/bellingham-ultima-pieza-blindaje.html','Marca','Bellingham, la última pieza del blindaje','info',2,2,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6);
+INSERT INTO "decisions" VALUES(842,'2026-12-04T23:21:10','WEEK_MODE','https://as.com/futbol/fotorrelato/las-alegrias-del-sorteo-de-copa-f202612-f/','AS','Las alegrías del sorteo de Copa',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16149,6 +16150,7 @@ INSERT INTO "liens_x" VALUES('12417731','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b13469d7dfe7571aa08f085','https://twitter.com/ElMadridistAlaa/status/2128988445154361667','2026-12-04T23:02:56');
 INSERT INTO "liens_x" VALUES('buffer:6b1346b5eaa13026b61a8a3c','https://twitter.com/ElMadridistAlaa/status/2128988542420263154','2026-12-04T23:03:18');
 INSERT INTO "liens_x" VALUES('buffer:6b1346c27dfe7571aa090577','https://twitter.com/ElMadridistAlaa/status/2128988600037412894','2026-12-04T23:03:32');
+INSERT INTO "liens_x" VALUES('buffer:6b134af8440ea314293f785f','https://twitter.com/ElMadridistAlaa/status/2128993123523072473','2026-12-04T23:21:30');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -39719,9 +39721,9 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real Madrid blinda a su capitán: el uruguayo amplía dos años un contrato que finalizaba en 2029", "ar": "فالفيردي 2031. ريال مدريد يحصّن قائده: اللاعب الأوروغواياني يمدد عقده عامين، وكان سينتهي في 2029", "fr": "VALVERDE 2031. Le Real Madrid verrouille son capitaine : l''Uruguayen prolonge de deux ans un contrat qui se terminait en 2029", "en": "VALVERDE 2031. Real Madrid secure their captain: the Uruguayan extends his contract, which was due to expire in 2029, by two years"}]','buffer:6b1346c27dfe7571aa090577','122119558293544862');
-INSERT INTO "unes" VALUES('2026-12-05','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T23:02:13');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T23:21:10');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42725,4 +42727,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/deco-contest
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/endrick-ya-sabe-que-no-hay-opcion-a-su-salida-en-enero-del-real-madrid-f202612-n/','Endrick ya sabe que no hay opción a su salida en enero del Real Madrid','2026-12-04T19:41:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-ha-perdido-25-sus-partidos-liga-lejos-bernabeu-antes-visitar-san-mames_347461_102.html','El Madrid ha perdido el 25% de sus partidos de Liga lejos del Bernabéu antes de visitar San Mamés','2026-12-04T20:01:34');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/bellingham-ultima-pieza-blindaje.html','Bellingham, la última pieza del blindaje','2026-12-04T23:02:13');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/las-alegrias-del-sorteo-de-copa-f202612-f/','Las alegrías del sorteo de Copa','2026-12-04T23:21:10');
 COMMIT;
