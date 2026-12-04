@@ -106,7 +106,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
 INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
-INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',3,25839,2962);
+INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',5,45422,5521);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14130,6 +14130,11 @@ INSERT INTO "articles" VALUES(1226,'2026-12-04T00:21:00','debats','موريني�
 يرى كانيثاريس أن نقطة التحول جاءت مع الخسارة أمام أتلتيكو مدريد في 20 سبتمبر. يومها خرج مورينيو بخطاب حاد ضد الحكم أورتيس أرياس وحكم الفيديو ولجنة التعيينات، وقال ساخرًا: «تهانينا للجنة تعيين الحكام». وفي نظره، أعجب ذلك إدارة النادي، فلم تقرأه نوبة غضب عابرة، بل دليلًا على أن المدرب وصل إلى الاستنتاجات نفسها. ومنذ ذلك اليوم اشتدت لهجته وتوسعت من قرارات الحكام إلى الفيديو ولجان التعيين، ثم إلى «القطط المختبئة» التي توحي بشكوك في النوايا والمصالح.
 
 ويضيف أن مؤتمره بعد الفوز على ريال سوسيداد أكد هذا التناغم، حين شكك في العقوبات التي أبعدت بيلينغهام وألمح إلى مشكلة أكبر من الأخطاء الفردية. وهذا الخطاب يلتقي، بحسبه، مع أطروحة فلورنتينو بيريز: منظومة بلا ضمانات حياد كافية تحتاج إلى تغيير عميق. وهنا يرى الكاتب أن مورينيو هو الجندي المثالي للحرب المفضلة لدى ريال مدريد.','Rubén Cañizares','روبين كانيثاريس','ABC','es','https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','resume','["mourinho", "florentino", "bellingham"]','','','','يرى كانيثاريس أن مورينيو وصل إلى استنتاجات إدارة ريال مدريد نفسها حول التحكيم، فصار الجندي المثالي لحربها','[]','{"fr": "Mourinho, le soldat idéal du Real Madrid dans sa guerre contre l''arbitrage", "en": "Mourinho, the ideal soldier for Real Madrid''s war on refereeing", "es": "Mourinho, el soldado ideal del Real Madrid para su guerra contra el arbitraje"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/moujose-U80823022862Spq-1200x630@diario_abc.jpg','[]');
+INSERT INTO "articles" VALUES(1227,'2026-12-04T00:38:54','debats','من هو القط؟ إن سألت بجدية فالقط هو أنت','سؤال بدا عابرًا في كلام مورينيو عن «القطط» يحوّله كاتب في آ بي ثي إلى قائمة طويلة من المرشحين، تبدأ بمن يتحدثون عن التحكيم وتنتهي عند من يطلبون الاحتكام إلى النسيان.','يقول خوانما رودريغيث في صحيفة «آ بي ثي» إنه لا يحتاج إلى تفكير طويل ليعرف من هم «القطط» التي يقصدها مورينيو، فالمرشحون عنده بالمئات. يضع في المقدمة بابلو غونزاليس فويرتس، الذي قال عشية نهائي كأس 2025، تعليقًا على فيديوهات قناة النادي الملكي، إن الجهة التي يمثلها ستبدأ باتخاذ إجراءات أكثر صرامة. ويذكر أيضًا فران سوتو، الذي دعا إلى طيّ صفحة أكبر فضيحة في الكرة الإسبانية، ثم يصنّف بقية الأسماء بسخرية على سلالات القطط: نيغريرا الذي قبض، ولابورتا الذي دفع، وتيباس الذي صرخ فور انتشار الخبر بأن القضية سقطت بالتقادم.
+
+في نظره، من الطبيعي أن يشعر ريال مدريد بأنه لا يتنافس في ظروف متكافئة منذ انكشاف القضية. ويسأل ماذا كان سيقال في برشلونة لو أن فلورنتينو هو من دفع، ثم يجيب بنفسه: كانوا سيخيّمون في ساحة «سول». ويرى أن من يريدون من الناس أن ينسوا أن برشلونة دفع أكثر من خمسة عشر عامًا لنائب رئيس لجنة الحكام وهو في منصبه، كانوا سيقيّدون أنفسهم بتمثالَي الأسدين لو انعكست الأدوار.
+
+ويغلق المقال بجملة موجهة إلى من يسأل عن هوية القط: إن كان السؤال جادًّا، فالقط هو أنت.','Juanma Rodríguez','خوانما رودريغيث','ABC','es','https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','resume','["mourinho", "florentino"]','','','','حين يسأل أحدهم من هو القط الذي يقصده مورينيو، فالمرشحون عندي بالمئات، والقط في النهاية هو السائل نفسه','[]','{"fr": "ABC : « Qui est le chat de Mourinho ? Si tu poses la question, c''est toi »", "en": "ABC: \"Who is Mourinho''s cat? If you have to ask, it''s you\"", "es": "ABC: «¿Quién es el gato? Si lo preguntas en serio, el gato eres tú»"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/arbitros-realmadrid-U27765501280jMY-1200x630@diario_abc.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14891,6 +14896,8 @@ INSERT INTO "decisions" VALUES(744,'2026-12-03T21:51:19','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(745,'2026-12-03T23:01:37','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','Cadena SER','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(746,'2026-12-04T00:21:09','WEEK_MODE','https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','AS','El tercer ‘top’ de Güler','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(747,'2026-12-04T00:31:37','WEEK_MODE','https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','ABC','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(748,'2026-12-04T00:54:49','WEEK_MODE','https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','ABC','Estaba el señor Don Gato','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(749,'2026-12-04T00:54:49','WEEK_MODE','https://as.com/futbol/mourinho-vuelve-a-la-teoria-del-cemento-f202612-n/','AS','Mourinho vuelve a la teoría del cemento','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38967,6 +38974,20 @@ INSERT INTO "posts" VALUES(1226,'🔥 نقاش | روبين كانيثاريس -
 
 ما رأيكم؟ 👇','✍️ روبين كانيثاريس | ABC
 🔗 المصدر: https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','file','2026-12-04T00:32:01','12395822','2026-12-04T00:33:19');
+INSERT INTO "posts" VALUES(1227,'🔥 نقاش | خوانما رودريغيث - آ بي ثي | من هم «القطط» التي يقصدها مورينيو؟
+
+يرى رودريغيث أن الجواب لا يحتاج إلى تفكير طويل، لأن المرشحين عنده بالمئات.
+
+يبدأ بفويرتس الذي هدّد باتخاذ إجراءات أكثر صرامة عشية نهائي الكأس، ثم بفران سوتو الذي دعا إلى «pasar página» في أكبر فضيحة في الكرة الإسبانية. ويوزّع بعدهما السلالات بسخرية: نيغريرا الذي قبض، ولابورتا الذي دفع، وتيباس الذي صرخ بأن القضية سقطت بالتقادم.
+
+في نظره، من الطبيعي أن يشعر ريال مدريد بأنه لا يتنافس في ظروف متكافئة منذ انكشاف القضية. ويسأل ماذا كان سيقال في برشلونة لو أن فلورنتينو هو من دفع، ويجيب: كانوا سيخيّمون في ساحة «سول».
+
+ويذهب أبعد من ذلك: من يريدون للناس أن ينسوا أن برشلونة دفع أكثر من خمسة عشر عامًا لنائب رئيس لجنة الحكام وهو في منصبه، كانوا سيقيّدون أنفسهم بتمثالَي الأسدين لو انعكست الأدوار.
+
+وجملته الأخيرة موجهة لمن يسأل بجدية عن هوية القط: القط هو أنت.
+
+ما رأيكم؟ 👇','✍️ خوانما رودريغيث | ABC
+🔗 المصدر: https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','file','2026-12-04T00:55:10','12396124','2026-12-04T00:55:50');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39030,7 +39051,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T00:32:01');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T00:55:10');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -41939,4 +41960,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-f
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo','2026-12-03T23:01:37');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','El tercer ‘top’ de Güler','2026-12-04T00:21:09');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','2026-12-04T00:32:01');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/juanma-rodriguez-senor-don-gato-20261203013853-nt.html','Estaba el señor Don Gato','2026-12-04T00:55:10');
 COMMIT;
