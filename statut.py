@@ -330,6 +330,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
               [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
+        plan_opinions(con, utc, madrid),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
@@ -806,11 +807,12 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <li>Cette page : régénérée après chaque passage. Si elle a plus de 30 min, elle passe d'elle-même en alerte « Données périmées ».</li></ol></section>"""
 
 GLOSSAIRE = [
-    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json) ; en observation, elle sert à noter les décisions de selection.py sans encore agir sur la publication."),
+    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json). Elle décide des opinions (sélection, heures fixes, plafond : voir Plan des opinions) ; pour les infos, elle sert encore seulement à noter les décisions de selection.py."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure). Ce qui part par Buffer n'y compte pas, sauf les relais (voir Buffer) ; en décembre, la projection reste haute quelques jours, car le rythme compte les jours d'avant Buffer (3 déc.)."),
     ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes et résumé du jour partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 6 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
-    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées »). Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 7 décembre, `python selection.py`)."),
+    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées ») ; une opinion retenue part en salle d'attente (voir Plan des opinions). Une opinion arrivée pendant le match est toujours écartée. Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 7 décembre, `python selection.py`)."),
+    ("g-plan", "Plan des opinions", "Actif depuis le 3 décembre (selection.py) : les opinions retenues attendent en salle d'attente ; à chaque heure fixe, de 6 h à minuit (heure de Madrid), les mieux notées sur 10 sont rédigées et publiées. Heures fixes toutes les 3 h en semaine, toutes les 2 h avant et après un match. Plafond par mode, réparti sur la journée : 6 en semaine, 8 après un match, 3 avant ; le quota Typefully (moins une réserve de 50) reste la limite dure. Rien pendant le match, la nuit (minuit-6 h) ni le soir d'un match (reprise le lendemain 6 h). Une opinion qui attend plus de 16 h, ou dont le mode a changé, expire. Les avis de plusieurs auteurs sur un même sujet font un seul post « 🗞️ الصحافة », les notes des joueurs de plusieurs médias un seul post « 📊 تقييمات اللاعبين »."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par AS ou Marca en consomment. La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
@@ -828,14 +830,41 @@ GLOSSAIRE = [
 ]
 
 
+def plan_opinions(con, utc, madrid):
+    """Tuile du plan des opinions (actif depuis le 3 déc.) : choisies par jour, salle d'attente, prochaine heure fixe ou raison
+    du repos (match, nuit, soir de match). Sans elle, une journée sans opinion ressemble à une panne."""
+    from calendrier import dernier_coup_envoi, phase
+    from selection import DEBUT_JOUR, EXPIRATION, pas_creneau
+    from threads import opinions_retenues
+    phase_, debut = phase(utc), dernier_coup_envoi(utc)
+
+    def choisies(jour):  # la clé d'une heure fixe commence par la date de Madrid
+        return (lignes(con, "SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE substr(cle, 1, 10) = ?", jour.isoformat()) or [(0,)])[0][0]
+    attente = (lignes(con, "SELECT count(*) FROM attente_opinions WHERE date >= ?", iso(utc - EXPIRATION)) or [(0,)])[0][0]
+    repos = opinions_retenues(utc)
+    if repos:
+        prochaine = ("au repos (match en cours), reprise demain 6 h" if phase_ == LIVE else
+                     "au repos (nuit), reprise à 6 h" if madrid.hour < DEBUT_JOUR else "au repos (soir de match), reprise demain 6 h")
+    else:
+        pas = pas_creneau(phase_, utc - debut if debut else None)
+        h = DEBUT_JOUR + ((madrid.hour - DEBUT_JOUR) // pas + 1) * pas
+        prochaine = f"prochaine heure fixe : {h} h" if h < 24 else "prochaine heure fixe : demain 6 h"
+    plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
+    auj = pluriel(choisies(madrid.date()), "opinion", "choisie") + (f" (plafond du mode : {plafond})" if plafond is not None else "")
+    return agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
+                 "fait rédiger les mieux notées dans le plafond du mode", "pipeline",
+                 [("Hier", pluriel(choisies(madrid.date() - timedelta(days=1)), "opinion", "choisie")),
+                  ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}")], actif=not repos)
+
+
 # --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
 TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
          "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
          "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
-         "التشكيلة المتوقعة": "Composition probable"}
-OPINIONS = {"Lecture (opinion)", "Débat (opinion)"}
+         "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
+OPINIONS = {"Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
 
 
 def type_tweet(tweet):

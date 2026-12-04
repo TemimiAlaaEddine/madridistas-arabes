@@ -270,3 +270,14 @@ from threads import heure_montreal as _hm
 assert _hm(_dt(2026, 12, 1, 4, 59)) == _dt(2026, 11, 30, 23, 59) and _hm(_dt(2026, 7, 1, 4)) == _dt(2026, 7, 1, 0), "UTC-5 l'hiver, UTC-4 l'été"
 assert _hm(_dt(2026, 3, 8, 6, 59)).hour == 1 and _hm(_dt(2026, 3, 8, 7)).hour == 3 and _hm(_dt(2026, 11, 1, 6)).hour == 1, "changements d'heure"
 print("test_statut : OK")
+
+# plan des opinions (3 déc.) : choisies du jour, salle d'attente, nouveaux formats comptés comme opinions
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER)")
+con.executemany("INSERT INTO creneaux (cle, choisis) VALUES (?, ?)", [("2026-11-23 06h (3 h)", 1), ("2026-11-23 09h (3 h)", 2), ("2026-11-22 18h (3 h)", 1)])
+con.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
+con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=20)))])
+plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
+assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
+assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS
+print("test_statut plan : OK")
