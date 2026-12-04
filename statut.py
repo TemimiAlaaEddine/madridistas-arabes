@@ -148,7 +148,7 @@ MARCHES = {
     "collecteur": "Le système réessaie à chaque passage. Si rien n'est repéré pendant des heures, la revue du lundi dira quels flux ne répondent plus.",
     "redacteur": "Le système réessaie à chaque passage. Au 3e échec de suite, une issue « Alerte : envoi en échec » s'ouvre avec l'erreur : lis-la dans l'onglet Actions.",
     "memoire": "Va dans « À faire » : décoche les faits faux, puis « Valider sur GitHub » et « Submit new issue ».",
-    "controleur": "Ouvre la liste « Threads bloqués » plus bas : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
+    "controleur": "Ouvre la liste « Tweets bloqués » plus bas : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
     "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde les tuiles « Quota Typefully » (quota épuisé ?) et « Buffer » (compte X déconnecté ?), puis l'erreur dans l'onglet Actions.",
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible ou réponse illisible.",
@@ -327,9 +327,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("memoire", "🧠", "Mémoire", "Note les faits durables de chaque article (table des faits)", "pipeline",
               [("Hier", pluriel(fh, "fait", "noté")), ("Aujourd'hui", pluriel(fa, "fait", "noté"))],
               attente=[f"{pluriel(faits_attente, 'fait')} attendent ta validation"] if faits_attente else [], actif=fa > 0),
-        agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque thread avant l'envoi : longueur, source, ton, doublons", "pipeline",
+        agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque tweet avant l'envoi : longueur, source, ton, doublons", "pipeline",
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
-              attente=[f"{pluriel(b48, 'thread')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
+              attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
               [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
               panne("Typefully"), actif=ta > 0),
@@ -438,7 +438,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
                                   "Contrôle hebdomadaire de sante.py (jeton, quota, pages du club, unes).",
                                   "Suis l'indication de la ligne ; elle sera revérifiée lundi prochain.", sante["url"], "Lire l'issue"))
     if b48:
-        alertes.append(alerte("surveiller", f"{pluriel(b48, 'thread')} bloqué(s) par le contrôle qualité attend(ent) en brouillon dans Typefully.",
+        alertes.append(alerte("surveiller", f"{pluriel(b48, 'tweet')} bloqué(s) par le contrôle qualité attend(ent) en brouillon dans Typefully.",
                               "Ils ne partiront pas tant que tu ne les publies pas.", "Relis-les : publie, corrige ou supprime.",
                               "#bloques", "Voir lesquels"))
     if madrid.hour >= 12 and not any(ok(x) for (x,) in unes_rows) and not (unes_rows and all(x == "sans" for (x,) in unes_rows)):
@@ -713,17 +713,17 @@ def zone_alertes(alertes, indispo):
 
 def bloques_html(bloques):
     if not bloques:
-        return ('<section class="carte" id="bloques"><h2>Threads bloqués {} <small>48 h</small></h2>'
-                '<p class="aide">Aucun thread bloqué par le contrôle qualité ces dernières 48 h.</p></section>').format(q("g-controle", "contrôle qualité"))
+        return ('<section class="carte" id="bloques"><h2>Tweets bloqués {} <small>48 h</small></h2>'
+                '<p class="aide">Aucun tweet bloqué par le contrôle qualité ces dernières 48 h.</p></section>').format(q("g-controle", "contrôle qualité"))
     rangs = "".join(
         f'<tr><td>{e(b["quand"])}</td><td>{e(b["journal"])}</td><td><bdi dir="rtl">'
         + (f'<a href="{e(b["lien"])}" target="_blank" rel="noopener">{e(b["titre"])}</a>' if b["lien"] else e(b["titre"]))
         + f'</bdi></td><td><b>{e(b["regle"])}</b><br><small>{e(b["sens"])}</small></td>'
           f'<td class="{"a-relire" if b["relire"] else ""}">{e(b["action"])}</td></tr>' for b in bloques)
     a_relire = sum(b["relire"] for b in bloques)
-    resume = (f"{pluriel(a_relire, 'thread')} t'attend{'ent' if a_relire > 1 else ''} dans Typefully." if a_relire else
-              "Aucune action de ta part : ces threads n'ont jamais été envoyés.")
-    return (f'<section class="carte" id="bloques"><h2>Threads bloqués {q("g-controle", "contrôle qualité")} <small>48 h · {len(bloques)}</small></h2>'
+    resume = (f"{pluriel(a_relire, 'tweet')} t'attend{'ent' if a_relire > 1 else ''} dans Typefully." if a_relire else
+              "Aucune action de ta part : ces tweets n'ont jamais été envoyés.")
+    return (f'<section class="carte" id="bloques"><h2>Tweets bloqués {q("g-controle", "contrôle qualité")} <small>48 h · {len(bloques)}</small></h2>'
             f'<p class="aide">{resume}</p><div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Règle</th>'
             f'<th>Ton action</th></tr></thead><tbody>{rangs}</tbody></table></div></section>')
 
@@ -854,7 +854,7 @@ GLOSSAIRE = [
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),
     ("g-issue", "Issue", "Une fiche de discussion sur GitHub. Le système en ouvre une chaque lundi (revue des sources) et en cas de panne qui dure (3 échecs de suite)."),
     ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois validés par toi, ils vont dans connaissance.md, que les agents relisent pour ne pas se tromper."),
-    ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque thread : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un thread des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
+    ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque tweet : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un tweet des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
     ("g-sujets", "/sujets", "Dans Claude Code (ouvert dans le dossier du projet) : les 3 sujets du jour qui méritent ta prise de position, plus les doublons et écarts de ton repérés."),
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
     ("g-angles", "/angles", "Dans Claude Code : 3 angles d'analyse tactique sourcés sur un sujet, à développer ensuite."),
@@ -1511,7 +1511,7 @@ def main():
         brouillons = {b["id"] for b in typefully_api("drafts?status=draft&limit=50").get("results", [])}
     except (OSError, ValueError) as err:  # illisible : chaque bloqué déposé en brouillon est compté « à vérifier »
         print(f"! brouillons Typefully illisibles ({err})")
-        indispo.append(f"Brouillons Typefully : liste illisible ({err}), les threads bloqués en brouillon sont marqués « à vérifier ».")
+        indispo.append(f"Brouillons Typefully : liste illisible ({err}), les tweets bloqués en brouillon sont marqués « à vérifier ».")
         brouillons = None
     if erreur_gh:
         indispo.append(f"API GitHub : {erreur_gh}.")
