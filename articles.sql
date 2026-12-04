@@ -106,7 +106,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-03T19','sonnet',6,62266,10575);
 INSERT INTO "appels_claude" VALUES('2026-12-03T20','sonnet',2,22735,2966);
 INSERT INTO "appels_claude" VALUES('2026-12-03T21','sonnet',2,15436,8);
 INSERT INTO "appels_claude" VALUES('2026-12-03T23','sonnet',4,28536,3003);
-INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',1,5628,62);
+INSERT INTO "appels_claude" VALUES('2026-12-04T00','sonnet',3,25839,2962);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14125,6 +14125,11 @@ INSERT INTO "articles" VALUES(1225,'2026-12-03T20:00:00','tactique','فينيس�
 يتغير الترتيب عندما تُقاس الأرقام بالدقائق. هنا يملك إبراهيم أعلى معدل في الفريق، بنحو ثلاث خسارات كل 90 دقيقة. يوضح رودريغيز أن ذلك لا يعني أنه يضيّع ثلاث كرات في كل مباراة، لكنه رقم لا يصبّ في صالحه. فالمجموع وحده لا يصلح للمقارنة بين لاعبين نالوا فرصًا ودقائق متفاوتة.
 
 ويذهب أبعد من ذلك: الخسارة تحتاج إلى سياق. فاستلام الكرة وظهر اللاعب للمرمى بين الخطوط، أو التقدم بها نحو المنطقة، أو محاولة تجاوز مدافع، كلها مواقف تعرّض صاحبها لفقدانها. والأهم عنده أين ومتى تقع الخسارة، وهو ما يهم مورينيو أكثر من غيره، فخسارة قرب منطقة الخصم لا تكلّف ما تكلّفه خسارة تمنحه انطلاقة مرتدة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','Mbappé, Diomande, Bellingham y Arda Güler pierden más balones que Vinicius: Brahim tiene la media más alta','resume','["vinicius", "brahim", "mbappe", "diomande", "bellingham", "guler", "mourinho"]','','','','فينيسيوس ليس أكثر لاعبي ريال مدريد خسارة للكرة، فمبابي وديوماندي وبيلينغهام وغولر يسبقونه في مجموع الليغا','[]','{"fr": "Vinicius n''est pas le joueur du Real qui perd le plus de ballons, Brahim a la moyenne la plus élevée", "en": "Vinicius is not Real Madrid''s biggest ball loser, Brahim has the highest average", "es": "Vinicius no es quien más balones pierde en el Madrid, Brahim tiene la media más alta"}','https://defensacentral.com/uploads/s1/52/01/16/4/vinicius-brahim-perdidas-datos.jpeg','[]');
+INSERT INTO "articles" VALUES(1226,'2026-12-04T00:21:00','debats','مورينيو، الجندي المثالي لحرب ريال مدريد على التحكيم','جاء المدرب البرتغالي ليراقب قبل أن يحكم، فانتهى إلى خطاب يطابق موقف إدارة النادي. فهل كان اقتناعًا شخصيًا أم تناغمًا مع الإدارة؟','لم يصل مورينيو إلى ريال مدريد ليشنّ حربًا على التحكيم، بل ليراقب أولًا. هذه قراءة روبين كانيثاريس في «آ بي ثي»: المدرب البرتغالي أراد أن يرى بعينيه حال التحكيم الإسباني، وأن يتأكد من صحة ما قاله له النادي عن قضية نيغريرا قبل أن يتبنى الخطاب. بل إنه طلب، قبل توقيع عقده، متحدثًا يتولى هذه الملفات الشائكة، كما فعل في ولايته الأولى مع إلاديو باراميس.
+
+يرى كانيثاريس أن نقطة التحول جاءت مع الخسارة أمام أتلتيكو مدريد في 20 سبتمبر. يومها خرج مورينيو بخطاب حاد ضد الحكم أورتيس أرياس وحكم الفيديو ولجنة التعيينات، وقال ساخرًا: «تهانينا للجنة تعيين الحكام». وفي نظره، أعجب ذلك إدارة النادي، فلم تقرأه نوبة غضب عابرة، بل دليلًا على أن المدرب وصل إلى الاستنتاجات نفسها. ومنذ ذلك اليوم اشتدت لهجته وتوسعت من قرارات الحكام إلى الفيديو ولجان التعيين، ثم إلى «القطط المختبئة» التي توحي بشكوك في النوايا والمصالح.
+
+ويضيف أن مؤتمره بعد الفوز على ريال سوسيداد أكد هذا التناغم، حين شكك في العقوبات التي أبعدت بيلينغهام وألمح إلى مشكلة أكبر من الأخطاء الفردية. وهذا الخطاب يلتقي، بحسبه، مع أطروحة فلورنتينو بيريز: منظومة بلا ضمانات حياد كافية تحتاج إلى تغيير عميق. وهنا يرى الكاتب أن مورينيو هو الجندي المثالي للحرب المفضلة لدى ريال مدريد.','Rubén Cañizares','روبين كانيثاريس','ABC','es','https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','resume','["mourinho", "florentino", "bellingham"]','','','','يرى كانيثاريس أن مورينيو وصل إلى استنتاجات إدارة ريال مدريد نفسها حول التحكيم، فصار الجندي المثالي لحربها','[]','{"fr": "Mourinho, le soldat idéal du Real Madrid dans sa guerre contre l''arbitrage", "en": "Mourinho, the ideal soldier for Real Madrid''s war on refereeing", "es": "Mourinho, el soldado ideal del Real Madrid para su guerra contra el arbitraje"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/03/moujose-U80823022862Spq-1200x630@diario_abc.jpg','[]');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -14885,6 +14890,7 @@ INSERT INTO "decisions" VALUES(743,'2026-12-03T21:51:19','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(744,'2026-12-03T21:51:19','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','Defensa Central','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(745,'2026-12-03T23:01:37','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','Cadena SER','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(746,'2026-12-04T00:21:09','WEEK_MODE','https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','AS','El tercer ‘top’ de Güler','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(747,'2026-12-04T00:31:37','WEEK_MODE','https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','ABC','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -38945,6 +38951,22 @@ INSERT INTO "posts" VALUES(1225,'🧠 قراءة | أليكسيس رودريغي
 
 لهذا يهم مورينيو مكان الخسارة وتوقيتها أكثر من عددها: خسارة قرب منطقة الخصم لا تكلّف ما تكلّفه خسارة تمنحه انطلاقة مرتدة.','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/mbappe-diomande-bellingham-arda-guler-pierden-mas-balones-vinicius-brahim-tiene-media-mas-alta_347423_102.html','file','2026-12-03T20:01:55','12391577','2026-12-03T20:02:02');
+INSERT INTO "posts" VALUES(1226,'🔥 نقاش | روبين كانيثاريس - آ بي ثي | هل صار مورينيو الجندي المثالي لحرب ريال مدريد على التحكيم؟
+
+جاء المدرب البرتغالي ليراقب قبل أن يحكم، لكن خطابه اليوم يطابق موقف إدارة النادي.
+
+يذكّر كانيثاريس بأن مورينيو طلب قبل توقيع عقده متحدثًا يتولى الملفات التحكيمية الشائكة، وأنه أراد أن يتحقق بنفسه من صحة ما قيل له عن قضية نيغريرا.
+
+لكن الخسارة أمام أتلتيكو في 20 سبتمبر قلبت الصورة. يومها هاجم أورتيس أرياس وحكم الفيديو ولجنة التعيينات، وقال ساخرًا: «تهانينا للجنة تعيين الحكام».
+
+وفي نظره أعجب ذلك الإدارة، فلم تقرأه غضبًا عابرًا، بل دليلًا على أن المدرب وصل إلى الاستنتاجات نفسها. ومنذ ذلك الحين اتسع خطابه إلى «القطط المختبئة» وإلى الشك في النوايا والمصالح.
+
+وبعد الفوز على ريال سوسيداد ألمح مورينيو إلى أن المشكلة أكبر من الأخطاء الفردية، وهو ما يلتقي مع أطروحة فلورنتينو بيريز.
+
+خلاصة كانيثاريس: مورينيو هو الجندي المثالي للحرب المفضلة لريال مدريد.
+
+ما رأيكم؟ 👇','✍️ روبين كانيثاريس | ABC
+🔗 المصدر: https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','file','2026-12-04T00:32:01','12395822','2026-12-04T00:33:19');
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -39008,7 +39030,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T00:11:13');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T00:32:01');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -41916,4 +41938,5 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cwj3kvxx
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-falla-se-lleva-primer-clasico-curso-contra-barca-89-77-en-euroliga_347428_102.html','El Real Madrid no falla y se lleva el primer Clásico del curso contra el Barça (89-77) en la Euroliga','2026-12-03T21:51:19');
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/03/1-0-el-real-avila-elimina-al-getafe-en-una-noche-copera-para-el-recuerdo-ser-avila/','1-0: El Real Ávila elimina al Getafe, en una noche copera para el recuerdo','2026-12-03T23:01:37');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-tercer-top-de-guler-f202612-n/','El tercer ‘top’ de Güler','2026-12-04T00:21:09');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/real-madrid-feliz-mourinho-soldado-ideal-discurso-20261203012039-nt.html','Mourinho, el soldado ideal del Real Madrid para el discurso del linchamiento arbitral','2026-12-04T00:32:01');
 COMMIT;
