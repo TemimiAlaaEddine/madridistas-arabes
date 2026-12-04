@@ -88,8 +88,9 @@ try:
     utc = datetime(2026, 12, 6, 12)
     t.QUOTA_BUFFER.update(reste=150, total=1000)
     t.buffer_api = faux([{"channel": {"isDisconnected": False, "isLocked": False}, "posts": {"edges": [
-        {"node": {"sentAt": "2026-12-06T10:00:00.000Z"}}, {"node": {"sentAt": "2026-12-05T23:30:00.000Z"}},  # 00 h 30 à Madrid
-        {"node": {"sentAt": "2026-12-05T22:00:00Z"}}]}}])
+        {"node": {"sentAt": "2026-12-06T10:00:00.000Z", "via": "buffer"}}, {"node": {"sentAt": "2026-12-05T23:30:00.000Z", "via": "buffer"}},  # 00 h 30 à Madrid
+        {"node": {"sentAt": "2026-12-05T22:00:00Z", "via": "buffer"}},
+        {"node": {"sentAt": "2026-12-06T11:00:00Z", "via": "network"}}]}}])  # tweet publié par Typefully : pas compté
     assert t.etat_buffer(con, utc) and not t.etat_buffer(con, utc.replace(hour=15))  # 2e lecture : faux() lèverait StopIteration
     assert con.execute("SELECT deconnecte, envoyes, reste FROM etat_buffer").fetchone() == (0, 2, 150)
     import statut

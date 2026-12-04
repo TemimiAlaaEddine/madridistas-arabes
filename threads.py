@@ -881,11 +881,11 @@ def etat_buffer(con, utc=None):
     ligne = [utc.isoformat(timespec="seconds"), None, None, None, None, None]
     try:
         d = buffer_api("query($o: OrganizationId!, $c: ChannelId!) { channel(input: {id: $c}) { isDisconnected isLocked } "
-                       "posts(first: 100, input: {organizationId: $o, filter: {channelIds: [$c], status: [sent]}}) { edges { node { sentAt } } } }",
+                       "posts(first: 100, input: {organizationId: $o, filter: {channelIds: [$c], status: [sent]}}) { edges { node { sentAt via } } } }",
                        {"o": CONFIG["buffer_organisation"], "c": CONFIG["buffer_canal"]})
         ligne[1] = int(bool(d["channel"]["isDisconnected"] or d["channel"]["isLocked"]))
         ligne[2] = sum(datetime.fromisoformat(e["node"]["sentAt"].replace("Z", "+00:00")).replace(tzinfo=None) >= minuit
-                       for e in d["posts"]["edges"] if e["node"].get("sentAt"))
+                       for e in d["posts"]["edges"] if e["node"].get("sentAt") and e["node"].get("via") == "buffer")  # via "network" : tweet d'un autre outil (Typefully)
         ligne[3], ligne[4] = QUOTA_BUFFER.get("reste"), QUOTA_BUFFER.get("total")
     except (OSError, ValueError, KeyError, TypeError, BufferIncertain) as err:
         ligne[5] = f"{err} {detail(err)}"[:200]
