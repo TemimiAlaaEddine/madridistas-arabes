@@ -262,8 +262,21 @@ c13.executemany("INSERT INTO decisions (date, lien, journal, titre, type, decisi
 _oe = s.opinions_ecartees(c13, "2026-11-30T12:00:00")
 assert [o["lien"] for o in _oe] == ["u1"], _oe
 _h13 = s.ecartees_html(_oe)
-assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "48 h · 1" in _h13
+assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "1 écartée" in _h13
 assert "Aucune opinion écartée" in s.ecartees_html([])
+import sqlite3 as _sq
+_cp = _sq.connect(":memory:")
+_cp.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, titre TEXT, titre_original TEXT, lien TEXT)")
+_cp.execute("CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+_cp.executemany("INSERT INTO articles VALUES (?,?,?,?,?)", [(1, "AS", "رأي", "Opinión", "p1"), (2, "AS", "خبر", "Noticia", "p2"),
+                                                              (3, "AS", "قديم", "Vieja", "p3")])
+_cp.executemany("INSERT INTO posts VALUES (?,?,?,?,?,?)", [(1, "🧠 قراءة | نص", "ok", "", "t1", "2026-12-02T11:00:00"),
+                                                            (2, "📰 خبر | نص", "ok", "", "t2", "2026-12-02T11:00:00"),
+                                                            (3, "🧠 قراءة | نص", "ok", "", "t3", "2026-11-29T11:00:00")])
+_op = s.opinions_publiees(_cp, "2026-11-30T12:00:00")
+assert [o["lien"] for o in _op] == ["p1"] and _op[0]["titre"] == "Opinión", _op
+_h = s.ecartees_html(_oe, _op)
+assert "1 publiée · 1 écartée" in _h and 'href="p1"' in _h and "<h3>Écartées</h3>" in _h, _h
 
 from datetime import datetime as _dt
 from threads import heure_montreal as _hm
@@ -279,6 +292,7 @@ con.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, it
 con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=20)))])
 plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
+assert "6 en semaine · 8 après un match · 3 avant" in str(plan), plan
 assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS
 print("test_statut plan : OK")
 

@@ -276,6 +276,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     b48 = sum(b["relire"] for b in bloques)
     perdues = opinions_perdues(con, utc)
     ecartees = opinions_ecartees(con, depuis48, perdues)
+    publiees = opinions_publiees(con, depuis48)
 
     pfh, pfa = deux("page_facebook", "date")
     xh, xa = deux("liens_x", "date")
@@ -518,7 +519,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
-            "alertes": alertes, "bloques": bloques, "ecartees": ecartees,"indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
+            "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "contenu": contenu(con, utc)}
 
 
@@ -747,17 +748,31 @@ def opinions_ecartees(con, depuis, perdues=()):
     return [dict(o, quand=hm(datetime.fromisoformat(o["date"]))) for o in toutes]
 
 
-def ecartees_html(ecartees):
-    titre = (f'Opinions écartées {q("g-selection", "sélection")} {q("g-plan", "plan des opinions")} '
-             f'<small>48 h · {len(ecartees)}</small>')
+def opinions_publiees(con, depuis):
+    """Opinions publiées (48 h), les plus récentes d'abord, à comparer aux écartées (demande du 4 déc.)."""
+    rangs = [{"quand": hm(datetime.fromisoformat(envoye)), "journal": journal or "?", "titre": titre or "", "lien": lien or "", "type": type_tweet(tweet)}
+             for envoye, journal, titre, lien, tweet in lignes(
+                 con, f"SELECT t.envoye, a.journal, coalesce(a.titre_original, a.titre), a.lien, t.tweet FROM posts t JOIN articles a"
+                      f" ON a.id = t.article_id WHERE {ENVOYES} AND t.envoye >= ? ORDER BY t.envoye DESC", depuis) if tweet]
+    return [r for r in rangs if r["type"] in OPINIONS]
+
+
+def ecartees_html(ecartees, publiees=()):
+    titre = (f'Opinions publiées et écartées {q("g-selection", "sélection")} {q("g-plan", "plan des opinions")} '
+             f'<small>48 h · {pluriel(len(publiees), "publiée")} · {pluriel(len(ecartees), "écartée")}</small>')
+    pub = ('<h3>Publiées</h3><div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Type</th></tr></thead><tbody>'
+           + "".join(f'<tr><td>{e(o["quand"])}</td><td>{e(o["journal"])}</td><td><bdi>'
+                     + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
+                     + f'</bdi></td><td>{e(o["type"])}</td></tr>' for o in publiees)
+           + '</tbody></table></div><h3>Écartées</h3>') if publiees else '<p class="aide">Aucune opinion publiée ces dernières 48 h.</p>'
     if not ecartees:
-        return f'<section class="carte" id="ecartees"><h2>{titre}</h2><p class="aide">Aucune opinion écartée ces dernières 48 h.</p></section>'
+        return f'<section class="carte" id="ecartees"><h2>{titre}</h2>{pub}<p class="aide">Aucune opinion écartée ces dernières 48 h.</p></section>'
     rangs = "".join(
         f'<tr><td>{e(o["quand"])}</td><td>{e(o["journal"])}</td><td><bdi>'
         + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
         + f'</bdi></td><td>{e(o["motif"])}</td></tr>' for o in ecartees)
-    return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>'
-            '<p class="aide">Refusées par la sélection, expirées en salle d\'attente sans être choisies, choisies puis rejetées ou fusionnées par la rédaction, ou choisies mais jamais rédigées. '
+    return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>{pub}'
+            '<p class="aide">Écartées : refusées par la sélection, expirées en salle d\'attente sans être choisies, choisies puis rejetées ou fusionnées par la rédaction, ou choisies mais jamais rédigées. '
             'Rien à faire, sauf si une opinion méritait d\'être publiée : lance /script sur son lien.</p>'
             f'<div class="defile"><table><thead><tr><th>Quand</th><th>Source</th><th>Article</th><th>Motif</th></tr></thead>'
             f'<tbody>{rangs}</tbody></table></div></section>')
@@ -888,16 +903,27 @@ def plan_opinions(con, utc, madrid, perdues=()):
     if repos:
         prochaine = (f"au repos (match en cours), reprise demain {DEBUT_JOUR} h" if phase_ == LIVE else
                      f"au repos (nuit), reprise à {DEBUT_JOUR} h" if madrid.hour < DEBUT_JOUR else f"au repos (soir de match), reprise demain {DEBUT_JOUR} h")
-    else:
-        pas = pas_creneau(phase_, utc - debut if debut else None)
+    pas = pas_creneau(phase_, utc - debut if debut else None)
+    if not repos:
         h = heure_fixe(madrid.hour, pas) + pas
         prochaine = f"prochaine heure fixe : {h} h" if h < 24 else f"prochaine heure fixe : demain {DEBUT_JOUR} h"
-    plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
-    auj = pluriel(choisies(madrid.date()), "opinion", "choisie") + (f" (plafond du mode : {plafond})" if plafond is not None else "")
+    plafonds = CONFIG.get("plafond_opinions", {})
+    plafond = plafonds.get(phase_)
+    regle = (f"{plafonds.get('WEEK_MODE')} en semaine · {plafonds.get('POST_MATCH_24H')} après un match · "
+             f"{plafonds.get('PRE_MATCH_24H')} avant · 0 pendant le match, la nuit et le soir du match")
+    if plafond is None or repos:
+        mode = "0 maintenant (repos)"
+    else:  # même calcul que selection.plan_opinions : plafond sur 24 h glissantes, débloqué au fil de la journée
+        pris = (lignes(con, "SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE phase = ? AND date >= ?",
+                       phase_, iso(utc - timedelta(hours=24))) or [(0,)])[0][0]
+        permis = round(plafond * min(1, (heure_fixe(madrid.hour, pas) - DEBUT_JOUR + pas) / (24 - DEBUT_JOUR)))
+        mode = f"mode {phase_} : {pris}/{plafond} en 24 h, {permis} permise(s) à cette heure"
+    auj = pluriel(choisies(madrid.date()), "opinion", "choisie")
     return agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
                  "fait rédiger les mieux notées dans le plafond du mode", "pipeline",
                  [("Hier", pluriel(choisies(madrid.date() - timedelta(days=1)), "opinion", "choisie")),
-                  ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}")],
+                  ("Aujourd'hui", f"{auj} · {attente} en attente · {prochaine}"),
+                  ("Plafond", f"{regle} · {mode}")],
                  attente=[f"{pluriel(len(perdues), 'opinion')} choisie(s) jamais rédigée(s) (48 h)"] if perdues else [],
                  actif=not repos, lien=("Voir la liste", "#ecartees") if perdues else None)
 
@@ -1276,7 +1302,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
 {bloques_html(d.get("bloques", []))}
-{ecartees_html(d.get("ecartees", []))}
+{ecartees_html(d.get("ecartees", []), d.get("publiees", []))}
 <details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
 </details>
