@@ -116,7 +116,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T08','sonnet',7,58765,7056);
 INSERT INTO "appels_claude" VALUES('2026-12-04T09','sonnet',2,11813,66);
 INSERT INTO "appels_claude" VALUES('2026-12-04T10','sonnet',4,38487,4332);
 INSERT INTO "appels_claude" VALUES('2026-12-04T11','sonnet',11,77851,7154);
-INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',7,53840,3141);
+INSERT INTO "appels_claude" VALUES('2026-12-04T12','sonnet',8,59820,3145);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15033,6 +15033,7 @@ INSERT INTO "decisions" VALUES(791,'2026-12-04T12:26:02','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(792,'2026-12-04T12:26:02','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/04/sorteo-de-la-copa-del-rey-el-avila-jugara-contra-el-real-madrid-ser-avila/','Cadena SER','Sorteo de la Copa del Rey: El Ávila jugará contra el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(793,'2026-12-04T12:31:30','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','El Español','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(794,'2026-12-04T12:31:30','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Defensa Central','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(795,'2026-12-04T12:36:00','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/zaragoza-barca-real-avila-real-madrid-arosa-atletico-consulta-las-eliminatorias-tras-el-sorteo-de-dieciseisavos-de-copa-del-rey-cadena-ser/','Cadena SER','Zaragoza-Barça, Real Ávila-Real Madrid, Arosa-Atlético...: consulta las eliminatorias tras el sorteo de dieciseisavos de Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39356,7 +39357,7 @@ INSERT INTO "unes" VALUES('2026-12-03','as','[{"es": "El Madrid abraza a Güler.
 INSERT INTO "unes" VALUES('2026-12-04','marca','[{"es": "Mou y el VAR, la batalla interminable. Lo ha criticado en todas las Ligas en las que ha entrenado", "ar": "مورينيو والـVAR، المعركة التي لا تنتهي. انتقده في جميع الدوريات التي دربها فيها", "fr": "Mourinho et la VAR, la bataille interminable. Il l''a critiquée dans tous les championnats où il a entraîné", "en": "Mourinho and VAR, the never-ending battle. He has criticised it in every league where he has coached"}, {"es": "El Real Madrid se lleva el primer Clásico de la temporada", "ar": "ريال مدريد يفوز بأول كلاسيكو في الموسم (كرة السلة، 89-77 على برشلونة)", "fr": "Le Real Madrid remporte le premier Clásico de la saison (basket, 89-77 face au Barça)", "en": "Real Madrid win the first Clásico of the season (basketball, 89-77 against Barça)"}]','buffer:6b11f763f33bd5fbb843d72d','122119040931544862');
 INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A FIN — Pradilla y Luwawu-Cabarrot lideran la cómoda victoria ante el Barça (89-77)", "ar": "ريال مدريد من البداية إلى النهاية: برادييا ولوواو-كاباروت يقودان الفوز المريح على برشلونة (89-77)", "fr": "Le Real Madrid, du début à la fin : Pradilla et Luwawu-Cabarrot mènent la victoire facile face au Barça (89-77)", "en": "Real Madrid, from start to finish: Pradilla and Luwawu-Cabarrot lead the comfortable win over Barça (89-77)"}]','buffer:6b11f4f39026e6ba10296398','122119039425544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T12:21:13');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-04T12:36:00');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42312,4 +42313,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/04/sorteo-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/04/avila-real-madrid-zaragoza-barca.html','Ávila-Real Madrid y Zaragoza- Barça','2026-12-04T12:26:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/es-oficial-madrid-se-medira-real-avila-en-dieciseisavos-final-copa-rey_347446_102.html','Es oficial: el Madrid se medirá al Real Ávila en los dieciseisavos de final de la Copa del Rey','2026-12-04T12:31:30');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261204/zaragoza-barca-avila-real-madrid-arosa-atletico-grandes-partidos-tercera-ronda-copa-rey/1003744483907_0.html','Zaragoza - Barça, Ávila - Real Madrid y Arosa - Atlético, los grandes partidos de la tercera ronda de la Copa del Rey','2026-12-04T12:31:34');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/zaragoza-barca-real-avila-real-madrid-arosa-atletico-consulta-las-eliminatorias-tras-el-sorteo-de-dieciseisavos-de-copa-del-rey-cadena-ser/','Zaragoza-Barça, Real Ávila-Real Madrid, Arosa-Atlético...: consulta las eliminatorias tras el sorteo de dieciseisavos de Copa del Rey','2026-12-04T12:36:00');
 COMMIT;
