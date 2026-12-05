@@ -153,6 +153,8 @@ MARCHES = {
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible ou réponse illisible.",
     "resume": "Le résumé n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : si tu y tiens, rédige-le avec /script.",
+    "divers": "« على هامش اليوم » n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : ses petites nouvelles sont perdues "
+              "pour X. Si ça se répète, lis l'erreur du passage de 0 h-3 h dans l'onglet Actions.",
     "unes": "Si tu veux les publier : onglet Actions → « Mise à jour du site et threads » → Run workflow, case « Publier tout de suite les unes ».",
     "archiviste": "Rien : les adresses manquantes sont relevées aux passages suivants.",
     "veilleur": "Ouvre l'onglet Actions et clique sur le dernier passage rouge pour lire l'erreur. S'il n'y a plus aucun passage : vérifie la tâche sur cron-job.org.",
@@ -281,13 +283,16 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     pfh, pfa = deux("page_facebook", "date")
     xh, xa = deux("liens_x", "date")
 
-    def resume(jour):
-        r = lignes(con, "SELECT typefully FROM resumes WHERE jour = ?", jour.isoformat())
+    def resume(jour, table="resumes", vide="rien à résumer (aucun article la veille)"):
+        r = lignes(con, f"SELECT typefully FROM {table} WHERE jour = ?", jour.isoformat())
         if not r:
             return None
-        return "rien à résumer (aucun article la veille)" if r[0][0] == "vide" else "publié sur X"
+        return vide if r[0][0] == "vide" else "publié sur X"
     r_auj, r_hier = resume(madrid.date() - timedelta(days=1)), resume(madrid.date() - timedelta(days=2))
     r_auj = r_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
+    sans_divers = "rien à regrouper (aucune petite nouvelle la veille)"
+    d_auj, d_hier = (resume(madrid.date() - timedelta(days=k), "divers", sans_divers) for k in (1, 2))
+    d_auj = d_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
 
     ok = lambda v: v not in (None, "sans", "vide")  # noqa: E731
 
@@ -339,6 +344,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
               panne("Page Facebook"), actif=pfa > 0),
         agent("resume", "📌", "Résumé du jour", "Tweet « حصاد ريال مدريد » : les 3 sujets de la veille, après minuit, publié par Buffer", "pipeline",
               [("Hier", r_hier or "aucune trace"), ("Aujourd'hui", r_auj)], panne("Résumé du jour"), actif=r_auj == "publié sur X"),
+        agent("divers", "📎", "على هامش اليوم", "Tweet des petites nouvelles de la veille (note du tri 4 ou moins), après minuit, publié par Buffer",
+              "pipeline", [("Hier", d_hier or "aucune trace"), ("Aujourd'hui", d_auj)], panne("Divers du jour"), actif=d_auj == "publié sur X"),
         agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Buffer (en thread : Typefully)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
@@ -453,6 +460,10 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     if madrid.hour >= 3 and r_auj == "pas publié cette nuit":
         alertes.append(alerte("surveiller", "Le résumé du jour « حصاد ريال مدريد » n'est pas parti cette nuit.",
                               "Il n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé.", MARCHES["resume"]))
+    if madrid.hour >= 3 and d_auj == "pas publié cette nuit":
+        alertes.append(alerte("surveiller", "Le post « 📎 على هامش اليوم » n'est pas parti cette nuit.",
+                              "Les petites nouvelles d'hier ne sont pas parties seules : sans lui, elles ne sont pas sur X.",
+                              MARCHES["divers"]))
     for r in revues:
         alertes.append(alerte("decision", f"Revue des sources (issue n° {r['numero']}) : " +
                               (f"{pluriel(r['a_decider'], 'décision')} à prendre." if r["a_decider"] else "à lire puis fermer."),
@@ -987,8 +998,10 @@ def contenu(con, utc, direct=None, sessions=None):
     unes = lignes(con, f"SELECT count(*) FROM unes WHERE jour >= ? AND x IS NOT NULL AND x {publie}", depuis.date().isoformat())
     resumes = lignes(con, f"SELECT count(*) FROM resumes WHERE jour >= ? AND typefully IS NOT NULL AND typefully {publie}",
                      depuis.date().isoformat())
+    divers = lignes(con, f"SELECT count(*) FROM divers WHERE jour >= ? AND typefully IS NOT NULL AND typefully {publie}",
+                    depuis.date().isoformat())
     autres = (("Direct du match", live), ("Conférence en direct", conf), ("Unes de Marca et AS", unes[0][0] if unes else 0),
-              ("Résumé du jour", resumes[0][0] if resumes else 0))
+              ("Résumé du jour", resumes[0][0] if resumes else 0), ("على هامش اليوم", divers[0][0] if divers else 0))
     rangs = types.most_common() + [(nom, n) for nom, n in autres if n]
     ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM posts WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
     decisions = {}

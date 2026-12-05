@@ -23,6 +23,8 @@ def base():
     con.executemany("INSERT INTO unes VALUES ('2026-11-23', ?, 'sans', 'sans')", [("marca",), ("as",)])  # unes sans le Real : pas d'alerte
     con.execute("CREATE TABLE resumes (jour TEXT, typefully TEXT)")
     con.execute("INSERT INTO resumes VALUES ('2026-11-22', '123')")
+    con.execute("CREATE TABLE divers (jour TEXT, typefully TEXT)")
+    con.execute("INSERT INTO divers VALUES ('2026-11-22', 'vide')")  # aucune petite nouvelle : pas d'alerte
     return con
 
 
@@ -50,6 +52,14 @@ d, html = rendre([run(15), run(5)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"] == [], d["alertes"]
 assert "Rien à traiter" in html and 'class="etat-global e-ok"' in html and ">Tout tourne<" in html
 assert "un passage toutes les ~10 min" in html  # rythme mesuré, pas écrit à la main
+
+# 3 bis. « 📎 على هامش اليوم » pas parti cette nuit : alerte et agent au repos
+_b = base()
+_b.execute("DELETE FROM divers")
+d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+assert [a["quoi"] for a in d["alertes"]] == ["Le post « 📎 على هامش اليوم » n'est pas parti cette nuit."], d["alertes"]
+_ag = next(a for g in [d["agents"]] for a in (g if isinstance(g, list) else [x for v in g.values() for x in v]) if a["id"] == "divers")
+assert dict(_ag["rangs"])["Aujourd'hui"] == "pas publié cette nuit"
 
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])
