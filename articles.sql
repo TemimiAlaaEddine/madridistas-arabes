@@ -131,7 +131,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T04','sonnet',1,4753,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T05','sonnet',1,4729,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',6,46949,7928);
-INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',1,5046,457);
+INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',3,23207,2806);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14347,6 +14347,15 @@ INSERT INTO "articles" VALUES(1258,'2026-12-05T07:40:27','debats','«لاعبو 
 في نظر لوكي، هذا هو الوجه الآخر للقضية. فنيغريرا لم يتلقَّ ذلك المبلغ الضخم من فراغ، ومن دفعه هو برشلونة. ثم وجّه كلامه إلى ديكو مباشرة: النادي نفسه دفع له كلاعب، ويدفع له الآن كمدير رياضي. ويرى أن لاعبي الريال يعرفون الحكم السابق جيدًا ولا يحتاجون من يعرّفهم به، وطلب من ديكو ألا يقلق عليهم.
 
 وانتقل النقاش إلى بلباو، حيث يزور الريال أتلتيك الأحد. قال المعلق خيسوس ألكايدي إن جمهور أتلتيك من أكثر الجماهير حماسة، وهذا مبرَّر في رأيه، في إشارة إلى هتافات نيغريرا في سان ماميس عند زيارة برشلونة. وذكّر بلافتة عن القضية ترفع في أحد مدرجات برنابيو. أما ديكو فكان قد لمّح في كاستيلديفيلس إلى «القطط المخبّأة» عند مورينيو، مدربه السابق في بورتو، لكنه لم يطل هذا السجال وقال إن على برشلونة أن يركز على الملعب. ويصل الريال إلى مباراة الأحد متأخرًا بست نقاط عن برشلونة هانزي فليك.','José Antonio Luque','خوسيه أنطونيو لوكي','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/05/real-madrid-tv-replica-deco-caso-negreira-sobra.html','Real Madrid TV replica a Deco por el caso Negreira con un “lo saben de sobra”','info','[]','ريال مدريد تي في','NACHO LABARGA','','نيغريرا لم يتلقَّ المبلغ من فراغ، ومن دفعه هو برشلونة، ولاعبو الريال يعرفونه جيدًا','[]','{"fr": "Real Madrid TV répond à Deco sur l''affaire Negreira : « ils le savent de sobra »", "en": "Real Madrid TV hits back at Deco over the Negreira case", "es": "Real Madrid TV replica a Deco por el caso Negreira"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/09/19/6aae90a5d4a82.jpeg','[]');
+INSERT INTO "articles" VALUES(1259,'2026-12-04T12:30:14','actus','ريال مدريد يواجه ريال أبيلا في كأس الملك','قرعة دور الـ32 وضعت الملكي أمام فريق من الدرجة الثانية للهواة، يلتقيه لأول مرة في تاريخه. المباراة ستُلعب في أبيلا، بملعب لا تتجاوز سعته 6000 متفرج.','أعلن ريال مدريد رسميًا أنه سيلاقي ريال أبيلا في دور الـ32 من كأس الملك، بعد القرعة التي أُجريت في مقر الاتحاد الإسباني لكرة القدم. المواجهة من مباراة واحدة، وتقام على ملعب «أدولفو سواريز» البلدي يومي 16 أو 17 ديسمبر.
+
+تأسس أبيلا عام 1923، ويلعب حاليًا في المجموعة الخامسة من الدرجة الثانية للهواة، وهي المجموعة نفسها التي يلعب فيها ريال مدريد كاستيا. يحتل الفريق المركز السابع عشر برصيد 10 نقاط، بثلاثة انتصارات وتعادل وتسع هزائم، وانتصاراته الثلاثة كلها على أرضه.
+
+بقيادة المدرب مانيل مينينديث، بلغ الفريق هذا الدور في إنجاز تاريخي بعدما أقصى اتحاديين سالامانكا ثم خيتافي بنتيجة 1-0 في المرتين. وبذلك تجاوز أفضل إنجاز له، الذي يعود إلى موسم 1990-91 حين وصل إلى دور الـ64.
+
+افتُتح ملعب أبيلا في 12 أكتوبر 1976، وتبلغ سعته نحو 6000 متفرج. وهذه ستكون أول مواجهة بين الفريقين.
+
+وعلّق إيميليو بوتراغينيو، مدير العلاقات المؤسسية في النادي، على القرعة قائلًا إن الفريق سيذهب «بأقصى احترام والتركيز اللازم للفوز»، وتوقع أن تكون المباراة احتفالًا في المدينة، مع الحذر من دافع الخصم.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','info','[]','','','','ريال مدريد يواجه ريال أبيلا في دور الـ32 من كأس الملك يومي 16 أو 17 ديسمبر على ملعب الخصم','[{"valeur": "6000", "libelle": "سعة ملعب أبيلا تقريبًا"}, {"valeur": "1923", "libelle": "سنة تأسيس ريال أبيلا"}, {"valeur": "17", "libelle": "مركز أبيلا في مجموعته"}]','{"fr": "Le Real Madrid affrontera le Real Ávila en seizièmes de finale de la Coupe du Roi", "en": "Real Madrid to face Real Ávila in the Copa del Rey round of 32", "es": "El Real Madrid se medirá al Real Ávila en los dieciseisavos de la Copa del Rey"}','https://assets.realmadrid.com/is/image/realmadrid/ND-SORTEO-COPA-DEL-REY-01?wid=1200&hei=675','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html','2026-12-04T16:41:13','{"cle": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html", "titre": "Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro", "resume": "La inteligencia artificial, las retransmisiones personalizadas y la irrupción de plataformas como Netflix, Amazon o YouTube revolucionan el negocio audiovisual del deporte  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html", "auteur": "NACHO LABARGA", "texte_flux": "La inteligencia artificial, las retransmisiones personalizadas y la irrupción de plataformas como Netflix, Amazon o YouTube revolucionan el negocio audiovisual del deporte  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/04/17964022121043.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-04T16:37:08", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 0, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "score": 3}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/','2026-12-04T16:52:02','{"cle": "https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/", "titre": "Ponga un uruguayo en su vida", "resume": "Son tipos con casta gestual y espíritu competitivo indomable. Ganadores genéticos. Por eso, la renovación de Valverde hasta 2031 es una gran noticia.", "source": "AS - Opinion", "lien": "https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "Son tipos con casta gestual y espíritu competitivo indomable. Ganadores genéticos. Por eso, la renovación de Valverde hasta 2031 es una gran noticia.", "image": "https://img.asmedia.epimg.net/resizer/v2/WVWPUDOHYZAYNMZRHRIENZSASA.JPG?auth=5453b1b5bde6205a93a7009965831cf4bf6d12ba6776978f7ce44bda48fe2230", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-04T16:43:57", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "score": 4}}');
@@ -15245,6 +15254,7 @@ INSERT INTO "decisions" VALUES(858,'2026-12-05T07:46:37','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(859,'2026-12-05T08:01:44','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-dobla-fermin-en-ocasiones-gol-generadas-supera-en-suma-goles-mas-asistencias-por-18-17_347478_102.html','Defensa Central','Arda Güler dobla a Fermín en ocasiones de gol generadas y le supera en la suma de goles más asistencias por 18-17','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(860,'2026-12-05T08:01:44','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-es-delantero-mas-balones-pierde-en-cinco-grandes-ligas-europeas-163-esta-temporada_347476_102.html','Defensa Central','Mbappé es el delantero que más balones pierde en las cinco grandes ligas europeas: 163 esta temporada','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(861,'2026-12-05T08:01:44','WEEK_MODE','https://defensacentral.com/actualidad/endrick-no-solo-ve-mbappe-como-competencia-espi-brahim-diomande-guler-vuelta-rodrygo-quitan-minutos_347475_102.html','Defensa Central','Endrick no solo ve a Mbappé como competencia: Espí, Brahim, Diomande, Güler y la vuelta de Rodrygo le quitan minutos','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',3);
+INSERT INTO "decisions" VALUES(862,'2026-12-05T08:11:10','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Madrid CF (site officiel)','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16217,6 +16227,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b13a9117dfe7571aa32fc3e','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b13b2667dfe7571aa36c569','https://twitter.com/ElMadridistAlaa/status/2129104175841632453','2026-12-05T06:42:48');
 INSERT INTO "liens_x" VALUES('buffer:6b13b725a9e9f3efc00de874','https://twitter.com/ElMadridistAlaa/status/2129109274047447161','2026-12-05T07:03:03');
 INSERT INTO "liens_x" VALUES('buffer:6b13c17deaa13026b64e7436','https://twitter.com/ElMadridistAlaa/status/2129120380455399870','2026-12-05T07:47:10');
+INSERT INTO "liens_x" VALUES('buffer:6b13c733791eaf0af2653f65','https://twitter.com/ElMadridistAlaa/status/2129126510929834324','2026-12-05T08:11:33');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17076,6 +17087,7 @@ INSERT INTO "page_facebook" VALUES(1255,'2026-12-05T06:03:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1256,'2026-12-05T06:42:51','1443899325477551_122119631535544862');
 INSERT INTO "page_facebook" VALUES(1257,'2026-12-05T07:03:13','1443899325477551_122119635549544862');
 INSERT INTO "page_facebook" VALUES(1258,'2026-12-05T07:47:15','1443899325477551_122119643181544862');
+INSERT INTO "page_facebook" VALUES(1259,'2026-12-05T08:11:36','1443899325477551_122119649751544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -39816,6 +39828,18 @@ INSERT INTO "posts" VALUES(1258,'🔥 نقاش | خوسيه أنطونيو لو�
 
 ما رأيكم؟ 👇','✍️ خوسيه أنطونيو لوكي | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/05/real-madrid-tv-replica-deco-caso-negreira-sobra.html','immédiat','2026-12-05T07:47:08','buffer:6b13c17deaa13026b64e7436','2026-12-05T07:47:10');
+INSERT INTO "posts" VALUES(1259,'🚨 عاجل | الموقع الرسمي للنادي | ريال أبيلا ينتظر ريال مدريد في كأس الملك
+
+مباراة واحدة في دور الـ32، على ملعب «أدولفو سواريز» يومي 16 أو 17 ديسمبر. ستكون أول مواجهة بين الفريقين في التاريخ.
+
+أبيلا يلعب في الدرجة الثانية للهواة ويحتل المركز السابع عشر في مجموعته برصيد 10 نقاط. لكنه أقصى اتحاديين سالامانكا وخيتافي بنتيجة 1-0 في المرتين، وحقق أفضل إنجاز في تاريخه في البطولة.
+
+سعة ملعبه نحو 6000 متفرج، وانتصاراته الثلاثة هذا الموسم كلها على أرضه.
+
+وعلّق بوتراغينيو على القرعة بأن الفريق سيذهب «بأقصى احترام والتركيز اللازم للفوز»، مشيرًا إلى أن اللقاء سيكون احتفالًا في المدينة.
+
+#ريال_أبيلا_ريال_مدريد #كأس_الملك','📰 Real Madrid CF (site officiel)
+🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','immédiat','2026-12-05T08:11:30','buffer:6b13c733791eaf0af2653f65','2026-12-05T08:11:33');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -39895,6 +39919,7 @@ INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
 INSERT INTO "visuels_convocation" VALUES('2127815653956690367','12335282','2026-12-01T17:27:23');
 CREATE TABLE visuels_onze (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
+CREATE TABLE visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
@@ -42913,4 +42938,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/re
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-dobla-fermin-en-ocasiones-gol-generadas-supera-en-suma-goles-mas-asistencias-por-18-17_347478_102.html','Arda Güler dobla a Fermín en ocasiones de gol generadas y le supera en la suma de goles más asistencias por 18-17','2026-12-05T08:01:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-es-delantero-mas-balones-pierde-en-cinco-grandes-ligas-europeas-163-esta-temporada_347476_102.html','Mbappé es el delantero que más balones pierde en las cinco grandes ligas europeas: 163 esta temporada','2026-12-05T08:01:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-no-solo-ve-mbappe-como-competencia-espi-brahim-diomande-guler-vuelta-rodrygo-quitan-minutos_347475_102.html','Endrick no solo ve a Mbappé como competencia: Espí, Brahim, Diomande, Güler y la vuelta de Rodrygo le quitan minutos','2026-12-05T08:01:44');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','2026-12-05T08:11:30');
 COMMIT;
