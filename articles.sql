@@ -146,6 +146,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T19','sonnet',1,5578,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T20','sonnet',1,5514,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T21','sonnet',2,20369,366);
 INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',3,24305,1458);
+INSERT INTO "appels_claude" VALUES('2026-12-05T23','sonnet',2,5596,1895);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15494,6 +15495,8 @@ INSERT INTO "decisions" VALUES(920,'2026-12-05T20:01:43','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(921,'2026-12-05T21:11:12','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/05/6b13fa8fe4d4d88c348b45a4.html','El Mundo','De la charla con Heynckes al abrazo de Mourinho en Wembley: el destino de Edin Terzic en su ''nueva'' Westfalia de Lezama','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(922,'2026-12-05T22:01:44','PRE_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/cqjd79y8rkd0o?at_medium=RSS&at_campaign=rss','BBC Sport','Foden could leave Man City - Sunday''s gossip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(923,'2026-12-05T22:11:15','PRE_MATCH_24H','https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','AS','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
+CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
+INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16485,6 +16488,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b14482c1835e1e9e9cb7d30','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b144a921835e1e9e9ccd49d','https://twitter.com/ElMadridistAlaa/status/2129267566736539801','2026-12-05T17:32:03');
 INSERT INTO "liens_x" VALUES('buffer:6b144b8e1c202fc1dc0945de','https://twitter.com/ElMadridistAlaa/status/2129268626125369453','2026-12-05T17:36:16');
 INSERT INTO "liens_x" VALUES('buffer:6b1452ac1c202fc1dc0d5d2c','https://twitter.com/ElMadridistAlaa/status/2129276271959937203','2026-12-05T18:06:39');
+INSERT INTO "liens_x" VALUES('buffer:6b1497e28f3fff7d72991781','https://twitter.com/ElMadridistAlaa/status/2129350583144390773','2026-12-05T23:01:56');
+INSERT INTO "liens_x" VALUES('buffer:6b1497e91c202fc1dc308b29','https://twitter.com/ElMadridistAlaa/status/2129350612164686089','2026-12-05T23:02:03');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -40357,6 +40362,7 @@ INSERT INTO "resumes" VALUES('2026-12-01','12340921');
 INSERT INTO "resumes" VALUES('2026-12-02','12368257');
 INSERT INTO "resumes" VALUES('2026-12-03','buffer:6b11f4e27afdbbee1478c8ff');
 INSERT INTO "resumes" VALUES('2026-12-04','buffer:6b1346b5eaa13026b61a8a3c');
+INSERT INTO "resumes" VALUES('2026-12-05','buffer:6b1497e28f3fff7d72991781');
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
