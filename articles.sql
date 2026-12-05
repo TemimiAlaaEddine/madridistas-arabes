@@ -130,7 +130,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T00','sonnet',2,18659,3353);
 INSERT INTO "appels_claude" VALUES('2026-12-05T04','sonnet',1,4753,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T05','sonnet',1,4729,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
-INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',2,19014,3745);
+INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',3,23933,3749);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15235,6 +15235,7 @@ INSERT INTO "decisions" VALUES(852,'2026-12-05T06:41:38','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(853,'2026-12-05T06:51:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/05/vueltas-realizador-tv-influencia-muestra-var.html','Marca','A vueltas con el realizador de TV: ¿Tiene alguna influencia en lo que se muestra en el VAR?','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(854,'2026-12-05T07:01:56','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261205/laberinto-endrick-minutos-anos-opcion-operacion-estilo-nico-paz-explotar-talento/1003744483724_0.html','El Español','El laberinto de Endrick: 1.000 minutos en tres años y la opción de una operación al estilo Nico Paz para explotar su talento','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(855,'2026-12-05T07:01:56','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-suma-1336-minutos-en-liga-es-segundo-futbolista-mas-ha-jugado-en-todo-campeonato_347474_102.html','Defensa Central','Mbappé suma 1.336 minutos en Liga y es el segundo futbolista que más ha jugado en todo el campeonato','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(856,'2026-12-05T07:06:07','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/05/grupo-que-detem-o-southampton-adquire-clube-em-malta-para-desenvolver-jovens-brasileiros.ghtml','ge.globo','Grupo que detém o Southampton adquire clube em Malta para desenvolver jovens brasileiros',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42874,4 +42875,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/tamiou-el-lateral-al-que-luis-ga
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/vueltas-realizador-tv-influencia-muestra-var.html','A vueltas con el realizador de TV: ¿Tiene alguna influencia en lo que se muestra en el VAR?','2026-12-05T06:51:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-suma-1336-minutos-en-liga-es-segundo-futbolista-mas-ha-jugado-en-todo-campeonato_347474_102.html','Mbappé suma 1.336 minutos en Liga y es el segundo futbolista que más ha jugado en todo el campeonato','2026-12-05T07:01:56');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261205/laberinto-endrick-minutos-anos-opcion-operacion-estilo-nico-paz-explotar-talento/1003744483724_0.html','El laberinto de Endrick: 1.000 minutos en tres años y la opción de una operación al estilo Nico Paz para explotar su talento','2026-12-05T07:02:23');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/05/grupo-que-detem-o-southampton-adquire-clube-em-malta-para-desenvolver-jovens-brasileiros.ghtml','Grupo que detém o Southampton adquire clube em Malta para desenvolver jovens brasileiros','2026-12-05T07:06:07');
 COMMIT;
