@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from commun import BASE, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat
+from commun import BASE, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -40,7 +40,7 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
     opinion et débat (🔥 نقاش, chroniques, 🧠 قراءة hors match précis) : aucun hashtag, la ligne n'existe pas ;
     sinon : #ريال_مدريد seul.
 - Étiquette de la ligne 1, selon le contenu :
-  « 🚨 عاجل | » seulement pour une vraie urgence (blessure grave, transfert conclu, départ d'un entraîneur ou dirigeant) ; « ✅ رسميًا | » seulement pour une annonce officielle du club ou de la fédération (communiqué, signature, prolongation, sanction), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne, jamais les chaînes qui diffusent le match ni l'heure du coup d'envoi (choix du 4 déc.) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » composition officielle, ligne 1 seule et sans « | » (ex. « 📋 التشكيلة الرسمية أمام ريال سوسيداد »), puis une accroche (le choix fort : un retour, un absent, une surprise) et une ou deux phrases de contexte, jamais la liste des joueurs (une image les montre à leur place) ni l'heure du coup d'envoi (choix du 4 déc.) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» publique autour d'un match (avant ou après, télé, zone mixte) ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎤 مقابلة | » interview accordée à un média en dehors d'un match (entretien, podcast, émission) : « 🎤 مقابلة | إل باييس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
+  « 🚨 عاجل | » pour les événements clés de la saison (choix du 5 déc.) : tirage au sort d'une compétition du Real (adversaire connu), annonce officielle majeure (signature, départ ou prolongation d'un joueur de l'équipe première, changement d'entraîneur ou de président, sanction de plusieurs matchs), blessure grave, transfert conclu ; « ✅ رسميًا | » pour les autres annonces officielles du club ou de la fédération, moins importantes (accord, nomination, fondation, événement, communiqué mineur), jamais pour un compte rendu ; « 📝 القائمة | » tout article sur la liste des convoqués pour un match : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis les absents en une ligne, jamais les chaînes qui diffusent le match ni l'heure du coup d'envoi (choix du 4 déc.) ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé) ; « 🏥 إصابة | » blessure, « 💪 عودة | » retour de blessure ; « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » composition officielle, ligne 1 seule et sans « | » (ex. « 📋 التشكيلة الرسمية أمام ريال سوسيداد »), puis une accroche (le choix fort : un retour, un absent, une surprise) et une ou deux phrases de contexte, jamais la liste des joueurs (une image les montre à leur place) ni l'heure du coup d'envoi (choix du 4 déc.) ; « ⏱️ نهاية المباراة | » résultat ; « 🗣️ [nom] | » quand l'accroche est une déclaration «» publique autour d'un match (avant ou après, télé, zone mixte) ; « 🗣️ بعد المباراة | » déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télé : Movistar, DAZN, Real Madrid TV) : « 🗣️ بعد المباراة | [nom]: «phrase forte» », puis le contexte ; « 🗣️ [club adverse en arabe] | » déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match : « 🗣️ ألافيس | [nom]: «phrase forte» », puis le contexte ; « 🎤 مقابلة | » interview accordée à un média en dehors d'un match (entretien, podcast, émission) : « 🎤 مقابلة | إل باييس | [nom]: «phrase forte» », puis le contexte ; « 🎙️ مؤتمر [nom] | » conférence de presse ; « 📊 رقم | » information bâtie sur une statistique ; sinon « 📰 خبر | » ;
   section mercato, et toute information de transfert ou de prolongation quelle que soit la section : « 🔄 ميركاتو | », et, seulement si le texte annonce un transfert ou une prolongation en cours (pas pour une analyse, un bilan ou une opération déjà conclue), juste après le détail et seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur ;
   article qui regroupe les avis de plusieurs auteurs sur un même sujet (choix de l'utilisateur, 2026-12-03) : « 🗞️ الصحافة | » puis l'accroche du sujet, puis un paragraphe par auteur commençant par « ▪️ [nom] - [média]: » ; notes des joueurs regroupées de plusieurs médias : « 📊 تقييمات اللاعبين | » puis le match, puis une ligne par joueur « ▪️ [joueur]: » suivie de ses notes avec le média de chacune ;
   section tactique : « 🧠 قراءة | » ; section club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ;
@@ -126,6 +126,12 @@ def est_compo(tweet):
 
 def est_liste(tweet):
     return tweet.lstrip().startswith("📝")  # « 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23)
+
+
+def est_tirage(t, tweet):
+    """Résultat d'un tirage au sort (« 🚨 », choix du 5 déc.) : texte seul tout de suite, puis le visuel de @realmadrid (visuel_tirage)."""
+    return tweet.lstrip().startswith("🚨") and bool(TIRAGE.search(plat(" ".join(
+        str(t[k] or "") for k in ("titre_original", "chapeau", "lien") if k in t.keys()))))
 
 
 def est_onze(tweet):
@@ -1002,6 +1008,7 @@ def vers_typefully(con, couvertures, dossier_couv):
         return 0
     visuel_liste(con)  # le visuel du club d'abord : il sort avant la liste en texte
     visuel_onze(con)
+    visuel_tirage(con)
     n, plafond, echec = 0, False, None
     import conference
     from calendrier import direct_actif
@@ -1064,6 +1071,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             terrain = onze.image(dossier_couv)
             if not terrain and onze.attendre():
                 continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
+        tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         if quand == "now" and not motifs and not (est_liste(tweet) or est_onze(tweet)) and con.execute(  # liste et onze n'attendent jamais
                 "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
@@ -1078,7 +1086,7 @@ def vers_typefully(con, couvertures, dossier_couv):
 
             def par_typefully():
                 # la liste et le onze partent en texte seul ; le visuel du club a son propre post (visuel_liste, visuel_onze)
-                if est_liste(tweet) or est_onze(tweet):
+                if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [terrain and typefully_image(terrain.name, terrain.read_bytes())] if m]
                 else:
                     medias = medias_thread(t, couvertures, dossier_couv)
@@ -1092,12 +1100,12 @@ def vers_typefully(con, couvertures, dossier_couv):
                 return typefully_api("drafts", corps)
             categorie = ("liste" if est_liste(tweet) else "compo" if est_compo(tweet) else "conference" if conf
                          else "declaration" if tweet.lstrip().startswith("🗣") else "nouvelle" if nouvelle else None)
-            urls = [] if est_liste(tweet) or est_onze(tweet) else images_thread(t)
+            urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
             # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview
             # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or est_liste(tweet) or (est_onze(tweet) and not terrain) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+                    urls or est_liste(tweet) or tirage or (est_onze(tweet) and not terrain) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
@@ -1237,6 +1245,23 @@ def visuel_onze(con):
     """Visuel du onze de @realmadrid avec une ligne, une fois par match ; la composition en texte a son propre post
     (« 📋 التشكيلة »). Vérifié à chaque passage de sa fenêtre courte (fenetre_onze) : le visuel ne doit pas arriver en retard."""
     visuel_club(con, "visuels_onze", "onze", fenetre_onze(), ONZE, "📋 التشكيلة الرسمية لريال مدريد\n\n#ريال_مدريد", "compo", 0)
+
+
+def fenetre_tirage(con, maintenant=maintenant):
+    """Début de la recherche du visuel du tirage : 1 h avant le post « 🚨 » du tirage (le club le sort souvent avant nous :
+    12:26 contre 12:30 pour sa page, le 4 déc.), tant que ce post a moins de 2 h. None sinon."""
+    depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
+    lignes = con.execute("SELECT p.envoye, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
+                         " WHERE p.statut IN ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)).fetchall()
+    envoi = next((r["envoye"] for r in lignes if est_tirage(r, r["tweet"])), None)
+    return datetime.fromisoformat(envoi) - timedelta(hours=1) if envoi else None
+
+
+def visuel_tirage(con):
+    """Visuel du tirage de @realmadrid (« 🆚 Nuestro rival será el @RealAvilaCF », 4 déc.) avec une ligne, après le post
+    « 🚨 » en texte seul (choix de l'utilisateur du 5 déc.). Une vérification par 10 min : Bright Data si X refuse."""
+    visuel_club(con, "visuels_tirage", "tirage", fenetre_tirage(con), ("rival",), "🆚 منافس ريال مدريد في القرعة\n\n#ريال_مدريد",
+                "nouvelle", 10)
 
 
 def graph_lire(chemin, **params):

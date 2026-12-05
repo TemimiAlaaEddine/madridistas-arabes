@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
-                    lire_page, lire_page_secours, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base)
+                    lire_page, lire_page_secours, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
@@ -526,6 +526,9 @@ def ordonner(items):
             + alterner_pays([it for it in items if not it.get("opinion") and not it.get("officiel")]))
 
 
+ATTENTE_CLUB_H = 0.5  # passé ce délai sans page du club, la presse part (elle sera écartée en doublon si le club est passé)
+
+
 def a_reessayer(it):
     """Page refusée et flux trop court pour en tirer un article : on retente aux passages suivants tant que l'article est
     récent, puis on se contente du flux. Le refus est passager (AS, L'Équipe : 5 refus chacun en 60 passages, nov. 2026)."""
@@ -534,6 +537,8 @@ def a_reessayer(it):
     age = (maintenant() - datetime.fromisoformat(it["publie"])).total_seconds() / 3600
     if age >= CONFIG.get("attente_page_heures", 6):
         return False
+    if not it.get("officiel") and TIRAGE.search(plat(it.get("titre", "") + " " + it.get("resume", ""))) and age < ATTENTE_CLUB_H:
+        return True  # tirage : le club d'abord, avec son visuel (choix du 5 déc. ; Marca 6 min avant le club le 4 déc.)
     if it.get("officiel") and "Web Oficial" in it.get("titre", ""):  # titre générique du site : page lue avant d'être prête
         return True  # (communiqué Courtois du 20 nov. lu à 11:01 sans contenu, jamais relu)
     if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]):

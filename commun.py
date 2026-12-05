@@ -64,6 +64,9 @@ def e(t):
     return html.escape(t or "")
 
 
+TIRAGE = re.compile(r"\bsorteo|\bdraw\b|tirage au sort|\bcruces\b")  # tirage au sort (texte passé par plat)
+
+
 def plat(texte):
     """Minuscules ASCII sans accents (« José » -> « jose ») ; les lettres non latines disparaissent."""
     return unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode().lower()

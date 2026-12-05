@@ -688,6 +688,30 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         t.visuel_convocation, t.fenetre_onze = (lambda depuis, mots=None: None), (lambda: None)
         _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)
+    # tirage (5 déc.) : « 🚨 » en texte seul tout de suite, sans la photo du site, puis le visuel « rival » de @realmadrid à part
+    con.commit()
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "القرعة", "texte": "ن",
+                    "tweet": "🚨 عاجل | ريال مدريد | ريال أبيلا منافس ريال مدريد في كأس الملك\n\n#ريال_مدريد"}],
+                  [{"lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026",
+                    "titre": "T14", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info",
+                    "image": "https://site.jpg"}], db)
+    appels[:] = []
+    vus = []
+    try:
+        t.visuel_convocation = lambda depuis, mots=None: vus.append(mots) or ("444", "https://pbs.twimg.com/media/tirage.jpg?name=orig")
+        t.vers_typefully(con, {}, Path(tmp))
+        texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🚨")]
+        assert len(texte) == 1 and "media_ids" not in texte[0]["platforms"]["x"]["posts"][0], appels
+        assert t.fenetre_tirage(con) is not None
+        t.vers_typefully(con, {}, Path(tmp))
+        visuel = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]
+        assert len(visuel) == 1 and ("rival",) in vus
+        t.vers_typefully(con, {}, Path(tmp))
+        assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]) == 1  # une fois par tirage
+    finally:
+        t.visuel_convocation = lambda depuis, mots=None: None
+    assert t.du_mot("🆚 Nuestro rival será el @RealAvilaCF.", ("rival",))  # post du club, 4 déc.
+    assert not t.du_mot("🤝 ¡Nuestros posibles rivales para los dieciseisavos de la Copa del Rey!", ("rival",))  # avant le tirage
     assert t.du_mot("📋✅ ¡Nuestro XI inicial!\n🆚 \n@RealSociedad\n\n👉 \n@UnicajaBanco", t.ONZE)  # post du club, 2 déc.
     assert t.du_mot("✅ ¡NUESTRO ONCE! 🆚 @RCCelta", t.ONZE) and t.du_mot("📋 Alineación", t.ONZE)
     assert not t.du_mot("¡Nuestros convocados!", t.ONZE) and not t.du_mot("Oncenario", t.ONZE)
@@ -1287,6 +1311,11 @@ assert not g.a_reessayer({**_conf, "texte": "x" * 800, "publie": vieux})  # au b
 assert not g.a_reessayer({**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "texte": "x" * 800})  # communiqué : tout de suite
 _actu = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-iguala-a-leo-beenhakker-28-11-2026"
 assert not g.a_reessayer({**_conf, "lien": _actu, "texte": "x" * 800})  # actualité, pas une conférence (retenue 28 nov.)
+# tirage au sort : la presse attend 30 min la page du club et son visuel (5 déc.) ; le club part tout de suite
+_tirage = {"titre": "Ávila-Real Madrid y Zaragoza- Barça", "resume": "El sorteo de la Copa del Rey...", "texte": "x" * 3000, "publie": recent}
+assert g.a_reessayer(_tirage) and not g.a_reessayer({**_tirage, "publie": (commun.maintenant() - timedelta(minutes=40)).isoformat(timespec="seconds")})
+assert not g.a_reessayer({**_tirage, "officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-04-12-2026"})
+assert not g.a_reessayer({**_tirage, "resume": "Mourinho habla del partido", "titre": "Previa"})
 # récapitulatif de la conférence d'après-match tiré du direct de Marca (28 nov.) : texte déjà extrait, type conférence au tri,
 # et il remplace la page de conférence du club
 import conference as _c

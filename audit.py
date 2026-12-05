@@ -22,7 +22,7 @@ Vérifie chaque point :
 2. Attribution : la source d'origine est nommée (journal, et auteur pour une opinion) ; une opinion est présentée comme celle de son auteur.
 3. Rumeur : un transfert non confirmé est présenté comme tel (intérêt, contacts), jamais comme conclu.
 4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune).
-5. Étiquette : « 🚨 عاجل » seulement pour une vraie urgence ; « ✅ رسميًا » seulement pour une annonce du club ou d'une fédération.
+5. Étiquette : « 🚨 عاجل » seulement pour un événement clé (tirage, annonce officielle majeure, blessure grave, transfert conclu) ; « ✅ رسميًا » seulement pour une annonce du club ou d'une fédération.
 6. Règles des plateformes : pas d'appel à aimer, partager ou s'abonner ; pas de texte identique à une autre publication de l'échantillon.
 7. Personnes : rien de diffamatoire ni d'insultant (joueur, arbitre, journaliste, club), rien sur la vie privée.
 8. Facebook : pas de lien vers un média quand le post a une image (loi C-18 au Canada).
