@@ -145,7 +145,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',12,106091,6282);
 INSERT INTO "appels_claude" VALUES('2026-12-05T19','sonnet',1,5578,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T20','sonnet',1,5514,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T21','sonnet',2,20369,366);
-INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',1,5506,4);
+INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',3,24305,1458);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14536,6 +14536,11 @@ INSERT INTO "articles" VALUES(1274,'2026-12-05T17:54:43','actus','إندريك �
 
 والتغيير الآخر في القائمة هو بيلينغهام. سافر اللاعب إلى سان سيباستيان لكنه لم يجلس على دكة أنويتا، لأن استئناف النادي ضد طرده أمام ألافيس لم ينجح.','Mario de la Riva','ماريو دي لا ريفا','AS','es','https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','Endrick, sí; Konaté, aún no','info','["endrick", "konate", "bellingham", "mourinho", "asencio", "rodrygo"]','','','','مورينيو يعيد إندريك إلى قائمة بلباو ويُبقي كوناتي في الراحة استعدادًا لمواجهة أرسنال في دوري الأبطال.','[{"valeur": "24", "libelle": "لاعبًا في قائمة بلباو"}, {"valeur": "3", "libelle": "مباريات غابها إندريك"}]','{"fr": "Endrick de retour dans le groupe contre l''Athletic, Konaté ménagé pour Arsenal", "en": "Endrick back in the squad for Athletic, Konaté saved for Arsenal", "es": "Endrick vuelve a la convocatoria ante el Athletic y Konaté se reserva para el Arsenal"}','https://img.asmedia.epimg.net/resizer/v2/DNZSCESUIBEJJKPYFUJZG374DU.jpg?auth=d7bdc5c89ce3f11c1d63ac609ad94d034d115dd989b0e6937baa0880fa3b9ee2&width=1472&height=828&smart=true','[]');
 INSERT INTO "articles" VALUES(1275,'2026-12-05T19:31:17','actus','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','','','Marca','es','https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','Athletic - Real Madrid: Alineaciones probables','info','[]','','','','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','[]','','','[]');
+INSERT INTO "articles" VALUES(1276,'2026-12-05T22:03:01','actus','غولر ينشر على مواقع التواصل نكتة الفريق الأكثر تداولًا في غرفة الملابس','المحادثة التي التقطتها كاميرا الحكم جعلت أردا غولر حديث الجمهور، وزملاؤه لا يتوقفون عن تذكيره بها. ولاعب آخر، هو هاوسن، كان له نصيب خاص من هذه المزحة.','نشر أردا غولر على حساباته في مواقع التواصل المزحة التي يكررها زملاؤه عليه أكثر من غيرها في غرفة الملابس، بحسب ما أوردته صحيفة «آس».
+
+القصة بدأت مع مباراة راسينغ وريال مدريد، حين التقطت كاميرا الحكم (RefCam) حوارًا دار بين اللاعب التركي وزميل له، فانتشر المقطع على نطاق واسع. ومنذ ذلك الحين يذكّره زملاؤه به كلما سنحت الفرصة.
+
+وتلفت الصحيفة إلى أن ما قاله هاوسن في هذا السياق يستحق التوقف عنده، لكنها لا تذكر في النص المتاح تفاصيل ما قاله.','','','AS','es','https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','info','["guler", "huijsen"]','','','','نشر غولر المزحة التي يكررها زملاؤه عليه في غرفة الملابس بعد المحادثة التي التقطتها كاميرا الحكم','[]','{"fr": "Güler partage sur les réseaux la blague que lui font le plus ses coéquipiers au vestiaire", "en": "Güler shares on social media the joke his teammates tease him with most in the dressing room", "es": "Güler comparte en redes la broma que más le gastan en el vestuario"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261205%2F1246625_215637_still.0000001.jpg?auth=7ea89a1beea26f401fbd7e93cbb06cc145d4f12352fa747b52befb6e2da58c83&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15488,6 +15493,7 @@ INSERT INTO "decisions" VALUES(919,'2026-12-05T19:31:31','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(920,'2026-12-05T20:01:43','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/jude-bellingham-sube-area-rival-4-mas-arda-guler-solo-ha-marcado-gol-mas-turco_347512_102.html','Defensa Central','Jude Bellingham sube al área rival un 4% más que Arda Güler y solo ha marcado un gol más que el turco','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(921,'2026-12-05T21:11:12','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/05/6b13fa8fe4d4d88c348b45a4.html','El Mundo','De la charla con Heynckes al abrazo de Mourinho en Wembley: el destino de Edin Terzic en su ''nueva'' Westfalia de Lezama','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(922,'2026-12-05T22:01:44','PRE_MATCH_24H','https://www.bbc.co.uk/sport/football/articles/cqjd79y8rkd0o?at_medium=RSS&at_campaign=rss','BBC Sport','Foden could leave Man City - Sunday''s gossip',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(923,'2026-12-05T22:11:15','PRE_MATCH_24H','https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','AS','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -17352,6 +17358,7 @@ INSERT INTO "page_facebook" VALUES(1271,'2026-12-05T17:21:53','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1272,'2026-12-05T17:32:07','1443899325477551_122119814583544862');
 INSERT INTO "page_facebook" VALUES(1273,'2026-12-05T18:06:43','1443899325477551_122119827891544862');
 INSERT INTO "page_facebook" VALUES(1274,'2026-12-05T18:11:49','1443899325477551_122119829949544862');
+INSERT INTO "page_facebook" VALUES(1276,'2026-12-05T22:11:35','1443899325477551_122119886013544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40312,6 +40319,14 @@ INSERT INTO "posts" VALUES(1274,'📝 القائمة | إندريك يعود و�
 #أتلتيك_بلباو_ريال_مدريد #الليغا',NULL,'bloqué : doublon : liste incomplète','2026-12-05T18:11:44','sans','2026-12-05T18:11:45');
 INSERT INTO "posts" VALUES(1275,'التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','📰 Marca
 🔗 المصدر: https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','bloqué : image de la composition introuvable','2026-12-05T19:36:05','12437534','2026-12-05T19:36:13');
+INSERT INTO "posts" VALUES(1276,'📰 خبر | آس | غولر ينشر مزحة غرفة الملابس بعد مقطع كاميرا الحكم
+
+المحادثة التي التقطتها كاميرا الحكم في مباراة راسينغ وريال مدريد جعلت اللاعب التركي حديث الجمهور.
+
+ومنذ انتشار المقطع، لا يتوقف زملاؤه عن تذكيره به في غرفة الملابس. وغولر نفسه اختار أن يشارك هذه المزحة مع متابعيه على مواقع التواصل، ولهاوسن فيها نصيب خاص.
+
+#أردا_غولر #ريال_مدريد','📰 AS
+🔗 المصدر: https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','regroupé','2026-12-05T22:11:29','regroupé','2026-12-05T22:11:30');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -43480,4 +43495,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jude-bellingham-sube-area-rival-4-mas-arda-guler-solo-ha-marcado-gol-mas-turco_347512_102.html','Jude Bellingham sube al área rival un 4% más que Arda Güler y solo ha marcado un gol más que el turco','2026-12-05T20:01:43');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/05/6b13fa8fe4d4d88c348b45a4.html','De la charla con Heynckes al abrazo de Mourinho en Wembley: el destino de Edin Terzic en su ''nueva'' Westfalia de Lezama','2026-12-05T21:11:17');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqjd79y8rkd0o?at_medium=RSS&at_campaign=rss','Foden could leave Man City - Sunday''s gossip','2026-12-05T22:01:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','2026-12-05T22:11:29');
 COMMIT;
