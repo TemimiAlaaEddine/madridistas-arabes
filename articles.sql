@@ -138,7 +138,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T11','sonnet',3,24043,2624);
 INSERT INTO "appels_claude" VALUES('2026-12-05T12','sonnet',2,10060,258);
 INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
-INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',4,30273,5877);
+INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',5,35750,6311);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15370,6 +15370,8 @@ INSERT INTO "decisions" VALUES(890,'2026-12-05T15:01:56','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(891,'2026-12-05T15:01:56','WEEK_MODE','https://defensacentral.com/baloncesto/defensa-real-madrid-asfixio-barca-341-en-tiros-dos-dominio-total-rebote_347504_102.html','Defensa Central','La defensa del Real Madrid asfixió al Barça: un 34,1% en tiros de dos y dominio total del rebote',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(892,'2026-12-05T15:16:14','PRE_MATCH_24H','https://as.com/futbol/deco-esta-muy-feliz-con-el-trabajo-que-no-hace-el-pero-que-alguien-hace-por-el-f202612-n/','AS','“¿Deco? Está muy feliz con el trabajo que no hace él pero que alguien hace por él”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(893,'2026-12-05T15:36:11','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-responde-deco-bien-trabajo-20261205162401-nt.html','ABC','Mourinho responde a Deco: «Hace muy bien su trabajo y también el que no hace y hacen por él»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(894,'2026-12-05T15:41:03','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/05/mourinho-se-diz-aberto-a-conversar-sobre-saidas-do-real-madrid-mas-nao-quer-perder-ninguem.ghtml','ge.globo','Mourinho se diz aberto a conversar sobre saídas do Real Madrid, mas não quer perder ninguém',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(895,'2026-12-05T15:41:03','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/05/6b140446e9cf4a91088b4594.html','El Mundo','Mourinho ''corta'' las ganas de Endrick: "Nadie me ha dicho que se quiera ir"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43225,4 +43227,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/defensa-real-mad
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/mourinho-deco-feliz-trabajo-bien-alguien.html','Mourinho: "Deco está muy feliz por el trabajo que hace muy bien y por el que no hace pero alguien hace por él"','2026-12-05T15:02:36');
 INSERT INTO "vus" VALUES('https://as.com/futbol/deco-esta-muy-feliz-con-el-trabajo-que-no-hace-el-pero-que-alguien-hace-por-el-f202612-n/','“¿Deco? Está muy feliz con el trabajo que no hace él pero que alguien hace por él”','2026-12-05T15:16:14');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-responde-deco-bien-trabajo-20261205162401-nt.html','Mourinho responde a Deco: «Hace muy bien su trabajo y también el que no hace y hacen por él»','2026-12-05T15:36:11');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/05/mourinho-se-diz-aberto-a-conversar-sobre-saidas-do-real-madrid-mas-nao-quer-perder-ninguem.ghtml','Mourinho se diz aberto a conversar sobre saídas do Real Madrid, mas não quer perder ninguém','2026-12-05T15:41:03');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/05/6b140446e9cf4a91088b4594.html','Mourinho ''corta'' las ganas de Endrick: "Nadie me ha dicho que se quiera ir"','2026-12-05T15:41:03');
 COMMIT;
