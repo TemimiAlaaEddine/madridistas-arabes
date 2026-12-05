@@ -1247,14 +1247,46 @@ def visuel_onze(con):
     visuel_club(con, "visuels_onze", "onze", fenetre_onze(), ONZE, "📋 التشكيلة الرسمية لريال مدريد\n\n#ريال_مدريد", "compo", 0)
 
 
+ANNONCE_TIRAGE = "/el-real-madrid-conocera-"  # annonce du club le matin du tirage (« a partir de las 13:00 h », 4 déc.)
+
+
+def heure_tirage(texte, publie):
+    """Début du tirage en UTC, lu dans l'annonce du club (« a partir de las 13:00 h » : heure de Madrid, le jour de
+    l'annonce), ou None."""
+    m = re.search(r"\b([01]?\d|2[0-3])[:.]([0-5]\d) ?h\b", texte or "")
+    if not m or not publie:
+        return None
+    utc = datetime.fromisoformat(publie).replace(tzinfo=None)
+    decalage = heure_madrid(utc) - utc  # heure de Madrid -> UTC (sans tzdata sous Windows)
+    return heure_madrid(utc).replace(hour=int(m[1]), minute=int(m[2]), second=0, microsecond=0) - decalage
+
+
+def noter_heure_tirage(con, texte, publie):
+    """Garde l'heure du tirage annoncée par le club : le visuel du club est cherché à partir d'elle (fenetre_tirage)."""
+    debut = heure_tirage(texte, publie)
+    con.execute("CREATE TABLE IF NOT EXISTS heures_tirage (debut TEXT PRIMARY KEY)")
+    if debut:
+        con.execute("INSERT OR IGNORE INTO heures_tirage VALUES (?)", (debut.isoformat(timespec="seconds"),))
+        con.commit()
+    return debut
+
+
 def fenetre_tirage(con, maintenant=maintenant):
-    """Début de la recherche du visuel du tirage : 1 h avant le post « 🚨 » du tirage (le club le sort souvent avant nous :
-    12:26 contre 12:30 pour sa page, le 4 déc.), tant que ce post a moins de 2 h. None sinon."""
+    """Début de la recherche du visuel du tirage, tant que le post « 🚨 » du tirage a moins de 2 h : l'heure du tirage
+    annoncée par le club le matin (13:00 à Madrid, visuel du club à 13:26, le 4 déc.), sinon 1 h avant notre post (le club
+    le sort souvent avant nous : 12:26 contre 12:30 pour sa page). Une heure annoncée après notre post (autre jour) est
+    ignorée. None sans post du tirage."""
     depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
     lignes = con.execute("SELECT p.envoye, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
                          " WHERE p.statut IN ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)).fetchall()
     envoi = next((r["envoye"] for r in lignes if est_tirage(r, r["tweet"])), None)
-    return datetime.fromisoformat(envoi) - timedelta(hours=1) if envoi else None
+    if not envoi:
+        return None
+    envoi = datetime.fromisoformat(envoi)
+    con.execute("CREATE TABLE IF NOT EXISTS heures_tirage (debut TEXT PRIMARY KEY)")
+    debut = con.execute("SELECT max(debut) FROM heures_tirage WHERE debut BETWEEN ? AND ?",
+                        ((envoi - timedelta(hours=12)).isoformat(timespec="seconds"), envoi.isoformat(timespec="seconds"))).fetchone()[0]
+    return datetime.fromisoformat(debut) if debut else envoi - timedelta(hours=1)
 
 
 def visuel_tirage(con):

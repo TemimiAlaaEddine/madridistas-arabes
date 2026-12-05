@@ -703,6 +703,11 @@ with tempfile.TemporaryDirectory() as tmp:
         texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🚨")]
         assert len(texte) == 1 and "media_ids" not in texte[0]["platforms"]["x"]["posts"][0], appels
         assert t.fenetre_tirage(con) is not None
+        _envoi = t.datetime.fromisoformat(con.execute("SELECT max(envoye) FROM posts WHERE tweet LIKE '🚨%'").fetchone()[0])
+        assert t.fenetre_tirage(con) == _envoi - t.timedelta(hours=1)  # heure du tirage inconnue : 1 h avant notre post
+        con.execute("INSERT INTO heures_tirage VALUES (?)", ((_envoi - t.timedelta(minutes=30)).isoformat(timespec="seconds"),))
+        con.execute("INSERT INTO heures_tirage VALUES (?)", ((_envoi + t.timedelta(hours=20)).isoformat(timespec="seconds"),))
+        assert t.fenetre_tirage(con) == (_envoi - t.timedelta(minutes=30)).replace(microsecond=0)  # annoncée par le club : à partir d'elle
         t.vers_typefully(con, {}, Path(tmp))
         visuel = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]
         assert len(visuel) == 1 and ("rival",) in vus
@@ -710,6 +715,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]) == 1  # une fois par tirage
     finally:
         t.visuel_convocation = lambda depuis, mots=None: None
+    _annonce = "El sorteo se celebrará en la sede de la RFEF a partir de las 13:00 h (en directo por Realmadrid TV)."
+    assert t.heure_tirage(_annonce, "2026-12-04T01:00:00") == t.datetime(2026, 12, 4, 12, 0)  # 13:00 à Madrid en hiver
+    assert t.heure_tirage(_annonce, "2026-07-04T06:00:00") == t.datetime(2026, 7, 4, 11, 0)  # heure d'été
+    assert t.heure_tirage("sorteo esta tarde", "2026-12-04T01:00:00") is None and t.heure_tirage(_annonce, None) is None
     assert t.du_mot("🆚 Nuestro rival será el @RealAvilaCF.", ("rival",))  # post du club, 4 déc.
     assert not t.du_mot("🤝 ¡Nuestros posibles rivales para los dieciseisavos de la Copa del Rey!", ("rival",))  # avant le tirage
     assert t.du_mot("📋✅ ¡Nuestro XI inicial!\n🆚 \n@RealSociedad\n\n👉 \n@UnicajaBanco", t.ONZE)  # post du club, 2 déc.
