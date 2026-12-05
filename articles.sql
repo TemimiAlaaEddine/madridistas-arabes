@@ -141,7 +141,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
 INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
-INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',3,24577,2761);
+INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',5,43773,5562);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14524,6 +14524,13 @@ INSERT INTO "articles" VALUES(1273,'2026-12-05T18:01:11','actus','مورينيو
 لكنّ المدرب لم يتجاهل ما قدّمه غولر، البالغ 21 عامًا، في تلك المباراة: هدف وتمريرتان حاسمتان. وقال إن اللاعب قدّم أداءً لا يُصدَّق، وإنه لا يحتاج إلى مديح مدربه ليدرك أهمية دوره داخل الملعب، فهو يعرف جيدًا أنه لعب بشكل ممتاز.
 
 وأضاف مورينيو: «لا يحتاج إلى تهنئتي ليعرف أنه لعب بشكل ممتاز».','Samuel Zemour','صامويل زيمور','Foot Mercato','fr','https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Real Madrid : José Mourinho répond sur le cas Arda Güler','info','["mourinho", "guler"]','','','','مورينيو يؤكد أن غولر لا يحتاج إلى تهنئته ليعرف أنه لعب بشكل ممتاز أمام ريال سوسيداد','[]','{"fr": "Mourinho sur Arda Güler : « Il n''a pas besoin de mes félicitations »", "en": "Mourinho on Arda Güler: \"He doesn''t need my congratulations\"", "es": "Mourinho sobre Arda Güler: «No necesita mis felicitaciones»"}','https://assets-fr.imgfoot.com/media/cache/1200x675/arda-guler.jpg','[]');
+INSERT INTO "articles" VALUES(1274,'2026-12-05T17:54:43','actus','إندريك يعود إلى القائمة، وكوناتي يُدَّخر لمواجهة أرسنال','مورينيو يستعيد المهاجم البرازيلي بعد ثلاث مباريات من الغياب، لكنه يُبقي المدافع الفرنسي في الراحة. عينه على لقاء الأربعاء في دوري الأبطال.','أعلن مدرب ريال مدريد جوزيه مورينيو عودة إندريك إلى قائمة مباراة أتلتيك بلباو، بحسب ما نقلت «آس». في المقابل سيغيب كوناتي عن مباراة الأحد في سان ماميس، لأن المدرب يريد استعادته لمواجهة أرسنال في دوري الأبطال يوم الأربعاء.
+
+غاب إندريك عن المباريات الثلاث الأخيرة أمام آيندهوفن وألافيس وريال سوسيداد، بسبب إصابة عضلية في عضلة الفخذ الداخلية بالساق اليسرى. أما كوناتي فهذه ثاني مباراة يفوّتها، إذ منعه ضغط زائد في عضلة الساق اليمنى من التدريب عشية مواجهة سوسيداد، والهدف أن يكون جاهزًا أمام أرسنال.
+
+ويبقى أسينسيو ورودريغو في غرفة العلاج، وهما مع كوناتي الغيابات الثلاثة التي يعاني منها مورينيو. وتضم القائمة 24 لاعبًا، ما يعني أن لاعبًا واحدًا سيتابع المباراة من المدرجات.
+
+والتغيير الآخر في القائمة هو بيلينغهام. سافر اللاعب إلى سان سيباستيان لكنه لم يجلس على دكة أنويتا، لأن استئناف النادي ضد طرده أمام ألافيس لم ينجح.','Mario de la Riva','ماريو دي لا ريفا','AS','es','https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','Endrick, sí; Konaté, aún no','info','["endrick", "konate", "bellingham", "mourinho", "asencio", "rodrygo"]','','','','مورينيو يعيد إندريك إلى قائمة بلباو ويُبقي كوناتي في الراحة استعدادًا لمواجهة أرسنال في دوري الأبطال.','[{"valeur": "24", "libelle": "لاعبًا في قائمة بلباو"}, {"valeur": "3", "libelle": "مباريات غابها إندريك"}]','{"fr": "Endrick de retour dans le groupe contre l''Athletic, Konaté ménagé pour Arsenal", "en": "Endrick back in the squad for Athletic, Konaté saved for Arsenal", "es": "Endrick vuelve a la convocatoria ante el Athletic y Konaté se reserva para el Arsenal"}','https://img.asmedia.epimg.net/resizer/v2/DNZSCESUIBEJJKPYFUJZG374DU.jpg?auth=d7bdc5c89ce3f11c1d63ac609ad94d034d115dd989b0e6937baa0880fa3b9ee2&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15464,6 +15471,7 @@ INSERT INTO "decisions" VALUES(909,'2026-12-05T18:01:32','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(910,'2026-12-05T18:01:32','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/carlos-espi-juega-62-minutos-real-madrid-marca-324-goles-por-cada-90-jugados_347497_102.html','Defensa Central','Carlos Espí juega el 6,2% de los minutos del Real Madrid y marca 3,24 goles por cada 90 jugados','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(911,'2026-12-05T18:01:32','PRE_MATCH_24H','https://defensacentral.com/baloncesto/pedro-martinez-ha-cambiado-ritmo-madrid-ataques-se-resuelven-en-menos-15-segundos_347507_102.html','Defensa Central','Pedro Martínez ha cambiado el ritmo del Madrid: los ataques se resuelven en menos de 15 segundos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(912,'2026-12-05T18:06:14','PRE_MATCH_24H','https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Foot Mercato','Real Madrid : José Mourinho répond sur le cas Arda Güler','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(913,'2026-12-05T18:11:19','PRE_MATCH_24H','https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','AS','Endrick, sí; Konaté, aún no','info',2,1,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -17327,6 +17335,7 @@ INSERT INTO "page_facebook" VALUES(1269,'2026-12-05T16:02:09','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1271,'2026-12-05T17:21:53','1443899325477551_122119810299544862');
 INSERT INTO "page_facebook" VALUES(1272,'2026-12-05T17:32:07','1443899325477551_122119814583544862');
 INSERT INTO "page_facebook" VALUES(1273,'2026-12-05T18:06:43','1443899325477551_122119827891544862');
+INSERT INTO "page_facebook" VALUES(1274,'2026-12-05T18:11:49','1443899325477551_122119829949544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40274,6 +40283,17 @@ INSERT INTO "posts" VALUES(1273,'🗣️ مورينيو | «أردا لاعب ك
 
 #غولر #ريال_مدريد','✍️ صامويل زيمور | Foot Mercato
 🔗 المصدر: https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','immédiat','2026-12-05T18:06:34','buffer:6b1452ac1c202fc1dc0d5d2c','2026-12-05T18:06:39');
+INSERT INTO "posts" VALUES(1274,'📝 القائمة | إندريك يعود وكوناتي ينتظر أرسنال
+
+مورينيو يضم 24 لاعبًا إلى سان ماميس، ما يعني أن لاعبًا واحدًا سيبقى في المدرجات.
+
+يعود إندريك بعد غيابه عن مباريات آيندهوفن وألافيس وريال سوسيداد، بسبب إصابة عضلية في الفخذ الداخلية اليسرى.
+
+لكن كوناتي لن يكون معهم، فمورينيو يدّخره لمواجهة أرسنال يوم الأربعاء في دوري الأبطال، بعد ضغط زائد في عضلة الساق اليمنى.
+
+▪️ الغائبون: كوناتي، أسينسيو، رودريغو
+
+#أتلتيك_بلباو_ريال_مدريد #الليغا',NULL,'bloqué : doublon : liste incomplète','2026-12-05T18:11:44','sans','2026-12-05T18:11:45');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -40282,6 +40302,7 @@ INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/een-de
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-ya-sabe-que-no-hay-opcion-a-su-salida-en-enero-del-real-madrid-f202612-n/','2026-12-04T19:41:23',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-despide-el-ano-el-madrid-f202612-n/','2026-12-05T06:41:39',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','2026-12-05T17:31:40',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','2026-12-05T18:11:20',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43426,4 +43447,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/siro-lopez-se-pr
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos-espi-juega-62-minutos-real-madrid-marca-324-goles-por-cada-90-jugados_347497_102.html','Carlos Espí juega el 6,2% de los minutos del Real Madrid y marca 3,24 goles por cada 90 jugados','2026-12-05T18:01:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-ha-cambiado-ritmo-madrid-ataques-se-resuelven-en-menos-15-segundos_347507_102.html','Pedro Martínez ha cambiado el ritmo del Madrid: los ataques se resuelven en menos de 15 segundos','2026-12-05T18:01:32');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Real Madrid : José Mourinho répond sur le cas Arda Güler','2026-12-05T18:06:34');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','Endrick, sí; Konaté, aún no','2026-12-05T18:11:44');
 COMMIT;
