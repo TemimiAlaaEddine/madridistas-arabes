@@ -16440,6 +16440,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b14357a13cbf2249902b0f2','https://twitter.
 INSERT INTO "liens_x" VALUES('12435311','https://x.com/ElMadridistAlaa/status/2129260767925113084','2026-12-05T17:05:04.677Z');
 INSERT INTO "liens_x" VALUES('buffer:6b14482c1835e1e9e9cb7d30','https://twitter.com/ElMadridistAlaa/status/2129264995619709171','2026-12-05T17:21:49');
 INSERT INTO "liens_x" VALUES('buffer:6b144a921835e1e9e9ccd49d','https://twitter.com/ElMadridistAlaa/status/2129267566736539801','2026-12-05T17:32:03');
+INSERT INTO "liens_x" VALUES('buffer:6b144b8e1c202fc1dc0945de','https://twitter.com/ElMadridistAlaa/status/2129268626125369453','2026-12-05T17:36:16');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -40321,11 +40322,12 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T17:21:24');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T17:36:13');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
 INSERT INTO "visuels_convocation" VALUES('2127815653956690367','12335282','2026-12-01T17:27:23');
+INSERT INTO "visuels_convocation" VALUES('2129267423345832434','buffer:6b144b8e1c202fc1dc0945de','2026-12-05T17:36:16');
 CREATE TABLE visuels_onze (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 CREATE TABLE visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
