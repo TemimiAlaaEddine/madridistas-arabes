@@ -142,6 +142,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
 INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',12,106091,6282);
+INSERT INTO "appels_claude" VALUES('2026-12-05T19','sonnet',1,5578,62);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15477,6 +15478,8 @@ INSERT INTO "decisions" VALUES(914,'2026-12-05T18:21:19','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(915,'2026-12-05T18:26:37','PRE_MATCH_24H','https://www.managingmadrid.com/116287/real-madrid-announce-squad-for-la-liga-match-against-athletic-bilbao','Managing Madrid','Real Madrid announce squad for La Liga match against Athletic Bilbao','info',1,0,2,2,1,3,'IGNORE','déjà publiée','garde',5);
 INSERT INTO "decisions" VALUES(916,'2026-12-05T18:36:02','PRE_MATCH_24H','https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','AS','Esto es Mourinho: increíble reflexión de Terzic antes de enfrentarse a él','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
 INSERT INTO "decisions" VALUES(917,'2026-12-05T18:56:09','PRE_MATCH_24H','https://www.footmercato.net/a4649357639792653859-fc-barcelone-celta-vigo-les-compositions-officielles','Foot Mercato','FC Barcelone - Celta Vigo : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(918,'2026-12-05T19:31:31','PRE_MATCH_24H','https://defensacentral.com/actualidad/valverde-suma-2-asistencias-es-defensa-mas-pases-gol-da-en-madrid-cucurella-dumfries-alexander-arnold-tienen_347481_102.html','Defensa Central','Valverde suma 2 asistencias y es el defensa que más pases de gol da en el Madrid: Cucurella, Dumfries y Alexander Arnold tienen una','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde',5);
+INSERT INTO "decisions" VALUES(919,'2026-12-05T19:31:31','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-no-da-segundas-oportunidades-captura-mas-72-rebotes-defensivos-entre-liga-euroliga_347513_102.html','Defensa Central','El Real Madrid no da segundas oportunidades: captura más del 72% de los rebotes defensivos entre Liga y Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43459,4 +43462,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116287/real-madrid-announce-squad-for-la-liga-match-against-athletic-bilbao','Real Madrid announce squad for La Liga match against Athletic Bilbao','2026-12-05T18:26:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','Esto es Mourinho: increíble reflexión de Terzic antes de enfrentarse a él','2026-12-05T18:36:09');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4649357639792653859-fc-barcelone-celta-vigo-les-compositions-officielles','FC Barcelone - Celta Vigo : les compositions officielles','2026-12-05T18:56:09');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-suma-2-asistencias-es-defensa-mas-pases-gol-da-en-madrid-cucurella-dumfries-alexander-arnold-tienen_347481_102.html','Valverde suma 2 asistencias y es el defensa que más pases de gol da en el Madrid: Cucurella, Dumfries y Alexander Arnold tienen una','2026-12-05T19:31:31');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-da-segundas-oportunidades-captura-mas-72-rebotes-defensivos-entre-liga-euroliga_347513_102.html','El Real Madrid no da segundas oportunidades: captura más del 72% de los rebotes defensivos entre Liga y Euroliga','2026-12-05T19:31:31');
 COMMIT;
