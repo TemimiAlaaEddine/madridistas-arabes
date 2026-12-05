@@ -131,7 +131,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T04','sonnet',1,4753,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T05','sonnet',1,4729,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',6,46949,7928);
-INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',5,41461,3204);
+INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',6,46392,3368);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15256,6 +15256,7 @@ INSERT INTO "decisions" VALUES(860,'2026-12-05T08:01:44','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(861,'2026-12-05T08:01:44','WEEK_MODE','https://defensacentral.com/actualidad/endrick-no-solo-ve-mbappe-como-competencia-espi-brahim-diomande-guler-vuelta-rodrygo-quitan-minutos_347475_102.html','Defensa Central','Endrick no solo ve a Mbappé como competencia: Espí, Brahim, Diomande, Güler y la vuelta de Rodrygo le quitan minutos','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(862,'2026-12-05T08:11:10','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Madrid CF (site officiel)','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL);
 INSERT INTO "decisions" VALUES(863,'2026-12-05T08:21:09','WEEK_MODE','https://turkish-football.com/arda-guler-leads-real-madrid-rout-as-turkeys-european-contingent-shines-across-top-leagues/','Turkish Football','Arda Güler Leads Real Madrid Rout as Turkey’s European Contingent Shines Across Top Leagues','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(864,'2026-12-05T08:26:09','WEEK_MODE','https://www.footmercato.net/a6351245016444337112-barca-la-grosse-punchline-de-deco-sur-le-real-madrid','Foot Mercato','Barça : la grosse punchline de Deco sur le Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15362,6 +15363,7 @@ INSERT INTO "faits" VALUES(94,1196,'2026-12-03T08:31:59','Le 2 décembre 2026, l
 INSERT INTO "faits" VALUES(95,1204,'2026-12-03T10:46:30','Real Sociedad 0-4 Real Madrid en Liga : Camavinga a marqué l''un des quatre buts.');
 INSERT INTO "faits" VALUES(96,1235,'2026-12-04T10:56:38','Federico Valverde a prolongé officiellement son contrat avec le Real Madrid jusqu''au 30 juin 2031 (décembre 2026).');
 INSERT INTO "faits" VALUES(97,1237,'2026-12-04T11:12:10','Le 4 décembre 2026, le Real Madrid a officialisé la prolongation de contrat de Valverde jusqu''au 30 juin 2031.');
+CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -42942,4 +42944,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-no-solo-ve-mbappe-como-competencia-espi-brahim-diomande-guler-vuelta-rodrygo-quitan-minutos_347475_102.html','Endrick no solo ve a Mbappé como competencia: Espí, Brahim, Diomande, Güler y la vuelta de Rodrygo le quitan minutos','2026-12-05T08:01:44');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','2026-12-05T08:11:30');
 INSERT INTO "vus" VALUES('https://turkish-football.com/arda-guler-leads-real-madrid-rout-as-turkeys-european-contingent-shines-across-top-leagues/','Arda Güler Leads Real Madrid Rout as Turkey’s European Contingent Shines Across Top Leagues','2026-12-05T08:21:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6351245016444337112-barca-la-grosse-punchline-de-deco-sur-le-real-madrid','Barça : la grosse punchline de Deco sur le Real Madrid','2026-12-05T08:26:09');
 COMMIT;
