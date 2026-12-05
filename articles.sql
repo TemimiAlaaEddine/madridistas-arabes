@@ -127,6 +127,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-04T19','sonnet',7,65518,8011);
 INSERT INTO "appels_claude" VALUES('2026-12-04T20','sonnet',2,21526,3183);
 INSERT INTO "appels_claude" VALUES('2026-12-04T23','sonnet',8,69649,9691);
 INSERT INTO "appels_claude" VALUES('2026-12-05T00','sonnet',2,18659,3353);
+INSERT INTO "appels_claude" VALUES('2026-12-05T04','sonnet',1,4753,62);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15205,6 +15206,7 @@ INSERT INTO "decisions" VALUES(841,'2026-12-04T23:01:46','WEEK_MODE','https://ww
 INSERT INTO "decisions" VALUES(842,'2026-12-04T23:21:10','WEEK_MODE','https://as.com/futbol/fotorrelato/las-alegrias-del-sorteo-de-copa-f202612-f/','AS','Las alegrías del sorteo de Copa',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(843,'2026-12-04T23:41:53','WEEK_MODE','https://cadenaser.com/nacional/2026/12/04/manel-menendez-sobre-mourinho-cada-uno-tiene-su-forma-de-ser-y-muchas-veces-tiene-razon-cadena-ser/','Cadena SER','Manel Menéndez, sobre Mourinho: "Cada uno tiene su forma de ser y muchas veces tiene razón"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(844,'2026-12-05T00:51:10','WEEK_MODE','https://www.abc.es/deportes/real-madrid/nueva-vida-eladio-parames-famoso-portavoz-mourinho-20261128012040-nt.html','ABC','Encontrando a Eladio Paramés, el polémico exportavoz de Mourinho: «Nos metíamos con todo el mundo«','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(845,'2026-12-05T04:11:20','WEEK_MODE','https://www.managingmadrid.com/kiyans-observations/116262/five-bullet-points-from-real-madrids-win-over-real-sociedad','Managing Madrid','Five Bullet Points From Real Madrid’s Win Over Real Sociedad','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',4);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42778,4 +42780,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/04/be
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/las-alegrias-del-sorteo-de-copa-f202612-f/','Las alegrías del sorteo de Copa','2026-12-04T23:21:10');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/04/manel-menendez-sobre-mourinho-cada-uno-tiene-su-forma-de-ser-y-muchas-veces-tiene-razon-cadena-ser/','Manel Menéndez, sobre Mourinho: "Cada uno tiene su forma de ser y muchas veces tiene razón"','2026-12-04T23:42:21');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/nueva-vida-eladio-parames-famoso-portavoz-mourinho-20261128012040-nt.html','Encontrando a Eladio Paramés, el polémico exportavoz de Mourinho: «Nos metíamos con todo el mundo«','2026-12-05T00:51:36');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/kiyans-observations/116262/five-bullet-points-from-real-madrids-win-over-real-sociedad','Five Bullet Points From Real Madrid’s Win Over Real Sociedad','2026-12-05T04:11:20');
 COMMIT;
