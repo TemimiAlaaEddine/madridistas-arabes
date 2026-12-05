@@ -141,7 +141,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
 INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
-INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',9,81811,5988);
+INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',11,100580,6278);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15474,6 +15474,7 @@ INSERT INTO "decisions" VALUES(912,'2026-12-05T18:06:14','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(913,'2026-12-05T18:11:19','PRE_MATCH_24H','https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','AS','Endrick, sí; Konaté, aún no','info',2,1,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6);
 INSERT INTO "decisions" VALUES(914,'2026-12-05T18:21:19','PRE_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-n-envisage-pas-de-vendre-de-joueurs-en-janvier/20247046#at_medium=RSS_feeds','L''Equipe','Mourinho n''envisage pas de vendre de joueurs en janvier','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(915,'2026-12-05T18:26:37','PRE_MATCH_24H','https://www.managingmadrid.com/116287/real-madrid-announce-squad-for-la-liga-match-against-athletic-bilbao','Managing Madrid','Real Madrid announce squad for La Liga match against Athletic Bilbao','info',1,0,2,2,1,3,'IGNORE','déjà publiée','garde',5);
+INSERT INTO "decisions" VALUES(916,'2026-12-05T18:36:02','PRE_MATCH_24H','https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','AS','Esto es Mourinho: increíble reflexión de Terzic antes de enfrentarse a él','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -40306,6 +40307,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-despide-el-
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','2026-12-05T17:31:40',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','2026-12-05T18:11:20',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-n-envisage-pas-de-vendre-de-joueurs-en-janvier/20247046#at_medium=RSS_feeds','2026-12-05T18:21:19',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','2026-12-05T18:36:03',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43453,4 +43455,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a539596316028591181-real-m
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','Endrick, sí; Konaté, aún no','2026-12-05T18:11:44');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-n-envisage-pas-de-vendre-de-joueurs-en-janvier/20247046#at_medium=RSS_feeds','Mourinho n''envisage pas de vendre de joueurs en janvier','2026-12-05T18:21:23');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116287/real-madrid-announce-squad-for-la-liga-match-against-athletic-bilbao','Real Madrid announce squad for La Liga match against Athletic Bilbao','2026-12-05T18:26:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','Esto es Mourinho: increíble reflexión de Terzic antes de enfrentarse a él','2026-12-05T18:36:09');
 COMMIT;
