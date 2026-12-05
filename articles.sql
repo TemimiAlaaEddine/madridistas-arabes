@@ -133,7 +133,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',6,46949,7928);
 INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',7,51474,3422);
 INSERT INTO "appels_claude" VALUES('2026-12-05T09','sonnet',2,9899,183);
-INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',1,4985,4);
+INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',3,24029,3147);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14358,6 +14358,11 @@ INSERT INTO "articles" VALUES(1259,'2026-12-04T12:30:14','actus','ريال مد�
 افتُتح ملعب أبيلا في 12 أكتوبر 1976، وتبلغ سعته نحو 6000 متفرج. وهذه ستكون أول مواجهة بين الفريقين.
 
 وعلّق إيميليو بوتراغينيو، مدير العلاقات المؤسسية في النادي، على القرعة قائلًا إن الفريق سيذهب «بأقصى احترام والتركيز اللازم للفوز»، وتوقع أن تكون المباراة احتفالًا في المدينة، مع الحذر من دافع الخصم.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','Real Ávila-Real Madrid en los dieciseisavos de final de la Copa del Rey','info','[]','','','','ريال مدريد يواجه ريال أبيلا في دور الـ32 من كأس الملك يومي 16 أو 17 ديسمبر على ملعب الخصم','[{"valeur": "6000", "libelle": "سعة ملعب أبيلا تقريبًا"}, {"valeur": "1923", "libelle": "سنة تأسيس ريال أبيلا"}, {"valeur": "17", "libelle": "مركز أبيلا في مجموعته"}]','{"fr": "Le Real Madrid affrontera le Real Ávila en seizièmes de finale de la Coupe du Roi", "en": "Real Madrid to face Real Ávila in the Copa del Rey round of 32", "es": "El Real Madrid se medirá al Real Ávila en los dieciseisavos de la Copa del Rey"}','https://assets.realmadrid.com/is/image/realmadrid/ND-SORTEO-COPA-DEL-REY-01?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1260,'2026-12-05T10:02:06','debats','شهرة بيلينغهام لا تكفي لاحتكار اسم «جود» تجاريًا','خسر نجم الميرينغي جولة قانونية في بروكسل، والسؤال الذي يطرحها: إلى أي حدّ تحمي الشهرة الاسم الأول للاعب؟ الإجابة تبدو أضيق مما يتصوره كثيرون.','يستطيع بيلينغهام أن يبيع ملايين القمصان ويظهر في حملات إعلانية ضخمة، لكن شهرته لا تمنع الآخرين تلقائيًا من الاستثمار في اسمه الأول. هذا ما يطرحه ناتشو لابارغا في «ماركا» بعد قرار مكتب الاتحاد الأوروبي للملكية الفكرية برفض اعتراض شركة «Bello&Bello Ltd» البريطانية، التي تدير مصالح اللاعب التجارية، على تسجيل علامة تضم كلمة «Jude». القرار صدر في 25 نوفمبر، ويسمح لطلب التسجيل بمواصلة مساره لحقائب ومنتجات جلدية وأحذية وإكسسوارات.
+
+حجة المكتب، كما يعرضها الكاتب، أن الجمهور يقرأ «Jude» اسمًا أول، بينما يحدد «Bellingham» شخصًا بعينه ويملك قوة تمييز أكبر. ولم تغيّر الشهرة هذه القناعة، فمعرفة الملايين باللاعب لا تعني أن يربطوا كل منتج يحمل «Jude» به. وتملك شركة اللاعب منذ نوفمبر 2023 علامة أوروبية تحمي اسمه الكامل في قطاعات واسعة، لكنها لا تمنحه احتكار الاسم الأول.
+
+مع ذلك، لا يرى لابارغا في القرار ضوءًا أخضر مفتوحًا. فالمكتب بحث فقط في إمكانية منع هذا التسجيل بعينه. ويختلف الوضع لو ظهر الاسم مع صورة ظلية للاعب أو إشارة إلى ريال مدريد توحي بمنتج رسمي. وتحذر المحامية ماريا دولوريس غارايالدي من «بيكر ماكنزي» من أن تسجيل علامة لا يعني استخدامها بحرية إذا أوحى ذلك بصلة باللاعب.','NACHO LABARGA','ناتشو لابارغا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','Bellingham y la batalla por ''Jude'': el negocio de un nombre que no le pertenece en exclusiva','info','["bellingham"]','','','','شهرة بيلينغهام لا تمنح احتكار اسمه الأول، فالمكتب الأوروبي يرى أن اللقب «Bellingham» هو ما يحدد الشخص','[]','{"fr": "Bellingham perd une manche : son prénom « Jude » n''est pas sa propriété exclusive", "en": "Bellingham loses a round: his first name ''Jude'' is not exclusively his", "es": "Bellingham pierde un asalto: el nombre ''Jude'' no le pertenece en exclusiva"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/04/6b132255d01f3.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html','2026-12-04T16:41:13','{"cle": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html", "titre": "Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro", "resume": "La inteligencia artificial, las retransmisiones personalizadas y la irrupción de plataformas como Netflix, Amazon o YouTube revolucionan el negocio audiovisual del deporte  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html", "auteur": "NACHO LABARGA", "texte_flux": "La inteligencia artificial, las retransmisiones personalizadas y la irrupción de plataformas como Netflix, Amazon o YouTube revolucionan el negocio audiovisual del deporte  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/04/17964022121043.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-04T16:37:08", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 0, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "score": 3}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/','2026-12-04T16:52:02','{"cle": "https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/", "titre": "Ponga un uruguayo en su vida", "resume": "Son tipos con casta gestual y espíritu competitivo indomable. Ganadores genéticos. Por eso, la renovación de Valverde hasta 2031 es una gran noticia.", "source": "AS - Opinion", "lien": "https://as.com/opinion/ponga-un-uruguayo-en-su-vida-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "Son tipos con casta gestual y espíritu competitivo indomable. Ganadores genéticos. Por eso, la renovación de Valverde hasta 2031 es una gran noticia.", "image": "https://img.asmedia.epimg.net/resizer/v2/WVWPUDOHYZAYNMZRHRIENZSASA.JPG?auth=5453b1b5bde6205a93a7009965831cf4bf6d12ba6776978f7ce44bda48fe2230", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-04T16:43:57", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "score": 4}}');
@@ -15268,6 +15273,7 @@ INSERT INTO "decisions" VALUES(867,'2026-12-05T09:01:45','WEEK_MODE','https://as
 INSERT INTO "decisions" VALUES(868,'2026-12-05T09:01:45','WEEK_MODE','https://defensacentral.com/actualidad/ni-guler-ni-bernardo-silva-ni-brahim-mourinho-busca-formula-juntar-vinicius-diomande_347479_102.html','Defensa Central','Ni Güler, ni Bernardo Silva ni Brahim: Mourinho busca la fórmula para juntar a Vinicius y Diomande','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(869,'2026-12-05T09:11:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','Defensa Central','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(870,'2026-12-05T10:01:28','WEEK_MODE','https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Voetbal International','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(871,'2026-12-05T10:06:11','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','Marca','Bellingham y la batalla por ''Jude'': el negocio de un nombre que no le pertenece en exclusiva','info',1,3,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16242,6 +16248,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b13b2667dfe7571aa36c569','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b13b725a9e9f3efc00de874','https://twitter.com/ElMadridistAlaa/status/2129109274047447161','2026-12-05T07:03:03');
 INSERT INTO "liens_x" VALUES('buffer:6b13c17deaa13026b64e7436','https://twitter.com/ElMadridistAlaa/status/2129120380455399870','2026-12-05T07:47:10');
 INSERT INTO "liens_x" VALUES('buffer:6b13c733791eaf0af2653f65','https://twitter.com/ElMadridistAlaa/status/2129126510929834324','2026-12-05T08:11:33');
+INSERT INTO "liens_x" VALUES('buffer:6b13e269d04dd1d045f22495','https://twitter.com/ElMadridistAlaa/status/2129155729462370442','2026-12-05T10:07:39');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17102,6 +17109,7 @@ INSERT INTO "page_facebook" VALUES(1256,'2026-12-05T06:42:51','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1257,'2026-12-05T07:03:13','1443899325477551_122119635549544862');
 INSERT INTO "page_facebook" VALUES(1258,'2026-12-05T07:47:15','1443899325477551_122119643181544862');
 INSERT INTO "page_facebook" VALUES(1259,'2026-12-05T08:11:36','1443899325477551_122119649751544862');
+INSERT INTO "page_facebook" VALUES(1260,'2026-12-05T10:07:45','1443899325477551_122119681827544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -39854,6 +39862,20 @@ INSERT INTO "posts" VALUES(1259,'🚨 عاجل | الموقع الرسمي لل�
 
 #ريال_أبيلا_ريال_مدريد #كأس_الملك','📰 Real Madrid CF (site officiel)
 🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026','immédiat','2026-12-05T08:11:30','buffer:6b13c733791eaf0af2653f65','2026-12-05T08:11:33');
+INSERT INTO "posts" VALUES(1260,'🔥 نقاش | ناتشو لابارغا - ماركا | هل تكفي شهرة بيلينغهام لاحتكار اسم «جود»؟
+
+خسرت شركة اللاعب اعتراضها أمام مكتب الملكية الفكرية الأوروبي على علامة تحمل كلمة «Jude». القرار صدر في 25 نوفمبر.
+
+يشرح لابارغا أن المكتب يقرأ «Jude» اسمًا أول، بينما يعرّف «Bellingham» شخصًا بعينه ويملك قوة تمييز أكبر. وحتى شهرة اللاعب لم تغيّر هذه القناعة.
+
+لكن شركة اللاعب تملك منذ نوفمبر 2023 علامة أوروبية تحمي اسمه الكامل في قطاعات واسعة، منها العطور والملابس والأحذية. هذه الحماية لا تعني احتكار الاسم الأول.
+
+في المقابل، لا يعتبر لابارغا القرار ضوءًا أخضر مفتوحًا. فالمكتب فحص هذا التسجيل بعينه فقط، والوضع يختلف لو ظهر الاسم مع صورة ظلية للاعب أو إشارة إلى ريال مدريد توحي بمنتج رسمي.
+
+وتحذر المحامية ماريا دولوريس غارايالدي من أن تسجيل علامة لا يعني استخدامها بحرية إذا أوحى ذلك بصلة باللاعب.
+
+ما رأيكم؟ 👇','✍️ ناتشو لابارغا | Marca
+🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','immédiat','2026-12-05T10:06:36','buffer:6b13e269d04dd1d045f22495','2026-12-05T10:07:39');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -39927,8 +39949,8 @@ INSERT INTO "unes" VALUES('2026-12-04','as','[{"es": "EL MADRID, DE PRINCIPIO A 
 INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real Madrid blinda a su capitán: el uruguayo amplía dos años un contrato que finalizaba en 2029", "ar": "فالفيردي 2031. ريال مدريد يحصّن قائده: اللاعب الأوروغواياني يمدد عقده عامين، وكان سينتهي في 2029", "fr": "VALVERDE 2031. Le Real Madrid verrouille son capitaine : l''Uruguayen prolonge de deux ans un contrat qui se terminait en 2029", "en": "VALVERDE 2031. Real Madrid secure their captain: the Uruguayan extends his contract, which was due to expire in 2029, by two years"}]','buffer:6b1346c27dfe7571aa090577','122119558293544862');
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T09:51:02');
-INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T09:52:23');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T10:06:36');
+INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42962,4 +42984,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/camavinga-eleva-el-tono-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-guler-ni-bernardo-silva-ni-brahim-mourinho-busca-formula-juntar-vinicius-diomande_347479_102.html','Ni Güler, ni Bernardo Silva ni Brahim: Mourinho busca la fórmula para juntar a Vinicius y Diomande','2026-12-05T09:01:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','2026-12-05T09:11:10');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun','2026-12-05T10:01:28');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','Bellingham y la batalla por ''Jude'': el negocio de un nombre que no le pertenece en exclusiva','2026-12-05T10:06:36');
 COMMIT;
