@@ -140,7 +140,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
-INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',6,56934,6868);
+INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15451,6 +15451,7 @@ INSERT INTO "decisions" VALUES(904,'2026-12-05T17:21:10','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(905,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Real Madrid CF (site officiel)','Convocatoria del Real Madrid frente al Athletic Club','info',2,1,2,3,1,1,'PUBLISH','site du club','garde',6);
 INSERT INTO "decisions" VALUES(906,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','L''Equipe','Mourinho répond sèchement à Deco','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(907,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds','L''Equipe','Avant d''affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l''ancien Parisien Ibrahim Mbaye',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(908,'2026-12-05T17:41:45','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-mourinho-convoca-endrick-deja-fuera-konate-rodrygo-asencio-bilbao_347510_102.html','Defensa Central','Oficial: Mourinho convoca a Endrick y deja fuera a Konaté, Rodrygo y Asencio para Bilbao',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43394,4 +43395,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-estrenaba-nuevas
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds','Avant d''affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l''ancien Parisien Ibrahim Mbaye','2026-12-05T17:31:40');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Convocatoria del Real Madrid frente al Athletic Club','2026-12-05T17:31:58');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','Mourinho répond sèchement à Deco','2026-12-05T17:31:58');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-mourinho-convoca-endrick-deja-fuera-konate-rodrygo-asencio-bilbao_347510_102.html','Oficial: Mourinho convoca a Endrick y deja fuera a Konaté, Rodrygo y Asencio para Bilbao','2026-12-05T17:41:45');
 COMMIT;
