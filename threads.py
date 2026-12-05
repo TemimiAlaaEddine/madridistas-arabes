@@ -496,43 +496,87 @@ def heure_montreal(utc):
     return utc - timedelta(hours=4 if dimanche(3, 2, 7) <= utc < dimanche(11, 1, 6) else 5)
 
 
-def resume_du_jour(con, utc=None):
-    """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : au premier passage entre minuit et 3 h (heure de Madrid), les 3 sujets de la veille, choisis
-    par Claude parmi les articles du site, publiés tout de suite dans Typefully (pas de lien). Une fois par jour."""
+PROMPT_DIVERS = """Tu prépares pour le compte X « المدريديستا علاء » la rubrique « على هامش اليوم » du {jour} : les petites
+nouvelles de la journée (coulisses, anecdotes, petites déclarations, rumeurs secondaires) qui ne sont pas parties seules. Ce sont
+nos propres tweets, liste plus bas.
+Un seul tweet long en arabe (X Premium) :
+- Début : « 📎 على هامش اليوم | » suivi de la date en arabe (ex. 17 نوفمبر), puis une ligne vide.
+- Puis une ligne par nouvelle, séparées par une ligne vide : « ▪️ » puis le fait en une phrase courte, et la source entre parenthèses
+  en fin de ligne : (ماركا) ; sans source pour une déclaration. Toutes les nouvelles de la liste, un même fait une seule fois.
+- Dernière ligne : « #ريال_مدريد ».
+Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent de la liste.
+Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]
+
+ARTICLES
+{articles}
+"""
+REGROUPABLES = ("📰", "📊", "🎤", "🔄", "🏟")  # étiquettes des petites nouvelles ; jamais 🚨 ✅ 🏥 💪 🗣️ 📝 📋 🎙️
+
+
+def a_regrouper(con, t, tweet, nouvelle, motifs):
+    """Petite nouvelle (note du tri <= "seuil_divers", 4 par défaut) : pas de post seul, elle attend « على هامش اليوم »."""
+    if not nouvelle or motifs or est_officiel(t) or not tweet.lstrip().startswith(REGROUPABLES):
+        return False
+    try:
+        note = con.execute("SELECT score FROM decisions WHERE lien = ? ORDER BY date DESC LIMIT 1", (t["lien"],)).fetchone()
+    except sqlite3.OperationalError:  # base sans décisions du tri (neuve) : la nouvelle part seule
+        return False
+    return bool(note and note[0] is not None and note[0] <= CONFIG.get("seuil_divers", 4))
+
+
+def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
+    """Tweet du jour qui regroupe des sujets de la veille (« 📌 حصاد », « 📎 على هامش اليوم ») : au premier passage entre minuit et
+    3 h (heure de Madrid), rédigé par Claude à partir de blocs(debut, fin), publié tout de suite (pas de lien). Une fois par jour."""
     utc = utc or maintenant()
     madrid = heure_madrid(utc)
     if madrid.hour >= 3 or not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         return 0
     jour = (madrid - timedelta(days=1)).date().isoformat()
-    con.execute("CREATE TABLE IF NOT EXISTS resumes (jour TEXT PRIMARY KEY, typefully TEXT)")
-    if con.execute("SELECT 1 FROM resumes WHERE jour = ?", (jour,)).fetchone():
+    con.execute(f"CREATE TABLE IF NOT EXISTS {table} (jour TEXT PRIMARY KEY, typefully TEXT)")
+    if con.execute(f"SELECT 1 FROM {table} WHERE jour = ?", (jour,)).fetchone():
         return 0
     # shortcut: les jours de changement d'heure, la fenêtre de la veille est décalée d'une heure ; sans effet sur le choix des sujets
     debut = datetime.fromisoformat(jour) - (madrid - utc)
-    arts = con.execute("SELECT * FROM articles WHERE date >= ? AND date < ? ORDER BY date",
-                       (debut.isoformat(timespec="seconds"), (debut + timedelta(days=1)).isoformat(timespec="seconds"))).fetchall()
-    if not arts:
-        con.execute("INSERT INTO resumes VALUES (?, 'vide')", (jour,))
+    lignes = blocs(debut.isoformat(timespec="seconds"), (debut + timedelta(days=1)).isoformat(timespec="seconds"))
+    if not lignes:
+        con.execute(f"INSERT INTO {table} VALUES (?, 'vide')", (jour,))
         con.commit()
         return 0
-    blocs = [f"- [{a['section']}, {'information' if a['section'] == 'actus' or a['mode'] == 'info' else 'opinion'}] {a['titre']} : {a['chapeau']}"
-             f" (média : {a['journal']} ; auteur : {a['auteur_ar'] or a['auteur'] or 'non signé'})" for a in arts]
     try:
-        r = extraire_json(appeler_claude(PROMPT_RESUME.format(jour=jour, articles="\n".join(blocs)), CONFIG.get("modele_redaction", "sonnet")))
+        r = extraire_json(appeler_claude(prompt.format(jour=jour, articles="\n".join(lignes)), CONFIG.get("modele_redaction", "sonnet")))
         tweet = tags_a_la_fin(r[0].strip())
-        if not 2 <= tweet.count("▪️") <= 5 or longueur(tweet) > LIMITE_LONG:
-            raise ValueError(f"résumé inutilisable ({tweet.count('▪️')} sujets)")
+        if not sujets[0] <= tweet.count("▪️") <= sujets[1] or longueur(tweet) > LIMITE_LONG:
+            raise ValueError(f"{sante} inutilisable ({tweet.count('▪️')} sujets)")
         ident = publier_x("resume", tweet, con=con, typefully=lambda: typefully_api("drafts", {
-            "draft_title": f"حصاد ريال مدريد {jour}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
+            "draft_title": f"{nom} {jour}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
     except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
         raison = detail(err)
-        print(f"  ! résumé du jour : envoi impossible ({err}) {raison}, repris au prochain passage")
-        noter(con, "Résumé du jour", f"{err} {raison}")
+        print(f"  ! {sante} : envoi impossible ({err}) {raison}, repris au prochain passage")
+        noter(con, sante, f"{err} {raison}")
         return 0
-    con.execute("INSERT INTO resumes VALUES (?, ?)", (jour, ident))
+    con.execute(f"INSERT INTO {table} VALUES (?, ?)", (jour, ident))
     con.commit()
-    noter(con, "Résumé du jour")
+    noter(con, sante)
     return 1
+
+
+def resume_du_jour(con, utc=None):
+    """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : les 3 sujets de la veille,
+    choisis par Claude parmi les articles du site."""
+    def blocs(de, a):
+        return [f"- [{x['section']}, {'information' if x['section'] == 'actus' or x['mode'] == 'info' else 'opinion'}] {x['titre']} : {x['chapeau']}"
+                f" (média : {x['journal']} ; auteur : {x['auteur_ar'] or x['auteur'] or 'non signé'})"
+                for x in con.execute("SELECT * FROM articles WHERE date >= ? AND date < ? ORDER BY date", (de, a)).fetchall()]
+    return regroupement(con, utc, "resumes", "حصاد ريال مدريد", "Résumé du jour", PROMPT_RESUME, (2, 5), blocs)
+
+
+def divers_du_jour(con, utc=None):
+    """« 📎 على هامش اليوم » : les petites nouvelles de la veille mises de côté par a_regrouper (choix du 5 déc.), après minuit
+    comme le « حصاد »."""
+    def blocs(de, a):
+        return [f"- {tw}" for (tw,) in con.execute("SELECT tweet FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ?"
+                                                   " ORDER BY envoye", (de, a)).fetchall()]
+    return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 20), blocs)
 
 
 UNES = (("marca", "Marca", "ماركا"), ("as", "AS", "آس"))  # code kiosko.net, nom, nom arabe
@@ -1064,6 +1108,12 @@ def vers_typefully(con, couvertures, dossier_couv):
         if doublon:  # confirmé par Claude : pas de brouillon à supprimer à la main
             print(f"  Typefully : article {t['article_id']} écarté ({doublon})")
             ecarter(con, t["article_id"], doublon)
+            continue
+        if a_regrouper(con, t, tweet, nouvelle, motifs):  # compte comme publiée : la même nouvelle d'un autre média est un doublon
+            con.execute("UPDATE posts SET typefully = 'regroupé', statut = 'regroupé', envoye = ? WHERE article_id = ?",
+                        (maintenant().isoformat(timespec="seconds"), t["article_id"]))
+            con.commit()
+            print(f"  Typefully : article {t['article_id']} gardé pour « على هامش اليوم »")
             continue
         terrain = None  # composition officielle : le texte part avec l'image des titulaires à leur place (onze.py, choix du 4 déc.)
         if est_onze(tweet) and not motifs:

@@ -306,6 +306,37 @@ finally:
 con.close()
 print("OK résumé du jour")
 
+# « 📎 على هامش اليوم » (5 déc.) : petite nouvelle (note <= 4, étiquette de nouvelle) gardée pour le regroupement d'après minuit
+con = sqlite3.connect(":memory:")
+con.row_factory = sqlite3.Row
+con.execute("CREATE TABLE decisions (date TEXT, lien TEXT, score INTEGER)")
+con.executemany("INSERT INTO decisions VALUES ('2026-12-04T10:00:00', ?, ?)", [("https://a/petite", 3), ("https://a/grande", 6), ("https://www.realmadrid.com/x", 3)])
+assert t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ماغو بوب في برنابيو", True, [])
+assert not t.a_regrouper(con, {"lien": "https://a/grande"}, "📰 خبر | آس | ...", True, [])  # note 6 : part seule
+assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🏥 إصابة | آس | ...", True, [])  # blessure : toujours seule
+assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🗣️ ريال أبيلا | ...", True, [])  # déclaration autour d'un match
+assert not t.a_regrouper(con, {"lien": "https://www.realmadrid.com/x"}, "📰 خبر | ريال مدريد | ...", True, [])  # site du club
+assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", False, [])  # opinion
+assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", True, ["doublon"])
+assert not t.a_regrouper(con, {"lien": "https://a/inconnue"}, "📰 خبر | ماركا | ...", True, [])  # pas de note : part seule
+con.execute("CREATE TABLE posts (tweet TEXT, statut TEXT, envoye TEXT)")
+con.executemany("INSERT INTO posts VALUES (?, ?, ?)", [("📰 ماغو بوب", "regroupé", "2026-12-04T19:00:00"), ("📊 735 ألف", "regroupé", "2026-12-04T15:00:00"),
+                                                     ("📰 عاجل", "immédiat", "2026-12-04T12:00:00"), ("📰 أمس", "regroupé", "2026-12-03T12:00:00")])
+prompts, envois = [], []
+try:
+    t.appeler_claude = lambda p, *a: (prompts.append(p), '["📎 على هامش اليوم | 4 ديسمبر\\n\\n▪️ رقم (ديفينسا سنترال)\\n\\n▪️ ساحر (ديفينسا سنترال)\\n\\n#ريال_مدريد"]')[1]
+    t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 8})[1]
+    t.reglage = lambda cle: "k"
+    assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 10)) == 1  # 0 h 10 à Madrid : petites nouvelles du 4
+    assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 20)) == 0 and len(envois) == 1  # une seule fois
+finally:
+    t.appeler_claude, t.typefully_api, t.reglage = vrai
+assert "ماغو بوب" in prompts[0] and "735" in prompts[0] and "عاجل" not in prompts[0] and "أمس" not in prompts[0]
+assert prompts[0].index("735") < prompts[0].index("ماغو بوب")  # dans l'ordre de la journée
+assert envois[0]["platforms"]["x"]["posts"][0]["text"].startswith("📎 على هامش اليوم | 4 ديسمبر")
+con.close()
+print("OK على هامش اليوم")
+
 # unes Marca / AS : une publication par journal sur X et Facebook, une sans le Real ignorée, rien en double au passage suivant
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row

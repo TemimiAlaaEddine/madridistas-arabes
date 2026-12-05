@@ -242,9 +242,10 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
     sauf = "".join(f" AND coalesce(tweet, '') NOT LIKE '{p}%'" for c, p in PREFIXES_BUFFER.items() if c in buffer)
     if "nouvelle" in buffer:  # nouvelle publiée tout de suite = celle que Buffer prend (threads.publier_x)
         sauf += " AND statut != 'immédiat'"
+    sauf += " AND statut != 'regroupé'"  # dans « على هامش اليوم », compté avec le résumé
     n = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND envoye < ? AND NOT {OPINION}{sauf}", (de, a)).fetchone()[0]
-    for table, col, cat in (("unes", "x", "une"), ("resumes", "typefully", "resume")):
-        if cat not in buffer:
+    for table, col, cat in (("unes", "x", "une"), ("resumes", "typefully", "resume"), ("divers", "typefully", "resume")):
+        if cat not in buffer and con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             n += con.execute(f"SELECT count(*) FROM {table} WHERE jour = ? AND {col} IS NOT NULL AND {col} NOT IN ('sans', 'vide', 'avant')",
                              (jour,)).fetchone()[0]
     if "direct" not in buffer:
