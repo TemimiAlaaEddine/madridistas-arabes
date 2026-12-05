@@ -137,7 +137,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',5,43192,3559);
 INSERT INTO "appels_claude" VALUES('2026-12-05T11','sonnet',3,24043,2624);
 INSERT INTO "appels_claude" VALUES('2026-12-05T12','sonnet',2,10060,258);
 INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
-INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',6,50168,7927);
+INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15357,6 +15357,7 @@ INSERT INTO "decisions" VALUES(885,'2026-12-05T14:01:38','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(886,'2026-12-05T14:31:36','WEEK_MODE','https://cadenaser.com/euskadi/2026/12/05/va-a-ser-un-partido-lleno-de-retos-terzic-pide-maximo-rendimiento-al-athletic-frente-al-real-madrid-radio-bilbao/','Cadena SER','"Va a ser un partido lleno de retos": Terzic pide máximo rendimiento al Athletic frente al Real Madrid','conference',1,1,1,1,1,2,'PUBLISH','conférence','garde',3);
 INSERT INTO "decisions" VALUES(887,'2026-12-05T14:46:32','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-rueda-de-prensa-05-12-2026','Real Madrid CF (site officiel)','Mourinho: “Será difícil, pero vamos a intentar sacar los puntos”','conference',2,1,2,2,1,1,'PUBLISH','site du club','garde',5);
 INSERT INTO "decisions" VALUES(888,'2026-12-05T14:51:02','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261205/mourinho-blanquear-deco-caso-negreira-no-quiero-saber-dicho-feliz-trabajo-hacen/1003744485295_0.html','El Español','Mourinho, tras blanquear Deco el ''caso Negreira'': "No quiero saber qué ha dicho. Está feliz con el trabajo que hacen por él"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(889,'2026-12-05T14:56:26','WEEK_MODE','https://cadenaser.com/nacional/2026/12/05/jose-mourinho-sobre-las-posibles-salidas-en-invierno-nadie-me-ha-dicho-nada-estoy-abierto-a-escuchar-pero-no-a-cambiar-mis-ideas-cadena-ser/','Cadena SER','José Mourinho sobre las salidas en invierno: "Nadie me ha dicho nada, estoy abierto a escuchar, pero no a cambiar mis ideas"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43177,4 +43178,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/cucurella-ha-rec
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-mbappe-rodrygo-lideran-regates-completados-madrid-2024-mas-2-por-partido_347490_102.html','Vinicius, Mbappé y Rodrygo lideran los regates completados del Madrid desde 2024: más de 2 por partido','2026-12-05T14:01:38');
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/05/va-a-ser-un-partido-lleno-de-retos-terzic-pide-maximo-rendimiento-al-athletic-frente-al-real-madrid-radio-bilbao/','"Va a ser un partido lleno de retos": Terzic pide máximo rendimiento al Athletic frente al Real Madrid','2026-12-05T14:32:09');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261205/mourinho-blanquear-deco-caso-negreira-no-quiero-saber-dicho-feliz-trabajo-hacen/1003744485295_0.html','Mourinho, tras blanquear Deco el ''caso Negreira'': "No quiero saber qué ha dicho. Está feliz con el trabajo que hacen por él"','2026-12-05T14:51:02');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/05/jose-mourinho-sobre-las-posibles-salidas-en-invierno-nadie-me-ha-dicho-nada-estoy-abierto-a-escuchar-pero-no-a-cambiar-mis-ideas-cadena-ser/','José Mourinho sobre las salidas en invierno: "Nadie me ha dicho nada, estoy abierto a escuchar, pero no a cambiar mis ideas"','2026-12-05T14:56:26');
 COMMIT;
