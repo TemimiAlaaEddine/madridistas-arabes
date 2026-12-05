@@ -14532,6 +14532,7 @@ INSERT INTO "articles" VALUES(1274,'2026-12-05T17:54:43','actus','إندريك �
 ويبقى أسينسيو ورودريغو في غرفة العلاج، وهما مع كوناتي الغيابات الثلاثة التي يعاني منها مورينيو. وتضم القائمة 24 لاعبًا، ما يعني أن لاعبًا واحدًا سيتابع المباراة من المدرجات.
 
 والتغيير الآخر في القائمة هو بيلينغهام. سافر اللاعب إلى سان سيباستيان لكنه لم يجلس على دكة أنويتا، لأن استئناف النادي ضد طرده أمام ألافيس لم ينجح.','Mario de la Riva','ماريو دي لا ريفا','AS','es','https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','Endrick, sí; Konaté, aún no','info','["endrick", "konate", "bellingham", "mourinho", "asencio", "rodrygo"]','','','','مورينيو يعيد إندريك إلى قائمة بلباو ويُبقي كوناتي في الراحة استعدادًا لمواجهة أرسنال في دوري الأبطال.','[{"valeur": "24", "libelle": "لاعبًا في قائمة بلباو"}, {"valeur": "3", "libelle": "مباريات غابها إندريك"}]','{"fr": "Endrick de retour dans le groupe contre l''Athletic, Konaté ménagé pour Arsenal", "en": "Endrick back in the squad for Athletic, Konaté saved for Arsenal", "es": "Endrick vuelve a la convocatoria ante el Athletic y Konaté se reserva para el Arsenal"}','https://img.asmedia.epimg.net/resizer/v2/DNZSCESUIBEJJKPYFUJZG374DU.jpg?auth=d7bdc5c89ce3f11c1d63ac609ad94d034d115dd989b0e6937baa0880fa3b9ee2&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1275,'2026-12-05T19:31:17','actus','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','','','Marca','es','https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','Athletic - Real Madrid: Alineaciones probables','info','[]','','','','التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','[]','','','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -40302,6 +40303,8 @@ INSERT INTO "posts" VALUES(1274,'📝 القائمة | إندريك يعود و�
 ▪️ الغائبون: كوناتي، أسينسيو، رودريغو
 
 #أتلتيك_بلباو_ريال_مدريد #الليغا',NULL,'bloqué : doublon : liste incomplète','2026-12-05T18:11:44','sans','2026-12-05T18:11:45');
+INSERT INTO "posts" VALUES(1275,'التشكيلة المتوقعة لريال مدريد حسب صحيفة «ماركا»','📰 Marca
+🔗 المصدر: https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','bloqué : image de la composition introuvable','2026-12-05T19:36:05','12437534','2026-12-05T19:36:13');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -43464,4 +43467,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-es-mourinho-increibl
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4649357639792653859-fc-barcelone-celta-vigo-les-compositions-officielles','FC Barcelone - Celta Vigo : les compositions officielles','2026-12-05T18:56:09');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-suma-2-asistencias-es-defensa-mas-pases-gol-da-en-madrid-cucurella-dumfries-alexander-arnold-tienen_347481_102.html','Valverde suma 2 asistencias y es el defensa que más pases de gol da en el Madrid: Cucurella, Dumfries y Alexander Arnold tienen una','2026-12-05T19:31:31');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-da-segundas-oportunidades-captura-mas-72-rebotes-defensivos-entre-liga-euroliga_347513_102.html','El Real Madrid no da segundas oportunidades: captura más del 72% de los rebotes defensivos entre Liga y Euroliga','2026-12-05T19:31:31');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','Athletic - Real Madrid: Alineaciones probables','2026-12-05T19:36:05');
 COMMIT;
