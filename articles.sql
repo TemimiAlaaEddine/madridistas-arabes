@@ -144,6 +144,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',12,106091,6282);
 INSERT INTO "appels_claude" VALUES('2026-12-05T19','sonnet',1,5578,62);
 INSERT INTO "appels_claude" VALUES('2026-12-05T20','sonnet',1,5514,62);
+INSERT INTO "appels_claude" VALUES('2026-12-05T21','sonnet',2,20369,366);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15484,6 +15485,7 @@ INSERT INTO "decisions" VALUES(917,'2026-12-05T18:56:09','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(918,'2026-12-05T19:31:31','PRE_MATCH_24H','https://defensacentral.com/actualidad/valverde-suma-2-asistencias-es-defensa-mas-pases-gol-da-en-madrid-cucurella-dumfries-alexander-arnold-tienen_347481_102.html','Defensa Central','Valverde suma 2 asistencias y es el defensa que más pases de gol da en el Madrid: Cucurella, Dumfries y Alexander Arnold tienen una','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(919,'2026-12-05T19:31:31','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-no-da-segundas-oportunidades-captura-mas-72-rebotes-defensivos-entre-liga-euroliga_347513_102.html','Defensa Central','El Real Madrid no da segundas oportunidades: captura más del 72% de los rebotes defensivos entre Liga y Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(920,'2026-12-05T20:01:43','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/jude-bellingham-sube-area-rival-4-mas-arda-guler-solo-ha-marcado-gol-mas-turco_347512_102.html','Defensa Central','Jude Bellingham sube al área rival un 4% más que Arda Güler y solo ha marcado un gol más que el turco','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(921,'2026-12-05T21:11:12','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/05/6b13fa8fe4d4d88c348b45a4.html','El Mundo','De la charla con Heynckes al abrazo de Mourinho en Wembley: el destino de Edin Terzic en su ''nueva'' Westfalia de Lezama','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43472,4 +43474,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/valverde-suma-2-
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-no-da-segundas-oportunidades-captura-mas-72-rebotes-defensivos-entre-liga-euroliga_347513_102.html','El Real Madrid no da segundas oportunidades: captura más del 72% de los rebotes defensivos entre Liga y Euroliga','2026-12-05T19:31:31');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html','Athletic - Real Madrid: Alineaciones probables','2026-12-05T19:36:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jude-bellingham-sube-area-rival-4-mas-arda-guler-solo-ha-marcado-gol-mas-turco_347512_102.html','Jude Bellingham sube al área rival un 4% más que Arda Güler y solo ha marcado un gol más que el turco','2026-12-05T20:01:43');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/05/6b13fa8fe4d4d88c348b45a4.html','De la charla con Heynckes al abrazo de Mourinho en Wembley: el destino de Edin Terzic en su ''nueva'' Westfalia de Lezama','2026-12-05T21:11:17');
 COMMIT;
