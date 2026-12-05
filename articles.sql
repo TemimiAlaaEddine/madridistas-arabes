@@ -137,7 +137,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',5,43192,3559);
 INSERT INTO "appels_claude" VALUES('2026-12-05T11','sonnet',3,24043,2624);
 INSERT INTO "appels_claude" VALUES('2026-12-05T12','sonnet',2,10060,258);
 INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
-INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',5,44921,7866);
+INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',6,50168,7927);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15356,6 +15356,7 @@ INSERT INTO "decisions" VALUES(884,'2026-12-05T14:01:38','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(885,'2026-12-05T14:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-mbappe-rodrygo-lideran-regates-completados-madrid-2024-mas-2-por-partido_347490_102.html','Defensa Central','Vinicius, Mbappé y Rodrygo lideran los regates completados del Madrid desde 2024: más de 2 por partido','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(886,'2026-12-05T14:31:36','WEEK_MODE','https://cadenaser.com/euskadi/2026/12/05/va-a-ser-un-partido-lleno-de-retos-terzic-pide-maximo-rendimiento-al-athletic-frente-al-real-madrid-radio-bilbao/','Cadena SER','"Va a ser un partido lleno de retos": Terzic pide máximo rendimiento al Athletic frente al Real Madrid','conference',1,1,1,1,1,2,'PUBLISH','conférence','garde',3);
 INSERT INTO "decisions" VALUES(887,'2026-12-05T14:46:32','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-rueda-de-prensa-05-12-2026','Real Madrid CF (site officiel)','Mourinho: “Será difícil, pero vamos a intentar sacar los puntos”','conference',2,1,2,2,1,1,'PUBLISH','site du club','garde',5);
+INSERT INTO "decisions" VALUES(888,'2026-12-05T14:51:02','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261205/mourinho-blanquear-deco-caso-negreira-no-quiero-saber-dicho-feliz-trabajo-hacen/1003744485295_0.html','El Español','Mourinho, tras blanquear Deco el ''caso Negreira'': "No quiero saber qué ha dicho. Está feliz con el trabajo que hacen por él"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -40125,7 +40126,7 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T14:36:01');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T14:51:03');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -43175,4 +43176,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/terzic-mourinho-me-cae-muy-bien-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/cucurella-ha-recuperado-36-balones-esta-temporada-dobla-fede-valverde-como-defensa-mas-efectivo-madrid_347503_102.html','Cucurella ha recuperado 36 balones esta temporada y dobla a Fede Valverde como el defensa más efectivo del Madrid','2026-12-05T14:01:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-mbappe-rodrygo-lideran-regates-completados-madrid-2024-mas-2-por-partido_347490_102.html','Vinicius, Mbappé y Rodrygo lideran los regates completados del Madrid desde 2024: más de 2 por partido','2026-12-05T14:01:38');
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/05/va-a-ser-un-partido-lleno-de-retos-terzic-pide-maximo-rendimiento-al-athletic-frente-al-real-madrid-radio-bilbao/','"Va a ser un partido lleno de retos": Terzic pide máximo rendimiento al Athletic frente al Real Madrid','2026-12-05T14:32:09');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261205/mourinho-blanquear-deco-caso-negreira-no-quiero-saber-dicho-feliz-trabajo-hacen/1003744485295_0.html','Mourinho, tras blanquear Deco el ''caso Negreira'': "No quiero saber qué ha dicho. Está feliz con el trabajo que hacen por él"','2026-12-05T14:51:02');
 COMMIT;
