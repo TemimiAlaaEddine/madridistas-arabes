@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from commun import BASE, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, curl, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -743,7 +743,7 @@ TYPES_IMAGE = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "i
 def telecharger_image(url, article_id):
     """Image principale de l'article source -> (nom de fichier, octets) ; ValueError si ce n'est pas une image de 5 Mo au plus
     (limite de X)."""
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+    with ouvrir(url) as r:
         ext = TYPES_IMAGE.get(r.headers.get_content_type())
         contenu = r.read(30_000_001)
     if ext and 5_000_000 < len(contenu) <= 30_000_000:  # ex. PNG de 8 Mo chez COPE : recompressé en JPEG
@@ -1131,13 +1131,11 @@ def vers_typefully(con, couvertures, dossier_couv):
 
 
 def bright_data_api(chemin, corps=None):
-    """Appel à l'API Web Scraper de Bright Data (curl : sur le PC, Python refuse le certificat d'api.brightdata.com)."""
-    import subprocess
-    commande = ["curl", "-s", "-f", "-m", "120", f"https://api.brightdata.com/datasets/v3/{chemin}",
-                "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}"]
+    """Appel à l'API Web Scraper de Bright Data."""
+    options = ["-H", f"Authorization: Bearer {reglage('brightdata_api_token')}"]
     if corps is not None:
-        commande += ["-H", "Content-Type: application/json", "-d", json.dumps(corps)]
-    return json.loads(subprocess.run(commande, capture_output=True, check=True, timeout=130).stdout)
+        options += ["-H", "Content-Type: application/json", "-d", json.dumps(corps)]
+    return json.loads(curl(f"https://api.brightdata.com/datasets/v3/{chemin}", *options, delai=120))
 
 
 def visuel_bright_data(depuis, mots=CONVOCADOS):

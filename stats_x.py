@@ -8,13 +8,12 @@ import csv
 import re
 import sqlite3
 import sys
-import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
 
 import performance
-from commun import DB_PATH, db, est_nouvelle, restaurer_base
+from commun import DB_PATH, db, plat, est_nouvelle, restaurer_base
 
 DEBUT_LONG = datetime(2026, 11, 22, 22)  # UTC : premier passage après le passage au tweet long (commit 793af78)
 STATUS = re.compile(r"/status/(\d+)")
@@ -32,10 +31,6 @@ COLONNES = {
     "signets": ("bookmarks",),
     "abonnements": ("new follows", "follows"),
 }
-
-
-def plat(texte):
-    return unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode().strip().lower()
 
 
 def nombre(v):
@@ -84,7 +79,7 @@ def lire_csv(chemin):
         lignes = list(csv.DictReader(f))
     if not lignes:
         raise ValueError("export vide")
-    entetes = {plat(k): k for k in lignes[0]}
+    entetes = {plat(k).strip(): k for k in lignes[0]}
     champs = {c: next((entetes[n] for n in noms if n in entetes), None) for c, noms in COLONNES.items()}
     if not champs["vues"] or not (champs["id"] or champs["lien"]):
         raise ValueError(f"colonnes non reconnues : {', '.join(lignes[0])}")

@@ -23,7 +23,7 @@ import galerie
 from connaissance import sans_accents
 import whoscored
 from couvertures import EDGE
-from commun import CONFIG
+from commun import CONFIG, curl
 from threads import reglage
 
 DOSSIER = Path(__file__).parent / "matchs"
@@ -34,24 +34,21 @@ LIGNE = re.compile(r"\[(\d{6,8}),\d+,'(\d\d-\d\d-\d\d)','[^']*',\d+,'([^']*)',\d
 
 
 def bright_data(url):
-    # curl plutôt qu'urllib : sur ce PC, Python refuse le certificat d'api.brightdata.com
     corps = json.dumps({"zone": "mcp_unlocker", "url": url, "format": "raw"})
-    r = subprocess.run(["curl", "-s", "-f", "-m", "180", "https://api.brightdata.com/request",
-                        "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
-                        "-H", "Content-Type: application/json", "-d", corps], capture_output=True, check=True, creationflags=SANS_FENETRE)
-    if not r.stdout.strip():  # page refusée par le site : Bright Data répond 200 avec un corps vide
+    page = curl("https://api.brightdata.com/request", "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
+                "-H", "Content-Type: application/json", "-d", corps, delai=180)
+    if not page.strip():  # page refusée par le site : Bright Data répond 200 avec un corps vide
         raise ValueError(f"Bright Data : réponse vide pour {url}")
-    return r.stdout.decode("utf-8", "replace")
+    return page.decode("utf-8", "replace")
 
 
 def usage_bright_data():
     """(requêtes d'aujourd'hui, requêtes du mois, quota, coût du mois en $) de la zone mcp_unlocker, d'après l'API de Bright
     Data (compteur officiel, pas le nôtre : il compte tous les workflows, et aussi les requêtes faites hors du projet). Quota
     de la clé gratuite : config.json « brightdata_quota_mois »."""
-    r = subprocess.run(["curl", "-s", "-f", "-m", "60", "https://api.brightdata.com/zone/cost?zone=mcp_unlocker",
-                        "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}"], capture_output=True, check=True,
-                       creationflags=SANS_FENETRE)
-    zone = next(iter(json.loads(r.stdout).values()))  # back_m0 : mois en cours, back_d0 : aujourd'hui
+    reponse = curl("https://api.brightdata.com/zone/cost?zone=mcp_unlocker",
+                   "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
+    zone = next(iter(json.loads(reponse).values()))  # back_m0 : mois en cours, back_d0 : aujourd'hui
     mois, jour = zone["back_m0"], zone.get("back_d0") or {}
     return jour.get("reqs_unblocker", 0), mois.get("reqs_unblocker", 0), CONFIG.get("brightdata_quota_mois", 5000), mois.get("cost", 0)
 

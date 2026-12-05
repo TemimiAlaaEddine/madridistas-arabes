@@ -21,7 +21,7 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from commun import (BASE, CONFIG, DB_PATH, ErreurClaude, appeler_claude, extraire_json, garde, lire_flux, nettoyer,
+from commun import (BASE, ouvrir, CONFIG, DB_PATH, ErreurClaude, appeler_claude, extraire_json, garde, lire_flux, nettoyer,
                     restaurer_base)
 
 CONFIG_PATH = BASE / "config.json"
@@ -79,8 +79,7 @@ Réponds UNIQUEMENT avec un objet JSON entre crochets, sans texte autour :
 def decouvrir(site):
     """Flux annoncé par la page d'accueil (<link rel="alternate" type="application/rss+xml">), ou ""."""
     try:
-        req = urllib.request.Request(site, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with ouvrir(site, 20) as r:
             html = r.read(1_000_000).decode("utf-8", "replace")
     except (OSError, ValueError):
         return ""

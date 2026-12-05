@@ -16,6 +16,8 @@ from datetime import date as Date
 from io import BytesIO
 from pathlib import Path
 
+from commun import curl
+
 SITE = "https://www.realmadrid.com"
 CRONICAS = SITE + "/es-ES/noticias/futbol/primer-equipo/cronicas"
 ACTUALIDAD = (SITE + "/es-ES/noticias/futbol/primer-equipo", SITE + "/es-ES/noticias/futbol/primer-equipo/actualidad")
@@ -25,9 +27,7 @@ PAR_PLANCHE, COLONNES, VIGNETTE = 20, 4, 360
 
 
 def lire(url):
-    r = subprocess.run(["curl", "-s", "-f", "-m", "60", "-A", NAVIGATEUR, url], capture_output=True, check=True,
-                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    return r.stdout
+    return curl(url, "-A", NAVIGATEUR)
 
 
 def chronique(jour):

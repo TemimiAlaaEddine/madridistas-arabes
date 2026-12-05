@@ -149,10 +149,22 @@ def normaliser_titre(t):
     return re.sub(r"[^\w\s]", "", t.lower()).strip()
 
 
+def ouvrir(url, timeout=30):
+    """Réponse HTTP d'une page lue avec un User-Agent de navigateur (à utiliser dans un « with »)."""
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout)
+
+
+def curl(url, *options, delai=60):
+    """Octets d'une adresse lue par curl (sur ce PC, Python refuse certains certificats, dont celui d'api.brightdata.com),
+    sans console ouverte ; subprocess.CalledProcessError si curl échoue (-f : statut HTTP d'erreur compris)."""
+    return subprocess.run(["curl", "-s", "-f", "-m", str(delai), *options, url], capture_output=True, check=True,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+
+
 def lire_sitemap(url):
     """Sitemap Google News (site sans flux RSS, ex. realmadrid.com) -> entrées au format de feedparser."""
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+    with ouvrir(url) as r:
         racine = ET.fromstring(r.read())
     entrees = []
     for u in racine.findall("s:url", ns):
@@ -164,7 +176,7 @@ def lire_sitemap(url):
 
 def lire_wordpress(url):
     """API REST WordPress (site au flux RSS coupé, ex. La Galerna) -> entrées au format de feedparser."""
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+    with ouvrir(url) as r:
         posts = json.load(r)
     return [{"title": p["title"]["rendered"], "link": p["link"],
              "published_parsed": time.strptime(p["date_gmt"], "%Y-%m-%dT%H:%M:%S"),  # date_gmt : en UTC, comme feedparser
@@ -199,7 +211,7 @@ def lire_pages(flux):
 
 
 def lire_page(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+    with ouvrir(url, 20) as r:
         return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")  # ex. presse turque en windows-1254
 
 
