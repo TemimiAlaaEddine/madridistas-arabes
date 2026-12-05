@@ -141,7 +141,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
 INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',7,62371,7029);
-INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',1,5636,275);
+INSERT INTO "appels_claude" VALUES('2026-12-05T18','sonnet',3,24577,2761);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14517,6 +14517,13 @@ INSERT INTO "articles" VALUES(1272,'2026-12-05T16:00:00','actus','ريال مد�
 ▪️ الهجوم: فينيسيوس جونيور، إندريك، مبابي، كارلوس إسبي، إبراهيم دياز، يان ديوماندي
 
 ويحضر في القائمة كل من إندريك وإسبي وإبراهيم دياز إلى جانب مبابي وفينيسيوس وديوماندي في خط الهجوم.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Convocatoria del Real Madrid frente al Athletic Club','info','["courtois", "lunin", "militao", "huijsen", "trent", "cucurella", "carreras", "rudiger", "mendy", "dumfries", "bellingham", "camavinga", "valverde", "tchouameni", "guler", "bernardo", "pitarch", "vinicius", "endrick", "mbappe", "espi", "brahim", "diomande"]','','','','أعلن ريال مدريد قائمة من 24 لاعبًا لمواجهة أتلتيك بيلباو في سان ماميس ضمن الجولة 15 من الليغا','[]','{"fr": "Le Real Madrid dévoile ses 24 convoqués pour affronter l''Athletic Club à San Mamés", "en": "Real Madrid name their 24-man squad for the trip to Athletic Club at San Mamés", "es": "El Real Madrid desvela su convocatoria de 24 jugadores para visitar al Athletic en San Mamés"}','https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-RM-RAYO-BELLINGHAM_MJ15670?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1273,'2026-12-05T18:01:11','actus','مورينيو عن غولر: «لا يحتاج إلى تهنئتي»','لم يمدح مورينيو أردا غولر بالاسم بعد الفوز على ريال سوسيداد، فجاء السؤال. المدرب البرتغالي شرح موقفه ووصف أداء اللاعب بأنه رائع.','شرح جوزيه مورينيو سبب عدم إشادته الفردية بأردا غولر بعد مباراة ريال سوسيداد، بحسب موقع «فوت ميركاتو». وأكد المدرب البرتغالي أن الأمر لا يعني تقليلًا من قيمة لاعبه.
+
+سُئل مورينيو عن غياب الإشادة بلاعب الوسط التركي، على عكس زملاء آخرين، رغم مستواه اللافت هذا الأسبوع. فأجاب: «أردا لاعب كبير». وأوضح أنه تجنّب الأسئلة عنه تحديدًا بعد اللقاء، لأنه رأى في ما حدث أداءً جماعيًا.
+
+لكنّ المدرب لم يتجاهل ما قدّمه غولر، البالغ 21 عامًا، في تلك المباراة: هدف وتمريرتان حاسمتان. وقال إن اللاعب قدّم أداءً لا يُصدَّق، وإنه لا يحتاج إلى مديح مدربه ليدرك أهمية دوره داخل الملعب، فهو يعرف جيدًا أنه لعب بشكل ممتاز.
+
+وأضاف مورينيو: «لا يحتاج إلى تهنئتي ليعرف أنه لعب بشكل ممتاز».','Samuel Zemour','صامويل زيمور','Foot Mercato','fr','https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Real Madrid : José Mourinho répond sur le cas Arda Güler','info','["mourinho", "guler"]','','','','مورينيو يؤكد أن غولر لا يحتاج إلى تهنئته ليعرف أنه لعب بشكل ممتاز أمام ريال سوسيداد','[]','{"fr": "Mourinho sur Arda Güler : « Il n''a pas besoin de mes félicitations »", "en": "Mourinho on Arda Güler: \"He doesn''t need my congratulations\"", "es": "Mourinho sobre Arda Güler: «No necesita mis felicitaciones»"}','https://assets-fr.imgfoot.com/media/cache/1200x675/arda-guler.jpg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15456,6 +15463,7 @@ INSERT INTO "decisions" VALUES(908,'2026-12-05T17:41:45','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(909,'2026-12-05T18:01:32','PRE_MATCH_24H','https://defensacentral.com/actualidad/siro-lopez-se-pronuncia-sobre-arda-guler-igual-indiscutible-bellingham-mbappe-vinicius_347509_102.html','Defensa Central','Siro López se pronuncia sobre Arda Güler: igual de indiscutible que Bellingham, Mbappé o Vinicius','opinion',1,1,2,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(910,'2026-12-05T18:01:32','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/carlos-espi-juega-62-minutos-real-madrid-marca-324-goles-por-cada-90-jugados_347497_102.html','Defensa Central','Carlos Espí juega el 6,2% de los minutos del Real Madrid y marca 3,24 goles por cada 90 jugados','opinion',1,1,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 1)','garde',4);
 INSERT INTO "decisions" VALUES(911,'2026-12-05T18:01:32','PRE_MATCH_24H','https://defensacentral.com/baloncesto/pedro-martinez-ha-cambiado-ritmo-madrid-ataques-se-resuelven-en-menos-15-segundos_347507_102.html','Defensa Central','Pedro Martínez ha cambiado el ritmo del Madrid: los ataques se resuelven en menos de 15 segundos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(912,'2026-12-05T18:06:14','PRE_MATCH_24H','https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Foot Mercato','Real Madrid : José Mourinho répond sur le cas Arda Güler','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16446,6 +16454,7 @@ INSERT INTO "liens_x" VALUES('12435311','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b14482c1835e1e9e9cb7d30','https://twitter.com/ElMadridistAlaa/status/2129264995619709171','2026-12-05T17:21:49');
 INSERT INTO "liens_x" VALUES('buffer:6b144a921835e1e9e9ccd49d','https://twitter.com/ElMadridistAlaa/status/2129267566736539801','2026-12-05T17:32:03');
 INSERT INTO "liens_x" VALUES('buffer:6b144b8e1c202fc1dc0945de','https://twitter.com/ElMadridistAlaa/status/2129268626125369453','2026-12-05T17:36:16');
+INSERT INTO "liens_x" VALUES('buffer:6b1452ac1c202fc1dc0d5d2c','https://twitter.com/ElMadridistAlaa/status/2129276271959937203','2026-12-05T18:06:39');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17317,6 +17326,7 @@ INSERT INTO "page_facebook" VALUES(1268,'2026-12-05T15:57:19','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1269,'2026-12-05T16:02:09','1443899325477551_122119791519544862');
 INSERT INTO "page_facebook" VALUES(1271,'2026-12-05T17:21:53','1443899325477551_122119810299544862');
 INSERT INTO "page_facebook" VALUES(1272,'2026-12-05T17:32:07','1443899325477551_122119814583544862');
+INSERT INTO "page_facebook" VALUES(1273,'2026-12-05T18:06:43','1443899325477551_122119827891544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40252,6 +40262,18 @@ INSERT INTO "posts" VALUES(1272,'📝 القائمة | قائمة ريال مد�
 ▪️ الهجوم: فينيسيوس جونيور، إندريك، مبابي، كارلوس إسبي، إبراهيم دياز، يان ديوماندي
 
 #أتلتيك_بيلباو_ريال_مدريد #الليغا',NULL,'immédiat','2026-12-05T17:31:58','buffer:6b144a921835e1e9e9ccd49d','2026-12-05T17:32:03');
+INSERT INTO "posts" VALUES(1273,'🗣️ مورينيو | «أردا لاعب كبير»
+
+مورينيو يشرح لماذا لم يمدح غولر بالاسم بعد الفوز على ريال سوسيداد، رغم هدفه وتمريرتيه الحاسمتين.
+
+سُئل المدرب عن غياب الإشادة الفردية بلاعب الوسط التركي، على عكس زملاء آخرين. فأجاب أنه تجنّب الأسئلة عنه تحديدًا بعد المباراة، لأنه رأى في ما حدث أداءً جماعيًا.
+
+لكنه لم يقلل من قيمة ما قدّمه اللاعب، فهدف وتمريرتان حاسمتان أداء رائع بحسب وصفه.
+
+وختم مورينيو بقوله: «لا يحتاج إلى تهنئتي ليعرف أنه لعب بشكل ممتاز».
+
+#غولر #ريال_مدريد','✍️ صامويل زيمور | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','immédiat','2026-12-05T18:06:34','buffer:6b1452ac1c202fc1dc0d5d2c','2026-12-05T18:06:39');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -43403,4 +43425,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficia
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/siro-lopez-se-pronuncia-sobre-arda-guler-igual-indiscutible-bellingham-mbappe-vinicius_347509_102.html','Siro López se pronuncia sobre Arda Güler: igual de indiscutible que Bellingham, Mbappé o Vinicius','2026-12-05T18:01:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos-espi-juega-62-minutos-real-madrid-marca-324-goles-por-cada-90-jugados_347497_102.html','Carlos Espí juega el 6,2% de los minutos del Real Madrid y marca 3,24 goles por cada 90 jugados','2026-12-05T18:01:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-ha-cambiado-ritmo-madrid-ataques-se-resuelven-en-menos-15-segundos_347507_102.html','Pedro Martínez ha cambiado el ritmo del Madrid: los ataques se resuelven en menos de 15 segundos','2026-12-05T18:01:32');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a539596316028591181-real-madrid-jose-mourinho-repond-sur-le-cas-arda-guler','Real Madrid : José Mourinho répond sur le cas Arda Güler','2026-12-05T18:06:34');
 COMMIT;
