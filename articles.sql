@@ -140,7 +140,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
-INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',4,37867,4564);
+INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',6,56934,6868);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14503,6 +14503,19 @@ INSERT INTO "articles" VALUES(1270,'2026-12-05T15:45:00','tactique','إبراه�
 INSERT INTO "articles" VALUES(1271,'2026-12-05T17:15:09','actus','حذاء ديوماندي الجديد يلفت انتباه مبابي','قدّم الإيفواري يان ديوماندي حذاءً مصمَّمًا خصيصًا له تكريمًا لجائزة أفضل لاعب شاب في إفريقيا. ومبابي كان حاضرًا في المشهد.','ظهر يان ديوماندي بحذاء جديد من طراز «Furon»، بحسب ما نشرت «آس». الحذاء صُنع له تكريمًا بعد اختياره أفضل لاعب شاب في إفريقيا لعام 2026.
 
 وتقول الصحيفة إن كيليان مبابي لم يشأ أن يفوّت اللحظة، فكان قريبًا من ديوماندي وهو يرتدي حذاءه الجديد لأول مرة.','','','AS','es','https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','info','["diomande", "mbappe"]','','','','ديوماندي ارتدى حذاءً جديدًا صُنع تكريمًا لاختياره أفضل لاعب شاب في إفريقيا، ومبابي لم يشأ أن يفوّت اللحظة.','[]','{"fr": "Les nouvelles chaussures de Diomande, un hommage que Mbappé ne voulait pas manquer", "en": "Diomande''s new boots, a tribute Mbappé didn''t want to miss", "es": "Las nuevas botas de Diomande, un homenaje que Mbappé no quiso perderse"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261205%2F1246564_170808_still.0000001.jpg?auth=d72d0530fbfbb6d57cb86557cec3f0fe4352c1287640d4dd878743210e21f184&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1272,'2026-12-05T16:00:00','actus','ريال مدريد يعلن قائمة من 24 لاعبًا لمواجهة أتلتيك بيلباو','يسافر الفريق الملكي إلى سان ماميس لخوض الجولة الخامسة عشرة من الليغا، بقائمة تضم ثلاثة حراس وثمانية مدافعين وسبعة لاعبي وسط وستة مهاجمين.','أعلن ريال مدريد رسميًا قائمة اللاعبين المستدعين لمواجهة أتلتيك بيلباو، يوم الأحد على ملعب سان ماميس، ضمن الجولة الخامسة عشرة من الدوري الإسباني.
+
+وضمت القائمة 24 لاعبًا، موزعين على النحو التالي:
+
+▪️ الحراس: كورتوا، لونين، ميستري
+
+▪️ الدفاع: ميليتاو، هاوسن، ترينت ألكسندر-أرنولد، كوكوريا، ألفارو كاريراس، روديغر، ميندي، دمفريز
+
+▪️ الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، أردا غولر، برناردو سيلفا، تياغو
+
+▪️ الهجوم: فينيسيوس جونيور، إندريك، مبابي، كارلوس إسبي، إبراهيم دياز، يان ديوماندي
+
+ويحضر في القائمة كل من إندريك وإسبي وإبراهيم دياز إلى جانب مبابي وفينيسيوس وديوماندي في خط الهجوم.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Convocatoria del Real Madrid frente al Athletic Club','info','["courtois", "lunin", "militao", "huijsen", "trent", "cucurella", "carreras", "rudiger", "mendy", "dumfries", "bellingham", "camavinga", "valverde", "tchouameni", "guler", "bernardo", "pitarch", "vinicius", "endrick", "mbappe", "espi", "brahim", "diomande"]','','','','أعلن ريال مدريد قائمة من 24 لاعبًا لمواجهة أتلتيك بيلباو في سان ماميس ضمن الجولة 15 من الليغا','[]','{"fr": "Le Real Madrid dévoile ses 24 convoqués pour affronter l''Athletic Club à San Mamés", "en": "Real Madrid name their 24-man squad for the trip to Athletic Club at San Mamés", "es": "El Real Madrid desvela su convocatoria de 24 jugadores para visitar al Athletic en San Mamés"}','https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-RM-RAYO-BELLINGHAM_MJ15670?wid=1200&hei=675','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15435,6 +15448,9 @@ INSERT INTO "decisions" VALUES(901,'2026-12-05T16:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(902,'2026-12-05T16:11:24','PRE_MATCH_24H','https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Foot Mercato','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(903,'2026-12-05T17:16:17','PRE_MATCH_24H','https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Marca','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(904,'2026-12-05T17:21:10','PRE_MATCH_24H','https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','AS','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(905,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Real Madrid CF (site officiel)','Convocatoria del Real Madrid frente al Athletic Club','info',2,1,2,3,1,1,'PUBLISH','site du club','garde',6);
+INSERT INTO "decisions" VALUES(906,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','L''Equipe','Mourinho répond sèchement à Deco','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(907,'2026-12-05T17:31:40','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds','L''Equipe','Avant d''affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l''ancien Parisien Ibrahim Mbaye',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16423,6 +16439,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b143458d6128a66acbb742d','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b14357a13cbf2249902b0f2','https://twitter.com/ElMadridistAlaa/status/2129244927301177518','2026-12-05T16:02:05');
 INSERT INTO "liens_x" VALUES('12435311','https://x.com/ElMadridistAlaa/status/2129260767925113084','2026-12-05T17:05:04.677Z');
 INSERT INTO "liens_x" VALUES('buffer:6b14482c1835e1e9e9cb7d30','https://twitter.com/ElMadridistAlaa/status/2129264995619709171','2026-12-05T17:21:49');
+INSERT INTO "liens_x" VALUES('buffer:6b144a921835e1e9e9ccd49d','https://twitter.com/ElMadridistAlaa/status/2129267566736539801','2026-12-05T17:32:03');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17293,6 +17310,7 @@ INSERT INTO "page_facebook" VALUES(1267,'2026-12-05T15:02:42','sans : conférenc
 INSERT INTO "page_facebook" VALUES(1268,'2026-12-05T15:57:19','1443899325477551_122119789833544862');
 INSERT INTO "page_facebook" VALUES(1269,'2026-12-05T16:02:09','1443899325477551_122119791519544862');
 INSERT INTO "page_facebook" VALUES(1271,'2026-12-05T17:21:53','1443899325477551_122119810299544862');
+INSERT INTO "page_facebook" VALUES(1272,'2026-12-05T17:32:07','1443899325477551_122119814583544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40220,6 +40238,14 @@ INSERT INTO "posts" VALUES(1271,'📰 خبر | آس | ديوماندي يرتد�
 
 #ديوماندي #ريال_مدريد','📰 AS
 🔗 المصدر: https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','immédiat','2026-12-05T17:21:24','buffer:6b14482c1835e1e9e9cb7d30','2026-12-05T17:21:49');
+INSERT INTO "posts" VALUES(1272,'📝 القائمة | قائمة ريال مدريد لمواجهة أتلتيك بيلباو في سان ماميس
+
+▪️ الحراس: كورتوا، لونين، ميستري
+▪️ الدفاع: ميليتاو، هاوسن، ترينت ألكسندر-أرنولد، كوكوريا، ألفارو كاريراس، روديغر، ميندي، دمفريز
+▪️ الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، أردا غولر، برناردو سيلفا، تياغو
+▪️ الهجوم: فينيسيوس جونيور، إندريك، مبابي، كارلوس إسبي، إبراهيم دياز، يان ديوماندي
+
+#أتلتيك_بيلباو_ريال_مدريد #الليغا',NULL,'immédiat','2026-12-05T17:31:58','buffer:6b144a921835e1e9e9ccd49d','2026-12-05T17:32:03');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -40227,6 +40253,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/oficial-valverd
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/een-decennium-in-doel-van-real-madrid-thibaut-courtois-verlengt-contract-bij-spaanse-topclub-tot-2028~a47167a3/','2026-12-04T15:01:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-ya-sabe-que-no-hay-opcion-a-su-salida-en-enero-del-real-madrid-f202612-n/','2026-12-04T19:41:23',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-despide-el-ano-el-madrid-f202612-n/','2026-12-05T06:41:39',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','2026-12-05T17:31:40',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43362,4 +43389,7 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','2026-12-05T16:11:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','2026-12-05T17:16:17');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','2026-12-05T17:21:24');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds','Avant d''affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l''ancien Parisien Ibrahim Mbaye','2026-12-05T17:31:40');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026','Convocatoria del Real Madrid frente al Athletic Club','2026-12-05T17:31:58');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds','Mourinho répond sèchement à Deco','2026-12-05T17:31:58');
 COMMIT;
