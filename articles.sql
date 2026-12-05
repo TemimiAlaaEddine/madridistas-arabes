@@ -136,7 +136,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T09','sonnet',2,9899,183);
 INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',5,43192,3559);
 INSERT INTO "appels_claude" VALUES('2026-12-05T11','sonnet',3,24043,2624);
 INSERT INTO "appels_claude" VALUES('2026-12-05T12','sonnet',2,10060,258);
-INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',4,40080,10411);
+INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15329,6 +15329,7 @@ INSERT INTO "decisions" VALUES(879,'2026-12-05T13:01:38','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(880,'2026-12-05T13:01:38','WEEK_MODE','https://defensacentral.com/actualidad/bellingham-mbappe-camavinga-unicos-madridistas-saben-es-marcar-en-san-mames_347486_102.html','Defensa Central','Bellingham, Mbappé y Camavinga, los únicos madridistas que saben lo que es marcar en San Mamés','info',0,2,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 INSERT INTO "decisions" VALUES(881,'2026-12-05T13:01:38','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-domina-pintura-en-europa-jones-tavares-rozan-80-acierto-cerca-aro_347499_102.html','Defensa Central','El Real Madrid domina la pintura en Europa: Jones y Tavares rozan el 80% de acierto cerca del aro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(882,'2026-12-05T13:11:05','WEEK_MODE','https://www.marca.com/futbol/athletic/2026/12/05/terzic-mourinho-sido-fantastico-le-conozco-le-respeto.html','Marca','Terzic: "Mourinho ha sido fantástico conmigo, le conozco y le respeto"','conference',1,1,1,1,1,2,'PUBLISH','conférence','garde',4);
+INSERT INTO "decisions" VALUES(883,'2026-12-05T13:16:01','WEEK_MODE','https://as.com/futbol/terzic-mourinho-me-cae-muy-bien-y-me-gusta-porque-tambien-le-conozco-personalmente-f202612-n/','AS','Terzic: “Mourinho me cae muy bien y me gusta porque también le conozco personalmente”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Athletic Club)','garde',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43107,4 +43108,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-domi
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-diomande-entre-3-jugadores-liga-mas-duelos-ofensivos-ganan-101-ingles-91-costa-marfil_347495_102.html','Bellingham y Diomande, entre los 3 jugadores de la Liga que más duelos ofensivos ganan: 101 el inglés y 91 el de Costa de Marfil','2026-12-05T13:02:20');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/bellingham-mbappe-camavinga-unicos-madridistas-saben-es-marcar-en-san-mames_347486_102.html','Bellingham, Mbappé y Camavinga, los únicos madridistas que saben lo que es marcar en San Mamés','2026-12-05T13:02:20');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/05/terzic-mourinho-sido-fantastico-le-conozco-le-respeto.html','Terzic: "Mourinho ha sido fantástico conmigo, le conozco y le respeto"','2026-12-05T13:11:05');
+INSERT INTO "vus" VALUES('https://as.com/futbol/terzic-mourinho-me-cae-muy-bien-y-me-gusta-porque-tambien-le-conozco-personalmente-f202612-n/','Terzic: “Mourinho me cae muy bien y me gusta porque también le conozco personalmente”','2026-12-05T13:16:08');
 COMMIT;
