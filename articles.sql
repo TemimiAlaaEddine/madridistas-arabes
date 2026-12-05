@@ -133,6 +133,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',6,46949,7928);
 INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',7,51474,3422);
 INSERT INTO "appels_claude" VALUES('2026-12-05T09','sonnet',2,9899,183);
+INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',1,4985,4);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15266,6 +15267,7 @@ INSERT INTO "decisions" VALUES(866,'2026-12-05T08:51:11','WEEK_MODE','https://tu
 INSERT INTO "decisions" VALUES(867,'2026-12-05T09:01:45','WEEK_MODE','https://as.com/futbol/primera/camavinga-eleva-el-tono-f202612-n/','AS','Camavinga eleva el tono','opinion',1,2,2,0,1,2,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(868,'2026-12-05T09:01:45','WEEK_MODE','https://defensacentral.com/actualidad/ni-guler-ni-bernardo-silva-ni-brahim-mourinho-busca-formula-juntar-vinicius-diomande_347479_102.html','Defensa Central','Ni Güler, ni Bernardo Silva ni Brahim: Mourinho busca la fórmula para juntar a Vinicius y Diomande','opinion',1,2,2,0,1,3,'PUBLISH','opinion originale (originalité 2, intérêt 2)','garde',6);
 INSERT INTO "decisions" VALUES(869,'2026-12-05T09:11:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','Defensa Central','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(870,'2026-12-05T10:01:28','WEEK_MODE','https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Voetbal International','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -42959,4 +42961,5 @@ INSERT INTO "vus" VALUES('https://turkish-football.com/jose-mourinho-refuses-to-
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/camavinga-eleva-el-tono-f202612-n/','Camavinga eleva el tono','2026-12-05T09:01:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-guler-ni-bernardo-silva-ni-brahim-mourinho-busca-formula-juntar-vinicius-diomande_347479_102.html','Ni Güler, ni Bernardo Silva ni Brahim: Mourinho busca la fórmula para juntar a Vinicius y Diomande','2026-12-05T09:01:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','2026-12-05T09:11:10');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun','2026-12-05T10:01:28');
 COMMIT;
