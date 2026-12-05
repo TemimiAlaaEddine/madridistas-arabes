@@ -16415,6 +16415,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b14206bd6128a66acb0ef02','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b142790d6128a66acb5052b','https://twitter.com/ElMadridistAlaa/status/2129229981330935910','2026-12-05T15:02:42');
 INSERT INTO "liens_x" VALUES('buffer:6b143458d6128a66acbb742d','https://twitter.com/ElMadridistAlaa/status/2129243703667507424','2026-12-05T15:57:14');
 INSERT INTO "liens_x" VALUES('buffer:6b14357a13cbf2249902b0f2','https://twitter.com/ElMadridistAlaa/status/2129244927301177518','2026-12-05T16:02:05');
+INSERT INTO "liens_x" VALUES('12435311','https://x.com/ElMadridistAlaa/status/2129260767925113084','2026-12-05T17:05:04.677Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -40277,7 +40278,7 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T16:51:21');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T17:06:07');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
