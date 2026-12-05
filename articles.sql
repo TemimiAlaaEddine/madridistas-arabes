@@ -133,7 +133,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T06','sonnet',5,42431,7029);
 INSERT INTO "appels_claude" VALUES('2026-12-05T07','sonnet',6,46949,7928);
 INSERT INTO "appels_claude" VALUES('2026-12-05T08','sonnet',7,51474,3422);
 INSERT INTO "appels_claude" VALUES('2026-12-05T09','sonnet',2,9899,183);
-INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',3,24029,3147);
+INSERT INTO "appels_claude" VALUES('2026-12-05T10','sonnet',5,43192,3559);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15274,6 +15274,7 @@ INSERT INTO "decisions" VALUES(868,'2026-12-05T09:01:45','WEEK_MODE','https://de
 INSERT INTO "decisions" VALUES(869,'2026-12-05T09:11:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','Defensa Central','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion originale (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(870,'2026-12-05T10:01:28','WEEK_MODE','https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Voetbal International','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(871,'2026-12-05T10:06:11','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','Marca','Bellingham y la batalla por ''Jude'': el negocio de un nombre que no le pertenece en exclusiva','info',1,3,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3);
+INSERT INTO "decisions" VALUES(872,'2026-12-05T10:51:10','WEEK_MODE','https://as.com/futbol/el-enigma-arribas-y-su-camino-imposible-de-regreso-a-primera-division-f202612-n/','AS','El enigma Arribas y su camino imposible de regreso a Primera División','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -39950,7 +39951,7 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T10:36:14');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T10:51:16');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -42985,4 +42986,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-guler-ni-bern
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/discutido-indispensable-huijsen-lleva-jugados-1349-minutos-tiene-confianza-mourinho_347482_102.html','De discutido a indispensable: Huijsen lleva jugados 1.349 minutos y tiene la confianza de Mourinho','2026-12-05T09:11:10');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vitesse-distantieert-zich-van-vuurwerkactie-en-incasseert-nieuwe-dreun','Vitesse distantieert zich van vuurwerkactie en incasseert nieuwe dreun','2026-12-05T10:01:28');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html','Bellingham y la batalla por ''Jude'': el negocio de un nombre que no le pertenece en exclusiva','2026-12-05T10:06:36');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-enigma-arribas-y-su-camino-imposible-de-regreso-a-primera-division-f202612-n/','El enigma Arribas y su camino imposible de regreso a Primera División','2026-12-05T10:51:16');
 COMMIT;
