@@ -583,10 +583,11 @@ def sauver(etat, message):
 
 def deja_publies(depuis):
     """(liens, tweets) des conférences déjà parties par le passage principal (celui qui a lancé le direct a pu publier la
-    première déclaration juste avant)."""
+    première déclaration juste avant). Tweets : ceux de la conférence du Real seuls (« 🎙️ ») ; 5 déc., le « 🗣️ » de Terzic
+    (conférence de l'Athletic) a passé pour la première déclaration : fin après 15 min de silence et journée bloquée."""
     import sqlite3
     from commun import DB_PATH, restaurer_base
-    from threads import ENVOYES, connexion_posts
+    from threads import ENVOYES, connexion_posts, est_conference
     restaurer_base(DB_PATH)
     con = sqlite3.connect(DB_PATH)
     try:
@@ -596,7 +597,7 @@ def deja_publies(depuis):
     except sqlite3.OperationalError:  # base vide (premier passage) : rien de publié
         lignes = []
     con.close()
-    return [l for l, _ in lignes], [tw for _, tw in lignes]
+    return [l for l, _ in lignes], [tw for _, tw in lignes if est_conference(tw)]
 
 
 def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, heure=None):

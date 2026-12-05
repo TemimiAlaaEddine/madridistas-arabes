@@ -102,12 +102,14 @@ with tempfile.TemporaryDirectory() as tmp:
     for i, mode, statut, typefully, envoye in ((1, "conference", "immédiat", "5", "2026-11-23T12:00:00"),
                                                 (2, "conference", "bloqué : x", "6", "2026-11-23T12:00:00"),
                                                 (3, "info", "immédiat", "7", "2026-11-23T12:00:00"),
-                                                (4, "conference", "file", "8", "2026-11-22T12:00:00")):
+                                                (4, "conference", "file", "8", "2026-11-22T12:00:00"),
+                                                (5, "conference", "immédiat", "9", "2026-11-23T12:00:00")):
         con.execute("INSERT INTO articles (id, mode, lien) VALUES (?, ?, ?)", (i, mode, f"l{i}"))
         con.execute("INSERT INTO posts (article_id, tweet, statut, typefully, envoye, date) VALUES (?, ?, ?, ?, ?, 'd')",
-                    (i, f"t{i}", statut, typefully, envoye))
+                    (i, "🗣️ t1" if i == 1 else f"🎙️ t{i}", statut, typefully, envoye))
     con.commit()
     con.close()
-    assert c.deja_publies(datetime(2026, 11, 23)) == (["l1"], ["t1"])
+    # l1 : « 🗣️ » (conférence de l'adversaire) : lien gardé (déjà vu), tweet écarté
+    assert c.deja_publies(datetime(2026, 11, 23)) == (["l1", "l5"], ["🎙️ t5"])
     commun.DB_PATH, commun.restaurer_base = vrai_db, vrai_restaurer
 print("OK conférences déjà publiées")
