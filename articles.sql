@@ -140,7 +140,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
-INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',2,19308,2971);
+INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',4,37867,4564);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14500,6 +14500,9 @@ INSERT INTO "articles" VALUES(1270,'2026-12-05T15:45:00','tactique','إبراه�
 لكنّ للاعب المغربي حصيلة ملموسة أيضًا: أربع تمريرات حاسمة في 110 دقائق موزعة على أربع مشاركات، أي واحدة كل 27,5 دقيقة. يعترف رودريغيز بأن العينة صغيرة، لكنه يرى في الرقم دليلًا على لاعب يصنع الخطر كلما نال دقائق. وفي نظره تبدو المقارنة مع غولر مفيدة للميرينغي، فالتركي بين الأفضل في هذه الإحصائية، وإبراهيم يمنح الفريق بديلًا آخر للوصول إلى زملائه في مواقع التسديد.
 
 ويبقى التحدي، بحسبه، في نقل هذا الإنتاج إلى حضور أكثر انتظامًا مع الحفاظ على الدقة وأداء بقية المهام التي يطلبها المدرب. أما القرار فيعود، كما يقول، إلى مورينيو.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/ni-arda-guler-ni-odegaard-ni-lamine-yamal-brahim-supera-todos-en-champions-pide-paso-en-once-real-madrid_347491_102.html','Ni Arda Güler, ni Odegaard ni Lamine Yamal: Brahim supera a todos en la Champions y pide paso en el once del Real Madrid','resume','["brahim", "guler", "mourinho"]','','','','إبراهيم دياز يتصدر التمريرات الحاسمة المتوقعة في دوري الأبطال بمعدل 1,17، وأربع تمريرات حاسمة في 110 دقائق تمنحه حجة للعب أكثر','[{"valeur": "1,17", "libelle": "تمريرة حاسمة متوقعة لكل 90 دقيقة"}, {"valeur": "4", "libelle": "تمريرات حاسمة في دوري الأبطال"}, {"valeur": "27,5", "libelle": "دقيقة لكل تمريرة حاسمة"}]','{"fr": "Brahim devance Güler, Ødegaard et Lamine Yamal en Ligue des champions", "en": "Brahim tops Güler, Ødegaard and Lamine Yamal in the Champions League", "es": "Brahim supera a Güler, Ødegaard y Lamine Yamal en la Champions"}','https://defensacentral.com/uploads/s1/52/02/72/4/brahim-real-madrid-asistencias-champions.jpeg','[]');
+INSERT INTO "articles" VALUES(1271,'2026-12-05T17:15:09','actus','حذاء ديوماندي الجديد يلفت انتباه مبابي','قدّم الإيفواري يان ديوماندي حذاءً مصمَّمًا خصيصًا له تكريمًا لجائزة أفضل لاعب شاب في إفريقيا. ومبابي كان حاضرًا في المشهد.','ظهر يان ديوماندي بحذاء جديد من طراز «Furon»، بحسب ما نشرت «آس». الحذاء صُنع له تكريمًا بعد اختياره أفضل لاعب شاب في إفريقيا لعام 2026.
+
+وتقول الصحيفة إن كيليان مبابي لم يشأ أن يفوّت اللحظة، فكان قريبًا من ديوماندي وهو يرتدي حذاءه الجديد لأول مرة.','','','AS','es','https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','info','["diomande", "mbappe"]','','','','ديوماندي ارتدى حذاءً جديدًا صُنع تكريمًا لاختياره أفضل لاعب شاب في إفريقيا، ومبابي لم يشأ أن يفوّت اللحظة.','[]','{"fr": "Les nouvelles chaussures de Diomande, un hommage que Mbappé ne voulait pas manquer", "en": "Diomande''s new boots, a tribute Mbappé didn''t want to miss", "es": "Las nuevas botas de Diomande, un homenaje que Mbappé no quiso perderse"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261205%2F1246564_170808_still.0000001.jpg?auth=d72d0530fbfbb6d57cb86557cec3f0fe4352c1287640d4dd878743210e21f184&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15431,6 +15434,7 @@ INSERT INTO "decisions" VALUES(900,'2026-12-05T16:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(901,'2026-12-05T16:01:44','PRE_MATCH_24H','https://www.managingmadrid.com/coach/116284/mourinho-my-objective-is-not-to-depend-on-others-to-become-champions','Managing Madrid','Mourinho: “My objective is not to depend on others to become champions”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(902,'2026-12-05T16:11:24','PRE_MATCH_24H','https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Foot Mercato','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5);
 INSERT INTO "decisions" VALUES(903,'2026-12-05T17:16:17','PRE_MATCH_24H','https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Marca','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
+INSERT INTO "decisions" VALUES(904,'2026-12-05T17:21:10','PRE_MATCH_24H','https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','AS','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -15538,6 +15542,7 @@ INSERT INTO "faits" VALUES(94,1196,'2026-12-03T08:31:59','Le 2 décembre 2026, l
 INSERT INTO "faits" VALUES(95,1204,'2026-12-03T10:46:30','Real Sociedad 0-4 Real Madrid en Liga : Camavinga a marqué l''un des quatre buts.');
 INSERT INTO "faits" VALUES(96,1235,'2026-12-04T10:56:38','Federico Valverde a prolongé officiellement son contrat avec le Real Madrid jusqu''au 30 juin 2031 (décembre 2026).');
 INSERT INTO "faits" VALUES(97,1237,'2026-12-04T11:12:10','Le 4 décembre 2026, le Real Madrid a officialisé la prolongation de contrat de Valverde jusqu''au 30 juin 2031.');
+INSERT INTO "faits" VALUES(98,1271,'2026-12-05T17:21:24','Yan Diomande a été élu meilleur jeune joueur d''Afrique en 2026.');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
@@ -16417,6 +16422,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b142790d6128a66acb5052b','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b143458d6128a66acbb742d','https://twitter.com/ElMadridistAlaa/status/2129243703667507424','2026-12-05T15:57:14');
 INSERT INTO "liens_x" VALUES('buffer:6b14357a13cbf2249902b0f2','https://twitter.com/ElMadridistAlaa/status/2129244927301177518','2026-12-05T16:02:05');
 INSERT INTO "liens_x" VALUES('12435311','https://x.com/ElMadridistAlaa/status/2129260767925113084','2026-12-05T17:05:04.677Z');
+INSERT INTO "liens_x" VALUES('buffer:6b14482c1835e1e9e9cb7d30','https://twitter.com/ElMadridistAlaa/status/2129264995619709171','2026-12-05T17:21:49');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17286,6 +17292,7 @@ INSERT INTO "page_facebook" VALUES(1266,'2026-12-05T14:32:19','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1267,'2026-12-05T15:02:42','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1268,'2026-12-05T15:57:19','1443899325477551_122119789833544862');
 INSERT INTO "page_facebook" VALUES(1269,'2026-12-05T16:02:09','1443899325477551_122119791519544862');
+INSERT INTO "page_facebook" VALUES(1271,'2026-12-05T17:21:53','1443899325477551_122119810299544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40205,6 +40212,14 @@ INSERT INTO "posts" VALUES(1270,'🧠 قراءة | أليكسيس رودريغي
 
 أما القرار، كما يختم رودريغيز، فيعود إلى مورينيو.','✍️ أليكسيس رودريغيز | Defensa Central
 🔗 المصدر: https://defensacentral.com/real-madrid-noticias/ni-arda-guler-ni-odegaard-ni-lamine-yamal-brahim-supera-todos-en-champions-pide-paso-en-once-real-madrid_347491_102.html','file','2026-12-05T17:02:11','12435311','2026-12-05T17:02:17');
+INSERT INTO "posts" VALUES(1271,'📰 خبر | آس | ديوماندي يرتدي حذاءه الجديد ومبابي حاضر
+
+الحذاء من طراز «Furon» وصُنع خصيصًا لديوماندي بعد اختياره أفضل لاعب شاب في إفريقيا لعام 2026.
+
+لكنّ اللافت أن مبابي لم يشأ أن يفوّت اللحظة، فكان قريبًا منها وهو يشاهد الحذاء الجديد.
+
+#ديوماندي #ريال_مدريد','📰 AS
+🔗 المصدر: https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','immédiat','2026-12-05T17:21:24','buffer:6b14482c1835e1e9e9cb7d30','2026-12-05T17:21:49');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -40279,7 +40294,7 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T17:06:07');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T17:21:24');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -43346,4 +43361,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116284/mourinho-m
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-05-12-2026','El equipo se está entrenando','2026-12-05T16:01:57');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','2026-12-05T16:11:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','2026-12-05T17:16:17');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-estrenaba-nuevas-botas-y-mbappe-no-se-las-quiso-perder-f202612-v/','Diomande estrenaba nuevas botas y Mbappé no se las quiso perder','2026-12-05T17:21:24');
 COMMIT;
