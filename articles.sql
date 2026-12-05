@@ -140,7 +140,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
 INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',7,56834,14806);
 INSERT INTO "appels_claude" VALUES('2026-12-05T16','sonnet',4,37934,2393);
-INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',1,13924,2761);
+INSERT INTO "appels_claude" VALUES('2026-12-05T17','sonnet',2,19308,2971);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15430,6 +15430,7 @@ INSERT INTO "decisions" VALUES(899,'2026-12-05T16:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(900,'2026-12-05T16:01:44','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/jacobo-ramon-suma-3-goles-en-12-partidos-con-como-sus-numeros-frente-rudiger-pensando-en-madrid-2027_347139_102.html','Defensa Central','Jacobo Ramón suma 3 goles en 12 partidos con el Como: sus números frente a los de Rüdiger pensando en el Madrid de 2027','opinion',1,2,1,0,1,3,'IGNORE','opinion peu originale ou peu utile (originalité 2, intérêt 1)','garde',5);
 INSERT INTO "decisions" VALUES(901,'2026-12-05T16:01:44','PRE_MATCH_24H','https://www.managingmadrid.com/coach/116284/mourinho-my-objective-is-not-to-depend-on-others-to-become-champions','Managing Madrid','Mourinho: “My objective is not to depend on others to become champions”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(902,'2026-12-05T16:11:24','PRE_MATCH_24H','https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Foot Mercato','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5);
+INSERT INTO "decisions" VALUES(903,'2026-12-05T17:16:17','PRE_MATCH_24H','https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Marca','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','opinion',1,1,2,0,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',3);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -43344,4 +43345,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jacobo
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116284/mourinho-my-objective-is-not-to-depend-on-others-to-become-champions','Mourinho: “My objective is not to depend on others to become champions”','2026-12-05T16:01:44');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-05-12-2026','El equipo se está entrenando','2026-12-05T16:01:57');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a115183081861981486-real-madrid-la-grosse-mise-au-point-de-jose-mourinho-dans-le-dossier-endrick','Real Madrid : la grosse mise au point de José Mourinho dans le dossier Endrick','2026-12-05T16:11:30');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html','Mourinho explica qué son los ''gatos escondidos'': "Hay cosas que se intentan esconder, pero son demasiado obvias..."','2026-12-05T17:16:17');
 COMMIT;
