@@ -39,11 +39,16 @@ def a_verifier(tweet, reference):
     return list(dict.fromkeys(n for n in nombres(corps) if not present(n, reference)))
 
 
+def blocs(texte):
+    """Blocs de tweets d'un fichier de scripts/ (forme de /match et /joueur) : après le premier « --- », avant la première
+    section « ## »."""
+    return [b.strip() for b in texte.split("\n## ")[0].split("\n---\n")[1:] if b.strip()]
+
+
 def tweets_du_fichier(texte):
-    """Tweets d'un fichier de scripts/ (forme de /match et /joueur : après le premier « --- », avant la première section « ## »),
-    sans les lignes « [photo: …] » ni « [graphique: …] » ; un seul tweet accepté (/joueur)."""
-    blocs = [b.strip() for b in texte.split("\n## ")[0].split("\n---\n")[1:] if b.strip()]
-    return [re.sub(r"(?m)^\[(?:photo|graphique):[^\]]*\]\s*$", "", b).strip() for b in blocs]
+    """Tweets d'un fichier de scripts/ (voir blocs), sans les lignes « [photo: …] » ni « [graphique: …] » ; un seul tweet
+    accepté (/joueur)."""
+    return [re.sub(r"(?m)^\[(?:photo|graphique):[^\]]*\]\s*$", "", b).strip() for b in blocs(texte)]
 
 
 def sortie(*cmd):

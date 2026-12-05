@@ -88,7 +88,7 @@ def a_analyser(matchs, suivi, utc, direct=None):
 def tweets_du_fichier(texte):
     """[(tweet, [chemins des graphiques])] d'un fichier de scripts/ écrit selon CONSIGNE : entre le premier « --- » et la
     première section « ## » ; les lignes « [graphique: …] » sont retirées du texte du tweet."""
-    blocs = [b.strip() for b in texte.split("\n## ")[0].split("\n---\n")[1:] if b.strip()]
+    blocs = fanatique.blocs(texte)
     images = [GRAPHIQUE.findall(b) for b in blocs]
     tweets = [GRAPHIQUE.sub("", b).strip() for b in blocs]
     if not 2 <= len(tweets) <= 30:
