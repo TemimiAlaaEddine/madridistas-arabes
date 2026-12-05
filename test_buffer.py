@@ -113,9 +113,10 @@ try:
     assert t.etat_buffer(con, utc) and not t.etat_buffer(con, utc.replace(hour=15))  # 2e lecture : faux() lèverait StopIteration
     assert con.execute("SELECT deconnecte, envoyes, reste FROM etat_buffer").fetchone() == (0, 2, 150)
     import statut
+    con.execute("UPDATE relais_buffer SET date = '2026-12-06T08:00:00'")  # date fixe : maintenant() rendait le test dépendant du jour
     tuile, alertes = statut.buffer_regie(con, utc, {"m": {"relais": [{"date": "2026-12-06T09:00:00", "categorie": "direct", "erreur": "e"}]}}, [])
     assert tuile["valeur"] == "2/100 aujourd'hui" and tuile["repere"] == "surveiller", tuile
-    assert [a["quoi"][:20] for a in alertes] == ["1 publication de Buf", "Plus que 150 requête"], alertes
+    assert [a["quoi"][:20] for a in alertes] == ["2 publications de Bu", "Plus que 150 requête"], alertes
     t.buffer_api = faux([{"channel": {"isDisconnected": True, "isLocked": False}, "posts": {"edges": []}}])
     t.etat_buffer(con, datetime(2026, 12, 7, 1))
     _, alertes = statut.buffer_regie(con, datetime(2026, 12, 7, 1), {}, [])
