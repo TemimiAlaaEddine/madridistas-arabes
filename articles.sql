@@ -138,7 +138,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T11','sonnet',3,24043,2624);
 INSERT INTO "appels_claude" VALUES('2026-12-05T12','sonnet',2,10060,258);
 INSERT INTO "appels_claude" VALUES('2026-12-05T13','sonnet',6,59340,11053);
 INSERT INTO "appels_claude" VALUES('2026-12-05T14','sonnet',7,55419,7988);
-INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',3,24908,5725);
+INSERT INTO "appels_claude" VALUES('2026-12-05T15','sonnet',4,30273,5877);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15369,6 +15369,7 @@ INSERT INTO "decisions" VALUES(889,'2026-12-05T14:56:26','WEEK_MODE','https://ca
 INSERT INTO "decisions" VALUES(890,'2026-12-05T15:01:56','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/05/mourinho-deco-feliz-trabajo-bien-alguien.html','Marca','Mourinho: "Deco está muy feliz por el trabajo que hace muy bien y por el que no hace pero alguien hace por él"','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde',5);
 INSERT INTO "decisions" VALUES(891,'2026-12-05T15:01:56','WEEK_MODE','https://defensacentral.com/baloncesto/defensa-real-madrid-asfixio-barca-341-en-tiros-dos-dominio-total-rebote_347504_102.html','Defensa Central','La defensa del Real Madrid asfixió al Barça: un 34,1% en tiros de dos y dominio total del rebote',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(892,'2026-12-05T15:16:14','PRE_MATCH_24H','https://as.com/futbol/deco-esta-muy-feliz-con-el-trabajo-que-no-hace-el-pero-que-alguien-hace-por-el-f202612-n/','AS','“¿Deco? Está muy feliz con el trabajo que no hace él pero que alguien hace por él”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(893,'2026-12-05T15:36:11','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-responde-deco-bien-trabajo-20261205162401-nt.html','ABC','Mourinho responde a Deco: «Hace muy bien su trabajo y también el que no hace y hacen por él»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -40168,7 +40169,7 @@ INSERT INTO "unes" VALUES('2026-12-05','marca','[{"es": "VALVERDE 2031. El Real 
 INSERT INTO "unes" VALUES('2026-12-05','as','[{"es": "ENDRICK SE QUEDA — El Madrid le comunica que no saldrá en el mercado de invierno, aunque lo había pedido", "ar": "إندريك يبقى — ريال مدريد يبلغه بأنه لن يرحل في سوق الانتقالات الشتوية، رغم أنه كان قد طلب ذلك", "fr": "ENDRICK RESTE — Le Real Madrid lui communique qu''il ne partira pas lors du mercato d''hiver, bien qu''il l''ait demandé", "en": "ENDRICK STAYS — Real Madrid tells him he won''t leave in the winter market, even though he had asked to"}, {"es": "El club, como adelantó AS, amplía el contrato de Valverde hasta 2031 y le pone sueldo de estrella", "ar": "النادي، كما انفردت AS، يمدد عقد فالفيردي حتى 2031 ويمنحه راتب نجم", "fr": "Le club, comme AS l''avait annoncé, prolonge le contrat de Valverde jusqu''en 2031 et lui octroie un salaire de star", "en": "The club, as AS revealed, extends Valverde''s contract until 2031 and gives him a star salary"}, {"es": "GORDOS PARA ZARAGOZA Y ÁVILA — El Barça, ante los aragoneses; el Madrid, contra los abulenses", "ar": "الحظ الكبير لسرقسطة وأبيلا — برشلونة أمام الأراغونيين، وريال مدريد ضد فريق أبيلا", "fr": "LES GROS LOTS POUR SARAGOSSE ET ÁVILA — Le Barça face aux Aragonais ; le Real Madrid contre les Abulenses", "en": "BIG PRIZES FOR ZARAGOZA AND ÁVILA — Barça face the Aragonese side; Real Madrid face the Ávila side"}]','buffer:6b134af8440ea314293f785f','122119561797544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T15:21:04');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-05T15:36:12');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -43223,4 +43224,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/05/jose-mourinh
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/defensa-real-madrid-asfixio-barca-341-en-tiros-dos-dominio-total-rebote_347504_102.html','La defensa del Real Madrid asfixió al Barça: un 34,1% en tiros de dos y dominio total del rebote','2026-12-05T15:01:56');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/05/mourinho-deco-feliz-trabajo-bien-alguien.html','Mourinho: "Deco está muy feliz por el trabajo que hace muy bien y por el que no hace pero alguien hace por él"','2026-12-05T15:02:36');
 INSERT INTO "vus" VALUES('https://as.com/futbol/deco-esta-muy-feliz-con-el-trabajo-que-no-hace-el-pero-que-alguien-hace-por-el-f202612-n/','“¿Deco? Está muy feliz con el trabajo que no hace él pero que alguien hace por él”','2026-12-05T15:16:14');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-responde-deco-bien-trabajo-20261205162401-nt.html','Mourinho responde a Deco: «Hace muy bien su trabajo y también el que no hace y hacen por él»','2026-12-05T15:36:11');
 COMMIT;
