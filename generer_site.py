@@ -279,7 +279,8 @@ PROBABLE = threads.PROBABLE
 # ---------- compositions probables (choix de l'utilisateur, 28 nov.) : une image et une ligne, sans rédaction ----------
 def est_compo_probable(it):
     """Composition probable du Real Madrid par Marca ou AS : publiée telle quelle, une par média."""
-    return journal(it) in ("Marca", "AS") and bool(PROBABLE.search(it["titre"])) and "real-madrid" in slug(it["titre"] + " " + it["lien"])
+    return (journal(it) in ("Marca", "AS") and bool(PROBABLE.search(it["titre"])) and "real-madrid" in slug(it["titre"] + " " + it["lien"])
+            and not re.search(r"(probables?|posibles?) del (?!real madrid)", it["titre"], re.I))  # AS : « … del Athletic ante el Real Madrid »
 
 
 def image_compo(it, page=None):
@@ -312,6 +313,30 @@ def adversaire(it, utc):
     return nom_arabe_claude(autre[0])
 
 
+def joueur_ar(nom):
+    """Nom arabe d'un joueur de l'effectif (onze.JOUEURS_AR) d'après le nom écrit par la presse : nom complet, un de ses mots,
+    début de mot (« Fede ») ou coquille proche (« Bernado ») ; None si inconnu ou ambigu (jamais de nom deviné)."""
+    from difflib import get_close_matches
+    from onze import JOUEURS_AR
+    n, mots = plat(nom).strip(), {m: k for k in JOUEURS_AR for m in k.split()}
+    trouves = {k for k in JOUEURS_AR if n == k or any(m == n or (len(n) >= 4 and m.startswith(n)) for m in k.split())}
+    trouves = trouves or {mots[m] for m in get_close_matches(n, mots, n=3, cutoff=0.85)}
+    return JOUEURS_AR[trouves.pop()] if len(trouves) == 1 else None
+
+
+def onze_texte(page):
+    """Onze probable du Real écrit dans l'article (« Real Madrid: Courtois; Fede, Rüdiger, …; Mbappé. ») en lignes arabes, attaque
+    en haut et gardien en bas : avec le texte de droite à gauche, l'ordre de la presse (droite de l'équipe d'abord) tombe à sa
+    place (choix du 5 déc.). "" si le onze est illisible ou si un nom est inconnu."""
+    texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    for m in re.finditer(r"Real Madrid ?: ?([^.;:]+(?:;[^.;:]+){2,5})\.", texte):  # le 1er peut être du JSON (« Rüdiger »)
+        lignes = [[joueur_ar(n) for n in l.split(",")] for l in m[1].split(";")]
+        if sum(map(len, lignes)) == 11 and None not in sum(lignes, []):
+            signes = ["🧤", "🛡️"] + ["⚙️"] * (len(lignes) - 3) + ["⚡"]
+            return "\n".join(f"{s} {'، '.join(l)}" for s, l in reversed(list(zip(signes, lignes))))
+    return ""
+
+
 def enregistrer_compos(compos, chemin=DB):
     """Article et tweet de chaque composition probable : « التشكيلة المتوقعة لريال مدريد أمام ... حسب صحيفة «ماركا» » et son
     image, jamais présentée comme officielle (pas d'étiquette 📋, réservée à la composition officielle). Retourne le nombre ajouté."""
@@ -320,21 +345,25 @@ def enregistrer_compos(compos, chemin=DB):
     now = maintenant().isoformat(timespec="seconds")
     n = 0
     for it in compos:
+        page = ""
         try:
-            image = image_compo(it)
-        except (OSError, ValueError) as err:  # page refusée : brouillon, image à choisir à la main
+            page = lire_page(it["lien"]) if journal(it) == "Marca" else ""  # AS : image tirée du flux, page pas lue
+            image = image_compo(it, page if journal(it) == "Marca" else None)
+        except (OSError, ValueError) as err:  # page refusée : sans image ni onze écrit, threads.py l'écarte
             print(f"  ! composition probable : image illisible ({err}) : {it['lien'][:70]}")
             image = ""
         contre = adversaire(it, maintenant())
         texte = (f"التشكيلة المتوقعة لريال مدريد{f' أمام {contre}' if contre else ''} حسب صحيفة "
                  f"«{CONFIG.get('noms_ar', {}).get(journal(it), journal(it))}»")
+        onze = "" if image else onze_texte(page)  # image manquante : le onze en texte (5 déc.), le titre reste la phrase seule
+        tweet = f"{texte}\n\n{onze}" if onze else texte
         cur = con.execute(
             "INSERT OR IGNORE INTO articles (date, section, titre, chapeau, texte, auteur, auteur_ar, journal, pays, lien,"
             " titre_original, mode, personnes, via, rapporteur, sujet, citation, chiffres, titres_fb, image, galerie)"
             " VALUES (?,?,?,'',?,'','',?,?,?,?,'info','[]','','','',?,'[]','',?,'[]')",
-            (it.get("publie") or now, "actus", texte, texte, journal(it), it.get("pays"), it["lien"], it["titre"], texte, image))
+            (it.get("publie") or now, "actus", texte, tweet, journal(it), it.get("pays"), it["lien"], it["titre"], texte, image))
         if cur.rowcount:
-            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal(it), "lien": it["lien"]}, texte)
+            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal(it), "lien": it["lien"]}, tweet)
             n += 1
     con.commit()
     con.close()

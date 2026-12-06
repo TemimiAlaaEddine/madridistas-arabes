@@ -563,6 +563,8 @@ assert g.est_compo_probable({"titre": "Real Madrid - Alavés: alineaciones proba
 assert g.est_compo_probable({"titre": "Posible alineación del Real Madrid contra el Alavés", "source": "AS", "lien": "x"})
 assert not g.est_compo_probable({"titre": "Alineaciones probables del Betis - Sevilla", "source": "Marca", "lien": "x"})
 assert not g.est_compo_probable({"titre": "Predicted lineups Real Madrid", "source": "Managing Madrid", "lien": "x"})
+assert not g.est_compo_probable({"titre": "Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports", "source": "AS - Real Madrid", "lien": "x"}), "onze de l'adversaire"
+assert g.est_compo_probable({"titre": "Alineación posible del Real Madrid contra el Athletic Club en LaLiga EA Sports", "source": "AS - Real Madrid", "lien": "x"})
 assert g.image_compo({"source": "AS", "image": "https://img.asmedia.epimg.net/resizer/v2/X.jpg?auth=abc&width=1472&height=828&smart=true"})     == "https://img.asmedia.epimg.net/resizer/v2/X.jpg?auth=abc", "AS : sans le recadrage qui coupait le gardien"
 page_marca = ('<meta data-ue-u="og:image" property="og:image" content="https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/27/affiche1.jpeg">'
               '<img src="https://objetos-xlk.estaticos-marca.com/uploads/2026/11/27/affiche1.jpeg">'
@@ -575,11 +577,12 @@ page_png = ('<meta property="og:image" content="https://objetos-xlk.estaticos-ma
 assert g.image_compo({"source": "Marca", "lien": "x"}, page_png) == "https://objetos-xlk.estaticos-marca.com/uploads/2026/12/01/onze.png", "composition en PNG (1er déc.)"
 import calendrier
 with tempfile.TemporaryDirectory() as tmp:
-    vrai_cal = (calendrier.FICHIER, calendrier.nom_arabe_claude, g.image_compo)
+    vrai_cal = (calendrier.FICHIER, calendrier.nom_arabe_claude, g.image_compo, g.lire_page)
     calendrier.FICHIER = Path(tmp) / "matchs.json"
     calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2099-11-28T20:00:00", "heure_fixee": True}]), encoding="utf-8")
     calendrier.nom_arabe_claude = lambda nom: "ألافيس"
     g.image_compo = lambda it, page=None: "https://img/onze.jpg" if it["source"] == "AS" else ""
+    g.lire_page = lambda lien: "<p>Real Madrid: Courtois; Fede, Rüdiger, Huijsen, Cucurella; Bernado, Güler; Diomande, Bellingham, Vinicius; Mbappé.</p>"
     try:
         compos = [{"titre": "Real Madrid - Alavés: alineaciones probables", "source": "Marca", "lien": "https://marca.com/alaves-probables", "pays": "es"},
                   {"titre": "Posible alineación del Real Madrid contra el Alavés", "source": "AS", "lien": "https://as.com/alaves-posible", "pays": "es"}]
@@ -589,13 +592,21 @@ with tempfile.TemporaryDirectory() as tmp:
         lignes = con.execute("SELECT a.titre, a.image, t.tweet FROM articles a JOIN posts t ON t.article_id = a.id ORDER BY a.id").fetchall()
         assert lignes[0][0] == "التشكيلة المتوقعة لريال مدريد أمام ألافيس حسب صحيفة «ماركا»" and lignes[1][0].endswith("«آس»")
         assert lignes[1][1] == "https://img/onze.jpg" and lignes[1][2] == lignes[1][0]
+        # Marca sans image (5 déc.) : onze écrit, attaque en haut, ordre de la presse, coquille « Bernado » reconnue
+        assert lignes[0][2] == lignes[0][0] + ("\n\n⚡ مبابي\n⚙️ ديوماندي، بيلينغهام، فينيسيوس\n⚙️ برناردو سيلفا، أردا غولر"
+                                               "\n🛡️ فالفيردي، روديغر، هاوسن، كوكوريا\n🧤 كورتوا"), lignes[0][2]
+        assert lignes[0][0] == "التشكيلة المتوقعة لريال مدريد أمام ألافيس حسب صحيفة «ماركا»", "le titre reste la phrase seule"
         # contrôles : ni « source absente », ni doublon de l'autre journal ; jamais l'étiquette de la composition officielle
         t.connexion_posts(con)
         assert t.controler_post(con, 2, lignes[1][2]) == [] and not lignes[0][0].startswith("📋")
         con.close()
         assert g.adversaire({"titre": "Alineación del Real Madrid contra el Betis", "lien": ""}, g.maintenant()) == "", "autre match : sans adversaire"
     finally:
-        calendrier.FICHIER, calendrier.nom_arabe_claude, g.image_compo = vrai_cal
+        calendrier.FICHIER, calendrier.nom_arabe_claude, g.image_compo, g.lire_page = vrai_cal
+assert g.joueur_ar("Bernado") == "برناردو سيلفا" and g.joueur_ar("Fede") == "فالفيردي" and g.joueur_ar("Vinícius") == "فينيسيوس"
+assert g.joueur_ar("Messi") is None and g.joueur_ar("Rod") is None, "inconnu ou trop court : jamais deviné"
+assert g.onze_texte("Real Madrid: Courtois; Fede, Messi, Huijsen, Cucurella; Bernardo, Güler; Diomande, Bellingham, Vinicius; Mbappé.") == "", "nom inconnu : écarté"
+assert g.onze_texte("Real Madrid: Courtois; Fede, Huijsen; Mbappé.") == "", "pas 11 joueurs"
 print("OK compositions probables")
 # Defensa Central (28 nov.) : propos de plateaux télé écartés par le titre, analyses et chiffres gardés
 import commun

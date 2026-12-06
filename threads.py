@@ -1102,8 +1102,10 @@ def vers_typefully(con, couvertures, dossier_couv):
         if not (est_officiel(t) or recap):  # « officiel » réservé au site du club : la presse passe en خبر au lieu d'être bloquée
             tweet = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweet)  # (arbitre désigné, Defensa Central, 1er déc.)
         motifs = controler_post(con, t["article_id"], tweet, est_officiel(t) or recap, deja_direct if conf else ())
-        if est_compo(tweet) and not t["image"]:  # brouillon : l'image de la composition est à choisir à la main
-            motifs.append("image de la composition introuvable")
+        if est_compo(tweet) and not t["image"] and "\n" not in tweet.strip():  # ni graphique ni onze écrit : rien qu'un titre, écarté (5 déc.)
+            print(f"  Typefully : article {t['article_id']} écarté (image de la composition introuvable)")
+            ecarter(con, t["article_id"], "image de la composition introuvable")
+            continue
         doublon = next((m for m in motifs if m.startswith("doublon")), None)
         if doublon:  # confirmé par Claude : pas de brouillon à supprimer à la main
             print(f"  Typefully : article {t['article_id']} écarté ({doublon})")
