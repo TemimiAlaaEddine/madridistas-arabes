@@ -32,5 +32,21 @@
         "claude-sonnet-5-5"
       ]
     }
+  },
+  "Athletic Club vs Real Madrid | 2026-12-06": {
+    "fait": true,
+    "essais": 1,
+    "dernier": "2026-12-06T17:51",
+    "resultat": "https://typefully.com/?d=12457270&a=360421 ; 5 tweets joueurs en brouillon",
+    "claude": {
+      "lus": 1019963,
+      "ecrits": 16649,
+      "tours": 25,
+      "minutes": 2.9,
+      "cout_usd": 0.53,
+      "modeles": [
+        "claude-sonnet-5-5"
+      ]
+    }
   }
 }
