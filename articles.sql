@@ -159,7 +159,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',2,10773,434);
 INSERT INTO "appels_claude" VALUES('2026-12-06T11','sonnet',4,32109,6479);
 INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
-INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',4,38969,6584);
+INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',7,58225,7350);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15638,10 +15638,13 @@ INSERT INTO "decisions" VALUES(971,'2026-12-06T14:01:48','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(972,'2026-12-06T14:01:48','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-mbappe-se-queda-en-banquillo-en-bilbao-juega-vinicius-con-diomande-como-delanteros_347546_102.html','Defensa Central','Oficial: Mbappé se queda en el banquillo en Bilbao y juega Vinicius con Diomande como delanteros',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(973,'2026-12-06T14:11:10','PRE_MATCH_24H','https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','AS','Alineación confirmada del Real Madrid contra el Athletic Club en LaLiga EA Sports','info',2,1,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL);
 INSERT INTO "decisions" VALUES(974,'2026-12-06T14:11:10','PRE_MATCH_24H','https://www.footmercato.net/a1884055334315378349-real-madrid-kylian-mbappe-sest-blesse','Foot Mercato','Real Madrid : Kylian Mbappé s’est blessé','info',3,2,3,3,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL);
+INSERT INTO "decisions" VALUES(975,'2026-12-06T14:16:08','PRE_MATCH_24H','https://as.com/futbol/primera/mbappe-suplente-en-san-mames-por-unas-molestias-musculares-f202612-n/','AS','Mbappé, suplente en San Mamés por unas molestias musculares','info',2,1,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL);
+INSERT INTO "decisions" VALUES(976,'2026-12-06T14:16:08','PRE_MATCH_24H','https://www.hln.be/voetbal/live-16u15-geen-kylian-mbappe-bij-real-madrid-pakken-thibaut-courtois-en-co-de-volle-buit-tegen-bilbao~a013468d/','HLN','LIVE (16u15). Geen Kylian Mbappé bij Real Madrid, pakken Thibaut Courtois en co de volle buit tegen Bilbao?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(977,'2026-12-06T14:16:08','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/mbappe-se-cae-del-once-ante-el-athletic-club-por-unas-molestias-en-la-pierna-izquierda-cadena-ser/','Cadena SER','Mbappé se cae del once ante el Athletic Club por unas molestias en la pierna izquierda',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',67,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',68,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -40618,7 +40621,7 @@ INSERT INTO "posts" VALUES(1286,'📋 التشكيلة الرسمية أمام �
 يعود فالفيردي إلى الجهة اليمنى من الدفاع، ويبدأ الثنائي تشواميني وكامافينغا في الوسط.
 
 #أتلتيك_بلباو_ريال_مدريد #الليغا','📰 Real Madrid CF (site officiel)
-🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-athletic-club-06-12-2026','a_envoyer','2026-12-06T14:02:12',NULL,NULL);
+🔗 المصدر: https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-athletic-club-06-12-2026','immédiat','2026-12-06T14:02:12','12453284','2026-12-06T14:16:34');
 INSERT INTO "posts" VALUES(1287,'🏥 إصابة | أونداسيرو | مبابي يغيب عن مواجهة أتلتيك بلباو بإصابة عضلية
 
 كان قائد منتخب فرنسا ضمن القائمة التي أعلنها ريال مدريد أمس، لكنه لن يلعب اليوم. الإصابة في الفخذ الأيسر، ولا تفاصيل أخرى حتى الآن.
@@ -43859,4 +43862,7 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116318/athletic-bilbao-vs-real-madrid-2026-la-liga-live-online-stream','CONFIRMED lineups: Athletic Bilbao vs Real Madrid, 2026 La Liga','2026-12-06T14:02:12');
 INSERT INTO "vus" VALUES('https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','Alineación confirmada del Real Madrid contra el Athletic Club en LaLiga EA Sports','2026-12-06T14:11:37');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1884055334315378349-real-madrid-kylian-mbappe-sest-blesse','Real Madrid : Kylian Mbappé s’est blessé','2026-12-06T14:11:37');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-16u15-geen-kylian-mbappe-bij-real-madrid-pakken-thibaut-courtois-en-co-de-volle-buit-tegen-bilbao~a013468d/','LIVE (16u15). Geen Kylian Mbappé bij Real Madrid, pakken Thibaut Courtois en co de volle buit tegen Bilbao?','2026-12-06T14:16:08');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/mbappe-se-cae-del-once-ante-el-athletic-club-por-unas-molestias-en-la-pierna-izquierda-cadena-ser/','Mbappé se cae del once ante el Athletic Club por unas molestias en la pierna izquierda','2026-12-06T14:16:08');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mbappe-suplente-en-san-mames-por-unas-molestias-musculares-f202612-n/','Mbappé, suplente en San Mamés por unas molestias musculares','2026-12-06T14:16:15');
 COMMIT;
