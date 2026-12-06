@@ -160,7 +160,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T11','sonnet',4,32109,6479);
 INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
-INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',6,45518,3922);
+INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',7,51732,4103);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15667,10 +15667,11 @@ INSERT INTO "decisions" VALUES(984,'2026-12-06T15:26:05','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(985,'2026-12-06T15:31:31','LIVE_MATCH','https://www.hln.be/voetbal/pakken-thibaut-courtois-en-co-zonder-geblesseerde-kylian-mbappe-de-volle-buit-tegen-bilbao~a013468d/','HLN','Pakken Thibaut Courtois en co zonder geblesseerde Kylian Mbappé de volle buit tegen Bilbao?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(986,'2026-12-06T15:35:56','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-rend-a-bilbao-avec-mbappe-sur-le-banc-a-cause-d-une-possible-gene-musculaire-bellingham-diomande-vinicius-en-trio-d-attaque/1748866#at_medium=RSS_feeds','L''Equipe','Le Real Madrid se rend à Bilbao avec Mbappé sur le banc à cause d''une possible gêne musculaire, Bellingham-Diomandé-Vinicius en trio d''attaque',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(987,'2026-12-06T15:41:32','LIVE_MATCH','https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','AS','Entrañable homenaje de San Mamés a Ettori','info',0,1,1,1,1,2,'IGNORE','attend la fin du match','garde',2,NULL);
+INSERT INTO "decisions" VALUES(988,'2026-12-06T15:46:28','LIVE_MATCH','https://www.hln.be/voetbal/real-madrid-zoekt-naar-openingen-in-bilbao-kylian-mbappe-op-de-bank~a013468d/','HLN','Real Madrid zoekt naar openingen in Bilbao, Kylian Mbappé op de bank',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',85,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',86,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43933,4 +43934,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-geen-kylian-mbappe-bij
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/pakken-thibaut-courtois-en-co-zonder-geblesseerde-kylian-mbappe-de-volle-buit-tegen-bilbao~a013468d/','Pakken Thibaut Courtois en co zonder geblesseerde Kylian Mbappé de volle buit tegen Bilbao?','2026-12-06T15:31:31');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-se-rend-a-bilbao-avec-mbappe-sur-le-banc-a-cause-d-une-possible-gene-musculaire-bellingham-diomande-vinicius-en-trio-d-attaque/1748866#at_medium=RSS_feeds','Le Real Madrid se rend à Bilbao avec Mbappé sur le banc à cause d''une possible gêne musculaire, Bellingham-Diomandé-Vinicius en trio d''attaque','2026-12-06T15:35:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','Entrañable homenaje de San Mamés a Ettori','2026-12-06T15:41:59');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/real-madrid-zoekt-naar-openingen-in-bilbao-kylian-mbappe-op-de-bank~a013468d/','Real Madrid zoekt naar openingen in Bilbao, Kylian Mbappé op de bank','2026-12-06T15:46:28');
 COMMIT;
