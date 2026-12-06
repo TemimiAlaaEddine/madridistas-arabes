@@ -153,6 +153,8 @@ MARCHES = {
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible ou réponse illisible.",
     "resume": "Le résumé n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : si tu y tiens, rédige-le avec /script.",
+    "suite_tirage": "Si l'heure du match est connue, publie « 📅 تحدد الموعد » à la main en réponse au tweet du tirage ; sinon le post "
+                    "« 🗓️ يوم المباراة » prendra le relais le jour du match.",
     "jour_match": "Lis l'erreur du passage dans l'onglet Actions. Le système réessaie jusqu'à midi (heure de Madrid) ; après, "
                   "publie-le à la main si tu y tiens (heure du match à Madrid et dans les capitales arabes).",
     "divers": "« على هامش اليوم » n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : ses petites nouvelles sont perdues "
@@ -194,6 +196,29 @@ def expliquer(statut):
     regle = statut.split(":", 1)[-1].strip()
     sens = [t for cle, t in REGLES if cle in regle]
     return regle, (sens[0] if sens else "règle du contrôle qualité")
+
+
+def suite_tirage(con, utc):
+    """(en attente, publiées, alertes) de la suite du tirage (threads.suite_tirage) : tirages qui attendent leur réponse,
+    adresse X du tweet du tirage pas relevée 6 h après, tirage abandonné (3 semaines) dans les 7 derniers jours."""
+    import threads
+    titre = lambda r: r["tweet"].strip().split("\n")[0].rsplit("|", 1)[-1].strip()  # noqa: E731
+    try:
+        attente = threads.tirages_en_attente(con, utc)
+        vieux = [r for r, _ in threads.tirages_en_attente(con, utc, threads.ATTENTE_SUITE + timedelta(days=7))
+                 if datetime.fromisoformat(r["envoye"]) < utc - threads.ATTENTE_SUITE]
+    except sqlite3.OperationalError:  # base sans posts ni articles (neuve)
+        attente, vieux = [], []
+    urls = {i for (i,) in lignes(con, "SELECT typefully FROM liens_x")}
+    publiees = lignes(con, "SELECT count(*) FROM suites_tirage WHERE debut != 'fini' AND typefully IS NOT NULL")
+    alertes = [alerte("surveiller", f"Suite du tirage bloquée : adresse X du tweet du tirage pas relevée ({titre(r)}).",
+                      "Sans elle, la réponse « 📅 تحدد الموعد » ne peut pas partir.", MARCHES["suite_tirage"])
+               for r, _ in attente if r["ident"] not in urls and datetime.fromisoformat(r["envoye"]) < utc - timedelta(hours=6)]
+    alertes += [alerte("surveiller", f"Suite du tirage abandonnée après 3 semaines ({titre(r)}).",
+                       "L'heure du match n'a pas été fixée à temps sur le calendrier du club, ou l'envoi a échoué.", MARCHES["suite_tirage"])
+                for r in vieux]
+    en_attente = " · ".join(f"{titre(r)} ({c})" for r, c in attente) or "aucun tirage en attente"
+    return en_attente, pluriel(publiees[0][0] if publiees else 0, "réponse", "publiée"), alertes
 
 
 def jour_de_match(con, utc, madrid):
@@ -314,6 +339,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     r_auj, r_hier = resume(madrid.date() - timedelta(days=1)), resume(madrid.date() - timedelta(days=2))
     r_auj = r_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
     jm_auj, jm_dernier, jm_manque = jour_de_match(con, utc, madrid)
+    st_attente, st_publiees, st_alertes = suite_tirage(con, utc)
     sans_divers = "rien à regrouper (aucune petite nouvelle la veille)"
     d_auj, d_hier = (resume(madrid.date() - timedelta(days=k), "divers", sans_divers) for k in (1, 2))
     d_auj = d_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
@@ -373,6 +399,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         agent("jour_match", "🗓️", "يوم المباراة", "Tweet du jour de match à 6 h (Madrid) : compétition, stade, heure à Madrid et dans les "
               "capitales arabes, publié par Buffer", "pipeline", [("Dernier", jm_dernier or "aucune trace"), ("Aujourd'hui", jm_auj)],
               panne("Jour de match"), actif=jm_auj.startswith("publié")),
+        agent("suite_tirage", "📅", "Suite du tirage", "Réponse « 📅 تحدد الموعد » au tweet 🚨 d'un tirage dès que l'heure du match est "
+              "fixée (calendrier du club, toutes les 3 h), publiée par Typefully", "pipeline",
+              [("En attente", st_attente), ("Au total", st_publiees)], panne("Suite du tirage"), actif=st_attente != "aucun tirage en attente"),
         agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Buffer (en thread : Typefully)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
@@ -487,6 +516,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     if madrid.hour >= 3 and r_auj == "pas publié cette nuit":
         alertes.append(alerte("surveiller", "Le résumé du jour « حصاد ريال مدريد » n'est pas parti cette nuit.",
                               "Il n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé.", MARCHES["resume"]))
+    alertes += st_alertes
     if jm_manque and madrid.hour >= 7:
         alertes.append(alerte("surveiller", f"Le post « 🗓️ يوم المباراة » n'est pas parti ce matin ({jm_manque}).",
                               "Le système réessaie jusqu'à midi (heure de Madrid)." if madrid.hour < 12 else "Il n'est plus tenté après midi.",

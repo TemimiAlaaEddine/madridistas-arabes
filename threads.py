@@ -1424,24 +1424,22 @@ def jour_de_match(con, utc=None):
 
 
 # compétition d'un tirage, d'après le lien et les titres (texte passé par plat) ou notre tweet en arabe ; copa del rey avant supercopa
-COMPETITIONS_TIRAGE = (("Copa del Rey", r"copa del rey|كأس (ال)?ملك"), ("Champions League", r"champions|أبطال أوروبا|دوري الأبطال"),
+COMPETITIONS_TIRAGE = (("Copa del Rey", r"copa[ -]del[ -]rey|كأس (ال)?ملك"), ("Champions League", r"champions|أبطال أوروبا|دوري الأبطال"),
                        ("Supercopa de España", r"supercopa|السوبر"))
 PHASE_LIGUE = re.compile(r"fase[ -](de[ -])?liga|league[ -]phase|phase[ -]de[ -]ligue|مرحلة الدوري")  # 8 adversaires d'un coup : pas de suite
 ATTENTE_SUITE = timedelta(weeks=3)
 SUITE_DEPUIS = "2026-12-06T00:00:00"  # tirages d'avant la mise en service terminés (Ávila : pas de suite, choix du 6 déc.)
 
 
-def suite_tirage(con, utc=None, page=None):
-    """« 📅 تحدد الموعد » en réponse au tweet « 🚨 » d'un tirage, dès que l'heure du match tiré est fixée sur la page calendrier
-    du club (lue en entier, pas les 5 matchs de matchs.json), un post par match (aller et retour : deux), abandon au bout de
-    3 semaines ; phase de ligue de la Ligue des champions exclue (choix de l'utilisateur du 6 déc.). Page lue au plus toutes les
-    3 h, et seulement si un tirage attend sa suite. Réponse par Typefully (Buffer ne sait pas répondre). Retourne le nombre publié."""
-    import calendrier
-    utc = utc or maintenant()
+def tirages_en_attente(con, utc, fenetre=ATTENTE_SUITE):
+    """[(post du tirage, compétition)] : tweets « 🚨 » de tirage envoyés dans la `fenetre` (et après SUITE_DEPUIS), à une
+    compétition reconnue, hors phase de ligue, sans suite terminée. Lu par suite_tirage et par le tableau de bord."""
     con.execute("CREATE TABLE IF NOT EXISTS suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut))")
-    lignes = con.execute("SELECT p.envoye, p.tweet, p.typefully AS ident, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
+    cur = con.cursor()
+    cur.row_factory = sqlite3.Row  # le tableau de bord ouvre la base sans row_factory
+    lignes = cur.execute("SELECT p.envoye, p.tweet, p.typefully AS ident, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
                          " WHERE p.statut IN ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye",
-                         (max((utc - ATTENTE_SUITE).isoformat(timespec="seconds"), SUITE_DEPUIS),)).fetchall()
+                         (max((utc - fenetre).isoformat(timespec="seconds"), SUITE_DEPUIS),)).fetchall()
     finis = {r[0] for r in con.execute("SELECT article_id FROM suites_tirage WHERE debut = 'fini'")}
     tirages = []
     for r in lignes:
@@ -1452,6 +1450,17 @@ def suite_tirage(con, utc=None, page=None):
         comp = next((c for texte in (source, r["tweet"]) for c, motif in COMPETITIONS_TIRAGE if re.search(motif, texte)), None)
         if comp and not PHASE_LIGUE.search(source + " " + r["tweet"]):
             tirages.append((r, comp))
+    return tirages
+
+
+def suite_tirage(con, utc=None, page=None):
+    """« 📅 تحدد الموعد » en réponse au tweet « 🚨 » d'un tirage, dès que l'heure du match tiré est fixée sur la page calendrier
+    du club (lue en entier, pas les 5 matchs de matchs.json), un post par match (aller et retour : deux), abandon au bout de
+    3 semaines ; phase de ligue de la Ligue des champions exclue (choix de l'utilisateur du 6 déc.). Page lue au plus toutes les
+    3 h, et seulement si un tirage attend sa suite. Réponse par Typefully (Buffer ne sait pas répondre). Retourne le nombre publié."""
+    import calendrier
+    utc = utc or maintenant()
+    tirages = tirages_en_attente(con, utc)
     if not tirages or not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         return 0
     if page is None:
