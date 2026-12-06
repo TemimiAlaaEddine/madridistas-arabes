@@ -158,7 +158,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T09','sonnet',6,47199,802);
 INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',2,10773,434);
 INSERT INTO "appels_claude" VALUES('2026-12-06T11','sonnet',4,32109,6479);
 INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
-INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',2,18989,3605);
+INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',3,24598,3609);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15614,10 +15614,11 @@ INSERT INTO "decisions" VALUES(963,'2026-12-06T12:51:11','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(964,'2026-12-06T12:56:18','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/el-palo-del-jefe-de-ferrari-a-mourinho-al-hablar-del-legado-de-los-grandes-equipos-cuando-gano-su-ultimo-titulo-cadena-ser/','Cadena SER','El ''palo'' del jefe de Ferrari a Mourinho al hablar del legado de los grandes equipos: "¿Cuándo ganó su último título?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(965,'2026-12-06T13:01:39','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mbappe-juega-limite-fuera-juego-es-futbolista-mas-veces-cae-toda-liga-segundo-grandes-ligas_347543_102.html','Defensa Central','Mbappé juega al límite del fuera de juego: es el futbolista que más veces cae de toda la Liga y el segundo de las grandes ligas','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mbappé hors-jeux');
 INSERT INTO "decisions" VALUES(966,'2026-12-06T13:01:39','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/courtois-militao-madrid-tiene-11-jugadores-por-encima-185-estatura-potencian-su-juego-aereo_347541_102.html','Defensa Central','De Courtois a Militao: el Madrid tiene 11 jugadores por encima del 1,85 de estatura que potencian su juego aéreo','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid jeu aérien taille');
+INSERT INTO "decisions" VALUES(967,'2026-12-06T13:11:23','PRE_MATCH_24H','https://www.footmercato.net/a7257908183012737059-troyes-olympique-lyonnais-les-compositions-officielles','Foot Mercato','Troyes - Olympique Lyonnais : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',54,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',55,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43802,4 +43803,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-columbus
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/el-palo-del-jefe-de-ferrari-a-mourinho-al-hablar-del-legado-de-los-grandes-equipos-cuando-gano-su-ultimo-titulo-cadena-ser/','El ''palo'' del jefe de Ferrari a Mourinho al hablar del legado de los grandes equipos: "¿Cuándo ganó su último título?"','2026-12-06T12:56:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-juega-limite-fuera-juego-es-futbolista-mas-veces-cae-toda-liga-segundo-grandes-ligas_347543_102.html','Mbappé juega al límite del fuera de juego: es el futbolista que más veces cae de toda la Liga y el segundo de las grandes ligas','2026-12-06T13:01:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-militao-madrid-tiene-11-jugadores-por-encima-185-estatura-potencian-su-juego-aereo_347541_102.html','De Courtois a Militao: el Madrid tiene 11 jugadores por encima del 1,85 de estatura que potencian su juego aéreo','2026-12-06T13:01:39');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7257908183012737059-troyes-olympique-lyonnais-les-compositions-officielles','Troyes - Olympique Lyonnais : les compositions officielles','2026-12-06T13:11:23');
 COMMIT;
