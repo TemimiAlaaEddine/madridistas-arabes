@@ -149,6 +149,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',3,24305,1458);
 INSERT INTO "appels_claude" VALUES('2026-12-05T23','sonnet',5,24088,3046);
 INSERT INTO "appels_claude" VALUES('2026-12-06T00','sonnet',1,4118,62);
 INSERT INTO "appels_claude" VALUES('2026-12-06T01','sonnet',3,21677,216);
+INSERT INTO "appels_claude" VALUES('2026-12-06T03','sonnet',3,16787,447);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14544,6 +14545,7 @@ INSERT INTO "articles" VALUES(1276,'2026-12-05T22:03:01','actus','غولر ين�
 القصة بدأت مع مباراة راسينغ وريال مدريد، حين التقطت كاميرا الحكم (RefCam) حوارًا دار بين اللاعب التركي وزميل له، فانتشر المقطع على نطاق واسع. ومنذ ذلك الحين يذكّره زملاؤه به كلما سنحت الفرصة.
 
 وتلفت الصحيفة إلى أن ما قاله هاوسن في هذا السياق يستحق التوقف عنده، لكنها لا تذكر في النص المتاح تفاصيل ما قاله.','','','AS','es','https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','info','["guler", "huijsen"]','','','','نشر غولر المزحة التي يكررها زملاؤه عليه في غرفة الملابس بعد المحادثة التي التقطتها كاميرا الحكم','[]','{"fr": "Güler partage sur les réseaux la blague que lui font le plus ses coéquipiers au vestiaire", "en": "Güler shares on social media the joke his teammates tease him with most in the dressing room", "es": "Güler comparte en redes la broma que más le gastan en el vestuario"}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261205%2F1246625_215637_still.0000001.jpg?auth=7ea89a1beea26f401fbd7e93cbb06cc145d4f12352fa747b52befb6e2da58c83&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1277,'2026-12-05T21:29:47','actus','التشكيلة المتوقعة لريال مدريد أمام أتلتيك بلباو حسب صحيفة «آس»','','التشكيلة المتوقعة لريال مدريد أمام أتلتيك بلباو حسب صحيفة «آس»','','','AS','es','https://as.com/futbol/alineacion-posible-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra el Athletic Club en LaLiga EA Sports','info','[]','','','','التشكيلة المتوقعة لريال مدريد أمام أتلتيك بلباو حسب صحيفة «آس»','[]','','https://img.asmedia.epimg.net/resizer/v2/JWFGC2QEBRG7RCJLUUDQFBEPTY.jpg?auth=3f2f9c0d9ab1f152cbda49c5367a024856ea8f0a67ad6232527c5dbe6197ae06','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -15501,6 +15503,10 @@ INSERT INTO "decisions" VALUES(924,'2026-12-05T23:11:04','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(925,'2026-12-06T00:31:31','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/la-titularidad-de-vinicius-ante-el-athletic-mas-que-un-detalle-puntual-me-sorprenderia-si-no-lo-es-cadena-ser/','Cadena SER','La titularidad de Vinicius ante el Athletic, más que un detalle puntual: "Me sorprendería si no lo es..."','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(926,'2026-12-06T01:11:18','PRE_MATCH_24H','https://as.com/opinion/el-gato-de-mourinho-f202612-n/','AS','El gato de Mourinho','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 INSERT INTO "decisions" VALUES(927,'2026-12-06T01:31:30','PRE_MATCH_24H','https://as.com/futbol/primera/canales-no-busco-acercarme-al-peio-del-racing-quiero-crear-el-peio-del-athletic-f202612-n/','AS','Canales: “No busco acercarme al Peio del Racing, quiero crear el Peio del Athletic”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Athletic Club)','garde',NULL);
+INSERT INTO "decisions" VALUES(928,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/primera/un-clasico-como-una-catedral-f202612-n/','AS','Un Clásico como una Catedral','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(929,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','AS','12 futbolistas que jugaron en el Athletic Club y en el Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
+INSERT INTO "decisions" VALUES(930,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-real-madrid-de-laliga-ea-sports-f202612-n/','AS','Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(931,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','AS','Un miniderbi ahogado en niebla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -16499,6 +16505,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1497e28f3fff7d72991781','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1497e91c202fc1dc308b29','https://twitter.com/ElMadridistAlaa/status/2129350612164686089','2026-12-05T23:02:03');
 INSERT INTO "liens_x" VALUES('buffer:6b149a151c202fc1dc321c46','https://twitter.com/ElMadridistAlaa/status/2129352946756227189','2026-12-05T23:11:19');
 INSERT INTO "liens_x" VALUES('buffer:6b149efc8f3fff7d729cc9f3','https://twitter.com/ElMadridistAlaa/status/2129358212570677258','2026-12-05T23:32:15');
+INSERT INTO "liens_x" VALUES('buffer:6b14d18bb4760ec00e3daa77','https://twitter.com/ElMadridistAlaa/status/2129412497362874379','2026-12-06T03:07:57');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -40341,6 +40348,8 @@ INSERT INTO "posts" VALUES(1276,'📰 خبر | آس | غولر ينشر مزحة
 
 #أردا_غولر #ريال_مدريد','📰 AS
 🔗 المصدر: https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','regroupé','2026-12-05T22:11:29','regroupé','2026-12-05T22:11:30');
+INSERT INTO "posts" VALUES(1277,'التشكيلة المتوقعة لريال مدريد أمام أتلتيك بلباو حسب صحيفة «آس»','📰 AS
+🔗 المصدر: https://as.com/futbol/alineacion-posible-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','immédiat','2026-12-06T03:07:44','buffer:6b14d18bb4760ec00e3daa77','2026-12-06T03:07:57');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -40352,6 +40361,7 @@ INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-re
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/','2026-12-05T18:11:20',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-n-envisage-pas-de-vendre-de-joueurs-en-janvier/20247046#at_medium=RSS_feeds','2026-12-05T18:21:19',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/esto-es-mourinho-increible-reflexion-de-terzic-antes-de-enfrentarse-a-el-f202612-v/','2026-12-05T18:36:03',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','2026-12-06T03:07:47',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43516,4 +43526,9 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-16u15-pakken-thibaut-c
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/la-titularidad-de-vinicius-ante-el-athletic-mas-que-un-detalle-puntual-me-sorprenderia-si-no-lo-es-cadena-ser/','La titularidad de Vinicius ante el Athletic, más que un detalle puntual: "Me sorprendería si no lo es..."','2026-12-06T00:31:31');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-gato-de-mourinho-f202612-n/','El gato de Mourinho','2026-12-06T01:11:18');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/canales-no-busco-acercarme-al-peio-del-racing-quiero-crear-el-peio-del-athletic-f202612-n/','Canales: “No busco acercarme al Peio del Racing, quiero crear el Peio del Athletic”','2026-12-06T01:31:35');
+INSERT INTO "vus" VALUES('https://as.com/futbol/alineacion-posible-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra el Athletic Club en LaLiga EA Sports','2026-12-06T03:07:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/un-clasico-como-una-catedral-f202612-n/','Un Clásico como una Catedral','2026-12-06T03:07:47');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-real-madrid-de-laliga-ea-sports-f202612-n/','Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports','2026-12-06T03:07:47');
+INSERT INTO "vus" VALUES('https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','Un miniderbi ahogado en niebla','2026-12-06T03:07:47');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','12 futbolistas que jugaron en el Athletic Club y en el Real Madrid','2026-12-06T03:07:54');
 COMMIT;
