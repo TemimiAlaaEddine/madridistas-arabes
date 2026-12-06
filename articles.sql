@@ -164,7 +164,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
 INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',15,133173,20407);
-INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',1,14276,2647);
+INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',2,20391,2812);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15830,6 +15830,7 @@ INSERT INTO "decisions" VALUES(1062,'2026-12-06T18:41:51','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1063,'2026-12-06T18:51:28','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-ouderwets-kritisch-op-arbitrage-geen-respect-voor-real-madrid','Voetbal International','Mourinho ouderwets kritisch op arbitrage: ‘Geen respect voor Real Madrid’','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,'mourinho reconnaît la rouge');
 INSERT INTO "decisions" VALUES(1064,'2026-12-06T18:51:28','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Arsenal-enregistre-dans-le-derby-a-tottenham-son-quatrieme-resultat-nul-de-suite-en-premier-league-et-ne-creuse-pas-l-ecart-sur-manchester-city/1748927#at_medium=RSS_feeds','L''Equipe','Arsenal enregistre dans le derby à Tottenham son quatrième résultat nul de suite en Premier League et ne creuse pas l''écart sur Manchester City',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1065,'2026-12-06T18:51:28','POST_MATCH_24H','https://www.footmercato.net/a8225871865742332790-real-madrid-la-sortie-accusatrice-de-jose-mourinho-sur-le-fc-barcelone-et-larbitrage','Foot Mercato','Real Madrid : la sortie accusatrice de José Mourinho sur le FC Barcelone et l’arbitrage',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1066,'2026-12-06T19:06:06','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-06/mourinho-sobre-el-var-mucha-gente-prefiere-esta-paz-podrida.html','El País','Mourinho, sobre el VAR: “Mucha gente prefiere esta paz podrida”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -16859,6 +16860,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b15a4410b3f568c37c8d30e','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b15a443b623788d98c62e66','https://twitter.com/ElMadridistAlaa/status/2129638750208573761','2026-12-06T18:07:00');
 INSERT INTO "liens_x" VALUES('buffer:6b15a8d853f3e69d92dca454','https://twitter.com/ElMadridistAlaa/status/2129643672547315794','2026-12-06T18:26:34');
 INSERT INTO "liens_x" VALUES('buffer:6b15ab2b1c3199c0f2bfc5e3','https://twitter.com/ElMadridistAlaa/status/2129646169676497407','2026-12-06T18:36:29');
+INSERT INTO "liens_x" VALUES('12458375','https://x.com/ElMadridistAlaa/status/2129653355270316399','2026-12-06T19:05:04.844Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -44353,4 +44355,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-gente
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ouderwets-kritisch-op-arbitrage-geen-respect-voor-real-madrid','Mourinho ouderwets kritisch op arbitrage: ‘Geen respect voor Real Madrid’','2026-12-06T18:51:28');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-enregistre-dans-le-derby-a-tottenham-son-quatrieme-resultat-nul-de-suite-en-premier-league-et-ne-creuse-pas-l-ecart-sur-manchester-city/1748927#at_medium=RSS_feeds','Arsenal enregistre dans le derby à Tottenham son quatrième résultat nul de suite en Premier League et ne creuse pas l''écart sur Manchester City','2026-12-06T18:51:28');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8225871865742332790-real-madrid-la-sortie-accusatrice-de-jose-mourinho-sur-le-fc-barcelone-et-larbitrage','Real Madrid : la sortie accusatrice de José Mourinho sur le FC Barcelone et l’arbitrage','2026-12-06T18:51:28');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-06/mourinho-sobre-el-var-mucha-gente-prefiere-esta-paz-podrida.html','Mourinho, sobre el VAR: “Mucha gente prefiere esta paz podrida”','2026-12-06T19:06:06');
 COMMIT;
