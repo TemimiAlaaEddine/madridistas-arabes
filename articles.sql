@@ -154,7 +154,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T05','sonnet',4,22879,326);
 INSERT INTO "appels_claude" VALUES('2026-12-06T06','sonnet',3,23655,3548);
 INSERT INTO "appels_claude" VALUES('2026-12-06T07','sonnet',2,19225,5694);
 INSERT INTO "appels_claude" VALUES('2026-12-06T08','sonnet',4,36700,6776);
-INSERT INTO "appels_claude" VALUES('2026-12-06T09','sonnet',2,10773,205);
+INSERT INTO "appels_claude" VALUES('2026-12-06T09','sonnet',4,28952,384);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15566,10 +15566,12 @@ INSERT INTO "decisions" VALUES(946,'2026-12-06T08:41:11','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(947,'2026-12-06T09:01:57','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/papel-valverde-alexander-arnold-condiciona-fichajes-real-madrid-proxima-temporada_347533_102.html','Defensa Central','El papel de Valverde y Alexander Arnold condiciona los fichajes del Real Madrid para la próxima temporada','opinion',1,2,2,0,0,3,'PUBLISH','opinion notée 6/10','garde',6,'valverde arnold mercato');
 INSERT INTO "decisions" VALUES(948,'2026-12-06T09:01:57','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/carlos-espi-mejora-mbappe-endrick-en-goles-esperados-solo-futbolista-supera-en-toda-liga_347526_102.html','Defensa Central','Carlos Espí mejora a Mbappé y Endrick en goles esperados y solo un futbolista le supera en toda la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'espí buteur oublié');
 INSERT INTO "decisions" VALUES(949,'2026-12-06T09:11:51','PRE_MATCH_24H','https://www.managingmadrid.com/116312/athletic-bilbao-vs-real-madrid-2026-la-liga-lineups','Managing Madrid','Athletic Bilbao vs Real Madrid, 2026 La Liga: Predicted lineups',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(950,'2026-12-06T09:31:36','PRE_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/06/larrea-central-filial-suma-convocatoria-frente-real-madrid.html','Marca','Larrea, central del filial, suma en la convocatoria frente al Real Madrid','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL);
+INSERT INTO "decisions" VALUES(951,'2026-12-06T09:31:36','PRE_MATCH_24H','https://www.footmercato.net/a448582862044627734-un-arbitre-francais-au-sifflet-du-choc-barcelone-manchester-city','Foot Mercato','Un arbitre français au sifflet du choc Barcelone - Manchester City',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',10,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',11,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43684,4 +43686,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-ataque-sin-precedentes
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/papel-valverde-alexander-arnold-condiciona-fichajes-real-madrid-proxima-temporada_347533_102.html','El papel de Valverde y Alexander Arnold condiciona los fichajes del Real Madrid para la próxima temporada','2026-12-06T09:01:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos-espi-mejora-mbappe-endrick-en-goles-esperados-solo-futbolista-supera-en-toda-liga_347526_102.html','Carlos Espí mejora a Mbappé y Endrick en goles esperados y solo un futbolista le supera en toda la Liga','2026-12-06T09:01:57');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116312/athletic-bilbao-vs-real-madrid-2026-la-liga-lineups','Athletic Bilbao vs Real Madrid, 2026 La Liga: Predicted lineups','2026-12-06T09:11:51');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a448582862044627734-un-arbitre-francais-au-sifflet-du-choc-barcelone-manchester-city','Un arbitre français au sifflet du choc Barcelone - Manchester City','2026-12-06T09:31:36');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/06/larrea-central-filial-suma-convocatoria-frente-real-madrid.html','Larrea, central del filial, suma en la convocatoria frente al Real Madrid','2026-12-06T09:31:41');
 COMMIT;
