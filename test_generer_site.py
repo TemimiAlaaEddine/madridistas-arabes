@@ -1883,6 +1883,7 @@ with tempfile.TemporaryDirectory() as d:
     t.reglage = lambda cle: "k"
     vrai_direct = (calendrier.direct_actif, calendrier.DIRECT)
     calendrier.direct_actif, calendrier.DIRECT = (lambda: False), Path(d) / "direct.json"
+    vrai_archive, calendrier.ARCHIVE = calendrier.ARCHIVE, Path(d) / "brut"
     try:
         assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 19, 50)) == 0 and not appels_sofa  # avant le coup d'envoi : rien lu
         assert not cs.execute("SELECT name FROM sqlite_master WHERE name = 'suivi_match'").fetchone()
@@ -2002,6 +2003,18 @@ with tempfile.TemporaryDirectory() as d:
     assert appels.count("event/77") == 3, appels  # statut : coup d'envoi, reprise après la pause, fin confirmée après « FT »
     fin_direct = calendrier.lire_direct()["2026-11-21T20:00:00"]
     assert fin_direct["cles"] == cles and fin_direct["fini"] and fin_direct["fin_a"] == horloge[0].isoformat(timespec="seconds"), fin_direct
+    assert not calendrier.ARCHIVE.exists(), "chaque changement de score a eu son tweet : rien gardé"
+    # score changé sans tweet (but déjà parti, suivi relancé) : la réponse brute de Sofascore est gardée, une fois
+    calendrier.DIRECT.write_text(json.dumps({"2026-11-21T20:00:00": {"cles": ["début", "but:1"], "fini": False}}), encoding="utf-8")
+    etapes[:] = [(evt(6, "inprogress", "1st half", 0, 0), []), (evt(6, "inprogress", "1st half", 0, 1), [but(1, 6, "Durán", 0, 1)])]
+    pas[0], horloge[0] = 0, datetime(2026, 11, 21, 19, 58)
+    mt.sofascore, calendrier.sauver_direct = sofa_minute, lambda msg: None
+    try:
+        calendrier.suivre_en_direct("2026-11-21T20:00:00", dormir=minute_suivante, horloge=lambda: horloge[0])
+    finally:
+        mt.sofascore, calendrier.sauver_direct = vrai2[0], vrai2[2]
+    gardes = list(calendrier.ARCHIVE.glob("*.json"))
+    assert len(gardes) == 1 and json.loads(gardes[0].read_text(encoding="utf-8"))["incidents"][0]["id"] == 1, gardes
     calendrier.DIRECT.write_text(json.dumps({"2026-11-21T20:00:00": {"cles": ["début"], "fini": False}}), encoding="utf-8")
     calendrier.direct_actif = lambda: False
     assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 19, 50)) == "2026-11-21T20:00:00"  # 15 min avant : lancé
@@ -2009,6 +2022,7 @@ with tempfile.TemporaryDirectory() as d:
     calendrier.direct_actif = lambda: True
     assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 20, 30)) == ""  # tourne déjà
     calendrier.direct_actif, calendrier.DIRECT = vrai_direct
+    calendrier.ARCHIVE = vrai_archive
     calendrier.FICHIER = ancien
 print("OK calendrier et règle pendant un match")
 

@@ -17,6 +17,7 @@ FICHIER = BASE / "matchs.json"
 DUREE = timedelta(hours=2, minutes=30)  # prolongation et arrêts de jeu compris
 SOFA_EQUIPE = 2829  # Real Madrid sur Sofascore
 MI_TEMPS = 31  # status.code Sofascore de la mi-temps (« Halftime ») ; « 1st half » est 6, « 2nd half » 7
+ARCHIVE = BASE / "sortie" / "direct"  # réponses de Sofascore où le score a changé sans tweet : artefact « reponses-direct » (14 jours)
 DIRECT = BASE / "direct.json"  # tweets du direct déjà partis, par match : partagé entre le suivi dédié et le passage principal
 PAUSE_MI_TEMPS = 12 * 60  # suivi dédié : pas de lecture pendant la mi-temps (15 min), reprise avant le 2e coup d'envoi
 INTERVALLE = 30  # suivi dédié : une lecture de Sofascore toutes les 30 s, durée de la lecture comprise (6 déc. : ~42 s → ~24 s en moyenne entre Sofascore et le tweet ; ~230 requêtes Bright Data par match au lieu de ~170)
@@ -511,7 +512,8 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                 if cle_etat != avant:
                     print(f"{h} {e['homeTeam']['name']} {cle_etat[1]}-{cle_etat[2]} {e['awayTeam']['name']}, "
                           f"« {e['status'].get('description')} » (code {cle_etat[0]})")
-                avant = cle_etat
+                score_change = avant is not None and None not in avant[1:] and cle_etat[1:] != avant[1:]
+                avant, partis = cle_etat, 0
                 ch = chiffres_match(id_match, e["homeTeam"].get("id") == equipe) if chiffres_attendus(e, suivi["cles"]) else ""
                 for cle, texte in tweets_du_match(e, incidents, equipe, suivi["cles"], ch):
                     if cle in suivi["cles"]:
@@ -522,12 +524,18 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                             "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}), relais=suivi.setdefault("relais", []))
                     print(f"{h} >> tweet « {cle} »{'' if publier else ' (à blanc, non publié)'} :\n   " + texte.replace("\n", "\n   "))
                     suivi["cles"].append(cle)
+                    partis += 1
                     suivi["fini"] = cle == "fin"
                     if suivi["fini"]:  # heure réelle de fin (prolongation) : la conférence d'après-match est cherchée 30 min après
                         suivi["fin_a"] = horloge().isoformat(timespec="seconds")
                     if publier:
                         DIRECT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                         sauver_direct(f"Direct : {cle}")
+                if score_change and not partis:  # but de Huijsen (6 déc.) : score vu, tweet parti au tour suivant ; cause cherchée sur la réponse brute
+                    print(f"{h} ! score changé sans tweet : réponse de Sofascore gardée dans {ARCHIVE.name}/")
+                    ARCHIVE.mkdir(parents=True, exist_ok=True)
+                    (ARCHIVE / f"{tour:%Y%m%dT%H%M%S}.json").write_text(json.dumps({"event": e, "incidents": incidents, "cles": suivi["cles"]},
+                                                                                  ensure_ascii=False, indent=1), encoding="utf-8")
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as err:  # lecture ou envoi raté : minute suivante
             print(f"{h} ! {err!r} : réessayé dans {intervalle} s")
         # pause une seule fois, et seulement une fois le tweet de mi-temps parti (un suivi relancé en 2e mi-temps a déjà la clé)

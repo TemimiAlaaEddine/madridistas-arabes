@@ -45,3 +45,11 @@ jobs:
           git config user.name "suivi-direct"
           git config user.email "actions@users.noreply.github.com"
           python calendrier.py --direct "${{ inputs.debut }}" --equipe "${{ inputs.equipe }}" ${{ inputs.a_blanc && '--a-blanc' || '' }}
+      - name: Réponses de Sofascore où le score a changé sans tweet (après le match, ne ralentit pas le direct)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reponses-direct
+          path: sortie/direct/
+          retention-days: 14
+          if-no-files-found: ignore
