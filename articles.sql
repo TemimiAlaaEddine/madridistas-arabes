@@ -161,6 +161,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
+INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',1,6264,89);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15669,10 +15670,11 @@ INSERT INTO "decisions" VALUES(986,'2026-12-06T15:35:56','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(987,'2026-12-06T15:41:32','LIVE_MATCH','https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','AS','Entrañable homenaje de San Mamés a Ettori','info',0,1,1,1,1,2,'IGNORE','attend la fin du match','garde',2,NULL);
 INSERT INTO "decisions" VALUES(988,'2026-12-06T15:46:28','LIVE_MATCH','https://www.hln.be/voetbal/real-madrid-zoekt-naar-openingen-in-bilbao-kylian-mbappe-op-de-bank~a013468d/','HLN','Real Madrid zoekt naar openingen in Bilbao, Kylian Mbappé op de bank',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(989,'2026-12-06T15:56:20','LIVE_MATCH','https://www.hln.be/voetbal/real-madrid-moet-met-tien-verder-aurelien-tchouameni-na-halfuur-van-veld-gestuurd-nadat-hij-vol-doorgaat-op-enkel~a013468d/','HLN','Real Madrid moet met tien verder: Aurélien Tchouaméni na halfuur van veld gestuurd nadat hij vol doorgaat op enkel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(990,'2026-12-06T16:05:57','LIVE_MATCH','https://www.footmercato.net/a1426170371068719382-real-madrid-la-faute-dangereuse-de-tchouameni-expulse-contre-bilbao','Foot Mercato','Real Madrid : le tacle dangereux de Tchouameni, expulsé contre Bilbao',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',89,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',90,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43937,4 +43939,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-mad
 INSERT INTO "vus" VALUES('https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','Entrañable homenaje de San Mamés a Ettori','2026-12-06T15:41:59');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/real-madrid-zoekt-naar-openingen-in-bilbao-kylian-mbappe-op-de-bank~a013468d/','Real Madrid zoekt naar openingen in Bilbao, Kylian Mbappé op de bank','2026-12-06T15:46:28');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/real-madrid-moet-met-tien-verder-aurelien-tchouameni-na-halfuur-van-veld-gestuurd-nadat-hij-vol-doorgaat-op-enkel~a013468d/','Real Madrid moet met tien verder: Aurélien Tchouaméni na halfuur van veld gestuurd nadat hij vol doorgaat op enkel','2026-12-06T15:56:20');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1426170371068719382-real-madrid-la-faute-dangereuse-de-tchouameni-expulse-contre-bilbao','Real Madrid : le tacle dangereux de Tchouameni, expulsé contre Bilbao','2026-12-06T16:05:57');
 COMMIT;
