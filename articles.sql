@@ -15617,7 +15617,7 @@ INSERT INTO "decisions" VALUES(966,'2026-12-06T13:01:39','PRE_MATCH_24H','https:
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',53,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',54,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -16626,6 +16626,7 @@ INSERT INTO "liens_x" VALUES('12445936','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12445942','https://x.com/ElMadridistAlaa/status/2129481723734086041','2026-12-06T07:43:04.576Z');
 INSERT INTO "liens_x" VALUES('buffer:6b15168c8f3fff7d72cfe458','https://twitter.com/ElMadridistAlaa/status/2129486587893346656','2026-12-06T08:02:22');
 INSERT INTO "liens_x" VALUES('12449654','https://x.com/ElMadridistAlaa/status/2129532558295904577','2026-12-06T11:05:04.487Z');
+INSERT INTO "liens_x" VALUES('12452078','https://x.com/ElMadridistAlaa/status/2129562757817340131','2026-12-06T13:05:04.616Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
