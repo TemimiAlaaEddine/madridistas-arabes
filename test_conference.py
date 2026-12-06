@@ -37,6 +37,8 @@ c.heure_annoncee_as = lambda utc: None  # pas d'heure annoncée par AS (testé p
 c.recap_marca = lambda utc, bright=True: []  # Marca n'a pas publié la conférence (testé plus bas)
 vrai_directs = c.directs_match
 c.directs_match = lambda utc: []  # pas de lecture réseau des directs du match (testé plus bas)
+vrai_bloc = c.reponses_bloc_marca
+c.reponses_bloc_marca = lambda utc: ([], False)  # Marca n'a pas publié la conférence d'un bloc (testé plus bas)
 vrai_recente = c.conference_recente
 c.conference_recente = lambda utc: False  # aucune conférence publiée depuis 30 h (testé plus bas)
 import calendrier
@@ -76,14 +78,14 @@ try:
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["début"], "fini": False}}
     assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "", "prolongation en cours : on attend la fin"
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-24T22:50:00"}}
-    assert c.a_lancer(datetime(2026, 11, 24, 23, 0), page="") == "", "15 min après la fin réelle seulement"
-    assert c.a_lancer(datetime(2026, 11, 24, 23, 20), page="") == "auto 2026-11-24T23:05:00"
-    # 28 nov. : fin à 21:55, conférence finie à 22:29 : lancé 15 min après la fin, plus 2 h 30 après le coup d'envoi
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 49), page="") == "", "à la fin réelle seulement"
+    assert c.a_lancer(datetime(2026, 11, 24, 23, 20), page="") == "auto 2026-11-24T22:50:00"
+    # 6 déc. : conférence publiée 14 min 30 après la fin : lancé dès la fin réelle, plus 2 h 30 après le coup d'envoi
     calendrier.lire_direct = lambda: {"2026-11-24T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-24T21:52:00"}}
-    assert c.a_lancer(datetime(2026, 11, 24, 22, 5), page="") == "", "avant fin + 15 min : rien"
-    assert c.a_lancer(datetime(2026, 11, 24, 22, 7), page="") == "auto 2026-11-24T22:07:00"
+    assert c.a_lancer(datetime(2026, 11, 24, 21, 51), page="") == "", "avant la fin : rien"
+    assert c.a_lancer(datetime(2026, 11, 24, 21, 53), page="") == "auto 2026-11-24T21:52:00"
     c.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-24T09:41:00", "liens": [], "tweets": ["x"], "fini": True}]
-    assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "auto 2026-11-24T22:07:00", \
+    assert c.a_lancer(datetime(2026, 11, 24, 22, 40), page="") == "auto 2026-11-24T21:52:00", \
         "28 nov. : une session du matin qui a tweeté ne bloque pas l'après-match"
     c.lire_etat = lambda: []
     calendrier.lire_direct = vrai_direct
@@ -205,13 +207,20 @@ try:
     c.declarations = lambda j, depuis: []
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
     assert s["debut"] == (FIN - timedelta(minutes=10)).isoformat() and (horloge[0] - FIN) == c.ATTENTE_APRES and not s["tweets"]
-    # Marca publie la conférence d'un bloc, une fois finie : le direct s'arrête (vérifié toutes les 5 min), sans attendre 1 h 30
-    horloge[0] = FIN - timedelta(minutes=10)
-    publiee = FIN + timedelta(minutes=22)
-    c.recap_marca = lambda utc, bright=True: [{"publie": publiee.isoformat()}] if utc >= publiee and not bright else []
-    s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
-    assert publiee <= horloge[0] <= publiee + c.LECTURE_ATTENTE and s["fini"], horloge[0]
-    c.recap_marca = lambda utc, bright=True: []
+    # 6 déc. : conférence déjà publiée d'un bloc par Marca (grosse entrée, puis article lié) : rattrapée une réponse par minute,
+    # sans redire une réponse déjà tweetée, puis fin du direct dès l'article rattrapé (sans 15 min de silence)
+    horloge[0] = FIN + timedelta(minutes=20)  # direct arrivé après la grosse entrée
+    bloc = [("B-0", FIN + timedelta(minutes=15), "Roja a Tchouaméni", '"Justa"'), ("B-1", FIN + timedelta(minutes=15), "Segunda parte", '"Superequipo"')]
+    article = [("A#0", FIN + timedelta(minutes=34), "Expulsión de Tchouaméni", '"Justa"'), ("A#1", FIN + timedelta(minutes=34), "Vinicius de 9", '"Buen trabajo"')]
+    c.reponses_bloc_marca = lambda utc: (bloc + (article if utc >= FIN + timedelta(minutes=34) else []), utc >= FIN + timedelta(minutes=34))
+    vrai_td = c.tweet_direct
+    c.tweet_direct = lambda e, fil, deja: ("DOUBLON" if any(e[3] in d for d in deja) else f"🎙️ مؤتمر مورينيو | {e[2]} {e[3]}")         if fil and "Mourinho" in fil[0][3] else "HORS"  # l'orateur vient du fil
+    try:
+        s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
+    finally:
+        c.reponses_bloc_marca, c.tweet_direct = (lambda utc: ([], False)), vrai_td
+    assert [t.split("| ")[1] for t in s["tweets"]] == ['Roja a Tchouaméni "Justa"', 'Segunda parte "Superequipo"', 'Vinicius de 9 "Buen trabajo"'], s["tweets"]
+    assert s["journal"] == "Marca" and s["fini"] and horloge[0] <= FIN + timedelta(minutes=40), horloge[0]
     # 2 déc. : citations de la conférence dans le direct du match de Marca, tweetées une par minute ; l'interview télé est HORS
     horloge[0] = FIN - timedelta(minutes=10)
     citations = [("Marca", ("M#link-1", FIN + timedelta(minutes=8), "", "Mourinho, en Real Madrid TV"), []),
@@ -520,7 +529,8 @@ for i, mode, journal, lien in ((1, "conference", "Marca", "m1"), (2, "conference
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-11-23T12:00:00')",
                 (i, "🎙️ مؤتمر مورينيو | «x»" if mode == "conference" else "📰 خبر | الباييس | y"))
 envois = []
-vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste, t.visuel_onze)
+vrais = (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste, t.visuel_onze, c.recap_attend_direct)
+c.recap_attend_direct = lambda utc=None: False  # heure de lancement du direct d'après-match pas venue (testé plus bas)
 t.visuel_liste = t.visuel_onze = lambda con: None  # sans le vrai fil X du club (son post « convocados » faisait échouer le test, 1er déc.)
 t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i: ("a.jpg", b"")), (lambda n, b: "m")
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
@@ -569,6 +579,15 @@ try:
     c.en_direct = lambda utc=None: False
     t.vers_typefully(con, {}, None)
     assert con.execute("SELECT typefully FROM posts WHERE article_id = 5").fetchone()[0] == "1", "parti après le direct"
+    # 6 déc. : récapitulatif vu avant le lancement du direct d'après-match (17:31 / 17:33) : il attend le direct
+    con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 5")
+    c.session_recente = lambda utc=None: None
+    c.recap_attend_direct = lambda utc=None: True
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 5").fetchone()[0] is None, "attend le direct pas encore lancé"
+    c.recap_attend_direct = lambda utc=None: False
+    t.vers_typefully(con, {}, None)
+    assert con.execute("SELECT typefully FROM posts WHERE article_id = 5").fetchone()[0] == "1"
     # déclaration d'un joueur après le match (« 🗣️ بعد المباراة », choix du 28 nov.) : jamais retenue par le direct
     con.execute("INSERT INTO articles VALUES (6, 'actus', 'info', 'AS', 'https://as.com/valverde', 't', NULL, NULL)")
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (6, ?, 'a_envoyer', '2026-11-23T12:00:00')",
@@ -597,8 +616,34 @@ try:
     assert envois[-1]["platforms"]["x"]["posts"][0]["text"].startswith("📰 خبر | ديفينسا سنترال | سانشيز"), envois[-1]
 finally:
     (t.typefully_api, t.reglage, c.session_recente, c.en_direct, calendrier.direct_actif, t.images_thread, t.telecharger_image,
-     t.typefully_image, t.visuel_liste, t.visuel_onze) = vrais
+     t.typefully_image, t.visuel_liste, t.visuel_onze, c.recap_attend_direct) = vrais
 print("OK passage pendant le direct")
+
+# recap_attend_direct : de l'heure de lancement du direct d'après-match à la fin d'une session lancée depuis
+_vrais_ad = (c.debut_apres_match, c.session_recente)
+try:
+    _t = datetime(2026, 12, 6, 17, 13)
+    c.debut_apres_match = lambda utc: _t
+    c.session_recente = lambda utc=None: None
+    assert c.recap_attend_direct(_t), "direct pas encore lancé"
+    c.session_recente = lambda utc=None: {"debut": "2026-12-06T17:14:00", "fini": False}
+    assert c.recap_attend_direct(_t), "direct en cours"
+    c.session_recente = lambda utc=None: {"debut": "2026-12-06T17:14:00", "fini": True}
+    assert not c.recap_attend_direct(_t), "direct fini"
+    c.session_recente = lambda utc=None: {"debut": "2026-12-06T09:00:00", "fini": True}
+    assert c.recap_attend_direct(_t), "la session du matin ne compte pas"
+    c.debut_apres_match = lambda utc: None
+    assert not c.recap_attend_direct(_t), "hors fenêtre du direct d'après-match"
+finally:
+    c.debut_apres_match, c.session_recente = _vrais_ad
+print("OK récapitulatif après le direct")
+
+# reponses : conférence publiée d'un bloc par Marca, découpée par question (deux formes vues les 21 nov. et 6 déc.)
+assert c.reponses('Mourinho , en rueda de prensa, sobre la roja: "Justa".\n\nSegunda parte: "Superequipo".\n\n"Y otra frase".') == [
+    ("Mourinho , en rueda de prensa, sobre la roja", '"Justa".'), ("Segunda parte", '"Superequipo".\n\n"Y otra frase".')]
+assert c.reponses('La rueda de prensa de Mourinho:\nLa dificultad del parón\n"Es difícil".\n"Puntos de oro".\nVinicius titular\n"El martes".\nComentarios') == [
+    ("La dificultad del parón", '"Es difícil".\n\n"Puntos de oro".'), ("Vinicius titular", '"El martes".')]
+print("OK réponses d'un bloc de Marca")
 
 # commun.pousser : fichier d'état poussé même si un autre workflow a poussé entre-temps (pull --rebase), sinon False sans planter
 import subprocess

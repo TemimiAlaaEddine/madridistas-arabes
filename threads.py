@@ -1076,6 +1076,7 @@ def vers_typefully(con, couvertures, dossier_couv):
     attente = bool(session and not session.get("fini") and not session.get("journal")) or (
         (session is None or session.get("fini")) and direct_actif("conference_direct.yml"))
     direct = conference.en_direct()
+    recap_retenu = direct or attente or conference.recap_attend_direct()  # le récapitulatif part après le direct
     retenir = opinions_retenues()
     hors = set(session.get("vus", [])) - set(session.get("liens", [])) if session else set()  # jugés hors conférence par le direct
     quota_bas = quota_typefully_bas()
@@ -1087,6 +1088,8 @@ def vers_typefully(con, couvertures, dossier_couv):
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
         # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
         recap = bool(conference.RECAP.search(t["lien"] or ""))
+        if recap and recap_retenu:
+            continue
         # conférence suivie en direct (conference.py) : ses articles sont tweetés par le direct, l'autre journal est ignoré
         # conférence du Real seulement : « 🎙️ » ou l'entraîneur nommé ; l'adversaire (« 🗣️ ريال سوسيداد », Matarazzo, 1er déc.)
         # n'est jamais dans le direct, il part comme une nouvelle
