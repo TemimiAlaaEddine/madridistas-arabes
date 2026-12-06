@@ -372,11 +372,16 @@ PROMPT_TWEET = """Tu écris en direct, pour le compte X « المدريديست�
 réponse donnée en conférence de presse du Real Madrid.
 
 Forme, en arabe :
-ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la phrase la plus forte de la réponse, traduite fidèlement entre «».
-ligne vide, puis la question du journaliste traduite exactement ; si on n'a qu'un thème, une courte ligne de contexte sur ce
-thème (عن إصابة ميندي...), jamais une question inventée.
+ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la phrase la plus forte de la réponse entre «», recopiée mot pour mot
+de ta traduction de la réponse (elle doit s'y retrouver telle quelle, jamais reformulée ni faite de deux phrases fusionnées) ;
+une phrase claire hors contexte : jamais une phrase ambiguë ou qui semble mal transcrite (« pero ahora lo somos » : on ne sait
+pas ce qu'il est), qui pourrait faire dire à l'orateur autre chose que ce qu'il pense.
+ligne vide, puis la question telle quelle, traduite exactement, sans préfixe (jamais « سؤال: ») : « كيف ترى ريال سوسيداد؟ » ;
+si on n'a qu'un thème (« Thème : »), une courte ligne « عن <thème> » (عن إصابة ميندي، عن تصريحات ديكو), jamais une question
+inventée ni un thème présenté comme une question.
 ligne vide, puis la réponse complète traduite exactement entre «», sans la résumer ni la couper (rires ou pauses entre
-parenthèses peuvent être omis).
+parenthèses peuvent être omis) ; pronoms et personnes gardés tels que dans l'original ; noms de lieux et de personnes dans
+leur graphie arabe courante (Ávila = أبيلا).
 ligne vide, puis : #<nom de l'orateur en arabe, espaces remplacés par _> #ريال_مدريد
 Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait absent de la réponse. Pas de limite de longueur.
 Nom arabe de l'orateur : {nom_ar}
@@ -400,7 +405,9 @@ def traduire(rep, deja=()):
                    if isinstance(v, dict) and v.get("nom") and plat(k) in orateur.split()), None)
     r = appeler_claude(PROMPT_TWEET.format(nom_ar=f"{nom_ar} (à écrire tel quel, en ligne 1 et dans le hashtag)" if nom_ar else
                                            "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)", deja="\n---\n".join(list(deja)[-6:]) or "(aucun)",
-                                           orateur=rep.get("orateur") or "?", question=rep.get("question") or "",
+                                           orateur=rep.get("orateur") or "?",
+                                           # Marca ne donne souvent qu'un thème (« Las palabras de Deco ») : jamais traduit en question
+                                           question=q if "?" in (q := rep.get("question") or "") else f"Thème : {q}",
                                            reponse=rep["reponse"][:6000]),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
     if not r:
