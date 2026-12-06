@@ -1,6 +1,6 @@
 # Conférences de presse : conception de la refonte
 
-Statut : **à valider** (6 déc. 2026 ; décision 6, sources, prise le 6 déc.). Mise en œuvre prévue après la conférence d'avant Arsenal (8 déc.), testée en rejouant les
+Statut : **validé** (6 déc. 2026, les 6 décisions du §15 prises). Mise en œuvre prévue après la conférence d'avant Arsenal (8 déc.), testée en rejouant les
 pages enregistrées pendant ce direct.
 
 ## 1. Pourquoi refondre
@@ -306,16 +306,16 @@ traduction), sources qui ont donné chaque réponse. Le tableau de bord en fait 
 
 ## 15. Décisions
 
-Prises : 6. À prendre : 1 à 5.
+Toutes prises le 6 déc., comme proposé.
 
 1. **Le passage principal ne publie plus aucune déclaration de conférence de l'entraîneur du Real** (seulement le récapitulatif).
-   Conséquence : si le direct échoue complètement, seul le récapitulatif sort. *Proposé : oui.*
+   Conséquence : si le direct échoue complètement, seul le récapitulatif sort. **Décidé le 6 déc. : oui.**
 2. **Extraction par Claude avec le modèle rapide** (aujourd'hui le tri). Si sa qualité déçoit au rejeu, le modèle de rédaction
-   (plus lent, plus cher). *Proposé : modèle rapide, vérifié au rejeu.*
+   (plus lent, plus cher). **Décidé le 6 déc. : modèle rapide, vérifié au rejeu.**
 3. **Fin au silence de 20 min seulement** : la fin annoncée par AS ne coupe plus le direct, qui finit donc 20 min après la
-   dernière réponse (le tweet de fin part 20 min plus tard qu'aujourd'hui). *Proposé : oui.*
-4. **Récapitulatif dès 4 réponses au registre**, sinon la page du club. *Proposé : 4.*
-5. **Calendrier du club gardé comme simple indice de lancement**, ou retiré. *Proposé : gardé, il ne coûte qu'une lecture.*
+   dernière réponse (le tweet de fin part 20 min plus tard qu'aujourd'hui). **Décidé le 6 déc. : oui.**
+4. **Récapitulatif dès 4 réponses au registre**, sinon la page du club. **Décidé le 6 déc. : 4.**
+5. **Calendrier du club gardé comme simple indice de lancement**, ou retiré. **Décidé le 6 déc. : gardé, il ne coûte qu'une lecture.**
 6. **Deux directs écrits lus ensemble avant le match (Marca + AS)**, la première version de chaque réponse publiée, l'autre
    écartée comme doublon. Coût : 2 lectures de plus par minute pendant la conférence. **Décidé le 6 déc. : oui.** Mundo Deportivo
    écarté tant que la mesure après Arsenal ne montre pas qu'il apporte des réponses seules.
