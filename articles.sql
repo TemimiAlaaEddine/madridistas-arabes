@@ -157,7 +157,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T08','sonnet',4,36700,6776);
 INSERT INTO "appels_claude" VALUES('2026-12-06T09','sonnet',6,47199,802);
 INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',2,10773,434);
 INSERT INTO "appels_claude" VALUES('2026-12-06T11','sonnet',4,32109,6479);
-INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',2,11137,212);
+INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15603,10 +15603,11 @@ INSERT INTO "decisions" VALUES(960,'2026-12-06T11:51:02','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(961,'2026-12-06T12:01:57','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/rayan-se-ofrece-jugar-en-madrid-promediando-gol-cada-234-minutos-mejora-cifras-anotadoras-diomande_347539_102.html','Defensa Central','Rayan se ofrece a jugar en el Madrid promediando un gol cada 234 minutos: mejora las cifras anotadoras de Diomande','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rayan comparé à diomande');
 INSERT INTO "decisions" VALUES(962,'2026-12-06T12:01:57','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/cucurella-talisman-real-madrid-equipo-marca-2-goles-mas-media-por-partido-con-en-campo_347536_102.html','Defensa Central','Cucurella, talismán del Real Madrid: el equipo marca 2 goles más de media por partido con él en el campo','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'cucurella titulaire carreras minutes');
 INSERT INTO "decisions" VALUES(963,'2026-12-06T12:51:11','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Le-columbus-crew-de-laurent-courtois-et-dylan-chambost-elimine-par-le-new-england-revolution-en-demi-finales-de-conference-est-de-la-mls/1748838#at_medium=RSS_feeds','L''Equipe','Le Columbus Crew de Laurent Courtois et Dylan Chambost éliminé par le New England Revolution en demi-finales de Conférence Est de la MLS',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(964,'2026-12-06T12:56:18','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/el-palo-del-jefe-de-ferrari-a-mourinho-al-hablar-del-legado-de-los-grandes-equipos-cuando-gano-su-ultimo-titulo-cadena-ser/','Cadena SER','El ''palo'' del jefe de Ferrari a Mourinho al hablar del legado de los grandes equipos: "¿Cuándo ganó su último título?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',51,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',52,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43771,4 +43772,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/decodificando-a-mourinho/','
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rayan-se-ofrece-jugar-en-madrid-promediando-gol-cada-234-minutos-mejora-cifras-anotadoras-diomande_347539_102.html','Rayan se ofrece a jugar en el Madrid promediando un gol cada 234 minutos: mejora las cifras anotadoras de Diomande','2026-12-06T12:01:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucurella-talisman-real-madrid-equipo-marca-2-goles-mas-media-por-partido-con-en-campo_347536_102.html','Cucurella, talismán del Real Madrid: el equipo marca 2 goles más de media por partido con él en el campo','2026-12-06T12:01:57');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-columbus-crew-de-laurent-courtois-et-dylan-chambost-elimine-par-le-new-england-revolution-en-demi-finales-de-conference-est-de-la-mls/1748838#at_medium=RSS_feeds','Le Columbus Crew de Laurent Courtois et Dylan Chambost éliminé par le New England Revolution en demi-finales de Conférence Est de la MLS','2026-12-06T12:51:11');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/el-palo-del-jefe-de-ferrari-a-mourinho-al-hablar-del-legado-de-los-grandes-equipos-cuando-gano-su-ultimo-titulo-cadena-ser/','El ''palo'' del jefe de Ferrari a Mourinho al hablar del legado de los grandes equipos: "¿Cuándo ganó su último título?"','2026-12-06T12:56:18');
 COMMIT;
