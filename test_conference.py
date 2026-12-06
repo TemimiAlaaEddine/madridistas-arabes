@@ -256,6 +256,12 @@ try:
                   texte_article=lambda u: "")
     assert [r["reponse"] for r in sa["reponses"]] == [R1] and sa["reponses"][0]["origine"] == "direct du match (Marca)"
     assert sa["phase"] == "apres"
+    # direct lancé tard (à blanc à 21:13 le 6 déc., conférence de 17:30 absente du registre) : rien d'avant le lancement - 30 min
+    c.ETAT.write_text("[]", encoding="utf-8")
+    hl = Horloge(TA + timedelta(hours=3))
+    sl = c.suivre(publier=False, dormir=hl.dormir, horloge=hl, sauvegarder=sauver_local, lire=lecteur(pages_a, hl),
+                  texte_article=lambda u: "")
+    assert sl["reponses"] == [], "conférence passée jamais republiée"
     print("OK après-match : direct du match de Marca")
 
     # attente sans réponse : fin après 90 min sans rien de neuf ; un direct qui avance sans réponse extraite donne l'alerte

@@ -326,12 +326,18 @@ Extrais chaque réponse donnée AUJOURD'HUI en salle de presse par l'entraîneur
 qui partage sa conférence. Jamais : l'entraîneur ou un joueur adverse, une interview télé (Movistar, DAZN, Real Madrid TV, au
 bord du terrain), une zone mixte, un commentaire ou une chronique du journaliste, une phrase d'une conférence passée.
 Dernier orateur déjà publié : {dernier} ; si les morceaux n'annoncent pas d'autre orateur, c'est encore lui qui répond.
+Une réponse déjà publiée (liste ci-dessous) n'est jamais extraite une 2e fois, même transcrite autrement par un autre journal
+(Marca et AS rapportent les mêmes réponses avec d'autres mots, plus courtes ou plus longues) : même question ou même sujet, et
+même idée = déjà publiée. Extrais-la seulement si elle apporte une réponse à une AUTRE question.
 
 Pour chaque réponse, un objet :
 {{"id": "<identifiant du morceau qui contient la réponse>", "orateur": "<nom>", "question": "<la question telle que la source la donne, sinon le thème en quelques mots>", "reponse": "<la réponse recopiée telle quelle, en espagnol, sans la résumer>"}}
 Un paragraphe d'article peut contenir plusieurs réponses ; une réponse coupée sur plusieurs morceaux : un seul objet, avec
 l'identifiant du dernier.
 Réponds UNIQUEMENT avec un tableau JSON ; [] s'il n'y a aucune réponse.
+
+DÉJÀ PUBLIÉES PENDANT CETTE CONFÉRENCE :
+{deja}
 
 DÉJÀ LUS (contexte) :
 {contexte}
@@ -341,12 +347,14 @@ NOUVEAUX :
 """
 
 
-def extraire(neufs, contexte, dernier, quand):
+def extraire(neufs, contexte, dernier, quand, deja=()):
     """Questions-réponses de la conférence extraites par Claude (modèle du tri, décision 2) : [{id, orateur, question,
-    reponse}]. ValueError si sa réponse n'est pas un tableau JSON."""
+    reponse}], sans celles du registre `deja`, même reformulées (rejeu du 5 déc. : la règle des 80 % laissait passer 5
+    réponses sur 10 transcrites autrement par Marca et AS). ValueError si sa réponse n'est pas un tableau JSON."""
     fmt = lambda ms: "\n".join(f"[{m[0]}] ({m[3]}, {m[1]:%H:%M}) {m[2][:2500]}" for m in ms) or "(aucun)"  # noqa: E731
     r = appeler_claude(EXTRACTION.format(quand=quand, nom=CONFIG.get("entraineur", "mourinho").capitalize(),
-                                         dernier=dernier or "(aucun)", contexte=fmt(contexte)[:4000], neufs=fmt(neufs)[:14000]),
+                                         dernier=dernier or "(aucun)", contexte=fmt(contexte)[:4000], neufs=fmt(neufs)[:14000],
+                                         deja="\n".join(f"- {r.get('question') or '?'} : {r['reponse'][:200]}" for r in deja) or "(aucune)"),
                        CONFIG.get("modele_tri", "sonnet"), "low")
     m = re.search(r"\[.*\]", r, re.S)
     if not m:
@@ -371,7 +379,7 @@ ligne vide, puis la réponse complète traduite exactement entre «», sans la r
 parenthèses peuvent être omis).
 ligne vide, puis : #<nom de l'orateur en arabe, espaces remplacés par _> #ريال_مدريد
 Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait absent de la réponse. Pas de limite de longueur.
-Noms arabes connus : {noms}
+Nom arabe de l'orateur : {nom_ar}
 Ligne 1 : jamais une phrase déjà mise en avant par un tweet ci-dessous.
 Réponds UNIQUEMENT avec le texte du tweet.
 
@@ -386,9 +394,12 @@ Réponse : {reponse}
 
 def traduire(rep, deja=()):
     """Tweet arabe d'une réponse extraite (modèle de rédaction)."""
-    noms = ", ".join(f"{k.capitalize()} = {v['nom']}" for k, v in CONFIG.get("personnes", {}).items()
-                     if isinstance(v, dict) and v.get("nom"))
-    r = appeler_claude(PROMPT_TWEET.format(noms=noms or "(aucun)", deja="\n---\n".join(list(deja)[-6:]) or "(aucun)",
+    # nom arabe de nos tweets habituels (« مورينيو »), pas une transcription du nom complet (« خوسيه مورينيو », rejeu du 5 déc.)
+    orateur = plat(rep.get("orateur") or "")
+    nom_ar = next((v["nom"] for k, v in CONFIG.get("personnes", {}).items()
+                   if isinstance(v, dict) and v.get("nom") and plat(k) in orateur.split()), None)
+    r = appeler_claude(PROMPT_TWEET.format(nom_ar=f"{nom_ar} (à écrire tel quel, en ligne 1 et dans le hashtag)" if nom_ar else
+                                           "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)", deja="\n---\n".join(list(deja)[-6:]) or "(aucun)",
                                            orateur=rep.get("orateur") or "?", question=rep.get("question") or "",
                                            reponse=rep["reponse"][:6000]),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
@@ -562,10 +573,13 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                     direct_match = next((m[0] for m in DIRECT_MARCA.finditer(lire(LISTE_MARCA)) if m[1] in jours), None)
                 if direct_match:
                     morceaux = morceaux_direct("Marca", direct_match, lire)
+                    # rien d'avant le lancement (moins 30 min) : un direct lancé tard (à blanc à 21:13 le 6 déc.) aurait
+                    # republié la conférence d'après-match de 17:30, absente du registre
                     neufs += [(i, p, t, "direct du match (Marca)", direct_match, "Marca") for i, p, t in morceaux
-                              if i not in vus and p >= fin_match - timedelta(minutes=5)]
-                    for article, _ in liens_conference_marca(PAGES.get(direct_match, ""), direct_match):
-                        articles.setdefault(article, {"long": 0, "vu": instant, "journal": "Marca"})
+                              if i not in vus and p >= max(fin_match - timedelta(minutes=5), debut - FRAIS)]
+                    for article, lie in liens_conference_marca(PAGES.get(direct_match, ""), direct_match):
+                        if lie >= debut - FRAIS:
+                            articles.setdefault(article, {"long": 0, "vu": instant, "journal": "Marca"})
             except ERREURS as err:
                 print(f"{instant:%H:%M:%S} ! direct du match de Marca illisible ({err!r})")
         # flux : toujours notés vus (sinon le passage principal relancerait un direct sur eux) ; lus en repli avant le
@@ -631,7 +645,7 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                     paquet = neufs[:40]
                     try:
                         dernier = (session["reponses"] or registre or [{}])[-1].get("orateur")
-                        reps = extraire(paquet, contexte[-8:], dernier, quand)
+                        reps = extraire(paquet, contexte[-8:], dernier, quand, registre)
                     except (ErreurClaude, ValueError, subprocess.SubprocessError) as err:
                         k = paquet[0][0]
                         essais[k] = essais.get(k, 0) + 1
