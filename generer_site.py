@@ -329,8 +329,10 @@ def onze_texte(page):
     en haut et gardien en bas : avec le texte de droite à gauche, l'ordre de la presse (droite de l'équipe d'abord) tombe à sa
     place (choix du 5 déc.). "" si le onze est illisible ou si un nom est inconnu."""
     texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    for m in re.finditer(r"Real Madrid ?: ?([^.;:]+(?:;[^.;:]+){2,5})\.", texte):  # le 1er peut être du JSON (« Rüdiger »)
-        lignes = [[joueur_ar(n) for n in l.split(",")] for l in m[1].split(";")]
+    # Marca « Real Madrid: Courtois; … », AS « …once ante la Real Sociedad: Courtois; …; y Mbappé. » : gardé seulement si les 11
+    # sont de l'effectif (le onze adverse, un 1er passage en JSON « Rüdiger » ne passent pas)
+    for m in re.finditer(r": ?([^.;:]+(?:;[^.;:]+){2,5})\.", texte):
+        lignes = [[joueur_ar(re.sub(r"^\s*y\s+", "", n)) for n in l.split(",")] for l in m[1].split(";")]
         if sum(map(len, lignes)) == 11 and None not in sum(lignes, []):
             signes = ["🧤", "🛡️"] + ["⚙️"] * (len(lignes) - 3) + ["⚡"]
             return "\n".join(f"{s} {'، '.join(l)}" for s, l in reversed(list(zip(signes, lignes))))
@@ -347,7 +349,7 @@ def enregistrer_compos(compos, chemin=DB):
     for it in compos:
         page = ""
         try:
-            page = lire_page(it["lien"]) if journal(it) == "Marca" else ""  # AS : image tirée du flux, page pas lue
+            page = lire_page(it["lien"]) if journal(it) == "Marca" else ""  # AS : image tirée du flux, page lue plus bas si elle manque
             image = image_compo(it, page if journal(it) == "Marca" else None)
         except (OSError, ValueError) as err:  # page refusée : sans image ni onze écrit, threads.py l'écarte
             print(f"  ! composition probable : image illisible ({err}) : {it['lien'][:70]}")
@@ -355,6 +357,11 @@ def enregistrer_compos(compos, chemin=DB):
         contre = adversaire(it, maintenant())
         texte = (f"التشكيلة المتوقعة لريال مدريد{f' أمام {contre}' if contre else ''} حسب صحيفة "
                  f"«{CONFIG.get('noms_ar', {}).get(journal(it), journal(it))}»")
+        if not image and journal(it) == "AS":  # AS refuse la lecture simple (403) : Bright Data, une fois par lien, ce cas seulement
+            try:
+                page = lire_page_secours(it["lien"], une_fois=True)
+            except Exception as err:  # noqa: BLE001 - quota ou Bright Data en échec : écartée comme avant
+                print(f"  ! composition probable AS : page illisible ({err}) : {it['lien'][:70]}")
         onze = "" if image else onze_texte(page)  # image manquante : le onze en texte (5 déc.), le titre reste la phrase seule
         tweet = f"{texte}\n\n{onze}" if onze else texte
         cur = con.execute(

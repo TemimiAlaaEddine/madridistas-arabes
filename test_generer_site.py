@@ -607,6 +607,10 @@ assert g.joueur_ar("Bernado") == "برناردو سيلفا" and g.joueur_ar("Fe
 assert g.joueur_ar("Messi") is None and g.joueur_ar("Rod") is None, "inconnu ou trop court : jamais deviné"
 assert g.onze_texte("Real Madrid: Courtois; Fede, Messi, Huijsen, Cucurella; Bernardo, Güler; Diomande, Bellingham, Vinicius; Mbappé.") == "", "nom inconnu : écarté"
 assert g.onze_texte("Real Madrid: Courtois; Fede, Huijsen; Mbappé.") == "", "pas 11 joueurs"
+assert g.onze_texte("Athletic : Simón; Rincón, Paredes, Laporte, Yuri; Gerenabarrena, Canales, Prados; Berenguer, Iñaki Williams, Nico. "
+                    "Real Madrid : Courtois; Fede, Rüdiger, Huijsen, Cucurella; Bernado, Güler; Diomande, Bellingham, Vinicius; Mbappé.").startswith("⚡ مبابي"), "onze adverse ignoré"
+assert g.onze_texte("<p>Mourinho podría alinear el siguiente once ante la Real Sociedad: Courtois; Valverde, Rüdiger, Huijsen, Cucurella; "
+                    "Bernardo, Tchouameni; Diomande, Arda Güler, Vinicius; y Mbappé.</p>").startswith("⚡ مبابي\n⚙️ ديوماندي، أردا غولر"), "format d'AS"
 print("OK compositions probables")
 # Defensa Central (28 nov.) : propos de plateaux télé écartés par le titre, analyses et chiffres gardés
 import commun
