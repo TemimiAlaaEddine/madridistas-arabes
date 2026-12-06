@@ -161,7 +161,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
-INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',7,60550,2329);
+INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',8,66749,2778);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15682,10 +15682,11 @@ INSERT INTO "decisions" VALUES(998,'2026-12-06T16:31:53','LIVE_MATCH','https://w
 INSERT INTO "decisions" VALUES(999,'2026-12-06T16:36:10','LIVE_MATCH','https://as.com/futbol/primera/fue-penalti-a-vinicius-roja-a-tchouameni-opine-sobre-la-polemica-del-athletic-real-madrid-f202612-n/','AS','¿Fue penalti a Vinicius? ¿Roja a Tchouameni? Opine sobre la polémica del Athletic-Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1000,'2026-12-06T16:36:10','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Aurelien-tchouameni-expulse-lors-de-bilbao-real-madrid-en-liga/1748878#at_medium=RSS_feeds','L''Equipe','Aurélien Tchouaméni expulsé lors de Bilbao-Real Madrid en Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1001,'2026-12-06T16:36:10','LIVE_MATCH','https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-enkele-minuten-alweer-voor-de-gelijkmaker~a013468d/','HLN','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt enkele minuten alweer voor de gelijkmaker',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1002,'2026-12-06T16:41:38','LIVE_MATCH','https://www.marca.com/futbol/athletic/2026/12/06/expulsion-tchouameni-previene-terzic-corta-vuelo-gere.html','Marca','La expulsión de Tchouameni previene a Terzic y corta el vuelo a Gere',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',96,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',97,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43964,4 +43965,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/huijsen-le-dio-la-mano-al
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fue-penalti-a-vinicius-roja-a-tchouameni-opine-sobre-la-polemica-del-athletic-real-madrid-f202612-n/','¿Fue penalti a Vinicius? ¿Roja a Tchouameni? Opine sobre la polémica del Athletic-Real Madrid','2026-12-06T16:36:10');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Aurelien-tchouameni-expulse-lors-de-bilbao-real-madrid-en-liga/1748878#at_medium=RSS_feeds','Aurélien Tchouaméni expulsé lors de Bilbao-Real Madrid en Liga','2026-12-06T16:36:10');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-enkele-minuten-alweer-voor-de-gelijkmaker~a013468d/','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt enkele minuten alweer voor de gelijkmaker','2026-12-06T16:36:10');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/06/expulsion-tchouameni-previene-terzic-corta-vuelo-gere.html','La expulsión de Tchouameni previene a Terzic y corta el vuelo a Gere','2026-12-06T16:41:38');
 COMMIT;
