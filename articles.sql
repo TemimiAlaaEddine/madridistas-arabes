@@ -155,7 +155,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T06','sonnet',3,23655,3548);
 INSERT INTO "appels_claude" VALUES('2026-12-06T07','sonnet',2,19225,5694);
 INSERT INTO "appels_claude" VALUES('2026-12-06T08','sonnet',4,36700,6776);
 INSERT INTO "appels_claude" VALUES('2026-12-06T09','sonnet',6,47199,802);
-INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',1,5428,208);
+INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',2,10773,434);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15576,10 +15576,11 @@ INSERT INTO "decisions" VALUES(952,'2026-12-06T09:36:07','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(953,'2026-12-06T09:36:07','PRE_MATCH_24H','https://as.com/futbol/terzic-alista-a-vizcay-y-larrea-ante-el-real-madrid-f202612-n/','AS','Terzic alista a Vizcay y Larrea ante el Real Madrid','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',4,NULL);
 INSERT INTO "decisions" VALUES(954,'2026-12-06T10:01:45','PRE_MATCH_24H','https://defensacentral.com/actualidad/vinicius-dispara-fuera-1-cada-3-tiros-porteria-20-mas-mbappe-2-menos-diomande_347531_102.html','Defensa Central','Vinicius dispara fuera 2 de cada 3 tiros a portería, un 22% más que Mbappé y un 2% menos que Diomande','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'vinicius tirs ratés');
 INSERT INTO "decisions" VALUES(955,'2026-12-06T10:01:45','PRE_MATCH_24H','https://defensacentral.com/actualidad/cucurella-acumula-1399-minutos-con-madrid-triplica-carreras-evidencia-diferencia-entre-titulares-suplentes_347528_102.html','Defensa Central','Cucurella acumula 1.399 minutos con el Madrid: triplica a Carreras y evidencia la diferencia entre titulares y suplentes','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'cucurella titulaire carreras minutes');
+INSERT INTO "decisions" VALUES(956,'2026-12-06T10:31:37','PRE_MATCH_24H','https://as.com/futbol/terzic-ante-un-madrid-que-le-dejo-sin-la-champions-f202612-n/','AS','Terzic, ante un Madrid que le dejó sin la Champions',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',22,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',23,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43700,4 +43701,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/la-paradoja-de-los-once-metros-f
 INSERT INTO "vus" VALUES('https://as.com/futbol/terzic-alista-a-vizcay-y-larrea-ante-el-real-madrid-f202612-n/','Terzic alista a Vizcay y Larrea ante el Real Madrid','2026-12-06T09:36:13');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-dispara-fuera-1-cada-3-tiros-porteria-20-mas-mbappe-2-menos-diomande_347531_102.html','Vinicius dispara fuera 2 de cada 3 tiros a portería, un 22% más que Mbappé y un 2% menos que Diomande','2026-12-06T10:01:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/cucurella-acumula-1399-minutos-con-madrid-triplica-carreras-evidencia-diferencia-entre-titulares-suplentes_347528_102.html','Cucurella acumula 1.399 minutos con el Madrid: triplica a Carreras y evidencia la diferencia entre titulares y suplentes','2026-12-06T10:01:45');
+INSERT INTO "vus" VALUES('https://as.com/futbol/terzic-ante-un-madrid-que-le-dejo-sin-la-champions-f202612-n/','Terzic, ante un Madrid que le dejó sin la Champions','2026-12-06T10:31:37');
 COMMIT;
