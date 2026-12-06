@@ -241,6 +241,9 @@ with tempfile.TemporaryDirectory() as tmp:
         t.CONFIG.pop("facebook_page_token")
     assert [u.rsplit("/", 1)[-1] for u, _ in appels] == ["photos", "feed", "feed"]
     assert "link=https%3A%2F%2Fex.com%2Fimg-ko" in appels[1][1]
+    # 6 déc. : photo trop lourde (1366046, Page bloquée 10 h) traitée pareil ; un jeton expiré, lui, n'est pas une image refusée
+    assert t.image_refusee('{"error":{"code":100,"error_subcode":1366046,"error_user_title":"Fichiers illisibles"}}')
+    assert not t.image_refusee('{"error":{"code":190,"message":"Session has expired"}}')
     # adresse d'image trop longue : jamais stockée coupée (une adresse coupée est une image invalide)
     g.enregistrer([{"id": 1, "section": "actus", "titre": "عنوان طويل جدا للصورة", "texte": "ن"}],
                   [{"lien": "https://ex.com/long", "titre": "L", "auteur": "", "source": "HLN", "pays": "be", "type": "info",

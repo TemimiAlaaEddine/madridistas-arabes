@@ -353,6 +353,12 @@ def connexion_page(con):
         pass
 
 
+def image_refusee(raison):
+    """Refus de l'image elle-même par Facebook : 324 « Missing or invalid image file », 1366046 « Fichiers illisibles » (trop lourde)."""
+    r = raison.replace(" ", "")
+    return '"code":324' in r or '"error_subcode":1366046' in r
+
+
 def vers_page(con, heures=24):
     """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) avec titres traduits : image principale de l'article avec les
     titres FR/EN/ES et le nom du journal en légende, sinon titres en message et lien de la source en carte. Au plus max_threads par passage. Réglages : FACEBOOK_PAGE_TOKEN (jeton de la Page, permission
@@ -401,10 +407,10 @@ def vers_page(con, heures=24):
                 fb = graph_publier(page, envoi, champs, jeton)
             except urllib.error.HTTPError as err:
                 raison = detail(err)
-                if envoi != "photos" or '"code":324' not in raison.replace(" ", ""):
+                if envoi != "photos" or not image_refusee(raison):
                     raise OSError(f"{err} {raison}") from err
-                # image refusée par Facebook (324, « Missing or invalid image file ») : sans photo, titres et lien de la source ;
-                # avant, cet article restait en tête de file et bloquait toute la Page (28 nov. : 5 h, 44 passages)
+                # image refusée par Facebook : sans photo, titres et lien de la source ; avant, cet article restait en tête de
+                # file et bloquait toute la Page (28 nov. : 5 h, 44 passages ; 6 déc. : 10 h, 118 passages, photo trop lourde)
                 print(f"  ! Page Facebook : image de l'article {a['id']} refusée, publié sans photo")
                 envoi, champs = "feed", {"message": texte, "link": a["lien"]}
                 fb = graph_publier(page, envoi, champs, jeton)
