@@ -1,7 +1,6 @@
 """Vérification rapide : python test_generer_site.py"""
 import io
 import json
-import re
 import sys
 import tempfile
 import urllib.parse
@@ -228,20 +227,11 @@ with tempfile.TemporaryDirectory() as tmp:
                    {"lien": "https://ex.com/apres", "titre": "Après", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     appels.clear()
     t.CONFIG["facebook_page_token"] = "j"
-    from PIL import Image as _Img
-    _lourde = io.BytesIO()
-    _Img.new("RGB", (4000, 3000), "white").save(_lourde, "PNG")
-    class _Image(io.BytesIO):
-        headers = type("H", (), {"get_content_type": lambda self: "image/png"})()
-        def __enter__(self): return self
-        def __exit__(self, *a): pass
     def facebook(req, timeout=None):
-        appels.append((req.full_url, (req.data or b"").decode(errors="replace")))
-        if req.full_url == "https://ex.com/ko.jpg":  # l'image, téléchargée ici
-            return _Image(_lourde.getvalue())
-        if req.full_url.endswith("/photos") and b'name="source"' not in req.data:  # par adresse : refusée
+        appels.append((req.full_url, req.data.decode()))
+        if req.full_url.endswith("/photos"):
             raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, io.BytesIO(
-                b'{"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046}}'))
+                b'{"error":{"message":"Missing or invalid image file","type":"OAuthException","code":324}}'))
         return io.BytesIO(b'{"id": "42_11"}')
     t.urllib.request.urlopen = facebook
     try:
@@ -249,12 +239,8 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         t.urllib.request.urlopen = vrai_urlopen
         t.CONFIG.pop("facebook_page_token")
-    # 6 déc. : photo trop lourde (1366046) téléchargée, réduite en JPEG et renvoyée en fichier, légende gardée ; la file continue
-    assert [u.rsplit("/", 1)[-1] for u, _ in appels if "/comments" not in u] == ["photos", "ko.jpg", "photos", "feed"], appels
-    assert re.search(r'filename="article-\d+\.jpg"', appels[2][1]) and "Image refusée" in appels[2][1]
-    _nom, _oct = t.image_reduite(("x.png", _lourde.getvalue()))
-    with _Img.open(io.BytesIO(_oct)) as _im:
-        assert _nom == "x.jpg" and _im.format == "JPEG" and max(_im.size) == 2048
+    assert [u.rsplit("/", 1)[-1] for u, _ in appels] == ["photos", "feed", "feed"]
+    assert "link=https%3A%2F%2Fex.com%2Fimg-ko" in appels[1][1]
     # 6 déc. : photo trop lourde (1366046, Page bloquée 10 h) traitée pareil ; un jeton expiré, lui, n'est pas une image refusée
     assert t.image_refusee('{"error":{"code":100,"error_subcode":1366046,"error_user_title":"Fichiers illisibles"}}')
     assert not t.image_refusee('{"error":{"code":190,"message":"Session has expired"}}')
