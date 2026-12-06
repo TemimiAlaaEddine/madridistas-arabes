@@ -163,7 +163,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
-INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',8,73842,12507);
+INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',10,94830,16598);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14695,6 +14695,20 @@ INSERT INTO "articles" VALUES(1296,'2026-12-06T18:03:56','actus','كورتوا �
 وعن النتيجة، أقرّ الحارس البلجيكي بأن «خسارة نقطتين هنا ليست جيدة»، ثم أضاف أن على الفريق أن يفكر بهذه الطريقة وينظر إلى المباراة المقبلة.
 
 ثم انتقل كورتوا إلى عودة دوري أبطال أوروبا، وذكّر بأن الفريق خسر هناك قبل عامين. وقال إن اللاعبين يريدون تغيير ذلك، وإنهم في حالة جيدة، ويعتقدون أنهم قادرون على الخروج بنتيجة جيدة.','','','Marca','es','https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/06/01_0101_20261206_174_186-directo.html?joueur#link-30429','Courtois: "Ellos apretaban bien, era difícil sacar el balón, pero todos nos hemos dejado la piel y es una pena que esa última no haya entrado. Es un campo difíc','info','["courtois"]','','','','كورتوا: خسارة نقطتين في سان ماميس ليست جيدة، لكن على الفريق أن يفكر بهذه الطريقة.','[]','{"fr": "Courtois : « Perdre deux points ici n''est pas bon »", "en": "Courtois: \"Losing two points here is not good\"", "es": "Courtois: \"Perder dos puntos aquí no es bueno\""}','','[]');
+INSERT INTO "articles" VALUES(1297,'2026-12-06T18:21:25','actus','مورينيو عن مبابي: «لا أستطيع أن أضمن شيئًا»','أشرك المدرب البرتغالي نجمه الفرنسي بعد الإصابة في الفخذ، وهو يعلم أن الفحوص لم تظهر نتيجتها بعد.','دخل كيليان مبابي أمام أتلتيك بلباو في الدقيقة 71 بعد أن بدأ المباراة على دكة البدلاء بسبب إصابة في الفخذ الأيسر، وانتهت المواجهة بالتعادل 1-1. وبحسب موقع «فوت ميركاتو»، أقرّ جوزيه مورينيو بعد اللقاء بأنه خاطر بحالة لاعبه البدنية.
+
+قال المدرب: «لا أستطيع أن أضمن شيئًا». وأوضح أن القرار لا يعود إليه، بل إلى إحساس اللاعب وإلى الفحوص الطبية التي لم تصدر نتائجها بعد.
+
+وشرح مورينيو أن الطبيب طلب انتظار 24 ساعة بين الإصابة والأشعة، فأُجريت صباح اليوم التالي، لأن إجراءها قبل ذلك لم يكن ممكنًا، ولأن نتائجها كانت ستبقى غير حاسمة. لذلك اتبع الجهاز الفني رأي اللاعب.
+
+وأضاف أنه أراد وجود مبابي في الملعب إذا بقيت نتيجة المباراة مفتوحة، وهذا ما حدث فعلًا.','Aurélien Macedo','أوريليان ماسيدو','Foot Mercato','fr','https://www.footmercato.net/a420000349860974681-real-madrid-jose-mourinho-a-pris-de-gros-risques-avec-kylian-mbappe','Real Madrid : José Mourinho a pris de gros risques avec Kylian Mbappé','info','["mbappe", "mourinho"]','','','','قال مورينيو إنه خاطر بمبابي لأنه أراده في الملعب إذا بقيت نتيجة المباراة مفتوحة، والفحوص لم تصدر نتائجها بعد.','[]','{"fr": "Mourinho admet avoir pris un risque avec Mbappé contre Bilbao", "en": "Mourinho admits he took a risk with Mbappé against Bilbao", "es": "Mourinho admite que arriesgó con Mbappé ante el Athletic"}','https://assets-fr.imgfoot.com/media/cache/1200x675/kylian-mbappe-2627-7.jpg','[]');
+INSERT INTO "articles" VALUES(1298,'2026-12-06T18:22:18','actus','من الجامون إلى الباستا بالسلمون: ما يحبه مبابي على المائدة','منذ وصوله إلى إسبانيا، اكتشف مهاجم ريال مدريد أطباقًا جديدة، لكن أذواقه تعود إلى أيامه في فرنسا.','كشف كيليان مبابي، البالغ 27 عامًا، أنه يعشق الجامون مع جبن مانتشيغو، وأنه يحرص منذ وصوله إلى إسبانيا على الذهاب إلى الأماكن التي تقدّمه. جاء ذلك في حوار مع إيباي يانوس، بحسب ما أوردت «إل إسبانيول».
+
+وتعود أذواقه إلى ما قبل مدريد. فقد أصدر الطاهي ديفيد توتان كتابًا عن مائدة باريس سان جيرمان، ذكر فيه أن مبابي يحب لحم البقر، خصوصًا النيئ، وأنه مولع بكارباتشيو البقر مع الجبن الأزرق. وتضم قائمته المفضلة سلطة سيزار والسباغيتي كاربونارا والسباغيتي بالسلمون والدجاج المقلي مع الباستا والموتزاريلا.
+
+أما خوانخو موريّاس، اختصاصي التغذية في موناكو، فقال إن طبق مبابي المفضل هو الباستا بالسلمون. وحين يبحث عن وجبة أخف، يختار سمك اللسان على الطريقة الفرنسية مع بطاطس مسلوقة ولمسة من الزعتر بالليمون.
+
+ونشأ مبابي في بوندي، إحدى ضواحي باريس، لأب لاعب سابق ومدرب هو ويلفريد، وأم لاعبة كرة يد هي فايزة لامري، ما جعل الانضباط البدني جزءًا من حياته منذ الطفولة.','','','El Español','es','https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','Mbappé, 27 años: "Me encanta la comida de España, sobre todo el jamón con queso manchego. También la pasta con salmón"','info','["mbappe"]','','','','يعشق مبابي الجامون مع جبن مانتشيغو، لكن طبقه المفضل يبقى الباستا بالسلمون كما قال اختصاصي التغذية في موناكو.','[]','{"fr": "Mbappé adore le jambon avec fromage manchego et les pâtes au saumon", "en": "Mbappé loves ham with manchego cheese and salmon pasta", "es": "Mbappé adora el jamón con queso manchego y la pasta con salmón"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11391844.jpg?p=f:jpeg/c:1922:1082:nowe:0:0/w:1706/h:960&h=WHxxHZFH','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T17:51:04','{"cle": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "titre": "Bellingham, líder en la Catedral", "resume": "El centrocampista inglés volvió a ponerse al frente del equipo para rebelarse ante una derrota que podría haber supuesto el adiós casi definitivo a la liga.", "source": "AS - Real Madrid", "lien": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "auteur": "Antonio Romero", "texte_flux": "Real Madrid''s English midfielder #05 Jude Bellingham reacts at the end of the Spanish league football match between Athletic Club Bilbao and Real Madrid CF at San Mames Stadium in Bilbao on December 6, 2026. The match ended in a draw 1-1. (Photo by ANDER GILLENEA / AFP)", "image": "https://img.asmedia.epimg.net/resizer/v2/VUYWYHQL6ZIRBHEON26ASRTGVA.jpg?auth=51d042d3cf4acf48f52159e5c86a5b17419d0956658df7c20d75ae2a8887bfb8", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T17:46:54", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "bellingham leader à San Mamés"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html','2026-12-06T18:11:22','{"cle": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "titre": "¿Por qué no jugó Mbappé?", "resume": "Leer", "source": "El Mundo - Fútbol", "lien": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "auteur": "Julián Ruiz", "texte_flux": "Leer", "image": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/06/17965800290338.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T18:05:40", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "mbappé absent à san mamés"}}');
@@ -15791,10 +15805,13 @@ INSERT INTO "decisions" VALUES(1051,'2026-12-06T18:16:30','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1052,'2026-12-06T18:16:30','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/mourinho-tras-perder-contra-el-athletic-hay-gente-a-la-que-le-gusta-vivir-en-esta-realidad-podrida-cadena-ser/','Cadena SER','Mourinho, tras perder contra el Athletic: "Hay gente a la que le gusta vivir en esta realidad podrida"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1053,'2026-12-06T18:21:31','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-nam-risico-met-mbappe-inzetbaarheid-tegen-arsenal-onzeker','Voetbal International','Mourinho nam risico met Mbappé, inzetbaarheid tegen Arsenal onzeker','info',2,1,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL);
 INSERT INTO "decisions" VALUES(1054,'2026-12-06T18:21:31','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/mourinho-tras-empatar-contra-el-athletic-hay-gente-a-la-que-le-gusta-vivir-en-esta-realidad-podrida-cadena-ser/','Cadena SER','Mourinho, tras empatar contra el Athletic: "Hay gente a la que le gusta vivir en esta realidad podrida"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1055,'2026-12-06T18:26:01','POST_MATCH_24H','https://www.footmercato.net/a420000349860974681-real-madrid-jose-mourinho-a-pris-de-gros-risques-avec-kylian-mbappe','Foot Mercato','Real Madrid : José Mourinho a pris de gros risques avec Kylian Mbappé','info',2,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL);
+INSERT INTO "decisions" VALUES(1056,'2026-12-06T18:26:01','POST_MATCH_24H','https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','El Español','Mbappé, 27 años: "Me encanta la comida de España, sobre todo el jamón con queso manchego. También la pasta con salmón"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL);
+INSERT INTO "decisions" VALUES(1057,'2026-12-06T18:26:01','POST_MATCH_24H','https://www.theguardian.com/football/2026/dec/06/european-football-real-madrid-borussia-dortmund-lazio-juventus','The Guardian','European football: Real Madrid held at Athletic Club after Tchouaméni sees red',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',117,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',118,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -16818,6 +16835,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b159c11b623788d98c18849','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b15a1d7d2f760b7338ea58f','https://twitter.com/ElMadridistAlaa/status/2129636155259838931','2026-12-06T17:56:42');
 INSERT INTO "liens_x" VALUES('buffer:6b15a4410b3f568c37c8d30e','https://twitter.com/ElMadridistAlaa/status/2129638746593042598','2026-12-06T18:06:59');
 INSERT INTO "liens_x" VALUES('buffer:6b15a443b623788d98c62e66','https://twitter.com/ElMadridistAlaa/status/2129638750208573761','2026-12-06T18:07:00');
+INSERT INTO "liens_x" VALUES('buffer:6b15a8d853f3e69d92dca454','https://twitter.com/ElMadridistAlaa/status/2129643672547315794','2026-12-06T18:26:34');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -40918,6 +40936,30 @@ INSERT INTO "posts" VALUES(1296,'🗣️ بعد المباراة | كورتوا:
 
 #أتلتيك_بلباو_ريال_مدريد #الليغا','📰 Marca
 🔗 المصدر: https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/06/01_0101_20261206_174_186-directo.html?joueur#link-30429','immédiat','2026-12-06T18:06:56','buffer:6b15a443b623788d98c62e66','2026-12-06T18:07:00');
+INSERT INTO "posts" VALUES(1297,'🗣️ بعد المباراة | مورينيو: «لا أستطيع أن أضمن شيئًا»
+
+مبابي دخل في الدقيقة 71 أمام بلباو بعد إصابة في الفخذ الأيسر، والمدرب يعترف بأنه خاطر بلاعبه.
+
+يوضح مورينيو أن القرار لا يعود إليه، بل إلى إحساس اللاعب وإلى الفحوص الطبية التي لم تصدر نتائجها بعد.
+
+والسبب أن الطبيب طلب انتظار 24 ساعة قبل الأشعة، فأُجريت صباح اليوم التالي. لذلك اتبع الجهاز الفني رأي اللاعب.
+
+ويضيف أنه أراد وجود مبابي في الملعب إذا بقيت نتيجة المباراة مفتوحة، وهذا ما حدث.
+
+#مبابي #ريال_مدريد','✍️ أوريليان ماسيدو | Foot Mercato
+🔗 المصدر: https://www.footmercato.net/a420000349860974681-real-madrid-jose-mourinho-a-pris-de-gros-risques-avec-kylian-mbappe','immédiat','2026-12-06T18:26:30','buffer:6b15a8d853f3e69d92dca454','2026-12-06T18:26:34');
+INSERT INTO "posts" VALUES(1298,'📰 خبر | إل إسبانيول | مبابي يعشق الجامون مع جبن مانتشيغو
+
+مهاجم ريال مدريد، 27 عامًا، يقول إنه يذهب منذ وصوله إلى إسبانيا إلى الأماكن التي تقدّم هذا الطبق.
+
+لكن أذواقه سبقت مدريد. الطاهي ديفيد توتان ذكر في كتابه عن مائدة سان جيرمان أنه يحب لحم البقر، خصوصًا النيئ، وكارباتشيو البقر مع الجبن الأزرق.
+
+وفي قائمته أيضًا سلطة سيزار والسباغيتي كاربونارا والدجاج المقلي مع الباستا والموتزاريلا.
+
+أما اختصاصي التغذية في موناكو فقال إن الباستا بالسلمون هي طبقه المفضل.
+
+#مبابي #ريال_مدريد','📰 El Español
+🔗 المصدر: https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','regroupé','2026-12-06T18:26:30','regroupé','2026-12-06T18:26:34');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -44234,4 +44276,7 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/romero-criti
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/mourinho-tras-perder-contra-el-athletic-hay-gente-a-la-que-le-gusta-vivir-en-esta-realidad-podrida-cadena-ser/','Mourinho, tras perder contra el Athletic: "Hay gente a la que le gusta vivir en esta realidad podrida"','2026-12-06T18:16:30');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/mourinho-tras-empatar-contra-el-athletic-hay-gente-a-la-que-le-gusta-vivir-en-esta-realidad-podrida-cadena-ser/','Mourinho, tras empatar contra el Athletic: "Hay gente a la que le gusta vivir en esta realidad podrida"','2026-12-06T18:21:31');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-nam-risico-met-mbappe-inzetbaarheid-tegen-arsenal-onzeker','Mourinho nam risico met Mbappé, inzetbaarheid tegen Arsenal onzeker','2026-12-06T18:21:38');
+INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/06/european-football-real-madrid-borussia-dortmund-lazio-juventus','European football: Real Madrid held at Athletic Club after Tchouaméni sees red','2026-12-06T18:26:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a420000349860974681-real-madrid-jose-mourinho-a-pris-de-gros-risques-avec-kylian-mbappe','Real Madrid : José Mourinho a pris de gros risques avec Kylian Mbappé','2026-12-06T18:26:30');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','Mbappé, 27 años: "Me encanta la comida de España, sobre todo el jamón con queso manchego. También la pasta con salmón"','2026-12-06T18:26:30');
 COMMIT;
