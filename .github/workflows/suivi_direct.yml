@@ -1,7 +1,7 @@
 name: Suivi du match en direct
 
-# Lancé par le workflow principal (mise_a_jour.yml) 15 min avant le coup d'envoi d'un match de matchs.json : lit Sofascore une
-# fois par minute jusqu'à la fin et tweete chaque fait (coup d'envoi, buts, cartons rouges, changements du Real, mi-temps, reprise, fin ; pas de lecture pendant la pause), une seule fois.
+# Lancé par le workflow principal (mise_a_jour.yml) 15 min avant le coup d'envoi d'un match de matchs.json : lit Sofascore
+# toutes les 30 s jusqu'à la fin et tweete chaque fait (coup d'envoi, buts, cartons rouges, changements du Real, mi-temps, reprise, fin ; pas de lecture pendant la pause), une seule fois.
 # Bouton « Run workflow » : test à blanc sur n'importe quel match (equipe = identifiant Sofascore, a_blanc coché).
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install feedparser pillow
-      - name: Une lecture de Sofascore par minute, du coup d'envoi à la fin
+      - name: Une lecture de Sofascore toutes les 30 s, du coup d'envoi à la fin
         env:
           BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # Sofascore refuse les serveurs de GitHub
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 
@@ -18,7 +19,7 @@ SOFA_EQUIPE = 2829  # Real Madrid sur Sofascore
 MI_TEMPS = 31  # status.code Sofascore de la mi-temps (« Halftime ») ; « 1st half » est 6, « 2nd half » 7
 DIRECT = BASE / "direct.json"  # tweets du direct déjà partis, par match : partagé entre le suivi dédié et le passage principal
 PAUSE_MI_TEMPS = 12 * 60  # suivi dédié : pas de lecture pendant la mi-temps (15 min), reprise avant le 2e coup d'envoi
-INTERVALLE = 60  # suivi dédié : une lecture de Sofascore par minute (un but est tweeté 1 à 2 min après, délai de Sofascore compris)
+INTERVALLE = 30  # suivi dédié : une lecture de Sofascore toutes les 30 s, durée de la lecture comprise (6 déc. : ~42 s → ~24 s en moyenne entre Sofascore et le tweet ; ~230 requêtes Bright Data par match au lieu de ~170)
 # chaque match est un objet JSON de la page : "Real Madrid vs Celta de Vigo", coup d'envoi en UTC, heure fixée ou non (date seule)
 MATCH = re.compile(r'"description":\{"plaintext":"([^"]+)"\},"week":[^,]*,"weekAsText":[^,]*,"dateTime":"([^"]+)",'
                    r'"dateTxt":[^,]*,"isScheduled":(true|false),"status":"pre_match"')
@@ -249,8 +250,9 @@ def chiffres_match(id_match, real_dom, equipe=SOFA_EQUIPE):
     import subprocess
     from match import sofascore
     try:  # jamais bloquant : une réponse inattendue de Sofascore laisse partir le tweet sans chiffres
-        stats = sofascore(f"event/{id_match}/statistics").get("statistics", [])
-        lineups = sofascore(f"event/{id_match}/lineups")
+        with ThreadPoolExecutor(2) as pool:  # lues ensemble : le tweet de mi-temps ou de fin part ~5 s plus tôt
+            stats, lineups = pool.map(sofascore, (f"event/{id_match}/statistics", f"event/{id_match}/lineups"))
+        stats = stats.get("statistics", [])
         items = {it.get("key"): it for p in stats if p.get("period") == "ALL" for g in p.get("groups", [])
                  for it in g.get("statisticsItems", [])}
         notes = [(float(j["statistics"]["rating"]), joueur(j)) for j in (lineups.get("home" if real_dom else "away") or {}).get("players", [])
@@ -413,7 +415,7 @@ def suivre_match(con, utc=None):
     return n
 
 
-# ---------- suivi dédié (workflow suivi_direct.yml) : une lecture par minute pendant tout le match ----------
+# ---------- suivi dédié (workflow suivi_direct.yml) : une lecture toutes les 30 s pendant tout le match ----------
 def lire_direct():
     try:
         return json.loads(DIRECT.read_text(encoding="utf-8"))
@@ -487,7 +489,8 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
     e = id_match = None
     avant, incidents, pause_faite, lire_statut = None, [], False, True
     while horloge() < t0 + timedelta(hours=3, minutes=15) and not suivi["fini"]:  # prolongation et tirs au but : ~2 h 50
-        h = horloge().strftime("%H:%M:%S")
+        tour = horloge()
+        h = tour.strftime("%H:%M:%S")
         try:
             if id_match is None:
                 e = evenement(debut, equipe)
@@ -531,7 +534,7 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
         mi_temps = not pause_faite and bool(e) and e["status"].get("code") == MI_TEMPS and "mi-temps" in suivi["cles"]
         pause_faite = pause_faite or mi_temps
         if not suivi["fini"]:
-            dormir(PAUSE_MI_TEMPS if mi_temps else intervalle)
+            dormir(PAUSE_MI_TEMPS if mi_temps else max(0, intervalle - (horloge() - tour).total_seconds()))  # un tour = `intervalle`, lecture comprise
     print("Fin du suivi :", suivi["cles"])
     return suivi["cles"]
 
