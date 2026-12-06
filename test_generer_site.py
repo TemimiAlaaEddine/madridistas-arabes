@@ -1478,6 +1478,11 @@ _recap = {"cle": "https://www.marca.com/x-directo.html#link-2", "lien": "https:/
           "titre": "Mourinho, en rueda de prensa tras el partido", "resume": "r", "source": "Marca", "texte_flux": "T" * 5000,
           "recap": True, "officiel": False, "publie": commun.maintenant().isoformat(timespec="seconds")}
 assert g.texte_complet(dict(_recap)) == "T" * 5000, "la page entière (tout le direct du match) n'est jamais relue"
+_vrai_secours, g.lire_page_secours = g.lire_page_secours, lambda u, une_fois=True: "<p>" + "Respuesta. " * 30 + "</p>"
+try:  # article de la conférence lié depuis le direct (6 déc.) : sans texte du direct, sa page est lue
+    assert "Respuesta." in g.texte_complet(dict(_recap, texte_flux="", type="conference"))
+finally:
+    g.lire_page_secours = _vrai_secours
 _club = {**_conf, "cle": _conf["lien"], "titre": "Mourinho: “Ha faltado frescura física”", "publie": commun.maintenant().isoformat(timespec="seconds")}
 _autre = {"cle": "https://as.com/a", "lien": "https://as.com/a", "titre": "Otra", "officiel": False}
 _vrai_recap, _vrai_recap_as = _c.recap_marca, _c.recap_as
@@ -1488,6 +1493,9 @@ with tempfile.TemporaryDirectory() as _tmp:
         _items = [dict(_club), dict(_autre)]
         assert [x["cle"] for x in g.recaps_conference(_items, Path(_tmp) / "a.db")] == [_recap["cle"]]
         assert [x["cle"] for x in _items] == ["https://as.com/a"], "conférence du club laissée au récapitulatif de Marca"
+        _items = [dict(_autre, cle=_recap["cle"]), dict(_autre)]  # même article dans le flux de Marca : rédigé une fois
+        g.recaps_conference(_items, Path(_tmp) / "b.db")
+        assert [x["cle"] for x in _items] == ["https://as.com/a"], _items
         _c.recap_marca = lambda utc: []  # pas de récapitulatif de Marca : le club reste le repli
         _items = [dict(_club)]
         assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and len(_items) == 1

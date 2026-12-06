@@ -186,10 +186,21 @@ def recap_marca(utc, bright=True):
     try:
         jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
         url = next((m[0] for m in DIRECT_MARCA.finditer(lire(LISTE_MARCA)) if m[1] in jours), None)
-        entrees = entrees_recap_marca(lire(url), url) if url else []
+        page = lire(url) if url else ""
+        entrees = entrees_recap_marca(page, url) if url else []
+        liens = [(a, q) for a, q in (liens_conference_marca(page, url) if url else []) if q >= coup_envoi + APRES_MATCH[0]]
     except (OSError, ValueError, subprocess.SubprocessError) as err:
         print(f"  ! direct du match de Marca illisible ({err})")
         return []
+    if liens:  # article lié : sa page est lue par le passage principal (texte_complet)
+        article, quand = liens[-1]
+        return [{"cle": article, "lien": f"{article}#rueda-de-prensa", "titre": "Mourinho, rueda de prensa tras el partido",
+                 "resume": "", "source": "Marca", "auteur": "", "texte_flux": "", "image": "", "pays": "es", "autorise": False,
+                 "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap": True}]
+    from calendrier import lire_direct
+    fin = (lire_direct().get(coup_envoi.isoformat()) or {}).get("fin_a")
+    if utc < (datetime.fromisoformat(fin) if fin else coup_envoi + timedelta(hours=2)) + ATTENTE_LIEN:
+        return []  # pas encore de lien vers l'article : la grosse entrée attend 1 h après la fin du match
     return [{"cle": lien, "lien": lien, "titre": f"{orateur}, en rueda de prensa tras el partido", "resume": texte[:300],
              "source": "Marca", "auteur": "", "texte_flux": texte, "image": "", "pays": "es", "autorise": False,
              "opinion": False, "officiel": False, "publie": quand.isoformat(timespec="seconds"), "recap": True}
@@ -204,12 +215,16 @@ CITATION = re.compile(r'["“«]')
 EN_SALLE = re.compile(r"prensa")  # « rueda de prensa », « sala de prensa », « conferencia de prensa » (texte sans accents)
 
 
+BLOC_MARCA = r'<div class="ue-c-streamlive-comment__body">(.*?)</div>'
+net_html = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
+cle_texte = lambda t: re.sub(r"\W+", "", t).lower()[:200]
+
+
 def entrees_marca(page, url):
     """Toutes les entrées du direct du match de Marca : [(lien, publié UTC, "", texte)]. Heure et ancre dans le JSON-LD, texte
     dans le HTML (il garde les guillemets), apparié par son contenu : 2 déc., 169 entrées JSON-LD pour 170 blocs HTML."""
-    net = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
-    cle = lambda t: re.sub(r"\W+", "", t).lower()[:200]
-    blocs = {cle(t): t for t in (net(b) for b in re.findall(r'<div class="ue-c-streamlive-comment__body">(.*?)</div>', page, re.S))}
+    net, cle = net_html, cle_texte
+    blocs = {cle(t): t for t in (net(b) for b in re.findall(BLOC_MARCA, page, re.S))}
     sortie = []
     for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
         try:
@@ -224,6 +239,30 @@ def entrees_marca(page, url):
                 corps = u.get("articleBody", "")
                 sortie.append((f"{url}#{u['url'].rsplit('#', 1)[-1]}", quand, "", blocs.get(cle(corps), corps)))
     return sorted(set(sortie), key=lambda e: e[1])
+
+
+# 24 nov., 2 et 6 déc. : depuis son direct du match, Marca renvoie à l'article de la conférence d'après-match (« Toda la rueda
+# de prensa de Mou », « Todas las palabras de Mourinho » ou une simple citation), 34 à 49 min après la fin ; sa grosse entrée
+# « en rueda de prensa » (21 et 28 nov., 6 déc.) n'avait le 6 déc. que 2 réponses sur 6 : elle n'est plus qu'un repli
+ARTICLE_CONF = re.compile(r'href="(https://www\.marca\.com/futbol/real-madrid/\d{4}/\d{2}/\d{2}/([\w-]+)\.html)"')
+TELE = re.compile(r"movistar|dazn|real madrid tv|gol play", re.I)
+ATTENTE_LIEN = timedelta(hours=1)  # après la fin du match sans lien vers l'article : repli sur la grosse entrée
+
+
+def liens_conference_marca(page, url):
+    """Articles de conférence liés depuis le direct du match de Marca : [(article, publié UTC)]. Entrée courte (moins de
+    RECAP_COMPLET) dont le lien mène à un article « <entraîneur>-… », jamais une interview télé.
+    shortcut: repéré au nom de l'entraîneur en tête de l'adresse (mourinho-vestuario-…, mourinho-rescata-…, mourinho-hay-…) ;
+    à revoir si Marca nomme autrement l'article de la conférence."""
+    # appariés sur le début du texte : un tweet intégré (24 nov.) allonge le bloc HTML
+    bruts = [(cle_texte(net_html(b)), b) for b in re.findall(BLOC_MARCA, page, re.S)]
+    entraineur = CONFIG.get("entraineur", "mourinho")
+    sortie = []
+    for _, quand, _, texte in entrees_marca(page, url):
+        lien = texte and ARTICLE_CONF.search(next((b for k, b in bruts if k.startswith(cle_texte(texte)[:60])), ""))
+        if lien and lien[2].startswith(entraineur + "-") and len(texte) < RECAP_COMPLET and not TELE.search(texte):
+            sortie.append((lien[1], quand))
+    return sortie
 
 
 def directs_match(utc):

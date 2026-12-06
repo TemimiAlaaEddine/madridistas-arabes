@@ -90,7 +90,9 @@ class Paragraphes(HTMLParser):
 def texte_complet(it):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion)."""
-    if it.get("recap") or it.get("extrait"):  # extrait d'un direct (conférence, interview d'après-match) : la page est tout le direct
+    # extrait d'un direct (conférence, interview d'après-match) : la page est tout le direct ; sans texte (article de la
+    # conférence lié depuis le direct de Marca, 6 déc.), la page est lue comme un article
+    if (it.get("recap") or it.get("extrait")) and it.get("texte_flux"):
         return it["texte_flux"][:12000]
     page = ""
     try:
@@ -614,6 +616,8 @@ def recaps_conference(items, chemin=DB):
     nouveaux = [] if deja else [it for it in conference.recap_marca(maintenant()) + conference.recap_as(maintenant())
                                 if not deja_vu(con, it["cle"])][:1]
     con.close()
+    for it in [x for x in items if nouveaux and x["cle"] == nouveaux[0]["cle"]]:
+        items.remove(it)  # article de la conférence aussi lu dans le flux de Marca : rédigé une fois, en récapitulatif
     if nouveaux or deja:
         club = [it for it in items if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]) and (it.get("publie") or "") >= depuis]
         for it in club:

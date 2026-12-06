@@ -349,8 +349,10 @@ assert e == [(_url + "#link-2", datetime(2026, 11, 28, 22, 29, 19, 94000), "Mour
               'Mourinho , en rueda de prensa, sobre Arda: "Me parece perfecto".\n\nPitos a Vinicius: "El responsable es el entrenador".')], e
 assert c.RECAP.search(e[0][0])
 import commun
-vrais_recap = (commun.lire_page, c.apres_match, calendrier.FICHIER)
+vrais_recap = (commun.lire_page, c.apres_match, calendrier.FICHIER, calendrier.DIRECT)
 try:
+    calendrier.DIRECT = Path(_tmp.name) / "direct_recap.json"  # fin du match à 21:30 : grosse entrée acceptée dès 22:30
+    calendrier.DIRECT.write_text(json.dumps({"2026-11-28T20:00:00": {"fini": True, "fin_a": "2026-11-28T21:30:00"}}), encoding="utf-8")
     calendrier.FICHIER = Path(_tmp.name) / "matchs_recap.json"
     calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True}]),
                                   encoding="utf-8")
@@ -366,6 +368,24 @@ try:
     r = c.recap_marca(datetime(2026, 11, 28, 22, 35))
     assert len(r) == 1 and r[0]["recap"] and r[0]["source"] == "Marca" and "mourinho" in r[0]["titre"].lower(), r
     assert c.recap_marca(datetime(2026, 11, 30, 22, 35)) == [], "direct d'un autre jour : ignoré"
+    assert c.recap_marca(datetime(2026, 11, 28, 22, 29, 30)) == [], "grosse entrée : attend 1 h après la fin, le lien vers l'article"
+    # 6 déc. : entrée courte qui renvoie à l'article de la conférence : préférée à la grosse entrée, même avant 1 h
+    _art = "https://www.marca.com/futbol/real-madrid/2026/11/28/mourinho-hay-gente-paz-podrida.html"
+    _ld_l = {"liveBlogUpdate": _ld["liveBlogUpdate"] + [
+        {"url": "x#link-9", "datePublished": "2026-11-28T22:20:00Z", "articleBody": "Todas las palabras de Mourinho: Paz podrida"},
+        {"url": "x#link-8", "datePublished": "2026-11-28T21:40:00Z", "articleBody": "Mourinho, en Movistar: Contento"},
+        {"url": "x#link-7", "datePublished": "2026-11-28T21:45:00Z", "articleBody": "Tensión entre Rüdiger e Iñaki"}]}
+    _page_l = (f'<script type="application/ld+json">{json.dumps(_ld_l)}</script>' + _page +
+               _bloc(f'<p><strong>Todas las palabras de Mourinho: </strong><a href="{_art}"><strong>Paz podrida</strong></a></p>'
+                     '<div class="ue-c-article__embedded">tweet</div>') +
+               _bloc('<p>Mourinho, en Movistar: <a href="https://www.marca.com/futbol/real-madrid/2026/11/28/mourinho-contento.html">Contento</a></p>') +
+               _bloc('<p><a href="https://www.marca.com/futbol/real-madrid/2026/11/28/tension-mourinho.html">Tensión entre Rüdiger e Iñaki</a></p>'))
+    assert c.liens_conference_marca(_page_l, _url) == [(_art, datetime(2026, 11, 28, 22, 20))], c.liens_conference_marca(_page_l, _url)
+    commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page_l
+    r = c.recap_marca(datetime(2026, 11, 28, 22, 21))
+    assert [(x["cle"], x["lien"], x["texte_flux"], x["recap"]) for x in r] == [(_art, _art + "#rueda-de-prensa", "", True)], r
+    assert c.RECAP.search(r[0]["lien"]), "traité en récapitulatif par threads.py"
+    commun.lire_page = lambda u: f'<a href="{_url}">' if u == c.LISTE_MARCA else _page
     # entrée d'avant-match qui cite la conférence de la veille (publiée moins de 1 h 30 après le coup d'envoi) : ignorée
     calendrier.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T21:30:00", "heure_fixee": True}]),
                                   encoding="utf-8")
@@ -386,7 +406,7 @@ try:
     c.apres_match = lambda utc: False
     assert c.recap_marca(datetime(2026, 11, 28, 22, 35)) == [], "hors après-match : rien n'est lu"
 finally:
-    commun.lire_page, c.apres_match, calendrier.FICHIER = vrais_recap
+    commun.lire_page, c.apres_match, calendrier.FICHIER, calendrier.DIRECT = vrais_recap
     c.RECAP_COMPLET = vrai_complet
 print("OK récapitulatif de Marca")
 
