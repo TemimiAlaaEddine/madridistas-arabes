@@ -162,7 +162,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
-INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',1,6418,275);
+INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',2,12635,279);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15690,10 +15690,11 @@ INSERT INTO "decisions" VALUES(1005,'2026-12-06T16:51:29','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1006,'2026-12-06T17:06:06','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/06/nuevo-cabreo-vinicius-sustituido.html','Marca','Nuevo cabreo de Vinicius tras ser sustituido',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1007,'2026-12-06T17:06:06','LIVE_MATCH','https://www.marca.com/futbol/athletic/2026/12/06/san-mames-alcanza-nuevo-record-asistencia-partido-liga.html','Marca','San Mamés alcanza un nuevo récord de asistencia en un partido de Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1008,'2026-12-06T17:06:06','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/06/roncero-explota-con-la-roja-a-tchouameni-la-unica-diferencia-es-que-a-nosotros-nos-la-sacan-y-a-lamine-no-es-casualidad-cadena-ser/','Cadena SER','Roncero explota con la roja a Tchouaméni: "La única diferencia es que a nosotros nos la sacan y a Lamine no, ¿es casualidad?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1009,'2026-12-06T17:11:22','LIVE_MATCH','https://as.com/futbol/videos/la-polemica-reaccion-de-vinicius-a-su-cambio-no-se-va-a-hablar-de-otra-cosa-f202612-v/','AS','La polémica reaccion de Vinicius a su cambio: no se va a hablar de otra cosa',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',102,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',103,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -43980,4 +43981,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/rebajad-el-tono-el-arbitr
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/06/nuevo-cabreo-vinicius-sustituido.html','Nuevo cabreo de Vinicius tras ser sustituido','2026-12-06T17:06:06');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/06/san-mames-alcanza-nuevo-record-asistencia-partido-liga.html','San Mamés alcanza un nuevo récord de asistencia en un partido de Liga','2026-12-06T17:06:06');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/roncero-explota-con-la-roja-a-tchouameni-la-unica-diferencia-es-que-a-nosotros-nos-la-sacan-y-a-lamine-no-es-casualidad-cadena-ser/','Roncero explota con la roja a Tchouaméni: "La única diferencia es que a nosotros nos la sacan y a Lamine no, ¿es casualidad?"','2026-12-06T17:06:06');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-polemica-reaccion-de-vinicius-a-su-cambio-no-se-va-a-hablar-de-otra-cosa-f202612-v/','La polémica reaccion de Vinicius a su cambio: no se va a hablar de otra cosa','2026-12-06T17:11:22');
 COMMIT;
