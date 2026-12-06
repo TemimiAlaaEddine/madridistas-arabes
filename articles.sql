@@ -162,7 +162,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
-INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',6,54357,7887);
+INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',7,60730,8398);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15716,10 +15716,11 @@ INSERT INTO "decisions" VALUES(1017,'2026-12-06T17:21:28','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1018,'2026-12-06T17:21:28','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/por-athletic-real-madrid-notas-partido_347550_102.html','Defensa Central','Uno por uno del Athletic - Real Madrid: notas del partido','opinion',1,0,2,2,1,3,'IGNORE','opinion pendant le match','garde',4,'notes athletic real madrid');
 INSERT INTO "decisions" VALUES(1019,'2026-12-06T17:21:28','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/madrid-sale-vivo-bilbao-jugar-con-10-futbolistas-mas-medio-partido_347559_102.html','Defensa Central','El Madrid sale vivo de Bilbao tras jugar con 10 futbolistas más de medio partido',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1020,'2026-12-06T17:21:28','LIVE_MATCH','https://defensacentral.com/actualidad/clasificacion-liga-empate-madrid-en-san-mames-blancos-siguen-segundos-8-puntos-barcelona_347551_102.html','Defensa Central','Clasificación de la Liga tras el empate del Madrid en San Mamés: los blancos siguen segundos a 8 puntos del Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1021,'2026-12-06T17:26:21','LIVE_MATCH','https://www.managingmadrid.com/real-madrid-cf-la-liga/116329/immediate-reaction-athletic-bilbao-1-1-real-madrid','Managing Madrid','Immediate Reaction: Athletic Bilbao 1-1 Real Madrid','opinion',1,1,2,1,1,3,'IGNORE','opinion pendant le match','garde',6,'réaction à chaud nul athletic');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',105,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',106,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -44045,4 +44046,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/por-at
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-sale-vivo-bilbao-jugar-con-10-futbolistas-mas-medio-partido_347559_102.html','El Madrid sale vivo de Bilbao tras jugar con 10 futbolistas más de medio partido','2026-12-06T17:21:28');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/clasificacion-liga-empate-madrid-en-san-mames-blancos-siguen-segundos-8-puntos-barcelona_347551_102.html','Clasificación de la Liga tras el empate del Madrid en San Mamés: los blancos siguen segundos a 8 puntos del Barcelona','2026-12-06T17:21:28');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/athletic-club-1-1-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-15-de-laliga-ea-sports-cadena-ser/','Athletic Club 1-1 Real Madrid: resumen, resultado y goles del partido de la jornada 15 de LaLiga EA Sports','2026-12-06T17:21:51');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116329/immediate-reaction-athletic-bilbao-1-1-real-madrid','Immediate Reaction: Athletic Bilbao 1-1 Real Madrid','2026-12-06T17:26:21');
 COMMIT;
