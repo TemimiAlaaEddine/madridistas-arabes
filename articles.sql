@@ -161,7 +161,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
-INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',8,66749,2778);
+INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15683,10 +15683,13 @@ INSERT INTO "decisions" VALUES(999,'2026-12-06T16:36:10','LIVE_MATCH','https://a
 INSERT INTO "decisions" VALUES(1000,'2026-12-06T16:36:10','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Aurelien-tchouameni-expulse-lors-de-bilbao-real-madrid-en-liga/1748878#at_medium=RSS_feeds','L''Equipe','Aurélien Tchouaméni expulsé lors de Bilbao-Real Madrid en Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1001,'2026-12-06T16:36:10','LIVE_MATCH','https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-enkele-minuten-alweer-voor-de-gelijkmaker~a013468d/','HLN','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt enkele minuten alweer voor de gelijkmaker',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1002,'2026-12-06T16:41:38','LIVE_MATCH','https://www.marca.com/futbol/athletic/2026/12/06/expulsion-tchouameni-previene-terzic-corta-vuelo-gere.html','Marca','La expulsión de Tchouameni previene a Terzic y corta el vuelo a Gere',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1003,'2026-12-06T16:51:29','LIVE_MATCH','https://as.com/futbol/videos/rebajad-el-tono-el-arbitraje-de-san-mames-encendio-carrusel-con-esta-discusion-entre-roncero-e-iturralde-f202612-v/','AS','“Rebajad el tono”: el arbitraje de San Mamés encendió Carrusel con esta discusión entre Roncero e Iturralde','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Athletic Club)','garde',NULL,NULL);
+INSERT INTO "decisions" VALUES(1004,'2026-12-06T16:51:29','LIVE_MATCH','https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-na-enkele-minuten-voor-de-gelijkmaker~a013468d/','HLN','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt na enkele minuten voor de gelijkmaker',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1005,'2026-12-06T16:51:29','LIVE_MATCH','https://defensacentral.com/actualidad/madrid-indignado-con-penalti-vinicius-no-se-pito-vinicius-recibe-golpe-unai-simon_347558_102.html','Defensa Central','El Madrid, indignado con el penalti a Vinicius que no se pitó: Vinicius recibe un golpe de Unai Simón',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',98,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',99,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -40724,6 +40727,7 @@ INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/estad
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','2026-12-06T15:41:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/huijsen-le-dio-la-mano-al-arbitro-al-descanso-tras-expulsar-a-tchouameni-f202612-v/','2026-12-06T16:31:54',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/real-madrid-tv-explota-tras-la-roja-y-lamine-vio-nada-por-una-entrada-que-flipas-f202612-n/','2026-12-06T16:31:54',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/rebajad-el-tono-el-arbitraje-de-san-mames-encendio-carrusel-con-esta-discusion-entre-roncero-e-iturralde-f202612-v/','2026-12-06T16:51:30',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43966,4 +43970,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fue-penalti-a-vinicius-r
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Aurelien-tchouameni-expulse-lors-de-bilbao-real-madrid-en-liga/1748878#at_medium=RSS_feeds','Aurélien Tchouaméni expulsé lors de Bilbao-Real Madrid en Liga','2026-12-06T16:36:10');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-enkele-minuten-alweer-voor-de-gelijkmaker~a013468d/','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt enkele minuten alweer voor de gelijkmaker','2026-12-06T16:36:10');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/06/expulsion-tchouameni-previene-terzic-corta-vuelo-gere.html','La expulsión de Tchouameni previene a Terzic y corta el vuelo a Gere','2026-12-06T16:41:38');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-de-bordjes-hangen-alweer-gelijk-dean-huijsen-zorgt-na-enkele-minuten-voor-de-gelijkmaker~a013468d/','LIVE. De bordjes hangen alweer gelijk: Dean Huijsen zorgt na enkele minuten voor de gelijkmaker','2026-12-06T16:51:29');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-indignado-con-penalti-vinicius-no-se-pito-vinicius-recibe-golpe-unai-simon_347558_102.html','El Madrid, indignado con el penalti a Vinicius que no se pitó: Vinicius recibe un golpe de Unai Simón','2026-12-06T16:51:29');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/rebajad-el-tono-el-arbitraje-de-san-mames-encendio-carrusel-con-esta-discusion-entre-roncero-e-iturralde-f202612-v/','“Rebajad el tono”: el arbitraje de San Mamés encendió Carrusel con esta discusión entre Roncero e Iturralde','2026-12-06T16:51:36');
 COMMIT;
