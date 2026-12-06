@@ -252,12 +252,20 @@ def sujets_en_cours(con, utc=None):
 
 def choisies(con, cle):
     """Articles choisis à l'heure fixe `cle`, notes de match groupées d'abord (même lot : fusionnées en un post)."""
-    lignes = con.execute("SELECT p.lien, p.etat, a.item FROM plan_opinions p JOIN attente_opinions a ON a.lien = p.lien"
+    lignes = con.execute("SELECT p.lien, p.etat, a.item, (SELECT sujet FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1)"
+                         " FROM plan_opinions p JOIN attente_opinions a ON a.lien = p.lien"
                          " WHERE p.creneau = ? AND p.etat IN ('groupe', 'choisie') ORDER BY p.etat = 'choisie', p.id", (cle,)).fetchall()
     con.execute("DELETE FROM attente_opinions WHERE lien IN (SELECT lien FROM plan_opinions WHERE creneau = ?)", (cle,))
     con.commit()
     # shortcut: une rédaction en panne perd les choisies de l'heure fixe (signalé par la régie) ; à reprendre si ça arrive souvent
-    return [{**json.loads(item), "plan": True} for _, _, item in lignes]
+    # groupe : seule marque qui autorise la rédaction à fusionner (6 déc. : deux opinions sans rapport fusionnées à 19 h et 22 h)
+    sortie = []
+    for _, etat, item, sujet in lignes:
+        it = {**json.loads(item), "plan": True}
+        if etat == "groupe":
+            it["groupe"] = "notes" if NOTES_MATCH.search(it.get("titre") or "") else (sujet or "")
+        sortie.append(it)
+    return sortie
 
 
 def reprises(con):

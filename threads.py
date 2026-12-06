@@ -264,7 +264,7 @@ def controler_post(con, article_id, tweet, officiel=False, direct=()):
     if longueur(tweet) > LIMITE_LONG:
         motifs.append("tweet trop long")
     # propos publics autour d'un match, score et composition officielle : rien à sourcer (choix du 2 déc.)
-    sans_source = est_conference(tweet) or tweet.lstrip().startswith(("🗣️", "⏱️", "📋"))
+    sans_source = est_conference(tweet) or tweet.lstrip().startswith(("🗣️", "⏱️", "📋", "🗞️", "📊"))  # regroupements : chaque avis porte son média (6 déc.)
     if not SOURCE.match(tweet.strip()) and not sans_source and not est_liste(tweet) and not est_compo(tweet):
         motifs.append("source absente")
     if tweet.lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »

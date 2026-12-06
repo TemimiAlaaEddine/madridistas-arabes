@@ -913,6 +913,9 @@ assert t.controler_post(con, 1, "🗣️ ألافيس | كيكي: «سنقاتل
 assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد البقاء»") == ["source absente"]
 assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
 assert t.controler_post(con, 1, "📋 التشكيلة | كورتوا، كارفاخال، روديغر") == []  # composition officielle : rien à sourcer
+# regroupements : chaque avis porte son média, rien à sourcer en ligne 1 (bloqués « source absente » le 6 déc.)
+assert t.controler_post(con, 1, "🗞️ ماذا تقول الصحافة؟ | هل أخطأ مورينيو؟") == []
+assert t.controler_post(con, 1, "📊 تقييمات اللاعبين | أتلتيك - ريال مدريد") == []
 import calendrier as _cal_fin
 _vrai_direct, _cal_fin.lire_direct = _cal_fin.lire_direct, dict  # sans direct du jour : le vrai direct.json bloquait en doublon
 try:

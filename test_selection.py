@@ -153,6 +153,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10, quota=reserve + 15) == "2026-11-30 09h (3 h)"
         assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d"]
         assert [it["lien"] for it in s.choisies(cp, "2026-11-30 09h (3 h)")] == ["a", "d"], "articles entiers, à rédiger"
+        # seul un groupe du plan porte « groupe » : la rédaction ne fusionne que lui (6 déc.)
+        cp.execute("INSERT INTO plan_opinions (lien, creneau, etat) VALUES ('g1', 'k', 'groupe'), ('g2', 'k', 'groupe'), ('s1', 'k', 'choisie')")
+        s.mettre_en_attente(cp, [op("g1", 7, "Notas del Athletic-Madrid"), op("g2", 7, "Uno a uno"), op("s1", 7)])
+        assert [(it["lien"], it.get("groupe")) for it in s.choisies(cp, "k")] == [("g1", "notes"), ("g2", "notes"), ("s1", None)]
         assert {l for (l,) in cp.execute("SELECT lien FROM attente_opinions")} == {"b", "c"}, "les choisies quittent l'attente"
         # page refusée : la choisie « a » revient en attente, reprise au passage suivant sans heure fixe, une seule fois
         s.mettre_en_attente(cp, [op("a", 8)])
