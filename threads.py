@@ -409,11 +409,16 @@ def vers_page(con, heures=24):
                 raison = detail(err)
                 if envoi != "photos" or not image_refusee(raison):
                     raise OSError(f"{err} {raison}") from err
-                # image refusée par Facebook : sans photo, titres et lien de la source ; avant, cet article restait en tête de
+                # image refusée par Facebook (trop lourde, ou qu'il n'arrive pas à lire) : téléchargée ici, réduite en JPEG
+                # et envoyée en fichier ; sinon sans photo, titres et lien de la source. Avant, cet article restait en tête de
                 # file et bloquait toute la Page (28 nov. : 5 h, 44 passages ; 6 déc. : 10 h, 118 passages, photo trop lourde)
-                print(f"  ! Page Facebook : image de l'article {a['id']} refusée, publié sans photo")
-                envoi, champs = "feed", {"message": texte, "link": a["lien"]}
-                fb = graph_publier(page, envoi, champs, jeton)
+                try:
+                    fb = facebook_photo(page, jeton, image_reduite(telecharger_image(a["image"], a["id"])), champs["caption"])
+                    print(f"  Page Facebook : image de l'article {a['id']} refusée, publiée réduite")
+                except (OSError, ValueError) as err2:
+                    print(f"  ! Page Facebook : image de l'article {a['id']} refusée ({err2}), publié sans photo")
+                    envoi, champs = "feed", {"message": texte, "link": a["lien"]}
+                    fb = graph_publier(page, envoi, champs, jeton)
         except OSError as err:  # réseau coupé, jeton refusé (HTTPError est un OSError) : repris au prochain passage
             # Facebook explique son refus dans le corps de la réponse (jeton expiré, permission manquante...)
             raison = detail(err)
@@ -630,6 +635,16 @@ def en_jpeg(image):
     with Image.open(io.BytesIO(contenu)) as im:
         im.convert("RGB").save(tampon, "JPEG", quality=90)
     return nom.rsplit(".", 1)[0] + ".jpg", tampon.getvalue()
+
+
+def image_reduite(image):
+    """(nom, octets) en JPEG de 2048 px au plus, bien sous la limite de 4 Mo des photos Facebook (erreur 1366046)."""
+    from PIL import Image
+    tampon = io.BytesIO()
+    with Image.open(io.BytesIO(image[1])) as im:
+        im.thumbnail((2048, 2048))
+        im.convert("RGB").save(tampon, "JPEG", quality=85)
+    return image[0].rsplit(".", 1)[0] + ".jpg", tampon.getvalue()
 
 
 def facebook_photo(page, jeton, image, legende):
