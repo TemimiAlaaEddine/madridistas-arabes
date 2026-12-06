@@ -162,7 +162,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
 INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
-INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',9,81286,12967);
+INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',10,87928,13630);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15734,10 +15734,14 @@ INSERT INTO "decisions" VALUES(1025,'2026-12-06T17:31:31','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1026,'2026-12-06T17:31:31','LIVE_MATCH','https://trivela.com.br/espanha/la-liga/real-madrid-bilbao-se-perde-a-la-libertadores-barcelona-disparar/','Trivela','Real Madrid se perde em jogo ‘à lá Libertadores’, só empata com o Athletic e vê Barcelona disparar',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1027,'2026-12-06T17:31:31','LIVE_MATCH','https://as.com/futbol/fotorrelato/las-imagenes-del-athletic-club-real-madrid-f202612-f/','AS','Las imágenes del Athletic Club - Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1028,'2026-12-06T17:31:31','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b157804e85eceac228b458a.html','El Mundo','El Madrid se aleja un poco más de la Liga tras empatar con un jugador menos en el combate de San Mamés',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1029,'2026-12-06T17:36:29','LIVE_MATCH','https://www.lagalerna.com/la-galerna-no-participa-de-este-fraude-haciendo-una-cronica/','La Galerna','La Galerna no participa de este fraude haciendo una crónica','opinion',1,1,1,1,1,3,'IGNORE','opinion pendant le match','garde',5,'chronique athletic real fraude');
+INSERT INTO "decisions" VALUES(1030,'2026-12-06T17:36:29','LIVE_MATCH','https://as.com/opinion/el-madrid-se-deja-tiempo-y-puntos-f202612-n/','AS','El Madrid se deja tiempo y puntos','opinion',1,2,2,1,1,2,'IGNORE','opinion pendant le match','garde',9,'madrid meilleur à dix');
+INSERT INTO "decisions" VALUES(1031,'2026-12-06T17:36:29','LIVE_MATCH','https://www.marca.com/futbol/athletic/2026/12/06/inaki-williams-frena-ruediger-saca-cara-joven-txus-vizcay.html','Marca','Iñaki Williams frena a Rüdiger y saca la cara por el joven Txus Vizcay',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1032,'2026-12-06T17:36:29','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Reduit-a-dix-apres-l-expulsion-d-aurelien-tchouameni-le-real-madrid-gratte-le-nul-a-bilbao-mais-laisse-barcelone-filer-en-tete-de-la-liga/1748900#at_medium=RSS_feeds','L''Equipe','Réduit à dix après l''expulsion d''Aurélien Tchouaméni, le Real Madrid gratte le nul à Bilbao mais laisse Barcelone filer en tête de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',107,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',108,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -44081,4 +44085,8 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/la-liga/real-madrid-bil
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/las-imagenes-del-athletic-club-real-madrid-f202612-f/','Las imágenes del Athletic Club - Real Madrid','2026-12-06T17:31:31');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b157804e85eceac228b458a.html','El Madrid se aleja un poco más de la Liga tras empatar con un jugador menos en el combate de San Mamés','2026-12-06T17:31:31');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/athletic-r-madrid/2026/12/06/01_0101_20261206_174_186-directo.html#link-27772','Mourinho, en rueda de prensa tras el partido','2026-12-06T17:31:57');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-galerna-no-participa-de-este-fraude-haciendo-una-cronica/','La Galerna no participa de este fraude haciendo una crónica','2026-12-06T17:36:29');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-madrid-se-deja-tiempo-y-puntos-f202612-n/','El Madrid se deja tiempo y puntos','2026-12-06T17:36:29');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/06/inaki-williams-frena-ruediger-saca-cara-joven-txus-vizcay.html','Iñaki Williams frena a Rüdiger y saca la cara por el joven Txus Vizcay','2026-12-06T17:36:29');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Reduit-a-dix-apres-l-expulsion-d-aurelien-tchouameni-le-real-madrid-gratte-le-nul-a-bilbao-mais-laisse-barcelone-filer-en-tete-de-la-liga/1748900#at_medium=RSS_feeds','Réduit à dix après l''expulsion d''Aurélien Tchouaméni, le Real Madrid gratte le nul à Bilbao mais laisse Barcelone filer en tête de la Liga','2026-12-06T17:36:29');
 COMMIT;
