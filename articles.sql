@@ -40371,6 +40371,7 @@ INSERT INTO "resumes" VALUES('2026-12-02','12368257');
 INSERT INTO "resumes" VALUES('2026-12-03','buffer:6b11f4e27afdbbee1478c8ff');
 INSERT INTO "resumes" VALUES('2026-12-04','buffer:6b1346b5eaa13026b61a8a3c');
 INSERT INTO "resumes" VALUES('2026-12-05','buffer:6b1497e28f3fff7d72991781');
+CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
