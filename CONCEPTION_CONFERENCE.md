@@ -1,7 +1,7 @@
 # Conférences de presse : conception de la refonte
 
-Statut : **validé** (6 déc. 2026, les 6 décisions du §15 prises). Mise en œuvre prévue après la conférence d'avant Arsenal (8 déc.), testée en rejouant les
-pages enregistrées pendant ce direct.
+Statut : **mis en œuvre le 6 déc. 2026** (à la demande de l'utilisateur, avant Arsenal). Premier essai réel : conférence
+d'avant Arsenal (8 déc.).
 
 ## 1. Pourquoi refondre
 
@@ -296,13 +296,17 @@ traduction), sources qui ont donné chaque réponse. Le tableau de bord en fait 
 
 ## 14. Mise en service
 
-1. **8 déc.** : conférence d'Arsenal avec le code actuel ; enregistrement des pages. Le code actuel ne lit pas le direct écrit de
-   Marca : après la conférence, ses pages de direct (Marca, AS, Mundo Deportivo) sont relues une fois ; leur JSON-LD donne l'heure
-   de chaque réponse, ce qui suffit pour le tableau des délais (§7.1) et pour le rejeu.
-2. **9-10 déc.** : nouveau conference.py écrit dans une branche, tests de rejeu sur Arsenal et scénarios passés.
-3. **Conférence suivante** (avant Osasuna) : nouveau direct lancé « à blanc » en même temps que l'actuel (groupes de concurrence
-   séparés depuis le 6 déc.) ; comparaison des deux journaux.
-4. **Bascule** si le nouveau direct a fait au moins aussi bien ; l'ancien code reste récupérable par un simple retour en arrière.
+Changement de plan le 6 déc. (choix de l'utilisateur) : la refonte remplace l'ancien code tout de suite, et la conférence
+d'avant Arsenal (8 déc.) sert de premier essai réel, sans direct « à blanc » en parallèle.
+
+1. **6 déc.** : conference.py réécrit (1 033 → 733 lignes), passage principal (threads.py, generer_site.py) adapté, tests
+   réécrits (scénarios : Marca et AS sur la même réponse, relance, après-match, attente, extraction ratée, annulation,
+   récapitulatif). Extraction vérifiée avec le vrai Claude sur les pages du 1er déc. (12 réponses, Matarazzo écarté) et du
+   5 déc. (Marca + AS mêlés : 10 réponses, sans doublon).
+2. **8 déc., après la conférence d'Arsenal** : lire le run (signal de lancement, morceaux lus, réponses extraites, doublons
+   écartés, délais `parue` → `publiee` dans conference.json, bilan par source) et l'artefact pages-conference.
+3. **Retour en arrière** : `git revert` du commit de la refonte rend l'ancien code (le format de conference.json reste une liste
+   de sessions lisible par les deux).
 
 ## 15. Décisions
 

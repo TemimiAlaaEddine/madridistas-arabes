@@ -70,7 +70,7 @@ jobs:
             echo "Suivi en direct lancé : $debut"
             gh workflow run suivi_direct.yml --ref "${{ github.ref_name }}" -f debut="$debut"
           fi
-      - name: Conférence de presse en direct à lancer ? (entraînement annoncé avec conférence, ou première déclaration de Marca ou AS)
+      - name: Conférence de presse en direct à lancer ? (signal observé : direct écrit ouvert, déclaration, fin du match)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}

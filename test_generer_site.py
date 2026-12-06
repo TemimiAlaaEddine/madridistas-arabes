@@ -1488,31 +1488,32 @@ finally:
     g.lire_page_secours = _vrai_secours
 _club = {**_conf, "cle": _conf["lien"], "titre": "Mourinho: “Ha faltado frescura física”", "publie": commun.maintenant().isoformat(timespec="seconds")}
 _autre = {"cle": "https://as.com/a", "lien": "https://as.com/a", "titre": "Otra", "officiel": False}
-_vrai_recap, _vrai_recap_as = _c.recap_marca, _c.recap_as
+_vrai_recap, _vrai_attendre = _c.recap, _c.attendre_recap
 with tempfile.TemporaryDirectory() as _tmp:
     try:
-        _c.recap_as = lambda utc: []  # avant-match : testé dans test_conference
-        _c.recap_marca = lambda utc: [dict(_recap)]
+        _c.attendre_recap = lambda utc=None: False
+        _c.recap = lambda utc: [dict(_recap)]  # tiré du registre du direct (testé dans test_conference)
         _items = [dict(_club), dict(_autre)]
         assert [x["cle"] for x in g.recaps_conference(_items, Path(_tmp) / "a.db")] == [_recap["cle"]]
-        assert [x["cle"] for x in _items] == ["https://as.com/a"], "conférence du club laissée au récapitulatif de Marca"
-        _items = [dict(_autre, cle=_recap["cle"]), dict(_autre)]  # même article dans le flux de Marca : rédigé une fois
-        g.recaps_conference(_items, Path(_tmp) / "b.db")
-        assert [x["cle"] for x in _items] == ["https://as.com/a"], _items
-        _c.recap_marca = lambda utc: []  # pas de récapitulatif de Marca : le club reste le repli
+        assert [x["cle"] for x in _items] == ["https://as.com/a"], "conférence du club laissée au récapitulatif du direct"
+        _c.recap = lambda utc: []  # pas de récapitulatif du direct : le club reste le repli
         _items = [dict(_club)]
         assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and len(_items) == 1
-        # récapitulatif déjà en base : Marca n'est plus lu, et le club reste sauté
+        _c.attendre_recap = lambda utc=None: True  # direct en cours : le club attend, sans être marqué vu
+        _items = [dict(_club)]
+        assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and _items == []
+        _c.attendre_recap = lambda utc=None: False
+        # récapitulatif déjà en base : le registre n'est plus relu, et le club reste sauté
         _con = sqlite3.connect(Path(_tmp) / "a.db")
-        _con.execute("CREATE TABLE articles (lien TEXT, date TEXT)")
-        _con.execute("INSERT INTO articles VALUES (?, ?)", (_recap["lien"], commun.maintenant().isoformat(timespec="seconds")))
+        _con.execute("CREATE TABLE IF NOT EXISTS articles (lien TEXT, date TEXT)")
+        _con.execute("INSERT INTO articles (lien, date) VALUES (?, ?)", (_recap["lien"], commun.maintenant().isoformat(timespec="seconds")))
         _con.commit()
         _con.close()
-        _c.recap_marca = lambda utc: (_ for _ in ()).throw(AssertionError("Marca relu"))
+        _c.recap = lambda utc: (_ for _ in ()).throw(AssertionError("registre relu"))
         _items = [dict(_club)]
         assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and _items == []
     finally:
-        _c.recap_marca, _c.recap_as = _vrai_recap, _vrai_recap_as
+        _c.recap, _c.attendre_recap = _vrai_recap, _vrai_attendre
 # déclarations de l'adversaire (flux de Marca de son équipe, 28 nov.) : avant le match seulement si elles parlent du Real,
 # après le match toute citation (Quique : « Las cosas es imposible que sucedan si no las sueñas »)
 import calendrier as _cal

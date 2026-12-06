@@ -1074,44 +1074,30 @@ def vers_typefully(con, couvertures, dossier_couv):
     visuel_tirage(con)
     n, plafond, echec = 0, False, None
     import conference
-    from calendrier import direct_actif
-    session = conference.session_recente()
-    suivie = session if session and session.get("journal") else None  # conférence commencée : journal choisi
-    # direct lancé, conférence pas encore commencée (ou conference.json pas encore poussé) : seuls les articles de conférence
-    # de Marca/AS lui sont laissés, les autres nouvelles partent
-    attente = bool(session and not session.get("fini") and not session.get("journal")) or (
-        (session is None or session.get("fini")) and direct_actif("conference_direct.yml"))
+    # conférence du Real : le direct est seul à publier ses réponses (décision 1 du 6 déc.) ; une réponse partie il y a moins
+    # de 20 min retient les autres nouvelles (pas au milieu de la conférence)
     direct = conference.en_direct()
-    recap_retenu = direct or attente or conference.recap_attend_direct()  # le récapitulatif part après le direct
     retenir = opinions_retenues()
-    hors = set(session.get("vus", [])) - set(session.get("liens", [])) if session else set()  # jugés hors conférence par le direct
     quota_bas = quota_typefully_bas()
-    deja_direct = (session.get("tweets") or []) if session else []  # déclarations déjà tweetées par le direct
+    deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
                          " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweet, reponse = t["tweet"], t["reponse"]
         conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
         # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
+        # récapitulatif de conférence (tiré du registre du direct, ou ancien lien de Marca) : traité comme celui du club
         recap = bool(conference.RECAP.search(t["lien"] or ""))
-        if recap and recap_retenu:
-            continue
-        # conférence suivie en direct (conference.py) : ses articles sont tweetés par le direct, l'autre journal est ignoré
         # conférence du Real seulement : « 🎙️ » ou l'entraîneur nommé ; l'adversaire (« 🗣️ ريال سوسيداد », Matarazzo, 1er déc.)
-        # n'est jamais dans le direct, il part comme une nouvelle
+        # et les déclarations d'après-match (télé, zone mixte : « 🗣️ بعد المباراة ») partent comme des nouvelles
         du_real = est_conference(tweet) or CONFIG.get("entraineur", "mourinho") in plat(f"{t['titre_original'] if 'titre_original' in t.keys() else ''} {t['lien']}")
-        if (suivie or direct or attente) and conf and du_real and t["journal"] in DIRECT and t["lien"] not in hors and not recap:
-            if (direct or attente) and (not suivie or (t["journal"] == suivie["journal"] and t["lien"] not in suivie["liens"])):
-                continue  # le direct va le tweeter ; repris après le direct s'il l'a manqué
-            if t["lien"] in suivie["liens"] or t["journal"] != suivie["journal"]:
-                motif = "publiée en direct" if t["lien"] in suivie["liens"] else f"conférence suivie sur {suivie['journal']}"
-                print(f"  Typefully : article {t['article_id']} écarté ({motif})")
-                ecarter(con, t["article_id"], motif)
-                continue
-        elif direct and not est_officiel(t) and not est_liste(tweet) and not est_apres_match(tweet):
-            # la liste et les déclarations d'après-match (« 🗣️ بعد المباراة ») partent dès qu'elles sortent
-            # la conférence d'abord : la file Typefully publie toutes les 5 min, une nouvelle y sortirait au milieu du direct ;
-            # retenue, elle part au premier passage après le direct (le récapitulatif du club attend, lui, sa page complète)
+        if conf and du_real and t["journal"] in DIRECT and not recap and not est_apres_match(tweet):
+            print(f"  Typefully : article {t['article_id']} écarté (conférence : publiée par le direct)")
+            ecarter(con, t["article_id"], "conférence : publiée par le direct")
+            continue
+        if direct and not est_officiel(t) and not est_liste(tweet) and not est_apres_match(tweet) and not recap:
+            # la liste et les déclarations d'après-match (« 🗣️ بعد المباراة ») partent dès qu'elles sortent ; retenue, une
+            # nouvelle part au premier passage 20 min après la dernière réponse de la conférence
             continue
         # une nouvelle part tout de suite ; une opinion attend le prochain créneau de la file (toutes les 5 min, 24 h sur 24)
         nouvelle = est_nouvelle(t)

@@ -1,19 +1,19 @@
 name: Conférence de presse en direct
 
-# Lancé par le workflow principal (mise_a_jour.yml) : jusqu'à 45 min avant l'entraînement annoncé avec conférence (calendrier
-# du club, qui le retire dès qu'il commence ; heure = cet entraînement, attendu ici), ou à la première déclaration de Marca ou
-# d'AS (après un match : venue de la salle de presse). Marca et AS lus chaque minute ; le premier à publier une vraie déclaration
-# est suivi seul ; chaque déclaration tweetée tout de suite (conference.py). Bouton « Run workflow » : test à blanc.
+# Lancé par le workflow principal (mise_a_jour.yml) sur un signal observé (conference.signaux, refonte du 6 déc.) : direct
+# écrit de conférence de Marca ou d'AS avec une entrée nouvelle, déclaration de l'entraîneur dans les flux, fin du match,
+# entraînement avec conférence. Sources lues ensemble, réponses extraites par Claude, publiées une fois (registre de
+# conference.json), fin après 20 min sans réponse (conference.py). Bouton « Run workflow » : test à blanc.
 on:
   workflow_dispatch:
     inputs:
       journal:
-        description: "Journal suivi (auto : le premier de Marca ou AS à publier)"
+        description: "Toujours auto (sources lues ensemble)"
         required: true
         type: choice
         options: [auto, Marca, AS]
       heure:
-        description: "Heure UTC de l'entraînement suivi d'une conférence (AAAA-MM-JJTHH:MM:SS), vide si lancé sur un article"
+        description: "Ignorée depuis la refonte du 6 déc. (gardée pour le bouton de relance du tableau de bord)"
         default: ""
       a_blanc:
         description: "Test à blanc : affiche les tweets sans les publier"
@@ -32,7 +32,7 @@ permissions:
 jobs:
   direct:
     runs-on: ubuntu-latest
-    timeout-minutes: 360 # 45 min avant l'entraînement, attente de la conférence (3 h 30 au plus), puis 90 min de direct au plus
+    timeout-minutes: 360 # le direct s'arrête de lui-même à 5 h 50
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,12 +43,12 @@ jobs:
       - run: pip install feedparser pillow
       # sans cache npm (6 déc.) : il pesait 2,8 Go, restauré en 25 s et réenregistré à chaque passage ; installation seule : 6 s
       - run: npm install -g @anthropic-ai/claude-code
-      - name: Une lecture par minute, jusqu'à 10 min sans déclaration
+      - name: Une lecture par minute (15 s dès la première réponse), jusqu'à 20 min sans réponse
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # direct écrit d'AS : sa page refuse les programmes (403)
+          BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # page refusée (AS, 403) : relue par Bright Data
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: 1
         run: |

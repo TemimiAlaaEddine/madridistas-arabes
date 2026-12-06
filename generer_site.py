@@ -598,11 +598,10 @@ def a_reessayer(it):
 
 
 def recaps_conference(items, chemin=DB):
-    """Récapitulatif de la conférence tiré d'un direct, pas encore vu : après le match, le direct du match de Marca
-    (conference.recap_marca ; Marca à 22:29, le club vers 23:20 le 28 nov.) ; avant le match, le direct écrit d'AS
-    (conference.recap_as ; le club ~1 h après la fin, 23 et 27 nov.). Choix du 28 nov. : il remplace celui du site du club ;
-    quand il existe, la page /ruedas-de-prensa/ du club des 6 dernières heures est marquée vue et retirée de items. Sans lui,
-    le club reste le repli."""
+    """Récapitulatif de la conférence tiré du registre du direct (conference.recap : au moins 4 réponses, direct fini ;
+    décision 4 du 6 déc.), pas encore vu. Quand il existe, la page /ruedas-de-prensa/ du club des 6 dernières heures est
+    marquée vue et retirée de items ; tant qu'un direct tourne, elle attend (retirée sans être marquée vue : relue au passage
+    suivant) ; sans récapitulatif du direct, le club reste le repli."""
     import conference
     from commun import db, deja_vu
     con = db(chemin)
@@ -612,18 +611,18 @@ def recaps_conference(items, chemin=DB):
                            " AND date >= ?", (depuis,)).fetchone()
     except sqlite3.OperationalError:  # base vide (premier passage)
         deja = None
-    # récapitulatif déjà en base : les directs ne sont plus lus (pages refusées : Bright Data)
-    nouveaux = [] if deja else [it for it in conference.recap_marca(maintenant()) + conference.recap_as(maintenant())
-                                if not deja_vu(con, it["cle"])][:1]
+    nouveaux = [] if deja else [it for it in conference.recap(maintenant()) if not deja_vu(con, it["cle"])][:1]
     con.close()
-    for it in [x for x in items if nouveaux and x["cle"] == nouveaux[0]["cle"]]:
-        items.remove(it)  # article de la conférence aussi lu dans le flux de Marca : rédigé une fois, en récapitulatif
+    club = [it for it in items if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]) and (it.get("publie") or "") >= depuis]
     if nouveaux or deja:
-        club = [it for it in items if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]) and (it.get("publie") or "") >= depuis]
         for it in club:
             print(f"  conférence du club laissée au récapitulatif du direct : {it['titre'][:80]}")
             items.remove(it)
         marquer_vus(club, chemin)
+    elif club and conference.attendre_recap():
+        for it in club:
+            print(f"  conférence du club : attend la fin du direct ({it['titre'][:80]})")
+            items.remove(it)
     return nouveaux
 
 

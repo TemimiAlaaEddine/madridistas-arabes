@@ -1205,7 +1205,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     apres = []
     fin = fin_a or k + timedelta(hours=2)
     conf_ap = [s for s in sessions if k + timedelta(hours=1, minutes=30) <= datetime.fromisoformat(s["debut"]) < k + timedelta(hours=5)]
-    # direct lancé 15 min après la fin : rien 30 min après la fin, c'est raté (et une alerte part, alertes_match.py)
+    # direct lancé à la fin du match : rien 30 min après la fin, c'est raté (et une alerte part, alertes_match.py)
     etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(minutes=30) else "rate",
                            f"direct lancé vers {hmm(fin + timedelta(minutes=15))}")
     if etat_conf["etat"] == "rate" and not conf_ap and utc < fin + timedelta(hours=3):  # pas lancé (28 nov.) : encore temps
@@ -1301,11 +1301,11 @@ def agenda(utc, matchs=None, calendrier_club=None):
             evts += [(k - timedelta(hours=72), f"Liste des convoqués cherchée ({m['match']})"),
                      (k - timedelta(minutes=15), f"Direct du match lancé ({m['match']})"),
                      (k, f"Coup d'envoi : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
-                     (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé 15 min après la fin"),
+                     (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé à la fin du match"),
                      (k + timedelta(hours=2, minutes=30), "Analyse d'après-match et tweets joueurs (brouillons Typefully)")]
     try:
         for h in conferences(calendrier_club, utc) if calendrier_club else []:
-            evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé (1 h 30 avant l'entraînement)"),
+            evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé au plus tard ici (dès qu'un direct écrit de Marca ou d'AS ouvre)"),
                      (h, "Entraînement annoncé avec conférence de presse")]
     except (ValueError, KeyError):
         pass

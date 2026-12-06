@@ -78,38 +78,3 @@ assert c.declarations("Marca", datetime(2026, 11, 23, 12))[0] == (datetime(2026,
 c.feedparser.parse, c.FLUX = _vrai_parse, _vrai_flux
 print("OK déclarations des flux")
 
-# tweet du direct : réponse de Claude -> DOUBLON, HORS ou le texte
-_prompts = []
-for reponse, attendu in (("  DOUBLON  ", "DOUBLON"), ("C'est un DOUBLON", "DOUBLON"), ("HORS", "HORS"), ("", "HORS"),
-                         ("🎙️ مؤتمر | «x»\n", "🎙️ مؤتمر | «x»"), ("HORSAIN texte", "HORSAIN texte")):
-    c.appeler_claude = lambda p, *a, r=reponse: (_prompts.append((p, a)), r)[1]
-    assert c.tweet("T", "x" * 13000, ["a", "b"]) == attendu, reponse
-_p, _a = _prompts[0]
-assert "Titre : T\n" + "x" * 12000 + "\n" in _p and "x" * 12001 not in _p and "a\n---\nb" in _p and _a[1] == "low"
-c.tweet("T", "t", [])
-assert "(aucun)" in _prompts[-1][0]
-c.appeler_claude = commun.appeler_claude
-print("OK tweet du direct")
-
-# conférences déjà parties par le passage principal
-with tempfile.TemporaryDirectory() as tmp:
-    base = Path(tmp) / "a.db"
-    vrai_db, vrai_restaurer = commun.DB_PATH, commun.restaurer_base
-    commun.DB_PATH, commun.restaurer_base = base, lambda chemin: False
-    assert c.deja_publies(datetime(2026, 11, 23)) == ([], [])  # base vide
-    con = g.connexion(base)
-    threads.connexion_posts(con)
-    for i, mode, statut, typefully, envoye in ((1, "conference", "immédiat", "5", "2026-11-23T12:00:00"),
-                                                (2, "conference", "bloqué : x", "6", "2026-11-23T12:00:00"),
-                                                (3, "info", "immédiat", "7", "2026-11-23T12:00:00"),
-                                                (4, "conference", "file", "8", "2026-11-22T12:00:00"),
-                                                (5, "conference", "immédiat", "9", "2026-11-23T12:00:00")):
-        con.execute("INSERT INTO articles (id, mode, lien) VALUES (?, ?, ?)", (i, mode, f"l{i}"))
-        con.execute("INSERT INTO posts (article_id, tweet, statut, typefully, envoye, date) VALUES (?, ?, ?, ?, ?, 'd')",
-                    (i, "🗣️ t1" if i == 1 else f"🎙️ t{i}", statut, typefully, envoye))
-    con.commit()
-    con.close()
-    # l1 : « 🗣️ » (conférence de l'adversaire) : lien gardé (déjà vu), tweet écarté
-    assert c.deja_publies(datetime(2026, 11, 23)) == (["l1", "l5"], ["🎙️ t5"])
-    commun.DB_PATH, commun.restaurer_base = vrai_db, vrai_restaurer
-print("OK conférences déjà publiées")
