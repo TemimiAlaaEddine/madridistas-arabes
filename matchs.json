@@ -1,27 +1,47 @@
 [
  {
-  "match": "Real Sociedad vs Real Madrid",
-  "debut": "2026-12-02T18:00:00",
-  "heure_fixee": true
- },
- {
   "match": "Athletic Club vs Real Madrid",
   "debut": "2026-12-06T15:15:00",
-  "heure_fixee": true
+  "heure_fixee": true,
+  "competition": "La Liga",
+  "journee": "15",
+  "tour": null,
+  "stade": "San Mamés"
  },
  {
   "match": "Arsenal vs Real Madrid",
   "debut": "2026-12-09T20:00:00",
-  "heure_fixee": true
+  "heure_fixee": true,
+  "competition": "Champions League",
+  "journee": "6",
+  "tour": null,
+  "stade": "Emirates Stadium"
  },
  {
   "match": "Real Madrid vs Osasuna",
   "debut": "2026-12-13T20:00:00",
-  "heure_fixee": true
+  "heure_fixee": true,
+  "competition": "La Liga",
+  "journee": "16",
+  "tour": null,
+  "stade": "Estadio Santiago Bernabéu"
+ },
+ {
+  "match": "Real Ávila vs Real Madrid",
+  "debut": "2026-12-17T20:00:00",
+  "heure_fixee": true,
+  "competition": "Copa del Rey",
+  "journee": null,
+  "tour": "Dieciseisavos de final",
+  "stade": "Estadio Municipal Adolfo Suárez"
  },
  {
   "match": "Deportivo de A Coruña vs Real Madrid",
   "debut": "2026-12-20T20:00:00",
-  "heure_fixee": true
+  "heure_fixee": true,
+  "competition": "La Liga",
+  "journee": "17",
+  "tour": null,
+  "stade": "Estadio Abanca-Riazor"
  }
 ]

@@ -1344,6 +1344,70 @@ def visuel_tirage(con):
                 "nouvelle", 10)
 
 
+PROMPT_NOMS_MATCH = """Traduis en arabe chaque valeur de cet objet JSON (noms d'équipes, compétition, tour, stade), dans la
+graphie que le public arabe du football utilise : Athletic Club -> أتلتيك بلباو, Real Sociedad -> ريال سوسيداد, La Liga -> الليغا,
+UEFA Champions League -> دوري أبطال أوروبا, Copa del Rey -> كأس ملك إسبانيا, Octavos de final -> ثمن النهائي, San Mamés -> سان ماميس.
+Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul objet (mêmes clés, valeurs traduites), sans texte autour : [{{...}}]
+
+{noms}
+"""
+
+
+def heures_arabes(utc):
+    """(ville, heure locale) du coup d'envoi à Madrid et dans les capitales arabes (sans tzdata, absent sous Windows)."""
+    def dernier(mois, jour):  # dernier jour de semaine `jour` (lundi 0) du mois, avril ou octobre
+        d = datetime(utc.year, mois, 30 if mois == 4 else 31)
+        return d - timedelta(days=(d.weekday() - jour) % 7)
+    caire = 3 if dernier(4, 4) <= utc < dernier(10, 3) + timedelta(days=1) else 2  # heure d'été égyptienne (avril-octobre)
+    # shortcut: le Maroc passe à UTC+0 pendant le ramadan, ignoré ; à ajouter si un match tombe pendant le ramadan
+    return [("مدريد", heure_madrid(utc)), ("الدار البيضاء", utc + timedelta(hours=1)), ("الجزائر · تونس", utc + timedelta(hours=1)),
+            ("القاهرة", utc + timedelta(hours=caire)), ("الرياض · بغداد", utc + timedelta(hours=3)), ("دبي", utc + timedelta(hours=4))]
+
+
+def texte_jour_de_match(m, ar):
+    """Post « 🗓️ يوم المباراة » : compétition et journée, affiche, stade, heure à Madrid et dans les capitales arabes."""
+    etape = f" - {ar['tour']}" if ar.get("tour") else f" - الجولة {m['journee']}" if m.get("journee") else ""
+    lignes = [f"🗓️ يوم المباراة | {ar.get('competition') or 'ريال مدريد'}{etape}", "", f"{ar['domicile']} 🆚 {ar['exterieur']}"]
+    if ar.get("stade"):
+        lignes.append(f"🏟️ {ar['stade']}")
+    lignes += ["", "⏰ توقيت المباراة:"] + [f"▪️ {v} {h:%H:%M}" for v, h in heures_arabes(datetime.fromisoformat(m["debut"]))]
+    return "\n".join(lignes + ["", "#ريال_مدريد"])
+
+
+def jour_de_match(con, utc=None):
+    """« 🗓️ يوم المباراة » au premier passage à partir de 6 h (heure de Madrid) le jour d'un match de matchs.json à l'heure
+    fixée, une fois par match (choix de l'utilisateur du 5 déc. : une seule publication, en texte : le visuel du club sort
+    vers 10 h 30). Noms traduits par le modèle léger ; publié tout de suite."""
+    from calendrier import lire_matchs
+    utc = utc or maintenant()
+    madrid = heure_madrid(utc)
+    if not 6 <= madrid.hour < 12 or not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
+        return 0
+    m = next((m for m in lire_matchs() if m.get("heure_fixee") and datetime.fromisoformat(m["debut"]) > utc
+              and heure_madrid(datetime.fromisoformat(m["debut"])).date() == madrid.date()), None)
+    con.execute("CREATE TABLE IF NOT EXISTS jours_match (debut TEXT PRIMARY KEY, typefully TEXT)")
+    if not m or con.execute("SELECT 1 FROM jours_match WHERE debut = ?", (m["debut"],)).fetchone():
+        return 0
+    domicile, _, exterieur = m["match"].partition(" vs ")
+    noms = {k: v for k, v in {"domicile": domicile, "exterieur": exterieur, "competition": m.get("competition"),
+                              "tour": m.get("tour"), "stade": m.get("stade")}.items() if v}
+    try:
+        ar = extraire_json(appeler_claude(PROMPT_NOMS_MATCH.format(noms=json.dumps(noms, ensure_ascii=False)), CONFIG.get("modele_tri", "haiku")))[0]
+        if not isinstance(ar, dict) or not ar.get("domicile") or not ar.get("exterieur"):
+            raise ValueError(f"noms illisibles ({str(ar)[:80]})")
+        tweet = texte_jour_de_match(m, ar)
+        ident = publier_x("nouvelle", tweet, con=con, typefully=lambda: typefully_api("drafts", {
+            "draft_title": f"يوم المباراة {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, jusqu'à midi
+        print(f"  ! jour de match : envoi impossible ({err}) {detail(err)}, repris au prochain passage")
+        noter(con, "Jour de match", f"{err} {detail(err)}")
+        return 0
+    con.execute("INSERT INTO jours_match VALUES (?, ?)", (m["debut"], ident))
+    con.commit()
+    noter(con, "Jour de match")
+    return 1
+
+
 def graph_lire(chemin, **params):
     with urllib.request.urlopen(GRAPH + chemin + "?" + urllib.parse.urlencode(params), timeout=60) as rep:
         return json.load(rep)

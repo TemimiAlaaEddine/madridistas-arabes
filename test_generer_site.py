@@ -337,6 +337,36 @@ assert envois[0]["platforms"]["x"]["posts"][0]["text"].startswith("📎 على �
 con.close()
 print("OK على هامش اليوم")
 
+# « 🗓️ يوم المباراة » (5 déc.) : à 6 h à Madrid le jour du match, une fois, heures de Madrid et des capitales arabes
+_h = dict(t.heures_arabes(datetime(2026, 12, 6, 15, 15)))
+assert [f"{_h[v]:%H:%M}" for v in ("مدريد", "الدار البيضاء", "الجزائر · تونس", "القاهرة", "الرياض · بغداد", "دبي")] == ["16:15", "16:15", "16:15", "17:15", "18:15", "19:15"]
+assert f"{dict(t.heures_arabes(datetime(2026, 7, 10, 19)))['القاهرة']:%H:%M}" == "22:00" and f"{dict(t.heures_arabes(datetime(2026, 7, 10, 19)))['مدريد']:%H:%M}" == "21:00"  # été
+_m = {"match": "Athletic Club vs Real Madrid", "debut": "2026-12-06T15:15:00", "heure_fixee": True, "competition": "La Liga", "journee": "15", "stade": "San Mamés"}
+_ar = {"domicile": "أتلتيك بلباو", "exterieur": "ريال مدريد", "competition": "الليغا", "stade": "سان ماميس"}
+assert t.texte_jour_de_match(_m, _ar) == ("🗓️ يوم المباراة | الليغا - الجولة 15\n\nأتلتيك بلباو 🆚 ريال مدريد\n🏟️ سان ماميس\n\n⏰ توقيت المباراة:\n"
+                                         "▪️ مدريد 16:15\n▪️ الدار البيضاء 16:15\n▪️ الجزائر · تونس 16:15\n▪️ القاهرة 17:15\n▪️ الرياض · بغداد 18:15\n▪️ دبي 19:15\n\n#ريال_مدريد")
+assert t.texte_jour_de_match({**_m, "journee": None}, {**_ar, "tour": "ثمن النهائي"}).startswith("🗓️ يوم المباراة | الليغا - ثمن النهائي\n")
+with tempfile.TemporaryDirectory() as _d:
+    import calendrier as _cal_jm
+    _fichier, _cal_jm.FICHIER = _cal_jm.FICHIER, Path(_d) / "matchs.json"
+    _cal_jm.FICHIER.write_text(json.dumps([_m, {**_m, "match": "Real Madrid vs Osasuna", "debut": "2026-12-13T20:00:00"}]), encoding="utf-8")
+    con = sqlite3.connect(":memory:")
+    prompts, envois = [], []
+    try:
+        t.appeler_claude = lambda p, *a: (prompts.append(p), json.dumps([_ar], ensure_ascii=False))[1]
+        t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 9})[1]
+        t.reglage = lambda cle: "k"
+        assert t.jour_de_match(con, datetime(2026, 12, 6, 4, 50)) == 0 and not prompts  # 5 h 50 à Madrid : trop tôt
+        assert t.jour_de_match(con, datetime(2026, 12, 5, 6, 0)) == 0 and not prompts  # la veille : rien
+        assert t.jour_de_match(con, datetime(2026, 12, 6, 5, 5)) == 1  # 6 h 05 à Madrid
+        assert t.jour_de_match(con, datetime(2026, 12, 6, 5, 15)) == 0 and len(envois) == 1  # une fois par match
+    finally:
+        t.appeler_claude, t.typefully_api, t.reglage = vrai
+        _cal_jm.FICHIER = _fichier
+    assert '"stade": "San Mamés"' in prompts[0] and envois[0]["platforms"]["x"]["posts"][0]["text"].startswith("🗓️ يوم المباراة | الليغا - الجولة 15")
+    con.close()
+print("OK يوم المباراة")
+
 # unes Marca / AS : une publication par journal sur X et Facebook, une sans le Real ignorée, rien en double au passage suivant
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
@@ -1703,6 +1733,15 @@ page = " ".join([obj("Real Madrid vs PSV", "2026-11-24T20:00:00", "true")] * 2 +
                  obj("Real Madrid vs Osasuna", "2026-12-13T00:00:00", "false"), obj("Getafe vs Real Madrid", "2026-11-01T20:00:00", "true")])
 pm = calendrier.prochains(page, datetime(2026, 11, 21, 8))
 assert [m["match"] for m in pm] == ["Real Madrid vs Celta de Vigo", "Real Madrid vs PSV", "Real Madrid vs Osasuna"] and not pm[2]["heure_fixee"], pm
+# compétition, journée ou tour, stade (post du jour de match, 5 déc.) : extrait réel de la page du club
+_complet = ('"name":"La Liga"},"subtitle":null,"description":{"plaintext":"Athletic Club vs Real Madrid"},"week":"15","weekAsText":null,'
+            '"dateTime":"2026-12-06T15:15:00.000Z","dateTxt":null,"isScheduled":true,"status":"pre_match","venue":{"_path":"\u002Fx",'
+            '"_variation":"master","optaId":"3t","name":"San Mamés","city":null}')
+_copa = _complet.replace("La Liga", "Copa del Rey").replace('"week":"15"', '"week":"Dieciseisavos de final"').replace("Athletic Club", "Real Ávila").replace("12-06", "12-17")
+_pm = calendrier.prochains(_complet + " " + _copa, datetime(2026, 12, 5))
+assert _pm[0] == {"match": "Athletic Club vs Real Madrid", "debut": "2026-12-06T15:15:00", "heure_fixee": True, "competition": "La Liga",
+                  "journee": "15", "tour": None, "stade": "San Mamés"}, _pm
+assert _pm[1]["journee"] is None and _pm[1]["tour"] == "Dieciseisavos de final" and _pm[1]["competition"] == "Copa del Rey"
 with tempfile.TemporaryDirectory() as d:
     ancien, calendrier.FICHIER = calendrier.FICHIER, Path(d) / "matchs.json"
     assert calendrier.match_en_cours(datetime(2026, 11, 21, 20, 30)) == ""  # pas de fichier : pas de règle

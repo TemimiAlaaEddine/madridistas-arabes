@@ -44,10 +44,19 @@ def avec_recents(nouveaux, anciens, utc):
     return sorted(recents + nouveaux, key=lambda m: m["debut"])
 
 
+# compétition, journée (ou tour) et stade de chaque match, pour le post du jour de match (threads.jour_de_match)
+# shortcut: suit l'ordre des champs vu le 5 déc. (nom de la compétition, subtitle, description, week, weekAsText, dateTime, ..., venue)
+INFOS = re.compile(r'"name":"([^"]+)"\},"subtitle":(?:null|"[^"]*"),"description":\{"plaintext":"([^"]+)"\},"week":(?:"([^"]*)"|null),'
+                   r'"weekAsText":(?:"([^"]*)"|null),"dateTime":"([^"]+)"[^{}]*"venue":\{[^{}]*?"name":"([^"]+)"')
+
+
 def prochains(page, apres, n=5):
     vus = {(nom, date[:19], fixe == "true") for nom, date, fixe in MATCH.findall(page)}  # chaque match apparaît deux fois
+    infos = {(nom, d[:19]): {"competition": comp, "journee": sem if sem.isdigit() else None,
+                             "tour": tour or (sem if sem and not sem.isdigit() else None), "stade": stade}  # Copa : « Dieciseisavos de final »
+             for comp, nom, sem, tour, d, stade in INFOS.findall(page)}
     matchs = sorted((d, nom, fixe) for nom, d, fixe in vus if datetime.fromisoformat(d) > apres)
-    return [{"match": nom, "debut": d, "heure_fixee": fixe} for d, nom, fixe in matchs[:n]]
+    return [{"match": nom, "debut": d, "heure_fixee": fixe, **infos.get((nom, d), {})} for d, nom, fixe in matchs[:n]]
 
 
 # entraînement suivi d'une conférence : « "tv":{"html":"<p>Rueda de prensa: sí, Mourinho y un jugador, después del entrenamiento" »
