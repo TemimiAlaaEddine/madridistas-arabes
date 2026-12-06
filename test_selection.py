@@ -213,3 +213,34 @@ _anciens = [{"match": "Real Madrid vs X", "debut": "2026-11-28T20:00:00"}, {"mat
 _ecrits = _calr.avec_recents(_nouveaux, _anciens, datetime(2026, 12, 3, 6))
 assert [m["debut"] for m in _ecrits] == ["2026-12-02T18:00:00", "2026-12-06T15:15:00"] and _ecrits[1]["heure_fixee"], _ecrits
 print("OK matchs récents gardés")
+
+# barème du 5 déc. : grille de 5 critères additionnés, seuil de la grille, diversité des journaux, regroupement par sujet
+assert s.score_valide({"grille": {"these": 2, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "score": 3}) == 8, "la grille l'emporte"
+assert s.score_valide({"grille": {"these": 5, "matiere": 2, "angle": 0, "actualite": 0, "debat": 0}}) == 4, "critère borné à 2"
+assert s.score_valide({"grille": {"these": 2}, "score": 6}) == 6, "grille incomplète : le score"
+_n = {"importance": 1, "originalite": 1, "interet": 2, "urgence": 0}
+s.CONFIG["seuil_opinion"] = 4
+assert s.decider("opinion", _n, 3, cal.SEMAINE, score=7)[0] == "PUBLISH", "un 7/10 passe même avec originalité 1"
+assert s.decider("opinion", _n, 3, cal.SEMAINE, score=3)[0] == "IGNORE"
+assert s.decider("opinion", _n, 3, cal.SEMAINE)[0] == "PUBLISH", "sans grille : l'ancienne règle"
+assert s.decider("opinion", _n, 3, cal.LIVE, score=9)[0] == "IGNORE", "jamais pendant le match"
+_cd = sqlite3.connect(":memory:")
+s.connexion_plan(_cd)
+_cd.execute("INSERT INTO creneaux (cle, date, choisis) VALUES ('k', '2026-12-05T08:00:00', 1)")
+_cd.execute("INSERT INTO plan_opinions (lien, creneau, etat) VALUES ('dc0', 'k', 'choisie')")
+_cd.execute("INSERT INTO decisions (lien, journal, sujet) VALUES ('dc0', 'Defensa Central', 'mourinho et le gato')")
+_seules = [("dc1", 6, "A", "x", "Defensa Central"), ("gal", 6, "B", "y", "La Galerna"), ("abc", 5, "C", "mourinho et le gato", "ABC")]
+_choix = s.choisir(_cd, _seules, 1, datetime(2026, 12, 5, 5))
+assert _choix == [("choisie", [_seules[1]])], "2e opinion de Defensa Central aujourd'hui : -1, La Galerna passe devant"
+_seules = [("a1", 7, "A", "güler titulaire", "AS"), ("m1", 5, "B", "güler titulaire", "Marca"), ("z", 6, "C", None, "ABC"),
+           ("g1", 4, "D", "güler titulaire", "La Galerna"), ("g2", 3, "E", "güler titulaire", "COPE")]
+_choix = s.choisir(_cd, _seules, 2, datetime(2026, 12, 5, 5))
+assert _choix == [("groupe", [_seules[0], _seules[1], _seules[3]]), ("choisie", [_seules[2]])], _choix
+assert s.sujets_publies(_cd, datetime(2026, 12, 5, 12)) == {"mourinho et le gato"}
+assert s.sujets_en_cours(_cd, datetime(2026, 12, 5, 12)) == ["mourinho et le gato"]
+print("OK barème des opinions")
+import threads as _thi
+_thi.CONFIG["sources_couverture"] = ["La Galerna"]
+assert _thi.images_thread({"journal": "La Galerna", "image": "a.jpg", "galerie": "[]"}) == [], "La Galerna : la couverture générée"
+assert _thi.images_thread({"journal": "AS", "image": "a.jpg", "galerie": "[]"}) == ["a.jpg"]
+print("OK images de La Galerna")

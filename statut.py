@@ -808,13 +808,13 @@ def opinions_ecartees(con, depuis, perdues=()):
                 for date, journal, titre, lien, motif in lignes(
                     con, "SELECT date, journal, titre, lien, motif FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
                          " AND type = 'opinion' AND actuel = 'garde' AND decision = 'IGNORE' AND date >= ?", depuis)]
-    motifs = {"expirée": "expirée en salle d'attente", "rejetée": "choisie, rejetée ou fusionnée par la rédaction"}
-    cats = {"expirée": "expirées en attente", "rejetée": "rejetées par la rédaction"}
+    motifs = {"expirée": "expirée en salle d'attente", "rejetée": "choisie, rejetée ou fusionnée par la rédaction", "sujet publié": "sujet déjà publié en 24 h"}
+    cats = {"expirée": "expirées en attente", "rejetée": "rejetées par la rédaction", "sujet publié": "sujet déjà publié"}
     expirees = [{"date": date, "journal": journal or "?", "titre": titre or "", "lien": lien, "cat": cats[etat],
                  "motif": motifs[etat] + (f" (note {score}/10)" if score is not None else "")}
                 for lien, etat, date, titre, score, journal in lignes(
                     con, "SELECT p.lien, p.etat, max(c.date), p.titre, p.score, (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1)"
-                         " FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau WHERE p.etat IN ('expirée', 'rejetée') AND c.date >= ?"
+                         " FROM plan_opinions p JOIN creneaux c ON c.cle = p.creneau WHERE p.etat IN ('expirée', 'rejetée', 'sujet publié') AND c.date >= ?"
                          " GROUP BY p.lien, p.etat",
                     max(depuis, PLAN_ACTIF))]
     toutes = sorted(refusees + expirees + [dict(o, cat="jamais rédigées") for o in perdues], key=lambda o: o["date"], reverse=True)
@@ -1014,7 +1014,7 @@ TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opini
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
          "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
-         "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
+         "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "🗞️ ماذا تقول الصحافة؟": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
 ICONES = {v: k.split()[0] for k, v in TYPES.items()}  # « Lecture (opinion) » -> 🧠
 OPINIONS = {"Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
 

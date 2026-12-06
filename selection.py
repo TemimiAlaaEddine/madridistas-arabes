@@ -36,8 +36,8 @@ def notes_valides(r):
         return None
 
 
-def decider(type_, notes, fiab, phase, confirme=True):
-    """(décision, motif). Règles volontairement lisibles, à calibrer sur la semaine d'observation."""
+def decider(type_, notes, fiab, phase, confirme=True, score=None):
+    """(décision, motif). Règles volontairement lisibles, à calibrer sur la semaine d'observation. `score` : note 0-10."""
     if fiab == 1:
         return "PUBLISH", "site du club"
     if type_ == "conference":  # chaque déclaration part (choix du 28 nov.), l'anti-doublon écarte les répétitions
@@ -52,6 +52,9 @@ def decider(type_, notes, fiab, phase, confirme=True):
     if type_ == "opinion":
         if fiab == 4:
             return "IGNORE", "opinion de seconde main"
+        seuil = CONFIG.get("seuil_opinion")
+        if score is not None and seuil is not None:  # 5 déc. : la note de la grille décide (l'ancienne règle écartait des 7/10)
+            return ("PUBLISH", f"opinion notée {score}/10") if score >= seuil else ("IGNORE", f"opinion notée {score}/10 (seuil {seuil})")
         # 3 déc. : plus d'opinions en semaine et après le match (le plafond du mode limite), moins avant le match
         if (ori >= 2 and inte >= 2) or (phase != PRE and min(ori, inte) >= 1 and ori + inte >= 3):
             return "PUBLISH", f"opinion originale (originalité {ori}, intérêt {inte})"
@@ -71,11 +74,24 @@ def connexion_decisions(con):
     con.execute("""CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT)""")
-    if "score" not in {c[1] for c in con.execute("PRAGMA table_info(decisions)")}:  # note 0-10 des opinions (3 déc.)
+    colonnes = {c[1] for c in con.execute("PRAGMA table_info(decisions)")}
+    if "score" not in colonnes:  # note 0-10 des opinions (3 déc.)
         con.execute("ALTER TABLE decisions ADD COLUMN score INTEGER")
+    if "sujet" not in colonnes:  # sujet précis d'une opinion (5 déc.) : regroupement et sujets déjà publiés
+        con.execute("ALTER TABLE decisions ADD COLUMN sujet TEXT")
+
+
+GRILLE = ("these", "matiere", "angle", "actualite", "debat")  # barème des opinions (5 déc.) : 5 critères notés 0-2
 
 
 def score_valide(r):
+    """Note 0-10 : pour une opinion, somme de sa grille ; sinon (info, grille absente) le score donné par le tri."""
+    grille = r.get("grille")
+    if isinstance(grille, dict):
+        try:
+            return sum(max(0, min(2, int(grille[k]))) for k in GRILLE)
+        except (KeyError, TypeError, ValueError):
+            pass
     try:
         return max(0, min(10, int(r["score"])))
     except (KeyError, TypeError, ValueError):
@@ -112,14 +128,15 @@ def noter(con, gardes, ecartes, phase):
         elif it.get("type") == "info" and r.get("blessure") is True:  # Konaté noté importance 1 et écarté (1er déc.) : choix du 3 déc.
             decision, motif = "PUBLISH", "blessure, absence ou retour d'un joueur du Real"
         else:
-            decision, motif = decider(it.get("type"), notes, fiab, phase, confirme)
+            decision, motif = decider(it.get("type"), notes, fiab, phase, confirme, score_valide(r) if it.get("type") == "opinion" else None)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " confirme, fiabilite, decision, motif, actuel, score, sujet) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
-                     *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r)))
+                     *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
+                     str(r.get("sujet") or "").strip().lower()[:60] or None))
         sortie[it["lien"]] = decision
     con.commit()
     return sortie
@@ -214,6 +231,23 @@ def mettre_en_attente(con, items):
                     [(it["lien"], now.isoformat(timespec="seconds"), json.dumps(it, ensure_ascii=False, default=str)) for it in items])
     con.execute("DELETE FROM attente_opinions WHERE date < ?", ((now - 3 * EXPIRATION).isoformat(timespec="seconds"),))
     con.commit()
+
+
+def sujets_publies(con, utc, heures=24):
+    """Sujets des opinions choisies (seules ou regroupées) depuis `heures` : une opinion en attente sur l'un d'eux est écartée."""
+    connexion_plan(con)
+    return {s for (s,) in con.execute(
+        "SELECT (SELECT sujet FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1) FROM plan_opinions p"
+        " JOIN creneaux c ON c.cle = p.creneau WHERE p.etat IN ('choisie', 'groupe') AND c.date >= ?",
+        ((utc - timedelta(hours=heures)).isoformat(timespec="seconds"),)) if s}
+
+
+def sujets_en_cours(con, utc=None):
+    """Sujets donnés au tri (5 déc.) pour qu'il reprenne le même libellé : opinions en attente et sujets publiés en 24 h."""
+    utc = utc or maintenant()
+    attente = {s for (s,) in con.execute(
+        "SELECT (SELECT sujet FROM decisions WHERE lien = a.lien ORDER BY id DESC LIMIT 1) FROM attente_opinions a") if s}
+    return sorted(attente | sujets_publies(con, utc))
 
 
 def choisies(con, cle):
@@ -343,6 +377,26 @@ def part_opinions(reste, deja, moyennes, matchs, aujourdhui, heure, jours_restan
     return enveloppe, max(0, enveloppe * fraction / (jours_restants - 1 + fraction))
 
 
+def choisir(con, seules, budget, debut_jour):
+    """[(état, lot)] des opinions choisies à une heure fixe (5 déc.). `seules` : (lien, score, titre, sujet, journal), les mieux
+    notées d'abord. Malus de diversité : la 2e opinion d'un journal dans la journée perd 1 point, les suivantes 2. Une opinion
+    choisie emmène jusqu'à 2 autres opinions en attente sur le même sujet : un seul post « 🗞️ ماذا تقول الصحافة؟ » (même lot de rédaction)."""
+    from collections import Counter
+    par_journal = Counter(j for (j,) in con.execute(
+        "SELECT (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1) FROM plan_opinions p"
+        " JOIN creneaux c ON c.cle = p.creneau WHERE p.etat = 'choisie' AND c.date >= ?", (debut_jour.isoformat(timespec="seconds"),)))
+    restantes, choix = list(seules), []
+    while budget > 0 and restantes:
+        # max garde la première à égalité : la mieux notée, puis la plus ancienne
+        meilleure = max(restantes, key=lambda o: (o[1] if o[1] is not None else -1) - min(par_journal[o[4]], 2))
+        memes = [o for o in restantes if o is not meilleure and meilleure[3] and o[3] == meilleure[3]][:2]
+        choix.append(("groupe" if memes else "choisie", [meilleure, *memes]))
+        restantes = [o for o in restantes if o is not meilleure and o not in memes]
+        par_journal[meilleure[4]] += 1
+        budget -= 1
+    return choix
+
+
 def planifier(con, utc=None, autres=None, quota=None):
     """Une heure fixe atteinte (une seule fois par heure fixe) : choisit les opinions à rédiger et publier. Retourne la clé de
     l'heure fixe traitée, ou None (pendant le match, ou heure fixe déjà traitée). `autres`, `quota` : pour les tests."""
@@ -366,9 +420,10 @@ def planifier(con, utc=None, autres=None, quota=None):
     minuit = utc - (local - minuit_local)
 
     vus = {l for (l,) in con.execute("SELECT lien FROM plan_opinions")}
-    attente, expirees = [], []
-    for lien, titre, ph, date, score in con.execute(
-            "SELECT lien, titre, phase, date, score FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
+    publies = sujets_publies(con, utc)
+    attente, expirees, traites = [], [], []
+    for lien, titre, ph, date, score, sujet, journal in con.execute(
+            "SELECT lien, titre, phase, date, score, sujet, journal FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
             " AND type = 'opinion' AND actuel = 'garde' AND decision IN ('PUBLISH', 'REVIEW') AND date >= ?"
             " AND lien IN (SELECT lien FROM attente_opinions) ORDER BY id", ((utc - 2 * EXPIRATION).isoformat(timespec="seconds"),)):
         if lien in vus:
@@ -376,9 +431,11 @@ def planifier(con, utc=None, autres=None, quota=None):
         vieille = utc - datetime.fromisoformat(date) > EXPIRATION
         # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match)
         if vieille or ph != phase_:
-            expirees.append((lien, score, titre))
+            expirees.append((lien, score, titre, sujet, journal))
+        elif sujet and sujet in publies:  # sujet déjà publié en 24 h (5 déc.)
+            traites.append((lien, score, titre, sujet, journal))
         else:
-            attente.append((lien, score, titre))
+            attente.append((lien, score, titre, sujet, journal))
     # notes de match : un seul post vers 2 h après la fin du match ; avant, elles attendent
     notes = [o for o in attente if NOTES_MATCH.search(o[2] or "")] if phase_ == POST else []
     seules = sorted((o for o in attente if o not in notes), key=lambda o: -(o[1] if o[1] is not None else -1))
@@ -401,14 +458,15 @@ def planifier(con, utc=None, autres=None, quota=None):
     if groupe_pret and budget:
         choix.append(("groupe", notes))
         budget -= 1
-    choix += [("choisie", [o]) for o in seules[:budget]]
+    choix += choisir(con, seules, budget, minuit + timedelta(hours=DEBUT_JOUR))
 
     now = utc.isoformat(timespec="seconds")
     for etat, lot in choix:
         con.executemany("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) VALUES (?,?,?,?,?)",
-                        [(l, cle, etat, s, t) for l, s, t in lot])
-    con.executemany("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) VALUES (?,?,'expirée',?,?)",
-                    [(l, cle, s, t) for l, s, t in expirees])
+                        [(l, cle, etat, s, t) for l, s, t, *_ in lot])
+    for etat, lot in (("expirée", expirees), ("sujet publié", traites)):
+        con.executemany("INSERT INTO plan_opinions (lien, creneau, etat, score, titre) VALUES (?,?,?,?,?)",
+                        [(l, cle, etat, s, t) for l, s, t, *_ in lot])
     # cible : enveloppe des opinions jusqu'à la fin du mois ; budget : part restante du jour
     con.execute("INSERT INTO creneaux VALUES (?,?,?,?,?,?,?,?)", (cle, now, phase_, round(enveloppe), deja, round(part), len(attente), len(choix)))
     con.commit()

@@ -354,7 +354,7 @@ con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso
 plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
 assert "10 en semaine · 14 après un match · 12 avant" in str(plan) and plan["plafond"], plan
-assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS
+assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS and s.type_tweet("🗞️ ماذا تقول الصحافة؟ | غولر") in s.OPINIONS
 print("test_statut plan : OK")
 
 # opinions perdues (choisies, jamais rédigées) et expirées : carte des écartées, tuile et alerte

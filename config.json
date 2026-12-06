@@ -153,6 +153,8 @@
       "pays": "ma",
       "veille": true
     },
+    {"nom": "2Playbook", "url": "https://www.2playbook.com/uploads/feeds/feed_2playbook_es.xml", "pays": "es"},
+    {"nom": "Palco23", "url": "https://palco23.mundodeportivo.com/palco23/rss.xml", "pays": "es"},
     {
       "nom": "La Galerna",
       "url": "https://www.lagalerna.com/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt,content",
@@ -402,6 +404,8 @@
     "Cadena SER": "كادينا سير",
     "COPE": "كوبي",
     "La Galerna": "لا غالرنا",
+    "2Playbook": "تو بلاي بوك",
+    "Palco23": "بالكو 23",
     "The Guardian": "الغارديان",
     "L'Equipe": "ليكيب",
     "Foot Mercato": "فوت ميركاتو",
@@ -436,6 +440,8 @@
   "typefully_reserve": 50,
   "plafond_opinions": {"WEEK_MODE": 10, "POST_MATCH_24H": 14, "PRE_MATCH_24H": 12},
   "plafond_jour_match": {"avant": 4, "apres": 8},
+  "seuil_opinion": 4,
+  "sources_couverture": ["La Galerna"],
   "marca_equipes": {
     "Athletic Club": "athletic"
   },

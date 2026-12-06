@@ -246,7 +246,7 @@ PROMPT_TRI = """Tu tries des articles de presse pour un site arabophone sur le R
 Garde :
 - opinion : chronique, analyse, éditorial ou tribune centrés sur le Real Madrid, y compris chronique d'après-match et notes des joueurs (« uno a uno », « aprobados y suspensos », « player ratings », « notes ») ;
 - conference : conférence de presse d'un entraîneur du Real Madrid, d'un joueur du Real Madrid (avec le club ou en sélection), d'un entraîneur adverse qui parle du Real Madrid, ou d'un sélectionneur national qui parle d'un joueur du Real Madrid (ex. Zidane sur Mbappé, Ancelotti sur Vinícius), en salle de presse seulement ; une interview télé au bord du terrain ou en zone mixte (Movistar, DAZN, Real Madrid TV, beIN), avant ou juste après le match, n'est pas une conférence : classe-la « info » (choix de l'utilisateur, 2026-11-23) ;
-- info : information importante sur le Real Madrid (blessure, transfert, contrat, déclaration marquante, décision du club, distinction, résultat de la mi-temps ou final, composition officielle), anecdotes et coulisses, et tout ce qui touche au Bernabéu (travaux, recettes, événements organisés dans le stade comme le match de NFL ou un concert).
+- info : information importante sur le Real Madrid (blessure, transfert, contrat, déclaration marquante, décision du club, distinction, résultat de la mi-temps ou final, composition officielle), anecdotes et coulisses, tout ce qui touche au Bernabéu (travaux, recettes, événements organisés dans le stade comme le match de NFL ou un concert) et l'économie du club (comptes, bilan annuel, budget, revenus, sponsors, droits TV : sujet que l'utilisateur veut publier, 5 déc.).
 Écarte : horaires TV, pronostics et paris, directs et faits de jeu pendant un match, autres clubs ou autres sports (dont le basket du Real Madrid et la NFL hors du Bernabéu), compositions probables.{match}
 Doublons : si plusieurs articles rapportent le même fait ou les mêmes propos, garde seulement le plus complet ; écarte aussi ce qui figure dans « DÉJÀ PUBLIÉ ».
 Les chroniques ont souvent un titre court, imagé ou ironique (ex. « Aguirre-Mourinho, viejos rockeros », « La paradoja de... ») : s'il peut s'agir d'un regard sur le Real Madrid, garde-le comme opinion.
@@ -258,12 +258,21 @@ Pour chaque article gardé, note de 0 à 3, sans complaisance (la plupart des ar
 - "interet" : envie d'un supporter arabe du Real de le lire (0 aucune, 3 sujet dont tout le monde parle) ;
 - "urgence" : perd-il sa valeur s'il attend quelques heures ? (0 non, 3 oui, ex. composition officielle, résultat) ;
 et "confirme" : false si l'information n'est qu'une rumeur ou au conditionnel, sinon true.
-Ajoute aussi "score" de 0 à 10, en te servant de toute l'échelle :
-- pour une opinion : ce qu'un supporter qui analyse peut en tirer pour prendre position (0-2 redite ou simple compte rendu, 3-4 sujet déjà vu sans angle neuf, 5-6 avis argumenté ou angle propre, 7-8 thèse forte, analyse tactique ou chiffres inédits, 9-10 exclusivité ou texte qui fera débat) ; un sujet déjà publié n'est pas une redite si l'article y porte un regard propre ;
-- pour une info : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, 7-8 nouvelle importante : blessure d'un titulaire, décision du club, 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
+Pour une opinion, ajoute "grille" : cinq critères notés 0, 1 ou 2 (additionnés, ils font sa note sur 10) :
+- "these" : 0 compte rendu ou simple liste, 1 avis, 2 thèse claire et tranchée ;
+- "matiere" : 0 rien de concret, 1 quelques faits, 2 chiffres, analyse tactique ou faits que les autres n'ont pas ;
+- "angle" : 0 redite de « DÉJÀ PUBLIÉ » ou des autres articles, 1 angle connu, 2 regard que personne d'autre ne porte (comparaison inattendue, l'avenir du jeu, un joueur vu autrement) ; un sujet déjà publié n'est pas une redite si l'article y porte un regard propre ;
+- "actualite" : 0 sujet froid, 1 lié à l'équipe actuelle, 2 sujet chaud du jour ou économie du club (comptes, bilan annuel, budget, revenus, sponsors) ;
+- "debat" : 0 consensuel, 1 discutable, 2 fera réagir les supporters arabes.
+Un titre court, imagé ou ironique ne dit rien de la qualité d'une chronique : juge son chapeau et son sujet.
+Exemples notés par l'utilisateur (total attendu de la grille) : Managing Madrid, « Five Bullet Points From Real Madrid's Win Over Real Sociedad » : 8 ; La Galerna, « Viva el amor cholista » : 7 ; La Galerna, « El reino improbable de Arda Güler » : 7 ; Marca, « Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro » : 7 ; Cadena SER, « Arda Güler reivindica en Anoeta un puesto en el Real Madrid de las jerarquías » : 7 ; Defensa Central, « Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos » : 7 ; AS, « Ponga un uruguayo en su vida » : 3 ; ABC, « Estaba el señor Don Gato » : 3.
+Pour une opinion, ajoute aussi "sujet" : 2 à 5 mots en français, en minuscules, qui nomment son sujet précis (ex. « mourinho et le gato », « güler titulaire »). Si elle traite un sujet de « SUJETS EN COURS », recopie exactement ce libellé.
+SUJETS EN COURS :
+{sujets}
+Pour une info, ajoute "score" de 0 à 10, en te servant de toute l'échelle : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, 7-8 nouvelle importante : blessure d'un titulaire, décision du club, 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
 Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {{"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}}, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]
 
 DÉJÀ PUBLIÉ
 {deja}
@@ -378,14 +387,15 @@ def enregistrer_compos(compos, chemin=DB):
 ENTRAINEUR = CONFIG.get("entraineur", "mourinho")
 
 
-def trier(items, deja=()):
+def trier(items, deja=(), sujets=()):
     """Tri sur titre + chapeau par un modèle léger : seuls les gardés seront lus en entier et rédigés.
     Retourne (gardés, avec it["type"] = opinion|conference|info ; écartés), ou None si la réponse est illisible."""
     blocs = [f"[{i}] {journal(it)}{' (rubrique opinion)' if it.get('opinion') else ''} : {it['titre']}\n{it['resume'][:300]}"
              for i, it in enumerate(items, 1)]
     try:
         reponse, _ = appeler_json(PROMPT_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",
-                                                    articles="\n\n".join(blocs), match=match_en_cours()), CONFIG.get("modele_tri", "haiku"), "low",
+                                                    articles="\n\n".join(blocs), match=match_en_cours(),
+                                                    sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)"), CONFIG.get("modele_tri", "haiku"), "low",
                                     appel=appeler_claude)
     except ValueError as err:
         print(f"  ! tri illisible ({err})")
@@ -921,6 +931,8 @@ def main():
             import selection
             con = connexion()
             repris = selection.deja_gardes(con, {it["lien"] for it in candidats})  # page refusée hier : pas retrié
+            selection.connexion_plan(con)
+            sujets = selection.sujets_en_cours(con)  # libellés repris par le tri : regroupement, sujets déjà publiés (5 déc.)
             con.close()
             reprises = [it for it in candidats if it["lien"] in repris]
             for it in reprises:
@@ -928,7 +940,7 @@ def main():
             candidats = [it for it in candidats if it not in reprises]
             print(f"Tri de {len(candidats)} article(s) sur titre et chapeau ({len(reprises)} déjà trié(s), repris)...")
             try:
-                tri = trier(candidats, deja_publies()) if candidats else ([], [])
+                tri = trier(candidats, deja_publies(), sujets) if candidats else ([], [])
             except ErreurClaude as err:  # rien n'est marqué comme vu : tout est repris au prochain passage
                 print(f"  ! Claude indisponible ({err}) : pas de rédaction cette fois")
                 panne, tri, items = True, None, []
