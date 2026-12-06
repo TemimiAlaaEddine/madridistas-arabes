@@ -30,12 +30,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install feedparser pillow
-      - name: Paquets npm déjà téléchargés (Claude Code s'installe sans tout retélécharger)
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: npm-${{ github.run_id }}
-          restore-keys: npm-
+      # sans cache npm (6 déc.) : il pesait 2,8 Go, restauré en 25 s et réenregistré à chaque passage ; installation seule : 6 s
       - run: npm install -g @anthropic-ai/claude-code
       - name: Couvertures déjà faites (évite de les refaire)
         uses: actions/cache@v6

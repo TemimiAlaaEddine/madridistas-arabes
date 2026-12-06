@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 import feedparser
@@ -829,7 +830,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         a_rattraper = len(reponses) > 1
                         fin_as = any(e[1] >= debut - FRAIS and FIN_AS.search(f"{e[2]} {e[3]}") for e in entrees)
                         nouvelles = [(e[1], e[2], e[0], e[3], "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
-                                                                                              session["tweets"]))
+                                                                                              session["tweets"]), "direct écrit d'AS")
                                      for e in reponses[:1]]
                 except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
                     print(f"{h} ! direct écrit d'AS illisible ({err!r})")
@@ -841,7 +842,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         restantes = [x for x in entrees_conference_match(session["directs_match"], debut - FRAIS)
                                      if x[1][0] not in session["vus"]]
                         a_rattraper = a_rattraper or len(restantes) > 1
-                        nouvelles += [(e[1], e[2] or e[3][:80], e[0], e[3], j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
+                        nouvelles += [(e[1], e[2] or e[3][:80], e[0], e[3], j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]), f"direct du match ({j})")
                                       for j, e, fil in restantes[:1]]
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         print(f"{h} ! directs du match illisibles ({err!r})")
@@ -853,7 +854,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         restantes = [e for e in bloc if e[1] >= debut - FRAIS and e[0] not in session["vus"]]
                         a_rattraper = a_rattraper or len(restantes) > 1
                         fin_marca = finie and len(restantes) <= 1
-                        nouvelles += [(e[1], e[2][:80], e[0], e[3], "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]))
+                        nouvelles += [(e[1], e[2][:80], e[0], e[3], "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]), "conférence entière de Marca")
                                       for e in restantes[:1]]
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         print(f"{h} ! conférence de Marca illisible ({err!r})")
@@ -861,7 +862,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 # était lue, son format avait changé, l'article de Marca de 10 h 31 n'a pas été vu)
                 if not session.get("direct_ok"):
                     journaux = [session["journal"]] if session["journal"] else list(FLUX)
-                    nouvelles += [d + (None,) for d in sorted(d + (j,) for j in journaux for d in declarations(j, debut - FRAIS)
+                    nouvelles += [d + (None, f"article ({d[4]})") for d in sorted(d + (j,) for j in journaux for d in declarations(j, debut - FRAIS)
                                                               if d[2] not in session["vus"])]
                     # article complété au fil de la conférence (AS après le PSV, 24 nov.) : relu chaque minute tant qu'il grandit,
                     # 15 min au plus sans changement (coût Bright Data quand la page est refusée)
@@ -871,12 +872,12 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                                 and len(corps := texte_complet(page)) > r["long"]):
                             r["vu"] = instant.isoformat(timespec="seconds")
                             r["image"] = page.get("image") or r.get("image", "")
-                            nouvelles.append((instant, r["titre"], lien, "", r["journal"], lambda r=r, corps=corps: suite(r, corps)))
+                            nouvelles.append((instant, r["titre"], lien, "", r["journal"], lambda r=r, corps=corps: suite(r, corps), f"article relu ({r['journal']})"))
                 if not nouvelles:  # signe de vie dans le journal du workflow
                     print(f"{h} en attente de la conférence (jusqu'à {limite:%H:%M} UTC)" if premiere is None else
                           f"{h} aucune nouvelle déclaration ({session['journal']}), fin dans "
                           f"{(SILENCE - (instant - derniere)).seconds // 60} min sans déclaration")
-                for quand, titre, lien, resume, j, rediger in nouvelles:
+                for quand, titre, lien, resume, j, rediger, origine in nouvelles:
                     if session["journal"] and j != session["journal"] and not rediger:
                         continue  # journal choisi plus tôt dans cette même lecture (le direct écrit d'AS passe toujours)
                     session["vus"].append(lien)  # noté avant l'envoi : retenté une fois seulement (essais), jamais en boucle
@@ -915,6 +916,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                             poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
                         poster(f"مؤتمر {titre[:80]}", texte, photos[len(session["tweets"]) % len(photos):][:1] if photos else [])
                         session["tweets"].append(texte)
+                        session.setdefault("origines", []).append(origine)  # source de chaque tweet : les sources muettes seront retirées
                         if re.fullmatch(r"[0-9a-f]{32}", lien):  # entrée du direct écrit d'AS : il fonctionne, plus besoin du repli
                             session["direct_ok"] = True
                         print(f"{h} >> tweet{'' if publier else ' (à blanc)'} :\n   " + texte.replace("\n", "\n   "))
@@ -949,8 +951,30 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
         session["fini"] = True
         session["fin"] = horloge().isoformat(timespec="seconds")
         enregistrer(f"Conférence en direct : fin ({len(propres(session))} déclarations)")
-    print(f"Fin du direct ({session['journal'] or 'aucun journal'}) : {len(session['tweets'])} tweet(s)")
+    print(f"Fin du direct ({session['journal'] or 'aucun journal'}) : {len(session['tweets'])} tweet(s)"
+          + "".join(f"\n  {n} × {o}" for o, n in Counter(session.get("origines", [])).most_common()))
     return session
+
+
+ARCHIVE = BASE / "sortie" / "conference"  # artefact « pages-conference » du workflow (14 jours)
+EMPREINTES = set()
+
+
+def archiver(lire):
+    """Lecteur de pages qui garde chaque page lue dans ARCHIVE, une fois par contenu (la page d'un direct ne change pas
+    d'une minute à l'autre pendant l'attente) : les tests rejouent ensuite de vraies pages, pas des reconstructions faites
+    après coup (6 déc.)."""
+    import hashlib
+
+    def lu(url, *args, **kwargs):
+        page = lire(url, *args, **kwargs)
+        empreinte = hashlib.md5(page.encode("utf-8", "replace")).hexdigest()[:12]
+        if empreinte not in EMPREINTES:
+            EMPREINTES.add(empreinte)
+            ARCHIVE.mkdir(parents=True, exist_ok=True)
+            (ARCHIVE / f"{maintenant():%Y%m%dT%H%M%S}-{empreinte}.html").write_text(f"<!-- {url} -->\n{page}", encoding="utf-8")
+        return page
+    return lu
 
 
 if __name__ == "__main__":
@@ -967,6 +991,10 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["--suivre"]:  # --suivre auto|Marca|AS [--heure <UTC>] [--a-blanc]
         a = sys.argv
         h = a[a.index("--heure") + 1] if "--heure" in a and a[a.index("--heure") + 1:] else ""
+        import commun
+        import generer_site  # importé par nom : texte_complet lit les articles avec sa propre référence
+        commun.lire_page, commun.lire_page_secours = archiver(commun.lire_page), archiver(commun.lire_page_secours)
+        generer_site.lire_page_secours = commun.lire_page_secours
         s = suivre(a[2], publier="--a-blanc" not in a, heure=datetime.fromisoformat(h) if h else None)
         # direct lancé à une heure (calendrier, fin du match) sans rien publier : conférence manquée (5 déc. : run vert)
         manquee = bool(h) and not propres(s) and "--a-blanc" not in a

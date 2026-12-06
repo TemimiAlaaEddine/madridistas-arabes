@@ -152,6 +152,7 @@ try:
                  sauvegarder=lambda etat, m: sauvegardes.append((m, json.dumps(etat[-1]))))
     assert s["tweets"] == ["🎙️ مؤتمر مورينيو | «0»", "🎙️ مؤتمر مورينيو | «1»", "🎙️ مؤتمر مورينيو | «3»"], s["tweets"]
     assert s["liens"] == ["m0", "m1", "m2", "m3"] and s["fini"] and s["journal"] == "Marca"
+    assert s["origines"] == ["article (Marca)"] * 2, s.get("origines")  # « 0 » hérité du passage principal : pas d'origine
     assert 21 <= (horloge[0] - T0).total_seconds() / 60 <= 23, "fin 15 min après la dernière déclaration (min 6)"
     assert sauvegardes[0][0].endswith("suivie sur Marca") and "fin" in sauvegardes[-1][0]
     print("OK boucle")
@@ -362,6 +363,7 @@ try:
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert s["tweets"] == ["🎙️ مؤتمر كورتوا | ¿Renovación?", "🎙️ مؤتمر كورتوا | ¿Balón de Oro?", "🎙️ مؤتمر مورينيو | ¿El PSV?"], s
     assert s["journal"] == "AS" and noms_fin == [["كورتوا", "مورينيو"]] and fils[-1][-1] == "¡AHORA, MOURINHO!"
+    assert s["origines"] == ["direct écrit d'AS"] * 3, s.get("origines")  # source de chaque tweet (sources muettes à retirer)
     # rattrapage : réponse suivante 15 s après (RATTRAPAGE), plus 1 min ; fin 15 min après la dernière réponse
     assert 15 <= (horloge[0] - T0).total_seconds() / 60 <= 19, ((horloge[0] - T0), "réponses rattrapées, puis 15 min de silence")
     assert c.orateurs(["🎙️ مؤتمر كورتوا | a", "x", "🎙️ مؤتمر كورتوا | b"]) == ["كورتوا"]
@@ -739,3 +741,18 @@ with tempfile.TemporaryDirectory() as d:
     finally:
         commun.BASE = vrai_base
 print("OK poussée des fichiers d'état")
+
+# pages lues pendant le direct gardées une fois par contenu (artefact du workflow), pour rejouer les tests sur de vraies pages
+with tempfile.TemporaryDirectory() as _arch:
+    vrai_archive, c.ARCHIVE = c.ARCHIVE, Path(_arch) / "conference"
+    try:
+        _pages = {"u": "<p>a</p>"}
+        lire = c.archiver(lambda url: _pages[url])
+        assert lire("u") == "<p>a</p>" and lire("u") == "<p>a</p>"
+        _pages["u"] = "<p>b</p>"
+        lire("u")
+        _fichiers = sorted(c.ARCHIVE.iterdir())
+        assert len(_fichiers) == 2 and _fichiers[0].read_text(encoding="utf-8").startswith("<!-- u -->"), _fichiers
+    finally:
+        c.ARCHIVE = vrai_archive
+print("OK pages archivées")

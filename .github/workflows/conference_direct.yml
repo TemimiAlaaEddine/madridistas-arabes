@@ -41,12 +41,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install feedparser pillow
-      - name: Paquets npm déjà téléchargés
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: npm-${{ github.run_id }}
-          restore-keys: npm-
+      # sans cache npm (6 déc.) : il pesait 2,8 Go, restauré en 25 s et réenregistré à chaque passage ; installation seule : 6 s
       - run: npm install -g @anthropic-ai/claude-code
       - name: Une lecture par minute, jusqu'à 10 min sans déclaration
         env:
@@ -60,3 +55,12 @@ jobs:
           git config user.name "conference-direct"
           git config user.email "actions@users.noreply.github.com"
           python conference.py --suivre "${{ inputs.journal }}" --heure "${{ inputs.heure }}" ${{ inputs.a_blanc && '--a-blanc' || '' }}
+      # pages lues pendant le direct (une fois par contenu, conference.archiver) : pour rejouer les tests sur de vraies pages
+      - name: Pages lues pendant le direct
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pages-conference
+          path: sortie/conference/
+          retention-days: 14
+          if-no-files-found: ignore
