@@ -149,7 +149,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',3,24305,1458);
 INSERT INTO "appels_claude" VALUES('2026-12-05T23','sonnet',5,24088,3046);
 INSERT INTO "appels_claude" VALUES('2026-12-06T00','sonnet',1,4118,62);
 INSERT INTO "appels_claude" VALUES('2026-12-06T01','sonnet',3,21677,216);
-INSERT INTO "appels_claude" VALUES('2026-12-06T03','sonnet',3,16787,447);
+INSERT INTO "appels_claude" VALUES('2026-12-06T03','sonnet',4,20923,509);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15507,6 +15507,7 @@ INSERT INTO "decisions" VALUES(928,'2026-12-06T03:07:47','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(929,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','AS','12 futbolistas que jugaron en el Athletic Club y en el Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2);
 INSERT INTO "decisions" VALUES(930,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-real-madrid-de-laliga-ea-sports-f202612-n/','AS','Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(931,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','AS','Un miniderbi ahogado en niebla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
+INSERT INTO "decisions" VALUES(932,'2026-12-06T03:21:25','PRE_MATCH_24H','https://as.com/futbol/bellingham-vuelve-a-ser-el-centro-de-todo-f202612-n/','AS','Bellingham vuelve a ser el centro de todo','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -43531,4 +43532,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/un-clasico-como-una-cate
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-real-madrid-de-laliga-ea-sports-f202612-n/','Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports','2026-12-06T03:07:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','Un miniderbi ahogado en niebla','2026-12-06T03:07:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','12 futbolistas que jugaron en el Athletic Club y en el Real Madrid','2026-12-06T03:07:54');
+INSERT INTO "vus" VALUES('https://as.com/futbol/bellingham-vuelve-a-ser-el-centro-de-todo-f202612-n/','Bellingham vuelve a ser el centro de todo','2026-12-06T03:21:25');
 COMMIT;
