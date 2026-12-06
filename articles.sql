@@ -159,7 +159,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T10','sonnet',2,10773,434);
 INSERT INTO "appels_claude" VALUES('2026-12-06T11','sonnet',4,32109,6479);
 INSERT INTO "appels_claude" VALUES('2026-12-06T12','sonnet',3,16629,305);
 INSERT INTO "appels_claude" VALUES('2026-12-06T13','sonnet',4,30160,3613);
-INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',12,100587,10322);
+INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15652,10 +15652,11 @@ INSERT INTO "decisions" VALUES(978,'2026-12-06T14:21:20','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(979,'2026-12-06T14:21:20','PRE_MATCH_24H','https://as.com/futbol/primera/polemica-analisis-y-reacciones-del-athletic-real-madrid-de-laliga-ea-sports-f202612-d/','AS','Polémica, análisis y reacciones del Athletic - Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(980,'2026-12-06T14:25:57','PRE_MATCH_24H','https://www.footmercato.net/a1453358611953697836-bilbao-real-madrid-les-compositions-officielles','Foot Mercato','Bilbao - Real Madrid : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(981,'2026-12-06T14:46:32','PRE_MATCH_24H','https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','AS','La llegada de Mbappé a San Mamés tras saber que es suplente','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL);
+INSERT INTO "decisions" VALUES(982,'2026-12-06T14:56:47','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-athletic-real-madrid-jornada-liga-20261206153353-di.html','ABC','Estadísticas del Athletic - Real Madrid de la jornada 15 de la Liga','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',75,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',76,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -15665,6 +15666,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-04T14:31:56',0,11,959,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-05T02:41:10',0,6,944,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-05T14:41:39',0,17,932,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-06T02:51:23',0,4,920,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-06T14:56:54',0,10,913,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -40676,6 +40678,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/12-futbolis
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-ataque-sin-precedentes-del-jefazo-de-ferrari-a-mourinho-cuantos-anos-lleva-sin-ganar-f202612-v/','2026-12-06T08:41:12',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','2026-12-06T14:11:11',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','2026-12-06T14:46:32',1);
+INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-athletic-real-madrid-jornada-liga-20261206153353-di.html','2026-12-06T14:56:49',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -43897,4 +43900,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/polemica-analisis-y-reac
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/06/salta-sorpresa-mbappe-primera-suplencia-molestias-madrid-busca-9.html','Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un ''9''','2026-12-06T14:21:40');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1453358611953697836-bilbao-real-madrid-les-compositions-officielles','Bilbao - Real Madrid : les compositions officielles','2026-12-06T14:25:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','La llegada de Mbappé a San Mamés tras saber que es suplente','2026-12-06T14:46:40');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-athletic-real-madrid-jornada-liga-20261206153353-di.html','Estadísticas del Athletic - Real Madrid de la jornada 15 de la Liga','2026-12-06T14:56:54');
 COMMIT;
