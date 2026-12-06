@@ -471,9 +471,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         alertes.append(alerte("panne", "Le dernier passage a échoué.", "Si les suivants échouent aussi, rien n'est publié.",
                               "Rien dans l'immédiat, le système réessaie au passage suivant. Si ça se répète, lis l'erreur.",
                               dernier_fini.get("html_url"), "Lire l'erreur"))
-    elif rates:
-        alertes.append(alerte("surveiller", f"{pluriel(len(rates), 'passage')} en échec aujourd'hui, mais le dernier a réussi.",
-                              "Un échec isolé (site lent, API saturée) est sans conséquence.", "Rien, le système a déjà repris.", wf, "Voir les passages"))
+    # un échec isolé suivi d'un succès n'est pas une alerte : il reste compté dans le KPI « Passages réussis »
     for envoi, n, depuis, msg in pannes.values():
         alertes.append(alerte("panne", f"{envoi} : envoi en échec depuis {pluriel(n, 'passage')} ({masquer(msg)[:120]}).",
                               "Les publications de ce canal ne partent pas.",
