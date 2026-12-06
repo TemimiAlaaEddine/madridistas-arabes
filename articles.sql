@@ -168,6 +168,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',6,52308,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-06T20','sonnet',4,42021,9249);
 INSERT INTO "appels_claude" VALUES('2026-12-06T21','sonnet',2,22745,4843);
 INSERT INTO "appels_claude" VALUES('2026-12-06T22','sonnet',3,26876,806);
+INSERT INTO "appels_claude" VALUES('2026-12-06T23','sonnet',2,8174,2756);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15883,6 +15884,7 @@ INSERT INTO "decisions" VALUES(1075,'2026-12-06T22:31:08','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1076,'2026-12-06T22:50:48','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116347/player-ratings-athletic-club-1-1-real-madrid','Managing Madrid','Player Ratings: Athletic Club 1–1 Real Madrid','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,'notes athletic real madrid');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
+INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -16920,6 +16922,8 @@ INSERT INTO "liens_x" VALUES('12459119','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b15c868afaba15fcfed7baf','https://twitter.com/ElMadridistAlaa/status/2129677564243300708','2026-12-06T20:41:14');
 INSERT INTO "liens_x" VALUES('12459121','https://x.com/ElMadridistAlaa/status/2129678018184687620','2026-12-06T20:43:04.881Z');
 INSERT INTO "liens_x" VALUES('12460213','https://x.com/ElMadridistAlaa/status/2129688083260199008','2026-12-06T21:23:04.686Z');
+INSERT INTO "liens_x" VALUES('buffer:6b15e942e73672f5f7ca7b31','https://twitter.com/ElMadridistAlaa/status/2129712834615316742','2026-12-06T23:01:23');
+INSERT INTO "liens_x" VALUES('buffer:6b15e94fe73672f5f7ca963d','https://twitter.com/ElMadridistAlaa/status/2129712888101191982','2026-12-06T23:01:36');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -41207,6 +41211,7 @@ INSERT INTO "resumes" VALUES('2026-12-02','12368257');
 INSERT INTO "resumes" VALUES('2026-12-03','buffer:6b11f4e27afdbbee1478c8ff');
 INSERT INTO "resumes" VALUES('2026-12-04','buffer:6b1346b5eaa13026b61a8a3c');
 INSERT INTO "resumes" VALUES('2026-12-05','buffer:6b1497e28f3fff7d72991781');
+INSERT INTO "resumes" VALUES('2026-12-06','buffer:6b15e942e73672f5f7ca7b31');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
