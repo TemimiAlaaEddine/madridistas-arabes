@@ -165,7 +165,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
 INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',15,133173,20407);
 INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',6,52308,5949);
-INSERT INTO "appels_claude" VALUES('2026-12-06T20','sonnet',1,14823,6292);
+INSERT INTO "appels_claude" VALUES('2026-12-06T20','sonnet',3,35778,8883);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14746,6 +14746,11 @@ INSERT INTO "articles" VALUES(1303,'2026-12-06T18:26:03','tactique','إسبي: 1
 دخل إسبي أمام أتلتيك في الدقيقة 88 بمهمة مزدوجة: أن يصل إلى الكرة داخل المنطقة ويسجل، وأن يغطي الجهة اليسرى كما يفعل ديوماندي. كان المطلوب البحث عن هدف الفوز دون التفريط في التعادل. وفي الدقيقة 94، آخر لعبة في المباراة، وصلت عرضية من دمفريز فارتقى لها المهاجم السابق لليفانتي برأسية رائعة لكنها افتقرت قليلًا إلى الدقة، فتصدى لها أونان سيمون.
 
 جلس إسبي على العشب ويداه على وجهه، مدركًا أن الفوز كان بين قدميه. ويرى الكاتب أن له مغناطيسًا مع الكرات داخل المنطقة، إذ يسدد كل ما يصله، لكن الهدف لم يأتِ هذه المرة. وحتى أونان سيمون، الذي ارتعد حين رآه يرتفع، جاء ليواسيه. لم تحدث معجزة إسبي، لكنها اقتربت.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/06/milagro-espi-llego-poco.html','El milagro Espí no llegó... por poco','resume','["espi", "mourinho", "mbappe", "vinicius", "dumfries", "diomande"]','','','','أربعة أهداف حاسمة في 101 دقيقة فقط، ورأسية الدقيقة 94 مرت بجانب الفوز بقليل','[{"valeur": "101", "libelle": "دقيقة لعبها هذا الموسم"}, {"valeur": "4", "libelle": "أهداف حاسمة سجلها"}, {"valeur": "94", "libelle": "دقيقة رأسيته أمام أتلتيك"}]','{"fr": "Espí : 101 minutes et quatre buts décisifs cette saison", "en": "Espí: 101 minutes and four vital goals this season", "es": "Espí: 101 minutos y cuatro goles vitales esta temporada"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/06/6b15a84e220c3.jpeg','[]');
+INSERT INTO "articles" VALUES(1304,'2026-12-06T20:32:56','debats','إيتورالدي: جملة مورينيو عن الليغا «خطيرة جدًا» وتستوجب ردًا','بعد التعادل في سان ماميس، توقف الحكم السابق عند عبارة واحدة من مؤتمر مورينيو، ورأى أنها أخطر من كل ما قيل عن «السلام المتعفّن». فمن يردّ عليها: رابطة الليغا أم لجنة التحكيم أم الاتحاد الإسباني؟','الحكم السابق إيتورالدي غونزاليس يعتبر أن أخطر ما قاله مورينيو بعد التعادل 1-1 أمام أتلتيك بيلباو ليس ما تصدّر العناوين عن الاحترام والتحكيم، بل عبارة قالها وهو يتحدث عن حظوظ الفريق في اللقب. المدرب البرتغالي قال إن الليغا «ربما ذهبت قبل أن تبدأ»، وأضاف أنه لا يقبل ذلك لأن الحساب عنده حساب: ثلاث نقاط من الفارق البالغ ثماني نقاط في متناول الفريق، وتبقى خمس أخرى.
+
+إيتورالدي، في حديثه إلى برنامج «كاروسيل ديبورتيفو» على إذاعة كادينا سير، رأى أن عبارة «السلام المتعفّن» تدخل في إطار «الاستعراض»، أما القول إن الدوري انتهى قبل أن يبدأ فشيء آخر. وفي نظره هي جملة «خطيرة جدًا»، لأنها تصدر عن أحد أبرز وجوه أحد أكبر الأندية.
+
+ويطرح تساؤلاته مباشرة: ماذا ستقول رابطة الليغا، وماذا ستقول لجنة التحكيم، وماذا سيقول الاتحاد الإسباني؟ هل سيمرّ الأمر بصمت؟ ويذهب أبعد من ذلك حين يذكّر بأن الرابطة تردد دائمًا أنها الأفضل في العالم، فكيف تسكت إذا قيل إن كل شيء كان مرتبًا مسبقًا؟ أما انتقاد الحكام بأنهم سيئون فيراه مجرد نقد مقبول.','Iturralde González','إتورالدي غونزاليس','Cadena SER','es','https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','Iturralde califica de "gravísima" la insinuación de Mourinho en rueda de prensa: ¿Qué tienen que decir Liga, CTA y RFEF?','info','["mourinho"]','كادينا سير','','','قول إن الدوري الإسباني ذهب قبل أن يبدأ أخطر بكثير من عبارة السلام المتعفّن، بحسب إيتورالدي','[]','{"fr": "Iturralde juge « très grave » la phrase de Mourinho sur la Liga", "en": "Iturralde calls Mourinho''s comment on LaLiga \"extremely serious\"", "es": "Iturralde considera \"gravísima\" la frase de Mourinho sobre LaLiga"}','https://cadenaser.com/resizer/v2/AQF7TAA6ONDDNL74TX6U4ZU3Y4.jpg?auth=9376ca345db7f54d931d2af867ac3153acb768e17c2375ecd38a86ed245df6cd&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T17:51:04','{"cle": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "titre": "Bellingham, líder en la Catedral", "resume": "El centrocampista inglés volvió a ponerse al frente del equipo para rebelarse ante una derrota que podría haber supuesto el adiós casi definitivo a la liga.", "source": "AS - Real Madrid", "lien": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "auteur": "Antonio Romero", "texte_flux": "Real Madrid''s English midfielder #05 Jude Bellingham reacts at the end of the Spanish league football match between Athletic Club Bilbao and Real Madrid CF at San Mames Stadium in Bilbao on December 6, 2026. The match ended in a draw 1-1. (Photo by ANDER GILLENEA / AFP)", "image": "https://img.asmedia.epimg.net/resizer/v2/VUYWYHQL6ZIRBHEON26ASRTGVA.jpg?auth=51d042d3cf4acf48f52159e5c86a5b17419d0956658df7c20d75ae2a8887bfb8", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T17:46:54", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "bellingham leader à San Mamés"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html','2026-12-06T18:11:22','{"cle": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "titre": "¿Por qué no jugó Mbappé?", "resume": "Leer", "source": "El Mundo - Fútbol", "lien": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "auteur": "Julián Ruiz", "texte_flux": "Leer", "image": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/06/17965800290338.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T18:05:40", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "mbappé absent à san mamés"}}');
@@ -15858,6 +15863,7 @@ INSERT INTO "decisions" VALUES(1066,'2026-12-06T19:06:06','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1067,'2026-12-06T19:16:19','POST_MATCH_24H','https://as.com/audio/podcast/tangana-fc/hay-liga-el-pinchazo-del-madrid-que-deja-consecuencias-en-el-equipo-athletic-1-real-madrid-1-f202612-n/','AS','¿Hay Liga? El pinchazo del Madrid que deja consecuencias en el equipo | Athletic 1 - Real Madrid 1','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'liga presque perdue huit points');
 INSERT INTO "decisions" VALUES(1068,'2026-12-06T19:26:27','POST_MATCH_24H','https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','Marca','Arteta: "Ante el Madrid tenemos una gran oportunidad de romper esta racha"','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL);
 INSERT INTO "decisions" VALUES(1069,'2026-12-06T19:31:33','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/dani-garrido-sobre-el-enfado-de-vinicius-al-ser-cambiado-en-san-mames-que-necesidad-tiene-cadena-ser/','Cadena SER','Dani Garrido, sobre el enfado de Vinicius al ser cambiado en San Mamés: "Qué necesidad tiene..."','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'colère de vinicius remplacé');
+INSERT INTO "decisions" VALUES(1070,'2026-12-06T20:40:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','Cadena SER','Iturralde califica de "gravísima" la insinuación de Mourinho en rueda de prensa: ¿Qué tienen que decir Liga, CTA y RFEF?','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -16893,6 +16899,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b15ab2b1c3199c0f2bfc5e3','https://twitter.
 INSERT INTO "liens_x" VALUES('12458375','https://x.com/ElMadridistAlaa/status/2129653355270316399','2026-12-06T19:05:04.844Z');
 INSERT INTO "liens_x" VALUES('buffer:6b15b6f8584d9bf481f0a7bb','https://twitter.com/ElMadridistAlaa/status/2129658840366932177','2026-12-06T19:26:49');
 INSERT INTO "liens_x" VALUES('12459119','https://x.com/ElMadridistAlaa/status/2129668454265565357','2026-12-06T20:05:04.637Z');
+INSERT INTO "liens_x" VALUES('buffer:6b15c868afaba15fcfed7baf','https://twitter.com/ElMadridistAlaa/status/2129677564243300708','2026-12-06T20:41:14');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17785,6 +17792,7 @@ INSERT INTO "page_facebook" VALUES(1297,'2026-12-06T18:42:02','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1298,'2026-12-06T18:42:15','1443899325477551_122120187963544862');
 INSERT INTO "page_facebook" VALUES(1299,'2026-12-06T18:42:30','1443899325477551_122120188227544862');
 INSERT INTO "page_facebook" VALUES(1301,'2026-12-06T19:26:55','1443899325477551_122120197647544862');
+INSERT INTO "page_facebook" VALUES(1304,'2026-12-06T20:41:18','1443899325477551_122120215395544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -41099,6 +41107,20 @@ INSERT INTO "posts" VALUES(1303,'🧠 قراءة | خوان إغناسيو غا�
 
 جلس إسبي على العشب ويداه على وجهه، وجاء أونان سيمون ليواسيه. غارسيا-أوتشوا يرى أن له مغناطيسًا مع الكرات داخل المنطقة، وأن معجزة إسبي لم تحدث هذه المرة لكنها اقتربت.','✍️ خوان إغناسيو غارسيا-أوتشوا | Marca
 🔗 المصدر: https://www.marca.com/futbol/real-madrid/2026/12/06/milagro-espi-llego-poco.html','file','2026-12-06T20:02:01','12459121','2026-12-06T20:02:14');
+INSERT INTO "posts" VALUES(1304,'🔥 نقاش | إيتورالدي غونزاليس - كادينا سير | هل تجاوز مورينيو الحدّ بحديثه عن الليغا؟
+
+الحكم السابق يرى أن جملة واحدة من مؤتمر مورينيو بعد التعادل في سان ماميس أخطر من كل ما قيل عن التحكيم.
+
+مورينيو قال إن الليغا «ربما ذهبت قبل أن تبدأ»، لكنه أضاف أنه لا يقبل ذلك وأن الحساب عنده حساب: ثلاث نقاط من الفارق البالغ ثماني في متناول الفريق، وتبقى خمس أخرى.
+
+إيتورالدي يعتبر أن عبارة «السلام المتعفّن» تدخل في إطار «الاستعراض». أما القول إن الدوري انتهى قبل أن يبدأ فهو في نظره «خطير جدًا».
+
+ويسأل: ماذا ستقول رابطة الليغا؟ وماذا ستقول لجنة التحكيم؟ وماذا سيقول الاتحاد الإسباني؟ هل سيمرّ الأمر بصمت؟
+
+ويذهب أبعد من ذلك: الرابطة تردد دائمًا أنها الأفضل في العالم، فكيف تسكت إذا قيل إن كل شيء كان مرتبًا قبل البداية؟ أما انتقاد الحكام بأنهم سيئون فيراه نقدًا مقبولًا.
+
+ما رأيكم؟ 👇','✍️ إتورالدي غونزاليس | Cadena SER
+🔗 المصدر: https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','immédiat','2026-12-06T20:41:11','buffer:6b15c868afaba15fcfed7baf','2026-12-06T20:41:14');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -44431,4 +44453,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-06/mourinho
 INSERT INTO "vus" VALUES('https://as.com/audio/podcast/tangana-fc/hay-liga-el-pinchazo-del-madrid-que-deja-consecuencias-en-el-equipo-athletic-1-real-madrid-1-f202612-n/','¿Hay Liga? El pinchazo del Madrid que deja consecuencias en el equipo | Athletic 1 - Real Madrid 1','2026-12-06T19:16:19');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','Arteta: "Ante el Madrid tenemos una gran oportunidad de romper esta racha"','2026-12-06T19:26:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/dani-garrido-sobre-el-enfado-de-vinicius-al-ser-cambiado-en-san-mames-que-necesidad-tiene-cadena-ser/','Dani Garrido, sobre el enfado de Vinicius al ser cambiado en San Mamés: "Qué necesidad tiene..."','2026-12-06T19:31:33');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','Iturralde califica de "gravísima" la insinuación de Mourinho en rueda de prensa: ¿Qué tienen que decir Liga, CTA y RFEF?','2026-12-06T20:41:11');
 COMMIT;
