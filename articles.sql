@@ -14668,6 +14668,7 @@ INSERT INTO "creneaux" VALUES('2026-12-06 08h (2 h)','2026-12-06T07:01:48','PRE_
 INSERT INTO "creneaux" VALUES('2026-12-06 10h (2 h)','2026-12-06T09:01:57','PRE_MATCH_24H',688,0,16,8,0);
 INSERT INTO "creneaux" VALUES('2026-12-06 12h (2 h)','2026-12-06T11:01:38','PRE_MATCH_24H',688,0,13,12,1);
 INSERT INTO "creneaux" VALUES('2026-12-06 14h (2 h)','2026-12-06T13:01:39','PRE_MATCH_24H',687,0,11,17,1);
+INSERT INTO "creneaux" VALUES('2026-12-06 16h (2 h)','2026-12-06T15:01:56','PRE_MATCH_24H',685,0,9,17,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT);
@@ -15656,7 +15657,7 @@ INSERT INTO "decisions" VALUES(982,'2026-12-06T14:56:47','PRE_MATCH_24H','https:
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',76,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
+INSERT INTO "echecs" VALUES('Page Facebook',77,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
