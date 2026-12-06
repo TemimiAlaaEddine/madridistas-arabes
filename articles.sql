@@ -163,7 +163,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
-INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',13,120551,19747);
+INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',14,126692,19859);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15821,6 +15821,7 @@ INSERT INTO "decisions" VALUES(1058,'2026-12-06T18:31:28','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1059,'2026-12-06T18:31:28','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-suma-114-minutos-con-jugador-menos-en-16-partidos-liga-mas-barcelona-en-sus-ultimos-154-encuentros_347565_102.html','Defensa Central','El Madrid suma 114 minutos con un jugador menos en 16 partidos de Liga, más que el Barcelona en sus últimos 154 encuentros','opinion',1,3,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'expulsions et infériorité numérique');
 INSERT INTO "decisions" VALUES(1060,'2026-12-06T18:31:28','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116336/jose-mourinho-its-usually-a-red-card-when-it-involves-real-madrid','Managing Madrid','Jose Mourinho: “It’s usually a red card when it involves Real Madrid”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1061,'2026-12-06T18:36:05','POST_MATCH_24H','https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','AS','Laporte: “Soy el mismo de siempre”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Athletic Club)','garde',NULL,NULL);
+INSERT INTO "decisions" VALUES(1062,'2026-12-06T18:41:51','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-gente-gusta-realidad-podrida-respeto-madrid-20261206191625-nt.html','ABC','Mourinho: «Hay mucha gente que le gusta esta realidad podrida en la que no hay respeto por el Madrid»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -17735,6 +17736,11 @@ INSERT INTO "page_facebook" VALUES(1290,'2026-12-06T18:37:28','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1291,'2026-12-06T18:37:33','bloqué : doublon de 1290');
 INSERT INTO "page_facebook" VALUES(1292,'2026-12-06T18:37:33','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1293,'2026-12-06T18:37:37','1443899325477551_122120186421544862');
+INSERT INTO "page_facebook" VALUES(1295,'2026-12-06T18:41:53','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(1296,'2026-12-06T18:41:58','1443899325477551_122120187651544862');
+INSERT INTO "page_facebook" VALUES(1297,'2026-12-06T18:42:02','1443899325477551_122120187783544862');
+INSERT INTO "page_facebook" VALUES(1298,'2026-12-06T18:42:15','1443899325477551_122120187963544862');
+INSERT INTO "page_facebook" VALUES(1299,'2026-12-06T18:42:30','1443899325477551_122120188227544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -44318,4 +44324,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/06/mi
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-suma-114-minutos-con-jugador-menos-en-16-partidos-liga-mas-barcelona-en-sus-ultimos-154-encuentros_347565_102.html','El Madrid suma 114 minutos con un jugador menos en 16 partidos de Liga, más que el Barcelona en sus últimos 154 encuentros','2026-12-06T18:31:28');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116336/jose-mourinho-its-usually-a-red-card-when-it-involves-real-madrid','Jose Mourinho: “It’s usually a red card when it involves Real Madrid”','2026-12-06T18:31:28');
 INSERT INTO "vus" VALUES('https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','Laporte: “Soy el mismo de siempre”','2026-12-06T18:36:25');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-06-12-2026','Mourinho: "Estoy orgulloso del trabajo que han hecho los jugadores”','2026-12-06T18:41:45');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-gente-gusta-realidad-podrida-respeto-madrid-20261206191625-nt.html','Mourinho: «Hay mucha gente que le gusta esta realidad podrida en la que no hay respeto por el Madrid»','2026-12-06T18:41:51');
 COMMIT;
