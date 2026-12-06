@@ -164,7 +164,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
 INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',15,133173,20407);
-INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',3,26566,2916);
+INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',5,46160,5523);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14722,6 +14722,19 @@ INSERT INTO "articles" VALUES(1300,'2026-12-06T18:09:58','debats','مبابي ي
 يقول روميرو إنه لاحظ ذلك أثناء مراجعة الفار للقطة تشواميني، التي انتهت بالبطاقة الحمراء في الدقيقة 32، وتبعتها حمراء ثانية لأحد مساعدي مورينيو. في نظره، فريق يلعب على نقاط الليغا في ملعب صعب وبنقص عددي لا يقبل هذا التصرف، فهو «ليس أمرًا جادًّا». ويذهب أبعد من ذلك: مهما كان اللاعب الأفضل في العالم ويسجّل 50 هدفًا في الموسم، فعليه أن يعرف «أين هو».
 
 كان مبابي قد بدأ المباراة على الدكة بسبب إزعاج في ساقه اليسرى ظهر في اللحظات الأخيرة، ثم أشركه مورينيو في الشوط الثاني. وانتهى اللقاء 1-1 بعد هدف لابورت في الدقيقة 50 وتعادل هاوسن في الدقيقة 55. وبقي ريال مدريد عند 37 نقطة، متأخرًا بثماني نقاط عن برشلونة، ومركزه الثاني مهدد.','Antonio Romero','أنطونيو روميرو','Cadena SER','es','https://cadenaser.com/nacional/2026/12/06/romero-critica-el-comportamiento-de-mbappe-han-expulsado-a-uno-y-estas-jugando-con-un-companero-de-banquillo-no-es-serio-cadena-ser/','Romero critica el comportamiento de Mbappé: "Han expulsado a uno y estás jugando con un compañero de banquillo... No es serio"','resume','["mbappe", "tchouameni", "mourinho", "huijsen"]','راديو كادينا سير','','','فريق يلعب الليغا بنقص عددي لا يقبل أن يمازح لاعبه زميله على الدكة','[]','{"fr": "Romero critique Mbappé : il plaisantait sur le banc pendant l''expulsion de Tchouaméni", "en": "Romero slams Mbappé for joking on the bench after Tchouaméni''s red card", "es": "Romero critica a Mbappé por bromear en el banquillo tras la roja a Tchouaméni"}','https://cadenaser.com/resizer/v2/UGSXYNV25JEMZDG6BSDL2ULFXY.jpg?auth=c80cafdc536636f2b723b5d9587929064db9b36a01e5d95866223a471b403d3e&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1301,'2026-12-06T19:21:43','actus','أرتيتا: مواجهة ريال مدريد فرصة كبيرة لإنهاء سلسلة التعادلات','خمسة تعادلات متتالية خلف أرسنال، ومدربه ميكيل أرتيتا يرى في استقبال الملكي الأربعاء الفرصة المناسبة لقلب الصفحة.','تحدث ميكيل أرتيتا، مدرب أرسنال، في المؤتمر الصحفي بعد التعادل 1-1 مع توتنهام في ديربي لندن، وسجل غابرييل هدف أرسنال برأسية. ويستقبل المدفعجية ريال مدريد يوم الأربعاء.
+
+المباراة أمام ريال مدريد:
+أرتيتا: «لدينا فرصة كبيرة أمام ريال مدريد لإنهاء سلسلة التعادلات الخمسة المتتالية. قلت للاعبين إنهم سيواجهون النادي صاحب كل الأرقام القياسية في دوري أبطال أوروبا، وهذه أفضل مناسبة لتصحيح المسار».
+
+هل هو تعادل سلبي أم إيجابي؟
+أرتيتا: «نقلت للاعبين أن علينا تقدير التعادل بالنظر إلى كل ما جرى، في أجواء صعبة وبعد أن كنا متأخرين في النتيجة. الخروج بنقطة من هنا يستحق التقدير».
+
+خسارة واحدة فقط:
+أرتيتا: «نحن في ديسمبر ولم نخسر سوى مباراة واحدة، أمام برايتون، وهذا يجب أن يجعلنا ندرك قيمة ما حققناه بالنظر إلى جدول المباريات. هذا هو الجانب الإيجابي الذي نقلته للجميع، ومن يفكر عكس ذلك...».
+
+التعافي:
+أرتيتا: «علينا أن نتقبل التعادل ونمضي قدمًا. بعد ثلاثة أيام نلعب ضد ريال مدريد، فلا وقت للشكوى، بل للاعتراف بالجهد الذي يبذله اللاعبون».','JUAN CASTRO','خوان كاسترو','Marca','es','https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','Arteta: "Ante el Madrid tenemos una gran oportunidad de romper esta racha"','conference','[]','','','','أرتيتا يرى في مواجهة ريال مدريد فرصة كبيرة لإنهاء سلسلة خمسة تعادلات متتالية لأرسنال','[{"valeur": "5", "libelle": "تعادلات متتالية لأرسنال"}, {"valeur": "1", "libelle": "خسارة وحيدة هذا الموسم"}]','{"fr": "Arteta : face au Real Madrid, une grande occasion de briser la série de nuls", "en": "Arteta: facing Real Madrid is a big chance to end our run of draws", "es": "Arteta: ante el Real Madrid hay una gran oportunidad de romper la racha de empates"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/06/6b15af2aaa476.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T17:51:04','{"cle": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "titre": "Bellingham, líder en la Catedral", "resume": "El centrocampista inglés volvió a ponerse al frente del equipo para rebelarse ante una derrota que podría haber supuesto el adiós casi definitivo a la liga.", "source": "AS - Real Madrid", "lien": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "auteur": "Antonio Romero", "texte_flux": "Real Madrid''s English midfielder #05 Jude Bellingham reacts at the end of the Spanish league football match between Athletic Club Bilbao and Real Madrid CF at San Mames Stadium in Bilbao on December 6, 2026. The match ended in a draw 1-1. (Photo by ANDER GILLENEA / AFP)", "image": "https://img.asmedia.epimg.net/resizer/v2/VUYWYHQL6ZIRBHEON26ASRTGVA.jpg?auth=51d042d3cf4acf48f52159e5c86a5b17419d0956658df7c20d75ae2a8887bfb8", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T17:46:54", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "bellingham leader à San Mamés"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html','2026-12-06T18:11:22','{"cle": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "titre": "¿Por qué no jugó Mbappé?", "resume": "Leer", "source": "El Mundo - Fútbol", "lien": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "auteur": "Julián Ruiz", "texte_flux": "Leer", "image": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/06/17965800290338.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T18:05:40", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "mbappé absent à san mamés"}}');
@@ -15833,6 +15846,7 @@ INSERT INTO "decisions" VALUES(1064,'2026-12-06T18:51:28','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1065,'2026-12-06T18:51:28','POST_MATCH_24H','https://www.footmercato.net/a8225871865742332790-real-madrid-la-sortie-accusatrice-de-jose-mourinho-sur-le-fc-barcelone-et-larbitrage','Foot Mercato','Real Madrid : la sortie accusatrice de José Mourinho sur le FC Barcelone et l’arbitrage',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1066,'2026-12-06T19:06:06','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-06/mourinho-sobre-el-var-mucha-gente-prefiere-esta-paz-podrida.html','El País','Mourinho, sobre el VAR: “Mucha gente prefiere esta paz podrida”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1067,'2026-12-06T19:16:19','POST_MATCH_24H','https://as.com/audio/podcast/tangana-fc/hay-liga-el-pinchazo-del-madrid-que-deja-consecuencias-en-el-equipo-athletic-1-real-madrid-1-f202612-n/','AS','¿Hay Liga? El pinchazo del Madrid que deja consecuencias en el equipo | Athletic 1 - Real Madrid 1','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'liga presque perdue huit points');
+INSERT INTO "decisions" VALUES(1068,'2026-12-06T19:26:27','POST_MATCH_24H','https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','Marca','Arteta: "Ante el Madrid tenemos una gran oportunidad de romper esta racha"','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -16863,6 +16877,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b15a443b623788d98c62e66','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b15a8d853f3e69d92dca454','https://twitter.com/ElMadridistAlaa/status/2129643672547315794','2026-12-06T18:26:34');
 INSERT INTO "liens_x" VALUES('buffer:6b15ab2b1c3199c0f2bfc5e3','https://twitter.com/ElMadridistAlaa/status/2129646169676497407','2026-12-06T18:36:29');
 INSERT INTO "liens_x" VALUES('12458375','https://x.com/ElMadridistAlaa/status/2129653355270316399','2026-12-06T19:05:04.844Z');
+INSERT INTO "liens_x" VALUES('buffer:6b15b6f8584d9bf481f0a7bb','https://twitter.com/ElMadridistAlaa/status/2129658840366932177','2026-12-06T19:26:49');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17754,6 +17769,7 @@ INSERT INTO "page_facebook" VALUES(1296,'2026-12-06T18:41:58','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1297,'2026-12-06T18:42:02','1443899325477551_122120187783544862');
 INSERT INTO "page_facebook" VALUES(1298,'2026-12-06T18:42:15','1443899325477551_122120187963544862');
 INSERT INTO "page_facebook" VALUES(1299,'2026-12-06T18:42:30','1443899325477551_122120188227544862');
+INSERT INTO "page_facebook" VALUES(1301,'2026-12-06T19:26:55','1443899325477551_122120197647544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -41029,6 +41045,16 @@ INSERT INTO "posts" VALUES(1300,'🔥 نقاش | أنطونيو روميرو - �
 
 ما رأيكم؟ 👇','✍️ أنطونيو روميرو | Cadena SER
 🔗 المصدر: https://cadenaser.com/nacional/2026/12/06/romero-critica-el-comportamiento-de-mbappe-han-expulsado-a-uno-y-estas-jugando-con-un-companero-de-banquillo-no-es-serio-cadena-ser/','file','2026-12-06T19:02:12','12458375','2026-12-06T19:02:19');
+INSERT INTO "posts" VALUES(1301,'🗣️ أرسنال | أرتيتا: «فرصة كبيرة أمام ريال مدريد لإنهاء هذه السلسلة»
+
+جاء كلام مدرب أرسنال بعد التعادل 1-1 مع توتنهام، وهو الخامس تواليًا للمدفعجية. ويستقبلون ريال مدريد الأربعاء.
+
+أرتيتا: «قلت للاعبين إنهم سيواجهون النادي صاحب كل الأرقام القياسية في دوري أبطال أوروبا، وهذه أفضل مناسبة لتصحيح المسار».
+
+وعن التعادل مع توتنهام قال: «الخروج بنقطة من هنا يستحق التقدير». وأضاف: «نحن في ديسمبر ولم نخسر سوى مباراة واحدة».
+
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا','✍️ خوان كاسترو | Marca
+🔗 المصدر: https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','immédiat','2026-12-06T19:26:46','buffer:6b15b6f8584d9bf481f0a7bb','2026-12-06T19:26:49');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -44359,4 +44385,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-enr
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8225871865742332790-real-madrid-la-sortie-accusatrice-de-jose-mourinho-sur-le-fc-barcelone-et-larbitrage','Real Madrid : la sortie accusatrice de José Mourinho sur le FC Barcelone et l’arbitrage','2026-12-06T18:51:28');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-06/mourinho-sobre-el-var-mucha-gente-prefiere-esta-paz-podrida.html','Mourinho, sobre el VAR: “Mucha gente prefiere esta paz podrida”','2026-12-06T19:06:06');
 INSERT INTO "vus" VALUES('https://as.com/audio/podcast/tangana-fc/hay-liga-el-pinchazo-del-madrid-que-deja-consecuencias-en-el-equipo-athletic-1-real-madrid-1-f202612-n/','¿Hay Liga? El pinchazo del Madrid que deja consecuencias en el equipo | Athletic 1 - Real Madrid 1','2026-12-06T19:16:19');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/premier-league/2026/12/06/arteta-madrid-gran-oportunidad-romper-racha.html','Arteta: "Ante el Madrid tenemos una gran oportunidad de romper esta racha"','2026-12-06T19:26:46');
 COMMIT;
