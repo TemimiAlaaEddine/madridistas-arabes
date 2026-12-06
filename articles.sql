@@ -166,7 +166,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
 INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',15,133173,20407);
 INSERT INTO "appels_claude" VALUES('2026-12-06T19','sonnet',6,52308,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-06T20','sonnet',4,42021,9249);
-INSERT INTO "appels_claude" VALUES('2026-12-06T21','sonnet',1,16340,4688);
+INSERT INTO "appels_claude" VALUES('2026-12-06T21','sonnet',2,22745,4843);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15873,6 +15873,7 @@ INSERT INTO "decisions" VALUES(1068,'2026-12-06T19:26:27','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1069,'2026-12-06T19:31:33','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/dani-garrido-sobre-el-enfado-de-vinicius-al-ser-cambiado-en-san-mames-que-necesidad-tiene-cadena-ser/','Cadena SER','Dani Garrido, sobre el enfado de Vinicius al ser cambiado en San Mamés: "Qué necesidad tiene..."','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'colère de vinicius remplacé');
 INSERT INTO "decisions" VALUES(1070,'2026-12-06T20:40:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','Cadena SER','Iturralde califica de "gravísima" la insinuación de Mourinho en rueda de prensa: ¿Qué tienen que decir Liga, CTA y RFEF?','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL);
 INSERT INTO "decisions" VALUES(1071,'2026-12-06T20:55:46','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-real-madrid-l-expulsion-de-tchouameni-oui-c-etait-rouge-mourinho-s-interroge-sur-l-inconstance-de-la-var/20247142#at_medium=RSS_feeds','L''Equipe','Mourinho : «Le carton de Tchouaméni ? Oui, c''était rouge»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1072,'2026-12-06T21:55:40','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/06/6b15a81ee85ecec46e8b4585.html','El Mundo','El aviso de Mbappé el sábado y una nueva denuncia de Mourinho contra el Barça: "Con otro equipo, el VAR seguiría bebiendo un cafecito"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -44493,4 +44494,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/premier-league/2026/12/06
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/dani-garrido-sobre-el-enfado-de-vinicius-al-ser-cambiado-en-san-mames-que-necesidad-tiene-cadena-ser/','Dani Garrido, sobre el enfado de Vinicius al ser cambiado en San Mamés: "Qué necesidad tiene..."','2026-12-06T19:31:33');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/iturralde-califica-de-gravisima-la-insinuacion-de-mourinho-en-rueda-de-prensa-que-tienen-que-decir-liga-cta-y-rfef-cadena-ser/','Iturralde califica de "gravísima" la insinuación de Mourinho en rueda de prensa: ¿Qué tienen que decir Liga, CTA y RFEF?','2026-12-06T20:41:11');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-l-expulsion-de-tchouameni-oui-c-etait-rouge-mourinho-s-interroge-sur-l-inconstance-de-la-var/20247142#at_medium=RSS_feeds','Mourinho : «Le carton de Tchouaméni ? Oui, c''était rouge»','2026-12-06T20:55:46');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/06/6b15a81ee85ecec46e8b4585.html','El aviso de Mbappé el sábado y una nueva denuncia de Mourinho contra el Barça: "Con otro equipo, el VAR seguiría bebiendo un cafecito"','2026-12-06T21:55:40');
 COMMIT;
