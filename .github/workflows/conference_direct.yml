@@ -23,7 +23,8 @@ on:
 # « à blanc » dans le nom : le passage principal ignore ce run (calendrier.direct_actif) et ne retient pas les nouvelles
 run-name: ${{ inputs.a_blanc && 'Conférence à blanc' || 'Conférence en direct' }} (${{ inputs.journal }})
 
-concurrency: conference_direct # un seul direct à la fois
+# un seul direct à la fois ; un test à blanc a son propre groupe : il ne fait plus attendre le vrai direct derrière lui
+concurrency: conference_direct-${{ inputs.a_blanc }}
 
 permissions:
   contents: write # conference.json : direct en cours et articles déjà tweetés, lus par le passage principal

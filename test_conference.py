@@ -110,6 +110,10 @@ try:
     assert c.a_lancer(T0, page="") == "", "article déjà vu, republié avec une date fraîche : pas de direct (23 nov.)"
     c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(hours=5)).isoformat(), "liens": [], "tweets": ["x"], "fini": True}]
     assert c.a_lancer(T0, page="") == "", "conférence déjà tweetée aujourd'hui : plus de direct jusqu'à demain"
+    c.lire_etat = lambda: [{"journal": None, "debut": (T0 - timedelta(hours=5)).isoformat(), "liens": [], "tweets": ["🎙️ x"], "herites": 1, "fini": True}]
+    assert c.a_lancer(T0, page="") == "auto", "5 déc. : un tweet hérité du passage principal ne bloque ni la journée ni 6 h"
+    c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "tweets": [], "fini": False}]
+    assert c.a_lancer(T0, page="") == "auto", "run annulé (« fini: false », workflow arrêté) : ne bloque plus 6 h"
     c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "fini": True}]
     assert c.session_recente(T0)["journal"] == "AS" and not c.en_direct(T0)
     c.lire_etat = lambda: [{"journal": None, "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "fini": False}]
@@ -198,6 +202,38 @@ try:
     c.tweet = lambda titre, texte, deja, suite=False: "HORS"
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert not s["tweets"] and s["journal"] is None and (horloge[0] - T0) == c.ATTENTE_DETECTION
+    # 5 déc. : tweet 🎙️ hérité du passage principal juste avant un direct lancé par le calendrier : il ne lance pas les 15 min
+    # de silence (fin à 13:48, conférence à 14:20) ; le direct attend la conférence jusqu'au bout
+    horloge[0] = T0 - timedelta(minutes=40)
+    c.declarations = lambda j, depuis: []
+    c.deja_publies = lambda depuis: (["m0"], ["🎙️ مؤتمر مورينيو | «0»"])
+    s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=T0)
+    assert (horloge[0] - T0) == c.ATTENTE and s["tweets"] == ["🎙️ مؤتمر مورينيو | «0»"] and not c.propres(s), s
+    c.deja_publies = lambda depuis: ([], [])
+    # réponse ratée (Claude ou Typefully en échec) : retentée une fois à la minute suivante, puis notée ratée
+    from commun import ErreurClaude
+    generer_site.texte_complet = lambda it: "نص"
+    for echecs, attendu in ((1, ["🎙️ ok"]), (9, [])):
+        horloge[0], appels = T0, []
+        c.declarations = lambda j, depuis: [(T0, "Mourinho: «r»", "a-r", "")] if j == "AS" else []
+        def tweet_fragile(titre, texte, deja, suite=False):
+            appels.append(1)
+            if len(appels) <= echecs:
+                raise ErreurClaude("délai dépassé")
+            return "DOUBLON" if "🎙️ ok" in deja else "🎙️ ok"
+        c.tweet = tweet_fragile
+        with contextlib.redirect_stdout(_io.StringIO()):
+            s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=T0)
+        assert c.propres(s) == attendu and len(appels) == min(echecs + 1, 2), (echecs, s, appels)
+        assert bool(s.get("rates")) == (not attendu) and s["fini"]
+    # run interrompu (annulé, planté) : la session est finie quand même
+    horloge[0], etats = T0, []
+    c.declarations = lambda j, depuis: (_ for _ in ()).throw(KeyboardInterrupt())
+    try:
+        c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: etats.append(json.loads(json.dumps(etat[-1]))), heure=T0)
+    except KeyboardInterrupt:
+        pass
+    assert etats[-1]["fini"] and etats[-1]["fin"], etats[-1]
     print("OK attente avant-match")
 
     # après-match programmé : attend la fin du match, puis 1 h 30 au plus (pas 3 h 30)
@@ -513,6 +549,9 @@ try:
     match.bright_data = lambda url: '<a href="https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-f202611-d/">'
     c.lire_direct = lambda url: [("1", T0, "q", "r")]
     assert c.trouver_direct_as(T0, []) == "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-f202611-d/"
+    vus = []
+    c.lire_direct = lambda url: []
+    assert c.trouver_direct_as(T0, vus) is None and vus == [], "direct encore vide (PSV, 23 nov.) : pas écarté, relu ensuite"
 finally:
     commun.lire_page, match.bright_data, c.lire_direct = vrais_liste
 print("OK liste d'AS via Bright Data")

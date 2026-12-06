@@ -1056,7 +1056,8 @@ def contenu(con, utc, direct=None, sessions=None):
     except (OSError, ValueError):
         direct, sessions = direct or {}, sessions or []
     live = sum(len(s.get("cles", [])) for d, s in direct.items() if datetime.fromisoformat(d) >= depuis)
-    conf = sum(len(s.get("tweets", [])) for s in sessions if datetime.fromisoformat(s["debut"]) >= depuis)
+    from conference import propres  # tweets hérités du passage principal : déjà comptés dans la base
+    conf = sum(len(propres(s)) for s in sessions if datetime.fromisoformat(s["debut"]) >= depuis)
     publie = "NOT IN ('sans', 'vide', 'avant')"  # « sans » : une sans le Real ; « vide » : résumé sans sujet
     unes = lignes(con, f"SELECT count(*) FROM unes WHERE jour >= ? AND x IS NOT NULL AND x {publie}", depuis.date().isoformat())
     resumes = lignes(con, f"SELECT count(*) FROM resumes WHERE jour >= ? AND typefully IS NOT NULL AND typefully {publie}",
@@ -1246,10 +1247,12 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
 
 
 def conf_etape(nom, sessions, sinon, detail_sinon):
-    """État d'une conférence d'après les sessions du direct (conference.json)."""
-    tweets = [x for s in sessions for x in s.get("tweets", [])]
+    """État d'une conférence d'après les sessions du direct (conference.json) : seuls ses propres tweets comptent (5 déc. :
+    le tweet de Terzic hérité du passage principal affichait « ok » pour une conférence manquée)."""
+    from conference import propres
+    tweets = [x for s in sessions for x in propres(s)]
     if tweets:
-        s = next(s for s in sessions if s.get("tweets"))
+        s = next(s for s in sessions if propres(s))
         return etape("ok", nom, f"{pluriel(len(tweets), 'déclaration')} ({s.get('journal') or '?'}), direct à "
                                 f"{heure_madrid(datetime.fromisoformat(s['debut'])):%H:%M}")
     if any(s.get("fini") for s in sessions):

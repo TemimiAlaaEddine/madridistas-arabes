@@ -389,9 +389,11 @@ def trouver_direct_as(utc, vus):
     liste = lire_page_secours(LISTE_AS)
     for url in dict.fromkeys(DIRECT_AS.findall(liste)):
         if url not in vus:
-            if any(e[1] >= utc - VIEUX_DIRECT for e in lire_direct(url)):
+            entrees = lire_direct(url)
+            if any(e[1] >= utc - VIEUX_DIRECT for e in entrees):
                 return url
-            vus.append(url)
+            if entrees:  # direct encore vide (ouvert avant la conférence, PSV le 23 nov. ?) : relu à la lecture suivante
+                vus.append(url)
     return None
 
 
@@ -400,6 +402,12 @@ def lire_etat():
         return json.loads(ETAT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
+
+
+def propres(s):
+    """Tweets publiés par le direct lui-même, sans ceux hérités du passage principal (« herites ») : 5 déc., le 🗣️ de Terzic
+    hérité comptait comme la conférence (journée bloquée, tableau de bord « ok »), la vraie conférence a été manquée."""
+    return (s.get("tweets") or [])[s.get("herites", 0):]
 
 
 def session_recente(utc=None):
@@ -471,7 +479,7 @@ def conference_recente(utc):
     """Une conférence a-t-elle été tweetée depuis moins de 30 h (direct ou passage principal, étiquette « 🎙️ ») ? Une
     déclaration qui paraît alors en vient : 28 nov., un article d'AS tiré de la conférence de la veille a lancé un direct, et
     Claude, qui ne peut pas savoir la date, l'a tweetée comme du direct, tweet de fin compris, le jour du match."""
-    if any(x.get("tweets") and utc - datetime.fromisoformat(x["debut"]) < RECENTE for x in lire_etat()):
+    if any(propres(x) and utc - datetime.fromisoformat(x["debut"]) < RECENTE for x in lire_etat()):
         return True
     import sqlite3
     from commun import DB_PATH, restaurer_base
@@ -531,19 +539,20 @@ def a_lancer(utc=None, page=None):
     ou conférence d'après-match, heure de debut_apres_match passée depuis moins de 1 h 30 ;
     "auto" : une déclaration vient de paraître (après un match : seulement si elle vient de la salle de presse) ; "" : rien.
     Une session finie sans aucun tweet (faux départ) n'empêche pas d'en lancer une autre ; une session qui a tweeté bloque le
-    reste de la journée (heure de Madrid) : une seule conférence par jour."""
+    reste de la journée (heure de Madrid) : une seule conférence par jour. Seuls comptent les tweets du direct lui-même
+    (propres). Une session pas finie dont le workflow ne tourne plus (run annulé ou planté) ne bloque rien."""
     from calendrier import URL, conferences, direct_actif
     from commun import lire_page
     from threads import heure_madrid
     utc = utc or maintenant()
     s = session_recente(utc)
-    if (s and (not s.get("fini") or s.get("tweets"))) or direct_actif("conference_direct.yml"):
+    if (s and propres(s)) or direct_actif("conference_direct.yml"):
         return ""
     fin = debut_apres_match(utc)
     if fin:  # après-match : lancé 15 min après la fin du match (2 h 30 après le coup d'envoi sans fin vue), il attend la conférence ;
         return f"auto {fin.isoformat()}"  # avant la règle du jour : 28 nov., une session du matin a bloqué l'après-match
     jour = heure_madrid(utc).date()
-    if any(x.get("tweets") and heure_madrid(datetime.fromisoformat(x["debut"])).date() == jour for x in lire_etat()):
+    if any(propres(x) and heure_madrid(datetime.fromisoformat(x["debut"])).date() == jour for x in lire_etat()):
         return ""
     try:
         prevues = conferences(page if page is not None else lire_page(URL), utc)
@@ -725,10 +734,12 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     suivi = None if journal == "auto" else journal
     # liens : tweetés ou doublons (le passage principal les écarte) ; vus : tous ceux déjà lus, HORS compris
     session = {"journal": suivi, "debut": debut.isoformat(timespec="seconds"), "liens": liens, "vus": list(liens),
-               "tweets": list(tweets), "fini": False}  # tweets : ceux du passage principal seuls
+               "tweets": list(tweets), "herites": len(tweets), "fini": False}  # tweets : ceux du passage principal seuls
     etat.append(session)
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
-    premiere = derniere = debut if suivi or tweets else None
+    # tweets hérités : la conférence a commencé seulement pour un direct lancé sur un article ; avec une heure (calendrier,
+    # fin du match), ils servent aux doublons sans lancer les 15 min de silence (5 déc. : Terzic, 6 déc. : récapitulatif)
+    premiere = derniere = debut if suivi or (tweets and not heure) else None
     lecture_as, a_rattraper, fin_as = None, False, False  # dernière lecture d'AS ; entrées encore à traiter ; fin annoncée
     apres, fin_marca = apres_match(debut), False  # après-match : fin du direct quand l'article de Marca est rattrapé
 
@@ -758,151 +769,167 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
             return "HORS"
         return texte
 
-    while True:
-        instant = horloge()
-        if premiere is None and instant >= limite:
-            print("Pas de déclaration : fin de l'attente")
-            break
-        if premiere is not None and (instant - derniere >= SILENCE or instant - premiere >= DUREE_MAX):
-            break
-        if fin_as and not a_rattraper:  # AS a annoncé la fin et toutes ses réponses sont traitées : pas 15 min de silence
-            print(f"{instant:%H:%M:%S} fin de la conférence annoncée par AS : fin du direct")
-            break
-        # après-match : l'article de la conférence lié depuis le direct de Marca (conférence finie) et toutes ses réponses
-        # rattrapées : le direct s'arrête sans attendre 15 min de silence, le récapitulatif part aussitôt
-        if fin_marca and not a_rattraper:
-            print(f"{instant:%H:%M:%S} conférence publiée en entier par Marca et rattrapée : fin du direct")
-            break
-        h = instant.strftime("%H:%M:%S")
-        try:
-            nouvelles = []
-            try:  # direct écrit d'AS : une réponse par minute (rattrapage compris)
-                # conférence pas commencée : lecture toutes les 5 min (LECTURE_ATTENTE), puis chaque minute ; chaque minute aussi
-                # tant que la lecture précédente a laissé des entrées à traiter (« ¡SALE COURTOIS! », HORS, avant la 1re réponse)
-                lire_as = (premiere is not None or a_rattraper or lecture_as is None
-                           or instant - lecture_as >= LECTURE_ATTENTE)
-                if lire_as:
-                    lecture_as, a_rattraper = instant, False  # recalculé par les lectures ci-dessous
-                if lire_as and not session.get("direct_as"):
-                    session["direct_as"] = trouver_direct_as(instant, session["vus"])
-                if lire_as and session["direct_as"]:
-                    entrees = lire_direct(session["direct_as"])
-                    # entrées de la séance (commentaires compris) : un direct qui avance sans réponse reconnue donne l'alerte
-                    session["entrees"] = max(session.get("entrees", 0), sum(e[1] >= debut - FRAIS for e in entrees))
-                    reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]
-                                and not FIN_AS.search(f"{e[2]} {e[3]}")]  # « ¡FINALIZA LA RUEDA DE PRENSA! » : pas une réponse
-                    a_rattraper = len(reponses) > 1
-                    fin_as = any(e[1] >= debut - FRAIS and FIN_AS.search(f"{e[2]} {e[3]}") for e in entrees)
-                    nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
-                                                                                          session["tweets"]))
-                                 for e in reponses[:1]]
-            except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
-                print(f"{h} ! direct écrit d'AS illisible ({err!r})")
-            # après-match : la conférence passe dans les directs du match de Marca et d'AS (2 déc.), au même rythme que le direct
-            # écrit d'AS (toutes les 5 min avant la première déclaration) ; une entrée par minute, rattrapage compris
-            if apres and lire_as:
-                try:
-                    session["directs_match"] = session.get("directs_match") or directs_match(instant)
-                    restantes = [x for x in entrees_conference_match(session["directs_match"], debut - FRAIS)
-                                 if x[1][0] not in session["vus"]]
-                    a_rattraper = a_rattraper or len(restantes) > 1
-                    nouvelles += [(e[1], e[2] or e[3][:80], e[0], "", j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
-                                  for j, e, fil in restantes[:1]]
-                except (OSError, ValueError, subprocess.SubprocessError) as err:
-                    print(f"{h} ! directs du match illisibles ({err!r})")
-                # conférence déjà publiée d'un bloc par Marca (direct arrivé en retard, 6 déc.) : rattrapée une réponse par minute ;
-                # l'orateur est donné par le fil (sans lui, Claude répond HORS)
-                fil_marca = [("", None, "", f"Rueda de prensa de {CONFIG.get('entraineur', 'mourinho').capitalize()} tras el partido")]
-                try:
-                    bloc, finie = reponses_bloc_marca(instant)
-                    restantes = [e for e in bloc if e[1] >= debut - FRAIS and e[0] not in session["vus"]]
-                    a_rattraper = a_rattraper or len(restantes) > 1
-                    fin_marca = finie and len(restantes) <= 1
-                    nouvelles += [(e[1], e[2][:80], e[0], "", "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]))
-                                  for e in restantes[:1]]
-                except (OSError, ValueError, subprocess.SubprocessError) as err:
-                    print(f"{h} ! conférence de Marca illisible ({err!r})")
-            # articles de Marca et d'AS, aussi en repli tant que le direct écrit n'a rien tweeté (27 nov. : seule la page d'AS
-            # était lue, son format avait changé, l'article de Marca de 10 h 31 n'a pas été vu)
-            if not session.get("direct_ok"):
-                journaux = [session["journal"]] if session["journal"] else list(FLUX)
-                nouvelles += [d + (None,) for d in sorted(d + (j,) for j in journaux for d in declarations(j, debut - FRAIS)
-                                                          if d[2] not in session["vus"])]
-                # article complété au fil de la conférence (AS après le PSV, 24 nov.) : relu chaque minute tant qu'il grandit,
-                # 15 min au plus sans changement (coût Bright Data quand la page est refusée)
-                for lien, r in session.get("relus", {}).items():
-                    page = {"lien": lien, "texte_flux": "", "type": "conference"}
-                    if (session["journal"] in (None, r["journal"]) and instant - datetime.fromisoformat(r["vu"]) < SILENCE
-                            and len(corps := texte_complet(page)) > r["long"]):
-                        r["vu"] = instant.isoformat(timespec="seconds")
-                        r["image"] = page.get("image") or r.get("image", "")
-                        nouvelles.append((instant, r["titre"], lien, "", r["journal"], lambda r=r, corps=corps: suite(r, corps)))
-            if not nouvelles:  # signe de vie dans le journal du workflow
-                print(f"{h} en attente de la conférence (jusqu'à {limite:%H:%M} UTC)" if premiere is None else
-                      f"{h} aucune nouvelle déclaration ({session['journal']}), fin dans "
-                      f"{(SILENCE - (instant - derniere)).seconds // 60} min sans déclaration")
-            for quand, titre, lien, resume, j, rediger in nouvelles:
-                if session["journal"] and j != session["journal"] and not rediger:
-                    continue  # journal choisi plus tôt dans cette même lecture (le direct écrit d'AS passe toujours)
-                session["vus"].append(lien)  # noté avant l'envoi : un tweet raté n'est pas retenté en boucle
-                it = {"lien": lien, "texte_flux": resume, "type": "conference"}
-                if not rediger:
-                    corps = texte_complet(it)
-                    session.setdefault("relus", {})[lien] = {"titre": titre, "journal": j, "long": len(corps),
-                                                             "vu": instant.isoformat(timespec="seconds"), "image": it.get("image", "")}
-                texte = rediger() if rediger else tweet(titre, corps, session["tweets"])
-                if texte == "HORS":
-                    print(f"{h} hors conférence, laissé au passage normal : {titre[:80]}")
-                    continue
-                session["liens"].append(lien)
-                derniere = horloge()
-                if texte == "DOUBLON":
-                    print(f"{h} doublon écarté : {titre[:80]}")
-                    continue
-                if not session["journal"]:
-                    session["journal"] = j
-                    print(f"{h} conférence commencée : suivie sur {j}")
-                premiere = premiere or derniere
-                # photo : celles de la séance dans le direct écrit d'AS, une différente par tweet ; sinon celle de l'article, gardée
-                # aussi pour ses relectures (2 déc. : 10 tweets de l'article d'AS relu, tous sans photo)
-                image = it.get("image") or session.get("relus", {}).get(lien, {}).get("image", "")
-                photos = (photos_direct(PAGES.get(session["direct_as"], ""), debut - FRAIS)
-                          if re.fullmatch(r"[0-9a-f]{32}", lien) else [image] if image else [])
-                if not session["tweets"] and not session.get("annonce"):  # tweet de début (demande du 1er déc.)
-                    session["annonce"] = True
-                    poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
-                poster(f"مؤتمر {titre[:80]}", texte, photos[len(session["tweets"]) % len(photos):][:1] if photos else [])
-                session["tweets"].append(texte)
-                if re.fullmatch(r"[0-9a-f]{32}", lien):  # entrée du direct écrit d'AS : il fonctionne, plus besoin du repli
-                    session["direct_ok"] = True
-                print(f"{h} >> tweet{'' if publier else ' (à blanc)'} :\n   " + texte.replace("\n", "\n   "))
-                enregistrer(f"Conférence en direct : {len(session['tweets'])} déclaration(s)")
-        except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:  # lecture ou envoi raté : minute suivante
-            print(f"{h} ! {err!r} : réessayé dans {INTERVALLE} s")
-        dormir(INTERVALLE)
-    # 2 déc. : le seul tweet était celui du passage principal (deja_publies), et un tweet de fin est parti sans conférence suivie
-    if len(session["tweets"]) > len(tweets):  # ce direct a tweeté la conférence : on annonce sa fin
-        fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
-        try:
-            if publier:
-                threads.publier_x("conference", fin, typefully=lambda: threads.typefully_api("drafts", {
-                    "draft_title": "نهاية المؤتمر", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}}), relais=session.setdefault("relais", []))
-            print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
-        except (OSError, KeyError) as err:
-            print(f"! tweet de fin impossible ({err})")
-    elif session.get("entrees", 0) >= 3:  # 27 nov. : 13 entrées dans la séance, 0 tweet, et le workflow finissait en succès
-        session["alerte"] = (f"! ALERTE : le direct écrit d'AS a avancé ({session['entrees']} entrées) sans aucune déclaration "
-                             f"reconnue : format de la page changé ? {session['direct_as']}")
-        print(session["alerte"])
-    session["fini"] = True
-    session["fin"] = horloge().isoformat(timespec="seconds")
-    enregistrer(f"Conférence en direct : fin ({len(session['tweets'])} déclarations)")
+    try:
+        while True:
+            instant = horloge()
+            if premiere is None and instant >= limite:
+                print("Pas de déclaration : fin de l'attente")
+                break
+            if premiere is not None and (instant - derniere >= SILENCE or instant - premiere >= DUREE_MAX):
+                break
+            if fin_as and not a_rattraper:  # AS a annoncé la fin et toutes ses réponses sont traitées : pas 15 min de silence
+                print(f"{instant:%H:%M:%S} fin de la conférence annoncée par AS : fin du direct")
+                break
+            # après-match : l'article de la conférence lié depuis le direct de Marca (conférence finie) et toutes ses réponses
+            # rattrapées : le direct s'arrête sans attendre 15 min de silence, le récapitulatif part aussitôt
+            if fin_marca and not a_rattraper:
+                print(f"{instant:%H:%M:%S} conférence publiée en entier par Marca et rattrapée : fin du direct")
+                break
+            h = instant.strftime("%H:%M:%S")
+            try:
+                nouvelles = []
+                try:  # direct écrit d'AS : une réponse par minute (rattrapage compris)
+                    # conférence pas commencée : lecture toutes les 5 min (LECTURE_ATTENTE), puis chaque minute ; chaque minute aussi
+                    # tant que la lecture précédente a laissé des entrées à traiter (« ¡SALE COURTOIS! », HORS, avant la 1re réponse)
+                    lire_as = (premiere is not None or a_rattraper or lecture_as is None
+                               or instant - lecture_as >= LECTURE_ATTENTE)
+                    if lire_as:
+                        lecture_as, a_rattraper = instant, False  # recalculé par les lectures ci-dessous
+                    if lire_as and not session.get("direct_as"):
+                        session["direct_as"] = trouver_direct_as(instant, session["vus"])
+                    if lire_as and session["direct_as"]:
+                        entrees = lire_direct(session["direct_as"])
+                        # entrées de la séance (commentaires compris) : un direct qui avance sans réponse reconnue donne l'alerte
+                        session["entrees"] = max(session.get("entrees", 0), sum(e[1] >= debut - FRAIS for e in entrees))
+                        reponses = [e for e in entrees if e[2] and e[1] >= debut - FRAIS and e[0] not in session["vus"]
+                                    and not FIN_AS.search(f"{e[2]} {e[3]}")]  # « ¡FINALIZA LA RUEDA DE PRENSA! » : pas une réponse
+                        a_rattraper = len(reponses) > 1
+                        fin_as = any(e[1] >= debut - FRAIS and FIN_AS.search(f"{e[2]} {e[3]}") for e in entrees)
+                        nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
+                                                                                              session["tweets"]))
+                                     for e in reponses[:1]]
+                except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
+                    print(f"{h} ! direct écrit d'AS illisible ({err!r})")
+                # après-match : la conférence passe dans les directs du match de Marca et d'AS (2 déc.), au même rythme que le direct
+                # écrit d'AS (toutes les 5 min avant la première déclaration) ; une entrée par minute, rattrapage compris
+                if apres and lire_as:
+                    try:
+                        session["directs_match"] = session.get("directs_match") or directs_match(instant)
+                        restantes = [x for x in entrees_conference_match(session["directs_match"], debut - FRAIS)
+                                     if x[1][0] not in session["vus"]]
+                        a_rattraper = a_rattraper or len(restantes) > 1
+                        nouvelles += [(e[1], e[2] or e[3][:80], e[0], "", j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
+                                      for j, e, fil in restantes[:1]]
+                    except (OSError, ValueError, subprocess.SubprocessError) as err:
+                        print(f"{h} ! directs du match illisibles ({err!r})")
+                    # conférence déjà publiée d'un bloc par Marca (direct arrivé en retard, 6 déc.) : rattrapée une réponse par minute ;
+                    # l'orateur est donné par le fil (sans lui, Claude répond HORS)
+                    fil_marca = [("", None, "", f"Rueda de prensa de {CONFIG.get('entraineur', 'mourinho').capitalize()} tras el partido")]
+                    try:
+                        bloc, finie = reponses_bloc_marca(instant)
+                        restantes = [e for e in bloc if e[1] >= debut - FRAIS and e[0] not in session["vus"]]
+                        a_rattraper = a_rattraper or len(restantes) > 1
+                        fin_marca = finie and len(restantes) <= 1
+                        nouvelles += [(e[1], e[2][:80], e[0], "", "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]))
+                                      for e in restantes[:1]]
+                    except (OSError, ValueError, subprocess.SubprocessError) as err:
+                        print(f"{h} ! conférence de Marca illisible ({err!r})")
+                # articles de Marca et d'AS, aussi en repli tant que le direct écrit n'a rien tweeté (27 nov. : seule la page d'AS
+                # était lue, son format avait changé, l'article de Marca de 10 h 31 n'a pas été vu)
+                if not session.get("direct_ok"):
+                    journaux = [session["journal"]] if session["journal"] else list(FLUX)
+                    nouvelles += [d + (None,) for d in sorted(d + (j,) for j in journaux for d in declarations(j, debut - FRAIS)
+                                                              if d[2] not in session["vus"])]
+                    # article complété au fil de la conférence (AS après le PSV, 24 nov.) : relu chaque minute tant qu'il grandit,
+                    # 15 min au plus sans changement (coût Bright Data quand la page est refusée)
+                    for lien, r in session.get("relus", {}).items():
+                        page = {"lien": lien, "texte_flux": "", "type": "conference"}
+                        if (session["journal"] in (None, r["journal"]) and instant - datetime.fromisoformat(r["vu"]) < SILENCE
+                                and len(corps := texte_complet(page)) > r["long"]):
+                            r["vu"] = instant.isoformat(timespec="seconds")
+                            r["image"] = page.get("image") or r.get("image", "")
+                            nouvelles.append((instant, r["titre"], lien, "", r["journal"], lambda r=r, corps=corps: suite(r, corps)))
+                if not nouvelles:  # signe de vie dans le journal du workflow
+                    print(f"{h} en attente de la conférence (jusqu'à {limite:%H:%M} UTC)" if premiere is None else
+                          f"{h} aucune nouvelle déclaration ({session['journal']}), fin dans "
+                          f"{(SILENCE - (instant - derniere)).seconds // 60} min sans déclaration")
+                for quand, titre, lien, resume, j, rediger in nouvelles:
+                    if session["journal"] and j != session["journal"] and not rediger:
+                        continue  # journal choisi plus tôt dans cette même lecture (le direct écrit d'AS passe toujours)
+                    session["vus"].append(lien)  # noté avant l'envoi : retenté une fois seulement (essais), jamais en boucle
+                    try:
+                        it = {"lien": lien, "texte_flux": resume, "type": "conference"}
+                        if not rediger:
+                            corps = texte_complet(it)
+                            session.setdefault("relus", {})[lien] = {"titre": titre, "journal": j, "long": len(corps),
+                                                                     "vu": instant.isoformat(timespec="seconds"), "image": it.get("image", "")}
+                        texte = rediger() if rediger else tweet(titre, corps, session["tweets"])
+                        if texte == "HORS":
+                            print(f"{h} hors conférence, laissé au passage normal : {titre[:80]}")
+                            continue
+                        session["liens"].append(lien)
+                        derniere = horloge()
+                        if texte == "DOUBLON":
+                            print(f"{h} doublon écarté : {titre[:80]}")
+                            continue
+                        if not session["journal"]:
+                            session["journal"] = j
+                            print(f"{h} conférence commencée : suivie sur {j}")
+                        premiere = premiere or derniere
+                        # photo : celles de la séance dans le direct écrit d'AS, une différente par tweet ; sinon celle de l'article, gardée
+                        # aussi pour ses relectures (2 déc. : 10 tweets de l'article d'AS relu, tous sans photo)
+                        image = it.get("image") or session.get("relus", {}).get(lien, {}).get("image", "")
+                        photos = (photos_direct(PAGES.get(session["direct_as"], ""), debut - FRAIS)
+                                  if re.fullmatch(r"[0-9a-f]{32}", lien) else [image] if image else [])
+                        if not session["tweets"] and not session.get("annonce"):  # tweet de début (demande du 1er déc.)
+                            session["annonce"] = True
+                            poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
+                        poster(f"مؤتمر {titre[:80]}", texte, photos[len(session["tweets"]) % len(photos):][:1] if photos else [])
+                        session["tweets"].append(texte)
+                        if re.fullmatch(r"[0-9a-f]{32}", lien):  # entrée du direct écrit d'AS : il fonctionne, plus besoin du repli
+                            session["direct_ok"] = True
+                        print(f"{h} >> tweet{'' if publier else ' (à blanc)'} :\n   " + texte.replace("\n", "\n   "))
+                        enregistrer(f"Conférence en direct : {len(session['tweets'])} déclaration(s)")
+                    except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:
+                        # Claude ou Typefully en échec : réponse retentée à la minute suivante, puis notée ratée (avant : perdue sans trace)
+                        essais = session.setdefault("essais", {})
+                        essais[lien] = essais.get(lien, 0) + 1
+                        if essais[lien] < 2:
+                            session["vus"].remove(lien)
+                        else:
+                            session.setdefault("rates", []).append(f"{titre[:80]} ({err!r})"[:300])
+                        print(f"{h} ! {titre[:60]} : {err!r} ({'retenté' if essais[lien] < 2 else 'raté'})")
+            except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:  # lecture ou envoi raté : minute suivante
+                print(f"{h} ! {err!r} : réessayé dans {INTERVALLE} s")
+            dormir(INTERVALLE)
+        # 2 déc. : le seul tweet était celui du passage principal (deja_publies), et un tweet de fin est parti sans conférence suivie
+        if len(session["tweets"]) > len(tweets):  # ce direct a tweeté la conférence : on annonce sa fin
+            fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
+            try:
+                if publier:
+                    threads.publier_x("conference", fin, typefully=lambda: threads.typefully_api("drafts", {
+                        "draft_title": "نهاية المؤتمر", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": fin}]}}}), relais=session.setdefault("relais", []))
+                print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
+            except (OSError, KeyError) as err:
+                print(f"! tweet de fin impossible ({err})")
+        elif session.get("entrees", 0) >= 3:  # 27 nov. : 13 entrées dans la séance, 0 tweet, et le workflow finissait en succès
+            session["alerte"] = (f"! ALERTE : le direct écrit d'AS a avancé ({session['entrees']} entrées) sans aucune déclaration "
+                                 f"reconnue : format de la page changé ? {session['direct_as']}")
+            print(session["alerte"])
+    finally:  # run annulé (SIGTERM du workflow, Ctrl+C) ou planté : session finie quand même (2 déc. : « fini: false » restée)
+        session["fini"] = True
+        session["fin"] = horloge().isoformat(timespec="seconds")
+        enregistrer(f"Conférence en direct : fin ({len(propres(session))} déclarations)")
     print(f"Fin du direct ({session['journal'] or 'aucun journal'}) : {len(session['tweets'])} tweet(s)")
     return session
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    import signal
+    import socket
+    socket.setdefaulttimeout(30)  # feedparser n'a pas de délai : un flux muet bloquait le direct (jusqu'à 6 h) ou le passage
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))  # run annulé ou hors délai : le finally de suivre finit la session
     if sys.argv[1:2] == ["--a-lancer"]:
         import contextlib
         with contextlib.redirect_stdout(sys.stderr):  # seule la réponse va sur la sortie : le workflow la lit
@@ -911,5 +938,7 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["--suivre"]:  # --suivre auto|Marca|AS [--heure <UTC>] [--a-blanc]
         a = sys.argv
         h = a[a.index("--heure") + 1] if "--heure" in a and a[a.index("--heure") + 1:] else ""
-        if suivre(a[2], publier="--a-blanc" not in a, heure=datetime.fromisoformat(h) if h else None).get("alerte"):
+        s = suivre(a[2], publier="--a-blanc" not in a, heure=datetime.fromisoformat(h) if h else None)
+        if s.get("alerte") or s.get("rates"):  # format d'AS changé, ou réponses ratées deux fois (liste dans le journal)
+            print("\n".join(["! Réponses ratées :", *s["rates"]]) if s.get("rates") else "")
             sys.exit(1)  # workflow en rouge : GitHub prévient le propriétaire du dépôt
