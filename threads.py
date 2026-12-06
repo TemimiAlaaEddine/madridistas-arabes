@@ -740,8 +740,9 @@ def liens_x(con, max_appels=30):
                                               f" AND {colonne} IS NOT NULL AND {colonne} NOT IN ('sans', 'vide')")]
     deja = {r[0] for r in con.execute("SELECT typefully FROM liens_x")}
     n = 0
-    # « buffer:… » : adresse notée à la publication (publier_x), rien à demander à Typefully
-    for i in [i for i in dict.fromkeys(ids) if i not in deja and not str(i).startswith("buffer:")][:max_appels]:
+    # brouillons Typefully seuls (identifiant numérique) : « buffer:… » a son adresse notée à la publication (publier_x),
+    # « regroupé » n'est pas un brouillon (« drafts/regroupé » plantait et bloquait le relevé, 6 déc.)
+    for i in [i for i in dict.fromkeys(ids) if i not in deja and str(i).isdigit()][:max_appels]:
         try:
             d = typefully_api(f"drafts/{i}")
         except (OSError, ValueError) as err:  # sans gravité : repris au prochain passage

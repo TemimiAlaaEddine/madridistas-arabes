@@ -1202,7 +1202,8 @@ con = sqlite3.connect(":memory:")
 t.connexion_posts(con)
 maintenant_iso = t.maintenant().isoformat(timespec="seconds")
 con.executemany("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (?, '', ?, ?, ?)",
-                [(1, "immédiat", maintenant_iso, "11"), (2, "bloqué : test", maintenant_iso, "12"), (3, "file", maintenant_iso, "13")])
+                [(1, "immédiat", maintenant_iso, "11"), (2, "bloqué : test", maintenant_iso, "12"), (3, "file", maintenant_iso, "13"),
+                 (4, "regroupé", maintenant_iso, "regroupé")])  # pas un brouillon : jamais demandé à Typefully
 con.execute("CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT)")
 con.execute("INSERT INTO resumes VALUES (date('now'), '21')")
 con.execute("CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT)")
