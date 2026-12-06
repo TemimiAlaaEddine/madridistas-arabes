@@ -1,7 +1,25 @@
 # Histoire du Real Madrid : saisons repères
 
-Repères pour les comparaisons et les analogies dans nos analyses (commandes `/script` et `/angles`), lus seulement quand une comparaison historique est utile. La saison en cours est dans `connaissance.md`.
+Repères pour les comparaisons et les analogies (`/joueur`, `/script`, `/angles` ; pas `/match` ni l'analyse automatique, à tester d'abord, choix de l'utilisateur du 2026-12-06). La saison en cours est dans `connaissance.md`.
 Étiquettes : FAIT = vérifié sur la source citée ou validé par l'utilisateur ; LECTURE = interprétation, à présenter comme telle.
+
+**Lecture ciblée** (coût, choix de l'utilisateur, 2026-12-06) : lis seulement ce début de fichier, jusqu'au titre « ## Ligue des champions depuis 1998 ». Une fiche de saison ne se lit que si une situation précise du match ou du joueur la rappelle : cherche son titre (Grep « ^## 2008-09 », par exemple) et lis cette fiche seule, jamais tout le fichier.
+
+## Mémoire de supporter (choix de l'utilisateur, 2026-12-06)
+- L'utilisateur suit le Real depuis 2002-2003, et ses textes le montrent. Quand elle éclaire le propos, une référence à un joueur ou à une situation de cette période (« يذكّرني بماكيليلي في زمن الغالاكتيكوس », « منذ ليلة الـ2-6 أمام برشلونة… »). Jamais forcée : une par texte au plus, plutôt une sur deux textes qu'une plaquée.
+- Elle sert la philosophie de l'utilisateur (`connaissance.md`, 2026-12-06) : des joueurs décisifs dans les moments clés, un entraîneur qui ajuste et met ses joueurs dans de meilleures conditions, un Real qui change de visage selon l'adversaire, la seule constante au sommet. Ton calme de « supporter qui analyse ».
+- Tirée de ce fichier seulement, jamais de mémoire. Un chiffre historique seulement s'il est marqué FAIT ; « d'après un résumé » se dit sans chiffre. La comparaison elle-même est un avis (LECTURE), dite comme tel.
+
+## Joueurs repères par poste, depuis 2002 (LECTURE)
+Pour comparer un joueur d'aujourd'hui à ceux que l'utilisateur a vus. Noms et périodes tirés des fiches de saison ; le parallèle est un avis (« يذكّرني بـ… »), jamais un fait.
+- Gardiens : Casillas (jusqu'en 2015, héros remplaçant de la finale 2002), Diego López (2013), Keylor Navas (2014-2019), Courtois (depuis 2018), Lunin (le remplaçant décisif de 2024).
+- Défense centrale : Hierro (jusqu'en 2003), Cannavaro (2006), Pepe (2007-), Ramos (2005-, capitaine, but à la 92'48" en finale 2014), Varane (2011-), Militão (2019-), Rüdiger (2022-), Huijsen (2025-).
+- Latéraux : Roberto Carlos (jusqu'en 2007) puis Marcelo (2007-2022) à gauche ; Salgado, puis Carvajal (dernier match en 2026) à droite ; Alexander-Arnold (2025-).
+- Milieu récupérateur : Makélélé (parti en 2003, et l'équilibre des Galácticos avec lui), Mahamadou Diarra (2006), Lassana Diarra (2008), Xabi Alonso (2009-2014), Casemiro (jusqu'en 2022), Tchouaméni (2022-).
+- Milieu créateur et métronome : Zidane (jusqu'en 2006, volée de la finale 2002), Özil (2010-), Modrić (2012-2025), Kroos (2014-2024), Güler (2023-), Bellingham (2023-).
+- Ailiers : Figo (jusqu'en 2005), Robinho (2005-2008), Robben (2007-2009), Di María (2010-2014), Bale, Vinícius (2018-), Rodrygo (2019-).
+- Avant-centres et buteurs : Ronaldo (2002-2007), Raúl (jusqu'en 2010), Van Nistelrooy (2006-), Higuaín, Cristiano (2009-2018), Benzema (2009-2023), Joselu (2023-24, doublé en fin de match contre le Bayern), Mbappé (2024-).
+- Entraîneurs qui ont ajusté au bon moment : Del Bosque (2002), Capello (Liga 2007), Ancelotti (Décima 2014, 2022, 2024, le caméléon), Zidane (trois Ligues des champions de suite, 2016-2018).
 
 ## Ligue des champions depuis 1998
 Neuf finales gagnées depuis 1998, sur un total de 15 Coupes d'Europe et Ligues des champions. Source : Wikipédia (pages de chaque finale, relues le 2026-11-20). Les minutes de but peuvent varier d'une minute selon les sources.
@@ -308,3 +326,117 @@ Sources : Wikipédia (saison 2023-24, finale 2024, phase finale LDC 2023-24), Co
 - Güler, de la saison blanche au pilier : arrivé en 2023, peu utilisé la première saison, prolongé jusqu'en 2032 en novembre 2026. L'exception rare d'un jeune qui perce sans prêt.
 - L'Atlético, seul bourreau : les deux seules défaites de 2023-24 sont contre lui, et l'une des deux défaites de 2026-27 aussi (1-2 en septembre).
 - L'après-Kroos : le métronome est parti en 2024 ; en 2026, Bernardo tient ce rôle (62 passes par match).
+
+# Les autres saisons, de 2002-03 à 2025-26 (fiches courtes)
+Les saisons que l'utilisateur a vécues en supporter (depuis 2002-2003) sans Ligue des champions gagnée. Sources : Wikipédia EN, page de chaque saison (infobox et introduction lues mot à mot, le reste d'après un résumé), relues le 2026-12-06. FAIT = infobox ou introduction ; « d'après un résumé » = moins sûr, à ne pas chiffrer dans un tweet sans revérifier.
+
+## 2002-03 : Ronaldo arrive, Liga, Del Bosque renvoyé (Vicente del Bosque)
+- Ronaldo arrive de l'Inter (45 M€), Cambiasso de River Plate (FAIT). Effectif : Casillas, Roberto Carlos, Hierro (capitaine), Raúl, Zidane, Figo, Ronaldo, Morientes, McManaman (FAIT).
+- Champion d'Espagne avec 78 points, titre acquis par un 3-1 contre l'Athletic au dernier match ; Ronaldo 23 buts en Liga, 30 en tout (FAIT). Supercoupe d'Europe et Coupe intercontinentale 2002 gagnées (FAIT).
+- Éliminé par la Juventus en demi-finale de LDC ; Coupe du Roi : 0-4 à Majorque en quarts (1-5 au total) (FAIT ; score de Majorque d'après un résumé).
+- Del Bosque renvoyé juste après le titre, faute de nouveau contrat ; Queiroz le remplace (FAIT).
+
+## 2003-04 : Beckham arrive, Makélélé part (Carlos Queiroz)
+- Beckham arrive de Manchester United (35 M€) ; Makélélé part à Chelsea (16 M€), Hierro et McManaman en fin de contrat, Morientes prêté à Monaco en hiver (FAIT).
+- Premier à la mi-saison, puis cinq défaites lors des cinq derniers matchs de Liga : 4e avec 70 points ; dernier match perdu 1-4 contre la Real Sociedad au Bernabéu (FAIT ; dernier score d'après un résumé).
+- Finale de la Coupe du Roi perdue 2-3 a.p. contre Saragosse ; éliminé en quarts de LDC par Monaco (avec Morientes, prêté par le Real) aux buts à l'extérieur ; Supercoupe d'Espagne gagnée contre Majorque (FAIT).
+- Ronaldo 24 buts en Liga, 31 en tout (FAIT).
+
+## 2004-05 : trois entraîneurs, aucun titre (Camacho, García Remón, Luxemburgo)
+- Camacho jusqu'au 20 septembre 2004, García Remón jusqu'au 30 décembre, puis Vanderlei Luxemburgo (FAIT).
+- Arrivées : Samuel (Roma, 24 M€), Woodgate (Newcastle, 20 M€), Owen (Liverpool, 12 M€), Gravesen (d'après un résumé).
+- 2e en Liga avec 80 points, derrière le Barça (84) ; LDC : éliminé par la Juventus en huitièmes (1-0, puis 0-2 a.p. à Turin) ; première saison sans titre depuis 1995-96 (FAIT pour le classement et la saison blanche).
+- Ronaldo 21 buts en Liga, 24 en tout (FAIT).
+
+## 2005-06 : Sergio Ramos arrive, Florentino démissionne (Luxemburgo, puis López Caro)
+- Florentino Pérez président jusqu'au 27 février 2006, puis Fernando Martín, puis Luis Gómez-Montejano ; Luxemburgo jusqu'au 5 décembre 2005, puis Juan Ramón López Caro (FAIT).
+- Arrivées : Sergio Ramos (Séville, 27 M€), Robinho (Santos, 25 M€), Júlio Baptista (Séville, 20 M€), Cassano en hiver ; départs : Figo (Inter, libre), Owen, Samuel, Solari (FAIT).
+- 2e en Liga (70 points), Barça champion (82) ; Coupe du Roi : 1-6 à Saragosse en demi-finale aller, 4-0 au retour, éliminé ; LDC : Arsenal en huitièmes ; deuxième saison de suite sans titre (FAIT ; scores de Saragosse et d'Arsenal d'après un résumé).
+- Ronaldo meilleur buteur avec 14 buts en Liga seulement (FAIT).
+
+## 2006-07 : la Liga de Capello (Fabio Capello)
+- Ramón Calderón président. Arrivées : Cannavaro et Emerson (Juventus), Van Nistelrooy (Manchester United), Mahamadou Diarra, Gago, Higuaín, Marcelo ; Zidane a pris sa retraite, Ronaldo part à Milan (FAIT pour Cannavaro et Emerson ; le reste d'après un résumé).
+- Champion avec 76 points, titre acquis au dernier match par un 3-1 contre Majorque ; Van Nistelrooy 25 buts en Liga, 33 en tout (FAIT).
+- Capello renvoyé peu après le titre, reproche fait à son jeu défensif et à la mise à l'écart de Beckham et Ronaldo ; Schuster arrive de Getafe (FAIT).
+- LDC : éliminé par le Bayern en huitièmes ; Clásico 3-3 au Camp Nou en mars 2007 avec un doublé de Messi (FAIT pour le Bayern ; Clásico d'après un résumé).
+
+## 2007-08 : le doublé en Liga (Bernd Schuster)
+- Arrivées : Robben, Pepe, Sneijder, Drenthe, Heinze, Saviola, Metzelder ; départs : Roberto Carlos (Fenerbahçe), Beckham (LA Galaxy) (d'après un résumé).
+- Champion avec 85 points, devant Villarreal (77) et le Barça, 3e avec 67 ; Raúl meilleur buteur : 18 buts en Liga, 23 en tout (FAIT pour les points et Raúl ; le classement des autres d'après un résumé).
+- LDC : éliminé en huitièmes (FAIT, adversaire non lu).
+
+## 2008-09 : le 2-6 (Schuster, puis Juande Ramos)
+- Vicente Boluda président ; Schuster jusqu'au 9 décembre 2008, puis Juande Ramos (FAIT).
+- Arrivées : Van der Vaart, Huntelaar, Lassana Diarra ; Robinho part à Manchester City (42 M€) (d'après un résumé).
+- 2e en Liga (78 points), Barça champion (87). Plus lourdes défaites : 2-6 contre le Barça au Bernabéu (2 mai 2009) et 0-4 à Liverpool en huitièmes de LDC ; Coupe du Roi perdue contre le Real Unión (Segunda B) ; Supercoupe d'Espagne gagnée (FAIT pour le classement, les deux défaites et la Supercoupe ; Real Unión d'après un résumé).
+- Higuaín et Raúl 24 buts chacun en tout (FAIT).
+
+## 2009-10 : le retour de Florentino, Cristiano arrive (Manuel Pellegrini)
+- Florentino Pérez de retour. Arrivées : Cristiano Ronaldo (94 M€), Kaká (65 M€), Benzema (35 M€), Albiol, Arbeloa (FAIT) ; Xabi Alonso (d'après un résumé). Départs : Robben, Sneijder, Huntelaar (d'après un résumé).
+- 2e avec 96 points, record du club à l'époque, et 102 buts en Liga ; le Barça est champion (99, d'après un résumé) (FAIT pour 96 points et 102 buts).
+- Éliminé par l'Alcorcón (Segunda B) en Coupe du Roi : 0-4 au match aller, l'« Alcorconazo » ; éliminé par Lyon en huitièmes de LDC (FAIT).
+- Higuaín 27 buts en Liga ; Cristiano 33 en tout malgré sept semaines de blessure (FAIT).
+
+## 2010-11 : Mourinho et la Coupe contre le Barça (José Mourinho)
+- Raúl part à Schalke, Guti à Beşiktaş (FAIT) ; arrivées : Carvalho (FAIT), Di María, Özil, Khedira (d'après un résumé).
+- Coupe du Roi gagnée 1-0 a.p. contre le Barça le 20 avril 2011, premier titre de la deuxième ère des Galácticos ; quatre Clásicos en 18 jours (FAIT).
+- 2e en Liga avec 92 points, à quatre points du Barça ; défaite 0-5 au Camp Nou (FAIT).
+- Éliminé par le Barça en demi-finale de LDC : expulsion de Pepe à l'aller (61e), Mourinho expulsé et suspendu pour le retour (FAIT).
+- Cristiano 40 buts en Liga, record, Soulier d'or ; 53 en tout (FAIT).
+
+## 2011-12 : la Liga des records, 100 points (José Mourinho)
+- Arrivées : Varane (Lens), Coentrão (Benfica, 30 M€), Şahin, Callejón, Altıntop (FAIT).
+- Champion avec 100 points et 121 buts, records de la Liga ; 32 victoires, +89 de différence de buts (FAIT).
+- LDC : éliminé en demi-finale par le Bayern aux tirs au but (3-3 au total) ; Coupe du Roi : Barça en quarts (3-4 au total) ; Supercoupe perdue contre le Barça (FAIT).
+- Cristiano 46 buts en Liga, 60 en tout, record du club sur une saison ; premier à marquer contre les 19 adversaires d'une saison (FAIT).
+
+## 2012-13 : Modrić arrive, Mourinho part (José Mourinho)
+- Modrić arrive de Tottenham (environ 33 M£) (FAIT) ; Diego López arrive de Séville (d'après un résumé).
+- 2e en Liga avec 85 points ; Supercoupe d'Espagne gagnée contre le Barça (buts à l'extérieur) (FAIT).
+- Coupe du Roi : Barça battu en demi-finale (3-1 au Camp Nou), puis finale perdue 1-2 a.p. contre l'Atlético (FAIT).
+- Éliminé par Dortmund en demi-finale de LDC (3-4 au total, 1-4 à Dortmund) (FAIT). Mourinho part en fin de saison « d'un commun accord » (FAIT).
+- Cristiano 34 buts en Liga, 55 en tout (FAIT).
+
+## 2014-15 : Kroos et James, 22 victoires de suite (Carlo Ancelotti)
+- Arrivées : Kroos (Bayern, 25-30 M€), James Rodríguez (Monaco, 75 M€), Keylor Navas (Levante) ; départs : Di María (Manchester United, 75 M€), Xabi Alonso (Bayern), Morata (Juventus) ; Zidane prend la Castilla (FAIT).
+- 22 victoires de suite, record espagnol, interrompu à Valence (1-2) en janvier ; Supercoupe d'Europe (2-0 contre Séville, doublé de Cristiano) et Coupe du monde des clubs (2-0 contre San Lorenzo) (FAIT).
+- 2e en Liga (92 points) ; éliminé par la Juventus en demi-finale de LDC (2-3 au total) ; défaite 0-4 au Calderón en février (FAIT pour la LDC ; les autres d'après un résumé). Dernière saison de Casillas ; Ancelotti renvoyé (FAIT).
+- Cristiano 48 buts en Liga, 61 en tout, record du club (FAIT).
+
+## 2018-19 : l'après-Cristiano, trois entraîneurs (Lopetegui, Solari, Zidane)
+- Cristiano part à la Juventus (117 M€) (FAIT). Arrivées : Courtois, Vinícius, Odriozola, Lunin ; Valverde promu de la Castilla (FAIT pour Lunin et Courtois ; le reste d'après un résumé).
+- Lopetegui renvoyé le 29 octobre 2018 après un 1-5 au Camp Nou ; Solari jusqu'au 11 mars 2019 ; retour de Zidane (FAIT).
+- 3e en Liga avec 68 points, pire total depuis 2001-02 ; éliminé par l'Ajax en huitièmes de LDC (2-1 à Amsterdam, puis 1-4 au Bernabéu) ; Barça en demi-finale de Coupe (FAIT). Saison décrite comme l'une des pires de l'histoire moderne du club (FAIT).
+- Coupe du monde des clubs gagnée (triplé de Bale contre Kashima en demi-finale) ; Benzema 21 buts en Liga, 30 en tout (FAIT).
+
+## 2019-20 : la Liga du confinement (Zinedine Zidane)
+- Arrivées : Hazard, Jović, Mendy, Militão, Rodrygo (FAIT pour Jović et Mendy ; le reste d'après un résumé).
+- 34e Liga, acquise le 16 juillet 2020 (2-1 contre Villarreal), à huis clos au stade Alfredo Di Stéfano après l'arrêt de mars pour le COVID-19 (FAIT).
+- Supercoupe d'Espagne gagnée aux tirs au but contre l'Atlético (0-0, 4-1) ; éliminé par Manchester City en huitièmes de LDC (1-2, 1-2) (FAIT).
+- Benzema 21 buts en Liga, 27 en tout (FAIT).
+
+## 2020-21 : saison blanche, l'Alcoyano (Zinedine Zidane)
+- Saison entière au Di Stéfano, Bernabéu en travaux (FAIT).
+- Éliminé 1-2 a.p. par l'Alcoyano (troisième division) en Coupe du Roi ; Athletic en demi-finale de Supercoupe (FAIT).
+- 2e en Liga, l'Atlético champion au dernier match ; LDC : Atalanta, Liverpool, puis Chelsea en demi-finale (1-1, 0-2) ; deux Clásicos gagnés (3-1 au Camp Nou, 2-1) ; première saison sans titre depuis 2009-10 (FAIT).
+- Benzema 23 buts en Liga, 30 en tout (FAIT).
+
+## 2022-23 : Coupe et Mondial des clubs, la claque de City (Carlo Ancelotti)
+- Arrivées : Rüdiger (libre), Tchouaméni (Monaco) ; départs : Casemiro (Manchester United), Marcelo, Isco, Bale (FAIT).
+- Supercoupe d'Europe (2-0 contre Francfort) ; Coupe du monde des clubs, cinquième titre record (FAIT) ; Coupe du Roi gagnée 2-1 contre Osasuna (FAIT), après un 4-0 au Camp Nou en demi-finale avec un triplé de Benzema (d'après un résumé).
+- LDC : 5-2 à Anfield après avoir été mené 0-2, puis demi-finale perdue contre Manchester City (1-1, 0-4) (d'après un résumé ; le 0-4 est FAIT).
+- 2e en Liga ; Benzema 19 buts en Liga, 31 en tout, dernière saison au club (FAIT pour les buts).
+
+## 2024-25 : Mbappé arrive, quatre défaites contre le Barça (Carlo Ancelotti)
+- Mbappé arrive libre du PSG, Endrick de Palmeiras ; Kroos à la retraite, Nacho et Joselu partent (FAIT).
+- Supercoupe d'Europe (2-0 contre l'Atalanta) et Coupe intercontinentale (3-0 contre Pachuca) (FAIT).
+- Série de 42 matchs sans défaite en Liga arrêtée par un 0-4 contre le Barça (26 octobre 2024) ; finale de Supercoupe perdue 2-5 contre le Barça ; finale de Coupe perdue 2-3 a.p. contre le Barça (FAIT pour les deux premiers ; finale de Coupe d'après un résumé).
+- LDC : Manchester City battu en barrages, Atlético aux tirs au but, puis Arsenal en quarts (0-3, 1-2) (d'après un résumé).
+- Mbappé 31 buts en Liga, 44 en tout (FAIT). Ancelotti part fin mai 2025, Xabi Alonso arrive (FAIT).
+
+## 2025-26 : Alonso, puis Arbeloa, aucun titre
+- Arrivées : Huijsen, Alexander-Arnold, Mastantuono, Carreras ; Modrić part à Milan, Lucas Vázquez à Leverkusen (FAIT).
+- Défaite 2-5 au Metropolitano (27 septembre 2025) ; Clásico gagné 2-1 au Bernabéu (26 octobre 2025), fin de quatre défaites de suite contre le Barça (FAIT).
+- Xabi Alonso part le 12 janvier 2026, au lendemain d'une finale de Supercoupe perdue 2-3 contre le Barça ; Arbeloa le remplace et perd son premier match 2-3 contre l'Albacete (Segunda) en Coupe (FAIT).
+- LDC : triplé de Valverde contre Manchester City (3-0, puis 2-1), éliminé par le Bayern en quarts (1-2, 3-4) (FAIT).
+- 2e en Liga ; titre du Barça confirmé par un 2-0 au Camp Nou le 10 mai 2026, première saison blanche depuis 2020-21 ; dernier match de Carvajal et Alaba contre l'Athletic (4-2) (FAIT). Mbappé 25 buts en Liga, 42 en tout (FAIT).
