@@ -150,6 +150,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T23','sonnet',5,24088,3046);
 INSERT INTO "appels_claude" VALUES('2026-12-06T00','sonnet',1,4118,62);
 INSERT INTO "appels_claude" VALUES('2026-12-06T01','sonnet',3,21677,216);
 INSERT INTO "appels_claude" VALUES('2026-12-06T03','sonnet',4,20923,509);
+INSERT INTO "appels_claude" VALUES('2026-12-06T05','sonnet',3,17825,124);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14573,6 +14574,7 @@ INSERT INTO "creneaux" VALUES('2026-12-05 16h (2 h)','2026-12-05T15:16:14','PRE_
 INSERT INTO "creneaux" VALUES('2026-12-05 18h (2 h)','2026-12-05T17:01:49','PRE_MATCH_24H',688,0,7,1,1);
 INSERT INTO "creneaux" VALUES('2026-12-05 20h (2 h)','2026-12-05T19:01:43','PRE_MATCH_24H',687,0,4,0,0);
 INSERT INTO "creneaux" VALUES('2026-12-05 22h (2 h)','2026-12-05T21:01:29','PRE_MATCH_24H',687,0,2,0,0);
+INSERT INTO "creneaux" VALUES('2026-12-06 06h (2 h)','2026-12-06T05:01:35','PRE_MATCH_24H',690,0,20,0,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER);
@@ -15508,6 +15510,7 @@ INSERT INTO "decisions" VALUES(929,'2026-12-06T03:07:47','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(930,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-real-madrid-de-laliga-ea-sports-f202612-n/','AS','Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(931,'2026-12-06T03:07:47','PRE_MATCH_24H','https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','AS','Un miniderbi ahogado en niebla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(932,'2026-12-06T03:21:25','PRE_MATCH_24H','https://as.com/futbol/bellingham-vuelve-a-ser-el-centro-de-todo-f202612-n/','AS','Bellingham vuelve a ser el centro de todo','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(933,'2026-12-06T05:01:34','PRE_MATCH_24H','https://www.vi.nl/pro/toen-psv-icoon-van-der-kuijlen-niet-wilde-wachten-op-real-madrid','Voetbal International','Toen PSV-icoon Van der Kuijlen niet wilde wachten op Real Madrid','info',0,1,0,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -15620,6 +15623,8 @@ INSERT INTO "faits" VALUES(96,1235,'2026-12-04T10:56:38','Federico Valverde a pr
 INSERT INTO "faits" VALUES(97,1237,'2026-12-04T11:12:10','Le 4 décembre 2026, le Real Madrid a officialisé la prolongation de contrat de Valverde jusqu''au 30 juin 2031.');
 INSERT INTO "faits" VALUES(98,1271,'2026-12-05T17:21:24','Yan Diomande a été élu meilleur jeune joueur d''Afrique en 2026.');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
+CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
+INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -16507,6 +16512,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1497e91c202fc1dc308b29','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b149a151c202fc1dc321c46','https://twitter.com/ElMadridistAlaa/status/2129352946756227189','2026-12-05T23:11:19');
 INSERT INTO "liens_x" VALUES('buffer:6b149efc8f3fff7d729cc9f3','https://twitter.com/ElMadridistAlaa/status/2129358212570677258','2026-12-05T23:32:15');
 INSERT INTO "liens_x" VALUES('buffer:6b14d18bb4760ec00e3daa77','https://twitter.com/ElMadridistAlaa/status/2129412497362874379','2026-12-06T03:07:57');
+INSERT INTO "liens_x" VALUES('buffer:6b14ec37917a597feb8c9ce1','https://twitter.com/ElMadridistAlaa/status/2129441132501196929','2026-12-06T05:01:44');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -43533,4 +43539,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-a
 INSERT INTO "vus" VALUES('https://as.com/futbol/un-miniderbi-ahogado-en-niebla-f202612-n/','Un miniderbi ahogado en niebla','2026-12-06T03:07:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','12 futbolistas que jugaron en el Athletic Club y en el Real Madrid','2026-12-06T03:07:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/bellingham-vuelve-a-ser-el-centro-de-todo-f202612-n/','Bellingham vuelve a ser el centro de todo','2026-12-06T03:21:25');
+INSERT INTO "vus" VALUES('https://www.vi.nl/pro/toen-psv-icoon-van-der-kuijlen-niet-wilde-wachten-op-real-madrid','Toen PSV-icoon Van der Kuijlen niet wilde wachten op Real Madrid','2026-12-06T05:01:39');
 COMMIT;
