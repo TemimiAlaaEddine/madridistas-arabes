@@ -1,7 +1,7 @@
 """Threads X (déposés dans Typefully) et publications sur la Page Facebook.
 
-Le texte vient de l'article du site (déjà un résumé commenté), le dernier tweet crédite le journaliste et le
-journal avec le lien de la source (X affiche alors la carte de l'article, avec sa photo principale).
+Le texte vient de l'article du site (déjà un résumé commenté) ; le média est cité en ligne 1, sans réponse avec le lien
+de la source (supprimée le 6 déc.).
 Réglages : clés dans secrets.json sur le PC (variables d'environnement sur GitHub), "max_threads" dans config.json (threads et publications au plus par passage).
 """
 import base64
@@ -75,12 +75,6 @@ def reglage(cle):
     return os.environ.get(cle.upper()) or local.get(cle) or CONFIG.get(cle)
 
 
-def credit(a):
-    nom = a["auteur_ar"] or a["auteur"]
-    signe = f"✍️ {nom} | {a['journal']}" if nom else f"📰 {a['journal']}"
-    return f"{signe}\n🔗 المصدر: {a['lien']}"
-
-
 LIGNE_TAGS = re.compile(r"(#\w+\s*)+")
 
 
@@ -96,13 +90,13 @@ def tags_a_la_fin(texte):
 
 
 def preparer(a, tweet):
-    """(tweet, réponse) d'un article : le tweet long écrit par Claude, hashtags à la fin, et le crédit (avec le lien) publié
-    en réponse, qui peut être retiré à l'envoi et ajouté à la main. Conférence de presse et liste : pas de source, donc pas
-    de crédit (réponse None). None si le tweet est vide, n'est pas un texte ou est trop long pour X."""
+    """(tweet, None) d'un article : le tweet long écrit par Claude, hashtags à la fin. Plus de réponse avec le crédit et le
+    lien de la source, jugée inutile (6 déc.) : le média reste cité en ligne 1. None si le tweet est vide, n'est pas un
+    texte ou est trop long pour X."""
     tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
-    if not tweet or longueur(tweet) > LIMITE_LONG or longueur(credit(a)) > LIMITE:
+    if not tweet or longueur(tweet) > LIMITE_LONG:
         return None
-    return tweet, None if est_conference(tweet) or est_liste(tweet) else credit(a)
+    return tweet, None
 
 
 def enregistrer_post(con, article_id, a, tweet):
@@ -171,7 +165,7 @@ def convoques(tweet):
 
 
 def connexion_posts(con):
-    """Table posts : un tweet long par article et sa réponse (crédit avec le lien). typefully : id du brouillon ; envoye :
+    """Table posts : un tweet long par article ; reponse : ancien crédit avec le lien, vide depuis le 6 déc. typefully : id du brouillon ; envoye :
     heure d'envoi (plafond de publications immédiates par heure)."""
     con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT,"
                 " date TEXT, typefully TEXT, envoye TEXT)")
@@ -1001,8 +995,8 @@ def typefully_image(nom, contenu):
 
 
 def publication_immediate(tweet, reponse):
-    """X refuse la publication immédiate d'un post qui contient un lien (403 de Typefully) : la réponse (crédit + lien de la
-    source) est retirée, l'auteur l'ajoute à la main sur X. Retourne (textes, quand) ; si le tweet lui-même a un lien, tout
+    """X refuse la publication immédiate d'un post qui contient un lien (403 de Typefully) : une éventuelle réponse est retirée
+    (plus de réponse avec le lien depuis le 6 déc.). Retourne (textes, quand) ; si le tweet lui-même a un lien, tout
     part 2 minutes plus tard."""
     if URL.search(tweet):
         return [x for x in (tweet, reponse) if x], (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds")
@@ -1062,8 +1056,7 @@ def heure_opinion(con):
 
 
 def vers_typefully(con, couvertures, dossier_couv):
-    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture) et le crédit en
-    réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
+    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture), sans réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
     "next-free-slot" dans config.json, sinon en brouillons à publier à la main."""
     connexion_posts(con)
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
@@ -1153,7 +1146,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                     medias = [m for m in [terrain and typefully_image(terrain.name, terrain.read_bytes())] if m]
                 else:
                     medias = medias_thread(t, couvertures, dossier_couv)
-                posts = [{"text": x} for x in textes]  # le crédit part en réponse au tweet
+                posts = [{"text": x} for x in textes]
                 if medias:
                     posts[0]["media_ids"] = medias
                 titre = (f"⛔ {', '.join(motifs)} | " if motifs else "") + t["titre"]

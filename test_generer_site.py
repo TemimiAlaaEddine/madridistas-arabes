@@ -135,7 +135,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert g.deja_publies(db) == ["Lizarazu recadre Mbappé"]
 print("OK directs et doublons d'opinion")
 
-# threads X : longueur comptée comme X, un seul tweet long + le crédit (lien) en réponse, refusé au-delà du tweet long
+# threads X : longueur comptée comme X, un seul tweet long sans réponse (ni crédit ni lien), refusé au-delà du tweet long
 import sqlite3
 import threads as t
 TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remplacent sans la remettre
@@ -146,8 +146,7 @@ _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni d
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
 tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
-assert tw == "فكرة أولى\n\nفكرة ثانية" and "خوانما كاستانيو | Marca" in rep and "https://marca.com/a" in rep
-assert not t.URL.search(tw)  # le lien seulement dans la réponse
+assert tw == "فكرة أولى\n\nفكرة ثانية" and rep is None  # plus de réponse avec le lien (6 déc.)
 assert t.preparer(art, "🔄 ميركاتو | ماركا | أ\n\nتفصيل\n#مبابي #ريال_مدريد\n\nب #هاشتاغ_داخل_الجملة\n\nج")[0] == \
     "🔄 ميركاتو | ماركا | أ\n\nتفصيل\n\nب #هاشتاغ_داخل_الجملة\n\nج\n\n#مبابي #ريال_مدريد", "tags à la fin du tweet long"
 assert t.tags_a_la_fin("أ\n\n#ريال_مدريد\n\nب\n#ريال_مدريد") == "أ\n\nب\n\n#ريال_مدريد" and t.tags_a_la_fin("أ") == "أ"
@@ -509,7 +508,7 @@ with tempfile.TemporaryDirectory() as tmp:
                   [{"lien": "https://ex.com/w", "titre": "T", "auteur": "X", "source": "AS", "pays": "es"}], db)
     con = sqlite3.connect(db)
     tw, rep = con.execute("SELECT tweet, reponse FROM posts").fetchone()
-    assert tw == "خبر" and "https://ex.com/w" in rep and "كاتب | AS" in rep
+    assert tw == "خبر" and rep is None  # plus de réponse avec le lien (6 déc.)
     con.close()
 print("OK économies Claude")
 # même info, sources en langues différentes : titre arabe quasi identique -> écarté (cas réel : fils de Casillas, 0,91)
@@ -670,7 +669,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (chemin, corps), = appels
     posts = corps["platforms"]["x"]["posts"]
     assert corps["publish_at"] == "next-free-slot"  # file d'attente : publié seul au prochain créneau
-    assert chemin == "drafts" and corps["draft_title"] == "جديد" and posts[0]["media_ids"] == ["article-2-0.jpg"] and len(posts) == 2
+    assert chemin == "drafts" and corps["draft_title"] == "جديد" and posts[0]["media_ids"] == ["article-2-0.jpg"] and len(posts) == 1
     assert dict(con.execute("SELECT article_id, typefully FROM posts").fetchall()) == {1: "avant", 2: "77"}
     # photo de l'article refusée (pas une image, trop lourde, 403) : la couverture à la place
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
@@ -1358,9 +1357,7 @@ with tempfile.TemporaryDirectory() as d:
                   [{"lien": "https://ser.com/x", "titre": "T", "auteur": "Redacción", "source": "Cadena SER", "pays": "es"}], db)
     con = g.connexion(db)
     assert tuple(con.execute("SELECT auteur, auteur_ar FROM articles").fetchone()) == ("", "")
-    (reponse,) = con.execute("SELECT reponse FROM posts").fetchone()
     con.close()
-    assert "📰 Cadena SER" in reponse and "وكالات" not in reponse
 print("OK auteur = une personne, sinon le journal")
 
 # nom arabe : celui de l'auteur du flux ; si Claude a renvoyé un autre nom latin, son arabe n'est pas repris
