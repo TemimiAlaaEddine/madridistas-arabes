@@ -43,7 +43,7 @@ vrai_recente = c.conference_recente
 c.conference_recente = lambda utc: False  # aucune conférence publiée depuis 30 h (testé plus bas)
 import calendrier
 vrai_actif = calendrier.direct_actif
-calendrier.direct_actif = lambda w="": False
+calendrier.direct_actif = lambda w="", inconnu=False: False
 import tempfile
 from pathlib import Path
 _tmp = tempfile.TemporaryDirectory()
@@ -114,6 +114,20 @@ try:
     assert c.a_lancer(T0, page="") == "auto", "5 déc. : un tweet hérité du passage principal ne bloque ni la journée ni 6 h"
     c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "tweets": [], "fini": False}]
     assert c.a_lancer(T0, page="") == "auto", "run annulé (« fini: false », workflow arrêté) : ne bloque plus 6 h"
+    calendrier.direct_actif = lambda w="", inconnu=False: inconnu  # gh illisible
+    assert c.a_lancer(T0, page="") == "", "gh illisible, session pas finie : pas de 2e direct (il republierait les réponses)"
+    calendrier.direct_actif = lambda w="", inconnu=False: False
+    # match européen à l'extérieur (Arsenal, 9 déc.) : conférence au stade la veille, heure tirée du coup d'envoi (- 26 h)
+    c.lire_etat, _decl = (lambda: []), c.declarations
+    c.declarations = lambda j, depuis: []
+    _ars = {"match": "Arsenal vs Real Madrid", "debut": "2026-12-09T20:00:00", "heure_fixee": True, "competition": "Champions League"}
+    calendrier.FICHIER.write_text(json.dumps([_ars]), encoding="utf-8")
+    assert c.a_lancer(datetime(2026, 12, 8, 16, 40), page="") == "auto 2026-12-08T18:00:00", "lancé 1 h 30 avant l'heure retenue"
+    assert c.a_lancer(datetime(2026, 12, 8, 16, 20), page="") == "", "trop tôt"
+    calendrier.FICHIER.write_text(json.dumps([dict(_ars, match="Real Madrid vs Arsenal")]), encoding="utf-8")
+    assert c.a_lancer(datetime(2026, 12, 8, 16, 40), page="") == "", "à domicile : le calendrier du club (Valdebebas) suffit"
+    calendrier.FICHIER.write_text("[]", encoding="utf-8")
+    c.declarations = _decl
     c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "fini": True}]
     assert c.session_recente(T0)["journal"] == "AS" and not c.en_direct(T0)
     c.lire_etat = lambda: [{"journal": None, "debut": (T0 - timedelta(hours=1)).isoformat(), "liens": [], "fini": False}]
@@ -211,6 +225,20 @@ try:
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=T0)
     assert (horloge[0] - T0) == c.ATTENTE and s["tweets"] == ["🎙️ مؤتمر مورينيو | «0»"] and not c.propres(s), s
     c.deja_publies = lambda depuis: ([], [])
+    # relance (bouton, 2e direct lancé derrière le 1er) : ce que la session précédente a tweeté ne repart pas ; ses tweets
+    # servent aux doublons sans lancer les 15 min de silence ni compter comme publiés par ce direct
+    horloge[0], _le = T0, c.lire_etat
+    c.lire_etat = lambda: [{"journal": "AS", "debut": (T0 - timedelta(minutes=50)).isoformat(), "liens": ["a-r"], "vus": ["a-r", "a-hors"],
+                            "tweets": ["🎙️ ancien"], "fini": True, "sources": ["k"]},
+                           {"journal": None, "debut": (T0 - timedelta(hours=8)).isoformat(), "liens": ["a-vieux"], "tweets": ["🎙️ hier"], "fini": True}]
+    c.declarations = lambda j, depuis: [(T0, "Mourinho: «r»", "a-r", ""), (T0, "Mourinho: «h»", "a-hors", "")] if j == "AS" else []
+    generer_site.texte_complet = lambda it: "نص"
+    c.tweet = lambda titre, texte, deja, suite=False: "DOUBLON" if f"🎙️ {titre[10:]}" in deja else f"🎙️ {titre[10:]}"
+    with contextlib.redirect_stdout(_io.StringIO()):
+        s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=T0)
+    c.lire_etat = _le
+    assert s["tweets"] == ["🎙️ ancien", "🎙️ «h»"] and c.propres(s) == ["🎙️ «h»"] and s["sources"] == ["k"], s
+    assert "a-vieux" not in s["liens"], "session d'il y a 8 h : une autre conférence"
     # réponse ratée (Claude ou Typefully en échec) : retentée une fois à la minute suivante, puis notée ratée
     from commun import ErreurClaude
     generer_site.texte_complet = lambda it: "نص"
@@ -546,7 +574,7 @@ try:
     _cal = ('"dateTime":"2026-11-23T10:30:00.000Z","dateTxt":null,"eventLocation":"Ciudad Real Madrid",'
             '"tv":{"html":"\\u003Cp>Rueda de prensa: sí, después del entrenamiento.\\u003C/p>"}')
     _etat, c.lire_etat = c.lire_etat, lambda: []
-    _actif, calendrier.direct_actif = calendrier.direct_actif, lambda w="": False
+    _actif, calendrier.direct_actif = calendrier.direct_actif, lambda w="", inconnu=False: False
     try:
         assert c.a_lancer(datetime(2026, 11, 23, 9, 30), page=_cal) == "auto 2026-11-23T12:00:00", "heure de la conférence"
         commun.lire_page = lambda u: '<a href="https://as.com/futbol/rueda-de-prensa-x-d/">' if u == c.LISTE_AS else _d27
@@ -603,7 +631,7 @@ t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (la
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
 t.reglage = lambda cle: "k"
 t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1
-calendrier.direct_actif = lambda w="": False
+calendrier.direct_actif = lambda w="", inconnu=False: False
 try:
     c.session_recente = lambda utc=None: {"journal": "Marca", "liens": ["m1"], "fini": False}
     c.en_direct = lambda utc=None: True
@@ -619,13 +647,13 @@ try:
     # workflow lancé mais conference.json pas encore là : les articles de conférence de Marca/AS attendent le direct, les
     # autres nouvelles partent (la conférence n'a pas forcément commencé)
     con.execute("UPDATE posts SET typefully = NULL, statut = 'a_envoyer'")
-    c.session_recente, calendrier.direct_actif = (lambda utc=None: None), (lambda w="": True)
+    c.session_recente, calendrier.direct_actif = (lambda utc=None: None), (lambda w="", inconnu=False: True)
     assert t.vers_typefully(con, {}, None) == 1
     assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {4}
     con.execute("UPDATE posts SET typefully = NULL, statut = 'a_envoyer'")
     # attente de la conférence (avant-match) : Marca/AS laissés au direct, les autres nouvelles partent ; un article jugé
     # hors conférence par le direct (interview télé) part aussi par le passage normal
-    calendrier.direct_actif = lambda w="": True  # le workflow tourne, mais conference.json dit « en attente » : pas de rétention
+    calendrier.direct_actif = lambda w="", inconnu=False: True  # le workflow tourne, mais conference.json dit « en attente » : pas de rétention
     c.session_recente = lambda utc=None: {"journal": None, "liens": [], "vus": ["a1"], "fini": False}
     c.en_direct = lambda utc=None: False
     t.vers_typefully(con, {}, None)
@@ -637,7 +665,7 @@ try:
     con.execute("INSERT INTO articles VALUES (5, 'actus', 'conference', 'Marca', 'https://www.marca.com/x-directo.html#link-2', 't', NULL, NULL)")
     con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (5, ?, 'a_envoyer', '2026-11-23T12:00:00')",
                 ("🎙️ مؤتمر مورينيو | «ركلة الجزاء صعبة من مقاعد البدلاء»\n\n(ماركا)",))
-    calendrier.direct_actif = lambda w="": False
+    calendrier.direct_actif = lambda w="", inconnu=False: False
     c.session_recente = lambda utc=None: {"journal": "AS", "liens": [], "fini": False}
     c.en_direct = lambda utc=None: True
     t.vers_typefully(con, {}, None)

@@ -534,6 +534,24 @@ def heure_annoncee_as(utc):
     return None
 
 
+# match européen à l'extérieur (Arsenal le 9 déc.) : conférence au stade la veille, en général à l'heure du coup d'envoi ou un
+# peu avant ; heure retenue 26 h avant le coup d'envoi : lancé 27 h 30 avant, attente jusqu'à 23 h 30 avant (+ 2 h 30)
+# shortcut: règle UEFA générale, pas l'heure réelle ; l'heure annoncée par le direct d'AS la remplace quand elle existe
+EUROPE_AVANT = timedelta(hours=26)
+
+
+def conferences_europe():
+    """Heures (UTC) retenues pour les conférences d'avant-match des matchs européens du Real à l'extérieur (matchs.json)."""
+    from calendrier import lire_matchs
+    try:
+        matchs = lire_matchs()
+    except (OSError, ValueError):
+        return []
+    return [datetime.fromisoformat(m["debut"]) - EUROPE_AVANT for m in matchs
+            if m.get("heure_fixee") and "champions" in plat(m.get("competition") or "")
+            and not m["match"].strip().startswith("Real Madrid")]
+
+
 def a_lancer(utc=None, page=None):
     """Ce que le direct doit faire maintenant (le journal est toujours choisi à la première vraie déclaration) :
     "auto <heure UTC>" : conférence d'avant-match annoncée, entraînement dans moins de 1 h 30 (surveillé dès le lancement ;
@@ -542,13 +560,17 @@ def a_lancer(utc=None, page=None):
     "auto" : une déclaration vient de paraître (après un match : seulement si elle vient de la salle de presse) ; "" : rien.
     Une session finie sans aucun tweet (faux départ) n'empêche pas d'en lancer une autre ; une session qui a tweeté bloque le
     reste de la journée (heure de Madrid) : une seule conférence par jour. Seuls comptent les tweets du direct lui-même
-    (propres). Une session pas finie dont le workflow ne tourne plus (run annulé ou planté) ne bloque rien."""
+    (propres). Une session pas finie bloque tant que GitHub ne confirme pas que son workflow est arrêté (run annulé ou
+    planté : plus rien ne bloque ; gh illisible : on attend, un 2e direct lancé derrière le 1er republierait ses réponses).
+    Match européen à l'extérieur : la conférence a lieu au stade la veille au soir (UEFA), pas après l'entraînement de
+    Valdebebas : heure tirée du coup d'envoi (conferences_europe)."""
     from calendrier import URL, conferences, direct_actif
     from commun import lire_page
     from threads import heure_madrid
     utc = utc or maintenant()
     s = session_recente(utc)
-    if (s and propres(s)) or direct_actif("conference_direct.yml"):
+    actif = direct_actif("conference_direct.yml", inconnu=None)
+    if (s and propres(s)) or actif or (s and not s.get("fini") and actif is None):
         return ""
     fin = debut_apres_match(utc)
     if fin:  # après-match : lancé 15 min après la fin du match (2 h 30 après le coup d'envoi sans fin vue), il attend la conférence ;
@@ -561,7 +583,7 @@ def a_lancer(utc=None, page=None):
     except OSError as err:  # calendrier illisible : on garde la détection par les déclarations
         print(f"  ! calendrier du club illisible ({err})")
         prevues = []
-    proches = [h for h in prevues if utc < h <= utc + AVANCE]
+    proches = sorted(h for h in prevues + conferences_europe() if utc < h <= utc + AVANCE)
     if proches:
         # toujours lancé avant l'entraînement : le calendrier le retire dès qu'il commence, attendre l'heure annoncée ferait
         # perdre la conférence ; l'heure donnée par le direct d'AS, si elle existe, cale seulement l'attente (heure + 2 h 30)
@@ -757,8 +779,15 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
     liens, tweets = deja_publies(debut - FRAIS)
     suivi = None if journal == "auto" else journal
     # liens : tweetés ou doublons (le passage principal les écarte) ; vus : tous ceux déjà lus, HORS compris
+    # sessions précédentes de la même conférence (relance à la main, 2e direct lancé derrière le 1er) : leurs tweets, liens
+    # publiés et réponses déjà passées servent aux doublons (deja_publies ne lit que la base du passage principal) ; pas leurs
+    # « vus » : un article jugé HORS par un faux départ peut donner la conférence ensuite (AS, 2 déc. : 9 réponses)
+    avant = [x for x in etat if timedelta(0) <= debut - datetime.fromisoformat(x["debut"]) < MEME_CONFERENCE]
+    herites = list(dict.fromkeys(list(tweets) + [tw for x in avant for tw in propres(x)]))
+    liens = list(dict.fromkeys(liens + [l for x in avant for l in x.get("liens", [])]))
     session = {"journal": suivi, "debut": debut.isoformat(timespec="seconds"), "liens": liens, "vus": list(liens),
-               "tweets": list(tweets), "herites": len(tweets), "fini": False}  # tweets : ceux du passage principal seuls
+               "tweets": herites, "herites": len(herites), "fini": False,  # tweets : hérités seuls au départ
+               "sources": [k for x in avant for k in x.get("sources", [])]}
     etat.append(session)
     enregistrer(f"Conférence en direct : suivie sur {suivi}" if suivi else "Conférence en direct : attente de la conférence")
     # tweets hérités : la conférence a commencé seulement pour un direct lancé sur un article ; avec une heure (calendrier,
@@ -934,7 +963,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                 print(f"{h} ! {err!r} : réessayé dans {INTERVALLE} s")
             dormir(RATTRAPAGE if a_rattraper else INTERVALLE)  # retard à rattraper : réponse suivante sans attendre 1 min
         # 2 déc. : le seul tweet était celui du passage principal (deja_publies), et un tweet de fin est parti sans conférence suivie
-        if len(session["tweets"]) > len(tweets):  # ce direct a tweeté la conférence : on annonce sa fin
+        if propres(session):  # ce direct a tweeté la conférence : on annonce sa fin
             fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
             try:
                 if publier:
