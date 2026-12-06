@@ -1923,12 +1923,12 @@ with tempfile.TemporaryDirectory() as d:
         assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 21, 25)) == 2
         assert textes()[-2].startswith("🟥 بطاقة حمراء") and "Starfelt (سيلتا فيغو) 60' (إنذار ثانٍ)" in textes()[-2]
         assert "ريال مدريد في تفوق عددي 💪" in textes()[-2]  # rouge pour l'adversaire
-        assert textes()[-1].startswith("⚽🔥 هدددف لريال مدريد!") and "Jude Bellingham 66'" in textes()[-1]
+        assert textes()[-1].startswith("⚽🔥 Goooooooool\n\nJude Bellingham 66'"), textes()[-1]  # égalisation
         assert "التعادل! ريال مدريد يعود في النتيجة" in textes()[-1], textes()[-1]  # contexte du but : égalisation
         sofa["next"], sofa["last"] = [], [evt(100, "finished", "Ended", 2, 1)]  # fini : passé dans events/last
         sofa["incidents"].append(but(3, 85, "Carlos Espí", 2, 1, "penalty", "كارلوس إسبي"))
         assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 21, 55)) == 2  # dernier but puis fin
-        assert "كارلوس إسبي 85' (ركلة جزاء)" in textes()[-2]
+        assert textes()[-2].startswith("⚽🔥 G" + "O" * 108 + "L\n\nكارلوس إسبي 85' (ركلة جزاء)"), textes()[-2]  # but de la victoire à la fin
         assert "ريمونتادا!" in textes()[-2] and "في الوقت القاتل!" in textes()[-2], textes()[-2]  # mené puis devant, à la 85e
         assert textes()[-1] == ("🏁 نهاية المباراة\n\nريال مدريد 2 - 1 سيلتا فيغو\n\nفوز ريال مدريد! هلا مدريد 🤍\n\n⚽ بابلو دوران 6' (سيلتا فيغو)"
                                 "\n⚽ Jude Bellingham 66'\n⚽ كارلوس إسبي 85' (ركلة جزاء)\n\n#ريال_مدريد_سيلتا_فيغو #الليغا"), textes()[-1]
@@ -1949,7 +1949,7 @@ with tempfile.TemporaryDirectory() as d:
     assert calendrier.hashtags_match(dehors, "سيلتا فيغو", "ريال مدريد") == "#سيلتا_فيغو_ريال_مدريد #الليغا"
     assert calendrier.hashtags_match({"homeTeam": {"id": 2817}, "awayTeam": {"id": 2829}}, "برشلونة", "ريال مدريد") == "#برشلونة_ريال_مدريد #الكلاسيكو"
     assert calendrier.hashtags_match({"homeTeam": {}, "awayTeam": {}}, "ريال مدريد", "ب.ج") == "#ريال_مدريد_ب_ج", "compétition inconnue, ponctuation"
-    assert tw["but:9"].startswith("⚽🔥 هدددف لريال مدريد!") and "Starfelt 30' (ضد مرماه)" in tw["but:9"] and "سيلتا فيغو 0 - 1 ريال مدريد" in tw["but:9"]
+    assert tw["but:9"].startswith("⚽🔥 Gooooooooooooooool") and "Starfelt 30' (ضد مرماه)" in tw["but:9"] and "سيلتا فيغو 0 - 1 ريال مدريد" in tw["but:9"]
     assert "ريال مدريد يفتتح التسجيل" in tw["but:9"] and "ثنائية" not in tw["but:9"], tw["but:9"]  # csc : pas compté au buteur
     # doublé, puis changements de la pause (même minute) regroupés ; ceux déjà partis ne sont pas republiés
     sub = lambda i, n: {"id": i, "incidentType": "substitution", "time": 46, "isHome": True, "playerIn": {"name": f"In{n}"}, "playerOut": {"name": f"Out{n}"}}
@@ -1960,6 +1960,21 @@ with tempfile.TemporaryDirectory() as d:
         tw2 = dict(calendrier.tweets_du_match(domicile, [sub(5, 1), sub(6, 2), sub(7, 3)], deja=["changement:5"]))
     finally:
         calendrier.appeler_claude = vrai[1]
+    assert tw["but:2"].startswith("⚽🔥 هدددف لريال مدريد!") and tw["but:1"].startswith("⚽🔥 Gooooooooooooooool"), tw["but:2"]  # 2-0 : cri simple
+    assert calendrier.cri_but(1, 1, 1, 2, True) == "هدددف لريال مدريد!" and calendrier.cri_but(1, 2, 2, 2, True) == "G" + "O" * 30 + "L"
+    # but sans buteur (Sofascore) : tweet tout de suite sans nom, buteur au tour suivant dans un 2e tweet, une seule fois
+    sans = {"id": 11, "incidentType": "goal", "incidentClass": "regular", "time": 56, "homeScore": 1, "awayScore": 0}
+    calendrier.appeler_claude = lambda *a: "سيلتا فيغو"
+    try:
+        t1 = dict(calendrier.tweets_du_match(evt(7, "inprogress", "2nd half", 1, 0), [sans], deja=["début"]))
+        t2 = dict(calendrier.tweets_du_match(evt(7, "inprogress", "2nd half", 1, 0), [sans], deja=["début", "but:11?"]))
+        t3 = dict(calendrier.tweets_du_match(evt(7, "inprogress", "2nd half", 1, 0), [{**sans, "player": {"name": "Dean Huijsen"}}],
+                                             deja=["début", "but:11?"]))
+    finally:
+        calendrier.appeler_claude = vrai[1]
+    assert t1["but:11?"].startswith("⚽🔥 Gooooooooooooooool\n\n56'\n\nريال مدريد 1 - 0"), t1
+    assert "?" not in t1["but:11?"] and not [k for k in t2 if k.startswith("but")], t2
+    assert t3["but:11"].startswith("⚽ مسجّل الهدف: Dean Huijsen 56'\n\nريال مدريد 1 - 0 سيلتا فيغو"), t3
     assert "ريال مدريد يعزز تقدمه" in tw["but:2"] and "ثنائية!" in tw["but:2"] and "ثنائية" not in tw["but:1"], tw["but:2"]
     assert [k for k in tw if k.startswith("changement")] == ["changement:5+6+7"], list(tw)
     assert tw["changement:5+6+7"].startswith("🔄 3 تبديلات لريال مدريد 46'") and "🟢⬆️ In3\n🔴⬇️ Out3" in tw["changement:5+6+7"]

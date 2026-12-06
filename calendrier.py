@@ -207,6 +207,15 @@ def hashtags_match(e, dom, ext):
     return f"{match} {comp}" if comp else match
 
 
+def cri_but(r0, a0, r1, a1, tardif):
+    """Titre d'un but du Real selon ce qu'il change (choix de l'utilisateur, 6 déc.) : plus le but compte, plus le cri est long."""
+    if r0 <= a0 and r1 > a1:  # le Real passe devant ; dans les dernières minutes : but de la victoire
+        return "G" + "O" * 108 + "L" if tardif else "Gooooooooooooooool"
+    if r1 == a1:  # égalisation
+        return "G" + "O" * 30 + "L" if tardif else "Goooooooool"
+    return "هدددف لريال مدريد!"
+
+
 def contexte_but(r0, a0, r1, a1, pour_real, adversaire, buts_joueur, menee, tardif):
     """Ligne qui dit ce que le but change (score avant/après côté Real), en voix de supporter : jamais de critique du Real."""
     if pour_real:
@@ -314,13 +323,21 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
             ligne = f"{joueur(i)} {minute(i)}" + {"penalty": " (ركلة جزاء)", "ownGoal": " (ضد مرماه)"}.get(i.get("incidentClass"), "")
             buts.append(f"⚽ {ligne}" + ("" if pour_real else f" ({adversaire})"))
             courant = f"{dom} {apres[0]} - {apres[1]} {ext}"
+            sans_nom = joueur(i) == "?"  # Sofascore donne parfois le but avant le buteur : tweet tout de suite, buteur au tour suivant
+            tardif = (i.get("time") or 0) >= 85
             contexte = contexte_but(r0, a0, r1, a1, pour_real, adversaire,
-                                    marqueurs[joueur(i)] if pour_real and i.get("incidentClass") != "ownGoal" else 0,
-                                    menee, (i.get("time") or 0) >= 85)
+                                    marqueurs[joueur(i)] if pour_real and i.get("incidentClass") != "ownGoal" and not sans_nom else 0,
+                                    menee, tardif)
             menee = menee or r1 < a1
-            texte = (f"⚽🔥 هدددف لريال مدريد!\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
-                     else f"⚽ هدف لـ{adversaire}\n\n{ligne}\n\n{courant}\n\n{contexte}")
-            tweets.append((f"but:{cle}", texte + tag))
+            if f"but:{cle}?" in deja:  # but déjà tweeté sans nom : buteur donné dès qu'il est connu
+                if not sans_nom:
+                    tweets.append((f"but:{cle}", f"⚽ مسجّل الهدف: {buts[-1][2:]}\n\n{courant}{tag}"))
+                continue
+            if sans_nom:
+                ligne = ligne[2:]  # « ? 56' » : minute seule
+            texte = (f"⚽🔥 {cri_but(r0, a0, r1, a1, tardif)}\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
+                     else f"⚽ هدف لـ{adversaire}\n\n{ligne}\n\n{courant}\n\n{contexte}")  # but adverse : ton froid
+            tweets.append((f"but:{cle}" + ("?" if sans_nom else ""), texte + tag))
         elif i.get("incidentType") == "card" and i.get("incidentClass") in ("red", "yellowRed"):
             equipe = dom if i.get("isHome") else ext
             second = " (إنذار ثانٍ)" if i["incidentClass"] == "yellowRed" else ""
