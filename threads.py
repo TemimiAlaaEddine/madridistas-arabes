@@ -1364,14 +1364,35 @@ def heures_arabes(utc):
             ("القاهرة", utc + timedelta(hours=caire)), ("الرياض · بغداد", utc + timedelta(hours=3)), ("دبي", utc + timedelta(hours=4))]
 
 
-def texte_jour_de_match(m, ar):
-    """Post « 🗓️ يوم المباراة » : compétition et journée, affiche, stade, heure à Madrid et dans les capitales arabes."""
+JOURS_AR = ("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")
+MOIS_AR = ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
+
+
+def texte_jour_de_match(m, ar, titre="🗓️ يوم المباراة", date=False):
+    """Fiche d'un match : compétition et journée, affiche, stade, (date,) heure à Madrid et dans les capitales arabes.
+    « 🗓️ يوم المباراة » le jour du match ; « 📅 تحدد الموعد » avec la date pour la suite d'un tirage."""
+    debut = datetime.fromisoformat(m["debut"])
     etape = f" - {ar['tour']}" if ar.get("tour") else f" - الجولة {m['journee']}" if m.get("journee") else ""
-    lignes = [f"🗓️ يوم المباراة | {ar.get('competition') or 'ريال مدريد'}{etape}", "", f"{ar['domicile']} 🆚 {ar['exterieur']}"]
+    lignes = [f"{titre} | {ar.get('competition') or 'ريال مدريد'}{etape}", "", f"{ar['domicile']} 🆚 {ar['exterieur']}"]
     if ar.get("stade"):
         lignes.append(f"🏟️ {ar['stade']}")
-    lignes += ["", "⏰ توقيت المباراة:"] + [f"▪️ {v} {h:%H:%M}" for v, h in heures_arabes(datetime.fromisoformat(m["debut"]))]
+    jour = heure_madrid(debut).date()
+    if date:
+        lignes.append(f"🗓️ {JOURS_AR[jour.weekday()]} {jour.day} {MOIS_AR[jour.month - 1]}")
+    lignes += ["", "⏰ توقيت المباراة:"] + [f"▪️ {v} {h:%H:%M}" + (f" ({JOURS_AR[h.weekday()]})" if h.date() != jour else "")
+                                            for v, h in heures_arabes(debut)]  # après minuit : le jour est précisé
     return "\n".join(lignes + ["", "#ريال_مدريد"])
+
+
+def noms_match(m):
+    """Noms arabes des équipes, de la compétition, du tour et du stade d'un match du calendrier (modèle léger)."""
+    domicile, _, exterieur = m["match"].partition(" vs ")
+    noms = {k: v for k, v in {"domicile": domicile, "exterieur": exterieur, "competition": m.get("competition"),
+                              "tour": m.get("tour"), "stade": m.get("stade")}.items() if v}
+    ar = extraire_json(appeler_claude(PROMPT_NOMS_MATCH.format(noms=json.dumps(noms, ensure_ascii=False)), CONFIG.get("modele_tri", "haiku")))[0]
+    if not isinstance(ar, dict) or not ar.get("domicile") or not ar.get("exterieur"):
+        raise ValueError(f"noms illisibles ({str(ar)[:80]})")
+    return ar
 
 
 def jour_de_match(con, utc=None):
@@ -1388,14 +1409,8 @@ def jour_de_match(con, utc=None):
     con.execute("CREATE TABLE IF NOT EXISTS jours_match (debut TEXT PRIMARY KEY, typefully TEXT)")
     if not m or con.execute("SELECT 1 FROM jours_match WHERE debut = ?", (m["debut"],)).fetchone():
         return 0
-    domicile, _, exterieur = m["match"].partition(" vs ")
-    noms = {k: v for k, v in {"domicile": domicile, "exterieur": exterieur, "competition": m.get("competition"),
-                              "tour": m.get("tour"), "stade": m.get("stade")}.items() if v}
     try:
-        ar = extraire_json(appeler_claude(PROMPT_NOMS_MATCH.format(noms=json.dumps(noms, ensure_ascii=False)), CONFIG.get("modele_tri", "haiku")))[0]
-        if not isinstance(ar, dict) or not ar.get("domicile") or not ar.get("exterieur"):
-            raise ValueError(f"noms illisibles ({str(ar)[:80]})")
-        tweet = texte_jour_de_match(m, ar)
+        tweet = texte_jour_de_match(m, noms_match(m))
         ident = publier_x("nouvelle", tweet, con=con, typefully=lambda: typefully_api("drafts", {
             "draft_title": f"يوم المباراة {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
     except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, jusqu'à midi
@@ -1406,6 +1421,79 @@ def jour_de_match(con, utc=None):
     con.commit()
     noter(con, "Jour de match")
     return 1
+
+
+# compétition d'un tirage, d'après le lien et les titres (texte passé par plat) ou notre tweet en arabe ; copa del rey avant supercopa
+COMPETITIONS_TIRAGE = (("Copa del Rey", r"copa del rey|كأس (ال)?ملك"), ("Champions League", r"champions|أبطال أوروبا|دوري الأبطال"),
+                       ("Supercopa de España", r"supercopa|السوبر"))
+PHASE_LIGUE = re.compile(r"fase[ -](de[ -])?liga|league[ -]phase|phase[ -]de[ -]ligue|مرحلة الدوري")  # 8 adversaires d'un coup : pas de suite
+ATTENTE_SUITE = timedelta(weeks=3)
+SUITE_DEPUIS = "2026-12-06T00:00:00"  # tirages d'avant la mise en service terminés (Ávila : pas de suite, choix du 6 déc.)
+
+
+def suite_tirage(con, utc=None, page=None):
+    """« 📅 تحدد الموعد » en réponse au tweet « 🚨 » d'un tirage, dès que l'heure du match tiré est fixée sur la page calendrier
+    du club (lue en entier, pas les 5 matchs de matchs.json), un post par match (aller et retour : deux), abandon au bout de
+    3 semaines ; phase de ligue de la Ligue des champions exclue (choix de l'utilisateur du 6 déc.). Page lue au plus toutes les
+    3 h, et seulement si un tirage attend sa suite. Réponse par Typefully (Buffer ne sait pas répondre). Retourne le nombre publié."""
+    import calendrier
+    utc = utc or maintenant()
+    con.execute("CREATE TABLE IF NOT EXISTS suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut))")
+    lignes = con.execute("SELECT p.envoye, p.tweet, p.typefully AS ident, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
+                         " WHERE p.statut IN ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye",
+                         (max((utc - ATTENTE_SUITE).isoformat(timespec="seconds"), SUITE_DEPUIS),)).fetchall()
+    finis = {r[0] for r in con.execute("SELECT article_id FROM suites_tirage WHERE debut = 'fini'")}
+    tirages = []
+    for r in lignes:
+        if r["id"] in finis or not est_tirage(r, r["tweet"]):
+            continue
+        source = plat(" ".join(str(r[k] or "") for k in ("titre_original", "chapeau", "lien")))
+        # le lien et les titres d'origine d'abord : notre tweet, rédigé, peut citer une autre compétition
+        comp = next((c for texte in (source, r["tweet"]) for c, motif in COMPETITIONS_TIRAGE if re.search(motif, texte)), None)
+        if comp and not PHASE_LIGUE.search(source + " " + r["tweet"]):
+            tirages.append((r, comp))
+    if not tirages or not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
+        return 0
+    if page is None:
+        con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
+        dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = 'suite_tirage'").fetchone()
+        if dernier and dernier[0] > (utc - timedelta(hours=3)).isoformat():
+            return 0
+        con.execute("INSERT OR REPLACE INTO verif_convocation VALUES ('suite_tirage', ?)", (utc.isoformat(timespec="seconds"),))
+        con.commit()
+        try:
+            page = lire_page(calendrier.URL)
+        except OSError as err:
+            print(f"  ! suite du tirage : calendrier du club illisible ({err})")
+            return 0
+    n = 0
+    for r, comp in tirages:
+        matchs = [m for m in calendrier.prochains(page, datetime.fromisoformat(r["envoye"]), n=100) if m.get("competition") == comp]
+        if not matchs:
+            continue  # match pas encore au calendrier du club
+        groupe = [m for m in matchs if (m.get("journee"), m.get("tour")) == (matchs[0].get("journee"), matchs[0].get("tour"))][:2]  # aller, retour
+        faits = {d for (d,) in con.execute("SELECT debut FROM suites_tirage WHERE article_id = ?", (r["id"],))}
+        url = con.execute("SELECT url FROM liens_x WHERE typefully = ?", (r["ident"],)).fetchone()
+        for m in [m for m in groupe if m["heure_fixee"] and m["debut"] not in faits and datetime.fromisoformat(m["debut"]) > utc]:
+            if not url:
+                print(f"  suite du tirage : adresse X du tweet du tirage (article {r['id']}) pas encore relevée, repris plus tard")
+                break
+            try:
+                tweet = texte_jour_de_match(m, noms_match(m), "📅 تحدد الموعد", date=True)
+                ident = str(typefully_api("drafts", {"draft_title": f"تحدد الموعد {m['match']}", "publish_at": "now", "platforms": {"x": {
+                    "enabled": True, "posts": [{"text": tweet}], "settings": {"reply_to_url": url[0]}}}})["id"])
+            except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris à la lecture suivante
+                print(f"  ! suite du tirage : envoi impossible ({err}) {detail(err)}")
+                noter(con, "Suite du tirage", f"{err} {detail(err)}")
+                break
+            con.execute("INSERT INTO suites_tirage VALUES (?, ?, ?)", (r["id"], m["debut"], ident))
+            faits.add(m["debut"])
+            n += 1
+            noter(con, "Suite du tirage")
+        if faits and all(m["debut"] in faits for m in groupe):  # tous les matchs vus sont annoncés : plus de lecture pour ce tirage
+            con.execute("INSERT OR IGNORE INTO suites_tirage VALUES (?, 'fini', NULL)", (r["id"],))
+        con.commit()
+    return n
 
 
 def graph_lire(chemin, **params):

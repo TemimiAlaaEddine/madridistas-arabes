@@ -367,6 +367,74 @@ with tempfile.TemporaryDirectory() as _d:
     con.close()
 print("OK يوم المباراة")
 
+# suite du tirage (6 déc.) : « 📅 تحدد الموعد » en réponse au tweet « 🚨 » du tirage, dès que l'heure du match tiré est fixée
+def _ev(comp, nom, d, fixe="true", sem='"Dieciseisavos de final"'):
+    return (f'"name":"{comp}"}},"subtitle":null,"description":{{"plaintext":"{nom}"}},"week":{sem},"weekAsText":null,"dateTime":"{d}.000Z",'
+            f'"dateTxt":null,"isScheduled":{fixe},"status":"pre_match","venue":{{"_path":"x","name":"Estadio Municipal Adolfo Suárez"}}')
+_ar_avila = {"domicile": "ريال أبيلا", "exterieur": "ريال مدريد", "competition": "كأس ملك إسبانيا", "tour": "دور الـ32", "stade": "ملعب أدولفو سواريث"}
+_page_avila = " ".join([_ev("La Liga", "Real Madrid vs Osasuna", "2026-12-13T20:00:00", sem='"16"'),
+                        _ev("Copa del Rey", "Real Ávila vs Real Madrid", "2026-12-17T20:00:00")])
+
+
+def _base_tirage(lien="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026",
+                 envoye="2026-12-04T12:35:00", url=True):
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, titre_original TEXT, chapeau TEXT, lien TEXT)")
+    c.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, envoye TEXT, typefully TEXT)")
+    c.execute("CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
+    c.execute("INSERT INTO articles VALUES (1, 'Noticias del Real Madrid | Web Oficial', 'ن', ?)", (lien,))
+    c.execute("INSERT INTO posts VALUES (1, '🚨 عاجل | ريال مدريد | ريال أبيلا منافس ريال مدريد في كأس الملك', 'immédiat', ?, 'buffer:42')", (envoye,))
+    if url:
+        c.execute("INSERT INTO liens_x VALUES ('buffer:42', 'https://x.com/ElMadridistAlaa/status/42', '')")
+    return c
+
+
+_lus, envois = [], []
+_vrai_page = t.lire_page
+_depuis, t.SUITE_DEPUIS = t.SUITE_DEPUIS, ""  # tirages d'exemple antérieurs à la mise en service
+try:
+    t.appeler_claude = lambda p, *a: json.dumps([_ar_avila], ensure_ascii=False)
+    t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 50 + len(envois)})[1]
+    t.reglage = lambda cle: "k"
+    t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila)[1]
+    _u = datetime(2026, 12, 5, 9)
+    con = _base_tirage()
+    assert t.suite_tirage(con, _u) == 1 and len(_lus) == 1
+    _x = envois[0]["platforms"]["x"]
+    assert _x["settings"]["reply_to_url"] == "https://x.com/ElMadridistAlaa/status/42" and envois[0]["publish_at"] == "now"
+    _txt = _x["posts"][0]["text"]
+    assert _txt.startswith("📅 تحدد الموعد | كأس ملك إسبانيا - دور الـ32\n\nريال أبيلا 🆚 ريال مدريد\n🏟️ ملعب أدولفو سواريث\n🗓️ الخميس 17 ديسمبر\n"), _txt
+    assert "▪️ مدريد 21:00\n" in _txt and "▪️ دبي 00:00 (الجمعة)" in _txt and "▪️ القاهرة 22:00\n" in _txt  # après minuit : le jour précisé
+    assert t.suite_tirage(con, _u + t.timedelta(hours=4)) == 0 and len(_lus) == 1  # tirage fini : plus de lecture du calendrier
+    # heure pas encore fixée : rien, relu 3 h plus tard au plus tôt
+    t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila.replace('20:00:00.000Z","dateTxt":null,"isScheduled":true', '00:00:00.000Z","dateTxt":null,"isScheduled":false'))[1]
+    con, envois[:] = _base_tirage(), []
+    assert t.suite_tirage(con, _u) == 0 and not envois
+    assert t.suite_tirage(con, _u + t.timedelta(hours=1)) == 0 and len(_lus) == 2  # moins de 3 h : pas relu
+    t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila)[1]
+    assert t.suite_tirage(con, _u + t.timedelta(hours=3, minutes=1)) == 1 and len(_lus) == 3  # heure fixée entre-temps
+    # adresse X du tweet du tirage pas encore relevée : attend ; phase de ligue et tirage de plus de 3 semaines : rien
+    envois[:] = []
+    assert t.suite_tirage(_base_tirage(url=False), _u) == 0 and not envois
+    _lus[:] = []
+    assert t.suite_tirage(_base_tirage(lien="https://x.es/sorteo-fase-liga-champions"), _u) == 0 and not _lus
+    assert t.suite_tirage(_base_tirage(), datetime(2026, 12, 26)) == 0 and not _lus
+    # aller-retour (même tour) : un post par match
+    _page_ar = " ".join([_ev("Champions League", "Benfica vs Real Madrid", "2027-02-17T20:00:00", sem='"Octavos de final"'),
+                         _ev("Champions League", "Real Madrid vs Benfica", "2027-02-24T20:00:00", sem='"Octavos de final"'),
+                         _ev("Champions League", "Real Madrid vs X", "2027-03-10T20:00:00", sem='"Cuartos de final"')])
+    t.lire_page = lambda u, *a, **k: _page_ar
+    con, envois[:] = _base_tirage(lien="https://www.realmadrid.com/x/sorteo-octavos-champions-30-01-2027", envoye="2027-01-30T12:00:00"), []
+    assert t.suite_tirage(con, datetime(2027, 1, 30, 15)) == 2 and len(envois) == 2
+finally:
+    t.appeler_claude, t.typefully_api, t.reglage = vrai
+    t.lire_page = _vrai_page
+    t.SUITE_DEPUIS = _depuis
+_lus[:] = []
+assert t.suite_tirage(_base_tirage(envoye="2026-12-05T08:11:33"), datetime(2026, 12, 6, 9), page=_page_avila) == 0  # Ávila : terminé
+print("OK suite du tirage")
+
 # unes Marca / AS : une publication par journal sur X et Facebook, une sans le Real ignorée, rien en double au passage suivant
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
