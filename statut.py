@@ -966,9 +966,9 @@ def opinions_perdues(con, utc):
 
 def plan_opinions(con, utc, madrid, perdues=()):
     """Tuile du plan des opinions (actif depuis le 3 déc.) : choisies par jour, salle d'attente, prochaine heure fixe ou raison
-    du repos (match, nuit, soir de match). Sans elle, une journée sans opinion ressemble à une panne."""
+    du repos (match, nuit). Sans elle, une journée sans opinion ressemble à une panne."""
     from calendrier import dernier_coup_envoi, phase
-    from selection import DEBUT_JOUR, EXPIRATION, heure_fixe, pas_creneau
+    from selection import DEBUT_JOUR, EXPIRATION, heure_fixe, pas_creneau, plafond_du_moment
     from threads import opinions_retenues
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
 
@@ -978,23 +978,25 @@ def plan_opinions(con, utc, madrid, perdues=()):
     repos = opinions_retenues(utc)
     if repos:
         prochaine = (f"au repos (match en cours), reprise demain {DEBUT_JOUR} h" if phase_ == LIVE else
-                     f"au repos (nuit), reprise à {DEBUT_JOUR} h" if madrid.hour < DEBUT_JOUR else f"au repos (soir de match), reprise demain {DEBUT_JOUR} h")
+                     f"au repos (nuit), reprise à {DEBUT_JOUR} h")
     pas = pas_creneau(phase_, utc - debut if debut else None)
     if not repos:
         h = heure_fixe(madrid.hour, pas) + pas
         prochaine = f"prochaine heure fixe : {h} h" if h < 24 else f"prochaine heure fixe : demain {DEBUT_JOUR} h"
-    plafonds = CONFIG.get("plafond_opinions", {})
-    plafond = plafonds.get(phase_)
+    plafonds, jour_match = CONFIG.get("plafond_opinions", {}), CONFIG.get("plafond_jour_match", {})
     regle = (f"{plafonds.get('WEEK_MODE')} en semaine · {plafonds.get('POST_MATCH_24H')} après un match · "
-             f"{plafonds.get('PRE_MATCH_24H')} avant · 0 pendant le match, la nuit et le soir du match")
-    if plafond is None or repos:
+             f"{plafonds.get('PRE_MATCH_24H')} avant · jour de match : {jour_match.get('avant')} avant le coup d'envoi, "
+             f"{jour_match.get('apres')} après le match · 0 pendant le match et la nuit")
+    try:
+        plafond = None if repos else plafond_du_moment(con, utc)  # même calcul que le plan
+    except sqlite3.OperationalError:
+        plafond = None
+    if not plafond:
         mode, compteur = "0 maintenant (repos)", "repos (0)"
-    else:  # même calcul que selection.plan_opinions : plafond sur 24 h glissantes, débloqué au fil de la journée
-        pris = (lignes(con, "SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE phase = ? AND date >= ?",
-                       phase_, iso(utc - timedelta(hours=24))) or [(0,)])[0][0]
-        permis = round(plafond * min(1, (heure_fixe(madrid.hour, pas) - DEBUT_JOUR + pas) / (24 - DEBUT_JOUR)))
-        mode = f"mode {phase_} : {pris}/{plafond} en 24 h, {permis} permise(s) à cette heure"
-        compteur = f"{pris}/{plafond} en 24 h ({MODES.get(phase_, phase_)})"
+    else:
+        cap, pris, permis = plafond
+        mode = f"mode {phase_} : {pris}/{cap}, {permis} permise(s) à cette heure"
+        compteur = f"{pris}/{cap} ({MODES.get(phase_, phase_)})"
     auj = pluriel(choisies(madrid.date()), "opinion", "choisie")
     tuile = agent("plan", "🗓️", "Plan des opinions", "Garde les opinions retenues en salle d'attente ; à heures fixes (6 h-minuit), "
                  "fait rédiger les mieux notées dans le plafond du mode", "pipeline",

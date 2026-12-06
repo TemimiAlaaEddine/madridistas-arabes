@@ -1043,6 +1043,15 @@ def opinions_retenues(utc=None):
     return au_repos(utc)
 
 
+def heure_opinion(con):
+    """Heure de sortie d'une opinion (5 déc.) : ecart_opinions_minutes après la précédente si elle n'est pas encore sortie,
+    sinon tout de suite (prochain créneau de la file). Deux opinions d'une même heure fixe ne sortent plus à 5 min d'écart."""
+    con.execute("CREATE TABLE IF NOT EXISTS heures_opinions (quand TEXT)")
+    derniere = con.execute("SELECT max(quand) FROM heures_opinions").fetchone()[0]
+    suivante = datetime.fromisoformat(derniere) + timedelta(minutes=CONFIG.get("ecart_opinions_minutes", 0)) if derniere else None
+    return suivante if suivante and suivante > maintenant() else maintenant()
+
+
 def vers_typefully(con, couvertures, dossier_couv):
     """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture) et le crédit en
     réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
@@ -1126,6 +1135,9 @@ def vers_typefully(con, couvertures, dossier_couv):
                 continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
+        sortie = None if nouvelle or motifs else heure_opinion(con)
+        if sortie and sortie > maintenant():  # opinion précédente pas encore sortie : celle-ci attend son heure dans Typefully
+            quand = sortie.replace(tzinfo=timezone.utc).isoformat(timespec="seconds")
         if quand == "now" and not motifs and not (est_liste(tweet) or est_onze(tweet)) and con.execute(  # liste et onze n'attendent jamais
                 "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
         ).fetchone()[0] >= CONFIG.get("max_publications_heure", 8):
@@ -1173,6 +1185,8 @@ def vers_typefully(con, couvertures, dossier_couv):
             print(f"  ! Typefully : article {t['article_id']} mis en brouillon ({', '.join(motifs)})")
         con.execute("UPDATE posts SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
                     (ident, statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
+        if sortie:
+            con.execute("INSERT INTO heures_opinions VALUES (?)", (sortie.isoformat(timespec="seconds"),))
         con.commit()
         n += 1
     if plafond:

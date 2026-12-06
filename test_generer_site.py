@@ -691,6 +691,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # une nouvelle passe avant les opinions en attente et part tout de suite ; l'opinion garde la file
     t.typefully_api, appels[:] = (lambda chemin, corps=None: appels.append(corps) or {"id": len(appels)}), []
     t.CONFIG["typefully_publish_at_actus"] = "now"
+    con.execute("DELETE FROM heures_opinions")  # la même opinion renvoyée plus haut : espacement testé dans test_selection
     con.commit()  # libère la base pour enregistrer
     g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر عاجل", "texte": "ن", "tweet": "📰 خبر | آس | خبر"}],
                   [{"lien": "https://as.com/3", "titre": "T3", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)

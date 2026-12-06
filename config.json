@@ -431,9 +431,11 @@
   "buffer_reserve": 100,
   "typefully_publish_at": "next-free-slot",
   "typefully_publish_at_actus": "now",
+  "ecart_opinions_minutes": 40,
   "max_publications_heure": 8,
   "typefully_reserve": 50,
-  "plafond_opinions": {"WEEK_MODE": 6, "POST_MATCH_24H": 8, "PRE_MATCH_24H": 3},
+  "plafond_opinions": {"WEEK_MODE": 10, "POST_MATCH_24H": 14, "PRE_MATCH_24H": 12},
+  "plafond_jour_match": {"avant": 4, "apres": 8},
   "marca_equipes": {
     "Athletic Club": "athletic"
   },

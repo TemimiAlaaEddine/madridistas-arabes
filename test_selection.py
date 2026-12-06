@@ -145,6 +145,7 @@ with tempfile.TemporaryDirectory() as tmp:
                          "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
         reserve = commun.CONFIG.get("typefully_reserve", 0)
         op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(ori=2, inte=2), "score": score}}
+        s.CONFIG["plafond_opinions"] = {"WEEK_MODE": 6, "POST_MATCH_24H": 8, "PRE_MATCH_24H": 3}  # plafonds du test, pas ceux de config.json
         # semaine, 11 h à Madrid : le quota en permettrait 3, le plafond (6 sur 6 h-minuit) en permet 2 à l'heure fixe de 9 h
         s.noter(cp, [op("a", 8), op("b", 3), op("c", None), op("d", 6)], [], cal.SEMAINE)
         s.noter(cp, [{**op("z", 10), "_tri": {**n(ori=1, inte=1), "score": 10}}], [], cal.SEMAINE)  # écartée par la sélection : jamais choisie
@@ -166,9 +167,34 @@ with tempfile.TemporaryDirectory() as tmp:
         s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
         s.mettre_en_attente(cp, [op(l, 0) for l in ("pre", "live", "n1", "n2")])
         import threads as _th
-        assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 18)) and _th.opinions_retenues(datetime(2026, 12, 2, 22, 40)), "match, soir du match"
+        assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 18)), "match"
+        assert not _th.opinions_retenues(datetime(2026, 12, 2, 22, 40)), "soir du match : opinions jusqu'à minuit (5 déc.)"
         assert _th.opinions_retenues(datetime(2026, 11, 30, 4)) and not _th.opinions_retenues(datetime(2026, 12, 3, 5, 10)), "nuit ; lendemain 6 h"
-        assert s.planifier(cp, datetime(2026, 12, 2, 22, 40), autres=0, quota=reserve + 100) is None, "soir du match : rien (3 déc.)"
+        assert s.planifier(cp, datetime(2026, 12, 2, 22, 40), autres=0, quota=reserve + 100) == "2026-12-02 23h (1 h)", "soir du match"
+        # jour de match (5 déc.) : deux plafonds séparés, 4 avant le coup d'envoi (21 h à Madrid), 8 de la fin du match à minuit
+        _cv = sqlite3.connect(":memory:")
+        s.connexion_plan(_cv)
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 10)) == (4, 0, 2), "11 h : 4 au prorata de 6 h à 21 h"
+        s.CONFIG["ecart_opinions_minutes"] = 0
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 22, 40)) == (8, 0, 8), "soir du match, sans écart"
+        s.CONFIG["ecart_opinions_minutes"] = 40  # fin comptée à 23 h 30 : une seule avant minuit, le reste le lendemain
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 22, 40)) == (1, 0, 1), "match tardif"
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 3, 9))[0] == s.CONFIG["plafond_opinions"]["POST_MATCH_24H"], "lendemain"
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 21)) is None, "pendant le match"
+        # espacement (5 déc.) : la 2e opinion sort 1 h après la 1re si celle-ci n'est pas encore sortie
+        _maint = _th.maintenant
+        try:
+            _th.CONFIG["ecart_opinions_minutes"] = 60  # écart du test, pas celui de config.json
+            _th.maintenant = lambda: datetime(2026, 12, 5, 12)
+            assert _th.heure_opinion(cp) == datetime(2026, 12, 5, 12), "aucune opinion en attente : tout de suite"
+            cp.execute("INSERT INTO heures_opinions VALUES ('2026-12-05T11:50:00')")
+            assert _th.heure_opinion(cp) == datetime(2026, 12, 5, 12, 50)
+            cp.execute("INSERT INTO heures_opinions VALUES ('2026-12-05T12:50:00')")
+            assert _th.heure_opinion(cp) == datetime(2026, 12, 5, 13, 50), "à la chaîne"
+            _th.maintenant = lambda: datetime(2026, 12, 5, 15)
+            assert _th.heure_opinion(cp) == datetime(2026, 12, 5, 15), "la précédente est sortie"
+        finally:
+            _th.maintenant = _maint
         assert s.planifier(cp, datetime(2026, 12, 2, 23, 10), autres=0, quota=reserve + 100) is None, "la nuit : rien (3 déc.)"
         assert s.planifier(cp, datetime(2026, 12, 3, 5, 10), autres=0, quota=reserve + 100) == "2026-12-03 06h (2 h)", "première à 6 h"
         etats = dict(cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien IN ('pre', 'live', 'c')"))

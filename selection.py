@@ -148,13 +148,49 @@ def pas_creneau(phase_, depuis_coup_envoi):
 
 
 def au_repos(utc=None):
-    """Aucune opinion pendant le match, la nuit (minuit-DEBUT_JOUR, heure de Madrid) ni le soir d'un match (reprise le lendemain
-    à DEBUT_JOUR) : choix du 3 déc. Seule copie de la règle : plan, envoi à Typefully (threads) et régie (statut)."""
-    from calendrier import dernier_coup_envoi, phase
+    """Aucune opinion pendant le match ni la nuit (minuit-DEBUT_JOUR, heure de Madrid) : choix du 3 déc. ; depuis le 5 déc., le
+    soir du match n'est plus au repos (opinions d'après-match jusqu'à minuit). Seule copie de la règle : plan, envoi à
+    Typefully (threads) et régie (statut)."""
+    from calendrier import phase
     from threads import heure_madrid
     utc = utc or maintenant()
-    phase_, debut, local = phase(utc), dernier_coup_envoi(utc), heure_madrid(utc)
-    return phase_ == LIVE or local.hour < DEBUT_JOUR or bool(phase_ == POST and debut and local.date() == heure_madrid(debut).date())
+    return phase(utc) == LIVE or heure_madrid(utc).hour < DEBUT_JOUR
+
+
+def plafond_du_moment(con, utc):
+    """(plafond, opinions déjà choisies, opinions permises à l'heure fixe en cours) ou None (repos, mode sans plafond). Plafond
+    du mode compté sur la journée (depuis DEBUT_JOUR, tous modes) et débloqué au prorata de 6 h à minuit (5 déc.). Jour de
+    match (5 déc.) : deux plafonds séparés, plafond_jour_match « avant » de 6 h au coup d'envoi, « apres » de la fin du match
+    (DUREE) à minuit, compté depuis le coup d'envoi. Seule copie du calcul : plan et régie (statut)."""
+    from calendrier import dernier_coup_envoi, lire_matchs, phase
+    from threads import heure_madrid
+    phase_, debut = phase(utc), dernier_coup_envoi(utc)
+    pas = pas_creneau(phase_, utc - debut if debut else None)
+    plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
+    if pas is None or plafond is None or au_repos(utc):
+        return None
+    local = heure_madrid(utc)
+    minuit = utc - (local - local.replace(hour=0, minute=0, second=0, microsecond=0))
+    depuis = ouverture = minuit + timedelta(hours=DEBUT_JOUR)
+    fermeture = minuit + timedelta(days=1)
+    jour_match = CONFIG.get("plafond_jour_match", {})
+    if phase_ == PRE:
+        try:
+            envoi = min((d for d in (datetime.fromisoformat(m["debut"]) for m in lire_matchs()) if d > utc), default=None)
+        except (OSError, ValueError):
+            envoi = None
+        if envoi and ouverture < envoi < fermeture and "avant" in jour_match:
+            plafond, fermeture = jour_match["avant"], envoi
+    elif phase_ == POST and debut and debut >= ouverture and "apres" in jour_match:  # soir du match
+        plafond, depuis, ouverture = jour_match["apres"], debut, debut + DUREE
+        ecart = CONFIG.get("ecart_opinions_minutes")
+        if ecart:  # match tardif : seulement ce qui sort avant minuit, espacé ; le reste attend le lendemain 6 h (plafond après-match)
+            plafond = min(plafond, 1 + int((fermeture - ouverture) / timedelta(minutes=ecart)))
+    choisis = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE date >= ?",
+                          (depuis.isoformat(timespec="seconds"),)).fetchone()[0]
+    fin_creneau = minuit + timedelta(hours=heure_fixe(local.hour, pas) + pas)
+    part = (fin_creneau - ouverture) / (fermeture - ouverture)
+    return plafond, choisis, round(plafond * min(1, max(0, part)))
 
 
 def heure_fixe(heure, pas):
@@ -357,11 +393,9 @@ def planifier(con, utc=None, autres=None, quota=None):
                                     local.hour, jours_restants)
     restants = math.ceil((24 - local.hour) / pas)
     budget = math.ceil(round(part / restants, 6)) if part >= 0.5 else 0  # moins d'une demi-opinion : rien ; round : 15,000…02 -> 15
-    plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
-    if plafond is not None:  # plafond du mode (3 déc.) réparti sur 6 h-minuit ; le quota reste la limite dure
-        choisis = con.execute("SELECT coalesce(sum(choisis), 0) FROM creneaux WHERE phase = ? AND date >= ?",
-                              (phase_, (utc - timedelta(hours=24)).isoformat(timespec="seconds"))).fetchone()[0]
-        permis = round(plafond * min(1, (h - DEBUT_JOUR + pas) / (24 - DEBUT_JOUR)))
+    plafond = plafond_du_moment(con, utc)
+    if plafond:  # le quota reste la limite dure
+        _, choisis, permis = plafond
         budget = min(budget, max(0, permis - choisis))
     choix = []
     if groupe_pret and budget:
