@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 98
+Dernier fait relu : 102
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -102,9 +102,10 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 | 24 nov. | LDC | PSV | 5-1 | Valverde 50', Bellingham 60', Mbappé 64', 84', Vinícius 87' |
 | 28 nov. | Liga | Alavés | 1-2 | Mbappé |
 | 2 déc. | Liga | Real Sociedad (ext.) | 4-0 | Camavinga, Rüdiger, Güler (coup franc), Vinícius |
+| 6 déc. | Liga | Athletic Club (ext.) | 1-1 | Huijsen 55' |
 
 - Points douteux : les minutes varient de 1 à 2 min selon les sources (Real Sociedad : LaLiga suivi, un autre site donne 40', 60', 68', 80'). Elche 25' : crédité à Güler, mais le compte rendu officiel du Real le donne en c.s.c. du gardien Dituro. Málaga 26' : c.s.c. de Herrero provoqué par Bellingham, parfois attribué à Bellingham. Leipzig 52' : majorité pour Güler, une source dit Mbappé.
-- Buteurs toutes compétitions au 2 décembre (but d'Elche compté pour Güler) : Mbappé 20 (dont 14 en Liga), Bellingham 7, Güler 6, Diomande 4, Espí 4, Valverde 4, Rüdiger 3, Vinícius 3, Camavinga, Carreras, Endrick et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
+- Buteurs toutes compétitions au 6 décembre (but d'Elche compté pour Güler) : Mbappé 20 (dont 14 en Liga), Bellingham 7, Güler 6, Diomande 4, Espí 4, Valverde 4, Rüdiger 3, Vinícius 3, Camavinga, Carreras, Endrick, Huijsen et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
 - 2026-11-07, J12 : Valence 0-3 Real Madrid à Mestalla. Valverde (28e), Güler (36e), Mbappé (75e, 13e but en Liga) ; Gayà expulsé (79e). Source : Foot Mercato (Jordan Pardon).
 - 2026-11-07, J12 : Güler meilleure note du match (9,2 : 1 but, 1 passe décisive, 3 passes clés) ; tirs 19 contre 4 (11 cadrés contre 2). Source : WhoScored.
 - 2026-11-24 : avec le 5-1 contre le PSV, le Real a gagné ses 10 derniers matchs toutes compétitions (Villarreal, Roma, Séville, Leipzig, Barcelone, Racing, AEK, Valence, Celta, PSV), depuis la défaite contre l'Atlético le 20 septembre. Sources : résultats de cette page, confirmés par le calendrier FotMob (vérifié le 2026-11-22 pour les 9 premiers) ; Cadena SER (Jon Barco, Pedja Mijatovic) pour la dixième victoire.
@@ -114,6 +115,8 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - Calendrier de décembre 2026 : Real Sociedad (mer. 2, Anoeta, match avancé de la J23), Athletic (dim. 6, San Mamés), Arsenal (mer. 9, Londres, LDC), Osasuna (13, Bernabéu), Deportivo La Corogne (week-end du 20, Riazor), plus les 32es de finale de la Coupe du Roi (premier match du Real dans la compétition). Source : Defensa Central (Borja Díaz, 2026-11-30).
 - 2026-11-30 : après 5 journées de Ligue des champions, le Real Madrid est la seule équipe invaincue, avec 15 points. Source : Defensa Central (Borja Díaz).
 - 2026-12-02 : Liga (J23, match avancé), Real Sociedad 0-4 Real Madrid à Anoeta, quatre jours après la défaite 1-2 contre l'Alavés. Camavinga ouvre le score (51e, sur une offrande de Diomande), puis Rüdiger, Vinicius et Güler (sur coup franc) marquent ; le Real compte 36 points. El Observador et le site officiel du Real datent le match du 1er décembre. Sources : El Español, La Galerna, Marca (JUAN IGNACIO GARCÍA-OCHOA), El Observador (buteurs, 36 points), L'Equipe (Damien Degorre), Defensa Central (Diego Mengual ; passe de Diomande, 51e), Managing Madrid (Lucas Navarrete).
+- 2026-12-06 : Liga (15e journée selon Cadena SER et ABC, 16e selon Voetbal International), Athletic Club 1-1 Real Madrid : Laporte ouvre le score pour l'Athletic (50e), Huijsen égalise pour le Real (55e selon Cadena SER, 56e selon ABC) ; Tchouaméni est expulsé en première période (ABC). Sources : Voetbal International, Cadena SER (Marcos Gómez), ABC (Rubén Cañizares).
+- 2026-12-06 : Après le nul 1-1 à l'Athletic Club, le Real Madrid est à huit points du Barça en Liga. Source : ABC (Rubén Cañizares).
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
