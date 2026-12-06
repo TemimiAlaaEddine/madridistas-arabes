@@ -163,7 +163,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T14','sonnet',14,119214,10492);
 INSERT INTO "appels_claude" VALUES('2026-12-06T15','sonnet',8,57966,4282);
 INSERT INTO "appels_claude" VALUES('2026-12-06T16','sonnet',10,86263,3291);
 INSERT INTO "appels_claude" VALUES('2026-12-06T17','sonnet',18,167971,19495);
-INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',11,101077,17232);
+INSERT INTO "appels_claude" VALUES('2026-12-06T18','sonnet',13,120551,19747);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -14709,6 +14709,13 @@ INSERT INTO "articles" VALUES(1298,'2026-12-06T18:22:18','actus','من الجا�
 أما خوانخو موريّاس، اختصاصي التغذية في موناكو، فقال إن طبق مبابي المفضل هو الباستا بالسلمون. وحين يبحث عن وجبة أخف، يختار سمك اللسان على الطريقة الفرنسية مع بطاطس مسلوقة ولمسة من الزعتر بالليمون.
 
 ونشأ مبابي في بوندي، إحدى ضواحي باريس، لأب لاعب سابق ومدرب هو ويلفريد، وأم لاعبة كرة يد هي فايزة لامري، ما جعل الانضباط البدني جزءًا من حياته منذ الطفولة.','','','El Español','es','https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','Mbappé, 27 años: "Me encanta la comida de España, sobre todo el jamón con queso manchego. También la pasta con salmón"','info','["mbappe"]','','','','يعشق مبابي الجامون مع جبن مانتشيغو، لكن طبقه المفضل يبقى الباستا بالسلمون كما قال اختصاصي التغذية في موناكو.','[]','{"fr": "Mbappé adore le jambon avec fromage manchego et les pâtes au saumon", "en": "Mbappé loves ham with manchego cheese and salmon pasta", "es": "Mbappé adora el jamón con queso manchego y la pasta con salmón"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11391844.jpg?p=f:jpeg/c:1922:1082:nowe:0:0/w:1706/h:960&h=WHxxHZFH','[]');
+INSERT INTO "articles" VALUES(1299,'2026-12-06T18:31:25','actus','لابورتي بعد التعادل مع الملكي: «أنا نفسي كما كنت دائمًا»','سجّل لابورتي هدف أتلتيك بلباو في سان ماميس، وتحدث مع زميله خاوريغيثار عن مباراة مشحونة أمام ريال مدريد.','سجّل أيميريك لابورتي هدف أتلتيك بلباو في التعادل أمام ريال مدريد على ملعب سان ماميس، وقال بعد اللقاء إنه سعيد بالنقطة رغم أن فريقه كان يريد الفوز، بحسب ما نقلت «آس».
+
+وأضاف مدافع أتلتيك: «أنا نفسي كما كنت دائمًا، أؤدي عملي بأقصى ما أستطيع، وبقية الأمور ليست من شأني». وجاءت كلماته بعد مباراة مالقة التي قدّم فيها فريقه شوطًا ثانيًا باهتًا وارتكب خطأً فادحًا. وتمنى لابورتي أن تأتي نقاط أكثر في المباريات المقبلة.
+
+أما ميكل خاوريغيثار فاعترف بأنه يمر بلحظة لم يعتد عليها، لكنه أكد أنه يحاول تقديم أفضل ما عنده، وأن المباراة كانت جيدة. ولا تؤثر عليه المباريات المشحونة كثيرًا، فالحكم هو من يجب أن يديرها في رأيه.
+
+وعن الهدف الذي تلقاه الفريق بعد التقدم بهدف، قال إنه آلمهم، لكن اللاعبين قاتلوا حتى النهاية. وذكّر بأن ريال مدريد يملك دائمًا لحظات خطيرة في الدقائق الأخيرة.','Javier R. Beltrán','خافيير ر. بيلتران','AS','es','https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','Laporte: “Soy el mismo de siempre”','info','[]','','','','قال لابورتي بعد التعادل مع ريال مدريد إنه لم يتغير وإنه يؤدي عمله بأقصى ما يستطيع','[]','{"fr": "Laporte après le nul contre le Real : « Je suis le même de toujours »", "en": "Laporte after the draw with Real Madrid: \"I''m the same as always\"", "es": "Laporte tras el empate ante el Real Madrid: «Soy el mismo de siempre»"}','https://img.asmedia.epimg.net/resizer/v2/K5M6C4FEYVKUNHKZL4TOUYPG4I.jpg?auth=803a16b0e3ef17736a2cd4959e7a2a43a225ecd399da1d5250942511a7058aa3&width=1472&height=828&focal=1495%2C527','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T17:51:04','{"cle": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "titre": "Bellingham, líder en la Catedral", "resume": "El centrocampista inglés volvió a ponerse al frente del equipo para rebelarse ante una derrota que podría haber supuesto el adiós casi definitivo a la liga.", "source": "AS - Real Madrid", "lien": "https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/", "auteur": "Antonio Romero", "texte_flux": "Real Madrid''s English midfielder #05 Jude Bellingham reacts at the end of the Spanish league football match between Athletic Club Bilbao and Real Madrid CF at San Mames Stadium in Bilbao on December 6, 2026. The match ended in a draw 1-1. (Photo by ANDER GILLENEA / AFP)", "image": "https://img.asmedia.epimg.net/resizer/v2/VUYWYHQL6ZIRBHEON26ASRTGVA.jpg?auth=51d042d3cf4acf48f52159e5c86a5b17419d0956658df7c20d75ae2a8887bfb8", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T17:46:54", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "bellingham leader à San Mamés"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html','2026-12-06T18:11:22','{"cle": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "titre": "¿Por qué no jugó Mbappé?", "resume": "Leer", "source": "El Mundo - Fútbol", "lien": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b15a2e221efa0221c8b4577.html", "auteur": "Julián Ruiz", "texte_flux": "Leer", "image": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/06/17965800290338.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-06T18:05:40", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "mbappé absent à san mamés"}}');
@@ -15813,10 +15820,10 @@ INSERT INTO "decisions" VALUES(1057,'2026-12-06T18:26:01','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1058,'2026-12-06T18:31:28','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/06/milagro-espi-llego-poco.html','Marca','El milagro Espí no llegó... por poco','opinion',1,2,1,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'espí entré trop tard');
 INSERT INTO "decisions" VALUES(1059,'2026-12-06T18:31:28','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-suma-114-minutos-con-jugador-menos-en-16-partidos-liga-mas-barcelona-en-sus-ultimos-154-encuentros_347565_102.html','Defensa Central','El Madrid suma 114 minutos con un jugador menos en 16 partidos de Liga, más que el Barcelona en sus últimos 154 encuentros','opinion',1,3,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'expulsions et infériorité numérique');
 INSERT INTO "decisions" VALUES(1060,'2026-12-06T18:31:28','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116336/jose-mourinho-its-usually-a-red-card-when-it-involves-real-madrid','Managing Madrid','Jose Mourinho: “It’s usually a red card when it involves Real Madrid”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1061,'2026-12-06T18:36:05','POST_MATCH_24H','https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','AS','Laporte: “Soy el mismo de siempre”','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Athletic Club)','garde',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Page Facebook',119,'2026-12-06T08:41:38','HTTP Error 400: Bad Request {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":1366046,"is_transient":false,"error_user_title":"Fichiers illisibles","error_user_msg":"Impossible d\u2019importer vos photos. Seules les photos d\u2019une taille inf\u00e9rieure \u',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -16841,6 +16848,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b15a1d7d2f760b7338ea58f','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b15a4410b3f568c37c8d30e','https://twitter.com/ElMadridistAlaa/status/2129638746593042598','2026-12-06T18:06:59');
 INSERT INTO "liens_x" VALUES('buffer:6b15a443b623788d98c62e66','https://twitter.com/ElMadridistAlaa/status/2129638750208573761','2026-12-06T18:07:00');
 INSERT INTO "liens_x" VALUES('buffer:6b15a8d853f3e69d92dca454','https://twitter.com/ElMadridistAlaa/status/2129643672547315794','2026-12-06T18:26:34');
+INSERT INTO "liens_x" VALUES('buffer:6b15ab2b1c3199c0f2bfc5e3','https://twitter.com/ElMadridistAlaa/status/2129646169676497407','2026-12-06T18:36:29');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -17717,6 +17725,16 @@ INSERT INTO "page_facebook" VALUES(1274,'2026-12-05T18:11:49','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1276,'2026-12-05T22:11:35','1443899325477551_122119886013544862');
 INSERT INTO "page_facebook" VALUES(1278,'2026-12-06T06:31:51','1443899325477551_122119991511544862');
 INSERT INTO "page_facebook" VALUES(1281,'2026-12-06T08:02:25','1443899325477551_122120009721544862');
+INSERT INTO "page_facebook" VALUES(1282,'2026-12-06T18:36:37','1443899325477551_122120185551544862');
+INSERT INTO "page_facebook" VALUES(1284,'2026-12-06T18:36:41','1443899325477551_122120185611544862');
+INSERT INTO "page_facebook" VALUES(1286,'2026-12-06T18:36:48','1443899325477551_122120185755544862');
+INSERT INTO "page_facebook" VALUES(1287,'2026-12-06T18:36:59','1443899325477551_122120185863544862');
+INSERT INTO "page_facebook" VALUES(1288,'2026-12-06T18:37:08','1443899325477551_122120185995544862');
+INSERT INTO "page_facebook" VALUES(1289,'2026-12-06T18:37:17','1443899325477551_122120186127544862');
+INSERT INTO "page_facebook" VALUES(1290,'2026-12-06T18:37:28','1443899325477551_122120186325544862');
+INSERT INTO "page_facebook" VALUES(1291,'2026-12-06T18:37:33','bloqué : doublon de 1290');
+INSERT INTO "page_facebook" VALUES(1292,'2026-12-06T18:37:33','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(1293,'2026-12-06T18:37:37','1443899325477551_122120186421544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -40965,6 +40983,18 @@ INSERT INTO "posts" VALUES(1298,'📰 خبر | إل إسبانيول | مباب�
 
 #مبابي #ريال_مدريد','📰 El Español
 🔗 المصدر: https://www.elespanol.com/corazon/20261206/mbappe-anos-encanta-comida-espana-jamon-queso-manchego-pasta-salmon/1003744483367_0.html','regroupé','2026-12-06T18:26:30','regroupé','2026-12-06T18:26:34');
+INSERT INTO "posts" VALUES(1299,'🗣️ أتلتيك بلباو | لابورتي: «أنا نفسي كما كنت دائمًا»
+
+سجّل لابورتي هدف أتلتيك في التعادل أمام ريال مدريد في سان ماميس، وتحدث مع زميله خاوريغيثار بعد المباراة.
+
+قال لابورتي إنه سعيد بالنقطة، لكن فريقه كان يريد الفوز. وأضاف: «أؤدي عملي بأقصى ما أستطيع، وبقية الأمور ليست من شأني».
+
+أما خاوريغيثار فاعترف بأنه يمر بلحظة لم يعتد عليها. وفي رأيه، الحكم هو من يجب أن يدير المباريات المشحونة، وأكد أن الهدف الذي تلقوه بعد التقدم آلمهم.
+
+وذكّر بأن ريال مدريد يملك دائمًا لحظات خطيرة في الدقائق الأخيرة.
+
+#أتلتيك_بلباو_ريال_مدريد #الليغا','✍️ خافيير ر. بيلتران | AS
+🔗 المصدر: https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','immédiat','2026-12-06T18:36:25','buffer:6b15ab2b1c3199c0f2bfc5e3','2026-12-06T18:36:29');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/los-planes-de-marruecos-para-2030-mucho-mas-que-la-final-f202612-n/','2026-12-04T07:31:33',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/la-venta-planea-sobre-endrick-f202612-n/','2026-12-04T07:31:33',1);
@@ -44287,4 +44317,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/corazon/20261206/mbappe-anos
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/06/milagro-espi-llego-poco.html','El milagro Espí no llegó... por poco','2026-12-06T18:31:28');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-suma-114-minutos-con-jugador-menos-en-16-partidos-liga-mas-barcelona-en-sus-ultimos-154-encuentros_347565_102.html','El Madrid suma 114 minutos con un jugador menos en 16 partidos de Liga, más que el Barcelona en sus últimos 154 encuentros','2026-12-06T18:31:28');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116336/jose-mourinho-its-usually-a-red-card-when-it-involves-real-madrid','Jose Mourinho: “It’s usually a red card when it involves Real Madrid”','2026-12-06T18:31:28');
+INSERT INTO "vus" VALUES('https://as.com/futbol/laporte-soy-el-mismo-de-siempre-f202612-n/','Laporte: “Soy el mismo de siempre”','2026-12-06T18:36:25');
 COMMIT;
