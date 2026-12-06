@@ -1167,7 +1167,15 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     avant.append(etape("ok", "Compositions probables", ", ".join(dict.fromkeys(j for _, j in compos))) if compos
                  else etape("avenir" if avenir else "sans", "Compositions probables", "Marca et AS, dès leur publication" if avenir else "aucune"))
     conf_av = [s for s in sessions if k - timedelta(hours=48) <= datetime.fromisoformat(s["debut"]) < k - timedelta(minutes=30)]
-    avant.append(conf_etape("Conférence d'avant-match", conf_av, "avenir" if avenir else "sans", "selon le calendrier du club"))
+    # 22 h avant le coup d'envoi, la conférence d'avant-match est passée (25 h avant pour un match européen à l'extérieur) :
+    # sans déclaration publiée par le direct, c'est raté et une issue part (alertes_match) ; 5 déc. : vue par l'utilisateur
+    passee = avenir and utc >= k - timedelta(hours=22)
+    etat_av = conf_etape("Conférence d'avant-match", conf_av, "rate" if passee else "avenir" if avenir else "sans", "selon le calendrier du club")
+    if passee and etat_av["etat"] == "rate":
+        etat_av.update(alerte=True, action="Trop tard pour le direct : vérifie que le récapitulatif (direct d'AS, sinon le club) "
+                                           "est parti, sinon publie-le à la main ; regarde le journal du direct pour la cause.",
+                       lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
+    avant.append(etat_av)
     avant.append(recap_etape(con, "Récapitulatif d'avant-match", k - timedelta(hours=48), k, None, "avenir" if avenir else "sans"))
     adv = envois(con, "", k - timedelta(hours=48), k, lien=rubrique_adversaire(m["match"]))
     avant.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))

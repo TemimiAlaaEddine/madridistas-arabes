@@ -29,6 +29,7 @@ FLUX = {"Marca": ["https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml"],
         "AS": ["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/real_madrid_a/",  # tag Real Madrid : 2 jours d'articles
                "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/"]}  # tout le football : vite renouvelé
 INTERVALLE = 60
+RATTRAPAGE = 15  # secondes entre deux réponses en retard (direct lancé tard, plusieurs réponses par minute)
 FRAIS = timedelta(minutes=30)  # un article plus vieux ne lance pas de direct
 # fin du direct : 15 min sans nouvelle déclaration (direct écrit d'AS du 23 nov. : 4 min au plus entre deux réponses, 2 min
 # au changement d'orateur Courtois -> Mourinho)
@@ -612,7 +613,8 @@ Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait 
 Noms arabes connus : {noms}
 
 L'orateur se déduit du fil : le direct annonce chaque orateur (« Y hasta aquí, Courtois. ¡LLEGA THE SPECIAL ONE! » : Mourinho
-parle ensuite). Si tu ne peux pas savoir qui parle, ou si l'entrée n'est pas une réponse de la conférence (une interview télé,
+parle ensuite). Dernier orateur déjà publié : {dernier} ; si le fil n'annonce pas d'autre orateur depuis, c'est encore lui
+qui répond (l'annonce peut être plus ancienne que le fil). Si tu ne peux pas savoir qui parle, ou si l'entrée n'est pas une réponse de la conférence (une interview télé,
 Real Madrid TV, Movistar, DAZN, une chronique ou un commentaire du journaliste n'en sont pas), réponds seulement HORS.
 Ligne 1 : jamais une phrase déjà mise en avant par un tweet ci-dessous (prends une autre phrase forte de la réponse) ; si la
 réponse entière y est déjà, réponds seulement DOUBLON.
@@ -636,10 +638,31 @@ def tweet_direct(entree, fil, deja=()):
     noms = ", ".join(f"{k.capitalize()} = {v['nom']}" for k, v in CONFIG.get("personnes", {}).items()
                      if isinstance(v, dict) and v.get("nom"))
     fil = "\n".join(f"- {'Q : ' + q + ' / R : ' if q else ''}{t[:300]}" for _, _, q, t in fil) or "(début du direct)"
+    # fil de 8 entrées : l'annonce de l'orateur (« ¡LLEGA THE SPECIAL ONE! ») peut en sortir pendant un long passage -> HORS
+    dernier = (orateurs(deja) or ["(aucun)"])[-1]
     r = appeler_claude(PROMPT_DIRECT.format(noms=noms or "(aucun)", fil=fil, question=entree[2], reponse=entree[3][:6000],
-                                            deja="\n---\n".join(deja) or "(aucun)"),
+                                            deja="\n---\n".join(deja) or "(aucun)", dernier=dernier),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
     return "HORS" if not r or r[:10].strip() == "HORS" else "DOUBLON" if r[:10].strip() == "DOUBLON" else r
+
+
+def cle_reponse(texte):
+    return re.sub(r"\W+", "", texte or "").lower()[:600]
+
+
+def deja_traduite(texte, sources):
+    """Cette réponse (texte espagnol) est-elle déjà passée, venue d'une autre source (direct d'AS, direct du match, bloc ou
+    article de Marca) ? Vrai si 80 % de la plus courte des deux se retrouve dans l'autre (Marca n'en cite souvent qu'un
+    morceau). Évite un appel à Claude et le doublon qu'il laisserait passer. Une réponse très courte (« Sí. ») ne compte pas."""
+    from difflib import SequenceMatcher
+    a = cle_reponse(texte)
+    if len(a) < 40:
+        return False
+    for b in (b for b in sources if len(b) >= 40):
+        commun = sum(x.size for x in SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+        if commun / min(len(a), len(b)) >= 0.8:
+            return True
+    return False
 
 
 def orateurs(tweets):
@@ -805,7 +828,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                                     and not FIN_AS.search(f"{e[2]} {e[3]}")]  # « ¡FINALIZA LA RUEDA DE PRENSA! » : pas une réponse
                         a_rattraper = len(reponses) > 1
                         fin_as = any(e[1] >= debut - FRAIS and FIN_AS.search(f"{e[2]} {e[3]}") for e in entrees)
-                        nouvelles = [(e[1], e[2], e[0], "", "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
+                        nouvelles = [(e[1], e[2], e[0], e[3], "AS", lambda e=e: tweet_direct(e, [x for x in entrees if x[1] < e[1]][-8:],
                                                                                               session["tweets"]))
                                      for e in reponses[:1]]
                 except (OSError, ValueError, subprocess.SubprocessError) as err:  # les articles restent lus
@@ -818,7 +841,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         restantes = [x for x in entrees_conference_match(session["directs_match"], debut - FRAIS)
                                      if x[1][0] not in session["vus"]]
                         a_rattraper = a_rattraper or len(restantes) > 1
-                        nouvelles += [(e[1], e[2] or e[3][:80], e[0], "", j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
+                        nouvelles += [(e[1], e[2] or e[3][:80], e[0], e[3], j, lambda e=e, fil=fil: tweet_direct(e, fil, session["tweets"]))
                                       for j, e, fil in restantes[:1]]
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         print(f"{h} ! directs du match illisibles ({err!r})")
@@ -830,7 +853,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         restantes = [e for e in bloc if e[1] >= debut - FRAIS and e[0] not in session["vus"]]
                         a_rattraper = a_rattraper or len(restantes) > 1
                         fin_marca = finie and len(restantes) <= 1
-                        nouvelles += [(e[1], e[2][:80], e[0], "", "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]))
+                        nouvelles += [(e[1], e[2][:80], e[0], e[3], "Marca", lambda e=e: tweet_direct(e, fil_marca, session["tweets"]))
                                       for e in restantes[:1]]
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         print(f"{h} ! conférence de Marca illisible ({err!r})")
@@ -863,7 +886,13 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                             corps = texte_complet(it)
                             session.setdefault("relus", {})[lien] = {"titre": titre, "journal": j, "long": len(corps),
                                                                      "vu": instant.isoformat(timespec="seconds"), "image": it.get("image", "")}
-                        texte = rediger() if rediger else tweet(titre, corps, session["tweets"])
+                        # réponse d'un direct (resume = son texte espagnol) déjà passée par une autre source : sans Claude
+                        if rediger and deja_traduite(resume, session.get("sources", [])):
+                            texte = "DOUBLON"
+                        else:
+                            texte = rediger() if rediger else tweet(titre, corps, session["tweets"])
+                        if rediger and texte != "HORS":
+                            session.setdefault("sources", []).append(cle_reponse(resume))
                         if texte == "HORS":
                             print(f"{h} hors conférence, laissé au passage normal : {titre[:80]}")
                             continue
@@ -901,7 +930,7 @@ def suivre(journal, publier=True, dormir=time.sleep, horloge=None, sauvegarder=N
                         print(f"{h} ! {titre[:60]} : {err!r} ({'retenté' if essais[lien] < 2 else 'raté'})")
             except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:  # lecture ou envoi raté : minute suivante
                 print(f"{h} ! {err!r} : réessayé dans {INTERVALLE} s")
-            dormir(INTERVALLE)
+            dormir(RATTRAPAGE if a_rattraper else INTERVALLE)  # retard à rattraper : réponse suivante sans attendre 1 min
         # 2 déc. : le seul tweet était celui du passage principal (deja_publies), et un tweet de fin est parti sans conférence suivie
         if len(session["tweets"]) > len(tweets):  # ce direct a tweeté la conférence : on annonce sa fin
             fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
@@ -939,6 +968,9 @@ if __name__ == "__main__":
         a = sys.argv
         h = a[a.index("--heure") + 1] if "--heure" in a and a[a.index("--heure") + 1:] else ""
         s = suivre(a[2], publier="--a-blanc" not in a, heure=datetime.fromisoformat(h) if h else None)
-        if s.get("alerte") or s.get("rates"):  # format d'AS changé, ou réponses ratées deux fois (liste dans le journal)
+        # direct lancé à une heure (calendrier, fin du match) sans rien publier : conférence manquée (5 déc. : run vert)
+        manquee = bool(h) and not propres(s) and "--a-blanc" not in a
+        if s.get("alerte") or s.get("rates") or manquee:  # format d'AS changé, réponses ratées deux fois, conférence manquée
             print("\n".join(["! Réponses ratées :", *s["rates"]]) if s.get("rates") else "")
+            print("! ALERTE : direct fini sans aucune déclaration publiée (conférence annulée, ou sources muettes ?)" if manquee else "")
             sys.exit(1)  # workflow en rouge : GitHub prévient le propriétaire du dépôt

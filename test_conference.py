@@ -257,6 +257,31 @@ try:
         c.reponses_bloc_marca, c.tweet_direct = (lambda utc: ([], False)), vrai_td
     assert [t.split("| ")[1] for t in s["tweets"]] == ['Roja a Tchouaméni "Justa"', 'Segunda parte "Superequipo"', 'Vinicius de 9 "Buen trabajo"'], s["tweets"]
     assert s["journal"] == "Marca" and s["fini"] and horloge[0] <= FIN + timedelta(minutes=40), horloge[0]
+    # même réponse venue de deux sources (bloc puis article de Marca, ou AS puis Marca) : écartée sans appel à Claude
+    REP = '"No me ha parecido penalti, pero el VAR tiene que explicar por qué no ha llamado al árbitro en esa acción"'
+    assert c.deja_traduite('«No me ha parecido penalti, pero el VAR tiene que explicar por qué no ha llamado al árbitro»', [c.cle_reponse(REP)])
+    assert not c.deja_traduite('"El equipo ha jugado una gran segunda parte con diez jugadores durante mucho tiempo"', [c.cle_reponse(REP)])
+    assert not c.deja_traduite('"Sí."', [c.cle_reponse('"Sí."')]), "réponse trop courte : Claude décide"
+    horloge[0] = FIN + timedelta(minutes=20)
+    bloc = [("B-0", FIN + timedelta(minutes=15), "Penalti", REP)]
+    article = [("A#0", FIN + timedelta(minutes=34), "El penalti", REP.replace("acción", "jugada"))]
+    c.reponses_bloc_marca = lambda utc: (bloc + (article if utc >= FIN + timedelta(minutes=34) else []), utc >= FIN + timedelta(minutes=34))
+    appels_td = []
+    c.tweet_direct = lambda e, fil, deja: appels_td.append(e[0]) or f"🎙️ مؤتمر مورينيو | {e[0]}"
+    try:
+        s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None, heure=FIN)
+    finally:
+        c.reponses_bloc_marca, c.tweet_direct = (lambda utc: ([], False)), vrai_td
+    assert appels_td == ["B-0"] and c.propres(s) == ["🎙️ مؤتمر مورينيو | B-0"] and "A#0" in s["liens"], (appels_td, s["tweets"])
+    # dernier orateur publié donné à Claude : l'annonce « ¡LLEGA THE SPECIAL ONE! » peut être sortie du fil de 8 entrées
+    vrai_ac, prompts = c.appeler_claude, []
+    c.appeler_claude = lambda prompt, *a, **k: prompts.append(prompt) or "🎙️ مؤتمر مورينيو | x"
+    try:
+        vrai_td(("1", T0, "¿Q?", "R"), [], ["🎙️ مؤتمر كورتوا | a", "🎙️ مؤتمر مورينيو | b"])
+        vrai_td(("1", T0, "¿Q?", "R"), [], [])
+    finally:
+        c.appeler_claude = vrai_ac
+    assert "Dernier orateur déjà publié : مورينيو" in prompts[0] and "Dernier orateur déjà publié : (aucun)" in prompts[1]
     # 2 déc. : citations de la conférence dans le direct du match de Marca, tweetées une par minute ; l'interview télé est HORS
     horloge[0] = FIN - timedelta(minutes=10)
     citations = [("Marca", ("M#link-1", FIN + timedelta(minutes=8), "", "Mourinho, en Real Madrid TV"), []),
@@ -308,8 +333,8 @@ try:
     assert posts[0]["text"] == "🎙️ بداية" and posts[-1]["text"] == "🎙️ نهاية" and len(posts) == 5, "début, 3 déclarations (0, 1, 3), fin"
     print("OK photo et fin")
 
-    # direct écrit d'AS (23 nov.) : entrées lues dans la page (épinglée en double, classes en plus), une réponse par minute
-    # même en rattrapage, titres de rubrique écartés (HORS), Courtois puis Mourinho, fin à 15 min de silence
+    # direct écrit d'AS (23 nov.) : entrées lues dans la page (épinglée en double, classes en plus), une réponse par lecture,
+    # toutes les 15 s en rattrapage, titres de rubrique écartés (HORS), Courtois puis Mourinho, fin à 15 min de silence
     def unite(i, minute, q, texte, classe="ev-unit"):
         ms = int((T0 + timedelta(minutes=minute)).replace(tzinfo=timezone.utc).timestamp() * 1000)
         return (f'<div id="{i:032x}" data-les-card="default" data-sort-time="{ms}" class="{classe}" data-is-key-card="false">'
@@ -337,7 +362,8 @@ try:
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     assert s["tweets"] == ["🎙️ مؤتمر كورتوا | ¿Renovación?", "🎙️ مؤتمر كورتوا | ¿Balón de Oro?", "🎙️ مؤتمر مورينيو | ¿El PSV?"], s
     assert s["journal"] == "AS" and noms_fin == [["كورتوا", "مورينيو"]] and fils[-1][-1] == "¡AHORA, MOURINHO!"
-    assert 18 <= (horloge[0] - T0).total_seconds() / 60 <= 20, "une réponse par minute (min 0 à 3), puis 15 min de silence"
+    # rattrapage : réponse suivante 15 s après (RATTRAPAGE), plus 1 min ; fin 15 min après la dernière réponse
+    assert 15 <= (horloge[0] - T0).total_seconds() / 60 <= 19, ((horloge[0] - T0), "réponses rattrapées, puis 15 min de silence")
     assert c.orateurs(["🎙️ مؤتمر كورتوا | a", "x", "🎙️ مؤتمر كورتوا | b"]) == ["كورتوا"]
     assert lectures_flux and max(lectures_flux) <= T0 + timedelta(minutes=1), "articles lus jusqu'au premier tweet du direct"
     assert not s.get("alerte")
@@ -360,7 +386,7 @@ try:
     c.tweet_direct = lambda entree, fil, deja=(): f"🎙️ مؤتمر مورينيو | {entree[2]}"
     s = c.suivre("auto", publier=False, dormir=dormir, horloge=lambda: horloge[0], sauvegarder=lambda etat, m: None)
     minutes = [int((x - T0).total_seconds() // 60) for x in lectures]
-    assert minutes[:4] == [0, 5, 10, 15] and minutes[4] == 16, minutes  # 1re réponse (min 11) vue à 15, la suivante à 16
+    assert minutes[:5] == [0, 5, 10, 15, 15] and minutes[5] == 16, minutes  # 1re réponse (min 11) vue à 15, la 2e 15 s après
     assert s["tweets"] == ["🎙️ مؤتمر مورينيو | ¿El Alavés?", "🎙️ مؤتمر مورينيو | ¿Vinicius?"], s
     # fin annoncée par AS (« ¡FINALIZA LA RUEDA DE PRENSA! », 23 nov.) : fin du direct sans 15 min de silence, réponses traitées
     assert c.FIN_AS.search("¡FINALIZA LA RUEDA DE PRENSA\"") and c.FIN_AS.search("Y hasta aquí la rueda de prensa. Ha estado muy bien")

@@ -26,10 +26,12 @@ def rates(carte, proprietaire=None):
     mention = f"@{proprietaire} " if proprietaire else ""
     sortie = []
     for x in (x for p in ("avant", "pendant", "apres") for x in carte[p]):
-        if x["etat"] == "rate" and x.get("bouton"):
+        # alerte : raté sans bouton qu'il faut quand même signaler (conférence d'avant-match manquée, 5 déc.)
+        if x["etat"] == "rate" and (x.get("bouton") or x.get("alerte")):
+            suite = (f"👉 [{x['bouton'][0]}]({x['bouton'][1]}) — ouvre l'issue de commande, puis clique « Submit new issue »."
+                     if x.get("bouton") else f"👉 [{x['lien'][0]}]({x['lien'][1]})" if x.get("lien") else "")
             corps = (f"{mention}**{x['nom']}** ({carte['match']}, {carte['quand']}, heure de Madrid) : {x['detail']}.\n\n"
-                     f"Ton action : {x.get('action') or ''}\n\n👉 [{x['bouton'][0]}]({x['bouton'][1]}) — ouvre l'issue de commande, "
-                     f"puis clique « Submit new issue ».\n\nTableau de bord : {TABLEAU}\n\n"
+                     f"Ton action : {x.get('action') or ''}\n\n{suite}\n\nTableau de bord : {TABLEAU}\n\n"
                      "Cette issue se ferme seule quand le raté est rattrapé.")
             sortie.append((f"{PREFIXE}{x['nom']} — {carte['match']} ({carte['quand']})", corps))
     return sortie

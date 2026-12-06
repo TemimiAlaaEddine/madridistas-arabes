@@ -233,6 +233,16 @@ _al = am.rates(_carte, "proprio")
 assert len(_al) == 1 and _al[0][0] == "Raté : Conférence d'après-match — Real Madrid vs Alavés (samedi 28/11 à 21:00)", _al
 assert _al[0][1].startswith("@proprio **Conférence d'après-match**") and "Relancer%20%3A%20conf%C3%A9rence" in _al[0][1]
 assert am.rates(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)) == [], "tout va bien : aucune alerte"
+# conférence d'avant-match : ratée 22 h avant le coup d'envoi sans déclaration du direct lui-même (5 déc. : seul le tweet
+# hérité de Terzic, carte « ok ») ; une issue part, avec le lien des conférences du club
+_herite = [{"journal": None, "debut": "2026-12-01T13:31:00", "tweets": ["🎙️ x"], "herites": 1, "fini": True}]
+_av = lambda utc, sess: next(x for x in s.carte_match(c10, utc, sess, {}, {}, _m)["avant"] if x["nom"] == "Conférence d'avant-match")
+assert _av(datetime(2026, 12, 1, 10, 0), [])["etat"] == "avenir", "32 h avant : encore à venir"
+_x = _av(datetime(2026, 12, 1, 21, 0), _herite)
+assert _x["etat"] == "rate" and _x.get("alerte") and _x["lien"][1].endswith("ruedas-de-prensa"), _x
+_al = am.rates(s.carte_match(c10, datetime(2026, 12, 1, 21, 0), _herite, {}, {}, _m))
+assert any("Conférence d'avant-match" in t and "ruedas-de-prensa" in corps for t, corps in _al), _al
+assert _av(datetime(2026, 12, 1, 21, 0), [dict(_herite[0], tweets=["🎙️ x", "🎙️ y"])])["etat"] == "ok", "une déclaration du direct"
 _ouv, _fer = [], []
 o, f = am.synchroniser(_al, [], lambda t, c: _ouv.append(t), lambda n: _fer.append(n))
 assert o == [_al[0][0]] and _ouv == [_al[0][0]] and not f
