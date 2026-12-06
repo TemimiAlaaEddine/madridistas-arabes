@@ -148,6 +148,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-05T21','sonnet',2,20369,366);
 INSERT INTO "appels_claude" VALUES('2026-12-05T22','sonnet',3,24305,1458);
 INSERT INTO "appels_claude" VALUES('2026-12-05T23','sonnet',5,24088,3046);
 INSERT INTO "appels_claude" VALUES('2026-12-06T00','sonnet',1,4118,62);
+INSERT INTO "appels_claude" VALUES('2026-12-06T01','sonnet',1,4121,62);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15498,6 +15499,7 @@ INSERT INTO "decisions" VALUES(922,'2026-12-05T22:01:44','PRE_MATCH_24H','https:
 INSERT INTO "decisions" VALUES(923,'2026-12-05T22:11:15','PRE_MATCH_24H','https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','AS','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3);
 INSERT INTO "decisions" VALUES(924,'2026-12-05T23:11:04','PRE_MATCH_24H','https://www.hln.be/voetbal/live-16u15-pakken-thibaut-courtois-en-real-madrid-de-volle-buit-bij-bilbao~a013468d/','HLN','LIVE (16u15). Pakken Thibaut Courtois en Real Madrid de volle buit bij Bilbao?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL);
 INSERT INTO "decisions" VALUES(925,'2026-12-06T00:31:31','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/06/la-titularidad-de-vinicius-ante-el-athletic-mas-que-un-detalle-puntual-me-sorprenderia-si-no-lo-es-cadena-ser/','Cadena SER','La titularidad de Vinicius ante el Athletic, más que un detalle puntual: "Me sorprendería si no lo es..."','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
+INSERT INTO "decisions" VALUES(926,'2026-12-06T01:11:18','PRE_MATCH_24H','https://as.com/opinion/el-gato-de-mourinho-f202612-n/','AS','El gato de Mourinho','opinion',1,1,2,1,1,2,'IGNORE','opinion peu originale ou peu utile (originalité 1, intérêt 2)','garde',4);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
@@ -43509,4 +43511,5 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/articles/cqjd79y8
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/guler-comparte-en-redes-la-broma-que-mas-le-gastan-en-el-vestuario-no-tiene-desperdicio-lo-de-huijsen-f202612-v/','Güler comparte en redes la broma que más le gastan en el vestuario: no tiene desperdicio lo de Huijsen','2026-12-05T22:11:29');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/live-16u15-pakken-thibaut-courtois-en-real-madrid-de-volle-buit-bij-bilbao~a013468d/','LIVE (16u15). Pakken Thibaut Courtois en Real Madrid de volle buit bij Bilbao?','2026-12-05T23:11:04');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/la-titularidad-de-vinicius-ante-el-athletic-mas-que-un-detalle-puntual-me-sorprenderia-si-no-lo-es-cadena-ser/','La titularidad de Vinicius ante el Athletic, más que un detalle puntual: "Me sorprendería si no lo es..."','2026-12-06T00:31:31');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-gato-de-mourinho-f202612-n/','El gato de Mourinho','2026-12-06T01:11:18');
 COMMIT;
