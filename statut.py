@@ -153,6 +153,8 @@ MARCHES = {
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible ou réponse illisible.",
     "resume": "Le résumé n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : si tu y tiens, rédige-le avec /script.",
+    "jour_match": "Lis l'erreur du passage dans l'onglet Actions. Le système réessaie jusqu'à midi (heure de Madrid) ; après, "
+                  "publie-le à la main si tu y tiens (heure du match à Madrid et dans les capitales arabes).",
     "divers": "« على هامش اليوم » n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : ses petites nouvelles sont perdues "
               "pour X. Si ça se répète, lis l'erreur du passage de 0 h-3 h dans l'onglet Actions.",
     "unes": "Si tu veux les publier : onglet Actions → « Mise à jour du site et threads » → Run workflow, case « Publier tout de suite les unes ».",
@@ -192,6 +194,27 @@ def expliquer(statut):
     regle = statut.split(":", 1)[-1].strip()
     sens = [t for cle, t in REGLES if cle in regle]
     return regle, (sens[0] if sens else "règle du contrôle qualité")
+
+
+def jour_de_match(con, utc, madrid):
+    """(aujourd'hui, dernier, match du jour non publié ou None) pour le post « 🗓️ يوم المباراة » (threads.jour_de_match)."""
+    from calendrier import lire_matchs
+    try:
+        matchs = lire_matchs()
+    except (OSError, ValueError):
+        matchs = []
+    noms = {m["debut"]: m["match"] for m in matchs}
+    publies = {d for (d,) in lignes(con, "SELECT debut FROM jours_match WHERE typefully IS NOT NULL")}
+    dernier = max(publies, default=None)
+    dernier = f"publié le {heure_madrid(datetime.fromisoformat(dernier)):%d/%m}" + (f" ({noms[dernier]})" if dernier in noms else "") if dernier else None
+    m = next((m for m in matchs if m.get("heure_fixee") and heure_madrid(datetime.fromisoformat(m["debut"])).date() == madrid.date()), None)
+    if not m:
+        return "pas de match aujourd'hui", dernier, None
+    if m["debut"] in publies:
+        return f"publié sur X ({m['match']})", dernier, None
+    if madrid.hour < 6:
+        return "prévu à 6 h (heure de Madrid)", dernier, None
+    return ("pas encore parti (nouvel essai jusqu'à midi)" if madrid.hour < 12 else "pas publié ce matin"), dernier, m["match"]
 
 
 def conference_manquee(con, utc):
@@ -290,6 +313,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         return vide if r[0][0] == "vide" else "publié sur X"
     r_auj, r_hier = resume(madrid.date() - timedelta(days=1)), resume(madrid.date() - timedelta(days=2))
     r_auj = r_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
+    jm_auj, jm_dernier, jm_manque = jour_de_match(con, utc, madrid)
     sans_divers = "rien à regrouper (aucune petite nouvelle la veille)"
     d_auj, d_hier = (resume(madrid.date() - timedelta(days=k), "divers", sans_divers) for k in (1, 2))
     d_auj = d_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
@@ -346,6 +370,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
               [("Hier", r_hier or "aucune trace"), ("Aujourd'hui", r_auj)], panne("Résumé du jour"), actif=r_auj == "publié sur X"),
         agent("divers", "📎", "على هامش اليوم", "Tweet des petites nouvelles de la veille (note du tri 4 ou moins), après minuit, publié par Buffer",
               "pipeline", [("Hier", d_hier or "aucune trace"), ("Aujourd'hui", d_auj)], panne("Divers du jour"), actif=d_auj == "publié sur X"),
+        agent("jour_match", "🗓️", "يوم المباراة", "Tweet du jour de match à 6 h (Madrid) : compétition, stade, heure à Madrid et dans les "
+              "capitales arabes, publié par Buffer", "pipeline", [("Dernier", jm_dernier or "aucune trace"), ("Aujourd'hui", jm_auj)],
+              panne("Jour de match"), actif=jm_auj.startswith("publié")),
         agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Buffer (en thread : Typefully)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
@@ -460,6 +487,10 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     if madrid.hour >= 3 and r_auj == "pas publié cette nuit":
         alertes.append(alerte("surveiller", "Le résumé du jour « حصاد ريال مدريد » n'est pas parti cette nuit.",
                               "Il n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé.", MARCHES["resume"]))
+    if jm_manque and madrid.hour >= 7:
+        alertes.append(alerte("surveiller", f"Le post « 🗓️ يوم المباراة » n'est pas parti ce matin ({jm_manque}).",
+                              "Le système réessaie jusqu'à midi (heure de Madrid)." if madrid.hour < 12 else "Il n'est plus tenté après midi.",
+                              MARCHES["jour_match"]))
     if madrid.hour >= 3 and d_auj == "pas publié cette nuit":
         alertes.append(alerte("surveiller", "Le post « 📎 على هامش اليوم » n'est pas parti cette nuit.",
                               "Les petites nouvelles d'hier ne sont pas parties seules : sans lui, elles ne sont pas sur X.",
@@ -1000,8 +1031,10 @@ def contenu(con, utc, direct=None, sessions=None):
                      depuis.date().isoformat())
     divers = lignes(con, f"SELECT count(*) FROM divers WHERE jour >= ? AND typefully IS NOT NULL AND typefully {publie}",
                     depuis.date().isoformat())
+    jours = lignes(con, "SELECT count(*) FROM jours_match WHERE debut >= ? AND typefully IS NOT NULL", iso(depuis))
     autres = (("Direct du match", live), ("Conférence en direct", conf), ("Unes de Marca et AS", unes[0][0] if unes else 0),
-              ("Résumé du jour", resumes[0][0] if resumes else 0), ("على هامش اليوم", divers[0][0] if divers else 0))
+              ("Résumé du jour", resumes[0][0] if resumes else 0), ("على هامش اليوم", divers[0][0] if divers else 0),
+              ("يوم المباراة", jours[0][0] if jours else 0))
     rangs = types.most_common() + [(nom, n) for nom, n in autres if n]
     ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM posts WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
     decisions = {}

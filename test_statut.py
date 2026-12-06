@@ -61,6 +61,29 @@ assert [a["quoi"] for a in d["alertes"]] == ["Le post « 📎 على هامش ا
 _ag = next(a for g in [d["agents"]] for a in (g if isinstance(g, list) else [x for v in g.values() for x in v]) if a["id"] == "divers")
 assert dict(_ag["rangs"])["Aujourd'hui"] == "pas publié cette nuit"
 
+# 3 ter. « 🗓️ يوم المباراة » : jour de match à 18 h à Madrid sans post de 6 h -> alerte ; publié -> rien
+import calendrier as _cal
+import json as _json
+import tempfile as _tmp
+with _tmp.TemporaryDirectory() as _d:
+    _fichier, _cal.FICHIER = _cal.FICHIER, Path(_d) / "matchs.json"
+    _cal.FICHIER.write_text(_json.dumps([{"match": "Real Madrid vs Girona", "debut": "2026-11-23T20:00:00", "heure_fixee": True}]), encoding="utf-8")
+    try:
+        _b = base()
+        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+        assert [a["quoi"] for a in d["alertes"]] == ["Le post « 🗓️ يوم المباراة » n'est pas parti ce matin (Real Madrid vs Girona)."], d["alertes"]
+        assert d["alertes"][0]["pourquoi"] == "Il n'est plus tenté après midi."
+        _b.execute("CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT)")
+        _b.execute("INSERT INTO jours_match VALUES ('2026-11-23T20:00:00', 'buffer:1')")
+        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+        assert d["alertes"] == [], d["alertes"]
+        _jm = next(a for a in d["agents"] if a["id"] == "jour_match")
+        assert dict(_jm["rangs"]) == {"Dernier": "publié le 23/11 (Real Madrid vs Girona)", "Aujourd'hui": "publié sur X (Real Madrid vs Girona)"}
+        _matin = datetime(2026, 11, 23, 4, 30)  # 5 h 30 à Madrid : prévu, pas d'alerte
+        assert s.jour_de_match(base(), _matin, s.heure_madrid(_matin))[0] == "prévu à 6 h (heure de Madrid)"
+    finally:
+        _cal.FICHIER = _fichier
+
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])
 assert "donnée indisponible" in html and "Données indisponibles" in html
