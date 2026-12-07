@@ -16142,7 +16142,7 @@ CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Flux AS de Arsenal',5,'2026-12-07T20:01:24','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, as_equipes)',1);
+INSERT INTO "echecs" VALUES('Flux AS de Arsenal',6,'2026-12-07T20:01:24','aucun article depuis plus de 7 jours : déclarations de l''adversaire manquées (corriger l''adresse dans config.json, as_equipes)',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
