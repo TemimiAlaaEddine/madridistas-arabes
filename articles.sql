@@ -15913,6 +15913,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-05T02:41:10',0,6,944,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-05T14:41:39',0,17,932,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-06T02:51:23',0,4,920,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-06T14:56:54',0,10,913,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-07T03:01:15',0,5,889,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -41302,7 +41303,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T02:40:47');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T03:01:16');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
