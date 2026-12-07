@@ -79,6 +79,8 @@ def connexion_decisions(con):
         con.execute("ALTER TABLE decisions ADD COLUMN score INTEGER")
     if "sujet" not in colonnes:  # sujet précis d'une opinion (5 déc.) : regroupement et sujets déjà publiés
         con.execute("ALTER TABLE decisions ADD COLUMN sujet TEXT")
+    if "grille" not in colonnes:  # détail de la grille d'une opinion (7 déc.) : départager les égalités au bilan du classement
+        con.execute("ALTER TABLE decisions ADD COLUMN grille TEXT")
 
 
 GRILLE = ("these", "matiere", "angle", "actualite", "debat")  # barème des opinions (5 déc.) : 5 critères notés 0-2
@@ -94,6 +96,14 @@ def score_valide(r):
             pass
     try:
         return max(0, min(10, int(r["score"])))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def grille_texte(r):
+    """Grille d'une opinion en 5 chiffres dans l'ordre de GRILLE (ex. « 21211 ») ; None si absente ou incomplète."""
+    try:
+        return "".join(str(max(0, min(2, int(r["grille"][k])))) for k in GRILLE)
     except (KeyError, TypeError, ValueError):
         return None
 
@@ -133,10 +143,10 @@ def noter(con, gardes, ecartes, phase):
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score, sujet) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
                      *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
-                     str(r.get("sujet") or "").strip().lower()[:60] or None))
+                     str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r)))
         sortie[it["lien"]] = decision
     con.commit()
     return sortie

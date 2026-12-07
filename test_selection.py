@@ -91,6 +91,9 @@ assert s.noter(con, [{"lien": "adv", "source": "AS", "titre": "Matarazzo", "type
                [], cal.SEMAINE) == {"adv": "PUBLISH", "bl": "PUBLISH", "an": "IGNORE"}
 assert con.execute("SELECT motif FROM decisions WHERE lien = 'adv'").fetchone()[0] == "toujours publiée · déclaration de l'adversaire (Real Sociedad)"
 assert con.execute("SELECT score FROM decisions WHERE lien = 'bl'").fetchone()[0] == 6, "note 0-10 des infos gardée"
+s.noter(con, [{"lien": "gr", "source": "AS", "titre": "Z", "type": "opinion",
+               "_tri": {**n(ori=2, inte=2), "grille": {"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 0}}}], [], cal.SEMAINE)
+assert con.execute("SELECT score, grille FROM decisions WHERE lien = 'gr'").fetchone() == (6, "21210"), "détail de la grille gardé"
 print("OK adversaire et blessures")
 
 # relance JSON : une seule, avec l'erreur ; échec après relance = ValueError (pas de boucle de passage en passage)
@@ -234,6 +237,8 @@ print("OK matchs récents gardés")
 assert s.score_valide({"grille": {"these": 2, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "score": 3}) == 8, "la grille l'emporte"
 assert s.score_valide({"grille": {"these": 5, "matiere": 2, "angle": 0, "actualite": 0, "debat": 0}}) == 4, "critère borné à 2"
 assert s.score_valide({"grille": {"these": 2}, "score": 6}) == 6, "grille incomplète : le score"
+assert s.grille_texte({"grille": {"these": 2, "matiere": 5, "angle": 1, "actualite": 0, "debat": 1}}) == "22101", "détail borné à 2"
+assert s.grille_texte({"grille": {"these": 2}}) is None and s.grille_texte({"score": 6}) is None
 _n = {"importance": 1, "originalite": 1, "interet": 2, "urgence": 0}
 s.CONFIG["seuil_opinion"] = 4
 assert s.decider("opinion", _n, 3, cal.SEMAINE, score=7)[0] == "PUBLISH", "un 7/10 passe même avec originalité 1"

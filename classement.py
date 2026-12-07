@@ -1,4 +1,4 @@
-"""Exercice de classement des opinions (7 déc.) : chaque jour, 3 opinions de la veille que l'utilisateur classe de 1 à 3 (/classement),
+"""Exercice de classement des opinions (7 déc.) : chaque jour, 3 opinions de même note de la veille que l'utilisateur classe de 1 à 3 (/classement),
 pendant 14 jours. Les classements (classements.json) sont donnés au tri comme exemples de ses préférences (generer_site.trier).
 
 python classement.py               : trios des jours pas encore classés (veille comprise)
@@ -8,9 +8,10 @@ import json
 import sqlite3
 import sys
 from datetime import date, datetime, timedelta
+from itertools import combinations
 
 from commun import BASE
-from selection import NOTES_MATCH
+from selection import NOTES_MATCH, connexion_decisions
 
 FICHIER = BASE / "classements.json"
 DEBUT, JOURS = date(2026, 12, 7), 14
@@ -24,26 +25,25 @@ def lire():
 
 
 def trio(con, jour):
-    """3 opinions notées avec la grille et retenues le `jour` (6 h-minuit à Madrid), de journaux différents : la mieux notée des
-    publiées, la mieux notée des non publiées, puis la moins bien notée ; [] s'il n'y en a pas trois."""
+    """3 opinions notées avec la grille et retenues le `jour` (6 h-minuit à Madrid), de journaux différents et de même note (les
+    plus proches à défaut) : c'est entre égalités que le tri se trompe (choix du 7 déc.). À écart égal : un trio qui mêle publiées
+    et non publiées (la coupure du tri), puis des grilles de profils différents, puis la note la plus haute ; [] s'il n'y en a pas trois."""
     from threads import heure_madrid
+    connexion_decisions(con)
     six = datetime.combine(jour, datetime.min.time()) + timedelta(hours=6)
     debut = six - (heure_madrid(six) - six)  # 6 h à Madrid, en UTC
     fin = debut + timedelta(hours=18)
     publiees = {l for (l,) in con.execute("SELECT lien FROM plan_opinions WHERE etat IN ('choisie', 'groupe')")}
-    ops = con.execute("SELECT lien, journal, titre, score FROM decisions WHERE type = 'opinion' AND actuel = 'garde'"
+    ops = con.execute("SELECT lien, journal, titre, score, grille FROM decisions WHERE type = 'opinion' AND actuel = 'garde'"
                       " AND decision = 'PUBLISH' AND score IS NOT NULL AND date >= ? AND date < ? ORDER BY score DESC, id",
                       (debut.isoformat(timespec="seconds"), fin.isoformat(timespec="seconds"))).fetchall()
     ops = [o for o in ops if not NOTES_MATCH.search(o[2] or "")]  # notes des joueurs : pas une opinion à juger
-    vus, choix = set(), []
-    for filtre in (lambda o: o[0] in publiees, lambda o: o[0] not in publiees, lambda o: True):
-        pool = [o for o in ops if filtre(o) and o[1] not in {c[1] for c in choix} and o[0] not in vus]
-        if len(choix) == 2:
-            pool = pool[::-1]  # la moins bien notée
-        if pool:
-            choix.append(pool[0])
-            vus.add(pool[0][0])
-    return [{"lien": l, "journal": j, "titre": t, "score": s, "publiee": l in publiees} for l, j, t, s in choix] if len(choix) == 3 else []
+    trios = [c for c in combinations(ops, 3) if len({o[1] for o in c}) == 3]  # journaux différents, donc liens différents
+    if not trios:
+        return []
+    choix = min(trios, key=lambda c: (c[0][3] - c[2][3], len({o[0] in publiees for o in c}) == 1,
+                                      -len({o[4] for o in c if o[4]}), -c[0][3]))
+    return [{"lien": l, "journal": j, "titre": t, "score": s, "grille": g, "publiee": l in publiees} for l, j, t, s, g in choix]
 
 
 def a_classer(con, aujourdhui):
