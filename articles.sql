@@ -184,7 +184,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
 INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
 INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
-INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',1,6294,207);
+INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',2,12595,211);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16098,6 +16098,7 @@ INSERT INTO "decisions" VALUES(1147,'2026-12-07T15:50:55','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1148,'2026-12-07T15:55:39','POST_MATCH_24H','https://www.footmercato.net/a5201346801554663182-jt-foot-mercato-periode-mouvementee-pour-kylian-mbappe','Foot Mercato','JT Foot Mercato : période mouvementée pour Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1149,'2026-12-07T16:01:16','POST_MATCH_24H','https://defensacentral.com/baloncesto/pedro-martinez-multiplica-peligro-colectivo-real-madrid-equipo-no-depende-sus-estrellas_347609_102.html','Defensa Central','Pedro Martínez multiplica el peligro colectivo del Real Madrid: el equipo no depende de sus estrellas','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'pedro martínez et l''effectif');
 INSERT INTO "decisions" VALUES(1150,'2026-12-07T16:01:16','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-ha-sustituido-arda-guler-en-92-sus-partidos-como-titular-en-liga-solo-jugo-partido-completo-celta_347615_102.html','Defensa Central','Mourinho ha sustituido a Arda Güler en el 92% de sus partidos como titular en Liga: sólo jugó el partido completo ante el Celta','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'güler remplacé par mourinho');
+INSERT INTO "decisions" VALUES(1151,'2026-12-07T16:05:41','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Unai-emery-a-propos-d-ibrahim-mbaye-avant-aston-villa-psg-en-ligue-des-champions-par-rapport-a-mes-attentes-il-est-a-50/1749109#at_medium=RSS_feeds','L''Equipe','Unai Emery à propos d''Ibrahim Mbaye, avant Aston Villa-PSG en Ligue des champions : « Par rapport à mes attentes, il est à 50 % »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41759,7 +41760,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T15:50:55');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T16:05:41');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -45079,4 +45080,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-g
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5201346801554663182-jt-foot-mercato-periode-mouvementee-pour-kylian-mbappe','JT Foot Mercato : période mouvementée pour Kylian Mbappé','2026-12-07T15:55:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-multiplica-peligro-colectivo-real-madrid-equipo-no-depende-sus-estrellas_347609_102.html','Pedro Martínez multiplica el peligro colectivo del Real Madrid: el equipo no depende de sus estrellas','2026-12-07T16:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-ha-sustituido-arda-guler-en-92-sus-partidos-como-titular-en-liga-solo-jugo-partido-completo-celta_347615_102.html','Mourinho ha sustituido a Arda Güler en el 92% de sus partidos como titular en Liga: sólo jugó el partido completo ante el Celta','2026-12-07T16:01:16');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Unai-emery-a-propos-d-ibrahim-mbaye-avant-aston-villa-psg-en-ligue-des-champions-par-rapport-a-mes-attentes-il-est-a-50/1749109#at_medium=RSS_feeds','Unai Emery à propos d''Ibrahim Mbaye, avant Aston Villa-PSG en Ligue des champions : « Par rapport à mes attentes, il est à 50 % »','2026-12-07T16:05:41');
 COMMIT;
