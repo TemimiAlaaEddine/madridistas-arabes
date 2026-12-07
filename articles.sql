@@ -183,7 +183,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
 INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
 INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
-INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',8,79994,8189);
+INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16092,6 +16092,7 @@ INSERT INTO "decisions" VALUES(1144,'2026-12-07T15:31:18','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1145,'2026-12-07T15:40:59','POST_MATCH_24H','https://www.managingmadrid.com/general/116369/hope-is-frail-dec-7th-2026','Managing Madrid','Hope Is Frail | Dec 7th, 2026','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'fil quotidien managing madrid');
 INSERT INTO "decisions" VALUES(1146,'2026-12-07T15:45:53','POST_MATCH_24H','https://www.vi.nl/video/real-madrid-mist-de-breedte-in-de-selectie-die-barcelona-wel-heeft','Voetbal International','''Real Madrid mist de breedte in de selectie die Barcelona wel heeft''','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'profondeur d''effectif barça real');
 INSERT INTO "decisions" VALUES(1147,'2026-12-07T15:50:55','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-supera-por-16-2-nico-paz-generando-ocasiones-claras-en-mas-1000-minutos-disputados_347608_102.html','Defensa Central','Arda Güler supera por 16-2 a Nico Paz generando ocasiones claras en más de 1.000 minutos disputados','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler contre nico paz');
+INSERT INTO "decisions" VALUES(1148,'2026-12-07T15:55:39','POST_MATCH_24H','https://www.footmercato.net/a5201346801554663182-jt-foot-mercato-periode-mouvementee-pour-kylian-mbappe','Foot Mercato','JT Foot Mercato : période mouvementée pour Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45070,4 +45071,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/mbappe-sigue-en-el-aire-sabra-ma
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/general/116369/hope-is-frail-dec-7th-2026','Hope Is Frail | Dec 7th, 2026','2026-12-07T15:40:59');
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/real-madrid-mist-de-breedte-in-de-selectie-die-barcelona-wel-heeft','''Real Madrid mist de breedte in de selectie die Barcelona wel heeft''','2026-12-07T15:45:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-supera-por-16-2-nico-paz-generando-ocasiones-claras-en-mas-1000-minutos-disputados_347608_102.html','Arda Güler supera por 16-2 a Nico Paz generando ocasiones claras en más de 1.000 minutos disputados','2026-12-07T15:50:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5201346801554663182-jt-foot-mercato-periode-mouvementee-pour-kylian-mbappe','JT Foot Mercato : période mouvementée pour Kylian Mbappé','2026-12-07T15:55:39');
 COMMIT;
