@@ -10,7 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 
-from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, pousser
+import feedparser
+
+from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, plat, pousser
 
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
@@ -44,6 +46,60 @@ def avec_recents(nouveaux, anciens, utc):
     vus = {m["debut"] for m in nouveaux}
     recents = [m for m in anciens if m["debut"] not in vus and utc - GARDE <= datetime.fromisoformat(m["debut"]) <= utc]
     return sorted(recents + nouveaux, key=lambda m: m["debut"])
+
+
+# flux de l'adversaire (déclarations de son entraîneur et de ses joueurs, generer_site.declarations_adversaire) : cherchés à la
+# revue du lundi et rangés avec chaque match dans matchs.json, partis avec lui (7 déc. : le tag AS deviné d'Arsenal était mort)
+AS_TAG = "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/{}/"
+MARCA_EQUIPE = "https://e00-marca.uecdn.es/rss/futbol/{}.xml"
+GENERIQUES = {"real", "club", "cf", "fc", "cd", "ud", "sd", "rc", "rcd", "sc", "ac", "afc", "de", "del", "la"}
+FRAIS = 7 * 86400  # même seuil que l'alerte « flux figé » du passage
+
+
+def adversaire_de(match):
+    return next((x.strip() for x in match.split(" vs ") if x.strip() and x.strip() != "Real Madrid"), "")
+
+
+def adresses_adversaire(club):
+    """Adresses à essayer : nom entier, sans les mots génériques, premier mot distinctif ; AS : suffixes _a, _fc_a, _cf_a
+    (vus le 7 déc. : athletic_a, arsenal_fc_a, getafe_cf_a, deportivo_a ; Marca : athletic, arsenal, getafe, deportivo)."""
+    mots = plat(club).replace("-", " ").split()
+    utiles = [m for m in mots if len(m) > 1 and m not in GENERIQUES]
+    bases = [b for b in dict.fromkeys(["_".join(mots), "_".join(utiles), *utiles[:1]]) if b]
+    return {"AS": [AS_TAG.format(b + s) for b in bases for s in ("_a", "_fc_a", "_cf_a")],
+            "Marca": [MARCA_EQUIPE.format(b.replace("_", "-")) for b in bases]}
+
+
+def flux_adversaire(club, lire=feedparser.parse, horloge=time.time):
+    """{"AS": adresse, "Marca": adresse} : par journal, l'adresse dont le dernier article est le plus récent (moins de 7 jours)
+    et dont un article nomme le club ; journal absent si aucune (Real Ávila, 7 déc. : ni AS ni Marca)."""
+    import calendar
+    mots = [m for m in plat(club).replace("-", " ").split() if len(m) > 1 and m not in GENERIQUES]
+    nom = mots[0] if mots else plat(club)
+    trouves = {}
+    for source, urls in adresses_adversaire(club).items():
+        meilleur = (0, None)
+        for url in urls:
+            try:
+                entrees = lire(url).entries
+            except Exception:  # noqa: BLE001 - adresse illisible : la suivante
+                continue
+            if not any(nom in plat(x.get("title", "") + " " + x.get("summary", "")) for x in entrees):
+                continue  # tag d'un autre club ou vide
+            dernier = max((calendar.timegm(p) for x in entrees if (p := x.get("published_parsed") or x.get("updated_parsed"))), default=0)
+            if horloge() - dernier < FRAIS and dernier > meilleur[0]:
+                meilleur = (dernier, url)
+        if meilleur[1]:
+            trouves[source] = meilleur[1]
+    return trouves
+
+
+def avec_flux(matchs):
+    """Chaque match avec les flux de son adversaire, cherchés à nouveau à chaque revue (un flux mort est remplacé)."""
+    clubs = list(dict.fromkeys(adversaire_de(m["match"]) for m in matchs))
+    with ThreadPoolExecutor(5) as pool:
+        trouves = dict(zip(clubs, pool.map(flux_adversaire, clubs)))
+    return [dict(m, flux=trouves[adversaire_de(m["match"])]) for m in matchs]
 
 
 # compétition, journée (ou tour) et stade de chaque match, pour le post du jour de match (threads.jour_de_match)
@@ -583,8 +639,10 @@ elif __name__ == "__main__":
     if not matchs:
         print(f"⚠️ {probleme} : matchs.json gardé tel quel.")
     else:
-        matchs = avec_recents(matchs, lire_matchs(), maintenant())
+        matchs = avec_flux(avec_recents(matchs, lire_matchs(), maintenant()))
         FICHIER.write_text(json.dumps(matchs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for m in matchs:
             h = heure_madrid(datetime.fromisoformat(m["debut"]))
             print(f"- {m['match']} : {h:%d/%m} " + (f"à {h:%H:%M} (heure de Madrid)" if m["heure_fixee"] else "(heure pas encore fixée)"))
+            print(f"  flux de l'adversaire : " + (" · ".join(f"{s} {u}" for s, u in m["flux"].items()) if m["flux"] else
+                  "⚠️ aucun trouvé chez AS ni Marca : ses déclarations ne seront pas suivies"))

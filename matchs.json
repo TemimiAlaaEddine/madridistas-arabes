@@ -6,7 +6,11 @@
   "competition": "La Liga",
   "journee": "15",
   "tour": null,
-  "stade": "San Mamés"
+  "stade": "San Mamés",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/athletic.xml"
+  }
  },
  {
   "match": "Arsenal vs Real Madrid",
@@ -15,7 +19,11 @@
   "competition": "Champions League",
   "journee": "6",
   "tour": null,
-  "stade": "Emirates Stadium"
+  "stade": "Emirates Stadium",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/arsenal_fc_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/arsenal.xml"
+  }
  },
  {
   "match": "Real Madrid vs Osasuna",
@@ -24,7 +32,11 @@
   "competition": "La Liga",
   "journee": "16",
   "tour": null,
-  "stade": "Estadio Santiago Bernabéu"
+  "stade": "Estadio Santiago Bernabéu",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/osasuna_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/osasuna.xml"
+  }
  },
  {
   "match": "Real Ávila vs Real Madrid",
@@ -33,7 +45,8 @@
   "competition": "Copa del Rey",
   "journee": null,
   "tour": "Dieciseisavos de final",
-  "stade": "Estadio Municipal Adolfo Suárez"
+  "stade": "Estadio Municipal Adolfo Suárez",
+  "flux": {}
  },
  {
   "match": "Deportivo de A Coruña vs Real Madrid",
@@ -42,7 +55,11 @@
   "competition": "La Liga",
   "journee": "17",
   "tour": null,
-  "stade": "Estadio Abanca-Riazor"
+  "stade": "Estadio Abanca-Riazor",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/deportivo_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/deportivo.xml"
+  }
  },
  {
   "match": "Real Madrid vs Getafe",
@@ -51,6 +68,10 @@
   "competition": "La Liga",
   "journee": "18",
   "tour": null,
-  "stade": "Estadio Santiago Bernabéu"
+  "stade": "Estadio Santiago Bernabéu",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/getafe_cf_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/getafe.xml"
+  }
  }
 ]

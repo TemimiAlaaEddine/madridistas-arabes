@@ -101,6 +101,18 @@ with tempfile.TemporaryDirectory() as tmp:
                          [{"lien": "https://ex.com/s", "titre": "T", "auteur": "", "source": "Marca", "pays": "es"}], db) == 0
 print("OK séances du club")
 
+# vidéo donnée comme image (AS, 7 déc. : Buffer refusait le .mp4) : pas enregistrée ; une vraie photo l'est
+with tempfile.TemporaryDirectory() as tmp:
+    db = Path(tmp) / "a.db"
+    _it = lambda lien, img: [{"lien": lien, "titre": "T", "auteur": "", "source": "AS", "pays": "es", "image": img}]
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "عنوان أول عن الفيديو", "texte": "ن"}], _it("https://ex.com/v", "https://ex.com/v_1200.mp4"), db)
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر آخر مختلف تماما", "texte": "ن"}], _it("https://ex.com/p", "https://ex.com/p.jpeg?w=1"), db)
+    _con = __import__("sqlite3").connect(db)
+    _images = dict(_con.execute("SELECT lien, image FROM articles"))
+    _con.close()
+    assert _images == {"https://ex.com/v": "", "https://ex.com/p": "https://ex.com/p.jpeg?w=1"}
+print("OK image vidéo")
+
 # date enregistrée = date de publication de l'article d'origine
 with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
@@ -1559,7 +1571,9 @@ _vrais_adv = (_cal.FICHIER, _fp.parse)
 with tempfile.TemporaryDirectory() as _tmp:
     try:
         _cal.FICHIER = Path(_tmp) / "matchs.json"
-        _cal.FICHIER.write_text(json.dumps([{"match": "Athletic Club vs Real Madrid", "debut": _ko.isoformat(), "heure_fixee": True}]),
+        _cal.FICHIER.write_text(json.dumps([{"match": "Athletic Club vs Real Madrid", "debut": _ko.isoformat(), "heure_fixee": True,
+                                                "flux": {"Marca": "https://e00-marca.uecdn.es/rss/futbol/athletic.xml",
+                                                         "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/"}}]),
                                 encoding="utf-8")
         _lus = []
         # AS en 2e source (2 déc.) : son tag mêle les propos du Real (Mourinho écarté) ; un flux figé est signalé (table echecs)
@@ -2107,3 +2121,22 @@ try:
 finally:
     calendrier.lire_direct = _vrai_ld
 print("OK direct du match : VAR, chiffres, fin")
+# flux de l'adversaire cherchés à la revue du lundi (7 déc. : tag AS deviné d'Arsenal mort, le bon était arsenal_fc_a)
+import time as _tm
+_maintenant = _tm.time()
+_art = lambda titre, jours: {"title": titre, "summary": "", "published_parsed": _tm.gmtime(_maintenant - jours * 86400)}
+_web = {calendrier.AS_TAG.format("arsenal_a"): [_art("Guardiola y Arteta", 2500)],  # vieux de 7 ans
+        calendrier.AS_TAG.format("arsenal_fc_a"): [_art("El Arsenal recibe al Madrid", 0.2)],
+        calendrier.MARCA_EQUIPE.format("arsenal"): [_art("Arteta (Arsenal): \"Será duro\"", 0.1)],
+        calendrier.AS_TAG.format("avila_a"): [_art("El Real Ávila sueña", 55)]}
+_lire = lambda url: type("F", (), {"entries": _web.get(url, [])})()
+assert calendrier.flux_adversaire("Arsenal", _lire, lambda: _maintenant) == {
+    "AS": calendrier.AS_TAG.format("arsenal_fc_a"), "Marca": calendrier.MARCA_EQUIPE.format("arsenal")}
+assert calendrier.flux_adversaire("Real Ávila", _lire, lambda: _maintenant) == {}, "flux figé depuis 55 jours : rien"
+# mot générique écarté (« real_a » serait le Real Madrid) ; Deportivo trouvé par son premier mot
+assert calendrier.AS_TAG.format("real_a") not in calendrier.adresses_adversaire("Real Ávila")["AS"]
+assert calendrier.AS_TAG.format("deportivo_a") in calendrier.adresses_adversaire("Deportivo de A Coruña")["AS"]
+# tag frais mais d'un autre club (aucun article ne le nomme) : écarté
+_web[calendrier.AS_TAG.format("getafe_a")] = [_art("El Leganés gana", 0.1)]
+assert calendrier.flux_adversaire("Getafe", _lire, lambda: _maintenant) == {}
+print("OK flux de l'adversaire")

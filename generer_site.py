@@ -530,7 +530,9 @@ def enregistrer(reponses, items, chemin=DB):
              json.dumps(personnes), via, rapporteur, "",  # sujet : plus demandé à Claude (servait aux pages joueurs du site)
              str(r.get("citation") or "")[:200], json.dumps(chiffres_valides(r.get("chiffres")), ensure_ascii=False),
              # adresse entière ou rien : coupée à 500 caractères (HLN, 28 nov.), Facebook la refusait et bloquait la Page 5 h
-             json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "", img if len(img := str(it.get("image") or "")) <= 2000 else "",
+             # vidéo d'AS donnée comme image (….mp4, 7 déc.) : Buffer la refusait et Typefully a repris le post sur son quota
+             json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "",
+             img if len(img := str(it.get("image") or "")) <= 2000 and not VIDEO.search(img) else "",
              json.dumps(it.get("galerie") or [])),
         )
         n += cur.rowcount
@@ -549,6 +551,7 @@ def slug(texte):
     return re.sub(r"[^a-z0-9]+", "-", plat(texte)).strip("-") or "auteur"
 
 
+VIDEO = re.compile(r"\.(?:mp4|m3u8|mov|webm)(?:[?#]|$)", re.I)
 DIRECT = re.compile(r"en directo|en vivo|minuto a minuto|en direct\b|as it happened|live blog|/live/|-directo-|canlı anlatım", re.I)
 
 
@@ -658,7 +661,8 @@ def declarations_adversaire(utc=None, chemin=DB):
         matchs = lire_matchs()
     except (OSError, ValueError):
         return []
-    clubs = {x.strip(): datetime.fromisoformat(m["debut"]) for m in matchs
+    # flux de chaque adversaire cherchés par la revue du lundi (calendrier.flux_adversaire), rangés avec le match
+    clubs = {x.strip(): (datetime.fromisoformat(m["debut"]), m.get("flux") or {}) for m in matchs
              if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
              for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
     import calendar
@@ -669,12 +673,7 @@ def declarations_adversaire(utc=None, chemin=DB):
     for (envoi,) in con.execute("SELECT envoi FROM echecs WHERE envoi LIKE 'Flux % de %'").fetchall():
         if envoi.split(" de ", 1)[1] not in clubs:
             threads.noter(con, envoi)
-    for club, coup_envoi in clubs.items():
-        # AS en 2e source (2 déc.) : le flux Marca de la Real Sociedad était figé au 5 nov. et Matarazzo n'était que chez AS
-        flux = {"Marca": "https://e00-marca.uecdn.es/rss/futbol/"
-                         f"{CONFIG.get('marca_equipes', {}).get(club) or plat(club).replace(' ', '-')}.xml",
-                "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/"
-                      f"{CONFIG.get('as_equipes', {}).get(club) or plat(club).replace(' ', '_') + '_a'}/"}
+    for club, (coup_envoi, flux) in clubs.items():
         frais = {}
         for source, url in flux.items():
             try:
@@ -689,8 +688,8 @@ def declarations_adversaire(utc=None, chemin=DB):
         # Marca figé n'est pas signalé quand AS tourne (3 déc. : flux Real Sociedad, Atlético, Barça abandonnés par Marca)
         for source, ok in frais.items():
             threads.noter(con, f"Flux {source} de {club}", None if ok or (source == "Marca" and frais.get("AS")) else
-                          "aucun article depuis plus de 7 jours : déclarations de l'adversaire manquées (corriger l'adresse dans config.json, "
-                          f"{'marca_equipes' if source == 'Marca' else 'as_equipes'})")
+                          "aucun article depuis plus de 7 jours : déclarations de l'adversaire manquées (relancer la revue des sources, "
+                          "qui cherche une autre adresse)")
     con.close()
     return sortie
 
