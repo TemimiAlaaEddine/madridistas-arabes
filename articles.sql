@@ -188,7 +188,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',6,44882,2968);
 INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',5,50912,6295);
 INSERT INTO "appels_claude" VALUES('2026-12-07T18','sonnet',3,18694,433);
 INSERT INTO "appels_claude" VALUES('2026-12-07T19','sonnet',2,20787,5250);
-INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',4,33807,5540);
+INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',6,53255,5965);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16139,6 +16139,7 @@ INSERT INTO "decisions" VALUES(1166,'2026-12-07T20:01:27','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1167,'2026-12-07T20:10:50','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','Real Madrid CF (site officiel)','El Real Madrid prepara el partido contra el Arsenal','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',4,NULL);
 INSERT INTO "decisions" VALUES(1168,'2026-12-07T20:10:50','WEEK_MODE','https://www.marca.com/radio/2026/12/07/salen-luz-nuevos-detalles-intento-secuestro-mbappe-kylian-lista-organizaba-traves-snapchat.html','Marca','Salen a la luz nuevos detalles del intento de secuestro a Mbappé: “Kylian estaba en una lista que se organizaba a través de Snapchat”','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL);
 INSERT INTO "decisions" VALUES(1169,'2026-12-07T20:40:43','WEEK_MODE','https://www.footmercato.net/a2532841909624188427-il-etait-un-peu-fatigue-dattendre-son-tour-luis-enrique-regrette-le-depart-dibrahim-mbaye','Foot Mercato','"Il était un peu fatigué d’attendre son tour" : Luis Enrique regrette le départ d’Ibrahim Mbaye',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1170,'2026-12-07T20:55:42','WEEK_MODE','https://as.com/futbol/videos/mcmanaman-se-moja-escogiendo-entre-el-once-del-arsenal-y-el-del-madrid-una-posicion-genera-debate-en-redes-f202612-v/','AS','McManaman se moja entre el once del Arsenal y el del Real Madrid: ¡una posición desata el debate!','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41821,6 +41822,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/sale-a-la-luz-el
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/el-aleman-sven-jablonski-arbitrara-el-arsenal-real-madrid-f202612-n/','2026-12-07T10:40:52',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/justo-en-la-nostalgia-cristiano-ronaldo-y-mesut-ozil-juntos-de-nuevo-en-doha-f202612-v/','2026-12-07T16:15:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','2026-12-07T17:10:58',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/mcmanaman-se-moja-escogiendo-entre-el-once-del-arsenal-y-el-del-madrid-una-posicion-genera-debate-en-redes-f202612-v/','2026-12-07T20:55:43',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -45235,4 +45237,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-supera-
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','El Real Madrid prepara el partido contra el Arsenal','2026-12-07T20:11:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/salen-luz-nuevos-detalles-intento-secuestro-mbappe-kylian-lista-organizaba-traves-snapchat.html','Salen a la luz nuevos detalles del intento de secuestro a Mbappé: “Kylian estaba en una lista que se organizaba a través de Snapchat”','2026-12-07T20:11:30');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2532841909624188427-il-etait-un-peu-fatigue-dattendre-son-tour-luis-enrique-regrette-le-depart-dibrahim-mbaye','"Il était un peu fatigué d’attendre son tour" : Luis Enrique regrette le départ d’Ibrahim Mbaye','2026-12-07T20:40:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mcmanaman-se-moja-escogiendo-entre-el-once-del-arsenal-y-el-del-madrid-una-posicion-genera-debate-en-redes-f202612-v/','McManaman se moja entre el once del Arsenal y el del Real Madrid: ¡una posición desata el debate!','2026-12-07T20:55:50');
 COMMIT;
