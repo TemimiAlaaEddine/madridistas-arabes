@@ -207,6 +207,16 @@ with tempfile.TemporaryDirectory() as tmp:
         assert etats == {"pre": "expirée", "c": "expirée"}, etats
         assert [r for r in cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien LIKE 'n%' ORDER BY lien")] == [("n1", "groupe"), ("n2", "groupe")]
         assert cp.execute("SELECT choisis FROM creneaux ORDER BY date DESC").fetchone()[0] == 1, "les notes groupées font un seul post"
+        # 7 déc. : une opinion de la semaine n'expire plus au passage en avant-match (match du 2 déc. à 21 h, Madrid)
+        _ce = sqlite3.connect(":memory:")
+        _ce.executescript("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, typefully TEXT, envoye TEXT);"
+                          "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT)")
+        s.connexion_plan(_ce)
+        _ce.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, decision, actuel, score) VALUES"
+                    " ('2026-12-01T19:00:00', 'WEEK_MODE', 'w', 'AS', 'Semaine', 'opinion', 'PUBLISH', 'garde', 7)")
+        _ce.execute("INSERT INTO attente_opinions VALUES ('w', '2026-12-01T19:00:00', '{}')")
+        assert s.planifier(_ce, datetime(2026, 12, 2, 7, 10), autres=0, quota=reserve + 100), "heure fixe de l'avant-match"
+        assert dict(_ce.execute("SELECT lien, etat FROM plan_opinions")) == {"w": "choisie"}, "semaine -> avant-match : pas périmée"
     finally:
         cal.FICHIER, cal.lire_direct, _conf.lire_etat = vrai
 print("OK plan des opinions")

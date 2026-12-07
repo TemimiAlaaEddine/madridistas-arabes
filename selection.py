@@ -444,8 +444,9 @@ def planifier(con, utc=None, autres=None, quota=None):
         if lien in vus:
             continue
         vieille = utc - datetime.fromisoformat(date) > EXPIRATION
-        # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match)
-        if vieille or ph != phase_:
+        # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match) ; depuis le
+        # 7 déc., seulement en passant à l'après-match (semaine -> avant-match : 32 opinions perdues le 5 déc. sans raison)
+        if vieille or (ph != phase_ and phase_ == POST):
             expirees.append((lien, score, titre, sujet, journal))
         elif sujet and publies[sujet] >= POSTS_PAR_SUJET:  # sujet déjà publié en 24 h (5 déc.), POSTS_PAR_SUJET fois depuis le 7 déc.
             # shortcut: deux posts du même sujet à la même heure fixe comptent pour un ; rare (le 2e lot regroupe déjà le sujet)
