@@ -1477,6 +1477,13 @@ assert not g.a_reessayer({**bloque, "publie": None})
 # page du club pas encore publiée : pas de date (entraînement du 7 déc., lu vide, jamais relu) : relue, quel que soit son titre
 assert g.a_reessayer({"officiel": True, "titre": "El Real Madrid prepara el partido", "texte": "", "publie": None})
 assert g.a_reessayer({"officiel": True, "titre": "Noticias del Real Madrid | Web Oficial", "texte": "", "publie": None})
+# séance du club : page provisoire relue jusqu'au vrai compte rendu, au plus 8 h ; une fois le vrai titre là, rédigée
+_s = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-05-12-2026",
+      "titre": "El equipo se está entrenando", "texte": "x" * 300, "publie": recent}
+assert g.a_reessayer(_s) and g.a_reessayer({**_s, "publie": (commun.maintenant() - timedelta(hours=7)).isoformat(timespec="seconds")})
+assert not g.a_reessayer({**_s, "publie": (commun.maintenant() - timedelta(hours=9)).isoformat(timespec="seconds")})
+assert not g.a_reessayer({**_s, "titre": "Último entrenamiento antes del partido contra el Athletic Club"})
+assert not g.a_reessayer({**_s, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x"})  # pas une séance
 # conférence sur le site du club : page créée avant et complétée pendant ; attend d'être longue et stable depuis 15 min
 _conf = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026",
          "texte": "x" * 6000, "publie": recent, "modifie": commun.maintenant() - timedelta(minutes=20)}

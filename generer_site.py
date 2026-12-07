@@ -581,6 +581,8 @@ def ordonner(items):
             + alterner_pays([it for it in items if not it.get("opinion") and not it.get("officiel")]))
 
 
+ATTENTE_SEANCE_H = 8  # estimation : heure d'arrivée du compte rendu inconnue (le club garde la date du matin)
+PROVISOIRE = re.compile(r"se esta entrenando")  # titre de la page provisoire, sans accents (plat)
 ATTENTE_CLUB_H = 0.5  # passé ce délai sans page du club, la presse part (elle sera écartée en doublon si le club est passé)
 
 
@@ -592,6 +594,11 @@ def a_reessayer(it):
         # l'entraînement du 7 déc. lu vide à 13:01, jamais relu ; relue tant que son lien a moins de 2 jours (liens_page)
         return bool(it.get("officiel"))
     age = (maintenant() - datetime.fromisoformat(it["publie"])).total_seconds() / 3600
+    if it.get("officiel") and SEANCE_CLUB in it.get("lien", "") and PROVISOIRE.search(plat(it.get("titre", ""))):
+        # séance : page provisoire le matin (« El equipo se está entrenando », quelques lignes), vrai compte rendu plus tard
+        # sous un autre titre (absents, exercices) ; les 6 séances publiées du 20 nov. au 5 déc. l'étaient toutes depuis la
+        # page provisoire. Relue sans Claude jusqu'au vrai titre ; au bout de 8 h, publiée telle quelle pour ne pas la perdre
+        return age < ATTENTE_SEANCE_H
     if age >= CONFIG.get("attente_page_heures", 6):
         return False
     if not it.get("officiel") and TIRAGE.search(plat(it.get("titre", "") + " " + it.get("resume", ""))) and age < ATTENTE_CLUB_H:
