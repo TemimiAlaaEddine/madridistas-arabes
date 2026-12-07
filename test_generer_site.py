@@ -89,6 +89,18 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "(aucune)" in g.construire_prompt([])
 print("OK anti-doublon")
 
+# deux séances du club consécutives avant le même adversaire : pas un doublon (1er déc. écartée à 81 % comme celle de la veille)
+with tempfile.TemporaryDirectory() as tmp:
+    db = Path(tmp) / "a.db"
+    _seance = lambda jour: [{"lien": f"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-{jour}-12-2026",
+                             "titre": "El equipo se está entrenando", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "officiel": True}]
+    assert g.enregistrer([{"id": 1, "section": "actus", "titre": "ريال مدريد يواصل تحضيراته لمواجهة ريال سوسيداد في أنويتا", "texte": "ن"}], _seance("30"), db) == 1
+    assert g.enregistrer([{"id": 1, "section": "actus", "titre": "الميرينغي يختتم تحضيراته لمواجهة ريال سوسيداد في أنويتا", "texte": "ن"}], _seance("01"), db) == 1
+    # la presse sur la même séance reste un doublon de la page du club
+    assert g.enregistrer([{"id": 1, "section": "actus", "titre": "الميرينغي يختتم تحضيراته لمواجهة ريال سوسيداد في أنويتا", "texte": "ن"}],
+                         [{"lien": "https://ex.com/s", "titre": "T", "auteur": "", "source": "Marca", "pays": "es"}], db) == 0
+print("OK séances du club")
+
 # date enregistrée = date de publication de l'article d'origine
 with tempfile.TemporaryDirectory() as tmp:
     db, site = Path(tmp) / "a.db", Path(tmp) / "site"
@@ -1462,6 +1474,9 @@ bloque = {"illisible": True, "texte": "x" * 700, "publie": recent}
 assert g.a_reessayer(bloque) and not g.a_reessayer({**bloque, "publie": vieux})  # 7 h plus tard : on se contente du flux
 assert not g.a_reessayer({**bloque, "texte": "x" * 1500}) and not g.a_reessayer({**bloque, "illisible": False})
 assert not g.a_reessayer({**bloque, "publie": None})
+# page du club pas encore publiée : pas de date (entraînement du 7 déc., lu vide, jamais relu) : relue, quel que soit son titre
+assert g.a_reessayer({"officiel": True, "titre": "El Real Madrid prepara el partido", "texte": "", "publie": None})
+assert g.a_reessayer({"officiel": True, "titre": "Noticias del Real Madrid | Web Oficial", "texte": "", "publie": None})
 # conférence sur le site du club : page créée avant et complétée pendant ; attend d'être longue et stable depuis 15 min
 _conf = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026",
          "texte": "x" * 6000, "publie": recent, "modifie": commun.maintenant() - timedelta(minutes=20)}

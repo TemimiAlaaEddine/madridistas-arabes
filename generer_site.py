@@ -471,6 +471,7 @@ def noter_faits(con, article_id, faits, now):
         connus.append(nf)
 
 
+SEANCE_CLUB = "/primer-equipo/entrenamientos/"  # pages des séances sur le site du club
 SEUIL_DOUBLON = 0.8  # vrais doublons mesurés à 0,88 et 0,91 ; titres différents les plus proches à 0,69 (nov. 2026)
 
 
@@ -479,7 +480,11 @@ def enregistrer(reponses, items, chemin=DB):
     con = connexion(chemin)
     now = maintenant().isoformat(timespec="seconds")
     # titres arabes des 2 derniers jours : la même info venue de sources en langues différentes a un titre arabe très proche
-    recents = [normaliser_titre(t) for (t,) in con.execute("SELECT titre FROM articles WHERE date >= date('now', '-2 days')")]
+    # (titre, séance du club) : une séance du club n'est pas comparée aux séances du club des jours d'avant, celle du 1er déc.
+    # (« يختتم تحضيراته لمواجهة ريال سوسيداد ») écartée à 81 % comme doublon de la veille (« يواصل تحضيراته... ») ;
+    # la presse reste comparée à tout, une séance du club à la presse
+    recents = [(normaliser_titre(t), SEANCE_CLUB in (l or "")) for (t, l) in con.execute(
+        "SELECT titre, lien FROM articles WHERE date >= date('now', '-2 days')")]
     noms = noms_arabes(con)
     n = 0
     for r in reponses:
@@ -490,12 +495,13 @@ def enregistrer(reponses, items, chemin=DB):
         # titres de moins de 4 mots : ressemblance sans valeur ; joueurs différents : pas un doublon
         # (« كورتوا يمدّد عقده... » écarté le 20 nov. comme doublon de « تشواميني يمدد عقده... », 83 %)
         pn = threads.personnes_citees(nt)
-        if len(nt.split()) >= 4 and any(SequenceMatcher(None, nt, t).ratio() >= SEUIL_DOUBLON
-                                        and not (pn and (pt := threads.personnes_citees(t)) and not pn & pt) for t in recents):
+        it = items[i - 1]
+        seance = SEANCE_CLUB in (it.get("lien") or "")
+        if len(nt.split()) >= 4 and any(SequenceMatcher(None, nt, t).ratio() >= SEUIL_DOUBLON and not (seance and s)
+                                        and not (pn and (pt := threads.personnes_citees(t)) and not pn & pt) for t, s in recents):
             print(f"  doublon écarté : {r['titre']}")
             continue
-        recents.append(nt)
-        it = items[i - 1]
+        recents.append((nt, seance))
         section = r.get("section") if r.get("section") in SECTIONS else "debats"
         personnes = [p for p in r.get("personnes", []) if p in PERSONNES]
         via = str(r.get("via") or "")[:60]
@@ -582,7 +588,9 @@ def a_reessayer(it):
     """Page refusée et flux trop court pour en tirer un article : on retente aux passages suivants tant que l'article est
     récent, puis on se contente du flux. Le refus est passager (AS, L'Équipe : 5 refus chacun en 60 passages, nov. 2026)."""
     if not it.get("publie"):
-        return False
+        # page du club sans datePublished = pas encore publiée (toutes les vraies pages en ont une, vérifié le 7 déc.) :
+        # l'entraînement du 7 déc. lu vide à 13:01, jamais relu ; relue tant que son lien a moins de 2 jours (liens_page)
+        return bool(it.get("officiel"))
     age = (maintenant() - datetime.fromisoformat(it["publie"])).total_seconds() / 3600
     if age >= CONFIG.get("attente_page_heures", 6):
         return False
