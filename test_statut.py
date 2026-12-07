@@ -363,7 +363,8 @@ con.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, it
 con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=20)))])
 plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
-assert "10 en semaine · 14 après un match · 12 avant" in str(plan) and plan["plafond"], plan
+_pl = s.CONFIG["plafond_opinions"]  # plafonds de config.json (relevés le 7 déc.)
+assert f"{_pl['WEEK_MODE']} en semaine · {_pl['POST_MATCH_24H']} après un match · {_pl['PRE_MATCH_24H']} avant" in str(plan) and plan["plafond"], plan
 assert s.type_tweet("📊 تقييمات اللاعبين | ريال مدريد") in s.OPINIONS and s.type_tweet("🗞️ الصحافة | مبابي") in s.OPINIONS and s.type_tweet("🗞️ ماذا تقول الصحافة؟ | غولر") in s.OPINIONS
 print("test_statut plan : OK")
 
