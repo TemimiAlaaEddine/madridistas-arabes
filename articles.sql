@@ -41859,7 +41859,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T19:34:25');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T19:50:48');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
