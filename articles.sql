@@ -185,7 +185,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
 INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
 INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
 INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',6,44882,2968);
-INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',1,19057,5874);
+INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',3,38446,6287);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16117,6 +16117,7 @@ INSERT INTO "decisions" VALUES(1152,'2026-12-07T16:15:48','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1153,'2026-12-07T16:25:47','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/07/el-basquet-coruna-busca-repetir-la-gesta-de-2024-ante-el-lider-real-madrid-radio-coruna/','Cadena SER','El Básquet Coruña busca repetir la gesta de 2024 ante el líder Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1154,'2026-12-07T16:35:44','POST_MATCH_24H','https://as.com/futbol/mas_futbol/roncero-responde-tras-el-empate-del-real-madrid-ante-el-athletic-club-la-expulsion-de-tchouameni-mbappe-vinicius-mourinho-la-grada-de-roncero-f202612-v/','AS','Roncero responde tras el empate del Real Madrid ante el Athletic Club: la expulsión de Tchouaméni, Mbappé, Vinicius, Mourinho... | La Grada de Roncero','opinion',1,0,2,1,1,2,'PUBLISH','opinion notée 5/10','garde',5,'arbitrage double rasero roncero');
 INSERT INTO "decisions" VALUES(1155,'2026-12-07T16:35:44','POST_MATCH_24H','https://trivela.com.br/espanha/hansi-flick-gostaria-treinar-haaland-barcelona-manchester-city/','Trivela','Hansi Flick: ‘Eu gostaria de treinar ele, se encaixaria perfeitamente aqui no Barcelona’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1156,'2026-12-07T17:10:57','POST_MATCH_24H','https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','AS','El gesto de Espí con Vinicius tras su cambio en San Mamés','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41744,6 +41745,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-pelea-que-no-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/sale-a-la-luz-el-audio-var-de-la-roja-a-tchouameni-juzguen-ustedes-mismos-f202612-v/','2026-12-07T09:15:59',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/el-aleman-sven-jablonski-arbitrara-el-arsenal-real-madrid-f202612-n/','2026-12-07T10:40:52',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/justo-en-la-nostalgia-cristiano-ronaldo-y-mesut-ozil-juntos-de-nuevo-en-doha-f202612-v/','2026-12-07T16:15:49',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','2026-12-07T17:10:58',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -45145,4 +45147,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/justo-en-la-nostalgia-cristia
 INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/07/el-basquet-coruna-busca-repetir-la-gesta-de-2024-ante-el-lider-real-madrid-radio-coruna/','El Básquet Coruña busca repetir la gesta de 2024 ante el líder Real Madrid','2026-12-07T16:25:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mas_futbol/roncero-responde-tras-el-empate-del-real-madrid-ante-el-athletic-club-la-expulsion-de-tchouameni-mbappe-vinicius-mourinho-la-grada-de-roncero-f202612-v/','Roncero responde tras el empate del Real Madrid ante el Athletic Club: la expulsión de Tchouaméni, Mbappé, Vinicius, Mourinho... | La Grada de Roncero','2026-12-07T16:35:44');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/hansi-flick-gostaria-treinar-haaland-barcelona-manchester-city/','Hansi Flick: ‘Eu gostaria de treinar ele, se encaixaria perfeitamente aqui no Barcelona’','2026-12-07T16:35:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','El gesto de Espí con Vinicius tras su cambio en San Mamés','2026-12-07T17:11:05');
 COMMIT;
