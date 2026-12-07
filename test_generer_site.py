@@ -1159,7 +1159,8 @@ def graphe(chemin, **p):
         return {"data": []}
     if p.get("after") is None:  # 1re page, puis une 2e (curseur)
         return {"data": [{"id": "42_7", "created_time": "2026-11-15T20:00:00+0000", "message": "⚜️ A", "shares": {"count": 2},
-                          "reactions": {"summary": {"total_count": 3}}, "comments": {"summary": {"total_count": 1}}}],
+                          "reactions": {"summary": {"total_count": 3}},
+                          "comments": {"summary": {"total_count": 2}, "data": [{"from": {"id": "42"}}, {"from": {"id": "9"}}]}}],
                 "paging": {"cursors": {"after": "c1"}, "next": "https://graph"}}
     return {"data": [{"id": "42_4", "created_time": "2026-11-16T09:00:00+0000", "message": "📰 AS · la une du 16 novembre"}], "paging": {}}
 vrai = (t.reglage, t.graph_lire)
@@ -1171,7 +1172,8 @@ finally:
     t.reglage, t.graph_lire = vrai
 assert ("42/posts", "c1") in appels  # 2e page lue
 assert "| Abonnés | 5 |" in tb and "| Publications | 2 | 0 | nouveau |" in tb and "| Vues de la Page | 30 | 10 | +200% |" in tb
-assert "| Nouvelle (automatique) | 1 | trop peu de données |" in tb and "- 7 vues, 6 interactions : [⚜️ A]" in tb
+assert "| Nouvelle (automatique) | 1 | trop peu de données |" in tb and "- 7 vues, 6 interactions : [⚜️ A]" in tb  # 3 + 2 + 1 lecteur
+assert "| Interactions des lecteurs | 6 | 0 | nouveau |" in tb, tb  # 7 déc. : le commentaire de la Page (lien de la source) ne compte pas
 print("OK tableau de bord Facebook")
 
 # revue des sources : lignes de config.json prêtes à copier, seulement pour les flux lus avec succès et les retraits réels

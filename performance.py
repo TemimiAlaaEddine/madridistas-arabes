@@ -34,7 +34,8 @@ def posts_de(page, jeton, depuis, jusqu):
     """Posts publiés entre deux dates UTC, avec leurs interactions et leurs vues."""
     posts, apres = [], None
     while True:
-        params = {"fields": "id,created_time,message,permalink_url,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)",
+        params = {"fields": "id,created_time,message,permalink_url,shares,reactions.summary(true).limit(0),"
+                            "comments.summary(true).limit(25){from{id}}",
                   "since": int(depuis.timestamp()), "until": int(jusqu.timestamp()), "limit": 100, "access_token": jeton}
         if apres:
             params["after"] = apres
@@ -47,15 +48,25 @@ def posts_de(page, jeton, depuis, jusqu):
         vues = t.graph_lire(f"{p['id']}/insights", metric="post_media_view", access_token=jeton).get("data") or [{}]
         p["vues"] = (vues[0].get("values") or [{}])[0].get("value", 0) or 0
         p["interactions"] = (p.get("reactions", {}).get("summary", {}).get("total_count", 0)
-                             + p.get("comments", {}).get("summary", {}).get("total_count", 0) + p.get("shares", {}).get("count", 0))
+                             + commentaires_des_lecteurs(p, page) + p.get("shares", {}).get("count", 0))
         p["format"] = format_post(p.get("message"))
         p["tranche"] = tranche(t.datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z").replace(tzinfo=None))
     return posts
 
 
+def commentaires_des_lecteurs(post, page):
+    """Commentaires d'autres que la Page : le lien de la source, commenté par la Page sous chaque post photo, n'est pas une
+    interaction (7 déc. : 137 « interactions » de la semaine, presque toutes les nôtres). Les commentaires arrivent du plus
+    ancien au plus récent : celui de la Page, posté à la publication, est dans la première page lue."""
+    c = post.get("comments") or {}
+    les_notres = sum(1 for x in c.get("data", []) if str((x.get("from") or {}).get("id")) == str(page))
+    return max(0, c.get("summary", {}).get("total_count", 0) - les_notres)
+
+
 def page_par_jour(page, jeton, depuis, jusqu):
-    """Valeurs quotidiennes de la Page : {métrique: [(date de fin, valeur), ...]}."""
-    r = t.graph_lire(f"{page}/insights", metric="page_media_view,page_post_engagements,page_follows", period="day",
+    """Valeurs quotidiennes de la Page : {métrique: [(date de fin, valeur), ...]}. Pas page_post_engagements : elle compte les
+    commentaires de la Page elle-même ; les interactions viennent des posts (commentaires_des_lecteurs)."""
+    r = t.graph_lire(f"{page}/insights", metric="page_media_view,page_follows", period="day",
                      since=int(depuis.timestamp()), until=int(jusqu.timestamp()), access_token=jeton)
     return {m["name"]: [(v["end_time"][:10], v.get("value") or 0) for v in m.get("values", [])] for m in r.get("data", [])}
 
@@ -98,13 +109,13 @@ def tableau(maintenant_utc=None):
 
     abonnes = (jours.get("page_follows") or [("", 0)])[-1][1]
     vues, vues_avant = somme("page_media_view", semaine, fin), somme("page_media_view", avant, semaine)
-    inter, inter_avant = somme("page_post_engagements", semaine, fin), somme("page_post_engagements", avant, semaine)
+    inter, inter_avant = sum(p["interactions"] for p in posts), sum(p["interactions"] for p in posts_avant)
     lignes += [f"Semaine du {semaine:%d/%m} au {fin:%d/%m} (heure UTC), comparée à la semaine d'avant.", "",
                "| Indicateur | Semaine | Semaine d'avant | Évolution |", "|---|---|---|---|",
                f"| Abonnés | {abonnes} | | |",
                f"| Publications | {len(posts)} | {len(posts_avant)} | {evolution(len(posts_avant), len(posts))} |",
                f"| Vues de la Page | {vues} | {vues_avant} | {evolution(vues_avant, vues)} |",
-               f"| Interactions | {inter} | {inter_avant} | {evolution(inter_avant, inter)} |"]
+               f"| Interactions des lecteurs | {inter} | {inter_avant} | {evolution(inter_avant, inter)} |"]
     if posts:
         lignes += ["", f"Vues médianes par post : {median(p['vues'] for p in posts):g}. "
                    f"Interactions médianes par post : {median(p['interactions'] for p in posts):g}.", ""]
