@@ -178,6 +178,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T06','sonnet',4,30249,3378);
 INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
 INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
+INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',1,6010,310);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15994,6 +15995,8 @@ INSERT INTO "decisions" VALUES(1105,'2026-12-07T09:31:16','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1106,'2026-12-07T09:31:16','POST_MATCH_24H','https://defensacentral.com/actualidad/mourinho-solo-ha-repetido-11-gano-en-barcelona-vez-conquisto-camp-nou-cambios-no-estan-funcionando_347591_102.html','Defensa Central','Mourinho solo ha repetido el 11 que ganó en Barcelona una vez desde que conquistó el Camp Nou: los cambios no le están funcionando','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mourinho ne répète pas l''onze');
 INSERT INTO "decisions" VALUES(1107,'2026-12-07T09:40:45','POST_MATCH_24H','https://www.footmercato.net/a6413084187753219345-le-chanteur-renaud-compte-dedier-une-chanson-a-kylian-mbappe','Foot Mercato','Le chanteur Renaud compte dédier une chanson à Kylian Mbappé','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL);
 INSERT INTO "decisions" VALUES(1108,'2026-12-07T09:50:47','POST_MATCH_24H','https://www.lagalerna.com/podemos-hacer-lo-que-queramos/','La Galerna','"Podemos hacer lo que queramos"','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'city, barça et fair-play financier');
+INSERT INTO "decisions" VALUES(1109,'2026-12-07T10:01:24','POST_MATCH_24H','https://www.footmercato.net/a6380927908663464796-les-nouvelles-revelations-hallucinantes-sur-le-projet-denlevement-de-kylian-mbappe','Foot Mercato','Les nouvelles révélations hallucinantes sur le projet d’enlèvement de Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1110,'2026-12-07T10:01:24','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/07/roncero-senala-a-dos-equipos-de-laliga-para-ejemplificar-la-doble-vara-de-medir-entre-madrid-y-barca-tu-crees-que-es-normal-cadena-ser/','Cadena SER','Roncero señala a dos equipos de LaLiga para ejemplificar la "doble vara de medir" entre Madrid y Barça: "¿Tú crees que es normal?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41547,7 +41550,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T09:45:49');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T10:01:24');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -44825,4 +44828,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-solo-ha
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-sente-incomodo-muscular-e-vira-duvida-para-jogo-do-real-madrid-contra-o-arsenal.ghtml','Mbappé sente incômodo muscular e vira dúvida para jogo do Real Madrid contra o Arsenal','2026-12-07T09:31:24');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6413084187753219345-le-chanteur-renaud-compte-dedier-une-chanson-a-kylian-mbappe','Le chanteur Renaud compte dédier une chanson à Kylian Mbappé','2026-12-07T09:40:52');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/podemos-hacer-lo-que-queramos/','"Podemos hacer lo que queramos"','2026-12-07T09:50:47');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6380927908663464796-les-nouvelles-revelations-hallucinantes-sur-le-projet-denlevement-de-kylian-mbappe','Les nouvelles révélations hallucinantes sur le projet d’enlèvement de Kylian Mbappé','2026-12-07T10:01:24');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/roncero-senala-a-dos-equipos-de-laliga-para-ejemplificar-la-doble-vara-de-medir-entre-madrid-y-barca-tu-crees-que-es-normal-cadena-ser/','Roncero señala a dos equipos de LaLiga para ejemplificar la "doble vara de medir" entre Madrid y Barça: "¿Tú crees que es normal?"','2026-12-07T10:01:24');
 COMMIT;
