@@ -184,7 +184,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
 INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
 INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
-INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',4,32176,2385);
+INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',5,38415,2389);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16105,6 +16105,7 @@ INSERT INTO "decisions" VALUES(1149,'2026-12-07T16:01:16','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1150,'2026-12-07T16:01:16','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-ha-sustituido-arda-guler-en-92-sus-partidos-como-titular-en-liga-solo-jugo-partido-completo-celta_347615_102.html','Defensa Central','Mourinho ha sustituido a Arda Güler en el 92% de sus partidos como titular en Liga: sólo jugó el partido completo ante el Celta','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'güler remplacé par mourinho');
 INSERT INTO "decisions" VALUES(1151,'2026-12-07T16:05:41','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Unai-emery-a-propos-d-ibrahim-mbaye-avant-aston-villa-psg-en-ligue-des-champions-par-rapport-a-mes-attentes-il-est-a-50/1749109#at_medium=RSS_feeds','L''Equipe','Unai Emery à propos d''Ibrahim Mbaye, avant Aston Villa-PSG en Ligue des champions : « Par rapport à mes attentes, il est à 50 % »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1152,'2026-12-07T16:15:48','POST_MATCH_24H','https://as.com/us/videos/justo-en-la-nostalgia-cristiano-ronaldo-y-mesut-ozil-juntos-de-nuevo-en-doha-f202612-v/','AS','¡Justo en la nostalgia! Cristiano Ronaldo y Mesut Özil juntos de nuevo en Doha','info',0,1,2,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 2)','garde',2,NULL);
+INSERT INTO "decisions" VALUES(1153,'2026-12-07T16:25:47','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/07/el-basquet-coruna-busca-repetir-la-gesta-de-2024-ante-el-lider-real-madrid-radio-coruna/','Cadena SER','El Básquet Coruña busca repetir la gesta de 2024 ante el líder Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45099,4 +45100,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-m
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-ha-sustituido-arda-guler-en-92-sus-partidos-como-titular-en-liga-solo-jugo-partido-completo-celta_347615_102.html','Mourinho ha sustituido a Arda Güler en el 92% de sus partidos como titular en Liga: sólo jugó el partido completo ante el Celta','2026-12-07T16:01:16');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Unai-emery-a-propos-d-ibrahim-mbaye-avant-aston-villa-psg-en-ligue-des-champions-par-rapport-a-mes-attentes-il-est-a-50/1749109#at_medium=RSS_feeds','Unai Emery à propos d''Ibrahim Mbaye, avant Aston Villa-PSG en Ligue des champions : « Par rapport à mes attentes, il est à 50 % »','2026-12-07T16:05:41');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/justo-en-la-nostalgia-cristiano-ronaldo-y-mesut-ozil-juntos-de-nuevo-en-doha-f202612-v/','¡Justo en la nostalgia! Cristiano Ronaldo y Mesut Özil juntos de nuevo en Doha','2026-12-07T16:16:09');
+INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/07/el-basquet-coruna-busca-repetir-la-gesta-de-2024-ante-el-lider-real-madrid-radio-coruna/','El Básquet Coruña busca repetir la gesta de 2024 ante el líder Real Madrid','2026-12-07T16:25:47');
 COMMIT;
