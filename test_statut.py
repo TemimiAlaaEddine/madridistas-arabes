@@ -190,14 +190,14 @@ c10.execute("INSERT INTO visuels_convocation VALUES ('1', '2', '2026-11-27T12:51
 _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
 _sessions = [{"journal": "Marca", "debut": "2026-11-28T22:10:00", "tweets": ["a", "b"], "fini": True}]
-_direct = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "but:2", "rouge:3", "var:4", "fin"], "fin_a": "2026-11-28T21:55:37"}}
+_direct = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "but:2", "rouge:3", "var:4", "changement:5+6", "fin"], "fin_a": "2026-11-28T21:55:37"}}
 _suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "https://typefully.com/?d=1 ; 5 tweets joueurs en brouillon"}}
 _c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)
 _etat = {x["nom"]: (x["etat"], x["detail"]) for p in ("avant", "pendant", "apres") for x in _c[p]}
 assert _c["match"] == "Real Madrid vs Alavés" and _c["quand"] == "samedi 28/11 à 21:00", _c
 assert _etat["Liste des convoqués"][0] == "ok" and _etat["Visuel du club (convoqués)"][0] == "ok"
 assert _etat["Compositions probables"] == ("sans", "aucune") and _etat["Conférence d'avant-match"][0] == "sans"
-assert _etat["Direct du match"] == ("ok", "6 tweets : 2 buts, 1 carton rouge, 1 décision VAR"), _etat["Direct du match"]
+assert _etat["Direct du match"] == ("ok", "7 tweets : 2 buts, 1 carton rouge, 1 décision VAR, 2 changements"), _etat["Direct du match"]
 assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]

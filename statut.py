@@ -1182,7 +1182,8 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     d = direct.get(m["debut"]) or {}
     cles = d.get("cles", []) or [r[0] for r in lignes(con, "SELECT cle FROM tweets_match WHERE debut = ?", m["debut"])]
     if cles:
-        compte = Counter(c.split(":")[0] for c in cles)
+        # un tweet de changements groupés (« changement:a+b ») compte chaque joueur remplacé
+        compte = Counter(c.split(":")[0] for c in cles for _ in c.split("+"))
         noms = (("but", "but", "buts"), ("rouge", "carton rouge", "cartons rouges"), ("var", "décision VAR", "décisions VAR"),
                 ("penalty", "penalty manqué", "penaltys manqués"), ("changement", "changement", "changements"))
         detail = ", ".join(f"{compte[c]} {p if compte[c] > 1 else s}" for c, s, p in noms if compte[c])
