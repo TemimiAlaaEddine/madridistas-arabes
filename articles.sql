@@ -176,7 +176,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T04','sonnet',2,10838,362);
 INSERT INTO "appels_claude" VALUES('2026-12-07T05','sonnet',2,20708,5724);
 INSERT INTO "appels_claude" VALUES('2026-12-07T06','sonnet',4,30249,3378);
 INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
-INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',1,5601,115);
+INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15951,6 +15951,7 @@ INSERT INTO "decisions" VALUES(1092,'2026-12-07T07:05:37','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1093,'2026-12-07T07:25:40','POST_MATCH_24H','https://www.marca.com/radio/2026/12/07/roberto-gomez-mourinho-futbol-arbitros.html','Marca','Roberto Gómez: "Mourinho, más fútbol y menos árbitros"','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'mourinho moins d''arbitres');
 INSERT INTO "decisions" VALUES(1094,'2026-12-07T07:35:37','POST_MATCH_24H','https://as.com/futbol/videos/la-pelea-que-no-se-vio-al-final-del-partido-vean-lo-que-ocurrio-con-rudiger-f202612-v/','AS','La pelea que no se vio al final del partido: vean lo que ocurrió con Rüdiger','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL);
 INSERT INTO "decisions" VALUES(1095,'2026-12-07T08:10:46','POST_MATCH_24H','https://defensacentral.com/actualidad/madrid-ha-cometido-1171-faltas-menos-sus-rivales-en-liga-hay-var-pero-tiene-mismas-expulsiones-34-en-total_347585_102.html','Defensa Central','El Madrid ha cometido 1.171 faltas menos que sus rivales en la Liga desde que hay VAR, pero tiene las mismas expulsiones, 34 en total','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 10/10','garde',10,'fautes et expulsions var');
+INSERT INTO "decisions" VALUES(1096,'2026-12-07T08:31:04','POST_MATCH_24H','https://www.footmercato.net/a8042021202973428298-le-real-madrid-retient-son-souffle-pour-kylian-mbappe','Foot Mercato','Le Real Madrid retient son souffle pour Kylian Mbappé','info',2,1,3,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41445,7 +41446,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T08:15:53');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T08:31:11');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -44710,4 +44711,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/07/empate-que-
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/roberto-gomez-mourinho-futbol-arbitros.html','Roberto Gómez: "Mourinho, más fútbol y menos árbitros"','2026-12-07T07:25:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-pelea-que-no-se-vio-al-final-del-partido-vean-lo-que-ocurrio-con-rudiger-f202612-v/','La pelea que no se vio al final del partido: vean lo que ocurrió con Rüdiger','2026-12-07T07:35:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-ha-cometido-1171-faltas-menos-sus-rivales-en-liga-hay-var-pero-tiene-mismas-expulsiones-34-en-total_347585_102.html','El Madrid ha cometido 1.171 faltas menos que sus rivales en la Liga desde que hay VAR, pero tiene las mismas expulsiones, 34 en total','2026-12-07T08:10:46');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8042021202973428298-le-real-madrid-retient-son-souffle-pour-kylian-mbappe','Le Real Madrid retient son souffle pour Kylian Mbappé','2026-12-07T08:31:11');
 COMMIT;
