@@ -182,7 +182,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
 INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
 INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
-INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',4,24496,609);
+INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',6,45022,1072);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16061,6 +16061,7 @@ INSERT INTO "decisions" VALUES(1135,'2026-12-07T14:01:17','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1136,'2026-12-07T14:05:46','POST_MATCH_24H','https://cadenaser.com/cataluna/2026/12/07/lluis-flaquer-mourinho-el-teu-problema-no-son-els-arbitres-ni-els-realitzadors-ni-el-var-ni-els-rivals-el-teu-problema-es-el-barca-sercat/','Cadena SER','Lluís Flaquer: "Mourinho, el teu problema no són els àrbitres, ni els realitzadors, ni el VAR, ni els rivals... el teu problema es el Barça"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'mourinho et le barça');
 INSERT INTO "decisions" VALUES(1137,'2026-12-07T14:10:55','POST_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/escandalo-francia-detuvieron-seis-jovenes-que-tenian-un-plan-secuestrar-kylian-mbappe-n6066429','El Observador','Escándalo en Francia: detuvieron a seis jóvenes que tenían un plan para secuestrar a Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1138,'2026-12-07T14:20:58','POST_MATCH_24H','https://cadenaser.com/cataluna/2026/12/07/rodri-respon-a-les-paraules-de-mourinho-com-menys-ens-centrem-en-els-arbitres-mes-podrem-millorar-sercat/','Cadena SER','Rodri respon a les paraules de Mourinho: "Com menys ens centrem en els àrbitres, més podrem millorar"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1139,'2026-12-07T14:31:14','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/07/valeron-ante-los-120-anos-del-deportivo-aqui-he-vivido-los-mejores-anos-de-mi-vida-deportiva-radio-coruna/','Cadena SER','Valerón, ante los 120 años del Deportivo: "Aquí he vivido los mejores años de mi vida deportiva"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44991,4 +44992,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/campazzo-ha-vuel
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/07/lluis-flaquer-mourinho-el-teu-problema-no-son-els-arbitres-ni-els-realitzadors-ni-el-var-ni-els-rivals-el-teu-problema-es-el-barca-sercat/','Lluís Flaquer: "Mourinho, el teu problema no són els àrbitres, ni els realitzadors, ni el VAR, ni els rivals... el teu problema es el Barça"','2026-12-07T14:05:46');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/escandalo-francia-detuvieron-seis-jovenes-que-tenian-un-plan-secuestrar-kylian-mbappe-n6066429','Escándalo en Francia: detuvieron a seis jóvenes que tenían un plan para secuestrar a Kylian Mbappé','2026-12-07T14:10:55');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/07/rodri-respon-a-les-paraules-de-mourinho-com-menys-ens-centrem-en-els-arbitres-mes-podrem-millorar-sercat/','Rodri respon a les paraules de Mourinho: "Com menys ens centrem en els àrbitres, més podrem millorar"','2026-12-07T14:20:58');
+INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/07/valeron-ante-los-120-anos-del-deportivo-aqui-he-vivido-los-mejores-anos-de-mi-vida-deportiva-radio-coruna/','Valerón, ante los 120 años del Deportivo: "Aquí he vivido los mejores años de mi vida deportiva"','2026-12-07T14:31:21');
 COMMIT;
