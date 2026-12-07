@@ -190,7 +190,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T18','sonnet',3,18694,433);
 INSERT INTO "appels_claude" VALUES('2026-12-07T19','sonnet',2,20787,5250);
 INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',6,53255,5965);
 INSERT INTO "appels_claude" VALUES('2026-12-07T21','sonnet',1,6266,474);
-INSERT INTO "appels_claude" VALUES('2026-12-07T22','sonnet',2,12927,182);
+INSERT INTO "appels_claude" VALUES('2026-12-07T22','sonnet',3,19402,186);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16148,6 +16148,7 @@ INSERT INTO "decisions" VALUES(1171,'2026-12-07T21:16:06','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1172,'2026-12-07T22:11:00','WEEK_MODE','https://www.marca.com/radio/2026/12/07/sentencia-definitiva-sobre-vinicius-nunca-volvera-2024.html','Marca','La sentencia definitiva sobre Vinicius: "Nunca volverá a ser el de 2024"','opinion',1,1,3,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius et les résultats',NULL);
 INSERT INTO "decisions" VALUES(1173,'2026-12-07T22:21:12','WEEK_MODE','https://as.com/futbol/baptista-si-te-arbitran-mal-es-normal-que-mourinho-lo-diga-f202612-n/','AS','Baptista: “Si te arbitran mal, es normal que Mourinho lo diga”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1174,'2026-12-07T22:21:12','WEEK_MODE','https://www.footmercato.net/a2292371183714660647-aston-villa-ibrahim-mbaye-repond-a-50-des-attentes-dunai-emery','Foot Mercato','Aston Villa : Ibrahim Mbaye répond à 50% des attentes d’Unai Emery',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1175,'2026-12-07T22:40:49','WEEK_MODE','https://www.vi.nl/nieuws/vijf-nederlagen-op-rij-voor-vitesse-zonder-vertrouwen-kan-je-niet-voetballen','Voetbal International','Vijf nederlagen op rij voor Vitesse: ''Zonder vertrouwen kan je niet voetballen''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45253,4 +45254,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/polemico-metodo
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/sentencia-definitiva-sobre-vinicius-nunca-volvera-2024.html','La sentencia definitiva sobre Vinicius: "Nunca volverá a ser el de 2024"','2026-12-07T22:11:00');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2292371183714660647-aston-villa-ibrahim-mbaye-repond-a-50-des-attentes-dunai-emery','Aston Villa : Ibrahim Mbaye répond à 50% des attentes d’Unai Emery','2026-12-07T22:21:12');
 INSERT INTO "vus" VALUES('https://as.com/futbol/baptista-si-te-arbitran-mal-es-normal-que-mourinho-lo-diga-f202612-n/','Baptista: “Si te arbitran mal, es normal que Mourinho lo diga”','2026-12-07T22:21:13');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vijf-nederlagen-op-rij-voor-vitesse-zonder-vertrouwen-kan-je-niet-voetballen','Vijf nederlagen op rij voor Vitesse: ''Zonder vertrouwen kan je niet voetballen''','2026-12-07T22:40:49');
 COMMIT;
