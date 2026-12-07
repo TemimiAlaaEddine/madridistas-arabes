@@ -23,9 +23,10 @@ ARCHIVE = BASE / "sortie" / "direct"  # réponses de Sofascore où le score a ch
 DIRECT = BASE / "direct.json"  # tweets du direct déjà partis, par match : partagé entre le suivi dédié et le passage principal
 PAUSE_MI_TEMPS = 12 * 60  # suivi dédié : pas de lecture pendant la mi-temps (15 min), reprise avant le 2e coup d'envoi
 INTERVALLE = 30  # suivi dédié : une lecture de Sofascore toutes les 30 s, durée de la lecture comprise (6 déc. : ~42 s → ~24 s en moyenne entre Sofascore et le tweet ; ~230 requêtes Bright Data par match au lieu de ~170)
-# chaque match est un objet JSON de la page : "Real Madrid vs Celta de Vigo", coup d'envoi en UTC, heure fixée ou non (date seule)
-MATCH = re.compile(r'"description":\{"plaintext":"([^"]+)"\},"week":[^,]*,"weekAsText":[^,]*,"dateTime":"([^"]+)",'
-                   r'"dateTxt":[^,]*,"isScheduled":(true|false),"status":"pre_match"')
+# données de la page du calendrier : bloc JSON d'Angular (« ng-state »), lu par nom de champ (7 déc. : trois expressions
+# régulières qui dépendaient de l'ordre et du format des champs ; les virgules de « Martes, 8 dic, 11:00 h » cachaient les conférences)
+ETAT_PAGE = re.compile(r'<script[^>]*\bid="ng-state"[^>]*>(.*?)</script>', re.S)
+CONFERENCE_ANNONCEE = re.compile(r"Rueda de prensa:\s*(?:&nbsp;\s*)*s[íi]")
 
 
 GARDE = timedelta(days=3)  # matchs passés gardés dans matchs.json : analyse rattrapée 2 jours, déclarations de l'adversaire 24 h
@@ -102,31 +103,50 @@ def avec_flux(matchs):
     return [dict(m, flux=trouves[adversaire_de(m["match"])]) for m in matchs]
 
 
-# compétition, journée (ou tour) et stade de chaque match, pour le post du jour de match (threads.jour_de_match)
-# shortcut: suit l'ordre des champs vu le 5 déc. (nom de la compétition, subtitle, description, week, weekAsText, dateTime, ..., venue)
-INFOS = re.compile(r'"name":"([^"]+)"\},"subtitle":(?:null|"[^"]*"),"description":\{"plaintext":"([^"]+)"\},"week":(?:"([^"]*)"|null),'
-                   r'"weekAsText":(?:"([^"]*)"|null),"dateTime":"([^"]+)"[^{}]*"venue":\{[^{}]*?"name":"([^"]+)"')
+def evenements(page):
+    """Objets datés (champ « dateTime ») du JSON de la page du calendrier : matchs (chacun deux fois) et entraînements.
+    ValueError si le bloc JSON manque ou est illisible (structure de la page changée) : à signaler, pas une liste vide."""
+    m = ETAT_PAGE.search(page)
+    if not m:
+        raise ValueError("calendrier du club : bloc JSON « ng-state » introuvable")
+    sortie, pile = [], [json.loads(m.group(1))]
+    while pile:
+        x = pile.pop()
+        if isinstance(x, dict):
+            if isinstance(x.get("dateTime"), str):
+                sortie.append(x)
+            pile.extend(x.values())
+        elif isinstance(x, list):
+            pile.extend(x)
+    return sortie
+
+
+def champ(objet, cle, sous):
+    """objet[cle][sous] quand objet[cle] est un objet (« description »: {"plaintext": …}), sinon None."""
+    v = objet.get(cle)
+    return v.get(sous) if isinstance(v, dict) else None
 
 
 def prochains(page, apres, n=5):
-    vus = {(nom, date[:19], fixe == "true") for nom, date, fixe in MATCH.findall(page)}  # chaque match apparaît deux fois
-    infos = {(nom, d[:19]): {"competition": comp, "journee": sem if sem.isdigit() else None,
-                             "tour": tour or (sem if sem and not sem.isdigit() else None), "stade": stade}  # Copa : « Dieciseisavos de final »
-             for comp, nom, sem, tour, d, stade in INFOS.findall(page)}
-    matchs = sorted((d, nom, fixe) for nom, d, fixe in vus if datetime.fromisoformat(d) > apres)
-    return [{"match": nom, "debut": d, "heure_fixee": fixe, **infos.get((nom, d), {})} for d, nom, fixe in matchs[:n]]
-
-
-# entraînement suivi d'une conférence : « "tv":{"html":"<p>Rueda de prensa: sí, Mourinho y un jugador, después del entrenamiento" »
-# shortcut: suit l'ordre des champs vu le 23 nov. (dateTime, dateTxt, eventLocation, tv) ; à revoir si le club le change
-CONF = re.compile(r'"dateTime":"([^"]+)","dateTxt":[^,]*,"eventLocation":(?:"[^"]*"|null),"tv":\{"html":"((?:[^"\\]|\\.)*)"\}')
+    """Les `n` prochains matchs après `apres` : nom (« Real Madrid vs Celta de Vigo »), coup d'envoi UTC, heure fixée ou non
+    (date seule), compétition, journée ou tour (Copa : « Dieciseisavos de final »), stade. ValueError : voir evenements."""
+    matchs = {}
+    for e in evenements(page):
+        nom, debut = champ(e, "description", "plaintext"), e["dateTime"][:19]
+        if e.get("status") != "pre_match" or not nom or datetime.fromisoformat(debut) <= apres:
+            continue
+        sem = None if e.get("week") is None else str(e["week"])
+        matchs[(debut, nom)] = {"match": nom, "debut": debut, "heure_fixee": bool(e.get("isScheduled")),
+                                "competition": champ(e, "competition", "name"), "journee": sem if sem and sem.isdigit() else None,
+                                "tour": e.get("weekAsText") or (sem if sem and not sem.isdigit() else None), "stade": champ(e, "venue", "name")}
+    return [matchs[k] for k in sorted(matchs)][:n]
 
 
 def conferences(page, apres):
-    """Heures (UTC) des entraînements annoncés avec une conférence de presse (« Rueda de prensa: sí ») à partir de `apres`.
-    Le club ne donne pas l'heure de la conférence, seulement « après l'entraînement »."""
-    return sorted({datetime.fromisoformat(d[:19]) for d, tv in CONF.findall(page)
-                   if re.search(r"Rueda de prensa:(?:&nbsp;|\s)*s[íi]", tv) and datetime.fromisoformat(d[:19]) >= apres})
+    """Heures (UTC) des événements annoncés avec une conférence de presse (« Rueda de prensa: sí ») à partir de `apres` : celle
+    de l'entraînement, ou de la conférence quand le club la donne (Arsenal, 8 déc. : 17:30 UTC). ValueError : voir evenements."""
+    return sorted({datetime.fromisoformat(e["dateTime"][:19]) for e in evenements(page)
+                   if CONFERENCE_ANNONCEE.search(champ(e, "tv", "html") or "") and datetime.fromisoformat(e["dateTime"][:19]) >= apres})
 
 
 PRE, LIVE, POST, SEMAINE = "PRE_MATCH_24H", "LIVE_MATCH", "POST_MATCH_24H", "WEEK_MODE"
@@ -633,8 +653,8 @@ elif __name__ == "__main__":
     print("\n## Calendrier (site officiel)\n")
     try:
         matchs = prochains(lire_page(URL), maintenant())
-        probleme = "aucun match trouvé sur la page (structure changée ?)"
-    except OSError as err:
+        probleme = "aucun match à venir sur la page"
+    except (OSError, ValueError) as err:
         matchs, probleme = [], f"page calendrier illisible ({err})"
     if not matchs:
         print(f"⚠️ {probleme} : matchs.json gardé tel quel.")

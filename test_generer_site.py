@@ -397,12 +397,19 @@ with tempfile.TemporaryDirectory() as _d:
 print("OK يوم المباراة")
 
 # suite du tirage (6 déc.) : « 📅 تحدد الموعد » en réponse au tweet « 🚨 » du tirage, dès que l'heure du match tiré est fixée
-def _ev(comp, nom, d, fixe="true", sem='"Dieciseisavos de final"'):
-    return (f'"name":"{comp}"}},"subtitle":null,"description":{{"plaintext":"{nom}"}},"week":{sem},"weekAsText":null,"dateTime":"{d}.000Z",'
-            f'"dateTxt":null,"isScheduled":{fixe},"status":"pre_match","venue":{{"_path":"x","name":"Estadio Municipal Adolfo Suárez"}}')
+def _page_club(*evenements):
+    """Page du calendrier du club : ses données dans le bloc JSON « ng-state » (lu par calendrier.evenements)."""
+    return '<html><script id="ng-state" type="application/json">' + json.dumps({"1": {"b": {"items": list(evenements)}}}) + "</script></html>"
+
+
+def _ev(comp, nom, d, fixe=True, sem="Dieciseisavos de final", stade="Estadio Municipal Adolfo Suárez"):
+    return {"competition": {"name": comp}, "subtitle": None, "description": {"plaintext": nom}, "week": sem, "weekAsText": None,
+            "dateTime": f"{d}.000Z", "dateTxt": None, "isScheduled": fixe, "status": "pre_match", "venue": {"_path": "x", "name": stade}}
 _ar_avila = {"domicile": "ريال أبيلا", "exterieur": "ريال مدريد", "competition": "كأس ملك إسبانيا", "tour": "دور الـ32", "stade": "ملعب أدولفو سواريث"}
-_page_avila = " ".join([_ev("La Liga", "Real Madrid vs Osasuna", "2026-12-13T20:00:00", sem='"16"'),
-                        _ev("Copa del Rey", "Real Ávila vs Real Madrid", "2026-12-17T20:00:00")])
+_page_avila = _page_club(_ev("La Liga", "Real Madrid vs Osasuna", "2026-12-13T20:00:00", sem="16"),
+                         _ev("Copa del Rey", "Real Ávila vs Real Madrid", "2026-12-17T20:00:00"))
+_page_avila_sans_heure = _page_club(_ev("La Liga", "Real Madrid vs Osasuna", "2026-12-13T20:00:00", sem="16"),
+                                    _ev("Copa del Rey", "Real Ávila vs Real Madrid", "2026-12-17T00:00:00", fixe=False))
 
 
 def _base_tirage(lien="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026",
@@ -437,7 +444,7 @@ try:
     assert "▪️ مدريد 21:00\n" in _txt and "▪️ دبي 00:00 (الجمعة)" in _txt and "▪️ القاهرة 22:00\n" in _txt  # après minuit : le jour précisé
     assert t.suite_tirage(con, _u + t.timedelta(hours=4)) == 0 and len(_lus) == 1  # tirage fini : plus de lecture du calendrier
     # heure pas encore fixée : rien, relu 3 h plus tard au plus tôt
-    t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila.replace('20:00:00.000Z","dateTxt":null,"isScheduled":true', '00:00:00.000Z","dateTxt":null,"isScheduled":false'))[1]
+    t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila_sans_heure)[1]
     con, envois[:] = _base_tirage(), []
     assert t.suite_tirage(con, _u) == 0 and not envois
     assert t.suite_tirage(con, _u + t.timedelta(hours=1)) == 0 and len(_lus) == 2  # moins de 3 h : pas relu
@@ -450,9 +457,9 @@ try:
     assert t.suite_tirage(_base_tirage(lien="https://x.es/sorteo-fase-liga-champions"), _u) == 0 and not _lus
     assert t.suite_tirage(_base_tirage(), datetime(2026, 12, 26)) == 0 and not _lus
     # aller-retour (même tour) : un post par match
-    _page_ar = " ".join([_ev("Champions League", "Benfica vs Real Madrid", "2027-02-17T20:00:00", sem='"Octavos de final"'),
-                         _ev("Champions League", "Real Madrid vs Benfica", "2027-02-24T20:00:00", sem='"Octavos de final"'),
-                         _ev("Champions League", "Real Madrid vs X", "2027-03-10T20:00:00", sem='"Cuartos de final"')])
+    _page_ar = _page_club(_ev("Champions League", "Benfica vs Real Madrid", "2027-02-17T20:00:00", sem="Octavos de final"),
+                          _ev("Champions League", "Real Madrid vs Benfica", "2027-02-24T20:00:00", sem="Octavos de final"),
+                          _ev("Champions League", "Real Madrid vs X", "2027-03-10T20:00:00", sem="Cuartos de final"))
     t.lire_page = lambda u, *a, **k: _page_ar
     con, envois[:] = _base_tirage(lien="https://www.realmadrid.com/x/sorteo-octavos-champions-30-01-2027", envoye="2027-01-30T12:00:00"), []
     assert t.suite_tirage(con, datetime(2027, 1, 30, 15)) == 2 and len(envois) == 2
@@ -1863,18 +1870,25 @@ print("OK revue des sources : décisions appliquées")
 
 # calendrier : page du site officiel (chaque match deux fois), 5 prochains ; règle « match en cours » de 0 à 2 h 30 après le coup d'envoi
 import calendrier
-obj = lambda nom, d, fixe: (f'"description":{{"plaintext":"{nom}"}},"week":"13","weekAsText":null,"dateTime":"{d}.000Z",'  # noqa: E731
-                            f'"dateTxt":null,"isScheduled":{fixe},"status":"pre_match"')
-page = " ".join([obj("Real Madrid vs PSV", "2026-11-24T20:00:00", "true")] * 2 + [obj("Real Madrid vs Celta de Vigo", "2026-11-21T20:00:00", "true"),
-                 obj("Real Madrid vs Osasuna", "2026-12-13T00:00:00", "false"), obj("Getafe vs Real Madrid", "2026-11-01T20:00:00", "true")])
+obj = lambda nom, d, fixe: _ev("La Liga", nom, d, fixe, sem="13")  # noqa: E731
+page = _page_club(*[obj("Real Madrid vs PSV", "2026-11-24T20:00:00", True)] * 2, obj("Real Madrid vs Celta de Vigo", "2026-11-21T20:00:00", True),
+                  obj("Real Madrid vs Osasuna", "2026-12-13T00:00:00", False), obj("Getafe vs Real Madrid", "2026-11-01T20:00:00", True),
+                  {"title": "Entrenamiento", "dateTime": "2026-11-22T10:00:00.000Z", "dateTxt": "Sábado, 22 nov, 11:00 h", "tv": None})
 pm = calendrier.prochains(page, datetime(2026, 11, 21, 8))
 assert [m["match"] for m in pm] == ["Real Madrid vs Celta de Vigo", "Real Madrid vs PSV", "Real Madrid vs Osasuna"] and not pm[2]["heure_fixee"], pm
-# compétition, journée ou tour, stade (post du jour de match, 5 déc.) : extrait réel de la page du club
-_complet = ('"name":"La Liga"},"subtitle":null,"description":{"plaintext":"Athletic Club vs Real Madrid"},"week":"15","weekAsText":null,'
-            '"dateTime":"2026-12-06T15:15:00.000Z","dateTxt":null,"isScheduled":true,"status":"pre_match","venue":{"_path":"\u002Fx",'
-            '"_variation":"master","optaId":"3t","name":"San Mamés","city":null}')
-_copa = _complet.replace("La Liga", "Copa del Rey").replace('"week":"15"', '"week":"Dieciseisavos de final"').replace("Athletic Club", "Real Ávila").replace("12-06", "12-17")
-_pm = calendrier.prochains(_complet + " " + _copa, datetime(2026, 12, 5))
+# 7 déc. : lu par nom de champ, quel que soit le format des autres (virgules du « dateTxt », ordre des champs)
+_virgules = dict(obj("Real Madrid vs Celta de Vigo", "2026-11-21T20:00:00", True), dateTxt="Sábado, 21 nov, 21:00 h")
+assert [m["match"] for m in calendrier.prochains(_page_club(dict(reversed(list(_virgules.items())))), datetime(2026, 11, 21, 8))] == ["Real Madrid vs Celta de Vigo"]
+try:
+    calendrier.prochains('"description":{"plaintext":"Real Madrid vs PSV"}', datetime(2026, 11, 21))
+    raise AssertionError("page sans bloc JSON acceptée")
+except ValueError:
+    pass  # structure changée : signalée, pas une liste vide
+# compétition, journée ou tour, stade (post du jour de match, 5 déc.)
+_complet = _ev("La Liga", "Athletic Club vs Real Madrid", "2026-12-06T15:15:00", sem="15", stade="San Mamés")
+_copa = dict(_complet, competition={"name": "Copa del Rey"}, week="Dieciseisavos de final", description={"plaintext": "Real Ávila vs Real Madrid"},
+             dateTime="2026-12-17T15:15:00.000Z")
+_pm = calendrier.prochains(_page_club(_complet, _copa), datetime(2026, 12, 5))
 assert _pm[0] == {"match": "Athletic Club vs Real Madrid", "debut": "2026-12-06T15:15:00", "heure_fixee": True, "competition": "La Liga",
                   "journee": "15", "tour": None, "stade": "San Mamés"}, _pm
 assert _pm[1]["journee"] is None and _pm[1]["tour"] == "Dieciseisavos de final" and _pm[1]["competition"] == "Copa del Rey"

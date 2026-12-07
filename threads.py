@@ -1489,7 +1489,11 @@ def suite_tirage(con, utc=None, page=None):
             return 0
     n = 0
     for r, comp in tirages:
-        matchs = [m for m in calendrier.prochains(page, datetime.fromisoformat(r["envoye"]), n=100) if m.get("competition") == comp]
+        try:
+            matchs = [m for m in calendrier.prochains(page, datetime.fromisoformat(r["envoye"]), n=100) if m.get("competition") == comp]
+        except ValueError as err:
+            print(f"  ! suite du tirage : {err}")
+            return n
         if not matchs:
             continue  # match pas encore au calendrier du club
         groupe = [m for m in matchs if (m.get("journee"), m.get("tour")) == (matchs[0].get("journee"), matchs[0].get("tour"))][:2]  # aller, retour

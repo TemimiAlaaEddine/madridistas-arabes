@@ -182,9 +182,12 @@ try:
     assert c.signaux(T_APRES - timedelta(minutes=10), page=vide, lire=lecteur(listes((), ()), h)) == []
     calendrier.lire_direct = lambda: {}
     # calendrier du club : entraînement avec conférence dans moins de 1 h 30 (indice)
-    CAL = ('"dateTime":"2026-12-08T19:00:00.000Z","dateTxt":null,"eventLocation":"x","tv":{"html":"\\u003Cp>Rueda de prensa:&nbsp;sí'
-           '\\u003C\\u002Fp>"}')
+    # vrai format du club (7 déc.) : données dans le bloc JSON « ng-state », « dateTxt » avec des virgules
+    CAL = ('<script id="ng-state" type="application/json">' + json.dumps({"1": {"b": [{
+        "title": "Entrenamiento", "dateTime": "2026-12-08T19:00:00.000Z", "dateTxt": "Martes, 8 dic, 11:00 h", "eventLocation": "x",
+        "tv": {"html": "<p>Rueda de prensa:&nbsp;sí, Mourinho y un jugador comparecerán a las 19:00 h</p>\n"}}]}}) + "</script>")
     assert c.signaux(T0, page=CAL, lire=lecteur(listes((), ()), h)) == ["entraînement avec conférence (calendrier du club)"]
+    assert c.signaux(T0, page="<html>structure changée</html>", lire=lecteur(listes((), ()), h)) == [], "page illisible : signalée, pas d'erreur"
     # a_lancer : rien tant qu'un direct tourne, ou si gh ne répond pas (un 2e direct republierait)
     vrai_signaux = c.signaux
     c.signaux = lambda utc=None, page=None, lire=None: ["x"]

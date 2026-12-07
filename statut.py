@@ -1306,7 +1306,7 @@ def agenda(utc, matchs=None, calendrier_club=None):
     try:
         for h in conferences(calendrier_club, utc) if calendrier_club else []:
             evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé au plus tard ici (dès qu'un direct écrit de Marca ou d'AS ouvre)"),
-                     (h, "Entraînement annoncé avec conférence de presse")]
+                     (h, "Conférence de presse annoncée par le club (heure de l'événement au calendrier)")]
     except (ValueError, KeyError):
         pass
     madrid = heure_madrid(utc)

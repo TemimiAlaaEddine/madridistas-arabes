@@ -299,7 +299,7 @@ def signaux(utc=None, page=None, lire=None):
             raisons.append("fin du match")
         try:
             prevues = conferences(page if page is not None else lire(URL), utc)
-        except OSError as err:
+        except (OSError, ValueError) as err:
             print(f"  ! calendrier du club illisible ({err})")
             prevues = []
         if any(utc < h <= utc + AVANCE for h in prevues):
