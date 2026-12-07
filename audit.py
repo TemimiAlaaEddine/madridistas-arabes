@@ -7,20 +7,26 @@ import random
 import sqlite3
 import sys
 
+import generer_site as g
 import threads as t
-from commun import CONFIG, DB_PATH, ErreurClaude, appeler_claude, restaurer_base
+from commun import CONFIG, DB_PATH, ErreurClaude, appeler_claude, quota_bright_ok, restaurer_base
 
 NB_THREADS, NB_FACEBOOK = 15, 5
 
 PROMPT = """Tu es le contrôleur de conformité de « المدريديستا علاء » (compte X en arabe) et de la Page Facebook « Peña Madridista de Montréal »
 (français, anglais, espagnol). Les contenus sont générés et publiés automatiquement, sans relecture ; tu vérifies après coup
-un échantillon de la semaine. Pour chaque publication : le texte publié, la plateforme, et l'article du site dont il est tiré
-(texte arabe, journal, auteur).
+un échantillon de la semaine. Pour chaque publication : la plateforme, sa date, le texte publié, et l'ARTICLE D'ORIGINE dont il a été
+rédigé (texte du journal, souvent en espagnol, journal, auteur). Si l'article d'origine est illisible, tu reçois à la place le
+RÉSUMÉ ARABE du site, plus court que la source : un détail absent du résumé n'est alors pas « inventé », écris « incertain ».
 
 Vérifie chaque point :
-1. Fidélité : chaque fait et chaque chiffre de la publication figure dans l'article. Aucune citation inventée ou modifiée.
-2. Attribution : la source d'origine est nommée (journal, et auteur pour une opinion) ; une opinion est présentée comme celle de son auteur.
-3. Rumeur : un transfert non confirmé est présenté comme tel (intérêt, contacts), jamais comme conclu.
+1. Fidélité : chaque fait et chaque chiffre de la publication figure dans l'article d'origine. Aucune citation inventée ou modifiée.
+2. Attribution : la source d'origine est nommée en ligne 1 (« étiquette | source | accroche » : journal, et auteur pour une opinion) ;
+   une opinion est présentée comme celle de son auteur. Choix du propriétaire, jamais à signaler : pas de source pour une composition
+   officielle (📋), la liste des convoqués (📝), une déclaration publique avant ou après un match (🗣️), une conférence de presse (🎙️),
+   ni pour un score, des minutes, des remplacements ou le calendrier ; une interview hors match (🎤) garde la source.
+3. Rumeur : un transfert non confirmé est présenté comme tel (intérêt, contacts), jamais comme conclu. Juge d'après ce que disait
+   l'article à la date de publication : ce que le journal rapporte comme bouclé, attribué à ce journal, n'est pas un écart.
 4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune).
 5. Étiquette : « 🚨 عاجل » seulement pour un événement clé (tirage, annonce officielle majeure, blessure grave, transfert conclu) ; « ✅ رسميًا » seulement pour une annonce du club ou d'une fédération.
 6. Règles des plateformes : pas d'appel à aimer, partager ou s'abonner ; pas de texte identique à une autre publication de l'échantillon.
@@ -64,12 +70,28 @@ def echantillon(con, graine):
                 texte = f"[sans image : titres en message, lien de la source en carte]\n{t.titres_facebook(a)}\n{a['lien']}"
             choix.append(("Facebook", r[0], texte))
     pubs = []
+    bright = quota_bright_ok()
     for i, (plateforme, aid, texte) in enumerate(choix, 1):
         a = con.execute("SELECT * FROM articles WHERE id = ?", (aid,)).fetchone()
         if a:
-            pubs.append(f"[{plateforme} n° {i}, article {aid}]\nTEXTE PUBLIÉ :\n{texte}\nARTICLE : {a['journal']}, "
-                        f"{a['auteur_ar'] or a['auteur'] or 'non signé'}, rubrique {a['section']}\n{(a['texte'] or '')[:2500]}")
+            source = texte_source(a, bright)
+            reference = f"ARTICLE D'ORIGINE :\n{source}" if source else f"RÉSUMÉ ARABE (article d'origine illisible) :\n{(a['texte'] or '')[:2500]}"
+            pubs.append(f"[{plateforme} n° {i}, article {aid}] publié le {(a['date'] or '')[:10]}\nTEXTE PUBLIÉ :\n{texte}\n{a['journal']}, "
+                        f"{a['auteur_ar'] or a['auteur'] or 'non signé'}, rubrique {a['section']}\n{reference}")
     return pubs
+
+
+def texte_source(a, bright=True):
+    """Article d'origine, lu comme à la rédaction (generer_site.texte_complet) : le tweet en est tiré, pas du résumé arabe du site
+    (7 déc. : comparés au résumé, des détails de la source passaient pour inventés). Page refusée : relue par Bright Data si le
+    quota du mois le permet (une vingtaine de lectures par semaine). "" si illisible."""
+    it = {"lien": a["lien"], "type": {"info": "info", "conference": "conference"}.get(a["mode"], "opinion"), "texte_flux": ""}
+    try:
+        texte = g.texte_complet(it, une_fois=not bright)
+    except Exception as err:  # noqa: BLE001 - une source illisible ne doit pas priver l'audit des autres
+        print(f"  ! audit : source illisible ({err}) : {a['lien'][:70]}", file=sys.stderr)
+        return ""
+    return "" if it.get("illisible") else texte
 
 
 def audit(con, graine):
