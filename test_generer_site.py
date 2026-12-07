@@ -1190,10 +1190,12 @@ import audit
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, auteur TEXT, auteur_ar TEXT, section TEXT, texte TEXT,"
-            " titres_fb TEXT, image TEXT, lien TEXT)")
+            " titres_fb TEXT, image TEXT, lien TEXT, date TEXT, mode TEXT)")
 maintenant_iso = t.maintenant().isoformat(timespec="seconds")
+_lecteurs = audit.quota_bright_ok, g.texte_complet  # audit.g est ce module : remis en place après le test
+audit.quota_bright_ok, g.texte_complet = (lambda: True), (lambda it, une_fois=None: "Texto del artículo")  # pas de réseau
 for i in range(1, 21):
-    con.execute("INSERT INTO articles VALUES (?, 'Marca', '', '', 'actus', 'نص', ?, ?, 'https://marca.com/x')",
+    con.execute("INSERT INTO articles VALUES (?, 'Marca', '', '', 'actus', 'نص', ?, ?, 'https://marca.com/x', '2026-11-20T10:00:00', 'info')",
                 (i, json.dumps({"fr": f"Titre {i}"}), "https://img/x.jpg" if i % 2 else ""))
 t.connexion_posts(con)
 for i in range(1, 19):
@@ -1214,6 +1216,7 @@ try:
     assert audit.audit(con, "2026-47").endswith("Aucun écart sur cet échantillon.")
 finally:
     audit.appeler_claude = vrai
+    audit.quota_bright_ok, g.texte_complet = _lecteurs
 con.close()
 print("OK audit de conformité")
 
