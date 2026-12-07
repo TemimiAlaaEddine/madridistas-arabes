@@ -33,7 +33,7 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
 - Début du tweet, ce qu'on lit avant « Afficher plus », écrit comme les comptes foot arabes les plus suivis, sur plusieurs lignes courtes :
   ligne 1 : UN émoji, son étiquette et « | » (liste plus bas), puis la source sans parenthèses ni « بحسب » ni guillemets, suivie de « | » (choix de l'utilisateur, 2026-12-02) : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision ; puis une accroche de 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🔥 نقاش | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ». Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ».
   ligne vide, puis une ou deux phrases courtes : le détail qui donne envie de lire la suite (qui, quand, combien, pourquoi c'est important).
-- Suite du tweet : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, qui s'enchaînent comme un raisonnement (لكن، في المقابل، والأهم، لهذا...) : chaque paragraphe prolonge le précédent, sans redire l'accroche ni la source. Fidèle au texte, en gardant ses citations «» telles quelles. Les guillemets «» sont réservés aux mots que le texte cite lui-même, recopiés sans changement (une coupe se marque « … ») : une paraphrase, un discours indirect ou deux passages recollés s'écrivent sans guillemets (يرى براسين أن…). Une énumération (notes des joueurs, chiffres, noms) va à la ligne, chaque élément précédé de « ▪️ ». L'avis reste attribué à son auteur, par son nom de famille ou une tournure (في نظره، يذهب أبعد من ذلك) : n'écris jamais « الكاتب » ni « الصحفي », et ne recite pas le journal. Le dernier paragraphe porte la conclusion ou la phrase la plus marquante.
+- Suite du tweet : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, qui s'enchaînent comme un raisonnement (لكن، في المقابل، والأهم، لهذا...) : chaque paragraphe prolonge le précédent, sans redire l'accroche ni la source. Fidèle au texte, en gardant ses citations «», traduites en arabe mot pour mot. Les guillemets «» sont réservés aux mots que le texte cite lui-même, traduits fidèlement sans rien changer au sens (une coupe se marque « … ») ; aucune phrase ne reste en espagnol, en anglais ni en français, pas même un titre ou une citation : une paraphrase, un discours indirect ou deux passages recollés s'écrivent sans guillemets (يرى براسين أن…). Une énumération (notes des joueurs, chiffres, noms) va à la ligne, chaque élément précédé de « ▪️ ». L'avis reste attribué à son auteur, par son nom de famille ou une tournure (في نظره، يذهب أبعد من ذلك) : n'écris jamais « الكاتب » ni « الصحفي », et ne recite pas le journal. Le dernier paragraphe porte la conclusion ou la phrase la plus marquante.
 - Dernière ligne du tweet : les hashtags (2 au plus, séparés par une espace), choisis d'après le sujet (choix de l'utilisateur, 2026-11-22) :
     match précis (composition, résultat, avant-match, analyse) : celui du match, les deux équipes en arabe, l'équipe qui reçoit d'abord, mots reliés par « _ » (#ريال_مدريد_سيلتا_فيغو), puis la compétition (#الليغا, #دوري_أبطال_أوروبا, #كأس_الملك, #السوبر_الإسباني), ou #الكلاسيكو contre le Barça ;
     un joueur au centre (blessure, retour, déclaration, prolongation, transfert) : son nom usuel en arabe (#مبابي, #فينيسيوس, #بيلينغهام) puis #ريال_مدريد ;
@@ -92,11 +92,15 @@ def tags_a_la_fin(texte):
 def preparer(a, tweet):
     """(tweet, None) d'un article : le tweet long écrit par Claude, hashtags à la fin. Plus de réponse avec le crédit et le
     lien de la source, jugée inutile (6 déc.) : le média reste cité en ligne 1. None si le tweet est vide, n'est pas un
-    texte ou est trop long pour X."""
+    texte, est trop long pour X ou garde une phrase non traduite."""
     tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
-    if not tweet or longueur(tweet) > LIMITE_LONG:
+    if not tweet or longueur(tweet) > LIMITE_LONG or NON_TRADUIT.search(re.sub(r"https?://\S+|#\S+", "", tweet)):
         return None
     return tweet, None
+
+
+# 4 mots latins à la suite = phrase restée en espagnol (citation de Roncero, 7 déc.) ; 3 laisse passer « NH Collection Eurobuilding »
+NON_TRADUIT = re.compile(r"[A-Za-zÀ-ÿ'’]+(?:[\s,.;:!?¿¡-]+[A-Za-zÀ-ÿ'’]+){3,}")
 
 
 def enregistrer_post(con, article_id, a, tweet):

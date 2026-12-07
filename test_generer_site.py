@@ -153,6 +153,9 @@ assert t.tags_a_la_fin("أ\n\n#ريال_مدريد\n\nب\n#ريال_مدريد")
 assert t.preparer(art, "ب" * 290) is not None  # au-delà de 280 : tweet long
 assert t.preparer(art, "ب" * (t.LIMITE_LONG + 1)) is None and t.preparer(art, "") is None
 assert t.preparer(art, ["أ", "ب"]) is None, "une liste (ancien format thread) est refusée, pas recollée"
+# citation restée en espagnol (Roncero, 7 déc.) : réécrite ; un nom propre latin de 3 mots, un lien et des hashtags passent
+assert t.preparer(art, "🔥 نقاش | رونسيرو | سؤال\n\nيؤكد: «Te puedo sacar diez jugadas del Barça».") is None
+assert t.preparer(art, "📰 خبر | ماركا | الفريق في فندق NH Collection Eurobuilding\n\nhttps://as.com/a-b-c-d #Real_Madrid_CF #Hala_Madrid") is not None
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن"}],
