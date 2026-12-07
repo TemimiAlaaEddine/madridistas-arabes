@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
 
+import classement
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
@@ -268,7 +269,7 @@ Pour une opinion, ajoute "grille" : cinq critères notés 0, 1 ou 2 (additionné
 - "actualite" : 0 sujet froid, 1 lié à l'équipe actuelle, 2 sujet chaud du jour ou économie du club (comptes, bilan annuel, budget, revenus, sponsors) ;
 - "debat" : 0 consensuel, 1 discutable, 2 fera réagir les supporters arabes.
 Un titre court, imagé ou ironique ne dit rien de la qualité d'une chronique : juge son chapeau et son sujet.
-Exemples notés par l'utilisateur (total attendu de la grille) : Managing Madrid, « Five Bullet Points From Real Madrid's Win Over Real Sociedad » : 8 ; La Galerna, « Viva el amor cholista » : 7 ; La Galerna, « El reino improbable de Arda Güler » : 7 ; Marca, « Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro » : 7 ; Cadena SER, « Arda Güler reivindica en Anoeta un puesto en el Real Madrid de las jerarquías » : 7 ; Defensa Central, « Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos » : 7 ; AS, « Ponga un uruguayo en su vida » : 3 ; ABC, « Estaba el señor Don Gato » : 3.
+{classements}Exemples notés par l'utilisateur (total attendu de la grille) : Managing Madrid, « Five Bullet Points From Real Madrid's Win Over Real Sociedad » : 8 ; La Galerna, « Viva el amor cholista » : 7 ; La Galerna, « El reino improbable de Arda Güler » : 7 ; Marca, « Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro » : 7 ; Cadena SER, « Arda Güler reivindica en Anoeta un puesto en el Real Madrid de las jerarquías » : 7 ; Defensa Central, « Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos » : 7 ; AS, « Ponga un uruguayo en su vida » : 3 ; ABC, « Estaba el señor Don Gato » : 3.
 Pour une opinion, ajoute aussi "sujet" : 2 à 5 mots en français, en minuscules, qui nomment son sujet précis (ex. « mourinho et le gato », « güler titulaire »). Si elle traite un sujet de « SUJETS EN COURS », recopie exactement ce libellé.
 SUJETS EN COURS :
 {sujets}
@@ -398,7 +399,8 @@ def trier(items, deja=(), sujets=()):
     try:
         reponse, _ = appeler_json(PROMPT_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",
                                                     articles="\n\n".join(blocs), match=match_en_cours(),
-                                                    sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)"), CONFIG.get("modele_tri", "haiku"), "low",
+                                                    sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)",
+                                                    classements=classement.exemples()), CONFIG.get("modele_tri", "haiku"), "low",
                                     appel=appeler_claude)
     except ValueError as err:
         print(f"  ! tri illisible ({err})")

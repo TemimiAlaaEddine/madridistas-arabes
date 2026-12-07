@@ -184,6 +184,8 @@ with tempfile.TemporaryDirectory() as tmp:
         s.CONFIG["ecart_opinions_minutes"] = 40  # fin comptée à 23 h 30 : une seule avant minuit, le reste le lendemain
         assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 22, 40)) == (1, 0, 1), "match tardif"
         assert s.plafond_du_moment(_cv, datetime(2026, 12, 3, 9))[0] == s.CONFIG["plafond_opinions"]["POST_MATCH_24H"], "lendemain"
+        assert cal.phase(datetime(2026, 12, 3, 22, 45)) == "WEEK_MODE" and s.plafond_du_moment(_cv, datetime(2026, 12, 3, 22, 45))[0] == \
+            s.CONFIG["plafond_opinions"]["POST_MATCH_24H"], "lendemain soir passé en semaine : le plafond de l'après-match tient (7 déc.)"
         assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 21)) is None, "pendant le match"
         # espacement (5 déc.) : la 2e opinion sort 1 h après la 1re si celle-ci n'est pas encore sortie
         _maint = _th.maintenant

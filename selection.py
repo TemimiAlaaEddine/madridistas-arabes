@@ -190,6 +190,8 @@ def plafond_du_moment(con, utc):
     minuit = utc - (local - local.replace(hour=0, minute=0, second=0, microsecond=0))
     depuis = ouverture = minuit + timedelta(hours=DEBUT_JOUR)
     fermeture = minuit + timedelta(days=1)
+    # 7 déc. : passage en semaine à 18 h, plafond de 10 déjà dépassé par les 11 de l'après-match -> soirée vide ; le plafond du matin tient
+    plafond = max(plafond, CONFIG.get("plafond_opinions", {}).get(phase(ouverture)) or 0)
     jour_match = CONFIG.get("plafond_jour_match", {})
     if phase_ == PRE:
         try:
