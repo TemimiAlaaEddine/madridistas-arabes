@@ -175,7 +175,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T02','sonnet',3,24032,3950);
 INSERT INTO "appels_claude" VALUES('2026-12-07T04','sonnet',2,10838,362);
 INSERT INTO "appels_claude" VALUES('2026-12-07T05','sonnet',2,20708,5724);
 INSERT INTO "appels_claude" VALUES('2026-12-07T06','sonnet',4,30249,3378);
-INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',2,19440,3092);
+INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',4,38846,3456);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15941,6 +15941,7 @@ INSERT INTO "decisions" VALUES(1088,'2026-12-07T06:01:15','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1089,'2026-12-07T06:10:50','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/opinion/2026/12/07/mourinho-negreira-flick.html','Marca','Mourinho, Negreira y Flick','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'mourinho negreira et flick');
 INSERT INTO "decisions" VALUES(1090,'2026-12-07T06:41:02','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/santi-canizares-corta-quejas-mourinho-barca-equipo-madrid-flick-20261207073000-nt.html','ABC','Santi Cañizares no se corta tras las quejas de Mourinho: «A día de hoy el Barça es mucho más equipo que el Real Madrid y Flick es mucho más entrenador que él»','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'mourinho negreira et flick');
 INSERT INTO "decisions" VALUES(1091,'2026-12-07T07:01:17','POST_MATCH_24H','https://www.marca.com/radio/2026/12/07/david-sanchez-senala-mourinho-decada-entrena-equipos-tercer-nivel.html','Marca','David Sánchez señala a Mourinho: "Hace una década que solo entrena a equipos de tercer nivel"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'mourinho équipe de troisième niveau');
+INSERT INTO "decisions" VALUES(1092,'2026-12-07T07:05:37','POST_MATCH_24H','https://cadenaser.com/andalucia/2026/12/07/empate-que-sabe-a-poco-del-real-jaen-frente-al-real-madrid-castilla-en-el-alfredo-di-stefano-radio-jaen/','Cadena SER','Empate que sabe a poco del Real Jaén frente al Real Madrid Castilla en el Alfredo Di Stéfano','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -16993,6 +16994,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b15f77ce64ea5ccb4f549b1','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b161391c706e62d561facef','https://twitter.com/ElMadridistAlaa/status/2129758266607468602','2026-12-07T02:01:55');
 INSERT INTO "liens_x" VALUES('12468389','https://x.com/ElMadridistAlaa/status/2129804349442527375','2026-12-07T05:05:01.757Z');
 INSERT INTO "liens_x" VALUES('12468392','https://x.com/ElMadridistAlaa/status/2129813911906197904','2026-12-07T05:43:01.611Z');
+INSERT INTO "liens_x" VALUES('12470403','https://x.com/ElMadridistAlaa/status/2129834548787847211','2026-12-07T07:05:01.820Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -44688,4 +44690,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/07/mourinho-negreira-flick.html','Mourinho, Negreira y Flick','2026-12-07T06:10:50');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/santi-canizares-corta-quejas-mourinho-barca-equipo-madrid-flick-20261207073000-nt.html','Santi Cañizares no se corta tras las quejas de Mourinho: «A día de hoy el Barça es mucho más equipo que el Real Madrid y Flick es mucho más entrenador que él»','2026-12-07T06:41:02');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/david-sanchez-senala-mourinho-decada-entrena-equipos-tercer-nivel.html','David Sánchez señala a Mourinho: "Hace una década que solo entrena a equipos de tercer nivel"','2026-12-07T07:01:17');
+INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/07/empate-que-sabe-a-poco-del-real-jaen-frente-al-real-madrid-castilla-en-el-alfredo-di-stefano-radio-jaen/','Empate que sabe a poco del Real Jaén frente al Real Madrid Castilla en el Alfredo Di Stéfano','2026-12-07T07:05:43');
 COMMIT;
