@@ -179,7 +179,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
 INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
 INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
-INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',4,32807,4597);
+INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16029,6 +16029,7 @@ INSERT INTO "decisions" VALUES(1118,'2026-12-07T11:15:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1119,'2026-12-07T11:31:04','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/detenidos-seis-jovenes-entre-15-18-anos-por-su-presunta-implicacion-en-plan-secuestrar-mbappe_347595_102.html','Defensa Central','Detenidos seis jóvenes de entre 15 y 18 años por su presunta implicación en un plan para secuestrar a Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1120,'2026-12-07T11:35:38','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/07/dato-indigna-madrid-tres-guerras-incomprensibles-masaje-barca.html','Marca','El dato que indigna al Madrid: tres guerras incomprensibles... y masaje al Barça','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'fautes et expulsions var');
 INSERT INTO "decisions" VALUES(1121,'2026-12-07T11:35:38','POST_MATCH_24H','https://www.bbc.co.uk/sport/football/videos/cr62pjd87gz6o?at_medium=RSS&at_campaign=rss','BBC Sport','Mourinho criticises VAR officials after Real red card',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1122,'2026-12-07T11:55:38','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261207/dato-arbitral-indigna-madrid-suma-jornadas-minutos-inferioridad-barca-anos/1003744486204_0.html','El Español','El dato arbitral que indigna al Madrid: suma en 16 jornadas tantos minutos en inferioridad como el Barça en cuatro años',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44912,4 +44913,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/desarticulan-r
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/detenidos-seis-jovenes-entre-15-18-anos-por-su-presunta-implicacion-en-plan-secuestrar-mbappe_347595_102.html','Detenidos seis jóvenes de entre 15 y 18 años por su presunta implicación en un plan para secuestrar a Mbappé','2026-12-07T11:31:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/07/dato-indigna-madrid-tres-guerras-incomprensibles-masaje-barca.html','El dato que indigna al Madrid: tres guerras incomprensibles... y masaje al Barça','2026-12-07T11:35:38');
 INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/videos/cr62pjd87gz6o?at_medium=RSS&at_campaign=rss','Mourinho criticises VAR officials after Real red card','2026-12-07T11:35:38');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261207/dato-arbitral-indigna-madrid-suma-jornadas-minutos-inferioridad-barca-anos/1003744486204_0.html','El dato arbitral que indigna al Madrid: suma en 16 jornadas tantos minutos en inferioridad como el Barça en cuatro años','2026-12-07T11:55:38');
 COMMIT;
