@@ -180,7 +180,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
 INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
 INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
-INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',3,24852,172);
+INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',5,43746,758);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16033,6 +16033,7 @@ INSERT INTO "decisions" VALUES(1121,'2026-12-07T11:35:38','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1122,'2026-12-07T11:55:38','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261207/dato-arbitral-indigna-madrid-suma-jornadas-minutos-inferioridad-barca-anos/1003744486204_0.html','El Español','El dato arbitral que indigna al Madrid: suma en 16 jornadas tantos minutos en inferioridad como el Barça en cuatro años',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1123,'2026-12-07T12:01:17','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL);
 INSERT INTO "decisions" VALUES(1124,'2026-12-07T12:05:38','POST_MATCH_24H','https://www.relevo.com/futbol/la-banda-que-tenia-a-mbappe-en-el-punto-de-mira-era-de-adolescentes-y-la-dirigia-un-preso.html','Relevo','La banda que tenía a Mbappé en el punto de mira era de adolescentes y la dirigía un preso',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1125,'2026-12-07T12:25:45','POST_MATCH_24H','https://as.com/futbol/videos/rodri-responde-a-mourinho-por-decir-que-laliga-estaba-decidida-en-septiembre-su-tono-sorprendera-f202612-v/','AS','Rodri responde a Mourinho por decir que LaLiga estaba decidida en septiembre: su tono sorprenderá','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44919,4 +44920,5 @@ INSERT INTO "vus" VALUES('https://www.bbc.co.uk/sport/football/videos/cr62pjd87g
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261207/dato-arbitral-indigna-madrid-suma-jornadas-minutos-inferioridad-barca-anos/1003744486204_0.html','El dato arbitral que indigna al Madrid: suma en 16 jornadas tantos minutos en inferioridad como el Barça en cuatro años','2026-12-07T11:55:38');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','Noticias del Real Madrid | Web Oficial','2026-12-07T12:01:22');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/la-banda-que-tenia-a-mbappe-en-el-punto-de-mira-era-de-adolescentes-y-la-dirigia-un-preso.html','La banda que tenía a Mbappé en el punto de mira era de adolescentes y la dirigía un preso','2026-12-07T12:05:38');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/rodri-responde-a-mourinho-por-decir-que-laliga-estaba-decidida-en-septiembre-su-tono-sorprendera-f202612-v/','Rodri responde a Mourinho por decir que LaLiga estaba decidida en septiembre: su tono sorprenderá','2026-12-07T12:25:51');
 COMMIT;
