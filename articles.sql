@@ -188,7 +188,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',6,44882,2968);
 INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',5,50912,6295);
 INSERT INTO "appels_claude" VALUES('2026-12-07T18','sonnet',3,18694,433);
 INSERT INTO "appels_claude" VALUES('2026-12-07T19','sonnet',2,20787,5250);
-INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',3,27509,5536);
+INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',4,33807,5540);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16138,6 +16138,7 @@ INSERT INTO "decisions" VALUES(1165,'2026-12-07T19:33:46','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1166,'2026-12-07T20:01:27','WEEK_MODE','https://defensacentral.com/actualidad/courtois-supera-joan-garcia-en-paradas-porterias-cero-en-liga-42-35-en-paradas-5-4-en-porterias-imbatidas_347620_102.html','Defensa Central','Courtois supera a Joan García en paradas y porterías a cero en Liga: 42-35 en paradas y 5-4 en porterías imbatidas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'courtois contre joan garcía');
 INSERT INTO "decisions" VALUES(1167,'2026-12-07T20:10:50','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','Real Madrid CF (site officiel)','El Real Madrid prepara el partido contra el Arsenal','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',4,NULL);
 INSERT INTO "decisions" VALUES(1168,'2026-12-07T20:10:50','WEEK_MODE','https://www.marca.com/radio/2026/12/07/salen-luz-nuevos-detalles-intento-secuestro-mbappe-kylian-lista-organizaba-traves-snapchat.html','Marca','Salen a la luz nuevos detalles del intento de secuestro a Mbappé: “Kylian estaba en una lista que se organizaba a través de Snapchat”','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL);
+INSERT INTO "decisions" VALUES(1169,'2026-12-07T20:40:43','WEEK_MODE','https://www.footmercato.net/a2532841909624188427-il-etait-un-peu-fatigue-dattendre-son-tour-luis-enrique-regrette-le-depart-dibrahim-mbaye','Foot Mercato','"Il était un peu fatigué d’attendre son tour" : Luis Enrique regrette le départ d’Ibrahim Mbaye',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45233,4 +45234,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/claves-toribio-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-supera-joan-garcia-en-paradas-porterias-cero-en-liga-42-35-en-paradas-5-4-en-porterias-imbatidas_347620_102.html','Courtois supera a Joan García en paradas y porterías a cero en Liga: 42-35 en paradas y 5-4 en porterías imbatidas','2026-12-07T20:01:27');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-07-12-2026','El Real Madrid prepara el partido contra el Arsenal','2026-12-07T20:11:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/07/salen-luz-nuevos-detalles-intento-secuestro-mbappe-kylian-lista-organizaba-traves-snapchat.html','Salen a la luz nuevos detalles del intento de secuestro a Mbappé: “Kylian estaba en una lista que se organizaba a través de Snapchat”','2026-12-07T20:11:30');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2532841909624188427-il-etait-un-peu-fatigue-dattendre-son-tour-luis-enrique-regrette-le-depart-dibrahim-mbaye','"Il était un peu fatigué d’attendre son tour" : Luis Enrique regrette le départ d’Ibrahim Mbaye','2026-12-07T20:40:43');
 COMMIT;
