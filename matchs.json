@@ -43,5 +43,14 @@
   "journee": "17",
   "tour": null,
   "stade": "Estadio Abanca-Riazor"
+ },
+ {
+  "match": "Real Madrid vs Getafe",
+  "debut": "2027-01-03T15:15:00",
+  "heure_fixee": true,
+  "competition": "La Liga",
+  "journee": "18",
+  "tour": null,
+  "stade": "Estadio Santiago Bernabéu"
  }
 ]
