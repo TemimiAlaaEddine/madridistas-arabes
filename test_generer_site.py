@@ -1743,27 +1743,41 @@ lus = {"https://ok.es/rss": [{"title": "El Real Madrid gana", "link": "https://o
        "https://uy.com/rss": [{"title": "Peñarol gana", "link": "https://uy.com/1", "published_parsed": time.gmtime(time.time() - 20 * 86400)}],
        "https://club.es/rss": [{"title": "Baloncesto", "link": "https://club.es/basket/1", "published_parsed": recent_t}],
        "https://nouveau.es/rss": [{"title": "Mbappé marca", "link": "https://nouveau.es/1", "published_parsed": recent_t}]}
-vrais_s = sources.lire_flux, sources.appeler_claude, sources.CONFIG["flux"]
+vrais_s = sources.lire_flux, sources.appeler_claude, sources.CONFIG["flux"], sources.robots_autorise
 sources.lire_flux = lambda f: lus.get(f["url"], [])
-sources.appeler_claude = lambda prompt, *a: json.dumps([{"retirer": [{"flux": "Mort - RSS", "raison": "en panne"}],
+sources.robots_autorise = lambda url: "invente" not in url
+_prompts_s = []
+sources.appeler_claude = lambda prompt, *a: _prompts_s.append(prompt) or json.dumps([{"retirer": [{"flux": "Mort - RSS", "raison": "en panne"},
+                                                                                        {"flux": "Ok - RSS", "raison": "rien publié"}],
     "ajouter": [{"nom": "Nouveau", "url": "https://nouveau.es/rss", "pays": "es", "raison": "cité souvent"},
                 {"nom": "Inventé", "url": "https://invente.es/rss", "pays": "es", "raison": "?"}], "remarques": "RAS"}])
-sources.CONFIG["flux"] = [{"nom": "Ok - RSS", "url": "https://ok.es/rss", "pays": "es"}, {"nom": "Mort - RSS", "url": "https://mort.es/rss", "pays": "es"},
+_hier = (date.today() - timedelta(days=1)).isoformat()  # 7 déc. : un flux d'hier qui marche n'est pas retiré, même sur avis de Claude
+sources.CONFIG["flux"] = [{"nom": "Ok - RSS", "url": "https://ok.es/rss", "pays": "es", "depuis": _hier},
+                          {"nom": "Mort - RSS", "url": "https://mort.es/rss", "pays": "es", "depuis": _hier},
                           {"nom": "Club - Site", "url": "https://club.es/rss", "filtre_lien": ["/cronicas/"]},
                           {"nom": "Uy - RSS", "url": "https://uy.com/rss", "pays": "uy", "veille": True}]
 try:
     with tempfile.TemporaryDirectory() as d:
         db = Path(d) / "a.db"
-        g.enregistrer([{"id": 1, "titre": "عنوان", "texte": "بحسب «ذا أثلتيك» و«ذا أثلتيك» و«ذا أثلتيك»"}],
+        g.enregistrer([{"id": 1, "titre": "عنوان", "texte": "قال في برنامج «ذا أثلتيك» على راديو ماركا و«ذا أثلتيك» و«ذا أثلتيك»"}],
                       [{"lien": "https://ok.es/1", "titre": "T", "auteur": "", "source": "Ok - RSS", "pays": "es"}], db)
         rapport = sources.revue(db)
 finally:
-    sources.lire_flux, sources.appeler_claude, sources.CONFIG["flux"] = vrais_s
+    sources.lire_flux, sources.appeler_claude, sources.CONFIG["flux"], sources.robots_autorise = vrais_s
 assert rapport.index("Mort - RSS | es | ❌ erreur") < rapport.index("Ok - RSS | es | ✅"), rapport
 assert "| Ok - RSS | es | ✅ | 1 | 1 | 1 |" in rapport and "| Club - Site | - | ✅ | 1 | 0 | 0 |" in rapport  # rubriques filtrées : pas une panne
 assert "| Uy - RSS (veille) | uy | ✅ | 1 | 0 | 0 |" in rapport  # veille : 20 jours sans rien sur le Real, normal and "**Mort - RSS** : en panne" in rapport
-assert "→ ✅ 1 entrées, 1 sur le Real" in rapport and "invente.es/rss` → ❌ vide" in rapport and "ذا أثلتيك (3)" in rapport
+assert "→ ✅ 1 entrées, 1 sur le Real" in rapport and "invente.es/rss` → ⛔ interdit par son robots.txt" in rapport and "ذا أثلتيك (3)" in rapport
+assert "**Ok - RSS**" not in rapport and "Trop récents pour être jugés (moins de 30 jours, en état de marche) : Ok - RSS (1 j)." in rapport
+assert "Retirer le flux `Mort - RSS`" in rapport and "Retirer le flux `Ok - RSS`" not in rapport  # en panne : retirable même jeune
+assert "ذا أثلتيك : 3 — قال في برنامج «ذا أثلتيك» على راديو ماركا" in _prompts_s[0] and "| 1 |" in _prompts_s[0].split("Ok - RSS")[1][:40]
 print("OK revue des sources")
+# robots.txt (7 déc.) : jokers « * » et « $ » (marcadorint.com : « Disallow: /feed/$ »), règle la plus longue, Allow à égalité
+_rob = "User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nDisallow: /feed/$\nDisallow: /*/trackback/\nAllow: /prive/ouvert\nDisallow: /prive/\n"
+assert not sources.robots_permet(_rob, "/feed/") and sources.robots_permet(_rob, "/feed/x") and not sources.robots_permet(_rob, "/a/b/trackback/")
+assert sources.robots_permet(_rob, "/prive/ouvert/1") and not sources.robots_permet(_rob, "/prive/x") and sources.robots_permet(_rob, "/")
+assert sources.robots_permet("User-agent: Googlebot\nDisallow: /\n", "/x"), "groupe d'un autre robot : pas pour nous"
+print("OK revue des sources : robots.txt")
 
 # tableau de bord : compte par jour de Madrid, pannes et brouillons remontés en blocages, page rendue sans l'API GitHub
 import statut
@@ -1853,7 +1867,7 @@ corps_t = """## Décisions
 - [x] Corriger la publication `X n° 8, article 12` : retirer
 - [ ] Corriger la publication `X n° 9, article 13` : écrire « اهتمام »"""
 nouvelle, res = sources.appliquer(corps_t, conf_t)
-assert [f["nom"] for f in nouvelle["flux"]] == ["B", "C"] and nouvelle["flux"][1] == {"nom": "C", "url": "https://c.it/rss", "pays": "it"}  # jamais d'autorisation
+assert [f["nom"] for f in nouvelle["flux"]] == ["B", "C"] and nouvelle["flux"][1] == {"nom": "C", "url": "https://c.it/rss", "pays": "it", "depuis": date.today().isoformat()}  # jamais d'autorisation
 assert nouvelle["noms_ar"] == {"A": "أ", "C": "سي"} and conf_t["flux"][0]["nom"] == "A"  # graphie existante gardée ; l'original intact
 assert len(res) == 7 and "déjà suivi" in res[3] and "Z : déjà absent" in res[-2], res
 assert res[-1] == "- ✏️ à corriger à la main : X n° 8, article 12 (retirer)", res  # case de l'audit : rappel seulement, non cochée ignorée

@@ -19,6 +19,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections import Counter
+from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 
 from commun import (BASE, ouvrir, CONFIG, DB_PATH, ErreurClaude, appeler_claude, extraire_json, garde, lire_flux, nettoyer,
@@ -28,6 +29,21 @@ CONFIG_PATH = BASE / "config.json"
 MOTS = [m.lower() for m in CONFIG["mots_cles"]]
 MUET_JOURS = 7  # plus rien depuis une semaine : flux mort, URL changée ou rubrique fermée
 MUET_VEILLE = 30  # flux de veille ("veille": true, presse d'un pays qui suit son joueur du Real) : creux de plusieurs semaines normaux
+JEUNE = 30  # jours : un flux plus jeune n'est retiré que s'il est en panne (7 déc. : 2Playbook proposé au retrait le lendemain de son ajout)
+
+
+def age(flux, aujourdhui=None):
+    """Jours depuis l'ajout du flux (champ "depuis" de config.json, mis par appliquer) ; None si inconnu."""
+    try:
+        return ((aujourdhui or date.today()) - date.fromisoformat(flux["depuis"])).days
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def retirable(flux, etat, aujourdhui=None):
+    """Un flux en panne se retire toujours ; un flux qui marche, seulement après JEUNE jours (rendement mesuré sur 30 jours)."""
+    a = age(flux, aujourdhui)
+    return etat.startswith("❌") or a is None or a >= JEUNE
 
 
 def sante(flux):
@@ -47,28 +63,38 @@ def sante(flux):
 
 
 def statistiques(chemin=DB_PATH, jours=30):
-    """Articles publiés par journal, et médias cités entre «» dans nos textes (noms courts, au moins 3 fois)."""
+    """Articles publiés par journal, et médias cités entre «» dans nos textes (noms courts, au moins 3 fois), chacun avec un
+    extrait de sa première citation : « برنامج «ماركادور» على راديو ماركا » dit qu'il s'agit d'une émission d'un média suivi."""
     con = sqlite3.connect(chemin)
     lignes = con.execute("SELECT journal, texte FROM articles WHERE date >= date('now', ?)", (f"-{jours} days",)).fetchall()
     con.close()
     connus = set(CONFIG.get("noms_ar", {}).values())
-    cites = Counter(m.strip() for _, t in lignes for m in re.findall(r"«([^»]{2,30})»", t or "")
-                    if len(m.split()) <= 4 and m.strip() not in connus)
-    return Counter(j for j, _ in lignes), [(m, n) for m, n in cites.most_common(40) if n >= 3]
+    cites, extraits = Counter(), {}
+    for _, t in lignes:
+        for m in re.finditer(r"«([^»]{2,30})»", t or ""):
+            nom = m.group(1).strip()
+            if len(nom.split()) <= 4 and nom not in connus:
+                cites[nom] += 1
+                extraits.setdefault(nom, " ".join(t[max(0, m.start() - 60):m.end() + 40].split()))
+    return Counter(j for j, _ in lignes), [(m, n, extraits[m]) for m, n in cites.most_common(40) if n >= 3]
 
 
 PROMPT = """Tu conseilles un site arabophone qui résume en arabe la presse internationale sur le Real Madrid (football masculin) : surtout les articles d'opinion signés (chroniques, analyses tactiques, débats), puis les informations importantes. Il lit des flux RSS, des sitemaps Google News ou l'API WordPress d'un site (jamais Google News), et préfère : la presse espagnole d'abord, puis européenne, puis celle des pays des joueurs du Real ; des articles signés par des journalistes ; des pages lisibles sans abonnement.
 
-FLUX ACTUELS (nom | pays | état | entrées | dont sur le Real | articles publiés sur 30 jours par ce journal | veille)
+FLUX ACTUELS (nom | pays | état | entrées | dont sur le Real | articles publiés sur 30 jours par ce journal | âge du flux en jours | veille)
 Un flux marqué « veille » est la presse d'un pays qui suit son joueur du Real : un faible rendement y est normal, ne le retire que s'il est en panne.
+Un flux de moins de 30 jours n'a pas encore de rendement mesurable : ne le retire que s'il est en panne.
 {flux}
 
-MÉDIAS CITÉS DANS NOS ARTICLES SANS ÊTRE SUIVIS (nom arabe : nombre de citations sur 30 jours ; ignore ce qui n'est pas un média)
+MÉDIAS CITÉS DANS NOS ARTICLES SANS ÊTRE SUIVIS (nom arabe : nombre de citations sur 30 jours — extrait de la première citation ;
+ignore ce qui n'est pas un média). Lis l'extrait : un nom peut être une émission de radio ou de télé, une rubrique ou un blog d'un
+média déjà suivi (« برنامج «ماركادور» على راديو ماركا » : émission de Radio Marca ; El Larguero et Carrusel Deportivo : Cadena SER ;
+El Partidazo : COPE) ; ce n'est pas une source à ajouter.
 {cites}
 
 Propose :
 - "retirer" : les flux à supprimer (en panne, muets, sans rapport avec le Real, ou qui ne produisent rien de publié), avec la raison en une phrase. Ne propose pas de retirer un flux qui marche et publie.
-- "ajouter" : au plus 6 sources qui manquent vraiment, en priorité celles que nos articles citent souvent, chacune avec l'adresse exacte de son flux RSS (ou sitemap / API WordPress) si tu la connais, l'adresse de sa page d'accueil ("site", où chercher le flux sinon), son pays (code ISO à 2 lettres en minuscules), son nom en arabe tel que le public arabe l'écrit ("nom_ar"), s'il s'agit d'une rubrique d'opinion, et la raison en une phrase. N'invente pas d'adresse : si tu ne la connais pas, laisse "url" vide.
+- "ajouter" : au plus 6 médias qui manquent vraiment (pas une émission ni une rubrique d'un média suivi), en priorité ceux que nos articles citent souvent, chacun avec l'adresse exacte de son flux RSS (ou sitemap / API WordPress) si tu la connais, l'adresse de sa page d'accueil ("site", où chercher le flux sinon), son pays (code ISO à 2 lettres en minuscules), son nom en arabe tel que le public arabe l'écrit ("nom_ar"), s'il s'agit d'une rubrique d'opinion, et la raison en une phrase. N'invente pas d'adresse : si tu ne la connais pas, laisse "url" vide.
 - "remarques" : une ou deux phrases au plus.
 
 Réponds UNIQUEMENT avec un objet JSON entre crochets, sans texte autour :
@@ -99,8 +125,44 @@ def verifier(proposition):
         return "adresse à trouver"
     if any(f["url"] == url for f in CONFIG["flux"]):
         return "déjà suivi"
+    if not robots_autorise(url):  # 7 déc. : flux proposé dont le robots.txt interdit justement les adresses /feed/
+        return "⛔ interdit par son robots.txt"
     s = sante({"url": url})
     return s["etat"] if s["etat"] != "✅" else f"✅ {s['entrees']} entrées, {s['real']} sur le Real"
+
+
+def robots_autorise(url):
+    """Le robots.txt du site autorise-t-il la lecture de `url` (groupe « * » : le projet lit avec un User-Agent de navigateur) ?
+    Robots.txt absent ou illisible : autorisé (règle du web)."""
+    p = urllib.parse.urlsplit(url)
+    try:
+        with ouvrir(f"{p.scheme}://{p.netloc}/robots.txt", 20) as r:
+            texte = r.read(500_000).decode("utf-8", "replace")
+    except (OSError, ValueError):
+        return True
+    return robots_permet(texte, (p.path or "/") + (f"?{p.query}" if p.query else ""))
+
+
+def robots_permet(texte, chemin):
+    """Règles du groupe « * » d'un robots.txt appliquées à `chemin`, comme Google (RFC 9309) : jokers « * » et « $ » (que
+    urllib.robotparser ignore : marcadorint.com interdit « /feed/$ »), la règle la plus longue gagne, Allow à égalité."""
+    regles, agents, dans_regles = [], [], False
+    for ligne in texte.splitlines():
+        cle, _, valeur = ligne.split("#")[0].partition(":")
+        cle, valeur = cle.strip().lower(), valeur.strip()
+        if cle == "user-agent":
+            if dans_regles:  # nouveau groupe
+                agents, dans_regles = [], False
+            agents.append(valeur.lower())
+        elif cle in ("allow", "disallow"):
+            dans_regles = True
+            if "*" in agents and valeur:
+                regles.append((cle == "allow", valeur))
+    def motif(regle):  # « * » : n'importe quelle suite ; « $ » final : fin du chemin
+        fin = regle.endswith("$")
+        return re.compile(re.escape(regle[:-1] if fin else regle).replace(r"\*", ".*") + ("$" if fin else ""))
+    trouvees = [(len(r), permis) for permis, r in regles if motif(r).match(chemin)]
+    return max(trouvees, default=(0, True))[1]
 
 
 def modifications(avis, ajouts):
@@ -108,7 +170,7 @@ def modifications(avis, ajouts):
     de flux qui existent vraiment. Jamais d'"autorisation" : elle exige l'accord écrit du journal."""
     noms = {f["nom"] for f in CONFIG["flux"]}
     retraits = [x.get("flux") for x in avis.get("retirer", []) if isinstance(x, dict) and x.get("flux") in noms]
-    nouveaux = [{"nom": p["nom"], "url": p["url"], "pays": (p.get("pays") or "").lower() or None,
+    nouveaux = [{"nom": p["nom"], "url": p["url"], "pays": (p.get("pays") or "").lower() or None,  # "depuis" : mis par appliquer
                  **({"opinion": True} if p.get("opinion") else {})} for p, v in ajouts if v.startswith("✅") and p.get("nom")]
     graphies = {p["nom"]: p["nom_ar"] for p, v in ajouts if v.startswith("✅") and p.get("nom_ar")
                 and p["nom"].split(" - ")[0] not in CONFIG.get("noms_ar", {})}
@@ -143,6 +205,7 @@ def appliquer(corps, config):
             continue
         if quoi == "Ajouter le flux":
             f = {k: obj[k] for k in ("nom", "url", "pays", "opinion") if isinstance(obj, dict) and k in obj}
+            f["depuis"] = date.today().isoformat()  # âge du flux : pas de retrait proposé avant JEUNE jours
             if not (str(f.get("nom", "")).strip() and str(f.get("url", "")).startswith(("http://", "https://"))):
                 resume.append(f"- ⚠️ flux sans nom ou adresse valide, ignoré : {valeur[:80]}")
             elif any(x["url"] == f["url"] or x["nom"] == f["nom"] for x in config["flux"]):
@@ -171,17 +234,23 @@ def revue(chemin=DB_PATH):
         s["publies"] = publies.get(j, 0)
         if s["etat"] == "⚠️ rien sur le Real" and (s["publies"] or f.get("filtre_lien") or f.get("veille")):
             s["etat"] = "✅"  # il publie, filtre ses rubriques ou attend son joueur : rien en ce moment n'est pas une panne
+        a = age(f)
         lignes.append(f"{f['nom']} | {f.get('pays') or '-'} | {s['etat']} | {s['entrees']} | {s['real']} | {s['publies']}"
-                      + (" | veille" if f.get("veille") else ""))
+                      f" | {'?' if a is None else a}" + (" | veille" if f.get("veille") else ""))
     avis = {}
     try:
-        reponse = appeler_claude(PROMPT.format(flux="\n".join(lignes), cites="\n".join(f"{m} : {n}" for m, n in cites) or "(aucun)"),
+        reponse = appeler_claude(PROMPT.format(flux="\n".join(lignes), cites="\n".join(f"{m} : {n} — {x}" for m, n, x in cites) or "(aucun)"),
                                  CONFIG.get("modele_redaction", "sonnet"))
         avis = next((x for x in extraire_json(reponse) if isinstance(x, dict)), {})
     except (ErreurClaude, ValueError) as err:  # le bilan de santé reste utile sans l'avis de Claude
         avis = {"remarques": f"Avis de Claude indisponible ({err})."}
     with ThreadPoolExecutor(6) as ex:
         ajouts = [(p, v) for p, v in zip(avis.get("ajouter", []), ex.map(verifier, avis.get("ajouter", []))) if isinstance(p, dict)]
+    # trop jeunes pour être jugés : écartés par le code, quel que soit l'avis de Claude (le prompt ne suffit pas à le garantir)
+    par_nom = {f["nom"]: (f, s["etat"]) for f, s in zip(CONFIG["flux"], etats)}
+    retraits = [x for x in avis.get("retirer", []) if isinstance(x, dict)]
+    jeunes = [x["flux"] for x in retraits if x.get("flux") in par_nom and not retirable(*par_nom[x["flux"]])]
+    avis["retirer"] = [x for x in retraits if x.get("flux") not in jeunes]
 
     r = [f"Revue automatique des {len(CONFIG['flux'])} flux de `config.json`. Rien n'a été modifié : à toi de décider.\n",
          "## Santé des flux\n", "| Flux | Pays | État | Entrées | Sur le Real | Publiés (30 j, journal) |", "|---|---|---|---|---|---|",
@@ -190,11 +259,14 @@ def revue(chemin=DB_PATH):
     r += [f"| {f['nom']}{' (veille)' if f.get('veille') else ''} | {f.get('pays') or '-'} | {s['etat']} | {s['entrees']} | {s['real']} | {s['publies']} |" for f, s in ordre]
     r += ["\n## À retirer\n"] + ([f"- **{x.get('flux')}** : {x.get('raison')}" for x in avis.get("retirer", []) if isinstance(x, dict)]
                                 or ["Rien à retirer."])
+    if jeunes:
+        r += [f"\nTrop récents pour être jugés (moins de {JEUNE} jours, en état de marche) : "
+              + ", ".join(f"{n} ({age(par_nom[n][0])} j)" for n in jeunes) + "."]
     r += ["\n## À ajouter\n"] + ([f"- **{p.get('nom')}** ({p.get('pays') or '?'}{', opinion' if p.get('opinion') else ''}) : "
                                   f"{p.get('raison')}  \n  `{p.get('url') or '-'}` → {v}" for p, v in ajouts] or ["Aucune proposition."])
     r += modifications(avis, ajouts)
     if cites:
-        r += ["\n## Médias cités dans nos articles sans être suivis (30 jours)\n", ", ".join(f"{m} ({n})" for m, n in cites)]
+        r += ["\n## Médias cités dans nos articles sans être suivis (30 jours)\n", ", ".join(f"{m} ({n})" for m, n, _ in cites)]
     if avis.get("remarques"):
         r += ["\n## Remarques\n", str(avis["remarques"])]
     r += ["\n---\nPour appliquer : coche les décisions ci-dessus puis commente `/appliquer`, ou demande à Claude Code « applique la revue des sources »."]

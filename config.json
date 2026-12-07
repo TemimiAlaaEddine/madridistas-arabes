@@ -2,106 +2,125 @@
   "flux": [
     {
       "nom": "Marca - Opinion",
+      "depuis": "2026-11-07",
       "url": "https://e00-marca.uecdn.es/rss/opinion.xml",
       "pays": "es",
       "opinion": true
     },
     {
       "nom": "AS - Opinion",
+      "depuis": "2026-11-07",
       "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/opinion/portada/",
       "pays": "es",
       "opinion": true
     },
     {
       "nom": "ABC - Real Madrid",
+      "depuis": "2026-11-07",
       "url": "https://www.abc.es/rss/2.0/deportes/real-madrid/",
       "pays": "es"
     },
     {
       "nom": "The Guardian - Real Madrid",
+      "depuis": "2026-11-07",
       "url": "https://www.theguardian.com/football/realmadrid/rss",
       "pays": "gb"
     },
     {
       "nom": "Marca - Real Madrid",
+      "depuis": "2026-11-07",
       "url": "https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml",
       "pays": "es"
     },
     {
       "nom": "AS - Futbol",
+      "depuis": "2026-11-07",
       "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/",
       "pays": "es"
     },
     {
       "nom": "AS - Real Madrid",
+      "depuis": "2026-12-05",
       "url": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/real_madrid_a/",
       "pays": "es"
     },
     {
       "nom": "L'Equipe - Football",
+      "depuis": "2026-11-07",
       "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Football/",
       "pays": "fr"
     },
     {
       "nom": "Managing Madrid",
+      "depuis": "2026-11-07",
       "url": "https://www.managingmadrid.com/rss/index.xml",
       "pays": "us"
     },
     {
       "nom": "Foot Mercato",
+      "depuis": "2026-11-07",
       "url": "https://www.footmercato.net/flux-rss",
       "pays": "fr"
     },
     {
       "nom": "ge.globo - Futebol internacional",
+      "depuis": "2026-11-07",
       "url": "https://ge.globo.com/rss/ge/futebol/futebol-internacional/",
       "pays": "br",
       "veille": true
     },
     {
       "nom": "El Observador - Referi",
+      "depuis": "2026-11-07",
       "url": "https://www.elobservador.com.uy/rss/pages/referi.xml",
       "pays": "uy",
       "veille": true
     },
     {
       "nom": "HLN - Voetbal",
+      "depuis": "2026-11-07",
       "url": "https://www.hln.be/sport/voetbal/rss.xml",
       "pays": "be",
       "veille": true
     },
     {
       "nom": "Voetbal International",
+      "depuis": "2026-11-07",
       "url": "https://www.vi.nl/rss",
       "pays": "nl",
       "veille": true
     },
     {
       "nom": "Turkish Football - Arda Guler",
+      "depuis": "2026-11-07",
       "url": "https://turkish-football.com/?s=arda+guler&feed=rss2",
       "pays": "tr",
       "veille": true
     },
     {
       "nom": "The Guardian - Sid Lowe",
+      "depuis": "2026-11-07",
       "url": "https://www.theguardian.com/profile/sidlowe/rss",
       "pays": "gb",
       "opinion": true
     },
     {
       "nom": "The Guardian - Jonathan Wilson",
+      "depuis": "2026-11-07",
       "url": "https://www.theguardian.com/profile/jonathanwilson/rss",
       "pays": "gb",
       "opinion": true
     },
     {
       "nom": "Trivela",
+      "depuis": "2026-11-08",
       "url": "https://trivela.com.br/feed/",
       "pays": "br",
       "veille": true
     },
     {
       "nom": "Real Madrid CF (site officiel)",
+      "depuis": "2026-11-08",
       "url": "https://www.realmadrid.com/sitemap-latest-news-es-ES.xml",
       "sitemap": true,
       "officiel": true,
@@ -124,39 +143,46 @@
     },
     {
       "nom": "El País - Deportes",
+      "depuis": "2026-11-09",
       "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada",
       "pays": "es"
     },
     {
       "nom": "El Mundo - Fútbol",
+      "depuis": "2026-11-09",
       "url": "https://e00-elmundo.uecdn.es/elmundodeporte/rss/futbol.xml",
       "pays": "es"
     },
     {
       "nom": "El Español - Real Madrid",
+      "depuis": "2026-11-09",
       "url": "https://www.elespanol.com/rss/organismos/real_madrid/",
       "pays": "es"
     },
     {
       "nom": "Cadena SER - Deportes",
+      "depuis": "2026-11-09",
       "url": "https://cadenaser.com/arc/outboundfeeds/rss/category/deportes/?outputType=xml",
       "pays": "es"
     },
     {
       "nom": "COPE - El Partidazo",
+      "depuis": "2026-11-09",
       "url": "https://www.cope.es/api/es/programas/el-partidazo-de-cope/news/rss.xml",
       "pays": "es"
     },
     {
       "nom": "Hespress - Brahim Diaz",
+      "depuis": "2026-11-09",
       "url": "https://fr.hespress.com/tag/brahim-diaz/feed",
       "pays": "ma",
       "veille": true
     },
-    {"nom": "2Playbook", "url": "https://www.2playbook.com/uploads/feeds/feed_2playbook_es.xml", "pays": "es"},
-    {"nom": "Palco23", "url": "https://palco23.mundodeportivo.com/palco23/rss.xml", "pays": "es"},
+    {"nom": "2Playbook", "depuis": "2026-12-06", "url": "https://www.2playbook.com/uploads/feeds/feed_2playbook_es.xml", "pays": "es"},
+    {"nom": "Palco23", "depuis": "2026-12-06", "url": "https://palco23.mundodeportivo.com/palco23/rss.xml", "pays": "es"},
     {
       "nom": "La Galerna",
+      "depuis": "2026-11-09",
       "url": "https://www.lagalerna.com/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date_gmt,excerpt,content",
       "pays": "es",
       "opinion": true,
@@ -165,25 +191,23 @@
     },
     {
       "nom": "Relevo - Fútbol",
+      "depuis": "2026-11-12",
       "url": "https://www.relevo.com/futbol/rss",
       "pays": "es"
     },
     {
       "nom": "Defensa Central",
+      "depuis": "2026-11-23",
       "url": "https://defensacentral.com/uploads/feeds/feed_defensa-central_es.xml",
       "pays": "es",
       "exclure_titre": "reflexiona|afirma|concluye|asegura|señala|sentencia|opina|explica|analiza|cree que|considera|periodista|comentarista|tertuliano|exjugador|:\\s*[\"“«]"
     },
     {
       "nom": "Onda Cero - Deportes",
+      "depuis": "2026-11-30",
       "url": "https://www.ondacero.es/rss/8145.xml",
       "pays": "es",
       "opinion": true
-    },
-    {
-      "nom": "BBC Sport - Football",
-      "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",
-      "pays": "gb"
     }
   ],
   "mots_cles": [
