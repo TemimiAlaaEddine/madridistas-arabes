@@ -180,7 +180,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
 INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
 INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
-INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',6,49825,762);
+INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16035,6 +16035,7 @@ INSERT INTO "decisions" VALUES(1123,'2026-12-07T12:01:17','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1124,'2026-12-07T12:05:38','POST_MATCH_24H','https://www.relevo.com/futbol/la-banda-que-tenia-a-mbappe-en-el-punto-de-mira-era-de-adolescentes-y-la-dirigia-un-preso.html','Relevo','La banda que tenía a Mbappé en el punto de mira era de adolescentes y la dirigía un preso',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1125,'2026-12-07T12:25:45','POST_MATCH_24H','https://as.com/futbol/videos/rodri-responde-a-mourinho-por-decir-que-laliga-estaba-decidida-en-septiembre-su-tono-sorprendera-f202612-v/','AS','Rodri responde a Mourinho por decir que LaLiga estaba decidida en septiembre: su tono sorprenderá','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL);
 INSERT INTO "decisions" VALUES(1126,'2026-12-07T12:45:53','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/07/6b16aa13e4d4d82a538b4585.html','El Mundo','Detienen cerca de París a seis jóvenes de entre 15 y 18 años que planeaban secuestrar a Mbappé',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1127,'2026-12-07T12:50:49','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-foi-alvo-de-tentativa-de-sequestro-na-franca.ghtml','ge.globo','Mbappé foi alvo de tentativa de sequestro na França',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44923,4 +44924,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/la-banda-que-tenia-a-mbappe-en-el-punto-de-mira-era-de-adolescentes-y-la-dirigia-un-preso.html','La banda que tenía a Mbappé en el punto de mira era de adolescentes y la dirigía un preso','2026-12-07T12:05:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/rodri-responde-a-mourinho-por-decir-que-laliga-estaba-decidida-en-septiembre-su-tono-sorprendera-f202612-v/','Rodri responde a Mourinho por decir que LaLiga estaba decidida en septiembre: su tono sorprenderá','2026-12-07T12:25:51');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/07/6b16aa13e4d4d82a538b4585.html','Detienen cerca de París a seis jóvenes de entre 15 y 18 años que planeaban secuestrar a Mbappé','2026-12-07T12:45:53');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-foi-alvo-de-tentativa-de-sequestro-na-franca.ghtml','Mbappé foi alvo de tentativa de sequestro na França','2026-12-07T12:50:49');
 COMMIT;
