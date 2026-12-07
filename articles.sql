@@ -182,7 +182,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
 INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
 INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
 INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
-INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',2,12286,215);
+INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',3,18404,329);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16059,6 +16059,7 @@ INSERT INTO "decisions" VALUES(1133,'2026-12-07T13:35:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1134,'2026-12-07T14:01:17','POST_MATCH_24H','https://defensacentral.com/actualidad/olise-duplica-participaciones-gol-vinicius-esta-temporada-10-5-con-mismos-minutos-en-sus-ligas_347601_102.html','Defensa Central','Olise duplica las participaciones de gol de Vinicius esta temporada: 10-5 con los mismos minutos en sus ligas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'vinicius et olise');
 INSERT INTO "decisions" VALUES(1135,'2026-12-07T14:01:17','POST_MATCH_24H','https://defensacentral.com/baloncesto/campazzo-ha-vuelto-con-creacion-asistencias-firmo-casi-1-cada-3-andorra-solo_347602_102.html','Defensa Central','Campazzo ha vuelto y con él la creación y las asistencias: firmó casi 1 de cada 3 ante el Andorra él solo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1136,'2026-12-07T14:05:46','POST_MATCH_24H','https://cadenaser.com/cataluna/2026/12/07/lluis-flaquer-mourinho-el-teu-problema-no-son-els-arbitres-ni-els-realitzadors-ni-el-var-ni-els-rivals-el-teu-problema-es-el-barca-sercat/','Cadena SER','Lluís Flaquer: "Mourinho, el teu problema no són els àrbitres, ni els realitzadors, ni el VAR, ni els rivals... el teu problema es el Barça"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'mourinho et le barça');
+INSERT INTO "decisions" VALUES(1137,'2026-12-07T14:10:55','POST_MATCH_24H','https://www.elobservador.com.uy/futbol-internacional/escandalo-francia-detuvieron-seis-jovenes-que-tenian-un-plan-secuestrar-kylian-mbappe-n6066429','El Observador','Escándalo en Francia: detuvieron a seis jóvenes que tenían un plan para secuestrar a Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44987,4 +44988,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-07/el-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/olise-duplica-participaciones-gol-vinicius-esta-temporada-10-5-con-mismos-minutos-en-sus-ligas_347601_102.html','Olise duplica las participaciones de gol de Vinicius esta temporada: 10-5 con los mismos minutos en sus ligas','2026-12-07T14:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/campazzo-ha-vuelto-con-creacion-asistencias-firmo-casi-1-cada-3-andorra-solo_347602_102.html','Campazzo ha vuelto y con él la creación y las asistencias: firmó casi 1 de cada 3 ante el Andorra él solo','2026-12-07T14:01:17');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/07/lluis-flaquer-mourinho-el-teu-problema-no-son-els-arbitres-ni-els-realitzadors-ni-el-var-ni-els-rivals-el-teu-problema-es-el-barca-sercat/','Lluís Flaquer: "Mourinho, el teu problema no són els àrbitres, ni els realitzadors, ni el VAR, ni els rivals... el teu problema es el Barça"','2026-12-07T14:05:46');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/escandalo-francia-detuvieron-seis-jovenes-que-tenian-un-plan-secuestrar-kylian-mbappe-n6066429','Escándalo en Francia: detuvieron a seis jóvenes que tenían un plan para secuestrar a Kylian Mbappé','2026-12-07T14:10:55');
 COMMIT;
