@@ -1,0 +1,31 @@
+[
+ {
+  "jour": "2026-12-07",
+  "ordre": [
+   {
+    "lien": "https://www.lagalerna.com/intoxicacion-sistemica/",
+    "journal": "La Galerna",
+    "titre": "Intoxicación sistémica",
+    "score": 8,
+    "grille": null,
+    "publiee": true
+   },
+   {
+    "lien": "https://www.marca.com/futbol/real-madrid/2026/12/07/dato-indigna-madrid-tres-guerras-incomprensibles-masaje-barca.html",
+    "journal": "Marca",
+    "titre": "El dato que indigna al Madrid: tres guerras incomprensibles... y masaje al Barça",
+    "score": 8,
+    "grille": null,
+    "publiee": false
+   },
+   {
+    "lien": "https://www.abc.es/deportes/real-madrid/santi-canizares-corta-quejas-mourinho-barca-equipo-madrid-flick-20261207073000-nt.html",
+    "journal": "ABC",
+    "titre": "Santi Cañizares no se corta tras las quejas de Mourinho: «A día de hoy el Barça es mucho más equipo que el Real Madrid y Flick es mucho más entrenador que él»",
+    "score": 8,
+    "grille": null,
+    "publiee": true
+   }
+  ]
+ }
+]
