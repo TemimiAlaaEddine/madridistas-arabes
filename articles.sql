@@ -185,7 +185,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',7,54774,7918);
 INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
 INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
 INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',6,44882,2968);
-INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',4,44678,6291);
+INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',5,50912,6295);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16103,6 +16103,7 @@ INSERT INTO "decisions" VALUES(1154,'2026-12-07T16:35:44','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1155,'2026-12-07T16:35:44','POST_MATCH_24H','https://trivela.com.br/espanha/hansi-flick-gostaria-treinar-haaland-barcelona-manchester-city/','Trivela','Hansi Flick: ‘Eu gostaria de treinar ele, se encaixaria perfeitamente aqui no Barcelona’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1156,'2026-12-07T17:10:57','POST_MATCH_24H','https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','AS','El gesto de Espí con Vinicius tras su cambio en San Mamés','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL);
 INSERT INTO "decisions" VALUES(1157,'2026-12-07T17:50:47','WEEK_MODE','https://www.hln.be/sport/tieners-van-amper-15-tot-18-jaar-oud-opgepakt-voor-ontvoeringsplan-real-madrid-ster-kylian-mbappe~ae01b26b/','HLN','Tieners van amper 15 tot 18 jaar oud opgepakt voor ontvoeringsplan Real Madrid-ster Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1158,'2026-12-07T17:55:38','WEEK_MODE','https://www.hln.be/sport/amper-15-tot-18-jaar-oud-zes-tieners-opgepakt-voor-ontvoeringsplan-real-madrid-ster-kylian-mbappe~ae01b26b/','HLN','Amper 15 tot 18 jaar oud: zes tieners opgepakt voor ontvoeringsplan Real Madrid-ster Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45152,4 +45153,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/mas_futbol/roncero-responde-tras
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/hansi-flick-gostaria-treinar-haaland-barcelona-manchester-city/','Hansi Flick: ‘Eu gostaria de treinar ele, se encaixaria perfeitamente aqui no Barcelona’','2026-12-07T16:35:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-gesto-de-espi-con-vinicius-tras-su-cambio-en-san-mames-f202612-v/','El gesto de Espí con Vinicius tras su cambio en San Mamés','2026-12-07T17:11:05');
 INSERT INTO "vus" VALUES('https://www.hln.be/sport/tieners-van-amper-15-tot-18-jaar-oud-opgepakt-voor-ontvoeringsplan-real-madrid-ster-kylian-mbappe~ae01b26b/','Tieners van amper 15 tot 18 jaar oud opgepakt voor ontvoeringsplan Real Madrid-ster Kylian Mbappé','2026-12-07T17:50:47');
+INSERT INTO "vus" VALUES('https://www.hln.be/sport/amper-15-tot-18-jaar-oud-zes-tieners-opgepakt-voor-ontvoeringsplan-real-madrid-ster-kylian-mbappe~ae01b26b/','Amper 15 tot 18 jaar oud: zes tieners opgepakt voor ontvoeringsplan Real Madrid-ster Kylian Mbappé','2026-12-07T17:55:38');
 COMMIT;
