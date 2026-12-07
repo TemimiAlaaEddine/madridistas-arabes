@@ -177,7 +177,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T05','sonnet',2,20708,5724);
 INSERT INTO "appels_claude" VALUES('2026-12-07T06','sonnet',4,30249,3378);
 INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
 INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
-INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',10,97607,11385);
+INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',12,116410,11876);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15991,6 +15991,7 @@ INSERT INTO "decisions" VALUES(1103,'2026-12-07T09:31:16','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1104,'2026-12-07T09:31:16','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-sente-incomodo-muscular-e-vira-duvida-para-jogo-do-real-madrid-contra-o-arsenal.ghtml','ge.globo','Mbappé sente incômodo muscular e vira dúvida para jogo do Real Madrid contra o Arsenal','info',2,0,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL);
 INSERT INTO "decisions" VALUES(1105,'2026-12-07T09:31:16','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/07/la-apuesta-de-mourinho-por-vinicius-que-escama-a-todo-el-mundo-su-decision-es-incomprensible-cadena-ser/','Cadena SER','La apuesta de Mourinho por Vinicius que escama a todo el mundo: "Su decisión es incomprensible"','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 9/10','garde',9,'vinicius et les résultats');
 INSERT INTO "decisions" VALUES(1106,'2026-12-07T09:31:16','POST_MATCH_24H','https://defensacentral.com/actualidad/mourinho-solo-ha-repetido-11-gano-en-barcelona-vez-conquisto-camp-nou-cambios-no-estan-funcionando_347591_102.html','Defensa Central','Mourinho solo ha repetido el 11 que ganó en Barcelona una vez desde que conquistó el Camp Nou: los cambios no le están funcionando','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mourinho ne répète pas l''onze');
+INSERT INTO "decisions" VALUES(1107,'2026-12-07T09:40:45','POST_MATCH_24H','https://www.footmercato.net/a6413084187753219345-le-chanteur-renaud-compte-dedier-une-chanson-a-kylian-mbappe','Foot Mercato','Le chanteur Renaud compte dédier une chanson à Kylian Mbappé','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44819,4 +44820,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-liga-me-enferma-huyo-a-nu
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/la-apuesta-de-mourinho-por-vinicius-que-escama-a-todo-el-mundo-su-decision-es-incomprensible-cadena-ser/','La apuesta de Mourinho por Vinicius que escama a todo el mundo: "Su decisión es incomprensible"','2026-12-07T09:31:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-solo-ha-repetido-11-gano-en-barcelona-vez-conquisto-camp-nou-cambios-no-estan-funcionando_347591_102.html','Mourinho solo ha repetido el 11 que ganó en Barcelona una vez desde que conquistó el Camp Nou: los cambios no le están funcionando','2026-12-07T09:31:16');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-sente-incomodo-muscular-e-vira-duvida-para-jogo-do-real-madrid-contra-o-arsenal.ghtml','Mbappé sente incômodo muscular e vira dúvida para jogo do Real Madrid contra o Arsenal','2026-12-07T09:31:24');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6413084187753219345-le-chanteur-renaud-compte-dedier-une-chanson-a-kylian-mbappe','Le chanteur Renaud compte dédier une chanson à Kylian Mbappé','2026-12-07T09:40:52');
 COMMIT;
