@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 103
+Dernier fait relu : 104
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -115,7 +115,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - Calendrier de décembre 2026 : Real Sociedad (mer. 2, Anoeta, match avancé de la J23), Athletic (dim. 6, San Mamés), Arsenal (mer. 9, Londres, LDC), Osasuna (13, Bernabéu), Deportivo La Corogne (week-end du 20, Riazor), plus les 32es de finale de la Coupe du Roi (premier match du Real dans la compétition). Source : Defensa Central (Borja Díaz, 2026-11-30).
 - 2026-11-30 : après 5 journées de Ligue des champions, le Real Madrid est la seule équipe invaincue, avec 15 points. Source : Defensa Central (Borja Díaz).
 - 2026-12-02 : Liga (J23, match avancé), Real Sociedad 0-4 Real Madrid à Anoeta, quatre jours après la défaite 1-2 contre l'Alavés. Camavinga ouvre le score (51e, sur une offrande de Diomande), puis Rüdiger, Vinicius et Güler (sur coup franc) marquent ; le Real compte 36 points. El Observador et le site officiel du Real datent le match du 1er décembre. Sources : El Español, La Galerna, Marca (JUAN IGNACIO GARCÍA-OCHOA), El Observador (buteurs, 36 points), L'Equipe (Damien Degorre), Defensa Central (Diego Mengual ; passe de Diomande, 51e), Managing Madrid (Lucas Navarrete).
-- 2026-12-06 : Liga (15e journée selon Cadena SER et ABC, 16e selon Voetbal International), Athletic Club 1-1 Real Madrid : Laporte ouvre le score pour l'Athletic (50e), Huijsen égalise pour le Real (55e selon Cadena SER, 56e selon ABC) ; Tchouaméni est expulsé à la 33e minute selon Defensa Central (en première période selon ABC). Sources : Voetbal International, Cadena SER (Marcos Gómez), ABC (Rubén Cañizares), Defensa Central (Alexis Rodríguez).
+- 2026-12-06 : Liga (15e journée selon Cadena SER, ABC et Managing Madrid, 16e selon Voetbal International), Athletic Club 1-1 Real Madrid : Laporte ouvre le score pour l'Athletic (50e), Huijsen égalise pour le Real (55e selon Cadena SER, 56e selon ABC) ; Tchouaméni est expulsé à la 33e minute selon Defensa Central (en première période selon ABC et Managing Madrid). Sources : Voetbal International, Cadena SER (Marcos Gómez), ABC (Rubén Cañizares), Defensa Central (Alexis Rodríguez), Managing Madrid.
 - 2026-12-06 : Après le nul 1-1 à l'Athletic Club, le Real Madrid est à huit points du Barça en Liga. Source : ABC (Rubén Cañizares).
 
 ## Journalistes et médias (qui pense quoi)
