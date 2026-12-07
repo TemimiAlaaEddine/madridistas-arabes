@@ -235,7 +235,7 @@ def mettre_en_attente(con, items):
     con.commit()
 
 
-POSTS_PAR_SUJET = 2  # 7 déc. : sujets larges (le débat), un grand débat a droit à deux posts en 24 h
+POSTS_PAR_SUJET = 4  # 7 déc. : sujets larges (le débat) ; 4 posts en 24 h (avec 2, la polémique d'arbitrage du 7 déc. tombait à 11 tweets)
 
 
 def sujets_publies(con, utc, heures=24):
@@ -447,7 +447,7 @@ def planifier(con, utc=None, autres=None, quota=None):
         # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match)
         if vieille or ph != phase_:
             expirees.append((lien, score, titre, sujet, journal))
-        elif sujet and publies[sujet] >= POSTS_PAR_SUJET:  # sujet déjà publié en 24 h (5 déc.), deux fois depuis le 7 déc.
+        elif sujet and publies[sujet] >= POSTS_PAR_SUJET:  # sujet déjà publié en 24 h (5 déc.), POSTS_PAR_SUJET fois depuis le 7 déc.
             # shortcut: deux posts du même sujet à la même heure fixe comptent pour un ; rare (le 2e lot regroupe déjà le sujet)
             traites.append((lien, score, titre, sujet, journal))
         else:
