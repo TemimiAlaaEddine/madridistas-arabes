@@ -242,7 +242,11 @@ _seules = [("a1", 7, "A", "güler titulaire", "AS"), ("m1", 5, "B", "güler titu
            ("g1", 4, "D", "güler titulaire", "La Galerna"), ("g2", 3, "E", "güler titulaire", "COPE")]
 _choix = s.choisir(_cd, _seules, 2, datetime(2026, 12, 5, 5))
 assert _choix == [("groupe", [_seules[0], _seules[1], _seules[3]]), ("choisie", [_seules[2]])], _choix
-assert s.sujets_publies(_cd, datetime(2026, 12, 5, 12)) == {"mourinho et le gato"}
+assert s.sujets_publies(_cd, datetime(2026, 12, 5, 12)) == {"mourinho et le gato": 1}
+_cd.execute("INSERT INTO creneaux (cle, date, choisis) VALUES ('k2', '2026-12-05T10:00:00', 1)")
+_cd.executemany("INSERT INTO plan_opinions (lien, creneau, etat) VALUES (?, 'k2', 'groupe')", [("g0",), ("g9",)])
+_cd.executemany("INSERT INTO decisions (lien, journal, sujet) VALUES (?, 'AS', 'mourinho et le gato')", [("g0",), ("g9",)])
+assert s.sujets_publies(_cd, datetime(2026, 12, 5, 12)) == {"mourinho et le gato": 2}, "un regroupement compte pour un post (7 déc.)"
 assert s.sujets_en_cours(_cd, datetime(2026, 12, 5, 12)) == ["mourinho et le gato"]
 print("OK barème des opinions")
 import threads as _thi

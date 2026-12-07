@@ -235,13 +235,18 @@ def mettre_en_attente(con, items):
     con.commit()
 
 
+POSTS_PAR_SUJET = 2  # 7 déc. : sujets larges (le débat), un grand débat a droit à deux posts en 24 h
+
+
 def sujets_publies(con, utc, heures=24):
-    """Sujets des opinions choisies (seules ou regroupées) depuis `heures` : une opinion en attente sur l'un d'eux est écartée."""
+    """Counter {sujet: posts} des opinions choisies (seules ou regroupées) depuis `heures`, un post par heure fixe et par sujet :
+    une opinion en attente sur un sujet qui a déjà POSTS_PAR_SUJET posts est écartée."""
+    from collections import Counter
     connexion_plan(con)
-    return {s for (s,) in con.execute(
-        "SELECT (SELECT sujet FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1) FROM plan_opinions p"
+    return Counter(s for s, _ in set(con.execute(
+        "SELECT (SELECT sujet FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1), p.creneau FROM plan_opinions p"
         " JOIN creneaux c ON c.cle = p.creneau WHERE p.etat IN ('choisie', 'groupe') AND c.date >= ?",
-        ((utc - timedelta(hours=heures)).isoformat(timespec="seconds"),)) if s}
+        ((utc - timedelta(hours=heures)).isoformat(timespec="seconds"),))) if s)
 
 
 def sujets_en_cours(con, utc=None):
@@ -249,7 +254,7 @@ def sujets_en_cours(con, utc=None):
     utc = utc or maintenant()
     attente = {s for (s,) in con.execute(
         "SELECT (SELECT sujet FROM decisions WHERE lien = a.lien ORDER BY id DESC LIMIT 1) FROM attente_opinions a") if s}
-    return sorted(attente | sujets_publies(con, utc))
+    return sorted(attente | set(sujets_publies(con, utc)))
 
 
 def choisies(con, cle):
@@ -442,7 +447,8 @@ def planifier(con, utc=None, autres=None, quota=None):
         # changement de mode : périmée (un avant-papier après le coup d'envoi, une opinion de la mi-temps après le match)
         if vieille or ph != phase_:
             expirees.append((lien, score, titre, sujet, journal))
-        elif sujet and sujet in publies:  # sujet déjà publié en 24 h (5 déc.)
+        elif sujet and publies[sujet] >= POSTS_PAR_SUJET:  # sujet déjà publié en 24 h (5 déc.), deux fois depuis le 7 déc.
+            # shortcut: deux posts du même sujet à la même heure fixe comptent pour un ; rare (le 2e lot regroupe déjà le sujet)
             traites.append((lien, score, titre, sujet, journal))
         else:
             attente.append((lien, score, titre, sujet, journal))
