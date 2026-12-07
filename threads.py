@@ -339,6 +339,12 @@ PROBABLE = re.compile(r"alineaci[óo]n(es)? (probables?|posibles?)|posible (once
 GRAPH = "https://graph.facebook.com/v23.0/"  # version de l'API Graph : Meta retire chaque version environ 2 ans après sa sortie
 
 
+# ligne de page_facebook vraiment publiée : ni « avant » (articles d'avant la mise en service, jamais publiés : « avant » passait
+# pour une date récente dans les comparaisons de texte, l'audit du 7 déc. les a pris pour des posts de la semaine), ni bloquée, ni
+# écartée (« sans : … ») ; post vide = publié avant que le numéro soit gardé (mi-nov.). Seule définition, comme ENVOYES pour X.
+PUBLIES_FB = "date != 'avant' AND coalesce(post, '') NOT LIKE 'bloqu%' AND coalesce(post, '') NOT LIKE 'sans%'"
+
+
 def connexion_page(con):
     if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'page_facebook'").fetchone():
         con.execute("CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT)")
@@ -385,8 +391,8 @@ def vers_page(con, heures=24):
             continue
         titre = normaliser_titre(fb_titres.get("fr", ""))
         double = None if est_officiel(a) else next((r[0] for r in con.execute(
-            "SELECT a.id, a.titres_fb FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE coalesce(p.post, '') NOT LIKE 'bloqu%'"
-            " AND p.date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?)", (f"-{heures * 2} hours",))
+            f"SELECT id, titres_fb FROM articles WHERE id IN (SELECT article_id FROM page_facebook WHERE {PUBLIES_FB}"
+            " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?))", (f"-{heures * 2} hours",))
             if proche(titre, normaliser_titre(json.loads(r[1] or "{}").get("fr", "")))), None)
         if double:  # même nouvelle déjà publiée (deux journaux, deux articles) : pas de second post
             print(f"  ! Page Facebook : article {a['id']} non publié, doublon de l'article {double}")

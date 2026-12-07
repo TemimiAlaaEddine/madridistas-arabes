@@ -16,7 +16,7 @@ from datetime import datetime, time, timedelta
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
-from threads import ENVOYES, connexion_posts, heure_madrid, heure_montreal
+from threads import ENVOYES, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
@@ -179,7 +179,7 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
 SERIES = {  # nom : (table, colonne de date, condition)
     "Articles collectés": ("articles", "date", "1"),
     "Tweets X": ("posts", "coalesce(envoye, date)", ENVOYES),
-    "Posts Facebook": ("page_facebook", "date", "1"),
+    "Posts Facebook": ("page_facebook", "date", PUBLIES_FB),
 }
 
 # règle du Contrôleur (statut « bloqué : … ») → explication en clair
@@ -328,7 +328,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     ecartees = opinions_ecartees(con, depuis48, perdues)
     publiees = opinions_publiees(con, depuis48)
 
-    pfh, pfa = deux("page_facebook", "date")
+    pfh, pfa = deux("page_facebook", "date", PUBLIES_FB)  # « publiés » : ni bloqués ni écartés (« sans : … »)
     xh, xa = deux("liens_x", "date")
 
     def resume(jour, table="resumes", vide="rien à résumer (aucun article la veille)"):

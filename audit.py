@@ -50,7 +50,7 @@ def echantillon(con, graine):
     tweets = con.execute(f"SELECT article_id, tweet FROM posts WHERE {t.ENVOYES}"
                          " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
     try:
-        facebook = con.execute("SELECT article_id FROM page_facebook WHERE coalesce(post, '') NOT LIKE 'bloqu%'"
+        facebook = con.execute(f"SELECT article_id FROM page_facebook WHERE {t.PUBLIES_FB}"
                                " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
     except sqlite3.OperationalError:  # table créée au premier post Facebook
         facebook = []
