@@ -179,7 +179,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
 INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
 INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
 INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
-INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',1,14564,3965);
+INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',2,20669,4071);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16024,6 +16024,7 @@ INSERT INTO "decisions" VALUES(1114,'2026-12-07T10:25:54','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1115,'2026-12-07T10:40:51','POST_MATCH_24H','https://as.com/futbol/champions/el-aleman-sven-jablonski-arbitrara-el-arsenal-real-madrid-f202612-n/','AS','El alemán Sven Jablonski arbitrará el Arsenal-Real Madrid','info',1,2,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',5,NULL);
 INSERT INTO "decisions" VALUES(1116,'2026-12-07T10:40:51','POST_MATCH_24H','https://defensacentral.com/actualidad/premios-globe-soccer-mbappe-bellingham-encabezan-lista-8-jugadores-madrid-son-finalistas_347593_102.html','Defensa Central','Premios Globe Soccer: Mbappé y Bellingham encabezan la lista de 8 jugadores del Madrid que son finalistas','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL);
 INSERT INTO "decisions" VALUES(1117,'2026-12-07T10:45:47','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/07/la-diferencia-entre-barca-y-real-madrid-que-preocupa-en-el-club-blanco-sale-a-verlas-venir-cadena-ser/','Cadena SER','La diferencia entre Barça y Real Madrid que preocupa en el club blanco: "Sale a verlas venir"','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'différence barça real madrid');
+INSERT INTO "decisions" VALUES(1118,'2026-12-07T11:15:50','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/desarticulan-red-francia-pretendia-secuestrar-mbappe-detenidos-20261207115229-nt.html','ABC','Desarticulan una red en Francia que pretendía secuestrar a Mbappé: los detenidos tienen entre 15 y 18 años',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41616,7 +41617,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T11:01:50');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T11:15:50');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -44903,4 +44904,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/07/rudiger-prota
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/el-aleman-sven-jablonski-arbitrara-el-arsenal-real-madrid-f202612-n/','El alemán Sven Jablonski arbitrará el Arsenal-Real Madrid','2026-12-07T10:41:31');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/premios-globe-soccer-mbappe-bellingham-encabezan-lista-8-jugadores-madrid-son-finalistas_347593_102.html','Premios Globe Soccer: Mbappé y Bellingham encabezan la lista de 8 jugadores del Madrid que son finalistas','2026-12-07T10:41:31');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/la-diferencia-entre-barca-y-real-madrid-que-preocupa-en-el-club-blanco-sale-a-verlas-venir-cadena-ser/','La diferencia entre Barça y Real Madrid que preocupa en el club blanco: "Sale a verlas venir"','2026-12-07T10:45:47');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/desarticulan-red-francia-pretendia-secuestrar-mbappe-detenidos-20261207115229-nt.html','Desarticulan una red en Francia que pretendía secuestrar a Mbappé: los detenidos tienen entre 15 y 18 años','2026-12-07T11:15:50');
 COMMIT;
