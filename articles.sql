@@ -181,7 +181,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',13,122314,12291);
 INSERT INTO "appels_claude" VALUES('2026-12-07T10','sonnet',7,50284,6129);
 INSERT INTO "appels_claude" VALUES('2026-12-07T11','sonnet',5,38898,4697);
 INSERT INTO "appels_claude" VALUES('2026-12-07T12','sonnet',7,55780,863);
-INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',2,24382,7287);
+INSERT INTO "appels_claude" VALUES('2026-12-07T13','sonnet',3,30441,7501);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16045,6 +16045,7 @@ INSERT INTO "decisions" VALUES(1125,'2026-12-07T12:25:45','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1126,'2026-12-07T12:45:53','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/07/6b16aa13e4d4d82a538b4585.html','El Mundo','Detienen cerca de París a seis jóvenes de entre 15 y 18 años que planeaban secuestrar a Mbappé',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1127,'2026-12-07T12:50:49','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-foi-alvo-de-tentativa-de-sequestro-na-franca.ghtml','ge.globo','Mbappé foi alvo de tentativa de sequestro na França',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 INSERT INTO "decisions" VALUES(1128,'2026-12-07T13:01:21','POST_MATCH_24H','https://defensacentral.com/baloncesto/procida-vuelve-llamar-puerta-pedro-martinez-su-impacto-andorra-fue-demoledor_347598_102.html','Defensa Central','Procida vuelve a llamar a la puerta de Pedro Martínez: su impacto ante el Andorra fue demoledor',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
+INSERT INTO "decisions" VALUES(1129,'2026-12-07T13:10:56','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/07/flick-responde-a-los-gatos-escondidos-de-mourinho-lo-he-leido-pero-no-se-lo-que-es-cadena-ser/','Cadena SER','Flick responde a los ''gatos escondidos'' de Mourinho: "Lo he leído, pero no sé lo que es"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44964,4 +44965,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/rodri-responde-a-mourinho
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/07/6b16aa13e4d4d82a538b4585.html','Detienen cerca de París a seis jóvenes de entre 15 y 18 años que planeaban secuestrar a Mbappé','2026-12-07T12:45:53');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mbappe-foi-alvo-de-tentativa-de-sequestro-na-franca.ghtml','Mbappé foi alvo de tentativa de sequestro na França','2026-12-07T12:50:49');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/procida-vuelve-llamar-puerta-pedro-martinez-su-impacto-andorra-fue-demoledor_347598_102.html','Procida vuelve a llamar a la puerta de Pedro Martínez: su impacto ante el Andorra fue demoledor','2026-12-07T13:01:21');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/flick-responde-a-los-gatos-escondidos-de-mourinho-lo-he-leido-pero-no-se-lo-que-es-cadena-ser/','Flick responde a los ''gatos escondidos'' de Mourinho: "Lo he leído, pero no sé lo que es"','2026-12-07T13:10:56');
 COMMIT;
