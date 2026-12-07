@@ -186,7 +186,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T14','sonnet',8,64667,3544);
 INSERT INTO "appels_claude" VALUES('2026-12-07T15','sonnet',9,86217,8193);
 INSERT INTO "appels_claude" VALUES('2026-12-07T16','sonnet',6,44882,2968);
 INSERT INTO "appels_claude" VALUES('2026-12-07T17','sonnet',5,50912,6295);
-INSERT INTO "appels_claude" VALUES('2026-12-07T18','sonnet',1,6339,311);
+INSERT INTO "appels_claude" VALUES('2026-12-07T18','sonnet',2,12534,315);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16111,6 +16111,7 @@ INSERT INTO "decisions" VALUES(1158,'2026-12-07T17:55:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1159,'2026-12-07T18:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/camavinga-gana-618-sus-duelos-en-liga-bernardo-silva-448-razones-han-convencido-mourinho_347618_102.html','Defensa Central','Camavinga gana el 61,8% de sus duelos en Liga y Bernardo Silva el 44,8%: una de las razones que han convencido a Mourinho','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'camavinga préféré à bernardo silva');
 INSERT INTO "decisions" VALUES(1160,'2026-12-07T18:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-suma-41-remates-puerta-en-liga-mas-vinicius-bellingham-arda-guler-juntos_347617_102.html','Defensa Central','Mbappé suma 41 remates a puerta en Liga, más que Vinicius, Bellingham y Arda Güler juntos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mbappé efficacité tirs cadrés');
 INSERT INTO "decisions" VALUES(1161,'2026-12-07T18:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diomande-ha-cometido-16-faltas-es-jugador-madrid-con-mas-infracciones-por-delante-cucurella-konate_347610_102.html','Defensa Central','Diomande ha cometido 16 faltas y es el jugador del Madrid con más infracciones por delante de Cucurella y Konaté','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'diomande et les fautes');
+INSERT INTO "decisions" VALUES(1162,'2026-12-07T18:05:42','WEEK_MODE','https://www.managingmadrid.com/116376/arsenal-real-madrid-2026-referee-news','Managing Madrid','Referee named for Champions League match between Arsenal and Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -41833,7 +41834,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T17:50:47');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T18:05:42');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -45164,4 +45165,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/sport/amper-15-tot-18-jaar-oud-zes-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavinga-gana-618-sus-duelos-en-liga-bernardo-silva-448-razones-han-convencido-mourinho_347618_102.html','Camavinga gana el 61,8% de sus duelos en Liga y Bernardo Silva el 44,8%: una de las razones que han convencido a Mourinho','2026-12-07T18:01:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-suma-41-remates-puerta-en-liga-mas-vinicius-bellingham-arda-guler-juntos_347617_102.html','Mbappé suma 41 remates a puerta en Liga, más que Vinicius, Bellingham y Arda Güler juntos','2026-12-07T18:01:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-ha-cometido-16-faltas-es-jugador-madrid-con-mas-infracciones-por-delante-cucurella-konate_347610_102.html','Diomande ha cometido 16 faltas y es el jugador del Madrid con más infracciones por delante de Cucurella y Konaté','2026-12-07T18:01:22');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116376/arsenal-real-madrid-2026-referee-news','Referee named for Champions League match between Arsenal and Real Madrid','2026-12-07T18:05:42');
 COMMIT;
