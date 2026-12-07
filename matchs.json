@@ -46,7 +46,9 @@
   "journee": null,
   "tour": "Dieciseisavos de final",
   "stade": "Estadio Municipal Adolfo Suárez",
-  "flux": {}
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/real_avila_cf_a/"
+  }
  },
  {
   "match": "Deportivo de A Coruña vs Real Madrid",
