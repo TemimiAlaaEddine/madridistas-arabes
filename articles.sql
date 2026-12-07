@@ -177,7 +177,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T05','sonnet',2,20708,5724);
 INSERT INTO "appels_claude" VALUES('2026-12-07T06','sonnet',4,30249,3378);
 INSERT INTO "appels_claude" VALUES('2026-12-07T07','sonnet',7,62435,5038);
 INSERT INTO "appels_claude" VALUES('2026-12-07T08','sonnet',3,24668,594);
-INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',6,58104,10226);
+INSERT INTO "appels_claude" VALUES('2026-12-07T09','sonnet',8,77029,10542);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15982,6 +15982,8 @@ INSERT INTO "decisions" VALUES(1097,'2026-12-07T09:01:19','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1098,'2026-12-07T09:01:19','POST_MATCH_24H','https://defensacentral.com/actualidad/bernardo-silva-ha-sido-suplente-en-4-partidos-madrid-no-ha-ganado-esta-temporada-solo-jugo-79-minutos_347589_102.html','Defensa Central','Bernardo Silva ha sido suplente en los 4 partidos que el Madrid no ha ganado esta temporada y sólo jugó 79 minutos','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bernardo silva remplaçant');
 INSERT INTO "decisions" VALUES(1099,'2026-12-07T09:10:53','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/07/trama-secuestrar-mbappe-implicaba-seis-jovenes-15-18-anos.html','Marca','La trama para secuestrar a Mbappé implicaba a seis jóvenes de entre 15 y 18 años','info',2,3,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL);
 INSERT INTO "decisions" VALUES(1100,'2026-12-07T09:15:58','POST_MATCH_24H','https://as.com/futbol/videos/sale-a-la-luz-el-audio-var-de-la-roja-a-tchouameni-juzguen-ustedes-mismos-f202612-v/','AS','Sale a la luz el audio VAR de la roja a Tchouameni: juzguen ustedes mismos','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL);
+INSERT INTO "decisions" VALUES(1101,'2026-12-07T09:20:50','POST_MATCH_24H','https://www.footmercato.net/a2758803883139668558-arsenal-le-message-fort-de-mikel-arteta-avant-le-choc-face-au-real-madrid','Foot Mercato','Arsenal : le message fort de Mikel Arteta avant le choc face au Real Madrid','conference',1,2,2,1,1,3,'PUBLISH','conférence','garde',NULL,NULL);
+INSERT INTO "decisions" VALUES(1102,'2026-12-07T09:20:50','POST_MATCH_24H','https://www.footmercato.net/a1508585690357236263-le-rapport-qui-fait-trembler-manchester-city-la-situation-troublante-de-lucas-digne-au-psg','Foot Mercato','Le rapport qui fait trembler Manchester City, la situation troublante de Lucas Digne au PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44804,4 +44806,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-gano-sus-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/bernardo-silva-ha-sido-suplente-en-4-partidos-madrid-no-ha-ganado-esta-temporada-solo-jugo-79-minutos_347589_102.html','Bernardo Silva ha sido suplente en los 4 partidos que el Madrid no ha ganado esta temporada y sólo jugó 79 minutos','2026-12-07T09:01:19');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/07/trama-secuestrar-mbappe-implicaba-seis-jovenes-15-18-anos.html','La trama para secuestrar a Mbappé implicaba a seis jóvenes de entre 15 y 18 años','2026-12-07T09:11:15');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sale-a-la-luz-el-audio-var-de-la-roja-a-tchouameni-juzguen-ustedes-mismos-f202612-v/','Sale a la luz el audio VAR de la roja a Tchouameni: juzguen ustedes mismos','2026-12-07T09:15:58');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1508585690357236263-le-rapport-qui-fait-trembler-manchester-city-la-situation-troublante-de-lucas-digne-au-psg','Le rapport qui fait trembler Manchester City, la situation troublante de Lucas Digne au PSG','2026-12-07T09:20:50');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2758803883139668558-arsenal-le-message-fort-de-mikel-arteta-avant-le-choc-face-au-real-madrid','Arsenal : le message fort de Mikel Arteta avant le choc face au Real Madrid','2026-12-07T09:20:56');
 COMMIT;
