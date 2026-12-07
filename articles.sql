@@ -172,6 +172,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-06T23','sonnet',5,26714,3826);
 INSERT INTO "appels_claude" VALUES('2026-12-07T00','sonnet',1,7415,720);
 INSERT INTO "appels_claude" VALUES('2026-12-07T01','sonnet',1,5342,117);
 INSERT INTO "appels_claude" VALUES('2026-12-07T02','sonnet',3,24032,3950);
+INSERT INTO "appels_claude" VALUES('2026-12-07T04','sonnet',1,5432,155);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15899,6 +15900,7 @@ INSERT INTO "decisions" VALUES(1078,'2026-12-06T23:50:56','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1079,'2026-12-07T01:50:50','POST_MATCH_24H','https://www.managingmadrid.com/kiyans-observations/116352/five-bullet-points-from-real-madrids-draw-vs-athletic-club','Managing Madrid','Five Bullet Points From Real Madrid’s Draw Vs Athletic Club','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bullet points athletic real madrid');
 INSERT INTO "decisions" VALUES(1080,'2026-12-07T02:01:16','POST_MATCH_24H','https://as.com/futbol/primera/mbappe-esta-en-el-aire-f202612-n/','AS','Mbappé está en el aire','info',2,1,3,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL);
 INSERT INTO "decisions" VALUES(1081,'2026-12-07T02:10:53','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116358/top-10-players-athletic-club-1-1-real-madrid','Managing Madrid','TOP 10 PLAYERS: Athletic Club 1-1 Real Madrid','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 4/10','garde',4,'top 10 joueurs athletic real madrid');
+INSERT INTO "decisions" VALUES(1082,'2026-12-07T04:10:56','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mourinho-nao-joga-toalha-ante-a-larga-vantagem-do-barca-sobre-o-real-nao-aceito.ghtml','ge.globo','Mourinho não joga toalha ante a larga vantagem do Barça sobre o Real: "Não aceito"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -44554,4 +44556,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/06/tomas-roncer
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/kiyans-observations/116352/five-bullet-points-from-real-madrids-draw-vs-athletic-club','Five Bullet Points From Real Madrid’s Draw Vs Athletic Club','2026-12-07T01:50:50');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mbappe-esta-en-el-aire-f202612-n/','Mbappé está en el aire','2026-12-07T02:01:52');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116358/top-10-players-athletic-club-1-1-real-madrid','TOP 10 PLAYERS: Athletic Club 1-1 Real Madrid','2026-12-07T02:10:53');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/07/mourinho-nao-joga-toalha-ante-a-larga-vantagem-do-barca-sobre-o-real-nao-aceito.ghtml','Mourinho não joga toalha ante a larga vantagem do Barça sobre o Real: "Não aceito"','2026-12-07T04:10:56');
 COMMIT;
