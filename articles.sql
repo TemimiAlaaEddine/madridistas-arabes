@@ -17050,6 +17050,7 @@ INSERT INTO "liens_x" VALUES('12470403','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12472702','https://x.com/ElMadridistAlaa/status/2129864748938539014','2026-12-07T09:05:02.164Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1678347a1542a24fdab89f','https://twitter.com/ElMadridistAlaa/status/2129866323094024496','2026-12-07T09:11:17');
 INSERT INTO "liens_x" VALUES('12473016','https://x.com/ElMadridistAlaa/status/2129867782821175563','2026-12-07T09:17:05.435Z');
+INSERT INTO "liens_x" VALUES('12472704','https://x.com/ElMadridistAlaa/status/2129874310328455287','2026-12-07T09:43:01.788Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -41544,7 +41545,7 @@ INSERT INTO "unes" VALUES('2026-12-07','as','[{"es": "SITUACIÓN LÍMITE PARA EL
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T09:31:24');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-07T09:45:49');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
