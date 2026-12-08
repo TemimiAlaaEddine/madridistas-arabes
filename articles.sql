@@ -206,7 +206,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
 INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
 INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
-INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',1,7079,104);
+INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',2,14131,108);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16447,6 +16447,7 @@ INSERT INTO "decisions" VALUES(1260,'2026-12-08T17:40:53','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1261,'2026-12-08T17:55:57','WEEK_MODE','https://cadenaser.com/galicia/2026/12/08/el-real-madrid-presume-de-liderato-y-no-da-opcion-al-leyma-coruna-83-104-radio-coruna/','Cadena SER','El Real Madrid presume de liderato y no da opción al Leyma Coruña (83-104)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1262,'2026-12-08T18:01:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-cae-en-fuera-juego-50-menos-en-champions-3-en-5-partidos-en-liga-lleva-18-en-16-partidos_347656_102.html','Defensa Central','Mbappé cae en fuera de juego un 50% menos en Champions: 3 en 5 partidos, en la Liga lleva 18 en 16 partidos','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'mbappé hors-jeu','02110');
 INSERT INTO "decisions" VALUES(1263,'2026-12-08T18:01:37','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-aniquila-leyma-coruna-con-otra-exhibicion-ofensiva-sigue-invicto-en-liga-endesa_347668_102.html','Defensa Central','El Real Madrid aniquila al Leyma Coruña (83-104) con otra exhibición ofensiva y sigue invicto en la Liga Endesa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1264,'2026-12-08T18:31:06','WEEK_MODE','https://www.managingmadrid.com/116415/real-madrid-announce-squad-for-champions-league-match-against-arsenal','Managing Madrid','Real Madrid announce squad for Champions League match against Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46076,4 +46077,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Medias/Actualites/Pourquoi-arse
 INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/08/el-real-madrid-presume-de-liderato-y-no-da-opcion-al-leyma-coruna-83-104-radio-coruna/','El Real Madrid presume de liderato y no da opción al Leyma Coruña (83-104)','2026-12-08T17:55:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-cae-en-fuera-juego-50-menos-en-champions-3-en-5-partidos-en-liga-lleva-18-en-16-partidos_347656_102.html','Mbappé cae en fuera de juego un 50% menos en Champions: 3 en 5 partidos, en la Liga lleva 18 en 16 partidos','2026-12-08T18:01:37');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-aniquila-leyma-coruna-con-otra-exhibicion-ofensiva-sigue-invicto-en-liga-endesa_347668_102.html','El Real Madrid aniquila al Leyma Coruña (83-104) con otra exhibición ofensiva y sigue invicto en la Liga Endesa','2026-12-08T18:01:37');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116415/real-madrid-announce-squad-for-champions-league-match-against-arsenal','Real Madrid announce squad for Champions League match against Arsenal','2026-12-08T18:31:06');
 COMMIT;
