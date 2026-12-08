@@ -419,6 +419,12 @@ def traduire(rep, deja=()):
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
     if not r:
         raise ValueError("tweet vide")
+    # un seul tweet, sans le brouillon ni les remarques du modèle (Cucurella, 8 déc. : « Wait — the hashtag... Final output: »
+    # entre deux copies du tweet) : sinon retenté une fois par la boucle, puis noté raté
+    if not r.startswith("🎙️ مؤتمر") or r.count("🎙️ مؤتمر") != 1:
+        raise ValueError(f"pas un tweet unique : {r[:120]!r}")
+    if prose := next((ligne for ligne in r.splitlines() if re.search(r"[A-Za-z]", ligne) and not re.search(r"[؀-ۿ]", ligne)), None):
+        raise ValueError(f"ligne hors tweet : {prose[:120]!r}")
     return r
 
 

@@ -442,3 +442,16 @@ assert c.photos_direct(_page, _jour, "José Mourinho") == _og, c.photos_direct(_
 assert c.photos_direct(_page, _jour) == _og
 assert c.photos_direct("", _jour, "José Mourinho") == []
 print("OK photos du direct")
+
+# tweet de conférence (Cucurella, 8 déc.) : brouillon + remarque du modèle + 2e copie -> refusé (retenté puis raté) ; tweet propre gardé
+_bon = "🎙️ مؤتمر كوكوريا | «نريد الفوز»\n\nكيف حال الفريق؟\n\n«نريد الفوز في لندن، VAR أو لا.»\n\n#كوكوريا #ريال_مدريد"
+_rep = {"orateur": "Cucurella", "question": "¿Cómo está el equipo?", "reponse": "Queremos ganar."}
+for _sortie, _ok in ((_bon, True), (_bon + "\n\nWait — the hashtag must use the speaker's name exactly as given. Final output:\n\n" + _bon, False),
+                     ("Voici le tweet :\n" + _bon, False), ("", False)):
+    c.appeler_claude = lambda *a, s=_sortie: s
+    try:
+        assert c.traduire(_rep) == _bon and _ok
+    except ValueError:
+        assert not _ok, _sortie
+c.appeler_claude = claude
+print("OK forme du tweet de conférence")
