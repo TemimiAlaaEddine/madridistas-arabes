@@ -195,7 +195,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T23','sonnet',6,34050,4003);
 INSERT INTO "appels_claude" VALUES('2026-12-08T00','sonnet',4,30680,1005);
 INSERT INTO "appels_claude" VALUES('2026-12-08T05','sonnet',5,28230,10564);
 INSERT INTO "appels_claude" VALUES('2026-12-08T06','sonnet',4,31079,2892);
-INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',1,5996,304);
+INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',3,24847,670);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16198,6 +16198,7 @@ INSERT INTO "decisions" VALUES(1187,'2026-12-08T06:50:58','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1188,'2026-12-08T07:01:16','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/08/mourinho-fabrica-escondite.html','Marca','Mourinho se fabrica un escondite','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'mourinho negreira et flick','20122');
 INSERT INTO "decisions" VALUES(1189,'2026-12-08T07:01:16','WEEK_MODE','https://defensacentral.com/actualidad/reflexion-maria-trisac-sobre-gatos-mourinho-denuncia-estamento-arbitral_347616_102.html','Defensa Central','La reflexión de María Trisac sobre los gatos de Mourinho: denuncia al estamento arbitral','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'mourinho negreira et flick','20022');
 INSERT INTO "decisions" VALUES(1190,'2026-12-08T07:01:16','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mario-cortegana-advierte-alto-riesgo-corren-mbappe-real-madrid-por-continuas-titularidades-frances_347627_102.html','Defensa Central','Mario Cortegana advierte del alto riesgo que corren Mbappé y el Real Madrid por las continuas titularidades del francés','opinion',2,2,2,1,1,3,'PUBLISH','opinion notée 10/10','garde',10,'mbappé minutes et risque','22222');
+INSERT INTO "decisions" VALUES(1191,'2026-12-08T07:16:05','WEEK_MODE','https://as.com/videos/minuto-116/la-generacion-del-real-madrid-en-la-youth-league-que-asusta-a-europa-hay-un-central-que-pocos-conocen-y-es-una-bomba-f202612-v/','AS','La generación del Real Madrid en la Youth League que asusta a Europa: hay un central que pocos conocen y es una bomba','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45386,4 +45387,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/re
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/08/mourinho-fabrica-escondite.html','Mourinho se fabrica un escondite','2026-12-08T07:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/reflexion-maria-trisac-sobre-gatos-mourinho-denuncia-estamento-arbitral_347616_102.html','La reflexión de María Trisac sobre los gatos de Mourinho: denuncia al estamento arbitral','2026-12-08T07:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mario-cortegana-advierte-alto-riesgo-corren-mbappe-real-madrid-por-continuas-titularidades-frances_347627_102.html','Mario Cortegana advierte del alto riesgo que corren Mbappé y el Real Madrid por las continuas titularidades del francés','2026-12-08T07:01:16');
+INSERT INTO "vus" VALUES('https://as.com/videos/minuto-116/la-generacion-del-real-madrid-en-la-youth-league-que-asusta-a-europa-hay-un-central-que-pocos-conocen-y-es-una-bomba-f202612-v/','La generación del Real Madrid en la Youth League que asusta a Europa: hay un central que pocos conocen y es una bomba','2026-12-08T07:16:13');
 COMMIT;
