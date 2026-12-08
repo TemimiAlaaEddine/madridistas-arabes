@@ -201,7 +201,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
-INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',4,33046,564);
+INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15035,6 +15035,18 @@ INSERT INTO "articles" VALUES(1350,'2026-12-08T11:53:34','actus','الملكي �
 تأتي المباراة ضمن الجولة السادسة من دوري أبطال أوروبا، وتقام على ملعب الإمارات يوم الأربعاء عند التاسعة مساءً.
 
 وأشرف المدرب جوزيه مورينيو على هذه الحصة، وهي آخر محطة في الاستعدادات قبل أن ينتقل الفريق إلى العاصمة البريطانية.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-08-12-2026','Último entrenamiento antes de viajar a Londres','info','["mourinho"]','','','','ريال مدريد يؤدي حصته الأخيرة في فالديبيباس قبل السفر إلى لندن لمواجهة أرسنال في دوري الأبطال','[]','{"fr": "Dernier entraînement du Real Madrid avant le départ pour Londres", "en": "Real Madrid hold final training session before heading to London", "es": "Último entrenamiento del Real Madrid antes de viajar a Londres"}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-02_DB10604?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/02_DB10604?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/01_DB10218?wid=1200", "https://publish.realmadrid.com/adobe/dynamicmedia/deliver/dm-aid--a72822a8-aa37-4e0a-8933-d17c2ff33ebb/_3_DB10342.webp?wid=1200"]');
+INSERT INTO "articles" VALUES(1351,'2026-12-08T13:45:58','actus','مبابي وروديغر وكوناتي ضمن قائمة الريال أمام أرسنال','أعلن الملكي قائمته لمواجهة أرسنال في الجولة السادسة من دوري الأبطال. عاد روديغر إلى القائمة رغم غيابه عن جزء من التدريب، وغاب أسينسيو ورودريغو.','ضمّ مورينيو كلًّا من مبابي وروديغر وكوناتي إلى قائمة ريال مدريد لمواجهة أرسنال غدًا في لندن ضمن الجولة السادسة من دوري أبطال أوروبا، بحسب «ماركا».
+
+أنهى الفريق صباح اليوم آخر حصة تدريبية في المدينة الرياضية، ثم تناول الغداء في فالديبيباس وسافر إلى العاصمة البريطانية. شارك مبابي في التدريب بشكل طبيعي منذ البداية. أما روديغر فبقي داخل المنشآت ولم يظهر في الحصة، لكنه دخل القائمة مع كوناتي. ويواصل أسينسيو ورودريغو برنامج التعافي ولم يرد اسماهما.
+
+القائمة:
+
+▪️ الحراس: كورتوا، لونين، سيرجيو ميستري
+▪️ الدفاع: ميليتاو، هاوسن، ترينت ألكسندر-أرنولد، كوناتي، روديغر، كاريراس، كوكوريا، دمفريز
+▪️ الوسط: بيلينغهام، فالفيردي، أردا غولر، تشواميني، كامافينغا، برناردو سيلفا، تياغو بيتارش
+▪️ الهجوم: فينيسيوس، إندريك، مبابي، إبراهيم دياز، كارلوس إسبي، يان ديوماندي
+
+يصل الريال إلى المباراة متصدرًا بخمسة انتصارات في خمس مباريات. أما أرسنال فتعادل في مبارياته الخمس الأخيرة ويحتل المركز السابع.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados-real-madrid-vs-arsenal-jornada-6-champions-entran-mbappe-ruediger-konate.html','Lista de convocados del Real Madrid vs Arsenal de la jornada 6 de la Champions: entran Mbappé, Rüdiger y Konaté','info','["mbappe", "rudiger", "konate", "asencio", "rodrygo", "mourinho"]','','','','مبابي وروديغر وكوناتي ضمن قائمة ريال مدريد لمواجهة أرسنال في لندن، وغياب أسينسيو ورودريغو','[]','{"fr": "Real Madrid à Londres : Mbappé, Rüdiger et Konaté dans le groupe contre Arsenal", "en": "Real Madrid squad for Arsenal: Mbappé, Rüdiger and Konaté included", "es": "Convocatoria del Real Madrid ante el Arsenal: entran Mbappé, Rüdiger y Konaté"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/08/6b180306c97a0.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/actualidad/courtois-supera-joan-garcia-en-paradas-porterias-cero-en-liga-42-35-en-paradas-5-4-en-porterias-imbatidas_347620_102.html','2026-12-07T20:01:27','{"cle": "https://defensacentral.com/actualidad/courtois-supera-joan-garcia-en-paradas-porterias-cero-en-liga-42-35-en-paradas-5-4-en-porterias-imbatidas_347620_102.html", "titre": "Courtois supera a Joan García en paradas y porterías a cero en Liga: 42-35 en paradas y 5-4 en porterías imbatidas", "resume": "El cancerbero madridista gana a su homólogo barcelonista y aspira a llevarse el cuarto Zamora de su carrera", "source": "Defensa Central", "lien": "https://defensacentral.com/actualidad/courtois-supera-joan-garcia-en-paradas-porterias-cero-en-liga-42-35-en-paradas-5-4-en-porterias-imbatidas_347620_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "El Real Madrid se encuentra en un momento complicado en la Liga después de haber sufrido otro batacazo contra el Athletic Club (1-1). El ''pinchazo'' deja a los de José Mourinho a ocho puntos del Barcelona, siendo casi un imposible remontar esta desventaja, pero, pese a todo, Thibaut Courtois sale indemne de esta circunstancia porque es el guardameta menos goleado del campeonato y, además, se impone con claridad a Joan García. Hasta la fecha, Courtois ha encajado 12 goles (de 14) en los 16 encuentros ligueros que ha disputado el Madrid. En la misma cifra, García ha entregado la cuchara en 18 ocasiones con el Barça. Pero es el que el belga, por si fuera poco, gana en paradas (42 vs. 35) y ha acabado en cinco partidos imbatido por los cuatro que registra el arquero culé. Asimismo, en el juego con pies y balón, Courtois acumula más pases precisos (364) que García, que presenta 315. En la valoración media de los choques del torneo regular, según el portal web ''Sofascore'', el madridista sobresale por encima de su homólogo en el Barcelona, puesto que Tibo alcanza el notable (7,11), mientras su rival directo se queda por poco atrás (6,94). A sus 34 años, Courtois continúa siendo indispensable para el Madrid y su renovación hasta 2028 es la mejor prueba de ello. El físico no suele perdonar, pero el flamenco, que ha tenido que sobreponerse a lesiones de gravedad en los últimos dos años, ha derribado cualquier tipo de leyenda urbana y es un intocable. Sólo se ha perdido en este curso el Clásico frente al Barça (1-2) por un proceso gripal y su sustituto, Andriy Lunin, no pudo hacerlo mejor. A por el Zamora Courtois lidera el Trofeo Zamora tras la jornada 15 de Liga, superando a Jan Oblak, que encajó hasta media docena de goles en la derrota del Atlético contra el Betis (5-6). El meta del Madrid, con sólo 12 goles en 14 partidos, aspira a llevarse por cuarta vez un galardón que logró en dos ocasiones durante su etapa colchonera y otra, en el curso 2019/2020, con el equipo blanco. De hecho, el Zamora conquistado hace camino de siete años lo logró con el mejor promedio registrado por un arquero del Madrid en este premio, al haber recibido apenas 20 tantos en 34 partidos. Actualmente, Tibo ya es el único portero que promedia menos de un gol encajado por partido.", "image": "https://defensacentral.com/uploads/s1/52/06/18/5/thibaut-courtois-joan-garcia_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-07T20:00:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 2, "actualite": 1, "debat": 1}, "sujet": "courtois contre joan garcía"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/07/polemico-metodo-mourinho-pasa-factura-acaba-desquiciando-todos-equipos.html','2026-12-07T21:16:06','{"cle": "https://www.marca.com/radio/2026/12/07/polemico-metodo-mourinho-pasa-factura-acaba-desquiciando-todos-equipos.html", "titre": "El polémico ''método Mourinho'' pasa factura: \"Acaba desquiciando a todos sus equipos\"", "resume": "David Sánchez charló junto a Chitu, para ''Otra Ronda'', sobre la última jornada liguera y la derrota del conjunto blanco  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/radio/2026/12/07/polemico-metodo-mourinho-pasa-factura-acaba-desquiciando-todos-equipos.html", "auteur": "DANIEL G. VINUESA", "texte_flux": "David Sánchez charló junto a Chitu, para ''Otra Ronda'', sobre la última jornada liguera y la derrota del conjunto blanco  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/07/17966780055523.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-07T21:13:31", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 0, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 0, "actualite": 1, "debat": 2}, "sujet": "mourinho équipe de troisième niveau"}}');
@@ -16337,6 +16349,7 @@ INSERT INTO "decisions" VALUES(1229,'2026-12-08T13:02:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1230,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Defensa Central','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1231,'2026-12-08T13:21:36','WEEK_MODE','https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','AS','Vuelve Zubimendi','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1232,'2026-12-08T13:36:30','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/real-madrid-federico-valverde-visita-arsenal-la-champions-league-mira-dia-hora-y-tv-n6066522','El Observador','Real Madrid de Federico Valverde visita a Arsenal por la Champions League: mirá día, hora y TV',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1233,'2026-12-08T13:51:36','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados-real-madrid-vs-arsenal-jornada-6-champions-entran-mbappe-ruediger-konate.html','Marca','Lista de convocados del Real Madrid vs Arsenal de la jornada 6 de la Champions: entran Mbappé, Rüdiger y Konaté','info',2,1,2,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -17445,6 +17458,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b17e4c98962363c25034a24','https://twitter.
 INSERT INTO "liens_x" VALUES('12503337','https://x.com/ElMadridistAlaa/status/2130257333947371570','2026-12-08T11:05:01.683Z');
 INSERT INTO "liens_x" VALUES('12503341','https://x.com/ElMadridistAlaa/status/2130267149973536785','2026-12-08T11:44:01.990Z');
 INSERT INTO "liens_x" VALUES('buffer:6b17fafe64c225a48726cf1a','https://twitter.com/ElMadridistAlaa/status/2130281635710919094','2026-12-08T12:41:36');
+INSERT INTO "liens_x" VALUES('12507744','https://x.com/ElMadridistAlaa/status/2130299577106661858','2026-12-08T13:52:53.233Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -18363,6 +18377,7 @@ INSERT INTO "page_facebook" VALUES(1347,'2026-12-08T11:06:51','bloqué : doublon
 INSERT INTO "page_facebook" VALUES(1348,'2026-12-08T12:06:59','1443899325477551_122120845245544862');
 INSERT INTO "page_facebook" VALUES(1349,'2026-12-08T12:12:09','1443899325477551_122120847807544862');
 INSERT INTO "page_facebook" VALUES(1350,'2026-12-08T12:41:40','1443899325477551_122120859597544862');
+INSERT INTO "page_facebook" VALUES(1351,'2026-12-08T13:52:55','1443899325477551_122120886063544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -42244,6 +42259,18 @@ INSERT INTO "posts" VALUES(1350,'🏋️ تدريبات | موقع ريال مد
 الفريق بقيادة مورينيو يتوجه بعدها إلى العاصمة البريطانية، والمباراة يوم الأربعاء.
 
 #أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-08T12:41:32','buffer:6b17fafe64c225a48726cf1a','2026-12-08T12:41:36');
+INSERT INTO "posts" VALUES(1351,'📝 القائمة | عودة مبابي وروديغر وكوناتي إلى قائمة الريال أمام أرسنال
+
+مبابي تدرّب بشكل طبيعي، وروديغر دخل القائمة رغم غيابه عن جزء من الحصة.
+
+▪️ الحراس: كورتوا، لونين، سيرجيو ميستري
+▪️ الدفاع: ميليتاو، هاوسن، ترينت ألكسندر-أرنولد، كوناتي، روديغر، كاريراس، كوكوريا، دمفريز
+▪️ الوسط: بيلينغهام، فالفيردي، أردا غولر، تشواميني، كامافينغا، برناردو سيلفا، تياغو بيتارش
+▪️ الهجوم: فينيسيوس، إندريك، مبابي، إبراهيم دياز، كارلوس إسبي، يان ديوماندي
+
+الغائبان: أسينسيو ورودريغو، وكلاهما في مرحلة التعافي.
+
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-08T13:51:54','12507744','2026-12-08T13:52:51');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -45764,4 +45791,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal','2026-12-08T13:02:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','Vuelve Zubimendi','2026-12-08T13:21:46');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/real-madrid-federico-valverde-visita-arsenal-la-champions-league-mira-dia-hora-y-tv-n6066522','Real Madrid de Federico Valverde visita a Arsenal por la Champions League: mirá día, hora y TV','2026-12-08T13:36:30');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados-real-madrid-vs-arsenal-jornada-6-champions-entran-mbappe-ruediger-konate.html','Lista de convocados del Real Madrid vs Arsenal de la jornada 6 de la Champions: entran Mbappé, Rüdiger y Konaté','2026-12-08T13:51:54');
 COMMIT;
