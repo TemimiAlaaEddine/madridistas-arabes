@@ -142,7 +142,7 @@ def liens_conference_marca(page, url):
 PAGES = {}  # dernière page lue de chaque direct : photos des tweets sans relecture
 # photo postée dans le direct = <figure> nu avec l'image dedans (8 déc. : asmedia.epimg.net/les/…) ; écarte avatars des
 # rédacteurs (<figure class="ev-au-photo">) et vignettes d'articles liés (<figure><a href>), prises à tort pour Arsenal
-PHOTO = re.compile(r'<figure>\s*<img[^>]+src="(https://(?:img\.)?asmedia\.epimg\.net/[^"]+)"')
+PHOTO = re.compile(r'<figure>\s*(<img[^>]+src="(https://(?:img\.)?asmedia\.epimg\.net/[^"]+)"[^>]*>)')
 
 
 def lire_direct(url, lire=None):
@@ -153,12 +153,18 @@ def lire_direct(url, lire=None):
     return entrees_direct(page)
 
 
-def photos_direct(page, depuis):
-    """Photos de la séance postées dans le direct écrit d'AS (sans les avatars des rédacteurs), les plus récentes d'abord."""
+def photos_direct(page, depuis, orateur=""):
+    """Photo d'un tweet (règle du 8 déc.) : photos de la séance postées dans le direct écrit d'AS dont la légende nomme
+    l'orateur, les plus récentes d'abord ; sinon l'image principale de la page ; sinon rien (jamais un autre orateur)."""
+    nom = (plat(orateur).split() or [None])[-1]  # « José Mourinho » -> « mourinho »
     photos = [html.unescape(u) for _, ms, bloc in UNITE.findall(page)
               if datetime.fromtimestamp(int(ms) / 1000, timezone.utc).replace(tzinfo=None) >= depuis
-              for u in PHOTO.findall(bloc.split('<div class="ev-foo')[0]) if "author-service" not in u]
-    return list(dict.fromkeys(reversed(photos)))
+              for img, u in PHOTO.findall(bloc.split('<div class="ev-foo')[0])
+              if nom and nom in plat(html.unescape((re.search(r'alt="([^"]*)"', img) or [0, ""])[1]))]
+    if not photos and page:
+        from generer_site import photo_principale
+        photos = [photo_principale(page)[0]]
+    return [u for u in dict.fromkeys(reversed(photos)) if u]
 
 
 def page_de_conference(page):
@@ -622,10 +628,11 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
             print(f"{horloge():%H:%M:%S} doublon écarté ({m[3]}) : {rep['reponse'][:80]}")
             return False
         texte = traduire(rep, [r["tweet"] for r in registre])
-        photos = [p for u, j in directs.items() if j == "AS" for p in photos_direct(PAGES.get(u, ""), debut - FRAIS)]
+        pages_as = [PAGES.get(u, "") for u, j in directs.items() if j == "AS"]
         if not registre and not session.get("annonce"):  # tweet de début de la conférence (demande du 1er déc.)
             session["annonce"] = True
-            poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
+            poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), [p for pg in pages_as for p in photos_direct(pg, debut - FRAIS)][:1])
+        photos = [p for pg in pages_as for p in photos_direct(pg, debut - FRAIS, rep.get("orateur") or "")]
         post = poster(f"مؤتمر {rep.get('question', '')[:60]}", texte, photos[len(registre) % len(photos):][:1] if photos else [])
         entree = {"cle": cle_reponse(rep["reponse"]), "orateur": rep.get("orateur") or "", "question": rep.get("question") or "",
                   "reponse": rep["reponse"][:3000], "tweet": texte, "origine": m[3], "journal": m[5], "url": m[4],

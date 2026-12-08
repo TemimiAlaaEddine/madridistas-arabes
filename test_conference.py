@@ -427,12 +427,18 @@ with tempfile.TemporaryDirectory() as _arch:
         c.ARCHIVE = vrai_archive
 print("OK pages archivées")
 
-# photos du direct d'AS (balisage réel du 8 déc., Arsenal) : seule la photo postée est gardée
+# photo des tweets (balisage réel du 8 déc., Arsenal) : photo de l'orateur postée dans le direct, sinon image principale
+# de la page, jamais un autre orateur, ni avatar de rédacteur, ni vignette d'article lié
 _unite = '<div id="%s" data-sort-time="1796749493000" class="ev-unit">%s</div>'
-_page = (_unite % ("a" * 32, '<figure><img alt="Cucurella" src="https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"></figure>')
-         + _unite % ("b" * 32, '<figure><a target="_blank" href="https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/">'
-                     '<img src="https://img.asmedia.epimg.net/resizer/v2/NHRD.jpg?auth=1" alt="Vuelve Zubimendi"></a></figure>'
+_page = ('<meta property="og:image" content="https://img.asmedia.epimg.net/resizer/v2/U346.jpg?auth=3&amp;width=1472">'
+         + _unite % ("a" * 32, '<figure><img alt="Cucurella" src="https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"></figure>')
+         + _unite % ("b" * 32, '<figure><a target="_blank" href="https://as.com/futbol/champions/lo-que-ha-hecho-mourinho-f202612-n/">'
+                     '<img src="https://img.asmedia.epimg.net/resizer/v2/LXCK.jpg?auth=1" alt="Lo que ha hecho Mourinho"></a></figure>'
                      '<div class="ev-au"><figure class="ev-au-photo"><img class="ev-au-img" '
                      'src="https://img.asmedia.epimg.net/resizer/v2/VR4M.jpeg?auth=2" alt="Pablo Montaño"></figure></div>'))
-assert c.photos_direct(_page, datetime(2026, 12, 8)) == ["https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"], c.photos_direct(_page, datetime(2026, 12, 8))
+_jour, _og = datetime(2026, 12, 8), ["https://img.asmedia.epimg.net/resizer/v2/U346.jpg?auth=3&width=1472"]
+assert c.photos_direct(_page, _jour, "Marc Cucurella") == ["https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"]
+assert c.photos_direct(_page, _jour, "José Mourinho") == _og, c.photos_direct(_page, _jour, "José Mourinho")
+assert c.photos_direct(_page, _jour) == _og
+assert c.photos_direct("", _jour, "José Mourinho") == []
 print("OK photos du direct")
