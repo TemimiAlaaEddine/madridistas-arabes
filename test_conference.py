@@ -362,9 +362,7 @@ try:
         con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))
         con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-12-08T18:00:00')", (i, tw))
     envois = []
-    vrais_t = (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste, t.visuel_onze,
-               t.visuel_tirage)
-    t.visuel_liste = t.visuel_onze = t.visuel_tirage = lambda con: None
+    vrais_t = (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image)
     t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i: ("a.jpg", b"")), (lambda n, b: "m")
     t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
     t.reglage = lambda cle: "k"
@@ -383,8 +381,7 @@ try:
         t.vers_typefully(con, {}, None)
         assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 3, 4, 5}, "parties après"
     finally:
-        (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image, t.visuel_liste, t.visuel_onze,
-         t.visuel_tirage) = vrais_t
+        (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image) = vrais_t
     print("OK passage principal")
 finally:
     (calendrier.FICHIER, calendrier.lire_direct, calendrier.direct_actif, c.ETAT, c.declarations, c.appeler_claude,

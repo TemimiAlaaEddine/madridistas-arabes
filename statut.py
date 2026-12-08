@@ -1157,12 +1157,6 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     avant.append(etape("ok", "Liste des convoqués", f"publiée le {hm(liste[0][0])}") if liste
                  else etape("avenir", "Liste des convoqués", "cherchée dans les 72 h avant le match") if avenir
                  else etape("rate", "Liste des convoqués", "pas publiée", "La publier à la main depuis la page du club, si elle compte encore.", club_conv))
-    visuel = lignes(con, "SELECT envoye FROM visuels_convocation WHERE typefully != 'avant' AND envoye >= ? AND envoye < ?",
-                    iso(k - timedelta(hours=72)), iso(k))
-    avant.append(etape("ok", "Visuel du club (convoqués)", f"publié le {hm(datetime.fromisoformat(visuel[0][0]))}") if visuel
-                 else etape("avenir", "Visuel du club (convoqués)", "dès que le club le publie sur X") if avenir
-                 else etape("rate", "Visuel du club (convoqués)", "pas publié", "Le reposter à la main depuis le compte X du club.",
-                            ("Compte X du club", "https://x.com/realmadrid")))
     compos = envois(con, "التشكيلة المتوقعة", k - timedelta(hours=48), k)
     avant.append(etape("ok", "Compositions probables", ", ".join(dict.fromkeys(j for _, j in compos))) if compos
                  else etape("avenir" if avenir else "sans", "Compositions probables", "Marca et AS, dès leur publication" if avenir else "aucune"))

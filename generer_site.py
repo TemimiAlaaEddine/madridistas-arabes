@@ -879,12 +879,6 @@ def traiter_lot(lot):
         motif = "page du club encore en cours de rédaction" if it.get("officiel") else "page refusée"
         print(f"  {motif}, nouvel essai au prochain passage : {journal(it)} | {it['titre'][:80]}")
     lot = [it for it in lot if it not in reportes]
-    annonces = [it for it in lot if it.get("officiel") and threads.ANNONCE_TIRAGE in it["lien"]]
-    if annonces:  # heure du tirage, lue dans la page en espagnol : le visuel du club est cherché à partir d'elle
-        con = connexion()
-        for it in annonces:
-            print(f"  heure du tirage annoncée par le club : {threads.noter_heure_tirage(con, it['texte'], it.get('publie'))} UTC")
-        con.close()
     plan = [it for it in reportes if it.get("plan")]  # sortie de la salle d'attente : sans ça, perdue (déjà vue par la collecte)
     if plan:
         import selection

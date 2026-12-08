@@ -163,8 +163,6 @@ print("OK directs et doublons d'opinion")
 import sqlite3
 import threads as t
 TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remplacent sans la remettre
-VISUEL, t.visuel_convocation = t.visuel_convocation, lambda depuis, mots=None: None  # pas de lecture du fil X du club pendant les tests
-FENETRE_ONZE, t.fenetre_onze = t.fenetre_onze, lambda: None  # ni de recherche du onze, quelle que soit l'heure du test
 import onze as _onze
 _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
 import cartes as _cartes
@@ -801,7 +799,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert not t.quota_typefully_bas()
     finally:
         t.CONFIG["typefully_reserve"], t.typefully_api = 0, avant
-    # liste des convoqués : 2 posts, la liste en texte seul tout de suite, puis le visuel du club dès qu'il sort
+    # liste des convoqués sans carte maison : le texte part seul, tout de suite
     noms = "▪️ الحراس: " + "، ".join(f"لاعب{i}" for i in range(23))
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن",
@@ -809,37 +807,9 @@ with tempfile.TemporaryDirectory() as tmp:
                   [{"lien": "https://as.com/11", "titre": "T11", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/11'").fetchone()[0]
     appels[:] = []
-    t.telecharger_image = lambda url, i: (url, b"jpg")
-    image = "https://pbs.twimg.com/media/convocados.jpg?name=orig"
-    try:
-        fenetre, t.fenetre_convocation = t.fenetre_convocation, lambda: t.maintenant() - t.timedelta(hours=1)
-        con.execute("DROP TABLE IF EXISTS verif_convocation")  # pas de vérification récente
-        t.visuel_convocation = lambda depuis, mots=None: ("111", image)  # le club a publié : le visuel part d'abord, puis la liste en texte seul
-        assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1 and len(appels) == 2
-        assert appels[0]["platforms"]["x"]["posts"][0] == {"text": "📋 قائمة ريال مدريد\n\n#ريال_مدريد", "media_ids": [image]}
-        assert appels[0]["publish_at"] == "now" and "media_ids" not in appels[1]["platforms"]["x"]["posts"][0]
-        t.vers_typefully(con, {}, Path(tmp))
-        assert len(appels) == 2  # une seule fois par post du club
-        # une vérification par quart d'heure ; X refuse (429) : rien, nouvel essai au quart d'heure suivant
-        lus_x = []
-        def refus(depuis, mots=None):
-            lus_x.append(1)
-            raise OSError("HTTP Error 429")
-        t.visuel_convocation = refus
-        con.execute("DELETE FROM visuels_convocation")  # nouveau match : rien de publié dans sa fenêtre
-        con.execute("DELETE FROM verif_convocation")
-        t.vers_typefully(con, {}, Path(tmp))
-        assert lus_x == [1] and len(appels) == 2  # refus : rien de publié
-        t.vers_typefully(con, {}, Path(tmp))
-        assert lus_x == [1]  # passage suivant, moins de 14 min après : aucune vérification
-        con.execute("UPDATE verif_convocation SET dernier = '2026-01-01T00:00:00'")
-        t.visuel_convocation = lambda depuis, mots=None: lus_x.append(1) or ("222", image)
-        t.vers_typefully(con, {}, Path(tmp))
-        assert lus_x == [1, 1] and len(appels) == 3  # quart d'heure suivant : X répond, visuel publié
-    finally:
-        t.visuel_convocation, t.fenetre_convocation = (lambda depuis, mots=None: None), fenetre
-    # composition officielle : le texte attend l'image du terrain (positions confirmées) et part avec elle ; le visuel du onze
-    # du club part dans son propre post
+    assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1 and len(appels) == 1
+    assert "media_ids" not in appels[0]["platforms"]["x"]["posts"][0]
+    # composition officielle : le texte attend la carte du terrain (positions confirmées) et part avec elle
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن",
                     "tweet": "📋 التشكيلة | ريال مدريد أمام سيلتا\n\n▪️ الحارس: كورتوا\n\n#ريال_مدريد"}],
@@ -847,11 +817,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info", "image": "https://x.jpg"}], db)
     aid = con.execute("SELECT id FROM articles WHERE titre_original = 'T13' OR lien LIKE '%alineacion'").fetchone()[0]
     appels[:] = []
-    image = "https://pbs.twimg.com/media/once.jpg?name=orig"
-    vus = []
     try:
-        t.fenetre_onze = lambda: t.maintenant() - t.timedelta(minutes=10)
-        t.visuel_convocation = lambda depuis, mots=None: vus.append(mots) or ("333", image)
         _onze.attendre = lambda *a: True  # match dans moins de 3 h, positions pas confirmées : le texte attend
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
         assert not [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
@@ -859,16 +825,11 @@ with tempfile.TemporaryDirectory() as tmp:
         terrain.write_bytes(b"png")
         _onze.image = lambda dossier=None, utc=None: terrain
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
-        onze = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة الرسمية")]
         texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
-        assert len(onze) == 1 and onze[0]["platforms"]["x"]["posts"][0]["media_ids"] == [image] and t.ONZE in vus
         assert len(texte) == 1 and texte[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["onze-x.png"]  # avec l'image du terrain
-        t.vers_typefully(con, {}, Path(tmp))
-        assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة الرسمية")]) == 1  # une fois par match
     finally:
-        t.visuel_convocation, t.fenetre_onze = (lambda depuis, mots=None: None), (lambda: None)
         _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)
-    # tirage (5 déc.) : « 🚨 » en texte seul tout de suite, sans la photo du site, puis le visuel « rival » de @realmadrid à part
+    # tirage (8 déc.) : « 🚨 » en texte seul tout de suite, puis la carte maison toujours en 2e post, une fois par tirage
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القرعة", "texte": "ن",
                     "tweet": "🚨 عاجل | ريال مدريد | ريال أبيلا منافس ريال مدريد في كأس الملك\n\n#ريال_مدريد"}],
@@ -876,38 +837,20 @@ with tempfile.TemporaryDirectory() as tmp:
                     "titre": "T14", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info",
                     "image": "https://site.jpg"}], db)
     appels[:] = []
-    vus = []
-    try:
-        t.visuel_convocation = lambda depuis, mots=None: vus.append(mots) or ("444", "https://pbs.twimg.com/media/tirage.jpg?name=orig")
-        t.vers_typefully(con, {}, Path(tmp))
-        texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🚨")]
-        assert len(texte) == 1 and "media_ids" not in texte[0]["platforms"]["x"]["posts"][0], appels
-        assert t.fenetre_tirage(con) is not None
-        _envoi = t.datetime.fromisoformat(con.execute("SELECT max(envoye) FROM posts WHERE tweet LIKE '🚨%'").fetchone()[0])
-        assert t.fenetre_tirage(con) == _envoi - t.timedelta(hours=1)  # heure du tirage inconnue : 1 h avant notre post
-        con.execute("INSERT INTO heures_tirage VALUES (?)", ((_envoi - t.timedelta(minutes=30)).isoformat(timespec="seconds"),))
-        con.execute("INSERT INTO heures_tirage VALUES (?)", ((_envoi + t.timedelta(hours=20)).isoformat(timespec="seconds"),))
-        assert t.fenetre_tirage(con) == (_envoi - t.timedelta(minutes=30)).replace(microsecond=0)  # annoncée par le club : à partir d'elle
-        t.vers_typefully(con, {}, Path(tmp))
-        visuel = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]
-        assert len(visuel) == 1 and ("rival",) in vus
-        t.vers_typefully(con, {}, Path(tmp))
-        assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]) == 1  # une fois par tirage
-    finally:
-        t.visuel_convocation = lambda depuis, mots=None: None
-    # carte maison du tirage (8 déc.) : le visuel du club ne sort pas, la carte part à sa place, une fois par tirage
-    con.execute("DELETE FROM visuels_tirage")  # nouveau tirage
-    con.execute("DELETE FROM verif_convocation")
+    tirages = lambda: [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🚨")]
+    cartes_t = lambda: [c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]
+    t.vers_typefully(con, {}, Path(tmp))
+    assert len(tirages()) == 1 and "media_ids" not in tirages()[0]["platforms"]["x"]["posts"][0], appels
     carte_t = Path(tmp) / "tirage-x.png"
     carte_t.write_bytes(b"png")
     try:
         _cartes.image_tirage = lambda tweet, dossier, utc=None: carte_t
-        t.vers_typefully(con, {}, Path(tmp))
-        cartes_t = [c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]
-        assert len(cartes_t) == 1 and cartes_t[0]["platforms"]["x"]["posts"][0]["text"].startswith("🆚")
         con.execute("DELETE FROM verif_convocation")
         t.vers_typefully(con, {}, Path(tmp))
-        assert len([c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]) == 1  # une fois
+        assert len(cartes_t()) == 1 and cartes_t()[0]["platforms"]["x"]["posts"][0]["text"] == t.TEXTE_TIRAGE, appels
+        con.execute("DELETE FROM verif_convocation")
+        t.vers_typefully(con, {}, Path(tmp))
+        assert len(cartes_t()) == 1 and len(tirages()) == 1  # une fois par tirage
     finally:
         _cartes.image_tirage = lambda *a, **k: None
     # liste des convoqués avec sa carte maison (option A, 8 déc.) : la carte part avec le texte, par Typefully
@@ -929,39 +872,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert vus_l == ["https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x"]
     finally:
         _cartes.image_liste = lambda *a, **k: None
-    _annonce = "El sorteo se celebrará en la sede de la RFEF a partir de las 13:00 h (en directo por Realmadrid TV)."
-    assert t.heure_tirage(_annonce, "2026-12-04T01:00:00") == t.datetime(2026, 12, 4, 12, 0)  # 13:00 à Madrid en hiver
-    assert t.heure_tirage(_annonce, "2026-07-04T06:00:00") == t.datetime(2026, 7, 4, 11, 0)  # heure d'été
-    assert t.heure_tirage("sorteo esta tarde", "2026-12-04T01:00:00") is None and t.heure_tirage(_annonce, None) is None
-    assert t.du_mot("🆚 Nuestro rival será el @RealAvilaCF.", ("rival",))  # post du club, 4 déc.
-    assert not t.du_mot("🤝 ¡Nuestros posibles rivales para los dieciseisavos de la Copa del Rey!", ("rival",))  # avant le tirage
-    assert t.du_mot("📋✅ ¡Nuestro XI inicial!\n🆚 \n@RealSociedad\n\n👉 \n@UnicajaBanco", t.ONZE)  # post du club, 2 déc.
-    assert t.du_mot("✅ ¡NUESTRO ONCE! 🆚 @RCCelta", t.ONZE) and t.du_mot("📋 Alineación", t.ONZE)
-    assert not t.du_mot("¡Nuestros convocados!", t.ONZE) and not t.du_mot("Oncenario", t.ONZE)
     con.close()
 print("OK Typefully")
-
-# fenêtre de la convocation : 72 h avant le coup d'envoi, jamais avant la fin du match précédent
-with tempfile.TemporaryDirectory() as tmp:
-    import calendrier as _cal_conv
-    fichier_conv, _cal_conv.FICHIER = _cal_conv.FICHIER, Path(tmp) / "matchs.json"  # lu par calendrier.lire_matchs
-    try:
-        (Path(tmp) / "matchs.json").write_text(json.dumps([{"debut": "2027-02-04T19:00:00"}, {"debut": "2027-02-08T20:00:00"},
-                                                          {"debut": "2027-02-10T20:00:00"}]), encoding="utf-8")
-        a = lambda iso: (lambda: datetime.fromisoformat(iso))
-        assert t.fenetre_convocation(maintenant=a("2027-02-01T18:00:00")) is None  # plus de 72 h avant (Supercoupe le 4)
-        assert t.fenetre_convocation(maintenant=a("2027-02-02T19:00:00")) == datetime(2027, 2, 1, 19)  # 48 h avant : dans la fenêtre
-        assert t.fenetre_convocation(maintenant=a("2027-02-04T20:00:00")) is None  # match en cours : fenêtre du suivant pas ouverte
-        assert t.fenetre_convocation(maintenant=a("2027-02-05T21:00:00")) == datetime(2027, 2, 5, 20)  # 72 h avant le 8
-        assert t.fenetre_convocation(maintenant=a("2027-02-08T23:00:00")) is None  # moins de 8 h après le match du 8
-        assert t.fenetre_convocation(maintenant=a("2027-02-09T05:00:00")) == datetime(2027, 2, 9, 4)  # 8 h après le coup d'envoi du 8
-        assert FENETRE_ONZE(maintenant=a("2027-02-08T18:39:00")) is None  # 1 h 21 avant
-        assert FENETRE_ONZE(maintenant=a("2027-02-08T18:40:00")) == datetime(2027, 2, 8, 18, 40)  # 1 h 20 avant
-        assert FENETRE_ONZE(maintenant=a("2027-02-08T19:05:00")) == datetime(2027, 2, 8, 18, 40)  # 55 min avant
-        assert FENETRE_ONZE(maintenant=a("2027-02-08T19:06:00")) is None  # 54 min avant : trop tard
-    finally:
-        _cal_conv.FICHIER = fichier_conv
-print("OK fenêtre de la convocation")
 
 # contrôles avant envoi : source, appel à l'engagement, doublon (les threads bloqués ne comptent pas)
 con = sqlite3.connect(":memory:")

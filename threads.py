@@ -128,14 +128,14 @@ def est_liste(tweet):
 
 
 def est_tirage(t, tweet):
-    """Résultat d'un tirage au sort (« 🚨 », choix du 5 déc.) : texte seul tout de suite, puis le visuel de @realmadrid (visuel_tirage)."""
+    """Résultat d'un tirage au sort (« 🚨 », choix du 5 déc.) : texte seul tout de suite, puis la carte maison du tirage en
+    2e post (carte_tirage, choix du 8 déc.)."""
     return tweet.lstrip().startswith("🚨") and bool(TIRAGE.search(plat(" ".join(
         str(t[k] or "") for k in ("titre_original", "chapeau", "lien") if k in t.keys()))))
 
 
 def est_onze(tweet):
-    """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : part avec l'image du terrain (onze.py) ; le visuel du club a
-    son propre post (visuel_onze, choix de l'utilisateur du 4 déc.)."""
+    """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : part avec la carte du terrain (onze.py)."""
     return tweet.lstrip().startswith("📋 التشكيلة")
 
 
@@ -815,36 +815,6 @@ def telecharger_image(url, article_id):
     return f"article-{article_id}.{ext}", contenu
 
 
-FIL_CLUB = "https://syndication.twitter.com/srv/timeline-profile/screen-name/realmadrid"
-
-
-CONVOCADOS = ("convocados",)  # « ¡Nuestros convocados! »
-ONZE = ("once", "alineación", "alineacion", "xi")  # post du onze de @realmadrid (« ¡Nuestro once! », « XI inicial »)
-
-
-def du_mot(texte, mots):
-    return any(re.search(rf"\b{m}\b", (texte or "").lower()) for m in mots)
-
-
-def visuel_convocation(depuis, mots=CONVOCADOS):
-    """(id du post, image) du dernier post de @realmadrid avec un des `mots` (« ¡Nuestros convocados! » par défaut) publié
-    après `depuis` (UTC), sinon None.
-    Lu sur la page publique d'intégration du fil (20 derniers posts, sans compte ni Bright Data, moins d'une seconde) :
-    pas une API officielle, X peut la couper."""
-    page = lire_page(FIL_CLUB)
-    donnees = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
-    if not donnees:
-        raise ValueError("fil du club illisible (page d'intégration de X changée ?)")
-    limite = depuis.replace(tzinfo=timezone.utc)
-    for e in json.loads(donnees.group(1))["props"]["pageProps"]["timeline"]["entries"]:
-        tw = e.get("content", {}).get("tweet", {})
-        medias = tw.get("extended_entities", tw.get("entities", {})).get("media", [])
-        if (du_mot(tw.get("full_text") or tw.get("text"), mots) and medias
-                and datetime.strptime(tw["created_at"], "%a %b %d %H:%M:%S %z %Y") >= limite):
-            return tw["id_str"], medias[0]["media_url_https"] + "?name=orig"
-    return None
-
-
 def images_thread(t):
     """Photo principale puis galerie (séances d'entraînement du club), sans doublon, au plus "max_images_tweet" (20 sur X
     depuis le 12 nov. 2026, essai via Typefully réussi le 18 nov.). Journaux de "sources_couverture" : aucune (La Galerna,
@@ -1073,9 +1043,7 @@ def vers_typefully(con, couvertures, dossier_couv):
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         print("  ! Typefully : TYPEFULLY_API_KEY ou typefully_social_set manquant, dépôt ignoré")
         return 0
-    visuel_liste(con)  # le visuel du club d'abord : il sort avant la liste en texte
-    visuel_onze(con)
-    visuel_tirage(con)
+    carte_tirage(con)
     n, plafond, echec = 0, False, None
     import conference
     # conférence du Real : le direct est seul à publier ses réponses (décision 1 du 6 déc.) ; une réponse partie il y a moins
@@ -1155,7 +1123,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                 textes = [x for x in (tweet, reponse) if x]
 
             def par_typefully():
-                # liste et onze : avec leur carte maison ; le visuel du club a son propre post (visuel_liste, visuel_onze)
+                # liste et onze : avec leur carte maison (sans carte : texte seul) ; tirage : texte seul, sa carte suit (carte_tirage)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
@@ -1172,7 +1140,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                          else "declaration" if tweet.lstrip().startswith("🗣") else "nouvelle" if nouvelle else None)
             urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
-            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (liste et onze avec leur carte maison aussi, sur le disque ; sauf liste sans carte, interview
+            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (liste et onze avec leur carte maison aussi, sur le disque ; sauf tirage et liste ou onze sans carte, interview
             # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
                     urls or tirage or ((est_liste(tweet) or est_onze(tweet)) and not carte) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
@@ -1202,162 +1170,30 @@ def vers_typefully(con, couvertures, dossier_couv):
     return n
 
 
-def fenetre_convocation(heures=72, maintenant=maintenant):
-    """Début de la fenêtre où le club peut publier la convocation du prochain match de matchs.json : 72 h avant le coup
-    d'envoi (Supercoupe à l'étranger : liste publiée avant le voyage, environ 48 h avant), jamais avant la fin du match
-    précédent (coup d'envoi + 8 h, choix de l'utilisateur du 24 nov.). None hors fenêtre."""
-    from calendrier import lire_matchs
-    try:
-        debuts = sorted(datetime.fromisoformat(m["debut"]) for m in lire_matchs())
-    except (OSError, ValueError, KeyError):
-        return None
-    now = maintenant()
-    prochain = next((d for d in debuts if d > now), None)
-    if not prochain:
-        return None
-    debut = max([prochain - timedelta(hours=heures)] + [d + timedelta(hours=8) for d in debuts if d < prochain])
-    return debut if now >= debut else None
-
-
-def fenetre_onze(maintenant=maintenant):
-    """Début de la recherche du visuel du onze : de 1 h 20 à 55 min avant le coup d'envoi d'un match de matchs.json (le club
-    le publie vers 1 h avant ; choix de l'utilisateur du 4 déc.). None hors fenêtre."""
-    from calendrier import lire_matchs
-    try:
-        debuts = [datetime.fromisoformat(m["debut"]) for m in lire_matchs()]
-    except (OSError, ValueError, KeyError):
-        return None
-    now = maintenant()
-    return next((d - timedelta(minutes=80) for d in debuts if d - timedelta(minutes=80) <= now <= d - timedelta(minutes=55)), None)
-
-
-def visuel_club(con, table, cle, debut, mots, texte, categorie, minutes):
-    """Post du visuel d'un post de @realmadrid (image du dernier post avec un des `mots`, publié après `debut`) avec la ligne
-    `texte`, une fois par match (table `table`). Une vérification toutes les `minutes` au plus (0 : à chaque passage) : la page
-    d'intégration de X (gratuite) ; refusée, rien jusqu'à la vérification suivante."""
-    con.execute(f"CREATE TABLE IF NOT EXISTS {table} (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
-    if not debut or con.execute(f"SELECT 1 FROM {table} WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
-        return  # hors fenêtre, ou visuel de ce match déjà publié
-    con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
-    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = ?", (cle,)).fetchone()
-    if minutes and dernier and dernier[0] > (maintenant() - timedelta(minutes=minutes)).isoformat():
-        return
-    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES (?, ?)", (cle, maintenant().isoformat(timespec="seconds")))
-    con.commit()
-    try:
-        trouve = visuel_convocation(debut, mots)
-    except (OSError, ValueError, KeyError) as err:  # refus de X (429) ou page changée : vérification suivante
-        # pas de secours par le Web Scraper de Bright Data : payant, hors offre gratuite (452 lancements, compte à découvert le 8 déc.)
-        print(f"  ! visuel du club ({cle}) : page d'intégration de X refusée ({err}), nouvel essai à la vérification suivante")
-        return
-    if not trouve or con.execute(f"SELECT 1 FROM {table} WHERE tweet_id = ?", (trouve[0],)).fetchone():
-        return
-
-    def par_typefully():
-        media = typefully_image(*telecharger_image(trouve[1], f"{cle}-{trouve[0]}"))
-        if not media:  # image pas prête chez Typefully : sans elle, ce post n'a pas lieu d'être
-            raise ValueError("image pas prête")
-        return typefully_api("drafts", {"draft_title": f"{texte.splitlines()[0]} (visuel du club)", "publish_at": "now",
-                                        "platforms": {"x": {"enabled": True, "posts": [{"text": texte, "media_ids": [media]}]}}})
-    try:
-        ident = publier_x(categorie, texte, [trouve[1]], par_typefully, con)
-    except (OSError, KeyError, ValueError) as err:  # repris au passage suivant
-        print(f"  ! Typefully : visuel du club ({cle}) non envoyé ({err})")
-        return
-    con.execute(f"INSERT INTO {table} VALUES (?, ?, ?)", (trouve[0], ident, maintenant().isoformat(timespec="seconds")))
-    con.commit()
-    print(f"  Typefully : visuel du club ({cle}) publié")
-
-
-def visuel_liste(con):
-    """Visuel « convocados » de @realmadrid avec une ligne, publié dès que le club le sort, une fois par match ; la liste en
-    texte a son propre post (« 📝 القائمة »). Une vérification par quart d'heure (quelques minutes de retard ne gênent pas,
-    choix de l'utilisateur du 24 nov. ; 14 min et non 15 : les passages dérivent de quelques secondes)."""
-    con.execute("DROP TABLE IF EXISTS convocations")  # ancienne version (recherche par Bright Data, 23 nov.)
-    con.execute("DROP TABLE IF EXISTS secours_convocation")
-    con.execute("DROP TABLE IF EXISTS pause_x")  # versions du 24 nov. matin
-    visuel_club(con, "visuels_convocation", "visuel", fenetre_convocation(), CONVOCADOS, "📋 قائمة ريال مدريد\n\n#ريال_مدريد", "liste", 14)
-
-
-def visuel_onze(con):
-    """Visuel du onze de @realmadrid avec une ligne, une fois par match ; la composition en texte a son propre post
-    (« 📋 التشكيلة »). Vérifié à chaque passage de sa fenêtre courte (fenetre_onze) : le visuel ne doit pas arriver en retard."""
-    visuel_club(con, "visuels_onze", "onze", fenetre_onze(), ONZE, "📋 التشكيلة الرسمية لريال مدريد\n\n#ريال_مدريد", "compo", 0)
-
-
-ANNONCE_TIRAGE = "/el-real-madrid-conocera-"  # annonce du club le matin du tirage (« a partir de las 13:00 h », 4 déc.)
-
-
-def heure_tirage(texte, publie):
-    """Début du tirage en UTC, lu dans l'annonce du club (« a partir de las 13:00 h » : heure de Madrid, le jour de
-    l'annonce), ou None."""
-    m = re.search(r"\b([01]?\d|2[0-3])[:.]([0-5]\d) ?h\b", texte or "")
-    if not m or not publie:
-        return None
-    utc = datetime.fromisoformat(publie).replace(tzinfo=None)
-    decalage = heure_madrid(utc) - utc  # heure de Madrid -> UTC (sans tzdata sous Windows)
-    return heure_madrid(utc).replace(hour=int(m[1]), minute=int(m[2]), second=0, microsecond=0) - decalage
-
-
-def noter_heure_tirage(con, texte, publie):
-    """Garde l'heure du tirage annoncée par le club : le visuel du club est cherché à partir d'elle (fenetre_tirage)."""
-    debut = heure_tirage(texte, publie)
-    con.execute("CREATE TABLE IF NOT EXISTS heures_tirage (debut TEXT PRIMARY KEY)")
-    if debut:
-        con.execute("INSERT OR IGNORE INTO heures_tirage VALUES (?)", (debut.isoformat(timespec="seconds"),))
-        con.commit()
-    return debut
-
-
-def fenetre_tirage(con, maintenant=maintenant):
-    """Début de la recherche du visuel du tirage, tant que le post « 🚨 » du tirage a moins de 2 h : l'heure du tirage
-    annoncée par le club le matin (13:00 à Madrid, visuel du club à 13:26, le 4 déc.), sinon 1 h avant notre post (le club
-    le sort souvent avant nous : 12:26 contre 12:30 pour sa page). Une heure annoncée après notre post (autre jour) est
-    ignorée. None sans post du tirage."""
-    depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
-    lignes = con.execute("SELECT p.envoye, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
-                         " WHERE p.statut IN ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)).fetchall()
-    envoi = next((r["envoye"] for r in lignes if est_tirage(r, r["tweet"])), None)
-    if not envoi:
-        return None
-    envoi = datetime.fromisoformat(envoi)
-    con.execute("CREATE TABLE IF NOT EXISTS heures_tirage (debut TEXT PRIMARY KEY)")
-    debut = con.execute("SELECT max(debut) FROM heures_tirage WHERE debut BETWEEN ? AND ?",
-                        ((envoi - timedelta(hours=12)).isoformat(timespec="seconds"), envoi.isoformat(timespec="seconds"))).fetchone()[0]
-    return datetime.fromisoformat(debut) if debut else envoi - timedelta(hours=1)
-
-
 TEXTE_TIRAGE = "🆚 منافس ريال مدريد في القرعة\n\n#ريال_مدريد"
 
 
-def visuel_tirage(con):
-    """Visuel du tirage de @realmadrid (« 🆚 Nuestro rival será el @RealAvilaCF », 4 déc.) avec une ligne, après le post
-    « 🚨 » en texte seul (choix de l'utilisateur du 5 déc.). Une vérification par 10 min ; X refuse ou rien encore : la carte
-    maison du tirage à sa place (carte_tirage)."""
-    debut = fenetre_tirage(con)
-    visuel_club(con, "visuels_tirage", "tirage", debut, ("rival",), TEXTE_TIRAGE, "nouvelle", 10)
-    carte_tirage(con, debut)
-
-
-def carte_tirage(con, debut):
-    """Carte maison du tirage (cartes.image_tirage), en 2e post après « 🚨 », une fois par tirage, quand le visuel du club
-    n'est pas sorti : une tentative par 10 min (l'adversaire doit être au calendrier FotMob du Real pour son blason)."""
+def carte_tirage(con):
+    """Carte maison du tirage (cartes.image_tirage) en 2e post après le tweet « 🚨 », toujours (choix du 8 déc.), une fois
+    par tirage, tant que le « 🚨 » a moins de 2 h ; une tentative par 10 min (l'adversaire doit être au calendrier FotMob du
+    Real pour son blason)."""
     con.execute("CREATE TABLE IF NOT EXISTS visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
-    if not debut or con.execute("SELECT 1 FROM visuels_tirage WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
+    depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
+    r = next((r for r in con.execute(
+        "SELECT p.article_id AS aid, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id WHERE p.statut IN"
+        " ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)) if est_tirage(r, r["tweet"])), None)
+    cle = r and f"carte-{r['aid']}"
+    if not r or con.execute("SELECT 1 FROM visuels_tirage WHERE tweet_id = ?", (cle,)).fetchone():
         return
     dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = 'carte_tirage'").fetchone()
     if dernier and dernier[0] > (maintenant() - timedelta(minutes=10)).isoformat():
         return
     con.execute("INSERT OR REPLACE INTO verif_convocation VALUES ('carte_tirage', ?)", (maintenant().isoformat(timespec="seconds"),))
     con.commit()
-    depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
-    tweet = next((r["tweet"] for r in con.execute(
-        "SELECT p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id WHERE p.statut IN ('immédiat', 'file')"
-        " AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)) if est_tirage(r, r["tweet"])), None)
     import tempfile
     import cartes
-    png = tweet and cartes.image_tirage(tweet, tempfile.gettempdir())
+    png = cartes.image_tirage(r["tweet"], tempfile.gettempdir())
     if not png:
         return
     try:
@@ -1369,7 +1205,7 @@ def carte_tirage(con, debut):
     except (OSError, KeyError, ValueError) as err:  # repris à la tentative suivante
         print(f"  ! Typefully : carte du tirage non envoyée ({err})")
         return
-    con.execute("INSERT INTO visuels_tirage VALUES (?, ?, ?)", (f"carte-{debut.isoformat()}", str(ident), maintenant().isoformat(timespec="seconds")))
+    con.execute("INSERT INTO visuels_tirage VALUES (?, ?, ?)", (cle, str(ident), maintenant().isoformat(timespec="seconds")))
     con.commit()
     print("  Typefully : carte du tirage publiée")
 

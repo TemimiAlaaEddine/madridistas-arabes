@@ -175,7 +175,6 @@ import json
 c10 = sqlite3.connect(":memory:")
 c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT)")
 c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
-c10.execute("CREATE TABLE visuels_convocation (tweet_id TEXT, typefully TEXT, envoye TEXT)")
 c10.execute("CREATE TABLE decisions (lien TEXT, motif TEXT)")  # AS : adversaire repéré par le motif du tri, pas par le lien
 c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'information (importance 2, intérêt 2) · déclaration de l''adversaire (Alavés)')")
 for i, (journal, lien, date, tweet, envoye) in enumerate([
@@ -186,7 +185,6 @@ for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "🗣️ بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
     c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?)", (i, journal, lien, date))
     c10.execute("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, tweet, date, envoye))
-c10.execute("INSERT INTO visuels_convocation VALUES ('1', '2', '2026-11-27T12:51:44')")
 _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
 _sessions = [{"journal": "Marca", "debut": "2026-11-28T22:10:00", "tweets": ["a", "b"], "fini": True}]
@@ -195,7 +193,7 @@ _suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "re
 _c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)
 _etat = {x["nom"]: (x["etat"], x["detail"]) for p in ("avant", "pendant", "apres") for x in _c[p]}
 assert _c["match"] == "Real Madrid vs Alavés" and _c["quand"] == "samedi 28/11 à 21:00", _c
-assert _etat["Liste des convoqués"][0] == "ok" and _etat["Visuel du club (convoqués)"][0] == "ok"
+assert _etat["Liste des convoqués"][0] == "ok" and "Visuel du club (convoqués)" not in _etat
 assert _etat["Compositions probables"] == ("sans", "aucune") and _etat["Conférence d'avant-match"][0] == "sans"
 assert _etat["Direct du match"] == ("ok", "7 tweets : 2 buts, 1 carton rouge, 1 décision VAR, 2 changements"), _etat["Direct du match"]
 assert _etat["Fin du match"] == ("ok", "à 22:55")
