@@ -266,9 +266,9 @@ assert 'id="match"' in _html and 'id="agenda"' in _html and "Real Sociedad vs Re
 
 # 11. coûts : tuile Bright Data (compteur officiel) et appels à Claude (compteur du projet, écrit à la fin du programme)
 import commun
-_t = s.tuile_bright_data((12, 600, 5000, 0.9), datetime(2026, 11, 15, 12, 0))
-assert _t["valeur"] == "600/5000" and "aujourd'hui : 12" in _t["comparaison"] and "~1200 en fin de mois (24 %)" in _t["comparaison"], _t
-assert s.tuile_bright_data((0, 4200, 5000, 6.0), datetime(2026, 11, 28, 12, 0))["repere"] == "surveiller"
+_t = s.tuile_bright_data((12, 600, 5000), datetime(2026, 11, 15, 12, 0))
+assert _t["valeur"] == "600/5000" and "aujourd'hui : 12" in _t["comparaison"] and "~1200 en fin de mois (24 %)" in _t["comparaison"] and "$" not in _t["comparaison"], _t
+assert s.tuile_bright_data((0, 4200, 5000), datetime(2026, 11, 28, 12, 0))["repere"] == "surveiller"
 assert s.tuile_bright_data(None, datetime(2026, 11, 28))["valeur"] == "donnée indisponible"
 with tempfile.TemporaryDirectory() as tmp:
     base = Path(tmp) / "a.db"

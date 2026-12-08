@@ -224,7 +224,7 @@ def quota_bright_ok():
     if not _quota_bright:
         try:
             from match import usage_bright_data
-            _, mois, quota, _ = usage_bright_data()
+            _, mois, quota = usage_bright_data()
             now = datetime.now(timezone.utc)
             _quota_bright.append(mois / now.day * calendar.monthrange(now.year, now.month)[1] < 0.8 * quota)
         except Exception as err:  # noqa: BLE001 - compteur illisible : la relecture reste permise, la régie le signale

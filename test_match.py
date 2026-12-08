@@ -1,5 +1,6 @@
 """Vérification rapide, sans réseau : python test_match.py"""
 import match as m
+import json
 
 calendrier = ("fixtureMatches: [[1994027,1,'07-11-26','20:00',55,'Valencia',0,52,'Real Madrid',0,'0 : 3','0 : 2',1,1,'FT'],"
               "[1994044,1,'22-11-26','21:00',52,'Real Madrid',0,839,'Villarreal',0,'vs','',0,0,'']]")
@@ -133,15 +134,21 @@ assert ("attaque", "droite", 0, 1) in bascules.duels_zones(_duels, 62, 0, 10, mi
 assert bascules.face_a_face(_duels) == [(1, 9, 3, 1)], bascules.face_a_face(_duels)
 print("OK duels")
 
-# Quota Bright Data : compteur officiel de l'API (mois en cours), alerte au-delà de 80 % du quota de config.json
+# Quota Bright Data : compteur officiel de l'API, pot commun du compte (zones Web Unlocker et SERP, pas le navigateur), alerte au-delà de 80 %
 _vrai_run = m.subprocess.run
-_rep = lambda n: _sp.CompletedProcess([], 0, ('{"hl_x": {"back_m0": {"cost": 0.15, "reqs_unblocker": %d}, "back_d0": {}}}' % n).encode())
-m.subprocess.run, m.CONFIG = (lambda *a, **k: _rep(101)), {**m.CONFIG, "brightdata_quota_mois": 5000}
-assert m.quota_bright_data() == (101, 5000, 0.15) and "ALERTE" not in m.ligne_quota() and "(2 %)" in m.ligne_quota()
-m.subprocess.run = lambda *a, **k: _rep(4100)
+def _api(mois, jour=0):
+    zones = b'[{"name": "mcp_unlocker", "type": "unblocker"}, {"name": "mcp_serp", "type": "serp"}, {"name": "mcp_browser", "type": "browser_api"}]'
+    couts = {"mcp_unlocker": {"back_m0": {"cost": 0.15, "reqs_unblocker": mois - 1}, "back_d0": {"reqs_unblocker": jour}},
+             "mcp_serp": {"back_m0": {"reqs_serp": 1}}, "mcp_browser": {"back_m0": {"reqs_unblocker": 999}}}
+    def run(cmd, *a, **k):
+        url = cmd[-1]
+        return _sp.CompletedProcess([], 0, zones if "get_active_zones" in url else json.dumps({"hl_x": couts[url.split("zone=")[1]]}).encode())
+    return run
+m.subprocess.run, m.CONFIG = _api(101), {**m.CONFIG, "brightdata_quota_mois": 5000}
+assert m.quota_bright_data() == (101, 5000) and "ALERTE" not in m.ligne_quota() and "(2 %)" in m.ligne_quota()
+m.subprocess.run = _api(4100)
 assert "ALERTE" in m.ligne_quota(), m.ligne_quota()
-# aujourd'hui (back_d0) en plus du mois, pour la tuile du tableau de bord
-m.subprocess.run = lambda *a, **k: _sp.CompletedProcess([], 0, b'{"z": {"back_m0": {"cost": 0.3, "reqs_unblocker": 210}, "back_d0": {"reqs_unblocker": 12}}}')
-assert m.usage_bright_data() == (12, 210, 5000, 0.3) and m.quota_bright_data() == (210, 5000, 0.3)
+m.subprocess.run = _api(210, 12)  # aujourd'hui (back_d0) en plus du mois, pour la tuile du tableau de bord
+assert m.usage_bright_data() == (12, 210, 5000), m.usage_bright_data()
 m.subprocess.run = _vrai_run
 print("OK quota Bright Data")

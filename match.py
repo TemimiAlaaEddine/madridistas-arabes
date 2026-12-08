@@ -43,25 +43,31 @@ def bright_data(url):
 
 
 def usage_bright_data():
-    """(requêtes d'aujourd'hui, requêtes du mois, quota, coût du mois en $) de la zone mcp_unlocker, d'après l'API de Bright
-    Data (compteur officiel, pas le nôtre : il compte tous les workflows, et aussi les requêtes faites hors du projet). Quota
-    de la clé gratuite : config.json « brightdata_quota_mois »."""
-    reponse = curl("https://api.brightdata.com/zone/cost?zone=mcp_unlocker",
-                   "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
-    zone = next(iter(json.loads(reponse).values()))  # back_m0 : mois en cours, back_d0 : aujourd'hui
-    mois, jour = zone["back_m0"], zone.get("back_d0") or {}
-    return jour.get("reqs_unblocker", 0), mois.get("reqs_unblocker", 0), CONFIG.get("brightdata_quota_mois", 5000), mois.get("cost", 0)
+    """(requêtes d'aujourd'hui, requêtes du mois, quota) de l'offre gratuite de Bright Data, d'après son API (compteur officiel :
+    il compte tous les workflows et les requêtes faites hors du projet). Les 5 000 requêtes par mois (config.json
+    « brightdata_quota_mois ») sont un pot commun au compte : toutes les zones Web Unlocker et SERP comptent, pas seulement
+    mcp_unlocker. Au-delà, sans fonds sur le compte, les requêtes échouent (doc Bright Data) : rien n'est facturé."""
+    requetes = lambda p: (p or {}).get("reqs_unblocker", 0) + (p or {}).get("reqs_serp", 0)
+    entete = ("-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
+    jour = mois = 0
+    for z in json.loads(curl("https://api.brightdata.com/zone/get_active_zones", *entete)):
+        if z.get("type") not in ("unblocker", "serp"):
+            continue
+        cout = next(iter(json.loads(curl(f"https://api.brightdata.com/zone/cost?zone={z['name']}", *entete)).values()))
+        jour += requetes(cout.get("back_d0"))  # aujourd'hui
+        mois += requetes(cout.get("back_m0"))  # mois en cours
+    return jour, mois, CONFIG.get("brightdata_quota_mois", 5000)
 
 
 def quota_bright_data():
-    """(requêtes du mois, quota, coût en $) : voir usage_bright_data."""
+    """(requêtes du mois, quota) : voir usage_bright_data."""
     return usage_bright_data()[1:]
 
 
 def ligne_quota():
-    n, quota, cout = quota_bright_data()
-    alerte = " ALERTE : plus de 80 % du quota" if n >= 0.8 * quota else ""
-    return f"Bright Data (mois en cours) : {n} requêtes sur {quota} ({100 * n / quota:.0f} %), {cout:.2f} $ au tarif public{alerte}"
+    n, quota = quota_bright_data()
+    alerte = " ALERTE : plus de 80 % du quota gratuit, au-delà les requêtes échouent" if n >= 0.8 * quota else ""
+    return f"Bright Data (mois en cours, offre gratuite) : {n} requêtes sur {quota} ({100 * n / quota:.0f} %){alerte}"
 
 
 def sofascore(chemin):

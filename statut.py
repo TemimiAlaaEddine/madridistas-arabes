@@ -594,17 +594,18 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
 
 
 def tuile_bright_data(bright, madrid):
-    """Tuile du quota Bright Data : compteur officiel de l'API (match.usage_bright_data : aujourd'hui, mois, quota, coût),
-    projeté en fin de mois comme celui de Typefully ; le direct du match, les conférences et leurs replis le consomment."""
+    """Tuile du quota gratuit de Bright Data : compteur officiel de l'API (match.usage_bright_data : aujourd'hui, mois, quota,
+    pot commun du compte), projeté en fin de mois comme celui de Typefully ; le direct du match, les conférences et leurs
+    replis le consomment. Rien n'est facturé : au-delà du quota, les requêtes échouent."""
     if not bright:
         return {"nom": "Quota Bright Data", "valeur": "donnée indisponible", "comparaison": "l'API Bright Data n'a pas répondu",
                 "repere": None, "aide": "g-bright", "cle": "bright"}
-    jour, mois, quota, cout = bright
+    jour, mois, quota = bright
     fin_mois = (madrid.replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1)
     projection = round(mois / madrid.day * fin_mois.day) if madrid.day else mois
     pct = round(projection / quota * 100) if quota else 0
     return {"nom": "Quota Bright Data", "valeur": f"{mois}/{quota}",
-            "comparaison": f"aujourd'hui : {jour} · ~{projection} en fin de mois ({pct} %) · {cout:.2f} $ au tarif public",
+            "comparaison": f"aujourd'hui : {jour} · ~{projection} en fin de mois ({pct} %) · gratuit, requêtes refusées au-delà",
             "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-bright", "cle": "bright"}
 
 
@@ -920,7 +921,7 @@ GLOSSAIRE = [
     ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes, résumé du jour et nouvelles publiées tout de suite (depuis le 4 décembre) partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 12 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
     ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées ») ; une opinion retenue part en salle d'attente (voir Plan des opinions). Une opinion arrivée pendant le match est toujours écartée. Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 7 décembre, `python selection.py`)."),
     ("g-plan", "Plan des opinions", "Actif depuis le 3 décembre (selection.py) : les opinions retenues attendent en salle d'attente ; à chaque heure fixe, de 6 h à minuit (heure de Madrid), les mieux notées sur 10 sont rédigées et publiées. Heures fixes toutes les 3 h en semaine, toutes les 2 h avant et après un match. Plafond par mode, réparti sur la journée : 6 en semaine, 8 après un match, 3 avant ; le quota Typefully (moins une réserve de 50) reste la limite dure. Rien pendant le match, la nuit (minuit-6 h) ni le soir d'un match (reprise le lendemain 6 h). Une opinion qui attend plus de 16 h, ou dont le mode a changé, expire. Les avis de plusieurs auteurs sur un même sujet font un seul post « 🗞️ الصحافة », les notes des joueurs de plusieurs médias un seul post « 📊 تقييمات اللاعبين »."),
-    ("g-bright", "Quota Bright Data", "Requêtes du mois sur la clé gratuite de Bright Data (compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par un site (403) en consomment : une page d'article n'est relue qu'une fois, et plus du tout quand la projection du mois dépasse 80 % (commun.lire_page_secours). La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Le coût affiché est le tarif public, pas une facture."),
+    ("g-bright", "Quota Bright Data", "Requêtes du mois sur l'offre gratuite de Bright Data : 5 000 par mois, pot commun du compte (toutes les zones Web Unlocker et SERP ; compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par un site (403) en consomment : une page d'article n'est relue qu'une fois, et plus du tout quand la projection du mois dépasse 80 % (commun.lire_page_secours). La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Rien n'est facturé : au-delà de 5 000, les requêtes de Bright Data échouent jusqu'au 1er du mois suivant : le direct du match s'arrêterait. Aucun produit payant de Bright Data n'est utilisé."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
     ("g-sitemap", "Sitemap", "Le plan du site qu'un journal publie pour les moteurs de recherche. Il sert à trouver les nouveaux articles quand le journal n'a pas de flux RSS."),
