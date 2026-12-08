@@ -196,7 +196,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T00','sonnet',4,30680,1005);
 INSERT INTO "appels_claude" VALUES('2026-12-08T05','sonnet',5,28230,10564);
 INSERT INTO "appels_claude" VALUES('2026-12-08T06','sonnet',4,31079,2892);
 INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',5,44274,3323);
-INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',2,25254,8637);
+INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16226,6 +16226,7 @@ INSERT INTO "decisions" VALUES(1190,'2026-12-08T07:01:16','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1191,'2026-12-08T07:16:05','WEEK_MODE','https://as.com/videos/minuto-116/la-generacion-del-real-madrid-en-la-youth-league-que-asusta-a-europa-hay-un-central-que-pocos-conocen-y-es-una-bomba-f202612-v/','AS','La generación del Real Madrid en la Youth League que asusta a Europa: hay un central que pocos conocen y es una bomba','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1192,'2026-12-08T07:50:48','WEEK_MODE','https://www.footmercato.net/a5441508471629733193-le-real-madrid-est-pret-a-sacrifier-vinicius-jr-pour-michael-olise','Foot Mercato','Le Real Madrid est prêt à sacrifier Vinicius Jr pour Michael Olise !','info',2,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1193,'2026-12-08T08:20:47','WEEK_MODE','https://as.com/futbol/primera/que-pasa-con-bernardo-silva-f202612-n/','AS','¿Qué pasa con Bernardo Silva?','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'camavinga préféré à bernardo silva','12111');
+INSERT INTO "decisions" VALUES(1194,'2026-12-08T08:40:43','WEEK_MODE','https://www.footmercato.net/a8022157829154021048-lespagne-hallucine-face-a-la-tentative-denlevement-de-kylian-mbappe','Foot Mercato','L’Espagne hallucine face à la tentative d’enlèvement de Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45481,4 +45482,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mario-
 INSERT INTO "vus" VALUES('https://as.com/videos/minuto-116/la-generacion-del-real-madrid-en-la-youth-league-que-asusta-a-europa-hay-un-central-que-pocos-conocen-y-es-una-bomba-f202612-v/','La generación del Real Madrid en la Youth League que asusta a Europa: hay un central que pocos conocen y es una bomba','2026-12-08T07:16:13');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5441508471629733193-le-real-madrid-est-pret-a-sacrifier-vinicius-jr-pour-michael-olise','Le Real Madrid est prêt à sacrifier Vinicius Jr pour Michael Olise !','2026-12-08T07:51:09');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/que-pasa-con-bernardo-silva-f202612-n/','¿Qué pasa con Bernardo Silva?','2026-12-08T08:20:47');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8022157829154021048-lespagne-hallucine-face-a-la-tentative-denlevement-de-kylian-mbappe','L’Espagne hallucine face à la tentative d’enlèvement de Kylian Mbappé','2026-12-08T08:40:43');
 COMMIT;
