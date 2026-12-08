@@ -211,7 +211,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',11,106449,24573);
 INSERT INTO "appels_claude" VALUES('2026-12-08T20','sonnet',10,85640,12212);
 INSERT INTO "appels_claude" VALUES('2026-12-08T21','sonnet',5,58970,16782);
 INSERT INTO "appels_claude" VALUES('2026-12-08T22','sonnet',2,14850,109);
-INSERT INTO "appels_claude" VALUES('2026-12-08T23','sonnet',3,18560,3705);
+INSERT INTO "appels_claude" VALUES('2026-12-08T23','sonnet',5,42223,4056);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16705,6 +16705,7 @@ INSERT INTO "decisions" VALUES(1294,'2026-12-08T22:10:51','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1295,'2026-12-08T22:20:51','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b188060e4d4d811618b4593.html','El Mundo','Adeyemi desmantela el club de lectura de Anthony Gordon','opinion',1,1,1,1,1,2,'PUBLISH','opinion notée 4/10','garde',4,'city, barça et fair-play financier','10111');
 INSERT INTO "decisions" VALUES(1296,'2026-12-08T23:01:44','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/teoria-david-sanchez-sobre-gesto-fermin-gol-barcelona-manchester-city-iba-mourinho-20261208_3489881.html','COPE','La teoría de David Sánchez sobre el gesto de Fermín en su gol en el Barcelona - Manchester City: "Iba por Mourinho"','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'mourinho negreira et flick','11112');
 INSERT INTO "decisions" VALUES(1297,'2026-12-08T23:01:44','PRE_MATCH_24H','https://www.hln.be/champions-league/live-romelu-lukaku-op-zoek-naar-speelminuten-tegen-lask-dortmund-ontvangt-inter-en-psv-speelt-tegen-atletico-madrid~a3db4269/','HLN','LIVE. Romelu Lukaku op zoek naar speelminuten tegen LASK - Dortmund ontvangt Inter en PSV speelt tegen Atlético Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1298,'2026-12-08T23:10:57','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/08/fermin-enigmatico-con-su-gesto-tras-marcar-ante-el-city-no-es-ni-para-mourinho-ni-para-los-arbitros-cadena-ser/','Cadena SER','Fermín, enigmático con su gesto tras marcar ante el City: "No es ni para Mourinho ni para los árbitros..."','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46597,4 +46598,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4436045041359281995-psg-s
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b188060e4d4d811618b4593.html','Adeyemi desmantela el club de lectura de Anthony Gordon','2026-12-08T22:20:51');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/teoria-david-sanchez-sobre-gesto-fermin-gol-barcelona-manchester-city-iba-mourinho-20261208_3489881.html','La teoría de David Sánchez sobre el gesto de Fermín en su gol en el Barcelona - Manchester City: "Iba por Mourinho"','2026-12-08T23:01:44');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-romelu-lukaku-op-zoek-naar-speelminuten-tegen-lask-dortmund-ontvangt-inter-en-psv-speelt-tegen-atletico-madrid~a3db4269/','LIVE. Romelu Lukaku op zoek naar speelminuten tegen LASK - Dortmund ontvangt Inter en PSV speelt tegen Atlético Madrid','2026-12-08T23:01:44');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/08/fermin-enigmatico-con-su-gesto-tras-marcar-ante-el-city-no-es-ni-para-mourinho-ni-para-los-arbitros-cadena-ser/','Fermín, enigmático con su gesto tras marcar ante el City: "No es ni para Mourinho ni para los árbitros..."','2026-12-08T23:11:00');
 COMMIT;
