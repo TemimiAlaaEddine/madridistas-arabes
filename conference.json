@@ -299,13 +299,51 @@
  {
   "conference": "avant-2026-12-09-Arsenal vs Real Madrid",
   "phase": "avant",
-  "journal": null,
+  "journal": "AS",
   "debut": "2026-12-08T16:02:33",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://as.com/futbol/champions/rueda-de-prensa-de-mourinho-y-cucurella-previa-al-arsenal-en-directo-f202612-d/",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html"
+  ],
+  "vus": [
+   "22f8ffb18b9a3972946facd96be4bc86",
+   "5643c8b134fd331895b780452acb0b7d",
+   "2e7223b05b3533f6bad1beab76b12ac3",
+   "f9549fe6a60836729b379c6448cac51c",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-17443",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-4325",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-10398",
+   "5195e770c42f39059cf34eeabae1c7d3",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-20480",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-1468",
+   "8d4640df651836b9bae82f41644c132d",
+   "fbb073c2402c3277bb49bc68f57ac124",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-28832",
+   "b07882501ff832d0bb113869751a0a4b"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر كوكوريا | «نريد أن نواصل دون هزيمة»\n\nكيف حال الفريق؟\n\n«نعلم أنها ستكون صعبة، لكننا قادمون برغبة كبيرة. نريد أن نواصل دون هزيمة. ستكون مباراة جميلة جدًا وسندخلها بكل ما لدينا. نحو النقاط الثلاث.»\n\n#كوكوريا #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "sabemosqueserádifícilperovenimosconmuchasganasqueremosseguirinvictosseráunpartidomuybonitoalqueiremoscontodoaporlostrespuntos",
+    "orateur": "Marc Cucurella",
+    "question": "¿Cómo está el equipo?",
+    "reponse": "Sabemos que será difícil, pero venimos con muchas ganas. Queremos seguir invictos. Será un partido muy bonito al que iremos con todo. A por los tres puntos.",
+    "tweet": "🎙️ مؤتمر كوكوريا | «نريد أن نواصل دون هزيمة»\n\nكيف حال الفريق؟\n\n«نعلم أنها ستكون صعبة، لكننا قادمون برغبة كبيرة. نريد أن نواصل دون هزيمة. ستكون مباراة جميلة جدًا وسندخلها بكل ما لدينا. نحو النقاط الثلاث.»\n\n#كوكوريا #ريال_مدريد",
+    "origine": "direct écrit (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/champions/rueda-de-prensa-de-mourinho-y-cucurella-previa-al-arsenal-en-directo-f202612-d/",
+    "parue": "2026-12-08T18:25:58",
+    "publiee": "2026-12-08T18:26:35",
+    "post": "buffer:6b184bda29799a75940ce29d"
+   }
+  ],
+  "origines": [
+   "direct écrit (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
