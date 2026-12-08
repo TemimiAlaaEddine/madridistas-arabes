@@ -200,7 +200,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
-INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',5,46531,5448);
+INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',6,52893,5515);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16323,6 +16323,7 @@ INSERT INTO "decisions" VALUES(1223,'2026-12-08T12:02:08','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1224,'2026-12-08T12:02:08','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/marcos-benito-anuncia-interes-real-madrid-en-michael-olise-sustituir-vinicius_347645_102.html','Defensa Central','Marcos Benito anuncia el interés del Real Madrid en Michael Olise para sustituir a Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1225,'2026-12-08T12:06:31','WEEK_MODE','https://trivela.com.br/alemanha/real-madrid-barcelona-liverpool-condicao-tirar-upamecano-bayern/','Trivela','Real Madrid, Barcelona e Liverpool têm condição revelada para tirar Upamecano do Bayern','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1226,'2026-12-08T12:11:41','WEEK_MODE','https://as.com/futbol/videos/el-surrealista-momento-de-mbappe-en-su-llegada-a-valdebebas-no-me-han-dicho-nada-de-la-fiesta-f202612-v/','AS','El surrealista momento de Mbappé en su llegada a Valdebebas: “No me han dicho nada de la fiesta”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1227,'2026-12-08T12:36:22','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-08-12-2026','Real Madrid CF (site officiel)','Último entrenamiento antes de viajar a Londres','info',1,1,2,2,1,1,'PUBLISH','site du club','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
