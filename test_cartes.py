@@ -40,6 +40,7 @@ assert cartes.vedette(["Arda Güler", "Vinícius Júnior", "Sergio Mestre"], sui
 assert cartes.vedette(tous, {}) is None and cartes.vedette(["Thiago"], suivi) is None
 
 assert cartes.absents_du_tweet("📝 القائمة | ...\n\n▪️ الغائبون: كوناتي، أسينسيو، رودريغو\n\n#ريال_مدريد") == ["كوناتي", "أسينسيو", "رودريغو"]
+assert cartes.absents_du_tweet("▪️ الغائبان: أسينسيو، رودريغو") == ["أسينسيو", "رودريغو"]
 assert cartes.date_ar(datetime(2026, 12, 9, 20, 0)) == "الأربعاء 9 ديسمبر <i>|</i> 23:00 بتوقيت مكة"
 assert cartes.LIGUES[42] == "c1" and set(cartes.LIGUES.values()) <= set(cartes.THEMES)
 

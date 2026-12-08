@@ -167,7 +167,8 @@ def entete_match(debut):
     return {"theme": theme, "real": b64(logo("team", 8633)), "adverse": b64(logo("team", adverse)) if adverse else "",
             "ligue": b64(logo("league", ligue)) if ligue else "", "adv": ar.get("exterieur" if real_dom else "domicile", ""),
             "competition": (NOMS_COMPETITION.get(theme) or ar.get("competition", "")) + etape,
-            "date": date_ar(debut), "stade": ar.get("stade", "")}
+            # sans « ملعب » : les cartes l'ajoutent (« Emirates Stadium » traduit « ملعب الإمارات » : « ملعب ملعب », 8 déc.)
+            "date": date_ar(debut), "stade": re.sub(r"^ملعب\s+", "", ar.get("stade", ""))}
 
 
 # ---------------------------------------------------------------- habillage
@@ -364,7 +365,7 @@ def convocation(page_html):
 
 
 def absents_du_tweet(tweet):
-    m = re.search(r"الغائبون\s*:\s*(.+)", tweet or "")
+    m = re.search(r"الغائب\w*\s*:\s*(.+)", tweet or "")  # « الغائبون » ou, au duel, « الغائبان »
     return [n.strip() for n in re.split(r"[،,]", m.group(1)) if n.strip()] if m else []
 
 
