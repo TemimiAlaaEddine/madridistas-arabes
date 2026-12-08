@@ -361,7 +361,9 @@
    "4d2b82cc6aba344cbc6c764d9fcf1951",
    "5c5a532760a3304a8d3a87ac721661be",
    "07980429389131c58c5e424a9ba05720",
-   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-25320"
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-25320",
+   "95ce49f574ab3796bb7f7f0311a9ff1b",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/mourinho-tropiezos-matematico.html"
   ],
   "tweets": [
    "🎙️ مؤتمر كوكوريا | «نريد أن نواصل دون هزيمة»\n\nكيف حال الفريق؟\n\n«نعلم أنها ستكون صعبة، لكننا قادمون برغبة كبيرة. نريد أن نواصل دون هزيمة. ستكون مباراة جميلة جدًا وسندخلها بكل ما لدينا. نحو النقاط الثلاث.»\n\n#كوكوريا #ريال_مدريد",
@@ -684,8 +686,9 @@
    "direct écrit (Marca)",
    "direct écrit (Marca)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "fin": "2026-12-08T19:28:43"
  }
 ]
