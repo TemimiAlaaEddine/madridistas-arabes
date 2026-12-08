@@ -1418,6 +1418,9 @@ print("OK intertitres")
 pr = g.construire_prompt([])
 assert g.STYLE in pr and "{style}" not in pr and "jamais par « يرى الكاتب" in pr and "(يرى الكاتب...)" not in pr
 assert "Ne commence jamais l'accroche par « يرى الصحفي" in g.threads.REGLES
+# rédaction (8 déc.) : pas de résumé final, liaisons seulement quand le texte relie les idées, voix neutre hors citations
+assert "supprime tout paragraphe dont l'idée est déjà dite plus haut" in g.threads.REGLES and "jamais « والأهم »" in g.threads.REGLES
+assert "jamais « نحن »" in g.threads.REGLES and "Le dernier paragraphe porte la conclusion" not in g.threads.REGLES
 assert all(code in g.threads.REGLES for code in ("🚨 عاجل |", "✅ رسميًا |", "🔄 ميركاتو |", "🧠 قراءة |", "🔥 نقاش |"))
 assert "| غيّيرمو راي - ماركا |" in g.threads.REGLES and "ne garde que le média d'origine" in g.threads.REGLES  # source en ligne 1, sans chaîne
 print("OK style")
