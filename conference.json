@@ -295,5 +295,17 @@
   ],
   "fini": true,
   "fin": "2026-12-06T17:33:43"
+ },
+ {
+  "conference": "avant-2026-12-09-Arsenal vs Real Madrid",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-08T16:02:33",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
