@@ -146,7 +146,9 @@ def est_apres_match(tweet):
 
 
 def est_fin_match(tweet):
-    return tweet.lstrip().startswith("⏱️ نهاية المباراة")  # une par match : 28 nov., El Español puis Defensa Central (Claude : « NOUVEAU »)
+    # une par match : 28 nov., El Español puis Defensa Central (Claude : « NOUVEAU ») ; reconnue à l'émoji, pas au texte que
+    # Claude peut mal écrire (6 déc. : « ⏱️ نهية المباراة » de VI pas vue, Cadena SER publiée 4 min après)
+    return tweet.lstrip().startswith("⏱")
 
 
 def fin_du_direct(con):
