@@ -210,6 +210,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',7,66141,14512);
 INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',11,106449,24573);
 INSERT INTO "appels_claude" VALUES('2026-12-08T20','sonnet',10,85640,12212);
 INSERT INTO "appels_claude" VALUES('2026-12-08T21','sonnet',5,58970,16782);
+INSERT INTO "appels_claude" VALUES('2026-12-08T22','sonnet',1,7446,4);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16697,6 +16698,7 @@ INSERT INTO "decisions" VALUES(1290,'2026-12-08T20:50:49','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1291,'2026-12-08T21:01:28','PRE_MATCH_24H','https://www.theguardian.com/football/2026/dec/08/jose-mourinho-claims-2018-title-should-go-to-his-manchester-united-side-after-city-verdict','The Guardian','José Mourinho claims 2018 title should go to his Manchester United side after City verdict','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1292,'2026-12-08T21:11:10','PRE_MATCH_24H','https://trivela.com.br/europa/champions-league/arsenal-x-real-madrid-o-que-mudou-ultima-vez-enfrentaram/','Trivela','Arsenal x Real Madrid: O que mudou desde a última vez que se enfrentaram na Champions League','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'défi tactique arsenal','02121');
 INSERT INTO "decisions" VALUES(1293,'2026-12-08T21:40:58','PRE_MATCH_24H','https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b17fdc6fc6c83c5118b4582.html','El Mundo','Vinicius se queda sin red en el Madrid y el Arsenal todavía sueña con su fichaje','info',2,2,3,1,0,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1294,'2026-12-08T22:10:51','PRE_MATCH_24H','https://www.footmercato.net/a4436045041359281995-psg-safonov-ne-se-prononce-pas-sur-le-duel-avec-mbaye','Foot Mercato','PSG : Safonov ne se prononce pas sur le duel avec Mbaye',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46581,4 +46583,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-europe/1
 INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/08/jose-mourinho-claims-2018-title-should-go-to-his-manchester-united-side-after-city-verdict','José Mourinho claims 2018 title should go to his Manchester United side after City verdict','2026-12-08T21:02:58');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/arsenal-x-real-madrid-o-que-mudou-ultima-vez-enfrentaram/','Arsenal x Real Madrid: O que mudou desde a última vez que se enfrentaram na Champions League','2026-12-08T21:11:10');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b17fdc6fc6c83c5118b4582.html','Vinicius se queda sin red en el Madrid y el Arsenal todavía sueña con su fichaje','2026-12-08T21:41:31');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4436045041359281995-psg-safonov-ne-se-prononce-pas-sur-le-duel-avec-mbaye','PSG : Safonov ne se prononce pas sur le duel avec Mbaye','2026-12-08T22:10:51');
 COMMIT;
