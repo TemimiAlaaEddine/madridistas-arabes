@@ -202,7 +202,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
 INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
-INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',2,26059,9602);
+INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',4,47185,9931);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16366,6 +16366,7 @@ INSERT INTO "decisions" VALUES(1233,'2026-12-08T13:51:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1234,'2026-12-08T14:02:01','WEEK_MODE','https://defensacentral.com/actualidad/tchouameni-es-problema-real-madrid-en-europa-blancos-marcan-menos-encajan-mas-con-frances_347652_102.html','Defensa Central','Tchouameni es un problema para el Real Madrid en Europa: los blancos marcan menos y encajan más con el francés','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 10/10','garde',10,'tchouaméni en europe','22222');
 INSERT INTO "decisions" VALUES(1235,'2026-12-08T14:02:01','WEEK_MODE','https://www.vi.nl/nieuws/real-madrid-toch-met-mbappe-richting-superclash-tegen-arsenal','Voetbal International','Real Madrid toch met Mbappé richting superclash in Londen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1236,'2026-12-08T14:02:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/confirmado-mbappe-konate-entran-en-convocatoria-real-madrid-visitar-arsenal_347633_102.html','Defensa Central','Confirmado: Mbappé y Konaté entran en la convocatoria del Real Madrid para visitar al Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1237,'2026-12-08T14:06:33','WEEK_MODE','https://trivela.com.br/sem-categoria/real-madrid-barcelona-liverpool-condicao-tirar-upamecano-bayern/','Trivela','Real Madrid, Barcelona e Liverpool têm condição revelada para tirar Upamecano do Bayern','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -17478,6 +17479,7 @@ INSERT INTO "liens_x" VALUES('12503337','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12503341','https://x.com/ElMadridistAlaa/status/2130267149973536785','2026-12-08T11:44:01.990Z');
 INSERT INTO "liens_x" VALUES('buffer:6b17fafe64c225a48726cf1a','https://twitter.com/ElMadridistAlaa/status/2130281635710919094','2026-12-08T12:41:36');
 INSERT INTO "liens_x" VALUES('12507744','https://x.com/ElMadridistAlaa/status/2130299577106661858','2026-12-08T13:52:53.233Z');
+INSERT INTO "liens_x" VALUES('12508030','https://x.com/ElMadridistAlaa/status/2130302633315545462','2026-12-08T14:05:01.945Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -45861,4 +45863,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/li
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/tchouameni-es-problema-real-madrid-en-europa-blancos-marcan-menos-encajan-mas-con-frances_347652_102.html','Tchouameni es un problema para el Real Madrid en Europa: los blancos marcan menos y encajan más con el francés','2026-12-08T14:02:01');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-toch-met-mbappe-richting-superclash-tegen-arsenal','Real Madrid toch met Mbappé richting superclash in Londen','2026-12-08T14:02:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/confirmado-mbappe-konate-entran-en-convocatoria-real-madrid-visitar-arsenal_347633_102.html','Confirmado: Mbappé y Konaté entran en la convocatoria del Real Madrid para visitar al Arsenal','2026-12-08T14:02:01');
+INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/real-madrid-barcelona-liverpool-condicao-tirar-upamecano-bayern/','Real Madrid, Barcelona e Liverpool têm condição revelada para tirar Upamecano do Bayern','2026-12-08T14:06:38');
 COMMIT;
