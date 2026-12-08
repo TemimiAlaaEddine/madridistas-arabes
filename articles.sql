@@ -17319,6 +17319,7 @@ INSERT INTO "liens_x" VALUES('12497473','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12497474','https://x.com/ElMadridistAlaa/status/2130186367019925825','2026-12-08T06:23:01.861Z');
 INSERT INTO "liens_x" VALUES('buffer:6b17b6eea28b87b0a4291640','https://twitter.com/ElMadridistAlaa/status/2130208554829176927','2026-12-08T07:51:12');
 INSERT INTO "liens_x" VALUES('buffer:6b17b98b6b08eb5005face05','https://twitter.com/ElMadridistAlaa/status/2130211360789152033','2026-12-08T08:02:21');
+INSERT INTO "liens_x" VALUES('12500290','https://x.com/ElMadridistAlaa/status/2130212036546335125','2026-12-08T08:05:01.932Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -42116,7 +42117,7 @@ INSERT INTO "unes" VALUES('2026-12-08','as','[{"es": "«Mourinho lo está hacien
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
-INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T07:51:09');
+INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:05:36');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
