@@ -199,7 +199,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',5,44274,3323);
 INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
-INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',4,50884,12464);
+INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',5,57510,12528);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16297,6 +16297,9 @@ INSERT INTO "decisions" VALUES(1211,'2026-12-08T11:02:09','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1212,'2026-12-08T11:02:09','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261208/arda-guler-anos-encanta-cultura-siesta-espana-gusta-espanoles-comida-dt/1003744486739_0.html','El Español','Arda Güler, 21 años: "Me encanta la cultura de la siesta de España, me gusta cómo son los españoles y también su comida"','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(1213,'2026-12-08T11:02:09','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/08/florentino-perez-presidente-do-real-madrid-e-operado-para-tratar-ruptura-do-tendao-de-aquiles.ghtml','ge.globo','Florentino Pérez, presidente do Real Madrid, rompe o tendão de Aquiles e é operado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1214,'2026-12-08T11:06:30','WEEK_MODE','https://cadenaser.com/nacional/2026/12/08/florentino-perez-operado-de-una-rotura-del-tendon-de-aquiles-cadena-ser/','Cadena SER','Florentino Pérez, operado de una rotura del tendón de Aquiles','info',2,3,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1215,'2026-12-08T11:11:35','WEEK_MODE','https://www.abc.es/deportes/real-madrid/florentino-perez-operado-exito-rotura-tendon-aquiles-20261208120446-nt.html','ABC','Florentino Pérez, operado con éxito de una rotura en el tendón de Aquiles',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1216,'2026-12-08T11:11:35','WEEK_MODE','https://www.footmercato.net/a7551366227190542818-le-real-madrid-fait-une-annonce-surprenante-sur-florentino-perez','Foot Mercato','Le Real Madrid fait une annonce surprenante sur Florentino Perez',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1217,'2026-12-08T11:11:35','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-comunica-florentino-perez-ha-pasado-por-quirofano-romperse-tendon-aquiles_347647_102.html','Defensa Central','El Real Madrid comunica que Florentino Pérez ha pasado por el quirófano tras romperse el tendón de Aquiles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45672,4 +45675,8 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/fut
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116393/official-florentino-perez-undergoes-surgery-to-repair-torn-achilles','OFFICIAL: Florentino Pérez undergoes surgery to repair torn Achilles','2026-12-08T11:03:23');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261208/arda-guler-anos-encanta-cultura-siesta-espana-gusta-espanoles-comida-dt/1003744486739_0.html','Arda Güler, 21 años: "Me encanta la cultura de la siesta de España, me gusta cómo son los españoles y también su comida"','2026-12-08T11:03:23');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/08/florentino-perez-operado-de-una-rotura-del-tendon-de-aquiles-cadena-ser/','Florentino Pérez, operado de una rotura del tendón de Aquiles','2026-12-08T11:06:49');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/florentino-perez-operado-exito-rotura-tendon-aquiles-20261208120446-nt.html','Florentino Pérez, operado con éxito de una rotura en el tendón de Aquiles','2026-12-08T11:11:35');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7551366227190542818-le-real-madrid-fait-une-annonce-surprenante-sur-florentino-perez','Le Real Madrid fait une annonce surprenante sur Florentino Perez','2026-12-08T11:11:35');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-comunica-florentino-perez-ha-pasado-por-quirofano-romperse-tendon-aquiles_347647_102.html','El Real Madrid comunica que Florentino Pérez ha pasado por el quirófano tras romperse el tendón de Aquiles','2026-12-08T11:11:35');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/florentino-perez-operado-exito-tendon-aquiles.html','Florentino Pérez, operado con éxito del tendón de Aquiles','2026-12-08T11:11:35');
 COMMIT;
