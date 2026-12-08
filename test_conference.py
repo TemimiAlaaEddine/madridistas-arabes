@@ -426,3 +426,13 @@ with tempfile.TemporaryDirectory() as _arch:
     finally:
         c.ARCHIVE = vrai_archive
 print("OK pages archivées")
+
+# photos du direct d'AS (balisage réel du 8 déc., Arsenal) : seule la photo postée est gardée
+_unite = '<div id="%s" data-sort-time="1796749493000" class="ev-unit">%s</div>'
+_page = (_unite % ("a" * 32, '<figure><img alt="Cucurella" src="https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"></figure>')
+         + _unite % ("b" * 32, '<figure><a target="_blank" href="https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/">'
+                     '<img src="https://img.asmedia.epimg.net/resizer/v2/NHRD.jpg?auth=1" alt="Vuelve Zubimendi"></a></figure>'
+                     '<div class="ev-au"><figure class="ev-au-photo"><img class="ev-au-img" '
+                     'src="https://img.asmedia.epimg.net/resizer/v2/VR4M.jpeg?auth=2" alt="Pablo Montaño"></figure></div>'))
+assert c.photos_direct(_page, datetime(2026, 12, 8)) == ["https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"], c.photos_direct(_page, datetime(2026, 12, 8))
+print("OK photos du direct")

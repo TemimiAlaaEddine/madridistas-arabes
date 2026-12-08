@@ -140,8 +140,9 @@ def liens_conference_marca(page, url):
 
 
 PAGES = {}  # dernière page lue de chaque direct : photos des tweets sans relecture
-# photos seulement : pas les vignettes de vidéo (asmedia.epimg.net/les/…, entraînement du 1er déc.)
-PHOTO = re.compile(r'<img[^>]+src="(https://img\.asmedia\.epimg\.net/resizer/[^"]+)"')
+# photo postée dans le direct = <figure> nu avec l'image dedans (8 déc. : asmedia.epimg.net/les/…) ; écarte avatars des
+# rédacteurs (<figure class="ev-au-photo">) et vignettes d'articles liés (<figure><a href>), prises à tort pour Arsenal
+PHOTO = re.compile(r'<figure>\s*<img[^>]+src="(https://(?:img\.)?asmedia\.epimg\.net/[^"]+)"')
 
 
 def lire_direct(url, lire=None):
