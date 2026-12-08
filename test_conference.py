@@ -444,7 +444,7 @@ assert c.photos_direct("", _jour, "José Mourinho") == []
 print("OK photos du direct")
 
 # tweet de conférence (Cucurella, 8 déc.) : brouillon + remarque du modèle + 2e copie -> refusé (retenté puis raté) ; tweet propre gardé
-_bon = "🎙️ مؤتمر كوكوريا | «نريد الفوز»\n\nكيف حال الفريق؟\n\n«نريد الفوز في لندن، VAR أو لا.»\n\n#كوكوريا #ريال_مدريد"
+_bon = "🎙️ مؤتمر كوكوريا | كيف حال الفريق؟\n\n«نريد الفوز في لندن، VAR أو لا.»\n\n#كوكوريا #ريال_مدريد"
 _rep = {"orateur": "Cucurella", "question": "¿Cómo está el equipo?", "reponse": "Queremos ganar."}
 for _sortie, _ok in ((_bon, True), (_bon + "\n\nWait — the hashtag must use the speaker's name exactly as given. Final output:\n\n" + _bon, False),
                      ("Voici le tweet :\n" + _bon, False), ("", False)):

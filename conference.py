@@ -378,25 +378,17 @@ def extraire(neufs, contexte, dernier, quand, deja=()):
 PROMPT_TWEET = """Tu écris en direct, pour le compte X « المدريديستا علاء » (supporters arabes du Real Madrid), un tweet sur une
 réponse donnée en conférence de presse du Real Madrid.
 
-Forme, en arabe :
-ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la phrase la plus forte de la réponse entre «», recopiée mot pour mot
-de ta traduction de la réponse (elle doit s'y retrouver telle quelle, jamais reformulée ni faite de deux phrases fusionnées) ;
-une phrase claire hors contexte : jamais une phrase ambiguë ou qui semble mal transcrite (« pero ahora lo somos » : on ne sait
-pas ce qu'il est), qui pourrait faire dire à l'orateur autre chose que ce qu'il pense.
-ligne vide, puis la question telle quelle, traduite exactement, sans préfixe (jamais « سؤال: ») : « كيف ترى ريال سوسيداد؟ » ;
-si on n'a qu'un thème (« Thème : »), une courte ligne « عن <thème> » (عن إصابة ميندي، عن تصريحات ديكو), jamais une question
-inventée ni un thème présenté comme une question.
+Forme, en arabe (choix de l'utilisateur, 8 déc. : la question et la réponse seulement, sans phrase mise en avant) :
+ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la question telle quelle, traduite exactement, sans préfixe
+(jamais « سؤال: ») : « 🎙️ مؤتمر مورينيو | كيف ترى ريال سوسيداد؟ » ; si on n'a qu'un thème (« Thème : »), « عن <thème> »
+(عن إصابة ميندي، عن تصريحات ديكو), jamais une question inventée ni un thème présenté comme une question.
 ligne vide, puis la réponse complète traduite exactement entre «», sans la résumer ni la couper (rires ou pauses entre
 parenthèses peuvent être omis) ; pronoms et personnes gardés tels que dans l'original ; noms de lieux et de personnes dans
 leur graphie arabe courante (Ávila = أبيلا).
 ligne vide, puis : #<nom de l'orateur en arabe, espaces remplacés par _> #ريال_مدريد
 Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait absent de la réponse. Pas de limite de longueur.
 Nom arabe de l'orateur : {nom_ar}
-Ligne 1 : jamais une phrase déjà mise en avant par un tweet ci-dessous.
 Réponds UNIQUEMENT avec le texte du tweet.
-
-DÉJÀ PUBLIÉS PENDANT CETTE CONFÉRENCE :
-{deja}
 
 Orateur : {orateur}
 Question : {question}
@@ -404,14 +396,14 @@ Réponse : {reponse}
 """
 
 
-def traduire(rep, deja=()):
+def traduire(rep):
     """Tweet arabe d'une réponse extraite (modèle de rédaction)."""
     # nom arabe de nos tweets habituels (« مورينيو »), pas une transcription du nom complet (« خوسيه مورينيو », rejeu du 5 déc.)
     orateur = plat(rep.get("orateur") or "")
     nom_ar = next((v["nom"] for k, v in CONFIG.get("personnes", {}).items()
                    if isinstance(v, dict) and v.get("nom") and plat(k) in orateur.split()), None)
     r = appeler_claude(PROMPT_TWEET.format(nom_ar=f"{nom_ar} (à écrire tel quel, en ligne 1 et dans le hashtag)" if nom_ar else
-                                           "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)", deja="\n---\n".join(list(deja)[-6:]) or "(aucun)",
+                                           "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)",
                                            orateur=rep.get("orateur") or "?",
                                            # Marca ne donne souvent qu'un thème (« Las palabras de Deco ») : jamais traduit en question
                                            question=q if "?" in (q := rep.get("question") or "") else f"Thème : {q}",
@@ -448,7 +440,7 @@ def deja_traduite(texte, cles):
 
 
 def orateurs(tweets):
-    """Noms arabes des orateurs, dans l'ordre, d'après la 1re ligne des tweets (« 🎙️ مؤتمر كورتوا | ... »)."""
+    """Noms arabes des orateurs, dans l'ordre, d'après la 1re ligne des tweets (« 🎙️ مؤتمر كورتوا | <question> »)."""
     return list(dict.fromkeys(m[1].strip() for t in tweets if (m := re.match(r"🎙️ مؤتمر (.+?)\s*\|", t))))
 
 
@@ -633,7 +625,7 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
         if deja_traduite(rep["reponse"], [r["cle"] for r in registre]):
             print(f"{horloge():%H:%M:%S} doublon écarté ({m[3]}) : {rep['reponse'][:80]}")
             return False
-        texte = traduire(rep, [r["tweet"] for r in registre])
+        texte = traduire(rep)
         pages_as = [PAGES.get(u, "") for u, j in directs.items() if j == "AS"]
         if not registre and not session.get("annonce"):  # tweet de début de la conférence (demande du 1er déc.)
             session["annonce"] = True
