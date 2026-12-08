@@ -182,7 +182,7 @@ for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
         ("Marca", "https://www.marca.com/x-directo.html#link-8193", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
         ("AS", "https://as.com/matarazzo", "2026-11-28T23:00:00", "🗣️ ألافيس | «...»", "2026-11-28T23:05:00"),
-        ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "🗣️ بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
+        ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "💬 بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
     c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?)", (i, journal, lien, date))
     c10.execute("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, tweet, date, envoye))
 _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
@@ -289,9 +289,9 @@ assert "matchMedia('(max-width:640px)')" in s.JS
 
 # 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
 assert s.type_tweet("🧠 قراءة | x") == "Lecture (opinion)" and s.type_tweet("🗣️ بيلينغهام | «...»") == "Déclaration"
-assert s.type_tweet("🗣️ بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
+assert s.type_tweet("💬 بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
 assert s.type_tweet("📋 التشكيلة الرسمية أمام ريال سوسيداد\n\nن") == "Composition officielle"
-assert s.type_tweet("📋 التشكلة الرسمية أمام ألافيس") == "Composition officielle" and s.type_tweet("🎙️ موتمر كورتوا | x") == "Conférence"  # étiquette mal écrite
+assert s.type_tweet("📋 التشكلة الرسمية أمام ألافيس") == "Composition officielle" and s.type_tweet("🎙️ موتمر كورتوا | x") == "Conférence" and s.type_tweet("💬 بعد المبارة | x") == "Après-match (joueurs)"  # étiquette mal écrite
 assert s.type_tweet("التشكيلة المتوقعة لريال مدريد") == "Composition probable" and s.type_tweet("🆕 جديد | x") == "🆕 جديد"
 assert s.motif_court("bloqué : doublon du thread de l'article 813") == "doublon du thread"
 assert s.motif_court("bloqué : quota Typefully") == "quota Typefully"

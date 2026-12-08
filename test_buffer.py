@@ -79,7 +79,7 @@ try:
                     "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT); CREATE TABLE unes (jour TEXT, x TEXT);"
                     "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
     c.executemany("INSERT INTO posts VALUES (?, ?, 'immédiat', '1', '2026-12-05T10:00:00')",
-                  [(1, "📰 خبر | x"), (2, "📝 القائمة | x"), (3, "🗣️ بعد المباراة | x")])
+                  [(1, "📰 خبر | x"), (2, "📝 القائمة | x"), (3, "💬 بعد المباراة | x")])
     c.execute("INSERT INTO unes VALUES ('2026-12-05', '12')")
     direct = {"2026-12-05T15:00:00": {"cles": ["début", "fin"]}}
     j = (datetime(2026, 12, 5), datetime(2026, 12, 6))

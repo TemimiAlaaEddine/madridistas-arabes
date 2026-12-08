@@ -782,7 +782,7 @@ def photo_article(con, nom, depuis, essais=3):
 
 
 def declarations_joueurs(utc=None, chemin=DB):
-    """Déclarations d'après-match des joueurs (Real : « 🗣️ بعد المباراة », adversaire : marquées « adversaire ») tirées des
+    """Déclarations d'après-match des joueurs (Real : « 💬 بعد المباراة », adversaire : marquées « adversaire ») tirées des
     directs écrits du match de Marca et d'AS, de 1 h 40 à 5 h après le coup d'envoi. Retenues seulement si l'orateur est sûr :
     signature d'AS avec son club, ou joueur du Real (FICHES) nommé en tête chez Marca ; jamais l'entraîneur du Real (sa
     conférence a son propre circuit). Lecture simple seulement (gratuite) : page refusée, rien ce passage-là."""

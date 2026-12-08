@@ -356,7 +356,7 @@ try:
     for i, mode, journal, lien, tw in (
             (1, "conference", "Marca", "m1", "🎙️ مؤتمر مورينيو | «x»"),
             (2, "info", "El País", "p1", "📰 خبر | الباييس | y"),
-            (3, "conference", "AS", "a1", "🗣️ بعد المباراة | مورينيو: «z»"),
+            (3, "conference", "AS", "a1", "💬 بعد المباراة | مورينيو: «z»"),
             (4, "conference", "Marca", "https://www.marca.com/futbol/arsenal/arteta", "🗣️ آرسنال | أرتيتا: «w»"),
             (5, "conference", "AS", URL_AS + "#rueda-de-prensa", "🎙️ مؤتمر مورينيو | المؤتمر كاملاً")):
         con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))

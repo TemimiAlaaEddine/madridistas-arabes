@@ -322,7 +322,7 @@ def directs_et_sessions():
 
 
 # début des tweets de chaque catégorie publiée par Buffer (threads.publier_x) : hors quota Typefully, donc pas comptés
-PREFIXES_BUFFER = {"liste": "📝", "compo": "التشكيلة المتوقعة", "conference": "🎙", "declaration": "🗣"}
+PREFIXES_BUFFER = {"liste": ("📝",), "compo": ("التشكيلة المتوقعة",), "conference": ("🎙",), "declaration": ("🗣", "💬")}
 
 
 def autres_publies(con, debut, fin, direct=None, sessions=None):
@@ -334,7 +334,8 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
         direct, sessions = directs_et_sessions()
     buffer = set(CONFIG.get("buffer_categories", []))
     de, a, jour = debut.isoformat(timespec="seconds"), fin.isoformat(timespec="seconds"), (debut + timedelta(hours=12)).date().isoformat()
-    sauf = "".join(f" AND coalesce(tweet, '') NOT LIKE '{p}%'" for c, p in PREFIXES_BUFFER.items() if c in buffer)
+    sauf = "".join(f" AND coalesce(tweet, '') NOT LIKE '{p}%'" for c, ps in PREFIXES_BUFFER.items() if c in buffer
+                   for p in ps)
     if "nouvelle" in buffer:  # nouvelle publiée tout de suite = celle que Buffer prend (threads.publier_x)
         sauf += " AND statut != 'immédiat'"
     sauf += " AND statut != 'regroupé'"  # dans « على هامش اليوم », compté avec le résumé

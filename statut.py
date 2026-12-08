@@ -1011,7 +1011,7 @@ def plan_opinions(con, utc, madrid, perdues=()):
 TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
          "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
-         "🗣️ بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
+         "💬 بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
          "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "🗞️ ماذا تقول الصحافة؟": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
 ICONES = {v: k.split()[0] for k, v in TYPES.items()}  # « Lecture (opinion) » -> 🧠
@@ -1029,7 +1029,9 @@ def type_tweet(tweet):
     etiquette = (re.match(r"(.{1,30}?)\s*\|", t) or [None, t[:20]])[1].strip()
     if etiquette.startswith("🎙"):
         etiquette = "🎙️ مؤتمر"
-    elif etiquette.startswith("🗣️") and etiquette != "🗣️ بعد المباراة":
+    elif etiquette.startswith("💬"):
+        etiquette = "💬 بعد المباراة"
+    elif etiquette.startswith("🗣️"):
         etiquette = "🗣️"
     return TYPES.get(etiquette, etiquette)
 
@@ -1219,7 +1221,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
         recap.update(action="Le publier à la main depuis la page de conférence du club.",
                      lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
     apres.append(recap)
-    joueurs = envois(con, "🗣️ بعد المباراة", k, k + timedelta(hours=26))
+    joueurs = envois(con, "💬", k, k + timedelta(hours=26))
     apres.append(etape("ok" if joueurs else "sans", "Déclarations des joueurs", pluriel(len(joueurs), "tweet") if joueurs else "aucune"))
     adv = envois(con, "", k, k + timedelta(hours=26), lien=rubrique_adversaire(m))
     apres.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))

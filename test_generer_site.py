@@ -907,7 +907,7 @@ assert t.controler_post(con, 1, "مبابي يعود إلى التدريبات")
 assert t.controler_post(con, 1, "📰 خبر | ماركا | مبابي يعود إلى التدريبات\n\nتفصيل") == []  # source en ligne 1 (2 déc.)
 assert t.controler_post(con, 1, "📰 خبر | مبابي يعود إلى التدريبات\n\nتفصيل") == ["source absente"]  # un seul « | »
 # déclarations autour d'un match sans source, interview hors match avec (choix du 2 déc.)
-assert t.controler_post(con, 1, "🗣️ بعد المباراة | فالفيردي: «لم نكن في مستوانا»") == []
+assert t.controler_post(con, 1, "💬 بعد المباراة | فالفيردي: «لم نكن في مستوانا»") == []
 assert t.controler_post(con, 1, "🗣️ ألافيس | كيكي: «سنقاتل»") == []
 assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد البقاء»") == ["source absente"]
 assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
@@ -940,6 +940,7 @@ envoye(4, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألاف
 assert t.controler_post(con, 5, "⏱️ نهاية المباراة | ديفينسا سنترال | ريال مدريد 1-2 ألافيس في البرنابيو") == ["doublon de la fin de match de l'article 4"]
 con.execute("DELETE FROM posts WHERE article_id = 4")
 assert t.est_onze("📋 التشكلة الرسمية أمام ألافيس")  # étiquette mal écrite : reconnue à l'émoji
+assert t.est_apres_match("💬 بعد المباريات | فالفيردي: «x»") and not t.est_apres_match("🗣️ فالفيردي | «x»")
 # étiquette mal écrite par Claude (6 déc. : « نهية ») : toujours une fin de match
 envoye(4, "⏱️ نهية المباراة |\nأتلتيك بلباو 1-1 ريال مدريد")
 assert t.controler_post(con, 5, "⏱️ نهاية المباراة | كادينا سير | أتلتيك بلباو 1-1 ريال مدريد") == ["doublon de la fin de match de l'article 4"]
