@@ -206,7 +206,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
 INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
 INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
-INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',4,35549,5990);
+INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',5,42789,6402);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16469,6 +16469,8 @@ INSERT INTO "decisions" VALUES(1262,'2026-12-08T18:01:37','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1263,'2026-12-08T18:01:37','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-aniquila-leyma-coruna-con-otra-exhibicion-ofensiva-sigue-invicto-en-liga-endesa_347668_102.html','Defensa Central','El Real Madrid aniquila al Leyma Coruña (83-104) con otra exhibición ofensiva y sigue invicto en la Liga Endesa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1264,'2026-12-08T18:31:06','WEEK_MODE','https://www.managingmadrid.com/116415/real-madrid-announce-squad-for-champions-league-match-against-arsenal','Managing Madrid','Real Madrid announce squad for Champions League match against Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1265,'2026-12-08T18:41:17','WEEK_MODE','https://as.com/futbol/champions/cucurella-sobre-las-decisiones-arbitrales-todos-vemos-las-cosas-que-pasan-f202612-n/','AS','Cucurella, sobre las decisiones arbitrales: “Todos vemos las cosas que pasan...”','conference',1,1,2,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1266,'2026-12-08T18:51:27','WEEK_MODE','https://as.com/futbol/videos/sono-a-la-pregunta-que-mas-ha-molestado-a-mou-en-sus-mas-de-40-ruedas-de-prensa-respondio-por-primera-vez-con-solo-dos-palabras-f202612-v/','AS','Sonó a la pregunta que más ha molestado a Mou en sus más de 40 ruedas de prensa: respondió por primera vez con solo dos palabras',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1267,'2026-12-08T18:51:27','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/noticia/2026/12/08/jose-mourinho-defende-vini-jr-de-criticas-trabalho-extraordinario.ghtml','ge.globo','José Mourinho defende Vini Jr de críticas: "Trabalho extraordinário"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46118,4 +46120,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-aniquila-leyma-coruna-con-otra-exhibicion-ofensiva-sigue-invicto-en-liga-endesa_347668_102.html','El Real Madrid aniquila al Leyma Coruña (83-104) con otra exhibición ofensiva y sigue invicto en la Liga Endesa','2026-12-08T18:01:37');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116415/real-madrid-announce-squad-for-champions-league-match-against-arsenal','Real Madrid announce squad for Champions League match against Arsenal','2026-12-08T18:31:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/cucurella-sobre-las-decisiones-arbitrales-todos-vemos-las-cosas-que-pasan-f202612-n/','Cucurella, sobre las decisiones arbitrales: “Todos vemos las cosas que pasan...”','2026-12-08T18:41:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sono-a-la-pregunta-que-mas-ha-molestado-a-mou-en-sus-mas-de-40-ruedas-de-prensa-respondio-por-primera-vez-con-solo-dos-palabras-f202612-v/','Sonó a la pregunta que más ha molestado a Mou en sus más de 40 ruedas de prensa: respondió por primera vez con solo dos palabras','2026-12-08T18:51:27');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/liga-dos-campeoes/noticia/2026/12/08/jose-mourinho-defende-vini-jr-de-criticas-trabalho-extraordinario.ghtml','José Mourinho defende Vini Jr de críticas: "Trabalho extraordinário"','2026-12-08T18:51:27');
 COMMIT;
