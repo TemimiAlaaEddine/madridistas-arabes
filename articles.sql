@@ -199,7 +199,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',5,44274,3323);
 INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
-INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',7,77043,13037);
+INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',8,83401,13097);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16301,6 +16301,7 @@ INSERT INTO "decisions" VALUES(1215,'2026-12-08T11:11:35','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1216,'2026-12-08T11:11:35','WEEK_MODE','https://www.footmercato.net/a7551366227190542818-le-real-madrid-fait-une-annonce-surprenante-sur-florentino-perez','Foot Mercato','Le Real Madrid fait une annonce surprenante sur Florentino Perez',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1217,'2026-12-08T11:11:35','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-comunica-florentino-perez-ha-pasado-por-quirofano-romperse-tendon-aquiles_347647_102.html','Defensa Central','El Real Madrid comunica que Florentino Pérez ha pasado por el quirófano tras romperse el tendón de Aquiles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1218,'2026-12-08T11:21:37','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/08/6b17e378e4d4d8d43f8b456e.html','El Mundo','Florentino Pérez, operado con éxito del tendón de Aquiles','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1219,'2026-12-08T11:31:48','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-president-du-real-madrid-florentino-perez-s-est-rompu-un-tendon-d-achille-et-a-ete-opere-avec-succes/1749286#at_medium=RSS_feeds','L''Equipe','Le président du Real Madrid Florentino Pérez s''est rompu un tendon d''Achille et a été opéré avec succès',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45681,4 +45682,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7551366227190542818-le-re
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-comunica-florentino-perez-ha-pasado-por-quirofano-romperse-tendon-aquiles_347647_102.html','El Real Madrid comunica que Florentino Pérez ha pasado por el quirófano tras romperse el tendón de Aquiles','2026-12-08T11:11:35');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/florentino-perez-operado-exito-tendon-aquiles.html','Florentino Pérez, operado con éxito del tendón de Aquiles','2026-12-08T11:11:35');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/08/6b17e378e4d4d8d43f8b456e.html','Florentino Pérez, operado con éxito del tendón de Aquiles','2026-12-08T11:21:42');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-president-du-real-madrid-florentino-perez-s-est-rompu-un-tendon-d-achille-et-a-ete-opere-avec-succes/1749286#at_medium=RSS_feeds','Le président du Real Madrid Florentino Pérez s''est rompu un tendon d''Achille et a été opéré avec succès','2026-12-08T11:31:48');
 COMMIT;
