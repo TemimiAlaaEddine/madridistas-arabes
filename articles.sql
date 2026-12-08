@@ -207,7 +207,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
 INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
 INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',7,66141,14512);
-INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',8,78418,22708);
+INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',9,85696,22961);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16610,6 +16610,8 @@ INSERT INTO "decisions" VALUES(1275,'2026-12-08T19:32:14','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1276,'2026-12-08T19:32:14','WEEK_MODE','https://as.com/futbol/champions/rueda-de-prensa-de-mourinho-y-cucurella-previa-al-arsenal-en-directo-f202612-d/#rueda-de-prensa','AS','Rueda de prensa de Marc Cucurella y José Mourinho, en directo','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1277,'2026-12-08T19:32:14','WEEK_MODE','https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b183c8ffc6c8374418b4597.html','El Mundo','Mourinho, el curso de entrenador para periodistas y otros mensajes a la prensa en Londres: "¿Dos tropiezos? ¿Eres matemático?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1278,'2026-12-08T19:36:04','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Jose-mourinho-entraineur-du-real-madrid-avant-le-match-de-ligue-des-champions-sur-la-pelouse-d-arsenal-kylian-mbappe-se-sent-mieux/1749404#at_medium=RSS_feeds','L''Equipe','José Mourinho, entraîneur du Real Madrid, avant le match de Ligue des champions sur la pelouse d''Arsenal : « Kylian Mbappé se sent mieux »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1279,'2026-12-08T19:41:36','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-cara-vinicius-contento-actitud-20261208203135-nt.html','ABC','Mourinho da la cara por Vinicius: «Estoy muy contento con su actitud»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1280,'2026-12-08T19:41:36','WEEK_MODE','https://as.com/videos/acb/resumen-del-leyma-coruna-vs-real-madrid-jornada-11-de-la-liga-endesa-f202612-v/','AS','Resumen del Leyma Coruña vs Real Madrid, jornada 11 de la Liga Endesa',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46341,4 +46343,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/cucurella-calafi
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b183c8ffc6c8374418b4597.html','Mourinho, el curso de entrenador para periodistas y otros mensajes a la prensa en Londres: "¿Dos tropiezos? ¿Eres matemático?"','2026-12-08T19:32:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/rueda-de-prensa-de-mourinho-y-cucurella-previa-al-arsenal-en-directo-f202612-d/#rueda-de-prensa','Rueda de prensa de Marc Cucurella y José Mourinho, en directo','2026-12-08T19:33:23');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Jose-mourinho-entraineur-du-real-madrid-avant-le-match-de-ligue-des-champions-sur-la-pelouse-d-arsenal-kylian-mbappe-se-sent-mieux/1749404#at_medium=RSS_feeds','José Mourinho, entraîneur du Real Madrid, avant le match de Ligue des champions sur la pelouse d''Arsenal : « Kylian Mbappé se sent mieux »','2026-12-08T19:36:05');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-cara-vinicius-contento-actitud-20261208203135-nt.html','Mourinho da la cara por Vinicius: «Estoy muy contento con su actitud»','2026-12-08T19:41:36');
+INSERT INTO "vus" VALUES('https://as.com/videos/acb/resumen-del-leyma-coruna-vs-real-madrid-jornada-11-de-la-liga-endesa-f202612-v/','Resumen del Leyma Coruña vs Real Madrid, jornada 11 de la Liga Endesa','2026-12-08T19:41:36');
 COMMIT;
