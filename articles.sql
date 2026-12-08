@@ -203,7 +203,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
 INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
-INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',6,55016,3362);
+INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',8,75098,3746);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16390,6 +16390,8 @@ INSERT INTO "decisions" VALUES(1241,'2026-12-08T15:02:08','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1242,'2026-12-08T15:06:24','WEEK_MODE','https://as.com/futbol/champions/lo-que-ha-hecho-mourinho-es-excepcional-f202612-n/','AS','“Lo que ha hecho Mourinho es excepcional”','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1243,'2026-12-08T15:21:40','WEEK_MODE','https://cadenaser.com/nacional/2026/12/08/mikel-arteta-apela-a-la-atmosfera-del-emirates-para-repetir-machada-esto-va-de-ganar-al-real-madrid-no-a-mourinho-cadena-ser/','Cadena SER','Mikel Arteta apela a la "atmósfera" del Emirates para repetir machada: "Esto va de ganar al Real Madrid, no a Mourinho"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1244,'2026-12-08T15:31:52','WEEK_MODE','https://www.footmercato.net/a1968386418185722862-arsenal-mikel-arteta-repond-cash-sur-vinicius-jr','Foot Mercato','Arsenal : Mikel Arteta répond cash sur Vinicius Jr','conference',1,1,2,1,1,3,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1245,'2026-12-08T15:46:27','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026','Real Madrid CF (site officiel)','Convocatoria del Real Madrid frente al Arsenal','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1246,'2026-12-08T15:46:27','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-y-un-jugador-compareceran-en-rueda-de-prensa-08-12-2026','Real Madrid CF (site officiel)','Mourinho y un jugador comparecerán en rueda de prensa a las 1830 h en el Emirates Stadium','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45916,4 +45918,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Ibrahima-ko
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/lo-que-ha-hecho-mourinho-es-excepcional-f202612-n/','“Lo que ha hecho Mourinho es excepcional”','2026-12-08T15:06:29');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/08/mikel-arteta-apela-a-la-atmosfera-del-emirates-para-repetir-machada-esto-va-de-ganar-al-real-madrid-no-a-mourinho-cadena-ser/','Mikel Arteta apela a la "atmósfera" del Emirates para repetir machada: "Esto va de ganar al Real Madrid, no a Mourinho"','2026-12-08T15:21:40');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1968386418185722862-arsenal-mikel-arteta-repond-cash-sur-vinicius-jr','Arsenal : Mikel Arteta répond cash sur Vinicius Jr','2026-12-08T15:32:07');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026','Convocatoria del Real Madrid frente al Arsenal','2026-12-08T15:46:32');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-y-un-jugador-compareceran-en-rueda-de-prensa-08-12-2026','Mourinho y un jugador comparecerán en rueda de prensa a las 1830 h en el Emirates Stadium','2026-12-08T15:46:32');
 COMMIT;
