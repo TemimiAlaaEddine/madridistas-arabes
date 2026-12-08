@@ -63,3 +63,29 @@ assert cartes.tableau({"rounds": [{"stage": "1/8", "matchups": [_m(o, 10 * o, 10
 html = cartes.html_tableau((moi, autre), {i: "data:x" for i in moi + autre}, "data:l", "29 مايو")
 assert html.count('<img class="b') == 16 and html.count('class="b real"') == 1 and "عاجل" not in html and 'class="filigrane"' not in html
 print("OK cartes")
+
+# carte de la liste (8 déc.) : page d'un journal -> pas de carte ; page qui déborde (pas de « Temas relacionados » :
+# titres et menus pris pour des joueurs, Florentino sur la carte) -> pas de carte ; page du club propre -> carte
+import tempfile
+import commun
+from datetime import timedelta
+club = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026"
+_lire, _prochain, _rendre, _entete, _vedette = commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette
+try:
+    cartes.prochain_match = lambda: datetime(2026, 12, 9, 20)
+    cartes.rendre, cartes.entete_match, cartes.vedette = (lambda html, png: png), (lambda d: m), (lambda noms: None)
+    lus = []
+    commun.lire_page = lambda u: lus.append(u) or page
+    with tempfile.TemporaryDirectory() as d:
+        assert cartes.image_liste("https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados.html", "", d) is None
+        assert lus == []  # page d'un journal : pas même lue
+        commun.lire_page = lambda u: page.replace("<p>Temas relacionados</p>", " Real Madrid Florentino Pérez, operado de "
+                                                  "una rotura del tendón de Aquiles. Comentarios © Unidad Editorial")
+        assert cartes.image_liste(club, "", d) is None
+        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Joueur Inconnu")  # joueur sans numéro : pas de carte
+        assert cartes.image_liste(club, "", d) is None
+    with tempfile.TemporaryDirectory() as d:
+        commun.lire_page = lambda u: page
+        assert cartes.image_liste(club, "", d).name == "liste-20261209T2000.png"
+finally:
+    commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette = _lire, _prochain, _rendre, _entete, _vedette

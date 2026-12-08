@@ -71,7 +71,8 @@ def nom_complet(court):
 
 
 def numero(nom):
-    """Numéro de config.json ; "" pour un joueur absent (jeune appelé pour la première fois : à ajouter à la main)."""
+    """Numéro de config.json ; "" pour un joueur absent (jeune appelé pour la première fois : à ajouter à la main, sans quoi
+    la liste part sans carte)."""
     n = CONFIG.get("numeros_joueurs", {}).get(nom_complet(nom))
     if n is None:
         print(f"  ! cartes : numéro de « {nom} » absent de config.json (numeros_joueurs)")
@@ -378,6 +379,9 @@ def image_liste(lien, tweet, dossier):
     """PNG de la carte de la liste des convoqués (lien : la page de convocation du club), ou None : le texte part alors seul."""
     from commun import lire_page
     from onze import nom_ar
+    # page d'un journal (Marca, 8 déc.) : sans « Temas relacionados », la liste avalait le bas de la page (Florentino sur la carte)
+    if "realmadrid.com/" not in lien or "/primer-equipo/convocatorias/" not in lien:
+        return None
     debut = prochain_match()
     if not debut:
         return None
@@ -388,6 +392,9 @@ def image_liste(lien, tweet, dossier):
         postes = convocation(lire_page(lien))
         if sum(len(n) for _, n in postes) < 11:
             raise ValueError("liste illisible sur la page du club")
+        inconnus = [n for _, noms in postes for n in noms if numero(n) == ""]
+        if inconnus:  # seuls des joueurs connus (numéro dans config.json) vont sur la carte
+            raise ValueError(f"inconnus de numeros_joueurs : {', '.join(n[:40] for n in inconnus)}")
         lignes = [(ar, sorted(((numero(n), nom_ar(nom_complet(n))) for n in noms), key=lambda j: (j[0] == "", j[0] or 0)))
                   for ar, noms in postes]
         joueur = vedette([nom_complet(n) for _, noms in postes for n in noms])

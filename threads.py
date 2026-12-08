@@ -1105,7 +1105,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                 continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
         elif est_liste(tweet) and not motifs:  # liste des convoqués : la carte maison part avec le texte (option A, 8 déc.)
             import cartes
-            carte = cartes.image_liste(t["lien"], tweet, dossier_couv)  # None (page du club illisible...) : texte seul
+            carte = cartes.image_liste(t["lien"], tweet, dossier_couv)  # None (liste d'un journal, page du club illisible, joueur inconnu) : texte seul
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         sortie = None if nouvelle or motifs else heure_opinion(con)
