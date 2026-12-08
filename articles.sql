@@ -205,7 +205,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
 INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
-INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',1,20147,12754);
+INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',3,40624,13449);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16427,6 +16427,7 @@ INSERT INTO "decisions" VALUES(1252,'2026-12-08T16:02:09','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1253,'2026-12-08T16:02:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-suma-9-participaciones-gol-en-1225-minutos-odegaard-4-en-1128-antes-medirse-en-arsenal-real-madrid_347634_102.html','Defensa Central','Bellingham suma 9 participaciones de gol en 1.225 minutos y Odegaard 4 en 1.128 antes de medirse en el Arsenal - Real Madrid','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bellingham contre odegaard','12120');
 INSERT INTO "decisions" VALUES(1254,'2026-12-08T16:06:28','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116125/slug-real-madrid-dominant-second-half-vs-psv-champions-league-xg','Managing Madrid','Real Madrid’s Dominant Second Half vs PSV Revisited: 4.63 xG Blueprint for Champions League Glory','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bellingham en champions','22111');
 INSERT INTO "decisions" VALUES(1255,'2026-12-08T16:11:35','WEEK_MODE','https://trivela.com.br/espanha/julio-baptista-endrick-real-madrid-da-conselho-alvo-milan/','Trivela','‘Ainda pode ter sucesso no Real Madrid’: Júlio Baptista dá conselho a Endrick, alvo do Milan','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1256,'2026-12-08T17:11:38','WEEK_MODE','https://www.hln.be/champions-league/hebben-jullie-geen-school-kylian-mbappe-valt-uit-de-lucht-wanneer-hij-tijd-maakt-voor-jonge-real-madrid-fans~a269c56c/','HLN','“Hebben jullie geen school?”: Kylian Mbappé valt uit de lucht wanneer hij tijd maakt voor jonge Real Madrid-fans','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -42531,6 +42532,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/que-pasa-con-be
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-surrealista-momento-de-mbappe-en-su-llegada-a-valdebebas-no-me-han-dicho-nada-de-la-fiesta-f202612-v/','2026-12-08T12:11:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','2026-12-08T13:21:37',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/si-huijsen-falla-el-castillo-se-cae-f202612-n/','2026-12-08T17:01:42',1);
+INSERT INTO "relus_bright" VALUES('https://www.hln.be/champions-league/hebben-jullie-geen-school-kylian-mbappe-valt-uit-de-lucht-wanneer-hij-tijd-maakt-voor-jonge-real-madrid-fans~a269c56c/','2026-12-08T17:11:40',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -46035,4 +46037,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-suma-9-participaciones-gol-en-1225-minutos-odegaard-4-en-1128-antes-medirse-en-arsenal-real-madrid_347634_102.html','Bellingham suma 9 participaciones de gol en 1.225 minutos y Odegaard 4 en 1.128 antes de medirse en el Arsenal - Real Madrid','2026-12-08T16:02:09');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116125/slug-real-madrid-dominant-second-half-vs-psv-champions-league-xg','Real Madrid’s Dominant Second Half vs PSV Revisited: 4.63 xG Blueprint for Champions League Glory','2026-12-08T16:06:28');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/julio-baptista-endrick-real-madrid-da-conselho-alvo-milan/','‘Ainda pode ter sucesso no Real Madrid’: Júlio Baptista dá conselho a Endrick, alvo do Milan','2026-12-08T16:12:00');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/hebben-jullie-geen-school-kylian-mbappe-valt-uit-de-lucht-wanneer-hij-tijd-maakt-voor-jonge-real-madrid-fans~a269c56c/','“Hebben jullie geen school?”: Kylian Mbappé valt uit de lucht wanneer hij tijd maakt voor jonge Real Madrid-fans','2026-12-08T17:11:47');
 COMMIT;
