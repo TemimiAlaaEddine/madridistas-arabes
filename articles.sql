@@ -207,7 +207,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
 INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
 INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',7,66141,14512);
-INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',1,7110,98);
+INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',2,14134,205);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16497,6 +16497,7 @@ INSERT INTO "decisions" VALUES(1267,'2026-12-08T18:51:27','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(1268,'2026-12-08T18:56:28','WEEK_MODE','https://as.com/futbol/champions/mourinho-mbappe-y-los-medicos-decidiran-si-esta-para-ser-titular-f202612-n/','AS','Mourinho: “Mbappé y los médicos decidirán si está para ser titular”','conference',3,2,3,3,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1269,'2026-12-08T18:56:28','WEEK_MODE','https://as.com/futbol/videos/vinicius-o-diomande-la-pregunta-marron-a-cucurella-siendo-el-el-lateral-que-juega-por-detras-salio-de-esta-manera-f202612-v/','AS','“¿Vinicius o Diomandé?“: la pregunta marrón a Cucurella siendo él el lateral que juega por detrás... salió de esta manera','conference',1,2,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1270,'2026-12-08T19:05:56','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-missao-inedita-contrariar-historia-campeao-espanhol/','Trivela','Real Madrid encara missão inédita e precisa contrariar a história para ser campeão espanhol','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','12121');
+INSERT INTO "decisions" VALUES(1271,'2026-12-08T19:11:31','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/08/cucurella-todos-sabemos-cosas-pasan.html','Marca','Cucurella: "Todos sabemos las cosas que pasan"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46178,4 +46179,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/lig
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/mourinho-mbappe-y-los-medicos-decidiran-si-esta-para-ser-titular-f202612-n/','Mourinho: “Mbappé y los médicos decidirán si está para ser titular”','2026-12-08T18:57:22');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/vinicius-o-diomande-la-pregunta-marron-a-cucurella-siendo-el-el-lateral-que-juega-por-detras-salio-de-esta-manera-f202612-v/','“¿Vinicius o Diomandé?“: la pregunta marrón a Cucurella siendo él el lateral que juega por detrás... salió de esta manera','2026-12-08T18:57:22');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-missao-inedita-contrariar-historia-campeao-espanhol/','Real Madrid encara missão inédita e precisa contrariar a história para ser campeão espanhol','2026-12-08T19:05:56');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/08/cucurella-todos-sabemos-cosas-pasan.html','Cucurella: "Todos sabemos las cosas que pasan"','2026-12-08T19:11:31');
 COMMIT;
