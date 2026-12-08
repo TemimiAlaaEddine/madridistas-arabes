@@ -205,7 +205,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
 INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
-INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',9,96650,16338);
+INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16442,6 +16442,7 @@ INSERT INTO "decisions" VALUES(1257,'2026-12-08T17:21:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1258,'2026-12-08T17:25:56','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116411/scouting-arsenal-the-toughest-tactical-challenge-since-mourinhos-return','Managing Madrid','SCOUTING ARSENAL: The toughest tactical challenge since Mourinho’s return','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'défi tactique arsenal','12121');
 INSERT INTO "decisions" VALUES(1259,'2026-12-08T17:31:28','WEEK_MODE','https://as.com/futbol/primera/riazor-disfruta-con-sus-leyendas-f202612-n/','AS','Riazor disfruta con sus leyendas','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(1260,'2026-12-08T17:40:53','WEEK_MODE','https://www.lequipe.fr/Medias/Actualites/Pourquoi-arsenal-real-passe-sur-canal-et-pas-stuttgart-lille-ou-lens-bodo-glimt/1749357#at_medium=RSS_feeds','L''Equipe','Pourquoi Arsenal-Real passe sur Canal+ et pas Stuttgart-Lille ou Lens-Bodö/Glimt',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1261,'2026-12-08T17:55:57','WEEK_MODE','https://cadenaser.com/galicia/2026/12/08/el-real-madrid-presume-de-liderato-y-no-da-opcion-al-leyma-coruna-83-104-radio-coruna/','Cadena SER','El Real Madrid presume de liderato y no da opción al Leyma Coruña (83-104)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46067,4 +46068,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/paco-jemez-vs-el-real-mad
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116411/scouting-arsenal-the-toughest-tactical-challenge-since-mourinhos-return','SCOUTING ARSENAL: The toughest tactical challenge since Mourinho’s return','2026-12-08T17:25:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/riazor-disfruta-con-sus-leyendas-f202612-n/','Riazor disfruta con sus leyendas','2026-12-08T17:31:47');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Medias/Actualites/Pourquoi-arsenal-real-passe-sur-canal-et-pas-stuttgart-lille-ou-lens-bodo-glimt/1749357#at_medium=RSS_feeds','Pourquoi Arsenal-Real passe sur Canal+ et pas Stuttgart-Lille ou Lens-Bodö/Glimt','2026-12-08T17:40:53');
+INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/08/el-real-madrid-presume-de-liderato-y-no-da-opcion-al-leyma-coruna-83-104-radio-coruna/','El Real Madrid presume de liderato y no da opción al Leyma Coruña (83-104)','2026-12-08T17:55:57');
 COMMIT;
