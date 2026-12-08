@@ -203,7 +203,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
 INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
-INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',1,6712,118);
+INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',3,28150,629);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16382,6 +16382,7 @@ INSERT INTO "decisions" VALUES(1238,'2026-12-08T14:26:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1239,'2026-12-08T14:36:30','WEEK_MODE','https://www.footmercato.net/a61386497290256698-la-presse-algerienne-annonce-larrivee-de-roberto-martinez-a-la-tete-de-la-selection','Foot Mercato','La presse algérienne annonce l’arrivée de Roberto Martinez à la tête de la sélection !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1240,'2026-12-08T14:51:31','WEEK_MODE','https://www.marca.com/futbol/champions-league/2026/12/08/arteta-mourinho-mejores-historia-haciendo-excepcional.html','Marca','Arteta: "Mourinho es uno de los mejores de la historia, lo que está haciendo es excepcional"','conference',1,1,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1241,'2026-12-08T15:02:08','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Ibrahima-konate-de-retour-kylian-mbappe-bien-present-le-groupe-du-real-madrid-pour-affronter-arsenal-en-ligue-des-champions/1749307#at_medium=RSS_feeds','L''Equipe','Ibrahima Konaté de retour, Kylian Mbappé bien présent : le groupe du Real Madrid pour affronter Arsenal en Ligue des champions',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1242,'2026-12-08T15:06:24','WEEK_MODE','https://as.com/futbol/champions/lo-que-ha-hecho-mourinho-es-excepcional-f202612-n/','AS','“Lo que ha hecho Mourinho es excepcional”','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45894,4 +45895,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7035321034950332871-real-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a61386497290256698-la-presse-algerienne-annonce-larrivee-de-roberto-martinez-a-la-tete-de-la-selection','La presse algérienne annonce l’arrivée de Roberto Martinez à la tête de la sélection !','2026-12-08T14:36:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/2026/12/08/arteta-mourinho-mejores-historia-haciendo-excepcional.html','Arteta: "Mourinho es uno de los mejores de la historia, lo que está haciendo es excepcional"','2026-12-08T14:51:54');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Ibrahima-konate-de-retour-kylian-mbappe-bien-present-le-groupe-du-real-madrid-pour-affronter-arsenal-en-ligue-des-champions/1749307#at_medium=RSS_feeds','Ibrahima Konaté de retour, Kylian Mbappé bien présent : le groupe du Real Madrid pour affronter Arsenal en Ligue des champions','2026-12-08T15:02:08');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/lo-que-ha-hecho-mourinho-es-excepcional-f202612-n/','“Lo que ha hecho Mourinho es excepcional”','2026-12-08T15:06:29');
 COMMIT;
