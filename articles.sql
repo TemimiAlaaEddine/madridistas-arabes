@@ -203,7 +203,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
 INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',15,58494,4834);
 INSERT INTO "appels_claude" VALUES('2026-12-08T14','sonnet',8,80724,13418);
-INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',9,81966,4046);
+INSERT INTO "appels_claude" VALUES('2026-12-08T15','sonnet',11,104751,4964);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16398,6 +16398,7 @@ INSERT INTO "decisions" VALUES(1246,'2026-12-08T15:46:27','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1247,'2026-12-08T15:51:40','WEEK_MODE','https://defensacentral.com/baloncesto/perdidas-real-madrid-preocupan-pedro-martinez-no-finaliza-168-sus-posesiones-en-europa_347662_102.html','Defensa Central','Las pérdidas del Real Madrid preocupan a Pedro Martínez: no finaliza el 16,8% de sus posesiones en Europa','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'pertes de balle europe','12111');
 INSERT INTO "decisions" VALUES(1248,'2026-12-08T15:51:40','WEEK_MODE','https://defensacentral.com/actualidad/carlos-espi-talisman-en-champions-madrid-ha-marcado-15-goles-mas-sus-rivales-con-en-campo_347651_102.html','Defensa Central','Carlos Espí, talismán en Champions: el Madrid ha marcado 15 goles más que sus rivales con él en el campo','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'carlos espí talisman','12211');
 INSERT INTO "decisions" VALUES(1249,'2026-12-08T15:51:40','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/declan-rice-supera-tchouameni-en-asistencias-6-1-pero-madridista-es-mas-fuerte-en-duelos-con-605-acciones-ganadoras_347650_102.html','Defensa Central','Declan Rice supera a Tchouameni en asistencias (6-1), pero el madridista es más fuerte en los duelos con un 60,5 % de acciones ganadoras','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'tchouaméni contre rice','12211');
+INSERT INTO "decisions" VALUES(1250,'2026-12-08T15:56:30','WEEK_MODE','https://www.managingmadrid.com/latest-news/116402/mikel-arteta-wants-arsenal-fans-to-play-the-game-with-us-against-real-madrid','Managing Madrid','Mikel Arteta wants Arsenal fans to “play the game with us” against Real Madrid','conference',1,1,1,1,1,3,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45929,4 +45930,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/perdidas-real-madrid-preocupan-pedro-martinez-no-finaliza-168-sus-posesiones-en-europa_347662_102.html','Las pérdidas del Real Madrid preocupan a Pedro Martínez: no finaliza el 16,8% de sus posesiones en Europa','2026-12-08T15:51:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-talisman-en-champions-madrid-ha-marcado-15-goles-mas-sus-rivales-con-en-campo_347651_102.html','Carlos Espí, talismán en Champions: el Madrid ha marcado 15 goles más que sus rivales con él en el campo','2026-12-08T15:51:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/declan-rice-supera-tchouameni-en-asistencias-6-1-pero-madridista-es-mas-fuerte-en-duelos-con-605-acciones-ganadoras_347650_102.html','Declan Rice supera a Tchouameni en asistencias (6-1), pero el madridista es más fuerte en los duelos con un 60,5 % de acciones ganadoras','2026-12-08T15:51:40');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/116402/mikel-arteta-wants-arsenal-fans-to-play-the-game-with-us-against-real-madrid','Mikel Arteta wants Arsenal fans to “play the game with us” against Real Madrid','2026-12-08T15:56:37');
 COMMIT;
