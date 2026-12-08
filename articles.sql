@@ -192,6 +192,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-07T20','sonnet',6,53255,5965);
 INSERT INTO "appels_claude" VALUES('2026-12-07T21','sonnet',1,6266,474);
 INSERT INTO "appels_claude" VALUES('2026-12-07T22','sonnet',4,25842,190);
 INSERT INTO "appels_claude" VALUES('2026-12-07T23','sonnet',6,34050,4003);
+INSERT INTO "appels_claude" VALUES('2026-12-08T00','sonnet',1,5684,205);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16155,6 +16156,7 @@ INSERT INTO "decisions" VALUES(1175,'2026-12-07T22:40:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1176,'2026-12-07T22:50:48','WEEK_MODE','https://www.footmercato.net/a7627582469049629534-psg-nuno-mendes-a-hate-de-retrouver-ibrahim-mbaye','Foot Mercato','PSG : Nuno Mendes a hâte de retrouver Ibrahim Mbaye',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1177,'2026-12-07T23:01:23','WEEK_MODE','https://cadenaser.com/nacional/2026/12/07/el-real-madrid-esta-enredado-en-el-tema-arbitral-el-atletico-en-la-calidad-de-su-plantilla-y-mientras-a-este-barca-no-hay-quien-lo-pare-cadena-ser/','Cadena SER','El Real Madrid está enredado en el tema arbitral, el Atlético, en la calidad de su plantilla y mientras... a este Barça no hay quién lo pare','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','21122');
 INSERT INTO "decisions" VALUES(1178,'2026-12-07T23:40:53','WEEK_MODE','https://cadenaser.com/nacional/2026/12/07/jordi-marti-estalla-contra-mourinho-tras-su-expresion-paz-podrida-exige-que-alimentemos-una-linea-conspirativa-cadena-ser/','Cadena SER','Jordi Martí estalla contra Mourinho tras su expresión ''paz podrida'': "Exige que alimentemos una línea conspirativa"','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'verificador contre mourinho et roncero','11022');
+INSERT INTO "decisions" VALUES(1179,'2026-12-08T00:20:49','WEEK_MODE','https://as.com/futbol/femenino/credenciales-de-mendez-para-2027-f202612-n/','AS','Credenciales de Méndez para 2027',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45270,4 +45272,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vijf-nederlagen-op-rij-voor-v
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7627582469049629534-psg-nuno-mendes-a-hate-de-retrouver-ibrahim-mbaye','PSG : Nuno Mendes a hâte de retrouver Ibrahim Mbaye','2026-12-07T22:50:48');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/el-real-madrid-esta-enredado-en-el-tema-arbitral-el-atletico-en-la-calidad-de-su-plantilla-y-mientras-a-este-barca-no-hay-quien-lo-pare-cadena-ser/','El Real Madrid está enredado en el tema arbitral, el Atlético, en la calidad de su plantilla y mientras... a este Barça no hay quién lo pare','2026-12-07T23:01:23');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/07/jordi-marti-estalla-contra-mourinho-tras-su-expresion-paz-podrida-exige-que-alimentemos-una-linea-conspirativa-cadena-ser/','Jordi Martí estalla contra Mourinho tras su expresión ''paz podrida'': "Exige que alimentemos una línea conspirativa"','2026-12-07T23:40:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/femenino/credenciales-de-mendez-para-2027-f202612-n/','Credenciales de Méndez para 2027','2026-12-08T00:20:49');
 COMMIT;
