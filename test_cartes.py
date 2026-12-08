@@ -1,0 +1,51 @@
+"""Tests de cartes.py : liste lue sur la page du club, noms courts du club, numéros, joueur en vedette, classement Sofascore."""
+from datetime import datetime
+
+import cartes
+
+# page de convocation du club (5 déc.) : « Á. Carreras » et « Vini Jr. » ont un point au milieu de la liste
+page = ("<p><strong>CONVOCATORIA DEL REAL MADRID:</strong></p><p><strong>Porteros</strong>: Courtois, Lunin y Mestre.</p>"
+        "<p><strong>Defensas</strong>: Militão, Huijsen, Trent, Cucurella, Á. Carreras, Rüdiger, Mendy y Dumfries.</p>"
+        "<p><strong>Centrocampistas</strong>: Bellingham, Camavinga, Valverde, Tchouameni, Arda Güler, Bernardo y Thiago.</p>"
+        "<p><strong>Delanteros</strong>: Vini Jr., Endrick, Mbappé, C. Espí, Brahim y Yan Diomande.</p><p>Temas relacionados</p>")
+postes = cartes.convocation(page)
+assert [p for p, _ in postes] == ["حراسة المرمى", "الدفاع", "الوسط", "الهجوم"]
+assert [len(n) for _, n in postes] == [3, 8, 7, 6], postes
+assert "Á. Carreras" in postes[1][1] and postes[3][1][0] == "Vini Jr." and postes[3][1][-1] == "Yan Diomande"
+
+# noms courts du club -> noms complets de config.json et numéros (Mestre 26 et Pitarch 27, confirmés le 8 déc.)
+attendus = {"Vini Jr.": 7, "Á. Carreras": 18, "Thiago": 27, "C. Espí": 19, "Bernardo": 20, "Trent": 12, "Mestre": 26,
+            "Tchouameni": 14, "Brahim": 21}
+assert {n: cartes.numero(n) for n in attendus} == attendus
+assert cartes.numero("Joueur Inconnu") == ""  # pas dans config.json : sans numéro, signalé dans le journal
+assert cartes.meme_joueur("Alexander-Arnold", "Trent Alexander-Arnold") and not cartes.meme_joueur("Mendy", "Ferland Mbappé")
+assert cartes.portrait("Vinícius Júnior").name == "Vinícius.png" and cartes.portrait("Sergio Mestre") is None
+
+# classement Sofascore : note, puis minutes ; sans note (entré trop tard) : absent
+compos = {"home": {"players": [
+    {"player": {"name": "Arda Güler"}, "statistics": {"rating": 9.9, "minutesPlayed": 80}},
+    {"player": {"name": "Dean Huijsen"}, "statistics": {"rating": 7.8, "minutesPlayed": 60}},
+    {"player": {"name": "Antonio Rüdiger"}, "statistics": {"rating": 7.8, "minutesPlayed": 90}},
+    {"player": {"name": "Endrick"}, "statistics": {"minutesPlayed": 4}}]}, "away": {"players": []}}
+assert cartes.notes_sofascore(compos, True) == [["Arda Güler", 9.9, 80], ["Antonio Rüdiger", 7.8, 90], ["Dean Huijsen", 7.8, 60]]
+
+# vedette : le 4e du dernier match analysé ; absent de la liste ou sans portrait : le suivant ; au bout : les 3 premiers
+notes = [[n, 9 - i, 90] for i, n in enumerate(["Arda Güler", "Vinícius Júnior", "Eduardo Camavinga", "Antonio Rüdiger",
+                                                 "Dean Huijsen", "Sergio Mestre"])]
+suivi = {"Real Madrid vs Real Sociedad | 2026-12-02": {"notes": notes}, "Real Madrid vs PSV | 2026-11-24": {"notes": [["Endrick", 9, 90]]}}
+tous = [n for n, *_ in notes]
+assert cartes.vedette(tous, suivi).name == "Rüdiger.png"  # le plus récent, 4e
+assert cartes.vedette([n for n in tous if n != "Antonio Rüdiger"], suivi).name == "Huijsen.png"  # 4e absent : 5e
+assert cartes.vedette(["Arda Güler", "Vinícius Júnior", "Sergio Mestre"], suivi).name == "Vinícius.png"  # Mestre sans portrait
+assert cartes.vedette(tous, {}) is None and cartes.vedette(["Thiago"], suivi) is None
+
+assert cartes.absents_du_tweet("📝 القائمة | ...\n\n▪️ الغائبون: كوناتي، أسينسيو، رودريغو\n\n#ريال_مدريد") == ["كوناتي", "أسينسيو", "رودريغو"]
+assert cartes.date_ar(datetime(2026, 12, 9, 20, 0)) == "الأربعاء 9 ديسمبر <i>|</i> 23:00 بتوقيت مكة"
+assert cartes.LIGUES[42] == "c1" and set(cartes.LIGUES.values()) <= set(cartes.THEMES)
+
+# carte de la liste : un seul grand emblème (blason du Real en filigrane seulement avec les étoiles de la C1), jamais « 🚨 عاجل »
+m = {"theme": "liga", "real": "data:r", "adverse": "", "ligue": "", "adv": "أرسنال", "competition": "الليغا", "date": "x", "stade": ""}
+html = cartes.html_liste(m, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
+assert 'class="filigrane"' not in html and "عاجل" not in html and "1 لاعبًا" in html
+assert 'class="filigrane"' in cartes.html_liste({**m, "theme": "c1"}, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
+print("OK cartes")

@@ -44,14 +44,18 @@ try:
     assert onze.fotmob(datetime(2026, 12, 6, 15, 15)) is None
     type_compo[0] = "standard"
     formation, joueurs, adverse, banc = onze.fotmob(datetime(2026, 12, 6, 15, 15))
-    assert formation == "4-2-3-1" and joueurs[1] == ("فالفيردي", .292, .875) and joueurs[8][0] == "أردا غولر"
-    assert adverse == "أتلتيك بلباو" and banc == ["لونين", "تياغو بيتارش"]
+    assert formation == "4-2-3-1" and joueurs[1] == ("فالفيردي", .292, .875, 8) and joueurs[8][0] == "أردا غولر"
+    assert adverse == "أتلتيك بلباو" and banc == [("لونين", 13), ("تياغو بيتارش", 27)]  # numéros de config.json
 finally:
     fotmob.page, calendrier.nom_arabe_claude = vraie, claude
 
 # terrain : le Real attaque vers le haut, sa droite à droite de l'image (Valverde à droite, Cucurella à gauche, Courtois en bas)
-html = onze.page(formation, joueurs, adverse, banc)
-assert "أمام أتلتيك بلباو" in html and "<span>تياغو بيتارش</span>" in html
+import cartes
+m = {"theme": "liga", "real": "", "adverse": "", "ligue": "", "adv": adverse, "competition": "الليغا، الجولة 15",
+     "date": cartes.date_ar(datetime(2026, 12, 6, 15, 15)), "stade": "سان ماميس"}
+html = cartes.html_compo(m, formation, joueurs, banc)
+assert "أمام أتلتيك بلباو" in html and '<em class="titre">27</em>تياغو بيتارش' in html and "18:15 بتوقيت مكة" in html
+assert '<i class="titre">8</i><b>فالفيردي</b>' in html
 place = lambda nom: html.split(f"<b>{nom}</b>")[0].rsplit('style="', 1)[1]  # noqa: E731
 assert "left:87.5%" in place("فالفيردي") and "left:12.5%" in place("كوكوريا")
 assert int(place("كورتوا").split("top:")[1].split("px")[0]) > int(place("مبابي").split("top:")[1].split("px")[0])

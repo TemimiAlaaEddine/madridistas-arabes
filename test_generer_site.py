@@ -167,6 +167,8 @@ VISUEL, t.visuel_convocation = t.visuel_convocation, lambda depuis, mots=None: N
 FENETRE_ONZE, t.fenetre_onze = t.fenetre_onze, lambda: None  # ni de recherche du onze, quelle que soit l'heure du test
 import onze as _onze
 _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
+import cartes as _cartes
+_cartes.image_liste = _cartes.image_tirage = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
 tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
@@ -893,6 +895,40 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len([c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🆚")]) == 1  # une fois par tirage
     finally:
         t.visuel_convocation = lambda depuis, mots=None: None
+    # carte maison du tirage (8 déc.) : le visuel du club ne sort pas, la carte part à sa place, une fois par tirage
+    con.execute("DELETE FROM visuels_tirage")  # nouveau tirage
+    con.execute("DELETE FROM verif_convocation")
+    carte_t = Path(tmp) / "tirage-x.png"
+    carte_t.write_bytes(b"png")
+    try:
+        _cartes.image_tirage = lambda tweet, dossier, utc=None: carte_t
+        t.vers_typefully(con, {}, Path(tmp))
+        cartes_t = [c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]
+        assert len(cartes_t) == 1 and cartes_t[0]["platforms"]["x"]["posts"][0]["text"].startswith("🆚")
+        con.execute("DELETE FROM verif_convocation")
+        t.vers_typefully(con, {}, Path(tmp))
+        assert len([c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]) == 1  # une fois
+    finally:
+        _cartes.image_tirage = lambda *a, **k: None
+    # liste des convoqués avec sa carte maison (option A, 8 déc.) : la carte part avec le texte, par Typefully
+    con.execute("UPDATE posts SET envoye = '2026-01-01T00:00:00' WHERE tweet LIKE '📝%'")  # la liste du match précédent
+    con.commit()
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن",
+                    "tweet": "📝 القائمة | قائمة ريال مدريد أمام أرسنال\n\n" + noms + "\n\n▪️ الغائبون: كوناتي، أسينسيو\n\n#ريال_مدريد"}],
+                  [{"lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x",
+                    "titre": "T15", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
+    carte_l = Path(tmp) / "liste-x.png"
+    carte_l.write_bytes(b"png")
+    vus_l = []
+    try:
+        _cartes.image_liste = lambda lien, tweet, dossier: vus_l.append(lien) or carte_l
+        appels[:] = []
+        t.vers_typefully(con, {}, Path(tmp))
+        liste_l = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📝 القائمة | قائمة ريال مدريد")]
+        assert len(liste_l) == 1 and liste_l[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["liste-x.png"], appels
+        assert vus_l == ["https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x"]
+    finally:
+        _cartes.image_liste = lambda *a, **k: None
     _annonce = "El sorteo se celebrará en la sede de la RFEF a partir de las 13:00 h (en directo por Realmadrid TV)."
     assert t.heure_tirage(_annonce, "2026-12-04T01:00:00") == t.datetime(2026, 12, 4, 12, 0)  # 13:00 à Madrid en hiver
     assert t.heure_tirage(_annonce, "2026-07-04T06:00:00") == t.datetime(2026, 7, 4, 11, 0)  # heure d'été

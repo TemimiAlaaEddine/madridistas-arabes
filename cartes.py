@@ -1,0 +1,441 @@
+"""Cartes maison du compte X (choix de l'utilisateur du 8 déc.) : liste des convoqués (jointe au post « 📝 القائمة »,
+option A), tirage au sort (2e post après « 🚨 » quand le visuel du club manque) et composition officielle (onze.py).
+
+Une gamme : mise en page, or et blanc du Real communs ; fond et motif propres à chaque compétition, tirés de son identité
+(étoiles de la Ligue des champions, coupe de la Coupe du Roi, LL de la Liga...), un seul grand emblème en filigrane par
+carte ; blasons et logos lus sur FotMob ; numéros des joueurs dans config.json (« numeros_joueurs ») ; jamais « 🚨 عاجل ».
+Joueur en vedette de la liste : 4e meilleure note Sofascore du dernier match (rangée par apres_match.py), présent dans la
+liste et dessiné dans assets/joueurs, sinon le suivant du classement.
+"""
+import base64
+import hashlib
+import io
+import json
+import random
+import re
+import tempfile
+from datetime import datetime, timedelta
+from html import escape as e
+from pathlib import Path
+
+from commun import BASE, CONFIG, maintenant, plat
+
+L, H = 1080, 1350
+OR = "#c9a227"
+PORTRAITS = BASE / "assets" / "joueurs"
+LIGUES = {42: "c1", 87: "liga", 138: "copa", 139: "supercopa", 78: "mondial"}  # identifiants FotMob des compétitions
+NOMS_COMPETITION = {"c1": "دوري الأبطال", "liga": "الليغا", "copa": "كأس ملك إسبانيا", "supercopa": "كأس السوبر الإسباني",
+                    "mondial": "كأس العالم للأندية"}
+POLICES = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900'
+           '&family=Cairo:wght@500;600;700;800&display=swap">')
+
+
+# ---------------------------------------------------------------- données
+
+def b64(data):
+    return "data:image/png;base64," + base64.b64encode(data).decode()
+
+
+def logo(genre, ident):
+    """Blason (genre « team ») ou logo de compétition (« league ») de FotMob, en octets."""
+    from galerie import lire
+    return lire(f"https://images.fotmob.com/image_resources/logo/{genre}logo/{ident}.png")
+
+
+def couleur(data):
+    """Couleur dominante saturée d'un blason : la teinte du côté de l'adversaire sur la carte du tirage."""
+    from PIL import Image
+    img = Image.open(io.BytesIO(data)).convert("RGBA").resize((64, 64))
+    px = [p[:3] for p in img.getdata() if p[3] > 200 and max(p[:3]) - min(p[:3]) > 60]
+    if not px:
+        return "#6c7a90"
+    return "#" + "".join(f"{sum(p[i] for p in px) // len(px):02x}" for i in range(3))
+
+
+def mots(nom):
+    return [m for m in re.split(r"[\s.\-]+", plat(nom)) if len(m) > 1 and m not in ("jr", "junior")]
+
+
+def meme_joueur(court, complet):
+    """« Vini Jr. », « Á. Carreras », « Thiago », le fichier « Alexander-Arnold » : chaque mot du nom court (initiales et
+    « Jr. » mis à part) commence un mot du nom complet."""
+    c, m = mots(court), mots(complet)
+    return bool(c) and all(any(x.startswith(w) for x in m) for w in c)
+
+
+def nom_complet(court):
+    """Nom complet de config.json « numeros_joueurs » d'un nom court du club, s'il n'y en a qu'un ; sinon le nom tel quel."""
+    trouves = [n for n in CONFIG.get("numeros_joueurs", {}) if meme_joueur(court, n)]
+    return trouves[0] if len(trouves) == 1 else court
+
+
+def numero(nom):
+    """Numéro de config.json ; "" pour un joueur absent (jeune appelé pour la première fois : à ajouter à la main)."""
+    n = CONFIG.get("numeros_joueurs", {}).get(nom_complet(nom))
+    if n is None:
+        print(f"  ! cartes : numéro de « {nom} » absent de config.json (numeros_joueurs)")
+    return "" if n is None else n
+
+
+def portrait(nom):
+    """Chemin du portrait illustré du joueur dans assets/joueurs, ou None."""
+    return next((p for p in sorted(PORTRAITS.glob("*.png")) if meme_joueur(p.stem, nom)), None)
+
+
+def sans_fond_vert(img, rogner=True):
+    """Détourage chromatique : si les coins du haut sont verts (illustrations générées sur fond vert), tout ce qui est proche
+    de ce vert devient transparent, en fondu sur les bords, et le reflet vert des contours est neutralisé. La couleur du fond
+    est mesurée dans l'image : vert vif ou vert plus terne. Une image sans fond vert est rendue telle quelle."""
+    from PIL import Image, ImageChops
+    coins = [img.getpixel(p)[:3] for p in ((2, 2), (img.width - 3, 2))]  # en bas, le sujet touche souvent le bord
+    if not all(g > 120 and g > 1.3 * max(r, b) for r, g, b in coins):
+        return img
+    fond = tuple(sum(c[i] for c in coins) // 2 for i in range(3))
+    r, g, b, a = img.split()
+    ecart = ImageChops.difference(img.convert("RGB"), Image.new("RGB", img.size, fond)).split()
+    distance = ImageChops.lighter(ImageChops.lighter(ecart[0], ecart[1]), ecart[2])  # écart au vert du fond, canal par canal
+    alpha = ImageChops.multiply(a, distance.point(lambda v: 0 if v < 45 else min(255, (v - 45) * 4)))
+    g = ImageChops.darker(g, ImageChops.lighter(r, b))  # bords : plus de reflet vert
+    img = Image.merge("RGBA", (r, g, b, alpha))
+    return img.crop(alpha.getbbox()) if rogner else img
+
+
+def portrait_detoure(chemin):
+    from PIL import Image
+    out = io.BytesIO()
+    sans_fond_vert(Image.open(chemin).convert("RGBA")).save(out, "PNG")
+    return b64(out.getvalue())
+
+
+def vedette(presents, suivi=None):
+    """Portrait du joueur en vedette : 4e meilleure note Sofascore du dernier match analysé, puis le 5e, le 6e... et enfin
+    les 3 premiers, en ne gardant que les joueurs de `presents` (noms de la liste) qui ont un portrait. None sans rien."""
+    if suivi is None:
+        fichier = BASE / "suivi_matchs.json"  # apres_match.SUIVI, rempli par apres_match.notes_du_match
+        suivi = json.loads(fichier.read_text(encoding="utf-8")) if fichier.exists() else {}
+    notes = next((s["notes"] for _, s in sorted(suivi.items(), key=lambda kv: kv[0].rsplit("| ", 1)[-1], reverse=True)
+                  if s.get("notes")), [])
+    classement = [n for n, *_ in notes]
+    for nom in classement[3:] + classement[:3][::-1]:
+        if any(meme_joueur(p, nom) or meme_joueur(nom, p) for p in presents) and portrait(nom):
+            return portrait(nom)
+    return None
+
+
+def notes_sofascore(compos, real_a_domicile):
+    """[[nom, note, minutes]] des joueurs du Real notés par Sofascore, du meilleur au moins bon (à minutes égales... la note
+    d'abord, puis le temps de jeu)."""
+    joueurs = compos["home" if real_a_domicile else "away"]["players"]
+    notes = [[j["player"]["name"], j["statistics"]["rating"], j["statistics"].get("minutesPlayed", 0)]
+             for j in joueurs if (j.get("statistics") or {}).get("rating")]
+    return sorted(notes, key=lambda n: (-n[1], -n[2]))
+
+
+def date_ar(utc):
+    """« الأحد 6 ديسمبر | 18:15 بتوقيت مكة » (La Mecque : UTC+3 toute l'année)."""
+    from threads import JOURS_AR, MOIS_AR
+    mecque = utc + timedelta(hours=3)
+    return f"{JOURS_AR[mecque.weekday()]} {mecque.day} {MOIS_AR[mecque.month - 1]} <i>|</i> {mecque:%H:%M} بتوقيت مكة"
+
+
+def infos_fotmob(debut):
+    """(thème, id FotMob de l'adversaire, id de la compétition) du match du Real à cette heure, d'après son calendrier FotMob."""
+    import fotmob
+    m = fotmob.match_du(debut)
+    if not m:
+        return "neutre", None, None
+    adverse = m["away"] if m["home"]["id"] == fotmob.EQUIPE else m["home"]
+    ligue = (m.get("tournament") or {}).get("leagueId")
+    return LIGUES.get(ligue, "neutre"), adverse["id"], ligue
+
+
+def match_calendrier(debut):
+    from calendrier import lire_matchs
+    return next((m for m in lire_matchs() if m.get("debut") and abs(datetime.fromisoformat(m["debut"]) - debut) < timedelta(hours=3)), None)
+
+
+def entete_match(debut):
+    """Ce que les cartes de la liste et de la composition affichent du match : thème, logos, noms arabes."""
+    from threads import noms_match
+    m = match_calendrier(debut) or {"match": "", "debut": debut.isoformat()}
+    theme, adverse, ligue = infos_fotmob(debut)
+    ar = noms_match(m) if m.get("match") else {}
+    real_dom = m["match"].startswith("Real Madrid")
+    etape = f"، {ar['tour']}" if ar.get("tour") else f"، الجولة {m['journee']}" if m.get("journee") else ""
+    return {"theme": theme, "real": b64(logo("team", 8633)), "adverse": b64(logo("team", adverse)) if adverse else "",
+            "ligue": b64(logo("league", ligue)) if ligue else "", "adv": ar.get("exterieur" if real_dom else "domicile", ""),
+            "competition": (NOMS_COMPETITION.get(theme) or ar.get("competition", "")) + etape,
+            "date": date_ar(debut), "stade": ar.get("stade", "")}
+
+
+# ---------------------------------------------------------------- habillage
+
+def etoiles():
+    hasard = random.Random(7)  # toujours le même ciel
+    forme = "M0,-10 L2.6,-3.4 9.5,-3.1 4.1,1.3 5.9,8.1 0,4.3 -5.9,8.1 -4.1,1.3 -9.5,-3.1 -2.6,-3.4Z"
+    return f'<svg style="position:absolute;inset:0" width="{L}" height="{H}">' + "".join(
+        f'<path d="{forme}" transform="translate({hasard.randint(0, L)} {hasard.randint(0, H)}) scale({hasard.choice([.6, .9, 1.3, 1.8])}) '
+        f'rotate({hasard.randint(0, 72)})" fill="#fff" fill-opacity="{hasard.choice([.05, .08, .12])}"/>' for _ in range(60)) + "</svg>"
+
+
+COUPE = ('<svg viewBox="0 0 400 520" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" '
+         'style="position:absolute;width:700px;height:900px;left:-170px;top:300px;opacity:.1">'
+         '<path d="M100 40 H300 V150 C300 230 255 280 200 290 C145 280 100 230 100 150 Z"/>'
+         '<path d="M100 70 C40 70 30 110 40 150 C50 190 85 205 112 205"/><path d="M300 70 C360 70 370 110 360 150 C350 190 315 205 288 205"/>'
+         '<path d="M200 290 V360"/><path d="M160 360 H240 L255 410 H145 Z"/><path d="M120 410 H280 V450 H120 Z"/>'
+         '<path d="M135 60 C135 160 150 220 190 262" stroke-opacity=".6"/></svg>')
+ANNEAUX = ('<svg viewBox="-500 -500 1000 1000" fill="none" stroke="#d8b25a" style="position:absolute;width:1300px;height:1300px;left:-650px;top:280px">'
+           + "".join(f'<circle r="{r}" stroke-width="{w}" stroke-opacity="{o}"/>' for r, w, o in
+                     [(120, 10, .5), (190, 4, .35), (250, 14, .4), (330, 3, .3), (400, 8, .3), (480, 2, .25)]) + "</svg>")
+BLANC = "filter:brightness(0) invert(1)"
+NUIT = ("radial-gradient(ellipse 900px 600px at 50% 15%,#1d3a6e 0,transparent 70%),"
+        "radial-gradient(ellipse 700px 500px at 90% 100%,#13284d 0,transparent 70%),#071226")
+THEMES = {  # fond, motif (logo de la compétition -> HTML), style du logo dans le bandeau
+    "c1": (NUIT, lambda lg: etoiles() + (f'<img src="{lg}" style="position:absolute;width:900px;left:-330px;bottom:-260px;opacity:.07;{BLANC}">'
+                                          if lg else ""), BLANC),
+    "liga": ("radial-gradient(ellipse 900px 620px at 50% 10%,#5a1a1a 0,transparent 70%),"
+             "linear-gradient(115deg,#ffffff00 30%,#ffffff0d 45%,#ffffff00 60%),"  # reflet de métal brossé (générique 2025-26)
+             "repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px),#141416",
+             lambda lg: f'<img src="{lg}" style="position:absolute;height:1050px;left:-260px;top:250px;opacity:.12;{BLANC}">' if lg else "", ""),
+    "copa": ("radial-gradient(ellipse 900px 620px at 50% 12%,#7a1426 0,transparent 70%),"
+             "radial-gradient(ellipse 700px 500px at 90% 100%,#4a0b17 0,transparent 70%),#1c050b", lambda lg: COUPE, ""),
+    "supercopa": ("radial-gradient(ellipse 900px 620px at 50% 12%,#8a2e0c 0,transparent 70%),"
+                  "radial-gradient(ellipse 700px 500px at 90% 100%,#4d1a07 0,transparent 70%),#1a0a04",
+                  lambda lg: COUPE, "background:#fff;border-radius:18px;padding:6px 12px"),  # logo noir et rouge : sur un médaillon blanc
+    "mondial": ("radial-gradient(ellipse 900px 620px at 50% 12%,#3a2e12 0,transparent 70%),#0a0907", lambda lg: ANNEAUX, ""),
+    "neutre": (NUIT, lambda lg: "", BLANC),
+}
+
+
+def habillage(theme):
+    """(CSS commun et du thème, HTML du fond)."""
+    fond, motif, style_logo = THEMES.get(theme, THEMES["neutre"])
+    css = f"""*{{box-sizing:border-box}} html{{overflow:hidden;width:{L}px;height:{H}px}}
+body{{margin:0;width:{L}px;height:{H}px;overflow:hidden;color:#fff;font-family:Cairo,sans-serif;direction:rtl;position:relative;background:#071226}}
+.fond{{position:absolute;inset:0;background:{fond}}} .scene{{position:absolute;inset:0;overflow:hidden}}
+.trait{{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,transparent,{OR},transparent)}}
+.titre{{font-family:Alexandria,sans-serif}} .clogo{{{style_logo}}}
+.pied{{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;
+padding:0 56px;background:#00000055;border-top:2px solid {OR}55;font-size:24px;font-weight:700;color:{OR}}}
+.pied span:last-child{{direction:ltr;font-family:Alexandria,sans-serif;font-weight:600;color:#fff}}
+.affiche{{display:flex;align-items:center;gap:20px;direction:ltr}}
+.affiche img{{object-fit:contain;filter:drop-shadow(0 6px 12px #0009)}} .affiche .x{{font-family:Alexandria;font-weight:800;font-size:32px;color:{OR}}}
+.bandeau{{display:flex;align-items:center;gap:14px;background:#ffffff12;border-right:6px solid {OR};padding:10px 18px;font-size:25px;font-weight:700;color:#e8edf6}}
+.bandeau img{{height:40px;max-width:90px;object-fit:contain}} .bandeau i{{font-style:normal;color:{OR}}}"""
+    return css, motif
+
+
+def page(theme, logo_ligue, corps, css=""):
+    commun, motif = habillage(theme)
+    return (f'<!doctype html><html lang="ar"><head><meta charset="utf-8">{POLICES}<style>{commun}\n{css}</style></head><body>'
+            f'<div class="fond"></div><div class="scene">{motif(logo_ligue)}</div><div class="trait"></div>{corps}</body></html>')
+
+
+def affiche(m, taille):
+    adv = f'<img src="{m["adverse"]}" style="width:{taille}px;height:{taille}px"><span class="x">×</span>' if m["adverse"] else ""
+    return f'<div class="affiche">{adv}<img src="{m["real"]}" style="width:{taille}px;height:{taille}px"></div>'
+
+
+def bandeau(m, fin="", classe="bandeau"):
+    lg = f'<img class="clogo" src="{m["ligue"]}">' if m["ligue"] else ""
+    return f'<div class="{classe}">{lg}<span>{m["date"]}</span>{fin}</div>'
+
+
+def pied(gauche):
+    return f'<div class="pied"><span>{e(gauche)}</span><span>@ElMadridistAlaa</span></div>'
+
+
+# ---------------------------------------------------------------- cartes
+
+def html_liste(m, lignes, absents, joueur):
+    """lignes : [(titre, [(numéro, nom arabe)])] ; joueur : portrait détouré (data:) ou None."""
+    n = sum(len(js) for _, js in lignes)
+    colonnes = "".join(f'<div class="col"><h3 class="titre">{e(t)}</h3>' + "".join(
+        f'<div class="j"><b class="titre">{num}</b><span>{e(nom)}</span></div>' for num, nom in js) + "</div>" for t, js in lignes)
+    filigrane = f'<img class="filigrane" src="{m["real"]}">' if m["theme"] in ("c1", "neutre") else ""  # un seul emblème par carte
+    portrait_html = f'<img class="joueur" src="{joueur}">' if joueur else ""
+    corps = f"""<div class="scene">{filigrane}{portrait_html}</div>
+<div class="tete">{affiche(m, 92)}<div class="surtitre">قائمة ريال مدريد · {e(m["competition"])}</div>
+<h1 class="titre">{n} لاعبًا</h1><h2 class="titre">لمواجهة {e(m["adv"])}</h2>{bandeau(m)}</div>
+<div class="liste">{colonnes}</div>{f'<div class="absents"><b>غائبون:</b> {e(" · ".join(absents))}</div>' if absents else ""}
+{pied(f"ملعب {m['stade']}" if m["stade"] else "")}"""
+    css = f""".filigrane{{position:absolute;width:760px;left:-200px;top:40px;opacity:.06;filter:grayscale(1) brightness(2)}}
+.joueur{{position:absolute;left:-20px;top:40px;height:600px;filter:drop-shadow(0 18px 30px #000c);
+-webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 40%,#000 58%,transparent 100%)}}
+.tete{{position:absolute;right:56px;top:56px;width:{560 if joueur else 968}px}} .tete .affiche{{justify-content:flex-end}}
+.surtitre{{margin-top:30px;font-size:30px;font-weight:700;color:{OR}}}
+h1{{margin:0;font-size:84px;line-height:1.05;font-weight:900}} h2{{margin:6px 0 26px;font-size:40px;font-weight:700;color:#dfe6f2}}
+.liste{{position:absolute;left:56px;right:56px;top:690px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 26px}}
+.col h3{{margin:0 0 12px;padding-bottom:8px;font-size:27px;font-weight:800;color:{OR};border-bottom:2px solid {OR}66}}
+.j{{display:flex;align-items:baseline;gap:12px;height:51px;font-size:27px;font-weight:700;white-space:nowrap}}
+.j b{{width:42px;flex:none;text-align:center;font-size:25px;font-weight:800;color:{OR}}}
+.absents{{position:absolute;right:56px;left:56px;bottom:84px;font-size:24px;font-weight:600;color:#aab6ca}} .absents b{{color:#fff;font-weight:800}}"""
+    return page(m["theme"], m["ligue"], corps, css)
+
+
+def html_tirage(theme, logo_ligue, real, adverse, teinte, surtitre, nom_adv, div_adv, div_real, blocs, pied_texte):
+    cases = "".join(f"<div><small>{e(k)}</small><span>{e(v)}</span></div>" for k, v in blocs)
+    corps = f"""<div class="cote r"></div><div class="cote a"></div><div class="diag"></div>
+<div class="haut">{f'<img class="clogo" src="{logo_ligue}">' if logo_ligue else ""}<div class="surtitre">{e(surtitre)}</div>
+<h1 class="titre">منافس ريال مدريد</h1></div>
+<div class="duel"><div class="eq"><div class="halo"><img src="{adverse}"></div><b>{e(nom_adv)}</b><em>{e(div_adv)}</em></div>
+<div class="eq"><div class="halo"><img src="{real}"></div><b>ريال مدريد</b><em>{e(div_real)}</em></div></div>
+<div class="x">×</div>{f'<div class="match">{cases}</div>' if blocs else ""}{pied(pied_texte)}"""
+    css = f""".cote{{position:absolute;top:0;bottom:0;width:50%}} .cote.r{{right:0;background:linear-gradient(200deg,#ffffff44 -30%,transparent 50%)}}
+.cote.a{{left:0;background:linear-gradient(160deg,{teinte}aa -30%,transparent 50%)}}
+.diag{{position:absolute;left:50%;top:360px;bottom:330px;width:4px;margin-left:-2px;transform:skewX(-12deg);background:linear-gradient(transparent,{OR},transparent)}}
+.haut{{position:absolute;top:56px;left:0;right:0;text-align:center}} .haut img{{height:110px;max-width:300px;object-fit:contain}}
+.surtitre{{margin-top:12px;font-size:32px;font-weight:700;color:{OR}}} h1{{margin:4px 0 0;font-size:70px;font-weight:900;line-height:1.1}}
+.duel{{position:absolute;top:390px;left:0;right:0;display:flex;justify-content:space-around;direction:ltr}}
+.eq{{width:420px;display:flex;flex-direction:column;align-items:center}}
+.halo{{width:400px;height:400px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#ffffff22 0,#ffffff08 55%,transparent 70%)}}
+.halo img{{width:310px;height:310px;object-fit:contain;filter:drop-shadow(0 16px 30px #000c)}}
+.eq b{{margin-top:14px;font-family:Alexandria;font-size:44px;font-weight:800;direction:rtl;white-space:nowrap}}
+.eq em{{font-style:normal;font-size:24px;font-weight:600;color:#aab6ca;direction:rtl}}
+.x{{position:absolute;top:540px;left:0;right:0;text-align:center;font-family:Alexandria;font-size:110px;font-weight:900;color:{OR};text-shadow:0 6px 24px #000}}
+.match{{position:absolute;left:56px;right:56px;bottom:130px;background:#ffffff12;border-top:5px solid {OR};padding:20px 28px;display:grid;
+grid-template-columns:repeat({max(len(blocs), 1)},1fr);gap:20px}}
+.match small{{display:block;font-size:25px;font-weight:700;color:{OR}}} .match span{{font-family:Alexandria;font-size:34px;font-weight:700}}"""
+    return page(theme, logo_ligue, corps, css)
+
+
+def html_compo(m, formation, joueurs, banc):
+    """joueurs : [(nom arabe, x, y, numéro)] (x : de son but au but adverse, y : de sa gauche à sa droite) ; banc : [(nom, numéro)].
+    Le Real attaque vers le haut : sa droite est à droite de l'image."""
+    haut, bas = 345, 1150
+    pions = "".join(f'<div class="p" style="left:{y * 100:.1f}%;top:{haut + (1 - x) * (bas - haut):.0f}px"><i class="titre">{num}</i><b>{e(nom)}</b></div>'
+                    for nom, x, y, num in joueurs)
+    remp = "".join(f'<span><em class="titre">{num}</em>{e(nom)}</span>' for nom, num in banc)
+    fin = f'<span class="f">{e(formation)}</span>' if formation else ""
+    corps = f"""<div class="tete">{affiche(m, 84)}<div class="titres"><div class="surtitre">{e(m["competition"])}</div>
+<h1 class="titre">التشكيلة الرسمية</h1><h2 class="titre">{f"أمام {e(m['adv'])}" if m["adv"] else ""}</h2></div></div>
+{bandeau(m, fin, "bandeau b")}
+<div class="terrain"><div class="s h"></div><div class="s b"></div></div><div class="pions">{pions}</div>
+{f'<div class="banc"><b>البدلاء:</b>{remp}</div>' if banc else ""}{pied(f"ملعب {m['stade']}" if m["stade"] else "")}"""
+    css = f""".tete{{position:absolute;left:56px;right:56px;top:44px;display:flex;justify-content:space-between;align-items:flex-start}}
+.titres{{text-align:right}} .surtitre{{font-size:28px;font-weight:700;color:{OR}}}
+h1{{margin:0;font-size:66px;font-weight:900;line-height:1.1}} h2{{margin:2px 0 0;font-size:34px;font-weight:700;color:#dfe6f2}}
+.bandeau.b{{position:absolute;left:56px;right:56px;top:300px}}
+.bandeau .f{{margin-right:auto;font-family:Alexandria;font-weight:800;color:#071226;background:{OR};padding:2px 14px;direction:ltr}}
+.terrain{{position:absolute;left:56px;right:56px;top:385px;height:775px;border:2px solid #ffffff2e;border-radius:16px;
+background:repeating-linear-gradient(#ffffff06 0 86px,#00000000 86px 172px),#00000040}}
+.terrain:before{{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffff2e}}
+.terrain:after{{content:"";position:absolute;left:50%;top:50%;width:180px;height:180px;margin:-90px 0 0 -90px;border:2px solid #ffffff2e;border-radius:50%}}
+.s{{position:absolute;left:27%;right:27%;height:130px;border:2px solid #ffffff2e}} .s.h{{top:-2px;border-top:0}} .s.b{{bottom:-2px;border-bottom:0}}
+.pions{{position:absolute;left:130px;right:130px;top:0;bottom:0;direction:ltr}}
+.p{{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:230px}}
+.p i{{width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid {OR};display:flex;align-items:center;justify-content:center;
+font-style:normal;font-size:30px;font-weight:900;color:#0a1628;box-shadow:0 6px 16px #000a}}
+.p b{{margin-top:6px;font-size:28px;font-weight:800;white-space:nowrap;background:#000000a0;border-radius:10px;padding:0 12px;direction:rtl}}
+.banc{{position:absolute;left:56px;right:56px;top:1172px;direction:rtl;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:23px;font-weight:700;color:#dfe6f2}}
+.banc b{{color:{OR};font-weight:800;margin-left:6px}} .banc em{{font-style:normal;color:{OR};margin-left:6px;font-weight:800}}"""
+    return page(m["theme"], m["ligue"], corps, css)
+
+
+def rendre(html, png):
+    """PNG fabriqué par Edge, ou None (Edge absent ou en échec)."""
+    from couvertures import EDGE, capture
+    if not EDGE:
+        return None
+    png.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as travail:
+        return png if capture(html, png, L, H, Path(travail)) else None
+
+
+# ---------------------------------------------------------------- liste des convoqués
+
+POSTES = (("Porteros", "حراسة المرمى"), ("Defensas", "الدفاع"), ("Centrocampistas", "الوسط"), ("Delanteros", "الهجوم"))
+
+
+def convocation(page_html):
+    """[(poste arabe, [noms courts])] de la page de convocation du club (« Porteros: Courtois, Lunin y Mestre. »)."""
+    texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", page_html, flags=re.S)))
+    import html
+    texte = html.unescape(texte)
+    suivant = "|".join(es for es, _ in POSTES)
+    lignes = []
+    for es, ar in POSTES:  # jusqu'au poste suivant : « Á. Carreras » et « Vini Jr. » ont leur point
+        m = re.search(rf"\b{es}\s*:\s*(.+?)\.?\s*(?=(?:{suivant})\s*:|Temas relacionados|$)", texte)
+        if m:
+            lignes.append((ar, [n.strip() for n in re.split(r",| y ", m.group(1)) if n.strip()]))
+    return lignes
+
+
+def absents_du_tweet(tweet):
+    m = re.search(r"الغائبون\s*:\s*(.+)", tweet or "")
+    return [n.strip() for n in re.split(r"[،,]", m.group(1)) if n.strip()] if m else []
+
+
+def prochain_match(utc=None):
+    from calendrier import lire_matchs
+    now = utc or maintenant()
+    debuts = sorted(datetime.fromisoformat(m["debut"]) for m in lire_matchs() if m.get("debut"))
+    return next((d for d in debuts if d > now), None)
+
+
+def image_liste(lien, tweet, dossier):
+    """PNG de la carte de la liste des convoqués (lien : la page de convocation du club), ou None : le texte part alors seul."""
+    from commun import lire_page
+    from onze import nom_ar
+    debut = prochain_match()
+    if not debut:
+        return None
+    png = Path(dossier) / f"liste-{debut:%Y%m%dT%H%M}.png"
+    if png.exists():
+        return png
+    try:
+        postes = convocation(lire_page(lien))
+        if sum(len(n) for _, n in postes) < 11:
+            raise ValueError("liste illisible sur la page du club")
+        lignes = [(ar, sorted(((numero(n), nom_ar(nom_complet(n))) for n in noms), key=lambda j: (j[0] == "", j[0] or 0)))
+                  for ar, noms in postes]
+        joueur = vedette([nom_complet(n) for _, noms in postes for n in noms])
+        html = html_liste(entete_match(debut), lignes, absents_du_tweet(tweet), portrait_detoure(joueur) if joueur else None)
+    except Exception as err:  # noqa: BLE001 - page, FotMob ou Claude en échec : la liste part en texte seul
+        print(f"  ! carte de la liste impossible ({err}) : texte seul")
+        return None
+    return rendre(html, png)
+
+
+# ---------------------------------------------------------------- tirage
+
+PROMPT_TIRAGE = """Voici un tweet en arabe sur le résultat d'un tirage au sort qui concerne le Real Madrid. Extrais :
+- "adversaire_latin" : le nom de l'adversaire du Real en lettres latines, tel que l'écrit la presse espagnole ;
+- "adversaire" : son nom en arabe, comme dans le tweet ;
+- "division" : la division de l'adversaire en arabe courte (ex. « الدرجة الثانية للهواة », « الليغا », « الدوري الإنجليزي »), ou "" ;
+- "tour" : le tour en arabe (ex. « دور الـ32 », « ثمن النهائي ») ;
+- "blocs" : 2 ou 3 cases courtes [titre, valeur] en arabe, d'après le tweet seulement : match unique -> [["الموعد", ...], ["الملعب", ...],
+  ["النظام", "مباراة واحدة"]] ; aller-retour -> [["الذهاب", date], ["الإياب", date]]. Pas de case dont le tweet ne donne pas la valeur.
+Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul objet, sans texte autour : [{{...}}]
+
+{tweet}
+"""
+
+
+def image_tirage(tweet, dossier, utc=None):
+    """PNG de la carte du tirage d'après le post « 🚨 », ou None (adversaire pas encore au calendrier FotMob du Real :
+    nouvel essai à la vérification suivante)."""
+    import fotmob
+    from commun import appeler_json
+    png = Path(dossier) / f"tirage-{hashlib.md5(tweet.encode()).hexdigest()[:10]}.png"
+    if png.exists():
+        return png
+    try:
+        d = appeler_json(PROMPT_TIRAGE.format(tweet=tweet), CONFIG.get("modele_tri", "haiku"))[0][0]
+        rencontre = next((m for m in fotmob.calendrier() if any(
+            meme_joueur(d["adversaire_latin"], m[c]["name"]) or meme_joueur(m[c]["name"], d["adversaire_latin"])
+            for c in ("home", "away") if m[c]["id"] != fotmob.EQUIPE)), None)
+        if not rencontre:
+            return None
+        adverse = rencontre["away"] if rencontre["home"]["id"] == fotmob.EQUIPE else rencontre["home"]
+        ligue = (rencontre.get("tournament") or {}).get("leagueId")
+        theme = LIGUES.get(ligue, "neutre")
+        blason = logo("team", adverse["id"])
+        competition = NOMS_COMPETITION.get(theme, "")
+        html = html_tirage(theme, b64(logo("league", ligue)) if ligue else "", b64(logo("team", 8633)), b64(blason), couleur(blason),
+                           f"قرعة {d.get('tour', '')}" + (f" · {competition}" if competition else ""),
+                           d["adversaire"], d.get("division", ""), "الليغا", [tuple(b) for b in d.get("blocs", [])][:3], competition)
+    except Exception as err:  # noqa: BLE001 - Claude, FotMob : nouvel essai à la vérification suivante
+        print(f"  ! carte du tirage impossible ({err})")
+        return None
+    return rendre(html, png)

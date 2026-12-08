@@ -123,7 +123,8 @@ def est_compo(tweet):
 
 
 def est_liste(tweet):
-    return tweet.lstrip().startswith("📝")  # « 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23)
+    """« 📝 القائمة | » : liste des convoqués, sans source (choix de l'utilisateur, 2026-11-23), jointe à sa carte (cartes.image_liste)."""
+    return tweet.lstrip().startswith("📝")
 
 
 def est_tirage(t, tweet):
@@ -1128,12 +1129,15 @@ def vers_typefully(con, couvertures, dossier_couv):
             con.commit()
             print(f"  Typefully : article {t['article_id']} gardé pour « على هامش اليوم »")
             continue
-        terrain = None  # composition officielle : le texte part avec l'image des titulaires à leur place (onze.py, choix du 4 déc.)
+        carte = None  # composition officielle : le texte part avec l'image des titulaires à leur place (onze.py, choix du 4 déc.)
         if est_onze(tweet) and not motifs:
             import onze
-            terrain = onze.image(dossier_couv)
-            if not terrain and onze.attendre():
+            carte = onze.image(dossier_couv)
+            if not carte and onze.attendre():
                 continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
+        elif est_liste(tweet) and not motifs:  # liste des convoqués : la carte maison part avec le texte (option A, 8 déc.)
+            import cartes
+            carte = cartes.image_liste(t["lien"], tweet, dossier_couv)  # None (page du club illisible...) : texte seul
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         sortie = None if nouvelle or motifs else heure_opinion(con)
@@ -1151,9 +1155,9 @@ def vers_typefully(con, couvertures, dossier_couv):
                 textes = [x for x in (tweet, reponse) if x]
 
             def par_typefully():
-                # la liste et le onze partent en texte seul ; le visuel du club a son propre post (visuel_liste, visuel_onze)
+                # liste et onze : avec leur carte maison ; le visuel du club a son propre post (visuel_liste, visuel_onze)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
-                    medias = [m for m in [terrain and typefully_image(terrain.name, terrain.read_bytes())] if m]
+                    medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
                     medias = medias_thread(t, couvertures, dossier_couv)
                 posts = [{"text": x} for x in textes]
@@ -1168,10 +1172,10 @@ def vers_typefully(con, couvertures, dossier_couv):
                          else "declaration" if tweet.lstrip().startswith("🗣") else "nouvelle" if nouvelle else None)
             urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
-            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (sauf liste, interview
+            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (liste et onze avec leur carte maison aussi, sur le disque ; sauf liste sans carte, interview
             # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or est_liste(tweet) or tirage or (est_onze(tweet) and not terrain) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+                    urls or tirage or ((est_liste(tweet) or est_onze(tweet)) and not carte) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
@@ -1323,11 +1327,51 @@ def fenetre_tirage(con, maintenant=maintenant):
     return datetime.fromisoformat(debut) if debut else envoi - timedelta(hours=1)
 
 
+TEXTE_TIRAGE = "🆚 منافس ريال مدريد في القرعة\n\n#ريال_مدريد"
+
+
 def visuel_tirage(con):
     """Visuel du tirage de @realmadrid (« 🆚 Nuestro rival será el @RealAvilaCF », 4 déc.) avec une ligne, après le post
-    « 🚨 » en texte seul (choix de l'utilisateur du 5 déc.). Une vérification par 10 min : Bright Data si X refuse."""
-    visuel_club(con, "visuels_tirage", "tirage", fenetre_tirage(con), ("rival",), "🆚 منافس ريال مدريد في القرعة\n\n#ريال_مدريد",
-                "nouvelle", 10)
+    « 🚨 » en texte seul (choix de l'utilisateur du 5 déc.). Une vérification par 10 min ; X refuse ou rien encore : la carte
+    maison du tirage à sa place (carte_tirage)."""
+    debut = fenetre_tirage(con)
+    visuel_club(con, "visuels_tirage", "tirage", debut, ("rival",), TEXTE_TIRAGE, "nouvelle", 10)
+    carte_tirage(con, debut)
+
+
+def carte_tirage(con, debut):
+    """Carte maison du tirage (cartes.image_tirage), en 2e post après « 🚨 », une fois par tirage, quand le visuel du club
+    n'est pas sorti : une tentative par 10 min (l'adversaire doit être au calendrier FotMob du Real pour son blason)."""
+    con.execute("CREATE TABLE IF NOT EXISTS visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
+    if not debut or con.execute("SELECT 1 FROM visuels_tirage WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
+        return
+    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = 'carte_tirage'").fetchone()
+    if dernier and dernier[0] > (maintenant() - timedelta(minutes=10)).isoformat():
+        return
+    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES ('carte_tirage', ?)", (maintenant().isoformat(timespec="seconds"),))
+    con.commit()
+    depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
+    tweet = next((r["tweet"] for r in con.execute(
+        "SELECT p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id WHERE p.statut IN ('immédiat', 'file')"
+        " AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)) if est_tirage(r, r["tweet"])), None)
+    import tempfile
+    import cartes
+    png = tweet and cartes.image_tirage(tweet, tempfile.gettempdir())
+    if not png:
+        return
+    try:
+        media = typefully_image(png.name, png.read_bytes())
+        if not media:
+            raise ValueError("image pas prête")
+        ident = typefully_api("drafts", {"draft_title": "🆚 carte du tirage", "publish_at": "now", "platforms": {"x": {
+            "enabled": True, "posts": [{"text": TEXTE_TIRAGE, "media_ids": [media]}]}}})["id"]
+    except (OSError, KeyError, ValueError) as err:  # repris à la tentative suivante
+        print(f"  ! Typefully : carte du tirage non envoyée ({err})")
+        return
+    con.execute("INSERT INTO visuels_tirage VALUES (?, ?, ?)", (f"carte-{debut.isoformat()}", str(ident), maintenant().isoformat(timespec="seconds")))
+    con.commit()
+    print("  Typefully : carte du tirage publiée")
 
 
 PROMPT_NOMS_MATCH = """Traduis en arabe chaque valeur de cet objet JSON (noms d'équipes, compétition, tour, stade), dans la

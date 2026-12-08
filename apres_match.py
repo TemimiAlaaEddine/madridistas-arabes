@@ -201,6 +201,21 @@ def reference_chiffres(m, tweets):
         return set()
 
 
+def notes_du_match(m):
+    """Classement des notes Sofascore du Real ([[nom, note, minutes]], du meilleur au moins bon) d'après le sofascore.json que
+    match.py a écrit pendant l'analyse (matchs/AAAA-MM-JJ-adversaire/), ou [] : il sert au joueur en vedette de la carte de
+    la liste suivante (cartes.vedette), lu ici pour ne pas refaire de requête plus tard."""
+    from cartes import notes_sofascore
+    from match import DOSSIER, SOFA_EQUIPE
+    for f in sorted(DOSSIER.glob(f"{date_madrid(m)}-*/sofascore.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            return notes_sofascore(d["lineups"], d["event"]["homeTeam"]["id"] == SOFA_EQUIPE)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return []
+
+
 def charger():
     matchs = lire_matchs()
     suivi = json.loads(SUIVI.read_text(encoding="utf-8")) if SUIVI.exists() else {}
@@ -221,6 +236,9 @@ def passage(utc=None):
             s["resultat"] = f"! {err} {detail(err)}".strip()
         if conso:
             s["claude"] = conso
+        notes = notes_du_match(m)
+        if notes:
+            s["notes"] = notes
         print(f"{m['match']} ({date_madrid(m)}, essai {s['essais']}) : {s['resultat']}")
         SUIVI.write_text(json.dumps(suivi, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

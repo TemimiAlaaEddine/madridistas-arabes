@@ -8,7 +8,7 @@ import collections
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import galerie
 from threads import heure_madrid
@@ -31,10 +31,19 @@ def page(chemin):
     return json.loads(m.group(1))["props"]["pageProps"]
 
 
+def calendrier():
+    """Matchs du Real (joués et à venir) de sa page FotMob : équipes (id, nom), heure UTC, compétition (leagueId), pageUrl."""
+    return page(f"/teams/{EQUIPE}/fixtures/real-madrid")["fallback"][f"team-{EQUIPE}"]["fixtures"]["allFixtures"]["fixtures"]
+
+
+def match_du(debut):
+    """Le match du Real dont le coup d'envoi (UTC) est à moins de 3 h de `debut`, ou None."""
+    return next((m for m in calendrier() if abs(datetime.fromisoformat(m["status"]["utcTime"].replace("Z", "")) - debut) < timedelta(hours=3)), None)
+
+
 def trouver(date):
     """Adresse de la page du match du Real à cette date (heure de Madrid), ou None."""
-    calendrier = page(f"/teams/{EQUIPE}/fixtures/real-madrid")["fallback"][f"team-{EQUIPE}"]["fixtures"]["allFixtures"]["fixtures"]
-    for m in calendrier:
+    for m in calendrier():
         debut = heure_madrid(datetime.fromisoformat(m["status"]["utcTime"].replace("Z", "")))
         if debut.date().isoformat() == str(date) and m["status"].get("finished"):
             return m["pageUrl"]

@@ -48,8 +48,9 @@ from pathlib import Path
 
 import arabic_reshaper
 from bidi import get_display
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
+from cartes import sans_fond_vert  # détourage partagé avec les cartes maison
 from commun import DB_PATH, restaurer_base
 
 W, H, FPS = 1080, 1920, 30
@@ -611,23 +612,6 @@ def etincelles(c, cx, cy, rayon, tl, n=7, couleur=BLANC):
         if r > 2:
             d.polygon([(x, y - r), (x + r * 0.25, y - r * 0.25), (x + r, y), (x + r * 0.25, y + r * 0.25), (x, y + r),
                        (x - r * 0.25, y + r * 0.25), (x - r, y), (x - r * 0.25, y - r * 0.25)], fill=couleur + (230,))
-
-
-def sans_fond_vert(img, rogner=True):
-    """Détourage chromatique : si les coins du haut sont verts (illustrations générées sur fond vert), tout ce qui est proche
-    de ce vert devient transparent, en fondu sur les bords, et le reflet vert des contours est neutralisé. La couleur du fond
-    est mesurée dans l'image : vert vif ou vert plus terne. Une image sans fond vert est rendue telle quelle."""
-    coins = [img.getpixel(p)[:3] for p in ((2, 2), (img.width - 3, 2))]  # en bas, le sujet touche souvent le bord
-    if not all(g > 120 and g > 1.3 * max(r, b) for r, g, b in coins):
-        return img
-    fond = tuple(sum(c[i] for c in coins) // 2 for i in range(3))
-    r, g, b, a = img.split()
-    ecart = ImageChops.difference(img.convert("RGB"), Image.new("RGB", img.size, fond)).split()
-    distance = ImageChops.lighter(ImageChops.lighter(ecart[0], ecart[1]), ecart[2])  # écart au vert du fond, canal par canal
-    alpha = ImageChops.multiply(a, distance.point(lambda v: 0 if v < 45 else min(255, (v - 45) * 4)))
-    g = ImageChops.darker(g, ImageChops.lighter(r, b))  # bords : plus de reflet vert
-    img = Image.merge("RGBA", (r, g, b, alpha))
-    return img.crop(alpha.getbbox()) if rogner else img
 
 
 def images_clip(chemin):
