@@ -319,10 +319,13 @@
    "8d4640df651836b9bae82f41644c132d",
    "fbb073c2402c3277bb49bc68f57ac124",
    "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-28832",
-   "b07882501ff832d0bb113869751a0a4b"
+   "b07882501ff832d0bb113869751a0a4b",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-7321",
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html#link-8976"
   ],
   "tweets": [
-   "🎙️ مؤتمر كوكوريا | «نريد أن نواصل دون هزيمة»\n\nكيف حال الفريق؟\n\n«نعلم أنها ستكون صعبة، لكننا قادمون برغبة كبيرة. نريد أن نواصل دون هزيمة. ستكون مباراة جميلة جدًا وسندخلها بكل ما لدينا. نحو النقاط الثلاث.»\n\n#كوكوريا #ريال_مدريد"
+   "🎙️ مؤتمر كوكوريا | «نريد أن نواصل دون هزيمة»\n\nكيف حال الفريق؟\n\n«نعلم أنها ستكون صعبة، لكننا قادمون برغبة كبيرة. نريد أن نواصل دون هزيمة. ستكون مباراة جميلة جدًا وسندخلها بكل ما لدينا. نحو النقاط الثلاث.»\n\n#كوكوريا #ريال_مدريد",
+   "🎙️ مؤتمر كوكوريا | «نحن بحاجة إلى التركيز على تقديم مباريات جيدة والفوز، فنحن هنا من أجل ذلك»\n\nعن الأشهر الأولى في مدريد\n\n«كل تغيير يحتاج إلى مرحلة تأقلم، وصحيح أنه كان الأمر صعبًا عليّ قليلًا في البداية، لكن هذا الأمر قد تم تجاوزه. عن الحكام ليس من شأني أن أتحدث، لكننا جميعًا نعرف الأمور التي تحدث. نحن بحاجة إلى التركيز على تقديم مباريات جيدة والفوز، فنحن هنا من أجل ذلك.»\n\n#كوكوريا #ريال_مدريد"
   ],
   "reponses": [
    {
@@ -337,10 +340,24 @@
     "parue": "2026-12-08T18:25:58",
     "publiee": "2026-12-08T18:26:35",
     "post": "buffer:6b184bda29799a75940ce29d"
+   },
+   {
+    "cle": "todocambionecesitasuprocesodeadaptaciónyesverdadquealprincipiomecostóunpocoperoesoyaestásuperadodelosárbitrosnometocahablarperotodossabemoslascosasquepasannostenemosquecentrarenhacerbuenospartidosyganarqueparaesoestamosaquí",
+    "orateur": "Marc Cucurella",
+    "question": "Primeros meses en el Madrid",
+    "reponse": "Todo cambio necesita su proceso de adaptación y es verdad que al principio me costó un poco pero eso ya está superado. De los árbitros no me toca hablar, pero todos sabemos las cosas que pasan. Nos tenemos que centrar en hacer buenos partidos y ganar, que para eso estamos aquí",
+    "tweet": "🎙️ مؤتمر كوكوريا | «نحن بحاجة إلى التركيز على تقديم مباريات جيدة والفوز، فنحن هنا من أجل ذلك»\n\nعن الأشهر الأولى في مدريد\n\n«كل تغيير يحتاج إلى مرحلة تأقلم، وصحيح أنه كان الأمر صعبًا عليّ قليلًا في البداية، لكن هذا الأمر قد تم تجاوزه. عن الحكام ليس من شأني أن أتحدث، لكننا جميعًا نعرف الأمور التي تحدث. نحن بحاجة إلى التركيز على تقديم مباريات جيدة والفوز، فنحن هنا من أجل ذلك.»\n\n#كوكوريا #ريال_مدريد",
+    "origine": "direct écrit (Marca)",
+    "journal": "Marca",
+    "url": "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html",
+    "parue": "2026-12-08T18:26:17",
+    "publiee": "2026-12-08T18:27:22",
+    "post": "buffer:6b184c08d5d2bab5ac5f0e2a"
    }
   ],
   "origines": [
-   "direct écrit (AS)"
+   "direct écrit (AS)",
+   "direct écrit (Marca)"
   ],
   "fini": false,
   "annonce": true,
