@@ -818,25 +818,22 @@ with tempfile.TemporaryDirectory() as tmp:
         assert appels[0]["publish_at"] == "now" and "media_ids" not in appels[1]["platforms"]["x"]["posts"][0]
         t.vers_typefully(con, {}, Path(tmp))
         assert len(appels) == 2  # une seule fois par post du club
-        # une vérification par quart d'heure ; X refuse (429) : Bright Data dans la même vérification
-        lus_x, secours, vrai_bd = [], [], t.visuel_bright_data
+        # une vérification par quart d'heure ; X refuse (429) : rien, nouvel essai au quart d'heure suivant
+        lus_x = []
         def refus(depuis, mots=None):
             lus_x.append(1)
             raise OSError("HTTP Error 429")
-        t.visuel_convocation, t.visuel_bright_data = refus, lambda depuis, mots=None: secours.append(1)
+        t.visuel_convocation = refus
         con.execute("DELETE FROM visuels_convocation")  # nouveau match : rien de publié dans sa fenêtre
         con.execute("DELETE FROM verif_convocation")
-        try:
-            t.vers_typefully(con, {}, Path(tmp))
-            assert lus_x == [1] and secours == [1]  # refus : Bright Data tout de suite
-            t.vers_typefully(con, {}, Path(tmp))
-            assert lus_x == [1] and secours == [1]  # passage suivant, moins de 14 min après : aucune vérification
-            con.execute("UPDATE verif_convocation SET dernier = '2026-01-01T00:00:00'")
-            t.visuel_convocation = lambda depuis, mots=None: lus_x.append(1) or ("222", image)
-            t.vers_typefully(con, {}, Path(tmp))
-            assert lus_x == [1, 1] and secours == [1] and len(appels) == 3  # quart d'heure suivant : X répond, visuel publié
-        finally:
-            t.visuel_bright_data = vrai_bd
+        t.vers_typefully(con, {}, Path(tmp))
+        assert lus_x == [1] and len(appels) == 2  # refus : rien de publié
+        t.vers_typefully(con, {}, Path(tmp))
+        assert lus_x == [1]  # passage suivant, moins de 14 min après : aucune vérification
+        con.execute("UPDATE verif_convocation SET dernier = '2026-01-01T00:00:00'")
+        t.visuel_convocation = lambda depuis, mots=None: lus_x.append(1) or ("222", image)
+        t.vers_typefully(con, {}, Path(tmp))
+        assert lus_x == [1, 1] and len(appels) == 3  # quart d'heure suivant : X répond, visuel publié
     finally:
         t.visuel_convocation, t.fenetre_convocation = (lambda depuis, mots=None: None), fenetre
     # composition officielle : le texte attend l'image du terrain (positions confirmées) et part avec elle ; le visuel du onze

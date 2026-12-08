@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from commun import BASE, curl, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -1198,35 +1198,6 @@ def vers_typefully(con, couvertures, dossier_couv):
     return n
 
 
-def bright_data_api(chemin, corps=None):
-    """Appel à l'API Web Scraper de Bright Data."""
-    options = ["-H", f"Authorization: Bearer {reglage('brightdata_api_token')}"]
-    if corps is not None:
-        options += ["-H", "Content-Type: application/json", "-d", json.dumps(corps)]
-    return json.loads(curl(f"https://api.brightdata.com/datasets/v3/{chemin}", *options, delai=120))
-
-
-def visuel_bright_data(depuis, mots=CONVOCADOS):
-    """Secours de visuel_convocation quand X refuse sa page d'intégration : mêmes posts lus par Bright Data (1 à 2 min,
-    une quinzaine de posts facturés). (id du post, image) ou None."""
-    jour = maintenant()
-    posts = bright_data_api(
-        "scrape?dataset_id=gd_lwxkxvnf1cynvib9co&type=discover_new&discover_by=profile_url&format=json",
-        {"input": [{"url": "https://x.com/realmadrid", "num_of_posts": 20, "start_date": f"{depuis:%Y-%m-%d}",
-                    "end_date": f"{jour + timedelta(days=1):%Y-%m-%d}"}]})
-    if isinstance(posts, dict):  # pas fini en 1 min : snapshot à attendre
-        snap = posts["snapshot_id"]
-        for _ in range(12):
-            time.sleep(10)
-            if bright_data_api(f"progress/{snap}").get("status") in ("ready", "failed"):
-                break
-        posts = bright_data_api(f"snapshot/{snap}?format=json")
-    trouves = sorted((p for p in posts if isinstance(p, dict) and p.get("photos") and p.get("id")
-                      and (p.get("date_posted") or "") >= depuis.isoformat()
-                      and du_mot(p.get("description"), mots)), key=lambda p: p["date_posted"])
-    return (str(trouves[-1]["id"]), trouves[-1]["photos"][0] + "?name=orig") if trouves else None
-
-
 def fenetre_convocation(heures=72, maintenant=maintenant):
     """Début de la fenêtre où le club peut publier la convocation du prochain match de matchs.json : 72 h avant le coup
     d'envoi (Supercoupe à l'étranger : liste publiée avant le voyage, environ 48 h avant), jamais avant la fin du match
@@ -1259,7 +1230,7 @@ def fenetre_onze(maintenant=maintenant):
 def visuel_club(con, table, cle, debut, mots, texte, categorie, minutes):
     """Post du visuel d'un post de @realmadrid (image du dernier post avec un des `mots`, publié après `debut`) avec la ligne
     `texte`, une fois par match (table `table`). Une vérification toutes les `minutes` au plus (0 : à chaque passage) : la page
-    d'intégration de X, et Bright Data seulement si X refuse."""
+    d'intégration de X (gratuite) ; refusée, rien jusqu'à la vérification suivante."""
     con.execute(f"CREATE TABLE IF NOT EXISTS {table} (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
     if not debut or con.execute(f"SELECT 1 FROM {table} WHERE envoye >= ?", (debut.isoformat(),)).fetchone():
         return  # hors fenêtre, ou visuel de ce match déjà publié
@@ -1271,13 +1242,10 @@ def visuel_club(con, table, cle, debut, mots, texte, categorie, minutes):
     con.commit()
     try:
         trouve = visuel_convocation(debut, mots)
-    except (OSError, ValueError, KeyError) as err:  # refus de X (429) ou page changée : Bright Data en plan B
-        print(f"  ! visuel du club ({cle}) : page d'intégration de X refusée ({err}), recherche par Bright Data")
-        try:
-            trouve = visuel_bright_data(debut, mots)
-        except Exception as err2:  # noqa: BLE001 - Bright Data en panne ou quota épuisé : vérification suivante
-            print(f"  ! visuel du club ({cle}) : Bright Data aussi en échec ({err2})")
-            return
+    except (OSError, ValueError, KeyError) as err:  # refus de X (429) ou page changée : vérification suivante
+        # pas de secours par le Web Scraper de Bright Data : payant, hors offre gratuite (452 lancements, compte à découvert le 8 déc.)
+        print(f"  ! visuel du club ({cle}) : page d'intégration de X refusée ({err}), nouvel essai à la vérification suivante")
+        return
     if not trouve or con.execute(f"SELECT 1 FROM {table} WHERE tweet_id = ?", (trouve[0],)).fetchone():
         return
 
