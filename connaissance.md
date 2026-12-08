@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 105
+Dernier fait relu : 106
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -13,7 +13,7 @@ Dernier fait relu : 105
 - Nico Paz : le Real a vendu 100 % de ses droits à Côme pour environ 60 M€ et garde une option de rachat de 80 M€, activable seulement du 1er au 15 juillet 2027. Le directeur sportif de Côme, Lodi, confirme l'option. Sources : Defensa Central (Diego Vargas, 2026-10-21), OneFootball, Marca (Alberto Rubio, 2026-11-11), ABC (Rubén Cañizares, 2026-11-20) ; validé par l'utilisateur le 2026-11-18.
 - Nico Paz, Serie A 2026-27 (début novembre) : environ 3 buts et 3 passes décisives en 824 minutes, 10 titularisations. Source : FotMob ; validé par l'utilisateur le 2026-11-18.
 - Été 2026, cible manquée : Rodri a choisi Barcelone. Le milieu reste la question ouverte du mercato. Source : The Hard Tackle.
-- Vinícius est resté au club : il a marqué contre la Real Sociedad (26 août) et Mourinho en parle en conférence le 6 novembre (ABC, Pablo Sierra). Le 6 août 2026, le Real Madrid a annoncé sa prolongation jusqu'en juin 2032 (Trivela, Guilherme Ramos).
+- Vinícius est resté au club : il a marqué contre la Real Sociedad (26 août) et Mourinho en parle en conférence le 6 novembre (ABC, Pablo Sierra). Le 6 août 2026, le Real Madrid a annoncé sa prolongation jusqu'en juin 2032 (Trivela, Guilherme Ramos), pour 25 M€ nets par an (El Mundo, Abraham P. Romero ; validé par l'utilisateur le 2026-12-08).
 - 2026-11-07 : Vinícius disponible pour la J13 ; Diomandé titulaire à gauche à sa place pour le 5e match de suite à Valence. Sources : Marca (José Vicente Hernáez), Foot Mercato (Aurélien Bayard).
 - 2026-11-10 : Endrick, environ 140 minutes et 1 but (contre la Roma) en 7 matchs toutes compétitions ; 84 minutes en Liga. Les totaux varient de 140 à 156 minutes selon les sources. Sources : Marca (Jesús Mata, José Luis Hurtado), Trivela.
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
