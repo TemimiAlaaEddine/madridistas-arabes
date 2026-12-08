@@ -47,6 +47,73 @@
       "modeles": [
         "claude-sonnet-5-5"
       ]
-    }
+    },
+    "notes": [
+      [
+        "Dean Huijsen",
+        8.5,
+        90
+      ],
+      [
+        "Jude Bellingham",
+        7.5,
+        90
+      ],
+      [
+        "Eduardo Camavinga",
+        7.4,
+        90
+      ],
+      [
+        "Thibaut Courtois",
+        7.2,
+        90
+      ],
+      [
+        "Federico Valverde",
+        7.2,
+        90
+      ],
+      [
+        "Yan Diomande",
+        7.2,
+        88
+      ],
+      [
+        "Vinícius Júnior",
+        7.2,
+        71
+      ],
+      [
+        "Antonio Rüdiger",
+        7,
+        90
+      ],
+      [
+        "Denzel Dumfries",
+        7,
+        19
+      ],
+      [
+        "Marc Cucurella",
+        6.8,
+        90
+      ],
+      [
+        "Arda Güler",
+        6.6,
+        71
+      ],
+      [
+        "Kylian Mbappé",
+        6.3,
+        19
+      ],
+      [
+        "Aurélien Tchouaméni",
+        5.7,
+        33
+      ]
+    ]
   }
 }
