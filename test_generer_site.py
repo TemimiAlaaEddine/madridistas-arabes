@@ -166,7 +166,7 @@ TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remp
 import onze as _onze
 _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
 import cartes as _cartes
-_cartes.image_liste = _cartes.image_tirage = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
+_cartes.image_liste = _cartes.image_tirage = _cartes.image_tableau = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
 tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
@@ -853,6 +853,27 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len(cartes_t()) == 1 and len(tirages()) == 1  # une fois par tirage
     finally:
         _cartes.image_tirage = lambda *a, **k: None
+    # tableau jusqu'à la finale : 3e post, Ligue des champions seulement (pas pour ce tirage de la Coupe du Roi)
+    tableau_t = Path(tmp) / "tableau-x.png"
+    tableau_t.write_bytes(b"png")
+    vus_t = []
+    try:
+        _cartes.image_tableau = lambda dossier: vus_t.append(1) or tableau_t
+        con.execute("DELETE FROM verif_convocation")
+        t.carte_tirage(con)
+        assert not vus_t and len(appels) == 2  # Coupe du Roi : pas de tableau
+        con.execute("UPDATE articles SET lien = 'https://www.realmadrid.com/sorteo-octavos-champions-league', titre_original = 'Sorteo de octavos de la Champions'"
+                    " WHERE id = (SELECT article_id FROM posts WHERE tweet LIKE '🚨%')")
+        con.execute("DELETE FROM verif_convocation")
+        t.carte_tirage(con)
+        assert len(appels) == 3 and appels[2]["platforms"]["x"]["posts"][0] == {"text": t.TEXTE_TABLEAU, "media_ids": ["tableau-x.png"]}, appels
+        con.execute("DELETE FROM verif_convocation")
+        t.carte_tirage(con)
+        assert len(appels) == 3  # une fois par tirage
+    finally:
+        _cartes.image_tableau = lambda *a, **k: None
+    assert t.competition_tirage({"titre_original": "Sorteo de la fase liga de la Champions", "chapeau": "", "lien": "", "tweet": "🚨"}) is None
+    assert t.competition_tirage({"titre_original": "", "chapeau": "", "lien": "x", "tweet": "🚨 قرعة كأس الملك"}) == "Copa del Rey"
     # liste des convoqués avec sa carte maison (option A, 8 déc.) : la carte part avec le texte, par Typefully
     con.execute("UPDATE posts SET envoye = '2026-01-01T00:00:00' WHERE tweet LIKE '📝%'")  # la liste du match précédent
     con.commit()

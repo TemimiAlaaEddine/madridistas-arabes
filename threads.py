@@ -1174,40 +1174,54 @@ TEXTE_TIRAGE = "🆚 منافس ريال مدريد في القرعة\n\n#ريا
 
 
 def carte_tirage(con):
-    """Carte maison du tirage (cartes.image_tirage) en 2e post après le tweet « 🚨 », toujours (choix du 8 déc.), une fois
-    par tirage, tant que le « 🚨 » a moins de 2 h ; une tentative par 10 min (l'adversaire doit être au calendrier FotMob du
-    Real pour son blason)."""
+    """Cartes maison d'un tirage, après le tweet « 🚨 » (moins de 2 h) : la carte de l'adversaire en 2e post, toujours (choix
+    du 8 déc.) ; puis, pour la Ligue des champions hors phase de ligue, le tableau jusqu'à la finale en 3e post (choix du
+    8 déc. ; seulement quand FotMob a les 8 matchs des 8es avec le Real). Chacune une fois par tirage, une tentative par 10 min
+    (l'adversaire doit être au calendrier FotMob du Real pour son blason)."""
     con.execute("CREATE TABLE IF NOT EXISTS visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT)")
     depuis = (maintenant() - timedelta(hours=2)).isoformat(timespec="seconds")
     r = next((r for r in con.execute(
         "SELECT p.article_id AS aid, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id WHERE p.statut IN"
         " ('immédiat', 'file') AND p.envoye >= ? ORDER BY p.envoye DESC", (depuis,)) if est_tirage(r, r["tweet"])), None)
-    cle = r and f"carte-{r['aid']}"
-    if not r or con.execute("SELECT 1 FROM visuels_tirage WHERE tweet_id = ?", (cle,)).fetchone():
+    if not r:
         return
-    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = 'carte_tirage'").fetchone()
-    if dernier and dernier[0] > (maintenant() - timedelta(minutes=10)).isoformat():
-        return
-    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES ('carte_tirage', ?)", (maintenant().isoformat(timespec="seconds"),))
-    con.commit()
     import tempfile
     import cartes
-    png = cartes.image_tirage(r["tweet"], tempfile.gettempdir())
+    fait = lambda cle: con.execute("SELECT 1 FROM visuels_tirage WHERE tweet_id = ?", (cle,)).fetchone()  # noqa: E731
+    if not fait(f"carte-{r['aid']}"):
+        publier_carte(con, f"carte-{r['aid']}", lambda: cartes.image_tirage(r["tweet"], tempfile.gettempdir()), TEXTE_TIRAGE, "🆚 carte du tirage")
+    elif competition_tirage(r) == "Champions League" and not fait(f"tableau-{r['aid']}"):
+        publier_carte(con, f"tableau-{r['aid']}", lambda: cartes.image_tableau(tempfile.gettempdir()), TEXTE_TABLEAU, "tableau jusqu'à la finale")
+
+
+TEXTE_TABLEAU = "🗺️ طريق ريال مدريد إلى النهائي\n\n#ريال_مدريد #دوري_أبطال_أوروبا"
+
+
+def publier_carte(con, cle, fabriquer, texte, titre):
+    """Post Typefully immédiat de la carte que `fabriquer` rend (PNG ou None), une fois (table visuels_tirage, clé `cle`),
+    une tentative par 10 min par carte."""
+    verif = cle.split("-")[0] + "_tirage"
+    dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = ?", (verif,)).fetchone()
+    if dernier and dernier[0] > (maintenant() - timedelta(minutes=10)).isoformat():
+        return
+    con.execute("INSERT OR REPLACE INTO verif_convocation VALUES (?, ?)", (verif, maintenant().isoformat(timespec="seconds")))
+    con.commit()
+    png = fabriquer()
     if not png:
         return
     try:
         media = typefully_image(png.name, png.read_bytes())
         if not media:
             raise ValueError("image pas prête")
-        ident = typefully_api("drafts", {"draft_title": "🆚 carte du tirage", "publish_at": "now", "platforms": {"x": {
-            "enabled": True, "posts": [{"text": TEXTE_TIRAGE, "media_ids": [media]}]}}})["id"]
+        ident = typefully_api("drafts", {"draft_title": titre, "publish_at": "now", "platforms": {"x": {
+            "enabled": True, "posts": [{"text": texte, "media_ids": [media]}]}}})["id"]
     except (OSError, KeyError, ValueError) as err:  # repris à la tentative suivante
-        print(f"  ! Typefully : carte du tirage non envoyée ({err})")
+        print(f"  ! Typefully : {titre} non envoyé ({err})")
         return
     con.execute("INSERT INTO visuels_tirage VALUES (?, ?, ?)", (cle, str(ident), maintenant().isoformat(timespec="seconds")))
     con.commit()
-    print("  Typefully : carte du tirage publiée")
+    print(f"  Typefully : {titre} publié")
 
 
 PROMPT_NOMS_MATCH = """Traduis en arabe chaque valeur de cet objet JSON (noms d'équipes, compétition, tour, stade), dans la
@@ -1297,6 +1311,14 @@ ATTENTE_SUITE = timedelta(weeks=3)
 SUITE_DEPUIS = "2026-12-06T00:00:00"  # tirages d'avant la mise en service terminés (Ávila : pas de suite, choix du 6 déc.)
 
 
+def competition_tirage(r):
+    """Compétition d'un post de tirage (nom de COMPETITIONS_TIRAGE), None si inconnue ou en phase de ligue (8 adversaires)."""
+    source = plat(" ".join(str(r[k] or "") for k in ("titre_original", "chapeau", "lien") if k in r.keys()))
+    # le lien et les titres d'origine d'abord : notre tweet, rédigé, peut citer une autre compétition
+    comp = next((c for texte in (source, r["tweet"]) for c, motif in COMPETITIONS_TIRAGE if re.search(motif, texte)), None)
+    return None if PHASE_LIGUE.search(source + " " + r["tweet"]) else comp
+
+
 def tirages_en_attente(con, utc, fenetre=ATTENTE_SUITE):
     """[(post du tirage, compétition)] : tweets « 🚨 » de tirage envoyés dans la `fenetre` (et après SUITE_DEPUIS), à une
     compétition reconnue, hors phase de ligue, sans suite terminée. Lu par suite_tirage et par le tableau de bord."""
@@ -1311,10 +1333,8 @@ def tirages_en_attente(con, utc, fenetre=ATTENTE_SUITE):
     for r in lignes:
         if r["id"] in finis or not est_tirage(r, r["tweet"]):
             continue
-        source = plat(" ".join(str(r[k] or "") for k in ("titre_original", "chapeau", "lien")))
-        # le lien et les titres d'origine d'abord : notre tweet, rédigé, peut citer une autre compétition
-        comp = next((c for texte in (source, r["tweet"]) for c, motif in COMPETITIONS_TIRAGE if re.search(motif, texte)), None)
-        if comp and not PHASE_LIGUE.search(source + " " + r["tweet"]):
+        comp = competition_tirage(r)
+        if comp:
             tirages.append((r, comp))
     return tirages
 

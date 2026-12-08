@@ -1,5 +1,6 @@
 """Cartes maison du compte X (choix de l'utilisateur du 8 déc.) : liste des convoqués (jointe au post « 📝 القائمة »,
-option A), tirage au sort (2e post après « 🚨 » quand le visuel du club manque) et composition officielle (onze.py).
+option A), tirage au sort (2e post après « 🚨 »), tableau jusqu'à la finale (3e post après le tirage des 8es de la
+Ligue des champions) et composition officielle (onze.py).
 
 Une gamme : mise en page, or et blanc du Real communs ; fond et motif propres à chaque compétition, tirés de son identité
 (étoiles de la Ligue des champions, coupe de la Coupe du Roi, LL de la Liga...), un seul grand emblème en filigrane par
@@ -437,5 +438,93 @@ def image_tirage(tweet, dossier, utc=None):
                            d["adversaire"], d.get("division", ""), "الليغا", [tuple(b) for b in d.get("blocs", [])][:3], competition)
     except Exception as err:  # noqa: BLE001 - Claude, FotMob : nouvel essai à la vérification suivante
         print(f"  ! carte du tirage impossible ({err})")
+        return None
+    return rendre(html, png)
+
+# ---------------------------------------------------------------- tableau jusqu'à la finale (8es de la C1)
+
+def tableau(playoff, real=8633):
+    """(moitié du Real, autre moitié) : 8 identifiants FotMob chacune, dans l'ordre du tableau (matchs des 8es par drawOrder :
+    1-2 -> quart 1, 3-4 -> quart 2...), et la date UTC de la finale ou None ; None si les 8es ne sont pas tous connus ou sans
+    le Real (tableau pas encore tiré)."""
+    rounds = {r["stage"]: r["matchups"] for r in playoff.get("rounds", [])}
+    huitiemes = sorted(rounds.get("1/8", []), key=lambda m: m["drawOrder"])
+    if len(huitiemes) != 8 or any(m["tbdTeam1"] or m["tbdTeam2"] for m in huitiemes):
+        return None
+    equipes = [i for m in huitiemes for i in (m["homeTeamId"], m["awayTeamId"])]
+    if real not in equipes:
+        return None
+    a, b = equipes[:8], equipes[8:]
+    finale = next((m.get("matches") or [{}] for m in rounds.get("final", [])), [{}])[0]
+    utc = ((finale.get("status") or {}).get("utcTime") or "")[:19]
+    return (a, b) if real in a else (b, a), datetime.fromisoformat(utc) if utc else None
+
+
+def html_tableau(moities, logos, logo_ligue, date_finale="", real=8633):
+    """Carte « الطريق إلى النهائي » (maquette approuvée le 8 déc.) : moitié du Real à droite, traits blancs fins, seul le
+    blason du Real cerclé d'or ; la finale au centre avec le logo de la compétition (seul emblème)."""
+    haut, bas, centre = 400, 1225, 540
+    ys = [haut + (i + .5) * (bas - haut) / 8 for i in range(8)]
+    xs = (1000, 900, 800, 700)  # blasons, puis vainqueurs des 8es, des quarts, des demies (côté droit ; gauche en miroir)
+    traits, noeuds, blasons = [], [], []
+    for equipes, mx in zip(moities, (lambda x: x, lambda x: 1080 - x)):
+        y_prec = ys
+        for n, x1 in enumerate(xs[1:]):
+            x0 = xs[0] - 46 if n == 0 else xs[n]
+            suivants = []
+            for k in range(0, len(y_prec), 2):
+                ym = (y_prec[k] + y_prec[k + 1]) / 2
+                traits += [f"M{mx(x0)},{y} H{mx(x1)} V{ym}" for y in (y_prec[k], y_prec[k + 1])]
+                noeuds.append((mx(x1), ym))
+                suivants.append(ym)
+            y_prec = suivants
+        traits.append(f"M{mx(xs[-1])},{y_prec[0]} H{mx(centre + 95)}")
+        for y, ident in zip(ys, equipes):
+            r = 48 if ident == real else 40
+            blasons.append(f'<img class="b{" real" if ident == real else ""}" src="{logos[ident]}" style="left:{mx(xs[0]) - r}px;top:{y - r}px">')
+    svg = ('<svg class="tableau" viewBox="0 0 1080 1350">'
+           + "".join(f'<path d="{d}" stroke="#ffffff55" stroke-width="3" fill="none"/>' for d in traits)
+           + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#0b1a33" stroke="#ffffff88" stroke-width="3"/>' for x, y in noeuds) + "</svg>")
+    etapes = "".join(f'<span style="left:{x - 80}px">{t}</span>' for x, t in (
+        (xs[0] - 30, "ثمن النهائي"), (xs[2], "ربع"), (xs[3], "نصف"), (centre, "النهائي"),
+        (1080 - xs[3], "نصف"), (1080 - xs[2], "ربع"), (1080 - xs[0] + 30, "ثمن النهائي")))
+    yc = (haut + bas) / 2
+    corps = f"""{svg}{"".join(blasons)}
+<div class="haut"><div class="surtitre">قرعة ثمن النهائي · دوري الأبطال</div><h1 class="titre">الطريق إلى النهائي</h1></div>
+<div class="etapes">{etapes}</div>
+<div class="finale" style="top:{yc - 95}px">{f'<img src="{logo_ligue}">' if logo_ligue else ""}<b>النهائي</b>{f"<small>{e(date_finale)}</small>" if date_finale else ""}</div>
+{pied("دوري الأبطال")}"""
+    css = f""".tableau{{position:absolute;inset:0;width:1080px;height:1350px}}
+.haut{{position:absolute;top:60px;left:0;right:0;text-align:center}} .surtitre{{font-size:32px;font-weight:700;color:{OR}}}
+h1{{margin:6px 0 0;font-size:82px;font-weight:900;line-height:1.1}}
+.etapes span{{position:absolute;top:322px;width:160px;text-align:center;font-size:22px;font-weight:700;color:#aab6ca}}
+.b{{position:absolute;width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 8px #000a)}}
+.b.real{{width:96px;height:96px;border-radius:50%;padding:10px;background:radial-gradient(circle,#ffffff26,#ffffff00 70%);
+box-shadow:0 0 0 4px {OR},0 0 30px {OR}88}}
+.finale{{position:absolute;left:{centre - 95}px;width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;
+justify-content:center;background:radial-gradient(circle,#1d3a6e,#0b1a33 70%);box-shadow:0 0 0 4px {OR},0 0 40px #000c}}
+.finale img{{width:84px;{BLANC}}} .finale b{{font-family:Alexandria;font-size:30px;font-weight:800;color:{OR};margin-top:4px}}
+.finale small{{font-size:17px;font-weight:700;color:#cfd8e6}}"""
+    return page("c1", "", corps, css)  # sans starball en filigrane : il est déjà au centre (un seul grand emblème)
+
+
+def image_tableau(dossier):
+    """PNG du tableau de la Ligue des champions jusqu'à la finale (saison en cours sur FotMob), ou None tant que les 8es ne
+    sont pas tous tirés (nouvel essai à la vérification suivante)."""
+    import fotmob
+    from threads import MOIS_AR
+    try:
+        lu = tableau(fotmob.page("/leagues/42/playoff/champions-league")["playoff"])
+        if not lu:
+            return None
+        moities, finale = lu
+        png = Path(dossier) / f"tableau-{hashlib.md5(str(moities).encode()).hexdigest()[:10]}.png"
+        if png.exists():
+            return png
+        logos = {i: b64(logo("team", i)) for m in moities for i in m}
+        date = f"{finale.day} {MOIS_AR[finale.month - 1]}" if finale else ""
+        html = html_tableau(moities, logos, b64(logo("league", 42)), date)
+    except Exception as err:  # noqa: BLE001 - FotMob : nouvel essai à la vérification suivante
+        print(f"  ! carte du tableau impossible ({err})")
         return None
     return rendre(html, png)

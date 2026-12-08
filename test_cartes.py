@@ -48,4 +48,18 @@ m = {"theme": "liga", "real": "data:r", "adverse": "", "ligue": "", "adv": "أر
 html = cartes.html_liste(m, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
 assert 'class="filigrane"' not in html and "عاجل" not in html and "1 لاعبًا" in html
 assert 'class="filigrane"' in cartes.html_liste({**m, "theme": "c1"}, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
+# tableau jusqu'à la finale (8es de la C1) : moitié du Real d'abord, ordre des drawOrder ; incomplet ou sans le Real : None
+def _m(o, a, b, tbd=False):
+    return {"drawOrder": o, "homeTeamId": a, "awayTeamId": b, "tbdTeam1": tbd, "tbdTeam2": False}
+huit = [_m(o, 100 + 2 * o, 101 + 2 * o) for o in range(8, 0, -1)]
+huit[2] = _m(6, 8633, 999)  # le Real dans la moitié des matchs 5-8
+po = {"rounds": [{"stage": "1/8", "matchups": huit},
+                 {"stage": "final", "matchups": [{"matches": [{"status": {"utcTime": "2027-05-29T19:00:00Z"}}]}]}]}
+(moi, autre), finale = cartes.tableau(po)
+assert moi == [110, 111, 8633, 999, 114, 115, 116, 117] and autre[:2] == [102, 103] and finale == datetime(2027, 5, 29, 19)
+assert cartes.tableau({"rounds": [{"stage": "1/8", "matchups": huit[:7]}]}) is None  # 8es pas encore tous tirés
+assert cartes.tableau({"rounds": [{"stage": "1/8", "matchups": [_m(1, 1, 2, tbd=True)] + huit[1:]}]}) is None
+assert cartes.tableau({"rounds": [{"stage": "1/8", "matchups": [_m(o, 10 * o, 10 * o + 1) for o in range(1, 9)]}]}) is None  # sans le Real
+html = cartes.html_tableau((moi, autre), {i: "data:x" for i in moi + autre}, "data:l", "29 مايو")
+assert html.count('<img class="b') == 16 and html.count('class="b real"') == 1 and "عاجل" not in html and 'class="filigrane"' not in html
 print("OK cartes")
