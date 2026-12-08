@@ -201,7 +201,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
-INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',3,26620,560);
+INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',4,33046,564);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16336,6 +16336,7 @@ INSERT INTO "decisions" VALUES(1228,'2026-12-08T13:02:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1229,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-mejora-6-su-punteria-en-champions-16-sus-28-disparos-fueron-entre-tres-palos_347637_102.html','Defensa Central','Mbappé mejora un 6% su puntería en la Champions: 16 de sus 28 disparos fueron entre los tres palos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'mbappé efficacité tirs cadrés','12111');
 INSERT INTO "decisions" VALUES(1230,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Defensa Central','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1231,'2026-12-08T13:21:36','WEEK_MODE','https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','AS','Vuelve Zubimendi','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1232,'2026-12-08T13:36:30','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/real-madrid-federico-valverde-visita-arsenal-la-champions-league-mira-dia-hora-y-tv-n6066522','El Observador','Real Madrid de Federico Valverde visita a Arsenal por la Champions League: mirá día, hora y TV',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45762,4 +45763,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bernar
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-mejora-6-su-punteria-en-champions-16-sus-28-disparos-fueron-entre-tres-palos_347637_102.html','Mbappé mejora un 6% su puntería en la Champions: 16 de sus 28 disparos fueron entre los tres palos','2026-12-08T13:02:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal','2026-12-08T13:02:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','Vuelve Zubimendi','2026-12-08T13:21:46');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/real-madrid-federico-valverde-visita-arsenal-la-champions-league-mira-dia-hora-y-tv-n6066522','Real Madrid de Federico Valverde visita a Arsenal por la Champions League: mirá día, hora y TV','2026-12-08T13:36:30');
 COMMIT;
