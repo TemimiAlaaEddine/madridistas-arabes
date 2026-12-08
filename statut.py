@@ -1024,10 +1024,10 @@ def type_tweet(tweet):
     t = tweet.strip()
     if t.startswith("التشكيلة المتوقعة"):
         return TYPES["التشكيلة المتوقعة"]
-    if t.startswith("📋 التشكيلة"):  # « 📋 التشكيلة الرسمية أمام ... » sans « | » depuis le 4 déc.
+    if t.startswith("📋"):  # « 📋 التشكيلة الرسمية أمام ... » sans « | » depuis le 4 déc.
         return TYPES["📋 التشكيلة"]
     etiquette = (re.match(r"(.{1,30}?)\s*\|", t) or [None, t[:20]])[1].strip()
-    if etiquette.startswith("🎙️ مؤتمر"):
+    if etiquette.startswith("🎙"):
         etiquette = "🎙️ مؤتمر"
     elif etiquette.startswith("🗣️") and etiquette != "🗣️ بعد المباراة":
         etiquette = "🗣️"

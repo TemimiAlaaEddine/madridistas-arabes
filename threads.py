@@ -136,7 +136,7 @@ def est_tirage(t, tweet):
 
 def est_onze(tweet):
     """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : part avec la carte du terrain (onze.py)."""
-    return tweet.lstrip().startswith("📋 التشكيلة")
+    return tweet.lstrip().startswith("📋")  # à l'émoji, réservé à la composition officielle : Claude peut mal écrire le texte
 
 
 def est_apres_match(tweet):

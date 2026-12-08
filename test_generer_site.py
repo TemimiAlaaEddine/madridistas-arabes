@@ -939,6 +939,7 @@ con.execute("DELETE FROM posts WHERE article_id = 2")
 envoye(4, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألافيس في برنابيو")
 assert t.controler_post(con, 5, "⏱️ نهاية المباراة | ديفينسا سنترال | ريال مدريد 1-2 ألافيس في البرنابيو") == ["doublon de la fin de match de l'article 4"]
 con.execute("DELETE FROM posts WHERE article_id = 4")
+assert t.est_onze("📋 التشكلة الرسمية أمام ألافيس")  # étiquette mal écrite : reconnue à l'émoji
 # étiquette mal écrite par Claude (6 déc. : « نهية ») : toujours une fin de match
 envoye(4, "⏱️ نهية المباراة |\nأتلتيك بلباو 1-1 ريال مدريد")
 assert t.controler_post(con, 5, "⏱️ نهاية المباراة | كادينا سير | أتلتيك بلباو 1-1 ريال مدريد") == ["doublon de la fin de match de l'article 4"]
