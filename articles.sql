@@ -208,7 +208,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T16','sonnet',4,35291,3628);
 INSERT INTO "appels_claude" VALUES('2026-12-08T17','sonnet',10,103587,16342);
 INSERT INTO "appels_claude" VALUES('2026-12-08T18','sonnet',7,66141,14512);
 INSERT INTO "appels_claude" VALUES('2026-12-08T19','sonnet',11,106449,24573);
-INSERT INTO "appels_claude" VALUES('2026-12-08T20','sonnet',3,24741,4626);
+INSERT INTO "appels_claude" VALUES('2026-12-08T20','sonnet',4,31961,4675);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16626,6 +16626,7 @@ INSERT INTO "decisions" VALUES(1281,'2026-12-08T19:51:12','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1282,'2026-12-08T20:01:56','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-dobla-nico-paz-en-asistencias-por-partido-en-champions-es-mejor-asistente-europa_347658_102.html','Defensa Central','Arda Güler dobla a Nico Paz en asistencias por partido en Champions y es el mejor asistente de Europa','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12121');
 INSERT INTO "decisions" VALUES(1283,'2026-12-08T20:01:56','PRE_MATCH_24H','https://as.com/futbol/historica-goleada-al-otro-madrid-f202612-n/','AS','Histórica goleada al otro Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1284,'2026-12-08T20:01:56','PRE_MATCH_24H','https://www.vi.nl/nieuws/real-madrid-trainer-mourinho-vecht-het-weer-uit-met-pers-alles-verbaast-jullie','Voetbal International','Mourinho vecht het weer uit met pers: ''Alles verbaast jullie''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1285,'2026-12-08T20:10:51','PRE_MATCH_24H','https://www.footmercato.net/a8338539299691847123-real-madrid-jose-mourinho-a-allume-les-journalistes-en-conference-de-presse','Foot Mercato','Real Madrid : José Mourinho a allumé les journalistes en conférence de presse !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46389,4 +46390,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/champions/alineacion-posible-del
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-dobla-nico-paz-en-asistencias-por-partido-en-champions-es-mejor-asistente-europa_347658_102.html','Arda Güler dobla a Nico Paz en asistencias por partido en Champions y es el mejor asistente de Europa','2026-12-08T20:01:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/historica-goleada-al-otro-madrid-f202612-n/','Histórica goleada al otro Madrid','2026-12-08T20:01:56');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-trainer-mourinho-vecht-het-weer-uit-met-pers-alles-verbaast-jullie','Mourinho vecht het weer uit met pers: ''Alles verbaast jullie''','2026-12-08T20:01:56');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8338539299691847123-real-madrid-jose-mourinho-a-allume-les-journalistes-en-conference-de-presse','Real Madrid : José Mourinho a allumé les journalistes en conférence de presse !','2026-12-08T20:10:51');
 COMMIT;
