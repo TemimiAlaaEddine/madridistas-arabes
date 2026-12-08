@@ -198,7 +198,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T06','sonnet',4,31079,2892);
 INSERT INTO "appels_claude" VALUES('2026-12-08T07','sonnet',5,44274,3323);
 INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
-INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',7,65664,7684);
+INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16279,6 +16279,7 @@ INSERT INTO "decisions" VALUES(1206,'2026-12-08T10:15:54','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1207,'2026-12-08T10:40:56','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-08-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1208,'2026-12-08T10:40:56','WEEK_MODE','https://as.com/futbol/champions/con-mbappe-y-sin-rudiger-f202612-n/','AS','Con Mbappé... y sin Rüdiger','info',2,2,3,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(1209,'2026-12-08T10:45:58','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Arsenal-real-madrid-fc-barcelone-manchester-city-des-chocs-au-sommet-de-la-phase-de-ligue-lors-de-la-6e-journee-de-la-ligue-des-champions/1749271#at_medium=RSS_feeds','L''Equipe','Arsenal - Real Madrid, FC Barcelone - Manchester City : des chocs au sommet de la phase de ligue lors de la 6e journée de la Ligue des champions','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1210,'2026-12-08T10:56:08','WEEK_MODE','https://as.com/futbol/primera/florentino-perez-operado-de-una-rotura-en-el-tendon-de-aquiles-f202612-n/','AS','Florentino Pérez, operado de una rotura en el tendón de Aquiles','info',2,3,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -42142,6 +42143,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/baptista-si-te-arbitran
 INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/cuatro-amarillas-tres-rojas-peligroso-contagio-histeria-20261208012914-nt.html','2026-12-08T05:01:24',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/seleccion/quien-es-guille-ponce-el-portero-del-real-madrid-que-se-convirtio-en-el-heroe-de-espana-ante-argentina-en-el-mundial-sub-17-f202612-n/','2026-12-08T06:40:50',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-real-madrid-fc-barcelone-manchester-city-des-chocs-au-sommet-de-la-phase-de-ligue-lors-de-la-6e-journee-de-la-ligue-des-champions/1749271#at_medium=RSS_feeds','2026-12-08T10:46:00',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/florentino-perez-operado-de-una-rotura-en-el-tendon-de-aquiles-f202612-n/','2026-12-08T10:56:10',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -45599,4 +45601,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/general/116386/nothing-
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/con-mbappe-y-sin-rudiger-f202612-n/','Con Mbappé... y sin Rüdiger','2026-12-08T10:41:21');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-real-madrid-fc-barcelone-manchester-city-des-chocs-au-sommet-de-la-phase-de-ligue-lors-de-la-6e-journee-de-la-ligue-des-champions/1749271#at_medium=RSS_feeds','Arsenal - Real Madrid, FC Barcelone - Manchester City : des chocs au sommet de la phase de ligue lors de la 6e journée de la Ligue des champions','2026-12-08T10:46:20');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-08-12-2026','Comunicado Oficial','2026-12-08T10:46:20');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/florentino-perez-operado-de-una-rotura-en-el-tendon-de-aquiles-f202612-n/','Florentino Pérez, operado de una rotura en el tendón de Aquiles','2026-12-08T10:56:30');
 COMMIT;
