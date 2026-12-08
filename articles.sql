@@ -201,7 +201,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
 INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',7,65947,6769);
-INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',1,6611,211);
+INSERT INTO "appels_claude" VALUES('2026-12-08T13','sonnet',3,26620,560);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16335,6 +16335,7 @@ INSERT INTO "decisions" VALUES(1227,'2026-12-08T12:36:22','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1228,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bernardo-silva-amuleto-madrid-vencer-arsenal-portugues-ha-ganado-18-sus-25-partidos-contra-londres_347646_102.html','Defensa Central','Bernardo Silva, el amuleto del Madrid para vencer al Arsenal: el portugués ha ganado 18 de sus 25 partidos contra los de Londres','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'bernardo silva contre arsenal','12221');
 INSERT INTO "decisions" VALUES(1229,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-mejora-6-su-punteria-en-champions-16-sus-28-disparos-fueron-entre-tres-palos_347637_102.html','Defensa Central','Mbappé mejora un 6% su puntería en la Champions: 16 de sus 28 disparos fueron entre los tres palos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'mbappé efficacité tirs cadrés','12111');
 INSERT INTO "decisions" VALUES(1230,'2026-12-08T13:02:05','WEEK_MODE','https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Defensa Central','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1231,'2026-12-08T13:21:36','WEEK_MODE','https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','AS','Vuelve Zubimendi','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -42280,6 +42281,7 @@ INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Ar
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/florentino-perez-operado-de-una-rotura-en-el-tendon-de-aquiles-f202612-n/','2026-12-08T10:56:10',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/que-pasa-con-bernardo-silva-f202612-n/','2026-12-08T11:02:10',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-surrealista-momento-de-mbappe-en-su-llegada-a-valdebebas-no-me-han-dicho-nada-de-la-fiesta-f202612-v/','2026-12-08T12:11:43',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','2026-12-08T13:21:37',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -45759,4 +45761,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bernardo-silva-amuleto-madrid-vencer-arsenal-portugues-ha-ganado-18-sus-25-partidos-contra-londres_347646_102.html','Bernardo Silva, el amuleto del Madrid para vencer al Arsenal: el portugués ha ganado 18 de sus 25 partidos contra los de Londres','2026-12-08T13:02:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-mejora-6-su-punteria-en-champions-16-sus-28-disparos-fueron-entre-tres-palos_347637_102.html','Mbappé mejora un 6% su puntería en la Champions: 16 de sus 28 disparos fueron entre los tres palos','2026-12-08T13:02:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/andres-feliz-ha-dado-paso-adelante-en-real-madrid-campazzo-ya-tiene-su-complemento-ideal_347649_102.html','Andrés Feliz ha dado un paso adelante en el Real Madrid: Campazzo ya tiene a su complemento ideal','2026-12-08T13:02:05');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/vuelve-zubimendi-f202612-n/','Vuelve Zubimendi','2026-12-08T13:21:46');
 COMMIT;
