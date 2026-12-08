@@ -200,6 +200,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T08','sonnet',3,31373,8765);
 INSERT INTO "appels_claude" VALUES('2026-12-08T09','sonnet',8,55935,2459);
 INSERT INTO "appels_claude" VALUES('2026-12-08T10','sonnet',9,84954,9907);
 INSERT INTO "appels_claude" VALUES('2026-12-08T11','sonnet',10,96206,13481);
+INSERT INTO "appels_claude" VALUES('2026-12-08T12','sonnet',1,6570,494);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16305,6 +16306,9 @@ INSERT INTO "decisions" VALUES(1218,'2026-12-08T11:21:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1219,'2026-12-08T11:31:48','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-president-du-real-madrid-florentino-perez-s-est-rompu-un-tendon-d-achille-et-a-ete-opere-avec-succes/1749286#at_medium=RSS_feeds','L''Equipe','Le président du Real Madrid Florentino Pérez s''est rompu un tendon d''Achille et a été opéré avec succès',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1220,'2026-12-08T11:46:43','WEEK_MODE','https://www.lagalerna.com/mourinho-siempre-tuvo-razon/','La Galerna','Mourinho siempre tuvo razón','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'mourinho negreira et flick','21122');
 INSERT INTO "decisions" VALUES(1221,'2026-12-08T11:56:29','WEEK_MODE','https://www.hln.be/champions-league/live-real-voorzitter-florentino-perez-scheurt-achillespees-af-declan-rice-verlengt-contract-bij-arsenal~a269c56c/','HLN','LIVE. Real-voorzitter Florentino Perez scheurt achillespees af - Declan Rice verlengt contract bij Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1222,'2026-12-08T12:02:08','WEEK_MODE','https://www.vi.nl/pro/rondje-europa-bosz-kijkt-uit-naar-open-duel-met-atletico','Voetbal International','Rondje Europa: waarom PSV tegen Atlético Madrid kans maakt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1223,'2026-12-08T12:02:08','WEEK_MODE','https://defensacentral.com/baloncesto/asignatura-pendiente-pedro-martinez-su-madrid-es-mucho-peor-cuando-juega-fuera-casa_347639_102.html','Defensa Central','La asignatura pendiente de Pedro Martínez: su Madrid es mucho peor cuando juega fuera de casa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1224,'2026-12-08T12:02:08','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/marcos-benito-anuncia-interes-real-madrid-en-michael-olise-sustituir-vinicius_347645_102.html','Defensa Central','Marcos Benito anuncia el interés del Real Madrid en Michael Olise para sustituir a Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45689,4 +45693,7 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/08/6b17
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-president-du-real-madrid-florentino-perez-s-est-rompu-un-tendon-d-achille-et-a-ete-opere-avec-succes/1749286#at_medium=RSS_feeds','Le président du Real Madrid Florentino Pérez s''est rompu un tendon d''Achille et a été opéré avec succès','2026-12-08T11:31:48');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mourinho-siempre-tuvo-razon/','Mourinho siempre tuvo razón','2026-12-08T11:46:43');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-real-voorzitter-florentino-perez-scheurt-achillespees-af-declan-rice-verlengt-contract-bij-arsenal~a269c56c/','LIVE. Real-voorzitter Florentino Perez scheurt achillespees af - Declan Rice verlengt contract bij Arsenal','2026-12-08T11:56:29');
+INSERT INTO "vus" VALUES('https://www.vi.nl/pro/rondje-europa-bosz-kijkt-uit-naar-open-duel-met-atletico','Rondje Europa: waarom PSV tegen Atlético Madrid kans maakt','2026-12-08T12:02:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/asignatura-pendiente-pedro-martinez-su-madrid-es-mucho-peor-cuando-juega-fuera-casa_347639_102.html','La asignatura pendiente de Pedro Martínez: su Madrid es mucho peor cuando juega fuera de casa','2026-12-08T12:02:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/marcos-benito-anuncia-interes-real-madrid-en-michael-olise-sustituir-vinicius_347645_102.html','Marcos Benito anuncia el interés del Real Madrid en Michael Olise para sustituir a Vinicius','2026-12-08T12:02:08');
 COMMIT;
