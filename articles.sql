@@ -225,7 +225,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T12','sonnet',5,45103,6596);
 INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
 INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
-INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',3,28846,3479);
+INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16918,6 +16918,7 @@ INSERT INTO "decisions" VALUES(1374,'2026-12-09T15:55:50','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1375,'2026-12-09T16:01:14','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/pleno-triunfos-en-champions-perder-empatar-33-en-liga-madrid-es-mas-fiable-lejos-bernabeu-en-europa-en-espana_347696_102.html','Defensa Central','Del pleno de triunfos en Champions a perder o empatar el 33% en la Liga: el Madrid es más fiable lejos del Bernabéu en Europa que en España','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','12211');
 INSERT INTO "decisions" VALUES(1376,'2026-12-09T16:05:51','PRE_MATCH_24H','https://as.com/futbol/champions/el-madrid-vuelve-a-empatar-pero-se-asegura-estar-entre-los-cuatro-primeros-f202612-n/','AS','El Madrid vuelve a empatar, pero se asegura estar entre los cuatro primeros','info',2,2,3,3,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(1377,'2026-12-09T16:05:51','PRE_MATCH_24H','https://www.footmercato.net/a115836518250847939-lathletic-detruit-le-real-madrid-sur-x','Foot Mercato','L’Athletic détruit le Real Madrid sur X',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1378,'2026-12-09T16:45:51','PRE_MATCH_24H','https://cadenaser.com/euskadi/2026/12/09/el-athletic-alza-la-voz-ante-la-presion-arbitral-del-real-madrid-la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-radio-bilbao/','Cadena SER','El Athletic alza la voz ante la presión arbitral del Real Madrid: "La grandeza de un club no solo se mide por sus títulos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47154,4 +47155,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/el-athletic-responde-al-real-mad
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/pleno-triunfos-en-champions-perder-empatar-33-en-liga-madrid-es-mas-fiable-lejos-bernabeu-en-europa-en-espana_347696_102.html','Del pleno de triunfos en Champions a perder o empatar el 33% en la Liga: el Madrid es más fiable lejos del Bernabéu en Europa que en España','2026-12-09T16:01:14');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a115836518250847939-lathletic-detruit-le-real-madrid-sur-x','L’Athletic détruit le Real Madrid sur X','2026-12-09T16:05:51');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/el-madrid-vuelve-a-empatar-pero-se-asegura-estar-entre-los-cuatro-primeros-f202612-n/','El Madrid vuelve a empatar, pero se asegura estar entre los cuatro primeros','2026-12-09T16:06:17');
+INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/09/el-athletic-alza-la-voz-ante-la-presion-arbitral-del-real-madrid-la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-radio-bilbao/','El Athletic alza la voz ante la presión arbitral del Real Madrid: "La grandeza de un club no solo se mide por sus títulos"','2026-12-09T16:45:51');
 COMMIT;
