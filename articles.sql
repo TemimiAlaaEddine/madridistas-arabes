@@ -224,7 +224,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',7,54224,837);
 INSERT INTO "appels_claude" VALUES('2026-12-09T12','sonnet',5,45103,6596);
 INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
-INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',3,27541,3113);
+INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',4,34199,3117);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16886,6 +16886,7 @@ INSERT INTO "decisions" VALUES(1364,'2026-12-09T14:01:24','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1365,'2026-12-09T15:01:26','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-arsena-juvenil-a-09-12-2026','Real Madrid CF (site officiel)','El Juvenil A, invicto a los dieciseisavos de final de la UEFA Youth League','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1366,'2026-12-09T15:01:26','PRE_MATCH_24H','https://defensacentral.com/baloncesto/madrid-tiene-6-jugadores-igualan-superan-90-acierto-en-tiros-libres-en-acb-jantunen-llull_347704_102.html','Defensa Central','El Madrid tiene 6 jugadores que igualan o superan el 90% de acierto en tiros libres en la ACB: de Jantunen a Llull',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1367,'2026-12-09T15:11:10','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Marca','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius et mourinho','11121');
+INSERT INTO "decisions" VALUES(1368,'2026-12-09T15:15:53','PRE_MATCH_24H','https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Foot Mercato','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47072,4 +47073,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/eduardo-pape-rel
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-tiene-6-jugadores-igualan-superan-90-acierto-en-tiros-libres-en-acb-jantunen-llull_347704_102.html','El Madrid tiene 6 jugadores que igualan o superan el 90% de acierto en tiros libres en la ACB: de Jantunen a Llull','2026-12-09T15:01:26');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-arsena-juvenil-a-09-12-2026','El Juvenil A, invicto a los dieciseisavos de final de la UEFA Youth League','2026-12-09T15:01:51');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','2026-12-09T15:11:10');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame','2026-12-09T15:15:53');
 COMMIT;
