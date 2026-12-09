@@ -230,7 +230,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
-INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',1,7772,210);
+INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',2,15382,214);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17005,6 +17005,7 @@ INSERT INTO "decisions" VALUES(1414,'2026-12-09T20:50:55','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1415,'2026-12-09T20:50:55','LIVE_MATCH','https://www.hln.be/champions-league/multilive-nathan-ngoy-gaat-met-voorsprong-rusten-in-stuttgart-lukaku-ziet-vanop-de-bank-hoe-ploegmaat-de-0-1-scoort-voor-fenerbahce~a3db4269/','HLN','MULTILIVE. Nathan Ngoy gaat met voorsprong rusten in Stuttgart - Lukaku ziet vanop de bank hoe ploegmaat de 0-1 scoort voor Fenerbahçe',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1416,'2026-12-09T21:05:44','LIVE_MATCH','https://www.hln.be/champions-league/multilive-trekken-nathan-ngoy-en-co-zege-over-de-streep-in-stuttgart-en-krijgt-romelu-lukaku-speelminuten-in-de-tweede-helft-bij-fenerbahce~a3db4269/','HLN','MULTILIVE. Trekken Nathan Ngoy en co zege over de streep in Stuttgart en krijgt Romelu Lukaku speelminuten in de tweede helft bij Fenerbahçe?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1417,'2026-12-09T21:05:44','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/09/es-un-gol-de-ronaldo-la-reaccion-de-tomas-roncero-tras-el-1-3-de-mbappe-contra-el-arsenal-cadena-ser/','Cadena SER','"¡Es un gol de Ronaldo!": la reacción de Tomás Roncero tras el 1-3 de Mbappé contra el Arsenal',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1418,'2026-12-09T21:10:57','LIVE_MATCH','https://www.hln.be/champions-league/live-meteen-grote-kans-voor-arsenal-timber-knalt-nipt-naast~a269c56c/','HLN','LIVE. Meteen grote kans voor Arsenal: Timber knalt nipt naast!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47362,4 +47363,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-nathan-n
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-na-knotsgekke-eerste-helft-real-madrid-gaat-met-2-4-voorsprong-rusten-tegen-arsenal~a269c56c/','LIVE. Na knotsgekke eerste helft: Real Madrid gaat met 2-4-voorsprong rusten tegen Arsenal','2026-12-09T20:51:14');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-trekken-nathan-ngoy-en-co-zege-over-de-streep-in-stuttgart-en-krijgt-romelu-lukaku-speelminuten-in-de-tweede-helft-bij-fenerbahce~a3db4269/','MULTILIVE. Trekken Nathan Ngoy en co zege over de streep in Stuttgart en krijgt Romelu Lukaku speelminuten in de tweede helft bij Fenerbahçe?','2026-12-09T21:05:44');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/09/es-un-gol-de-ronaldo-la-reaccion-de-tomas-roncero-tras-el-1-3-de-mbappe-contra-el-arsenal-cadena-ser/','"¡Es un gol de Ronaldo!": la reacción de Tomás Roncero tras el 1-3 de Mbappé contra el Arsenal','2026-12-09T21:05:44');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-meteen-grote-kans-voor-arsenal-timber-knalt-nipt-naast~a269c56c/','LIVE. Meteen grote kans voor Arsenal: Timber knalt nipt naast!','2026-12-09T21:10:57');
 COMMIT;
