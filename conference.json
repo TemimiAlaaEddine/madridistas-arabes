@@ -894,8 +894,9 @@
    "article (AS)",
    "article (AS)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "fin": "2026-12-09T23:09:36"
  }
 ]
