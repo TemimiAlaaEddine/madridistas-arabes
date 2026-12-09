@@ -115,5 +115,83 @@
         33
       ]
     ]
+  },
+  "Arsenal vs Real Madrid | 2026-12-09": {
+    "fait": true,
+    "essais": 1,
+    "dernier": "2026-12-09T22:33",
+    "resultat": "https://typefully.com/?d=12544612&a=360421 ; 5 tweets joueurs en brouillon",
+    "claude": {
+      "lus": 1138282,
+      "ecrits": 15756,
+      "tours": 29,
+      "minutes": 2.8,
+      "cout_usd": 0.54,
+      "modeles": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "notes": [
+      [
+        "Kylian Mbappé",
+        9.7,
+        90
+      ],
+      [
+        "Eduardo Camavinga",
+        8.5,
+        90
+      ],
+      [
+        "Yan Diomande",
+        8.5,
+        90
+      ],
+      [
+        "Jude Bellingham",
+        7.6,
+        90
+      ],
+      [
+        "Arda Güler",
+        7,
+        89
+      ],
+      [
+        "Ibrahima Konaté",
+        6.9,
+        90
+      ],
+      [
+        "Aurélien Tchouaméni",
+        6.9,
+        90
+      ],
+      [
+        "Federico Valverde",
+        6.9,
+        86
+      ],
+      [
+        "Denzel Dumfries",
+        6.8,
+        8
+      ],
+      [
+        "Marc Cucurella",
+        6.7,
+        90
+      ],
+      [
+        "Dean Huijsen",
+        6.6,
+        90
+      ],
+      [
+        "Thibaut Courtois",
+        5.8,
+        90
+      ]
+    ]
   }
 }
