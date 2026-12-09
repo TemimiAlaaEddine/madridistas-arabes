@@ -230,7 +230,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
-INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',6,61132,5012);
+INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',8,85121,9425);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15499,6 +15499,13 @@ INSERT INTO "articles" VALUES(1399,'2026-12-09T21:17:49','actus','هالاند �
 وأرفق الكلمة بمقطعين من لحظة الهدف الذي هزّ شباك ديفيد رايا. بدأ الهدف بانطلاقة طويلة أظهر فيها مبابي قوته البدنية، ثم راوغ مدافعًا بحركة لافتة وأنهى الكرة بقدمه اليسرى في القائم البعيد.
 
 الهدف أسكت جمهور ملعب الإمارات في لندن، وبلغ صداه مانشستر، حيث تابعه هالاند وشاركه مع متابعيه.','JESÚS MATA','خيسوس ماتا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/09/haaland-alucina-golazo-mbappe-irreal.html','Haaland alucina con el golazo de Mbappé: "Irreal"','info','["mbappe"]','','','','هالاند يعلّق على هدف مبابي الثاني في شباك أرسنال بكلمة واحدة: غير واقعي','[]','{"fr": "Haaland sur le but de Mbappé à Arsenal : « Irréel »", "en": "Haaland on Mbappé''s goal at Arsenal: \"Unreal\"", "es": "Haaland sobre el gol de Mbappé al Arsenal: \"Irreal\""}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/09/6b19c544ef8ee.jpeg','[]');
+INSERT INTO "articles" VALUES(1400,'2026-12-09T21:19:40','actus','مبابي يتجاوز ميسي: 78 هدفًا في دوري الأبطال قبل الثامنة والعشرين','ثنائية في 19 دقيقة كانت كافية لينتزع الفرنسي رقمًا ظل باسم الأرجنتيني.','سجّل كيليان مبابي هدفين في 19 دقيقة أمام أرسنال في لندن مساء الأربعاء، فأصبح أول لاعب يبلغ 78 هدفًا في دوري أبطال أوروبا قبل أن يتم الثامنة والعشرين، بحسب «تريفيلا».
+
+جاء الهدف الأول في الدقيقة الثانية بعد تمريرة من يان ديوماندي داخل المنطقة. وجاء الثاني في الدقيقة 19، حين تفوّق مبابي بسرعته على إيزري كونسا وسدد في الزاوية السفلية. وكان الفرنسي قد بدأ مباراة أتلتيك بلباو يوم الأحد على دكة البدلاء بسبب مشكلة عضلية، لكن مورينيو أشركه أساسيًا في لندن.
+
+وبحسب أرقام يويفا، كان ميسي قد سجل 77 هدفًا قبل بلوغه الثامنة والعشرين. وكان مبابي يحتاج إلى هدف واحد ليعادله في مباراته الأخيرة بالبطولة قبل عيد ميلاده في 20 ديسمبر. وبرصيده الجديد صار على بعد 12 هدفًا من كريم بنزيمة، الذي أنهى مسيرته في البطولة بـ90 هدفًا.
+
+وبهدفي أرسنال وصل مبابي إلى 108 أهداف في 125 مباراة بقميص ريال مدريد. وفي هذا الموسم سجل 22 هدفًا وصنع خمسة في 22 مباراة، منها ثمانية أهداف في ست مباريات بدوري الأبطال. وكان قد أصبح قبل فترة قصيرة أصغر لاعب يبلغ 100 مباراة في المسابقة.','Naim Beneddra','نعيم بنيدرا','Trivela','br','https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/','Mbappé supera recorde de Messi na Champions League ao brilhar contra o Arsenal','info','["mbappe", "diomande", "mourinho"]','','','','مبابي أول لاعب في تاريخ دوري الأبطال يبلغ 78 هدفًا قبل أن يتم الثامنة والعشرين','[{"valeur": "78", "libelle": "هدفًا في دوري الأبطال قبل 28 عامًا"}, {"valeur": "77", "libelle": "الرقم السابق لميسي"}, {"valeur": "108", "libelle": "هدفًا بقميص ريال مدريد"}]','{"fr": "Mbappé dépasse Messi : 78 buts en Ligue des champions avant 28 ans", "en": "Mbappé passes Messi: 78 Champions League goals before turning 28", "es": "Mbappé supera a Messi: 78 goles en la Champions antes de cumplir 28 años"}','https://trivela.com.br/thumbor/llj4tcfcL09Lo13_Clx0Cymj3I4=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F12%2Fmbappe-arsenal.jpg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -17018,6 +17025,8 @@ INSERT INTO "decisions" VALUES(1419,'2026-12-09T21:16:06','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1420,'2026-12-09T21:20:54','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/09/haaland-alucina-golazo-mbappe-irreal.html','Marca','Haaland alucina con el golazo de Mbappé: "Irreal"','info',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1421,'2026-12-09T21:20:54','LIVE_MATCH','https://www.hln.be/champions-league/multilive-het-teken-om-romelu-lukaku-te-brengen-adeniran-brengt-lask-plots-langszij-tegen-fenerbahce~a3db4269/','HLN','MULTILIVE. Het teken om Romelu Lukaku te brengen? Adeniran brengt LASK plots langszij tegen Fenerbahçe',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1422,'2026-12-09T21:20:54','LIVE_MATCH','https://www.hln.be/champions-league/live-real-madrid-bijna-op-2-5-diomande-treft-de-paal~a269c56c/','HLN','LIVE. Real Madrid bijna op 2-5: Diomande treft de paal!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1423,'2026-12-09T21:31:18','LIVE_MATCH','https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/','Trivela','Mbappé supera recorde de Messi na Champions League ao brilhar contra o Arsenal','info',1,1,3,2,1,3,'PUBLISH','urgent pendant le match','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1424,'2026-12-09T21:31:18','LIVE_MATCH','https://www.hln.be/champions-league/multilive-daar-is-romelu-lukaku-kan-hij-fenerbahce-nog-voorbij-lask-schieten~a3db4269/','HLN','MULTILIVE. Daar is Romelu Lukaku! Kan hij Fenerbahçe nog voorbij LASK schieten?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -17151,6 +17160,8 @@ INSERT INTO "faits" VALUES(107,1379,'2026-12-09T07:16:21','Vinicius a prolongé 
 INSERT INTO "faits" VALUES(108,1388,'2026-12-09T15:01:51','Le Juvenil A du Real Madrid a fait match nul à Arsenal (buts de Lezcano et Mateo Garrido) en UEFA Youth League et s''est qualifié pour les seizièmes, invaincu (5 victoires, 2 nuls).');
 INSERT INTO "faits" VALUES(109,1388,'2026-12-09T15:01:51','Yáñez est devenu le joueur le plus utilisé de l''histoire de la UEFA Youth League avec 29 matchs, devant Pedro Álvaro (Benfica).');
 INSERT INTO "faits" VALUES(110,1391,'2026-12-09T16:06:17','Le 9 décembre 2026, le Juvenil A du Real Madrid a fait 2-2 à Arsenal en Youth League (buts de Lezcano et Mateo Garrido) et termine dans les quatre premiers.');
+INSERT INTO "faits" VALUES(111,1400,'2026-12-09T21:31:48','Kylian Mbappé devient le premier joueur à marquer 78 buts en Ligue des champions avant 28 ans, dépassant Messi (77), lors d''Arsenal-Real Madrid le 9 décembre 2026.');
+INSERT INTO "faits" VALUES(112,1400,'2026-12-09T21:31:48','Avec ses deux buts à Londres, Mbappé atteint 108 buts en 125 matchs avec le Real Madrid (9 décembre 2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -18186,6 +18197,7 @@ INSERT INTO "liens_x" VALUES('12537688','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12540680','https://x.com/ElMadridistAlaa/status/2130741030316294550','2026-12-09T19:07:03.874Z');
 INSERT INTO "liens_x" VALUES('12540683','https://x.com/ElMadridistAlaa/status/2130741048859336902','2026-12-09T19:07:08.381Z');
 INSERT INTO "liens_x" VALUES('buffer:6b19c52ca7edc30928c5f86e','https://twitter.com/ElMadridistAlaa/status/2130773601427014089','2026-12-09T21:16:30');
+INSERT INTO "liens_x" VALUES('buffer:6b19c8c67643e7e67e36d2cb','https://twitter.com/ElMadridistAlaa/status/2130777469036777881','2026-12-09T21:31:52');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19138,6 +19150,7 @@ INSERT INTO "page_facebook" VALUES(1396,'2026-12-09T19:31:39','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1397,'2026-12-09T20:51:19','1443899325477551_122121384447544862');
 INSERT INTO "page_facebook" VALUES(1398,'2026-12-09T21:16:34','1443899325477551_122121392037544862');
 INSERT INTO "page_facebook" VALUES(1399,'2026-12-09T21:21:20','1443899325477551_122121392919544862');
+INSERT INTO "page_facebook" VALUES(1400,'2026-12-09T21:31:55','1443899325477551_122121394689544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43674,6 +43687,19 @@ INSERT INTO "posts" VALUES(1399,'📰 خبر | ماركا | هالاند عن ه
 جاء الهدف بعد انطلاقة طويلة أظهر فيها مبابي قوته البدنية، ثم مراوغة أنهاها بقدمه اليسرى في القائم البعيد.
 
 #مبابي #ريال_مدريد',NULL,'regroupé','2026-12-09T21:21:16','regroupé','2026-12-09T21:21:16');
+INSERT INTO "posts" VALUES(1400,'📊 رقم | تريفيلا | مبابي يتخطى ميسي: 78 هدفًا قبل سن الثامنة والعشرين
+
+ثنائية في 19 دقيقة أمام أرسنال كانت كافية ليصبح الفرنسي أول لاعب يبلغ هذا الرقم في تاريخ دوري الأبطال.
+
+سجّل مبابي الهدف الأول في الدقيقة الثانية بعد تمريرة من يان ديوماندي داخل المنطقة. وجاء الثاني في الدقيقة 19 حين تفوق بسرعته على إيزري كونسا وسدد في الزاوية السفلية.
+
+بحسب أرقام يويفا، كان ميسي قد سجل 77 هدفًا قبل بلوغه الثامنة والعشرين. ودخل مبابي المباراة وهو يحتاج إلى هدف واحد ليعادله، وهي آخر مباراة له في البطولة قبل عيد ميلاده في 20 ديسمبر.
+
+برصيده الجديد صار على بعد 12 هدفًا من بنزيمة، الذي أنهى مسيرته في البطولة بـ90 هدفًا.
+
+وبهدفي أرسنال وصل إلى 108 أهداف في 125 مباراة بقميص ريال مدريد. وفي هذا الموسم سجل 22 هدفًا وصنع خمسة في 22 مباراة، منها ثمانية أهداف في ست مباريات بدوري الأبطال.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-09T21:31:48','buffer:6b19c8c67643e7e67e36d2cb','2026-12-09T21:31:52');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47400,4 +47426,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Les-deux-su
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-het-teken-om-romelu-lukaku-te-brengen-adeniran-brengt-lask-plots-langszij-tegen-fenerbahce~a3db4269/','MULTILIVE. Het teken om Romelu Lukaku te brengen? Adeniran brengt LASK plots langszij tegen Fenerbahçe','2026-12-09T21:20:54');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-real-madrid-bijna-op-2-5-diomande-treft-de-paal~a269c56c/','LIVE. Real Madrid bijna op 2-5: Diomande treft de paal!','2026-12-09T21:20:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/haaland-alucina-golazo-mbappe-irreal.html','Haaland alucina con el golazo de Mbappé: "Irreal"','2026-12-09T21:21:16');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-daar-is-romelu-lukaku-kan-hij-fenerbahce-nog-voorbij-lask-schieten~a3db4269/','MULTILIVE. Daar is Romelu Lukaku! Kan hij Fenerbahçe nog voorbij LASK schieten?','2026-12-09T21:31:18');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/','Mbappé supera recorde de Messi na Champions League ao brilhar contra o Arsenal','2026-12-09T21:31:48');
 COMMIT;
