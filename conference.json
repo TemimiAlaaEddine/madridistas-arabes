@@ -712,13 +712,79 @@
  {
   "conference": "apres-2026-12-09-Arsenal vs Real Madrid",
   "phase": "apres",
-  "journal": null,
+  "journal": "AS",
   "debut": "2026-12-09T21:57:36",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html"
+  ],
+  "vus": [
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-25476",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-22098",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-1268",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-32178",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-32281",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-7648",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-19749",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-31839",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-2767",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-7660",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-22835",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-8593",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-32119",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-20856",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-4548",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-26261",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-19669",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-22673",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#00007bbe8a",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#68649c1b90",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#64e86c1481",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#4df9fb026a",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#6d5607c15e",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#e43f48131d",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#781613d5a8",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#e4994d9754",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#0b336150b7",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-24869",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#3cb43b752b",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#571de783c5",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#8c41e0ea8f",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#e04c93943a",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#93e581c60a",
+   "https://www.marca.com/futbol/champions-league/2026/12/09/mourinho-decision-cambios-estrategicamente-partido-dificil.html#a972496f56",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-427",
+   "https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html#link-25397",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#27e3f16bed",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#b360670287",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#d15bfaaa5a",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#fc29ace728",
+   "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/#17394710e9"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | عن تقييم عام للمباراة\n\n«لدي إحساس بأن اللاعبين قدّموا عملاً مذهلاً، بشكل جماعي كفريق. الشوط الأول ليس طبيعياً، ليس طبيعياً أن تُسجَّل ستة أهداف. هذا يعود إلى فضل اللاعبين وإلى قدرتهم على قراءة المباراة. وبعد ذلك، كنا نعلم أن المباراة لا تنتهي إلا في الدقيقة الأخيرة. هدف واحد يجعل الملعب ينفجر، واللاعبون عرفوا كيف يسيطرون على اللعب، وكيف يُخيفون الخصم ويدافعون بشكل جيد، بتضامن وبعمل كبير... اللاعبون هم أنفسهم الذين فازوا في 10 مباريات متتالية، والذين عرفوا كيف يتفاعلون بعد خسارة مباراة، والذين عرفوا كيف يلعبون بعشرة لاعبين لانتزاع نقطة، وهم الذين نجحوا للمرة الأولى في أن لا يلعب ريال مدريد الملحق... فخور جداً.»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "sensacióndequelosjugadoreshanhechountrabajoespectacularcolectivamentecomoequipoelprimertiemponoesnormalnoesnormalquesehaganseisgolesméritodelosjugadoresyensaberinterpretarelpartidoydespuéssabíamosqueelpartidosóloterminaenelúltimominutoungolhacequeelestadiorevienteylosjugadoreshansabidocontrolareljuegoasustandodefendiendobienconsolidaridadcontrabajolosjugadoressonlosmismosqueganaron10partidosseguidoslosquehansabidoreaccionartrasperderunpartidolosquehansabidojugarcon10jugadorespararescatarunpuntosonlosqueporprimerahanlogradoqueelmadridnojuegueelplayoffmuyorgulloso",
+    "orateur": "Mourinho",
+    "question": "Valoración general del partido",
+    "reponse": "Sensación de que los jugadores han hecho un trabajo espectacular, colectivamente como equipo. El primer tiempo no es normal, no es normal que se hagan seis goles. Mérito de los jugadores y en saber interpretar el partido. Y después, sabíamos que el partido sólo termina en el último minuto. Un gol hace que el estadio reviente y los jugadores han sabido controlar el juego, asustando, defendiendo bien, con solidaridad, con trabajo... Los jugadores son los mismos que ganaron 10 partidos seguidos, los que han sabido reaccionar tras perder un partido, los que han sabido jugar con 10 jugadores para rescatar un punto, son los que por primera han logrado que el Madrid no juegue el playoff... Muy orgulloso.",
+    "tweet": "🎙️ مؤتمر مورينيو | عن تقييم عام للمباراة\n\n«لدي إحساس بأن اللاعبين قدّموا عملاً مذهلاً، بشكل جماعي كفريق. الشوط الأول ليس طبيعياً، ليس طبيعياً أن تُسجَّل ستة أهداف. هذا يعود إلى فضل اللاعبين وإلى قدرتهم على قراءة المباراة. وبعد ذلك، كنا نعلم أن المباراة لا تنتهي إلا في الدقيقة الأخيرة. هدف واحد يجعل الملعب ينفجر، واللاعبون عرفوا كيف يسيطرون على اللعب، وكيف يُخيفون الخصم ويدافعون بشكل جيد، بتضامن وبعمل كبير... اللاعبون هم أنفسهم الذين فازوا في 10 مباريات متتالية، والذين عرفوا كيف يتفاعلون بعد خسارة مباراة، والذين عرفوا كيف يلعبون بعشرة لاعبين لانتزاع نقطة، وهم الذين نجحوا للمرة الأولى في أن لا يلعب ريال مدريد الملحق... فخور جداً.»\n\n#مورينيو #ريال_مدريد",
+    "origine": "article (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/champions/mourinho-por-primera-vez-no-jugamos-playoff-f202612-n/",
+    "parue": "2026-12-09T22:42:30",
+    "publiee": "2026-12-09T22:42:54",
+    "post": "buffer:6b19d96de0c82bff34f6f7dc"
+   }
+  ],
+  "origines": [
+   "article (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
