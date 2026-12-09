@@ -230,7 +230,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
-INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',2,15382,214);
+INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',4,37993,2157);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15491,6 +15491,9 @@ INSERT INTO "articles" VALUES(1397,'2026-12-09T20:49:00','actus','ريال مد�
 ويدخل الفريق الملكي هذه المواجهة وهو يتصدر الترتيب منفردًا برصيد 15 نقطة من 15 ممكنة. وتساءل الموقع قبل الاستراحة: هل يستطيع تيبو كورتوا، البالغ من العمر 34 عامًا، ومعه زملاؤه، مواصلة هذه السلسلة أمام أرسنال؟
 
 والنتيجة عند الاستراحة تضع الميرينغي في موقع جيد لمواصلتها. ولم يذكر النص المتاح أسماء مسجلي الأهداف ولا دقائقها.','','','HLN','be','https://www.hln.be/champions-league/live-na-knotsgekke-eerste-helft-real-madrid-gaat-met-2-4-voorsprong-rusten-tegen-arsenal~a269c56c/','LIVE. Na knotsgekke eerste helft: Real Madrid gaat met 2-4-voorsprong rusten tegen Arsenal','info','["courtois"]','','','','ريال مدريد يتقدم على أرسنال 4-2 عند نهاية الشوط الأول في لندن','[{"valeur": "15/15", "libelle": "نقاط ريال مدريد في دوري الأبطال"}, {"valeur": "4-2", "libelle": "نتيجة الشوط الأول لصالح الملكي"}]','{"fr": "Le Real Madrid mène 4-2 à la mi-temps face à Arsenal", "en": "Real Madrid lead Arsenal 4-2 at half-time", "es": "El Real Madrid gana 4-2 al Arsenal al descanso"}','https://images.hln.be/YjZlN2Q5MTNiNTlmMDlhZTUyYzcvZGlvLzI4MTE4NDAwNS9maXQtd2lkdGgvNDAw/real-madrid-s-goalkeeper-thibaut-courtois-fails-to-make-a-save-on-a-header-by-arsenal-s-viktor-gyoekeres-during-the-champions-league-opening-phase-soccer-match-between-arsenal-and-real-madrid-in-london-wednesday-dec-9-2026-ap-photo-kirsty-wigglesworth','[]');
+INSERT INTO "articles" VALUES(1398,'2026-12-09T20:58:58','actus','ريال مدريد يتقدم 4-2 على أرسنال بثنائية لمبابي','ينهي الميرينغي الشوط الأول في لندن متقدمًا بهدفين. وكيليان مبابي صاحب ثنائية رائعة في المرمى الإنجليزي.','يتقدم ريال مدريد على أرسنال 4-2 عند استراحة الشوط الأول، في المباراة التي تجمع الفريقين على ملعب الأرسنال ضمن الجولة السادسة من مرحلة الدوري في دوري أبطال أوروبا، بحسب «ليكيب».
+
+وتصف الصحيفة الفرنسية الهدفين اللذين سجلهما كيليان مبابي في مرمى أرسنال بالرائعين، وقد نشرت مقطع فيديو لهما. ما زال أمام الملكي شوط كامل لتثبيت هذا التقدم.','Pierre-Étienne Minonzio','بيير إتيان مينونزيو','L''Equipe','fr','https://www.lequipe.fr/Football/Actualites/Les-deux-superbes-buts-de-kylian-mbappe-face-a-arsenal-en-ligue-des-champions-en-video/1749705#at_medium=RSS_feeds','Les deux superbes buts de Kylian Mbappé face à Arsenal en Ligue des champions en vidéo','info','["mbappe"]','','','','ريال مدريد يتقدم على أرسنال 4-2 عند الاستراحة بفضل ثنائية رائعة لمبابي','[{"valeur": "4-2", "libelle": "تقدم الملكي عند الاستراحة"}, {"valeur": "2", "libelle": "هدفان لمبابي في مرمى أرسنال"}]','{"fr": "Le Real Madrid mène 4-2 à Arsenal à la pause, avec un doublé de Mbappé", "en": "Real Madrid lead Arsenal 4-2 at half-time, with a Mbappé double", "es": "El Real Madrid gana 4-2 al Arsenal al descanso, con doblete de Mbappé"}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -17006,6 +17009,7 @@ INSERT INTO "decisions" VALUES(1415,'2026-12-09T20:50:55','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1416,'2026-12-09T21:05:44','LIVE_MATCH','https://www.hln.be/champions-league/multilive-trekken-nathan-ngoy-en-co-zege-over-de-streep-in-stuttgart-en-krijgt-romelu-lukaku-speelminuten-in-de-tweede-helft-bij-fenerbahce~a3db4269/','HLN','MULTILIVE. Trekken Nathan Ngoy en co zege over de streep in Stuttgart en krijgt Romelu Lukaku speelminuten in de tweede helft bij Fenerbahçe?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1417,'2026-12-09T21:05:44','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/09/es-un-gol-de-ronaldo-la-reaccion-de-tomas-roncero-tras-el-1-3-de-mbappe-contra-el-arsenal-cadena-ser/','Cadena SER','"¡Es un gol de Ronaldo!": la reacción de Tomás Roncero tras el 1-3 de Mbappé contra el Arsenal',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1418,'2026-12-09T21:10:57','LIVE_MATCH','https://www.hln.be/champions-league/live-meteen-grote-kans-voor-arsenal-timber-knalt-nipt-naast~a269c56c/','HLN','LIVE. Meteen grote kans voor Arsenal: Timber knalt nipt naast!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1419,'2026-12-09T21:16:06','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Les-deux-superbes-buts-de-kylian-mbappe-face-a-arsenal-en-ligue-des-champions-en-video/1749705#at_medium=RSS_feeds','L''Equipe','Les deux superbes buts de Kylian Mbappé face à Arsenal en Ligue des champions en vidéo','info',2,1,3,2,1,2,'PUBLISH','urgent pendant le match','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18173,6 +18177,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1978fca8fc8e54a0579fb3','https://twitter.
 INSERT INTO "liens_x" VALUES('12537688','https://x.com/ElMadridistAlaa/status/2130710319945388477','2026-12-09T17:05:01.971Z');
 INSERT INTO "liens_x" VALUES('12540680','https://x.com/ElMadridistAlaa/status/2130741030316294550','2026-12-09T19:07:03.874Z');
 INSERT INTO "liens_x" VALUES('12540683','https://x.com/ElMadridistAlaa/status/2130741048859336902','2026-12-09T19:07:08.381Z');
+INSERT INTO "liens_x" VALUES('buffer:6b19c52ca7edc30928c5f86e','https://twitter.com/ElMadridistAlaa/status/2130773601427014089','2026-12-09T21:16:30');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19123,6 +19128,7 @@ INSERT INTO "page_facebook" VALUES(1394,'2026-12-09T19:01:59','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1395,'2026-12-09T19:07:11','1443899325477551_122121366297544862');
 INSERT INTO "page_facebook" VALUES(1396,'2026-12-09T19:31:39','1443899325477551_122121369813544862');
 INSERT INTO "page_facebook" VALUES(1397,'2026-12-09T20:51:19','1443899325477551_122121384447544862');
+INSERT INTO "page_facebook" VALUES(1398,'2026-12-09T21:16:34','1443899325477551_122121392037544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43643,6 +43649,13 @@ INSERT INTO "posts" VALUES(1397,'⏱️ نهاية الشوط الأول | ري�
 يدخل ريال مدريد المباراة متصدرًا الترتيب منفردًا برصيد 15 نقطة من 15 ممكنة، ويسعى إلى مواصلة هذه السلسلة.
 
 #أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'bloqué : doublon de la fin de match de l''article 1388','2026-12-09T20:51:14','sans','2026-12-09T20:51:14');
+INSERT INTO "posts" VALUES(1398,'📰 خبر | ليكيب | الملكي يتقدم 4-2 على أرسنال عند الاستراحة
+
+ثنائية رائعة لمبابي في مرمى أرسنال خلال الشوط الأول، ضمن الجولة السادسة من دوري أبطال أوروبا.
+
+وتصف الصحيفة الهدفين بالرائعين، وقد نشرت فيديو لهما. ما زال أمام ريال مدريد شوط كامل.
+
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T21:16:26','buffer:6b19c52ca7edc30928c5f86e','2026-12-09T21:16:30');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -43690,6 +43703,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/trent-regresa-entre-tin
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/valverde-el-mejor-gol-del-madrid-al-arsenal-f202612-n/','2026-12-09T10:35:46',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/champions-league/live-na-twee-klasseflitsen-van-mbappe-real-madrid-heeft-1-3-bonus-beet-tegen-arsenal~a269c56c/','2026-12-09T20:35:44',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/champions-league/live-na-knotsgekke-eerste-helft-real-madrid-gaat-met-2-4-voorsprong-rusten-tegen-arsenal~a269c56c/','2026-12-09T20:50:57',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Les-deux-superbes-buts-de-kylian-mbappe-face-a-arsenal-en-ligue-des-champions-en-video/1749705#at_medium=RSS_feeds','2026-12-09T21:16:09',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -47364,4 +47378,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-na-knotsgekke
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-trekken-nathan-ngoy-en-co-zege-over-de-streep-in-stuttgart-en-krijgt-romelu-lukaku-speelminuten-in-de-tweede-helft-bij-fenerbahce~a3db4269/','MULTILIVE. Trekken Nathan Ngoy en co zege over de streep in Stuttgart en krijgt Romelu Lukaku speelminuten in de tweede helft bij Fenerbahçe?','2026-12-09T21:05:44');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/09/es-un-gol-de-ronaldo-la-reaccion-de-tomas-roncero-tras-el-1-3-de-mbappe-contra-el-arsenal-cadena-ser/','"¡Es un gol de Ronaldo!": la reacción de Tomás Roncero tras el 1-3 de Mbappé contra el Arsenal','2026-12-09T21:05:44');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-meteen-grote-kans-voor-arsenal-timber-knalt-nipt-naast~a269c56c/','LIVE. Meteen grote kans voor Arsenal: Timber knalt nipt naast!','2026-12-09T21:10:57');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Les-deux-superbes-buts-de-kylian-mbappe-face-a-arsenal-en-ligue-des-champions-en-video/1749705#at_medium=RSS_feeds','Les deux superbes buts de Kylian Mbappé face à Arsenal en Ligue des champions en vidéo','2026-12-09T21:16:26');
 COMMIT;
