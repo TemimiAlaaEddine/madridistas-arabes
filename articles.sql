@@ -228,7 +228,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
 INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
-INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',6,55751,6854);
+INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',7,62858,6989);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16965,6 +16965,8 @@ INSERT INTO "decisions" VALUES(1389,'2026-12-09T19:06:02','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1390,'2026-12-09T19:06:02','PRE_MATCH_24H','https://trivela.com.br/europa/champions-league/valverde-treinar-time-principal-arsenal-virar-idolo-do-real-madrid/','Trivela','Como Valverde foi de treinar com titulares do Arsenal aos 16 a virar ídolo do Real Madrid','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1391,'2026-12-09T19:06:02','PRE_MATCH_24H','https://as.com/futbol/champions/polemica-analisis-y-reacciones-del-arsenal-real-madrid-de-champions-league-f202612-d/','AS','Polémica, análisis y reacciones del Arsenal - Real Madrid de Champions League',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1392,'2026-12-09T19:20:55','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-hoy-ante-arsenal-partido-champions-20261209063000-nt.html','ABC','Alineación confirmada del Real Madrid hoy ante el Arsenal para el partido de la Champions League',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1393,'2026-12-09T19:25:43','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Kylian-mbappe-titulaire-pour-le-choc-de-ligue-des-champions-entre-arsenal-et-le-real-madrid-saliba-sur-le-banc-cote-gunners/1749682#at_medium=RSS_feeds','L''Equipe','Kylian Mbappé titulaire pour le choc de Ligue des champions entre Arsenal et le Real Madrid, Saliba sur le banc côté Gunners',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1394,'2026-12-09T19:25:43','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Compos-stuttgart-lille-ethan-mbappe-sur-le-banc-nathan-ngoy-a-droite/1749681#at_medium=RSS_feeds','L''Equipe','Compos Stuttgart-Lille : Ethan Mbappé sur le banc, Nathan Ngoy à droite',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47273,4 +47275,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/champions/polemica-analisis-y-re
 INSERT INTO "vus" VALUES('https://as.com/futbol/seleccion/los-secretos-de-la-segunda-estrella-vamos-a-ganar-el-p-mundial-f202612-n/','Los secretos de la segunda estrella: “Vamos a ganar el p... Mundial”','2026-12-09T19:06:29');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/valverde-treinar-time-principal-arsenal-virar-idolo-do-real-madrid/','Como Valverde foi de treinar com titulares do Arsenal aos 16 a virar ídolo do Real Madrid','2026-12-09T19:06:29');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/alineacion-confirmada-real-madrid-hoy-ante-arsenal-partido-champions-20261209063000-nt.html','Alineación confirmada del Real Madrid hoy ante el Arsenal para el partido de la Champions League','2026-12-09T19:20:55');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Kylian-mbappe-titulaire-pour-le-choc-de-ligue-des-champions-entre-arsenal-et-le-real-madrid-saliba-sur-le-banc-cote-gunners/1749682#at_medium=RSS_feeds','Kylian Mbappé titulaire pour le choc de Ligue des champions entre Arsenal et le Real Madrid, Saliba sur le banc côté Gunners','2026-12-09T19:25:43');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Compos-stuttgart-lille-ethan-mbappe-sur-le-banc-nathan-ngoy-a-droite/1749681#at_medium=RSS_feeds','Compos Stuttgart-Lille : Ethan Mbappé sur le banc, Nathan Ngoy à droite','2026-12-09T19:25:43');
 COMMIT;
