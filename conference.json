@@ -690,5 +690,17 @@
   "annonce": true,
   "relais": [],
   "fin": "2026-12-08T19:28:43"
+ },
+ {
+  "conference": "avant-2026-12-09-Arsenal vs Real Madrid",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-09T06:21:56",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
