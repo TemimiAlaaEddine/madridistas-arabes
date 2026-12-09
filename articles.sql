@@ -231,7 +231,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
 INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',12,125803,13279);
-INSERT INTO "appels_claude" VALUES('2026-12-09T22','sonnet',2,24004,1505);
+INSERT INTO "appels_claude" VALUES('2026-12-09T22','sonnet',4,50887,13181);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15512,6 +15512,23 @@ INSERT INTO "articles" VALUES(1401,'2026-12-09T21:53:53','tactique','86 ثاني
 تتوقف الصحيفة عند قرار مورينيو في التشكيلة: كامافينغا بدل برناردو سيلفا، وفينيسيوس على الدكة بعدما سبقه ديوماندي إلى مكانه. وفي نظرها، كانت البداية مصدر القوة: بعد 86 ثانية استلم مبابي كرة ديوماندي داخل المنطقة وسدد بيمناه إلى القائم البعيد، في أسرع أهداف الفريق في البطولة هذا الموسم. بهذا الهدف وصل مبابي إلى سبعة أهداف وتصدّر قائمة الهدافين، وصار يسجل أو يصنع في ثماني مباريات أوروبية متتالية.
 
 بعد دقيقتين مرر فالفيردي كرة إلى المساحة، فانطلق كامافينغا في هجمة مرتدة وقدّم الهدف الثاني لديوماندي. رد أرسنال بهدف أوديغارد في الدقيقة 14، ثم عاد مبابي بهدف رابع في الدقيقة 19 من تمريرة فالفيردي أيضًا، بعدما سبق كونسا بالسرعة وسدد بيسراه إلى القائم البعيد.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261209/real-madrid-protagoniza-nueva-noche-magica-europa-imponer-ley-arsenal-asaltar-emirates/1003744488791_0.html','El Real Madrid protagoniza una nueva noche mágica en Europa tras imponer su ley ante el Arsenal y asaltar el Emirates','info','["mbappe", "diomande", "camavinga", "valverde", "mourinho", "bellingham", "courtois"]','','','','بعد 86 ثانية فقط كان مبابي قد جمّد ملعب الإمارات بهدف أول','[{"valeur": "86", "libelle": "ثانية حتى هدف مبابي الأول"}, {"valeur": "7", "libelle": "أهداف لمبابي في البطولة"}, {"valeur": "8", "libelle": "مباريات أوروبية متتالية بمساهمة مباشرة"}]','{"fr": "86 secondes ont suffi à Mbappé pour glacer l''Emirates", "en": "86 seconds were enough for Mbappé to silence the Emirates", "es": "86 segundos bastaron a Mbappé para helar el Emirates"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11420924.jpg?p=f:jpeg/c:3994:2248:nowe:0:338/w:1706/h:960&h=eG6gcu80','[]');
+INSERT INTO "articles" VALUES(1402,'2026-12-09T21:38:00','actus','مورينيو يبلغ المباراة 200 على رأس ريال مدريد بفوز على أرسنال','146 فوزًا و29 تعادلًا و25 هزيمة، وثلاثة ألقاب في أربعة مواسم: هذه حصيلة المدرب البرتغالي مع الفريق الملكي.','أعلن ريال مدريد على موقعه الرسمي أن خوسيه مورينيو بلغ المباراة رقم 200 مدربًا للفريق الملكي، وذلك في الفوز على أرسنال في دوري أبطال أوروبا. ويصل المدرب البرتغالي إلى هذا الرقم في موسمه الرابع مع النادي، بحصيلة 146 فوزًا و29 تعادلًا و25 هزيمة، أي أن الفريق فاز في 73% من هذه المباريات.
+
+وبهذا الرقم يحتل مورينيو المركز الخامس بين أكثر المدربين خوضًا للمباريات مع ريال مدريد، ولا يتقدم عليه سوى أربعة مدربين: ميغيل مونيوز (605 مباريات) وأنشيلوتي (353) وزيدان (263) ودل بوسكي (246).
+
+وتتوزع مباريات مورينيو مع الفريق على 130 مباراة في الدوري، و42 في دوري أبطال أوروبا، و24 في كأس الملك، وأربع في كأس السوبر الإسباني. أما رصيده من البطولات مع ريال مدريد فثلاثة ألقاب: الدوري وكأس الملك وكأس السوبر الإسباني، بلقب واحد من كل بطولة.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-200-partidos-con-el-real-madrid-09-12-2026','Mourinho, 200 partidos con el Real Madrid','info','["mourinho"]','','','','بلغ مورينيو المباراة 200 مع ريال مدريد بحصيلة 146 فوزًا و29 تعادلًا و25 هزيمة','[{"valeur": "200", "libelle": "مباراة مع ريال مدريد"}, {"valeur": "146", "libelle": "فوزًا"}, {"valeur": "3", "libelle": "ألقاب مع الفريق"}]','{"fr": "Mourinho dirige son 200e match avec le Real Madrid, face à Arsenal", "en": "Mourinho reaches 200 games in charge of Real Madrid against Arsenal", "es": "Mourinho alcanza los 200 partidos con el Real Madrid ante el Arsenal"}','https://assets.realmadrid.com/is/image/realmadrid/ND-CHAMPIONS-J06-ARSENAL-RM-MOURINHO_MJ19174?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1403,'2026-12-09T22:06:18','tactique','فينيسيوس غادر الإمارات بصفر دقيقة، لأول مرة دون عقوبة','لم يدخل البرازيلي لا أساسيًا ولا بديلًا، في أول مرة من نوعها هذا الموسم، وفي الملعب الذي ارتبط باسمه الصيف الماضي.','للمرة الأولى هذا الموسم، ودون أن يكون موقوفًا، لم يلعب فينيسيوس دقيقة واحدة. هكذا يقدّم ميغيل أنخيل لارا في «ماركا» مباراة الإمارات: البرازيلي لم يكن خيارًا لمورينيو في التشكيلة ولا خلال اللقاء.
+
+في نظر لارا، اختيار ديوماندي على الجهة اليسرى بجانب مبابي جعل فينيسيوس ورقة احتياطية للشوط الثاني. لكن مجريات المباراة، التي سارت لصالح ريال مدريد منذ البداية، أغلقت هذا الباب. وظل فينيسيوس يسخن طوال جزء كبير من الشوط الثاني، فيما توالت تبديلات الفريق دون أن يكون أحدها له.
+
+ويذكّر لارا بأن ذلك لم يحدث منذ زيارة تالافيرا في الكأس قبل نحو عام (17 ديسمبر 2025)، وأنه لم يحدث في مباراة بهذا المستوى منذ ديربي مدريد في فبراير 2024 (1-1). ويلاحظ أن الأمر وقع في ملعب كان يُعتقد الصيف الماضي أنه وجهة اللاعب، وأن مورينيو، المدافع عنه في كل مؤتمر صحفي، لم يعد يعامله كلاعب لا يُمس في التشكيلات.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/09/cero-minutos-vinicius-emirates.html','Cero minutos para Vinicius en el Emirates','info','["vinicius", "mourinho", "diomande", "mbappe"]','','','','للمرة الأولى هذا الموسم، ودون أن يكون موقوفًا، لم يلعب فينيسيوس دقيقة واحدة','[]','{"fr": "Vinicius quitte l''Emirates sans une minute de jeu, une première cette saison", "en": "Vinicius leaves the Emirates without a single minute, a first this season", "es": "Vinicius se va del Emirates sin ni un minuto, algo inédito esta temporada"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/09/6b19d0bd069d6.jpeg','[]');
+INSERT INTO "articles" VALUES(1404,'2026-12-09T22:01:06','actus','فالفيردي عن الفوز على أرسنال: «بعد التقدم أصبح كل شيء أسهل»','لاعب ريال مدريد تحدث عن الركنيات وصبر الشوط الثاني وهدف مبابي، وعن وعد بالقتال في الدوري حتى النهاية.','تحدث فالفيردي، لاعب ريال مدريد، إلى «موفيستار» بعد الفوز على أرسنال، وتناول مجريات المباراة وأداء مبابي والسباق على الدوري.
+
+قال إن الفريق دخل اللقاء مركّزًا وواعيًا بأنه سيكون صعبًا، وإن التقدم في النتيجة سهّل المهمة. وأقرّ بأن الدفاع عن الركنيات كان صعبًا جدًا، فمنها سجل أرسنال ووضع ريال مدريد في ورطة. وفي الشوط الثاني، بحسب فالفيردي، أظهر الفريق صبرًا أكبر ومرّر الكرة من جهة إلى أخرى، ولو دفع أكثر لسجل هدفًا آخر.
+
+وسُئل هل ستُحتسب له تمريرة حاسمة في الهدف الثالث، فأجاب: «ما فعله كيليان لا يستحق أن يُسمّى تمريرة حاسمة». وأضاف أنه سعيد بأداء مبابي وبقدرته على التسجيل.
+
+وعن الدوري، قال إن الفريق سيواصل العمل بأقصى طاقته، كما قال المدرب، وأكد: «سنقاتل حتى النهاية».','','','Marca','es','https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-8593','Valverde: "Salir concentrados, mentalizados de que el partido iba a ser difícil, nos pusimos por delante y fue todo más fácil. También éramos conscientes de que','info','["valverde", "mbappe"]','','','','قال فالفيردي إن التقدم في النتيجة جعل كل شيء أسهل وإن الفريق سيقاتل في الدوري حتى النهاية','[]','{"fr": "Valverde après Arsenal : « Une fois devant, tout est devenu plus facile »", "en": "Valverde after Arsenal: \"Once we scored, everything became easier\"", "es": "Valverde tras el Arsenal: «Al ponernos por delante todo fue más fácil»"}','','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -17050,6 +17067,21 @@ INSERT INTO "decisions" VALUES(1438,'2026-12-09T22:01:30','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1439,'2026-12-09T22:01:30','LIVE_MATCH','https://defensacentral.com/actualidad/clasificacion-champions-victoria-madrid-arsenal-mourinho-se-quedan-con-puntos_347712_102.html','Defensa Central','Clasificación de la Champions tras la victoria del Madrid ante el Arsenal: los de Mourinho se quedan con X puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1440,'2026-12-09T22:01:30','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/mbappe-impone-su-ley-en-londres-madrid-se-lleva-gran-victoria-arsenal_347720_102.html','Defensa Central','Mbappé impone su ley en Londres y el Madrid se lleva una gran victoria ante el Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1441,'2026-12-09T22:01:30','LIVE_MATCH','https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-quien-ha-sido-mejor-jugador-madrid-contra-arsenal_347713_102.html','Defensa Central','Vota en la encuesta, ¿quién ha sido el mejor jugador del Madrid contra el Arsenal?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1442,'2026-12-09T22:10:59','LIVE_MATCH','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-200-partidos-con-el-real-madrid-09-12-2026','Real Madrid CF (site officiel)','Mourinho, 200 partidos con el Real Madrid','info',1,1,2,0,1,1,'PUBLISH','site du club','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1443,'2026-12-09T22:10:59','LIVE_MATCH','https://as.com/opinion/el-ultimo-invento-de-mourinho-f202612-n/','AS','El último invento de Mourinho','opinion',1,2,2,1,1,2,'IGNORE','opinion pendant le match','garde',8,'camavinga en champions','21221');
+INSERT INTO "decisions" VALUES(1444,'2026-12-09T22:10:59','LIVE_MATCH','https://as.com/opinion/un-antes-y-un-despues-en-el-madrid-f202612-n/','AS','Un antes y un después en el Madrid','opinion',1,1,2,1,1,2,'IGNORE','opinion pendant le match','garde',7,'real madrid contre arsenal','21121');
+INSERT INTO "decisions" VALUES(1445,'2026-12-09T22:10:59','LIVE_MATCH','https://www.abc.es/deportes/real-madrid/madrid-canon-asalta-emirates-20261209225354-nt.html','ABC','Un Madrid cañón asalta el Emirates','opinion',1,2,2,1,1,2,'IGNORE','opinion pendant le match','garde',8,'vinicius et mourinho','21122');
+INSERT INTO "decisions" VALUES(1446,'2026-12-09T22:10:59','LIVE_MATCH','https://www.managingmadrid.com/real-madrid-cf-champions-league/116484/6-stats-from-arsenal-2-4-real-madrid','Managing Madrid','6 stats from Arsenal 2-4 Real Madrid','opinion',1,1,1,1,1,3,'IGNORE','opinion pendant le match','garde',6,'real madrid contre arsenal','12120');
+INSERT INTO "decisions" VALUES(1447,'2026-12-09T22:10:59','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/09/cero-minutos-vinicius-emirates.html','Marca','Cero minutos para Vinicius en el Emirates','info',1,1,2,1,1,2,'IGNORE','attend la fin du match','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1448,'2026-12-09T22:10:59','LIVE_MATCH','https://www.footmercato.net/a4516720640810779423-arsenal-real-madrid-les-notes-du-match','Foot Mercato','Arsenal - Real Madrid : les notes du match','opinion',1,1,1,1,1,3,'IGNORE','opinion pendant le match','garde',5,'real madrid contre arsenal','11021');
+INSERT INTO "decisions" VALUES(1449,'2026-12-09T22:10:59','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/09/mejor-once.html','Marca','Mejor con once','opinion',1,1,2,1,1,2,'IGNORE','opinion pendant le match','garde',7,'real madrid contre arsenal','21121');
+INSERT INTO "decisions" VALUES(1450,'2026-12-09T22:10:59','LIVE_MATCH','https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-8593','Marca','Valverde: "Salir concentrados, mentalizados de que el partido iba a ser difícil, nos pusimos por delante y fue todo más fácil. También éramos conscientes de que','info',1,1,2,1,1,2,'PUBLISH','déclaration d''un joueur après le match','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1451,'2026-12-09T22:10:59','LIVE_MATCH','https://www.theguardian.com/football/2026/dec/09/arsenal-real-madrid-champions-league-match-report','The Guardian','Mbappé at the double as Real Madrid outmuscle Arsenal in all-action clash',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1452,'2026-12-09T22:10:59','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Porte-par-un-grand-kylian-mbappe-le-real-madrid-s-impose-avec-autorite-chez-arsenal-et-reprend-la-tete-du-classement/1749730#at_medium=RSS_feeds','L''Equipe','Porté par un grand Kylian Mbappé, le Real Madrid s''impose avec autorité chez Arsenal et reprend la tête du classement',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1453,'2026-12-09T22:10:59','LIVE_MATCH','https://www.hln.be/champions-league/na-knotsgekke-eerste-helft-en-klasseflitsen-mbappe-real-madrid-wint-op-arsenal-en-is-zeker-van-achtste-finales~a269c56c/','HLN','Na knotsgekke eerste helft en klasseflitsen Mbappé: Real Madrid wint op Arsenal en is zeker van achtste finales',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1454,'2026-12-09T22:10:59','LIVE_MATCH','https://trivela.com.br/europa/champions-league/real-madrid-vence-arsenal-melhor-cenario/','Trivela','Arsenal cede melhor cenário ao Real Madrid, que vence e aumenta pressão nos ingleses',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1455,'2026-12-09T22:10:59','LIVE_MATCH','https://www.footmercato.net/a2426250168791035837-ligue-des-champions-les-premieres-equipes-qualifiees','Foot Mercato','Ligue des Champions : les premières équipes qualifiées',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1456,'2026-12-09T22:10:59','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/champions-league/2026/12/09/6b19c884fdddffd7458b4579.html','El Mundo','El Madrid levanta la bandera de su historia y arrasa al Arsenal por tierra, mar y aire',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -17185,6 +17217,7 @@ INSERT INTO "faits" VALUES(109,1388,'2026-12-09T15:01:51','Yáñez est devenu le
 INSERT INTO "faits" VALUES(110,1391,'2026-12-09T16:06:17','Le 9 décembre 2026, le Juvenil A du Real Madrid a fait 2-2 à Arsenal en Youth League (buts de Lezcano et Mateo Garrido) et termine dans les quatre premiers.');
 INSERT INTO "faits" VALUES(111,1400,'2026-12-09T21:31:48','Kylian Mbappé devient le premier joueur à marquer 78 buts en Ligue des champions avant 28 ans, dépassant Messi (77), lors d''Arsenal-Real Madrid le 9 décembre 2026.');
 INSERT INTO "faits" VALUES(112,1400,'2026-12-09T21:31:48','Avec ses deux buts à Londres, Mbappé atteint 108 buts en 125 matchs avec le Real Madrid (9 décembre 2026).');
+INSERT INTO "faits" VALUES(113,1402,'2026-12-09T22:12:06','Mourinho a dirigé son 200e match avec le Real Madrid, contre Arsenal en Ligue des champions : 146 victoires, 29 nuls, 25 défaites.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -18222,6 +18255,9 @@ INSERT INTO "liens_x" VALUES('12540683','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b19c52ca7edc30928c5f86e','https://twitter.com/ElMadridistAlaa/status/2130773601427014089','2026-12-09T21:16:30');
 INSERT INTO "liens_x" VALUES('buffer:6b19c8c67643e7e67e36d2cb','https://twitter.com/ElMadridistAlaa/status/2130777469036777881','2026-12-09T21:31:52');
 INSERT INTO "liens_x" VALUES('buffer:6b19ce81839d816e7e3b29c6','https://twitter.com/ElMadridistAlaa/status/2130783621925490887','2026-12-09T21:56:19');
+INSERT INTO "liens_x" VALUES('buffer:6b19d23703c5bc798ebd22b9','https://twitter.com/ElMadridistAlaa/status/2130787609370579041','2026-12-09T22:12:09');
+INSERT INTO "liens_x" VALUES('buffer:6b19d23a03c5bc798ebd22bd','https://twitter.com/ElMadridistAlaa/status/2130787617968930987','2026-12-09T22:12:11');
+INSERT INTO "liens_x" VALUES('buffer:6b19d23b7e596080c98b5dec','https://twitter.com/ElMadridistAlaa/status/2130787621144019261','2026-12-09T22:12:12');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19176,6 +19212,9 @@ INSERT INTO "page_facebook" VALUES(1398,'2026-12-09T21:16:34','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1399,'2026-12-09T21:21:20','1443899325477551_122121392919544862');
 INSERT INTO "page_facebook" VALUES(1400,'2026-12-09T21:31:55','1443899325477551_122121394689544862');
 INSERT INTO "page_facebook" VALUES(1401,'2026-12-09T21:56:24','1443899325477551_122121399945544862');
+INSERT INTO "page_facebook" VALUES(1402,'2026-12-09T22:12:17','1443899325477551_122121402729544862');
+INSERT INTO "page_facebook" VALUES(1403,'2026-12-09T22:12:26','1443899325477551_122121402849544862');
+INSERT INTO "page_facebook" VALUES(1404,'2026-12-09T22:12:33','1443899325477551_122121402969544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43740,6 +43779,48 @@ INSERT INTO "posts" VALUES(1401,'🧠 قراءة | إل إسبانيول | 86 ث
 سجل أوديغارد هدف أرسنال في الدقيقة 14، ثم عاد مبابي بهدف رابع في الدقيقة 19 من تمريرة فالفيردي، بعدما سبق كونسا بالسرعة وسدد بيسراه إلى القائم البعيد.
 
 #أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T21:56:15','buffer:6b19ce81839d816e7e3b29c6','2026-12-09T21:56:19');
+INSERT INTO "posts" VALUES(1402,'📊 رقم | ريال مدريد | مورينيو يخوض مباراته الـ200 مع الفريق الملكي
+
+بلغ المدرب البرتغالي هذا الرقم في الفوز على أرسنال بدوري الأبطال، في موسمه الرابع مع النادي.
+
+الحصيلة:
+▪️ 146 فوزًا
+▪️ 29 تعادلًا
+▪️ 25 هزيمة
+
+يحتل مورينيو المركز الخامس بين أكثر المدربين خوضًا للمباريات مع ريال مدريد، ولا يسبقه سوى ميغيل مونيوز (605) وأنشيلوتي (353) وزيدان (263) ودل بوسكي (246).
+
+توزعت مبارياته على 130 في الدوري، و42 في دوري الأبطال، و24 في كأس الملك، وأربع في كأس السوبر الإسباني.
+
+ورصيده مع النادي ثلاثة ألقاب: الدوري وكأس الملك وكأس السوبر الإسباني.
+
+#مورينيو #ريال_مدريد',NULL,'immédiat','2026-12-09T22:12:06','buffer:6b19d23703c5bc798ebd22b9','2026-12-09T22:12:09');
+INSERT INTO "posts" VALUES(1403,'🧠 قراءة | ميغيل أنخيل لارا - ماركا | فينيسيوس يغادر الإمارات بصفر دقيقة
+
+للمرة الأولى هذا الموسم، ودون عقوبة، لا يلعب البرازيلي أي دقيقة. لم يكن خيارًا لمورينيو في التشكيلة ولا خلال المباراة.
+
+مع اختيار ديوماندي على الجهة اليسرى بجانب مبابي، كان فينيسيوس ورقة احتياطية للشوط الثاني. لكن المباراة سارت لصالح ريال مدريد منذ البداية، فأُغلق هذا الباب.
+
+سخّن فينيسيوس طوال جزء كبير من الشوط الثاني، وتوالت تبديلات الفريق دون أن يكون أحدها له.
+
+يذكّر لارا بأن هذا لم يحدث منذ زيارة تالافيرا في الكأس قبل نحو عام (17 ديسمبر 2025)، وفي مباراة بهذا المستوى منذ ديربي مدريد في فبراير 2024 (1-1).
+
+وقع ذلك في الإمارات، الملعب الذي كان يُعتقد الصيف الماضي أنه وجهة اللاعب. ويرى لارا أن مورينيو، المدافع عن فينيسيوس في كل مؤتمر صحفي، اتخذ معه خطوات لم تُشاهد منذ سنوات، وأن اللاعب لم يعد لا يُمس في التشكيلات.
+
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T22:12:06','buffer:6b19d23a03c5bc798ebd22bd','2026-12-09T22:12:11');
+INSERT INTO "posts" VALUES(1404,'💬 بعد المباراة | فالفيردي: «بعد أن تقدمنا أصبح كل شيء أسهل»
+
+تحدث لاعب ريال مدريد إلى «موفيستار» بعد الفوز على أرسنال، وتناول الركنيات وهدف مبابي وسباق الدوري.
+
+«دخلنا المباراة مركّزين وواعين بأنها ستكون صعبة. تقدمنا في النتيجة فأصبح كل شيء أسهل. كنا نعلم أيضًا أن الدفاع عن الركنيات صعب جدًا، وسجلوا منها وأوقعونا في ورطة. في الشوط الثاني امتلكنا صبرًا أكبر، وتناقلنا الكرة من جهة إلى أخرى، ولو دفعنا أكثر لسجلنا هدفًا آخر».
+
+وعن احتساب تمريرة حاسمة له في الهدف الثالث:
+«ما فعله كيليان لا يستحق أن يُسمّى تمريرة حاسمة. نعرف أنه في المواجهة الفردية الأفضلية له، وغالبًا ما يفوز بها. سعيد من أجله بأدائه اليوم وبطريقة لعبه وقدرته على التسجيل».
+
+وعن الدوري:
+«نواصل القتال، كما قال المدرب، ونعمل بأقصى طاقتنا. سنقاتل حتى النهاية».
+
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T22:12:06','buffer:6b19d23b7e596080c98b5dec','2026-12-09T22:12:12');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47487,4 +47568,21 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/clasificacion-ch
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-impone-su-ley-en-londres-madrid-se-lleva-gran-victoria-arsenal_347720_102.html','Mbappé impone su ley en Londres y el Madrid se lleva una gran victoria ante el Arsenal','2026-12-09T22:01:30');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-quien-ha-sido-mejor-jugador-madrid-contra-arsenal_347713_102.html','Vota en la encuesta, ¿quién ha sido el mejor jugador del Madrid contra el Arsenal?','2026-12-09T22:01:30');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6949868689053359012-ligue-des-champions-le-classement-de-la-6e-journee','Ligue des Champions : le classement de la 6e journée','2026-12-09T22:01:38');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-ultimo-invento-de-mourinho-f202612-n/','El último invento de Mourinho','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://as.com/opinion/un-antes-y-un-despues-en-el-madrid-f202612-n/','Un antes y un después en el Madrid','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/madrid-canon-asalta-emirates-20261209225354-nt.html','Un Madrid cañón asalta el Emirates','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-champions-league/116484/6-stats-from-arsenal-2-4-real-madrid','6 stats from Arsenal 2-4 Real Madrid','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4516720640810779423-arsenal-real-madrid-les-notes-du-match','Arsenal - Real Madrid : les notes du match','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/mejor-once.html','Mejor con once','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/09/arsenal-real-madrid-champions-league-match-report','Mbappé at the double as Real Madrid outmuscle Arsenal in all-action clash','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Porte-par-un-grand-kylian-mbappe-le-real-madrid-s-impose-avec-autorite-chez-arsenal-et-reprend-la-tete-du-classement/1749730#at_medium=RSS_feeds','Porté par un grand Kylian Mbappé, le Real Madrid s''impose avec autorité chez Arsenal et reprend la tête du classement','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/na-knotsgekke-eerste-helft-en-klasseflitsen-mbappe-real-madrid-wint-op-arsenal-en-is-zeker-van-achtste-finales~a269c56c/','Na knotsgekke eerste helft en klasseflitsen Mbappé: Real Madrid wint op Arsenal en is zeker van achtste finales','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/real-madrid-vence-arsenal-melhor-cenario/','Arsenal cede melhor cenário ao Real Madrid, que vence e aumenta pressão nos ingleses','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2426250168791035837-ligue-des-champions-les-premieres-equipes-qualifiees','Ligue des Champions : les premières équipes qualifiées','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/champions-league/2026/12/09/6b19c884fdddffd7458b4579.html','El Madrid levanta la bandera de su historia y arrasa al Arsenal por tierra, mar y aire','2026-12-09T22:10:59');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-champions-league/116488/immediate-reaction-arsenal-2-4-real-madrid','Immediate Reaction: Arsenal 2-4 Real Madrid','2026-12-09T22:11:00');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-200-partidos-con-el-real-madrid-09-12-2026','Mourinho, 200 partidos con el Real Madrid','2026-12-09T22:12:06');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/cero-minutos-vinicius-emirates.html','Cero minutos para Vinicius en el Emirates','2026-12-09T22:12:06');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-8593','Valverde: "Salir concentrados, mentalizados de que el partido iba a ser difícil, nos pusimos por delante y fue todo más fácil. También éramos conscientes de que','2026-12-09T22:12:06');
+INSERT INTO "vus" VALUES('https://as.com/futbol/real-madrid/cual-es-el-proximo-partido-del-real-madrid-en-champions-rival-cuando-es-y-horario-de-la-jornada-7-f202612-n/','¿Cuál es el próximo partido del Real Madrid en Champions? Rival, cuándo es y horario de la jornada 7','2026-12-09T22:12:06');
 COMMIT;
