@@ -216,7 +216,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T00','sonnet',2,12221,220);
 INSERT INTO "appels_claude" VALUES('2026-12-09T04','sonnet',3,27485,3490);
 INSERT INTO "appels_claude" VALUES('2026-12-09T05','sonnet',4,32173,4795);
 INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',7,53395,4516);
-INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',1,6526,982);
+INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',2,12884,1112);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16759,6 +16759,7 @@ INSERT INTO "decisions" VALUES(1318,'2026-12-09T07:01:38','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1319,'2026-12-09T07:01:38','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-ha-corrido-100-metros-mas-mbappe-en-champions-jugando-60-minutos-menos-bellingham-supera-ambos-en-4-kilometros_347678_102.html','Defensa Central','Vinicius ha corrido 100 metros más que Mbappé en Champions jugando 60 minutos menos, Bellingham supera a ambos en 4 kilómetros','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'dépense physique champions','12211');
 INSERT INTO "decisions" VALUES(1320,'2026-12-09T07:01:38','PRE_MATCH_24H','https://defensacentral.com/actualidad/maria-trisac-compara-vinicius-con-lamine-yamal-enfado-brasileno-con-mourinho_347667_102.html','Defensa Central','María Trisac compara a Vinicius con Lamine Yamal tras el enfado del brasileño con Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'vinicius et mourinho','20122');
 INSERT INTO "decisions" VALUES(1321,'2026-12-09T07:01:38','PRE_MATCH_24H','https://www.lequipe.fr/Football/Video/Ligue-des-champions-real-madrid-jose-mourinho-decrypte-le-jeu-d-eduardo-camavinga-je-ne-pense-pas-qu-il-soit-un-6/20247285#at_medium=RSS_feeds','L''Equipe','Mourinho décrypte le jeu de Camavinga : « Je ne pense pas qu’il soit un 6 »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1322,'2026-12-09T07:05:44','PRE_MATCH_24H','https://www.footmercato.net/a416574297284638956-real-madrid-mourinho-mbappe-et-le-staff-medical','Foot Mercato','Real Madrid, Mourinho : « Mbappé et le staff médical… »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46740,4 +46741,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/tavares-jones-pu
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-ha-corrido-100-metros-mas-mbappe-en-champions-jugando-60-minutos-menos-bellingham-supera-ambos-en-4-kilometros_347678_102.html','Vinicius ha corrido 100 metros más que Mbappé en Champions jugando 60 minutos menos, Bellingham supera a ambos en 4 kilómetros','2026-12-09T07:01:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/maria-trisac-compara-vinicius-con-lamine-yamal-enfado-brasileno-con-mourinho_347667_102.html','María Trisac compara a Vinicius con Lamine Yamal tras el enfado del brasileño con Mourinho','2026-12-09T07:01:38');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champions-real-madrid-jose-mourinho-decrypte-le-jeu-d-eduardo-camavinga-je-ne-pense-pas-qu-il-soit-un-6/20247285#at_medium=RSS_feeds','Mourinho décrypte le jeu de Camavinga : « Je ne pense pas qu’il soit un 6 »','2026-12-09T07:01:38');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a416574297284638956-real-madrid-mourinho-mbappe-et-le-staff-medical','Real Madrid, Mourinho : « Mbappé et le staff médical… »','2026-12-09T07:05:44');
 COMMIT;
