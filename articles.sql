@@ -227,7 +227,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
 INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
 INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
-INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',3,29662,3278);
+INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16937,6 +16937,7 @@ INSERT INTO "decisions" VALUES(1379,'2026-12-09T17:35:48','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1380,'2026-12-09T18:01:23','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/reto-madrid-mourinho-visita-arsenal-lleva-20-partidos-sin-perder-en-champions-26-seguidos-marcando-en-casa_347702_102.html','Defensa Central','El reto del Madrid de Mourinho: visita a un Arsenal que lleva 20 partidos sin perder en Champions y 26 seguidos marcando en casa','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'défi tactique arsenal','12121');
 INSERT INTO "decisions" VALUES(1381,'2026-12-09T18:01:23','PRE_MATCH_24H','https://defensacentral.com/baloncesto/maledon-pradilla-feliz-tavares-luwawu-cabarrot-son-5-jugadores-mas-valorados-madrid-en-acb-todos-superan-115-puntos_347705_102.html','Defensa Central','Maledon, Pradilla, Feliz, Tavares y Luwawu-Cabarrot son los 5 jugadores más valorados del Madrid en la ACB: todos superan los 115 puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1382,'2026-12-09T18:50:57','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/confirmado-mourinho-sale-con-mbappe-titular-arsenal-deja-en-banquillo-vinicius_347711_102.html','Defensa Central','Confirmado: Mourinho sale con Mbappé de titular ante el Arsenal y deja en el banquillo a Vinicius','info',3,2,3,3,1,3,'PUBLISH','information (importance 3, intérêt 3)','garde',8,NULL,NULL);
+INSERT INTO "decisions" VALUES(1383,'2026-12-09T18:55:44','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-arsenal-09-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
