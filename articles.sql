@@ -215,7 +215,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-08T23','sonnet',9,77690,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-09T00','sonnet',2,12221,220);
 INSERT INTO "appels_claude" VALUES('2026-12-09T04','sonnet',3,27485,3490);
 INSERT INTO "appels_claude" VALUES('2026-12-09T05','sonnet',4,32173,4795);
-INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',4,34112,4280);
+INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',5,40750,4284);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16744,6 +16744,9 @@ INSERT INTO "decisions" VALUES(1309,'2026-12-09T06:01:16','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1310,'2026-12-09T06:01:16','PRE_MATCH_24H','https://defensacentral.com/baloncesto/baja-abalde-convierte-nadir-hifi-en-problema-mayor-real-madrid_347676_102.html','Defensa Central','La baja de Abalde convierte a Nadir Hifi en un problema aún mayor para el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1311,'2026-12-09T06:10:53','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/alvaro-benito-retrata-preocupante-vinicius-real-madrid.html','Marca','Álvaro Benito retrata lo más "preocupante" de Vinicius en el Real Madrid','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius et les résultats','11121');
 INSERT INTO "decisions" VALUES(1312,'2026-12-09T06:20:55','PRE_MATCH_24H','https://as.com/futbol/perder-la-final-de-champions-me-dejo-muy-tocado-f202612-n/','AS','“Perder la final de Champions me dejó muy tocado...”','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1313,'2026-12-09T06:31:04','PRE_MATCH_24H','https://as.com/futbol/champions/no-subire-menos-porque-este-grimaldo-enfrente-f202612-n/','AS','“No subiré menos porque esté Grimaldo enfrente”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1314,'2026-12-09T06:31:04','PRE_MATCH_24H','https://www.lequipe.fr/Football/Article/Depuis-sa-prolongation-avec-le-losc-ethan-mbappe-connait-un-coup-de-moins-bien/1749422#at_medium=RSS_feeds','L''Equipe','Depuis sa prolongation avec le LOSC, Ethan Mbappé connaît un coup de moins bien',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1315,'2026-12-09T06:31:04','PRE_MATCH_24H','https://www.vi.nl/nieuws/vi-live-arsenal-thuis-tegen-real-madrid-dortmund-ontvangt-inter','Voetbal International','VI Live: Arsenal thuis tegen Real Madrid, Dortmund ontvangt Inter',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46714,4 +46717,7 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/posibl
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/baja-abalde-convierte-nadir-hifi-en-problema-mayor-real-madrid_347676_102.html','La baja de Abalde convierte a Nadir Hifi en un problema aún mayor para el Real Madrid','2026-12-09T06:01:16');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/alvaro-benito-retrata-preocupante-vinicius-real-madrid.html','Álvaro Benito retrata lo más "preocupante" de Vinicius en el Real Madrid','2026-12-09T06:10:53');
 INSERT INTO "vus" VALUES('https://as.com/futbol/perder-la-final-de-champions-me-dejo-muy-tocado-f202612-n/','“Perder la final de Champions me dejó muy tocado...”','2026-12-09T06:21:23');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/no-subire-menos-porque-este-grimaldo-enfrente-f202612-n/','“No subiré menos porque esté Grimaldo enfrente”','2026-12-09T06:31:04');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Depuis-sa-prolongation-avec-le-losc-ethan-mbappe-connait-un-coup-de-moins-bien/1749422#at_medium=RSS_feeds','Depuis sa prolongation avec le LOSC, Ethan Mbappé connaît un coup de moins bien','2026-12-09T06:31:04');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-arsenal-thuis-tegen-real-madrid-dortmund-ontvangt-inter','VI Live: Arsenal thuis tegen Real Madrid, Dortmund ontvangt Inter','2026-12-09T06:31:04');
 COMMIT;
