@@ -82,9 +82,11 @@
    "mi-temps",
    "reprise",
    "changement:127531351",
-   "changement:127531372"
+   "changement:127531372",
+   "fin"
   ],
-  "fini": false,
-  "relais": []
+  "fini": true,
+  "relais": [],
+  "fin_a": "2026-12-09T21:54:44"
  }
 }
