@@ -46,6 +46,7 @@ jobs:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # suivi du match : Sofascore refuse les serveurs de GitHub
+          MARCA_COOKIE: ${{ secrets.MARCA_COOKIE }} # compte Marca de l'utilisateur : chroniques réservées aux inscrits (9 déc.)
           GH_TOKEN: ${{ github.token }} # le suivi du match laisse tweeter le suivi dédié (suivi_direct.yml) s'il tourne
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: 1 # chaque ligne du journal a son heure réelle : on voit quelle étape est lente

@@ -32,7 +32,7 @@ import classement
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
-                    lire_page, lire_page_secours, maintenant, marquer_vus, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
+                    lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
@@ -88,6 +88,18 @@ class Paragraphes(HTMLParser):
             self.courant.append(data)
 
 
+def noter_mur(lien):
+    """Chronique Marca coupée par le mur d'inscription, notée 7 jours (table mur_marca) : cookie du compte absent ou expiré."""
+    con = sqlite3.connect(DB, timeout=30)  # appelée depuis plusieurs fils (traiter_lot)
+    try:
+        con.execute("CREATE TABLE IF NOT EXISTS mur_marca (lien TEXT PRIMARY KEY, date TEXT)")
+        con.execute("INSERT OR REPLACE INTO mur_marca VALUES (?, ?)", (lien, maintenant().isoformat(timespec="seconds")))
+        con.execute("DELETE FROM mur_marca WHERE date < ?", ((maintenant() - timedelta(days=7)).isoformat(timespec="seconds"),))
+        con.commit()
+    finally:
+        con.close()
+
+
 def texte_complet(it, une_fois=None):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion). `une_fois` : règle de
@@ -104,6 +116,9 @@ def texte_complet(it, une_fois=None):
         p = Paragraphes()
         p.feed(brut)
         page = "\n".join(p.morceaux)
+        if MUR_MARCA in brut:  # traitée comme une page refusée (relue au passage suivant) ; la régie le signale (statut)
+            it["illisible"] = True
+            noter_mur(it["lien"])
         modifie = re.search(r'"dateModified"\s*:\s*"([^"]+)"', brut)  # page du club complétée au fil d'une conférence
         if modifie:
             it["modifie"] = datetime.fromisoformat(modifie[1].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None)

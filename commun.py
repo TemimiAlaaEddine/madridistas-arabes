@@ -5,6 +5,7 @@ import atexit
 import calendar
 import html
 import json
+import os
 import re
 import shutil
 import socket
@@ -14,6 +15,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -150,8 +152,16 @@ def normaliser_titre(t):
 
 
 def ouvrir(url, timeout=30):
-    """Réponse HTTP d'une page lue avec un User-Agent de navigateur (à utiliser dans un « with »)."""
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout)
+    """Réponse HTTP d'une page lue avec un User-Agent de navigateur (à utiliser dans un « with »). marca.com : avec le compte
+    de l'utilisateur (secret MARCA_COOKIE, « REGMARCA=… » suffit), les chroniques réservées aux inscrits sont lues en entier
+    (choix du 9 déc. : Relaño coupé après 2 paragraphes, noté sur son début)."""
+    entetes = {"User-Agent": "Mozilla/5.0"}
+    if os.environ.get("MARCA_COOKIE") and (urllib.parse.urlsplit(url).hostname or "").endswith("marca.com"):
+        entetes["Cookie"] = os.environ["MARCA_COOKIE"].strip()
+    return urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=timeout)
+
+
+MUR_MARCA = "Quieres seguir leyendo"  # chronique Marca coupée par le mur d'inscription : sans compte, ou cookie expiré
 
 
 def curl(url, *options, delai=60):

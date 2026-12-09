@@ -2149,3 +2149,29 @@ assert calendrier.AS_TAG.format("deportivo_a") in calendrier.adresses_adversaire
 _web[calendrier.AS_TAG.format("getafe_a")] = [_art("El Leganés gana", 0.1)]
 assert calendrier.flux_adversaire("Getafe", _lire, lambda: _maintenant) == {}
 print("OK flux de l'adversaire")
+
+# compte Marca (9 déc.) : cookie envoyé à marca.com seulement ; chronique coupée par le mur -> illisible et notée pour la régie
+import os
+import sqlite3 as _sq
+import urllib.request as _ur
+_vu, _vrai_open = {}, _ur.urlopen
+_ur.urlopen = lambda req, timeout=30: _vu.update({req.full_url: req.get_header("Cookie")})
+os.environ["MARCA_COOKIE"] = "REGMARCA=x"
+try:
+    commun.ouvrir("https://www.marca.com/a.html"), commun.ouvrir("https://as.com/b")
+    assert _vu == {"https://www.marca.com/a.html": "REGMARCA=x", "https://as.com/b": None}, _vu
+finally:
+    _ur.urlopen = _vrai_open
+    del os.environ["MARCA_COOKIE"]
+with tempfile.TemporaryDirectory() as _tmp:
+    _vrai_db, g.DB = g.DB, Path(_tmp) / "a.db"
+    _vrai_secours, g.lire_page_secours = g.lire_page_secours, lambda u, une_fois=True: "<p>" + "Inicio. " * 20 + "</p>¿Quieres seguir leyendo?"
+    try:
+        _it = {"lien": "https://www.marca.com/opinion/x.html", "type": "opinion"}
+        g.texte_complet(_it)
+        _cx = _sq.connect(g.DB)
+        assert _it.get("illisible") and _cx.execute("SELECT lien FROM mur_marca").fetchall() == [(_it["lien"],)]
+        _cx.close()
+    finally:
+        g.DB, g.lire_page_secours = _vrai_db, _vrai_secours
+print("OK compte Marca : cookie, mur d'inscription")

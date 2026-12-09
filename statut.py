@@ -502,6 +502,13 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         alertes.append(alerte("surveiller", f"{pluriel(b48, 'tweet')} bloqué(s) par le contrôle qualité attend(ent) en brouillon dans Typefully.",
                               "Ils ne partiront pas tant que tu ne les publies pas.", "Relis-les : publie, corrige ou supprime.",
                               "#bloques", "Voir lesquels"))
+    mur = lignes(con, "SELECT count(*) FROM mur_marca WHERE date >= ?", iso(utc - timedelta(hours=24)))  # generer_site.noter_mur
+    if mur and mur[0][0]:
+        alertes.append(alerte("surveiller", f"{pluriel(mur[0][0], 'chronique')} de Marca coupée(s) par le mur d'inscription en 24 h.",
+                              "Le cookie du compte Marca manque ou a expiré : le tri ne lit que le début de ces opinions.",
+                              "Reconnecte-toi sur marca.com, copie la valeur du cookie REGMARCA (F12, Réseau, en-tête Cookie) "
+                              "et remplace le secret MARCA_COOKIE par « REGMARCA=<valeur> ».",
+                              f"{GH}/settings/secrets/actions", "Ouvrir les secrets"))
     if madrid.hour >= 12 and not any(ok(x) for (x,) in unes_rows) and not (unes_rows and all(x == "sans" for (x,) in unes_rows)):
         alertes.append(alerte("surveiller", "Aucune une de Marca ou AS publiée aujourd'hui.", "La fenêtre des unes (minuit-midi) est passée.",
                               MARCHES["unes"], wf, "Ouvrir le workflow"))
