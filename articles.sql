@@ -229,7 +229,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
-INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',8,68777,1581);
+INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',9,76555,1773);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16991,6 +16991,8 @@ INSERT INTO "decisions" VALUES(1406,'2026-12-09T20:25:49','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1407,'2026-12-09T20:25:49','LIVE_MATCH','https://www.hln.be/champions-league/live-niet-te-geloven-mbappe-maakt-er-al-1-3-van-met-geweldig-doelpunt~a269c56c/','HLN','LIVE. Niet te geloven: Mbappé maakt er al 1-3 van met gewéldig doelpunt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1408,'2026-12-09T20:31:14','LIVE_MATCH','https://www.footmercato.net/a1851009784952872707-ligue-des-champions-le-second-but-exceptionnel-de-kylian-mbappe','Foot Mercato','Ligue des Champions : le second but exceptionnel de Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1409,'2026-12-09T20:35:42','LIVE_MATCH','https://www.hln.be/champions-league/live-na-twee-klasseflitsen-van-mbappe-real-madrid-heeft-1-3-bonus-beet-tegen-arsenal~a269c56c/','HLN','LIVE. Na twee klasseflitsen van Mbappé: Real Madrid heeft 1-3-bonus beet tegen Arsenal','info',2,1,3,3,1,3,'PUBLISH','urgent pendant le match','garde',7,NULL,NULL);
+INSERT INTO "decisions" VALUES(1410,'2026-12-09T20:40:54','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Arsenal-devient-la-toute-premiere-equipe-a-encaisser-deux-buts-sur-les-quatre-premieres-minutes-d-un-match-a-domicile-de-ligue-des-champions/1749697#at_medium=RSS_feeds','L''Equipe','Arsenal devient la toute première équipe à encaisser deux buts sur les quatre premières minutes d''un match à domicile de Ligue des champions',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1411,'2026-12-09T20:40:54','LIVE_MATCH','https://www.hln.be/champions-league/multilive-nathan-ngoy-op-voorsprong-in-stuttgart-grimaldo-zet-atletico-madrid-op-0-1-tegen-psv~a3db4269/','HLN','MULTILIVE. Nathan Ngoy op voorsprong in Stuttgart - Grimaldo zet Atlético Madrid op 0-1 tegen PSV',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47331,4 +47333,6 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-nathan-n
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-niet-te-geloven-mbappe-maakt-er-al-1-3-van-met-geweldig-doelpunt~a269c56c/','LIVE. Niet te geloven: Mbappé maakt er al 1-3 van met gewéldig doelpunt','2026-12-09T20:25:49');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1851009784952872707-ligue-des-champions-le-second-but-exceptionnel-de-kylian-mbappe','Ligue des Champions : le second but exceptionnel de Kylian Mbappé','2026-12-09T20:31:14');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-na-twee-klasseflitsen-van-mbappe-real-madrid-heeft-1-3-bonus-beet-tegen-arsenal~a269c56c/','LIVE. Na twee klasseflitsen van Mbappé: Real Madrid heeft 1-3-bonus beet tegen Arsenal','2026-12-09T20:35:51');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-devient-la-toute-premiere-equipe-a-encaisser-deux-buts-sur-les-quatre-premieres-minutes-d-un-match-a-domicile-de-ligue-des-champions/1749697#at_medium=RSS_feeds','Arsenal devient la toute première équipe à encaisser deux buts sur les quatre premières minutes d''un match à domicile de Ligue des champions','2026-12-09T20:40:54');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-nathan-ngoy-op-voorsprong-in-stuttgart-grimaldo-zet-atletico-madrid-op-0-1-tegen-psv~a3db4269/','MULTILIVE. Nathan Ngoy op voorsprong in Stuttgart - Grimaldo zet Atlético Madrid op 0-1 tegen PSV','2026-12-09T20:40:54');
 COMMIT;
