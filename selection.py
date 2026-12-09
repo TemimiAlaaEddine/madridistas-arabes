@@ -174,22 +174,40 @@ def pas_creneau(phase_, depuis_coup_envoi):
     return 2 if phase_ == PRE else 3
 
 
+def prochain_coup_envoi(utc):
+    """Coup d'envoi (UTC) du prochain match de matchs.json, ou None."""
+    from calendrier import lire_matchs
+    try:
+        return min((d for d in (datetime.fromisoformat(m["debut"]) for m in lire_matchs() if m.get("debut")) if d > utc), default=None)
+    except (OSError, ValueError):
+        return None
+
+
+def veille_du_coup_envoi(utc):
+    """Dans la fenêtre laissée au match (fenetre_avant_match_heures avant le coup d'envoi, 9 déc.) : le prochain coup d'envoi, sinon None."""
+    envoi, fenetre = prochain_coup_envoi(utc), CONFIG.get("fenetre_avant_match_heures")
+    return envoi if envoi and fenetre is not None and envoi - utc <= timedelta(hours=fenetre) else None
+
+
 def au_repos(utc=None):
     """Aucune opinion pendant le match ni la nuit (minuit-DEBUT_JOUR, heure de Madrid) : choix du 3 déc. ; depuis le 5 déc., le
-    soir du match n'est plus au repos (opinions d'après-match jusqu'à minuit). Seule copie de la règle : plan, envoi à
-    Typefully (threads) et régie (statut)."""
+    soir du match n'est plus au repos (opinions d'après-match jusqu'à minuit) ; depuis le 9 déc., les heures avant le coup
+    d'envoi le sont (veille_du_coup_envoi : place à l'actualité du match). Seule copie de la règle : plan, envoi à Typefully
+    (threads) et régie (statut)."""
     from calendrier import phase
     from threads import heure_madrid
     utc = utc or maintenant()
-    return phase(utc) == LIVE or heure_madrid(utc).hour < DEBUT_JOUR
+    return phase(utc) == LIVE or heure_madrid(utc).hour < DEBUT_JOUR or veille_du_coup_envoi(utc) is not None
 
 
 def plafond_du_moment(con, utc):
     """(plafond, opinions déjà choisies, opinions permises à l'heure fixe en cours) ou None (repos, mode sans plafond). Plafond
     du mode compté sur la journée (depuis DEBUT_JOUR, tous modes) et débloqué au prorata de 6 h à minuit (5 déc.). Jour de
-    match (5 déc.) : deux plafonds séparés, plafond_jour_match « avant » de 6 h au coup d'envoi, « apres » de la fin du match
-    (DUREE) à minuit, compté depuis le coup d'envoi. Seule copie du calcul : plan et régie (statut)."""
-    from calendrier import dernier_coup_envoi, lire_matchs, phase
+    match : avant le coup d'envoi, rythme de l'avant-match jusqu'à fenetre_avant_match_heures avant lui, plafond réduit à la
+    part de la journée (6 h-minuit) qui précède cette fenêtre (9 déc. : un plafond fixe de 4 donnait 1 opinion toutes les 4 h
+    pour un match à 21 h, 31 en attente) ; après, plafond_jour_match « apres » de la fin du match (DUREE) à minuit, compté
+    depuis le coup d'envoi. Seule copie du calcul : plan et régie (statut)."""
+    from calendrier import dernier_coup_envoi, phase
     from threads import heure_madrid
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
     pas = pas_creneau(phase_, utc - debut if debut else None)
@@ -204,12 +222,11 @@ def plafond_du_moment(con, utc):
     plafond = max(plafond, CONFIG.get("plafond_opinions", {}).get(phase(ouverture)) or 0)
     jour_match = CONFIG.get("plafond_jour_match", {})
     if phase_ == PRE:
-        try:
-            envoi = min((d for d in (datetime.fromisoformat(m["debut"]) for m in lire_matchs()) if d > utc), default=None)
-        except (OSError, ValueError):
-            envoi = None
-        if envoi and ouverture < envoi < fermeture and "avant" in jour_match:
-            plafond, fermeture = jour_match["avant"], envoi
+        envoi = prochain_coup_envoi(utc)
+        if envoi and ouverture < envoi < fermeture:  # au_repos garantit que la fenêtre n'est pas encore ouverte
+            limite = envoi - timedelta(hours=CONFIG.get("fenetre_avant_match_heures", 0))
+            plafond = round(plafond * (limite - ouverture) / (fermeture - ouverture))
+            fermeture = limite
     elif phase_ == POST and debut and debut >= ouverture and "apres" in jour_match:  # soir du match
         plafond, depuis, ouverture = jour_match["apres"], debut, debut + DUREE
         ecart = CONFIG.get("ecart_opinions_minutes")

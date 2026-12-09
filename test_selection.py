@@ -174,14 +174,21 @@ with tempfile.TemporaryDirectory() as tmp:
         s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
         s.mettre_en_attente(cp, [op(l, 0) for l in ("pre", "live", "n1", "n2")])
         import threads as _th
-        assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 18)), "match"
+        assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 16)), "match"
         assert not _th.opinions_retenues(datetime(2026, 12, 2, 22, 40)), "soir du match : opinions jusqu'à minuit (5 déc.)"
         assert _th.opinions_retenues(datetime(2026, 11, 30, 4)) and not _th.opinions_retenues(datetime(2026, 12, 3, 5, 10)), "nuit ; lendemain 6 h"
         assert s.planifier(cp, datetime(2026, 12, 2, 22, 40), autres=0, quota=reserve + 100) == "2026-12-02 23h (1 h)", "soir du match"
-        # jour de match (5 déc.) : deux plafonds séparés, 4 avant le coup d'envoi (21 h à Madrid), 8 de la fin du match à minuit
+        # jour de match : avant le coup d'envoi (21 h à Madrid), rythme de l'avant-match jusqu'à 3 h avant (9 déc.), 8 de la fin du match à minuit
         _cv = sqlite3.connect(":memory:")
         s.connexion_plan(_cv)
-        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 10)) == (4, 0, 2), "11 h : 4 au prorata de 6 h à 21 h"
+        s.CONFIG["fenetre_avant_match_heures"] = 3
+        _pre = round(s.CONFIG["plafond_opinions"]["PRE_MATCH_24H"] * 12 / 18)  # 6 h-18 h sur 6 h-minuit
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 10)) == (_pre, 0, round(_pre / 2)), "11 h : au prorata de 6 h à 18 h"
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 16, 30))[2] == _pre, "17 h 30 : tout le plafond débloqué avant la fenêtre"
+        assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 17, 30)) is None, "18 h 30 : place au match"
+        assert _th.opinions_retenues(datetime(2026, 12, 2, 17)) and not _th.opinions_retenues(datetime(2026, 12, 2, 16, 59)), "3 h avant"
+        assert s.planifier(cp, datetime(2026, 12, 2, 17, 30), autres=0, quota=reserve + 100) is None, "aucune heure fixe dans la fenêtre"
+        assert s.veille_du_coup_envoi(datetime(2026, 12, 2, 17)) == datetime(2026, 12, 2, 20)
         s.CONFIG["ecart_opinions_minutes"] = 0
         assert s.plafond_du_moment(_cv, datetime(2026, 12, 2, 22, 40)) == (8, 0, 8), "soir du match, sans écart"
         s.CONFIG["ecart_opinions_minutes"] = 40  # fin comptée à 23 h 30 : une seule avant minuit, le reste le lendemain

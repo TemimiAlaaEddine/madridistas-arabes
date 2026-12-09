@@ -974,7 +974,7 @@ def plan_opinions(con, utc, madrid, perdues=()):
     """Tuile du plan des opinions (actif depuis le 3 déc.) : choisies par jour, salle d'attente, prochaine heure fixe ou raison
     du repos (match, nuit). Sans elle, une journée sans opinion ressemble à une panne."""
     from calendrier import dernier_coup_envoi, phase
-    from selection import DEBUT_JOUR, EXPIRATION, heure_fixe, pas_creneau, plafond_du_moment
+    from selection import DEBUT_JOUR, EXPIRATION, heure_fixe, pas_creneau, plafond_du_moment, veille_du_coup_envoi
     from threads import opinions_retenues
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
 
@@ -984,6 +984,7 @@ def plan_opinions(con, utc, madrid, perdues=()):
     repos = opinions_retenues(utc)
     if repos:
         prochaine = (f"au repos (match en cours), reprise demain {DEBUT_JOUR} h" if phase_ == LIVE else
+                     "au repos (place au match avant le coup d'envoi), reprise après le match" if veille_du_coup_envoi(utc) else
                      f"au repos (nuit), reprise à {DEBUT_JOUR} h")
     pas = pas_creneau(phase_, utc - debut if debut else None)
     if not repos:
@@ -991,7 +992,8 @@ def plan_opinions(con, utc, madrid, perdues=()):
         prochaine = f"prochaine heure fixe : {h} h" if h < 24 else f"prochaine heure fixe : demain {DEBUT_JOUR} h"
     plafonds, jour_match = CONFIG.get("plafond_opinions", {}), CONFIG.get("plafond_jour_match", {})
     regle = (f"{plafonds.get('WEEK_MODE')} en semaine · {plafonds.get('POST_MATCH_24H')} après un match · "
-             f"{plafonds.get('PRE_MATCH_24H')} avant · jour de match : {jour_match.get('avant')} avant le coup d'envoi, "
+             f"{plafonds.get('PRE_MATCH_24H')} avant · jour de match : rythme de l'avant-match jusqu'à "
+             f"{CONFIG.get('fenetre_avant_match_heures')} h avant le coup d'envoi, "
              f"{jour_match.get('apres')} après le match · 0 pendant le match et la nuit")
     try:
         plafond = None if repos else plafond_du_moment(con, utc)  # même calcul que le plan
