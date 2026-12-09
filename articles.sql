@@ -216,7 +216,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T00','sonnet',2,12221,220);
 INSERT INTO "appels_claude" VALUES('2026-12-09T04','sonnet',3,27485,3490);
 INSERT INTO "appels_claude" VALUES('2026-12-09T05','sonnet',4,32173,4795);
 INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',7,53395,4516);
-INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',5,40653,5107);
+INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',7,60825,5570);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16770,6 +16770,7 @@ INSERT INTO "decisions" VALUES(1321,'2026-12-09T07:01:38','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1322,'2026-12-09T07:05:44','PRE_MATCH_24H','https://www.footmercato.net/a416574297284638956-real-madrid-mourinho-mbappe-et-le-staff-medical','Foot Mercato','Real Madrid, Mourinho : « Mbappé et le staff médical… »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1323,'2026-12-09T07:10:51','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/arsenal-real-madrid-cuenta-pendiente-refugio-europeo.html','Marca','Arsenal - Real Madrid: Una cuenta pendiente en el refugio europeo','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'real madrid contre arsenal','11121');
 INSERT INTO "decisions" VALUES(1324,'2026-12-09T07:15:50','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261209/intrahistoria-verano-dificil-vinicius-alfombra-roja-arsenal-dudas-puerta-hoy-cerrada/1003744486839_0.html','El Español','La intrahistoria del verano más difícil de Vinicius: la "alfombra roja" del Arsenal, sus dudas y una puerta que hoy está cerrada','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1325,'2026-12-09T07:31:04','PRE_MATCH_24H','https://as.com/futbol/videos/le-preguntan-a-fermin-si-su-celebracion-iba-dedicada-a-mourinho-el-madridista-lo-debe-escuchar-f202612-v/','AS','Le preguntan a Fermín si su celebración iba dedicada a Mourinho: el madridista lo debe escuchar','info',1,1,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -43191,6 +43192,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/vuelve-zu
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/si-huijsen-falla-el-castillo-se-cae-f202612-n/','2026-12-08T17:01:42',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/champions-league/hebben-jullie-geen-school-kylian-mbappe-valt-uit-de-lucht-wanneer-hij-tijd-maakt-voor-jonge-real-madrid-fans~a269c56c/','2026-12-08T17:11:40',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/que-jugadores-han-defendido-los-colores-del-arsenal-y-del-real-madrid-f202612-f/','2026-12-08T23:21:05',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/le-preguntan-a-fermin-si-su-celebracion-iba-dedicada-a-mourinho-el-madridista-lo-debe-escuchar-f202612-v/','2026-12-09T07:31:05',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -46771,4 +46773,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champi
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a416574297284638956-real-madrid-mourinho-mbappe-et-le-staff-medical','Real Madrid, Mourinho : « Mbappé et le staff médical… »','2026-12-09T07:05:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/arsenal-real-madrid-cuenta-pendiente-refugio-europeo.html','Arsenal - Real Madrid: Una cuenta pendiente en el refugio europeo','2026-12-09T07:10:51');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261209/intrahistoria-verano-dificil-vinicius-alfombra-roja-arsenal-dudas-puerta-hoy-cerrada/1003744486839_0.html','La intrahistoria del verano más difícil de Vinicius: la "alfombra roja" del Arsenal, sus dudas y una puerta que hoy está cerrada','2026-12-09T07:16:21');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/le-preguntan-a-fermin-si-su-celebracion-iba-dedicada-a-mourinho-el-madridista-lo-debe-escuchar-f202612-v/','Le preguntan a Fermín si su celebración iba dedicada a Mourinho: el madridista lo debe escuchar','2026-12-09T07:31:05');
 COMMIT;
