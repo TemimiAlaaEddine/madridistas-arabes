@@ -224,7 +224,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',7,54224,837);
 INSERT INTO "appels_claude" VALUES('2026-12-09T12','sonnet',5,45103,6596);
 INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
-INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',4,34199,3117);
+INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',6,55199,5639);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15426,6 +15426,13 @@ INSERT INTO "articles" VALUES(1388,'2026-12-09T09:53:00','actus','شباب ري�
 هذا الترتيب يمنح الفريق أفضلية الأرض في الدور المقبل، وهو مواجهة من مباراة واحدة تُلعب يوم 2 أو 3 فبراير.
 
 وعلى المستوى الفردي، أصبح اللاعب يانيز صاحب أكبر عدد من المباريات في تاريخ المسابقة برصيد 29 مباراة، متجاوزًا بيدرو ألفارو لاعب بنفيكا.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-arsena-juvenil-a-09-12-2026','El Juvenil A, invicto a los dieciseisavos de final de la UEFA Youth League','info','[]','','','','شباب ريال مدريد يتعادل مع أرسنال ويبلغ دور الـ32 بعد مرحلة أولى دون هزيمة','[{"valeur": "29", "libelle": "مباراة ليانيز في المسابقة"}, {"valeur": "5", "libelle": "انتصارات في المرحلة الأولى"}, {"valeur": "2", "libelle": "تعادلان دون أي هزيمة"}]','{"fr": "Le Juvenil A du Real Madrid arrache le nul à Arsenal et passe en seizièmes de la Youth League invaincu", "en": "Real Madrid''s Juvenil A draw at Arsenal and reach the Youth League round of 32 unbeaten", "es": "El Juvenil A del Real Madrid empata en Arsenal y se mete invicto en los dieciseisavos de la Youth League"}','https://assets.realmadrid.com/is/image/realmadrid/ND-J06-UYL-ARSENAL-JUVENIL-A-GARRIDO-LEZCANO_MJ16564?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1389,'2026-12-09T15:28:19','actus','أتلتيك بلباو يردّ على حملة ريال مدريد: «العظمة لا تُقاس بالألقاب فقط»','النادي الباسكي لم يذكر الميرينغي بالاسم، لكنّ رسالته جاءت واضحة بعد أسابيع من الجدل حول التحكيم.','نشر أتلتيك بلباو على حساباته في مواقع التواصل فيديو وبيانًا ينتقد فيهما «الروايات المنحازة» التي تضغط على الحكام، بحسب «كادينا سير». ولم يذكر النادي ريال مدريد صراحةً في رسالته.
+
+ويأتي البيان بعد أسابيع من حملة يخوضها الملكي ضد الجسم التحكيمي. وتشير الإذاعة الإسبانية إلى أن هذه الروايات يُزعم أنها تُشجَّع من قناة «ريال مدريد تي في».
+
+جاء في نص البيان: «عظمة النادي لا تُقاس بألقابه فقط، بل أيضًا باحترام المنافسة وخصومها». وأضاف أتلتيك أنه لا يريد كرة قدم تُبنى فيها روايات منحازة تضغط على الحكام وتشوّه صورتهم وصورة الفريق المنافس.
+
+وتصدّرت صورة تدخل تشواميني على بينات جيرينابارينا في مباراة أتلتيك وريال مدريد عرض «كادينا سير» للخبر.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/09/la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-el-athletic-arremete-contra-la-cruzada-del-real-madrid-con-los-arbitros-cadena-ser/','"La grandeza de un club no sólo se mide por sus títulos": el Athletic arremete contra la cruzada del Real Madrid con los árbitros','info','["tchouameni"]','','','','عظمة النادي لا تُقاس بألقابه فقط، بل أيضًا باحترام المنافسة وخصومها','[]','{"fr": "L''Athletic Bilbao répond à la campagne du Real Madrid contre les arbitres", "en": "Athletic Club hit back at Real Madrid''s campaign against referees", "es": "El Athletic responde a la cruzada del Real Madrid contra los árbitros"}','https://cadenaser.com/resizer/v2/REYY3C2J65B6FNAWPZUJK2E65Q.jpg?auth=19bc4f6cb6a8f8e8be13a5006ea1be954c9e7e3d44ae65b54c0d6269dab7a78c&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -16887,6 +16894,7 @@ INSERT INTO "decisions" VALUES(1365,'2026-12-09T15:01:26','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1366,'2026-12-09T15:01:26','PRE_MATCH_24H','https://defensacentral.com/baloncesto/madrid-tiene-6-jugadores-igualan-superan-90-acierto-en-tiros-libres-en-acb-jantunen-llull_347704_102.html','Defensa Central','El Madrid tiene 6 jugadores que igualan o superan el 90% de acierto en tiros libres en la ACB: de Jantunen a Llull',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1367,'2026-12-09T15:11:10','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Marca','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius et mourinho','11121');
 INSERT INTO "decisions" VALUES(1368,'2026-12-09T15:15:53','PRE_MATCH_24H','https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Foot Mercato','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1369,'2026-12-09T15:36:06','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/09/la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-el-athletic-arremete-contra-la-cruzada-del-real-madrid-con-los-arbitros-cadena-ser/','Cadena SER','"La grandeza de un club no sólo se mide por sus títulos": el Athletic arremete contra la cruzada del Real Madrid con los árbitros','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18047,6 +18055,7 @@ INSERT INTO "liens_x" VALUES('12527720','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b194da5458ff35f2f68f47e','https://twitter.com/ElMadridistAlaa/status/2130645260250317046','2026-12-09T12:46:31');
 INSERT INTO "liens_x" VALUES('12532383','https://x.com/ElMadridistAlaa/status/2130649921741295887','2026-12-09T13:05:01.957Z');
 INSERT INTO "liens_x" VALUES('buffer:6b196d62a3d5994b458b2f3a','https://twitter.com/ElMadridistAlaa/status/2130679340677365806','2026-12-09T15:01:55');
+INSERT INTO "liens_x" VALUES('buffer:6b19757b3a8bcfc4cfb9f62a','https://twitter.com/ElMadridistAlaa/status/2130688034475561164','2026-12-09T15:36:29');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -18989,6 +18998,7 @@ INSERT INTO "page_facebook" VALUES(1384,'2026-12-09T12:01:49','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1385,'2026-12-09T12:46:31','bloqué : doublon de 1378');
 INSERT INTO "page_facebook" VALUES(1387,'2026-12-09T14:01:55','1443899325477551_122121269907544862');
 INSERT INTO "page_facebook" VALUES(1388,'2026-12-09T15:02:00','1443899325477551_122121284433544862');
+INSERT INTO "page_facebook" VALUES(1389,'2026-12-09T15:36:33','1443899325477551_122121299211544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43406,6 +43416,15 @@ INSERT INTO "posts" VALUES(1388,'⏱️ نهاية المباراة | شباب �
 وأصبح يانيز صاحب أكبر عدد من المباريات في تاريخ المسابقة برصيد 29 مباراة، متجاوزًا بيدرو ألفارو لاعب بنفيكا.
 
 #أرسنال_ريال_مدريد #دوري_أبطال_أوروبا_للشباب',NULL,'immédiat','2026-12-09T15:01:51','buffer:6b196d62a3d5994b458b2f3a','2026-12-09T15:01:55');
+INSERT INTO "posts" VALUES(1389,'🗣️ أتلتيك بلباو | «عظمة النادي لا تُقاس بألقابه فقط»
+
+أصدر النادي الباسكي فيديو وبيانًا عبر حساباته الرسمية ضد «الروايات المنحازة»، من دون أن يذكر ريال مدريد بالاسم.
+
+جاء البيان بعد أسابيع من حملة الملكي ضد الجسم التحكيمي، وتشير «كادينا سير» إلى أن هذه الروايات يُزعم أنها تُشجَّع من «ريال مدريد تي في».
+
+ويقول البيان: «عظمة النادي لا تُقاس بألقابه فقط، بل أيضًا باحترام المنافسة وخصومها»، ويضيف أن أتلتيك لا يريد كرة قدم تُبنى فيها روايات منحازة تضغط على الحكام وتشوّه صورتهم وصورة الفريق المنافس.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-09T15:36:25','buffer:6b19757b3a8bcfc4cfb9f62a','2026-12-09T15:36:29');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47075,4 +47094,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-tiene-6-j
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-arsena-juvenil-a-09-12-2026','El Juvenil A, invicto a los dieciseisavos de final de la UEFA Youth League','2026-12-09T15:01:51');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','2026-12-09T15:11:10');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame','2026-12-09T15:15:53');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/09/la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-el-athletic-arremete-contra-la-cruzada-del-real-madrid-con-los-arbitros-cadena-ser/','"La grandeza de un club no sólo se mide por sus títulos": el Athletic arremete contra la cruzada del Real Madrid con los árbitros','2026-12-09T15:36:25');
 COMMIT;
