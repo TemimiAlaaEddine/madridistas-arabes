@@ -226,7 +226,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
 INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
 INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
-INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',1,15828,3350);
+INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16924,6 +16924,7 @@ INSERT INTO "decisions" VALUES(1375,'2026-12-09T16:01:14','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1376,'2026-12-09T16:05:51','PRE_MATCH_24H','https://as.com/futbol/champions/el-madrid-vuelve-a-empatar-pero-se-asegura-estar-entre-los-cuatro-primeros-f202612-n/','AS','El Madrid vuelve a empatar, pero se asegura estar entre los cuatro primeros','info',2,2,3,3,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(1377,'2026-12-09T16:05:51','PRE_MATCH_24H','https://www.footmercato.net/a115836518250847939-lathletic-detruit-le-real-madrid-sur-x','Foot Mercato','L’Athletic détruit le Real Madrid sur X',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1378,'2026-12-09T16:45:51','PRE_MATCH_24H','https://cadenaser.com/euskadi/2026/12/09/el-athletic-alza-la-voz-ante-la-presion-arbitral-del-real-madrid-la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-radio-bilbao/','Cadena SER','El Athletic alza la voz ante la presión arbitral del Real Madrid: "La grandeza de un club no solo se mide por sus títulos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1379,'2026-12-09T17:35:48','PRE_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-09/el-athletic-carga-contra-el-real-madrid-por-su-ofensiva-arbitral-y-publica-un-video-con-las-entradas-de-los-madridistas-que-la-television-del-club-obvio.html','El País','El Athletic carga contra el Real Madrid por su ofensiva arbitral y publica un vídeo con las entradas de los madridistas que la televisión del club obvió',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47178,4 +47179,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/pleno-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a115836518250847939-lathletic-detruit-le-real-madrid-sur-x','L’Athletic détruit le Real Madrid sur X','2026-12-09T16:05:51');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/el-madrid-vuelve-a-empatar-pero-se-asegura-estar-entre-los-cuatro-primeros-f202612-n/','El Madrid vuelve a empatar, pero se asegura estar entre los cuatro primeros','2026-12-09T16:06:17');
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/09/el-athletic-alza-la-voz-ante-la-presion-arbitral-del-real-madrid-la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-radio-bilbao/','El Athletic alza la voz ante la presión arbitral del Real Madrid: "La grandeza de un club no solo se mide por sus títulos"','2026-12-09T16:45:51');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-athletic-carga-contra-el-real-madrid-por-su-ofensiva-arbitral-y-publica-un-video-con-las-entradas-de-los-madridistas-que-la-television-del-club-obvio.html','El Athletic carga contra el Real Madrid por su ofensiva arbitral y publica un vídeo con las entradas de los madridistas que la televisión del club obvió','2026-12-09T17:35:48');
 COMMIT;
