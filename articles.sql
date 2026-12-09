@@ -229,7 +229,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
-INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',9,76555,1773);
+INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',10,84233,1977);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16993,6 +16993,8 @@ INSERT INTO "decisions" VALUES(1408,'2026-12-09T20:31:14','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1409,'2026-12-09T20:35:42','LIVE_MATCH','https://www.hln.be/champions-league/live-na-twee-klasseflitsen-van-mbappe-real-madrid-heeft-1-3-bonus-beet-tegen-arsenal~a269c56c/','HLN','LIVE. Na twee klasseflitsen van Mbappé: Real Madrid heeft 1-3-bonus beet tegen Arsenal','info',2,1,3,3,1,3,'PUBLISH','urgent pendant le match','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(1410,'2026-12-09T20:40:54','LIVE_MATCH','https://www.lequipe.fr/Football/Actualites/Arsenal-devient-la-toute-premiere-equipe-a-encaisser-deux-buts-sur-les-quatre-premieres-minutes-d-un-match-a-domicile-de-ligue-des-champions/1749697#at_medium=RSS_feeds','L''Equipe','Arsenal devient la toute première équipe à encaisser deux buts sur les quatre premières minutes d''un match à domicile de Ligue des champions',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1411,'2026-12-09T20:40:54','LIVE_MATCH','https://www.hln.be/champions-league/multilive-nathan-ngoy-op-voorsprong-in-stuttgart-grimaldo-zet-atletico-madrid-op-0-1-tegen-psv~a3db4269/','HLN','MULTILIVE. Nathan Ngoy op voorsprong in Stuttgart - Grimaldo zet Atlético Madrid op 0-1 tegen PSV',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1412,'2026-12-09T20:45:49','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/09/mbappe-desata-estampida-victima-camiseta-rota-gol-planeta.html','Marca','Mbappé desata la estampida: una víctima, una camiseta rota y un gol de otro planeta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1413,'2026-12-09T20:45:49','LIVE_MATCH','https://www.hln.be/champions-league/live-thibaut-courtois-gaat-niet-vrijuit-doelman-miskijkt-zich-op-hoekschop-en-gyokeres-profiteert~a269c56c/','HLN','LIVE. Thibaut Courtois gaat niet vrijuit: doelman miskijkt zich op hoekschop en Gyökeres profiteert!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47335,4 +47337,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a1851009784952872707-ligue
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-na-twee-klasseflitsen-van-mbappe-real-madrid-heeft-1-3-bonus-beet-tegen-arsenal~a269c56c/','LIVE. Na twee klasseflitsen van Mbappé: Real Madrid heeft 1-3-bonus beet tegen Arsenal','2026-12-09T20:35:51');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Arsenal-devient-la-toute-premiere-equipe-a-encaisser-deux-buts-sur-les-quatre-premieres-minutes-d-un-match-a-domicile-de-ligue-des-champions/1749697#at_medium=RSS_feeds','Arsenal devient la toute première équipe à encaisser deux buts sur les quatre premières minutes d''un match à domicile de Ligue des champions','2026-12-09T20:40:54');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-nathan-ngoy-op-voorsprong-in-stuttgart-grimaldo-zet-atletico-madrid-op-0-1-tegen-psv~a3db4269/','MULTILIVE. Nathan Ngoy op voorsprong in Stuttgart - Grimaldo zet Atlético Madrid op 0-1 tegen PSV','2026-12-09T20:40:54');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/mbappe-desata-estampida-victima-camiseta-rota-gol-planeta.html','Mbappé desata la estampida: una víctima, una camiseta rota y un gol de otro planeta','2026-12-09T20:45:49');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-thibaut-courtois-gaat-niet-vrijuit-doelman-miskijkt-zich-op-hoekschop-en-gyokeres-profiteert~a269c56c/','LIVE. Thibaut Courtois gaat niet vrijuit: doelman miskijkt zich op hoekschop en Gyökeres profiteert!','2026-12-09T20:45:49');
 COMMIT;
