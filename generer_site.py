@@ -627,7 +627,7 @@ def ordonner(items):
             + alterner_pays([it for it in items if not it.get("opinion") and not it.get("officiel")]))
 
 
-ATTENTE_SEANCE_H = 8  # estimation : heure d'arrivée du compte rendu inconnue (le club garde la date du matin)
+ATTENTE_SEANCE_H = 6  # page provisoire puis galerie : tweet de 21 min à 4 h 03 après la mise en ligne (9 séances, 19 nov.-8 déc.), 2 h de marge
 PROVISOIRE = re.compile(r"se esta entrenando")  # titre de la page provisoire, sans accents (plat)
 STABLE_SEANCE_MIN = 30  # estimation : galerie complète quand la page n'a plus bougé depuis 30 min (heure d'ajout des photos inconnue)
 ATTENTE_CLUB_H = 0.5  # passé ce délai sans page du club, la presse part (elle sera écartée en doublon si le club est passé)
@@ -645,7 +645,7 @@ def a_reessayer(it):
         # séance : page provisoire le matin (« El equipo se está entrenando », quelques lignes), vrai compte rendu plus tard
         # sous un autre titre (absents, exercices) ; les 6 séances publiées du 20 nov. au 5 déc. l'étaient toutes depuis la
         # page provisoire. La galerie se remplit après le vrai titre (4, 5 et 8 déc. : 6, 4 et 3 photos tweetées sur 11-12) :
-        # relue sans Claude jusqu'au vrai titre et une page plus modifiée depuis 30 min ; au bout de 8 h, publiée telle quelle
+        # relue sans Claude jusqu'au vrai titre et une page plus modifiée depuis 30 min ; au bout de 6 h, publiée telle quelle
         provisoire = PROVISOIRE.search(plat(it.get("titre", "")))
         en_cours = it.get("modifie") and (maintenant() - it["modifie"]).total_seconds() < STABLE_SEANCE_MIN * 60
         if age < ATTENTE_SEANCE_H and (provisoire or en_cours):
