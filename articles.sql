@@ -218,7 +218,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T05','sonnet',4,32173,4795);
 INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',7,53395,4516);
 INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',9,73783,6034);
 INSERT INTO "appels_claude" VALUES('2026-12-09T08','sonnet',7,63404,7198);
-INSERT INTO "appels_claude" VALUES('2026-12-09T09','sonnet',5,40392,3923);
+INSERT INTO "appels_claude" VALUES('2026-12-09T09','sonnet',6,46861,3927);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16810,6 +16810,7 @@ INSERT INTO "decisions" VALUES(1338,'2026-12-09T09:01:20','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1339,'2026-12-09T09:10:56','PRE_MATCH_24H','https://www.lequipe.fr/Football/Article/Des-coups-de-canon-moins-retentissants-en-manque-d-efficacite-offensive-arsenal-n-avance-plus-aussi-vite-que-la-saison-passee/1749339#at_medium=RSS_feeds','L''Equipe','Départs non compensés, jeu trop prévisible, coups de pied arrêtés moins efficaces... Arsenal n''avance plus aussi vite que la saison passée','opinion',1,1,2,2,1,2,'PUBLISH','opinion notée 6/10','garde',6,'efficacité offensive arsenal','12120');
 INSERT INTO "decisions" VALUES(1340,'2026-12-09T09:20:46','PRE_MATCH_24H','https://cadenaser.com/video/nacional/2026/12/09/el-barca-gana-al-city-sin-lamine-ni-pedri-y-mourinho-sigue-con-negreira-cadena-ser/','Cadena SER','El Barça gana al City sin Lamine ni Pedri y Mourinho sigue con Negreira','opinion',1,1,1,1,1,2,'PUBLISH','opinion notée 5/10','garde',5,'mourinho negreira et flick','10121');
 INSERT INTO "decisions" VALUES(1341,'2026-12-09T09:40:47','PRE_MATCH_24H','https://www.lagalerna.com/que-no-se-enteren-los-ingleses/','La Galerna','Que no se enteren los ingleses','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 9/10','garde',9,'city, barça et fair-play financier','21222');
+INSERT INTO "decisions" VALUES(1342,'2026-12-09T09:55:38','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261209/aniversario-diciembre-decisivo-calendario-depor-cerrar/1003744487481_0.html','El Español','Del 120 aniversario a un diciembre decisivo: así es el calendario del Dépor para cerrar 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46882,4 +46883,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/huijse
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Des-coups-de-canon-moins-retentissants-en-manque-d-efficacite-offensive-arsenal-n-avance-plus-aussi-vite-que-la-saison-passee/1749339#at_medium=RSS_feeds','Départs non compensés, jeu trop prévisible, coups de pied arrêtés moins efficaces... Arsenal n''avance plus aussi vite que la saison passée','2026-12-09T09:10:56');
 INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/09/el-barca-gana-al-city-sin-lamine-ni-pedri-y-mourinho-sigue-con-negreira-cadena-ser/','El Barça gana al City sin Lamine ni Pedri y Mourinho sigue con Negreira','2026-12-09T09:20:46');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/que-no-se-enteren-los-ingleses/','Que no se enteren los ingleses','2026-12-09T09:40:47');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261209/aniversario-diciembre-decisivo-calendario-depor-cerrar/1003744487481_0.html','Del 120 aniversario a un diciembre decisivo: así es el calendario del Dépor para cerrar 2026','2026-12-09T09:55:38');
 COMMIT;
