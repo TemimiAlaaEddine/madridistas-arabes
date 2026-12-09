@@ -53,6 +53,8 @@ class Paragraphes(HTMLParser):
         self.courant, self.morceaux = [], []
         self.image = self.intertitre = ""
         self.galerie = []
+        self.articles, self.dans_article = [], []  # n° de la balise <article> de 1er niveau de chaque morceau (0 : hors article)
+        self.nb_articles = 0
 
     def handle_starttag(self, tag, attrs):
         if tag == "img" and "rm-gallery__img" in (dict(attrs).get("class") or ""):
@@ -64,12 +66,35 @@ class Paragraphes(HTMLParser):
             d = dict(attrs)
             if (d.get("property") or d.get("name") or "").lower() in ("og:image", "twitter:image"):
                 self.image = (d.get("content") or "").strip()
+        if tag == "article":
+            self.nb_articles += 1
+            self.dans_article.append(self.nb_articles)
         if tag in ("script", "style"):
             self.ignore += 1
         elif tag in ("p", "h2", "h3"):
             self.dans_p, self.courant = tag, []
 
     def handle_endtag(self, tag):
+        avant = len(self.morceaux)
+        self._fin(tag)
+        self.articles += [self.dans_article[0] if self.dans_article else 0] * (len(self.morceaux) - avant)
+        if tag == "article" and self.dans_article:
+            self.dans_article.pop()
+
+    def texte(self):
+        """Morceaux jusqu'à la fin de l'article principal (la balise <article> qui porte le plus de texte), rien après : fin de
+        page (« Comentarios », copyright), articles liés, tweets d'autres articles (La Galerna) ou mentions sur les paris
+        (Managing Madrid) prenaient la place de la conclusion d'une longue opinion (9 déc. : 9 sur 149). Ce qui précède est
+        gardé : El Observador répartit son texte entre plusieurs <article>."""
+        poids = Counter()
+        for m, a in zip(self.morceaux, self.articles):
+            poids[a] += len(m)
+        principal = max((a for a in poids if a), key=poids.get, default=0)
+        if not principal:
+            return self.morceaux
+        return self.morceaux[:max(i for i, a in enumerate(self.articles) if a == principal) + 1]
+
+    def _fin(self, tag):
         if tag in ("script", "style"):
             self.ignore = max(0, self.ignore - 1)
         elif tag == self.dans_p:
@@ -115,7 +140,7 @@ def texte_complet(it, une_fois=None):
         brut = lire_page_secours(it["lien"], une_fois=it.get("type") != "conference" if une_fois is None else une_fois)
         p = Paragraphes()
         p.feed(brut)
-        page = "\n".join(p.morceaux)
+        page = "\n".join(p.texte())
         if MUR_MARCA in brut:  # traitée comme une page refusée (relue au passage suivant) ; la régie le signale (statut)
             it["illisible"] = True
             noter_mur(it["lien"])

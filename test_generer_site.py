@@ -572,6 +572,15 @@ print("OK faits durables")
 p = g.Paragraphes()
 p.feed('<head><meta property="og:image" content="/img/une.jpg"><meta name="twitter:image" content="/autre.jpg"></head><p>x</p>')
 assert p.image == "/img/une.jpg"
+# texte arrêté à la fin de l'article principal (9 déc.) : ce qui précède gardé (El Observador), rien après (fin de page Marca)
+_l = lambda x: "<p>" + x * 8 + "</p>"  # noqa: E731
+p = g.Paragraphes()
+p.feed(f"<article>{_l('Entradilla. ')}</article><article>{_l('Cuerpo uno. ')}{_l('Cuerpo dos. ')}</article>"
+       "<h2>Comentarios</h2><p>© Unidad Editorial Información Deportiva, S.L.U. Todos los derechos reservados.</p>")
+assert [m[:9] for m in p.texte()] == ["Entradill", "Cuerpo un", "Cuerpo do"], p.texte()
+p = g.Paragraphes()
+p.feed(_l("Sin article. ") + "<p>© Otra mención de copyright, bastante larga para pasar el filtro de longitud.</p>")
+assert len(p.texte()) == 2, "page sans <article> : inchangée"
 # galerie d'une séance d'entraînement du club : photos agrandies, la principale en tête, sans doublon, plafond de config.json
 g.threads.CONFIG["max_images_tweet"] = 4
 p = g.Paragraphes()
