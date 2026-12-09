@@ -385,6 +385,9 @@ ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la questio
 ligne vide, puis la réponse complète traduite exactement entre «», sans la résumer ni la couper (rires ou pauses entre
 parenthèses peuvent être omis) ; pronoms et personnes gardés tels que dans l'original ; noms de lieux et de personnes dans
 leur graphie arabe courante (Ávila = أبيلا).
+« Exactement » veut dire fidèle au sens de chaque phrase (rien d'ajouté, d'omis ni d'adouci), pas mot à mot : écris-la
+avec les mots qu'un journaliste sportif arabe emploierait, jamais un calque de l'espagnol (9 déc. : « corrupción
+económica » rendu « فساد اقتصادي » au lieu de « فساد مالي »).
 ligne vide, puis : #<nom de l'orateur en arabe, espaces remplacés par _> #ريال_مدريد
 Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait absent de la réponse. Pas de limite de longueur.
 Nom arabe de l'orateur : {nom_ar}
