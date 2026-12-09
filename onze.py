@@ -2,8 +2,8 @@
 (le texte ne liste plus les joueurs, choix de l'utilisateur du 4 déc.).
 
 Positions lues sur FotMob (page du match, sans Bright Data) dès que sa composition n'est plus « predicted » (avant la
-confirmation, FotMob recopie le onze du match précédent) ; Sofascore en secours à partir de 55 min avant le coup d'envoi
-(Edge, sinon Bright Data). Recherche de 1 h 20 avant le coup d'envoi jusqu'au coup d'envoi.
+confirmation, FotMob recopie le onze du match précédent) ; Sofascore en secours dès que FotMob n'a rien (Edge, sinon
+Bright Data : le 9 déc., FotMob encore « predicted » 25 min après l'annonce du club). Recherche de 1 h 20 avant le coup d'envoi jusqu'au coup d'envoi.
 
 Usage : python onze.py AAAA-MM-JJTHH:MM:SS   (coup d'envoi UTC d'un match joué : refait son image dans sortie/)
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from commun import BASE, maintenant, plat
 
-DEBUT, SECOURS = timedelta(minutes=80), timedelta(minutes=55)  # avant le coup d'envoi
+DEBUT = timedelta(minutes=80)  # avant le coup d'envoi
 JOUEURS_AR = {  # nom court arabe, comme dans les tweets ; un nom absent est demandé à Claude
     "thibaut courtois": "كورتوا", "andriy lunin": "لونين", "sergio mestre": "مستري", "raul asencio": "أسينسيو",
     "eder militao": "ميليتاو", "dean huijsen": "هاوسن", "trent alexander-arnold": "ترينت", "ibrahima konate": "كوناتي",
@@ -125,7 +125,7 @@ def image(dossier=None, utc=None):
     except (OSError, ValueError, KeyError, TypeError) as err:
         print(f"  ! composition : FotMob illisible ({err})")
         compo = None
-    if not compo and (utc or maintenant()) >= debut - SECOURS:
+    if not compo:
         try:
             compo = sofascore(debut)
         except Exception as err:  # noqa: BLE001 - Sofascore refusé, Bright Data épuisé : passage suivant

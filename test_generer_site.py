@@ -836,6 +836,7 @@ with tempfile.TemporaryDirectory() as tmp:
         t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
         texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
         assert len(texte) == 1 and texte[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["onze-x.png"]  # avec l'image du terrain
+        assert texte[0]["platforms"]["x"]["posts"][0]["text"] == "📋 التشكيلة | ريال مدريد أمام سيلتا"  # titre seul (9 déc.)
     finally:
         _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)
     # tirage (8 déc.) : « 🚨 » en texte seul tout de suite, puis la carte maison toujours en 2e post, une fois par tirage
@@ -949,6 +950,9 @@ envoye(4, "⏱️ نهاية المباراة | ريال مدريد 1-2 ألاف
 assert t.controler_post(con, 5, "⏱️ نهاية المباراة | ديفينسا سنترال | ريال مدريد 1-2 ألافيس في البرنابيو") == ["doublon de la fin de match de l'article 4"]
 con.execute("DELETE FROM posts WHERE article_id = 4")
 assert t.est_onze("📋 التشكلة الرسمية أمام ألافيس")  # étiquette mal écrite : reconnue à l'émoji
+envoye(4, "📋 التشكيلة الرسمية أمام آرسنال")  # 9 déc. : Managing Madrid puis AS, partis ensemble
+assert t.controler_post(con, 5, "📋 التشكيلة الرسمية أمام أرسنال\n\nمبابي يعود") == ["doublon de la composition de l'article 4"]
+con.execute("DELETE FROM posts WHERE article_id = 4")
 assert t.est_apres_match("💬 بعد المباريات | فالفيردي: «x»") and not t.est_apres_match("🗣️ فالفيردي | «x»")
 # étiquette mal écrite par Claude (6 déc. : « نهية ») : toujours une fin de match
 envoye(4, "⏱️ نهية المباراة |\nأتلتيك بلباو 1-1 ريال مدريد")

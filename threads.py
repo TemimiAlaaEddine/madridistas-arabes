@@ -276,13 +276,15 @@ def controler_post(con, article_id, tweet, officiel=False, direct=()):
     if APPATS.search(tweet):
         motifs.append("appel à l'engagement")
     recents = f"SELECT article_id, tweet FROM posts WHERE {ENVOYES} AND article_id != ?"
-    if est_liste(tweet):  # une seule liste par match, la première COMPLÈTE (publiée deux fois le 23 nov.), même celle du club
-        if convoques(tweet) < 18:  # Foot Mercato, 23 nov. : 8 noms seulement ; la liste complète arrive plus tard
-            return motifs + ["doublon : liste incomplète"]
-        deja = next((r[0] for r in con.execute(
-            recents + " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,)) if est_liste(r[1])), None)
-        if deja:
-            return motifs + [f"doublon de la liste de l'article {deja}"]
+    if est_liste(tweet) and convoques(tweet) < 18:  # Foot Mercato, 23 nov. : 8 noms seulement ; la liste complète arrive plus tard
+        return motifs + ["doublon : liste incomplète"]
+    # une seule liste (publiée deux fois le 23 nov.) et une seule composition officielle (Managing Madrid et AS le 9 déc.) par match
+    for meme, quoi in ((est_liste, "la liste"), (est_onze, "la composition")):
+        if meme(tweet):
+            deja = next((r[0] for r in con.execute(
+                recents + " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,)) if meme(r[1])), None)
+            if deja:
+                return motifs + [f"doublon de {quoi} de l'article {deja}"]
     if est_fin_match(tweet):
         deja = next((r[0] for r in con.execute(
             recents + " AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-24 hours')", (article_id,)) if est_fin_match(r[1])), None)
@@ -1100,12 +1102,15 @@ def vers_typefully(con, couvertures, dossier_couv):
             con.commit()
             print(f"  Typefully : article {t['article_id']} gardé pour « على هامش اليوم »")
             continue
-        carte = None  # composition officielle : le texte part avec l'image des titulaires à leur place (onze.py, choix du 4 déc.)
+        carte = None  # composition officielle (une par match, controler_post) : la carte des titulaires à leur place (onze.py), sous le titre seul (9 déc.)
         if est_onze(tweet) and not motifs:
             import onze
             carte = onze.image(dossier_couv)
             if not carte and onze.attendre():
                 continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
+            if carte:  # titre seul : la carte dit tout (le texte de Claude dépassait la consigne, 705 caractères le 9 déc.)
+                tweet = tweet.strip().split("\n")[0]
+                con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
         elif est_liste(tweet) and not motifs:  # liste des convoqués : la carte maison part avec le texte (option A, 8 déc.)
             import cartes
             carte = cartes.image_liste(t["lien"], tweet, dossier_couv)  # None (liste d'un journal, page du club illisible, joueur inconnu) : texte seul
