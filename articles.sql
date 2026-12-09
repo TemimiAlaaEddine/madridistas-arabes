@@ -229,7 +229,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
-INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',2,15557,174);
+INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',3,23257,327);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16983,6 +16983,8 @@ INSERT INTO "decisions" VALUES(1398,'2026-12-09T20:01:26','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1399,'2026-12-09T20:01:26','LIVE_MATCH','https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-en-wat-doen-nathan-ngoy-en-ameen-al-dakhil-in-stuttgart~a3db4269/','HLN','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe en wat doen Nathan Ngoy en Ameen Al-Dakhil in Stuttgart?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1400,'2026-12-09T20:05:42','LIVE_MATCH','https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-nathan-ngoy-meteen-op-voorsprong-in-stuttgart~a3db4269/','HLN','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe - Nathan Ngoy meteen op voorsprong in Stuttgart',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1401,'2026-12-09T20:05:42','LIVE_MATCH','https://www.hln.be/champions-league/live-droomstart-voor-real-madrid-mbappe-scoort-na-amper-twee-minuten~a269c56c/','HLN','LIVE. Droomstart voor Real Madrid: Mbappé scoort na amper twee minuten!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1402,'2026-12-09T20:10:59','LIVE_MATCH','https://www.footmercato.net/a5731225321867329614-ligue-des-champions-le-golazo-de-kylian-mbappe-apres-90-secondes','Foot Mercato','Ligue des Champions : le golazo de Kylian Mbappé après 90 secondes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1403,'2026-12-09T20:10:59','LIVE_MATCH','https://www.hln.be/champions-league/live-twee-goals-in-vier-minuten-real-madrid-neemt-blitzstart-tegen-arsenal~a269c56c/','HLN','LIVE. Twee goals in vier minuten! Real Madrid neemt blitzstart tegen Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47314,4 +47316,6 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-aftrap-in-lon
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-en-wat-doen-nathan-ngoy-en-ameen-al-dakhil-in-stuttgart~a3db4269/','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe en wat doen Nathan Ngoy en Ameen Al-Dakhil in Stuttgart?','2026-12-09T20:01:26');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-nathan-ngoy-meteen-op-voorsprong-in-stuttgart~a3db4269/','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe - Nathan Ngoy meteen op voorsprong in Stuttgart','2026-12-09T20:05:42');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-droomstart-voor-real-madrid-mbappe-scoort-na-amper-twee-minuten~a269c56c/','LIVE. Droomstart voor Real Madrid: Mbappé scoort na amper twee minuten!','2026-12-09T20:05:42');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5731225321867329614-ligue-des-champions-le-golazo-de-kylian-mbappe-apres-90-secondes','Ligue des Champions : le golazo de Kylian Mbappé après 90 secondes','2026-12-09T20:10:59');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-twee-goals-in-vier-minuten-real-madrid-neemt-blitzstart-tegen-arsenal~a269c56c/','LIVE. Twee goals in vier minuten! Real Madrid neemt blitzstart tegen Arsenal','2026-12-09T20:10:59');
 COMMIT;
