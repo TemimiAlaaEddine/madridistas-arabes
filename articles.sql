@@ -224,7 +224,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',7,54224,837);
 INSERT INTO "appels_claude" VALUES('2026-12-09T12','sonnet',5,45103,6596);
 INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
-INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',9,84313,9285);
+INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16905,6 +16905,7 @@ INSERT INTO "decisions" VALUES(1370,'2026-12-09T15:41:19','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1371,'2026-12-09T15:41:19','PRE_MATCH_24H','https://as.com/futbol/videos/el-athletic-carga-contra-rmtv-en-un-video-durisimo-la-grandeza-no-la-dan-los-titulos-f202612-v/','AS','El Athletic carga contra RMTV en un vídeo durísimo: “La grandeza no la dan los títulos...”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1372,'2026-12-09T15:50:54','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/jude-bellingham-supera-su-hermano-jobe-en-esta-champions-3-participaciones-gol-en-5-partidos-por-ninguna-jugador-dortmund_347706_102.html','Defensa Central','Jude Bellingham supera a su hermano Jobe en esta Champions: 3 participaciones de gol en 5 partidos por ninguna del jugador del Dortmund','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bellingham en champions','12211');
 INSERT INTO "decisions" VALUES(1373,'2026-12-09T15:50:54','PRE_MATCH_24H','https://as.com/futbol/champions/el-cruce-de-caminos-de-suker-hay-tanta-calidad-en-el-madrid-y-el-arsenal-f202612-n/','AS','El cruce de caminos de Suker: “Hay tanta calidad en el Madrid y el Arsenal...”','info',1,1,1,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Arsenal)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1374,'2026-12-09T15:55:50','PRE_MATCH_24H','https://as.com/futbol/el-athletic-responde-al-real-madrid-por-sus-quejas-arbitrales-f202612-n/','AS','El Athletic responde al Real Madrid por sus quejas arbitrales',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47124,4 +47125,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/09/duro-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-athletic-carga-contra-rmtv-en-un-video-durisimo-la-grandeza-no-la-dan-los-titulos-f202612-v/','El Athletic carga contra RMTV en un vídeo durísimo: “La grandeza no la dan los títulos...”','2026-12-09T15:41:19');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jude-bellingham-supera-su-hermano-jobe-en-esta-champions-3-participaciones-gol-en-5-partidos-por-ninguna-jugador-dortmund_347706_102.html','Jude Bellingham supera a su hermano Jobe en esta Champions: 3 participaciones de gol en 5 partidos por ninguna del jugador del Dortmund','2026-12-09T15:50:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/el-cruce-de-caminos-de-suker-hay-tanta-calidad-en-el-madrid-y-el-arsenal-f202612-n/','El cruce de caminos de Suker: “Hay tanta calidad en el Madrid y el Arsenal...”','2026-12-09T15:51:22');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-athletic-responde-al-real-madrid-por-sus-quejas-arbitrales-f202612-n/','El Athletic responde al Real Madrid por sus quejas arbitrales','2026-12-09T15:55:50');
 COMMIT;
