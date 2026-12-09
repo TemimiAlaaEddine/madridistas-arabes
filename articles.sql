@@ -230,7 +230,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
-INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',8,85121,9425);
+INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',9,93052,9429);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17027,6 +17027,8 @@ INSERT INTO "decisions" VALUES(1421,'2026-12-09T21:20:54','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1422,'2026-12-09T21:20:54','LIVE_MATCH','https://www.hln.be/champions-league/live-real-madrid-bijna-op-2-5-diomande-treft-de-paal~a269c56c/','HLN','LIVE. Real Madrid bijna op 2-5: Diomande treft de paal!',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1423,'2026-12-09T21:31:18','LIVE_MATCH','https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/','Trivela','Mbappé supera recorde de Messi na Champions League ao brilhar contra o Arsenal','info',1,1,3,2,1,3,'PUBLISH','urgent pendant le match','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1424,'2026-12-09T21:31:18','LIVE_MATCH','https://www.hln.be/champions-league/multilive-daar-is-romelu-lukaku-kan-hij-fenerbahce-nog-voorbij-lask-schieten~a3db4269/','HLN','MULTILIVE. Daar is Romelu Lukaku! Kan hij Fenerbahçe nog voorbij LASK schieten?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1425,'2026-12-09T21:35:34','LIVE_MATCH','https://www.hln.be/champions-league/multilive-romelu-lukaku-en-fenerbahce-opnieuw-op-voorsprong-tegen-lask-mason-greenwood-duwt-de-1-2-eenvoudig-binnen~a3db4269/','HLN','MULTILIVE. Romelu Lukaku en Fenerbahçe opnieuw op voorsprong tegen LASK: Mason Greenwood duwt de 1-2 eenvoudig binnen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1426,'2026-12-09T21:35:34','LIVE_MATCH','https://www.hln.be/champions-league/live-tzolis-wringt-schietkans-de-nek-om-kan-arsenal-nog-terugknokken-tegen-real~a269c56c/','HLN','LIVE. Tzolis wringt schietkans de nek om, kan Arsenal nog terugknokken tegen Real?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47428,4 +47430,6 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-real-madrid-b
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/haaland-alucina-golazo-mbappe-irreal.html','Haaland alucina con el golazo de Mbappé: "Irreal"','2026-12-09T21:21:16');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-daar-is-romelu-lukaku-kan-hij-fenerbahce-nog-voorbij-lask-schieten~a3db4269/','MULTILIVE. Daar is Romelu Lukaku! Kan hij Fenerbahçe nog voorbij LASK schieten?','2026-12-09T21:31:18');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/','Mbappé supera recorde de Messi na Champions League ao brilhar contra o Arsenal','2026-12-09T21:31:48');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-romelu-lukaku-en-fenerbahce-opnieuw-op-voorsprong-tegen-lask-mason-greenwood-duwt-de-1-2-eenvoudig-binnen~a3db4269/','MULTILIVE. Romelu Lukaku en Fenerbahçe opnieuw op voorsprong tegen LASK: Mason Greenwood duwt de 1-2 eenvoudig binnen','2026-12-09T21:35:34');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-tzolis-wringt-schietkans-de-nek-om-kan-arsenal-nog-terugknokken-tegen-real~a269c56c/','LIVE. Tzolis wringt schietkans de nek om, kan Arsenal nog terugknokken tegen Real?','2026-12-09T21:35:34');
 COMMIT;
