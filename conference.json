@@ -696,11 +696,17 @@
   "phase": "avant",
   "journal": null,
   "debut": "2026-12-09T06:21:56",
-  "directs": [],
-  "vus": [],
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/08/6b1827a7020dbf8b21f8e984-directo.html",
+   "https://as.com/futbol/champions/rueda-de-prensa-de-mourinho-y-cucurella-previa-al-arsenal-en-directo-f202612-d/"
+  ],
+  "vus": [
+   "https://as.com/futbol/perder-la-final-de-champions-me-dejo-muy-tocado-f202612-n/"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-09T06:42:43"
  }
 ]
