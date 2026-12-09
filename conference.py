@@ -153,17 +153,21 @@ def lire_direct(url, lire=None):
     return entrees_direct(page)
 
 
-def photos_direct(page, depuis, orateur=""):
-    """Photo d'un tweet (règle du 8 déc.) : photos de la séance postées dans le direct écrit d'AS dont la légende nomme
-    l'orateur, les plus récentes d'abord ; sinon l'image principale de la page ; sinon rien (jamais un autre orateur)."""
-    nom = (plat(orateur).split() or [None])[-1]  # « José Mourinho » -> « mourinho »
+def photos_page(page, depuis, orateur):
+    """Photos d'un tweet, prises dans la page d'où vient sa réponse (direct d'AS ou de Marca, direct du match, article ;
+    règle du 9 déc.) : photos de la séance postées dans un direct d'AS dont la légende nomme l'orateur, les plus récentes
+    d'abord ; sinon l'image principale de la page si sa légende le nomme ; sinon rien (jamais un autre orateur)."""
+    from generer_site import nom_cle, photo_principale
+    nom = nom_cle(orateur)  # « José Mourinho » -> « mourinho »
+    if not (nom and page):
+        return []
     photos = [html.unescape(u) for _, ms, bloc in UNITE.findall(page)
               if datetime.fromtimestamp(int(ms) / 1000, timezone.utc).replace(tzinfo=None) >= depuis
               for img, u in PHOTO.findall(bloc.split('<div class="ev-foo')[0])
-              if nom and nom in plat(html.unescape((re.search(r'alt="([^"]*)"', img) or [0, ""])[1]))]
-    if not photos and page:
-        from generer_site import photo_principale
-        photos = [photo_principale(page)[0]]
+              if nom in plat(html.unescape((re.search(r'alt="([^"]*)"', img) or [0, ""])[1]))]
+    if not photos:
+        image, legende = photo_principale(page)
+        photos = [image] if nom in plat(legende) else []
     return [u for u in dict.fromkeys(reversed(photos)) if u]
 
 
@@ -522,7 +526,11 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
     from commun import lire_page_secours
     from generer_site import texte_complet
     lire = lire or lire_page_secours
-    texte_article = texte_article or (lambda url: texte_complet({"lien": url, "texte_flux": "", "type": "conference"}))
+
+    def lire_article(url):  # page gardée dans PAGES : la photo du tweet y est prise
+        PAGES[url] = lire(url)
+        return texte_complet({"lien": url, "texte_flux": "", "type": "conference"}, brut=PAGES[url])
+    texte_article = texte_article or lire_article
     horloge = horloge or maintenant
     if publier:  # conference.json à jour (une session précédente de la même conférence a pu publier)
         subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=60, cwd=BASE)
@@ -638,11 +646,10 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
             print(f"{horloge():%H:%M:%S} doublon écarté ({m[3]}) : {rep['reponse'][:80]}")
             return False
         texte = traduire(rep)
-        pages_as = [PAGES.get(u, "") for u, j in directs.items() if j == "AS"]
+        photos = photos_page(PAGES.get(m[4], ""), debut - FRAIS, rep.get("orateur") or "")
         if not registre and not session.get("annonce"):  # tweet de début de la conférence (demande du 1er déc.)
             session["annonce"] = True
-            poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), [p for pg in pages_as for p in photos_direct(pg, debut - FRAIS)][:1])
-        photos = [p for pg in pages_as for p in photos_direct(pg, debut - FRAIS, rep.get("orateur") or "")]
+            poster("بداية المؤتمر", tweet_de_fin(horloge(), mot="بداية"), photos[:1])
         post = poster(f"مؤتمر {rep.get('question', '')[:60]}", texte, photos[len(registre) % len(photos):][:1] if photos else [])
         entree = {"cle": cle_reponse(rep["reponse"]), "orateur": rep.get("orateur") or "", "question": rep.get("question") or "",
                   "reponse": rep["reponse"][:3000], "tweet": texte, "origine": m[3], "journal": m[5], "url": m[4],

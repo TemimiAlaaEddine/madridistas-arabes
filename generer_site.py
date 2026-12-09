@@ -125,10 +125,11 @@ def noter_mur(lien):
         con.close()
 
 
-def texte_complet(it, une_fois=None):
+def texte_complet(it, une_fois=None, brut=None):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion). `une_fois` : règle de
-    relecture par Bright Data (commun.lire_page_secours) ; par défaut, toujours pour une conférence, une fois pour un article."""
+    relecture par Bright Data (commun.lire_page_secours) ; par défaut, toujours pour une conférence, une fois pour un article.
+    `brut` : page déjà lue par l'appelant (direct de conférence, qui en garde la photo)."""
     # extrait d'un direct (conférence, interview d'après-match) : la page est tout le direct ; sans texte (article de la
     # conférence lié depuis le direct de Marca, 6 déc.), la page est lue comme un article
     if (it.get("recap") or it.get("extrait")) and it.get("texte_flux"):
@@ -137,7 +138,8 @@ def texte_complet(it, une_fois=None):
     try:
         # page refusée : relue par Bright Data ; une conférence toujours (après le PSV, 24 nov., AS refusait la sienne et Claude
         # n'a vu que le titre), un autre article une seule fois (relu à chaque passage tant qu'il est refusé : a_reessayer)
-        brut = lire_page_secours(it["lien"], une_fois=it.get("type") != "conference" if une_fois is None else une_fois)
+        if brut is None:
+            brut = lire_page_secours(it["lien"], une_fois=it.get("type") != "conference" if une_fois is None else une_fois)
         p = Paragraphes()
         p.feed(brut)
         page = "\n".join(p.texte())

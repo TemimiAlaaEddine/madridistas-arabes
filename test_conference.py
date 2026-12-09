@@ -432,8 +432,8 @@ with tempfile.TemporaryDirectory() as _arch:
         c.ARCHIVE = vrai_archive
 print("OK pages archivées")
 
-# photo des tweets (balisage réel du 8 déc., Arsenal) : photo de l'orateur postée dans le direct, sinon image principale
-# de la page, jamais un autre orateur, ni avatar de rédacteur, ni vignette d'article lié
+# photo des tweets (balisage réel du 8 déc., Arsenal), prise dans la page de la réponse : photo de l'orateur postée dans le
+# direct, sinon image principale si sa légende le nomme ; jamais un autre orateur, ni avatar, ni vignette d'article lié
 _unite = '<div id="%s" data-sort-time="1796749493000" class="ev-unit">%s</div>'
 _page = ('<meta property="og:image" content="https://img.asmedia.epimg.net/resizer/v2/U346.jpg?auth=3&amp;width=1472">'
          + _unite % ("a" * 32, '<figure><img alt="Cucurella" src="https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"></figure>')
@@ -442,10 +442,15 @@ _page = ('<meta property="og:image" content="https://img.asmedia.epimg.net/resiz
                      '<div class="ev-au"><figure class="ev-au-photo"><img class="ev-au-img" '
                      'src="https://img.asmedia.epimg.net/resizer/v2/VR4M.jpeg?auth=2" alt="Pablo Montaño"></figure></div>'))
 _jour, _og = datetime(2026, 12, 8), ["https://img.asmedia.epimg.net/resizer/v2/U346.jpg?auth=3&width=1472"]
-assert c.photos_direct(_page, _jour, "Marc Cucurella") == ["https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"]
-assert c.photos_direct(_page, _jour, "José Mourinho") == _og, c.photos_direct(_page, _jour, "José Mourinho")
-assert c.photos_direct(_page, _jour) == _og
-assert c.photos_direct("", _jour, "José Mourinho") == []
+assert c.photos_page(_page, _jour, "Marc Cucurella") == ["https://asmedia.epimg.net/les/20261208/x/photo_720.jpeg"]
+assert c.photos_page(_page, _jour, "José Mourinho") == [], "image principale sans légende : orateur inconnu"
+assert c.photos_page(_page, _jour, "") == []
+assert c.photos_page("", _jour, "José Mourinho") == []
+# article (AS, 9 déc.) : image principale dont la légende d'agence nomme l'orateur ; un autre orateur n'en a pas
+_article = ('<meta property="og:image" content="https://img.asmedia.epimg.net/resizer/v2/M7.jpg?auth=4">'
+            '<img src="https://img.asmedia.epimg.net/resizer/v2/M7.jpg?auth=4" alt="Real Madrid coach Jose Mourinho reacts">')
+assert c.photos_page(_article, _jour, "José Mourinho") == ["https://img.asmedia.epimg.net/resizer/v2/M7.jpg?auth=4"]
+assert c.photos_page(_article, _jour, "Kylian Mbappé") == []
 print("OK photos du direct")
 
 # tweet de conférence (Cucurella, 8 déc.) : brouillon + remarque du modèle + 2e copie -> refusé (retenté puis raté) ; tweet propre gardé
