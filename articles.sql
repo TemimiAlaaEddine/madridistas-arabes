@@ -229,6 +229,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
+INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',1,7787,4);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16978,6 +16979,8 @@ INSERT INTO "decisions" VALUES(1394,'2026-12-09T19:25:43','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1395,'2026-12-09T19:31:09','PRE_MATCH_24H','https://www.footmercato.net/a2065729999070799795-laurent-blanc-revele-enfin-le-contenu-de-sa-discussion-avec-cristiano-ronaldo','Foot Mercato','Laurent Blanc révèle enfin le contenu de sa discussion avec Cristiano Ronaldo !','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(1396,'2026-12-09T19:40:58','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/real-madrid-arsenal-comentarios-valoraciones.html','Marca','El uno a uno del Real Madrid ante el Arsenal: comentarios y valoraciones','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 5/10','garde',5,'camavinga en champions','01121');
 INSERT INTO "decisions" VALUES(1397,'2026-12-09T19:40:58','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-arsenal-real-madrid-jornada-champions-20261209184945-di.html','ABC','Estadísticas del Arsenal - Real Madrid de la jornada 6 de la Champions',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1398,'2026-12-09T20:01:26','LIVE_MATCH','https://www.hln.be/champions-league/live-aftrap-in-londen-pakt-real-madrid-18-op-18-in-clash-tegen-arsenal~a269c56c/','HLN','LIVE. Aftrap in Londen! Pakt Real Madrid 18 op 18 in clash tegen Arsenal?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1399,'2026-12-09T20:01:26','LIVE_MATCH','https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-en-wat-doen-nathan-ngoy-en-ameen-al-dakhil-in-stuttgart~a3db4269/','HLN','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe en wat doen Nathan Ngoy en Ameen Al-Dakhil in Stuttgart?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47305,4 +47308,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Compos-stut
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2065729999070799795-laurent-blanc-revele-enfin-le-contenu-de-sa-discussion-avec-cristiano-ronaldo','Laurent Blanc révèle enfin le contenu de sa discussion avec Cristiano Ronaldo !','2026-12-09T19:31:32');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/real-madrid-arsenal-comentarios-valoraciones.html','El uno a uno del Real Madrid ante el Arsenal: comentarios y valoraciones','2026-12-09T19:40:58');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-arsenal-real-madrid-jornada-champions-20261209184945-di.html','Estadísticas del Arsenal - Real Madrid de la jornada 6 de la Champions','2026-12-09T19:40:58');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-aftrap-in-londen-pakt-real-madrid-18-op-18-in-clash-tegen-arsenal~a269c56c/','LIVE. Aftrap in Londen! Pakt Real Madrid 18 op 18 in clash tegen Arsenal?','2026-12-09T20:01:26');
+INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-kan-romelu-lukaku-als-bankzitter-belangrijk-zijn-bij-fenerbahce-en-wat-doen-nathan-ngoy-en-ameen-al-dakhil-in-stuttgart~a3db4269/','MULTILIVE. Kan Romelu Lukaku als bankzitter belangrijk zijn bij Fenerbahçe en wat doen Nathan Ngoy en Ameen Al-Dakhil in Stuttgart?','2026-12-09T20:01:26');
 COMMIT;
