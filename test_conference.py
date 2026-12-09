@@ -358,7 +358,10 @@ try:
             (2, "info", "El País", "p1", "📰 خبر | الباييس | y"),
             (3, "conference", "AS", "a1", "💬 بعد المباراة | مورينيو: «z»"),
             (4, "conference", "Marca", "https://www.marca.com/futbol/arsenal/arteta", "🗣️ آرسنال | أرتيتا: «w»"),
-            (5, "conference", "AS", URL_AS + "#rueda-de-prensa", "🎙️ مؤتمر مورينيو | المؤتمر كاملاً")):
+            (5, "conference", "AS", URL_AS + "#rueda-de-prensa", "🎙️ مؤتمر مورينيو | المؤتمر كاملاً"),
+            # 9 déc. : la même conférence racontée par un autre média (le Guardian, classé « info ») ; l'adversaire part
+            (6, "info", "The Guardian", "g1", "🎙️ مؤتمر مورينيو | أبرز التصريحات: «v»"),
+            (7, "conference", "Foot Mercato", "f1", "🎙️ مؤتمر أرتيتا | «u»")):
         con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))
         con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-12-08T18:00:00')", (i, tw))
     envois = []
@@ -374,14 +377,16 @@ try:
         c.ETAT.write_text(json.dumps([_s]), encoding="utf-8")
         t.vers_typefully(con, {}, None)
         st = {r[0]: (r[1], r[2]) for r in con.execute("SELECT article_id, typefully, statut FROM posts")}
-        assert st[1] == ("sans", "bloqué : conférence : publiée par le direct"), st[1]
+        assert st[1] == st[6] == ("sans", "bloqué : conférence : publiée par le direct"), (st[1], st[6])
         assert st[2][0] is None and st[4] == (None, "a_envoyer"), "nouvelle et adversaire retenus, jamais écartés"
         assert st[3][0] == "1" and st[5][0] == "1", "après-match (zone mixte) et récapitulatif partent"
         c.maintenant = lambda: datetime(2026, 12, 8, 18, 40)  # 29 min après la dernière réponse
         t.vers_typefully(con, {}, None)
-        assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 3, 4, 5}, "parties après"
+        assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 3, 4, 5, 7}, "parties après"
     finally:
         (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image) = vrais_t
+    assert c.orateurs_couverts(datetime(2026, 12, 8, 20)) == {"مورينيو"}
+    assert c.orateurs_couverts(datetime(2026, 12, 9, 7)) == set(), "plus de 12 h : une autre conférence"
     print("OK passage principal")
 finally:
     (calendrier.FICHIER, calendrier.lire_direct, calendrier.direct_actif, c.ETAT, c.declarations, c.appeler_claude,

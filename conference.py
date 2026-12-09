@@ -229,6 +229,15 @@ def en_direct(utc=None):
                if r.get("publiee"))
 
 
+def orateurs_couverts(utc=None):
+    """Noms arabes des orateurs dont le direct a publié une réponse il y a moins de 12 h : un article de n'importe quel
+    média sur leur conférence redit ce que le direct a publié (9 déc. : récaps du Guardian et de Managing Madrid après
+    celui d'AS, la règle ne regardait que Marca et AS)."""
+    utc = utc or maintenant()
+    return set(orateurs([r["tweet"] for s in lire_etat()[-5:] for r in s.get("reponses", [])
+                         if r.get("publiee") and r.get("tweet") and utc - datetime.fromisoformat(r["publiee"]) < VIEUX_DIRECT]))
+
+
 def tweets_recents(utc=None):
     """Tweets des sessions des 6 dernières heures : le passage principal s'en sert pour ses doublons."""
     utc = utc or maintenant()

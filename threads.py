@@ -993,9 +993,6 @@ def orateur(tweet):
     return re.sub(r"[^\w\s]", "", m[0]).replace("مؤتمر", "").strip() if m else ""
 
 
-DIRECT = ("Marca", "AS")  # conférence en direct : chaque article de ces journaux (une déclaration forte) devient un tweet
-
-
 def medias_thread(t, couvertures, dossier_couv):
     """Identifiants Typefully des photos de l'article source (à remplacer dans Typefully avant la publication), sinon de sa
     couverture. Une photo refusée est passée ; les autres erreurs remontent à l'envoi du thread."""
@@ -1055,6 +1052,7 @@ def vers_typefully(con, couvertures, dossier_couv):
     retenir = opinions_retenues()
     quota_bas = quota_typefully_bas()
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
+    couverts = conference.orateurs_couverts()
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
                          " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweet, reponse = t["tweet"], t["reponse"]
@@ -1066,7 +1064,9 @@ def vers_typefully(con, couvertures, dossier_couv):
         # conférence du Real seulement : « 🎙️ » ou l'entraîneur nommé ; l'adversaire (« 🗣️ ريال سوسيداد », Matarazzo, 1er déc.)
         # et les déclarations d'après-match (télé, zone mixte : « 💬 بعد المباراة ») partent comme des nouvelles
         du_real = est_conference(tweet) or CONFIG.get("entraineur", "mourinho") in plat(f"{t['titre_original'] if 'titre_original' in t.keys() else ''} {t['lien']}")
-        if conf and du_real and t["journal"] in DIRECT and not recap and not est_apres_match(tweet):
+        # couverte par le direct, quel que soit le média : un orateur du direct nommé en 1re ligne (« مؤتمر مورينيو وكوكوريا »)
+        couverte = any(n in tweet.strip().split("\n")[0] for n in couverts)
+        if conf and du_real and couverte and not recap and not est_apres_match(tweet):
             print(f"  Typefully : article {t['article_id']} écarté (conférence : publiée par le direct)")
             ecarter(con, t["article_id"], "conférence : publiée par le direct")
             continue
