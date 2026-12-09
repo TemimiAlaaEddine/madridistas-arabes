@@ -219,7 +219,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T06','sonnet',7,53395,4516);
 INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',9,73783,6034);
 INSERT INTO "appels_claude" VALUES('2026-12-09T08','sonnet',7,63404,7198);
 INSERT INTO "appels_claude" VALUES('2026-12-09T09','sonnet',6,46861,3927);
-INSERT INTO "appels_claude" VALUES('2026-12-09T10','sonnet',1,6400,101);
+INSERT INTO "appels_claude" VALUES('2026-12-09T10','sonnet',2,12853,105);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16814,6 +16814,7 @@ INSERT INTO "decisions" VALUES(1340,'2026-12-09T09:20:46','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1341,'2026-12-09T09:40:47','PRE_MATCH_24H','https://www.lagalerna.com/que-no-se-enteren-los-ingleses/','La Galerna','Que no se enteren los ingleses','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 9/10','garde',9,'city, barça et fair-play financier','21222');
 INSERT INTO "decisions" VALUES(1342,'2026-12-09T09:55:38','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261209/aniversario-diciembre-decisivo-calendario-depor-cerrar/1003744487481_0.html','El Español','Del 120 aniversario a un diciembre decisivo: así es el calendario del Dépor para cerrar 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1343,'2026-12-09T10:01:29','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-es-equipo-menos-corre-champions-8-kilometros-por-debajo-arsenal_347682_102.html','Defensa Central','El Real Madrid es el equipo que menos corre de la Champions, 8 kilómetros por debajo del Arsenal','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'dépense physique champions','12221');
+INSERT INTO "decisions" VALUES(1344,'2026-12-09T10:05:43','PRE_MATCH_24H','https://trivela.com.br/europa/champions-league/brasileiros-titulos-liga-dos-campeoes-lista/','Trivela','Quantos brasileiros já foram campeões da Champions League?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46888,4 +46889,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/09/el-bar
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/que-no-se-enteren-los-ingleses/','Que no se enteren los ingleses','2026-12-09T09:40:47');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261209/aniversario-diciembre-decisivo-calendario-depor-cerrar/1003744487481_0.html','Del 120 aniversario a un diciembre decisivo: así es el calendario del Dépor para cerrar 2026','2026-12-09T09:55:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-es-equipo-menos-corre-champions-8-kilometros-por-debajo-arsenal_347682_102.html','El Real Madrid es el equipo que menos corre de la Champions, 8 kilómetros por debajo del Arsenal','2026-12-09T10:01:29');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/brasileiros-titulos-liga-dos-campeoes-lista/','Quantos brasileiros já foram campeões da Champions League?','2026-12-09T10:05:43');
 COMMIT;
