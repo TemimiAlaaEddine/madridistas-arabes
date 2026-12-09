@@ -228,7 +228,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',10,91033,9289);
 INSERT INTO "appels_claude" VALUES('2026-12-09T16','sonnet',4,35624,3592);
 INSERT INTO "appels_claude" VALUES('2026-12-09T17','sonnet',2,22653,3520);
 INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
-INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',2,23146,3197);
+INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',5,48768,6743);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15468,6 +15468,15 @@ INSERT INTO "articles" VALUES(1394,'2026-12-09T15:35:00','actus','مبابي ي�
 وكشفت «آس» أن فينيسيوس يبدأ المباراة بديلًا، تاركًا الجهة اليسرى لديوماندي. أما مبابي فيعود إلى التشكيلة بعدما غاب عن الأساسية أمام أتلتيك بلباو بسبب إزعاج عضلي. وبحسب الصحيفة، فقد تدرّب يوم الثلاثاء بشكل طبيعي وبمعنويات عالية، وكان أساسيًا في المباريات العشرين السابقة، ولم يغب إلا عن 14 دقيقة.
 
 ويعود كوناتي بعد أسبوع من الغياب بسبب إجهاد في عضلة الساق اليمنى، ليكون إلى جانب هاوسن في قلب الدفاع. وتحافظ الثنائية تشواميني وكامافينغا على مكانها في الوسط، فيما يشغل أردا غولر الجهة اليمنى. وتذكّر «آس» بأن أرسنال كان يحلم بضم فينيسيوس، قبل أن يجدد عقده مع ريال مدريد لست سنوات.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-arsenal-09-12-2026','Once inicial del Real Madrid contra el Arsenal','info','["mbappe", "vinicius", "konate", "diomande", "guler"]','','','','مبابي يعود إلى التشكيلة الأساسية أمام أرسنال، وفينيسيوس يبدأ من دكة البدلاء، وديوماندي في الجهة اليسرى.','[]','{"fr": "Composition officielle face à Arsenal : Mbappé titulaire, Vinicius sur le banc", "en": "Official XI vs Arsenal: Mbappé starts, Vinicius on the bench", "es": "Once oficial ante el Arsenal: Mbappé vuelve y Vinicius, al banquillo"}','https://assets.realmadrid.com/is/image/realmadrid/ND-04-PREVIAS-ALEGRIA-BELLINGHAM-DIOMANDE_DB30590?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1395,'2026-12-09T19:00:00','actus','كاد فالفيردي يرتدي قميص أرسنال وهو في السادسة عشرة','ست ليالٍ في لندن وعرض بثلاثة ملايين دولار ورفض من بينارول. هكذا ضاع فالفيردي من أرسنال قبل أن يختار ريال مدريد.','تدرّب فيدي فالفيردي مع أرسنال وهو في السادسة عشرة، وكاد يوقّع للنادي اللندني، كما يروي موقع «تريفيلا» قبل مواجهة الفريقين في دوري أبطال أوروبا يوم الأربعاء.
+
+بدأت القصة مع فرانسيس كاخيغاو، كشّاف عمل 22 عامًا إلى جانب أرسين فينغر. رأى الكشّاف اللاعب في فئات بينارول الشبابية وعمره 15 عامًا، فوضعه أرسنال على رأس أولوياته. وفي يناير 2015 دعاه النادي إلى لندن، فسافر مع شقيقه بابلو ومع بابلو توريس، المسؤول في بينارول. قضى فالفيردي ستة أيام تدرّب خلالها مع الفريق الأول ومع فريق تحت 23 سنة، وأعجبت نتائج فحوصه البدنية الإنجليز.
+
+وافق فينغر، وتوجّه ريتشارد لو إلى الأوروغواي بعرض قيمته ثلاثة ملايين دولار، لكنّ بينارول رفضه وفضّل الانتظار حتى بطولة أمريكا الجنوبية تحت 17 سنة. سجّل فالفيردي سبعة أهداف في البطولة بالباراغواي، فدخل ريال مدريد وبرشلونة ومانشستر سيتي السباق. ونقل التقرير عن توريس، في حديثه إلى «آس»، أن العروض كانت متقاربة، وأن عائلة اللاعب ووكلاءه رأوا في ريال مدريد أفضل طريق. ودفع النادي الملكي نحو ضعف العرض الأول لأرسنال.
+
+وفي «ذا بلايرز تريبيون» قال فالفيردي إنه لم يرتح خلال الرحلة، وإنه لم يكن يريد بالضرورة مغادرة بلده والابتعاد عن أسرته في تلك السن.
+
+بقي اللاعب في بينارول حتى بلغ سن الرشد، ووصل إلى إسبانيا عام 2016 ليلعب مع كاستيا. ثم أُعير إلى ديبورتيفو لاكورونيا، وعاد إلى مدريد عام 2018. ظهر مع الفريق الأول في أكتوبر من العام نفسه أمام فيكتوريا بلزن في دوري الأبطال. وهو اليوم قائد الفريق ولاعب متعدد المهام.','Guilherme Ramos','غيليرمي راموس','Trivela','br','https://trivela.com.br/europa/champions-league/valverde-treinar-time-principal-arsenal-virar-idolo-do-real-madrid/','Como Valverde foi de treinar com titulares do Arsenal aos 16 a virar ídolo do Real Madrid','info','["valverde"]','','','','تدرّب فالفيردي مع أرسنال وهو في السادسة عشرة، لكنّ ريال مدريد دفع نحو ضعف عرض الإنجليز وحسم الصفقة','[{"valeur": "3 ملايين دولار", "libelle": "عرض أرسنال الأول لبينارول"}, {"valeur": "6", "libelle": "أيام تدريب في لندن"}, {"valeur": "7", "libelle": "أهداف في بطولة تحت 17"}]','{"fr": "Valverde a failli signer à Arsenal à 16 ans avant de choisir le Real Madrid", "en": "Valverde almost joined Arsenal at 16 before choosing Real Madrid", "es": "Valverde estuvo cerca de fichar por el Arsenal a los 16 años antes de elegir al Real Madrid"}','https://trivela.com.br/thumbor/1Y5XEK5ssK5ew6drNSEBjUV4kso=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F11%2Fvalverde.jpg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -16952,6 +16961,9 @@ INSERT INTO "decisions" VALUES(1385,'2026-12-09T19:01:29','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1386,'2026-12-09T19:01:29','PRE_MATCH_24H','https://www.footmercato.net/a5580756068392727908-arsenal-real-madrid-les-compositions-officielles','Foot Mercato','Arsenal - Real Madrid : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1387,'2026-12-09T19:01:29','PRE_MATCH_24H','https://www.hln.be/champions-league/multilive-21u-romelu-lukaku-valt-opnieuw-naast-de-ploeg-bij-fenerbahce-nathan-ngoy-en-ameen-al-dakhil-starten-in-stuttgart~a3db4269/','HLN','MULTILIVE (21u). Romelu Lukaku valt opnieuw naast de ploeg bij Fenerbahçe, Nathan Ngoy en Ameen Al-Dakhil starten in Stuttgart',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1388,'2026-12-09T19:01:29','PRE_MATCH_24H','https://www.hln.be/champions-league/live-arsenal-met-christos-tzolis-aan-de-aftrap-vinicius-junior-begint-op-de-bank-bij-real~a269c56c/','HLN','LIVE. Arsenal met Christos Tzolis aan de aftrap, Vinicius Junior begint op de bank bij Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1389,'2026-12-09T19:06:02','PRE_MATCH_24H','https://as.com/futbol/seleccion/los-secretos-de-la-segunda-estrella-vamos-a-ganar-el-p-mundial-f202612-n/','AS','Los secretos de la segunda estrella: “Vamos a ganar el p... Mundial”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(1390,'2026-12-09T19:06:02','PRE_MATCH_24H','https://trivela.com.br/europa/champions-league/valverde-treinar-time-principal-arsenal-virar-idolo-do-real-madrid/','Trivela','Como Valverde foi de treinar com titulares do Arsenal aos 16 a virar ídolo do Real Madrid','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1391,'2026-12-09T19:06:02','PRE_MATCH_24H','https://as.com/futbol/champions/polemica-analisis-y-reacciones-del-arsenal-real-madrid-de-champions-league-f202612-d/','AS','Polémica, análisis y reacciones del Arsenal - Real Madrid de Champions League',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18117,6 +18129,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b196d62a3d5994b458b2f3a','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b19757b3a8bcfc4cfb9f62a','https://twitter.com/ElMadridistAlaa/status/2130688034475561164','2026-12-09T15:36:29');
 INSERT INTO "liens_x" VALUES('buffer:6b1978fca8fc8e54a0579fb3','https://twitter.com/ElMadridistAlaa/status/2130691795814096896','2026-12-09T15:51:26');
 INSERT INTO "liens_x" VALUES('12537688','https://x.com/ElMadridistAlaa/status/2130710319945388477','2026-12-09T17:05:01.971Z');
+INSERT INTO "liens_x" VALUES('12540680','https://x.com/ElMadridistAlaa/status/2130741030316294550','2026-12-09T19:07:03.874Z');
+INSERT INTO "liens_x" VALUES('12540683','https://x.com/ElMadridistAlaa/status/2130741048859336902','2026-12-09T19:07:08.381Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19064,6 +19078,7 @@ INSERT INTO "page_facebook" VALUES(1390,'2026-12-09T15:51:30','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1391,'2026-12-09T16:06:22','1443899325477551_122121303801544862');
 INSERT INTO "page_facebook" VALUES(1393,'2026-12-09T18:51:28','1443899325477551_122121363195544862');
 INSERT INTO "page_facebook" VALUES(1394,'2026-12-09T19:01:59','1443899325477551_122121365259544862');
+INSERT INTO "page_facebook" VALUES(1395,'2026-12-09T19:07:11','1443899325477551_122121366297544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43541,7 +43556,7 @@ INSERT INTO "posts" VALUES(1393,'📋 التشكيلة الرسمية أمام �
 
 يتصدر ريال مدريد الترتيب بـ15 نقطة بعد خمسة انتصارات في خمس مباريات، لكنه لم يهزم آرسنال يومًا في مباراة رسمية: ثلاث هزائم وتعادل واحد في أربع مواجهات.
 
-#آرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'a_envoyer','2026-12-09T18:51:22',NULL,NULL);
+#آرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T18:51:22','12540680','2026-12-09T19:07:02');
 INSERT INTO "posts" VALUES(1394,'📋 التشكيلة الرسمية أمام أرسنال
 
 مبابي يعود إلى التشكيلة الأساسية، وفينيسيوس يبدأ من دكة البدلاء.
@@ -43552,7 +43567,18 @@ INSERT INTO "posts" VALUES(1394,'📋 التشكيلة الرسمية أمام �
 
 وبحسب آس، غاب مبابي عن الأساسية أمام أتلتيك بلباو بسبب إزعاج عضلي، لكنه تدرّب بشكل طبيعي يوم الثلاثاء. أما كوناتي فعاد بعد إجهاد في عضلة الساق اليمنى.
 
-#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'a_envoyer','2026-12-09T19:01:53',NULL,NULL);
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T19:01:53','12540683','2026-12-09T19:07:07');
+INSERT INTO "posts" VALUES(1395,'📰 خبر | تريفيلا | فالفيردي تدرّب مع أرسنال وهو في السادسة عشرة
+
+قضى ستة أيام في لندن عام 2015، وكاد يوقّع للنادي قبل أن يدخل ريال مدريد السباق.
+
+دعاه أرسنال في يناير 2015، فتدرّب مع الفريق الأول ومع فريق تحت 23 سنة. ثم قدّم ريتشارد لو عرضًا بثلاثة ملايين دولار لبينارول، فرفضه النادي الأوروغوياني وفضّل انتظار بطولة أمريكا الجنوبية تحت 17 سنة.
+
+سجّل فالفيردي سبعة أهداف في البطولة، فدخل ريال مدريد وبرشلونة ومانشستر سيتي السباق. وبحسب بابلو توريس، مسؤول بينارول، رأت عائلة اللاعب ووكلاؤه أن ريال مدريد يقدّم أفضل طريق، ودفع النادي نحو ضعف عرض أرسنال.
+
+وفي «ذا بلايرز تريبيون» قال فالفيردي إنه لم يرتح خلال الرحلة، وإنه لم يكن يريد بالضرورة مغادرة بلده وهو في السادسة عشرة.
+
+#فالفيردي #ريال_مدريد',NULL,'regroupé','2026-12-09T19:06:29','regroupé','2026-12-09T19:07:07');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47242,4 +47268,7 @@ INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/multilive-21u-rome
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/live-arsenal-met-christos-tzolis-aan-de-aftrap-vinicius-junior-begint-op-de-bank-bij-real~a269c56c/','LIVE. Arsenal met Christos Tzolis aan de aftrap, Vinicius Junior begint op de bank bij Real','2026-12-09T19:01:29');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/alineacion-confirmada-del-real-madrid-contra-el-arsenal-en-la-champions-league-f202612-n/','Alineación confirmada del Real Madrid contra el Arsenal en la Champions League','2026-12-09T19:01:53');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-arsenal-09-12-2026','Once inicial del Real Madrid contra el Arsenal','2026-12-09T19:01:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/polemica-analisis-y-reacciones-del-arsenal-real-madrid-de-champions-league-f202612-d/','Polémica, análisis y reacciones del Arsenal - Real Madrid de Champions League','2026-12-09T19:06:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/seleccion/los-secretos-de-la-segunda-estrella-vamos-a-ganar-el-p-mundial-f202612-n/','Los secretos de la segunda estrella: “Vamos a ganar el p... Mundial”','2026-12-09T19:06:29');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/valverde-treinar-time-principal-arsenal-virar-idolo-do-real-madrid/','Como Valverde foi de treinar com titulares do Arsenal aos 16 a virar ídolo do Real Madrid','2026-12-09T19:06:29');
 COMMIT;
