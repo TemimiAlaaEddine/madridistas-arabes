@@ -27,5 +27,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-08",
+  "ordre": [
+   {
+    "lien": "https://www.managingmadrid.com/kiyans-observations/113852/the-arsenal-challenge-plus-nine-other-real-madrid-observations",
+    "journal": "Managing Madrid",
+    "titre": "The Arsenal Challenge, Plus Nine Other Real Madrid Observations",
+    "score": 7,
+    "grille": "12121",
+    "publiee": false
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-poner-vinicius-en-banda-derecha-delantero-centro-antes-mandarle-banquillo_347625_102.html",
+    "journal": "Defensa Central",
+    "titre": "Mourinho prefiere poner a Vinicius en la banda derecha y de delantero centro antes que mandarle al banquillo",
+    "score": 7,
+    "grille": "11122",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/08/mourinho-fabrica-escondite.html",
+    "journal": "Marca",
+    "titre": "Mourinho se fabrica un escondite",
+    "score": 7,
+    "grille": "20122",
+    "publiee": true
+   }
+  ]
  }
 ]
