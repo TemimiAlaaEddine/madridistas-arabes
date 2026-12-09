@@ -220,7 +220,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T07','sonnet',9,73783,6034);
 INSERT INTO "appels_claude" VALUES('2026-12-09T08','sonnet',7,63404,7198);
 INSERT INTO "appels_claude" VALUES('2026-12-09T09','sonnet',6,46861,3927);
 INSERT INTO "appels_claude" VALUES('2026-12-09T10','sonnet',6,47631,4768);
-INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',5,41307,624);
+INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',6,47791,740);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16834,6 +16834,7 @@ INSERT INTO "decisions" VALUES(1349,'2026-12-09T11:10:46','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1350,'2026-12-09T11:15:55','PRE_MATCH_24H','https://www.vi.nl/video/kraker-in-de-cl-arsenal-mist-creativiteit-real-kan-toeslaan-in-de-omschakeling','Voetbal International','Kraker in de CL: Arsenal mist creativiteit, Real kan toeslaan in de omschakeling','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'défi tactique arsenal','11121');
 INSERT INTO "decisions" VALUES(1351,'2026-12-09T11:31:11','PRE_MATCH_24H','https://www.footmercato.net/a9040191308919208336-le-real-madrid-se-paie-arsenal','Foot Mercato','Le Real Madrid se paie Arsenal','info',2,1,3,3,1,3,'PUBLISH','information (importance 2, intérêt 3)','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(1352,'2026-12-09T11:31:11','PRE_MATCH_24H','https://www.hln.be/champions-league/mbappe-ben-je-oke-spelersbus-van-real-madrid-knalt-tegen-muurtje-en-veroorzaakt-even-chaos-in-londense-straten~a269c56c/','HLN','“Mbappé, ben je oké?”: spelersbus van Real Madrid knalt tegen muurtje en veroorzaakt even chaos in Londense straten',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1353,'2026-12-09T11:35:41','PRE_MATCH_24H','https://www.managingmadrid.com/general/116448/sweet-chin-music-dec-9th-2026','Managing Madrid','Sweet Chin Music | Dec 9th, 2026','opinion',0,1,1,1,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'real madrid contre arsenal','00110');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -46933,4 +46934,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/valver
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/kraker-in-de-cl-arsenal-mist-creativiteit-real-kan-toeslaan-in-de-omschakeling','Kraker in de CL: Arsenal mist creativiteit, Real kan toeslaan in de omschakeling','2026-12-09T11:15:55');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/mbappe-ben-je-oke-spelersbus-van-real-madrid-knalt-tegen-muurtje-en-veroorzaakt-even-chaos-in-londense-straten~a269c56c/','“Mbappé, ben je oké?”: spelersbus van Real Madrid knalt tegen muurtje en veroorzaakt even chaos in Londense straten','2026-12-09T11:31:11');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9040191308919208336-le-real-madrid-se-paie-arsenal','Le Real Madrid se paie Arsenal','2026-12-09T11:31:16');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/general/116448/sweet-chin-music-dec-9th-2026','Sweet Chin Music | Dec 9th, 2026','2026-12-09T11:35:41');
 COMMIT;
