@@ -1493,6 +1493,12 @@ assert g.a_reessayer(_s) and g.a_reessayer({**_s, "publie": (commun.maintenant()
 assert not g.a_reessayer({**_s, "publie": (commun.maintenant() - timedelta(hours=9)).isoformat(timespec="seconds")})
 assert not g.a_reessayer({**_s, "titre": "Último entrenamiento antes del partido contra el Athletic Club"})
 assert not g.a_reessayer({**_s, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x"})  # pas une séance
+# vrai titre mais galerie en cours de remplissage (8 déc. : 3 photos tweetées sur 11) : relue tant que modifiée depuis < 30 min
+_vrai = {**_s, "titre": "Último entrenamiento antes de viajar a Londres"}
+assert g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=10)})
+assert not g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=40)})
+assert not g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=10),
+                          "publie": (commun.maintenant() - timedelta(hours=9)).isoformat(timespec="seconds")})  # 8 h : publiée
 # conférence sur le site du club : page créée avant et complétée pendant ; attend d'être longue et stable depuis 15 min
 _conf = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026",
          "texte": "x" * 6000, "publie": recent, "modifie": commun.maintenant() - timedelta(minutes=20)}
