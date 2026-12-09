@@ -231,7 +231,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T18','sonnet',4,36513,3282);
 INSERT INTO "appels_claude" VALUES('2026-12-09T19','sonnet',10,91567,10061);
 INSERT INTO "appels_claude" VALUES('2026-12-09T20','sonnet',12,106964,4114);
 INSERT INTO "appels_claude" VALUES('2026-12-09T21','sonnet',12,125803,13279);
-INSERT INTO "appels_claude" VALUES('2026-12-09T22','sonnet',4,50887,13181);
+INSERT INTO "appels_claude" VALUES('2026-12-09T22','sonnet',6,77819,20235);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -15529,6 +15529,23 @@ INSERT INTO "articles" VALUES(1404,'2026-12-09T22:01:06','actus','فالفيرد
 وسُئل هل ستُحتسب له تمريرة حاسمة في الهدف الثالث، فأجاب: «ما فعله كيليان لا يستحق أن يُسمّى تمريرة حاسمة». وأضاف أنه سعيد بأداء مبابي وبقدرته على التسجيل.
 
 وعن الدوري، قال إن الفريق سيواصل العمل بأقصى طاقته، كما قال المدرب، وأكد: «سنقاتل حتى النهاية».','','','Marca','es','https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-8593','Valverde: "Salir concentrados, mentalizados de que el partido iba a ser difícil, nos pusimos por delante y fue todo más fácil. También éramos conscientes de que','info','["valverde", "mbappe"]','','','','قال فالفيردي إن التقدم في النتيجة جعل كل شيء أسهل وإن الفريق سيقاتل في الدوري حتى النهاية','[]','{"fr": "Valverde après Arsenal : « Une fois devant, tout est devenu plus facile »", "en": "Valverde after Arsenal: \"Once we scored, everything became easier\"", "es": "Valverde tras el Arsenal: «Al ponernos por delante todo fue más fácil»"}','','[]');
+INSERT INTO "articles" VALUES(1405,'2026-12-09T22:15:46','actus','كوناتي: «المدرب دخل غرفة الملابس وقال: لا تعليق»','بعد الفوز على أرسنال في لندن، تحدّث المدافع الفرنسي عن بداية الفريق وعن ما قاله مورينيو للاعبين بعد صافرة النهاية.','فاز ريال مدريد على أرسنال 4-2 في لندن مساء الأربعاء، وضمن بذلك مقعده في دور الـ16 من دوري أبطال أوروبا، ليكون أول فريق يحجز تأهله، بحسب «فوت ميركاتو».
+
+وتحدّث المدافع إبراهيما كوناتي لقناة «كانال بلوس» بعد اللقاء. قال إن الفريق دخل المباراة بشكل ممتاز، خصوصًا مع هدفي مبابي الرائعين، وإن اللاعبين دافعوا معًا طوال المباراة بروح جماعية. وأضاف أن المدرب مورينيو دخل غرفة الملابس وقال لهم: «لا تعليق».
+
+وعن أهداف الفريق في المسابقة، قال كوناتي إن الطموح هو إنهاء مرحلة الدوري ضمن المركزين الأولين. وأشار إلى أنه وصل إلى النادي حديثًا، ولا يرى فروقًا كبيرة مع الموسمين الماضيين، لكنه يعتقد أن الفريق تحسّن. ووصف مباراة اليوم بأنها خطوة مهمة.','Maxime Barbaud','ماكسيم باربو','Foot Mercato','fr','https://www.footmercato.net/a7968914330715962257-ligue-des-champions-real-madrid-la-reaction-dibrahima-konate','Ligue des Champions, Real Madrid : la réaction d’Ibrahima Konaté','info','["konate", "mourinho", "mbappe"]','','','','ريال مدريد يفوز 4-2 على أرسنال ويحجز أول بطاقة تأهل إلى دور الـ16، وكوناتي يتحدث عن روح الفريق','[]','{"fr": "Konaté : « Le coach est rentré au vestiaire et a dit : no comment »", "en": "Konaté: \"The coach came into the dressing room and said: no comment\"", "es": "Konaté: «El míster entró al vestuario y dijo: sin comentarios»"}','https://assets-fr.imgfoot.com/media/cache/1200x675/konateespanyol.jpg','[]');
+INSERT INTO "articles" VALUES(1406,'2026-12-09T22:19:18','actus','بيلينغهام: «طبّقنا خطة المدرب حرفيًا» أمام أرسنال','قال لاعب الوسط الإنجليزي بعد المباراة إن الفريق أراد إنهاء مرحلة الدوري في مركز متقدم، وكشف كيف تعامل مع استحواذ أرسنال.','تحدّث جود بيلينغهام لقناة «تي إن تي سبورتس» بعد فوز ريال مدريد على أرسنال في لندن، بحسب «ماركا».
+
+وصف اللاعب المباراة بأنها مهمة جدًا، وقال إن الفريق يريد إنهاء ترتيب المرحلة في أعلى مركز ممكن، ليلعب مباريات الإياب على أرضه كلما أمكن في الأدوار الإقصائية. وأضاف مازحًا أن ما شاهده قبل اللقاء هو ركلات دكلان رايس الحرة فقط، ولذلك أراد الفريق الفوز للردّ على ذلك.
+
+وعن الأداء، أقرّ بأن أرسنال امتلك الكرة كثيرًا، لكنه كان أمام كتلة ريال مدريد في منطقة مريحة نسبيًا. وأشار إلى قوة وسط أرسنال وجودة تحريكه للكرة، لكنّ الفريق بقي متماسكًا وأجبر الخصم على اللعب من الأطراف. وختم بأن المدرب وضع خطة ممتازة نفّذها اللاعبون حرفيًا.','','','Marca','es','https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-19669','Bellingham: "Partido importantísimo para nosotros. Queremos terminar lo más arriba posible en la clasificación. Queremos jugar los partidos de vuelta en casa siem','info','["bellingham", "mourinho"]','','','','بيلينغهام: بقينا متماسكين وأجبرنا أرسنال على اللعب من الأطراف، ونفّذنا خطة المدرب حرفيًا','[]','{"fr": "Bellingham : « Nous avons suivi le plan du coach à la lettre »", "en": "Bellingham: \"We followed the coach''s game plan to the letter\"", "es": "Bellingham: «Seguimos el plan del entrenador al pie de la letra»"}','','[]');
+INSERT INTO "articles" VALUES(1407,'2026-12-09T22:14:50','actus','رئيس أتلتيك بيلباو يوضح سبب فيديوه الموجّه لتلفزيون ريال مدريد','بعد الفوز 5-0 على رايو فاليكانو، شرح خون أوريارتي دوافع النادي، وقال إن الأمر ردّ على فيديو الملكي وليس بحثًا عن الجدل.','ظهر خون أوريارتي، رئيس أتلتيك بيلباو، أمام الصحافة بعد فوز فريقه 5-0 على رايو فاليكانو في ملعب بايكانو، بحسب «كادينا سير». وجاءت المباراة المؤجلة بسبب احتجاجات جماهير رايو على رئيس النادي.
+
+وشرح أوريارتي سبب نشر النادي فيديو ينتقد تغطية «ريال مدريد تي في» بعد مباراة الأحد في سان ماميس. وكانت قناة النادي الملكي قد هاجمت التحكيم، وتحدثت عن كثرة أخطاء أتلتيك مقارنة بما فعله في زيارته إلى كامب نو.
+
+قال الرئيس إن الفيديو ردّ على ما نشره ريال مدريد، وإن موقف النادي ثابت: دعم الحكّام واحترامهم. ولا يرى في ما فعله الملكي قلة احترام، بل رأيًا يعبّر عن استياء من التحكيم. لكنه اعتبر أن اختيار صور قليلة قد يوجّه رأي الجماهير.
+
+وأضاف أن النادي لا يريد أن يكون ناطقًا باسم أحد، ولا يبحث عن الجدل، وأن أتلتيك لا يمكن التشكيك فيه، وهو نادٍ عمره أكثر من 125 عامًا.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/09/uriarte-tras-el-video-del-athletic-contra-el-video-de-real-madrid-tv-no-se-puede-dudar-de-un-club-con-mas-de-125-anos-de-historia-cadena-ser/','Uriarte, tras el vídeo del Athletic contra el vídeo de Real Madrid TV: "No se puede dudar de un club con más de 125 años de historia"','info','[]','','','','أوريارتي: ردّنا على فيديو ريال مدريد لا يعني قلة احترام، لكننا ندعو لاحترام الحكّام','[{"valeur": "5-0", "libelle": "فوز أتلتيك على رايو فاليكانو"}, {"valeur": "125", "libelle": "عامًا من تاريخ أتلتيك بيلباو"}]','{"fr": "Uriarte explique la vidéo de l''Athletic contre Real Madrid TV", "en": "Athletic president Uriarte explains the club''s video aimed at Real Madrid TV", "es": "Uriarte explica el vídeo del Athletic contra Real Madrid TV"}','https://cadenaser.com/resizer/v2/AEY7W5K3JNF4HHCBDT6EAKX42Q.jpg?auth=6b92cb0df2feb93967c5459f1f43240589b1fa1ea6bc6e636b36ba7f0e1c02af&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html','2026-12-09T04:41:02','{"cle": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "titre": "El nuevo Madrid de Mourinho, ante su gran test europeo contra el Arsenal", "resume": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-09/el-nuevo-madrid-de-mourinho-antes-su-gran-test-europeo-contra-el-arsenal.html", "auteur": "David Álvarez", "texte_flux": "El equipo blanco visita el campo donde hace año y medio empezó con un 3-0 el hundimiento que se llevó por delante a Ancelotti y desde el que no han ganado ni un título", "image": "https://imagenes.elpais.com/resizer/v2/KPR54K2IYRO3PENAXNRHDDKGMY.jpg?auth=46e23551e99da958bc21cc76fc49a89c9b66044a485b1d25678c15ca8653951a", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "défi tactique arsenal"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html','2026-12-09T05:20:54','{"cle": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "titre": "El Real Madrid marca el doble de goles que el Arsenal en Champions, pero los gunners encajan la mitad", "resume": "El Real Madrid y el Arsenal pondrán a prueba dos modelos muy diferentes", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/real-madrid-marca-doble-goles-arsenal-en-champions-pero-gunners-encajan-mitad_347675_102.html", "auteur": "Diego Mengual", "texte_flux": "El Madrid suma 18 goles a favor y 8 en contra, el Arsenal 9 a favor y 4 en contra. 11 puntos el Arsenal y 15 el Madrid en esta Champions hay algo por lo que siento una envidia tremenda hacia él. Son siete años en el Arsenal frente a cinco meses en el Real Madrid. Mañana sobre el césped veremos un proyecto de siete años de trabajo fantástico de Arteta contra otro de cinco mese", "image": "https://defensacentral.com/uploads/s1/52/07/34/5/arteta-mourinho-madrid-futbol_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-09T05:15:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "efficacité offensive arsenal"}}');
@@ -17082,6 +17099,11 @@ INSERT INTO "decisions" VALUES(1453,'2026-12-09T22:10:59','LIVE_MATCH','https://
 INSERT INTO "decisions" VALUES(1454,'2026-12-09T22:10:59','LIVE_MATCH','https://trivela.com.br/europa/champions-league/real-madrid-vence-arsenal-melhor-cenario/','Trivela','Arsenal cede melhor cenário ao Real Madrid, que vence e aumenta pressão nos ingleses',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1455,'2026-12-09T22:10:59','LIVE_MATCH','https://www.footmercato.net/a2426250168791035837-ligue-des-champions-les-premieres-equipes-qualifiees','Foot Mercato','Ligue des Champions : les premières équipes qualifiées',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1456,'2026-12-09T22:10:59','LIVE_MATCH','https://www.elmundo.es/deportes/futbol/champions-league/2026/12/09/6b19c884fdddffd7458b4579.html','El Mundo','El Madrid levanta la bandera de su historia y arrasa al Arsenal por tierra, mar y aire',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1457,'2026-12-09T22:21:08','LIVE_MATCH','https://as.com/futbol/fotorrelato/partidazo-y-victoria-del-real-madrid-ante-el-arsenal-en-londres-f202612-f/','AS','Partidazo y victoria del Real Madrid ante el Arsenal en Londres','info',2,1,3,3,1,2,'PUBLISH','urgent pendant le match','garde',8,NULL,NULL);
+INSERT INTO "decisions" VALUES(1458,'2026-12-09T22:21:08','LIVE_MATCH','https://www.footmercato.net/a7968914330715962257-ligue-des-champions-real-madrid-la-reaction-dibrahima-konate','Foot Mercato','Ligue des Champions, Real Madrid : la réaction d’Ibrahima Konaté','info',1,1,2,1,1,3,'IGNORE','attend la fin du match','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1459,'2026-12-09T22:21:08','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/09/uriarte-tras-el-video-del-athletic-contra-el-video-de-real-madrid-tv-no-se-puede-dudar-de-un-club-con-mas-de-125-anos-de-historia-cadena-ser/','Cadena SER','Uriarte, tras el vídeo del Athletic contra el vídeo de Real Madrid TV: "No se puede dudar de un club con más de 125 años de historia"','info',1,2,2,1,1,2,'IGNORE','attend la fin du match','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1460,'2026-12-09T22:21:08','LIVE_MATCH','https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-19669','Marca','Bellingham: "Partido importantísimo para nosotros. Queremos terminar lo más arriba posible en la clasificación. Queremos jugar los partidos de vuelta en casa siem','info',1,1,2,2,1,2,'PUBLISH','déclaration d''un joueur après le match','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1461,'2026-12-09T22:21:08','LIVE_MATCH','https://as.com/futbol/champions/arsenal-real-madrid-hoy-en-directo-partido-de-champions-league-ultima-hora-en-el-emirates-en-vivo-f202612-d/?joueur#f5cf88a0d78d3113bd7c37ad6aba670d','AS','Valverde: ¿Qué destaca de este partido? "Al final, salir concentrados, mentalizados en que sería muy difícil. Salimos bien, concentrados y cuando te adelantas, ','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','déclaration d''un joueur après le match','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -17218,6 +17240,7 @@ INSERT INTO "faits" VALUES(110,1391,'2026-12-09T16:06:17','Le 9 décembre 2026, 
 INSERT INTO "faits" VALUES(111,1400,'2026-12-09T21:31:48','Kylian Mbappé devient le premier joueur à marquer 78 buts en Ligue des champions avant 28 ans, dépassant Messi (77), lors d''Arsenal-Real Madrid le 9 décembre 2026.');
 INSERT INTO "faits" VALUES(112,1400,'2026-12-09T21:31:48','Avec ses deux buts à Londres, Mbappé atteint 108 buts en 125 matchs avec le Real Madrid (9 décembre 2026).');
 INSERT INTO "faits" VALUES(113,1402,'2026-12-09T22:12:06','Mourinho a dirigé son 200e match avec le Real Madrid, contre Arsenal en Ligue des champions : 146 victoires, 29 nuls, 25 défaites.');
+INSERT INTO "faits" VALUES(114,1405,'2026-12-09T22:21:55','Le 9 décembre 2026, le Real Madrid bat Arsenal 4-2 à Londres et se qualifie pour les huitièmes de finale de la Ligue des champions.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -18258,6 +18281,9 @@ INSERT INTO "liens_x" VALUES('buffer:6b19ce81839d816e7e3b29c6','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b19d23703c5bc798ebd22b9','https://twitter.com/ElMadridistAlaa/status/2130787609370579041','2026-12-09T22:12:09');
 INSERT INTO "liens_x" VALUES('buffer:6b19d23a03c5bc798ebd22bd','https://twitter.com/ElMadridistAlaa/status/2130787617968930987','2026-12-09T22:12:11');
 INSERT INTO "liens_x" VALUES('buffer:6b19d23b7e596080c98b5dec','https://twitter.com/ElMadridistAlaa/status/2130787621144019261','2026-12-09T22:12:12');
+INSERT INTO "liens_x" VALUES('buffer:6b19d48403c5bc798ebdd161','https://twitter.com/ElMadridistAlaa/status/2130790078779654151','2026-12-09T22:21:58');
+INSERT INTO "liens_x" VALUES('buffer:6b19d48703c5bc798ebdd250','https://twitter.com/ElMadridistAlaa/status/2130790085930934330','2026-12-09T22:22:00');
+INSERT INTO "liens_x" VALUES('buffer:6b19d488658bb36a5f6a940b','https://twitter.com/ElMadridistAlaa/status/2130790097847033908','2026-12-09T22:22:03');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -19215,6 +19241,9 @@ INSERT INTO "page_facebook" VALUES(1401,'2026-12-09T21:56:24','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1402,'2026-12-09T22:12:17','1443899325477551_122121402729544862');
 INSERT INTO "page_facebook" VALUES(1403,'2026-12-09T22:12:26','1443899325477551_122121402849544862');
 INSERT INTO "page_facebook" VALUES(1404,'2026-12-09T22:12:33','1443899325477551_122121402969544862');
+INSERT INTO "page_facebook" VALUES(1405,'2026-12-09T22:22:06','1443899325477551_122121405531544862');
+INSERT INTO "page_facebook" VALUES(1406,'2026-12-09T22:22:15','1443899325477551_122121405609544862');
+INSERT INTO "page_facebook" VALUES(1407,'2026-12-09T22:22:19','1443899325477551_122121405669544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -43821,6 +43850,43 @@ INSERT INTO "posts" VALUES(1404,'💬 بعد المباراة | فالفيردي
 «نواصل القتال، كما قال المدرب، ونعمل بأقصى طاقتنا. سنقاتل حتى النهاية».
 
 #أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'immédiat','2026-12-09T22:12:06','buffer:6b19d23b7e596080c98b5dec','2026-12-09T22:12:12');
+INSERT INTO "posts" VALUES(1405,'💬 بعد المباراة | كوناتي: «المدرب دخل غرفة الملابس وقال: لا تعليق»
+
+تحدّث المدافع الفرنسي لقناة «كانال بلوس» بعد فوز ريال مدريد 4-2 على أرسنال، الذي منح الفريق أول بطاقة تأهل إلى دور الـ16.
+
+قال كوناتي: «بدأنا المباراة بشكل ممتاز، خصوصًا مع هدفي كيليان الرائعين. دافعنا معًا طوال المباراة، وكانت هناك هذه الوحدة».
+
+وعن الهدف في المسابقة قال: «هدفنا هو أن نكون ضمن المركزين الأولين».
+
+وأضاف: «وصلت للتو، ولا أرى بالضرورة فروقًا مع الموسمين الماضيين. أعتقد أن هناك تحسنًا، نعم. اليوم كانت خطوة مهمة».
+
+#كوناتي #ريال_مدريد',NULL,'immédiat','2026-12-09T22:21:55','buffer:6b19d48403c5bc798ebdd161','2026-12-09T22:21:58');
+INSERT INTO "posts" VALUES(1406,'💬 بعد المباراة | بيلينغهام: «نفّذنا خطة المدرب حرفيًا»
+
+تحدّث لاعب وسط ريال مدريد لقناة «تي إن تي سبورتس» بعد الفوز على أرسنال في لندن، عن أهمية المباراة وعن كيفية مواجهة استحواذ الخصم.
+
+قال بيلينغهام: «مباراة مهمة جدًا لنا. نريد إنهاء الترتيب في أعلى مركز ممكن. نريد لعب مباريات الإياب على أرضنا كلما أمكن في الأدوار الإقصائية».
+
+وأضاف مازحًا: «الشيء الوحيد الذي شاهدته قبل المباراة هو ركلات دكلان الحرة، لذلك أردنا الفوز للردّ على ذلك».
+
+وعن الأداء قال: «امتلك أرسنال الكرة كثيرًا، لكنه كان أمام كتلتنا في منطقة مريحة نسبيًا. لديهم وسط قوي جدًا ويحرّكون الكرة بشكل ممتاز. لكننا بقينا متماسكين وأجبرناهم على اللعب من الأطراف».
+
+وعن خطة المباراة قال: «وضع المدرب خطة لعب رائعة ونفّذناها حرفيًا».
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-09T22:21:55','buffer:6b19d48703c5bc798ebdd250','2026-12-09T22:22:00');
+INSERT INTO "posts" VALUES(1407,'🗣️ أتلتيك بيلباو | أوريارتي: «لا يمكن التشكيك في نادٍ عمره أكثر من 125 عامًا»
+
+تحدّث رئيس أتلتيك بعد فوز فريقه 5-0 على رايو فاليكانو، وشرح سبب نشر النادي فيديو ردّ فيه على تغطية «ريال مدريد تي في» لمباراة الأحد.
+
+قال أوريارتي إن الفيديو ردّ على ما نشره ريال مدريد بعد المباراة، وإن موقف أتلتيك ثابت: «علينا جميعًا أن ندعم الحكّام. الأساس هو الاحترام».
+
+وعن سؤال هل هو قلة احترام من ريال مدريد أو قناته، قال: «لا أعتقد أنها قلة احترام. هم أبدوا رأيهم، وهو أنهم غير راضين جدًا عن التحكيم».
+
+وأضاف أن اختيار صور قليلة فقط قد يؤثر كثيرًا في رأي الجماهير، وأن النادي لا يريد أن يكون ناطقًا باسم أحد: «نريد الدفاع عن مصالح أتلتيك».
+
+وقال أيضًا: «لا نرغب في البحث عن الجدل، رغم أن الإعلام ينجذب إلى ذلك».
+
+#ريال_مدريد',NULL,'immédiat','2026-12-09T22:21:55','buffer:6b19d488658bb36a5f6a940b','2026-12-09T22:22:03');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47585,4 +47651,9 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/cero-minutos-vinicius-emirates.html','Cero minutos para Vinicius en el Emirates','2026-12-09T22:12:06');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-8593','Valverde: "Salir concentrados, mentalizados de que el partido iba a ser difícil, nos pusimos por delante y fue todo más fácil. También éramos conscientes de que','2026-12-09T22:12:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/real-madrid/cual-es-el-proximo-partido-del-real-madrid-en-champions-rival-cuando-es-y-horario-de-la-jornada-7-f202612-n/','¿Cuál es el próximo partido del Real Madrid en Champions? Rival, cuándo es y horario de la jornada 7','2026-12-09T22:12:06');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/partidazo-y-victoria-del-real-madrid-ante-el-arsenal-en-londres-f202612-f/','Partidazo y victoria del Real Madrid ante el Arsenal en Londres','2026-12-09T22:21:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7968914330715962257-ligue-des-champions-real-madrid-la-reaction-dibrahima-konate','Ligue des Champions, Real Madrid : la réaction d’Ibrahima Konaté','2026-12-09T22:21:55');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/09/uriarte-tras-el-video-del-athletic-contra-el-video-de-real-madrid-tv-no-se-puede-dudar-de-un-club-con-mas-de-125-anos-de-historia-cadena-ser/','Uriarte, tras el vídeo del Athletic contra el vídeo de Real Madrid TV: "No se puede dudar de un club con más de 125 años de historia"','2026-12-09T22:21:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/arsenal-r-madrid/2026/12/09/01_0103_20261209_3_186-directo.html?joueur#link-19669','Bellingham: "Partido importantísimo para nosotros. Queremos terminar lo más arriba posible en la clasificación. Queremos jugar los partidos de vuelta en casa siem','2026-12-09T22:21:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/arsenal-real-madrid-hoy-en-directo-partido-de-champions-league-ultima-hora-en-el-emirates-en-vivo-f202612-d/?joueur#f5cf88a0d78d3113bd7c37ad6aba670d','Valverde: ¿Qué destaca de este partido? "Al final, salir concentrados, mentalizados en que sería muy difícil. Salimos bien, concentrados y cuando te adelantas, ','2026-12-09T22:21:55');
 COMMIT;
