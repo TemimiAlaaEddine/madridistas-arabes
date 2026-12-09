@@ -224,7 +224,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T11','sonnet',7,54224,837);
 INSERT INTO "appels_claude" VALUES('2026-12-09T12','sonnet',5,45103,6596);
 INSERT INTO "appels_claude" VALUES('2026-12-09T13','sonnet',4,47898,5981);
 INSERT INTO "appels_claude" VALUES('2026-12-09T14','sonnet',2,21508,3443);
-INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',6,55199,5639);
+INSERT INTO "appels_claude" VALUES('2026-12-09T15','sonnet',7,62040,5749);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16895,6 +16895,8 @@ INSERT INTO "decisions" VALUES(1366,'2026-12-09T15:01:26','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1367,'2026-12-09T15:11:10','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Marca','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius et mourinho','11121');
 INSERT INTO "decisions" VALUES(1368,'2026-12-09T15:15:53','PRE_MATCH_24H','https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Foot Mercato','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1369,'2026-12-09T15:36:06','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/09/la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-el-athletic-arremete-contra-la-cruzada-del-real-madrid-con-los-arbitros-cadena-ser/','Cadena SER','"La grandeza de un club no sólo se mide por sus títulos": el Athletic arremete contra la cruzada del Real Madrid con los árbitros','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1370,'2026-12-09T15:41:19','PRE_MATCH_24H','https://www.marca.com/futbol/athletic/2026/12/09/duro-ataque-athletic-real-madrid-grandeza-mide-titulos.html','Marca','Duro ataque del Athletic al Real Madrid: "La grandeza no se mide por los títulos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1371,'2026-12-09T15:41:19','PRE_MATCH_24H','https://as.com/futbol/videos/el-athletic-carga-contra-rmtv-en-un-video-durisimo-la-grandeza-no-la-dan-los-titulos-f202612-v/','AS','El Athletic carga contra RMTV en un vídeo durísimo: “La grandeza no la dan los títulos...”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47095,4 +47097,6 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/09/vinicius-estrella-sonada-arsenal-quebradero-cabeza-madrid.html','Vinicius, de estrella soñada del Arsenal a quebradero de cabeza en el Madrid','2026-12-09T15:11:10');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8466576387146680928-bayern-munich-franck-ribery-et-arjen-robben-entrent-au-hall-of-fame','Bayern Munich : Franck Ribéry et Arjen Robben entrent au Hall of Fame','2026-12-09T15:15:53');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/09/la-grandeza-de-un-club-no-solo-se-mide-por-sus-titulos-el-athletic-arremete-contra-la-cruzada-del-real-madrid-con-los-arbitros-cadena-ser/','"La grandeza de un club no sólo se mide por sus títulos": el Athletic arremete contra la cruzada del Real Madrid con los árbitros','2026-12-09T15:36:25');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/athletic/2026/12/09/duro-ataque-athletic-real-madrid-grandeza-mide-titulos.html','Duro ataque del Athletic al Real Madrid: "La grandeza no se mide por los títulos"','2026-12-09T15:41:19');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-athletic-carga-contra-rmtv-en-un-video-durisimo-la-grandeza-no-la-dan-los-titulos-f202612-v/','El Athletic carga contra RMTV en un vídeo durísimo: “La grandeza no la dan los títulos...”','2026-12-09T15:41:19');
 COMMIT;
