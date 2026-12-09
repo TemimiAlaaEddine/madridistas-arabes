@@ -173,7 +173,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # 10. carte « Match » (avant, pendant, après) et agenda des 48 h, sur des données injectées
 import json
 c10 = sqlite3.connect(":memory:")
-c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT)")
+c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT, titre_original TEXT, texte TEXT)")
 c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
 c10.execute("CREATE TABLE decisions (lien TEXT, motif TEXT)")  # AS : adversaire repéré par le motif du tri, pas par le lien
 c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'information (importance 2, intérêt 2) · déclaration de l''adversaire (Alavés)')")
@@ -182,8 +182,12 @@ for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
         ("Marca", "https://www.marca.com/x-directo.html#link-8193", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
         ("AS", "https://as.com/matarazzo", "2026-11-28T23:00:00", "🗣️ ألافيس | «...»", "2026-11-28T23:05:00"),
-        ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "💬 بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00")], 1):
-    c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?)", (i, journal, lien, date))
+        ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "💬 بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00"),
+        # autre média (flux ordinaire) : l'entraîneur adverse compte, même mal étiqueté ; Mourinho qui nomme Alavés, non
+        ("Foot Mercato", "https://www.footmercato.net/a1-coudet", "2026-11-28T23:20:00", "🎙️ مؤتمر كوديت | «...»", "2026-11-28T23:25:00"),
+        ("Foot Mercato", "https://www.footmercato.net/a2-mourinho", "2026-11-28T23:30:00", "🗣️ مورينيو | «...»", "2026-11-28T23:35:00")], 1):
+    c10.execute("INSERT INTO articles VALUES (?, ?, ?, ?, ?, ?)", (i, journal, lien, date, "Coudet (Alavés) : ..." if "footmercato" in lien else None,
+                                                                   "victoire contre Alavés" if "footmercato" in lien else None))
     c10.execute("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, '1', ?)", (i, tweet, date, envoye))
 _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True},
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
@@ -199,7 +203,7 @@ assert _etat["Direct du match"] == ("ok", "7 tweets : 2 buts, 1 carton rouge, 1 
 assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
-assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "2 tweets")
+assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "3 tweets")
 assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse et 5 tweets joueurs en brouillon dans Typefully, à relire et publier"
 # ratés : une action, et un bouton de commande (issue préremplie) pour ce qui se relance
 _par_nom = lambda c: {x["nom"]: x for p in ("avant", "pendant", "apres") for x in c[p]}  # noqa: E731

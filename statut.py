@@ -1112,15 +1112,28 @@ def commande(texte, titre, corps=""):
     return texte, f"{GH}/issues/new?title={quote(titre)}&body={quote(corps)}"
 
 
-def envois(con, motif, debut, fin, lien=None):
-    """Tweets envoyés entre debut et fin qui commencent par motif (ou, avec lien, dont l'article a ce lien LIKE) :
-    [(heure d'envoi, journal)]. Avec lien (adversaire), aussi les articles que le tri a marqués « déclaration de l'adversaire »
-    (AS, dont les liens ne disent pas le club)."""
-    filtre = ("(a.lien LIKE ? OR a.lien IN (SELECT lien FROM decisions WHERE motif LIKE '%déclaration de l''adversaire%'))"
-              if lien else "t.tweet LIKE ?")
+def envois(con, motif, debut, fin):
+    """Tweets envoyés entre debut et fin qui commencent par motif : [(heure d'envoi, journal)]."""
     sql = (f"SELECT t.envoye, a.journal FROM posts t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES}"
-           f" AND {filtre} AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
-    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, lien or f'{motif}%', iso(debut), iso(fin))]
+           f" AND t.tweet LIKE ? AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
+    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, f'{motif}%', iso(debut), iso(fin))]
+
+
+def envois_adversaire(con, m, debut, fin):
+    """Déclarations de l'adversaire envoyées entre debut et fin : [(heure d'envoi, journal)]. Rubrique Marca de l'adversaire ou
+    motif du tri (AS, dont les liens ne disent pas le club), et toute déclaration (« 🗣️ », « 🎙️ ») d'un autre média dont l'article nomme l'adversaire et dont
+    l'orateur n'est pas du Real : Arteta par Foot Mercato (8 déc.) passait par le flux ordinaire et la régie disait « aucune »."""
+    from onze import JOUEURS_AR
+    from threads import orateur
+    rubrique = rubrique_adversaire(m)
+    club = rubrique.split("/")[-2].replace("-", " ")
+    real = set(JOUEURS_AR.values()) | {p["nom"] for p in CONFIG.get("personnes", {}).values() if p.get("nom")}
+    marque = "(a.lien LIKE ? OR a.lien IN (SELECT lien FROM decisions WHERE motif LIKE '%déclaration de l''adversaire%'))"
+    sql = (f"SELECT t.envoye, a.journal, t.tweet, {marque}, coalesce(a.titre_original, '') || ' ' || a.lien || ' ' || coalesce(a.texte, '')"
+           f" FROM posts t JOIN articles a ON a.id = t.article_id WHERE {ENVOYES} AND t.envoye >= ? AND t.envoye < ? ORDER BY t.envoye")
+    garde = lambda tw, texte: (tw.lstrip().startswith(("🗣", "🎙")) and club in plat(texte)  # noqa: E731
+                               and (qui := orateur(tw)) and qui != "بعد المباراة" and not any(n in qui for n in real))
+    return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, rubrique, iso(debut), iso(fin)) if r[3] or garde(r[2], r[4])]
 
 
 def rubrique_adversaire(m):
@@ -1173,7 +1186,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                        lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
     avant.append(etat_av)
     avant.append(recap_etape(con, "Récapitulatif d'avant-match", k - timedelta(hours=48), k, None, "avenir" if avenir else "sans"))
-    adv = envois(con, "", k - timedelta(hours=48), k, lien=rubrique_adversaire(m))
+    adv = envois_adversaire(con, m, k - timedelta(hours=48), k)
     avant.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
 
     pendant = []
@@ -1223,7 +1236,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     apres.append(recap)
     joueurs = envois(con, "💬", k, k + timedelta(hours=26))
     apres.append(etape("ok" if joueurs else "sans", "Déclarations des joueurs", pluriel(len(joueurs), "tweet") if joueurs else "aucune"))
-    adv = envois(con, "", k, k + timedelta(hours=26), lien=rubrique_adversaire(m))
+    adv = envois_adversaire(con, m, k, k + timedelta(hours=26))
     apres.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
     cle = f"{m['match']} | {m['debut'][:10]}"
     s = suivi.get(cle) or {}
