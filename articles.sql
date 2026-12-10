@@ -247,7 +247,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
 INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',7,92186,18162);
 INSERT INTO "appels_claude" VALUES('2026-12-10T14','sonnet',6,58637,3720);
 INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',8,92404,10297);
-INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',5,52138,4699);
+INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',6,60754,4703);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17605,6 +17605,7 @@ INSERT INTO "decisions" VALUES(1629,'2026-12-10T16:31:09','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1630,'2026-12-10T16:31:09','POST_MATCH_24H','https://as.com/futbol/arrasate-ensaya-con-defensa-de-cinco-f202612-n/','AS','Arrasate ensaya con defensa de cinco',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1631,'2026-12-10T16:35:43','POST_MATCH_24H','https://trivela.com.br/europa/champions-league/seis-classificados-um-eliminado-definicoes-fase-liga/','Trivela','Champions League: Real Madrid vai às oitavas, 5 clubes avançam e gigantes correm risco de queda',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1632,'2026-12-10T16:41:03','POST_MATCH_24H','https://as.com/futbol/asi-se-gesto-la-victoria-en-el-emirates-aqui-empieza-la-remontada-f202612-n/','AS','Así se gestó la victoria en el Emirates: “¡Aquí empieza la remontada...!"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1633,'2026-12-10T16:50:54','POST_MATCH_24H','https://www.footmercato.net/a8256570650317927580-jt-foot-mercato-mbappe-a-mis-tout-le-monde-daccord-apres-sa-performance','Foot Mercato','JT Foot Mercato : Mbappé a mis tout le monde d’accord après sa performance',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49137,4 +49138,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/roncero-pone
 INSERT INTO "vus" VALUES('https://as.com/futbol/arrasate-ensaya-con-defensa-de-cinco-f202612-n/','Arrasate ensaya con defensa de cinco','2026-12-10T16:31:09');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/seis-classificados-um-eliminado-definicoes-fase-liga/','Champions League: Real Madrid vai às oitavas, 5 clubes avançam e gigantes correm risco de queda','2026-12-10T16:35:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/asi-se-gesto-la-victoria-en-el-emirates-aqui-empieza-la-remontada-f202612-n/','Así se gestó la victoria en el Emirates: “¡Aquí empieza la remontada...!"','2026-12-10T16:41:03');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8256570650317927580-jt-foot-mercato-mbappe-a-mis-tout-le-monde-daccord-apres-sa-performance','JT Foot Mercato : Mbappé a mis tout le monde d’accord après sa performance','2026-12-10T16:50:54');
 COMMIT;
