@@ -246,7 +246,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',12,145217,22382);
 INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
 INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',7,92186,18162);
 INSERT INTO "appels_claude" VALUES('2026-12-10T14','sonnet',6,58637,3720);
-INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',2,33159,9022);
+INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',3,41748,9026);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17581,6 +17581,7 @@ INSERT INTO "decisions" VALUES(1616,'2026-12-10T14:35:43','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1617,'2026-12-10T14:45:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/pacojo-mourinho-ha-comprendido-antes-que-simeone-que-no-puedes-recuperar-a-tu-estrella-discola-a-costa-de-todo-tu-equipo-cadena-ser/','Cadena SER','Pacojó: "Mourinho ha comprendido antes que Simeone que no puedes recuperar a tu estrella díscola a costa de todo tu equipo"','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','21212');
 INSERT INTO "decisions" VALUES(1618,'2026-12-10T14:50:54','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/laporta-apunta-al-real-madrid-el-ataque-y-la-difamacion-es-la-manera-que-tiene-de-explicarse-cadena-ser/','Cadena SER','Laporta apunta al Real Madrid: "El ataque y la difamación es la manera que tiene de explicarse"','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1619,'2026-12-10T15:01:24','POST_MATCH_24H','https://defensacentral.com/actualidad/konate-mejora-rudiger-en-duelos-champions-jugar-ambos-315-minutos-frances-gana-100-disputas-aereas_347772_102.html','Defensa Central','Konaté mejora a Rüdiger en los duelos de Champions tras jugar ambos 315 minutos: el francés gana el 100% de las disputas aéreas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'konaté ou rüdiger','12111');
+INSERT INTO "decisions" VALUES(1620,'2026-12-10T15:15:57','POST_MATCH_24H','https://www.footmercato.net/a1464011249268108869-coupe-du-monde-u17-lespagne-elimine-le-senegal-aux-tirs-au-but-et-se-qualifie-pour-la-finale','Foot Mercato','Coupe du Monde U17 : l’Espagne élimine le Sénégal aux tirs au but et se qualifie pour la finale',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49081,4 +49082,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/se-tivesse-ganhado-seri
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/pacojo-mourinho-ha-comprendido-antes-que-simeone-que-no-puedes-recuperar-a-tu-estrella-discola-a-costa-de-todo-tu-equipo-cadena-ser/','Pacojó: "Mourinho ha comprendido antes que Simeone que no puedes recuperar a tu estrella díscola a costa de todo tu equipo"','2026-12-10T14:45:51');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/laporta-apunta-al-real-madrid-el-ataque-y-la-difamacion-es-la-manera-que-tiene-de-explicarse-cadena-ser/','Laporta apunta al Real Madrid: "El ataque y la difamación es la manera que tiene de explicarse"','2026-12-10T14:51:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/konate-mejora-rudiger-en-duelos-champions-jugar-ambos-315-minutos-frances-gana-100-disputas-aereas_347772_102.html','Konaté mejora a Rüdiger en los duelos de Champions tras jugar ambos 315 minutos: el francés gana el 100% de las disputas aéreas','2026-12-10T15:01:24');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1464011249268108869-coupe-du-monde-u17-lespagne-elimine-le-senegal-aux-tirs-au-but-et-se-qualifie-pour-la-finale','Coupe du Monde U17 : l’Espagne élimine le Sénégal aux tirs au but et se qualifie pour la finale','2026-12-10T15:15:57');
 COMMIT;
