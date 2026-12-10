@@ -246,7 +246,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',12,145217,22382);
 INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
 INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',7,92186,18162);
 INSERT INTO "appels_claude" VALUES('2026-12-10T14','sonnet',6,58637,3720);
-INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',7,76264,9921);
+INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',8,92404,10297);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -49097,4 +49097,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/arteta-
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/emirates-marca-despues-intocable-vinicius-suplente-millones-20261210162907-nt.html','El Emirates marca un antes y un después para el ya no intocable Vinicius: «Un suplente de 25 millones no es sostenible»','2026-12-10T15:40:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-supera-en-mas-5-km-h-velocidad-maxima-konsa-en-champions-3641-km-h-por-3108-km-h_347762_102.html','Mbappé supera en más de 5 km/h la velocidad máxima de Konsa en Champions: 36,41 km/h por 31,08 km/h','2026-12-10T15:50:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-lleva-22-goles-menos-barca-en-liga-pesar-dispara-2-mejor_347756_102.html','El Real Madrid lleva 22 goles menos que el Barça en Liga a pesar de que dispara un 2% mejor','2026-12-10T15:50:52');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Un-real-madrid-de-reve-kylian-mbappe-compare-a-ronaldo-la-presse-espagnole-en-extase-apres-le-succes-madrilene-a-arsenal/1749793#at_medium=RSS_feeds','Un Real Madrid « de rêve », Kylian Mbappé comparé à Ronaldo : la presse espagnole en extase après le succès madrilène à Arsenal','2026-12-10T15:55:52');
 COMMIT;
