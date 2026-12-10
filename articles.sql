@@ -254,11 +254,13 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
 INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',8,112638,8467);
 INSERT INTO "appels_claude" VALUES('2026-12-10T21','sonnet',3,58942,13204);
 INSERT INTO "appels_claude" VALUES('2026-12-10T22','sonnet',7,89397,7462);
+INSERT INTO "appels_claude" VALUES('2026-12-10T23','sonnet',4,41258,4371);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
-INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',11,22,37126,86870,2544,3.76676600000000028e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',12,24,41520,93916,2548,4.05344000000000037e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',11,22,102601,119697,39281,8.819020999999998e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',1,4,6384,5748,293,0.0265684);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17705,12 +17707,14 @@ INSERT INTO "decisions" VALUES(1650,'2026-12-10T22:20:49','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1651,'2026-12-10T22:40:51','WEEK_MODE','https://as.com/videos/euroliga/resumen-del-paris-basketball-vs-real-madrid-de-euroliga-f202612-v/','AS','Resumen del París Basketball vs. Real Madrid de Euroliga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1652,'2026-12-10T22:50:47','WEEK_MODE','https://www.footmercato.net/a807628407092271658-real-madrid-jose-mourinho-senflamme-pour-jude-bellingham','Foot Mercato','Real Madrid : José Mourinho s’enflamme pour Jude Bellingham','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1653,'2026-12-10T22:50:47','WEEK_MODE','https://www.footmercato.net/a7340955442384061492-real-madrid-les-stars-du-football-senflamment-pour-kylian-mbappe','Foot Mercato','Real Madrid : les stars du football s’enflamment pour Kylian Mbappé','info',1,0,2,1,1,3,'IGNORE','déjà publiée','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1654,'2026-12-10T23:01:23','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-cae-derrotado-en-paris-pese-23-puntos-maledon-80-75_347787_102.html','Defensa Central','El Real Madrid de Pedro Martínez cae derrotado en París pese a los 23 puntos de Maledon (80-75)',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
 INSERT INTO "divers" VALUES('2026-12-07','buffer:6b173ad542e81a2a5865cb30');
 INSERT INTO "divers" VALUES('2026-12-08','buffer:6b188c7399573674663f9a94');
 INSERT INTO "divers" VALUES('2026-12-09','buffer:6b19de15ffb6fd582ec17f94');
+INSERT INTO "divers" VALUES('2026-12-10','buffer:6b1b2f62fb84a69829ef4641');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -18988,6 +18992,9 @@ INSERT INTO "liens_x" VALUES('12569317','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12571553','https://x.com/ElMadridistAlaa/status/2131133105121739125','2026-12-10T21:05:01.816Z');
 INSERT INTO "liens_x" VALUES('12571632','https://x.com/ElMadridistAlaa/status/2131142668097102125','2026-12-10T21:43:01.764Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1b2a7d530e41ba4fde669b','https://twitter.com/ElMadridistAlaa/status/2131157269345693702','2026-12-10T22:41:03');
+INSERT INTO "liens_x" VALUES('buffer:6b1b2f4f573182298181e439','https://twitter.com/ElMadridistAlaa/status/2131162443539722377','2026-12-10T23:01:37');
+INSERT INTO "liens_x" VALUES('buffer:6b1b2f62fb84a69829ef4641','https://twitter.com/ElMadridistAlaa/status/2131162522438775192','2026-12-10T23:01:56');
+INSERT INTO "liens_x" VALUES('buffer:6b1b2f6d03cb1d9c11a462c7','https://twitter.com/ElMadridistAlaa/status/2131162574972473534','2026-12-10T23:02:08');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -45567,6 +45574,7 @@ INSERT INTO "resumes" VALUES('2026-12-06','buffer:6b15e942e73672f5f7ca7b31');
 INSERT INTO "resumes" VALUES('2026-12-07','buffer:6b173ace86b6821ba1f1c922');
 INSERT INTO "resumes" VALUES('2026-12-08','buffer:6b188c65a1d1ece0f3d44e0c');
 INSERT INTO "resumes" VALUES('2026-12-09','buffer:6b19de0a98a36609c6c925b6');
+INSERT INTO "resumes" VALUES('2026-12-10','buffer:6b1b2f4f573182298181e439');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
@@ -45626,7 +45634,7 @@ INSERT INTO "unes" VALUES('2026-12-09','marca','[{"es": "El Madrid vuelve a su p
 INSERT INTO "unes" VALUES('2026-12-09','as','[{"es": "EXAMEN DE INGLÉS. El Madrid defiende su primer puesto ante el líder de la Premier, al que nunca ganó", "ar": "امتحان إنجليزي. ريال مدريد يدافع عن صدارته أمام متصدر الدوري الإنجليزي الممتاز، الذي لم يفز عليه أبدًا", "fr": "EXAMEN D''ANGLAIS. Le Real Madrid défend sa première place face au leader de la Premier League, qu''il n''a jamais battu", "en": "ENGLISH EXAM. Madrid defend their top spot against the Premier League leaders, whom they have never beaten"}, {"es": "Mbappé es duda", "ar": "مبابي مشكوك في مشاركته", "fr": "Mbappé est incertain", "en": "Mbappé is a doubt"}, {"es": "Mourinho: «Me preocupa más la corrupción deportiva que la económica»", "ar": "مورينيو: «يقلقني الفساد الرياضي أكثر من الفساد الاقتصادي»", "fr": "Mourinho : « La corruption sportive me préoccupe plus que la corruption économique »", "en": "Mourinho: \"Sporting corruption worries me more than economic corruption\""}, {"es": "ARSENAL-R. MADRID, 21:00, Liga de Campeones", "ar": "أرسنال – ريال مدريد، الساعة 21:00، دوري أبطال أوروبا", "fr": "ARSENAL-R. MADRID, 21h00, Ligue des champions", "en": "ARSENAL-R. MADRID, 21:00, Champions League"}]','buffer:6b189595c3b2b8bca2ff066a','122121034731544862');
 INSERT INTO "unes" VALUES('2026-12-10','marca','[{"es": "¡MENUDO ARSENAL! Exhibición ofensiva de los blancos en la primera parte con un golazo de Mbappé · Asegura el Top 8 · Vinicius no jugó ni un minuto", "ar": "يا له من أرسنال! استعراض هجومي للبيض في الشوط الأول مع هدف رائع لمبابي · يضمن مكانه في المراكز الثمانية الأولى · فينيسيوس لم يلعب ولو دقيقة واحدة", "fr": "Quel Arsenal ! Démonstration offensive des Merengues en première période avec un super but de Mbappé · Ils s''assurent le Top 8 · Vinicius n''a pas joué une seule minute", "en": "What an Arsenal! Attacking exhibition from Los Blancos in the first half with a stunning goal from Mbappé · They secure a Top 8 spot · Vinicius did not play a single minute"}]','buffer:6b19e27bc48a84973963506a','122121416721544862');
 INSERT INTO "unes" VALUES('2026-12-10','as','[{"es": "DE ENSUEÑO — Triunfo espectacular del mejor Madrid en mucho tiempo que le confirma en el liderato. Doblete galáctico de Mbappé. Bellingham y Diomande, geniales (Arsenal-R. Madrid 2-4)", "ar": "حلم جميل — فوز مذهل لأفضل نسخة من ريال مدريد منذ زمن طويل يؤكد صدارته. ثنائية مجرّية لمبابي، وبيلينغهام ويان ديوماندي رائعان (أرسنال 2-4 ريال مدريد)", "fr": "De rêve — Triomphe spectaculaire du meilleur Real Madrid depuis longtemps, qui le confirme en tête. Doublé galactique de Mbappé. Bellingham et Diomande, géniaux (Arsenal-Real Madrid 2-4)", "en": "Dreamlike — Spectacular win for the best Madrid in a long time, confirming them in the lead. Galactic brace from Mbappé. Bellingham and Diomande, brilliant (Arsenal 2-4 Real Madrid)"}]','buffer:6b19e96cffb6fd582ec4bbdb','122121420567544862');
-INSERT INTO "unes" VALUES('2026-12-11','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-11','marca','[{"es": "R. MADRID: El chico para todo en Londres fue Bellingham", "ar": "ريال مدريد: بيلينغهام كان الفتى الذي يتولى كل شيء في لندن", "fr": "Real Madrid : à Londres, Bellingham a été l''homme à tout faire", "en": "Real Madrid: In London, Bellingham was the man for everything"}]','buffer:6b1b2f6d03cb1d9c11a462c7','122121767487544862');
 INSERT INTO "unes" VALUES('2026-12-11','as','[{"es": "ASOMBRO EN EUROPA: El Madrid sube en las apuestas tras su brillante triunfo ante el Arsenal", "ar": "دهشة في أوروبا: ريال مدريد يرتفع في ترشيحات المراهنات بعد فوزه اللامع على أرسنال", "fr": "STUPEUR EN EUROPE : le Real Madrid monte dans les paris après sa brillante victoire contre Arsenal", "en": "AMAZEMENT IN EUROPE: Real Madrid rise in the betting odds after their brilliant win over Arsenal"}]','buffer:6b1b2a7d530e41ba4fde669b','122121764367544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
@@ -49457,4 +49465,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/estos-son-lo
 INSERT INTO "vus" VALUES('https://as.com/videos/euroliga/resumen-del-paris-basketball-vs-real-madrid-de-euroliga-f202612-v/','Resumen del París Basketball vs. Real Madrid de Euroliga','2026-12-10T22:40:51');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a807628407092271658-real-madrid-jose-mourinho-senflamme-pour-jude-bellingham','Real Madrid : José Mourinho s’enflamme pour Jude Bellingham','2026-12-10T22:51:34');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7340955442384061492-real-madrid-les-stars-du-football-senflamment-pour-kylian-mbappe','Real Madrid : les stars du football s’enflamment pour Kylian Mbappé','2026-12-10T22:51:34');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-cae-derrotado-en-paris-pese-23-puntos-maledon-80-75_347787_102.html','El Real Madrid de Pedro Martínez cae derrotado en París pese a los 23 puntos de Maledon (80-75)','2026-12-10T23:01:23');
 COMMIT;
