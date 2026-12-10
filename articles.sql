@@ -253,10 +253,11 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',8,85308,7894);
 INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
 INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',8,112638,8467);
 INSERT INTO "appels_claude" VALUES('2026-12-10T21','sonnet',3,58942,13204);
-INSERT INTO "appels_claude" VALUES('2026-12-10T22','sonnet',2,31144,359);
+INSERT INTO "appels_claude" VALUES('2026-12-10T22','sonnet',4,54667,656);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
-INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',9,18,28338,72727,2424,0.3180178);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',10,20,32732,79718,2428,3.46465200000000028e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',10,20,91442,111375,32766,7.82344199999999823e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',1,4,6384,5748,293,0.0265684);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17690,6 +17691,7 @@ INSERT INTO "decisions" VALUES(1647,'2026-12-10T20:31:02','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1648,'2026-12-10T20:41:01','POST_MATCH_24H','https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','AS','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1649,'2026-12-10T20:50:44','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/10/6b1ae7f8e85ece6a488b4582.html','El Mundo','El nuevo ''santo'' de España: la fe, David Raya y la sangre cubana de Guille Ponce','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1650,'2026-12-10T22:20:49','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/estos-son-los-rivales-que-les-quedan-a-real-madrid-barca-atletico-betis-villarreal-real-sociedad-celta-y-getafe-en-europa-cadena-ser/','Cadena SER','Estos son los rivales que les quedan a Real Madrid, Barça, Atlético, Betis, Villarreal, Real Sociedad, Celta y Getafe en Europa','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1651,'2026-12-10T22:40:51','WEEK_MODE','https://as.com/videos/euroliga/resumen-del-paris-basketball-vs-real-madrid-de-euroliga-f202612-v/','AS','Resumen del París Basketball vs. Real Madrid de Euroliga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18971,6 +18973,7 @@ INSERT INTO "liens_x" VALUES('12569309','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12569317','https://x.com/ElMadridistAlaa/status/2131122535270154604','2026-12-10T20:23:01.778Z');
 INSERT INTO "liens_x" VALUES('12571553','https://x.com/ElMadridistAlaa/status/2131133105121739125','2026-12-10T21:05:01.816Z');
 INSERT INTO "liens_x" VALUES('12571632','https://x.com/ElMadridistAlaa/status/2131142668097102125','2026-12-10T21:43:01.764Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1b2a7d530e41ba4fde669b','https://twitter.com/ElMadridistAlaa/status/2131157269345693702','2026-12-10T22:41:03');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -45590,7 +45593,7 @@ INSERT INTO "unes" VALUES('2026-12-09','as','[{"es": "EXAMEN DE INGLÉS. El Madr
 INSERT INTO "unes" VALUES('2026-12-10','marca','[{"es": "¡MENUDO ARSENAL! Exhibición ofensiva de los blancos en la primera parte con un golazo de Mbappé · Asegura el Top 8 · Vinicius no jugó ni un minuto", "ar": "يا له من أرسنال! استعراض هجومي للبيض في الشوط الأول مع هدف رائع لمبابي · يضمن مكانه في المراكز الثمانية الأولى · فينيسيوس لم يلعب ولو دقيقة واحدة", "fr": "Quel Arsenal ! Démonstration offensive des Merengues en première période avec un super but de Mbappé · Ils s''assurent le Top 8 · Vinicius n''a pas joué une seule minute", "en": "What an Arsenal! Attacking exhibition from Los Blancos in the first half with a stunning goal from Mbappé · They secure a Top 8 spot · Vinicius did not play a single minute"}]','buffer:6b19e27bc48a84973963506a','122121416721544862');
 INSERT INTO "unes" VALUES('2026-12-10','as','[{"es": "DE ENSUEÑO — Triunfo espectacular del mejor Madrid en mucho tiempo que le confirma en el liderato. Doblete galáctico de Mbappé. Bellingham y Diomande, geniales (Arsenal-R. Madrid 2-4)", "ar": "حلم جميل — فوز مذهل لأفضل نسخة من ريال مدريد منذ زمن طويل يؤكد صدارته. ثنائية مجرّية لمبابي، وبيلينغهام ويان ديوماندي رائعان (أرسنال 2-4 ريال مدريد)", "fr": "De rêve — Triomphe spectaculaire du meilleur Real Madrid depuis longtemps, qui le confirme en tête. Doublé galactique de Mbappé. Bellingham et Diomande, géniaux (Arsenal-Real Madrid 2-4)", "en": "Dreamlike — Spectacular win for the best Madrid in a long time, confirming them in the lead. Galactic brace from Mbappé. Bellingham and Diomande, brilliant (Arsenal 2-4 Real Madrid)"}]','buffer:6b19e96cffb6fd582ec4bbdb','122121420567544862');
 INSERT INTO "unes" VALUES('2026-12-11','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-11','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-11','as','[{"es": "ASOMBRO EN EUROPA: El Madrid sube en las apuestas tras su brillante triunfo ante el Arsenal", "ar": "دهشة في أوروبا: ريال مدريد يرتفع في ترشيحات المراهنات بعد فوزه اللامع على أرسنال", "fr": "STUPEUR EN EUROPE : le Real Madrid monte dans les paris après sa brillante victoire contre Arsenal", "en": "AMAZEMENT IN EUROPE: Real Madrid rise in the betting odds after their brilliant win over Arsenal"}]','buffer:6b1b2a7d530e41ba4fde669b','122121764367544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
@@ -49417,4 +49420,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/10/6b1a
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','2026-12-10T21:16:10');
 INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/staat-thibaut-courtois-onder-de-lat-in-tweeluik-tegen-duitsland-we-zullen-zien-welke-keuze-de-bondscoach-maakt~accc4375/','Staat Thibaut Courtois onder de lat in tweeluik tegen Duitsland? “We zullen zien welke keuze de bondscoach maakt”','2026-12-10T21:45:54');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/estos-son-los-rivales-que-les-quedan-a-real-madrid-barca-atletico-betis-villarreal-real-sociedad-celta-y-getafe-en-europa-cadena-ser/','Estos son los rivales que les quedan a Real Madrid, Barça, Atlético, Betis, Villarreal, Real Sociedad, Celta y Getafe en Europa','2026-12-10T22:20:53');
+INSERT INTO "vus" VALUES('https://as.com/videos/euroliga/resumen-del-paris-basketball-vs-real-madrid-de-euroliga-f202612-v/','Resumen del París Basketball vs. Real Madrid de Euroliga','2026-12-10T22:40:51');
 COMMIT;
