@@ -151,4 +151,11 @@ assert "ALERTE" in m.ligne_quota(), m.ligne_quota()
 m.subprocess.run = _api(210, 12)  # aujourd'hui (back_d0) en plus du mois, pour la tuile du tableau de bord
 assert m.usage_bright_data() == (12, 210, 5000), m.usage_bright_data()
 m.subprocess.run = _vrai_run
+m._mois_bright[:] = [4500]  # plafond à 90 % : aucune requête envoyée (dépasser suspend le compte)
+try:
+    m.bright_data("https://example.com")
+    raise AssertionError("plafond Bright Data ignoré")
+except ValueError as err:
+    assert "plafond" in str(err), err
+m._mois_bright.clear()
 print("OK quota Bright Data")

@@ -603,7 +603,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
 def tuile_bright_data(bright, madrid):
     """Tuile du quota gratuit de Bright Data : compteur officiel de l'API (match.usage_bright_data : aujourd'hui, mois, quota,
     pot commun du compte), projeté en fin de mois comme celui de Typefully ; le direct du match, les conférences et leurs
-    replis le consomment. Rien n'est facturé : au-delà du quota, les requêtes échouent."""
+    replis le consomment. Au-delà du quota, le compte est suspendu : match.bright_data s'arrête à 90 %."""
     if not bright:
         return {"nom": "Quota Bright Data", "valeur": "donnée indisponible", "comparaison": "l'API Bright Data n'a pas répondu",
                 "repere": None, "aide": "g-bright", "cle": "bright"}

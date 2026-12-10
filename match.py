@@ -33,7 +33,19 @@ ALIAS = {"Vinícius Júnior": {"VINI"}, "Arda Güler": {"ARDA"}}  # noms courts 
 LIGNE = re.compile(r"\[(\d{6,8}),\d+,'(\d\d-\d\d-\d\d)','[^']*',\d+,'([^']*)',\d+,\d+,'([^']*)',\d+,'([^']*)'")
 
 
+_mois_bright = []
+
+
 def bright_data(url):
+    # dépasser les crédits gratuits suspend le compte (9 déc.) ; compteur lu une fois par processus, un match en coûte ~230
+    if not _mois_bright:
+        try:
+            _mois_bright.append(usage_bright_data()[1])
+        except Exception as err:  # noqa: BLE001 - compteur illisible : Auto-recharge coupé, Bright Data s'arrête seul
+            print(f"  ! compteur Bright Data illisible ({err})")
+            _mois_bright.append(0)
+    if _mois_bright[0] >= 0.9 * CONFIG.get("brightdata_quota_mois", 5000):
+        raise ValueError(f"Bright Data : plafond atteint ({_mois_bright[0]} requêtes ce mois-ci), lecture refusée pour {url}")
     corps = json.dumps({"zone": "mcp_unlocker", "url": url, "format": "raw"})
     page = curl("https://api.brightdata.com/request", "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
                 "-H", "Content-Type: application/json", "-d", corps, delai=180)
@@ -46,7 +58,8 @@ def usage_bright_data():
     """(requêtes d'aujourd'hui, requêtes du mois, quota) de l'offre gratuite de Bright Data, d'après son API (compteur officiel :
     il compte tous les workflows et les requêtes faites hors du projet). Les 5 000 requêtes par mois (config.json
     « brightdata_quota_mois ») sont un pot commun au compte : toutes les zones Web Unlocker et SERP comptent, pas seulement
-    mcp_unlocker. Au-delà, sans fonds sur le compte, les requêtes échouent (doc Bright Data) : rien n'est facturé."""
+    mcp_unlocker. Au-delà, le solde passe en négatif et le compte est suspendu (9 déc.) : bright_data s'arrête à 90 %.
+    Le Web Scraper API puise aussi dans ce pot sans apparaître ici : ne pas le réutiliser."""
     requetes = lambda p: (p or {}).get("reqs_unblocker", 0) + (p or {}).get("reqs_serp", 0)
     entete = ("-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
     jour = mois = 0
@@ -66,7 +79,7 @@ def quota_bright_data():
 
 def ligne_quota():
     n, quota = quota_bright_data()
-    alerte = " ALERTE : plus de 80 % du quota gratuit, au-delà les requêtes échouent" if n >= 0.8 * quota else ""
+    alerte = " ALERTE : plus de 80 % du quota gratuit, Bright Data coupé à 90 %" if n >= 0.8 * quota else ""
     return f"Bright Data (mois en cours, offre gratuite) : {n} requêtes sur {quota} ({100 * n / quota:.0f} %){alerte}"
 
 
