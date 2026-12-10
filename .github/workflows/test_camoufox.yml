@@ -1,0 +1,34 @@
+# Test temporaire (10 déc.) : Camoufox lit-il Sofascore depuis les serveurs de GitHub, sans Bright Data ? À supprimer après.
+name: Test Camoufox
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Témoin, lecture simple
+        run: |
+          for u in https://www.sofascore.com/api/v1/team/2829/events/last/0 https://www.sofascore.com/team/football/real-madrid/2829; do
+            echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0' $u)"
+          done
+      - name: Camoufox
+        run: |
+          pip install -q "camoufox[geoip]"
+          python -m camoufox fetch > /dev/null
+          python - <<'EOF'
+          from camoufox.sync_api import Camoufox
+          urls = ["https://www.sofascore.com/team/football/real-madrid/2829",
+                  "https://www.sofascore.com/api/v1/team/2829/events/last/0"]
+          with Camoufox(headless=True, geoip=True) as navigateur:
+              page = navigateur.new_page()
+              for u in urls:  # la page d'abord : cookies du site, puis l'API dans la même session
+                  try:
+                      r = page.goto(u, timeout=60000)
+                      page.wait_for_timeout(3000)
+                      print(u, "->", r.status if r else None, "|", page.inner_text("body")[:200].replace("\n", " "))
+                  except Exception as err:
+                      print(u, "-> erreur", err)
+          EOF
