@@ -243,7 +243,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
 INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',12,145217,22382);
-INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',5,48116,2957);
+INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17508,6 +17508,7 @@ INSERT INTO "decisions" VALUES(1603,'2026-12-10T12:05:47','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1604,'2026-12-10T12:05:47','POST_MATCH_24H','https://trivela.com.br/inglaterra/derrota-real-madrid-claro-arsenal-precisa-contratar-tres-jogadores-janela-janeiro/','Trivela','A derrota para o Real Madrid deixou claro: Arsenal precisa contratar três jogadores na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1605,'2026-12-10T12:20:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/a-veces-jugaba-bien-otras-con-perdon-como-una-mierda-mbappe-acepta-las-criticas-y-saca-pecho-tras-ganar-al-arsenal-cadena-ser/','Cadena SER','"A veces jugaba bien, otras, con perdón, como una mierda": Mbappé acepta las críticas y saca pecho tras ganar al Arsenal',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1606,'2026-12-10T12:35:42','POST_MATCH_24H','https://trivela.com.br/europa/champions-league/mourinho-vini-jr-banco-arsenal-x-real-madrid/','Trivela','Mourinho explica motivo para Vini Jr não ter saído do banco em Arsenal x Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1607,'2026-12-10T12:45:51','POST_MATCH_24H','https://as.com/futbol/bellingham-y-mourinho-salvan-a-konsa-f202612-n/','AS','Bellingham y Mourinho salvan a Konsa','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
