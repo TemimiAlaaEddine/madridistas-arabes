@@ -252,10 +252,10 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T17','sonnet',2,29707,6024);
 INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',8,85308,7894);
 INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
 INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',8,112638,8467);
-INSERT INTO "appels_claude" VALUES('2026-12-10T21','sonnet',2,40791,12715);
+INSERT INTO "appels_claude" VALUES('2026-12-10T21','sonnet',3,58942,13204);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',8,16,27680,61999,2357,0.274366);
-INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',8,16,69124,95790,31985,7.09954399999999874e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',9,18,80283,102780,32474,7.43924299999999871e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -18967,6 +18967,7 @@ INSERT INTO "liens_x" VALUES('12569306','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12569309','https://x.com/ElMadridistAlaa/status/2131112469422850143','2026-12-10T19:43:01.890Z');
 INSERT INTO "liens_x" VALUES('12569317','https://x.com/ElMadridistAlaa/status/2131122535270154604','2026-12-10T20:23:01.778Z');
 INSERT INTO "liens_x" VALUES('12571553','https://x.com/ElMadridistAlaa/status/2131133105121739125','2026-12-10T21:05:01.816Z');
+INSERT INTO "liens_x" VALUES('12571632','https://x.com/ElMadridistAlaa/status/2131142668097102125','2026-12-10T21:43:01.764Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49409,4 +49410,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/champions/terrorifico-mbappe-f20
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/asusta-lo-impresionantemente-lider-que-ya-es-la-llegada-de-bellingham-al-vestuario-tras-el-meneo-al-arsenal-f202612-v/','Asusta lo impresionantemente líder que ya es: la llegada de Bellingham al vestuario tras el meneo al Arsenal','2026-12-10T20:31:03');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/10/6b1ae7f8e85ece6a488b4582.html','El nuevo ''santo'' de España: la fe, David Raya y la sangre cubana de Guille Ponce','2026-12-10T20:51:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','2026-12-10T21:16:10');
+INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/staat-thibaut-courtois-onder-de-lat-in-tweeluik-tegen-duitsland-we-zullen-zien-welke-keuze-de-bondscoach-maakt~accc4375/','Staat Thibaut Courtois onder de lat in tweeluik tegen Duitsland? “We zullen zien welke keuze de bondscoach maakt”','2026-12-10T21:45:54');
 COMMIT;
