@@ -240,7 +240,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
-INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',6,59870,12290);
+INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',7,67714,12355);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17426,6 +17426,7 @@ INSERT INTO "decisions" VALUES(1566,'2026-12-10T09:15:51','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1567,'2026-12-10T09:20:49','POST_MATCH_24H','https://www.vi.nl/nieuws/nieuwe-zege-en-plagerijen-op-persco-mourinho-andermaal-kwelgeest-van-arsenal','Voetbal International','Nieuwe zege en plagerijen op persco: Mourinho andermaal kwelgeest van Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1568,'2026-12-10T09:31:06','POST_MATCH_24H','https://www.marca.com/futbol/champions-league/2026/12/10/convence-superordenador.html','Marca','Nada convence al Superordenador','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'course au titre','11121');
 INSERT INTO "decisions" VALUES(1569,'2026-12-10T09:31:06','POST_MATCH_24H','https://www.footmercato.net/a4395067669656923562-leurope-choquee-par-kylian-mbappe-les-3-coupables-de-la-faillite-du-psg-sont-connus','Foot Mercato','L’Europe choquée par Kylian Mbappé, les 3 coupables de la faillite du PSG sont connus',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1570,'2026-12-10T09:35:41','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/arsenal-vive-maior-jejum-de-vitorias-da-era-arteta-e-acumula-seis-jogos-sem-vencer.ghtml','ge.globo','Arsenal vive maior jejum de vitórias da era Arteta e acumula seis jogos sem vencer',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48597,4 +48598,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/mou-nos-defiende-y-nos-eleva
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/nieuwe-zege-en-plagerijen-op-persco-mourinho-andermaal-kwelgeest-van-arsenal','Nieuwe zege en plagerijen op persco: Mourinho andermaal kwelgeest van Arsenal','2026-12-10T09:20:49');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/2026/12/10/convence-superordenador.html','Nada convence al Superordenador','2026-12-10T09:31:06');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4395067669656923562-leurope-choquee-par-kylian-mbappe-les-3-coupables-de-la-faillite-du-psg-sont-connus','L’Europe choquée par Kylian Mbappé, les 3 coupables de la faillite du PSG sont connus','2026-12-10T09:31:06');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/arsenal-vive-maior-jejum-de-vitorias-da-era-arteta-e-acumula-seis-jogos-sem-vencer.ghtml','Arsenal vive maior jejum de vitórias da era Arteta e acumula seis jogos sem vencer','2026-12-10T09:35:41');
 COMMIT;
