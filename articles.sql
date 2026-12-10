@@ -237,7 +237,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T00','sonnet',6,69579,10297);
 INSERT INTO "appels_claude" VALUES('2026-12-10T03','sonnet',1,7052,116);
 INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',4,37150,4197);
 INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
-INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',4,45771,7008);
+INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',6,68579,7783);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17340,6 +17340,8 @@ INSERT INTO "decisions" VALUES(1533,'2026-12-10T06:01:27','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1534,'2026-12-10T06:10:55','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/10/paco-gonzalez-florentino-perez-dicho-viene-oferta-vinicius-enero-le-vende.html','Marca','Paco González: "Florentino Pérez ha dicho que si viene una oferta por Vinicius en enero le vende"','info',2,2,3,1,0,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1535,'2026-12-10T06:10:55','POST_MATCH_24H','https://www.hln.be/champions-league/dat-vind-ik-niet-helemaal-juist-thibaut-courtois-komt-met-verklaring-na-tegengoal-waarbij-hij-in-de-fout-lijkt-te-gaan~ae8efbfb/','HLN','“Dat vind ik niet helemaal juist”: Thibaut Courtois komt met verklaring na tegengoal waarbij hij in de fout lijkt te gaan','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1536,'2026-12-10T06:10:55','POST_MATCH_24H','https://www.vi.nl/nieuws/mbappe-laat-messi-en-ronaldo-achter-zich-niemand-kan-hem-tegenhouden','Voetbal International','Mbappé laat Messi en Ronaldo achter zich: ''Niemand kan hem tegenhouden''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1537,'2026-12-10T06:20:52','POST_MATCH_24H','https://www.footmercato.net/a1439103653765132745-jai-parfois-joue-comme-une-merde-mais-les-mots-forts-de-mbappe-sur-sa-relation-avec-la-presse','Foot Mercato','« J’ai parfois joué comme une merde mais… » : les mots forts de Mbappé sur sa relation avec la presse','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1538,'2026-12-10T06:20:52','POST_MATCH_24H','https://www.vi.nl/video/mourinho-looft-spectaculaire-mbappe-hij-liet-konsa-er-langzaam-uitzien','Voetbal International','Mourinho looft ''spectaculaire'' Mbappé: ''Hij liet Konsa er langzaam uitzien''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48352,4 +48354,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/intercambio-trip
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/mbappe-hablar-con-vosotros-es-mas-facil-no-buscais-polemica-f202612-n/','Mbappé: “Hablar con vosotros es más fácil, no buscáis polémica”','2026-12-10T06:01:52');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mbappe-laat-messi-en-ronaldo-achter-zich-niemand-kan-hem-tegenhouden','Mbappé laat Messi en Ronaldo achter zich: ''Niemand kan hem tegenhouden''','2026-12-10T06:10:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/10/paco-gonzalez-florentino-perez-dicho-viene-oferta-vinicius-enero-le-vende.html','Paco González: "Florentino Pérez ha dicho que si viene una oferta por Vinicius en enero le vende"','2026-12-10T06:11:21');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-looft-spectaculaire-mbappe-hij-liet-konsa-er-langzaam-uitzien','Mourinho looft ''spectaculaire'' Mbappé: ''Hij liet Konsa er langzaam uitzien''','2026-12-10T06:20:52');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1439103653765132745-jai-parfois-joue-comme-une-merde-mais-les-mots-forts-de-mbappe-sur-sa-relation-avec-la-presse','« J’ai parfois joué comme une merde mais… » : les mots forts de Mbappé sur sa relation avec la presse','2026-12-10T06:20:57');
 COMMIT;
