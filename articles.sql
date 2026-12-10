@@ -253,9 +253,10 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',8,85308,7894);
 INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
 INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',8,112638,8467);
 INSERT INTO "appels_claude" VALUES('2026-12-10T21','sonnet',3,58942,13204);
+INSERT INTO "appels_claude" VALUES('2026-12-10T22','sonnet',2,31144,359);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
-INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',8,16,27680,61999,2357,0.274366);
-INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',9,18,80283,102780,32474,7.43924299999999871e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',9,18,28338,72727,2424,0.3180178);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',10,20,91442,111375,32766,7.82344199999999823e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17687,6 +17688,7 @@ INSERT INTO "decisions" VALUES(1646,'2026-12-10T20:15:55','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1647,'2026-12-10T20:31:02','POST_MATCH_24H','https://as.com/futbol/videos/asusta-lo-impresionantemente-lider-que-ya-es-la-llegada-de-bellingham-al-vestuario-tras-el-meneo-al-arsenal-f202612-v/','AS','Asusta lo impresionantemente líder que ya es: la llegada de Bellingham al vestuario tras el meneo al Arsenal','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1648,'2026-12-10T20:41:01','POST_MATCH_24H','https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','AS','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1649,'2026-12-10T20:50:44','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/10/6b1ae7f8e85ece6a488b4582.html','El Mundo','El nuevo ''santo'' de España: la fe, David Raya y la sangre cubana de Guille Ponce','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1650,'2026-12-10T22:20:49','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/estos-son-los-rivales-que-les-quedan-a-real-madrid-barca-atletico-betis-villarreal-real-sociedad-celta-y-getafe-en-europa-cadena-ser/','Cadena SER','Estos son los rivales que les quedan a Real Madrid, Barça, Atlético, Betis, Villarreal, Real Sociedad, Celta y Getafe en Europa','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49413,4 +49415,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/asusta-lo-impresionanteme
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/10/6b1ae7f8e85ece6a488b4582.html','El nuevo ''santo'' de España: la fe, David Raya y la sangre cubana de Guille Ponce','2026-12-10T20:51:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','2026-12-10T21:16:10');
 INSERT INTO "vus" VALUES('https://www.hln.be/rode-duivels/staat-thibaut-courtois-onder-de-lat-in-tweeluik-tegen-duitsland-we-zullen-zien-welke-keuze-de-bondscoach-maakt~accc4375/','Staat Thibaut Courtois onder de lat in tweeluik tegen Duitsland? “We zullen zien welke keuze de bondscoach maakt”','2026-12-10T21:45:54');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/estos-son-los-rivales-que-les-quedan-a-real-madrid-barca-atletico-betis-villarreal-real-sociedad-celta-y-getafe-en-europa-cadena-ser/','Estos son los rivales que les quedan a Real Madrid, Barça, Atlético, Betis, Villarreal, Real Sociedad, Celta y Getafe en Europa','2026-12-10T22:20:53');
 COMMIT;
