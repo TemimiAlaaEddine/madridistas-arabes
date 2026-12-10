@@ -11,6 +11,8 @@ from html import escape as e
 from pathlib import Path
 
 import fotmob
+from commun import plat
+from onze import JOUEURS_AR
 from couvertures import COUV_POLICES, capture
 
 L, H = 1200, 900
@@ -27,7 +29,9 @@ def ar(equipe):
 
 
 def nom_court(joueur):
-    """« ت. كورتوا » -> « كورتوا » (nom arabe de Sofascore), sinon le nom latin."""
+    """Joueur du Real : graphie de onze.JOUEURS_AR (Sofascore écrit « ديوماند ») ; sinon « ت. كورتوا » -> « كورتوا » (nom arabe de Sofascore), sinon le nom latin."""
+    if plat(joueur["name"]).strip() in JOUEURS_AR:
+        return JOUEURS_AR[plat(joueur["name"]).strip()]
     t = (joueur.get("fieldTranslations") or {}).get("shortNameTranslation", {}).get("ar") or joueur.get("shortName") or joueur["name"]
     return t.split(". ", 1)[-1]
 

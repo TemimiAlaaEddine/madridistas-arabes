@@ -16,4 +16,5 @@ assert "0.60" in courbe, "total officiel affiché en bout de courbe"
 resume, carte = g.carte_tirs(tirs, rm_dom=False, xg_officiel=0.6)
 assert resume.startswith("2 تسديدة") and carte.count("<circle cx") == 2 + 1, "seulement les tirs du Real Madrid (+ point de penalty)"
 assert g.nom_court(joueur("كورتوا")) == "كورتوا"
+assert g.nom_court({"name": "Yan Diomande", "fieldTranslations": {"shortNameTranslation": {"ar": "ي. ديوماند"}}}) == "ديوماندي", "graphie maison avant Sofascore"
 print("OK")
