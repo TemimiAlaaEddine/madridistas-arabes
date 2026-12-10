@@ -518,8 +518,9 @@ def analyser(d, sofa_tirs=None, fm=None):
             f"{noms.get(pid, '?')} {x:.0f} m {couloir(y)}" for pid, (x, y, n) in sorted(ref[equipe].items(), key=lambda i: i[1][0]) if n >= 10))
     ff = face_a_face(actions)
     if ff:
-        lignes.append("  face-à-face (duels entre les deux mêmes joueurs, au moins 3) : "
-                      + ", ".join(f"{noms.get(g, '?')} bat {noms.get(p_, '?')} {v}-{d_}" for g, p_, v, d_ in ff))
+        # en duels gagnés sur joués, jamais « 2-1 » : un score de match recopié tel quel dans les tweets (remarque du 10 déc.)
+        lignes.append("  face-à-face (duels entre les deux mêmes joueurs, au moins 3 ; à écrire « فاز بصراعين من ثلاثة أمام … », jamais comme un score) : "
+                      + ", ".join(f"{noms.get(g, '?')} gagne {v} des {v + d_} duels contre {noms.get(p_, '?')}" for g, p_, v, d_ in ff))
     for p in per:
         lignes.append(f"  {p['nom']}")
         for equipe, dom, nom in eq:
