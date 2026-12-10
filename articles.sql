@@ -239,7 +239,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',4,37150,4197);
 INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
-INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',4,46502,5005);
+INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',5,54168,5191);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17398,6 +17398,7 @@ INSERT INTO "decisions" VALUES(1554,'2026-12-10T08:05:38','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1555,'2026-12-10T08:15:54','POST_MATCH_24H','https://www.vi.nl/video/courtois-als-je-man-op-man-speelt-tegen-mbappe-verlies-je-bijna-altijd','Voetbal International','Courtois: ''Als je man-op-man speelt tegen Mbappé, verlies je bijna altijd''','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1556,'2026-12-10T08:15:54','POST_MATCH_24H','https://www.hln.be/champions-league/kijk-zelfs-erling-haaland-vond-het-onwerkelijk-kylian-mbappe-gaat-de-wereld-rond-met-mooiste-goal-uit-real-madrid-carriere~a269c56c/','HLN','KIJK. Zelfs Erling Haaland vond het onwerkelijk: Kylian Mbappé gaat de wereld rond met “mooiste goal uit Real Madrid-carrière”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1557,'2026-12-10T08:15:54','POST_MATCH_24H','https://turkish-football.com/will-arda-guler-start-for-real-madrid-against-arsenal-tonight-squad-news-predicted-lineup/','Turkish Football','Will Arda Güler Start for Real Madrid Against Arsenal Tonight? Squad News & Predicted Lineup',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1558,'2026-12-10T08:45:48','POST_MATCH_24H','https://www.vi.nl/nieuws/athletic-bilbao-haalt-uit-naar-real-madrid-is-dit-wat-we-willen','Voetbal International','Athletic Bilbao haalt uit naar Real Madrid: ''Is dit wat we willen?''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48525,4 +48526,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-als-eerste-naar-achtste-
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/kijk-zelfs-erling-haaland-vond-het-onwerkelijk-kylian-mbappe-gaat-de-wereld-rond-met-mooiste-goal-uit-real-madrid-carriere~a269c56c/','KIJK. Zelfs Erling Haaland vond het onwerkelijk: Kylian Mbappé gaat de wereld rond met “mooiste goal uit Real Madrid-carrière”','2026-12-10T08:15:54');
 INSERT INTO "vus" VALUES('https://turkish-football.com/will-arda-guler-start-for-real-madrid-against-arsenal-tonight-squad-news-predicted-lineup/','Will Arda Güler Start for Real Madrid Against Arsenal Tonight? Squad News & Predicted Lineup','2026-12-10T08:15:54');
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/courtois-als-je-man-op-man-speelt-tegen-mbappe-verlies-je-bijna-altijd','Courtois: ''Als je man-op-man speelt tegen Mbappé, verlies je bijna altijd''','2026-12-10T08:16:09');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/athletic-bilbao-haalt-uit-naar-real-madrid-is-dit-wat-we-willen','Athletic Bilbao haalt uit naar Real Madrid: ''Is dit wat we willen?''','2026-12-10T08:45:48');
 COMMIT;
