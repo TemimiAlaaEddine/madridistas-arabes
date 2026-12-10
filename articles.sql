@@ -238,7 +238,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T03','sonnet',1,7052,116);
 INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',4,37150,4197);
 INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
-INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',3,38608,14827);
+INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',4,46172,14903);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17367,6 +17367,7 @@ INSERT INTO "decisions" VALUES(1543,'2026-12-10T07:01:33','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1544,'2026-12-10T07:01:33','POST_MATCH_24H','https://as.com/futbol/videos/un-aficionado-del-arsenal-le-pide-a-vinicius-que-fiche-por-ellos-tienen-que-ver-la-reaccion-del-brasileno-f202612-v/','AS','Un aficionado del Arsenal le pide a Vinicius que fiche por ellos: tienen que ver la reacción del brasileño',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1545,'2026-12-10T07:01:33','POST_MATCH_24H','https://defensacentral.com/baloncesto/paris-lugar-ideal-real-madrid-vuelva-ganar-domicilio-mes-medio-despues-en-euroliga_347719_102.html','Defensa Central','París, el lugar ideal para que el Real Madrid vuelva a ganar a domicilio un mes y medio después en Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1546,'2026-12-10T07:10:53','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Ligue-des-champions-real-madrid-mourinho-kylian-mbappe-a-donne-l-impression-que-ezri-konsa-etait-lent/20247344#at_medium=RSS_feeds','L''Equipe','Mourinho :« Kylian Mbappé a donné l''impression que Ezri Konsa était lent »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1547,'2026-12-10T07:15:49','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/haaland-reage-a-golaco-de-mbappe-contra-o-arsenal-incrivel.ghtml','ge.globo','Haaland reage a golaço de Mbappé contra o Arsenal: “Incrível”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48446,4 +48447,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/un-aficionado-del-arsenal
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/paris-lugar-ideal-real-madrid-vuelva-ganar-domicilio-mes-medio-despues-en-euroliga_347719_102.html','París, el lugar ideal para que el Real Madrid vuelva a ganar a domicilio un mes y medio después en Euroliga','2026-12-10T07:01:33');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-brutal-vacile-de-mbappe-a-henry-que-ya-es-viral-en-francia-e-inglaterra-f202612-v/','El brutal vacile de Mbappé a Henry que ya es viral en Francia e Inglaterra','2026-12-10T07:03:19');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champions-real-madrid-mourinho-kylian-mbappe-a-donne-l-impression-que-ezri-konsa-etait-lent/20247344#at_medium=RSS_feeds','Mourinho :« Kylian Mbappé a donné l''impression que Ezri Konsa était lent »','2026-12-10T07:10:53');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/haaland-reage-a-golaco-de-mbappe-contra-o-arsenal-incrivel.ghtml','Haaland reage a golaço de Mbappé contra o Arsenal: “Incrível”','2026-12-10T07:15:49');
 COMMIT;
