@@ -56,5 +56,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-09",
+  "ordre": [
+   {
+    "lien": "https://www.lequipe.fr/Football/Article/Une-gestion-nouvelle-pour-kylian-mbappe-au-bord-de-la-surutilisation-et-de-la-blessure-nous-avons-force-avec-kylian/1749412#at_medium=RSS_feeds",
+    "journal": "L'Equipe",
+    "titre": "Une gestion nouvelle pour Mbappé, au bord de la surutilisation et de la blessure : « Nous avons forcé avec Kylian »",
+    "score": 7,
+    "grille": "12121",
+    "publiee": false
+   },
+   {
+    "lien": "https://defensacentral.com/actualidad/camavinga-comete-54-faltas-por-partido-en-champions-casi-4-veces-mas-en-liga_347654_102.html",
+    "journal": "Defensa Central",
+    "titre": "Camavinga comete 5,4 faltas por partido en Champions, casi 4 veces más que en la Liga",
+    "score": 7,
+    "grille": "12211",
+    "publiee": false
+   },
+   {
+    "lien": "https://www.lagalerna.com/el-barca-clasico-corrupcion/",
+    "journal": "La Galerna",
+    "titre": "El Barça ganó el Clásico de la Corrupción",
+    "score": 7,
+    "grille": "21112",
+    "publiee": true
+   }
+  ]
  }
 ]
