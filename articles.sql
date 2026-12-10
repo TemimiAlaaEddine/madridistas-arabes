@@ -249,7 +249,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T14','sonnet',6,58637,3720);
 INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',8,92404,10297);
 INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',6,60754,4703);
 INSERT INTO "appels_claude" VALUES('2026-12-10T17','sonnet',2,29707,6024);
-INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',1,8958,897);
+INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',2,17643,901);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17621,6 +17621,7 @@ INSERT INTO "decisions" VALUES(1635,'2026-12-10T18:01:23','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1636,'2026-12-10T18:01:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/arda-guler-gano-67-sus-duelos-arsenal-fue-madridista-mas-balones-toco-en-emirates_347767_102.html','Defensa Central','Arda Güler ganó el 67% de sus duelos ante el Arsenal y fue el madridista que más balones tocó en el Emirates','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'güler titulaire','12110');
 INSERT INTO "decisions" VALUES(1637,'2026-12-10T18:01:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-prepara-cambios-osasuna-habra-examen-bernardo-silva-vinicius_347758_102.html','Defensa Central','Mourinho prepara cambios ante Osasuna y habrá examen para Bernardo Silva y Vinicius','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11121');
 INSERT INTO "decisions" VALUES(1638,'2026-12-10T18:01:23','POST_MATCH_24H','https://defensacentral.com/baloncesto/madrid-se-atasca-fuera-casa-en-euroliga-ha-perdido-625-partidos_347777_102.html','Defensa Central','El Madrid se atasca fuera de casa en la Euroliga: ha perdido el 62,5% de los partidos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1639,'2026-12-10T18:25:52','POST_MATCH_24H','https://as.com/us/videos/fichaje-desde-la-grada-aficionado-del-arsenal-le-pide-a-vinicius-que-se-una-a-los-gunners-f202612-v/','AS','¡Fichaje desde la grada! Aficionado del Arsenal le pide a Vinícius que se una a los Gunners',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49191,4 +49192,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucure
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-gano-67-sus-duelos-arsenal-fue-madridista-mas-balones-toco-en-emirates_347767_102.html','Arda Güler ganó el 67% de sus duelos ante el Arsenal y fue el madridista que más balones tocó en el Emirates','2026-12-10T18:01:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-prepara-cambios-osasuna-habra-examen-bernardo-silva-vinicius_347758_102.html','Mourinho prepara cambios ante Osasuna y habrá examen para Bernardo Silva y Vinicius','2026-12-10T18:01:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-atasca-fuera-casa-en-euroliga-ha-perdido-625-partidos_347777_102.html','El Madrid se atasca fuera de casa en la Euroliga: ha perdido el 62,5% de los partidos','2026-12-10T18:01:23');
+INSERT INTO "vus" VALUES('https://as.com/us/videos/fichaje-desde-la-grada-aficionado-del-arsenal-le-pide-a-vinicius-que-se-una-a-los-gunners-f202612-v/','¡Fichaje desde la grada! Aficionado del Arsenal le pide a Vinícius que se una a los Gunners','2026-12-10T18:25:52');
 COMMIT;
