@@ -17901,6 +17901,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-10T19:02:25');
 INSERT INTO "heures_opinions" VALUES('2026-12-10T19:42:25');
 INSERT INTO "heures_opinions" VALUES('2026-12-10T20:22:25');
 INSERT INTO "heures_opinions" VALUES('2026-12-10T21:02:25');
+INSERT INTO "heures_opinions" VALUES('2026-12-10T21:42:25');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -18958,6 +18959,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1af5c6852692b83dff92e6','https://twitter.
 INSERT INTO "liens_x" VALUES('12569306','https://x.com/ElMadridistAlaa/status/2131102906829132229','2026-12-10T19:05:02.026Z');
 INSERT INTO "liens_x" VALUES('12569309','https://x.com/ElMadridistAlaa/status/2131112469422850143','2026-12-10T19:43:01.890Z');
 INSERT INTO "liens_x" VALUES('12569317','https://x.com/ElMadridistAlaa/status/2131122535270154604','2026-12-10T20:23:01.778Z');
+INSERT INTO "liens_x" VALUES('12571553','https://x.com/ElMadridistAlaa/status/2131133105121739125','2026-12-10T21:05:01.816Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -45414,7 +45416,7 @@ INSERT INTO "posts" VALUES(1470,'🧠 قراءة | خوان إغناسيو غا�
 
 عن هدفه قال: «لم يكن هدفًا جميلًا جدًا، لكنه مهم جدًا». وبينما خطفت أهداف مبابي العناوين، يتمسك مورينيو، في نظر غارسيا-أوتشوا، بلفتة بيلينغهام حين احتاج إلى ظهير طارئ، وهو عنده قائد.
 
-#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'a_envoyer','2026-12-10T21:02:20',NULL,NULL);
+#أرسنال_ريال_مدريد #دوري_أبطال_أوروبا',NULL,'file','2026-12-10T21:02:20','12571632','2026-12-10T21:05:55');
 INSERT INTO "posts" VALUES(1471,'🔥 نقاش | غيليرمي راموس - تريفيلا | هل كان مبابي محقًا بشأن الكرة الذهبية؟
 
 بعد الفوز على أرسنال، قال مبابي لـ«سي بي إس سبورتس» إن كين يستحق الجائزة، لكنه أضاف: «لو فزت لكان الفوز مستحقًا».
