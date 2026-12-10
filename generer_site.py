@@ -165,13 +165,14 @@ def texte_complet(it, une_fois=None, brut=None):
 
 
 # ---------- prompt ----------
-PROMPT = """Tu es le rédacteur d'un site arabophone qui fait découvrir au public arabe (Moyen-Orient et Afrique du Nord) ce que la presse internationale écrit sur le Real Madrid (football masculin) : surtout ses articles d'opinion, et ses informations importantes.
+# instructions fixes, en consigne système (relues depuis le cache de Claude) ; ce qui change à chaque lot est dans DONNEES
+CONSIGNE = """Tu es le rédacteur d'un site arabophone qui fait découvrir au public arabe (Moyen-Orient et Afrique du Nord) ce que la presse internationale écrit sur le Real Madrid (football masculin) : surtout ses articles d'opinion, et ses informations importantes.
 
 Pour chaque article ci-dessous :
 1. Décide de sa nature :
    - Opinion : article d'opinion, chronique, analyse ou éditorial centré sur le Real Madrid, y compris chronique d'après-match et notes des joueurs (uno a uno, aprobados y suspensos).
    - Information importante sur le Real Madrid : blessure ou retour, transfert ou contrat, déclaration marquante, décision du club ou d'une instance, distinction, résultat de la mi-temps ou final d'un match du Real Madrid (score et buteurs), déclarations d'avant ou d'après-match, composition officielle d'un match du Real Madrid (le onze titulaire annoncé avant le coup d'envoi), et aussi les anecdotes et coulisses (vie des joueurs, vestiaire, réseaux sociaux, curiosités, histoire du club).
-   - À ignorer : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; garde la composition officielle), directs et faits de jeu pendant un match, autres clubs ou autres sports (y compris le basket du Real Madrid).{match}
+   - À ignorer : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; garde la composition officielle), directs et faits de jeu pendant un match, autres clubs ou autres sports (y compris le basket du Real Madrid).
    - Information sur le Bernabéu, à garder : travaux, recettes, et les événements organisés dans le stade (ex. le match de NFL au Bernabéu, un concert). Seulement au Bernabéu : un match de NFL dans un autre stade reste à ignorer.
    - Doublons : si plusieurs articles de cette liste rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, et même si leurs titres mettent en avant des angles différents, ex. deux articles sur la même conférence de presse), fusionne-les en un seul article : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média. Si ce fait ou ces propos sont déjà dans la liste « DÉJÀ PUBLIÉ » plus bas, ignore-les.
    - Regroupement d'opinions (choix de l'utilisateur, 2026-12-03 ; décidé par le code depuis le 6 déc.) : seules les opinions qui portent la même ligne « Groupe : » se fusionnent ; une opinion sans ligne « Groupe : » reste un article à elle seule, même si une autre parle du même match ou du même joueur (ni regroupement ni fusion pour doublon). Les opinions d'un même groupe : fusionne-les en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente dans le texte l'avis de chaque auteur (les 2 ou 3 plus forts, un paragraphe chacun), chacun nommé avec son média. Les notes des joueurs d'un même match (uno a uno, aprobados y suspensos, player ratings) données par plusieurs médias se fusionnent de même en un seul article : pour chaque joueur, ses notes côte à côte avec le média de chacune. Deux opinions sans la même ligne « Groupe : » restent deux articles.
@@ -203,9 +204,9 @@ Pour chaque article ci-dessous :
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
 [{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "es": "..."}}, "faits": []}}]
-Si aucun article ne convient, réponds [].
+Si aucun article ne convient, réponds []."""
 
-DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
+DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
 {deja}
 
 ARTICLES
@@ -224,6 +225,7 @@ STYLE = """   Style, pour tous les textes :
    - Relis chaque texte avant de répondre : aucune faute de frappe, aucun mot qui n'existe pas, et aucun dernier paragraphe qui commence par « ويختم » ou « وخلاصة ».
    Titre : 6 à 12 mots, l'angle le plus fort de l'article (une idée tranchée, un chiffre, une courte citation entre «», une vraie question) plutôt que son simple sujet. Pas de « في ريال مدريد » ajouté par habitude en fin de titre.
    Chapeau : une ou deux phrases qui donnent envie de lire (l'enjeu, ce qui surprend, ce qui divise), sans répéter le titre et sans commencer par le nom de l'auteur ou du journal."""
+CONSIGNE = CONSIGNE.format(style=STYLE, regles_tweets=threads.REGLES, personnes=", ".join(f"{k} ({v})" for k, v in PERSONNES.items()))
 
 
 def journal(it):
@@ -270,9 +272,8 @@ def construire_prompt(items, deja=(), noms=None):
         blocs.append(f"[{i}] Journal : {journal(it)}{ar(journal(it))}\nAuteur : {it['auteur'] or 'inconnu'}{ar(it['auteur'])}\nMode : {mode}\n"
                      + (f"Groupe : {it['groupe']}\n" if it.get("groupe") else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
-    personnes = ", ".join(f"{k} ({v})" for k, v in PERSONNES.items())
     deja = "\n".join(f"- {t}" for t in deja) or "(aucune)"
-    return PROMPT.format(personnes=personnes, deja=deja, articles="\n\n".join(blocs), regles_tweets=threads.REGLES, style=STYLE, match=match_en_cours())
+    return DONNEES.format(deja=deja, articles="\n\n".join(blocs), match=match_en_cours())
 
 
 def deja_publies(chemin=DB, jours=2):
@@ -294,7 +295,7 @@ Garde :
 - opinion : chronique, analyse, éditorial ou tribune centrés sur le Real Madrid, y compris chronique d'après-match et notes des joueurs (« uno a uno », « aprobados y suspensos », « player ratings », « notes ») ;
 - conference : conférence de presse d'un entraîneur du Real Madrid, d'un joueur du Real Madrid (avec le club ou en sélection), d'un entraîneur adverse qui parle du Real Madrid, ou d'un sélectionneur national qui parle d'un joueur du Real Madrid (ex. Zidane sur Mbappé, Ancelotti sur Vinícius), en salle de presse seulement ; une interview télé au bord du terrain ou en zone mixte (Movistar, DAZN, Real Madrid TV, beIN), avant ou juste après le match, n'est pas une conférence : classe-la « info » (choix de l'utilisateur, 2026-11-23) ;
 - info : information importante sur le Real Madrid (blessure, transfert, contrat, déclaration marquante, décision du club, distinction, résultat de la mi-temps ou final, composition officielle), anecdotes et coulisses, tout ce qui touche au Bernabéu (travaux, recettes, événements organisés dans le stade comme le match de NFL ou un concert) et l'économie du club (comptes, bilan annuel, budget, revenus, sponsors, droits TV : sujet que l'utilisateur veut publier, 5 déc.).
-Écarte : horaires TV, pronostics et paris, directs et faits de jeu pendant un match, autres clubs ou autres sports (dont le basket du Real Madrid et la NFL hors du Bernabéu), compositions probables.{match}
+Écarte : horaires TV, pronostics et paris, directs et faits de jeu pendant un match, autres clubs ou autres sports (dont le basket du Real Madrid et la NFL hors du Bernabéu), compositions probables.
 Doublons : si plusieurs articles rapportent le même fait ou les mêmes propos, garde seulement le plus complet ; écarte aussi ce qui figure dans « DÉJÀ PUBLIÉ ».
 Les chroniques ont souvent un titre court, imagé ou ironique (ex. « Aguirre-Mourinho, viejos rockeros », « La paradoja de... ») : s'il peut s'agir d'un regard sur le Real Madrid, garde-le comme opinion.
 En cas de doute, garde.
@@ -314,12 +315,13 @@ Pour une opinion, ajoute "grille" : cinq critères notés 0, 1 ou 2 (additionné
 Un titre court, imagé ou ironique ne dit rien de la qualité d'une chronique : juge son chapeau et son sujet.
 {classements}Exemples notés par l'utilisateur (total attendu de la grille) : Managing Madrid, « Five Bullet Points From Real Madrid's Win Over Real Sociedad » : 8 ; La Galerna, « Viva el amor cholista » : 7 ; La Galerna, « El reino improbable de Arda Güler » : 7 ; Marca, « Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro » : 7 ; Cadena SER, « Arda Güler reivindica en Anoeta un puesto en el Real Madrid de las jerarquías » : 7 ; Defensa Central, « Jacobo Ramón supera a Konaté y Bastoni en porcentaje de pases progresivos » : 7 ; AS, « Ponga un uruguayo en su vida » : 3 ; ABC, « Estaba el señor Don Gato » : 3.
 Pour une opinion, ajoute aussi "sujet" : 2 à 4 mots en français, en minuscules, qui nomment le débat dont elle fait partie, pas son angle : deux chroniques sur le même débat ont le même sujet même si leurs thèses diffèrent (ex. « arbitrage athletic-real » pour la rouge de Tchouaméni, le VAR ou Mourinho contre les arbitres ; « course au titre » pour l'écart avec le Barça ou la profondeur d'effectif ; « bernardo ou camavinga » ; « güler titulaire »). Si elle se rattache à un sujet de « SUJETS EN COURS », même de loin, recopie exactement ce libellé.
-SUJETS EN COURS :
-{sujets}
 Pour une info, ajoute "score" de 0 à 10, en te servant de toute l'échelle : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, record ou course à un trophée d'un joueur du Real (Zamora, Pichichi…), 7-8 nouvelle importante : blessure d'un titulaire, décision du club, tirage au sort ou adversaire désigné du Real (6 au moins), 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
 Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {{"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}}, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {{"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}}, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]"""
+
+DONNEES_TRI = """{match}SUJETS EN COURS :
+{sujets}
 
 DÉJÀ PUBLIÉ
 {deja}
@@ -440,11 +442,11 @@ def trier(items, deja=(), sujets=()):
     blocs = [f"[{i}] {journal(it)}{' (rubrique opinion)' if it.get('opinion') else ''} : {it['titre']}\n{it['resume'][:300]}"
              for i, it in enumerate(items, 1)]
     try:
-        reponse, _ = appeler_json(PROMPT_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",
-                                                    articles="\n\n".join(blocs), match=match_en_cours(),
-                                                    sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)",
-                                                    classements=classement.exemples()), CONFIG.get("modele_tri", "haiku"), "low",
-                                    appel=appeler_claude)
+        reponse, _ = appeler_json(DONNEES_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",
+                                                     articles="\n\n".join(blocs), match=match_en_cours(),
+                                                     sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)"),
+                                  CONFIG.get("modele_tri", "haiku"), "low", appel=appeler_claude,
+                                  consigne=PROMPT_TRI.format(classements=classement.exemples()), nom="tri")
     except ValueError as err:
         print(f"  ! tri illisible ({err})")
         return None
@@ -941,7 +943,7 @@ def traiter_lot(lot):
     con.close()
     try:
         reponses, _ = appeler_json(construire_prompt(lot, deja_publies(), noms), CONFIG.get("modele_redaction", "sonnet"),
-                                   appel=appeler_claude)
+                                   appel=appeler_claude, consigne=CONSIGNE, nom="redaction")
     except ValueError as err:
         # abandonné après une relance : avant, le lot revenait à Claude à chaque passage pendant 24 h (audit du 28 nov.)
         (BASE / "sortie" / "derniere_reponse_site.txt").write_text(str(err), encoding="utf-8")

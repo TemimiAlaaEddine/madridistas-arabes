@@ -1354,7 +1354,7 @@ with tempfile.TemporaryDirectory() as d:
                    {"lien": "https://ser.com/op", "titre": "Op", "auteur": "", "source": "Cadena SER", "pays": "es", "type": "opinion"}], db)
     con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT section, mode FROM articles ORDER BY id")]; con.close()
     assert lignes == [("club", "info"), ("tactique", "resume")], lignes
-    assert "Bernabéu" in g.PROMPT_TRI and "Bernabéu" in g.construire_prompt([])
+    assert "Bernabéu" in g.PROMPT_TRI and "Bernabéu" in g.CONSIGNE
 print("OK Bernabéu dans club")
 
 # API WordPress (La Galerna, flux RSS coupé) : entrées au format de feedparser, date en UTC
@@ -1429,8 +1429,8 @@ assert p.morceaux == [long_p, "Kubo", long_p], p.morceaux
 print("OK intertitres")
 
 # style : le guide est dans le prompt, et plus aucun exemple n'invite à commencer par « يرى الكاتب »
-pr = g.construire_prompt([])
-assert g.STYLE in pr and "{style}" not in pr and "jamais par « يرى الكاتب" in pr and "(يرى الكاتب...)" not in pr
+pr = g.CONSIGNE
+assert g.STYLE in pr and "{style}" not in pr and g.threads.REGLES in pr and "{" + "match}" not in pr and "jamais par « يرى الكاتب" in pr and "(يرى الكاتب...)" not in pr
 assert "Ne commence jamais l'accroche par « يرى الصحفي" in g.threads.REGLES
 # rédaction (8 déc.) : pas de résumé final, liaisons seulement quand le texte relie les idées, voix neutre hors citations
 assert "supprime tout paragraphe dont l'idée est déjà dite plus haut" in g.threads.REGLES and "jamais « والأهم »" in g.threads.REGLES
@@ -1459,9 +1459,28 @@ try:
         raise AssertionError("ErreurClaude attendue")
     except commun.ErreurClaude:
         pass
+
+    # consigne en consigne système (fichier, relu depuis le cache de Claude), données en message ; compteur par prompt
+    vus = []
+    def repond(cmd, **k):
+        vus.append((Path(cmd[cmd.index("--append-system-prompt-file") + 1]).read_text(encoding="utf-8"), k["input"]))
+        return subprocess.CompletedProcess(cmd, 0, json.dumps({"result": "[]", "total_cost_usd": 0.01, "usage": {
+            "input_tokens": 2, "cache_read_input_tokens": 9000, "cache_creation_input_tokens": 500, "output_tokens": 40}}), "")
+    commun.subprocess.run = repond
+    commun.PAR_PROMPT.clear()
+    def essai_libelle():
+        return commun.appeler_json("ARTICLES", consigne="CONSIGNE FIXE")
+    essai_libelle()
+    commun.appeler_claude("y", nom="tri")
+    assert vus[0][0].endswith("\n\nCONSIGNE FIXE") and vus[0][1] == "ARTICLES" and "CONSIGNE" not in vus[1][0]
+    jour = commun.maintenant().strftime("%Y-%m-%d")
+    assert commun.PAR_PROMPT[(jour, "test_generer_site.essai_libelle")] == [1, 2, 9000, 500, 40, 0.01], commun.PAR_PROMPT
+    assert (jour, "tri") in commun.PAR_PROMPT
+    commun.PAR_PROMPT.clear()
+    commun.APPELS.clear()
 finally:
     commun.subprocess.run, commun.shutil.which = vrai_run, vrai_which
-print("OK panne de Claude")
+print("OK panne de Claude, consigne et compteur par prompt")
 
 # graphie arabe de référence : la plus fréquente en base pour un journaliste, "noms_ar" de config.json pour un média
 with tempfile.TemporaryDirectory() as d:

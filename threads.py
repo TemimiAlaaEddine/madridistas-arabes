@@ -57,11 +57,7 @@ Pour chaque article, écris le tweet :
 {regles}
 
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après :
-[{{"id": 12, "tweet": "..."}}]
-
-ARTICLES
-{articles}
-"""
+[{{"id": 12, "tweet": "..."}}]"""
 
 
 def longueur(texte):
@@ -315,8 +311,8 @@ def decouper(con, heures=24):
     blocs = [f"[id {a['id']}] Section : {a['section']}\nAuteur : {a['auteur_ar'] or a['auteur'] or 'inconnu'}\n"
              f"Média : {a['journal']}\nTitre : {a['titre']}\nTexte :\n{a['texte']}" for a in arts]
     try:
-        reponses, _ = appeler_json(PROMPT.format(regles=REGLES, articles="\n\n".join(blocs)), CONFIG.get("modele_redaction", "sonnet"),
-                                   appel=appeler_claude)
+        reponses, _ = appeler_json("ARTICLES\n" + "\n\n".join(blocs), CONFIG.get("modele_redaction", "sonnet"),
+                                   appel=appeler_claude, consigne=PROMPT.format(regles=REGLES), nom="tweets")
     except (ValueError, ErreurClaude) as err:  # JSONDecodeError est un ValueError
         print(f"  ! tweets : pas de réponse utilisable ({err}), repris au prochain passage")
         return 0

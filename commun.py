@@ -12,6 +12,7 @@ import socket
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -373,13 +374,23 @@ class ErreurClaude(RuntimeError):
     """Claude n'a pas répondu (quota, jeton expiré, délai dépassé) : le passage continue sans rédaction."""
 
 
-def appeler_claude(prompt, modele=None, effort=None, outils=""):  # outils="Read" : lecture d'une image (une du jour)
+def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom=None):
+    """Réponse de Claude. outils="Read" : lecture d'une image (une du jour). consigne : instructions fixes du prompt, envoyées
+    en consigne système, que Claude relit depuis son cache d'un appel à l'autre (10 fois moins cher qu'en message, mesuré le
+    10 déc.) ; prompt : ce qui change à chaque appel (articles, état du match). nom : étiquette du compteur par prompt,
+    par défaut le fichier et la fonction qui appellent (« conference.traduire »)."""
     exe = shutil.which("claude")
     if not exe:
         sys.exit("Claude Code introuvable. Installe-le et connecte-toi à ton compte (lance `claude` une fois).")
-    # mode allégé : sans outils, plugins, MCP ni réglages, Claude Code n'ajoute ~1 000 tokens au lieu de ~50 000
+    # mode allégé : sans outils, plugins, MCP ni réglages, Claude Code n'ajoute que sa courte consigne de base (~50 000 sinon).
+    # Consigne AJOUTÉE à la sienne (--append) et non à sa place : en remplacement, Claude Code ne la met pas en cache (mesuré
+    # le 10 déc. : 3 165 tokens relus, 4 650 réécrits à chaque tri ; ajoutée : 4 428 relus, 1 556 écrits). Ses sections propres
+    # à la machine (dossier, git) passent dans le message, après la partie en cache. Fichier : la consigne de la rédaction
+    # approche la limite de 32 767 caractères d'une ligne de commande Windows.
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as f:
+        f.write("Tu es un rédacteur. Réponds strictement au format demandé." + (f"\n\n{consigne}" if consigne else ""))
     cmd = [exe, "-p", "--output-format", "json", "--tools", outils, "--strict-mcp-config", "--setting-sources", "",
-           "--no-session-persistence", "--system-prompt", "Tu es un rédacteur. Réponds strictement au format demandé."]
+           "--no-session-persistence", "--append-system-prompt-file", f.name, "--exclude-dynamic-system-prompt-sections"]
     cmd += ["--model", modele] if modele else []
     cmd += ["--effort", effort] if effort else []
     try:
@@ -389,6 +400,8 @@ def appeler_claude(prompt, modele=None, effort=None, outils=""):  # outils="Read
         )
     except subprocess.TimeoutExpired as err:
         raise ErreurClaude(f"pas de réponse en {err.timeout:.0f} s") from err
+    finally:
+        os.unlink(f.name)
     if r.returncode != 0:
         raise ErreurClaude(f"code {r.returncode} : {(r.stderr or r.stdout).strip()[:500]}")
     try:
@@ -400,20 +413,34 @@ def appeler_claude(prompt, modele=None, effort=None, outils=""):  # outils="Read
     print(f"  (Claude {modele or 'défaut'} : {entree} tokens lus, {u.get('output_tokens', 0)} écrits)")
     a = APPELS.setdefault((maintenant().strftime("%Y-%m-%dT%H"), modele or "défaut"), [0, 0, 0])
     a[0], a[1], a[2] = a[0] + 1, a[1] + entree, a[2] + u.get("output_tokens", 0)
+    p = PAR_PROMPT.setdefault((maintenant().strftime("%Y-%m-%d"), nom or appelant()), [0, 0, 0, 0, 0, 0.0])
+    for i, v in enumerate((1, u.get("input_tokens", 0), u.get("cache_read_input_tokens", 0), u.get("cache_creation_input_tokens", 0),
+                           u.get("output_tokens", 0), sortie.get("total_cost_usd", 0))):
+        p[i] += v
     return sortie.get("result", "")
+
+
+def appelant():
+    """« fichier.fonction » du premier appelant hors de ce module (appeler_json passe par ici)."""
+    f = sys._getframe(1)
+    while f.f_globals.get("__name__") == __name__:
+        f = f.f_back
+    return f"{Path(f.f_code.co_filename).stem}.{f.f_code.co_name}"
 
 
 # appels à Claude de ce programme, par heure UTC et modèle : [appels, tokens lus, tokens écrits] ; écrits dans la base à la
 # fin du programme (le passage principal la sauvegarde à l'étape suivante : le tableau de bord les compte). Pas d'API d'usage
 # pour l'abonnement Claude : c'est le seul compteur.
 APPELS = {}
+# les mêmes par jour UTC et prompt : [appels, entrée hors cache, lus du cache, écrits au cache, sortie, coût au tarif API en $]
+PAR_PROMPT = {}
 
 
 @atexit.register
 def enregistrer_appels(chemin=None):
     """Ajoute APPELS à la table appels_claude de la base (jamais bloquant : un compteur perdu ne casse rien)."""
     chemin = chemin or DB_PATH
-    if not APPELS or not chemin.exists():
+    if not (APPELS or PAR_PROMPT) or not chemin.exists():
         return
     try:
         con = sqlite3.connect(chemin, timeout=30)
@@ -423,9 +450,17 @@ def enregistrer_appels(chemin=None):
             con.execute("INSERT INTO appels_claude VALUES (?, ?, ?, ?, ?) ON CONFLICT (heure, modele) DO UPDATE SET"
                         " appels = appels + excluded.appels, entree = entree + excluded.entree, sortie = sortie + excluded.sortie",
                         (heure, modele, n, entree, sortie))
+        con.execute("CREATE TABLE IF NOT EXISTS appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER,"
+                    " cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt))")
+        for (jour, nom), v in PAR_PROMPT.items():
+            con.execute("INSERT INTO appels_prompts VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (jour, prompt) DO UPDATE SET"
+                        " appels = appels + excluded.appels, entree = entree + excluded.entree, cache_lu = cache_lu + excluded.cache_lu,"
+                        " cache_ecrit = cache_ecrit + excluded.cache_ecrit, sortie = sortie + excluded.sortie,"
+                        " cout_usd = cout_usd + excluded.cout_usd", (jour, nom, *v))
         con.commit()
         con.close()
         APPELS.clear()
+        PAR_PROMPT.clear()
     except sqlite3.Error as err:
         print(f"  ! compteur des appels à Claude non enregistré ({err})")
 
@@ -440,18 +475,18 @@ def extraire_json(texte):
     return sortie
 
 
-def appeler_json(prompt, modele=None, effort=None, appel=None):
+def appeler_json(prompt, modele=None, effort=None, appel=None, consigne="", nom=None):
     """Tableau JSON demandé à Claude, avec UNE relance qui lui donne l'erreur (audit du 28 nov. : une réponse illisible
     renvoyait le lot à Claude à chaque passage). (tableau, réponse brute) ; ValueError si la relance échoue aussi.
-    appel : l'appeler_claude du module appelant (les tests le remplacent là)."""
+    appel : l'appeler_claude du module appelant (les tests le remplacent là) ; consigne et nom : voir appeler_claude."""
     appel = appel or appeler_claude
-    reponse = appel(prompt, modele, effort)
+    reponse = appel(prompt, modele, effort, "", consigne, nom)  # positionnels : les doublures des tests prennent *a
     try:
         return extraire_json(reponse), reponse
     except ValueError as err:  # JSONDecodeError en est un
         print(f"  ! réponse illisible ({err}), une relance")
         reponse = appel(f"{prompt}\n\nTA RÉPONSE PRÉCÉDENTE ÉTAIT ILLISIBLE ({err}). Réponds UNIQUEMENT avec le tableau "
-                        "JSON demandé, valide, sans texte avant ni après, sans bloc de code.", modele, effort)
+                        "JSON demandé, valide, sans texte avant ni après, sans bloc de code.", modele, effort, "", consigne, nom)
         try:
             return extraire_json(reponse), reponse
         except ValueError as err2:
