@@ -240,7 +240,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
-INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',8,75776,12612);
+INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -48607,4 +48607,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4395067669656923562-leuro
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/arsenal-vive-maior-jejum-de-vitorias-da-era-arteta-e-acumula-seis-jogos-sem-vencer.ghtml','Arsenal vive maior jejum de vitórias da era Arteta e acumula seis jogos sem vencer','2026-12-10T09:35:41');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/bendito-sea-mou/','Bendito sea Mou','2026-12-10T09:45:51');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261210/real-madrid-mourinho-vuelve-asustar-europa-sin-jerarquias-leccion-autoridad-banquillo/1003744488820_0.html','El Real Madrid de Mourinho vuelve a asustar en Europa: sin jerarquías, una lección de autoridad desde el banquillo','2026-12-10T09:45:51');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-zasca-de-campeonato-de-tchouameni-a-carragher-la-frase-final-en-tremenda-f202612-v/','El ‘zasca’ de campeonato de Tchouameni a Carragher: la frase final en tremenda','2026-12-10T09:50:52');
 COMMIT;
