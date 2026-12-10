@@ -247,7 +247,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
 INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',7,92186,18162);
 INSERT INTO "appels_claude" VALUES('2026-12-10T14','sonnet',6,58637,3720);
 INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',8,92404,10297);
-INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',2,17465,702);
+INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',3,26080,861);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17598,6 +17598,7 @@ INSERT INTO "decisions" VALUES(1627,'2026-12-10T16:01:22','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1628,'2026-12-10T16:01:22','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-venderias-vinicius-por-100-millones-arsenal_347755_102.html','Defensa Central','Vota en la encuesta, ¿venderías a Vinicius por 100 millones al Arsenal?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1629,'2026-12-10T16:31:09','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/roncero-pone-en-valor-de-la-exhibicion-de-mbappe-ante-el-arsenal-sabe-que-hasta-que-no-gane-una-champions-le-falta-ese-refrendo-cadena-ser/','Cadena SER','Roncero pone en valor la exhibición de Mbappé ante el Arsenal: "Sabe que hasta que no gane una Champions le falta ese refrendo"','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11121');
 INSERT INTO "decisions" VALUES(1630,'2026-12-10T16:31:09','POST_MATCH_24H','https://as.com/futbol/arrasate-ensaya-con-defensa-de-cinco-f202612-n/','AS','Arrasate ensaya con defensa de cinco',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1631,'2026-12-10T16:35:43','POST_MATCH_24H','https://trivela.com.br/europa/champions-league/seis-classificados-um-eliminado-definicoes-fase-liga/','Trivela','Champions League: Real Madrid vai às oitavas, 5 clubes avançam e gigantes correm risco de queda',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49111,4 +49112,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a78451394397913886-florent
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-venderias-vinicius-por-100-millones-arsenal_347755_102.html','Vota en la encuesta, ¿venderías a Vinicius por 100 millones al Arsenal?','2026-12-10T16:01:22');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/roncero-pone-en-valor-de-la-exhibicion-de-mbappe-ante-el-arsenal-sabe-que-hasta-que-no-gane-una-champions-le-falta-ese-refrendo-cadena-ser/','Roncero pone en valor la exhibición de Mbappé ante el Arsenal: "Sabe que hasta que no gane una Champions le falta ese refrendo"','2026-12-10T16:31:09');
 INSERT INTO "vus" VALUES('https://as.com/futbol/arrasate-ensaya-con-defensa-de-cinco-f202612-n/','Arrasate ensaya con defensa de cinco','2026-12-10T16:31:09');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/champions-league/seis-classificados-um-eliminado-definicoes-fase-liga/','Champions League: Real Madrid vai às oitavas, 5 clubes avançam e gigantes correm risco de queda','2026-12-10T16:35:43');
 COMMIT;
