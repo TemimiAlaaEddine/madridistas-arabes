@@ -240,7 +240,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
-INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',4,44249,11970);
+INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',5,52036,12180);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17422,6 +17422,7 @@ INSERT INTO "decisions" VALUES(1563,'2026-12-10T09:01:26','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1564,'2026-12-10T09:01:26','POST_MATCH_24H','https://defensacentral.com/baloncesto/madrid-es-equipo-con-mas-valoracion-toda-euroliga-1093-puntos-media-957-anotacion_347749_102.html','Defensa Central','El Madrid es el equipo con más valoración de toda la Euroliga: 109,3 puntos de media y 95,7 de anotación',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1565,'2026-12-10T09:05:45','POST_MATCH_24H','https://www.marca.com/coches-y-motos/coches/2026/12/10/jugadores-real-madrid-baloncesto-reciben-nuevos-bmw-vaya-regalo-navidad.html','Marca','Los jugadores del Real Madrid de baloncesto reciben sus nuevos BMW: ¡vaya ''regalo'' de Navidad!',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1566,'2026-12-10T09:15:51','POST_MATCH_24H','https://www.lagalerna.com/mou-nos-defiende-y-nos-eleva/','La Galerna','Mou nos defiende y nos eleva','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'mourinho negreira et flick','21122');
+INSERT INTO "decisions" VALUES(1567,'2026-12-10T09:20:49','POST_MATCH_24H','https://www.vi.nl/nieuws/nieuwe-zege-en-plagerijen-op-persco-mourinho-andermaal-kwelgeest-van-arsenal','Voetbal International','Nieuwe zege en plagerijen op persco: Mourinho andermaal kwelgeest van Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48590,4 +48591,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-es-equipo
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/10/atletico-madrid-sevilla-suben-barco-athletic-frente-real-madrid-stopacosoarbitralya.html','Atlético de Madrid y Sevilla se suben al barco del Athletic frente al Real Madrid: "#StopAcosoArbitralYa"','2026-12-10T09:02:48');
 INSERT INTO "vus" VALUES('https://www.marca.com/coches-y-motos/coches/2026/12/10/jugadores-real-madrid-baloncesto-reciben-nuevos-bmw-vaya-regalo-navidad.html','Los jugadores del Real Madrid de baloncesto reciben sus nuevos BMW: ¡vaya ''regalo'' de Navidad!','2026-12-10T09:05:45');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mou-nos-defiende-y-nos-eleva/','Mou nos defiende y nos eleva','2026-12-10T09:15:51');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/nieuwe-zege-en-plagerijen-op-persco-mourinho-andermaal-kwelgeest-van-arsenal','Nieuwe zege en plagerijen op persco: Mourinho andermaal kwelgeest van Arsenal','2026-12-10T09:20:49');
 COMMIT;
