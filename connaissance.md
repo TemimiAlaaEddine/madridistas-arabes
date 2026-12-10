@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 110
+Dernier fait relu : 118
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -33,16 +33,16 @@ Dernier fait relu : 110
 - 2026-11-19 : Jude Bellingham a remporté le prix Mahou Five-Star Player d'octobre 2026, mois où le Real Madrid a gagné ses cinq matchs. Source : Managing Madrid (Kiyan Sobhani).
 - Avant la J13 (Celta, 2026-11-21) : Arda Güler est 2e de la Liga aux grosses occasions créées (14). Source : Opta (« أوبتا », fait d'avant-match lu sur FotMob) ; validé par l'utilisateur le 2026-11-22.
 - 2026-11-24 : Endrick est blessé et sera absent environ 2 à 3 semaines (novembre 2026). Source : Defensa Central (Borja Díaz).
-- 2026-11-24 : Kylian Mbappé atteint 105 buts avec le Real Madrid après son doublé contre le PSV, dépassant les 104 de Ronaldo Nazário. Source : Marca (JOEL DEL RÍO).
+- 2026-11-24 : Kylian Mbappé atteint 105 buts avec le Real Madrid après son doublé contre le PSV, dépassant les 104 de Ronaldo Nazário. Le 9 décembre 2026, avec ses deux buts à Londres, il atteint 108 buts en 125 matchs avec le Real Madrid. Sources : Marca (JOEL DEL RÍO) ; Trivela (Naim Beneddra) pour les 108 buts en 125 matchs.
 - 2026-11-24 : Jude Bellingham dépasse David Beckham (16) avec 17 buts en Ligue des champions : 11 avec le Real Madrid (plus que Beckham, McManaman, Owen et Woodgate réunis) et 6 avec Dortmund. Sources : Defensa Central (Diego Vargas, Carlos Higueras Carrasco).
 - 2026-11-25 : Vinicius a mis fin à une série sans but en marquant contre le PSV : à la 87e minute après 98 jours sans but selon COPE (Roberto Morales) ; à la 86e minute après 91 jours sans marquer avec le Real Madrid selon AS (Fernando S. Tavero), qui en fait son premier but de la saison en Ligue des champions. Sources : COPE (Roberto Morales), AS (Fernando S. Tavero).
 - 2026-11-26 : Vinicius a marqué son 35e but en Coupe d'Europe avec le Real Madrid lors du 5-1 contre le PSV, égalant Puskás (5e meilleur buteur du club dans la compétition). Source : Defensa Central (Carlos Higueras Carrasco).
-- 2026-11-26 : Mbappé a atteint 76 buts en Ligue des champions après son doublé contre le PSV (novembre 2026), devenant le cinquième meilleur buteur de l'histoire de la compétition. Source : AS (Sergio López).
+- 2026-11-26 : Mbappé a atteint 76 buts en Ligue des champions après son doublé contre le PSV (novembre 2026), devenant le cinquième meilleur buteur de l'histoire de la compétition. Le 9 décembre 2026, lors d'Arsenal-Real Madrid, il devient le premier joueur à marquer 78 buts en Ligue des champions avant 28 ans, dépassant Messi (77). Sources : AS (Sergio López) ; Trivela (Naim Beneddra) pour les 78 buts avant 28 ans.
 - 2026-11-26 : Mbappé a marqué lors de sept matchs européens consécutifs, un seul joueur du Real Madrid, Cristiano Ronaldo (11 matchs en 2017-18), ayant fait mieux. Source : AS (Sergio López).
 - 2026-11-26 : Mbappé et Bellingham figurent dans l'équipe de la semaine de la Ligue des champions après le match contre le PSV. Source : Managing Madrid (Lucas Navarrete).
 - 2026-11-27 : Brahim Díaz a officiellement prolongé son contrat avec le Real Madrid jusqu'au 30 juin 2031. Source : Real Madrid CF (site officiel).
 - 2026-11-28 : Thibaut Courtois a disputé son 350e match avec le Real Madrid contre le PSV, devenant le troisième gardien le plus utilisé de l'histoire du club. Source : HLN (Stephan Keygnaert).
-- 2026-12-02 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Le 1er décembre 2026 (match contre la Real Sociedad), il a dirigé son 198e match (145 victoires, 28 nuls, 25 défaites) et devient le 5e entraîneur le plus utilisé du club. Source : Real Madrid CF (site officiel).
+- 2026-12-02 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Le 1er décembre 2026 (match contre la Real Sociedad), il a dirigé son 198e match (145 victoires, 28 nuls, 25 défaites) et devient le 5e entraîneur le plus utilisé du club. Le 9 décembre 2026, contre Arsenal en Ligue des champions, il a dirigé son 200e match : 146 victoires, 29 nuls, 25 défaites. Source : Real Madrid CF (site officiel).
 - 2026-11-30 : Mbappé a reçu le trophée Pichichi de Marca pour la saison 2025-26 : 25 buts en Liga, devant Muriqi (23) et Budimir (17). Source : Foot Mercato.
 - 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Source : Defensa Central.
 - 2026-11-29 : Bellingham est suspendu pour le match contre la Real Sociedad (2 décembre 2026), après son expulsion (second jaune) contre l'Alavés. Source : Defensa Central (Alexis Rodríguez).
@@ -103,9 +103,10 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 | 28 nov. | Liga | Alavés | 1-2 | Mbappé |
 | 2 déc. | Liga | Real Sociedad (ext.) | 4-0 | Camavinga, Rüdiger, Güler (coup franc), Vinícius |
 | 6 déc. | Liga | Athletic Club (ext.) | 1-1 | Huijsen 55' |
+| 9 déc. | LDC | Arsenal (ext.) | 4-2 | Mbappé (2), Diomande, Bellingham |
 
 - Points douteux : les minutes varient de 1 à 2 min selon les sources (Real Sociedad : LaLiga suivi, un autre site donne 40', 60', 68', 80'). Elche 25' : crédité à Güler, mais le compte rendu officiel du Real le donne en c.s.c. du gardien Dituro. Málaga 26' : c.s.c. de Herrero provoqué par Bellingham, parfois attribué à Bellingham. Leipzig 52' : majorité pour Güler, une source dit Mbappé.
-- Buteurs toutes compétitions au 6 décembre (but d'Elche compté pour Güler) : Mbappé 20 (dont 14 en Liga), Bellingham 7, Güler 6, Diomande 4, Espí 4, Valverde 4, Rüdiger 3, Vinícius 3, Camavinga, Carreras, Endrick, Huijsen et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
+- Buteurs toutes compétitions au 9 décembre (but d'Elche compté pour Güler) : Mbappé 22 (dont 14 en Liga), Bellingham 8, Güler 6, Diomande 5, Espí 4, Valverde 4, Rüdiger 3, Vinícius 3, Camavinga, Carreras, Endrick, Huijsen et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
 - 2026-11-07, J12 : Valence 0-3 Real Madrid à Mestalla. Valverde (28e), Güler (36e), Mbappé (75e, 13e but en Liga) ; Gayà expulsé (79e). Source : Foot Mercato (Jordan Pardon).
 - 2026-11-07, J12 : Güler meilleure note du match (9,2 : 1 but, 1 passe décisive, 3 passes clés) ; tirs 19 contre 4 (11 cadrés contre 2). Source : WhoScored.
 - 2026-11-24 : avec le 5-1 contre le PSV, le Real a gagné ses 10 derniers matchs toutes compétitions (Villarreal, Roma, Séville, Leipzig, Barcelone, Racing, AEK, Valence, Celta, PSV), depuis la défaite contre l'Atlético le 20 septembre. Sources : résultats de cette page, confirmés par le calendrier FotMob (vérifié le 2026-11-22 pour les 9 premiers) ; Cadena SER (Jon Barco, Pedja Mijatovic) pour la dixième victoire.
@@ -117,6 +118,8 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-12-02 : Liga (J23, match avancé), Real Sociedad 0-4 Real Madrid à Anoeta, quatre jours après la défaite 1-2 contre l'Alavés. Camavinga ouvre le score (51e, sur une offrande de Diomande), puis Rüdiger, Vinicius et Güler (sur coup franc) marquent ; le Real compte 36 points. El Observador et le site officiel du Real datent le match du 1er décembre. Sources : El Español, La Galerna, Marca (JUAN IGNACIO GARCÍA-OCHOA), El Observador (buteurs, 36 points), L'Equipe (Damien Degorre), Defensa Central (Diego Mengual ; passe de Diomande, 51e), Managing Madrid (Lucas Navarrete).
 - 2026-12-06 : Liga (15e journée selon Cadena SER, ABC et Managing Madrid, 16e selon Voetbal International), Athletic Club 1-1 Real Madrid : Laporte ouvre le score pour l'Athletic (50e), Huijsen égalise pour le Real (55e selon Cadena SER, 56e selon ABC) ; Tchouaméni est expulsé à la 33e minute selon Defensa Central (en première période selon ABC et Managing Madrid). Sources : Voetbal International, Cadena SER (Marcos Gómez), ABC (Rubén Cañizares), Defensa Central (Alexis Rodríguez), Managing Madrid.
 - 2026-12-06 : Après le nul 1-1 à l'Athletic Club, le Real Madrid est à huit points du Barça en Liga. Source : ABC (Rubén Cañizares).
+- 2026-12-09 : Ligue des champions (6e journée), Arsenal 2-4 Real Madrid à Londres (Emirates), pour le 200e match de Mourinho sur le banc madrilène. Mbappé (2), Diomande et Bellingham marquent en première période ; Ødegaard et Gyökeres marquent pour Arsenal. Le Real se qualifie pour les huitièmes de finale. Source : Real Madrid CF (site officiel).
+- 2026-12-09 : Le Real Madrid, 6 victoires en 6 matchs, est qualifié mathématiquement pour le top 8 de la phase de ligue de la Ligue des champions. Source : Real Madrid CF (site officiel).
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
