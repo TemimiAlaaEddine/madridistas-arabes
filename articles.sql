@@ -251,9 +251,9 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',6,60754,4703);
 INSERT INTO "appels_claude" VALUES('2026-12-10T17','sonnet',2,29707,6024);
 INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',8,85308,7894);
 INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
-INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',5,70668,4232);
+INSERT INTO "appels_claude" VALUES('2026-12-10T20','sonnet',6,81896,4421);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
-INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',6,12,18892,48319,1872,2.13909200000000021e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',7,14,23286,55151,2061,2.43570600000000025e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',5,10,35647,68984,15520,4.34720699999999959e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17661,6 +17661,7 @@ INSERT INTO "decisions" VALUES(1644,'2026-12-10T19:45:46','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1645,'2026-12-10T20:01:15','POST_MATCH_24H','https://defensacentral.com/actualidad/dumfries-solo-ha-jugado-33-minutos-en-ultimos-tres-partidos-madrid-mourinho-conoce-su-malestar_347768_102.html','Defensa Central','Dumfries solo ha jugado 33 minutos en los últimos tres partidos del Madrid: Mourinho conoce su malestar','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1646,'2026-12-10T20:15:55','POST_MATCH_24H','https://as.com/futbol/champions/terrorifico-mbappe-f202612-n/','AS','Terrorífico Mbappé','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'records de mbappé','12120');
 INSERT INTO "decisions" VALUES(1647,'2026-12-10T20:31:02','POST_MATCH_24H','https://as.com/futbol/videos/asusta-lo-impresionantemente-lider-que-ya-es-la-llegada-de-bellingham-al-vestuario-tras-el-meneo-al-arsenal-f202612-v/','AS','Asusta lo impresionantemente líder que ya es: la llegada de Bellingham al vestuario tras el meneo al Arsenal','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1648,'2026-12-10T20:41:01','POST_MATCH_24H','https://as.com/futbol/primera/las-entradas-de-riazor-para-el-real-madrid-se-agotan-en-cinco-horas-f202612-n/','AS','Las entradas de Riazor para el Real Madrid se agotan en cinco horas','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
