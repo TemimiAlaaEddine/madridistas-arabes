@@ -241,7 +241,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
-INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',10,96539,6262);
+INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17461,6 +17461,7 @@ INSERT INTO "decisions" VALUES(1587,'2026-12-10T10:35:42','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1588,'2026-12-10T10:45:53','POST_MATCH_24H','https://as.com/futbol/fotorrelato/imagenes-que-no-quizas-no-viste-de-la-victoria-del-real-madrid-ante-el-arsenal-f202612-f/','AS','Imágenes que no quizás no viste de la victoria del Real Madrid ante el Arsenal','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1589,'2026-12-10T10:45:53','POST_MATCH_24H','https://www.lequipe.fr/Football/Article/Plus-prolifique-en-2026-que-kane-raphinha-ou-mbappe-dion-beljo-le-buteur-en-feu-du-dinamo-zagreb-que-rennes-va-devoir-eteindre/1749362#at_medium=RSS_feeds','L''Equipe','Plus prolifique en 2026 que Kane, Raphinha ou Mbappé : Dion Beljo, le buteur en feu du Dinamo Zagreb que Rennes va devoir éteindre',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1590,'2026-12-10T10:45:53','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/esta-na-hora-de-vir-para-o-arsenal-veja-reacao-de-vini-jr-a-pedido-de-torcedor-ingles.ghtml','ge.globo','"Está na hora de vir para o Arsenal": veja reação de Vini Jr. a pedido de torcedor inglês',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1591,'2026-12-10T10:55:51','POST_MATCH_24H','https://www.vi.nl/nieuws/opmerkelijk-spelersbus-real-madrid-vertrekt-zonder-huijsen-bij-emirates-stadium','Voetbal International','Opmerkelijk: spelersbus Real Madrid vertrekt zonder Huijsen bij Emirates Stadium',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48674,4 +48675,5 @@ INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/10/arsen
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/camavinga-es-un-trampantojo-f202612-n/','Camavinga es un trampantojo','2026-12-10T10:35:42');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Plus-prolifique-en-2026-que-kane-raphinha-ou-mbappe-dion-beljo-le-buteur-en-feu-du-dinamo-zagreb-que-rennes-va-devoir-eteindre/1749362#at_medium=RSS_feeds','Plus prolifique en 2026 que Kane, Raphinha ou Mbappé : Dion Beljo, le buteur en feu du Dinamo Zagreb que Rennes va devoir éteindre','2026-12-10T10:45:53');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/esta-na-hora-de-vir-para-o-arsenal-veja-reacao-de-vini-jr-a-pedido-de-torcedor-ingles.ghtml','"Está na hora de vir para o Arsenal": veja reação de Vini Jr. a pedido de torcedor inglês','2026-12-10T10:45:53');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/opmerkelijk-spelersbus-real-madrid-vertrekt-zonder-huijsen-bij-emirates-stadium','Opmerkelijk: spelersbus Real Madrid vertrekt zonder Huijsen bij Emirates Stadium','2026-12-10T10:55:51');
 COMMIT;
