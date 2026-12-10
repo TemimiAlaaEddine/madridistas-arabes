@@ -250,10 +250,10 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T15','sonnet',8,92404,10297);
 INSERT INTO "appels_claude" VALUES('2026-12-10T16','sonnet',6,60754,4703);
 INSERT INTO "appels_claude" VALUES('2026-12-10T17','sonnet',2,29707,6024);
 INSERT INTO "appels_claude" VALUES('2026-12-10T18','sonnet',8,85308,7894);
-INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',2,41418,9637);
+INSERT INTO "appels_claude" VALUES('2026-12-10T19','sonnet',4,70768,10203);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
-INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',2,4,1316,21064,710,0.0914956);
-INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',2,4,12671,36787,11884,0.2672631);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',3,6,5710,27871,1069,0.122757);
+INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',3,6,13329,54274,12091,3.39350899999999955e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17650,6 +17650,7 @@ INSERT INTO "decisions" VALUES(1640,'2026-12-10T18:35:45','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1641,'2026-12-10T18:46:04','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/10/6b1aa78ffdddff24638b4584.html','El Mundo','La reconstrucción del Madrid que empezó en Roma y se confirmó en Londres: el caso Vinicius, Güler y mucho "compromiso"','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'bilan de mourinho','22121');
 INSERT INTO "decisions" VALUES(1642,'2026-12-10T18:55:39','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/courtois-defende-vini-jr-jogou-400-partidas-pelo-real-madrid-nao-perdeu-o-nivel-dele.ghtml','ge.globo','Courtois defende Vini Jr.: "Jogou 400 partidas pelo Real Madrid, não perdeu o nível dele"','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1643,'2026-12-10T19:31:08','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-gana-en-intensidad-se-llevo-66-duelos-arsenal-camavinga-hizo-pleno-en-sus-8-entradas_347776_102.html','Defensa Central','El Madrid gana en intensidad: se llevó el 66% de los duelos ante el Arsenal y Camavinga hizo pleno en sus 8 entradas','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bernardo ou camavinga','12120');
+INSERT INTO "decisions" VALUES(1644,'2026-12-10T19:45:46','POST_MATCH_24H','https://www.footmercato.net/a7097165532830092733-didier-deschamps-kylian-mbappe-et-la-blague-sur-largentine','Foot Mercato','Didier Deschamps, Kylian Mbappé et la blague sur l’Argentine','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18924,6 +18925,7 @@ INSERT INTO "liens_x" VALUES('12566749','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1af120b77b51842b12ab90','https://twitter.com/ElMadridistAlaa/status/2131095676972896352','2026-12-10T18:36:18');
 INSERT INTO "liens_x" VALUES('buffer:6b1af5c6852692b83dff92e6','https://twitter.com/ElMadridistAlaa/status/2131100672078549342','2026-12-10T18:56:09');
 INSERT INTO "liens_x" VALUES('12569306','https://x.com/ElMadridistAlaa/status/2131102906829132229','2026-12-10T19:05:02.026Z');
+INSERT INTO "liens_x" VALUES('12569309','https://x.com/ElMadridistAlaa/status/2131112469422850143','2026-12-10T19:43:01.890Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49298,4 +49300,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/torcida-vini-jr-banco-v
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/10/6b1aa78ffdddff24638b4584.html','La reconstrucción del Madrid que empezó en Roma y se confirmó en Londres: el caso Vinicius, Güler y mucho "compromiso"','2026-12-10T18:46:04');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/courtois-defende-vini-jr-jogou-400-partidas-pelo-real-madrid-nao-perdeu-o-nivel-dele.ghtml','Courtois defende Vini Jr.: "Jogou 400 partidas pelo Real Madrid, não perdeu o nível dele"','2026-12-10T18:56:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-gana-en-intensidad-se-llevo-66-duelos-arsenal-camavinga-hizo-pleno-en-sus-8-entradas_347776_102.html','El Madrid gana en intensidad: se llevó el 66% de los duelos ante el Arsenal y Camavinga hizo pleno en sus 8 entradas','2026-12-10T19:31:08');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7097165532830092733-didier-deschamps-kylian-mbappe-et-la-blague-sur-largentine','Didier Deschamps, Kylian Mbappé et la blague sur l’Argentine','2026-12-10T19:45:51');
 COMMIT;
