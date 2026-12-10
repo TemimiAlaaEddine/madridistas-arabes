@@ -20,10 +20,11 @@ from pathlib import Path
 import bascules
 import fotmob
 import galerie
+import onze
 from connaissance import sans_accents
 import whoscored
 from couvertures import EDGE
-from commun import CONFIG, curl
+from commun import CONFIG, curl, plat
 from threads import reglage
 
 DOSSIER = Path(__file__).parent / "matchs"
@@ -159,6 +160,9 @@ def main():
     (dossier / "whoscored.html").write_text(page, encoding="utf-8")
     print(f"Pages gardées dans {dossier}\n\n######## WhoScored")
     whoscored.afficher(d)
+    reel = d["home"] if d["home"]["teamId"] == WS_EQUIPE else d["away"]
+    print("\nNoms arabes des joueurs du Real (graphie à reprendre telle quelle, hashtags compris ; « ? » = graphie de beIN et Kooora) : "
+          + "، ".join(f"{j['nom']} = {onze.JOUEURS_AR.get(plat(j['nom']).strip(), '?')}" for j in whoscored.joueurs(reel)))
     tirs = None
     try:
         tirs = partie_sofascore(dossier, date)
