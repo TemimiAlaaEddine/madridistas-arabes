@@ -240,7 +240,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
 INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
-INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',2,28679,11862);
+INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',3,36453,11866);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17419,6 +17419,7 @@ INSERT INTO "decisions" VALUES(1561,'2026-12-10T09:01:26','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1562,'2026-12-10T09:01:26','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/real-madrid-siempre-llego-como-minimo-semifinales-cuando-gano-sus-primeros-seis-partidos-champions_347745_102.html','Defensa Central','El Real Madrid fue campeón de Europa la última vez que ganó sus primeros seis partidos de Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'real madrid contre arsenal','12221');
 INSERT INTO "decisions" VALUES(1563,'2026-12-10T09:01:26','POST_MATCH_24H','https://defensacentral.com/actualidad/madrid-mourinho-ya-ha-acabado-con-seis-rachas-imbatibilidad-esta-temporada-ultima-22-partidos-arsenal-en-emirates_347746_102.html','Defensa Central','El Madrid de Mourinho ya ha acabado con seis rachas de imbatibilidad esta temporada: la última, los 22 partidos del Arsenal en el Emirates','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'bilan de mourinho','12221');
 INSERT INTO "decisions" VALUES(1564,'2026-12-10T09:01:26','POST_MATCH_24H','https://defensacentral.com/baloncesto/madrid-es-equipo-con-mas-valoracion-toda-euroliga-1093-puntos-media-957-anotacion_347749_102.html','Defensa Central','El Madrid es el equipo con más valoración de toda la Euroliga: 109,3 puntos de media y 95,7 de anotación',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1565,'2026-12-10T09:05:45','POST_MATCH_24H','https://www.marca.com/coches-y-motos/coches/2026/12/10/jugadores-real-madrid-baloncesto-reciben-nuevos-bmw-vaya-regalo-navidad.html','Marca','Los jugadores del Real Madrid de baloncesto reciben sus nuevos BMW: ¡vaya ''regalo'' de Navidad!',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18655,6 +18656,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1a5d6eeaf8fcd7acb1d765','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1a5fcaea9a707d3951a3a3','https://twitter.com/ElMadridistAlaa/status/2130939620309225936','2026-12-10T08:16:11');
 INSERT INTO "liens_x" VALUES('12552771','https://x.com/ElMadridistAlaa/status/2130941592970375340','2026-12-10T08:24:01.724Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1a6ab91c984e8abe167be9','https://twitter.com/ElMadridistAlaa/status/2130951361223102870','2026-12-10T09:02:50');
+INSERT INTO "liens_x" VALUES('12555266','https://x.com/ElMadridistAlaa/status/2130951661766250750','2026-12-10T09:04:02.459Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -48584,4 +48586,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-m
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-ya-ha-acabado-con-seis-rachas-imbatibilidad-esta-temporada-ultima-22-partidos-arsenal-en-emirates_347746_102.html','El Madrid de Mourinho ya ha acabado con seis rachas de imbatibilidad esta temporada: la última, los 22 partidos del Arsenal en el Emirates','2026-12-10T09:01:26');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-es-equipo-con-mas-valoracion-toda-euroliga-1093-puntos-media-957-anotacion_347749_102.html','El Madrid es el equipo con más valoración de toda la Euroliga: 109,3 puntos de media y 95,7 de anotación','2026-12-10T09:01:26');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/10/atletico-madrid-sevilla-suben-barco-athletic-frente-real-madrid-stopacosoarbitralya.html','Atlético de Madrid y Sevilla se suben al barco del Athletic frente al Real Madrid: "#StopAcosoArbitralYa"','2026-12-10T09:02:48');
+INSERT INTO "vus" VALUES('https://www.marca.com/coches-y-motos/coches/2026/12/10/jugadores-real-madrid-baloncesto-reciben-nuevos-bmw-vaya-regalo-navidad.html','Los jugadores del Real Madrid de baloncesto reciben sus nuevos BMW: ¡vaya ''regalo'' de Navidad!','2026-12-10T09:05:45');
 COMMIT;
