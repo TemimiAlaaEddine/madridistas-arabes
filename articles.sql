@@ -236,7 +236,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T23','sonnet',15,156627,28387);
 INSERT INTO "appels_claude" VALUES('2026-12-10T00','sonnet',6,69579,10297);
 INSERT INTO "appels_claude" VALUES('2026-12-10T03','sonnet',1,7052,116);
 INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',4,37150,4197);
-INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',3,41137,10244);
+INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',4,48377,10351);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17313,6 +17313,7 @@ INSERT INTO "decisions" VALUES(1524,'2026-12-10T04:10:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1525,'2026-12-10T04:50:52','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/10/golpe-mesa-courtois-champions-cumplen-normas-rajatabla-espana-pasa.html','Marca','"Golpe en la mesa" de Courtois: "En la Champions se cumplen las normas a rajatabla, en España no pasa eso"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1526,'2026-12-10T05:20:54','POST_MATCH_24H','https://www.marca.com/futbol/champions-league/2026/12/10/mbappe-rompe-record-goleador-messi-champions-e-iguala-marca-cristiano-madrid.html','Marca','Mbappé rompe un récord goleador de Messi en Champions e iguala una marca de Cristiano en el Madrid','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1527,'2026-12-10T05:20:54','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mourinho-cumplio-200-partidos-en-madrid-promedia-232-puntos-por-encuentro-supera-zidane-ancelotti-munoz-bosque_347734_102.html','Defensa Central','Mourinho cumplió 200 partidos en el Madrid: promedia 2,32 puntos por encuentro y supera a Zidane, Ancelotti, Muñoz y Del Bosque','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bilan de mourinho','12111');
+INSERT INTO "decisions" VALUES(1528,'2026-12-10T05:40:53','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/mbappe-supera-messi-e-iguala-recorde-de-cristiano-ronaldo-na-champions.ghtml','ge.globo','Mbappé supera Messi e iguala recorde de Cristiano Ronaldo na Champions',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48268,4 +48269,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/10/go
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-premier-qualifie-pour-les-8es-de-finale-de-la-ligue-des-champions-apres-ses-six-victoires-en-autant-de-matches/1749737#at_medium=RSS_feeds','Le Real Madrid premier qualifié pour les 8es de finale de la Ligue des champions après ses six victoires en autant de matches','2026-12-10T04:51:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-cumplio-200-partidos-en-madrid-promedia-232-puntos-por-encuentro-supera-zidane-ancelotti-munoz-bosque_347734_102.html','Mourinho cumplió 200 partidos en el Madrid: promedia 2,32 puntos por encuentro y supera a Zidane, Ancelotti, Muñoz y Del Bosque','2026-12-10T05:20:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/champions-league/2026/12/10/mbappe-rompe-record-goleador-messi-champions-e-iguala-marca-cristiano-madrid.html','Mbappé rompe un récord goleador de Messi en Champions e iguala una marca de Cristiano en el Madrid','2026-12-10T05:21:18');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/mbappe-supera-messi-e-iguala-recorde-de-cristiano-ronaldo-na-champions.ghtml','Mbappé supera Messi e iguala recorde de Cristiano Ronaldo na Champions','2026-12-10T05:40:53');
 COMMIT;
