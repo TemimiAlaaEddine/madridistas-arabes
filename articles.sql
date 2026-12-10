@@ -238,7 +238,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T03','sonnet',1,7052,116);
 INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',4,37150,4197);
 INSERT INTO "appels_claude" VALUES('2026-12-10T05','sonnet',6,71997,14494);
 INSERT INTO "appels_claude" VALUES('2026-12-10T06','sonnet',11,106398,9841);
-INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',7,76993,17803);
+INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',9,101086,18532);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17377,6 +17377,7 @@ INSERT INTO "decisions" VALUES(1546,'2026-12-10T07:10:53','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1547,'2026-12-10T07:15:49','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/haaland-reage-a-golaco-de-mbappe-contra-o-arsenal-incrivel.ghtml','ge.globo','Haaland reage a golaço de Mbappé contra o Arsenal: “Incrível”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1548,'2026-12-10T07:20:57','POST_MATCH_24H','https://www.footmercato.net/a4296341588557777112-kylian-mbappe-sort-enfin-du-silence-apres-sa-defaite-au-ballon-dor','Foot Mercato','Kylian Mbappé sort enfin du silence après sa défaite au Ballon d’Or','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1549,'2026-12-10T07:31:15','POST_MATCH_24H','https://www.footmercato.net/a2015512465732132903-real-madrid-erling-haaland-hallucine-devant-kylian-mbappe','Foot Mercato','Real Madrid : Erling Haaland hallucine devant Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1550,'2026-12-10T07:50:46','POST_MATCH_24H','https://www.footmercato.net/a1045614109630836433-real-madrid-la-situation-de-vinicius-jr-se-degrade-fortement','Foot Mercato','Real Madrid : la situation de Vinicius Jr se dégrade fortement !','info',1,0,2,0,1,3,'IGNORE','déjà publiée','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48475,4 +48476,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champi
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/haaland-reage-a-golaco-de-mbappe-contra-o-arsenal-incrivel.ghtml','Haaland reage a golaço de Mbappé contra o Arsenal: “Incrível”','2026-12-10T07:15:49');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4296341588557777112-kylian-mbappe-sort-enfin-du-silence-apres-sa-defaite-au-ballon-dor','Kylian Mbappé sort enfin du silence après sa défaite au Ballon d’Or','2026-12-10T07:21:19');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2015512465732132903-real-madrid-erling-haaland-hallucine-devant-kylian-mbappe','Real Madrid : Erling Haaland hallucine devant Kylian Mbappé','2026-12-10T07:31:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1045614109630836433-real-madrid-la-situation-de-vinicius-jr-se-degrade-fortement','Real Madrid : la situation de Vinicius Jr se dégrade fortement !','2026-12-10T07:50:52');
 COMMIT;
