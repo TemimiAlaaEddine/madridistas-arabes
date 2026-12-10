@@ -243,7 +243,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
 INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',12,145217,22382);
-INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',3,31852,2279);
+INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',4,39956,2521);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17506,6 +17506,7 @@ INSERT INTO "decisions" VALUES(1601,'2026-12-10T11:55:42','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1602,'2026-12-10T12:01:37','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/real-madrid-lleva-4-goles-encajados-balon-parado-esta-temporada-2-forma-consecutiva_347754_102.html','Defensa Central','El Real Madrid lleva 4 goles encajados a balón parado esta temporada, 2 de forma consecutiva','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'défense sur coups de pied arrêtés','12211');
 INSERT INTO "decisions" VALUES(1603,'2026-12-10T12:05:47','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/10/bellingham-primero-ofrecerse-mou-ultimo-dejar-correr-mi-trabajo-amigo.html','Marca','Bellingham, el primero en ofrecerse a Mou y el último en dejar de correr: "Es mi trabajo, amigo"','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'bellingham lateral gauche','11220');
 INSERT INTO "decisions" VALUES(1604,'2026-12-10T12:05:47','POST_MATCH_24H','https://trivela.com.br/inglaterra/derrota-real-madrid-claro-arsenal-precisa-contratar-tres-jogadores-janela-janeiro/','Trivela','A derrota para o Real Madrid deixou claro: Arsenal precisa contratar três jogadores na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1605,'2026-12-10T12:20:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/a-veces-jugaba-bien-otras-con-perdon-como-una-mierda-mbappe-acepta-las-criticas-y-saca-pecho-tras-ganar-al-arsenal-cadena-ser/','Cadena SER','"A veces jugaba bien, otras, con perdón, como una mierda": Mbappé acepta las críticas y saca pecho tras ganar al Arsenal',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48846,4 +48847,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-m
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/10/bellingham-primero-ofrecerse-mou-ultimo-dejar-correr-mi-trabajo-amigo.html','Bellingham, el primero en ofrecerse a Mou y el último en dejar de correr: "Es mi trabajo, amigo"','2026-12-10T12:05:47');
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/derrota-real-madrid-claro-arsenal-precisa-contratar-tres-jogadores-janela-janeiro/','A derrota para o Real Madrid deixou claro: Arsenal precisa contratar três jogadores na janela de janeiro','2026-12-10T12:05:47');
 INSERT INTO "vus" VALUES('https://www.hln.be/champions-league/dat-vind-ik-niet-helemaal-juist-thibaut-courtois-komt-met-verklaring-na-tegengoal-waarbij-hij-in-de-fout-lijkt-te-gaan~ae8efbfb/','“Dat vind ik niet helemaal juist”: Thibaut Courtois komt met verklaring na tegengoal waarbij hij in de fout lijkt te gaan','2026-12-10T12:06:06');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/a-veces-jugaba-bien-otras-con-perdon-como-una-mierda-mbappe-acepta-las-criticas-y-saca-pecho-tras-ganar-al-arsenal-cadena-ser/','"A veces jugaba bien, otras, con perdón, como una mierda": Mbappé acepta las críticas y saca pecho tras ganar al Arsenal','2026-12-10T12:20:51');
 COMMIT;
