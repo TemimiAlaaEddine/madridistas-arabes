@@ -217,7 +217,7 @@ ARTICLES
 # « يرى », et un paragraphe sur quatre par « ويرى / ويضيف / ويختم الكاتب » : c'est ce ton de compte rendu qu'il corrige.
 STYLE = """   Style, pour tous les textes :
    - Écris directement en arabe à partir des idées, sans calquer la phrase d'origine : ordre des mots arabe, phrases courtes à moyennes, verbes actifs, un mot de liaison (لكنّ، في المقابل، والنتيجة، بل...) seulement quand les deux idées s'opposent ou s'enchaînent vraiment dans le texte d'origine. Si une tournure sonne traduite, redis-la comme un journaliste arabe l'écrirait.
-   - Le vocabulaire du football tel que le public arabe le lit : noms arabes usuels des joueurs et des clubs, termes consacrés (الملكي، الميرينغي، دكة البدلاء، الهجمة المرتدة، الضغط العالي...). Ni mots rares, ni tournures administratives (قام بـ، تمّ + مصدر، بشكل ملحوظ، في هذا الصدد).
+   - Le vocabulaire du football tel que le public arabe le lit : noms arabes usuels des joueurs et des clubs, termes consacrés (الملكي، الميرينغي، دكة البدلاء، الهجمة المرتدة، الضغط العالي...). Ni mots rares, ni tournures administratives (قام بـ، تمّ + مصدر، بشكل ملحوظ، في هذا الصدد). Un mot qui a plusieurs sens se traduit par celui que confirment le reste du texte et le match, pas par son sens le plus courant : un sens qui contredit les faits rapportés ou rend la phrase illogique est faux.
    - Le concret avant l'abstrait : le chiffre, la scène, la phrase qui frappe plutôt que le commentaire général.
    - Sobre : pas de formules creuses ni d'exagération (مفاجأة مدوية، زلزال، قنبلة), pas de point d'exclamation, pas de faux suspense. Le titre et le chapeau promettent seulement ce que le texte donne.
    - Varie : deux articles du même lot ne commencent pas de la même façon et n'ont pas le même moule de titre.
