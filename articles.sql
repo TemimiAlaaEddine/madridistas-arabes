@@ -242,7 +242,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
-INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',6,73572,14753);
+INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',8,96982,15180);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17480,6 +17480,7 @@ INSERT INTO "decisions" VALUES(1595,'2026-12-10T11:10:51','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1596,'2026-12-10T11:10:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/el-unico-pero-de-la-victoria-del-real-madrid-contra-el-arsenal-no-justifica-la-derrota-contra-el-alaves-cadena-ser/','Cadena SER','El único ''pero'' de la victoria del Real Madrid contra el Arsenal: "No justifica la derrota contra el Alavés"','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','21122');
 INSERT INTO "decisions" VALUES(1597,'2026-12-10T11:15:57','POST_MATCH_24H','https://www.lagalerna.com/el-pulso-de-las-auditorias-en-el-caso-negreira/','La Galerna','El pulso de las auditorías en el caso Negreira','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mourinho negreira et flick','22111');
 INSERT INTO "decisions" VALUES(1598,'2026-12-10T11:15:57','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/vinicius-retrocede-mas-de-seis-anos-con-su-suplencia-en-londres-esta-demostrando-que-no-se-merecia-el-contratazo-que-le-dieron-cadena-ser/','Cadena SER','Vinicius retrocede más de seis años con su suplencia en Londres: "Está demostrando que no se merecía el contratazo que le dieron"','opinion',1,0,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11022');
+INSERT INTO "decisions" VALUES(1599,'2026-12-10T11:41:00','POST_MATCH_24H','https://as.com/futbol/videos/la-reaccion-de-jota-jordi-al-gol-de-mbappe-va-a-ser-lo-mas-visto-por-el-madridista-en-mucho-tiempo-f202612-v/','AS','La reacción de Jota Jordi al gol de Mbappé: va a ser lo más visto por el madridista en mucho tiempo','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48766,4 +48767,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/el-unico-per
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5577651259335317710-il-est-encore-en-train-de-glisser-la-victime-de-kylian-mbappe-se-fait-demolir-en-angleterre','« Il est encore en train de glisser » : la victime de Kylian Mbappé se fait démolir en Angleterre','2026-12-10T11:11:20');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-pulso-de-las-auditorias-en-el-caso-negreira/','El pulso de las auditorías en el caso Negreira','2026-12-10T11:15:57');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/vinicius-retrocede-mas-de-seis-anos-con-su-suplencia-en-londres-esta-demostrando-que-no-se-merecia-el-contratazo-que-le-dieron-cadena-ser/','Vinicius retrocede más de seis años con su suplencia en Londres: "Está demostrando que no se merecía el contratazo que le dieron"','2026-12-10T11:15:57');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-reaccion-de-jota-jordi-al-gol-de-mbappe-va-a-ser-lo-mas-visto-por-el-madridista-en-mucho-tiempo-f202612-v/','La reacción de Jota Jordi al gol de Mbappé: va a ser lo más visto por el madridista en mucho tiempo','2026-12-10T11:41:05');
 COMMIT;
