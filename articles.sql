@@ -244,7 +244,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
 INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',12,145217,22382);
 INSERT INTO "appels_claude" VALUES('2026-12-10T12','sonnet',6,56195,3017);
-INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',4,51394,15319);
+INSERT INTO "appels_claude" VALUES('2026-12-10T13','sonnet',5,67159,15570);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -48969,4 +48969,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-endrick-ni-sa
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a99950257345699754-real-madrid-jose-mourinho-senflamme-pour-kylian-mbappe','Real Madrid : José Mourinho s’enflamme pour Kylian Mbappé','2026-12-10T13:02:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-ya-ha-ganado-126-millones-por-sus-6-victorias-en-fase-liga-champions-si-vence-lask-shakhtar-llegara-168_347752_102.html','El Madrid ya ha ganado 12,6 millones por sus 6 victorias en la fase liga de Champions: si vence al LASK y al Shakhtar llegará a 16,8','2026-12-10T13:02:51');
 INSERT INTO "vus" VALUES('https://as.com/futbol/bellingham-y-mourinho-salvan-a-konsa-f202612-n/','Bellingham y Mourinho salvan a Konsa','2026-12-10T13:06:12');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champions-real-madrid-thibault-courtois-si-vous-laissez-kylian-mbappe-en-un-contre-un-vous-etes-presque-assure-de-perdre/20247351#at_medium=RSS_feeds','Courtois : «Si vous laissez Mbappé en un contre un, vous êtes presque assuré de perdre»','2026-12-10T13:35:51');
 COMMIT;
