@@ -242,7 +242,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T07','sonnet',10,108857,18874);
 INSERT INTO "appels_claude" VALUES('2026-12-10T08','sonnet',6,61808,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-10T09','sonnet',9,91137,12861);
 INSERT INTO "appels_claude" VALUES('2026-12-10T10','sonnet',11,104365,6331);
-INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',2,33003,9937);
+INSERT INTO "appels_claude" VALUES('2026-12-10T11','sonnet',3,40982,10205);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17465,6 +17465,8 @@ INSERT INTO "decisions" VALUES(1589,'2026-12-10T10:45:53','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1590,'2026-12-10T10:45:53','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/esta-na-hora-de-vir-para-o-arsenal-veja-reacao-de-vini-jr-a-pedido-de-torcedor-ingles.ghtml','ge.globo','"Está na hora de vir para o Arsenal": veja reação de Vini Jr. a pedido de torcedor inglês',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1591,'2026-12-10T10:55:51','POST_MATCH_24H','https://www.vi.nl/nieuws/opmerkelijk-spelersbus-real-madrid-vertrekt-zonder-huijsen-bij-emirates-stadium','Voetbal International','Opmerkelijk: spelersbus Real Madrid vertrekt zonder Huijsen bij Emirates Stadium',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1592,'2026-12-10T11:01:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-mourinho-ha-marcado-en-976-partidos-champions-ha-disputado-solo-fallo-en_347751_102.html','Defensa Central','El Madrid de Mourinho ha marcado en el 97,6% de los partidos de Champions que ha disputado y solo falló en uno','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'bilan de mourinho','12110');
+INSERT INTO "decisions" VALUES(1593,'2026-12-10T11:05:39','POST_MATCH_24H','https://www.footmercato.net/a5577651259335317710-il-est-encore-en-train-de-glisser-la-victime-de-kylian-mbappe-se-fait-demolir-en-angleterre','Foot Mercato','« Il est encore en train de glisser » : la victime de Kylian Mbappé se fait démolir en Angleterre','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1594,'2026-12-10T11:05:39','POST_MATCH_24H','https://cadenaser.com/cataluna/2026/12/10/que-thi-jugues-entrevista-a-eric-cantona-i-lathletic-club-diu-prou-a-real-madrid-television-sercat/','Cadena SER','Què t''hi Jugues: Entrevista a Éric Cantona i l’Athletic Club diu prou a Real Madrid Televisión',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18707,6 +18709,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1a6ab91c984e8abe167be9','https://twitter.
 INSERT INTO "liens_x" VALUES('12555266','https://x.com/ElMadridistAlaa/status/2130951661766250750','2026-12-10T09:04:02.459Z');
 INSERT INTO "liens_x" VALUES('12555268','https://x.com/ElMadridistAlaa/status/2130961726103584798','2026-12-10T09:44:01.919Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1a7995b22625cef2b0b746','https://twitter.com/ElMadridistAlaa/status/2130967317668298777','2026-12-10T10:06:15');
+INSERT INTO "liens_x" VALUES('12558234','https://x.com/ElMadridistAlaa/status/2130982111700230229','2026-12-10T11:05:02.173Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -48729,4 +48732,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/opmerkelijk-spelersbus-real-madrid-vertrekt-zonder-huijsen-bij-emirates-stadium','Opmerkelijk: spelersbus Real Madrid vertrekt zonder Huijsen bij Emirates Stadium','2026-12-10T10:55:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-mourinho-ha-marcado-en-976-partidos-champions-ha-disputado-solo-fallo-en_347751_102.html','El Madrid de Mourinho ha marcado en el 97,6% de los partidos de Champions que ha disputado y solo falló en uno','2026-12-10T11:01:23');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/imagenes-que-no-quizas-no-viste-de-la-victoria-del-real-madrid-ante-el-arsenal-f202612-f/','Imágenes que no quizás no viste de la victoria del Real Madrid ante el Arsenal','2026-12-10T11:01:24');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/10/que-thi-jugues-entrevista-a-eric-cantona-i-lathletic-club-diu-prou-a-real-madrid-television-sercat/','Què t''hi Jugues: Entrevista a Éric Cantona i l’Athletic Club diu prou a Real Madrid Televisión','2026-12-10T11:05:39');
 COMMIT;
