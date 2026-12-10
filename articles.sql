@@ -235,7 +235,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-09T22','sonnet',12,157597,43302);
 INSERT INTO "appels_claude" VALUES('2026-12-09T23','sonnet',15,156627,28387);
 INSERT INTO "appels_claude" VALUES('2026-12-10T00','sonnet',6,69579,10297);
 INSERT INTO "appels_claude" VALUES('2026-12-10T03','sonnet',1,7052,116);
-INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',1,7068,116);
+INSERT INTO "appels_claude" VALUES('2026-12-10T04','sonnet',2,14164,171);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17282,6 +17282,7 @@ INSERT INTO "decisions" VALUES(1520,'2026-12-10T00:40:56','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1521,'2026-12-10T00:40:56','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/10/iturralde-gonzalez-contesta-a-courtois-tras-decir-que-en-europa-siguen-las-reglas-a-rajatabla-y-en-espana-no-hay-que-recordar-cadena-ser/','Cadena SER','Iturralde González contesta a Courtois tras decir que en Europa siguen las reglas a rajatabla y en España no: "Hay que recordar..."','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1522,'2026-12-10T03:01:19','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-champions-league/116541/player-ratings-arsenal-2-4-real-madrid','Managing Madrid','Player Ratings: Arsenal 2–4 Real Madrid','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'real madrid contre arsenal','02121');
 INSERT INTO "decisions" VALUES(1523,'2026-12-10T04:01:17','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116550/top-10-players-arsenal-2-4-real-madrid','Managing Madrid','TOP 10 PLAYERS: Arsenal 2-4 Real Madrid','opinion',1,2,1,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,'real madrid contre arsenal','02120');
+INSERT INTO "decisions" VALUES(1524,'2026-12-10T04:10:50','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/mourinho-discorda-que-real-e-melhor-sem-vini-jr-explica-por-que-o-nao-usou-e-diz-sou-um-defensor.ghtml','ge.globo','Mourinho discorda que Real é melhor sem Vini Jr., explica por que o não usou e diz: "Sou um defensor"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48157,4 +48158,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-champion
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/iturralde-gonzalez-contesta-a-courtois-tras-decir-que-en-europa-siguen-las-reglas-a-rajatabla-y-en-espana-no-hay-que-recordar-cadena-ser/','Iturralde González contesta a Courtois tras decir que en Europa siguen las reglas a rajatabla y en España no: "Hay que recordar..."','2026-12-10T00:41:17');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-champions-league/116541/player-ratings-arsenal-2-4-real-madrid','Player Ratings: Arsenal 2–4 Real Madrid','2026-12-10T03:01:19');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116550/top-10-players-arsenal-2-4-real-madrid','TOP 10 PLAYERS: Arsenal 2-4 Real Madrid','2026-12-10T04:01:17');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/10/mourinho-discorda-que-real-e-melhor-sem-vini-jr-explica-por-que-o-nao-usou-e-diz-sou-um-defensor.ghtml','Mourinho discorda que Real é melhor sem Vini Jr., explica por que o não usou e diz: "Sou um defensor"','2026-12-10T04:10:50');
 COMMIT;
