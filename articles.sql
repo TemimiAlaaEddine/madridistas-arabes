@@ -258,14 +258,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T23','sonnet',7,83630,7866);
 INSERT INTO "appels_claude" VALUES('2026-12-11T00','sonnet',3,37758,5427);
 INSERT INTO "appels_claude" VALUES('2026-12-11T04','sonnet',1,10128,116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T05','sonnet',4,63414,15830);
-INSERT INTO "appels_claude" VALUES('2026-12-11T06','sonnet',3,40385,6355);
+INSERT INTO "appels_claude" VALUES('2026-12-11T06','sonnet',4,50819,6453);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',7,14,27398,44337,1499,0.1951058);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',8,16,31886,50281,1597,0.2203146);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',4,8,34135,45793,26229,0.4488915);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17775,6 +17775,7 @@ INSERT INTO "decisions" VALUES(1663,'2026-12-11T06:01:28','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1664,'2026-12-11T06:01:28','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/champions-encumbra-diomande-por-encima-vinicius-3-regates-por-partido-72-acierto-contra-06-375_347783_102.html','Defensa Central','La Champions encumbra a Diomande por encima de Vinicius: 3 regates por partido y un 72% de acierto contra 0,6 y un 37,5%','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'vinicius sur le banc','12222');
 INSERT INTO "decisions" VALUES(1665,'2026-12-11T06:01:28','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/espi-thiago-pitarch-apenas-han-jugado-101-1-minuto-con-mourinho-en-madrid-ambos-apuntan-titulares-en-avila_347781_102.html','Defensa Central','Espí y Thiago Pitarch apenas han jugado 101 y 1 minuto con Mourinho en el Madrid: ambos apuntan a titulares en Ávila','info',2,2,1,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1666,'2026-12-11T06:10:55','WEEK_MODE','https://as.com/futbol/champions/radiografia-de-una-estampida-12-segundos-para-la-historia-f202612-n/','AS','Radiografía de una estampida: 12 segundos para la historia','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'real madrid contre arsenal','12110');
+INSERT INTO "decisions" VALUES(1667,'2026-12-11T06:31:09','WEEK_MODE','https://www.footmercato.net/a3818922921032585795-barca-la-reponse-salee-de-joan-laporta-aux-attaques-du-real-madrid','Foot Mercato','Barça : la réponse salée de Joan Laporta aux attaques du Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19074,6 +19075,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1b3d6c573182298185caa9','https://twitter.
 INSERT INTO "liens_x" VALUES('12579389','https://x.com/ElMadridistAlaa/status/2131253904088445366','2026-12-11T05:05:02.459Z');
 INSERT INTO "liens_x" VALUES('12579390','https://x.com/ElMadridistAlaa/status/2131263463758659949','2026-12-11T05:43:01.736Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1b91e38bef3245b35cbd9a','https://twitter.com/ElMadridistAlaa/status/2131268289741386237','2026-12-11T06:02:12');
+INSERT INTO "liens_x" VALUES('12579392','https://x.com/ElMadridistAlaa/status/2131273530675531969','2026-12-11T06:23:01.863Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49654,4 +49656,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/champi
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/juanma-castano-desencanto-florentino-perez-jose-mourinho-no-le-entusiasma-20261211_3491889.html','Juanma Castaño y el desencanto de Florentino Pérez con José Mourinho: "No le entusiasma casi ni él"','2026-12-11T06:02:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/espi-thiago-pitarch-apenas-han-jugado-101-1-minuto-con-mourinho-en-madrid-ambos-apuntan-titulares-en-avila_347781_102.html','Espí y Thiago Pitarch apenas han jugado 101 y 1 minuto con Mourinho en el Madrid: ambos apuntan a titulares en Ávila','2026-12-11T06:02:10');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/radiografia-de-una-estampida-12-segundos-para-la-historia-f202612-n/','Radiografía de una estampida: 12 segundos para la historia','2026-12-11T06:10:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3818922921032585795-barca-la-reponse-salee-de-joan-laporta-aux-attaques-du-real-madrid','Barça : la réponse salée de Joan Laporta aux attaques du Real Madrid','2026-12-11T06:31:09');
 COMMIT;
