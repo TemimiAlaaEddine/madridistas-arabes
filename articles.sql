@@ -269,15 +269,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
 INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
-INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',1,21475,10001);
+INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',3,51857,15543);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',51,102,224870,323768,10298,1.42074299999999964e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',22,44,192993,240129,112565,2.1055533000000004e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',52,104,229358,330583,10556,1.45103579999999965e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',23,46,204152,248045,117849,2.19117720000000026e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16172,6 +16172,24 @@ INSERT INTO "articles" VALUES(1507,'2026-12-11T16:18:01','tactique','نيكو ب
 هجوميًا الأفضلية للأرجنتيني بحسب الأرقام: صنع ثلاث فرص محققة، وسدد 1,5 تسديدة على المرمى في المباراة، وراوغ 2,5 مرة، ونجح في 73,3% من تمريراته الطويلة خلال 498 دقيقة. أما كامافينغا فصنع فرصة واحدة وسدد 0,3 وراوغ مرة واحدة في 290 دقيقة، ولم يسجل وصنع هدفًا واحدًا فقط. ودفاعيًا يتقدم نيكو باز في الاعتراضات (1,3) والالتحامات الأرضية المكسوبة (7,7).
 
 لكن الفرنسي أكثر أمانًا بالكرة: يخسر 6,5 كرة في المباراة مقابل 16,3 للأرجنتيني، الذي يغامر بحكم دوره، ويتفوق بالتدخلات (4,3 مقابل) وإبعاد الكرة. ويرى الكاتب أن نيكو باز لاعب يحسم المباريات حين يستقبل الكرة في الثلث الأخير، وأن كامافينغا يرفع الشدة في العمق، وأنهما قد يتعايشان في ريال مدريد من الموسم المقبل.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/nico-paz-supera-camavinga-en-goles-asistencias-intercepciones-en-champions-pero-pierde-mas-doble-balones-163-por-partido-contra-65_347816_102.html','Nico Paz supera a Camavinga en goles, asistencias e intercepciones en Champions, pero pierde más del doble de balones: 16,3 por partido contra 6,5','resume','["camavinga"]','','','','نيكو باز يحسم المباريات حين يستقبل الكرة في الثلث الأخير، وكامافينغا يرفع الشدة في وسط الملعب','[{"valeur": "3 و5", "libelle": "أهداف وتمريرات حاسمة لنيكو باز"}, {"valeur": "16,3", "libelle": "كرة يخسرها نيكو باز في المباراة"}, {"valeur": "6,5", "libelle": "كرة يخسرها كامافينغا في المباراة"}]','{"fr": "Nico Paz devance Camavinga en buts et passes décisives en Ligue des champions, mais perd deux fois plus de ballons", "en": "Nico Paz outperforms Camavinga in goals and assists in the Champions League, but loses twice as many balls", "es": "Nico Paz supera a Camavinga en goles y asistencias en Champions, pero pierde más del doble de balones"}','https://defensacentral.com/uploads/s1/52/10/71/7/camavinga-nico-paz-champions.jpeg','[]');
+INSERT INTO "articles" VALUES(1508,'2026-12-11T16:57:48','actus','أرتيتا عن مبابي: «لم أصدق ما كنت أراه»','قبل مواجهة بورنموث، عاد مدرب أرسنال إلى الخسارة 2-4 أمام ريال مدريد. وتوقف طويلًا عند هدف مبابي على كونسا، وعند أول مرة رأى فيها النجم الفرنسي.','تحدث ميكيل أرتيتا، مدرب أرسنال، في مؤتمره الصحفي قبل مواجهة بورنموث يوم الأحد، عن الخسارة 2-4 أمام ريال مدريد في ملعب الإمارات. جاءت الأهداف الستة كلها في الشوط الأول، وسجّل مبابي ثنائية.
+
+المباراة بعد مشاهدتها من جديد
+أرتيتا: «أستطيع أن أخرج بأشياء كثيرة، من سلسلة النتائج ومن الطريقة الإيجابية التي خضنا بها المباريات. حين شاهدت المباراة (أمام ريال مدريد) مرة أخرى، أدركت أنها كانت قادرة على أن تسير في اتجاه مختلف تمامًا، لكن لحظات محددة جدًا غيّرت مسارها، إضافة إلى أمور كثيرة لم تجرِ كما توقعنا، وبعضها كان بسبب أخطاء منا.»
+
+جودة الخصم والاستعداد لبورنموث
+أرتيتا: «في بعض الأحيان كان ذلك نتيجة الجودة التي يملكها الخصم. كنا واضحين جدًا حين حللنا كل هذا، وركزنا على تحديد أفضل خطة وأفضل ذهنية نحتاجها يوم الأحد لنفوز على بورنموث.»
+
+هدف مبابي الذي أسقط كونسا
+أرتيتا: «تسجيل هدف كهذا، والكرة قادمة من الخط الخلفي، وفالفيردي يعطي التمريرة بقدمه اليسرى وظهره للمرمى، ومبابي يُنهيها بلمسة واحدة. متى سنرى شيئًا كهذا مرة أخرى؟ على الأرجح سيفعلونها مرة أخرى.»
+
+أرتيتا: «متى سنرى هدفًا كهذا مجددًا؟ ربما بما يملكه مبابي من مميزات يستطيع أن يكرره غدًا.»
+
+أول مواجهة مع مبابي
+أرتيتا: «كنت أعمل في مانشستر سيتي وكان كيليان يلعب في موناكو. لعبنا على ملعب الاتحاد ولم أصدق ما كنت أراه. أعتقد أنه كان حينها في السابعة عشرة.»
+
+تجاوزه رقم ميسي في دوري الأبطال
+أرتيتا: «لقد تجاوز رقم ميسي في دوري أبطال أوروبا، وهذا يكفي ليُظهر مستواه. هذه هي جودته، ولا يبقى لك إلا أن تصفق له.»','Marcos Gómez','ماركوس غوميث','Cadena SER','es','https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','conference','["mbappe", "valverde"]','','','','قال أرتيتا عن مبابي إنه تجاوز رقم ميسي في دوري الأبطال، ولا يبقى للخصم إلا أن يصفق له.','[]','{"fr": "Arteta sur Mbappé : « Je n''en croyais pas mes yeux »", "en": "Arteta on Mbappé: \"I couldn''t believe what I was seeing\"", "es": "Arteta sobre Mbappé: \"No me podía creer lo que estaba viendo\""}','https://cadenaser.com/resizer/v2/ZSBPOQHLFFHV5KEISCOM3TAOXQ.jpg?auth=ca36fa0d7c42942ab596a52caa06985bdbe737f9748a6812942421482ed2b775&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -17976,6 +17994,7 @@ INSERT INTO "decisions" VALUES(1719,'2026-12-11T16:01:17','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1720,'2026-12-11T16:21:06','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/kroos-explica-las-suplencias-de-vinicius-si-tienes-a-diomande-y-a-mbappe-y-anades-a-otro-mas-cadena-ser/','Cadena SER','Kroos explica las suplencias de Vinicius: "Si tienes a Diomande y a Mbappé y añades a otro más..."','opinion',1,1,3,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','21121');
 INSERT INTO "decisions" VALUES(1721,'2026-12-11T16:21:06','WEEK_MODE','https://defensacentral.com/actualidad/nico-paz-supera-camavinga-en-goles-asistencias-intercepciones-en-champions-pero-pierde-mas-doble-balones-163-por-partido-contra-65_347816_102.html','Defensa Central','Nico Paz supera a Camavinga en goles, asistencias e intercepciones en Champions, pero pierde más del doble de balones: 16,3 por partido contra 6,5','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bernardo ou camavinga','12211');
 INSERT INTO "decisions" VALUES(1722,'2026-12-11T16:35:42','WEEK_MODE','https://as.com/futbol/osasuna-sigue-preparandose-para-visitar-al-real-madrid-f202612-n/','AS','Osasuna sigue preparándose para visitar al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1723,'2026-12-11T17:05:37','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Cadena SER','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','conference',1,1,2,0,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19309,6 +19328,8 @@ INSERT INTO "liens_x" VALUES('12590586','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12590590','https://x.com/ElMadridistAlaa/status/2131399611759906837','2026-12-11T14:44:01.965Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1c10769c37ae59d607d897','https://twitter.com/ElMadridistAlaa/status/2131404202526069084','2026-12-11T15:02:17');
 INSERT INTO "liens_x" VALUES('buffer:6b1c1c09493a6639d47f5ebd','https://twitter.com/ElMadridistAlaa/status/2131416626322956473','2026-12-11T15:51:39');
+INSERT INTO "liens_x" VALUES('buffer:6b1c2d882db604a508907915','https://twitter.com/ElMadridistAlaa/status/2131435413667450949','2026-12-11T17:06:18');
+INSERT INTO "liens_x" VALUES('12594979','https://x.com/ElMadridistAlaa/status/2131435095127200211','2026-12-11T17:05:01.814Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20331,6 +20352,7 @@ INSERT INTO "page_facebook" VALUES(1502,'2026-12-11T14:03:35','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1503,'2026-12-11T15:02:20','1443899325477551_122122044423544862');
 INSERT INTO "page_facebook" VALUES(1504,'2026-12-11T15:02:29','1443899325477551_122122044549544862');
 INSERT INTO "page_facebook" VALUES(1505,'2026-12-11T15:51:43','1443899325477551_122122059711544862');
+INSERT INTO "page_facebook" VALUES(1508,'2026-12-11T17:06:23','1443899325477551_122122085229544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46205,6 +46227,19 @@ INSERT INTO "posts" VALUES(1507,'🧠 قراءة | بورخا دياث - ديف�
 والثمن عند الأرجنتيني هو الكرات المفقودة: 16,3 في المباراة مقابل 6,5 للفرنسي، بسبب المخاطرة التي يتحملها.
 
 في نظر دياث، نيكو باز يحسم المباريات حين يستقبل الكرة في الثلث الأخير، وكامافينغا يرفع الشدة في العمق. وهما قد يتعايشان في ريال مدريد من الموسم المقبل.',NULL,'file','2026-12-11T17:02:29','12594981','2026-12-11T17:02:42');
+INSERT INTO "posts" VALUES(1508,'🗣️ أرسنال | أرتيتا: «لا يبقى لك إلا أن تصفق له»
+
+مدرب أرسنال يتحدث عن مبابي قبل مواجهة بورنموث، ويستعيد أول مرة رآه فيها وهو في السابعة عشرة.
+
+وعن هدف مبابي الذي أسقط كونسا قال: «تسجيل هدف كهذا، والكرة قادمة من الخط الخلفي، وفالفيردي يعطي التمريرة بقدمه اليسرى وظهره للمرمى، ومبابي يُنهيها بلمسة واحدة. متى سنرى شيئًا كهذا مرة أخرى؟ على الأرجح سيفعلونها مرة أخرى.»
+
+وعن لقائه الأول به: «كنت أعمل في مانشستر سيتي وكان كيليان يلعب في موناكو. لعبنا على ملعب الاتحاد ولم أصدق ما كنت أراه. أعتقد أنه كان حينها في السابعة عشرة.»
+
+وعن رقمه في دوري الأبطال: «لقد تجاوز رقم ميسي في دوري أبطال أوروبا، وهذا يكفي ليُظهر مستواه.»
+
+أما المباراة نفسها، فقال بعد أن شاهدها مجددًا إنها كانت قادرة على أن تسير في اتجاه مختلف تمامًا، لكن لحظات محددة غيّرت مسارها.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-11T17:06:14','buffer:6b1c2d882db604a508907915','2026-12-11T17:06:18');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50238,4 +50273,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-t
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/kroos-explica-las-suplencias-de-vinicius-si-tienes-a-diomande-y-a-mbappe-y-anades-a-otro-mas-cadena-ser/','Kroos explica las suplencias de Vinicius: "Si tienes a Diomande y a Mbappé y añades a otro más..."','2026-12-11T16:21:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/nico-paz-supera-camavinga-en-goles-asistencias-intercepciones-en-champions-pero-pierde-mas-doble-balones-163-por-partido-contra-65_347816_102.html','Nico Paz supera a Camavinga en goles, asistencias e intercepciones en Champions, pero pierde más del doble de balones: 16,3 por partido contra 6,5','2026-12-11T16:21:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/osasuna-sigue-preparandose-para-visitar-al-real-madrid-f202612-n/','Osasuna sigue preparándose para visitar al Real Madrid','2026-12-11T16:35:42');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','2026-12-11T17:06:14');
 COMMIT;
