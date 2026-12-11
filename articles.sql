@@ -267,14 +267,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
 INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',11,148605,10692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
+INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',2,30960,7151);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',42,84,184478,263267,7789,1.1495738);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',17,34,147699,188964,90318,1.67387390000000024e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',43,86,188966,269928,7905,1.1778306);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',18,36,158858,197612,97353,1.77993580000000029e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16142,6 +16143,16 @@ INSERT INTO "articles" VALUES(1502,'2026-12-11T14:00:00','actus','أوليز أ�
 يملك أوليز 14 هدفًا و6 تمريرات حاسمة في 18 مباراة مع بايرن: 7 أهداف و3 تمريرات في 11 مباراة بالبوندسليغا، و4 أهداف وتمريرتان في 3 مباريات بكأس ألمانيا، و3 أهداف وتمريرة في 4 مباريات بدوري الأبطال. ومع فرنسا سجل 5 أهداف وصنع هدفين في 6 مباريات بدوري الأمم الأوروبية. في المقابل، لدى فينيسيوس 3 أهداف (2 في الليغا وواحد في الأبطال) و3 تمريرات في 17 مباراة مع ريال مدريد، ومع البرازيل 5 أهداف في مباراتين وديتين.
 
 يرى الموقع أن بيع البرازيلي ليس سهلًا: عمره 26 عامًا ولم يتعرض لإصابة خطيرة، وعقده يمتد حتى 30 يونيو 2032. لكنه يعتقد أن اجتماع فينيسيوس وديوماندي ومبابي وبيلينغهام وأوليز في الفريق نفسه غير ممكن، وأن فينيسيوس الأسهل خروجًا لأنه يفضل الرحيل إن لم يكن أساسيًا. ويضيف أن الصورة قد تتغير إذا تحسن مستواه.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/vota-en-encuesta-ficharias-olise-madrid-aunque-implique-marcha-vinicius_347805_102.html','Vota en la encuesta, ¿ficharías a Olise para el Madrid aunque implique la marcha de Vinicius?','info','["vinicius", "diomande", "mbappe", "bellingham"]','','','','أوليز سجل 14 هدفًا وصنع 6 مع بايرن في 18 مباراة، مقابل 3 أهداف و3 تمريرات لفينيسيوس','[{"valeur": "14", "libelle": "هدفًا لأوليز مع بايرن"}, {"valeur": "6", "libelle": "تمريرات حاسمة لأوليز"}, {"valeur": "3", "libelle": "أهداف لفينيسيوس هذا الموسم"}]','{"fr": "Olise ou Vinicius ? Defensa Central pose la question à ses lecteurs", "en": "Olise or Vinicius? Defensa Central asks its readers", "es": "¿Olise o Vinicius? Defensa Central lanza la pregunta a sus lectores"}','https://defensacentral.com/uploads/s1/52/10/49/9/michael-olise-vinicius-junior-bayern-realmadrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1503,'2026-12-11T15:00:00','actus','رودريغو يقترب من العودة وفي رصيده 71 هدفًا و57 تمريرة حاسمة','المهاجم البرازيلي يتمرن جزئيًا مع المجموعة ويستهدف يناير 2027، وخط هجوم مورينيو مزدحم بالأسماء.','يضع رودريغو اللمسات الأخيرة على تعافيه من الإصابة، ويخوض جزءًا من التدريبات مع المجموعة، وعينه على يناير 2027، بحسب «ديفينسا سنترال». ويحمل المهاجم البرازيلي في رصيده 71 هدفًا و57 تمريرة حاسمة في 297 مباراة بقميص ريال مدريد.
+
+أصيب رودريغو في 2 مارس أمام خيتافي، وأكدت الفحوص تمزق الرباط الصليبي. وكان قد شارك حتى ذلك اليوم في 27 مباراة لمدة 1106 دقائق، سجّل خلالها ثلاثة أهداف وصنع ستة.
+
+وفي الهجوم، يتصدر مبابي قائمة الأكثر لعبًا في الفريق هذا الموسم بـ1895 دقيقة، رغم أنه لم يبدأ أمام أتلتيك بلباو بسبب إزعاج بدني وخرج في الشوط الثاني. ويليه ديوماندي بـ1346 دقيقة، ثم فينيسيوس بـ1256 دقيقة بعدما غاب كليًا عن مباراة أرسنال. أما إبراهيم دياز (303) وإندريك (160) وكارلوس إسبي (101) فلعبوا دقائق قليلة مع مورينيو. ويستطيع رودريغو اللعب على الجناح الأيمن والأيسر وكمهاجم وهمي.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/rodrygo-mas-cerca-aumentar-competencia-en-delantera-mourinho-va-contar-con-jugador-71-goles-57-asistencias_347812_102.html','Rodrygo, más cerca de aumentar la competencia en la delantera: Mourinho va a contar con un jugador de 71 goles y 57 asistencias','info','["rodrygo", "mbappe", "diomande", "vinicius", "brahim", "endrick", "espi", "mourinho"]','','','','يضع رودريغو اللمسات الأخيرة على تعافيه ويشارك في جزء من التدريبات الجماعية، وعينه على يناير 2027.','[{"valeur": "71", "libelle": "هدفًا بقميص ريال مدريد"}, {"valeur": "57", "libelle": "تمريرة حاسمة"}, {"valeur": "297", "libelle": "مباراة مع الفريق الأول"}]','{"fr": "Rodrygo se rapproche du retour : 71 buts et 57 passes décisives avec le Real Madrid", "en": "Rodrygo edges closer to a return with 71 goals and 57 assists for Real Madrid", "es": "Rodrygo, cada vez más cerca de volver: 71 goles y 57 asistencias con el Real Madrid"}','https://defensacentral.com/uploads/s1/52/10/59/9/rodrygo-vuelta-lesion-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1504,'2026-12-11T15:00:00','actus','ترانسفير ماركت: فينيسيوس أغلى جناح أيسر في العالم بـ130 مليون يورو','يتقاسم البرازيلي الصدارة مع كفاراتسخيليا، فيما يريد النادي 120 مليون يورو على الأقل في الصيف المقبل.','يتصدر فينيسيوس جونيور قائمة أغلى الأجنحة اليسرى في العالم بقيمة سوقية تبلغ 130 مليون يورو، بحسب موقع «ترانسفير ماركت»، بالتساوي مع كفاراتسخيليا. ويأتي بعدهما مورغان روجرز بـ120 مليونًا، ثم برادلي باركولا بـ100 مليون، كما تذكر «ديفينسا سنترال».
+
+وحسب ما ذكرت الصحيفة، ينوي ريال مدريد الحصول على أكثر من 120 مليون يورو مقابل البرازيلي الصيف المقبل. لكن ذلك يتطلب أن يرغب اللاعب في الرحيل وأن تتقدم أندية مهتمة بالصفقة، ولم يتحقق أي من الأمرين حتى الآن.
+
+وكان فينيسيوس قد جدّد عقده في الصيف حتى 2032 براتب صافٍ قدره 25 مليون يورو. وتلفت الصحيفة إلى أن مورينيو بات أوضح في اختيار تشكيلته للمباريات الكبرى، وأن ديوماندي يقدّم مستوى هجوميًا ودفاعيًا لافتًا.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/vinicius-sigue-siendo-extremo-izquierdo-mas-valioso-mundo-segun-transfermarkt-130-millones_347810_102.html','Vinicius sigue siendo el extremo izquierdo más valioso del mundo según Transfermarkt: 130 millones','info','["vinicius", "diomande", "mourinho"]','','','','يتصدر فينيسيوس قائمة أغلى الأجنحة اليسرى في العالم بقيمة سوقية تبلغ 130 مليون يورو، بحسب ترانسفير ماركت.','[{"valeur": "130 م€", "libelle": "القيمة السوقية لفينيسيوس"}, {"valeur": "120 م€", "libelle": "مبلغ يريده النادي على الأقل"}, {"valeur": "2032", "libelle": "نهاية عقد فينيسيوس"}]','{"fr": "Transfermarkt : Vinicius reste l''ailier gauche le plus cher du monde, à 130 millions d''euros", "en": "Transfermarkt: Vinicius remains the world''s most valuable left winger at €130 million", "es": "Transfermarkt: Vinicius sigue siendo el extremo izquierdo más valioso del mundo, con 130 millones"}','https://defensacentral.com/uploads/s1/52/10/57/9/vinicius-junior-realmadrid-celebracion-partido.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html','2026-12-11T08:40:51','{"cle": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "titre": "Raúl Varela reivindica a Manuel Pellegrini: \"Ha triunfado a pesar del Real Madrid\"", "resume": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "auteur": "AINHOA SÁNCHEZ", "texte_flux": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/11/17969783473757.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-11T08:39:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 0, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 0, "debat": 1}, "sujet": "pellegrini après le real"}}');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
@@ -17933,6 +17944,8 @@ INSERT INTO "decisions" VALUES(1706,'2026-12-11T14:01:18','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1707,'2026-12-11T14:01:18','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-ficharias-olise-madrid-aunque-implique-marcha-vinicius_347805_102.html','Defensa Central','Vota en la encuesta, ¿ficharías a Olise para el Madrid aunque implique la marcha de Vinicius?','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1708,'2026-12-11T14:10:48','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-desperdicio-20-rebotes-ofensivos-en-paris-con-su-peor-anotacion-temporada_347811_102.html','Defensa Central','El Real Madrid desperdició 20 rebotes ofensivos en París con su peor anotación de la temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1709,'2026-12-11T14:55:43','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/jose-maria-gimenez-se-defendio-las-criticas-sus-elogios-al-real-madrid-polemica-y-confusion-conmigo-no-n6066921','El Observador','José María Giménez se defendió de las críticas tras sus elogios al Real Madrid: "Polémica y confusión conmigo no"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1710,'2026-12-11T15:01:23','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/rodrygo-mas-cerca-aumentar-competencia-en-delantera-mourinho-va-contar-con-jugador-71-goles-57-asistencias_347812_102.html','Defensa Central','Rodrygo, más cerca de aumentar la competencia en la delantera: Mourinho va a contar con un jugador de 71 goles y 57 asistencias','info',2,2,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1711,'2026-12-11T15:01:23','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-sigue-siendo-extremo-izquierdo-mas-valioso-mundo-segun-transfermarkt-130-millones_347810_102.html','Defensa Central','Vinicius sigue siendo el extremo izquierdo más valioso del mundo según Transfermarkt: 130 millones','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18097,6 +18110,7 @@ INSERT INTO "faits" VALUES(133,1478,'2026-12-11T05:02:28','Mbappé a marqué apr
 INSERT INTO "faits" VALUES(134,1480,'2026-12-11T05:31:32','Mbappé a inscrit deux buts en première période à l''Emirates en Ligue des champions, le Real Madrid en marquant quatre en 45 minutes face à Arsenal.');
 INSERT INTO "faits" VALUES(135,1494,'2026-12-11T12:06:02','Rodrygo a repris l''essentiel d''un entraînement collectif le 11 décembre 2026, 283 jours après sa rupture du ligament croisé antérieur et du ménisque externe du genou droit subie le 2 mars face à Getaf');
 INSERT INTO "faits" VALUES(136,1501,'2026-12-11T14:03:05','Vinicius a prolongé son contrat jusqu''en 2032 le même jour que la signature de Diomande depuis Leipzig pour un montant record de 125 M€.');
+INSERT INTO "faits" VALUES(137,1503,'2026-12-11T15:02:12','Rodrygo s''est blessé le 2 mars contre Getafe : rupture du ligament croisé.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19260,6 +19274,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1bf53efa274dba8055c223','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1c029abb52d4a6e667cae0','https://twitter.com/ElMadridistAlaa/status/2131389318509875325','2026-12-11T14:03:08');
 INSERT INTO "liens_x" VALUES('12590586','https://x.com/ElMadridistAlaa/status/2131389797734535481','2026-12-11T14:05:02.135Z');
 INSERT INTO "liens_x" VALUES('12590590','https://x.com/ElMadridistAlaa/status/2131399611759906837','2026-12-11T14:44:01.965Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1c10769c37ae59d607d897','https://twitter.com/ElMadridistAlaa/status/2131404202526069084','2026-12-11T15:02:17');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20279,6 +20294,8 @@ INSERT INTO "page_facebook" VALUES(1497,'2026-12-11T13:01:48','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1498,'2026-12-11T13:06:10','1443899325477551_122122010475544862');
 INSERT INTO "page_facebook" VALUES(1501,'2026-12-11T14:03:23','1443899325477551_122122025385544862');
 INSERT INTO "page_facebook" VALUES(1502,'2026-12-11T14:03:35','1443899325477551_122122025607544862');
+INSERT INTO "page_facebook" VALUES(1503,'2026-12-11T15:02:20','1443899325477551_122122044423544862');
+INSERT INTO "page_facebook" VALUES(1504,'2026-12-11T15:02:29','1443899325477551_122122044549544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46093,6 +46110,26 @@ INSERT INTO "posts" VALUES(1502,'🔄 ميركاتو | ديفينسا سنترا
 يرى الموقع أن بيع فينيسيوس ليس سهلًا، فعمره 26 عامًا وعقده حتى 2032 والنادي والغرفة يحبانه. لكنه يعتبر أن اجتماعه مع ديوماندي ومبابي وبيلينغهام وأوليز غير ممكن، وأن وضعه قد يتغير إذا تحسن مستواه.
 
 #أوليز #ريال_مدريد',NULL,'regroupé','2026-12-11T14:03:05','regroupé','2026-12-11T14:03:08');
+INSERT INTO "posts" VALUES(1503,'💪 عودة | ديفينسا سنترال | رودريغو يقترب من العودة وعينه على يناير
+
+يشارك المهاجم البرازيلي في جزء من التدريبات الجماعية بعد إصابة الرباط الصليبي التي تعرض لها في 2 مارس أمام خيتافي. حصيلته مع ريال مدريد 71 هدفًا و57 تمريرة حاسمة في 297 مباراة.
+
+الدقائق في الهجوم هذا الموسم:
+▪️ مبابي: 1895
+▪️ ديوماندي: 1346
+▪️ فينيسيوس: 1256
+▪️ إبراهيم دياز: 303
+▪️ إندريك: 160
+▪️ إسبي: 101
+
+#رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-11T15:02:12','buffer:6b1c10769c37ae59d607d897','2026-12-11T15:02:17');
+INSERT INTO "posts" VALUES(1504,'🔄 ميركاتو | ديفينسا سنترال | فينيسيوس الأغلى بين الأجنحة اليسرى: 130 مليون يورو
+
+يتقاسم البرازيلي الصدارة مع كفاراتسخيليا في تصنيف «ترانسفير ماركت»، يليهما مورغان روجرز (120 مليونًا) وبرادلي باركولا (100 مليون).
+
+وحسب ما ذكرت الصحيفة، ينوي ريال مدريد الحصول على أكثر من 120 مليون يورو مقابل اللاعب الصيف المقبل. لكن ذلك يتطلب رغبة اللاعب في الرحيل وأندية مهتمة، ولم يتحقق أي من الأمرين حتى الآن.
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-11T15:02:12','regroupé','2026-12-11T15:02:17');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50113,4 +50150,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/champions/vinicius-vuelve-a-tene
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-ficharias-olise-madrid-aunque-implique-marcha-vinicius_347805_102.html','Vota en la encuesta, ¿ficharías a Olise para el Madrid aunque implique la marcha de Vinicius?','2026-12-11T14:03:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-desperdicio-20-rebotes-ofensivos-en-paris-con-su-peor-anotacion-temporada_347811_102.html','El Real Madrid desperdició 20 rebotes ofensivos en París con su peor anotación de la temporada','2026-12-11T14:10:48');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/jose-maria-gimenez-se-defendio-las-criticas-sus-elogios-al-real-madrid-polemica-y-confusion-conmigo-no-n6066921','José María Giménez se defendió de las críticas tras sus elogios al Real Madrid: "Polémica y confusión conmigo no"','2026-12-11T14:55:43');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rodrygo-mas-cerca-aumentar-competencia-en-delantera-mourinho-va-contar-con-jugador-71-goles-57-asistencias_347812_102.html','Rodrygo, más cerca de aumentar la competencia en la delantera: Mourinho va a contar con un jugador de 71 goles y 57 asistencias','2026-12-11T15:02:12');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-sigue-siendo-extremo-izquierdo-mas-valioso-mundo-segun-transfermarkt-130-millones_347810_102.html','Vinicius sigue siendo el extremo izquierdo más valioso del mundo según Transfermarkt: 130 millones','2026-12-11T15:02:12');
 COMMIT;
