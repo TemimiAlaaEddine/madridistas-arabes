@@ -269,15 +269,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
 INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
-INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',6,94636,22935);
+INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',54,108,238334,344571,11043,1.51276339999999964e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',24,48,215311,256695,124754,2.29594710000000024e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',55,110,242822,351533,11110,1.54173419999999961e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',25,50,226470,263881,127905,2.357321);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16206,6 +16206,11 @@ INSERT INTO "articles" VALUES(1510,'2026-12-11T16:47:00','actus','ريال مد�
 ويبقى السؤال: هل سيتراجع عن قراره بعد كلام مسؤولي النادي؟ ميلان لا يزال مهتمًا به، وهو وجهة مفضلة لدى اللاعب الذي استعاد مستواه خلال إعارته إلى ليون الموسم الماضي، إذ سجّل 8 أهداف في 21 مباراة.
 
 ويجد إندريك نفسه خلف مبابي وإسبي في رأس الحربة، ويواجه منافسة قوية على الجهة اليمنى أيضًا. وفي حال البيع النهائي، سيقيّمه ريال مدريد بمبلغ يفوق 60 مليون يورو التي دفعها لضمه من بالميراس عام 2024.','Sasha Nahon','ساشا ناهون','Foot Mercato','fr','https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Real Madrid : nouveau rebondissement dans le dossier Endrick','info','["endrick", "mourinho", "mbappe", "espi"]','','','','ريال مدريد ومورينيو يؤكدان رغبتهما في الاحتفاظ بإندريك رغم طلبه الرحيل في يناير','[{"valeur": "160", "libelle": "دقيقة لعب هذا الموسم"}, {"valeur": "60 م€", "libelle": "ثمن ضمه من بالميراس"}]','{"fr": "Endrick veut partir en janvier, mais le Real Madrid et Mourinho veulent le garder", "en": "Endrick wants to leave in January, but Real Madrid and Mourinho want to keep him", "es": "Endrick quiere salir en enero, pero el Real Madrid y Mourinho quieren retenerlo"}','https://assets-fr.imgfoot.com/media/cache/1200x675/endrick-2425.jpg','[]');
+INSERT INTO "articles" VALUES(1511,'2026-12-11T17:32:41','actus','ديوماندي لاعب نوفمبر في ريال مدريد بعد أن زاحم فينيسيوس على اليسار','الجناح الإيفواري البالغ 20 عامًا يكسب ثقة مورينيو أكثر فأكثر، وتأتي الجائزة لتثبّت مكانته الجديدة في التشكيلة.','اختير الإيفواري يان ديوماندي أفضل لاعب في ريال مدريد خلال شهر نوفمبر، بحسب ما أورد موقع «فوت ميركاتو» الفرنسي. الجناح البالغ 20 عامًا يزداد حضورًا في خطط المدرب جوزيه مورينيو، وتأتي الجائزة لتؤكد وضعه الجديد داخل الفريق.
+
+ويقدّم التقرير ديوماندي لاعبًا يلفت الأنظار باندفاعه وقدرته على صنع الفارق بالكرة في قدميه، إضافة إلى مشاركته في العمل الجماعي.
+
+وتشتد المنافسة في الخط الأمامي للملكي، لكنّ الإيفواري نجح في زعزعة التراتبية على الجهة اليسرى على حساب فينيسيوس جونيور. وواصل تألقه في ديسمبر، إذ سجّل هدفًا وصنع آخر في مرمى أرسنال خلال الفوز 4-2 الأربعاء في دوري أبطال أوروبا، بحسب المصدر نفسه. ويمنح اللاعب مورينيو أسبابًا متزايدة للإبقاء على ثقته به.','Hanif Ben Berkane','هانيف بن بركان','Foot Mercato','fr','https://www.footmercato.net/a5548654833931293163-real-madrid-yan-diomande-elu-joueur-du-mois-de-novembre','Real Madrid : Yan Diomandé élu joueur du mois de novembre','info','["diomande", "mourinho", "vinicius"]','','','','اختير الإيفواري يان ديوماندي أفضل لاعب في ريال مدريد خلال شهر نوفمبر، في تكريم لصعوده المتواصل مع مورينيو.','[]','{"fr": "Yan Diomandé élu joueur du mois de novembre au Real Madrid", "en": "Yan Diomandé named Real Madrid''s player of the month for November", "es": "Yan Diomandé, elegido jugador del mes de noviembre en el Real Madrid"}','https://assets-fr.imgfoot.com/media/cache/1200x675/diomande.jpg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds','2026-12-11T17:25:45','{"cle": "https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds", "titre": "On a classé les dix plus beaux buts de Kylian Mbappé", "resume": "Buteur à plus de 450 reprises depuis le début de sa carrière professionnelle, Kylian Mbappé a signé quelques chefs-d''oeuvre avec Monaco, le PSG, le Real Madrid et l''équipe de France. En voici dix, sélectionnés et classés par nos soins.", "source": "L''Equipe - Football", "lien": "https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds", "auteur": "Arthur Verdelet", "texte_flux": "Buteur à plus de 450 reprises depuis le début de sa carrière professionnelle, Kylian Mbappé a signé quelques chefs-d''oeuvre avec Monaco, le PSG, le Real Madrid et l''équipe de France. En voici dix, sélectionnés et classés par nos soins.", "image": "https://medias.lequipe.fr/img-photo-jpg/la-celebration-de-kylian-mbappe-le-16-avril-2024-apres-son-double-face-au-barca-avec-le-psg-en-quarts-de-la-ligue-des-champions-s-mantey-l-equipe/1500000002674085/0:0,2000:1333-828-552-75/77974.jpg", "pays": "fr", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T17:05:11", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "records de mbappé"}}');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
@@ -18015,6 +18020,7 @@ INSERT INTO "decisions" VALUES(1723,'2026-12-11T17:05:37','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(1724,'2026-12-11T17:10:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-busca-sustituto-tchouameni-osasuna-camavinga-bernardo-silva-guler-son-candidatos_347817_102.html','Defensa Central','Mourinho busca al sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva y Güler son los candidatos','info',2,2,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1725,'2026-12-11T17:10:45','WEEK_MODE','https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Foot Mercato','Real Madrid : nouveau rebondissement dans le dossier Endrick','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1726,'2026-12-11T17:25:45','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds','L''Equipe','On a classé les dix plus beaux buts de Kylian Mbappé','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'records de mbappé','11111');
+INSERT INTO "decisions" VALUES(1727,'2026-12-11T17:35:38','WEEK_MODE','https://www.footmercato.net/a5548654833931293163-real-madrid-yan-diomande-elu-joueur-du-mois-de-novembre','Foot Mercato','Real Madrid : Yan Diomandé élu joueur du mois de novembre','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18181,6 +18187,7 @@ INSERT INTO "faits" VALUES(134,1480,'2026-12-11T05:31:32','Mbappé a inscrit deu
 INSERT INTO "faits" VALUES(135,1494,'2026-12-11T12:06:02','Rodrygo a repris l''essentiel d''un entraînement collectif le 11 décembre 2026, 283 jours après sa rupture du ligament croisé antérieur et du ménisque externe du genou droit subie le 2 mars face à Getaf');
 INSERT INTO "faits" VALUES(136,1501,'2026-12-11T14:03:05','Vinicius a prolongé son contrat jusqu''en 2032 le même jour que la signature de Diomande depuis Leipzig pour un montant record de 125 M€.');
 INSERT INTO "faits" VALUES(137,1503,'2026-12-11T15:02:12','Rodrygo s''est blessé le 2 mars contre Getafe : rupture du ligament croisé.');
+INSERT INTO "faits" VALUES(138,1511,'2026-12-11T17:36:01','Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid, selon Foot Mercato.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19352,6 +19359,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1c2d882db604a508907915','https://twitter.
 INSERT INTO "liens_x" VALUES('12594979','https://x.com/ElMadridistAlaa/status/2131435095127200211','2026-12-11T17:05:01.814Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1c2ec88f298016c651d005','https://twitter.com/ElMadridistAlaa/status/2131436757367357922','2026-12-11T17:11:38');
 INSERT INTO "liens_x" VALUES('buffer:6b1c2ecb2db604a50890e4a5','https://twitter.com/ElMadridistAlaa/status/2131436768528404575','2026-12-11T17:11:41');
+INSERT INTO "liens_x" VALUES('buffer:6b1c34828f298016c653a5da','https://twitter.com/ElMadridistAlaa/status/2131442907810873524','2026-12-11T17:36:05');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20377,6 +20385,7 @@ INSERT INTO "page_facebook" VALUES(1505,'2026-12-11T15:51:43','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1508,'2026-12-11T17:06:23','1443899325477551_122122085229544862');
 INSERT INTO "page_facebook" VALUES(1509,'2026-12-11T17:11:45','1443899325477551_122122087311544862');
 INSERT INTO "page_facebook" VALUES(1510,'2026-12-11T17:11:52','1443899325477551_122122087479544862');
+INSERT INTO "page_facebook" VALUES(1511,'2026-12-11T17:36:08','1443899325477551_122122093173544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46287,6 +46296,15 @@ INSERT INTO "posts" VALUES(1510,'🔄 ميركاتو | ذي أثلتيك | ري�
 وفي حال البيع النهائي، سيقيّمه ريال مدريد بمبلغ يفوق 60 مليون يورو دفعها لضمه من بالميراس عام 2024.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-11T17:11:34','buffer:6b1c2ecb2db604a50890e4a5','2026-12-11T17:11:41');
+INSERT INTO "posts" VALUES(1511,'📰 خبر | فوت ميركاتو | ديوماندي أفضل لاعب في ريال مدريد خلال نوفمبر
+
+اختير الإيفواري يان ديوماندي (20 عامًا) لاعب الشهر في الملكي، تكريمًا لصعوده المتواصل مع مورينيو.
+
+يلفت الجناح الأنظار باندفاعه وقدرته على صنع الفارق بالكرة، ومشاركته في العمل الجماعي.
+
+وزاحم ديوماندي فينيسيوس على الجهة اليسرى، وسجّل وصنع هدفًا أمام أرسنال (4-2) في دوري أبطال أوروبا.
+
+#ديوماندي #ريال_مدريد',NULL,'immédiat','2026-12-11T17:36:01','buffer:6b1c34828f298016c653a5da','2026-12-11T17:36:05');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50324,4 +50342,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/arteta-se-ri
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-busca-sustituto-tchouameni-osasuna-camavinga-bernardo-silva-guler-son-candidatos_347817_102.html','Mourinho busca al sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva y Güler son los candidatos','2026-12-11T17:11:34');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Real Madrid : nouveau rebondissement dans le dossier Endrick','2026-12-11T17:11:34');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds','On a classé les dix plus beaux buts de Kylian Mbappé','2026-12-11T17:25:45');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5548654833931293163-real-madrid-yan-diomande-elu-joueur-du-mois-de-novembre','Real Madrid : Yan Diomandé élu joueur du mois de novembre','2026-12-11T17:36:01');
 COMMIT;
