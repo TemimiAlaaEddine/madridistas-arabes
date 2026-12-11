@@ -257,14 +257,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-10T22','sonnet',7,89397,7462);
 INSERT INTO "appels_claude" VALUES('2026-12-10T23','sonnet',7,83630,7866);
 INSERT INTO "appels_claude" VALUES('2026-12-11T00','sonnet',3,37758,5427);
 INSERT INTO "appels_claude" VALUES('2026-12-11T04','sonnet',1,10128,116);
-INSERT INTO "appels_claude" VALUES('2026-12-11T05','sonnet',1,24294,10852);
+INSERT INTO "appels_claude" VALUES('2026-12-11T05','sonnet',2,34626,10903);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',3,6,9446,20694,468,8.84126000000000078e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',4,8,13934,26536,519,1.12743400000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',2,4,11817,30213,15927,2.81311700000000053e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17745,6 +17745,7 @@ INSERT INTO "decisions" VALUES(1657,'2026-12-10T23:20:53','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1658,'2026-12-11T00:01:11','WEEK_MODE','https://cadenaser.com/nacional/2026/12/10/vinicius-un-soldado-de-mourinho-el-brasileno-descarta-salir-en-enero-y-no-repetira-los-desplantes-contra-xabi-alonso-cadena-ser/','Cadena SER','Vinícius, un soldado de Mourinho: el brasileño descarta salir en enero y no repetirá los desplantes contra Xabi Alonso','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1659,'2026-12-11T00:20:40','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/mourinho-va-a-tener-que-ejercer-de-equilibrista-es-imposible-que-vinicius-asuma-su-suplencia-sin-torcer-el-gesto-cadena-ser/','Cadena SER','Mourinho va a tener que ejercer de equilibrista: "Es imposible que Vinicius asuma su suplencia sin torcer el gesto"','opinion',1,1,3,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','21122');
 INSERT INTO "decisions" VALUES(1660,'2026-12-11T04:40:43','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-11/camavinga-el-falso-6-que-emergio-del-divan-de-mourinho-de-la-roja-en-munich-a-dominar-al-arsenal.html','El País','Camavinga, el falso ‘6′ que emergió del diván de Mourinho: de la roja en Múnich a dominar al Arsenal','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'bernardo ou camavinga','21221');
+INSERT INTO "decisions" VALUES(1661,'2026-12-11T05:10:47','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/big-six-sob-pressao-gigantes-do-futebol-ingles-vivem-momento-de-instabilidade.ghtml','ge.globo','Big Six sob pressão: gigantes do futebol inglês vivem momento de instabilidade',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19040,6 +19041,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1b2f62fb84a69829ef4641','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1b2f6d03cb1d9c11a462c7','https://twitter.com/ElMadridistAlaa/status/2131162574972473534','2026-12-10T23:02:08');
 INSERT INTO "liens_x" VALUES('buffer:6b1b364f1f13833596b9348d','https://twitter.com/ElMadridistAlaa/status/2131169960604958907','2026-12-10T23:31:29');
 INSERT INTO "liens_x" VALUES('buffer:6b1b3d6c573182298185caa9','https://twitter.com/ElMadridistAlaa/status/2131177598721855596','2026-12-11T00:01:49');
+INSERT INTO "liens_x" VALUES('12579389','https://x.com/ElMadridistAlaa/status/2131253904088445366','2026-12-11T05:05:02.459Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49580,4 +49582,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/pendientes-de-valverde-f
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/10/vinicius-un-soldado-de-mourinho-el-brasileno-descarta-salir-en-enero-y-no-repetira-los-desplantes-contra-xabi-alonso-cadena-ser/','Vinícius, un soldado de Mourinho: el brasileño descarta salir en enero y no repetirá los desplantes contra Xabi Alonso','2026-12-11T00:01:47');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/mourinho-va-a-tener-que-ejercer-de-equilibrista-es-imposible-que-vinicius-asuma-su-suplencia-sin-torcer-el-gesto-cadena-ser/','Mourinho va a tener que ejercer de equilibrista: "Es imposible que Vinicius asuma su suplencia sin torcer el gesto"','2026-12-11T00:20:40');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-11/camavinga-el-falso-6-que-emergio-del-divan-de-mourinho-de-la-roja-en-munich-a-dominar-al-arsenal.html','Camavinga, el falso ‘6′ que emergió del diván de Mourinho: de la roja en Múnich a dominar al Arsenal','2026-12-11T04:40:43');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/big-six-sob-pressao-gigantes-do-futebol-ingles-vivem-momento-de-instabilidade.ghtml','Big Six sob pressão: gigantes do futebol inglês vivem momento de instabilidade','2026-12-11T05:10:47');
 COMMIT;
