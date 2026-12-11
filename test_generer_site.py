@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as tmp:
     g.enregistrer([{"id": 1, "section": "actus", "titre": "إصابة كورتوا", "texte": "ن"}],
                   [{"lien": "https://ex.com/c", "titre": "Courtois lesionado", "auteur": "", "source": "Marca", "pays": "es"}], db)
     deja = g.deja_publies(db)
-    assert deja == ["Courtois lesionado"]
+    assert deja == ["Courtois lesionado (إصابة كورتوا)"]  # le titre arabe dit la nouvelle (« ¡Rodrygo por sorpresa! », 11 déc.)
     assert "- Courtois lesionado" in g.construire_prompt([], deja)
     assert "(aucune)" in g.construire_prompt([])
 print("OK anti-doublon")
@@ -156,7 +156,7 @@ with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ليزارازو ينتقد مبابي", "texte": "ن"}],
                   [{"lien": "https://ex.com/l", "titre": "Lizarazu recadre Mbappé", "auteur": "", "source": "Foot Mercato", "pays": "fr"}], db)
-    assert g.deja_publies(db) == ["Lizarazu recadre Mbappé"]
+    assert g.deja_publies(db) == ["Lizarazu recadre Mbappé (ليزارازو ينتقد مبابي)"]
 print("OK directs et doublons d'opinion")
 
 # threads X : longueur comptée comme X, un seul tweet long sans réponse (ni crédit ni lien), refusé au-delà du tweet long

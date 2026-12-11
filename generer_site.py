@@ -288,16 +288,17 @@ def construire_prompt(items, deja=(), noms=None):
 
 
 def deja_publies(chemin=DB, jours=2):
-    """Titres d'origine des articles récents de toutes sections, pour que Claude ne publie pas deux fois
+    """Titres (d'origine et arabe) des articles récents de toutes sections, pour que Claude ne publie pas deux fois
     la même information ni les mêmes propos (ex. une déclaration reprise par Marca et Foot Mercato).
-    Titres d'origine seulement : moins de tokens que l'arabe, et Claude rapproche les langues tout seul."""
+    Le titre arabe dit la nouvelle quand celui du journal la tait : « ¡Rodrygo por sorpresa! » (AS, 11 déc.) seul dans la liste,
+    son retour à l'entraînement est reparti chez Marca et Defensa Central."""
     con = connexion(chemin)
     # sans les séances du club : même titre chaque jour (« El equipo se está entrenando »), celle de la veille faisait passer
     # celle du jour pour déjà publiée, avec ses photos (23 et 27 nov., 1er déc.)
-    lignes = con.execute("SELECT titre_original FROM articles WHERE date >= date('now', ?) AND lien NOT LIKE '%/entrenamientos/%'",
+    lignes = con.execute("SELECT titre_original, titre FROM articles WHERE date >= date('now', ?) AND lien NOT LIKE '%/entrenamientos/%'",
                          (f"-{jours} days",)).fetchall()
     con.close()
-    return [o for (o,) in lignes]
+    return [f"{o} ({ar})" for o, ar in lignes]
 
 
 PROMPT_TRI = """Tu tries des articles de presse pour un site arabophone sur le Real Madrid (football masculin), d'après leur titre et leur chapeau.
