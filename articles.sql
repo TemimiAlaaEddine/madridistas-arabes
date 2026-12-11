@@ -271,15 +271,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
 INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
 INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',3,41301,3222);
-INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',2,23024,338);
+INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',4,54387,721);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',59,118,260774,379716,12171,1.66688739999999979e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',26,52,237629,270902,130404,2.41151490000000023e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',60,120,265262,386798,12231,1.69626819999999978e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',27,54,238287,290033,130727,2.4913387);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18037,6 +18037,7 @@ INSERT INTO "decisions" VALUES(1731,'2026-12-11T18:50:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1732,'2026-12-11T19:25:40','WEEK_MODE','https://www.lequipe.fr/Football/Video/Ligue-des-champions-arteta-toujours-sous-le-choc-face-a-la-performance-de-mbappe/20247465#at_medium=RSS_feeds','L''Equipe','Arteta sur Mbappé : «Quand est-ce que qu''on reverra ça ?»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1733,'2026-12-11T19:31:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-nico-paz-son-mayores-asistentes-en-champions-esta-temporada-llevan-5-pases-gol-cada_347824_102.html','Defensa Central','Arda Güler y Nico Paz son los mayores asistentes en la Champions esta temporada: llevan 5 pases de gol cada uno','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'güler titulaire','02110');
 INSERT INTO "decisions" VALUES(1734,'2026-12-11T19:31:04','WEEK_MODE','https://defensacentral.com/baloncesto/finales-partido-quebradero-cabeza-real-madrid-volvio-gestionar-mal-encuentro-muy-ajustado_347819_102.html','Defensa Central','Los finales de partido, un quebradero de cabeza: el Real Madrid volvió a gestionar mal un encuentro muy ajustado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1735,'2026-12-11T19:35:41','WEEK_MODE','https://trivela.com.br/espanha/rodrygo-perto-retorno-real-madrid-aumenta-dilema-cruel-mourinho/','Trivela','Rodrygo se aproxima de retorno ao Real Madrid, mas cria dilema cruel para Mourinho','info',2,2,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50376,4 +50377,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/11/ca
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champions-arteta-toujours-sous-le-choc-face-a-la-performance-de-mbappe/20247465#at_medium=RSS_feeds','Arteta sur Mbappé : «Quand est-ce que qu''on reverra ça ?»','2026-12-11T19:25:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-nico-paz-son-mayores-asistentes-en-champions-esta-temporada-llevan-5-pases-gol-cada_347824_102.html','Arda Güler y Nico Paz son los mayores asistentes en la Champions esta temporada: llevan 5 pases de gol cada uno','2026-12-11T19:31:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/finales-partido-quebradero-cabeza-real-madrid-volvio-gestionar-mal-encuentro-muy-ajustado_347819_102.html','Los finales de partido, un quebradero de cabeza: el Real Madrid volvió a gestionar mal un encuentro muy ajustado','2026-12-11T19:31:04');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/rodrygo-perto-retorno-real-madrid-aumenta-dilema-cruel-mourinho/','Rodrygo se aproxima de retorno ao Real Madrid, mas cria dilema cruel para Mourinho','2026-12-11T19:35:45');
 COMMIT;
