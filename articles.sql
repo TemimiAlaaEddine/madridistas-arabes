@@ -264,14 +264,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
 INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
-INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',10,137744,10513);
+INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',11,148605,10692);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',34,68,148574,211485,7152,0.9324534);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',35,70,153062,217856,7331,0.9601802);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',14,28,114222,159647,67986,1.3299262);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17888,6 +17888,7 @@ INSERT INTO "decisions" VALUES(1695,'2026-12-11T12:25:37','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(1696,'2026-12-11T12:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/rodrygo-goes-vuelve-a-entrar-en-dinamica-de-grupo-en-los-entrenamientos-del-real-madrid-cadena-ser/','Cadena SER','Rodrygo Goes vuelve a entrar en dinámica de grupo en los entrenamientos del Real Madrid','info',2,2,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1697,'2026-12-11T12:40:55','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/real-madrid-y-barca-son-ya-los-dos-maximos-candidatos-a-ganar-la-champions-cadena-ser/','Cadena SER','¿Real Madrid y Barça son ya los dos máximos candidatos a ganar la Champions?','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'finale champions barça-real','11121');
 INSERT INTO "decisions" VALUES(1698,'2026-12-11T12:45:53','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','L''Equipe','AS Rome-PSG, Real Madrid-Lille, Flora Tallinn-Lens : les affiches des 16es de finale de Youth League','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1699,'2026-12-11T12:50:48','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-11/los-52-dias-de-espana-en-el-mundial-la-musica-que-pedia-de-la-fuente-el-golf-lamentable-de-cucurella-y-la-siesta-final-de-lamine-yamal.html','El País','Los 52 días de España en el Mundial: la música que pedía De la Fuente, el golf lamentable de Cucurella y la siesta final de Lamine Yamal',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49971,4 +49972,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/rodrygo-avanca-em-recuperacao-de-grave-lesao-e-volta-a-treinar-com-grupo-do-real-madrid.ghtml','Rodrygo avança em recuperação de grave lesão e volta a treinar com grupo do Real Madrid','2026-12-11T12:25:48');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/rodrygo-goes-vuelve-a-entrar-en-dinamica-de-grupo-en-los-entrenamientos-del-real-madrid-cadena-ser/','Rodrygo Goes vuelve a entrar en dinámica de grupo en los entrenamientos del Real Madrid','2026-12-11T12:35:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/real-madrid-y-barca-son-ya-los-dos-maximos-candidatos-a-ganar-la-champions-cadena-ser/','¿Real Madrid y Barça son ya los dos máximos candidatos a ganar la Champions?','2026-12-11T12:40:55');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-11/los-52-dias-de-espana-en-el-mundial-la-musica-que-pedia-de-la-fuente-el-golf-lamentable-de-cucurella-y-la-siesta-final-de-lamine-yamal.html','Los 52 días de España en el Mundial: la música que pedía De la Fuente, el golf lamentable de Cucurella y la siesta final de Lamine Yamal','2026-12-11T12:50:48');
 COMMIT;
