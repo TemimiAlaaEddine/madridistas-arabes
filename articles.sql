@@ -264,14 +264,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
 INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
-INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',9,126812,10277);
+INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',10,137744,10513);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',33,66,144086,205043,6916,0.9038726);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',34,68,148574,211485,7152,0.9324534);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',14,28,114222,159647,67986,1.3299262);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17887,6 +17887,7 @@ INSERT INTO "decisions" VALUES(1694,'2026-12-11T12:15:54','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1695,'2026-12-11T12:25:37','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/rodrygo-avanca-em-recuperacao-de-grave-lesao-e-volta-a-treinar-com-grupo-do-real-madrid.ghtml','ge.globo','Rodrygo avança em recuperação de grave lesão e volta a treinar com grupo do Real Madrid','info',2,2,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1696,'2026-12-11T12:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/rodrygo-goes-vuelve-a-entrar-en-dinamica-de-grupo-en-los-entrenamientos-del-real-madrid-cadena-ser/','Cadena SER','Rodrygo Goes vuelve a entrar en dinámica de grupo en los entrenamientos del Real Madrid','info',2,2,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1697,'2026-12-11T12:40:55','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/real-madrid-y-barca-son-ya-los-dos-maximos-candidatos-a-ganar-la-champions-cadena-ser/','Cadena SER','¿Real Madrid y Barça son ya los dos máximos candidatos a ganar la Champions?','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'finale champions barça-real','11121');
+INSERT INTO "decisions" VALUES(1698,'2026-12-11T12:45:53','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','L''Equipe','AS Rome-PSG, Real Madrid-Lille, Flora Tallinn-Lens : les affiches des 16es de finale de Youth League','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -45964,7 +45965,6 @@ INSERT INTO "posts" VALUES(1496,'🏋️ تدريبات | ريال مدريد | 
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/oficial-valverde-hasta-2031-f202612-n/','2026-12-04T11:11:42',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/een-decennium-in-doel-van-real-madrid-thibaut-courtois-verlengt-contract-bij-spaanse-topclub-tot-2028~a47167a3/','2026-12-04T15:01:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-ya-sabe-que-no-hay-opcion-a-su-salida-en-enero-del-real-madrid-f202612-n/','2026-12-04T19:41:23',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-despide-el-ano-el-madrid-f202612-n/','2026-12-05T06:41:39',1);
@@ -46011,6 +46011,7 @@ INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Le
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/terrorifico-mbappe-f202612-n/','2026-12-11T05:01:09',1);
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-11/camavinga-el-falso-6-que-emergio-del-divan-de-mourinho-de-la-roja-en-munich-a-dominar-al-arsenal.html','2026-12-11T05:01:09',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/estampa-de-campeon-f202612-n/','2026-12-11T08:01:23',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','2026-12-11T12:45:54',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
