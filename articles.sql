@@ -260,14 +260,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T04','sonnet',1,10128,116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T05','sonnet',4,63414,15830);
 INSERT INTO "appels_claude" VALUES('2026-12-11T06','sonnet',5,61254,6826);
 INSERT INTO "appels_claude" VALUES('2026-12-11T07','sonnet',4,49611,4710);
-INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',6,73865,14553);
+INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',7,84487,14807);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',16,32,67790,98909,4415,0.446629);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',17,34,72278,105041,4669,0.4741498);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',6,12,45952,79157,43038,7.51627199999999939e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',1,2,658,3518,9,0.0142318);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17816,6 +17816,7 @@ INSERT INTO "decisions" VALUES(1675,'2026-12-11T08:01:21','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1676,'2026-12-11T08:15:56','WEEK_MODE','https://www.marca.com/radio/2026/12/11/roberto-gomez-deberia-dimitir-haber-renovado-seis-anos-vinicius.html','Marca','Roberto Gómez: "¿Debería dimitir por haber renovado seis años a Vinicius?"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','10122');
 INSERT INTO "decisions" VALUES(1677,'2026-12-11T08:20:46','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/tchouameni-supera-rodri-jong-es-cuarto-centrocampista-con-mayor-precision-en-pase-ano-2009-con-929_347792_102.html','Defensa Central','Tchouameni supera a Rodri y a De Jong: es el cuarto centrocampista con mayor precisión en el pase desde el año 2009 con un 92,9%','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'tchouaméni précision de passe','12210');
 INSERT INTO "decisions" VALUES(1678,'2026-12-11T08:40:51','WEEK_MODE','https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html','Marca','Raúl Varela reivindica a Manuel Pellegrini: "Ha triunfado a pesar del Real Madrid"','opinion',0,1,1,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'pellegrini après le real','11101');
+INSERT INTO "decisions" VALUES(1679,'2026-12-11T08:45:51','WEEK_MODE','https://as.com/futbol/champions/julian-se-olvida-del-area-f202612-n/','AS','Julián se olvida del área',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19123,6 +19124,7 @@ INSERT INTO "liens_x" VALUES('12579392','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1ba6e58bef3245b362bca3','https://twitter.com/ElMadridistAlaa/status/2131290850097307787','2026-12-11T07:31:51');
 INSERT INTO "liens_x" VALUES('buffer:6b1bae30623bb28540564c84','https://twitter.com/ElMadridistAlaa/status/2131298679864668616','2026-12-11T08:02:58');
 INSERT INTO "liens_x" VALUES('12582458','https://x.com/ElMadridistAlaa/status/2131299199635669115','2026-12-11T08:05:01.839Z');
+INSERT INTO "liens_x" VALUES('12582464','https://x.com/ElMadridistAlaa/status/2131309014889984103','2026-12-11T08:44:01.962Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49783,4 +49785,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/roberto-gomez-deberia-dimitir-haber-renovado-seis-anos-vinicius.html','Roberto Gómez: "¿Debería dimitir por haber renovado seis años a Vinicius?"','2026-12-11T08:15:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/tchouameni-supera-rodri-jong-es-cuarto-centrocampista-con-mayor-precision-en-pase-ano-2009-con-929_347792_102.html','Tchouameni supera a Rodri y a De Jong: es el cuarto centrocampista con mayor precisión en el pase desde el año 2009 con un 92,9%','2026-12-11T08:20:46');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html','Raúl Varela reivindica a Manuel Pellegrini: "Ha triunfado a pesar del Real Madrid"','2026-12-11T08:40:51');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/julian-se-olvida-del-area-f202612-n/','Julián se olvida del área','2026-12-11T08:45:51');
 COMMIT;
