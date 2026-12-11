@@ -267,15 +267,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
 INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',11,148605,10692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
-INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',8,111701,8936);
+INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',47,94,206918,296649,8765,1.29512579999999988e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',20,40,181176,211350,98278,1.84637760000000028e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',48,96,211406,303501,9235,1.32768659999999982e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',21,42,192335,219314,102564,1.92221350000000024e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16153,6 +16153,13 @@ INSERT INTO "articles" VALUES(1504,'2026-12-11T15:00:00','actus','ترانسفي
 وحسب ما ذكرت الصحيفة، ينوي ريال مدريد الحصول على أكثر من 120 مليون يورو مقابل البرازيلي الصيف المقبل. لكن ذلك يتطلب أن يرغب اللاعب في الرحيل وأن تتقدم أندية مهتمة بالصفقة، ولم يتحقق أي من الأمرين حتى الآن.
 
 وكان فينيسيوس قد جدّد عقده في الصيف حتى 2032 براتب صافٍ قدره 25 مليون يورو. وتلفت الصحيفة إلى أن مورينيو بات أوضح في اختيار تشكيلته للمباريات الكبرى، وأن ديوماندي يقدّم مستوى هجوميًا ودفاعيًا لافتًا.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/vinicius-sigue-siendo-extremo-izquierdo-mas-valioso-mundo-segun-transfermarkt-130-millones_347810_102.html','Vinicius sigue siendo el extremo izquierdo más valioso del mundo según Transfermarkt: 130 millones','info','["vinicius", "diomande", "mourinho"]','','','','يتصدر فينيسيوس قائمة أغلى الأجنحة اليسرى في العالم بقيمة سوقية تبلغ 130 مليون يورو، بحسب ترانسفير ماركت.','[{"valeur": "130 م€", "libelle": "القيمة السوقية لفينيسيوس"}, {"valeur": "120 م€", "libelle": "مبلغ يريده النادي على الأقل"}, {"valeur": "2032", "libelle": "نهاية عقد فينيسيوس"}]','{"fr": "Transfermarkt : Vinicius reste l''ailier gauche le plus cher du monde, à 130 millions d''euros", "en": "Transfermarkt: Vinicius remains the world''s most valuable left winger at €130 million", "es": "Transfermarkt: Vinicius sigue siendo el extremo izquierdo más valioso del mundo, con 130 millones"}','https://defensacentral.com/uploads/s1/52/10/57/9/vinicius-junior-realmadrid-celebracion-partido.jpeg','[]');
+INSERT INTO "articles" VALUES(1505,'2026-12-11T15:45:00','actus','روديغر معروض على تشيلسي ويونايتد: 801 دقيقة فقط مع مورينيو','يبحث وكلاء المدافع الألماني عن وجهة جديدة في يناير بعدما قلّت مشاركاته. والنادي يعوّل على بقائه حتى نهاية الموسم.','عرض وكلاء المدافع الألماني روديغر خدماته على تشيلسي ومانشستر يونايتد للرحيل عن ريال مدريد في يناير، حسب ما ذكر موقع «تيم توك» الذي نقل عنه «ديفينسا سنترال». عقده مع النادي ينتهي في 30 يونيو، ويريد وكلاؤه مشاركة أكبر له في النصف الثاني من الموسم، بعدما لعب 10 مباريات فقط مع مورينيو.
+
+وتتلخص حصيلته هذا الموسم في 801 دقيقة، بدأ منها أساسيًا في تسع مباريات، ودخل بديلًا مرة واحدة، في الديربي أمام أتلتيكو بعد طرد هاوسن. وغاب عن 12 مباراة دون أن ينزل إلى الملعب. ويعتمد مورينيو على الثنائي كوناتي وهاوسن في قلب الدفاع، ويلجأ إلى روديغر عند الراحة أو الإيقاف أو الإصابة. وفي دوري الأبطال شارك أساسيًا في كل المباريات عدا مواجهتي إنتر وأرسنال.
+
+سجّل روديغر ثلاثة أهداف: واحد أمام روما في الأبطال كان حاسمًا في العودة، واثنان في الليغا أمام أتلتيكو وريال سوسيداد.
+
+وترى الإدارة أن هذا الموسم هو الأخير له، وتتوقع رحيله في الصيف. أما خروجه في الشتاء فيربك خططها، ويترك مورينيو بلا ثالث في مركز قلب الدفاع، فميليتاو لم يلعب سوى 148 دقيقة ولا يريد النادي الضغط عليه، وأسينسيو لم يظهر بعد ولا يزال يتعافى من عملية جراحية.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/rudiger-ofrecido-chelsea-manchester-united-salir-real-madrid-en-enero-solo-ha-jugado-10-partidos-con-mourinho_347815_102.html','Rüdiger, ofrecido a Chelsea y Manchester United para salir del Real Madrid en enero: solo ha jugado 10 partidos con Mourinho','info','["rudiger", "mourinho", "konate", "huijsen", "militao", "asencio"]','','','','وكلاء روديغر عرضوه على تشيلسي ومانشستر يونايتد للرحيل عن ريال مدريد في يناير','[{"valeur": "801", "libelle": "دقيقة لعبها هذا الموسم"}, {"valeur": "10", "libelle": "مباريات مع مورينيو"}, {"valeur": "3", "libelle": "أهداف هذا الموسم"}]','{"fr": "Rüdiger proposé à Chelsea et Manchester United pour janvier : 801 minutes seulement cette saison", "en": "Rüdiger offered to Chelsea and Manchester United for January: just 801 minutes this season", "es": "Rüdiger, ofrecido al Chelsea y al Manchester United para enero: solo 801 minutos esta temporada"}','https://defensacentral.com/uploads/s1/52/10/67/8/rudiger-chelsea-manchester-united.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html','2026-12-11T08:40:51','{"cle": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "titre": "Raúl Varela reivindica a Manuel Pellegrini: \"Ha triunfado a pesar del Real Madrid\"", "resume": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "auteur": "AINHOA SÁNCHEZ", "texte_flux": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/11/17969783473757.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-11T08:39:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 0, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 0, "debat": 1}, "sujet": "pellegrini après le real"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html','2026-12-11T15:40:49','{"cle": "https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html", "titre": "\"Mourinho no necesita a Vinícius para ganar títulos, pero Simeone a Julián sí\"", "resume": "''El Corrillo'' es el tiempo de opinión de Directo MARCA  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html", "auteur": "RAFA SAHUQUILLO", "texte_flux": "''El Corrillo'' es el tiempo de opinión de Directo MARCA  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/11/10/17943218927289.png", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T15:35:14", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 2, "actualite": 2, "debat": 1}, "sujet": "vinicius sur le banc"}}');
@@ -17951,6 +17958,9 @@ INSERT INTO "decisions" VALUES(1712,'2026-12-11T15:15:53','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1713,'2026-12-11T15:20:47','WEEK_MODE','https://www.managingmadrid.com/116587/rodrygo-completes-part-of-fridays-training-session-with-real-madrid-squad','Managing Madrid','Rodrygo completes part of Friday’s training session with Real Madrid squad','info',2,2,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1714,'2026-12-11T15:35:40','WEEK_MODE','https://www.footmercato.net/a4575332619017363851-real-madrid-grosse-surprise-pour-rodrygo','Foot Mercato','Real Madrid : grosse surprise pour Rodrygo','info',2,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1715,'2026-12-11T15:40:49','WEEK_MODE','https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html','Marca','"Mourinho no necesita a Vinícius para ganar títulos, pero Simeone a Julián sí"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','21221');
+INSERT INTO "decisions" VALUES(1716,'2026-12-11T15:51:04','WEEK_MODE','https://as.com/futbol/videos/dos-dias-despues-arteta-se-rinde-a-mbappe-no-me-podia-creer-lo-que-estaba-viendo-f202612-v/','AS','Dos días después, Arteta se rinde a Mbappé: “No me podía creer lo que estaba viendo”','conference',1,1,2,0,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1717,'2026-12-11T15:51:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/rudiger-ofrecido-chelsea-manchester-united-salir-real-madrid-en-enero-solo-ha-jugado-10-partidos-con-mourinho_347815_102.html','Defensa Central','Rüdiger, ofrecido a Chelsea y Manchester United para salir del Real Madrid en enero: solo ha jugado 10 partidos con Mourinho','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1718,'2026-12-11T15:51:04','WEEK_MODE','https://defensacentral.com/baloncesto/gabriele-procida-fue-unico-positivo-real-madrid-en-paris-19-puntos-23-valoracion_347813_102.html','Defensa Central','Gabriele Procida fue lo único positivo del Real Madrid en París: 19 puntos y 23 de valoración',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19281,6 +19291,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1c029abb52d4a6e667cae0','https://twitter.
 INSERT INTO "liens_x" VALUES('12590586','https://x.com/ElMadridistAlaa/status/2131389797734535481','2026-12-11T14:05:02.135Z');
 INSERT INTO "liens_x" VALUES('12590590','https://x.com/ElMadridistAlaa/status/2131399611759906837','2026-12-11T14:44:01.965Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1c10769c37ae59d607d897','https://twitter.com/ElMadridistAlaa/status/2131404202526069084','2026-12-11T15:02:17');
+INSERT INTO "liens_x" VALUES('buffer:6b1c1c09493a6639d47f5ebd','https://twitter.com/ElMadridistAlaa/status/2131416626322956473','2026-12-11T15:51:39');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20302,6 +20313,7 @@ INSERT INTO "page_facebook" VALUES(1501,'2026-12-11T14:03:23','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1502,'2026-12-11T14:03:35','1443899325477551_122122025607544862');
 INSERT INTO "page_facebook" VALUES(1503,'2026-12-11T15:02:20','1443899325477551_122122044423544862');
 INSERT INTO "page_facebook" VALUES(1504,'2026-12-11T15:02:29','1443899325477551_122122044549544862');
+INSERT INTO "page_facebook" VALUES(1505,'2026-12-11T15:51:43','1443899325477551_122122059711544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46136,6 +46148,17 @@ INSERT INTO "posts" VALUES(1504,'🔄 ميركاتو | ديفينسا سنترا
 وحسب ما ذكرت الصحيفة، ينوي ريال مدريد الحصول على أكثر من 120 مليون يورو مقابل اللاعب الصيف المقبل. لكن ذلك يتطلب رغبة اللاعب في الرحيل وأندية مهتمة، ولم يتحقق أي من الأمرين حتى الآن.
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-11T15:02:12','regroupé','2026-12-11T15:02:17');
+INSERT INTO "posts" VALUES(1505,'🔄 ميركاتو | تيم توك | وكلاء روديغر يعرضونه على تشيلسي ويونايتد
+
+يبحث الوكلاء عن وجهة جديدة للمدافع الألماني في يناير، بعدما لعب 10 مباريات فقط مع مورينيو.
+
+🟡 مفاوضات
+
+عقده مع ريال مدريد ينتهي في 30 يونيو. حصيلته هذا الموسم 801 دقيقة: بدأ أساسيًا في تسع مباريات، ودخل بديلًا مرة واحدة، أمام أتلتيكو بعد طرد هاوسن.
+
+سجّل ثلاثة أهداف، واحد أمام روما في الأبطال واثنان في الليغا أمام أتلتيكو وريال سوسيداد.
+
+#روديغر #ريال_مدريد',NULL,'immédiat','2026-12-11T15:51:35','buffer:6b1c1c09493a6639d47f5ebd','2026-12-11T15:51:39');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50162,4 +50185,7 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/general/116583/mou-expe
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116587/rodrygo-completes-part-of-fridays-training-session-with-real-madrid-squad','Rodrygo completes part of Friday’s training session with Real Madrid squad','2026-12-11T15:20:53');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4575332619017363851-real-madrid-grosse-surprise-pour-rodrygo','Real Madrid : grosse surprise pour Rodrygo','2026-12-11T15:35:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html','"Mourinho no necesita a Vinícius para ganar títulos, pero Simeone a Julián sí"','2026-12-11T15:40:49');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/gabriele-procida-fue-unico-positivo-real-madrid-en-paris-19-puntos-23-valoracion_347813_102.html','Gabriele Procida fue lo único positivo del Real Madrid en París: 19 puntos y 23 de valoración','2026-12-11T15:51:04');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/dos-dias-despues-arteta-se-rinde-a-mbappe-no-me-podia-creer-lo-que-estaba-viendo-f202612-v/','Dos días después, Arteta se rinde a Mbappé: “No me podía creer lo que estaba viendo”','2026-12-11T15:51:04');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rudiger-ofrecido-chelsea-manchester-united-salir-real-madrid-en-enero-solo-ha-jugado-10-partidos-con-mourinho_347815_102.html','Rüdiger, ofrecido a Chelsea y Manchester United para salir del Real Madrid en enero: solo ha jugado 10 partidos con Mourinho','2026-12-11T15:51:35');
 COMMIT;
