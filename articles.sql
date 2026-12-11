@@ -271,13 +271,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
 INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
 INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',3,41301,3222);
+INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',1,11438,226);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',57,114,251798,365672,11833,1.60642579999999979e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',58,116,256286,372620,12059,1.6369306);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',26,52,237629,270902,130404,2.41151490000000023e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18032,6 +18033,7 @@ INSERT INTO "decisions" VALUES(1728,'2026-12-11T18:01:17','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1729,'2026-12-11T18:01:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-valverde-estan-entre-6-jugadores-mas-rapidos-champions-carlos-forbs-es-mas-veloz_347822_102.html','Defensa Central','Mbappé y Valverde están entre los 6 jugadores más rápidos de la Champions: Carlos Forbs es el más veloz','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'records de mbappé','12110');
 INSERT INTO "decisions" VALUES(1730,'2026-12-11T18:01:17','WEEK_MODE','https://defensacentral.com/baloncesto/perdidas-mataron-real-madrid-en-paris-tanto-como-tiro-equipo-dio-071-asistencias-por-cada-balon-perdido_347818_102.html','Defensa Central','Las pérdidas mataron al Real Madrid en París tanto como el tiro: el equipo dio 0,71 asistencias por cada balón perdido',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1731,'2026-12-11T18:50:46','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/11/camavinga-da-cara-mou.html','Marca','Camavinga da la cara por Mou','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'bernardo ou camavinga','11111');
+INSERT INTO "decisions" VALUES(1732,'2026-12-11T19:25:40','WEEK_MODE','https://www.lequipe.fr/Football/Video/Ligue-des-champions-arteta-toujours-sous-le-choc-face-a-la-performance-de-mbappe/20247465#at_medium=RSS_feeds','L''Equipe','Arteta sur Mbappé : «Quand est-ce que qu''on reverra ça ?»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50368,4 +50370,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/perdidas-mataron-real-madrid-en-paris-tanto-como-tiro-equipo-dio-071-asistencias-por-cada-balon-perdido_347818_102.html','Las pérdidas mataron al Real Madrid en París tanto como el tiro: el equipo dio 0,71 asistencias por cada balón perdido','2026-12-11T18:01:17');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','AS Rome-PSG, Real Madrid-Lille, Flora Tallinn-Lens : les affiches des 16es de finale de Youth League','2026-12-11T18:31:18');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/11/camavinga-da-cara-mou.html','Camavinga da la cara por Mou','2026-12-11T18:50:46');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Ligue-des-champions-arteta-toujours-sous-le-choc-face-a-la-performance-de-mbappe/20247465#at_medium=RSS_feeds','Arteta sur Mbappé : «Quand est-ce que qu''on reverra ça ?»','2026-12-11T19:25:40');
 COMMIT;
