@@ -269,15 +269,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
 INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
-INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',3,51857,15543);
+INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',5,83158,22564);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',52,104,229358,330583,10556,1.45103579999999965e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',23,46,204152,248045,117849,2.19117720000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',53,106,233846,337583,10672,1.48064859999999964e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',24,48,215311,256695,124754,2.29594710000000024e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16190,6 +16190,22 @@ INSERT INTO "articles" VALUES(1508,'2026-12-11T16:57:48','actus','أرتيتا �
 
 تجاوزه رقم ميسي في دوري الأبطال
 أرتيتا: «لقد تجاوز رقم ميسي في دوري أبطال أوروبا، وهذا يكفي ليُظهر مستواه. هذه هي جودته، ولا يبقى لك إلا أن تصفق له.»','Marcos Gómez','ماركوس غوميث','Cadena SER','es','https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','conference','["mbappe", "valverde"]','','','','قال أرتيتا عن مبابي إنه تجاوز رقم ميسي في دوري الأبطال، ولا يبقى للخصم إلا أن يصفق له.','[]','{"fr": "Arteta sur Mbappé : « Je n''en croyais pas mes yeux »", "en": "Arteta on Mbappé: \"I couldn''t believe what I was seeing\"", "es": "Arteta sobre Mbappé: \"No me podía creer lo que estaba viendo\""}','https://cadenaser.com/resizer/v2/ZSBPOQHLFFHV5KEISCOM3TAOXQ.jpg?auth=ca36fa0d7c42942ab596a52caa06985bdbe737f9748a6812942421482ed2b775&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1509,'2026-12-11T17:00:24','actus','من يعوّض تشواميني أمام أوساسونا؟ ثلاثة أسماء على طاولة مورينيو','طرد الفرنسي أمام أتلتيك بلباو يفتح باب الاختيار في وسط الملعب، ولا لاعب يشبهه تمامًا. كامافينغا وبرناردو سيلفا وغولر هم المرشحون.','سيغيب تشواميني عن مواجهة أوساسونا بعد طرده أمام أتلتيك بلباو، ويبحث مورينيو عن بديل له في وسط الملعب، بحسب «ديفينسا سنترال». وكان الفرنسي أساسيًا في كل المباريات منذ عودته من الإصابة.
+
+المرشحون ثلاثة: كامافينغا وبرناردو سيلفا وغولر. وفي الدوري سجّل تشواميني 20 تدخلًا و53 استخلاصًا للكرة و22 اعتراضًا، ولم يتجاوزه المنافسون بالمراوغة إلا ثماني مرات. وبوجوده حافظ الفريق على نظافة شباكه في أربع مباريات، ولم يرتكب أي خطأ أدى إلى هدف.
+
+يُعدّ كامافينغا الأقرب إلى دور تشواميني، لكن اندفاعه وسوء تمركزه يعملان ضده، فأفضل مبارياته جاءت كوسط متقدم. وقد لعب ثلاث مباريات كاملة متتالية أمام ريال سوسيداد وأتلتيك بلباو وأرسنال، وقد يفضّل مورينيو المجازفة بإبقائه على الدكة أمام فريق سيتحصن في الخلف.
+
+أما غولر وبرناردو سيلفا فقال مورينيو بعد مباراة روما إن بدايتهما معًا في المحور كانت ستعني هزيمة ثقيلة. لكن سياق أوساسونا قد يناسبهما: التركي يتقدم والبرتغالي يحافظ على مركزه. ولم يلعب برناردو سيلفا 90 دقيقة كاملة منذ توقف المنتخبات إلا أمام آيندهوفن.
+
+ويبدو خيار فالفيردي مستبعدًا، فمورينيو يضعه ظهيرًا أيمن منذ الشوط الثاني أمام فياريال.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-busca-sustituto-tchouameni-osasuna-camavinga-bernardo-silva-guler-son-candidatos_347817_102.html','Mourinho busca al sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva y Güler son los candidatos','info','["tchouameni", "camavinga", "bernardo", "guler", "valverde", "mourinho"]','','','','يبحث مورينيو عن بديل لتشواميني أمام أوساسونا، وكامافينغا وبرناردو سيلفا وغولر هم المرشحون','[]','{"fr": "Mourinho cherche le remplaçant de Tchouaméni contre Osasuna : Camavinga, Bernardo Silva ou Güler", "en": "Mourinho looks for Tchouaméni''s replacement against Osasuna: Camavinga, Bernardo Silva or Güler", "es": "Mourinho busca el sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva o Güler"}','https://defensacentral.com/uploads/s1/52/10/75/6/mourinho-tchouameni-sustitutos.jpeg','[]');
+INSERT INTO "articles" VALUES(1510,'2026-12-11T16:47:00','actus','ريال مدريد ومورينيو يتمسكان بإندريك رغم رغبته في الرحيل','اللاعب أبلغ إدارته ومدربه برغبته في المغادرة في يناير بحثًا عن دقائق لعب، لكن اجتماعات فالديبيباس انتهت بموقف معاكس. ميلان يبقى الوجهة المفضلة لديه.','يتمسك ريال مدريد ومورينيو بإندريك رغم رغبة المهاجم البرازيلي في الرحيل خلال سوق يناير، بحسب ما نقل موقع «فوت ميركاتو» عن «ذي أثلتيك». وكان اللاعب، البالغ 20 عامًا، أبلغ الإدارة والمدرب برغبته في المغادرة لخوض مباريات أكثر.
+
+وعُقدت، حسب «ذي أثلتيك»، محادثات جديدة في فالديبيباس بين الأطراف المعنية، وأكد فيها المدرب البرتغالي والإدارة رغبتهما في الاحتفاظ باللاعب القادم من بالميراس. ولم يلعب إندريك هذا الموسم سوى 160 دقيقة في ثماني مشاركات في مختلف المسابقات.
+
+ويبقى السؤال: هل سيتراجع عن قراره بعد كلام مسؤولي النادي؟ ميلان لا يزال مهتمًا به، وهو وجهة مفضلة لدى اللاعب الذي استعاد مستواه خلال إعارته إلى ليون الموسم الماضي، إذ سجّل 8 أهداف في 21 مباراة.
+
+ويجد إندريك نفسه خلف مبابي وإسبي في رأس الحربة، ويواجه منافسة قوية على الجهة اليمنى أيضًا. وفي حال البيع النهائي، سيقيّمه ريال مدريد بمبلغ يفوق 60 مليون يورو التي دفعها لضمه من بالميراس عام 2024.','Sasha Nahon','ساشا ناهون','Foot Mercato','fr','https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Real Madrid : nouveau rebondissement dans le dossier Endrick','info','["endrick", "mourinho", "mbappe", "espi"]','','','','ريال مدريد ومورينيو يؤكدان رغبتهما في الاحتفاظ بإندريك رغم طلبه الرحيل في يناير','[{"valeur": "160", "libelle": "دقيقة لعب هذا الموسم"}, {"valeur": "60 م€", "libelle": "ثمن ضمه من بالميراس"}]','{"fr": "Endrick veut partir en janvier, mais le Real Madrid et Mourinho veulent le garder", "en": "Endrick wants to leave in January, but Real Madrid and Mourinho want to keep him", "es": "Endrick quiere salir en enero, pero el Real Madrid y Mourinho quieren retenerlo"}','https://assets-fr.imgfoot.com/media/cache/1200x675/endrick-2425.jpg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -17995,6 +18011,8 @@ INSERT INTO "decisions" VALUES(1720,'2026-12-11T16:21:06','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(1721,'2026-12-11T16:21:06','WEEK_MODE','https://defensacentral.com/actualidad/nico-paz-supera-camavinga-en-goles-asistencias-intercepciones-en-champions-pero-pierde-mas-doble-balones-163-por-partido-contra-65_347816_102.html','Defensa Central','Nico Paz supera a Camavinga en goles, asistencias e intercepciones en Champions, pero pierde más del doble de balones: 16,3 por partido contra 6,5','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bernardo ou camavinga','12211');
 INSERT INTO "decisions" VALUES(1722,'2026-12-11T16:35:42','WEEK_MODE','https://as.com/futbol/osasuna-sigue-preparandose-para-visitar-al-real-madrid-f202612-n/','AS','Osasuna sigue preparándose para visitar al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1723,'2026-12-11T17:05:37','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Cadena SER','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','conference',1,1,2,0,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1724,'2026-12-11T17:10:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-busca-sustituto-tchouameni-osasuna-camavinga-bernardo-silva-guler-son-candidatos_347817_102.html','Defensa Central','Mourinho busca al sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva y Güler son los candidatos','info',2,2,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(1725,'2026-12-11T17:10:45','WEEK_MODE','https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Foot Mercato','Real Madrid : nouveau rebondissement dans le dossier Endrick','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19330,6 +19348,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b1c10769c37ae59d607d897','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1c1c09493a6639d47f5ebd','https://twitter.com/ElMadridistAlaa/status/2131416626322956473','2026-12-11T15:51:39');
 INSERT INTO "liens_x" VALUES('buffer:6b1c2d882db604a508907915','https://twitter.com/ElMadridistAlaa/status/2131435413667450949','2026-12-11T17:06:18');
 INSERT INTO "liens_x" VALUES('12594979','https://x.com/ElMadridistAlaa/status/2131435095127200211','2026-12-11T17:05:01.814Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1c2ec88f298016c651d005','https://twitter.com/ElMadridistAlaa/status/2131436757367357922','2026-12-11T17:11:38');
+INSERT INTO "liens_x" VALUES('buffer:6b1c2ecb2db604a50890e4a5','https://twitter.com/ElMadridistAlaa/status/2131436768528404575','2026-12-11T17:11:41');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20353,6 +20373,8 @@ INSERT INTO "page_facebook" VALUES(1503,'2026-12-11T15:02:20','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1504,'2026-12-11T15:02:29','1443899325477551_122122044549544862');
 INSERT INTO "page_facebook" VALUES(1505,'2026-12-11T15:51:43','1443899325477551_122122059711544862');
 INSERT INTO "page_facebook" VALUES(1508,'2026-12-11T17:06:23','1443899325477551_122122085229544862');
+INSERT INTO "page_facebook" VALUES(1509,'2026-12-11T17:11:45','1443899325477551_122122087311544862');
+INSERT INTO "page_facebook" VALUES(1510,'2026-12-11T17:11:52','1443899325477551_122122087479544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46240,6 +46262,29 @@ INSERT INTO "posts" VALUES(1508,'🗣️ أرسنال | أرتيتا: «لا ي�
 أما المباراة نفسها، فقال بعد أن شاهدها مجددًا إنها كانت قادرة على أن تسير في اتجاه مختلف تمامًا، لكن لحظات محددة غيّرت مسارها.
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-11T17:06:14','buffer:6b1c2d882db604a508907915','2026-12-11T17:06:18');
+INSERT INTO "posts" VALUES(1509,'📰 خبر | ديفينسا سنترال | مورينيو يبحث عن بديل لتشواميني أمام أوساسونا
+
+الفرنسي سيغيب بعد طرده أمام أتلتيك بلباو، والمرشحون ثلاثة: كامافينغا وبرناردو سيلفا وغولر.
+
+كامافينغا الأقرب إلى دور تشواميني، لكن اندفاعه وسوء تمركزه يعملان ضده، وأفضل مبارياته جاءت كوسط متقدم. وقد لعب ثلاث مباريات كاملة متتالية، فقد يبقى على الدكة أمام فريق سيتحصن في الخلف.
+
+غولر وبرناردو سيلفا خيار آخر: التركي يتقدم والبرتغالي يحافظ على مركزه. مورينيو قال بعد مباراة روما إن بدايتهما معًا في المحور كانت ستعني هزيمة ثقيلة.
+
+خيار فالفيردي يبدو مستبعدًا، فمورينيو يضعه ظهيرًا أيمن منذ مباراة فياريال.
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'immédiat','2026-12-11T17:11:34','buffer:6b1c2ec88f298016c651d005','2026-12-11T17:11:38');
+INSERT INTO "posts" VALUES(1510,'🔄 ميركاتو | ذي أثلتيك | ريال مدريد ومورينيو يتمسكان بإندريك رغم رغبته في الرحيل
+
+اللاعب أبلغ الإدارة والمدرب برغبته في المغادرة في يناير بحثًا عن دقائق لعب، لكن محادثات جديدة في فالديبيباس انتهت بموقف معاكس.
+🟡 مفاوضات
+
+إندريك لم يلعب هذا الموسم سوى 160 دقيقة في ثماني مشاركات، ويقف خلف مبابي وإسبي في رأس الحربة، ويواجه منافسة قوية على الجهة اليمنى.
+
+ميلان لا يزال مهتمًا به، وهو وجهة مفضلة لدى اللاعب الذي سجّل 8 أهداف في 21 مباراة خلال إعارته إلى ليون الموسم الماضي.
+
+وفي حال البيع النهائي، سيقيّمه ريال مدريد بمبلغ يفوق 60 مليون يورو دفعها لضمه من بالميراس عام 2024.
+
+#إندريك #ريال_مدريد',NULL,'immédiat','2026-12-11T17:11:34','buffer:6b1c2ecb2db604a50890e4a5','2026-12-11T17:11:41');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50274,4 +50319,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/kroos-explic
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/nico-paz-supera-camavinga-en-goles-asistencias-intercepciones-en-champions-pero-pierde-mas-doble-balones-163-por-partido-contra-65_347816_102.html','Nico Paz supera a Camavinga en goles, asistencias e intercepciones en Champions, pero pierde más del doble de balones: 16,3 por partido contra 6,5','2026-12-11T16:21:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/osasuna-sigue-preparandose-para-visitar-al-real-madrid-f202612-n/','Osasuna sigue preparándose para visitar al Real Madrid','2026-12-11T16:35:42');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/arteta-se-rinde-a-mbappe-tras-la-victoria-del-real-madrid-no-me-podia-creer-lo-que-estaba-viendo-cadena-ser/','Arteta se rinde a Mbappé tras la victoria del Real Madrid: "No me podía creer lo que estaba viendo"','2026-12-11T17:06:14');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-busca-sustituto-tchouameni-osasuna-camavinga-bernardo-silva-guler-son-candidatos_347817_102.html','Mourinho busca al sustituto de Tchouaméni ante Osasuna: Camavinga, Bernardo Silva y Güler son los candidatos','2026-12-11T17:11:34');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1980758125616012801-real-madrid-nouveau-rebondissement-dans-le-dossier-endrick','Real Madrid : nouveau rebondissement dans le dossier Endrick','2026-12-11T17:11:34');
 COMMIT;
