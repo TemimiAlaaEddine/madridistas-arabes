@@ -264,15 +264,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
 INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
-INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',4,57814,8816);
+INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',6,86873,9591);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',30,60,130622,185917,6680,0.8236502);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',12,24,91904,145567,66761,1.25911640000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',31,62,135110,192346,6747,0.850489);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',13,26,103063,152546,67469,1.29523230000000011e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17883,6 +17883,7 @@ INSERT INTO "decisions" VALUES(1691,'2026-12-11T11:01:28','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1692,'2026-12-11T11:05:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/polemica-y-confusion-conmigo-no-gimenez-responde-a-sus-criticos-tras-admitir-que-el-real-madrid-es-el-club-mas-grande-del-mundo-cadena-ser/','Cadena SER','"Polémica y confusión, conmigo no": Giménez responde a sus críticos tras admitir que el Real Madrid es "el club más grande" del mundo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1693,'2026-12-11T12:05:39','WEEK_MODE','https://as.com/futbol/rodrygo-por-sorpresa-f202612-n/','AS','¡Rodrygo por sorpresa!','info',2,3,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1694,'2026-12-11T12:15:54','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/11/madrid-aclara-despiste-huijsen-dejamos-londres.html','Marca','El Madrid aclara el despiste de Huijsen: "No lo dejamos en Londres"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1695,'2026-12-11T12:25:37','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/rodrygo-avanca-em-recuperacao-de-grave-lesao-e-volta-a-treinar-com-grupo-do-real-madrid.ghtml','ge.globo','Rodrygo avança em recuperação de grave lesão e volta a treinar com grupo do Real Madrid','info',2,2,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19202,6 +19203,7 @@ INSERT INTO "liens_x" VALUES('12585975','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12585978','https://x.com/ElMadridistAlaa/status/2131354060771197418','2026-12-11T11:43:01.741Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1be72b507ffda8276743fd','https://twitter.com/ElMadridistAlaa/status/2131359862453915655','2026-12-11T12:06:05');
 INSERT INTO "liens_x" VALUES('buffer:6b1be9a63cb2c55640db0283','https://twitter.com/ElMadridistAlaa/status/2131362527967608924','2026-12-11T12:16:40');
+INSERT INTO "liens_x" VALUES('12585982','https://x.com/ElMadridistAlaa/status/2131364127197315256','2026-12-11T12:23:01.760Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49962,4 +49964,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/polemica-y-c
 INSERT INTO "vus" VALUES('https://as.com/futbol/rodrygo-por-sorpresa-f202612-n/','¡Rodrygo por sorpresa!','2026-12-11T12:06:02');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/11/madrid-aclara-despiste-huijsen-dejamos-londres.html','El Madrid aclara el despiste de Huijsen: "No lo dejamos en Londres"','2026-12-11T12:16:35');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-11-12-2026','El Real Madrid prepara el partido contra Osasuna','2026-12-11T12:16:35');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/11/rodrygo-avanca-em-recuperacao-de-grave-lesao-e-volta-a-treinar-com-grupo-do-real-madrid.ghtml','Rodrygo avança em recuperação de grave lesão e volta a treinar com grupo do Real Madrid','2026-12-11T12:25:48');
 COMMIT;
