@@ -263,14 +263,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T07','sonnet',4,49611,4710);
 INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
-INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',5,45250,9026);
+INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',27,54,117158,167032,6454,0.7444918);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',28,56,121646,173347,6546,0.7711246);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',10,20,80087,121124,58079,1.0733347);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17860,6 +17860,7 @@ INSERT INTO "decisions" VALUES(1688,'2026-12-11T10:05:59','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1689,'2026-12-11T10:15:51','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-11-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1690,'2026-12-11T10:51:21','WEEK_MODE','https://www.relevo.com/podcast/segunda-jugada-episodio-10-atletico-simeone.html','Relevo','‘Segunda Jugada’ (ep. 10): ¿ha tirado el Atlético la temporada?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1691,'2026-12-11T11:01:28','WEEK_MODE','https://defensacentral.com/baloncesto/feliz-nick-smith-campazzo-fallaron-18-triples-contra-paris-basket-no-metieron-ninguno_347798_102.html','Defensa Central','Feliz, Nick Smith y Campazzo fallaron 18 triples contra el París Basket y no metieron ninguno',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1692,'2026-12-11T11:05:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/polemica-y-confusion-conmigo-no-gimenez-responde-a-sus-criticos-tras-admitir-que-el-real-madrid-es-el-club-mas-grande-del-mundo-cadena-ser/','Cadena SER','"Polémica y confusión, conmigo no": Giménez responde a sus críticos tras admitir que el Real Madrid es "el club más grande" del mundo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19174,6 +19175,7 @@ INSERT INTO "liens_x" VALUES('12582464','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12582465','https://x.com/ElMadridistAlaa/status/2131319080712077675','2026-12-11T09:24:01.962Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1bc8b31b2fd3a98abca76b','https://twitter.com/ElMadridistAlaa/status/2131327144991048165','2026-12-11T09:56:04');
 INSERT INTO "liens_x" VALUES('12582466','https://x.com/ElMadridistAlaa/status/2131329149914812700','2026-12-11T10:04:02.529Z');
+INSERT INTO "liens_x" VALUES('12585975','https://x.com/ElMadridistAlaa/status/2131344497770725847','2026-12-11T11:05:01.691Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -49902,4 +49904,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-titanic-del-futbol-espano
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/boom-digital-de-endrick-f202612-n/','‘Boom’ digital de Endrick','2026-12-11T10:06:22');
 INSERT INTO "vus" VALUES('https://www.relevo.com/podcast/segunda-jugada-episodio-10-atletico-simeone.html','‘Segunda Jugada’ (ep. 10): ¿ha tirado el Atlético la temporada?','2026-12-11T10:51:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/feliz-nick-smith-campazzo-fallaron-18-triples-contra-paris-basket-no-metieron-ninguno_347798_102.html','Feliz, Nick Smith y Campazzo fallaron 18 triples contra el París Basket y no metieron ninguno','2026-12-11T11:01:28');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/polemica-y-confusion-conmigo-no-gimenez-responde-a-sus-criticos-tras-admitir-que-el-real-madrid-es-el-club-mas-grande-del-mundo-cadena-ser/','"Polémica y confusión, conmigo no": Giménez responde a sus críticos tras admitir que el Real Madrid es "el club más grande" del mundo','2026-12-11T11:05:44');
 COMMIT;
