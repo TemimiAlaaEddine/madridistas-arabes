@@ -273,13 +273,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
 INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',3,41301,3222);
 INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',5,71383,725);
 INSERT INTO "appels_claude" VALUES('2026-12-11T20','sonnet',3,63964,12301);
+INSERT INTO "appels_claude" VALUES('2026-12-11T22','sonnet',1,17176,4);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',63,126,278726,424596,12639,1.85289859999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',64,128,279384,441112,12643,1.9190724);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',28,56,249446,308564,142624,2.6855526);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18052,6 +18053,7 @@ INSERT INTO "decisions" VALUES(1736,'2026-12-11T19:55:38','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1737,'2026-12-11T20:06:19','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-participa-en-gol-cada-52-minutos-en-bernabeu-13-goles-4-asistencias-en-10-partidos_347825_102.html','Defensa Central','Mbappé participa en un gol cada 52 minutos en el Bernabéu: 13 goles y 4 asistencias en 10 partidos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'records de mbappé','12110');
 INSERT INTO "decisions" VALUES(1738,'2026-12-11T20:06:19','WEEK_MODE','https://www.footmercato.net/a212716239528653546-arsenal-mikel-arteta-est-encore-sous-le-choc-de-kylian-mbappe','Foot Mercato','Arsenal : Mikel Arteta est encore sous le choc de Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1739,'2026-12-11T20:31:04','WEEK_MODE','https://www.vi.nl/nieuws/ex-spits-psv-baart-opzien-in-brazilie-met-roep-om-maximumsalaris','Voetbal International','Ex-spits PSV baart opzien in Brazilië met roep om maximumsalaris',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1740,'2026-12-11T22:10:51','WEEK_MODE','https://www.footmercato.net/a4199716721735623043-lionel-messi-mais-pas-kylian-mbappe-les-croustillantes-revelations-autour-du-documentaire-sur-le-psg','Foot Mercato','Lionel Messi mais pas Kylian Mbappé…les croustillantes révélations autour du documentaire sur le PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50445,4 +50447,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-frase-de-cucurella-a-2
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-participa-en-gol-cada-52-minutos-en-bernabeu-13-goles-4-asistencias-en-10-partidos_347825_102.html','Mbappé participa en un gol cada 52 minutos en el Bernabéu: 13 goles y 4 asistencias en 10 partidos','2026-12-11T20:06:19');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a212716239528653546-arsenal-mikel-arteta-est-encore-sous-le-choc-de-kylian-mbappe','Arsenal : Mikel Arteta est encore sous le choc de Kylian Mbappé','2026-12-11T20:06:19');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ex-spits-psv-baart-opzien-in-brazilie-met-roep-om-maximumsalaris','Ex-spits PSV baart opzien in Brazilië met roep om maximumsalaris','2026-12-11T20:31:04');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4199716721735623043-lionel-messi-mais-pas-kylian-mbappe-les-croustillantes-revelations-autour-du-documentaire-sur-le-psg','Lionel Messi mais pas Kylian Mbappé…les croustillantes révélations autour du documentaire sur le PSG','2026-12-11T22:10:51');
 COMMIT;
