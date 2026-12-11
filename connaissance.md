@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 138
+Dernier fait relu : 139
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -19,7 +19,7 @@ Dernier fait relu : 138
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
 - Novembre 2026 : Mourinho refuse publiquement un départ d'Endrick en janvier (« qu'ils oublient », « qui le veut devra se battre avec moi », TNT Sports). Sources : Trivela (Pedro Ramos), Marca (Joel del Río).
 - 2026-11-13 : Rodrygo, blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars. Mourinho n'attend pas son retour en Liga avant la fin de 2026 (2026-12-01). Le 11 décembre 2026, Rodrygo a repris l'essentiel d'un entraînement collectif, 283 jours après sa blessure. Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon), Defensa Central (Borja Díaz) pour la blessure du 2 mars, AS (Marco Ruiz, Tomás Roncero) pour la reprise de l'entraînement collectif.
-- 2026-11-13 : Asencio, atteint d'une fracture de stress au tibia droit, a été opéré le 1er octobre selon Marca (JOEL DEL RÍO) ; Defensa Central (Carlos Higueras Carrasco, 2026-11-25) date l'opération de septembre 2026 et précise qu'il n'a pas encore joué cette saison. Sources : Marca (JOEL DEL RÍO), Defensa Central (Carlos Higueras Carrasco).
+- 2026-11-13 : Asencio, atteint d'une fracture de stress au tibia droit, a été opéré le 1er octobre selon Marca (JOEL DEL RÍO) ; Defensa Central (Carlos Higueras Carrasco, 2026-11-25) date l'opération de septembre 2026 et précise qu'il n'a pas encore joué cette saison. Le 11 décembre 2026, Marca (J. L. CALDERÓN) indique qu'il ne reviendra qu'en janvier à cause d'une périostite tibiale. Sources : Marca (JOEL DEL RÍO, J. L. CALDERÓN), Defensa Central (Carlos Higueras Carrasco).
 - 2026-11-13 : Thiago Pitarch a fait ses débuts avec l'Espagne U21 lors de la victoire 2-0 contre le Japon, avec Espi également entré en jeu. Source : Managing Madrid (Hridyam Arora).
 - 2026-11-15 : Latif Issman, milieu de l'UD Logroñés, a signé avec le Real Madrid en novembre 2026 et rejoindra le Castilla l'été prochain. Source : Marca (NACHO LABARGA).
 - 2026-11-15 : Jude Bellingham a été élu joueur de l'année de la sélection anglaise 2025-2026, pour la deuxième fois consécutive. Sources : AS (Pablo Montaño, Fernando S. Tavero), Marca (ALBERTO RUBIO).
