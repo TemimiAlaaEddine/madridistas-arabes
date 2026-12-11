@@ -262,14 +262,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T06','sonnet',5,61254,6826);
 INSERT INTO "appels_claude" VALUES('2026-12-11T07','sonnet',4,49611,4710);
 INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
-INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',3,40136,3149);
+INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',4,50820,3216);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',24,48,103694,148358,6266,6.66557400000000077e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',25,50,108182,154552,6333,6.92456200000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',9,18,68928,110028,49084,0.9378808);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',1,2,658,3518,9,0.0142318);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17843,6 +17843,7 @@ INSERT INTO "decisions" VALUES(1685,'2026-12-11T09:35:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1686,'2026-12-11T09:55:39','WEEK_MODE','https://www.marca.com/futbol/deportivo/2026/12/11/jose-maria-gimenez-polemica-confusion.html','Marca','José María Giménez: "Polémica y confusión conmigo, no"','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1687,'2026-12-11T10:01:17','WEEK_MODE','https://www.lagalerna.com/el-titanic-del-futbol-espanol/','La Galerna','El Titanic del fútbol español','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'arbitrage athletic-real','21122');
 INSERT INTO "decisions" VALUES(1688,'2026-12-11T10:05:59','WEEK_MODE','https://as.com/futbol/internacional/boom-digital-de-endrick-f202612-n/','AS','‘Boom’ digital de Endrick','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(1689,'2026-12-11T10:15:51','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-11-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
