@@ -270,7 +270,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
 INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',3,33737,1063);
 INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
-INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',1,11648,389);
+INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',2,29830,2888);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -278,7 +278,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,1345
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',56,112,247310,358691,11499,1.57470899999999969e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',25,50,226470,263881,127905,2.357321);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',26,52,237629,270902,130404,2.41151490000000023e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16212,6 +16212,9 @@ INSERT INTO "articles" VALUES(1511,'2026-12-11T17:32:41','actus','ديوماند
 ويقدّم التقرير ديوماندي لاعبًا يلفت الأنظار باندفاعه وقدرته على صنع الفارق بالكرة في قدميه، إضافة إلى مشاركته في العمل الجماعي.
 
 وتشتد المنافسة في الخط الأمامي للملكي، لكنّ الإيفواري نجح في زعزعة التراتبية على الجهة اليسرى على حساب فينيسيوس جونيور. وواصل تألقه في ديسمبر، إذ سجّل هدفًا وصنع آخر في مرمى أرسنال خلال الفوز 4-2 الأربعاء في دوري أبطال أوروبا، بحسب المصدر نفسه. ويمنح اللاعب مورينيو أسبابًا متزايدة للإبقاء على ثقته به.','Hanif Ben Berkane','هانيف بن بركان','Foot Mercato','fr','https://www.footmercato.net/a5548654833931293163-real-madrid-yan-diomande-elu-joueur-du-mois-de-novembre','Real Madrid : Yan Diomandé élu joueur du mois de novembre','info','["diomande", "mourinho", "vinicius"]','','','','اختير الإيفواري يان ديوماندي أفضل لاعب في ريال مدريد خلال شهر نوفمبر، في تكريم لصعوده المتواصل مع مورينيو.','[]','{"fr": "Yan Diomandé élu joueur du mois de novembre au Real Madrid", "en": "Yan Diomandé named Real Madrid''s player of the month for November", "es": "Yan Diomandé, elegido jugador del mes de noviembre en el Real Madrid"}','https://assets-fr.imgfoot.com/media/cache/1200x675/diomande.jpg','[]');
+INSERT INTO "articles" VALUES(1512,'2026-12-11T12:26:36','actus','ليل يزور ريال مدريد في دور الـ32 من دوري أبطال أوروبا للشباب','قرعة نيون وضعت ريال مدريد في مواجهة ليل الفرنسي من مباراة واحدة. وتخوض الأندية الفرنسية الثلاثة مبارياتها خارج ملعبها.','أجرى الاتحاد الأوروبي لكرة القدم يوم الجمعة في نيون، بمقره، قرعة دور الـ32 من دوري أبطال أوروبا للشباب، وأسفرت عن مواجهة بين ريال مدريد وليل الفرنسي على ملعب الفريق الملكي، بحسب «ليكيب».
+
+تُحسم المواجهات من مباراة واحدة تُلعب يومي 2 و3 فبراير. وتتنقل الأندية الفرنسية الثلاثة في هذا الدور: يواجه باريس سان جيرمان روما، ويحل ليل ضيفًا على ريال مدريد، ويسافر لنس إلى إستونيا لملاقاة فلورا تالين على أرضه.','Jocelyn Lermusieaux','جوسلين لورميزو','L''Equipe','fr','https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','AS Rome-PSG, Real Madrid-Lille, Flora Tallinn-Lens : les affiches des 16es de finale de Youth League','info','[]','','','','أسفرت قرعة دور الـ32 لدوري الشباب عن مواجهة ريال مدريد وليل على ملعب الفريق الملكي يومي 2 و3 فبراير','[]','{"fr": "Youth League : Lille se rendra au Real Madrid en 16es de finale", "en": "Youth League: Lille to travel to Real Madrid in the round of 32", "es": "Youth League: el Lille visitará al Real Madrid en dieciseisavos"}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds','2026-12-11T17:25:45','{"cle": "https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds", "titre": "On a classé les dix plus beaux buts de Kylian Mbappé", "resume": "Buteur à plus de 450 reprises depuis le début de sa carrière professionnelle, Kylian Mbappé a signé quelques chefs-d''oeuvre avec Monaco, le PSG, le Real Madrid et l''équipe de France. En voici dix, sélectionnés et classés par nos soins.", "source": "L''Equipe - Football", "lien": "https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds", "auteur": "Arthur Verdelet", "texte_flux": "Buteur à plus de 450 reprises depuis le début de sa carrière professionnelle, Kylian Mbappé a signé quelques chefs-d''oeuvre avec Monaco, le PSG, le Real Madrid et l''équipe de France. En voici dix, sélectionnés et classés par nos soins.", "image": "https://medias.lequipe.fr/img-photo-jpg/la-celebration-de-kylian-mbappe-le-16-avril-2024-apres-son-double-face-au-barca-avec-le-psg-en-quarts-de-la-ligue-des-champions-s-mantey-l-equipe/1500000002674085/0:0,2000:1333-828-552-75/77974.jpg", "pays": "fr", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T17:05:11", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/baloncesto-a-la-carrera-f202612-n/','2026-12-11T18:01:17','{"cle": "https://as.com/opinion/baloncesto-a-la-carrera-f202612-n/", "titre": "Baloncesto a la carrera", "resume": "La última víctima del París en la Euroliga fue el Real Madrid, que aceptó el envite, que está también en su ADN, pero sucumbió al final en el intercambio de golpes.", "source": "AS - Opinion", "lien": "https://as.com/opinion/baloncesto-a-la-carrera-f202612-n/", "auteur": "Juan Gutiérrez", "texte_flux": "La última víctima del París en la Euroliga fue el Real Madrid, que aceptó el envite, que está también en su ADN, pero sucumbió al final en el intercambio de golpes.", "image": "https://img.asmedia.epimg.net/resizer/v2/T5EMS5IMRZGUNJLTL4HB575ITI.jpg?auth=f32c28c8d3652294be6e6868d94a5f4e13fc7ca7f2706e82011447b0f9fd3aef", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-11T17:54:52", "type": "opinion", "_tri": {}}');
@@ -20393,6 +20396,7 @@ INSERT INTO "page_facebook" VALUES(1508,'2026-12-11T17:06:23','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1509,'2026-12-11T17:11:45','1443899325477551_122122087311544862');
 INSERT INTO "page_facebook" VALUES(1510,'2026-12-11T17:11:52','1443899325477551_122122087479544862');
 INSERT INTO "page_facebook" VALUES(1511,'2026-12-11T17:36:08','1443899325477551_122122093173544862');
+INSERT INTO "page_facebook" VALUES(1512,'2026-12-11T18:31:23','1443899325477551_122122110723544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46312,6 +46316,13 @@ INSERT INTO "posts" VALUES(1511,'📰 خبر | فوت ميركاتو | ديوم�
 وزاحم ديوماندي فينيسيوس على الجهة اليسرى، وسجّل وصنع هدفًا أمام أرسنال (4-2) في دوري أبطال أوروبا.
 
 #ديوماندي #ريال_مدريد',NULL,'immédiat','2026-12-11T17:36:01','buffer:6b1c34828f298016c653a5da','2026-12-11T17:36:05');
+INSERT INTO "posts" VALUES(1512,'📰 خبر | ليكيب | ليل يزور ريال مدريد في دور الـ32 من دوري الشباب
+
+أسفرت قرعة دور الـ32 من دوري أبطال أوروبا للشباب في نيون عن مواجهة ريال مدريد وليل، على ملعب الفريق الملكي.
+
+تُحسم المواجهة من مباراة واحدة يومي 2 و3 فبراير. وتلعب الأندية الفرنسية الثلاثة خارج أرضها: باريس سان جيرمان أمام روما، وليل عند ريال مدريد، ولنس في إستونيا أمام فلورا تالين.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-11T18:31:18','regroupé','2026-12-11T18:31:18');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50353,4 +50364,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5548654833931293163-real-
 INSERT INTO "vus" VALUES('https://as.com/opinion/baloncesto-a-la-carrera-f202612-n/','Baloncesto a la carrera','2026-12-11T18:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-valverde-estan-entre-6-jugadores-mas-rapidos-champions-carlos-forbs-es-mas-veloz_347822_102.html','Mbappé y Valverde están entre los 6 jugadores más rápidos de la Champions: Carlos Forbs es el más veloz','2026-12-11T18:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/perdidas-mataron-real-madrid-en-paris-tanto-como-tiro-equipo-dio-071-asistencias-por-cada-balon-perdido_347818_102.html','Las pérdidas mataron al Real Madrid en París tanto como el tiro: el equipo dio 0,71 asistencias por cada balón perdido','2026-12-11T18:01:17');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','AS Rome-PSG, Real Madrid-Lille, Flora Tallinn-Lens : les affiches des 16es de finale de Youth League','2026-12-11T18:31:18');
 COMMIT;
