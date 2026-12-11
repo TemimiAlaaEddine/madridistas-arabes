@@ -268,13 +268,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',11,148605,10692);
 INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 INSERT INTO "appels_claude" VALUES('2026-12-11T14','sonnet',4,56418,15475);
 INSERT INTO "appels_claude" VALUES('2026-12-11T15','sonnet',10,142168,13692);
+INSERT INTO "appels_claude" VALUES('2026-12-11T16','sonnet',1,11196,4);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',48,96,211406,303501,9235,1.32768659999999982e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',49,98,215894,310207,9239,1.35500339999999974e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',21,42,192335,219314,102564,1.92221350000000024e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17961,6 +17962,7 @@ INSERT INTO "decisions" VALUES(1715,'2026-12-11T15:40:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1716,'2026-12-11T15:51:04','WEEK_MODE','https://as.com/futbol/videos/dos-dias-despues-arteta-se-rinde-a-mbappe-no-me-podia-creer-lo-que-estaba-viendo-f202612-v/','AS','Dos días después, Arteta se rinde a Mbappé: “No me podía creer lo que estaba viendo”','conference',1,1,2,0,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1717,'2026-12-11T15:51:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/rudiger-ofrecido-chelsea-manchester-united-salir-real-madrid-en-enero-solo-ha-jugado-10-partidos-con-mourinho_347815_102.html','Defensa Central','Rüdiger, ofrecido a Chelsea y Manchester United para salir del Real Madrid en enero: solo ha jugado 10 partidos con Mourinho','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1718,'2026-12-11T15:51:04','WEEK_MODE','https://defensacentral.com/baloncesto/gabriele-procida-fue-unico-positivo-real-madrid-en-paris-19-puntos-23-valoracion_347813_102.html','Defensa Central','Gabriele Procida fue lo único positivo del Real Madrid en París: 19 puntos y 23 de valoración',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1719,'2026-12-11T16:01:17','WEEK_MODE','https://defensacentral.com/baloncesto/pedro-martinez-tiene-asignatura-pendiente-ko-paris-muestra-camino-seguir-con-tavares_347814_102.html','Defensa Central','Pedro Martínez tiene una asignatura pendiente: el K.O. de París muestra el camino a seguir con Tavares',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50188,4 +50190,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/mourinho-necesi
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/gabriele-procida-fue-unico-positivo-real-madrid-en-paris-19-puntos-23-valoracion_347813_102.html','Gabriele Procida fue lo único positivo del Real Madrid en París: 19 puntos y 23 de valoración','2026-12-11T15:51:04');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/dos-dias-despues-arteta-se-rinde-a-mbappe-no-me-podia-creer-lo-que-estaba-viendo-f202612-v/','Dos días después, Arteta se rinde a Mbappé: “No me podía creer lo que estaba viendo”','2026-12-11T15:51:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/rudiger-ofrecido-chelsea-manchester-united-salir-real-madrid-en-enero-solo-ha-jugado-10-partidos-con-mourinho_347815_102.html','Rüdiger, ofrecido a Chelsea y Manchester United para salir del Real Madrid en enero: solo ha jugado 10 partidos con Mourinho','2026-12-11T15:51:35');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-tiene-asignatura-pendiente-ko-paris-muestra-camino-seguir-con-tavares_347814_102.html','Pedro Martínez tiene una asignatura pendiente: el K.O. de París muestra el camino a seguir con Tavares','2026-12-11T16:01:17');
 COMMIT;
