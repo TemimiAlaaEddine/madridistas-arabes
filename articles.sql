@@ -265,14 +265,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
 INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
 INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',11,148605,10692);
-INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',5,72272,7311);
+INSERT INTO "appels_claude" VALUES('2026-12-11T13','sonnet',6,83223,7315);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',38,76,166526,237192,7582,1.0413926);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',39,78,171014,243653,7586,1.0677294);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',16,32,136540,176791,75046,1.47134200000000014e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17909,6 +17909,7 @@ INSERT INTO "decisions" VALUES(1701,'2026-12-11T13:01:14','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1702,'2026-12-11T13:05:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/11/rodrygo-fichaje-2027.html','Marca','Rodrygo, ''fichaje'' para 2027','info',2,2,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1703,'2026-12-11T13:05:40','WEEK_MODE','https://www.marca.com/radio/2026/12/11/kiko-casilla-desvela-pudo-fichar-barcelona-explica-rechazo-respeto-club-respeto-mi.html','Marca','Kiko Casilla desvela que pudo fichar por el Barcelona y explica por qué lo rechazó: "Por respeto al club donde estaba y por respeto a mí"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',1,NULL,NULL);
 INSERT INTO "decisions" VALUES(1704,'2026-12-11T13:40:47','WEEK_MODE','https://defensacentral.com/baloncesto/nick-smith-lleva-4-partidos-seguidos-euroliga-anotando-menos-6-puntos-en-paris-fallo-8-lanzamientos_347809_102.html','Defensa Central','Nick Smith lleva 4 partidos seguidos de Euroliga anotando menos de 6 puntos: en París falló 8 lanzamientos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1705,'2026-12-11T13:45:46','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Deux-recrues-de-poids-declassees-que-se-passe-t-il-au-mans-avec-habib-diallo-et-billal-brahimi/1750100#at_medium=RSS_feeds','L''Equipe','Deux recrues de poids déclassées : que se passe-t-il au Mans avec Habib Diallo et Billal Brahimi ?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50020,4 +50021,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/guille
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/11/rodrygo-fichaje-2027.html','Rodrygo, ''fichaje'' para 2027','2026-12-11T13:06:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/kiko-casilla-desvela-pudo-fichar-barcelona-explica-rechazo-respeto-club-respeto-mi.html','Kiko Casilla desvela que pudo fichar por el Barcelona y explica por qué lo rechazó: "Por respeto al club donde estaba y por respeto a mí"','2026-12-11T13:06:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-lleva-4-partidos-seguidos-euroliga-anotando-menos-6-puntos-en-paris-fallo-8-lanzamientos_347809_102.html','Nick Smith lleva 4 partidos seguidos de Euroliga anotando menos de 6 puntos: en París falló 8 lanzamientos','2026-12-11T13:40:47');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Deux-recrues-de-poids-declassees-que-se-passe-t-il-au-mans-avec-habib-diallo-et-billal-brahimi/1750100#at_medium=RSS_feeds','Deux recrues de poids déclassées : que se passe-t-il au Mans avec Habib Diallo et Billal Brahimi ?','2026-12-11T13:45:46');
 COMMIT;
