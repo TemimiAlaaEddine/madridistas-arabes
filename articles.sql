@@ -273,16 +273,17 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T17','sonnet',8,124435,26153);
 INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',3,41301,3222);
 INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',5,71383,725);
 INSERT INTO "appels_claude" VALUES('2026-12-11T20','sonnet',3,63964,12301);
-INSERT INTO "appels_claude" VALUES('2026-12-11T22','sonnet',2,34287,120);
+INSERT INTO "appels_claude" VALUES('2026-12-11T22','sonnet',5,86717,3372);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',65,130,283872,453733,12759,1.97116919999999984e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',28,56,249446,308564,142624,2.6855526);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',66,132,288360,466365,12826,2.02282);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726,145242,2.8084504);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',1,4,6384,4098,567,0.0227084);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16231,6 +16232,11 @@ INSERT INTO "articles" VALUES(1515,'2026-12-11T19:30:00','tactique','غولر و
 يرى دياث أن مورينيو منح غولر الدور الذي طالب به كثيرون قبل سنوات، والتركي يردّ بأن صار ركيزة في الفريق. مع هدفه في مرمى لايبزيغ، شارك مباشرة في ستة أهداف. وصدارته أمام نيكو باز سببها تفصيل واحد: بلغ الرقم في أربع مباريات فقط بعد غيابه عن مواجهتي إنتر وإيه إي كيه أثينا، بينما لعب الأرجنتيني ست مباريات مع كومو، وسجّل ثلاثة أهداف أيضًا.
 
 ويلفت الكاتب إلى أن المتفوَّق عليهم أسماء كبيرة: لامين يامال بأربع تمريرات، وإيسكو بتمريرتين، وأوليز بواحدة. وفي ريال مدريد، يتقاسم إبراهيم دياز المركز الثالث بأربع تمريرات، ويليه ديوماندي بثلاث ومبابي باثنتين. أما إندريك وبيلينغهام وكامافينغا وكوكوريا وهاوسن ودمفريز فلكل منهم تمريرة. ومع ذلك يبقى غولر، في نظر الكاتب، قائد هذا الجانب.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/arda-guler-nico-paz-son-mayores-asistentes-en-champions-esta-temporada-llevan-5-pases-gol-cada_347824_102.html','Arda Güler y Nico Paz son los mayores asistentes en la Champions esta temporada: llevan 5 pases de gol cada uno','resume','["guler", "brahim", "diomande", "mbappe", "mourinho"]','','','','بلغ غولر خمس تمريرات حاسمة في أربع مباريات فقط، فتقدّم على نيكو باز في الصدارة','[{"valeur": "5", "libelle": "تمريرات حاسمة لغولر في الأبطال"}, {"valeur": "4", "libelle": "مباريات فقط بلغ فيها الرقم"}, {"valeur": "6", "libelle": "أهداف شارك فيها غولر مباشرة"}]','{"fr": "Güler et Nico Paz : cinq passes décisives chacun en Ligue des champions", "en": "Güler and Nico Paz: five Champions League assists each", "es": "Güler y Nico Paz: cinco asistencias cada uno en la Champions"}','https://defensacentral.com/uploads/s1/52/10/93/4/nico-paz-arda-guler-1.jpeg','[]');
+INSERT INTO "articles" VALUES(1516,'2026-12-11T22:35:17','actus','التهاب في عظم الساق يؤجل عودة أسينسيو إلى يناير','كان المدافع يعدّ الأيام ليعود قبل مباريات الكأس، لكن عقبة صغيرة أفسدت حساباته في اللحظة الأخيرة. وشهر يناير قد يحمل معه قرارًا حاسمًا بشأن مستقبله.','تأجّلت عودة المدافع أسينسيو إلى الفريق حتى يناير بعد إصابته بالتهاب في غشاء العظم الساقي، بحسب «ماركا». كان اللاعب يتوقع أن يكون جاهزًا مع اقتراب مباريات الكأس، ليطوي صفحة كسر عظم الساق الذي أجرى بسببه عملية جراحية في الأول من أكتوبر.
+
+كان التعافي مثاليًا، وكان اللاعب متحمسًا لتقصير مدة الغياب التي قُدّرت في البداية بنحو ثلاثة أشهر. لكنّ التهاب غشاء العظم، وهو الغشاء الذي يغطي عظم الساق ويحميه، أجبره على التوقف قبل نحو أسبوعين، حين كان يرى خط النهاية قريبًا. ويتجاوز أسينسيو هذه العقبة الآن، وقد ظهر في تدريب الجمعة بحذائه الرياضي على العشب.
+
+وكانت إصابته قد بدأت قبل العملية بتسعة أشهر، وعانى خلالها آلامًا متكررة دون أن يتوقف عن اللعب والتدريب. فشل العلاج الأول الذي لا يتطلب تدخلًا جراحيًا كبيرًا، ثم اختار الأطباء الراحة خلال الصيف، لكنّ انتكاسة جاءت في أغسطس، وألمًا جديدًا في أواخر سبتمبر، قبل أن يُتخذ قرار الجراحة. ويأتي يناير في توقيت حساس لمستقبل اللاعب، إذ قد يعود خيار رحيله إلى الطاولة مع فتح سوق الانتقالات، كما حدث الصيف الماضي.','J. L. CALDERÓN','ج. ل. كالديرون','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html','Una periostitis tibial retrasa las cuentas de Asencio para su regreso','info','["asencio"]','','','','التهاب في غشاء العظم الساقي يؤخر عودة أسينسيو إلى الفريق حتى يناير بعد عملية أكتوبر','[]','{"fr": "Asencio : une périostite tibiale retarde son retour à janvier", "en": "Asencio''s return delayed to January by tibial periostitis", "es": "Una periostitis tibial retrasa el regreso de Asencio a enero"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/11/6b1c4d313db6a.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','2026-12-11T22:31:04','{"cle": "https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/", "titre": "Mourinho pasa al ataque", "resume": "El Madrid muestra su vocación más ofensiva en Champions, donde camina de goleada en goleada con un promedio de 3,67 goles por partido.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/", "auteur": "Mario de la Riva", "texte_flux": "El Madrid muestra su vocación más ofensiva en Champions, donde camina de goleada en goleada con un promedio de 3,67 goles por partido.", "image": "https://img.asmedia.epimg.net/resizer/v2/S3L24M7KVVGMPL67EPQ5NZP74Q.JPG?auth=e61983f9cfa3586bedddbdfcfc9c276bfb61baf84e0a7d709573c64524ae84f6", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T22:27:31", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "madrid offensif mourinho"}}');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
@@ -18056,6 +18062,7 @@ INSERT INTO "decisions" VALUES(1738,'2026-12-11T20:06:19','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1739,'2026-12-11T20:31:04','WEEK_MODE','https://www.vi.nl/nieuws/ex-spits-psv-baart-opzien-in-brazilie-met-roep-om-maximumsalaris','Voetbal International','Ex-spits PSV baart opzien in Brazilië met roep om maximumsalaris',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1740,'2026-12-11T22:10:51','WEEK_MODE','https://www.footmercato.net/a4199716721735623043-lionel-messi-mais-pas-kylian-mbappe-les-croustillantes-revelations-autour-du-documentaire-sur-le-psg','Foot Mercato','Lionel Messi mais pas Kylian Mbappé…les croustillantes révélations autour du documentaire sur le PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1741,'2026-12-11T22:31:04','WEEK_MODE','https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','AS','Mourinho pasa al ataque','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'madrid offensif mourinho','12111');
+INSERT INTO "decisions" VALUES(1742,'2026-12-11T22:40:45','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html','Marca','Una periostitis tibial retrasa las cuentas de Asencio para su regreso','info',1,2,1,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18223,6 +18230,7 @@ INSERT INTO "faits" VALUES(135,1494,'2026-12-11T12:06:02','Rodrygo a repris l''e
 INSERT INTO "faits" VALUES(136,1501,'2026-12-11T14:03:05','Vinicius a prolongé son contrat jusqu''en 2032 le même jour que la signature de Diomande depuis Leipzig pour un montant record de 125 M€.');
 INSERT INTO "faits" VALUES(137,1503,'2026-12-11T15:02:12','Rodrygo s''est blessé le 2 mars contre Getafe : rupture du ligament croisé.');
 INSERT INTO "faits" VALUES(138,1511,'2026-12-11T17:36:01','Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid, selon Foot Mercato.');
+INSERT INTO "faits" VALUES(139,1516,'2026-12-11T22:41:04','Asencio, opéré du tibia le 1er octobre 2026, ne reviendra qu''en janvier à cause d''une périostite tibiale (Marca, 11 décembre 2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19402,6 +19410,8 @@ INSERT INTO "liens_x" VALUES('12594981','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12598741','https://x.com/ElMadridistAlaa/status/2131481652765536439','2026-12-11T20:10:02.060Z');
 INSERT INTO "liens_x" VALUES('12598745','https://x.com/ElMadridistAlaa/status/2131491217657749921','2026-12-11T20:48:02.554Z');
 INSERT INTO "liens_x" VALUES('12598747','https://x.com/ElMadridistAlaa/status/2131501281261035935','2026-12-11T21:28:01.843Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1c7c016dc694db6415609a','https://twitter.com/ElMadridistAlaa/status/2131519673946567150','2026-12-11T22:41:08');
+INSERT INTO "liens_x" VALUES('buffer:6b1c7c188f298016c6682536','https://twitter.com/ElMadridistAlaa/status/2131519771384410504','2026-12-11T22:41:30');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20429,6 +20439,7 @@ INSERT INTO "page_facebook" VALUES(1509,'2026-12-11T17:11:45','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1510,'2026-12-11T17:11:52','1443899325477551_122122087479544862');
 INSERT INTO "page_facebook" VALUES(1511,'2026-12-11T17:36:08','1443899325477551_122122093173544862');
 INSERT INTO "page_facebook" VALUES(1512,'2026-12-11T18:31:23','1443899325477551_122122110723544862');
+INSERT INTO "page_facebook" VALUES(1516,'2026-12-11T22:41:11','1443899325477551_122122160253544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46397,6 +46408,15 @@ INSERT INTO "posts" VALUES(1515,'🧠 قراءة | بورخا دياث - ديف�
 ▪️ إبراهيم دياز: 4
 ▪️ ديوماندي: 3
 ▪️ مبابي: 2',NULL,'file','2026-12-11T20:07:44','12598747','2026-12-11T20:07:59');
+INSERT INTO "posts" VALUES(1516,'🏥 إصابة | ماركا | عودة أسينسيو تتأخر إلى يناير
+
+التهاب في غشاء عظم الساق أوقف تعافي المدافع قبل أسبوعين، بعدما كان يأمل أن يعود مع مباريات الكأس.
+
+كان اللاعب قد خضع لعملية جراحية في الأول من أكتوبر بسبب كسر في عظم الساق، وكانت مدة الغياب المتوقعة نحو ثلاثة أشهر. ظهر في تدريب الجمعة بحذائه الرياضي على العشب، وهي إشارة إلى أنه يتجاوز هذه العقبة.
+
+ويأتي يناير في توقيت حساس لمستقبله، فمع فتح سوق الانتقالات قد يعود خيار الرحيل إلى الطاولة كما حدث الصيف الماضي.
+
+#أسينسيو #ريال_مدريد',NULL,'immédiat','2026-12-11T22:41:04','buffer:6b1c7c016dc694db6415609a','2026-12-11T22:41:08');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -46532,7 +46552,7 @@ INSERT INTO "unes" VALUES('2026-12-10','marca','[{"es": "¡MENUDO ARSENAL! Exhib
 INSERT INTO "unes" VALUES('2026-12-10','as','[{"es": "DE ENSUEÑO — Triunfo espectacular del mejor Madrid en mucho tiempo que le confirma en el liderato. Doblete galáctico de Mbappé. Bellingham y Diomande, geniales (Arsenal-R. Madrid 2-4)", "ar": "حلم جميل — فوز مذهل لأفضل نسخة من ريال مدريد منذ زمن طويل يؤكد صدارته. ثنائية مجرّية لمبابي، وبيلينغهام ويان ديوماندي رائعان (أرسنال 2-4 ريال مدريد)", "fr": "De rêve — Triomphe spectaculaire du meilleur Real Madrid depuis longtemps, qui le confirme en tête. Doublé galactique de Mbappé. Bellingham et Diomande, géniaux (Arsenal-Real Madrid 2-4)", "en": "Dreamlike — Spectacular win for the best Madrid in a long time, confirming them in the lead. Galactic brace from Mbappé. Bellingham and Diomande, brilliant (Arsenal 2-4 Real Madrid)"}]','buffer:6b19e96cffb6fd582ec4bbdb','122121420567544862');
 INSERT INTO "unes" VALUES('2026-12-11','marca','[{"es": "R. MADRID: El chico para todo en Londres fue Bellingham", "ar": "ريال مدريد: بيلينغهام كان الفتى الذي يتولى كل شيء في لندن", "fr": "Real Madrid : à Londres, Bellingham a été l''homme à tout faire", "en": "Real Madrid: In London, Bellingham was the man for everything"}]','buffer:6b1b2f6d03cb1d9c11a462c7','122121767487544862');
 INSERT INTO "unes" VALUES('2026-12-11','as','[{"es": "ASOMBRO EN EUROPA: El Madrid sube en las apuestas tras su brillante triunfo ante el Arsenal", "ar": "دهشة في أوروبا: ريال مدريد يرتفع في ترشيحات المراهنات بعد فوزه اللامع على أرسنال", "fr": "STUPEUR EN EUROPE : le Real Madrid monte dans les paris après sa brillante victoire contre Arsenal", "en": "AMAZEMENT IN EUROPE: Real Madrid rise in the betting odds after their brilliant win over Arsenal"}]','buffer:6b1b2a7d530e41ba4fde669b','122121764367544862');
-INSERT INTO "unes" VALUES('2026-12-12','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-12','marca','[{"es": "EL MEJOR MOU – Su porcentaje de victorias, superior a grandes mitos del club • Sólo Pellegrini le mejora, pero apenas estuvo una temporada", "ar": "الأفضل، مو – نسبة انتصاراته تتفوق على كبار أساطير النادي • بيليغريني وحده يتفوق عليه، لكنه لم يبقَ سوى موسم واحد تقريباً", "fr": "LE MEILLEUR, MOU – Son pourcentage de victoires est supérieur à celui des grands mythes du club • Seul Pellegrini fait mieux, mais il n''est resté qu''une saison à peine", "en": "THE BEST, MOU – His win percentage is higher than that of the club''s great legends • Only Pellegrini does better, but he barely lasted one season"}, {"es": "SIENTA LA BASE DE UN MADRID GANADOR TRAS SU PARTIDO 200", "ar": "يضع أسس ريال مدريد فائز بعد مباراته رقم 200", "fr": "IL POSE LES BASES D''UN MADRID GAGNANT APRÈS SON 200E MATCH", "en": "HE LAYS THE FOUNDATIONS OF A WINNING MADRID AFTER HIS 200TH GAME"}]','buffer:6b1c7c188f298016c6682536','122122160403544862');
 INSERT INTO "unes" VALUES('2026-12-12','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
@@ -50451,4 +50471,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a212716239528653546-arsena
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ex-spits-psv-baart-opzien-in-brazilie-met-roep-om-maximumsalaris','Ex-spits PSV baart opzien in Brazilië met roep om maximumsalaris','2026-12-11T20:31:04');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4199716721735623043-lionel-messi-mais-pas-kylian-mbappe-les-croustillantes-revelations-autour-du-documentaire-sur-le-psg','Lionel Messi mais pas Kylian Mbappé…les croustillantes révélations autour du documentaire sur le PSG','2026-12-11T22:10:51');
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','Mourinho pasa al ataque','2026-12-11T22:31:04');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html','Una periostitis tibial retrasa las cuentas de Asencio para su regreso','2026-12-11T22:41:04');
 COMMIT;
