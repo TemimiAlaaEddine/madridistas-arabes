@@ -261,14 +261,14 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T05','sonnet',4,63414,15830);
 INSERT INTO "appels_claude" VALUES('2026-12-11T06','sonnet',5,61254,6826);
 INSERT INTO "appels_claude" VALUES('2026-12-11T07','sonnet',4,49611,4710);
 INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
-INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',1,10640,366);
+INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',2,21495,621);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',19,38,81254,117317,5344,0.5309094);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',20,40,85742,123682,5599,0.5593722);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',6,12,45952,79157,43038,7.51627199999999939e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',1,2,658,3518,9,0.0142318);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17822,6 +17822,9 @@ INSERT INTO "decisions" VALUES(1678,'2026-12-11T08:40:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1679,'2026-12-11T08:45:51','WEEK_MODE','https://as.com/futbol/champions/julian-se-olvida-del-area-f202612-n/','AS','Julián se olvida del área',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1680,'2026-12-11T08:50:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/hay-jugadores-del-real-madrid-que-prefieren-que-vinicius-no-juegue-de-inicio-cadena-ser/','Cadena SER','"Hay jugadores del Real Madrid que prefieren que Vinícius no juegue de inicio"','opinion',2,1,3,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','11122');
 INSERT INTO "decisions" VALUES(1681,'2026-12-11T09:01:14','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-supera-en-goles-delanteras-completas-atletico-madrid-arsenal-22-frances-por-17-cada-equipo_347796_102.html','Defensa Central','Mbappé supera en goles a las delanteras completas del Atlético de Madrid y del Arsenal: 22 del francés por 17 de cada equipo','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'records de mbappé','12120');
+INSERT INTO "decisions" VALUES(1682,'2026-12-11T09:10:46','WEEK_MODE','https://www.footmercato.net/a4292606437330501618-le-psg-fait-rever-michael-olise-leurope-sincline-devant-le-real-de-mourinho','Foot Mercato','Le PSG fait rêver Michael Olise, l’Europe s’incline devant le Real de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1683,'2026-12-11T09:10:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/joselu-niega-estar-implicado-en-un-atropello-con-fuga-en-alcorcon-no-estuve-en-el-lugar-de-los-hechos-cadena-ser/','Cadena SER','Joselu niega estar implicado en un atropello con fuga en Alcorcón: "No estuve en el lugar de los hechos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1684,'2026-12-11T09:10:46','WEEK_MODE','https://defensacentral.com/baloncesto/kenneth-lofton-jr-posible-recambio-okeke-en-madrid-proxima-temporada_347794_102.html','Defensa Central','Kenneth Lofton Jr, posible recambio de Okeke en el Madrid de la próxima temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49793,4 +49796,7 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/11/raul-varela-rei
 INSERT INTO "vus" VALUES('https://as.com/futbol/champions/julian-se-olvida-del-area-f202612-n/','Julián se olvida del área','2026-12-11T08:45:51');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/hay-jugadores-del-real-madrid-que-prefieren-que-vinicius-no-juegue-de-inicio-cadena-ser/','"Hay jugadores del Real Madrid que prefieren que Vinícius no juegue de inicio"','2026-12-11T08:50:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-supera-en-goles-delanteras-completas-atletico-madrid-arsenal-22-frances-por-17-cada-equipo_347796_102.html','Mbappé supera en goles a las delanteras completas del Atlético de Madrid y del Arsenal: 22 del francés por 17 de cada equipo','2026-12-11T09:01:14');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4292606437330501618-le-psg-fait-rever-michael-olise-leurope-sincline-devant-le-real-de-mourinho','Le PSG fait rêver Michael Olise, l’Europe s’incline devant le Real de Mourinho','2026-12-11T09:10:46');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/joselu-niega-estar-implicado-en-un-atropello-con-fuga-en-alcorcon-no-estuve-en-el-lugar-de-los-hechos-cadena-ser/','Joselu niega estar implicado en un atropello con fuga en Alcorcón: "No estuve en el lugar de los hechos"','2026-12-11T09:10:46');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/kenneth-lofton-jr-posible-recambio-okeke-en-madrid-proxima-temporada_347794_102.html','Kenneth Lofton Jr, posible recambio de Okeke en el Madrid de la próxima temporada','2026-12-11T09:10:46');
 COMMIT;
