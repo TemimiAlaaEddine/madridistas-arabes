@@ -905,10 +905,14 @@
   "journal": null,
   "debut": "2026-12-11T15:41:13",
   "directs": [],
-  "vus": [],
+  "vus": [
+   "https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html",
+   "https://www.marca.com/radio/2026/12/11/mourinho-necesita-vinicius-ganar-titulos-simeone-julian.html#f4192c7109"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-11T17:12:01"
  }
 ]
