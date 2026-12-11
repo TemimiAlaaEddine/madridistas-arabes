@@ -274,7 +274,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T18','sonnet',3,41301,3222);
 INSERT INTO "appels_claude" VALUES('2026-12-11T19','sonnet',5,71383,725);
 INSERT INTO "appels_claude" VALUES('2026-12-11T20','sonnet',3,63964,12301);
 INSERT INTO "appels_claude" VALUES('2026-12-11T22','sonnet',5,86717,3372);
-INSERT INTO "appels_claude" VALUES('2026-12-11T23','sonnet',2,15261,3419);
+INSERT INTO "appels_claude" VALUES('2026-12-11T23','sonnet',3,27311,3994);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -284,7 +284,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684
 INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',66,132,288360,466365,12826,2.02282);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726,145242,2.8084504);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',1,4,6384,4098,567,0.0227084);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19417,6 +19417,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1c7c016dc694db6415609a','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1c7c188f298016c6682536','https://twitter.com/ElMadridistAlaa/status/2131519771384410504','2026-12-11T22:41:30');
 INSERT INTO "liens_x" VALUES('buffer:6b1c80c4753ad83a1a494a2d','https://twitter.com/ElMadridistAlaa/status/2131524781925110010','2026-12-11T23:01:25');
 INSERT INTO "liens_x" VALUES('buffer:6b1c80d28e443ce13e8c5afc','https://twitter.com/ElMadridistAlaa/status/2131524844910948813','2026-12-11T23:01:40');
+INSERT INTO "liens_x" VALUES('buffer:6b1c8a0d22c25a30de462e28','https://twitter.com/ElMadridistAlaa/status/2131534759411032346','2026-12-11T23:41:04');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -46559,7 +46560,7 @@ INSERT INTO "unes" VALUES('2026-12-10','as','[{"es": "DE ENSUEÑO — Triunfo es
 INSERT INTO "unes" VALUES('2026-12-11','marca','[{"es": "R. MADRID: El chico para todo en Londres fue Bellingham", "ar": "ريال مدريد: بيلينغهام كان الفتى الذي يتولى كل شيء في لندن", "fr": "Real Madrid : à Londres, Bellingham a été l''homme à tout faire", "en": "Real Madrid: In London, Bellingham was the man for everything"}]','buffer:6b1b2f6d03cb1d9c11a462c7','122121767487544862');
 INSERT INTO "unes" VALUES('2026-12-11','as','[{"es": "ASOMBRO EN EUROPA: El Madrid sube en las apuestas tras su brillante triunfo ante el Arsenal", "ar": "دهشة في أوروبا: ريال مدريد يرتفع في ترشيحات المراهنات بعد فوزه اللامع على أرسنال", "fr": "STUPEUR EN EUROPE : le Real Madrid monte dans les paris après sa brillante victoire contre Arsenal", "en": "AMAZEMENT IN EUROPE: Real Madrid rise in the betting odds after their brilliant win over Arsenal"}]','buffer:6b1b2a7d530e41ba4fde669b','122121764367544862');
 INSERT INTO "unes" VALUES('2026-12-12','marca','[{"es": "EL MEJOR MOU – Su porcentaje de victorias, superior a grandes mitos del club • Sólo Pellegrini le mejora, pero apenas estuvo una temporada", "ar": "الأفضل، مو – نسبة انتصاراته تتفوق على كبار أساطير النادي • بيليغريني وحده يتفوق عليه، لكنه لم يبقَ سوى موسم واحد تقريباً", "fr": "LE MEILLEUR, MOU – Son pourcentage de victoires est supérieur à celui des grands mythes du club • Seul Pellegrini fait mieux, mais il n''est resté qu''une saison à peine", "en": "THE BEST, MOU – His win percentage is higher than that of the club''s great legends • Only Pellegrini does better, but he barely lasted one season"}, {"es": "SIENTA LA BASE DE UN MADRID GANADOR TRAS SU PARTIDO 200", "ar": "يضع أسس ريال مدريد فائز بعد مباراته رقم 200", "fr": "IL POSE LES BASES D''UN MADRID GAGNANT APRÈS SON 200E MATCH", "en": "HE LAYS THE FOUNDATIONS OF A WINNING MADRID AFTER HIS 200TH GAME"}]','buffer:6b1c7c188f298016c6682536','122122160403544862');
-INSERT INTO "unes" VALUES('2026-12-12','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-12','as','[{"es": "GALÁCTICO DIOMANDE — El marfileño demuestra que está a la altura de su precio. Lleva cinco goles y seis asistencias y figura en el top 10 de la Liga en siete registros ofensivos. Es el segundo que más recupera tras pérdida en el Madrid", "ar": "غالاكتيكو يان ديوماندي — الإيفواري يثبت أنه على قدر ثمنه. سجّل خمسة أهداف وقدّم ست تمريرات حاسمة، ويظهر ضمن أفضل عشرة لاعبين في الدوري في سبعة مؤشرات هجومية. وهو ثاني أكثر لاعبي ريال مدريد استعادةً للكرة بعد فقدانها", "fr": "GALACTIQUE DIOMANDE — L''Ivoirien prouve qu''il est à la hauteur de son prix. Il compte cinq buts et six passes décisives et figure dans le top 10 de la Liga dans sept statistiques offensives. C''est le deuxième joueur du Real Madrid qui récupère le plus de ballons après une perte de balle", "en": "GALACTIC DIOMANDE — The Ivorian shows he lives up to his price tag. He has five goals and six assists and ranks in the top 10 of La Liga in seven attacking metrics. He is the second player at Real Madrid who wins the ball back most often after losing it"}]','buffer:6b1c8a0d22c25a30de462e28','122122167771544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
