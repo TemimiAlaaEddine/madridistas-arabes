@@ -264,14 +264,15 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T08','sonnet',8,95103,15116);
 INSERT INTO "appels_claude" VALUES('2026-12-11T09','sonnet',6,77848,4185);
 INSERT INTO "appels_claude" VALUES('2026-12-11T10','sonnet',5,61599,3333);
 INSERT INTO "appels_claude" VALUES('2026-12-11T11','sonnet',6,56055,9118);
+INSERT INTO "appels_claude" VALUES('2026-12-11T12','sonnet',2,29017,3273);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.unes_du_jour',2,8,13453,9199,701,0.0451673);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.meme_nouvelle',1,2,658,3039,175,0.0139758);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','threads.regroupement',2,4,2684,16604,3959,0.1062824);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',28,56,121646,173347,6546,0.7711246);
-INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',10,20,80087,121124,58079,1.0733347);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','tri',29,58,126134,179624,6613,0.7973554);
+INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',11,22,80745,138714,61285,1.1758245);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16086,6 +16087,15 @@ INSERT INTO "articles" VALUES(1493,'2026-12-11T07:00:00','tactique','ميليت�
 في الليغا لم يجمع سوى 13 دقيقة، وانتهت المباراتان بفوزين كبيرين: 4-1 على إشبيلية و4-0 على ريال سوسيداد. وفي أوروبا لعب 90 دقيقة في أثينا و45 أمام آيندهوفن، حين استبدله مورينيو في الاستراحة مع روديغر وغيّر ثنائي قلب الدفاع، وجاء التغيير بنتيجة جيدة.
 
 يعرف المسؤولون في فالديبيباس قيمة اللاعب، ويؤكدون أنه تعافى تمامًا، لكن وصوله إلى أفضل مستوى يحتاج وقتًا. في المقابل يرى الكاتب أن هاوسن وكوناتي يحققان التوقعات وربما يتجاوزانها، ويرسخان مكانهما في التشكيلة رغم بعض الأخطاء. ويبقى على مورينيو أن يختار اللحظات المناسبة لمنح ميليتاو الفرص التي يستحقها.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-no-encuentra-sitio-militao-ha-jugado-148-minutos-en-liga-no-ha-disputado-mas-8_347785_102.html','Mourinho no le encuentra sitio a Militao: ha jugado 148 minutos y en Liga no ha disputado más de 8 en un partido','resume','["militao", "mourinho", "huijsen", "konate", "rudiger"]','','','','ميليتاو يحتاج دقائق ومورينيو مطالب باختيار اللحظات المناسبة لمنحه الفرص التي يستحقها.','[{"valeur": "148", "libelle": "دقيقة في أربع مباريات"}, {"valeur": "13", "libelle": "دقيقة فقط في الليغا"}, {"valeur": "4", "libelle": "مباريات شارك فيها"}]','{"fr": "Militao : seulement 148 minutes en quatre matchs avec Mourinho", "en": "Militao has played just 148 minutes in four games under Mourinho", "es": "Militao suma solo 148 minutos en cuatro partidos con Mourinho"}','https://defensacentral.com/uploads/s1/52/10/04/8/militao-real-madrid-mourinho-minutos.jpeg','[]');
+INSERT INTO "articles" VALUES(1494,'2026-12-11T11:51:53','actus','رودريغو يعود إلى تدريبات المجموعة بعد 283 يومًا من الغياب','أنهى رودريغو معظم حصة التدريب مع زملائه للمرة الأولى منذ إصابته في الركبة. عودته إلى قائمة المباريات باتت قريبة، لكن النادي لا يريد التسرع.','شارك رودريغو صباح الجمعة في معظم حصة التدريب مع المجموعة في فالديبيباس، للمرة الأولى منذ إصابته في الركبة قبل 283 يومًا، بحسب ما أكدت مصادر النادي لصحيفة «آس».
+
+الخطة مع المهاجم البرازيلي (25 عامًا) ألا يستعجل أحد عودته. التعافي يسير بوتيرة جيدة، وسيتدرب مع المجموعة من الآن فصاعدًا، لكن لا يُنتظر أن يظهر في قائمة المباريات قبل توقف عيد الميلاد.
+
+وكان رودريغو قد تعرض في الثاني من مارس أمام خيتافي على ملعب البرنابيو لقطع في الرباط الصليبي الأمامي والغضروف الخارجي للركبة اليمنى، وبقي في الملعب 25 دقيقة إضافية ليساعد فريقه.
+
+وتقول «آس» إن اللاعب استغل أشهر الغياب في صالة الألعاب الرياضية، في منزله وفي فالديبيباس، ضمن تقنية «إعادة تركيب الجسم»: تقليص نسبة الدهون وزيادة الكتلة العضلية من دون زيادة في الوزن.
+
+ويدخل رودريغو منافسة مزدحمة في الهجوم، فبينما يبدو أن ديوماندي ثبّت مكانه في أحد الجناحين، يتنافس على الجناح الآخر غولر وفينيسيوس وإبراهيم دياز وإندريك.','Marco Ruiz,Tomás Roncero','ماركو رويث، توماس رونسيرو','AS','es','https://as.com/futbol/rodrygo-por-sorpresa-f202612-n/','¡Rodrygo por sorpresa!','info','["rodrygo", "diomande", "guler", "vinicius", "brahim", "endrick"]','','','','شارك رودريغو في معظم حصة التدريب مع المجموعة للمرة الأولى منذ إصابته في الركبة قبل 283 يومًا.','[{"valeur": "283", "libelle": "يومًا منذ الإصابة"}, {"valeur": "25", "libelle": "دقيقة لعبها مصابًا"}]','{"fr": "Rodrygo reprend l''entraînement collectif, 283 jours après sa blessure au genou", "en": "Rodrygo returns to group training 283 days after his knee injury", "es": "Rodrygo vuelve a entrenar con el grupo 283 días después de su lesión de rodilla"}','https://img.asmedia.epimg.net/resizer/v2/5EMH4O5YIZGJJMKFCEFODKLGXU.jpg?auth=9eb4bf6e5d219fd655a27250b96e3017d5f3cae7001319ee0736df7be3466de8&width=1472&height=828&focal=770%2C549','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/tchouameni-supera-rodri-jong-es-cuarto-centrocampista-con-mayor-precision-en-pase-ano-2009-con-929_347792_102.html','2026-12-11T08:20:46','{"cle": "https://defensacentral.com/real-madrid-noticias/tchouameni-supera-rodri-jong-es-cuarto-centrocampista-con-mayor-precision-en-pase-ano-2009-con-929_347792_102.html", "titre": "Tchouameni supera a Rodri y a De Jong: es el cuarto centrocampista con mayor precisión en el pase desde el año 2009 con un 92,9%", "resume": "Tchouameni un futbolista con un gran porcentaje de acierto de los pases en su posición", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/tchouameni-supera-rodri-jong-es-cuarto-centrocampista-con-mayor-precision-en-pase-ano-2009-con-929_347792_102.html", "auteur": "Diego Mengual", "texte_flux": "El Real Madrid ya ha dejado en el olvido el triunfo contra el Arsenal en Londres, ya que el calendario no da tregua y toca pensar en el Osasuna, rival que visitará este domingo el estadio Santiago Bernabéu. Sin embargo, el mundo del fútbol sigue analizando el triunfo de los de José Mourinho en el Emirates Stadium, sobre todo porque el rendimiento del colectivo fue muy positivo, especialmente con nombres como el de Aurélien Tchouaméni, que no tiene la atención de los Kylian Mbappé o Jude Bellingham, pero que fue fundamental para el éxito madridista en territorio británico. \"Sabíamos antes del partido que hoy era un día importante. Jugamos con mucha intensidad y toda la gente ha visto lo que ha pasado en el campo. Estoy muy contento por la victoria y sobre todo por lo que hemos hecho en el campo\", fue lo que expresó el galo tras la victoria de los merengues ante los de Mikel Arteta. Un futbolista sobrevalorado El problema con Aurélien Tchouaméni es que es un futbolista muy sobrevalorado, aunque esto de puertas para afuera en el Real Madrid, sobre todo porque José Mourinho y sus jugadores saben todo lo que aporta y que no se limita únicamente al físico o a recuperar balones. Un dato que confirma esto es que el pivote madridista es el cuarto centrocampista con mayor precisión en el pase desde el año 2009 en la UEFA Champions League con un 92,9 %. Esto es algo que, pese a que puede sorprender a muchos, demuestra la seguridad que aporta al equipo y el talento que tiene con el balón en los pies, especialmente porque supera a futbolistas como Rodri (92,2 %) o Frenkie de Jong (92 %), quienes están en activo, pero también a exjugadores como Sergio Busquets (92,1 %). Los registros del galo en la UEFA Champions League sirven para entender las razones por las que Carlo Ancelotti, Xabi Alonso, Álvaro Arbeloa y José Mourinho, sus cuatro entrenadores dentro del club blanco, le han tenido como insustituible, lo que le deja, además, como el segundo futbolista, que aún sigue jugando, en este apartado, únicamente po detrás de Vitinha (93 %), ya que por delante también están Xavi Hernández (94,1 %) y Toni Kroos (93,4 %), aunque los números del alemán en la cantidad de pases intentados y acertados son los más altos de la clasificación.", "image": "https://defensacentral.com/uploads/s1/52/10/21/3/tchouameni-madrid-futbol-liga_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T08:19:42", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 2, "actualite": 1, "debat": 0}, "sujet": "tchouaméni précision de passe"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html','2026-12-11T08:40:51','{"cle": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "titre": "Raúl Varela reivindica a Manuel Pellegrini: \"Ha triunfado a pesar del Real Madrid\"", "resume": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/radio/2026/12/11/raul-varela-reivindica-manuel-pellegrini-triunfado-pesar-real-madrid.html", "auteur": "AINHOA SÁNCHEZ", "texte_flux": "El director de La Tribu ensalzó la trayectoria del técnico chileno y su espectacular trabajo al frente del Betis ante el interés de la selección de su país  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/11/17969783473757.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-11T08:39:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 0, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 0, "debat": 1}, "sujet": "pellegrini après le real"}}');
@@ -17861,6 +17871,7 @@ INSERT INTO "decisions" VALUES(1689,'2026-12-11T10:15:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1690,'2026-12-11T10:51:21','WEEK_MODE','https://www.relevo.com/podcast/segunda-jugada-episodio-10-atletico-simeone.html','Relevo','‘Segunda Jugada’ (ep. 10): ¿ha tirado el Atlético la temporada?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1691,'2026-12-11T11:01:28','WEEK_MODE','https://defensacentral.com/baloncesto/feliz-nick-smith-campazzo-fallaron-18-triples-contra-paris-basket-no-metieron-ninguno_347798_102.html','Defensa Central','Feliz, Nick Smith y Campazzo fallaron 18 triples contra el París Basket y no metieron ninguno',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1692,'2026-12-11T11:05:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/11/polemica-y-confusion-conmigo-no-gimenez-responde-a-sus-criticos-tras-admitir-que-el-real-madrid-es-el-club-mas-grande-del-mundo-cadena-ser/','Cadena SER','"Polémica y confusión, conmigo no": Giménez responde a sus críticos tras admitir que el Real Madrid es "el club más grande" del mundo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1693,'2026-12-11T12:05:39','WEEK_MODE','https://as.com/futbol/rodrygo-por-sorpresa-f202612-n/','AS','¡Rodrygo por sorpresa!','info',2,3,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18023,6 +18034,7 @@ INSERT INTO "faits" VALUES(131,1473,'2026-12-10T22:51:34','Depuis l''arrivée de
 INSERT INTO "faits" VALUES(132,1478,'2026-12-11T05:02:28','Mbappé a marqué à chacune des six premières journées de la Ligue des champions 2026-27, pour 8 buts.');
 INSERT INTO "faits" VALUES(133,1478,'2026-12-11T05:02:28','Mbappé a marqué après 87 secondes à l''Emirates, le but le plus rapide d''un visiteur à Arsenal en Ligue des champions.');
 INSERT INTO "faits" VALUES(134,1480,'2026-12-11T05:31:32','Mbappé a inscrit deux buts en première période à l''Emirates en Ligue des champions, le Real Madrid en marquant quatre en 45 minutes face à Arsenal.');
+INSERT INTO "faits" VALUES(135,1494,'2026-12-11T12:06:02','Rodrygo a repris l''essentiel d''un entraînement collectif le 11 décembre 2026, 283 jours après sa rupture du ligament croisé antérieur et du ménisque externe du genou droit subie le 2 mars face à Getaf');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19177,6 +19189,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1bc8b31b2fd3a98abca76b','https://twitter.
 INSERT INTO "liens_x" VALUES('12582466','https://x.com/ElMadridistAlaa/status/2131329149914812700','2026-12-11T10:04:02.529Z');
 INSERT INTO "liens_x" VALUES('12585975','https://x.com/ElMadridistAlaa/status/2131344497770725847','2026-12-11T11:05:01.691Z');
 INSERT INTO "liens_x" VALUES('12585978','https://x.com/ElMadridistAlaa/status/2131354060771197418','2026-12-11T11:43:01.741Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1be72b507ffda8276743fd','https://twitter.com/ElMadridistAlaa/status/2131359862453915655','2026-12-11T12:06:05');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20189,6 +20202,7 @@ INSERT INTO "page_facebook" VALUES(1483,'2026-12-11T07:31:55','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1488,'2026-12-11T08:03:22','1443899325477551_122121900945544862');
 INSERT INTO "page_facebook" VALUES(1489,'2026-12-11T09:56:08','1443899325477551_122121951171544862');
 INSERT INTO "page_facebook" VALUES(1490,'2026-12-11T10:06:26','1443899325477551_122121954945544862');
+INSERT INTO "page_facebook" VALUES(1494,'2026-12-11T12:06:09','1443899325477551_122121996975544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -45903,6 +45917,17 @@ INSERT INTO "posts" VALUES(1493,'🧠 قراءة | أليكسيس رودريغي
 يؤكد المسؤولون في فالديبيباس أنه تعافى تمامًا وأنه لاعب فارق عندما يكون في أفضل حالاته، لكنه يحتاج وقتًا ليصل إلى أفضل نسخة منه.
 
 أما هاوسن وكوناتي، فيراهما رودريغيز يحققان التوقعات وربما يتجاوزانها، ويرسخان مكانهما في التشكيلة. ويرى أن ميليتاو يحتاج دقائق، وأن على مورينيو اختيار اللحظات المناسبة لمنحه الفرص التي يستحقها.',NULL,'file','2026-12-11T11:02:36','12585982','2026-12-11T11:03:04');
+INSERT INTO "posts" VALUES(1494,'💪 عودة | آس | رودريغو يتدرب مع المجموعة بعد 283 يومًا من الإصابة
+
+أنهى البرازيلي معظم حصة الجمعة في فالديبيباس مع زملائه، للمرة الأولى منذ إصابته في الركبة. لكن لا يُنتظر أن يظهر في قائمة المباريات قبل توقف عيد الميلاد.
+
+الخطة ألا يستعجل أحد عودته، والتعافي يسير بوتيرة جيدة. وكان رودريغو تعرض في الثاني من مارس أمام خيتافي لقطع في الرباط الصليبي الأمامي والغضروف الخارجي للركبة اليمنى، وبقي 25 دقيقة إضافية في الملعب.
+
+واستغل اللاعب أشهر الغياب في تقنية «إعادة تركيب الجسم»: دهون أقل وكتلة عضلية أكبر بالوزن نفسه.
+
+ويدخل منافسة مزدحمة في الهجوم، فديوماندي يبدو ثابتًا في أحد الجناحين، ويتنافس على الجناح الآخر غولر وفينيسيوس وإبراهيم دياز وإندريك.
+
+#رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-11T12:06:02','buffer:6b1be72b507ffda8276743fd','2026-12-11T12:06:05');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -49906,4 +49931,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/boom-digital-de-en
 INSERT INTO "vus" VALUES('https://www.relevo.com/podcast/segunda-jugada-episodio-10-atletico-simeone.html','‘Segunda Jugada’ (ep. 10): ¿ha tirado el Atlético la temporada?','2026-12-11T10:51:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/feliz-nick-smith-campazzo-fallaron-18-triples-contra-paris-basket-no-metieron-ninguno_347798_102.html','Feliz, Nick Smith y Campazzo fallaron 18 triples contra el París Basket y no metieron ninguno','2026-12-11T11:01:28');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/polemica-y-confusion-conmigo-no-gimenez-responde-a-sus-criticos-tras-admitir-que-el-real-madrid-es-el-club-mas-grande-del-mundo-cadena-ser/','"Polémica y confusión, conmigo no": Giménez responde a sus críticos tras admitir que el Real Madrid es "el club más grande" del mundo','2026-12-11T11:05:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/rodrygo-por-sorpresa-f202612-n/','¡Rodrygo por sorpresa!','2026-12-11T12:06:02');
 COMMIT;
