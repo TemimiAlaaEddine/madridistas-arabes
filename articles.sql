@@ -292,7 +292,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T16','sonnet',7,114863,4473);
 INSERT INTO "appels_claude" VALUES('2026-12-12T17','sonnet',4,81124,12063);
 INSERT INTO "appels_claude" VALUES('2026-12-12T18','sonnet',3,34422,888);
 INSERT INTO "appels_claude" VALUES('2026-12-12T19','sonnet',3,48171,918);
-INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',1,23692,3578);
+INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',2,39759,3755);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -304,7 +304,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',48,96,200432,510482,12870,2.19086320000000034e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',49,98,205084,521895,13047,2.23875440000000036e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',23,46,193651,338409,122730,2.60039310000000067e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
@@ -18394,6 +18394,7 @@ INSERT INTO "decisions" VALUES(1816,'2026-12-12T19:05:53','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1817,'2026-12-12T19:31:07','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-con-36-es-segundo-madridista-mas-faltas-recibe-en-liga-solo-supera-bellingham-con-39_347866_102.html','Defensa Central','Vinicius, con 36, es el segundo madridista que más faltas recibe en Liga: solo le supera Bellingham con 39','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'vinicius sur le banc','12110');
 INSERT INTO "decisions" VALUES(1818,'2026-12-12T19:31:07','WEEK_MODE','https://www.footmercato.net/a7557292334728437961-liga-le-fc-barcelone-desosse-la-lanterne-rouge-malaga','Foot Mercato','Liga : le FC Barcelone désosse la lanterne rouge Malaga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1819,'2026-12-12T19:50:53','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/6-0-sans-lamine-yamal-le-barca-etrille-malaga-et-conforte-sa-place-de-leader-en-liga/1750482#at_medium=RSS_feeds','L''Equipe','6-0 : sans Lamine Yamal, le Barça étrille Malaga et conforte sa place de leader en Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1820,'2026-12-12T20:25:43','PRE_MATCH_24H','https://as.com/futbol/primera/un-lider-sin-piedad-f202612-n/','AS','Un líder sin piedad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47204,6 +47205,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,179
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:31:07',0.44,1797105600,0.06,1797688800,0.0519972);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:50:53',0.44,1797105600,0.06,1797688800,4.90991999999999956e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T20:01:33',0.0,1797123600,0.06,1797688800,0.1279778);
+INSERT INTO "quota_claude" VALUES('2026-12-12T20:25:43',0.02,1797123600,0.06,1797688800,4.78911999999999948e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51343,4 +51345,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-precedente-que-ilusion
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-con-36-es-segundo-madridista-mas-faltas-recibe-en-liga-solo-supera-bellingham-con-39_347866_102.html','Vinicius, con 36, es el segundo madridista que más faltas recibe en Liga: solo le supera Bellingham con 39','2026-12-12T19:31:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7557292334728437961-liga-le-fc-barcelone-desosse-la-lanterne-rouge-malaga','Liga : le FC Barcelone désosse la lanterne rouge Malaga','2026-12-12T19:31:07');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/6-0-sans-lamine-yamal-le-barca-etrille-malaga-et-conforte-sa-place-de-leader-en-liga/1750482#at_medium=RSS_feeds','6-0 : sans Lamine Yamal, le Barça étrille Malaga et conforte sa place de leader en Liga','2026-12-12T19:50:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/un-lider-sin-piedad-f202612-n/','Un líder sin piedad','2026-12-12T20:25:43');
 COMMIT;
