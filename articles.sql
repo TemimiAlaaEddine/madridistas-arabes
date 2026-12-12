@@ -294,7 +294,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T18','sonnet',3,34422,888);
 INSERT INTO "appels_claude" VALUES('2026-12-12T19','sonnet',3,48171,918);
 INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',3,55842,3831);
 INSERT INTO "appels_claude" VALUES('2026-12-12T21','sonnet',3,65270,9621);
-INSERT INTO "appels_claude" VALUES('2026-12-12T22','sonnet',3,57672,4302);
+INSERT INTO "appels_claude" VALUES('2026-12-12T22','sonnet',5,98843,4753);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -306,8 +306,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',53,106,223692,568235,13930,2.4348212);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',26,52,217359,388764,135846,2.93535590000000068e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',54,108,228344,579846,14127,2.4837044);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',27,54,228884,402143,136100,2.99256840000000057e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',1,2,658,2223,8,9.04180000000000087e-03);
@@ -18419,6 +18419,7 @@ INSERT INTO "decisions" VALUES(1823,'2026-12-12T21:15:49','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1824,'2026-12-12T22:10:49','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-gana-breogan-con-campazzo-como-jugador-mas-destacado-en-ataque-104-126_347884_102.html','Defensa Central','El Real Madrid de Pedro Martínez gana al Breogán con Campazzo como el jugador más destacado en ataque: 104-126',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1825,'2026-12-12T22:20:50','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/12/vinicius-hora-volar.html','Marca','Vinicius, hora de volar','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1826,'2026-12-12T22:20:50','PRE_MATCH_24H','https://as.com/futbol/ni-mourinho-estimula-al-castilla-f202612-n/','AS','Ni Mourinho estimula al Castilla','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1827,'2026-12-12T22:31:03','PRE_MATCH_24H','https://cadenaser.com/aragon/2026/12/12/el-real-zaragoza-no-afloja-asalta-valdebebas-para-acariciar-el-campeonato-de-invierno-radio-zaragoza/','Cadena SER','El Real Zaragoza no afloja: asalta Valdebebas para acariciar el campeonato de invierno','info',0,1,0,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47287,6 +47288,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-12T21:15:55',0.04,1797123600,0.06,179
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:10:49',0.05,1797123600,0.07,1797688800,4.68252000000000043e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:20:50',0.05,1797123600,0.07,1797688800,5.12991999999999961e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:21:18',0.05,1797123600,0.07,1797688800,0.1367198);
+INSERT INTO "quota_claude" VALUES('2026-12-12T22:31:03',0.06,1797123600,0.07,1797688800,0.0488832);
+INSERT INTO "quota_claude" VALUES('2026-12-12T22:31:07',0.07,1797123600,0.07,1797688800,0.0572125);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51432,4 +51435,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ontketend-barcelona-jaagt-op-
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-gana-breogan-con-campazzo-como-jugador-mas-destacado-en-ataque-104-126_347884_102.html','El Real Madrid de Pedro Martínez gana al Breogán con Campazzo como el jugador más destacado en ataque: 104-126','2026-12-12T22:10:49');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/vinicius-hora-volar.html','Vinicius, hora de volar','2026-12-12T22:21:18');
 INSERT INTO "vus" VALUES('https://as.com/futbol/ni-mourinho-estimula-al-castilla-f202612-n/','Ni Mourinho estimula al Castilla','2026-12-12T22:21:18');
+INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/12/el-real-zaragoza-no-afloja-asalta-valdebebas-para-acariciar-el-campeonato-de-invierno-radio-zaragoza/','El Real Zaragoza no afloja: asalta Valdebebas para acariciar el campeonato de invierno','2026-12-12T22:31:07');
 COMMIT;
