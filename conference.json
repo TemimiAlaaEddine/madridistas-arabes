@@ -970,13 +970,40 @@
  {
   "conference": "avant-2026-12-13-Real Madrid vs Osasuna",
   "phase": "avant",
-  "journal": null,
+  "journal": "AS",
   "debut": "2026-12-12T08:21:22",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/"
+  ],
+  "vus": [
+   "b2743d5bcd0c3a588e5662fb1796acb1",
+   "907f416fd87c37ab961ed9ba0efa9bd2",
+   "8bc1ce4a515b396f904fc83f44d66821",
+   "91528f51438233c88c86295999b7c9af"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | كيف سيواجه الفريق المباراة؟\n\n«أوساسونا ينافس بشكل جيد وبثبات. لديه منذ سنوات طويلة تقريبًا نفس اللاعبين، ومدرب جديد لكنه ليس جديدًا. ستكون مباراة صعبة، لكن علينا أن نفعل كل ما في وسعنا للفوز وإنهاء العام ونحن نلعب على أرضنا بمباراة جيدة وبفوز.»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "osasunaestácompitiendobienconestabilidadllevamuchosañosconprácticamentelosmismosjugadoresyunentrenadornuevoquenoesnuevoserácomplicadoperohayquehacertodoloposibleparaganaryterminarelañojugandoencasaconunbuenpartidoyunavictoria",
+    "orateur": "Mourinho",
+    "question": "¿Cómo se afronta el partido?",
+    "reponse": "Osasuna está compitiendo bien, con estabilidad. Lleva muchos años con prácticamente los mismos jugadores y un entrenador nuevo, que no es nuevo. Será complicado, pero hay que hacer todo lo posible para ganar y terminar el año jugando en casa con un buen partido y una victoria.",
+    "tweet": "🎙️ مؤتمر مورينيو | كيف سيواجه الفريق المباراة؟\n\n«أوساسونا ينافس بشكل جيد وبثبات. لديه منذ سنوات طويلة تقريبًا نفس اللاعبين، ومدرب جديد لكنه ليس جديدًا. ستكون مباراة صعبة، لكن علينا أن نفعل كل ما في وسعنا للفوز وإنهاء العام ونحن نلعب على أرضنا بمباراة جيدة وبفوز.»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct écrit (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/",
+    "parue": "2026-12-12T09:02:01",
+    "publiee": "2026-12-12T09:02:57",
+    "post": "buffer:6b1d0dbe6424bceeb20900dd"
+   }
+  ],
+  "origines": [
+   "direct écrit (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
