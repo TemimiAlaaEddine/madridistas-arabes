@@ -295,6 +295,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T19','sonnet',3,48171,918);
 INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',3,55842,3831);
 INSERT INTO "appels_claude" VALUES('2026-12-12T21','sonnet',3,65270,9621);
 INSERT INTO "appels_claude" VALUES('2026-12-12T22','sonnet',8,130174,5523);
+INSERT INTO "appels_claude" VALUES('2026-12-12T23','sonnet',3,30326,2146);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -306,12 +307,13 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',55,110,232996,591538,14230,2.53197160000000032e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',56,112,237648,603432,14361,2.58132680000000025e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',27,54,228884,402143,136100,2.99256840000000057e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',1,4,6434,5670,659,2.99213999999999973e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -18424,6 +18426,8 @@ INSERT INTO "decisions" VALUES(1825,'2026-12-12T22:20:50','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1826,'2026-12-12T22:20:50','PRE_MATCH_24H','https://as.com/futbol/ni-mourinho-estimula-al-castilla-f202612-n/','AS','Ni Mourinho estimula al Castilla','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1827,'2026-12-12T22:31:03','PRE_MATCH_24H','https://cadenaser.com/aragon/2026/12/12/el-real-zaragoza-no-afloja-asalta-valdebebas-para-acariciar-el-campeonato-de-invierno-radio-zaragoza/','Cadena SER','El Real Zaragoza no afloja: asalta Valdebebas para acariciar el campeonato de invierno','info',0,1,0,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(1828,'2026-12-12T22:50:51','PRE_MATCH_24H','https://as.com/futbol/primera/diomande-cae-de-pie-f202612-n/','AS','Diomande cae de pie','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'diomande intensité faltas','11111');
+INSERT INTO "decisions" VALUES(1829,'2026-12-12T23:01:20','PRE_MATCH_24H','https://www.lequipe.fr/Football/Article/Les-notes-de-brest-troyes-konate-regale-avant-les-fetes-nonge-plonge-avant-2027/1750558#at_medium=RSS_feeds','L''Equipe','Les notes de Brest-Troyes : Konaté régale avant les fêtes, Nonge plonge avant 2027',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1830,'2026-12-12T23:01:20','PRE_MATCH_24H','https://www.footmercato.net/a6676630058110829834-les-proches-de-vinicius-junior-lui-demandent-de-quitter-le-real-madrid-au-plus-vite','Foot Mercato','Les proches de Vinícius Júnior lui demandent de quitter le Real Madrid au plus vite !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18432,6 +18436,7 @@ INSERT INTO "divers" VALUES('2026-12-08','buffer:6b188c7399573674663f9a94');
 INSERT INTO "divers" VALUES('2026-12-09','buffer:6b19de15ffb6fd582ec17f94');
 INSERT INTO "divers" VALUES('2026-12-10','buffer:6b1b2f62fb84a69829ef4641');
 INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
+INSERT INTO "divers" VALUES('2026-12-12','buffer:6b1dd251bee0e9daaea8ba59');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -19837,6 +19842,8 @@ INSERT INTO "liens_x" VALUES('12622183','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1dc8dfe4127730e1875008','https://twitter.com/ElMadridistAlaa/status/2131877085782131176','2026-12-12T22:21:21');
 INSERT INTO "liens_x" VALUES('buffer:6b1dcd87cc218f1d976e2c92','https://twitter.com/ElMadridistAlaa/status/2131882086533300380','2026-12-12T22:41:13');
 INSERT INTO "liens_x" VALUES('buffer:6b1dcfcccc218f1d976ef712','https://twitter.com/ElMadridistAlaa/status/2131884520987054487','2026-12-12T22:50:53');
+INSERT INTO "liens_x" VALUES('buffer:6b1dd2495764005428432420','https://twitter.com/ElMadridistAlaa/status/2131887190158291016','2026-12-12T23:01:30');
+INSERT INTO "liens_x" VALUES('buffer:6b1dd251bee0e9daaea8ba59','https://twitter.com/ElMadridistAlaa/status/2131887223393951960','2026-12-12T23:01:38');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -47300,6 +47307,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-12T22:31:07',0.07,1797123600,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:41:08',0.07,1797123600,0.07,1797688800,2.99213999999999973e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:50:49',0.07,1797123600,0.07,1797688800,0.0090178);
 INSERT INTO "quota_claude" VALUES('2026-12-12T22:50:51',0.07,1797123600,0.07,1797688800,4.82671999999999962e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:20',0.08,1797123600,0.07,1797688800,0.0493552);
+INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:28',0.08,1797123600,0.07,1797688800,0.0404682);
+INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:36',0.08,1797123600,0.07,1797688800,2.43181999999999981e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47376,6 +47386,7 @@ INSERT INTO "resumes" VALUES('2026-12-08','buffer:6b188c65a1d1ece0f3d44e0c');
 INSERT INTO "resumes" VALUES('2026-12-09','buffer:6b19de0a98a36609c6c925b6');
 INSERT INTO "resumes" VALUES('2026-12-10','buffer:6b1b2f4f573182298181e439');
 INSERT INTO "resumes" VALUES('2026-12-11','buffer:6b1c80c4753ad83a1a494a2d');
+INSERT INTO "resumes" VALUES('2026-12-12','buffer:6b1dd2495764005428432420');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
@@ -51448,4 +51459,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/ni-mourinho-estimula-al-castilla
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/12/el-real-zaragoza-no-afloja-asalta-valdebebas-para-acariciar-el-campeonato-de-invierno-radio-zaragoza/','El Real Zaragoza no afloja: asalta Valdebebas para acariciar el campeonato de invierno','2026-12-12T22:31:07');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-osasuna-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra Osasuna en LaLiga EA Sports','2026-12-12T22:50:49');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/diomande-cae-de-pie-f202612-n/','Diomande cae de pie','2026-12-12T22:50:51');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Les-notes-de-brest-troyes-konate-regale-avant-les-fetes-nonge-plonge-avant-2027/1750558#at_medium=RSS_feeds','Les notes de Brest-Troyes : Konaté régale avant les fêtes, Nonge plonge avant 2027','2026-12-12T23:01:20');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6676630058110829834-les-proches-de-vinicius-junior-lui-demandent-de-quitter-le-real-madrid-au-plus-vite','Les proches de Vinícius Júnior lui demandent de quitter le Real Madrid au plus vite !','2026-12-12T23:01:20');
 COMMIT;
