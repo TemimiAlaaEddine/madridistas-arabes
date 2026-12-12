@@ -1003,7 +1003,14 @@
    "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html#link-25840",
    "20e3f800f93a3260b6823e182f9f964f",
    "264efce7e9973397ba3c66f8c1bbc4de",
-   "8e0795eb309a3b6b866d761121e88707"
+   "8e0795eb309a3b6b866d761121e88707",
+   "11d1dc3164223fe8bfe6f75be954d29f",
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html#link-27340",
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html#link-18442",
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html#link-20539",
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html#link-27881",
+   "https://as.com/futbol/primera/mourinho-gimenez-ha-dicho-la-pura-verdad-pero-eso-en-este-mundo-no-se-puede-decir-f202612-n/",
+   "0baf69c4b4cf368899c0380b0e854d88"
   ],
   "tweets": [
    "🎙️ مؤتمر مورينيو | كيف سيواجه الفريق المباراة؟\n\n«أوساسونا ينافس بشكل جيد وبثبات. لديه منذ سنوات طويلة تقريبًا نفس اللاعبين، ومدرب جديد لكنه ليس جديدًا. ستكون مباراة صعبة، لكن علينا أن نفعل كل ما في وسعنا للفوز وإنهاء العام ونحن نلعب على أرضنا بمباراة جيدة وبفوز.»\n\n#مورينيو #ريال_مدريد",
@@ -1176,8 +1183,9 @@
    "direct écrit (AS)",
    "direct écrit (AS)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "fin": "2026-12-12T09:39:10"
  }
 ]
