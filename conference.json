@@ -1187,5 +1187,17 @@
   "annonce": true,
   "relais": [],
   "fin": "2026-12-12T09:39:10"
+ },
+ {
+  "conference": "avant-2026-12-13-Real Madrid vs Osasuna",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-12T09:57:02",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
