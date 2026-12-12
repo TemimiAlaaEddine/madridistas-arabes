@@ -294,6 +294,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T18','sonnet',3,34422,888);
 INSERT INTO "appels_claude" VALUES('2026-12-12T19','sonnet',3,48171,918);
 INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',3,55842,3831);
 INSERT INTO "appels_claude" VALUES('2026-12-12T21','sonnet',3,65270,9621);
+INSERT INTO "appels_claude" VALUES('2026-12-12T22','sonnet',1,16233,4);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -305,7 +306,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',51,102,214388,545021,13497,2.33669680000000035e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',52,104,219040,556600,13501,2.383522);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',25,50,216701,364274,131977,2.79863610000000084e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
@@ -18408,6 +18409,7 @@ INSERT INTO "decisions" VALUES(1820,'2026-12-12T20:25:43','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1821,'2026-12-12T20:50:47','PRE_MATCH_24H','https://www.footmercato.net/a7861264067428127833-liga-yassir-zabiri-depasse-lamine-yamal-et-se-rapproche-de-kylian-mbappe','Foot Mercato','Liga : Yassir Zabiri dépasse Lamine Yamal et se rapproche de Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1822,'2026-12-12T21:15:49','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/jugadores-que-militaron-en-el-real-madrid-y-en-el-osasuna-f202612-f/','AS','Jugadores que militaron en el Real Madrid y en el Osasuna','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(1823,'2026-12-12T21:15:49','PRE_MATCH_24H','https://www.vi.nl/nieuws/ontketend-barcelona-jaagt-op-veertien-jaar-oud-doelpuntenrecord-van-mourinho','Voetbal International','Ontketend Barcelona jaagt op veertien jaar oud doelpuntenrecord van Mourinho','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1824,'2026-12-12T22:10:49','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-gana-breogan-con-campazzo-como-jugador-mas-destacado-en-ataque-104-126_347884_102.html','Defensa Central','El Real Madrid de Pedro Martínez gana al Breogán con Campazzo como el jugador más destacado en ataque: 104-126',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47261,6 +47263,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-12T20:50:47',0.03,1797123600,0.06,179
 INSERT INTO "quota_claude" VALUES('2026-12-12T21:02:11',0.03,1797123600,0.06,1797688800,1.46286499999999985e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-12T21:15:49',0.04,1797123600,0.06,1797688800,5.09972000000000064e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T21:15:55',0.04,1797123600,0.06,1797688800,5.19564999999999957e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-12T22:10:49',0.05,1797123600,0.07,1797688800,4.68252000000000043e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51403,4 +51406,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/un-lider-sin-piedad-f202
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7861264067428127833-liga-yassir-zabiri-depasse-lamine-yamal-et-se-rapproche-de-kylian-mbappe','Liga : Yassir Zabiri dépasse Lamine Yamal et se rapproche de Kylian Mbappé','2026-12-12T20:50:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-militaron-en-el-real-madrid-y-en-el-osasuna-f202612-f/','Jugadores que militaron en el Real Madrid y en el Osasuna','2026-12-12T21:15:55');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ontketend-barcelona-jaagt-op-veertien-jaar-oud-doelpuntenrecord-van-mourinho','Ontketend Barcelona jaagt op veertien jaar oud doelpuntenrecord van Mourinho','2026-12-12T21:15:55');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-gana-breogan-con-campazzo-como-jugador-mas-destacado-en-ataque-104-126_347884_102.html','El Real Madrid de Pedro Martínez gana al Breogán con Campazzo como el jugador más destacado en ataque: 104-126','2026-12-12T22:10:49');
 COMMIT;
