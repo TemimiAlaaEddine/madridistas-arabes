@@ -18300,7 +18300,7 @@ INSERT INTO "divers" VALUES('2026-12-09','buffer:6b19de15ffb6fd582ec17f94');
 INSERT INTO "divers" VALUES('2026-12-10','buffer:6b1b2f62fb84a69829ef4641');
 INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Claude (rédaction)',11,'2026-12-12T12:55:38','Claude n''a pas répondu (quota ou jeton)',1);
+INSERT INTO "echecs" VALUES('Claude (rédaction)',12,'2026-12-12T12:55:38','Claude n''a pas répondu (quota ou jeton)',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
