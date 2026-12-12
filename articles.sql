@@ -289,7 +289,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',7,119049,9521);
 INSERT INTO "appels_claude" VALUES('2026-12-12T14','sonnet',6,78827,21267);
 INSERT INTO "appels_claude" VALUES('2026-12-12T15','sonnet',3,53576,4923);
 INSERT INTO "appels_claude" VALUES('2026-12-12T16','sonnet',7,114863,4473);
-INSERT INTO "appels_claude" VALUES('2026-12-12T17','sonnet',1,27296,11283);
+INSERT INTO "appels_claude" VALUES('2026-12-12T17','sonnet',2,43029,11589);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -301,7 +301,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',41,82,172518,427216,10523,1.8315098);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',42,84,177006,438459,10829,1.8799946);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',21,42,181834,304194,118921,2.42425340000000044e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
@@ -18365,6 +18365,7 @@ INSERT INTO "decisions" VALUES(1806,'2026-12-12T16:15:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1807,'2026-12-12T16:20:48','WEEK_MODE','https://defensacentral.com/actualidad/dos-jugadas-iguales-arbitro-pito-penalti-favor-alaves-no-senalo-vinicius-en-bilbao_347869_102.html','Defensa Central','Dos jugadas iguales y el árbitro pitó penalti a favor del Alavés y no señaló el de Vinicius en Bilbao','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'arbitrage athletic-real','12212');
 INSERT INTO "decisions" VALUES(1808,'2026-12-12T16:25:45','WEEK_MODE','https://www.managingmadrid.com/116665/real-madrid-announce-squad-for-la-liga-match-against-osasuna','Managing Madrid','Real Madrid announce squad for La Liga match against Osasuna',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1809,'2026-12-12T16:31:04','WEEK_MODE','https://www.footmercato.net/a8354594102499693652-malaga-fc-barcelone-les-compositions-officielles','Foot Mercato','Malaga - FC Barcelone : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1810,'2026-12-12T17:05:41','WEEK_MODE','https://trivela.com.br/espanha/mourinho-vinicius-junior-real-madrid-jogo-perfeito/','Trivela','Mourinho escolhe o jogo perfeito para Vinícius Junior se inspirar no Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19763,6 +19764,7 @@ INSERT INTO "liens_x" VALUES('12615412','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1d61da669944ad5fde2b30','https://twitter.com/ElMadridistAlaa/status/2131766469880893617','2026-12-12T15:01:48');
 INSERT INTO "liens_x" VALUES('12615415','https://x.com/ElMadridistAlaa/status/2131772318393532886','2026-12-12T15:25:02.181Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1d7233669944ad5fe31b86','https://twitter.com/ElMadridistAlaa/status/2131784022023913495','2026-12-12T16:11:33');
+INSERT INTO "liens_x" VALUES('12618098','https://x.com/ElMadridistAlaa/status/2131797482506179054','2026-12-12T17:05:01.786Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -51269,4 +51271,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-ana
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/dos-jugadas-iguales-arbitro-pito-penalti-favor-alaves-no-senalo-vinicius-en-bilbao_347869_102.html','Dos jugadas iguales y el árbitro pitó penalti a favor del Alavés y no señaló el de Vinicius en Bilbao','2026-12-12T16:20:48');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116665/real-madrid-announce-squad-for-la-liga-match-against-osasuna','Real Madrid announce squad for La Liga match against Osasuna','2026-12-12T16:25:45');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8354594102499693652-malaga-fc-barcelone-les-compositions-officielles','Malaga - FC Barcelone : les compositions officielles','2026-12-12T16:31:04');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mourinho-vinicius-junior-real-madrid-jogo-perfeito/','Mourinho escolhe o jogo perfeito para Vinícius Junior se inspirar no Real Madrid','2026-12-12T17:05:42');
 COMMIT;
