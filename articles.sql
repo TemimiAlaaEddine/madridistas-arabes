@@ -279,7 +279,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T00','sonnet',2,27177,229);
 INSERT INTO "appels_claude" VALUES('2026-12-12T01','sonnet',1,13660,203);
 INSERT INTO "appels_claude" VALUES('2026-12-12T04','sonnet',3,48733,4743);
 INSERT INTO "appels_claude" VALUES('2026-12-12T05','sonnet',3,60156,13084);
-INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',1,14142,338);
+INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -291,8 +291,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',7,14,23756,72370,1867,0.3105536);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',3,6,22976,44746,16730,3.48593599999999947e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',8,16,28244,81848,2254,0.3527884);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',4,8,23634,66206,17173,4.38933399999999918e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -18116,6 +18116,7 @@ INSERT INTO "decisions" VALUES(1750,'2026-12-12T05:20:48','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1751,'2026-12-12T06:01:12','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-mourinho-rinde-mejor-en-liga-despues-jugar-en-champions-12-puntos-15_347831_102.html','Defensa Central','El Real Madrid de Mourinho rinde mejor en Liga después de jugar en Champions: 12 puntos de 15','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rendement liga après champions','12210');
 INSERT INTO "decisions" VALUES(1752,'2026-12-12T06:01:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/huijsen-konate-se-complementan-en-defensa-madrid-25-intercepciones-por-partido-espanol-100-duelos-aereos-ganados-frances_347830_102.html','Defensa Central','Huijsen y Konaté se complementan en la defensa del Madrid: 2,5 intercepciones por partido del español y un 100% de duelos aéreos ganados del francés','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'duo huijsen konaté','12111');
 INSERT INTO "decisions" VALUES(1753,'2026-12-12T06:01:12','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-ha-jugado-650-minutos-en-bernabeu-esta-temporada-entre-liga-champions-2-goles-3-asistencias-108-perdidas-balon_347829_102.html','Defensa Central','Vinicius ha jugado 650 minutos en el Bernabéu esta temporada entre Liga y Champions: 2 goles, 3 asistencias y 108 pérdidas de balón','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','12122');
+INSERT INTO "decisions" VALUES(1754,'2026-12-12T06:31:04','WEEK_MODE','https://as.com/futbol/primera/mourinho-es-uno-de-los-tres-mejores-entrenadores-de-la-historia-f202612-n/','AS','“Mourinho es uno de los tres mejores entrenadores de la historia”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19476,6 +19477,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1c80d28e443ce13e8c5afc','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1c8a0d22c25a30de462e28','https://twitter.com/ElMadridistAlaa/status/2131534759411032346','2026-12-11T23:41:04');
 INSERT INTO "liens_x" VALUES('12606399','https://x.com/ElMadridistAlaa/status/2131616288682496247','2026-12-12T05:05:01.696Z');
 INSERT INTO "liens_x" VALUES('12606401','https://x.com/ElMadridistAlaa/status/2131625851842400264','2026-12-12T05:43:01.770Z');
+INSERT INTO "liens_x" VALUES('12606402','https://x.com/ElMadridistAlaa/status/2131635917907730871','2026-12-12T06:23:01.689Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -46596,6 +46598,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/opinion/estampa-de-campeon-f20
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/As-rome-psg-real-madrid-lille-flora-tallinn-lens-les-affiches-des-16es-de-finale-de-youth-league/1750091#at_medium=RSS_feeds','2026-12-11T12:45:54',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/On-a-classe-les-dix-plus-beaux-buts-de-kylian-mbappe/1750172#at_medium=RSS_feeds','2026-12-11T20:06:21',1);
 INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-rana-viajera-20261212012310-nt.html','2026-12-12T05:01:09',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-es-uno-de-los-tres-mejores-entrenadores-de-la-historia-f202612-n/','2026-12-12T06:31:05',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -50614,4 +50617,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/84-par
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-mourinho-rinde-mejor-en-liga-despues-jugar-en-champions-12-puntos-15_347831_102.html','El Real Madrid de Mourinho rinde mejor en Liga después de jugar en Champions: 12 puntos de 15','2026-12-12T06:01:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/huijsen-konate-se-complementan-en-defensa-madrid-25-intercepciones-por-partido-espanol-100-duelos-aereos-ganados-frances_347830_102.html','Huijsen y Konaté se complementan en la defensa del Madrid: 2,5 intercepciones por partido del español y un 100% de duelos aéreos ganados del francés','2026-12-12T06:01:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-ha-jugado-650-minutos-en-bernabeu-esta-temporada-entre-liga-champions-2-goles-3-asistencias-108-perdidas-balon_347829_102.html','Vinicius ha jugado 650 minutos en el Bernabéu esta temporada entre Liga y Champions: 2 goles, 3 asistencias y 108 pérdidas de balón','2026-12-12T06:01:12');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-es-uno-de-los-tres-mejores-entrenadores-de-la-historia-f202612-n/','“Mourinho es uno de los tres mejores entrenadores de la historia”','2026-12-12T06:31:04');
 COMMIT;
