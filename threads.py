@@ -58,7 +58,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🗣️ [nom] | » : toute autre déclaration «» publique autour d'un match (avant ou après, télévision, zone mixte).
 - « 🎤 مقابلة | [média] | [nom]: «phrase forte» », puis le contexte : interview accordée à un média en dehors d'un match (entretien, podcast, émission ; ex. « 🎤 مقابلة | إل باييس | ... »).
 - « 🏥 إصابة | » blessure ; « 💪 عودة | » retour de blessure ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé).
-- « 🗞️ ماذا تقول الصحافة؟ | » puis l'accroche du sujet : article qui regroupe les avis de plusieurs auteurs sur un même sujet ; un paragraphe par auteur, commençant par « ▪️ [nom] - [média]: ».
+- « 🗞️ ماذا تقول الصحافة؟ | » puis l'accroche du sujet : article qui regroupe les avis de plusieurs auteurs sur un même sujet ; chaque auteur garde, comme une opinion seule (voir 6), tous ses arguments, chiffres, exemples et citations clés, en autant de paragraphes qu'il faut ; son premier paragraphe commence par « ▪️ [nom] - [média]: », les suivants sans « ▪️ » (12 déc. : un paragraphe par auteur coupait trop).
 - « 📊 تقييمات اللاعبين | » puis le match : notes des joueurs regroupées de plusieurs médias ; une ligne par joueur « ▪️ [joueur]: » suivie de ses notes avec le média de chacune.
 - « 📊 رقم | » : information bâtie sur une statistique.
 - Opinions : section tactique « 🧠 قراءة | » ; section club « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ; section debats et autres opinions « 🔥 نقاش | » avec une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
