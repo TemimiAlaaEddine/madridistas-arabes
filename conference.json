@@ -1193,11 +1193,17 @@
   "phase": "avant",
   "journal": null,
   "debut": "2026-12-12T09:57:02",
-  "directs": [],
-  "vus": [],
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html",
+   "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/"
+  ],
+  "vus": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/mourinho-quiero-arbitros-extranjeros-liga-hay-datos-son-increibles.html"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-12T10:17:41"
  }
 ]
