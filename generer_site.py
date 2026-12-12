@@ -125,6 +125,18 @@ def noter_mur(lien):
         con.close()
 
 
+def galerie_complete(brut):
+    """Toutes les photos d'une page du club : sa galerie n'affiche que 12 vignettes, la dernière avec « +N » (7 déc. : 12
+    tweetées sur 21), la liste complète est dans le JSON-LD (NewsArticle.image). [] si absent : on garde les vignettes."""
+    m = re.search(r'"@type"\s*:\s*"NewsArticle".*?"image"\s*:\s*(\[[^\]]*\])', brut, re.S)
+    try:
+        images = json.loads(m[1]) if m else []
+    except ValueError:
+        return []
+    urls = [i.get("url", "") if isinstance(i, dict) else str(i) for i in images]
+    return list(dict.fromkeys(u.split("?")[0] + "?wid=1200" for u in urls if u))
+
+
 def texte_complet(it, une_fois=None, brut=None):
     """Texte de la page si elle est lisible, sinon celui du flux (le plus long des deux), coupé selon le type :
     une info tient dans son début ; une longue opinion garde son début (thèse) et sa fin (conclusion). `une_fois` : règle de
@@ -152,7 +164,8 @@ def texte_complet(it, une_fois=None, brut=None):
         image = urllib.parse.urljoin(it["lien"], p.image) if p.image else ""
         if image.startswith(("http://", "https://")):  # celle de la page, plus grande, sinon on garde celle du flux
             it["image"] = image
-        it["galerie"] = [u for u in (urllib.parse.urljoin(it["lien"], s) for s in p.galerie) if u.startswith(("http://", "https://"))]
+        galerie = galerie_complete(brut) if p.galerie else []
+        it["galerie"] = [u for u in (urllib.parse.urljoin(it["lien"], s) for s in galerie or p.galerie) if u.startswith(("http://", "https://"))]
     except Exception as err:  # noqa: BLE001 - page bloquée (403, abonnement...) : on garde le flux
         print(f"  ! page illisible ({err}) : {it['lien'][:70]}")
         it["illisible"] = True

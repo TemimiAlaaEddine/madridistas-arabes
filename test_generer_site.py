@@ -590,6 +590,10 @@ assert p.galerie == [f"{r}{n}?wid=1200" for n in ("12_DB1", "13_DB2", "14_DB3", 
 assert g.threads.images_thread({"image": f"{r}ND_ENTRENAMIENTO_DB2?wid=1200", "galerie": json.dumps(p.galerie)}) == \
     [f"{r}ND_ENTRENAMIENTO_DB2?wid=1200", f"{r}12_DB1?wid=1200", f"{r}14_DB3?wid=1200", f"{r}15_DB4?wid=1200"]
 assert g.threads.images_thread({"image": "https://as.com/une.jpg", "galerie": None}) == ["https://as.com/une.jpg"]
+# 12 vignettes affichées, liste complète dans le JSON-LD (7 déc. : 21 photos)
+_ld = '{"@type":"NewsArticle","image":[' + ",".join(f'{{"@type":"ImageObject","url":"{r}{n}?wid=1200&hei=675"}}' for n in ("ND_DB9", "12_DB1", "17_DB7")) + '],"articleBody":"x"}'
+assert g.galerie_complete(_ld) == [f"{r}{n}?wid=1200" for n in ("ND_DB9", "12_DB1", "17_DB7")]
+assert g.galerie_complete("<p>pas de JSON-LD</p>") == [] and g.galerie_complete('"@type":"NewsArticle","image":[cassé]') == []
 g.threads.CONFIG["max_images_tweet"] = 20
 assert len(g.threads.images_thread({"image": f"{r}ND_ENTRENAMIENTO_DB2?wid=1200", "galerie": json.dumps(p.galerie)})) == 5
 print("OK image principale")
