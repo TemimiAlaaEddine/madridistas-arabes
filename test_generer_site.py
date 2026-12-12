@@ -708,6 +708,7 @@ with tempfile.TemporaryDirectory() as tmp:
     t.reglage = lambda cle: "cle" if cle == "typefully_api_key" else None
     t.CONFIG["typefully_social_set"] = 1
     t.CONFIG["typefully_publish_at"] = "next-free-slot"
+    t.CONFIG["ecart_opinions_minutes"] = 0  # la même opinion renvoyée plusieurs fois : espacement testé dans test_selection
     assert t.vers_typefully(con, {2: "c.png"}, Path(tmp)) == 1 and t.vers_typefully(con, {}, Path(tmp)) == 0
     (chemin, corps), = appels
     posts = corps["platforms"]["x"]["posts"]

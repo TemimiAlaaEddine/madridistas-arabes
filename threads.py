@@ -1143,8 +1143,8 @@ def vers_typefully(con, couvertures, dossier_couv):
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         sortie = None if nouvelle or motifs else heure_opinion(con)
-        if sortie and sortie > maintenant():  # opinion précédente pas encore sortie : celle-ci attend son heure dans Typefully
-            quand = sortie.replace(tzinfo=timezone.utc).isoformat(timespec="seconds")
+        if sortie and sortie > maintenant():  # opinion précédente pas encore sortie : celle-ci attend son heure ici, pas dans
+            continue  # Typefully (12 déc. : programmée à 8 h, sortie à 9 h 24 au milieu de la conférence, que le direct ne retient pas)
         if quand == "now" and not motifs and not (est_liste(tweet) or est_onze(tweet)) and con.execute(  # liste et onze n'attendent jamais
                 "SELECT count(*) FROM posts WHERE statut = 'immédiat' AND envoye >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-1 hour')"
         ).fetchone()[0] >= CONFIG.get("max_publications_heure", 8):

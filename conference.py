@@ -229,8 +229,10 @@ def en_direct(utc=None):
     """Une réponse de conférence est-elle partie il y a moins de 20 min ? Le passage principal retient alors les autres
     nouvelles, pour ne pas les intercaler au milieu de la conférence."""
     utc = utc or maintenant()
+    # 12 déc. : tant que la session qui a publié tourne (tweet de fin pas parti), même au-delà de 20 min
     return any(utc - datetime.fromisoformat(r["publiee"]) < SILENCE for s in lire_etat()[-5:] for r in s.get("reponses", [])
-               if r.get("publiee"))
+               if r.get("publiee")) or any(s.get("reponses") and not s.get("fini") and utc - datetime.fromisoformat(s["debut"]) < LIMITE
+                                           for s in lire_etat()[-5:])
 
 
 def orateurs_couverts(utc=None):
@@ -282,6 +284,12 @@ def registre_de(etat, ident):
     return [r for s in etat if s.get("conference") == ident for r in s.get("reponses", [])]
 
 
+def flux_en_repli(phase, registre):
+    """Les déclarations des flux sont-elles lues ? Après le match toujours ; avant, tant qu'aucun direct écrit n'a donné de
+    réponse (ensuite, un article sur la conférence ne fait que redire le direct)."""
+    return phase == "apres" or not any(r.get("origine", "").startswith("direct") for r in registre)
+
+
 def signaux(utc=None, page=None, lire=None):
     """Raisons observées de lancer le direct (principe 1 : observer, ne pas deviner) : un direct écrit de conférence avec une
     entrée pas encore vue (ou jamais suivi, si sa page refuse la lecture simple) ; une déclaration de l'entraîneur pas encore
@@ -308,8 +316,8 @@ def signaux(utc=None, page=None, lire=None):
             continue
         if any(i not in vus and p >= utc - RECENTE for i, p, _ in morceaux):
             raisons.append(f"direct écrit de conférence ({journal}) : entrée nouvelle")
-    try:
-        if any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
+    try:  # 12 déc. : relancé deux fois après la conférence par des articles qu'un direct n'aurait pas lus
+        if flux_en_repli(phase, registre_de(etat, ident)) and any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
             raisons.append("déclaration de l'entraîneur dans les flux")
     except (OSError, ValueError) as err:
         print(f"  ! flux illisibles ({err!r})")
@@ -616,7 +624,7 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                 print(f"{instant:%H:%M:%S} ! direct du match de Marca illisible ({err!r})")
         # flux : toujours notés vus (sinon le passage principal relancerait un direct sur eux) ; lus en repli avant le
         # match, tant qu'aucun direct écrit n'a donné de réponse ; toujours après le match
-        repli = phase == "apres" or not any(r.get("origine", "").startswith("direct") for r in registre)
+        repli = flux_en_repli(phase, registre)
         try:
             for j in FLUX:
                 for d in declarations(j, debut - FRAIS):

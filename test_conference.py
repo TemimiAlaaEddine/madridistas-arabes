@@ -170,6 +170,16 @@ try:
     # déclaration dans les flux pas encore vue
     c.declarations = lambda j, depuis: [(T0, 'Mourinho: "x"', "https://as.com/art1", "")] if j == "AS" else []
     assert c.signaux(T0, page=vide, lire=lecteur(listes((), ()), h)) == ["déclaration de l'entraîneur dans les flux"]
+    # 12 déc. : conférence d'avant-match déjà donnée par un direct écrit : un article sur elle ne relance plus rien
+    ident = c.conference_du_jour(T0)[0]
+    c.ETAT.write_text(json.dumps([{"conference": ident, "debut": "2026-12-08T15:00:00", "fini": True, "vus": [],
+                                   "reponses": [{"origine": "direct écrit (AS)", "publiee": "2026-12-08T15:10:00"}]}]), encoding="utf-8")
+    assert c.signaux(T0, page=vide, lire=lecteur(listes((), ()), h)) == []
+    assert not c.en_direct(T0), "session finie, dernière réponse il y a plus de 20 min"
+    c.ETAT.write_text(json.dumps([{"conference": ident, "debut": "2026-12-08T15:00:00", "fini": False, "vus": [],
+                                   "reponses": [{"origine": "direct écrit (AS)", "publiee": "2026-12-08T15:10:00"}]}]), encoding="utf-8")
+    assert c.en_direct(T0), "tweet de fin pas encore parti : les opinions attendent"
+    c.ETAT.write_text("[]", encoding="utf-8")
     c.declarations = lambda j, depuis: []
     # fin du match (2 h après le coup d'envoi sans direct.json) : seulement si la conférence n'a encore aucune session
     T_APRES = datetime(2026, 12, 6, 17, 20)

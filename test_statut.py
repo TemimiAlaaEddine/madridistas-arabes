@@ -145,6 +145,16 @@ try:
     assert s.conference_du_moment(T) == "en direct"
     conference.lire_etat = lambda: [{"journal": "AS", "debut": "2026-11-28T22:40:00", "fini": True}]
     assert s.conference_du_moment(T) is None
+    # relance après la conférence (12 déc.) : ses réponses sont au registre, rien n'est « attendu »
+    conference.lire_etat = lambda: [{"conference": "c", "journal": "AS", "debut": "2026-11-28T20:00:00", "fini": True,
+                                     "reponses": [{"publiee": "2026-11-28T20:10:00"}]},
+                                    {"conference": "c", "journal": None, "debut": "2026-11-28T22:40:00", "fini": False}]
+    assert s.conference_du_moment(T) is None
+    # faux départ fini à vide pendant que le vrai direct tourne : en cours, pas raté ; raté seulement une fois la conférence passée
+    _faux = [{"debut": "2026-11-28T06:31:00", "fini": True}, {"debut": "2026-11-28T08:21:00", "fini": False}]
+    assert s.conf_etape("Conf", _faux, "avenir", "x")["etat"] == "avenir"
+    assert s.conf_etape("Conf", _faux[:1], "avenir", "x")["etat"] == "avenir"
+    assert s.conf_etape("Conf", _faux[:1], "rate", "x")["etat"] == "rate"
 finally:
     conference.lire_etat = vrai_etat
 assert "CONFÉRENCE DE PRESSE" in s.phase_html(("POST_MATCH_24H", "Real Madrid vs Alavés"), "en direct")

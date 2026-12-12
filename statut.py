@@ -692,7 +692,10 @@ def conference_du_moment(utc):
     s = conference.session_recente(utc)
     if not s or s.get("fini"):
         return None
-    return "en direct" if s.get("journal") else "attendue"
+    if s.get("journal") or conference.en_direct(utc):
+        return "en direct"
+    # relance après la conférence (12 déc.) : elle a déjà ses réponses, rien n'est attendu
+    return None if conference.registre_de(conference.lire_etat(), s.get("conference")) else "attendue"
 
 
 # phase éditoriale (calendrier.phase_et_match) : libellé affiché, préposition devant le match
@@ -1282,10 +1285,10 @@ def conf_etape(nom, sessions, sinon, detail_sinon):
         s = next(s for s in sessions if propres(s))
         return etape("ok", nom, f"{pluriel(len(tweets), 'déclaration')} ({s.get('journal') or '?'}), direct à "
                                 f"{heure_madrid(datetime.fromisoformat(s['debut'])):%H:%M}")
-    if any(s.get("fini") for s in sessions):
-        return etape("rate", nom, "direct lancé, aucune déclaration publiée")
-    if sessions:
+    if any(not s.get("fini") for s in sessions):
         return etape("avenir", nom, "direct en cours")
+    if sessions and sinon == "rate":  # 12 déc. : un faux départ fini à vide n'est pas un raté tant que la conférence peut venir
+        return etape("rate", nom, "direct lancé, aucune déclaration publiée")
     return etape(sinon, nom, detail_sinon if sinon == "avenir" else "pas de direct lancé" if sinon == "rate" else "aucune")
 
 
