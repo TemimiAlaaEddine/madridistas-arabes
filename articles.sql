@@ -277,6 +277,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T22','sonnet',5,86717,3372);
 INSERT INTO "appels_claude" VALUES('2026-12-11T23','sonnet',3,27311,3994);
 INSERT INTO "appels_claude" VALUES('2026-12-12T00','sonnet',2,27177,229);
 INSERT INTO "appels_claude" VALUES('2026-12-12T01','sonnet',1,13660,203);
+INSERT INTO "appels_claude" VALUES('2026-12-12T04','sonnet',1,13620,407);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -288,7 +289,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',3,6,9634,31197,432,0.1300834);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',4,8,10292,44157,839,1.86063199999999984e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -18076,6 +18077,7 @@ INSERT INTO "decisions" VALUES(1743,'2026-12-12T00:01:18','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(1744,'2026-12-12T00:40:56','WEEK_MODE','https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-rana-viajera-20261212012310-nt.html','ABC','El Madrid, otra rana viajera','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage athletic-real','20212');
 INSERT INTO "decisions" VALUES(1745,'2026-12-12T01:40:42','WEEK_MODE','https://as.com/opinion/vinicius-el-elefante-en-la-habitacion-f202612-n/','AS','Vinicius, el elefante en la habitación','opinion',1,1,3,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','21122');
 INSERT INTO "decisions" VALUES(1746,'2026-12-12T01:40:42','WEEK_MODE','https://as.com/opinion/las-lecciones-que-deja-londres-f202612-n/','AS','Las lecciones que deja Londres','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'real madrid contre arsenal','21022');
+INSERT INTO "decisions" VALUES(1747,'2026-12-12T04:20:53','WEEK_MODE','https://www.managingmadrid.com/managing-madrid-editorials/116558/real-madrid-mourinho-perfect-game-arsenal-emirates-champions-league','Managing Madrid','Real Madrid Deliver Perfect Performance Under Mourinho in Champions League Win at the Emirates','opinion',1,0,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'real madrid contre arsenal','11010');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50495,4 +50497,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/11/aritz-gabilo
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-rana-viajera-20261212012310-nt.html','El Madrid, otra rana viajera','2026-12-12T00:40:56');
 INSERT INTO "vus" VALUES('https://as.com/opinion/vinicius-el-elefante-en-la-habitacion-f202612-n/','Vinicius, el elefante en la habitación','2026-12-12T01:40:42');
 INSERT INTO "vus" VALUES('https://as.com/opinion/las-lecciones-que-deja-londres-f202612-n/','Las lecciones que deja Londres','2026-12-12T01:40:42');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116558/real-madrid-mourinho-perfect-game-arsenal-emirates-champions-league','Real Madrid Deliver Perfect Performance Under Mourinho in Champions League Win at the Emirates','2026-12-12T04:20:53');
 COMMIT;
