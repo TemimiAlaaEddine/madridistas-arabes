@@ -114,5 +114,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-11",
+  "ordre": [
+   {
+    "lien": "https://www.elespanol.com/deportes/futbol/20261211/laberinto-vinicius-madrid-funciona-mejor-sin-diomande-adelanta-mourinho-no-encuentra-sitio/1003744490210_0.html",
+    "journal": "El Español",
+    "titre": "El laberinto de Vinicius en un Madrid que funciona mejor sin él: Diomande le adelanta y Mourinho no le encuentra sitio",
+    "score": 7,
+    "grille": "11122",
+    "publiee": true
+   },
+   {
+    "lien": "https://cadenaser.com/nacional/2026/12/11/kroos-explica-las-suplencias-de-vinicius-si-tienes-a-diomande-y-a-mbappe-y-anades-a-otro-mas-cadena-ser/",
+    "journal": "Cadena SER",
+    "titre": "Kroos explica las suplencias de Vinicius: \"Si tienes a Diomande y a Mbappé y añades a otro más...\"",
+    "score": 7,
+    "grille": "21121",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/actualidad/bernardo-silva-diomande-fueron-suplentes-en-3-derrotas-madrid-esta-temporada_347790_102.html",
+    "journal": "Defensa Central",
+    "titre": "Bernardo Silva y Diomande fueron suplentes en las 3 derrotas del Madrid esta temporada",
+    "score": 7,
+    "grille": "12211",
+    "publiee": true
+   }
+  ]
  }
 ]
