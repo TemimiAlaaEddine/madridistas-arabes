@@ -280,7 +280,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T01','sonnet',1,13660,203);
 INSERT INTO "appels_claude" VALUES('2026-12-12T04','sonnet',3,48733,4743);
 INSERT INTO "appels_claude" VALUES('2026-12-12T05','sonnet',3,60156,13084);
 INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
-INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',2,35811,3145);
+INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -292,7 +292,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',9,18,32732,91472,2514,0.3943372);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',10,20,37220,101125,2518,0.433442);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',5,10,34793,76742,20058,0.5110473);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18128,6 +18128,7 @@ INSERT INTO "decisions" VALUES(1754,'2026-12-12T06:31:04','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1755,'2026-12-12T07:01:15','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/fede-inesperado.html','Marca','El Fede más inesperado','opinion',1,2,1,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'fede valverde latéral droit','12211');
 INSERT INTO "decisions" VALUES(1756,'2026-12-12T07:01:15','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html','Marca','Militao, un regreso muy diferente','opinion',1,2,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'militao écarté par mourinho','11111');
 INSERT INTO "decisions" VALUES(1757,'2026-12-12T07:01:15','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-budimir-duelo-goleadores-en-madrid-osasuna-14-tantos-kylian-10-croata-en-liga_347833_102.html','Defensa Central','Mbappé y Budimir, duelo de goleadores en el Madrid-Osasuna: 14 tantos de Kylian y 10 del croata en la Liga','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1758,'2026-12-12T07:25:36','WEEK_MODE','https://www.vi.nl/nieuws/rehm-en-buttner-gaan-maandag-om-tafel-na-conflict-bij-vitesse','Voetbal International','Rehm en Büttner gaan maandag om tafel na conflict bij Vitesse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50644,4 +50645,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-es-uno-de-los-t
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/fede-inesperado.html','El Fede más inesperado','2026-12-12T07:01:15');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html','Militao, un regreso muy diferente','2026-12-12T07:01:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-budimir-duelo-goleadores-en-madrid-osasuna-14-tantos-kylian-10-croata-en-liga_347833_102.html','Mbappé y Budimir, duelo de goleadores en el Madrid-Osasuna: 14 tantos de Kylian y 10 del croata en la Liga','2026-12-12T07:01:38');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rehm-en-buttner-gaan-maandag-om-tafel-na-conflict-bij-vitesse','Rehm en Büttner gaan maandag om tafel na conflict bij Vitesse','2026-12-12T07:25:36');
 COMMIT;
