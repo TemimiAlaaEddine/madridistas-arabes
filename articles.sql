@@ -283,7 +283,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
 INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
-INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',1,14821,371);
+INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',2,29615,748);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -295,7 +295,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',17,34,68636,170882,4238,7.32839600000000146e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',18,36,73124,181186,4615,7.78278400000000147e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',9,18,68928,137119,58646,1.1418648);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18224,6 +18224,9 @@ INSERT INTO "decisions" VALUES(1765,'2026-12-12T09:40:55','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(1766,'2026-12-12T09:55:42','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/mourinho-quiero-arbitros-extranjeros-liga-hay-datos-son-increibles.html','Marca','Mourinho: "No quiero árbitros extranjeros en la Liga, pero hay datos que son increíbles"','conference',2,1,2,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1767,'2026-12-12T10:01:10','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-blinda-vinicius-dado-real-madrid-merece-20261212104756-nt.html','ABC','Mourinho blinda a Vinicius: «Con todo lo que ha dado al Real Madrid, merece respeto»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1768,'2026-12-12T10:01:10','WEEK_MODE','https://www.managingmadrid.com/116634/camavinga-bernardo-silva-to-start-against-osasuna-with-tchouameni-suspended','Managing Madrid','Camavinga, Bernardo Silva to start against Osasuna with Tchouameni suspended',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1769,'2026-12-12T10:05:39','WEEK_MODE','https://as.com/futbol/champions/kroos-y-la-suplencia-de-vinicius-si-ya-tienes-a-mbappe-y-diomande-f202612-n/','AS','Kroos y la suplencia de Vinicius: “Si ya tienes a Mbappé y Diomande...”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1770,'2026-12-12T10:05:39','WEEK_MODE','https://www.footmercato.net/a2682033360945940996-les-etonnantes-revelations-de-jose-mourinho-sur-le-vestiaire-du-real-madrid','Foot Mercato','Les étonnantes révélations de José Mourinho sur le vestiaire du Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1771,'2026-12-12T10:05:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/12/mourinho-respalda-a-gimenez-por-ensalzar-al-real-madrid-ha-dicho-simplemente-la-verdad-cadena-ser/','Cadena SER','Mourinho respalda a Giménez por ensalzar al Real Madrid: "Ha dicho simplemente la verdad"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19594,6 +19597,7 @@ INSERT INTO "liens_x" VALUES('12609142','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12609144','https://x.com/ElMadridistAlaa/status/2131671403145597373','2026-12-12T08:44:02.061Z');
 INSERT INTO "liens_x" VALUES('12609145','https://x.com/ElMadridistAlaa/status/2131681468514734418','2026-12-12T09:24:01.837Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1d16f0f30f22d706ba1f0e','https://twitter.com/ElMadridistAlaa/status/2131686029270696083','2026-12-12T09:42:09');
+INSERT INTO "liens_x" VALUES('12609146','https://x.com/ElMadridistAlaa/status/2131691535494516752','2026-12-12T10:04:02.003Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -50868,4 +50872,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mouri
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/mourinho-quiero-arbitros-extranjeros-liga-hay-datos-son-increibles.html','Mourinho: "No quiero árbitros extranjeros en la Liga, pero hay datos que son increíbles"','2026-12-12T09:56:41');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-blinda-vinicius-dado-real-madrid-merece-20261212104756-nt.html','Mourinho blinda a Vinicius: «Con todo lo que ha dado al Real Madrid, merece respeto»','2026-12-12T10:01:10');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116634/camavinga-bernardo-silva-to-start-against-osasuna-with-tchouameni-suspended','Camavinga, Bernardo Silva to start against Osasuna with Tchouameni suspended','2026-12-12T10:01:10');
+INSERT INTO "vus" VALUES('https://as.com/futbol/champions/kroos-y-la-suplencia-de-vinicius-si-ya-tienes-a-mbappe-y-diomande-f202612-n/','Kroos y la suplencia de Vinicius: “Si ya tienes a Mbappé y Diomande...”','2026-12-12T10:05:39');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2682033360945940996-les-etonnantes-revelations-de-jose-mourinho-sur-le-vestiaire-du-real-madrid','Les étonnantes révélations de José Mourinho sur le vestiaire du Real Madrid','2026-12-12T10:05:39');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/12/mourinho-respalda-a-gimenez-por-ensalzar-al-real-madrid-ha-dicho-simplemente-la-verdad-cadena-ser/','Mourinho respalda a Giménez por ensalzar al Real Madrid: "Ha dicho simplemente la verdad"','2026-12-12T10:05:39');
 COMMIT;
