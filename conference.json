@@ -914,5 +914,17 @@
   "origines": [],
   "fini": true,
   "fin": "2026-12-11T17:12:01"
+ },
+ {
+  "conference": "avant-2026-12-13-Real Madrid vs Osasuna",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-12T06:31:35",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
