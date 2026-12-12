@@ -283,7 +283,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
 INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
-INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',10,166784,3146);
+INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',11,181367,3251);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -295,7 +295,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',23,46,95564,231871,6449,1.00162240000000024e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',24,48,100052,241964,6554,1.04349720000000023e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',12,24,102405,167670,59210,1.2730685);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18237,6 +18237,7 @@ INSERT INTO "decisions" VALUES(1776,'2026-12-12T10:25:39','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1777,'2026-12-12T10:25:39','WEEK_MODE','https://www.managingmadrid.com/coach/116637/mourinho-no-one-can-work-a-miracle-to-make-those-who-dont-play-happy','Managing Madrid','Mourinho: “No-one can work a miracle to make those who don’t play happy”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1778,'2026-12-12T10:31:01','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-12-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando','info',0,0,1,1,1,1,'PUBLISH','site du club','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1779,'2026-12-12T10:35:48','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/12/6b1d218be9cf4a86138b459d.html','El Mundo','Jose Mourinho, sobre Vinícius: "Con todo lo que ha dado al Real Madrid, merece respeto"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1780,'2026-12-12T10:45:48','WEEK_MODE','https://www.footmercato.net/a6193419014649435719-real-madrid-nouveau-coup-dur-pour-raul-asencio','Foot Mercato','Real Madrid : nouveau coup dur pour Raúl Asencio',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50892,4 +50893,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/jansi/','Jansi','2026-12-12T
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116637/mourinho-no-one-can-work-a-miracle-to-make-those-who-dont-play-happy','Mourinho: “No-one can work a miracle to make those who don’t play happy”','2026-12-12T10:25:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mourinho-desvela-su-cambio-de-opinion-respecto-a-camavinga-f202612-v/','Mourinho desvela su cambio de opinión respecto a Camavinga','2026-12-12T10:25:43');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/12/6b1d218be9cf4a86138b459d.html','Jose Mourinho, sobre Vinícius: "Con todo lo que ha dado al Real Madrid, merece respeto"','2026-12-12T10:35:48');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6193419014649435719-real-madrid-nouveau-coup-dur-pour-raul-asencio','Real Madrid : nouveau coup dur pour Raúl Asencio','2026-12-12T10:45:48');
 COMMIT;
