@@ -285,7 +285,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
 INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',11,181367,3251);
 INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',5,90645,12296);
-INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',3,52799,8962);
+INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',4,67741,8966);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -297,7 +297,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',29,58,122492,293579,7690,1.26358120000000018e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',30,60,126980,304031,7694,1.3058820000000002e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',15,30,135882,203566,79332,1.62123220000000012e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18288,6 +18288,7 @@ INSERT INTO "decisions" VALUES(1783,'2026-12-12T11:35:32','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1784,'2026-12-12T12:01:12','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/cristiano-ronaldo.html','Marca','Entre Cristiano (y) Ronaldo','opinion',1,1,3,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'records de mbappé','12120');
 INSERT INTO "decisions" VALUES(1785,'2026-12-12T12:01:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ni-guler-ni-bernardo-silva-ni-bellingham-cambios-orientacion-pueden-ser-llave-abrir-defensa-osasuna_347843_102.html','Defensa Central','Ni Güler, ni Bernardo Silva ni Bellingham: los cambios de orientación pueden ser la llave para abrir la defensa de Osasuna','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'madrid osasuna liga','22120');
 INSERT INTO "decisions" VALUES(1786,'2026-12-12T12:25:38','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/','AS','“Giménez ha dicho la pura verdad... pero eso, en este mundo, no se puede decir”','info',1,1,2,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna)','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1787,'2026-12-12T12:35:38','WEEK_MODE','https://www.footmercato.net/a6883310475663569049-ligue-3-le-stade-malherbe-caen-de-kylian-mbappe-senfonce-a-nouveau-dans-la-crise','Foot Mercato','Ligue 3 : le Stade Malherbe Caen de Kylian Mbappé s’enfonce à nouveau dans la crise',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51032,4 +51033,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/cristiano-ronaldo.html','Entre Cristiano (y) Ronaldo','2026-12-12T12:01:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-guler-ni-bernardo-silva-ni-bellingham-cambios-orientacion-pueden-ser-llave-abrir-defensa-osasuna_347843_102.html','Ni Güler, ni Bernardo Silva ni Bellingham: los cambios de orientación pueden ser la llave para abrir la defensa de Osasuna','2026-12-12T12:01:12');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/','“Giménez ha dicho la pura verdad... pero eso, en este mundo, no se puede decir”','2026-12-12T12:26:34');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6883310475663569049-ligue-3-le-stade-malherbe-caen-de-kylian-mbappe-senfonce-a-nouveau-dans-la-crise','Ligue 3 : le Stade Malherbe Caen de Kylian Mbappé s’enfonce à nouveau dans la crise','2026-12-12T12:35:38');
 COMMIT;
