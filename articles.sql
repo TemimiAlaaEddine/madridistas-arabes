@@ -282,7 +282,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T05','sonnet',3,60156,13084);
 INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
 INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
-INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',1,14392,104);
+INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',2,28866,159);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -294,7 +294,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',13,26,50684,130422,3053,0.5573384);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',14,28,55172,140406,3108,5.98277200000000064e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',7,14,57111,103093,37053,0.7886411);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18159,6 +18159,7 @@ INSERT INTO "decisions" VALUES(1758,'2026-12-12T07:25:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1759,'2026-12-12T08:01:21','WEEK_MODE','https://defensacentral.com/actualidad/osasuna-lleva-218-faltas-en-liga-amenaza-con-cortar-ritmo-madrid-en-bernabeu_347834_102.html','Defensa Central','Osasuna lleva 218 faltas en la Liga y amenaza con cortar el ritmo del Madrid en el Bernabéu','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','12120');
 INSERT INTO "decisions" VALUES(1760,'2026-12-12T08:10:45','WEEK_MODE','https://defensacentral.com/actualidad/endrick-no-jugo-ni-en-bilbao-ni-en-londres-quedan-3-partidos-oficiales-antes-se-abra-mercado-invierno_347837_102.html','Defensa Central','Endrick no jugó ni en Bilbao ni en Londres: quedan 3 partidos oficiales antes de que se abra el mercado de invierno','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1761,'2026-12-12T09:01:25','WEEK_MODE','https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html','Defensa Central','Los expertos en fútbol coinciden: Camavinga es mejor con libertad para romper líneas que cuando juega como pivote','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bernardo ou camavinga','21111');
+INSERT INTO "decisions" VALUES(1762,'2026-12-12T09:35:41','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261212/mourinho-vinicius-merece-respeto-dado-real-madrid-juega/1003744492133_0.html','El Español','Mourinho: "Vinicius merece respeto por todo lo que ha dado al Real Madrid, juega mañana porque se lo merece"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50749,4 +50750,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rehm-en-buttner-gaan-maandag-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/osasuna-lleva-218-faltas-en-liga-amenaza-con-cortar-ritmo-madrid-en-bernabeu_347834_102.html','Osasuna lleva 218 faltas en la Liga y amenaza con cortar el ritmo del Madrid en el Bernabéu','2026-12-12T08:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-no-jugo-ni-en-bilbao-ni-en-londres-quedan-3-partidos-oficiales-antes-se-abra-mercado-invierno_347837_102.html','Endrick no jugó ni en Bilbao ni en Londres: quedan 3 partidos oficiales antes de que se abra el mercado de invierno','2026-12-12T08:11:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html','Los expertos en fútbol coinciden: Camavinga es mejor con libertad para romper líneas que cuando juega como pivote','2026-12-12T09:01:25');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261212/mourinho-vinicius-merece-respeto-dado-real-madrid-juega/1003744492133_0.html','Mourinho: "Vinicius merece respeto por todo lo que ha dado al Real Madrid, juega mañana porque se lo merece"','2026-12-12T09:35:41');
 COMMIT;
