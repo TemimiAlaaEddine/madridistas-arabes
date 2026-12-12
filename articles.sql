@@ -288,7 +288,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',5,90645,12296);
 INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',7,119049,9521);
 INSERT INTO "appels_claude" VALUES('2026-12-12T14','sonnet',6,78827,21267);
 INSERT INTO "appels_claude" VALUES('2026-12-12T15','sonnet',3,53576,4923);
-INSERT INTO "appels_claude" VALUES('2026-12-12T16','sonnet',1,15316,117);
+INSERT INTO "appels_claude" VALUES('2026-12-12T16','sonnet',3,53151,4002);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -300,8 +300,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',36,72,150078,372655,9985,1.60562180000000021e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',19,38,170017,266183,103820,2.1200097);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',37,74,154566,383464,10052,1.64998060000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',20,40,170675,288059,107638,2.24576350000000024e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -16446,6 +16446,11 @@ INSERT INTO "articles" VALUES(1540,'2026-12-12T15:00:00','actus','كورتوا �
 ويُعدّ كورتوا، البالغ 34 عامًا، من أكثر لاعبي مورينيو مشاركة هذا الموسم إلى جانب مبابي، الذي لعب 1895 دقيقة، أي أكثر من الحارس بخمس دقائق. وغاب عن مباراة واحدة فقط، هي كلاسيكو كامب نو أمام برشلونة (1-2)، حين عوّضه لونين بسبب إنفلونزا، وكان الأوكراني حاسمًا في الفوز. ويطمح كورتوا إلى لقب زامورا الرابع في مسيرته، والثاني مع ريال مدريد.
 
 كان عقده ينتهي في 2027، لكن النادي مدّده حتى 2028. وقد انضم إلى الفريق صيف 2018 مقابل نحو 35 مليون يورو إضافة إلى المتغيرات.','Lucas Cárdenas','لوكاس كارديناس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/courtois-detiene-76-tiros-lleva-42-paradas-en-55-disparos-pero-solo-ha-dejado-porteria-cero-en-cinco-ocasiones_347854_102.html','Courtois detiene el 76% de los tiros, lleva 42 paradas en 55 disparos, pero sólo ha dejado la portería a cero en cinco ocasiones','info','["courtois", "mbappe", "lunin", "mourinho"]','','','','تصدّى كورتوا لـ42 تسديدة من أصل 55 بنسبة 76,4%، لكنه أغلق شباكه خمس مرات فقط','[{"valeur": "76,4%", "libelle": "نسبة تصدي كورتوا"}, {"valeur": "42/55", "libelle": "تصدٍّ من أصل تسديدات"}, {"valeur": "5", "libelle": "مباريات بشباك نظيفة"}]','{"fr": "Courtois arrête 76 % des tirs mais n''a gardé sa cage inviolée que cinq fois en Liga", "en": "Courtois saves 76% of shots but has only kept five clean sheets in La Liga", "es": "Courtois detiene el 76% de los tiros pero solo ha dejado la portería a cero cinco veces"}','https://defensacentral.com/uploads/s1/52/11/83/7/thibaut-courtois-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1541,'2026-12-12T16:08:03','actus','أسينسيو يسبق جدوله بشهر ويعود إلى تدريبات المجموعة الاثنين','كان التعافي مقدّرًا بأربعة أشهر بعد عملية الظنبوب، لكن المدافع الشاب اختصر شهرًا كاملًا. وبعودته يجد مورينيو نفسه أمام فريق كامل الصحة لأول مرة هذا الموسم.','يعود المدافع راؤول أسينسيو (23 عامًا) إلى تدريبات المجموعة في فالديبيباس الأسبوع المقبل، بعد أن لمس الكرة منفردًا يوم السبت، بحسب ما كتبته «آس». وكان مورينيو قد أبلغه بنفسه أن بإمكانه الانضمام إلى زملائه ابتداءً من يوم الاثنين.
+
+خضع أسينسيو لعملية جراحية في ساقه اليمنى في 1 أكتوبر بسبب كسر إجهادي في الظنبوب، وحُددت أربعة أشهر للتعافي، لكن ابن الأكاديمية اختصر شهرًا كاملًا. لن يكون ضمن قائمة مباراة أفيلا في كأس الملك يوم الخميس 17، ولا مباراة لاكورونيا في الدوري يوم الأحد 20، على أن يصبح جاهزًا بعد توقف أعياد الميلاد.
+
+بعودة أسينسيو، يملك مورينيو من يناير خمسة مدافعين في قلب الدفاع: كوناتي وروديغر وهاوسن وميليتاو وأسينسيو، بعد أن تعافى ميليتاو من إصابته العضلية الخطيرة. وكان فيرلان ميندي قد عاد إلى المجموعة قبل أسبوعين بعد غياب منذ أبريل. وبذلك أصبح اللاعبون الـ26 في التشكيلة جميعًا سليمين، وسيضطر المدرب إلى استبعاد ثلاثة منهم في كل مباراة بعد التوقف.','Tomás Roncero','توماس رونسيرو','AS','es','https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','Asencio vacía la enfermería','info','["asencio", "mourinho", "militao", "mendy"]','','','','يعود أسينسيو إلى تدريبات المجموعة الأسبوع المقبل بعد تعافٍ قياسي اختصر فيه شهرًا من المدة المحددة','[]','{"fr": "Asencio revient à l''entraînement collectif la semaine prochaine, un mois avant le délai prévu", "en": "Asencio returns to group training next week, a month ahead of schedule", "es": "Asencio vuelve a entrenar con el grupo la próxima semana, un mes antes de lo previsto"}','https://img.asmedia.epimg.net/resizer/v2/YXYVM7UNZ5AP7KE7TUMF5JQSFY.JPG?auth=17e30bce7f314bb7e5feb965b8cb6bf3b803c76e768fdd6c608727f606e35bae&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html','2026-12-12T07:01:15','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html", "titre": "Militao, un regreso muy diferente", "resume": "No está recuperando el protagonismo con la urgencia de anteriores ocasiones tras volver de lesiones de larga duración  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html", "auteur": "J. L. CALDERÓN", "texte_flux": "No está recuperando el protagonismo con la urgencia de anteriores ocasiones tras volver de lesiones de larga duración  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/12/17970584554751.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-12T06:54:25", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "militao écarté par mourinho"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html','2026-12-12T09:01:25','{"cle": "https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html", "titre": "Los expertos en fútbol coinciden: Camavinga es mejor con libertad para romper líneas que cuando juega como pivote", "resume": "José Mourinho está logrando recuperar la mejor versión de Eduardo Camavinga", "source": "Defensa Central", "lien": "https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html", "auteur": "Diego Mengual", "texte_flux": "La sensación del madridismo ha cambiado, así como la percepción del mundo del fútbol sobre el Real Madrid, ya que los merengues dieron un importante golpe sobre la mesa tras vencer 2-4 al Arsenal en el Emirates Stadium y sellar la clasificación a los octavos de final de la UEFA Champions League. Esto es algo que también ha sucedido con Eduardo Camavinga, quien no es ni la sombra de lo que fue en los dos últimos años y mucho de eso es culpa de José Mourinho. El entrenador portugués ha estado apostando en este curso por el centrocampista francés, pese a la desconfianza que ha mostrado un sector de los aficionados blancos, aunque lo importante es la respuesta que ha dado el galo, quien ya suma 843 minutos sobre el terreno de juego en 18 partidos oficiales, entre LaLiga EA Sports y la UEFA Champions League, con un gol y 2 asistencias. Acompañando al pivote Lo más importante es que José Mourinho ha logrado encajar a Eduardo Camavinga en su sistema de juego, pero no de pivote, algo que están destacando muchos especialistas del fútbol mundial. El técnico del Real Madrid ha simplificado sus responsabilidades para evitar que quede expuesto en la primera fase de construcción y aprovechar su capacidad para recorrer muchos metros, algo de lo que se beneficia el equipo, tanto en defensa como en ataque. Una muestra de ello fue el correr al espacio en el segundo gol de los merengues en el Emirates Stadium y en el que terminó asistiendo a Yan Diomande, aunque también es importante destacar que contra el Arsenal fue el jugador con más entradas ganadas y ocasiones generadas de la entidad madridista, lo que deja claro que su potencial es muy amplio y José Mourinho está dispuesto a aprovecharlo. Mourinho lo explicó en rueda de prensa Además, el de Setúbal explicó en rueda de prensa que \"no considero que Camavinga sea un seis, aunque esta es la valoración de un entrenador. Y cada uno tiene su propio criterio. Para mí, puede desempeñarse como seis, pero no es un seis\", por lo que \"necesita jugar acompañado de un seis. Además, técnicamente es mucho mejor de lo que la gente cree\". De esta forma, Mourinho considera que el centrocampista francés \"es un futbolista todoterreno. Un jugador que recupera muchos balones, tiene potencia, capacidad para incorporarse a zonas de asistencia y facilidad para finalizar\".", "image": "https://defensacentral.com/uploads/s1/52/11/42/5/camavinga-madrid-futbol-mourinho_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-12T09:00:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "bernardo ou camavinga"}}');
@@ -18343,6 +18348,7 @@ INSERT INTO "decisions" VALUES(1801,'2026-12-12T15:50:53','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1802,'2026-12-12T15:50:53','WEEK_MODE','https://elpais.com/deportes/baloncesto/2026-12-12/asi-ha-hecho-historia-hugo-gonzalez-con-los-boston-celtics-es-el-primer-espanol-en-ganar-la-copa-nba.html','El País','Así ha hecho historia Hugo González con los Boston Celtics: es el primer español en ganar la Copa NBA',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1803,'2026-12-12T15:50:53','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-cerca-igualar-su-segundo-mejor-arranque-historia-en-acb-necesita-tres-victorias-mas_347859_102.html','Defensa Central','El Real Madrid, cerca de igualar su segundo mejor arranque de la historia en ACB: necesita tres victorias más',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1804,'2026-12-12T16:01:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-marca-cada-67-minutos-en-champions-olise-hace-53-regates-por-partido-podrian-complementarse-en-madrid-ano-viene_347857_102.html','Defensa Central','Mbappé marca cada 67 minutos en Champions y Olise hace 5,3 regates por partido: así podrían complementarse en el Madrid del año que viene','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'olise mbappé complémentarité','12211');
+INSERT INTO "decisions" VALUES(1805,'2026-12-12T16:10:56','WEEK_MODE','https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','AS','Asencio vacía la enfermería','info',1,1,1,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18520,6 +18526,8 @@ INSERT INTO "faits" VALUES(142,1537,'2026-12-12T14:03:19','Au 12 déc. 2026, Mba
 INSERT INTO "faits" VALUES(143,1539,'2026-12-12T14:03:44','Rodrygo s''est blessé le 2 mars 2026 face à Getafe : rupture du ligament croisé et du ménisque externe du genou droit.');
 INSERT INTO "faits" VALUES(144,1539,'2026-12-12T14:03:44','Asencio a été opéré le 1er octobre 2026 d''une fissure du tibia droit, pour deux à trois mois d''absence.');
 INSERT INTO "faits" VALUES(145,1540,'2026-12-12T15:01:44','Courtois a prolongé son contrat avec le Real Madrid jusqu''en 2028 (il expirait en 2027).');
+INSERT INTO "faits" VALUES(146,1541,'2026-12-12T16:11:28','Asencio, opéré le 1er octobre d''une fracture de stress au tibia droit, reprend l''entraînement collectif la semaine du 14 décembre 2026, un mois avant le délai de quatre mois prévu.');
+INSERT INTO "faits" VALUES(147,1541,'2026-12-12T16:11:28','Mendy est revenu à l''entraînement collectif fin novembre 2026 après une absence depuis avril.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19735,6 +19743,7 @@ INSERT INTO "liens_x" VALUES('12615411','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12615412','https://x.com/ElMadridistAlaa/status/2131762251980062888','2026-12-12T14:45:02.146Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1d61da669944ad5fde2b30','https://twitter.com/ElMadridistAlaa/status/2131766469880893617','2026-12-12T15:01:48');
 INSERT INTO "liens_x" VALUES('12615415','https://x.com/ElMadridistAlaa/status/2131772318393532886','2026-12-12T15:25:02.181Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1d7233669944ad5fe31b86','https://twitter.com/ElMadridistAlaa/status/2131784022023913495','2026-12-12T16:11:33');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20774,6 +20783,7 @@ INSERT INTO "page_facebook" VALUES(1534,'2026-12-12T12:26:38','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1538,'2026-12-12T14:04:27','1443899325477551_122122366485544862');
 INSERT INTO "page_facebook" VALUES(1539,'2026-12-12T14:04:36','1443899325477551_122122366599544862');
 INSERT INTO "page_facebook" VALUES(1540,'2026-12-12T15:01:54','1443899325477551_122122381527544862');
+INSERT INTO "page_facebook" VALUES(1541,'2026-12-12T16:11:38','1443899325477551_122122402731544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47065,6 +47075,15 @@ INSERT INTO "posts" VALUES(1540,'📊 رقم | ديفينسا سنترال | ك�
 ويطمح إلى لقب زامورا الرابع في مسيرته، والثاني مع ريال مدريد. وعقده ممتد حتى 2028.
 
 #كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-12T15:01:44','buffer:6b1d61da669944ad5fde2b30','2026-12-12T15:01:48');
+INSERT INTO "posts" VALUES(1541,'💪 عودة | آس | أسينسيو يسبق جدوله بشهر ويقترب من العودة
+
+المدافع الشاب لمس الكرة منفردًا السبت، وسينضم إلى تدريبات المجموعة في فالديبيباس بدءًا من الاثنين.
+
+كان أسينسيو خضع لعملية في ساقه اليمنى في 1 أكتوبر بسبب كسر إجهادي في الظنبوب، وحُددت أربعة أشهر للتعافي، لكنه اختصر شهرًا. لن يُستدعى لمباراة أفيلا في الكأس ولا لمباراة لاكورونيا في الدوري، ويصبح جاهزًا بعد توقف الأعياد.
+
+بعودته يملك مورينيو خمسة مدافعين في يناير بعد تعافي ميليتاو، وكان ميندي عاد قبل أسبوعين. اللاعبون الـ26 في التشكيلة سليمون، وسيستبعد المدرب ثلاثة في كل مباراة.
+
+#أسينسيو #ريال_مدريد',NULL,'immédiat','2026-12-12T16:11:28','buffer:6b1d7233669944ad5fe31b86','2026-12-12T16:11:33');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47117,6 +47136,7 @@ INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/ignac
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-es-uno-de-los-tres-mejores-entrenadores-de-la-historia-f202612-n/','2026-12-12T06:31:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','2026-12-12T08:01:22',1);
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-12/el-real-madrid-contra-su-mito.html','2026-12-12T08:01:22',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','2026-12-12T16:10:58',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -51187,4 +51207,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/dioman
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/baloncesto/2026-12-12/asi-ha-hecho-historia-hugo-gonzalez-con-los-boston-celtics-es-el-primer-espanol-en-ganar-la-copa-nba.html','Así ha hecho historia Hugo González con los Boston Celtics: es el primer español en ganar la Copa NBA','2026-12-12T15:50:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-cerca-igualar-su-segundo-mejor-arranque-historia-en-acb-necesita-tres-victorias-mas_347859_102.html','El Real Madrid, cerca de igualar su segundo mejor arranque de la historia en ACB: necesita tres victorias más','2026-12-12T15:50:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-marca-cada-67-minutos-en-champions-olise-hace-53-regates-por-partido-podrian-complementarse-en-madrid-ano-viene_347857_102.html','Mbappé marca cada 67 minutos en Champions y Olise hace 5,3 regates por partido: así podrían complementarse en el Madrid del año que viene','2026-12-12T16:01:13');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','Asencio vacía la enfermería','2026-12-12T16:11:28');
 COMMIT;
