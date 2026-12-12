@@ -285,7 +285,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
 INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',11,181367,3251);
 INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',5,90645,12296);
-INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',6,104171,9314);
+INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',7,119049,9521);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -297,7 +297,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',31,62,131468,314426,7761,1.34858480000000025e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',32,64,135956,324814,7968,1.39265960000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',16,32,147041,213950,79613,1.6666981);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18290,6 +18290,7 @@ INSERT INTO "decisions" VALUES(1785,'2026-12-12T12:01:12','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1786,'2026-12-12T12:25:38','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-a-osasuna-en-directo-f202612-d/','AS','“Giménez ha dicho la pura verdad... pero eso, en este mundo, no se puede decir”','info',1,1,2,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna)','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1787,'2026-12-12T12:35:38','WEEK_MODE','https://www.footmercato.net/a6883310475663569049-ligue-3-le-stade-malherbe-caen-de-kylian-mbappe-senfonce-a-nouveau-dans-la-crise','Foot Mercato','Ligue 3 : le Stade Malherbe Caen de Kylian Mbappé s’enfonce à nouveau dans la crise',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1788,'2026-12-12T12:45:46','WEEK_MODE','https://as.com/futbol/videos/el-look-invernal-de-camavinga-que-desato-las-risas-de-mbappe-y-tchouameni-f202612-v/','AS','El look invernal de Camavinga que desató las risas de Mbappé y Tchouameni','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1789,'2026-12-12T12:55:37','WEEK_MODE','https://as.com/futbol/ritmo-y-cuidado-con-rodrygo-f202612-n/','AS','Ritmo y cuidado con Rodrygo','info',1,1,1,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18299,6 +18300,7 @@ INSERT INTO "divers" VALUES('2026-12-09','buffer:6b19de15ffb6fd582ec17f94');
 INSERT INTO "divers" VALUES('2026-12-10','buffer:6b1b2f62fb84a69829ef4641');
 INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
+INSERT INTO "echecs" VALUES('Claude (rédaction)',1,'2026-12-12T12:55:38','Claude n''a pas répondu (quota ou jeton)',0);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
