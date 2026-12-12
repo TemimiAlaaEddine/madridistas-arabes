@@ -278,7 +278,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-11T23','sonnet',3,27311,3994);
 INSERT INTO "appels_claude" VALUES('2026-12-12T00','sonnet',2,27177,229);
 INSERT INTO "appels_claude" VALUES('2026-12-12T01','sonnet',1,13660,203);
 INSERT INTO "appels_claude" VALUES('2026-12-12T04','sonnet',3,48733,4743);
-INSERT INTO "appels_claude" VALUES('2026-12-12T05','sonnet',1,24779,8908);
+INSERT INTO "appels_claude" VALUES('2026-12-12T05','sonnet',3,60156,13084);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -290,8 +290,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',5,10,14780,53382,1256,2.27585999999999982e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',2,4,11817,34356,12827,2.66883699999999946e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',6,12,19268,62718,1529,0.2681128);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',3,6,22976,44746,16730,3.48593599999999947e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16267,6 +16267,11 @@ INSERT INTO "articles" VALUES(1520,'2026-12-12T00:23:10','debats','ريال مد
 ويسوق أرقامًا من مباراتين لأتلتيك بلباو. في برشلونة: 13 خطأ لأصحاب الأرض مقابل 6 لأتلتيك، مع دوسة من لامين على لابورت لم يعاقب عليها الحكم. وفي بلباو: 27 خطأ لأتلتيك مقابل 8 لريال مدريد، وطُرد أوريليانو بسبب دوسة، بينما تجاهل الحكم نفسه دوسة بيرينغير على كامافينغا في الدقيقة الأولى.
 
 وفي نظره، الهدف الحقيقي لهذا «التينغلادو» هو الرئيس بيريز ولاعبوه المفضلون، وما دام في منصبه فلن ينال ريال مدريد، رمز الكونية، ودّ القرى والمحلية. ويستشهد بأورتيغا في ذمّ الحياة المحلية الإسبانية. ويرد على من علّموا مورينيو قبل لندن كيف يلعب أمام أرسنال، واستهدفوا فينيسيوس وكامافينغا، ويعتبر الأخير أكثر لاعبي التشكيلة «مورينيّة».','Ignacio Ruiz-Quintano','إغناسيو رويث-كينتانو','ABC','es','https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-rana-viajera-20261212012310-nt.html','El Madrid, otra rana viajera','resume','["florentino", "mourinho", "camavinga", "vinicius"]','','','','الهدف الحقيقي لهذا التينغلادو في إسبانيا هو الرئيس بيريز ولاعبوه المفضلون','[{"valeur": "27 مقابل 8", "libelle": "أخطاء أتلتيك مقابل ريال مدريد في بلباو"}, {"valeur": "13 مقابل 6", "libelle": "أخطاء برشلونة مقابل أتلتيك"}]','{"fr": "ABC : le Real Madrid, « grenouille voyageuse » dans une Espagne qui cultive la neutralité arbitrale", "en": "ABC: Real Madrid as a ''travelling frog'' in a Spain of refereeing ''neutrality''", "es": "ABC: el Madrid, otra rana viajera en ''The Tinglado''"}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/12/madrid-rana-viajera-U53646204881neW-1200x630@diario_abc.jpg','[]');
+INSERT INTO "articles" VALUES(1521,'2026-12-12T05:15:00','actus','استطلاع «ديفينسا سنترال»: 84% يقبلون بيع فينيسيوس لأرسنال بـ100 مليون يورو','الجماهير حسمت رأيها بالأرقام، لكن لا شيء يؤكد أن أرسنال سيتقدم بعرض. وبين دكة الإمارات وحصيلة الموسم المتواضعة، يبدو ملف البرازيلي أكثر تعقيدًا.','أظهر استطلاع أجراه موقع «ديفينسا سنترال» أن 84% من المشاركين يوافقون على بيع فينيسيوس إلى أرسنال مقابل 100 مليون يورو، بينما يفضّل 16% أن يرحل بمبلغ أكبر أو أن يبقى. ويشير الموقع إلى أنه لا يوجد ما يؤكد أن أرسنال سيقدّم عرضًا للاعب البرازيلي.
+
+ويعدّ الموقع مباراة أرسنال نقطة تحول. فقد جلس فينيسيوس على دكة البدلاء هذا الموسم أمام فياريال وسيلتا، وفي المرتين جاء ذلك بعد فترة التوقف الدولي، فبدا الأمر راحة مفهومة. أما في الإمارات فكان القرار فنيًا، إذ فضّل مورينيو ديوماندي على الجهة اليسرى، وفاز ريال مدريد 4-2 على فريق لم يخسر في 22 مباراة على أرضه.
+
+وما زالت قيمة فينيسيوس السوقية 130 مليون يورو بحسب «ترانسفير ماركت»، لكن الجماهير، كما يقول الموقع، لا تمانع رحيله بأقل منها، فالمبلغ يتيح التعاقد مع لاعبين مثل أوليز. وسجّل اللاعب هذا الموسم ثلاثة أهداف وقدّم ثلاث تمريرات حاسمة، رغم أنه جدّد عقده الصيف الماضي، بينما بلغت مساهماته الموسم الماضي 36 هدفًا وتمريرة حاسمة.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/84-participantes-en-encuesta-defensa-central-venderia-vinicius-arsenal-por-100-millones-euros_347828_102.html','El 84% de los participantes en la encuesta de Defensa Central vendería a Vinicius al Arsenal por 100 millones de euros','info','["vinicius", "diomande", "mourinho"]','','','','84% من المشاركين في استطلاع «ديفينسا سنترال» يوافقون على بيع فينيسيوس إلى أرسنال مقابل 100 مليون يورو.','[{"valeur": "84%", "libelle": "يوافقون على البيع"}, {"valeur": "100 م€", "libelle": "المبلغ المقترح لأرسنال"}, {"valeur": "130 م€", "libelle": "قيمته في ترانسفير ماركت"}]','{"fr": "Sondage : 84 % des lecteurs vendraient Vinicius à Arsenal pour 100 M€", "en": "Poll: 84% of readers would sell Vinicius to Arsenal for €100m", "es": "Encuesta: el 84% vendería a Vinicius al Arsenal por 100 millones"}','https://defensacentral.com/uploads/s1/52/11/09/0/vinicius-encuesta-venta-arsenal.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','2026-12-11T22:31:04','{"cle": "https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/", "titre": "Mourinho pasa al ataque", "resume": "El Madrid muestra su vocación más ofensiva en Champions, donde camina de goleada en goleada con un promedio de 3,67 goles por partido.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/", "auteur": "Mario de la Riva", "texte_flux": "El Madrid muestra su vocación más ofensiva en Champions, donde camina de goleada en goleada con un promedio de 3,67 goles por partido.", "image": "https://img.asmedia.epimg.net/resizer/v2/S3L24M7KVVGMPL67EPQ5NZP74Q.JPG?auth=e61983f9cfa3586bedddbdfcfc9c276bfb61baf84e0a7d709573c64524ae84f6", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-11T22:27:31", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "madrid offensif mourinho"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/las-lecciones-que-deja-londres-f202612-n/','2026-12-12T01:40:42','{"cle": "https://as.com/opinion/las-lecciones-que-deja-londres-f202612-n/", "titre": "Las lecciones que deja Londres", "resume": "La victoria del Madrid ante el Arsenal deja varias conclusiones, pero una por encima de todas: el equipo es mejor sin Vinicius.", "source": "AS - Opinion", "lien": "https://as.com/opinion/las-lecciones-que-deja-londres-f202612-n/", "auteur": "Jesús Gallego", "texte_flux": "La victoria del Madrid ante el Arsenal deja varias conclusiones, pero una por encima de todas: el equipo es mejor sin Vinicius.", "image": "https://img.asmedia.epimg.net/resizer/v2/KK7IV2PWWRGE3EQTANC4CR52KI.JPG?auth=c252a38cda0b88cb6876630e7d4d76b6fbf2210966b8e490064f86e748d6eaf4", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-12T01:26:43", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 0, "actualite": 2, "debat": 2}, "sujet": "real madrid contre arsenal"}}');
@@ -18103,6 +18108,7 @@ INSERT INTO "decisions" VALUES(1746,'2026-12-12T01:40:42','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(1747,'2026-12-12T04:20:53','WEEK_MODE','https://www.managingmadrid.com/managing-madrid-editorials/116558/real-madrid-mourinho-perfect-game-arsenal-emirates-champions-league','Managing Madrid','Real Madrid Deliver Perfect Performance Under Mourinho in Champions League Win at the Emirates','opinion',1,0,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'real madrid contre arsenal','11010');
 INSERT INTO "decisions" VALUES(1748,'2026-12-12T04:40:55','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-players/116597/mbappe-108-goals-125-matches-real-madrid-arsenal-diomande-psg-comparison','Managing Madrid','Mbappé Hits 108 Goals in First 125 Real Madrid Matches After Arsenal Brace','info',1,0,1,0,1,3,'IGNORE','déjà publiée','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1749,'2026-12-12T04:40:55','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-12/el-real-madrid-contra-su-mito.html','El País','El Real Madrid contra su mito','opinion',1,2,1,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'real madrid contre arsenal','21211');
+INSERT INTO "decisions" VALUES(1750,'2026-12-12T05:20:48','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/84-participantes-en-encuesta-defensa-central-venderia-vinicius-arsenal-por-100-millones-euros_347828_102.html','Defensa Central','El 84% de los participantes en la encuesta de Defensa Central vendería a Vinicius al Arsenal por 100 millones de euros','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20491,6 +20497,7 @@ INSERT INTO "page_facebook" VALUES(1511,'2026-12-11T17:36:08','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1512,'2026-12-11T18:31:23','1443899325477551_122122110723544862');
 INSERT INTO "page_facebook" VALUES(1516,'2026-12-11T22:41:11','1443899325477551_122122160253544862');
 INSERT INTO "page_facebook" VALUES(1517,'2026-12-12T04:41:27','1443899325477551_122122240245544862');
+INSERT INTO "page_facebook" VALUES(1521,'2026-12-12T05:21:20','1443899325477551_122122246443544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -46520,6 +46527,17 @@ INSERT INTO "posts" VALUES(1520,'🔥 نقاش | إغناسيو رويث-كين�
 ويرد على من علّموا مورينيو قبل لندن كيف يلعب أمام أرسنال، واستهدفوا فينيسيوس وكامافينغا، ويعتبر الأخير أكثر لاعبي التشكيلة «مورينيّة».
 
 ما رأيكم؟ 👇',NULL,'file','2026-12-12T05:02:13','12606402','2026-12-12T05:02:27');
+INSERT INTO "posts" VALUES(1521,'🔄 ميركاتو | ديفينسا سنترال | 84% من القرّاء يقبلون بيع فينيسيوس لأرسنال بـ100 مليون
+
+استطلاع أجراه الموقع على قرّائه: هل تبيعون فينيسيوس لأرسنال مقابل 100 مليون يورو؟ 16% فقط فضّلوا رحيله بمبلغ أكبر أو بقاءه.
+
+لا شيء يؤكد أن أرسنال سيقدّم عرضًا للاعب البرازيلي. وقيمته السوقية 130 مليون يورو بحسب «ترانسفير ماركت»، لكن الجماهير لا تمانع رحيله بأقل منها، فالمبلغ يتيح التعاقد مع لاعبين مثل أوليز.
+
+جلس فينيسيوس على الدكة أمام أرسنال بقرار فني، إذ فضّل مورينيو ديوماندي على الجهة اليسرى، وفاز ريال مدريد 4-2 في الإمارات.
+
+وسجّل هذا الموسم ثلاثة أهداف وقدّم ثلاث تمريرات حاسمة، بعد 36 مساهمة في الموسم الماضي.
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-12T05:21:16','regroupé','2026-12-12T05:21:17');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -50584,4 +50602,5 @@ INSERT INTO "vus" VALUES('https://as.com/opinion/las-lecciones-que-deja-londres-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116558/real-madrid-mourinho-perfect-game-arsenal-emirates-champions-league','Real Madrid Deliver Perfect Performance Under Mourinho in Champions League Win at the Emirates','2026-12-12T04:20:53');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-12/el-real-madrid-contra-su-mito.html','El Real Madrid contra su mito','2026-12-12T04:40:55');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-players/116597/mbappe-108-goals-125-matches-real-madrid-arsenal-diomande-psg-comparison','Mbappé Hits 108 Goals in First 125 Real Madrid Matches After Arsenal Brace','2026-12-12T04:41:22');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/84-participantes-en-encuesta-defensa-central-venderia-vinicius-arsenal-por-100-millones-euros_347828_102.html','El 84% de los participantes en la encuesta de Defensa Central vendería a Vinicius al Arsenal por 100 millones de euros','2026-12-12T05:21:16');
 COMMIT;
