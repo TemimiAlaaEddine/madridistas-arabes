@@ -287,6 +287,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',11,181367,3251);
 INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',5,90645,12296);
 INSERT INTO "appels_claude" VALUES('2026-12-12T12','sonnet',7,119049,9521);
 INSERT INTO "appels_claude" VALUES('2026-12-12T14','sonnet',6,78827,21267);
+INSERT INTO "appels_claude" VALUES('2026-12-12T15','sonnet',2,37984,4240);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -298,8 +299,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',33,66,136614,340006,9118,1.46499740000000011e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',18,36,158858,254571,99647,2.0307118);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',34,68,141102,350727,9185,1.50900420000000012e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',19,38,170017,266183,103820,2.1200097);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -16435,6 +16436,15 @@ INSERT INTO "articles" VALUES(1539,'2026-12-12T12:50:25','actus','رودريغو
 خلال الربع ساعة المفتوحة للإعلام، أجرى رودريغو الإحماء وتمارين جري خفيفة وشارك في «الروندوس». وعندما ارتفعت الشدة زاد الحذر من حوله. كان قد أصيب يوم 2 مارس أمام خيتافي بقطع في الرباط الصليبي والغضروف الخارجي للركبة اليمنى، قبل 100 يوم من كأس العالم التي غاب عنها.
 
 وكان أسينسيو الغائب الوحيد عن الحصة. خضع المدافع لعملية في 1 أكتوبر بسبب شرخ في الظنبوب الأيمن، وقُدّرت مدة غيابه بين شهرين وثلاثة. والفكرة أن يتدرب مع المجموعة الأسبوع المقبل. ورغم أن مشاركته في لا كورونيا مستبعدة، لا يُستبعد من القائمة. أما أمام أوساسونا فيملك مورينيو 23 لاعبًا جاهزًا، وتشواميني موقوف.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/ritmo-y-cuidado-con-rodrygo-f202612-n/','Ritmo y cuidado con Rodrygo','info','["rodrygo", "asencio", "mourinho", "tchouameni"]','','','','رودريغو يتدرب مع المجموعة للمرة الثانية بإحساس جيد، لكن لا دقائق قبل يناير.','[{"valeur": "285", "libelle": "يومًا بلا دقائق لعب"}, {"valeur": "23", "libelle": "لاعبًا جاهزًا أمام أوساسونا"}]','{"fr": "Rodrygo s''entraîne avec le groupe pour la deuxième fois, mais pas de minutes avant janvier", "en": "Rodrygo trains with the group again, but no minutes before January", "es": "Rodrygo vuelve a entrenar con el grupo, pero sin minutos hasta enero"}','https://img.asmedia.epimg.net/resizer/v2/UU64RV3JW5HAJOMQ2JYD3H2OGI.JPG?auth=1ac65022c68979f466d7d0c466bba765b896541acf436d17da10d479616a5981&width=1472&height=828&focal=1753%2C584','[]');
+INSERT INTO "articles" VALUES(1540,'2026-12-12T15:00:00','actus','كورتوا يتصدى لـ76% من التسديدات ويغلق شباكه خمس مرات فقط','أرقام الحارس البلجيكي تشرح لماذا يملك ريال مدريد أقل دفاع استقبالًا للأهداف في الليغا. لكن الشباك النظيفة قليلة، وهي خمس فقط في 16 جولة.','تصدّى تيبو كورتوا لـ42 تسديدة من أصل 55 وصلت إلى مرماه بعد 16 جولة من الدوري، بنسبة نجاح بلغت 76,4%، بحسب «ديفينسا سنترال». وبفضله يملك ريال مدريد أقل دفاع استقبالًا للأهداف في الليغا، إذ دخل مرماه 12 هدفًا فقط.
+
+لكنّ الحارس البلجيكي لم يحافظ على نظافة شباكه سوى خمس مرات، أمام مالقة وفياريال وراسينغ سانتاندير وفالنسيا وريال سوسيداد.
+
+تأتي هذه الأرقام في وقت تراجع فيه الفريق في الترتيب بعد الخسارة أمام ألافيس 1-2 والتعادل مع أتلتيك بلباو 1-1، فصار برشلونة يتقدم عليه بثماني نقاط (45 مقابل 37).
+
+ويُعدّ كورتوا، البالغ 34 عامًا، من أكثر لاعبي مورينيو مشاركة هذا الموسم إلى جانب مبابي، الذي لعب 1895 دقيقة، أي أكثر من الحارس بخمس دقائق. وغاب عن مباراة واحدة فقط، هي كلاسيكو كامب نو أمام برشلونة (1-2)، حين عوّضه لونين بسبب إنفلونزا، وكان الأوكراني حاسمًا في الفوز. ويطمح كورتوا إلى لقب زامورا الرابع في مسيرته، والثاني مع ريال مدريد.
+
+كان عقده ينتهي في 2027، لكن النادي مدّده حتى 2028. وقد انضم إلى الفريق صيف 2018 مقابل نحو 35 مليون يورو إضافة إلى المتغيرات.','Lucas Cárdenas','لوكاس كارديناس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/courtois-detiene-76-tiros-lleva-42-paradas-en-55-disparos-pero-solo-ha-dejado-porteria-cero-en-cinco-ocasiones_347854_102.html','Courtois detiene el 76% de los tiros, lleva 42 paradas en 55 disparos, pero sólo ha dejado la portería a cero en cinco ocasiones','info','["courtois", "mbappe", "lunin", "mourinho"]','','','','تصدّى كورتوا لـ42 تسديدة من أصل 55 بنسبة 76,4%، لكنه أغلق شباكه خمس مرات فقط','[{"valeur": "76,4%", "libelle": "نسبة تصدي كورتوا"}, {"valeur": "42/55", "libelle": "تصدٍّ من أصل تسديدات"}, {"valeur": "5", "libelle": "مباريات بشباك نظيفة"}]','{"fr": "Courtois arrête 76 % des tirs mais n''a gardé sa cage inviolée que cinq fois en Liga", "en": "Courtois saves 76% of shots but has only kept five clean sheets in La Liga", "es": "Courtois detiene el 76% de los tiros pero solo ha dejado la portería a cero cinco veces"}','https://defensacentral.com/uploads/s1/52/11/83/7/thibaut-courtois-real-madrid.jpeg','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html','2026-12-12T07:01:15','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html", "titre": "Militao, un regreso muy diferente", "resume": "No está recuperando el protagonismo con la urgencia de anteriores ocasiones tras volver de lesiones de larga duración  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html", "auteur": "J. L. CALDERÓN", "texte_flux": "No está recuperando el protagonismo con la urgencia de anteriores ocasiones tras volver de lesiones de larga duración  Leer", "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/12/17970584554751.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-12T06:54:25", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "militao écarté par mourinho"}}');
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html','2026-12-12T09:01:25','{"cle": "https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html", "titre": "Los expertos en fútbol coinciden: Camavinga es mejor con libertad para romper líneas que cuando juega como pivote", "resume": "José Mourinho está logrando recuperar la mejor versión de Eduardo Camavinga", "source": "Defensa Central", "lien": "https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-camavinga-es-mejor-con-libertad-romper-lineas-cuando-juega-como-pivote_347838_102.html", "auteur": "Diego Mengual", "texte_flux": "La sensación del madridismo ha cambiado, así como la percepción del mundo del fútbol sobre el Real Madrid, ya que los merengues dieron un importante golpe sobre la mesa tras vencer 2-4 al Arsenal en el Emirates Stadium y sellar la clasificación a los octavos de final de la UEFA Champions League. Esto es algo que también ha sucedido con Eduardo Camavinga, quien no es ni la sombra de lo que fue en los dos últimos años y mucho de eso es culpa de José Mourinho. El entrenador portugués ha estado apostando en este curso por el centrocampista francés, pese a la desconfianza que ha mostrado un sector de los aficionados blancos, aunque lo importante es la respuesta que ha dado el galo, quien ya suma 843 minutos sobre el terreno de juego en 18 partidos oficiales, entre LaLiga EA Sports y la UEFA Champions League, con un gol y 2 asistencias. Acompañando al pivote Lo más importante es que José Mourinho ha logrado encajar a Eduardo Camavinga en su sistema de juego, pero no de pivote, algo que están destacando muchos especialistas del fútbol mundial. El técnico del Real Madrid ha simplificado sus responsabilidades para evitar que quede expuesto en la primera fase de construcción y aprovechar su capacidad para recorrer muchos metros, algo de lo que se beneficia el equipo, tanto en defensa como en ataque. Una muestra de ello fue el correr al espacio en el segundo gol de los merengues en el Emirates Stadium y en el que terminó asistiendo a Yan Diomande, aunque también es importante destacar que contra el Arsenal fue el jugador con más entradas ganadas y ocasiones generadas de la entidad madridista, lo que deja claro que su potencial es muy amplio y José Mourinho está dispuesto a aprovecharlo. Mourinho lo explicó en rueda de prensa Además, el de Setúbal explicó en rueda de prensa que \"no considero que Camavinga sea un seis, aunque esta es la valoración de un entrenador. Y cada uno tiene su propio criterio. Para mí, puede desempeñarse como seis, pero no es un seis\", por lo que \"necesita jugar acompañado de un seis. Además, técnicamente es mucho mejor de lo que la gente cree\". De esta forma, Mourinho considera que el centrocampista francés \"es un futbolista todoterreno. Un jugador que recupera muchos balones, tiene potencia, capacidad para incorporarse a zonas de asistencia y facilidad para finalizar\".", "image": "https://defensacentral.com/uploads/s1/52/11/42/5/camavinga-madrid-futbol-mourinho_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-12T09:00:00", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "bernardo ou camavinga"}}');
@@ -18323,6 +18333,7 @@ INSERT INTO "decisions" VALUES(1795,'2026-12-12T14:01:22','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(1796,'2026-12-12T14:01:22','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/12/mourinho-manda-recado-ao-bernabeu-sobre-vini-jr-vai-jogar-e-se-possivel-com-respeito-da-torcida.ghtml','ge.globo','Mourinho manda recado ao Bernabéu sobre Vini Jr: "Vai jogar, e, se possível, com respeito da torcida"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1797,'2026-12-12T14:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/oficial-mourinho-convoca-fede-valverde-sigue-sin-contar-con-rodrygo-medirse-osasuna_347856_102.html','Defensa Central','Oficial: Mourinho convoca a Fede Valverde y sigue sin contar con Rodrygo para medirse a Osasuna',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1798,'2026-12-12T14:01:22','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-tiene-mina-triples-en-acb-roza-47-acierto-laterales_347850_102.html','Defensa Central','El Real Madrid tiene una mina de triples en la ACB: roza el 47% de acierto desde los laterales',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1799,'2026-12-12T15:01:14','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/courtois-detiene-76-tiros-lleva-42-paradas-en-55-disparos-pero-solo-ha-dejado-porteria-cero-en-cinco-ocasiones_347854_102.html','Defensa Central','Courtois detiene el 76% de los tiros, lleva 42 paradas en 55 disparos, pero sólo ha dejado la portería a cero en cinco ocasiones','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18498,6 +18509,7 @@ INSERT INTO "faits" VALUES(141,1526,'2026-12-12T08:03:01','Le Real Madrid a marq
 INSERT INTO "faits" VALUES(142,1537,'2026-12-12T14:03:19','Au 12 déc. 2026, Mbappé compte 108 buts en 125 matchs avec le Real Madrid, soit plus que Ronaldo Nazario (104).');
 INSERT INTO "faits" VALUES(143,1539,'2026-12-12T14:03:44','Rodrygo s''est blessé le 2 mars 2026 face à Getafe : rupture du ligament croisé et du ménisque externe du genou droit.');
 INSERT INTO "faits" VALUES(144,1539,'2026-12-12T14:03:44','Asencio a été opéré le 1er octobre 2026 d''une fissure du tibia droit, pour deux à trois mois d''absence.');
+INSERT INTO "faits" VALUES(145,1540,'2026-12-12T15:01:44','Courtois a prolongé son contrat avec le Real Madrid jusqu''en 2028 (il expirait en 2027).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19711,6 +19723,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1d5457eb81417f3711ee97','https://twitter.
 INSERT INTO "liens_x" VALUES('12615409','https://x.com/ElMadridistAlaa/status/2131751955731280148','2026-12-12T14:04:07.347Z');
 INSERT INTO "liens_x" VALUES('12615411','https://x.com/ElMadridistAlaa/status/2131752185302249971','2026-12-12T14:05:02.057Z');
 INSERT INTO "liens_x" VALUES('12615412','https://x.com/ElMadridistAlaa/status/2131762251980062888','2026-12-12T14:45:02.146Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1d61da669944ad5fde2b30','https://twitter.com/ElMadridistAlaa/status/2131766469880893617','2026-12-12T15:01:48');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20749,6 +20762,7 @@ INSERT INTO "page_facebook" VALUES(1533,'2026-12-12T11:51:13','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1534,'2026-12-12T12:26:38','1443899325477551_122122340847544862');
 INSERT INTO "page_facebook" VALUES(1538,'2026-12-12T14:04:27','1443899325477551_122122366485544862');
 INSERT INTO "page_facebook" VALUES(1539,'2026-12-12T14:04:36','1443899325477551_122122366599544862');
+INSERT INTO "page_facebook" VALUES(1540,'2026-12-12T15:01:54','1443899325477551_122122381527544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47029,6 +47043,17 @@ INSERT INTO "posts" VALUES(1539,'🏋️ تدريبات | آس | رودريغو 
 أسينسيو كان الغائب الوحيد عن الحصة. المدافع الذي خضع لعملية في 1 أكتوبر بسبب شرخ في الظنبوب يُنتظر أن يتدرب مع المجموعة الأسبوع المقبل. مشاركته في لا كورونيا مستبعدة، لكنه غير مستبعد من القائمة.
 
 #رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-12T14:03:44','buffer:6b1d5457eb81417f3711ee97','2026-12-12T14:04:09');
+INSERT INTO "posts" VALUES(1540,'📊 رقم | ديفينسا سنترال | كورتوا يتصدى لـ76% من التسديدات
+
+42 تصديًا من أصل 55 تسديدة في 16 جولة، ودخل مرماه 12 هدفًا فقط: هو أقل حارس استقبالًا للأهداف في الليغا.
+
+لكنه حافظ على نظافة شباكه خمس مرات فقط، أمام مالقة وفياريال وراسينغ سانتاندير وفالنسيا وريال سوسيداد.
+
+غاب كورتوا عن مباراة واحدة هذا الموسم، هي كلاسيكو كامب نو، وعوّضه لونين بسبب الإنفلونزا. وهو الثاني بعد مبابي في عدد الدقائق مع مورينيو، بفارق خمس دقائق.
+
+ويطمح إلى لقب زامورا الرابع في مسيرته، والثاني مع ريال مدريد. وعقده ممتد حتى 2028.
+
+#كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-12T15:01:44','buffer:6b1d61da669944ad5fde2b30','2026-12-12T15:01:48');
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51145,4 +51170,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2145968469341442730-real-madrid-trois-absents-pour-la-reception-dosasuna','Real Madrid : trois absents pour la réception d’Osasuna','2026-12-12T14:03:19');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/antonio-silva-haalt-uit-naar-mourinho-hij-is-soms-oneerlijk-geweest','Mourinho krijgt wind van voren van oud-speler: ''Hij is soms oneerlijk geweest''','2026-12-12T14:03:19');
 INSERT INTO "vus" VALUES('https://as.com/futbol/ritmo-y-cuidado-con-rodrygo-f202612-n/','Ritmo y cuidado con Rodrygo','2026-12-12T14:03:44');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-detiene-76-tiros-lleva-42-paradas-en-55-disparos-pero-solo-ha-dejado-porteria-cero-en-cinco-ocasiones_347854_102.html','Courtois detiene el 76% de los tiros, lleva 42 paradas en 55 disparos, pero sólo ha dejado la portería a cero en cinco ocasiones','2026-12-12T15:01:44');
 COMMIT;
