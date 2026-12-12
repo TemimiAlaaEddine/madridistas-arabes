@@ -12,7 +12,7 @@ import subprocess
 import sys
 import urllib.request
 from collections import Counter
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, timezone
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
@@ -580,6 +580,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
     alertes.extend(a_buffer)
     kpi.append(tuile_bright_data(bright, madrid))
     kpi.append(tuile_claude(con, utc, j0))
+    kpi.append(tuile_quota_claude(con, utc))
 
     # --- graphiques
     semaine = iso(j0 - timedelta(days=6))
@@ -683,6 +684,43 @@ def tuile_claude(con, utc, j0):
             "comparaison": f"hier à la même heure : {(hier[0][0] if hier else 0) or 0} · {jetons // 1000} k tokens lus"
                            + (f" · {modeles}" if modeles else "") + " · passage principal seulement",
             "repere": "normal", "aide": "g-claude", "cle": "claude"}
+
+
+NUIT_MONTREAL = 5  # de minuit à 5 h à Montréal, seul le projet utilise le compte Claude : sert à caler l'estimation
+
+
+def tuile_quota_claude(con, utc):
+    """Limite du compte Claude (fenêtre de 5 h et semaine), lue à chaque appel du passage principal (table quota_claude), et
+    part estimée du projet : % de la limite par $ mesuré la nuit à Montréal (hausse de la limite / coût des appels du
+    projet), appliqué au coût du projet dans la fenêtre en cours. Directs de conférence et après-match hors compte."""
+    rows = lignes(con, "SELECT heure, cinq, cinq_fin, sept, sept_fin, cout FROM quota_claude WHERE heure >= ? ORDER BY heure",
+                  iso(utc - timedelta(days=7)))
+    if not rows:
+        return {"nom": "Quota Claude", "valeur": "donnée indisponible", "comparaison": "aucun appel noté depuis 7 jours",
+                "repere": None, "aide": "g-quota-claude", "cle": "quota_claude"}
+    nuit = [heure_montreal(datetime.fromisoformat(r[0])).hour < NUIT_MONTREAL for r in rows]
+    fin_de = lambda sec: datetime.fromtimestamp(sec, timezone.utc).replace(tzinfo=None)  # noqa: E731
+
+    def fenetre(i, duree):
+        """(part du compte en %, part estimée du projet en % ou None, fin de la fenêtre en UTC)."""
+        fin = fin_de(rows[-1][i + 1])
+        if utc >= fin:  # remise à zéro depuis le dernier appel
+            return 0, 0, fin
+        hausse = cout = 0
+        for (a, b), na, nb in zip(zip(rows, rows[1:]), nuit, nuit[1:]):
+            if na and nb and a[i + 1] == b[i + 1]:  # deux appels de la même nuit, même fenêtre
+                hausse, cout = hausse + b[i] - a[i], cout + a[5]
+        projet = sum(r[5] for r in rows if datetime.fromisoformat(r[0]) >= fin - duree)
+        # calage sur au moins 0,50 $ de nuit : en dessous, les paliers de 1 % de la limite faussent le rapport
+        return round(rows[-1][i] * 100), round(hausse / cout * projet * 100) if cout >= 0.5 else None, fin
+
+    c, pc, fc = fenetre(1, timedelta(hours=5))
+    s, ps, _ = fenetre(3, timedelta(days=7))
+    est = lambda p: f"~{p} %" if p is not None else "en calage"  # noqa: E731
+    return {"nom": "Quota Claude", "valeur": f"{c} % sur 5 h",
+            "comparaison": f"compte entier, remis à zéro le {hm(fc)} · dont le projet : {est(pc)} · semaine : {s} %, dont le projet : "
+                           f"{est(ps)} · le reste est pour tes séances à la main",
+            "repere": "surveiller" if max(c, s) >= 80 else "normal", "aide": "g-quota-claude", "cle": "quota_claude"}
 
 
 def conference_du_moment(utc):
@@ -933,6 +971,7 @@ GLOSSAIRE = [
     ("g-plan", "Plan des opinions", "Actif depuis le 3 décembre (selection.py) : les opinions retenues attendent en salle d'attente ; à chaque heure fixe, de 6 h à minuit (heure de Madrid), les mieux notées sur 10 sont rédigées et publiées. Heures fixes toutes les 3 h en semaine, toutes les 2 h avant et après un match. Plafond par mode, réparti sur la journée : 6 en semaine, 8 après un match, 3 avant ; le quota Typefully (moins une réserve de 50) reste la limite dure. Rien pendant le match, la nuit (minuit-6 h) ni le soir d'un match (reprise le lendemain 6 h). Une opinion qui attend plus de 16 h, ou dont le mode a changé, expire. Les avis de plusieurs auteurs sur un même sujet font un seul post « 🗞️ الصحافة », les notes des joueurs de plusieurs médias un seul post « 📊 تقييمات اللاعبين »."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur l'offre gratuite de Bright Data : 5 000 par mois, pot commun du compte (toutes les zones Web Unlocker et SERP ; compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par un site (403) en consomment : une page d'article n'est relue qu'une fois, et plus du tout quand la projection du mois dépasse 80 % (commun.lire_page_secours). La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Rien n'est facturé : au-delà de 5 000, les requêtes de Bright Data échouent jusqu'au 1er du mois suivant : le direct du match s'arrêterait. Aucun produit payant de Bright Data n'est utilisé."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
+    ("g-quota-claude", "Quota Claude", "Part de la limite de l'abonnement Claude déjà utilisée, pour tout le compte : passages du site et tes séances à la main (Claude Code, /match…) partagent la même limite, sur une fenêtre de 5 h et sur la semaine. Lue par le passage principal à chaque appel à Claude. La part du projet est une estimation : la nuit à Montréal (minuit-5 h), seul le site utilise le compte, ce qui mesure combien de % de la limite coûte 1 $ de ses appels ; ce rapport est appliqué à ce qu'il a dépensé dans la fenêtre en cours. Une séance à la main pendant ces heures gonfle l'estimation. Les directs de conférence et l'après-match (~0,5 $ par match) n'y figurent pas. À 100 %, Claude refuse tout jusqu'à la remise à zéro : le site ne rédige plus et tes séances s'arrêtent."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
     ("g-sitemap", "Sitemap", "Le plan du site qu'un journal publie pour les moteurs de recherche. Il sert à trouver les nouveaux articles quand le journal n'a pas de flux RSS."),
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),

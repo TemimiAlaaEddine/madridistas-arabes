@@ -389,7 +389,7 @@ def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom
     # approche la limite de 32 767 caractères d'une ligne de commande Windows.
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as f:
         f.write("Tu es un rédacteur. Réponds strictement au format demandé." + (f"\n\n{consigne}" if consigne else ""))
-    cmd = [exe, "-p", "--output-format", "json", "--tools", outils, "--strict-mcp-config", "--setting-sources", "",
+    cmd = [exe, "-p", "--output-format", "stream-json", "--verbose", "--tools", outils, "--strict-mcp-config", "--setting-sources", "",
            "--no-session-persistence", "--append-system-prompt-file", f.name, "--exclude-dynamic-system-prompt-sections"]
     cmd += ["--model", modele] if modele else []
     cmd += ["--effort", effort] if effort else []
@@ -402,12 +402,19 @@ def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom
         raise ErreurClaude(f"pas de réponse en {err.timeout:.0f} s") from err
     finally:
         os.unlink(f.name)
-    if r.returncode != 0:
-        raise ErreurClaude(f"code {r.returncode} : {(r.stderr or r.stdout).strip()[:500]}")
-    try:
-        sortie = json.loads(r.stdout)
-    except json.JSONDecodeError as err:
-        raise ErreurClaude(f"sortie illisible : {r.stdout[:200]}") from err
+    # une ligne JSON par événement : la limite du compte (avant l'appel), les messages, puis le résultat
+    evts = []
+    for ligne in r.stdout.splitlines():
+        try:
+            evts.append(json.loads(ligne))
+        except ValueError:
+            pass
+    sortie = next((v for v in reversed(evts) if v.get("type") == "result"), None)
+    noter_quota(evts, sortie)
+    if r.returncode != 0:  # le texte du résultat dit la vraie cause (« limite atteinte… ») ; les compteurs du JSON, non
+        raise ErreurClaude(f"code {r.returncode} : {str((sortie or {}).get('result') or (r.stderr or r.stdout).strip())[:500]}")
+    if sortie is None:
+        raise ErreurClaude(f"sortie illisible : {r.stdout[:200]}")
     u = sortie.get("usage", {})
     entree = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
     print(f"  (Claude {modele or 'défaut'} : {entree} tokens lus, {u.get('output_tokens', 0)} écrits)")
@@ -418,6 +425,17 @@ def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom
                            u.get("output_tokens", 0), sortie.get("total_cost_usd", 0))):
         p[i] += v
     return sortie.get("result", "")
+
+
+def noter_quota(evts, sortie):
+    """Part de la limite du compte Claude déjà utilisée (tout le compte : passages et séances à la main), lue avant l'appel,
+    avec le coût de l'appel : le tableau de bord en déduit la part du projet (statut.tuile_quota_claude)."""
+    info = next((v.get("rate_limit_info") or {} for v in evts if v.get("type") == "rate_limit_event"), {})
+    f = info.get("unifiedWindows") or {}
+    cinq, sept = f.get("five_hour") or {}, f.get("seven_day") or {}
+    if None not in (cinq.get("utilization"), cinq.get("resetsAt"), sept.get("utilization"), sept.get("resetsAt")):
+        QUOTA.append((maintenant().isoformat(timespec="seconds"), cinq["utilization"], cinq["resetsAt"], sept["utilization"],
+                      sept["resetsAt"], (sortie or {}).get("total_cost_usd", 0)))
 
 
 def appelant():
@@ -434,13 +452,15 @@ def appelant():
 APPELS = {}
 # les mêmes par jour UTC et prompt : [appels, entrée hors cache, lus du cache, écrits au cache, sortie, coût au tarif API en $]
 PAR_PROMPT = {}
+# un par appel : (heure UTC, part de la fenêtre de 5 h utilisée, sa fin en secondes Unix, idem sur 7 jours, coût de l'appel en $)
+QUOTA = []
 
 
 @atexit.register
 def enregistrer_appels(chemin=None):
     """Ajoute APPELS à la table appels_claude de la base (jamais bloquant : un compteur perdu ne casse rien)."""
     chemin = chemin or DB_PATH
-    if not (APPELS or PAR_PROMPT) or not chemin.exists():
+    if not (APPELS or PAR_PROMPT or QUOTA) or not chemin.exists():
         return
     try:
         con = sqlite3.connect(chemin, timeout=30)
@@ -457,10 +477,15 @@ def enregistrer_appels(chemin=None):
                         " appels = appels + excluded.appels, entree = entree + excluded.entree, cache_lu = cache_lu + excluded.cache_lu,"
                         " cache_ecrit = cache_ecrit + excluded.cache_ecrit, sortie = sortie + excluded.sortie,"
                         " cout_usd = cout_usd + excluded.cout_usd", (jour, nom, *v))
+        con.execute("CREATE TABLE IF NOT EXISTS quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER,"
+                    " cout REAL)")
+        con.executemany("INSERT INTO quota_claude VALUES (?, ?, ?, ?, ?, ?)", QUOTA)
+        con.execute("DELETE FROM quota_claude WHERE heure < ?", ((maintenant() - timedelta(days=14)).isoformat(),))
         con.commit()
         con.close()
         APPELS.clear()
         PAR_PROMPT.clear()
+        QUOTA.clear()
     except sqlite3.Error as err:
         print(f"  ! compteur des appels à Claude non enregistré ({err})")
 

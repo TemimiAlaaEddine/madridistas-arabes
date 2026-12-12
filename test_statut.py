@@ -2,7 +2,7 @@
 import re
 import sqlite3
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import statut as s
@@ -297,6 +297,25 @@ with tempfile.TemporaryDirectory() as tmp:
     assert _t["valeur"] == "4" and "hier à la même heure : 2" in _t["comparaison"] and "35 k tokens lus" in _t["comparaison"], _t
     c11.close()
 assert s.tuile_claude(sqlite3.connect(":memory:"), datetime(2026, 11, 29, 10, 0), datetime(2026, 11, 28, 23, 0))["valeur"] == "0"
+# quota Claude : nuit à Montréal (6-9 h UTC en décembre) = projet seul : +6 % pour 1,20 $, soit 5 % par $ ;
+# dans la fenêtre en cours, le projet a dépensé 2 $ (~10 %) sur 40 % utilisés par tout le compte
+with tempfile.TemporaryDirectory() as tmp:
+    base = Path(tmp) / "a.db"
+    sqlite3.connect(base).close()
+    fin5, fin7 = int(datetime(2026, 12, 12, 17, tzinfo=timezone.utc).timestamp()), int(datetime(2026, 12, 15, tzinfo=timezone.utc).timestamp())
+    nuit5 = int(datetime(2026, 12, 12, 10, tzinfo=timezone.utc).timestamp())
+    commun.QUOTA[:] = [("2026-12-12T06:00:00", 0.02, nuit5, 0.10, fin7, 0.4), ("2026-12-12T07:00:00", 0.04, nuit5, 0.10, fin7, 0.4),
+                       ("2026-12-12T08:00:00", 0.08, nuit5, 0.10, fin7, 0.4), ("2026-12-12T09:00:00", 0.08, nuit5, 0.11, fin7, 0),
+                       ("2026-12-12T13:00:00", 0.30, fin5, 0.15, fin7, 1.5), ("2026-12-12T14:00:00", 0.40, fin5, 0.18, fin7, 0.5)]
+    commun.enregistrer_appels(base)
+    assert not commun.QUOTA
+    c12 = sqlite3.connect(base)
+    _t = s.tuile_quota_claude(c12, datetime(2026, 12, 12, 14, 30))
+    assert _t["valeur"] == "40 % sur 5 h" and "dont le projet : ~10 %" in _t["comparaison"] and "semaine : 18 %" in _t["comparaison"], _t
+    assert _t["repere"] == "normal"
+    assert s.tuile_quota_claude(c12, datetime(2026, 12, 12, 17, 5))["valeur"] == "0 % sur 5 h", "fenêtre remise à zéro"
+    c12.close()
+assert s.tuile_quota_claude(sqlite3.connect(":memory:"), datetime(2026, 12, 12))["valeur"] == "donnée indisponible"
 # téléphone : sections secondaires repliables (dépliées sur ordinateur), lien d'aide qui déplie sa section
 assert html.count('<details class="replie"') == 5 and "details.replie" in s.JS
 assert "matchMedia('(max-width:640px)')" in s.JS

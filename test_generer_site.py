@@ -1465,7 +1465,9 @@ try:
     vus = []
     def repond(cmd, **k):
         vus.append((Path(cmd[cmd.index("--append-system-prompt-file") + 1]).read_text(encoding="utf-8"), k["input"]))
-        return subprocess.CompletedProcess(cmd, 0, json.dumps({"result": "[]", "total_cost_usd": 0.01, "usage": {
+        limite = {"type": "rate_limit_event", "rate_limit_info": {"unifiedWindows": {
+            "five_hour": {"utilization": 0.14, "resetsAt": 1797105600}, "seven_day": {"utilization": 0.02, "resetsAt": 1797688800}}}}
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(limite) + "\n" + json.dumps({"type": "result", "result": "[]", "total_cost_usd": 0.01, "usage": {
             "input_tokens": 2, "cache_read_input_tokens": 9000, "cache_creation_input_tokens": 500, "output_tokens": 40}}), "")
     commun.subprocess.run = repond
     commun.PAR_PROMPT.clear()
@@ -1477,6 +1479,16 @@ try:
     jour = commun.maintenant().strftime("%Y-%m-%d")
     assert commun.PAR_PROMPT[(jour, "test_generer_site.essai_libelle")] == [1, 2, 9000, 500, 40, 0.01], commun.PAR_PROMPT
     assert (jour, "tri") in commun.PAR_PROMPT
+    assert len(commun.QUOTA) == 2 and commun.QUOTA[0][1:] == (0.14, 1797105600, 0.02, 1797688800, 0.01), commun.QUOTA
+    commun.QUOTA.clear()
+    # quota atteint : la vraie cause (texte du résultat) dans l'erreur, pas les compteurs du JSON
+    commun.subprocess.run = lambda cmd, **k: subprocess.CompletedProcess(cmd, 1, json.dumps(
+        {"type": "result", "is_error": True, "usage": {"input_tokens": 0}, "result": "You've hit your limit · resets 2pm"}), "")
+    try:
+        commun.appeler_claude("x")
+        raise AssertionError("ErreurClaude attendue")
+    except commun.ErreurClaude as err:
+        assert "hit your limit" in str(err), err
     commun.PAR_PROMPT.clear()
     commun.APPELS.clear()
 finally:
