@@ -270,7 +270,7 @@ _c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct, _suivi, _m)
 assert [x["etat"] for x in _c["apres"] if x["nom"] == "Conférence d'après-match"] == ["rate"]
 # agenda : direct, coup d'envoi, conférences, analyse, revue du lundi, quota
 _ag = [q for _, q in s.agenda(datetime(2026, 12, 1, 12, 0), _m)]
-assert "Direct du match lancé (Real Sociedad vs Real Madrid)" in _ag and "Coup d'envoi : Real Sociedad vs Real Madrid" in _ag, _ag
+assert "Direct du match lancé" not in _ag and "Coup d'envoi et direct : Real Sociedad vs Real Madrid" in _ag, _ag
 assert "Quota Typefully remis à zéro" not in _ag and len(s.agenda(datetime(2026, 11, 29, 6, 0), [])) == 2, "revue du lundi et quota"
 _html = s.match_html(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m),
                      s.agenda(datetime(2026, 12, 1, 12, 0), _m))

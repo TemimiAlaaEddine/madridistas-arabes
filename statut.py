@@ -1251,7 +1251,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
         detail = ", ".join(f"{compte[c]} {p if compte[c] > 1 else s}" for c, s, p in noms if compte[c])
         pendant.append(etape("ok", "Direct du match", f"{pluriel(len(cles), 'tweet')}" + (f" : {detail}" if detail else "")))
     elif avenir or utc < k + timedelta(minutes=10):  # 1er tweet à la 1re minute : pas de raté (ni d'alerte) avant 10 min
-        pendant.append(etape("avenir", "Direct du match", f"lancé vers {hmm(k - timedelta(minutes=15))}"))
+        pendant.append(etape("avenir", "Direct du match", f"en attente du coup d'envoi ({hmm(k)})"))
     elif utc < k + timedelta(hours=2, minutes=30):  # match encore en cours : le suivi peut repartir
         pendant.append(etape("rate", "Direct du match", "aucun tweet", "Relancer le suivi : les faits déjà passés sont rattrapés, rien ne part deux fois.",
                              bouton=commande("Relancer le suivi du match", "Relancer : match", f"debut: {m['debut']}")))
@@ -1360,8 +1360,7 @@ def agenda(utc, matchs=None, calendrier_club=None):
         k = datetime.fromisoformat(m["debut"])
         if utc < k + timedelta(hours=2, minutes=30) and k - timedelta(hours=72) < fin:
             evts += [(k - timedelta(hours=72), f"Liste des convoqués cherchée ({m['match']})"),
-                     (k - timedelta(minutes=15), f"Direct du match lancé ({m['match']})"),
-                     (k, f"Coup d'envoi : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
+                     (k, f"Coup d'envoi et direct : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
                      (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé à la fin du match"),
                      (k + timedelta(hours=2, minutes=30), "Analyse d'après-match et tweets joueurs (brouillons Typefully)")]
     try:
