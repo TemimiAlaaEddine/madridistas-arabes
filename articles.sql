@@ -290,7 +290,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T14','sonnet',6,78827,21267);
 INSERT INTO "appels_claude" VALUES('2026-12-12T15','sonnet',3,53576,4923);
 INSERT INTO "appels_claude" VALUES('2026-12-12T16','sonnet',7,114863,4473);
 INSERT INTO "appels_claude" VALUES('2026-12-12T17','sonnet',4,81124,12063);
-INSERT INTO "appels_claude" VALUES('2026-12-12T18','sonnet',1,15897,625);
+INSERT INTO "appels_claude" VALUES('2026-12-12T18','sonnet',2,31539,880);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -302,7 +302,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',44,88,185982,461127,11697,1.9802522);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',45,90,190470,472279,11952,2.027863);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',22,44,192993,315377,119152,2.47241530000000064e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
@@ -18373,6 +18373,7 @@ INSERT INTO "decisions" VALUES(1811,'2026-12-12T17:25:35','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1812,'2026-12-12T18:01:16','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/jacobo-ramon-gana-667-sus-duelos-aereos-en-champions-madrid-valora-su-posible-encaje-con-huijsen_347870_102.html','Defensa Central','Jacobo Ramón gana el 66,7% de sus duelos aéreos en Champions: el Madrid valora su posible encaje con Huijsen','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'duo huijsen konaté','12111');
 INSERT INTO "decisions" VALUES(1813,'2026-12-12T18:01:16','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-es-mejor-centrador-liga-lleva-31-centros-buenos-9-mas-segundo_347861_102.html','Defensa Central','Arda Güler es el mejor centrador de la Liga: lleva 31 centros buenos, 9 más que el segundo','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12211');
 INSERT INTO "decisions" VALUES(1814,'2026-12-12T18:01:16','WEEK_MODE','https://defensacentral.com/baloncesto/fichaje-scariolo-por-hapoel-puede-cambiar-futuro-elijah-bryant-relacionado-con-real-madrid_347863_102.html','Defensa Central','El fichaje de Scariolo por el Hapoel puede cambiar el futuro de Elijah Bryant, relacionado con el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1815,'2026-12-12T18:20:52','WEEK_MODE','https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-prend-encore-la-defense-de-vinicius-junior-il-merite-vraiment-le-respect/20247531#at_medium=RSS_feeds','L''Equipe','Mourinho : «Vinicius mérite vraiment le respect»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51284,4 +51285,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8664282941148257925-jt-fo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jacobo-ramon-gana-667-sus-duelos-aereos-en-champions-madrid-valora-su-posible-encaje-con-huijsen_347870_102.html','Jacobo Ramón gana el 66,7% de sus duelos aéreos en Champions: el Madrid valora su posible encaje con Huijsen','2026-12-12T18:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-es-mejor-centrador-liga-lleva-31-centros-buenos-9-mas-segundo_347861_102.html','Arda Güler es el mejor centrador de la Liga: lleva 31 centros buenos, 9 más que el segundo','2026-12-12T18:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/fichaje-scariolo-por-hapoel-puede-cambiar-futuro-elijah-bryant-relacionado-con-real-madrid_347863_102.html','El fichaje de Scariolo por el Hapoel puede cambiar el futuro de Elijah Bryant, relacionado con el Real Madrid','2026-12-12T18:01:16');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-prend-encore-la-defense-de-vinicius-junior-il-merite-vraiment-le-respect/20247531#at_medium=RSS_feeds','Mourinho : «Vinicius mérite vraiment le respect»','2026-12-12T18:20:52');
 COMMIT;
