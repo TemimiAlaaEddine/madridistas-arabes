@@ -356,13 +356,20 @@ def decouper(con, heures=24):
 
 
 def titres_facebook(a):
-    """Titres FR/EN/ES de la publication Facebook ("" pour les articles d'avant les titres traduits)."""
+    """Texte de la publication Facebook, une seule langue : titre français puis la nouvelle racontée (lien bloqué au Canada, le
+    post doit se suffire) ; l'anglais va en commentaire (anglais_facebook). "" pour les articles d'avant les titres traduits.
+    ⚜️ reste en tête : performance.format_post reconnaît les nouvelles automatiques à ce signe."""
     fb = json.loads(a["titres_fb"]) if a["titres_fb"] else {}
-    return "\n".join(f"{d} {fb[k]}" for d, k in (("⚜️", "fr"), ("🇨🇦", "en"), ("🇪🇸", "es")) if fb.get(k))
+    return "\n\n".join(x for x in (f"⚜️ {fb['fr']}" if fb.get("fr") else "", fb.get("resume_fr", "")) if x)
+
+
+def anglais_facebook(fb):
+    """Version anglaise, publiée en commentaire de la Page sous le post ("" sans titre anglais)."""
+    return "\n\n".join(x for x in (f"🇬🇧 {fb['en']}", fb.get("resume_en", "")) if x) if fb.get("en") else ""
 
 
 def post_facebook(a):
-    """Publication Facebook à copier-coller (bouton du site) : titres FR/EN/ES, puis le lien de la source."""
+    """Publication Facebook à copier-coller (bouton du site) : texte français, puis le lien de la source."""
     titres = titres_facebook(a)
     return f"{titres}\n\n{a['lien']}" if titres else a["lien"]
 
@@ -460,8 +467,9 @@ def vers_page(con, heures=24):
         con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
         con.commit()
         noter(con, "Page Facebook")
-        if post and fb_titres.get("conf_en"):
-            commenter(post, f"🇬🇧 {fb_titres.get('en', '')}\n\n{fb_titres['conf_en']}", jeton)
+        anglais = f"🇬🇧 {fb_titres.get('en', '')}\n\n{fb_titres['conf_en']}" if fb_titres.get("conf_en") else anglais_facebook(fb_titres)
+        if post and anglais:
+            commenter(post, anglais, jeton)
         if envoi == "photos" and post and CONFIG.get("facebook_lien_en_commentaire", True):
             commenter_source(post, a, jeton)
         n += 1
@@ -750,9 +758,13 @@ def unes_du_jour(con, utc=None):
                 con.commit()
                 n += 1
             if reste_fb:
-                legende = f"📰 {nom} · la une du {jour.day} {MOIS_FR[jour.month - 1]}\n\n" + "\n\n".join(
-                    "\n".join(f"{d} {t[k]}" for d, k in (("⚜️", "fr"), ("🇨🇦", "en"), ("🇪🇸", "es")) if t.get(k)) for t in titres)
+                # une langue par post : le français en légende, l'anglais en commentaire (l'espagnol est sur l'image)
+                legende = f"📰 {nom} · la une du {jour.day} {MOIS_FR[jour.month - 1]}\n\n" + "\n".join(
+                    f"▪️ {t['fr']}" for t in titres if t.get("fr"))
                 fb = facebook_photo(page, jeton, image, legende)
+                anglais = "\n".join(f"▪️ {t['en']}" for t in titres if t.get("en"))
+                if fb.get("id") and anglais:
+                    commenter(str(fb["id"]), f"🇬🇧 {nom} front page\n\n{anglais}", jeton)
                 con.execute("UPDATE unes SET facebook = ? WHERE jour = ? AND journal = ?", (str(fb.get("id", "ok")), *cle))
                 con.commit()
                 n += 1

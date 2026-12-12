@@ -200,7 +200,7 @@ with tempfile.TemporaryDirectory() as tmp:
         con.commit()
         assert t.vers_page(con) == 0
         g.enregistrer([{"id": 1, "section": "actus", "titre": "خ", "texte": "ن",
-                        "titres_fb": {"fr": "Titre", "en": "Title", "es": "Título"}}],
+                        "titres_fb": {"fr": "Titre", "en": "Title", "resume_fr": "La nouvelle.", "resume_en": "The news."}}],
                       [{"lien": "https://ex.com/fb", "titre": "T2", "auteur": "", "source": "AS", "pays": "es"}], db)
         assert t.vers_page(con) == 1 and t.vers_page(con) == 0
         # la Page ne reçoit que les nouvelles : ni opinion, ni composition probable
@@ -239,10 +239,12 @@ with tempfile.TemporaryDirectory() as tmp:
         t.CONFIG.pop("facebook_page_token")
     envoi = urllib.parse.parse_qs(appels[0][1])
     assert appels[0][0].endswith("/42/photos") and envoi["url"] == ["https://ex.com/photo.jpg"] and "link" not in envoi
-    assert envoi["caption"][0].startswith("⚜️ Titre") and envoi["caption"][0].endswith("Source : AS")
+    # une seule langue : le français raconte la nouvelle (lien bloqué au Canada), l'anglais en commentaire, plus d'espagnol
+    assert envoi["caption"] == ["⚜️ Titre\n\nLa nouvelle.\n\nSource : AS"]
+    assert appels[1][0].endswith("/42_9/comments") and urllib.parse.parse_qs(appels[1][1])["message"] == ["🇬🇧 Title\n\nThe news."]
     # puis le lien de la source en commentaire de la Page, sous le post
-    commentaire = urllib.parse.parse_qs(appels[1][1])
-    assert len(appels) == 2 and appels[1][0].endswith("/42_9/comments")
+    commentaire = urllib.parse.parse_qs(appels[2][1])
+    assert len(appels) == 3 and appels[2][0].endswith("/42_9/comments")
     assert commentaire["message"] == ["🔗 Source : AS\nhttps://ex.com/fb"]
     assert con.execute("SELECT post FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE a.lien = 'https://ex.com/fb'").fetchone()[0] == "42_9"
     # image refusée par Facebook (324, 28 nov. : adresse HLN coupée, Page bloquée 5 h) : l'article part sans photo, la file continue
@@ -265,7 +267,7 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         t.urllib.request.urlopen = vrai_urlopen
         t.CONFIG.pop("facebook_page_token")
-    assert [u.rsplit("/", 1)[-1] for u, _ in appels] == ["photos", "feed", "feed"]
+    assert [u.rsplit("/", 1)[-1] for u, _ in appels if not u.endswith("/comments")] == ["photos", "feed", "feed"]
     assert "link=https%3A%2F%2Fex.com%2Fimg-ko" in appels[1][1]
     # 6 déc. : photo trop lourde (1366046, Page bloquée 10 h) traitée pareil ; un jeton expiré, lui, n'est pas une image refusée
     assert t.image_refusee('{"error":{"code":100,"error_subcode":1366046,"error_user_title":"Fichiers illisibles"}}')
@@ -502,8 +504,9 @@ _tw = t.tweets_une("📰 غلاف ماركا | الجمعة 20 نوفمبر\n\n"
 assert len(_tw) == 2 and all(t.longueur(x) <= t.LIMITE_LONG for x in _tw) and sum(x.count("▪️") for x in _tw) == 4
 assert _tw[0].startswith("📰") and _tw[0].endswith("#ريال_مدريد") and not _tw[1].endswith("#ريال_مدريد")
 assert t.tweets_une("E\n\n", ["▪️ a"]) == ["E\n\n▪️ a\n\n#ريال_مدريد"]
-assert len(fb) == 1 and fb[0][0].endswith("/photos") and 'name="source"; filename="une-marca.jpg"' in fb[0][1]  # image envoyée en fichier
-assert "📰 Marca · la une du 17 novembre" in fb[0][1] and "🇪🇸 Hasta Zidane" in fb[0][1]
+assert len(fb) == 2 and fb[0][0].endswith("/photos") and 'name="source"; filename="une-marca.jpg"' in fb[0][1]  # image envoyée en fichier
+assert "📰 Marca · la une du 17 novembre\n\n▪️ Même Zidane" in fb[0][1] and "Hasta" not in fb[0][1] and "Even" not in fb[0][1]
+assert fb[1][0].endswith("/5/comments") and "Even Zidane" in urllib.parse.unquote_plus(fb[1][1])  # l'anglais en commentaire
 con.close()
 # frontpages.com : grande image de la une du jour, adresse cachée en base64 ; encore la une de la veille : None
 _fp = '<img id="giornale-img" alt="Cover Marca 20/11/2026"><script>var u=atob(\'L2cvMjAyNi8xMS8xOS9tYXJjYS0yMzM3MDl5MXc1eHQxLndlYnA=\');</script>'
