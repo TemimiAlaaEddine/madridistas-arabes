@@ -381,8 +381,8 @@ try:
     t.reglage = lambda cle: "k"
     t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1
     try:
-        _s = session(1)
-        c.maintenant = lambda: datetime(2026, 12, 8, 18, 20)  # réponse publiée à 18:11 : direct en cours
+        _s = session(1, fini=False)
+        c.maintenant = lambda: datetime(2026, 12, 8, 18, 20)  # réponse publiée à 18:11, tweet de fin pas parti : direct en cours
         _s["reponses"][0]["tweet"] = "🎙️ مؤتمر مورينيو | «r0»"
         c.ETAT.write_text(json.dumps([_s]), encoding="utf-8")
         t.vers_typefully(con, {}, None)
@@ -390,7 +390,9 @@ try:
         assert st[1] == st[6] == ("sans", "bloqué : conférence : publiée par le direct"), (st[1], st[6])
         assert st[2][0] is None and st[4] == (None, "a_envoyer"), "nouvelle et adversaire retenus, jamais écartés"
         assert st[3][0] == "1" and st[5][0] == "1", "après-match (zone mixte) et récapitulatif partent"
-        c.maintenant = lambda: datetime(2026, 12, 8, 18, 40)  # 29 min après la dernière réponse
+        c.maintenant = lambda: datetime(2026, 12, 8, 18, 40)  # tweet de fin parti : session finie
+        _s["fini"] = True
+        c.ETAT.write_text(json.dumps([_s]), encoding="utf-8")
         t.vers_typefully(con, {}, None)
         assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 3, 4, 5, 7}, "parties après"
     finally:

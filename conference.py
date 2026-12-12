@@ -226,13 +226,12 @@ def session_recente(utc=None):
 
 
 def en_direct(utc=None):
-    """Une réponse de conférence est-elle partie il y a moins de 20 min ? Le passage principal retient alors les autres
-    nouvelles, pour ne pas les intercaler au milieu de la conférence."""
+    """La conférence est-elle en cours : une session a publié et son tweet de fin n'est pas parti (session pas finie) ? Le
+    passage principal retient alors les autres nouvelles, pour ne pas les intercaler au milieu de la conférence. Run annulé :
+    le finally de suivre finit la session ; run tué net : LIMITE, la durée maximale du job, borne l'attente."""
     utc = utc or maintenant()
-    # 12 déc. : tant que la session qui a publié tourne (tweet de fin pas parti), même au-delà de 20 min
-    return any(utc - datetime.fromisoformat(r["publiee"]) < SILENCE for s in lire_etat()[-5:] for r in s.get("reponses", [])
-               if r.get("publiee")) or any(s.get("reponses") and not s.get("fini") and utc - datetime.fromisoformat(s["debut"]) < LIMITE
-                                           for s in lire_etat()[-5:])
+    return any(s.get("reponses") and not s.get("fini") and utc - datetime.fromisoformat(s["debut"]) < LIMITE
+               for s in lire_etat()[-5:])
 
 
 def orateurs_couverts(utc=None):
