@@ -295,7 +295,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T19','sonnet',3,48171,918);
 INSERT INTO "appels_claude" VALUES('2026-12-12T20','sonnet',3,55842,3831);
 INSERT INTO "appels_claude" VALUES('2026-12-12T21','sonnet',3,65270,9621);
 INSERT INTO "appels_claude" VALUES('2026-12-12T22','sonnet',8,130174,5523);
-INSERT INTO "appels_claude" VALUES('2026-12-12T23','sonnet',3,30326,2146);
+INSERT INTO "appels_claude" VALUES('2026-12-12T23','sonnet',4,42562,2751);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -312,7 +312,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',27,54,228884,402143
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',3,6,3342,7891,27,0.0321802);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,2393,65,0.0102918);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',1,4,6434,5670,659,2.99213999999999973e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19844,6 +19844,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1dcd87cc218f1d976e2c92','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1dcfcccc218f1d976ef712','https://twitter.com/ElMadridistAlaa/status/2131884520987054487','2026-12-12T22:50:53');
 INSERT INTO "liens_x" VALUES('buffer:6b1dd2495764005428432420','https://twitter.com/ElMadridistAlaa/status/2131887190158291016','2026-12-12T23:01:30');
 INSERT INTO "liens_x" VALUES('buffer:6b1dd251bee0e9daaea8ba59','https://twitter.com/ElMadridistAlaa/status/2131887223393951960','2026-12-12T23:01:38');
+INSERT INTO "liens_x" VALUES('buffer:6b1dd48e2efac0defce3401a','https://twitter.com/ElMadridistAlaa/status/2131889630987383019','2026-12-12T23:11:12');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -47310,6 +47311,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-12T22:50:51',0.07,1797123600,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:20',0.08,1797123600,0.07,1797688800,0.0493552);
 INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:28',0.08,1797123600,0.07,1797688800,0.0404682);
 INSERT INTO "quota_claude" VALUES('2026-12-12T23:01:36',0.08,1797123600,0.07,1797688800,2.43181999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-12T23:11:07',0.09,1797123600,0.07,1797688800,0.0272258);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -47451,7 +47453,7 @@ INSERT INTO "unes" VALUES('2026-12-11','as','[{"es": "ASOMBRO EN EUROPA: El Madr
 INSERT INTO "unes" VALUES('2026-12-12','marca','[{"es": "EL MEJOR MOU – Su porcentaje de victorias, superior a grandes mitos del club • Sólo Pellegrini le mejora, pero apenas estuvo una temporada", "ar": "الأفضل، مو – نسبة انتصاراته تتفوق على كبار أساطير النادي • بيليغريني وحده يتفوق عليه، لكنه لم يبقَ سوى موسم واحد تقريباً", "fr": "LE MEILLEUR, MOU – Son pourcentage de victoires est supérieur à celui des grands mythes du club • Seul Pellegrini fait mieux, mais il n''est resté qu''une saison à peine", "en": "THE BEST, MOU – His win percentage is higher than that of the club''s great legends • Only Pellegrini does better, but he barely lasted one season"}, {"es": "SIENTA LA BASE DE UN MADRID GANADOR TRAS SU PARTIDO 200", "ar": "يضع أسس ريال مدريد فائز بعد مباراته رقم 200", "fr": "IL POSE LES BASES D''UN MADRID GAGNANT APRÈS SON 200E MATCH", "en": "HE LAYS THE FOUNDATIONS OF A WINNING MADRID AFTER HIS 200TH GAME"}]','buffer:6b1c7c188f298016c6682536','122122160403544862');
 INSERT INTO "unes" VALUES('2026-12-12','as','[{"es": "GALÁCTICO DIOMANDE — El marfileño demuestra que está a la altura de su precio. Lleva cinco goles y seis asistencias y figura en el top 10 de la Liga en siete registros ofensivos. Es el segundo que más recupera tras pérdida en el Madrid", "ar": "غالاكتيكو يان ديوماندي — الإيفواري يثبت أنه على قدر ثمنه. سجّل خمسة أهداف وقدّم ست تمريرات حاسمة، ويظهر ضمن أفضل عشرة لاعبين في الدوري في سبعة مؤشرات هجومية. وهو ثاني أكثر لاعبي ريال مدريد استعادةً للكرة بعد فقدانها", "fr": "GALACTIQUE DIOMANDE — L''Ivoirien prouve qu''il est à la hauteur de son prix. Il compte cinq buts et six passes décisives et figure dans le top 10 de la Liga dans sept statistiques offensives. C''est le deuxième joueur du Real Madrid qui récupère le plus de ballons après une perte de balle", "en": "GALACTIC DIOMANDE — The Ivorian shows he lives up to his price tag. He has five goals and six assists and ranks in the top 10 of La Liga in seven attacking metrics. He is the second player at Real Madrid who wins the ball back most often after losing it"}]','buffer:6b1c8a0d22c25a30de462e28','122122167771544862');
 INSERT INTO "unes" VALUES('2026-12-13','marca','[{"es": "«Vini, es hora de volar» (Real Madrid-Osasuna, 21.00). El entorno del brasileño le aconseja que ha llegado el momento de cambiar de aires", "ar": "«فيني، حان وقت التحليق». المقربون من البرازيلي ينصحونه بأن الوقت قد حان لتغيير الأجواء (ريال مدريد - أوساسونا، الساعة 21:00). فينيسيوس", "fr": "« Vini, il est temps de s''envoler » (Real Madrid-Osasuna, 21h00). L''entourage du Brésilien lui conseille que le moment est venu de changer d''air", "en": "\"Vini, it''s time to fly\" (Real Madrid-Osasuna, 21:00). The Brazilian''s entourage advises him that the time has come for a change of scenery"}]','buffer:6b1dcd87cc218f1d976e2c92','122122482021544862');
-INSERT INTO "unes" VALUES('2026-12-13','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-13','as','[{"es": "\"VINICIUS MERECE RESPETO\" – Mourinho trata de tranquilizar al Bernabéu en el regreso del brasileño a la titularidad", "ar": "\"فينيسيوس يستحق الاحترام\" – مورينيو يحاول تهدئة البرنابيو مع عودة البرازيلي إلى التشكيلة الأساسية", "fr": "« Vinicius mérite le respect » – Mourinho tente de calmer le Bernabéu avant le retour du Brésilien dans le onze de départ", "en": "\"Vinicius deserves respect\" – Mourinho tries to calm the Bernabéu as the Brazilian returns to the starting lineup"}]','buffer:6b1dd48e2efac0defce3401a','122122493739544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
