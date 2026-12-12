@@ -283,7 +283,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T06','sonnet',3,50230,1168);
 INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
-INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',4,65777,1741);
+INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',6,101611,2029);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -295,8 +295,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',19,38,77612,191294,5248,8.25493200000000149e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',10,20,80087,147522,59006,1.1881967);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',20,40,82100,201391,5441,8.68264000000000146e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',11,22,91246,157608,59101,1.23061059999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18230,6 +18230,7 @@ INSERT INTO "decisions" VALUES(1770,'2026-12-12T10:05:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1771,'2026-12-12T10:05:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/12/mourinho-respalda-a-gimenez-por-ensalzar-al-real-madrid-ha-dicho-simplemente-la-verdad-cadena-ser/','Cadena SER','Mourinho respalda a Giménez por ensalzar al Real Madrid: "Ha dicho simplemente la verdad"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1772,'2026-12-12T10:15:53','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/vinicius-examen-bernabeu.html','Marca','Vinicius, a examen en el Bernabéu','opinion',1,0,2,1,1,2,'PUBLISH','opinion notée 5/10','garde',5,'vinicius sur le banc','11021');
 INSERT INTO "decisions" VALUES(1773,'2026-12-12T10:15:53','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/12/asencio-unica-ausencia-entrenamiento.html','Marca','Asencio, única ausencia en el entrenamiento','info',1,0,1,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(1774,'2026-12-12T10:20:49','WEEK_MODE','https://as.com/futbol/videos/senorio-de-mourinho-la-razon-por-la-que-se-posiciona-totalmente-en-contra-de-traer-arbitros-extranjeros-a-pitar-en-laliga-f202612-v/','AS','Señorío de Mourinho: la razón por la que se posiciona totalmente en contra de traer árbitros extranjeros a pitar en LaLiga','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50880,4 +50881,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a2682033360945940996-les-e
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/12/mourinho-respalda-a-gimenez-por-ensalzar-al-real-madrid-ha-dicho-simplemente-la-verdad-cadena-ser/','Mourinho respalda a Giménez por ensalzar al Real Madrid: "Ha dicho simplemente la verdad"','2026-12-12T10:05:39');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/vinicius-examen-bernabeu.html','Vinicius, a examen en el Bernabéu','2026-12-12T10:15:53');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/12/asencio-unica-ausencia-entrenamiento.html','Asencio, única ausencia en el entrenamiento','2026-12-12T10:15:57');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/senorio-de-mourinho-la-razon-por-la-que-se-posiciona-totalmente-en-contra-de-traer-arbitros-extranjeros-a-pitar-en-laliga-f202612-v/','Señorío de Mourinho: la razón por la que se posiciona totalmente en contra de traer árbitros extranjeros a pitar en LaLiga','2026-12-12T10:20:51');
 COMMIT;
