@@ -284,7 +284,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T07','sonnet',3,49954,3149);
 INSERT INTO "appels_claude" VALUES('2026-12-12T08','sonnet',5,80807,17435);
 INSERT INTO "appels_claude" VALUES('2026-12-12T09','sonnet',6,103838,22511);
 INSERT INTO "appels_claude" VALUES('2026-12-12T10','sonnet',11,181367,3251);
-INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',3,54216,9339);
+INSERT INTO "appels_claude" VALUES('2026-12-12T11','sonnet',4,69049,9343);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -296,7 +296,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-11','redaction',29,58,250104,332726
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.meme_nouvelle',4,8,4000,12482,36,0.050704);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.unes_du_jour',2,8,13452,9076,1142,4.90851999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-11','threads.regroupement',2,4,2684,12573,3419,0.0847584);
-INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',26,52,109028,262479,6667,1.12759280000000017e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-12','tri',27,54,113516,272822,6671,1.1694576);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','redaction',13,26,113564,181230,68436,1.4206884);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.meme_nouvelle',1,2,658,3099,9,0.0125558);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18254,6 +18254,7 @@ INSERT INTO "decisions" VALUES(1779,'2026-12-12T10:35:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(1780,'2026-12-12T10:45:48','WEEK_MODE','https://www.footmercato.net/a6193419014649435719-real-madrid-nouveau-coup-dur-pour-raul-asencio','Foot Mercato','Real Madrid : nouveau coup dur pour Raúl Asencio',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1781,'2026-12-12T11:01:10','WEEK_MODE','https://www.relevo.com/futbol/el-mercado-de-los-agentes-libres-fichar-sin-pagar-traspaso.html','Relevo','Agentes libres: cómo se ficha a una estrella sin pagar traspaso y por qué todo empieza en enero',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1782,'2026-12-12T11:15:50','WEEK_MODE','https://www.vi.nl/nieuws/mourinho-wijst-buitenlandse-scheidsrechters-af-maar-hekelt-opvallende-cijfers','Voetbal International','Mourinho wijst buitenlandse scheidsrechters af, maar hekelt opvallende cijfers',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1783,'2026-12-12T11:35:32','WEEK_MODE','https://www.footmercato.net/a6797877739816304917-kevin-trapp-et-laccueil-muscle-de-zlatan-ibrahimovic-au-psg','Foot Mercato','Kevin Trapp et l’accueil musclé de Zlatan Ibrahimović au PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50959,4 +50960,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-divisio
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6193419014649435719-real-madrid-nouveau-coup-dur-pour-raul-asencio','Real Madrid : nouveau coup dur pour Raúl Asencio','2026-12-12T10:45:48');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/el-mercado-de-los-agentes-libres-fichar-sin-pagar-traspaso.html','Agentes libres: cómo se ficha a una estrella sin pagar traspaso y por qué todo empieza en enero','2026-12-12T11:01:10');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-wijst-buitenlandse-scheidsrechters-af-maar-hekelt-opvallende-cijfers','Mourinho wijst buitenlandse scheidsrechters af, maar hekelt opvallende cijfers','2026-12-12T11:15:50');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6797877739816304917-kevin-trapp-et-laccueil-muscle-de-zlatan-ibrahimovic-au-psg','Kevin Trapp et l’accueil musclé de Zlatan Ibrahimović au PSG','2026-12-12T11:35:32');
 COMMIT;
