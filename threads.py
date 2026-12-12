@@ -1033,6 +1033,8 @@ def medias_thread(t, couvertures, dossier_couv):
     medias = [m for m in medias if m]
     if "?joueur#" in ((t["lien"] if "lien" in t.keys() else "") or ""):  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
         return medias
+    if est_compo((t["tweet"] if "tweet" in t.keys() else "") or ""):  # composition probable : son image, sinon le onze en texte seul (12 déc.)
+        return medias
     couv = couvertures.get(t["article_id"])
     if not medias and not couv:  # pas de couverture d'avance pour un article avec image : faite à la demande
         from couvertures import generer_couvertures
@@ -1175,9 +1177,9 @@ def vers_typefully(con, couvertures, dossier_couv):
             urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
             # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (liste et onze avec leur carte maison aussi, sur le disque ; sauf tirage et liste ou onze sans carte, interview
-            # tirée d'un direct, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
+            # tirée d'un direct, composition probable sans image, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
             if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or tirage or ((est_liste(tweet) or est_onze(tweet)) and not carte) or categorie in ("declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+                    urls or tirage or ((est_liste(tweet) or est_onze(tweet)) and not carte) or categorie in ("compo", "declaration", "conference") or "?joueur#" in (t["lien"] or "")):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])

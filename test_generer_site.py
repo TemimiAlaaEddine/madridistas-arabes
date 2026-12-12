@@ -1715,6 +1715,10 @@ with tempfile.TemporaryDirectory() as _tmp:
                 _ligne = {"article_id": 7, "galerie": "[]", "lien": f"{_as_url}?joueur#b"}
                 assert t.medias_thread({**_ligne, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "ni photo ni couverture"
                 assert t.medias_thread({**_ligne, "image": "https://img.as/p.jpg"}, {}, Path(_tmp)) == ["media-a.jpg"]
+                # composition probable sans image (Marca, 12 déc.) : le onze en texte seul, jamais la couverture
+                _compo = {**_ligne, "lien": "https://www.marca.com/x.html", "tweet": "التشكيلة المتوقعة لريال مدريد\n\n🧤 كورتوا"}
+                assert t.medias_thread({**_compo, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "compo : pas de couverture"
+                assert t.medias_thread({**_compo, "image": "https://m.es/xi.png"}, {}, Path(_tmp)) == ["media-a.jpg"]
             finally:
                 t.telecharger_image, t.typefully_image = _vrais_img
         finally:
