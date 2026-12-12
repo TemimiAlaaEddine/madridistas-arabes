@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 144
+Dernier fait relu : 147
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -19,7 +19,7 @@ Dernier fait relu : 144
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
 - Novembre 2026 : Mourinho refuse publiquement un départ d'Endrick en janvier (« qu'ils oublient », « qui le veut devra se battre avec moi », TNT Sports). Sources : Trivela (Pedro Ramos), Marca (Joel del Río).
 - 2026-11-13 : Rodrygo, blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars. Mourinho n'attend pas son retour en Liga avant la fin de 2026 (2026-12-01). Le 11 décembre 2026, Rodrygo a repris l'essentiel d'un entraînement collectif, 283 jours après sa blessure. Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon), Defensa Central (Borja Díaz), AS (Sergio López) pour la blessure du 2 mars, AS (Marco Ruiz, Tomás Roncero) pour la reprise de l'entraînement collectif.
-- 2026-11-13 : Asencio, atteint d'une fracture de stress au tibia droit, a été opéré le 1er octobre selon Marca (JOEL DEL RÍO) ; AS (Sergio López) parle d'une fissure du tibia droit, avec une opération le 1er octobre 2026 et deux à trois mois d'absence ; Defensa Central (Carlos Higueras Carrasco, 2026-11-25) date l'opération de septembre 2026 et précise qu'il n'a pas encore joué cette saison. Le 11 décembre 2026, Marca (J. L. CALDERÓN) indique qu'il ne reviendra qu'en janvier à cause d'une périostite tibiale. Sources : Marca (JOEL DEL RÍO, J. L. CALDERÓN), AS (Sergio López), Defensa Central (Carlos Higueras Carrasco).
+- 2026-11-13 : Asencio, atteint d'une fracture de stress au tibia droit, a été opéré le 1er octobre selon Marca (JOEL DEL RÍO) ; AS (Sergio López) parle d'une fissure du tibia droit, avec une opération le 1er octobre 2026 et deux à trois mois d'absence ; Defensa Central (Carlos Higueras Carrasco, 2026-11-25) date l'opération de septembre 2026 et précise qu'il n'a pas encore joué cette saison. Le 11 décembre 2026, Marca (J. L. CALDERÓN) indique qu'il ne reviendra qu'en janvier à cause d'une périostite tibiale. Le 12 décembre 2026, AS (Tomás Roncero) annonce qu'il reprend l'entraînement collectif la semaine du 14 décembre, un mois avant le délai de quatre mois prévu. Sources : Marca (JOEL DEL RÍO, J. L. CALDERÓN), AS (Sergio López, Tomás Roncero), Defensa Central (Carlos Higueras Carrasco).
 - 2026-11-13 : Thiago Pitarch a fait ses débuts avec l'Espagne U21 lors de la victoire 2-0 contre le Japon, avec Espi également entré en jeu. Source : Managing Madrid (Hridyam Arora).
 - 2026-11-15 : Latif Issman, milieu de l'UD Logroñés, a signé avec le Real Madrid en novembre 2026 et rejoindra le Castilla l'été prochain. Source : Marca (NACHO LABARGA).
 - 2026-11-15 : Jude Bellingham a été élu joueur de l'année de la sélection anglaise 2025-2026, pour la deuxième fois consécutive. Sources : AS (Pablo Montaño, Fernando S. Tavero), Marca (ALBERTO RUBIO).
@@ -44,7 +44,7 @@ Dernier fait relu : 144
 - 2026-11-28 : Thibaut Courtois a disputé son 350e match avec le Real Madrid contre le PSV, devenant le troisième gardien le plus utilisé de l'histoire du club. Source : HLN (Stephan Keygnaert).
 - 2026-12-02 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Le 1er décembre 2026 (match contre la Real Sociedad), il a dirigé son 198e match (145 victoires, 28 nuls, 25 défaites) et devient le 5e entraîneur le plus utilisé du club. Le 9 décembre 2026, contre Arsenal en Ligue des champions, il a dirigé son 200e match : 146 victoires, 29 nuls, 25 défaites, avec une moyenne de 2,32 points par match. Source : Real Madrid CF (site officiel) ; Defensa Central (Nano Antón) pour la moyenne de 2,32 points par match.
 - 2026-11-30 : Mbappé a reçu le trophée Pichichi de Marca pour la saison 2025-26 : 25 buts en Liga, devant Muriqi (23) et Budimir (17). Source : Foot Mercato.
-- 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Source : Defensa Central.
+- 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Il est aussi revenu à l'entraînement collectif fin novembre 2026, après une absence depuis avril. Sources : Defensa Central ; AS (Tomás Roncero) pour le retour à l'entraînement collectif.
 - 2026-11-29 : Bellingham est suspendu pour le match contre la Real Sociedad (2 décembre 2026), après son expulsion (second jaune) contre l'Alavés. Source : Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Arda Güler a marqué sur coup franc direct contre la Real Sociedad (0-3 à Saint-Sébastien), mettant fin à 129 matchs de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, à Séville, le 27 mai). Sources : Marca (JOEL DEL RÍO), Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club. Source : Defensa Central (Alexis Rodríguez).
@@ -53,6 +53,7 @@ Dernier fait relu : 144
 - 2026-12-10 : Depuis l'arrivée de Mourinho, Bellingham évolue davantage en numéro 10 et compte 13 buts impliqués en 21 matchs (décembre 2026). Source : Foot Mercato (Sasha Nahon).
 - 2026-12-09 : Mbappé a marqué après 87 secondes à l'Emirates, le but le plus rapide d'un visiteur à Arsenal en Ligue des champions. Source : AS (Sergio López).
 - 2026-12-11 : Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid. Source : Foot Mercato (Hanif Ben Berkane).
+- 2026-12-12 : Courtois a prolongé son contrat avec le Real Madrid jusqu'en 2028 (il expirait en 2027). Source : Defensa Central (Lucas Cárdenas).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
