@@ -18690,6 +18690,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-12T17:42:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-12T18:22:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-12T20:01:34');
 INSERT INTO "heures_opinions" VALUES('2026-12-12T21:02:11');
+INSERT INTO "heures_opinions" VALUES('2026-12-12T21:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -47247,7 +47248,7 @@ INSERT INTO "posts" VALUES(1548,'🔄 ميركاتو | أليكسيس رودري
 
 ويتابع النادي لاعبيه الذين خرجوا من الأكاديمية في فالديبيباس، ولذلك من الطبيعي أن تراقب الإدارة مستوى جاكوبو وتطوره.
 
-#جاكوبو_رامون #ريال_مدريد',NULL,'a_envoyer','2026-12-12T21:02:11',NULL,NULL);
+#جاكوبو_رامون #ريال_مدريد',NULL,'file','2026-12-12T21:02:11','12622183','2026-12-12T21:45:51');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
