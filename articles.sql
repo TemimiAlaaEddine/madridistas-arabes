@@ -299,7 +299,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-12T23','sonnet',5,58927,2849);
 INSERT INTO "appels_claude" VALUES('2026-12-13T00','sonnet',3,26794,335);
 INSERT INTO "appels_claude" VALUES('2026-12-13T04','sonnet',2,32340,4654);
 INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
-INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',1,12318,436);
+INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',3,46523,1158);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -318,9 +318,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',5,10,19266,41331,1126,1.78530599999999983e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',6,12,23918,48902,1340,0.2114238);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',2,4,12183,30532,12838,0.2517343);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',3,6,12841,51852,13346,0.3421641);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18469,6 +18469,7 @@ INSERT INTO "decisions" VALUES(1837,'2026-12-13T05:20:49','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1838,'2026-12-13T05:20:49','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/jorge-picon-apunta-merito-mourinho-en-rehabilitacion-cuatro-futbolistas-madrid_347873_102.html','Defensa Central','Jorge Picón apunta al mérito de Mourinho en la rehabilitación de cuatro futbolistas del Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid offensif mourinho','21111');
 INSERT INTO "decisions" VALUES(1839,'2026-12-13T06:01:16','PRE_MATCH_24H','https://defensacentral.com/actualidad/diomande-es-11-mas-efectivo-lamine-yamal-hora-regatear-45-regates-por-partido_347877_102.html','Defensa Central','Diomande es un 11% más efectivo que Lamine Yamal a la hora de regatear: 4,5 regates por partido','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'diomande intensité faltas','12211');
 INSERT INTO "decisions" VALUES(1840,'2026-12-13T06:01:16','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-osasuna-mourinho-apuesta-por-vinicius-camavinga-bernardo-silva_347875_102.html','Defensa Central','Posible alineación del Madrid contra el Osasuna: Mourinho apuesta por Vinicius, Camavinga y Bernardo Silva',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1841,'2026-12-13T06:31:01','PRE_MATCH_24H','https://as.com/futbol/ramis-coincidi-con-jugadores-muy-importantes-para-la-historia-del-madrid-f202612-n/','AS','Ramis: “Coincidí con jugadores muy importantes para la historia del Madrid”','conference',1,1,1,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47414,6 +47415,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T05:02:13',0.01,1797154800,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T05:02:22',0.03,1797154800,0.07,1797688800,0.0104798);
 INSERT INTO "quota_claude" VALUES('2026-12-13T05:20:49',0.03,1797154800,0.07,1797688800,0.0343532);
 INSERT INTO "quota_claude" VALUES('2026-12-13T06:01:16',0.03,1797154800,0.07,1797688800,0.0354852);
+INSERT INTO "quota_claude" VALUES('2026-12-13T06:31:01',0.03,1797154800,0.07,1797688800,0.0328932);
+INSERT INTO "quota_claude" VALUES('2026-12-13T06:31:08',0.03,1797154800,0.07,1797688800,9.04297999999999907e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51576,4 +51579,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-es-fu
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jorge-picon-apunta-merito-mourinho-en-rehabilitacion-cuatro-futbolistas-madrid_347873_102.html','Jorge Picón apunta al mérito de Mourinho en la rehabilitación de cuatro futbolistas del Madrid','2026-12-13T05:20:49');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/diomande-es-11-mas-efectivo-lamine-yamal-hora-regatear-45-regates-por-partido_347877_102.html','Diomande es un 11% más efectivo que Lamine Yamal a la hora de regatear: 4,5 regates por partido','2026-12-13T06:01:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/posible-alineacion-madrid-contra-osasuna-mourinho-apuesta-por-vinicius-camavinga-bernardo-silva_347875_102.html','Posible alineación del Madrid contra el Osasuna: Mourinho apuesta por Vinicius, Camavinga y Bernardo Silva','2026-12-13T06:01:16');
+INSERT INTO "vus" VALUES('https://as.com/futbol/ramis-coincidi-con-jugadores-muy-importantes-para-la-historia-del-madrid-f202612-n/','Ramis: “Coincidí con jugadores muy importantes para la historia del Madrid”','2026-12-13T06:31:01');
 COMMIT;
