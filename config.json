@@ -464,7 +464,7 @@
   "typefully_reserve": 50,
   "plafond_opinions": {"WEEK_MODE": 20, "POST_MATCH_24H": 22, "PRE_MATCH_24H": 20},
   "plafond_jour_match": {"apres": 8},
-  "fenetre_avant_match_heures": 3,
+  "fenetre_avant_match_heures": 2,
   "seuil_opinion": 4,
   "sources_couverture": ["La Galerna"],
   "niveaux_sources": {
