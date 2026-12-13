@@ -1187,6 +1187,18 @@ def envois_adversaire(con, m, debut, fin):
     return [(datetime.fromisoformat(r[0]), r[1]) for r in lignes(con, sql, rubrique, iso(debut), iso(fin)) if r[3] or garde(r[2], r[4])]
 
 
+def etape_adversaire(con, m, debut, fin):
+    """Étape « Déclarations de l'adversaire » : tweets envoyés, sinon « aucune trouvée » ou combien la rédaction en a écarté."""
+    from selection import ECARTE_REDACTION
+    if adv := envois_adversaire(con, m, debut, fin):
+        return etape("ok", "Déclarations de l'adversaire", pluriel(len(adv), "tweet"))
+    motifs = [r[0].split(ECARTE_REDACTION, 1)[1] for r in lignes(
+        con, "SELECT motif FROM decisions WHERE motif LIKE '%déclaration de l''adversaire%' AND motif LIKE ? AND date >= ? AND date < ?",
+        f"%{ECARTE_REDACTION}%", iso(debut), iso(fin))]
+    return etape("sans", "Déclarations de l'adversaire",
+                 f"aucune publiée, {pluriel(len(motifs), 'écartée')} à la rédaction ({' ; '.join(motifs)})" if motifs else "aucune trouvée")
+
+
 def rubrique_adversaire(m):
     """« %marca.com/futbol/alaves/% » : articles de la rubrique de l'adversaire chez Marca (generer_site.declarations_adversaire),
     d'après le flux Marca trouvé par la revue du lundi (matchs.json), sinon le nom du club."""
@@ -1237,8 +1249,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                        lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
     avant.append(etat_av)
     avant.append(recap_etape(con, "Récapitulatif d'avant-match", k - timedelta(hours=48), k, None, "avenir" if avenir else "sans"))
-    adv = envois_adversaire(con, m, k - timedelta(hours=48), k)
-    avant.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
+    avant.append(etape_adversaire(con, m, k - timedelta(hours=48), k))
 
     pendant = []
     d = direct.get(m["debut"]) or {}
@@ -1287,8 +1298,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     apres.append(recap)
     joueurs = envois(con, "💬", k, k + timedelta(hours=26))
     apres.append(etape("ok" if joueurs else "sans", "Déclarations des joueurs", pluriel(len(joueurs), "tweet") if joueurs else "aucune"))
-    adv = envois_adversaire(con, m, k, k + timedelta(hours=26))
-    apres.append(etape("ok" if adv else "sans", "Déclarations de l'adversaire", pluriel(len(adv), "tweet") if adv else "aucune"))
+    apres.append(etape_adversaire(con, m, k, k + timedelta(hours=26)))
     cle = f"{m['match']} | {m['debut'][:10]}"
     s = suivi.get(cle) or {}
     analyse = k + timedelta(hours=2, minutes=30)

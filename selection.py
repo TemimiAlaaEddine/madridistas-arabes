@@ -314,6 +314,26 @@ def reprises(con):
     return [{**json.loads(item), "plan": True} for _, item in lignes]
 
 
+ECARTE_REDACTION = " · écarté à la rédaction : "
+
+
+def noter_redaction(con, lot, reponses):
+    """Complète le motif de la décision avec ce que la rédaction a conclu en lisant l'article : écarté et pourquoi (13 déc. :
+    Ramis retenu par le tri, puis rien, sans trace), ou propos de quelqu'un du Real pris pour l'adversaire (Mourinho, 12 déc.)."""
+    connexion_decisions(con)
+    for r in reponses:
+        i = r.get("id")
+        if not isinstance(i, int) or not 1 <= i <= len(lot):
+            continue
+        it = lot[i - 1]
+        if r.get("ecarte"):
+            con.execute("UPDATE decisions SET motif = motif || ? WHERE lien = ?", (ECARTE_REDACTION + str(r["ecarte"])[:120], it["lien"]))
+        elif it.get("adversaire") and r.get("adversaire") is False:  # ne compte plus comme l'adversaire dans la régie
+            con.execute("UPDATE decisions SET motif = replace(motif, 'déclaration de l''adversaire', 'propos du Real, flux de l''adversaire')"
+                        " WHERE lien = ?", (it["lien"],))
+    con.commit()
+
+
 def noter_rejetees(con, liens):
     """Opinions choisies seules (pas les notes groupées, faites pour être fusionnées) qu'une rédaction lisible n'a pas gardées :
     rejetées par Claude (hors sujet…) ou fusionnées avec une autre. Notées « rejetée » pour que la régie ne les compte pas

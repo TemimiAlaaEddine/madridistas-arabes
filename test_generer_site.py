@@ -1602,8 +1602,8 @@ with tempfile.TemporaryDirectory() as _tmp:
         assert g.recaps_conference(_items, Path(_tmp) / "a.db") == [] and _items == []
     finally:
         _c.recap, _c.attendre_recap = _vrai_recap, _vrai_attendre
-# déclarations de l'adversaire (flux de Marca de son équipe, 28 nov.) : avant le match seulement si elles parlent du Real,
-# après le match toute citation (Quique : « Las cosas es imposible que sucedan si no las sueñas »)
+# déclarations de l'adversaire (flux de Marca de son équipe, 28 nov.) : toute citation, avant comme après le match ; la rédaction
+# juge sur le texte qui parle et de quoi (Arrasate, 12 déc. : conférence rejetée faute du mot « Madrid » dans le titre)
 import calendrier as _cal
 import feedparser as _fp
 import time as _time
@@ -1636,7 +1636,7 @@ with tempfile.TemporaryDirectory() as _tmp:
                  "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/": [_as[0], _as[1]]}
         _fp.parse = lambda url: _lus.append(url) or type("F", (), {"entries": _flux[url]})()
         _adv = g.declarations_adversaire(_maint, Path(_tmp) / "a.db")
-        assert sorted(x["lien"] for x in _adv) == ["https://as.com/as-x", "https://marca.com/avant-real", "https://marca.com/q"], _adv
+        assert sorted(x["lien"] for x in _adv) == ["https://as.com/as-x", "https://marca.com/avant", "https://marca.com/avant-real", "https://marca.com/q"], _adv
         assert _lus == list(_flux) and all(x["adversaire"] == "Athletic Club" for x in _adv)
         assert {x["lien"]: x["source"] for x in _adv}["https://as.com/as-x"] == "AS"
         _flux["https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/"] = [_as[2]]
@@ -1737,6 +1737,11 @@ with tempfile.TemporaryDirectory() as _tmp:
             commun.lire_page, conference.entrees_marca, conference.entrees_direct = _vrais_j
     finally:
         _cal.FICHIER, _fp.parse = _vrais_adv
+# même article dans le flux ordinaire et celui de l'adversaire : l'étiquette est gardée, pas de doublon ; une opinion reste une opinion
+_col = [{"lien": "r"}, {"lien": "o", "opinion": True}]
+g.ajouter_adversaire(_col, [{"lien": x, "adversaire": "Osasuna"} for x in ("r", "o", "n")])
+assert _col == [{"lien": "r", "adversaire": "Osasuna"}, {"lien": "o", "opinion": True}, {"lien": "n", "adversaire": "Osasuna"}], _col
+assert "\nAdversaire : Osasuna\n" in g.construire_prompt([{"source": "AS", "auteur": "", "titre": "T", "texte": "x", "adversaire": "Osasuna"}])
 _comm = {**_conf, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x", "titre": "Noticias del Real Madrid | Web Oficial"}
 assert g.a_reessayer(_comm) and not g.a_reessayer({**_comm, "publie": vieux})  # page pas encore prête : relue au passage suivant
 appels, marques = [], []

@@ -95,6 +95,14 @@ s.noter(con, [{"lien": "gr", "source": "AS", "titre": "Z", "type": "opinion",
                "_tri": {**n(ori=2, inte=2), "grille": {"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 0}}}], [], cal.SEMAINE)
 assert con.execute("SELECT score, grille FROM decisions WHERE lien = 'gr'").fetchone() == (6, "21210"), "détail de la grille gardé"
 print("OK adversaire et blessures")
+# verdict de la rédaction (13 déc.) : raison du rejet gardée ; propos du Real pris pour l'adversaire : plus compté comme lui
+s.noter(con, [{"lien": x, "source": "AS", "titre": x, "type": "info", "adversaire": "Osasuna", "_tri": n(imp=1)} for x in ("r1", "r2", "r3")], [], cal.PRE)
+s.noter_redaction(con, [{"lien": x, "adversaire": "Osasuna"} for x in ("r1", "r2", "r3")],
+                  [{"id": 1, "ecarte": "ancien joueur"}, {"id": 2, "titre": "ع", "adversaire": False}, {"id": 3, "titre": "ع", "adversaire": True}, {"id": 9}])
+_mo = dict(con.execute("SELECT lien, motif FROM decisions WHERE lien IN ('r1', 'r2', 'r3')"))
+assert _mo["r1"].endswith("déclaration de l'adversaire (Osasuna) · écarté à la rédaction : ancien joueur"), _mo
+assert "déclaration de l'adversaire" not in _mo["r2"] and _mo["r3"].endswith("déclaration de l'adversaire (Osasuna)"), _mo
+print("OK verdict de la rédaction")
 
 # relance JSON : une seule, avec l'erreur ; échec après relance = ValueError (pas de boucle de passage en passage)
 appels = []

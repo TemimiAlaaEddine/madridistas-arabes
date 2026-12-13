@@ -185,8 +185,8 @@ import json
 c10 = sqlite3.connect(":memory:")
 c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT, titre_original TEXT, texte TEXT)")
 c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
-c10.execute("CREATE TABLE decisions (lien TEXT, motif TEXT)")  # AS : adversaire repéré par le motif du tri, pas par le lien
-c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'information (importance 2, intérêt 2) · déclaration de l''adversaire (Alavés)')")
+c10.execute("CREATE TABLE decisions (lien TEXT, motif TEXT, date TEXT)")  # AS : adversaire repéré par le motif du tri, pas par le lien
+c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'information (importance 2, intérêt 2) · déclaration de l''adversaire (Alavés)', '2026-11-28T23:00:00')")
 for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("AS", "https://as.com/liste", "2026-11-27T12:40:00", "📝 القائمة | 23 لاعبًا", "2026-11-27T12:44:13"),
         ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
@@ -215,6 +215,11 @@ assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), d
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
 assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "3 tweets")
 assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse et 5 tweets joueurs en brouillon dans Typefully, à relire et publier"
+# rien d'envoyé avant le match : « aucune trouvée », ou celles que la rédaction a écartées, avec la raison (13 déc.)
+_adv = lambda: s.etape_adversaire(c10, _m[0], datetime(2026, 11, 26, 20), datetime(2026, 11, 28, 20))["detail"]  # noqa: E731
+assert _adv() == "aucune trouvée", _adv()
+c10.execute("INSERT INTO decisions VALUES ('r', 'toujours publiée · déclaration de l''adversaire (Alavés) · écarté à la rédaction : ancien joueur', '2026-11-28T10:00:00')")
+assert _adv() == "aucune publiée, 1 écartée à la rédaction (ancien joueur)", _adv()
 # ratés : une action, et un bouton de commande (issue préremplie) pour ce qui se relance
 _par_nom = lambda c: {x["nom"]: x for p in ("avant", "pendant", "apres") for x in c[p]}  # noqa: E731
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m))["Conférence d'après-match"]

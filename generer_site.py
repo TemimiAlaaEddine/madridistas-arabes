@@ -184,8 +184,9 @@ CONSIGNE = """Tu es le rédacteur d'un site arabophone qui fait découvrir au pu
 Chaque article de la liste porte une ligne « Type » (opinion, info ou conference), décidée par un premier tri : garde ce type. Pour chaque article :
 
 1. Garder, fusionner ou écarter
-- Écarte (aucune entrée dans ta réponse) : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; la composition officielle se garde), directs et faits de jeu pendant un match, autres clubs ou autres sports (basket du Real Madrid compris), et ce qui est déjà dans « DÉJÀ PUBLIÉ », sauf fait vraiment nouveau. Le Bernabéu se garde : travaux, recettes, et événements organisés dans le stade (match de NFL, concert) ; un match de NFL dans un autre stade s'écarte.
-- Doublons : plusieurs articles de la liste qui rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, même sous des angles différents, ex. deux articles sur la même conférence de presse) n'en font qu'un : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média.
+- Écarte (réponds seulement {{"id": 2, "ecarte": "raison en quelques mots, en français"}}) : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; la composition officielle se garde), directs et faits de jeu pendant un match, autres clubs ou autres sports (basket du Real Madrid compris), et ce qui est déjà dans « DÉJÀ PUBLIÉ », sauf fait vraiment nouveau. Le Bernabéu se garde : travaux, recettes, et événements organisés dans le stade (match de NFL, concert) ; un match de NFL dans un autre stade s'écarte.
+- Ligne « Adversaire : » : l'article vient du flux de ce club, qui joue contre le Real Madrid ; il a été retenu sur une simple citation dans son titre. Lis dans le texte qui parle, et de quoi. Garde-le, avec "adversaire": true, si l'entraîneur ou un joueur actuel de ce club y parle de ce match (avant ou après) ou du Real Madrid, même si le titre ne nomme pas le Real. Si c'est quelqu'un du Real Madrid qui parle, traite-le comme un article ordinaire, avec "adversaire": false. Sinon (ancien joueur, journaliste, autre club, ou sujet sans rapport : contrat, carrière, sélection), écarte-le. Si le texte fourni ne permet pas de savoir qui parle, écarte-le.
+- Doublons : plusieurs articles de la liste qui rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, même sous des angles différents, ex. deux articles sur la même conférence de presse) n'en font qu'un : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média ; écarte les autres (« fusionné avec 1 »).
 - Source officielle : si l'un des doublons vient du site officiel du Real Madrid, réponds avec son id. Présente le fait comme annoncé officiellement par le club (أعلن ريال مدريد رسميًا...) seulement quand le club décide ou communique quelque chose (contrat, transfert, blessure, liste, communiqué) ; un fait que tout le monde a vu (résultat ou récit d'un match, séance d'entraînement, cérémonie) est un compte rendu, sans « رسميًا » ni « أعلن » : « فاز ريال مدريد على أرسنال 4-2 ». Un communiqué officiel du club (« Comunicado oficial ») se publie même si la presse a déjà rapporté le fait dans « DÉJÀ PUBLIÉ » : c'est la confirmation officielle, présentée comme telle.
 - Groupes d'opinions : seules les opinions qui portent la même ligne « Groupe : » se fusionnent, en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente l'avis de chaque auteur du groupe, nommé avec son média, avec tous ses arguments, chiffres, exemples et citations clés, comme pour une opinion seule. Une opinion sans ligne « Groupe : » reste un article à elle seule, même si une autre parle du même match ou du même joueur. Les notes des joueurs d'un même match (uno a uno, aprobados y suspensos, player ratings) données par plusieurs médias se fusionnent de même : pour chaque joueur, ses notes côte à côte avec le média de chacune.
 
@@ -226,7 +227,7 @@ RÈGLES DU TWEET
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
 [{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "..."}}, "faits": []}}]
-Si aucun article ne convient, réponds []."""
+Chaque article de la liste a une entrée dans ta réponse : rédigé, ou écarté avec sa raison ({{"id": 2, "ecarte": "..."}})."""
 
 DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
 {deja}
@@ -295,6 +296,7 @@ def construire_prompt(items, deja=(), noms=None):
         blocs.append(f"[{i}] Journal : {journal(it)}{ar(journal(it))}\nAuteur : {it['auteur'] or 'inconnu'}{ar(it['auteur'])}\n"
                      + (f"Type : {it['type']}\n" if it.get("type") else "") + f"Mode : {mode}\n"
                      + (f"Groupe : {it['groupe']}\n" if it.get("groupe") else "")
+                     + (f"Adversaire : {it['adversaire']}\n" if it.get("adversaire") else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
     deja = "\n".join(f"- {t}" for t in deja) or "(aucune)"
     return DONNEES.format(deja=deja, articles="\n\n".join(blocs), match=match_en_cours())
@@ -732,14 +734,11 @@ def recaps_conference(items, chemin=DB):
     return nouveaux
 
 
-SUR_LE_REAL = re.compile(r"madrid|bernabeu|mourinho|vinicius|mbappe|bellingham|arbitr")
-
-
 def declarations_adversaire(utc=None, chemin=DB):
-    """Déclarations de l'adversaire (entraîneur ou joueur) sur le Real, de 48 h avant le match (sa conférence de la veille, plus
+    """Déclarations possibles de l'adversaire (entraîneur ou joueur), de 48 h avant le match (sa conférence de la veille, plus
     de 24 h avant un match du soir) à 24 h après, tirées du flux de Marca de son équipe : nos flux sont ceux du Real, et le
-    28 nov. ni Quique Sánchez Flores ni Tenaglia (Alavés) n'y figuraient. Gardées : titre avec une citation, et le Real, le
-    Bernabéu ou l'arbitrage dans le titre ou le chapeau. Articles de la forme de commun.collecter, marqués « adversaire » (club)."""
+    28 nov. ni Quique Sánchez Flores ni Tenaglia (Alavés) n'y figuraient. Gardées : titre avec une citation ; qui parle et de
+    quoi, la rédaction le juge sur le texte (CONSIGNE, « Adversaire : »). Articles de la forme de commun.collecter, marqués « adversaire » (club)."""
     import feedparser
     from calendrier import lire_matchs
     from commun import db, deja_vu
@@ -749,7 +748,7 @@ def declarations_adversaire(utc=None, chemin=DB):
     except (OSError, ValueError):
         return []
     # flux de chaque adversaire cherchés par la revue du lundi (calendrier.flux_adversaire), rangés avec le match
-    clubs = {x.strip(): (datetime.fromisoformat(m["debut"]), m.get("flux") or {}) for m in matchs
+    clubs = {x.strip(): m.get("flux") or {} for m in matchs
              if timedelta(hours=-48) <= utc - datetime.fromisoformat(m["debut"]) < timedelta(hours=24)
              for x in m["match"].split(" vs ") if x.strip() and x.strip() != "Real Madrid"}
     import calendar
@@ -760,7 +759,7 @@ def declarations_adversaire(utc=None, chemin=DB):
     for (envoi,) in con.execute("SELECT envoi FROM echecs WHERE envoi LIKE 'Flux % de %'").fetchall():
         if envoi.split(" de ", 1)[1] not in clubs:
             threads.noter(con, envoi)
-    for club, (coup_envoi, flux) in clubs.items():
+    for club, flux in clubs.items():
         frais = {}
         for source, url in flux.items():
             try:
@@ -770,7 +769,7 @@ def declarations_adversaire(utc=None, chemin=DB):
                 continue
             dates = [calendar.timegm(p) for x in entrees if (p := x.get("published_parsed") or x.get("updated_parsed"))]
             frais[source] = bool(dates) and time.time() - max(dates) < 7 * 86400
-            sortie += [it for it in (article_adversaire(x, club, coup_envoi, source) for x in entrees) if it and not deja_vu(con, it["cle"])]
+            sortie += [it for it in (article_adversaire(x, club, source) for x in entrees) if it and not deja_vu(con, it["cle"])]
         # flux figé ou vide : signalé au tableau de bord (table echecs), effacé dès qu'il reprend ;
         # Marca figé n'est pas signalé quand AS tourne (3 déc. : flux Real Sociedad, Atlético, Barça abandonnés par Marca)
         for source, ok in frais.items():
@@ -781,18 +780,27 @@ def declarations_adversaire(utc=None, chemin=DB):
     return sortie
 
 
-def article_adversaire(x, club, coup_envoi, source="Marca"):
+def ajouter_adversaire(items, adverses):
+    """Ajoute à la collecte les articles du flux de l'adversaire ; déjà collecté par un flux ordinaire (AS, 13 déc. : Ramis), il
+    reçoit seulement l'étiquette, que le dédoublonnage aurait perdue."""
+    par_lien = {it["lien"]: it for it in adverses}
+    for it in items:
+        if (a := par_lien.pop(it["lien"], None)) and not it.get("opinion"):
+            it["adversaire"] = a["adversaire"]
+    items += par_lien.values()
+
+
+def article_adversaire(x, club, source="Marca"):
     """Entrée du flux de Marca d'un adversaire -> article (forme de commun.collecter), ou None. Gardée : citation dans le
-    titre, publiée dans les 24 h ; avant le coup d'envoi, seulement si elle parle du Real (titre ou chapeau) ; après, toute
-    citation porte sur le match (« Quique: "Las cosas es imposible que sucedan si no las sueñas" », 28 nov., sans le Real
-    dans le titre ni le chapeau)."""
+    titre, publiée dans les 24 h. Le titre ne dit pas toujours de quoi elle parle (« Arrasate: "Vamos con ilusión y queremos
+    trasladarlo" », conférence de la veille, rejetée le 12 déc. faute du mot « Madrid ») : la rédaction en juge."""
     import calendar
     titre, lien, resume = nettoyer(x.get("title", ""), 300), x.get("link", ""), nettoyer(x.get("summary", ""))
     pub = x.get("published_parsed") or x.get("updated_parsed")
     if not titre or not lien or not pub or time.time() - calendar.timegm(pub) > 24 * 3600:
         return None
     publie = datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None)
-    if not re.search(r"[\"“”«»]", titre) or (publie < coup_envoi and not SUR_LE_REAL.search(plat(f"{titre} {resume}"))):
+    if not re.search(r"[\"“”«»]", titre):
         return None
     # le tag d'AS mêle les propos du Real (« Mourinho: "..." », « El recado de Mourinho a Sánchez Flores: "..." ») :
     # orateur = début du titre jusqu'à la citation ou au « : »
@@ -987,9 +995,13 @@ def traiter_lot(lot):
         return None
     n = enregistrer(reponses, lot)
     marquer_vus(lot, DB)
+    for r in reponses:
+        if r.get("ecarte") and isinstance(r.get("id"), int) and 1 <= r["id"] <= len(lot):
+            print(f"    - écarté à la rédaction : {lot[r['id'] - 1]['titre'][:80]} ({r['ecarte']})")
     try:  # régie : une opinion du plan rejetée par la rédaction n'est pas « perdue »
         import selection
         con = connexion()
+        selection.noter_redaction(con, lot, reponses)
         selection.noter_rejetees(con, [it["lien"] for it in lot])
         con.close()
     except sqlite3.Error as err:
@@ -1014,7 +1026,7 @@ def main():
         items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
                  if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it)]
         items += recaps_conference(items)
-        items += declarations_adversaire()
+        ajouter_adversaire(items, declarations_adversaire())
         items += declarations_joueurs()
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
