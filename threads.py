@@ -50,7 +50,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
 - « ✅ رسميًا | » : autre annonce officielle du club ou de la fédération, moins importante (accord, nomination, fondation, événement, communiqué mineur) ; jamais pour un compte rendu.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
-- « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » : composition officielle (forme en 5).
+- « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » : tout article qui donne le onze de départ choisi par le Real pour un match, annoncé par le club ou par un média, même s'il commente les choix (forme en 5).
 - « ⏱️ نهاية المباراة | » : résultat.
 - « 🎙️ مؤتمر [nom] | » : conférence de presse de l'entraîneur ou d'un joueur du Real, et seulement du Real (forme en 5).
 - « 💬 بعد المباراة | [nom]: «phrase forte» », puis le contexte : déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télévision : Movistar, DAZN, Real Madrid TV).
@@ -66,7 +66,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 
 5. Formes particulières
 - Liste des convoqués : une ligne d'accroche (le match, l'absent ou le retour notable), puis TOUS les convoqués que donne le texte, sans en omettre un, une ligne par poste commençant par « ▪️ » (▪️ الحراس: …، … puis الدفاع، الوسط، الهجوم), noms séparés par « ، », puis, seule sur sa ligne, « ▪️ الغائبون: » et les noms des absents séparés par « ، », sans commentaire ni raison (la raison va dans l'accroche ou le détail : la carte de la liste lit cette ligne). Jamais les chaînes qui diffusent le match ni l'heure du coup d'envoi.
-- Composition officielle : ligne 1 seule et sans « | » (ex. « 📋 التشكيلة الرسمية أمام ريال سوسيداد »), puis une accroche (le choix fort : un retour, un absent, une surprise) et une ou deux phrases de contexte. Jamais la liste des joueurs (une image les montre à leur place) ni l'heure du coup d'envoi.
+- Composition officielle : ligne 1 seule et sans « | » (ex. « 📋 التشكيلة الرسمية أمام ريال سوسيداد »), ligne vide, puis les 11 titulaires que donne le texte, sans en omettre un, une ligne par poste : « ▪️ الحارس: … », « ▪️ الدفاع: … », « ▪️ الوسط: … », « ▪️ الهجوم: … », noms usuels courts (كورتوا, فالفيردي, أردا غولر) séparés par « ، », sans « و » ni commentaire. Rien d'autre avant les hashtags : ni accroche, ni contexte, ni remplaçants, ni heure du coup d'envoi.
 - Une déclaration de conférence (direct de Marca ou d'AS : un article par déclaration) : « 🎙️ مؤتمر [nom] | » suivi de la question du journaliste traduite exactement si le texte la donne (sinon « عن [le sujet] »), ligne vide, la réponse traduite exactement entre «», puis les hashtags ; aucune phrase mise en avant.
 - Conférence complète (le récapitulatif : page du site du club, ou article marqué « Mode : conférence complète ») : ligne 1 « 🎙️ مؤتمر [nom] | أبرز التصريحات: » puis la phrase la plus forte entre «», recopiée mot pour mot d'une des réponses du tweet et claire hors contexte, pour que le lecteur voie que c'est le récapitulatif et pas une déclaration seule ; ligne vide ; une phrase qui donne le moment (عشية مواجهة أرسنال، بعد التعادل أمام أتلتيك بلباو) et annonce les sujets abordés ; puis au moins 4 déclarations fortes, sans plafond, un paragraphe chacune : la question du journaliste traduite exactement telle que le texte la donne, puis la réponse traduite exactement entre «». Une question que le texte ne donne pas n'est jamais inventée, et la suite d'une même réponse reste sous sa question.
 - Conférence de presse : « exactement » veut dire fidèle au sens de chaque phrase, rien d'ajouté, d'omis ni d'adouci, sans résumer ni couper ; pas mot à mot : les mots qu'un journaliste sportif arabe emploierait, jamais un calque de l'espagnol.
@@ -162,7 +162,7 @@ def est_tirage(t, tweet):
 
 
 def est_onze(tweet):
-    """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : part avec la carte du terrain (onze.py)."""
+    """Composition officielle (« 📋 التشكيلة الرسمية أمام ... ») : les 11 noms en texte, puis la carte du terrain (carte_onze)."""
     return tweet.lstrip().startswith("📋")  # à l'émoji, réservé à la composition officielle : Claude peut mal écrire le texte
 
 
@@ -1096,7 +1096,8 @@ def vers_typefully(con, couvertures, dossier_couv):
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
-                         " WHERE t.typefully IS NULL ORDER BY (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
+                         " WHERE t.typefully IS NULL ORDER BY (t.tweet LIKE '📋%' AND a.lien LIKE 'https://www.realmadrid.com/%') DESC,"  # onze du club avant celui d'un média
+                         " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweet, reponse = t["tweet"], t["reponse"]
         conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
@@ -1142,12 +1143,17 @@ def vers_typefully(con, couvertures, dossier_couv):
             con.commit()
             print(f"  Typefully : article {t['article_id']} gardé pour « على هامش اليوم »")
             continue
-        carte = None  # composition officielle (une par match, controler_post) : la carte des titulaires à leur place (onze.py), sous le titre seul (9 déc.)
-        if est_onze(tweet) and not motifs:
+        carte = None
+        if est_onze(tweet) and not motifs:  # composition officielle (une par match, controler_post)
             import onze
-            carte = onze.image(dossier_couv)
-            if not carte and onze.attendre():
-                continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
+            # les 11 noms partent tout de suite, la carte suit en 2e post (carte_onze, choix du 13 déc.) ; un média doit annoncer
+            # le onze comme officiel, dans les 80 min avant le match. Sinon (nom inconnu, onze incomplet) : titre et carte ensemble
+            sur = onze.onze_complet(tweet) and (est_officiel(t) or (onze.CONFIRME.search(t["titre_original"] or "") and onze.prochain()))
+            if not sur:
+                print(f"  composition : article {t['article_id']} sans 11 noms sûrs, il attend la carte")
+                carte = onze.image(dossier_couv)
+                if not carte and onze.attendre():
+                    continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
             if carte:  # titre seul : la carte dit tout (le texte de Claude dépassait la consigne, 705 caractères le 9 déc.)
                 tweet = tweet.strip().split("\n")[0]
                 con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
@@ -1171,7 +1177,7 @@ def vers_typefully(con, couvertures, dossier_couv):
                 textes = [x for x in (tweet, reponse) if x]
 
             def par_typefully():
-                # liste et onze : avec leur carte maison (sans carte : texte seul) ; tirage : texte seul, sa carte suit (carte_tirage)
+                # liste et onze : avec leur carte maison (sans carte : texte seul, celle du onze suit, carte_onze) ; tirage : texte seul, sa carte suit (carte_tirage)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
@@ -1210,12 +1216,29 @@ def vers_typefully(con, couvertures, dossier_couv):
             con.execute("INSERT INTO heures_opinions VALUES (?)", (sortie.isoformat(timespec="seconds"),))
         con.commit()
         n += 1
+    carte_onze(con, dossier_couv)
     if plafond:
         print(f"  ! Typefully : plafond de {CONFIG.get('max_publications_heure', 8)} publications immédiates par heure atteint,"
               " la suite au prochain passage")
     if n or echec:  # panne seulement si rien n'est passé : un tweet refusé seul ne l'est pas
         noter(con, "Typefully", None if n else echec)
     return n
+
+
+def carte_onze(con, dossier):
+    """2e post de la composition officielle (choix du 13 déc.) : la carte du terrain, une fois, dès que les positions sont confirmées
+    et avant le coup d'envoi ; seulement si les noms sont partis en texte (« ▪️ » : avec sa carte, le post n'a que son titre)."""
+    import onze
+    if not onze.prochain():
+        return
+    depuis = (maintenant() - timedelta(hours=3)).isoformat(timespec="seconds")
+    r = next((r for r in con.execute("SELECT article_id, tweet FROM posts WHERE statut IN ('immédiat', 'file') AND envoye >= ?"
+                                     " ORDER BY envoye DESC", (depuis,)) if est_onze(r[1]) and "▪️" in r[1]), None)
+    if not r or con.execute("SELECT 1 FROM visuels_tirage WHERE tweet_id = ?", (f"onze-{r[0]}",)).fetchone():
+        return
+    # titre différent du 1er post, avec le même adversaire
+    titre = "📋 تشكيلة ريال مدريد على أرض الملعب" + "".join(r[1].strip().split("\n")[0].partition(" أمام ")[1:])
+    publier_carte(con, f"onze-{r[0]}", lambda: onze.image(dossier), titre, "carte de la composition", attente=0)
 
 
 TEXTE_TIRAGE = "🆚 منافس ريال مدريد في القرعة\n\n#ريال_مدريد"
@@ -1246,12 +1269,12 @@ def carte_tirage(con):
 TEXTE_TABLEAU = "🗺️ طريق ريال مدريد إلى النهائي\n\n#ريال_مدريد #دوري_أبطال_أوروبا"
 
 
-def publier_carte(con, cle, fabriquer, texte, titre):
+def publier_carte(con, cle, fabriquer, texte, titre, attente=10):
     """Post Typefully immédiat de la carte que `fabriquer` rend (PNG ou None), une fois (table visuels_tirage, clé `cle`),
-    une tentative par 10 min par carte."""
+    une tentative par `attente` minutes par carte (0 : à chaque passage)."""
     verif = cle.split("-")[0] + "_tirage"
     dernier = con.execute("SELECT dernier FROM verif_convocation WHERE cle = ?", (verif,)).fetchone()
-    if dernier and dernier[0] > (maintenant() - timedelta(minutes=10)).isoformat():
+    if dernier and dernier[0] > (maintenant() - timedelta(minutes=attente)).isoformat():
         return
     con.execute("INSERT OR REPLACE INTO verif_convocation VALUES (?, ?)", (verif, maintenant().isoformat(timespec="seconds")))
     con.commit()

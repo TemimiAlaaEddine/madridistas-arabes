@@ -831,7 +831,7 @@ with tempfile.TemporaryDirectory() as tmp:
     appels[:] = []
     assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1 and len(appels) == 1
     assert "media_ids" not in appels[0]["platforms"]["x"]["posts"][0]
-    # composition officielle : le texte attend la carte du terrain (positions confirmées) et part avec elle
+    # composition officielle sans les 11 noms : le titre attend la carte du terrain (positions confirmées) et part avec elle
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن",
                     "tweet": "📋 التشكيلة | ريال مدريد أمام سيلتا\n\n▪️ الحارس: كورتوا\n\n#ريال_مدريد"}],
@@ -852,6 +852,41 @@ with tempfile.TemporaryDirectory() as tmp:
         assert texte[0]["platforms"]["x"]["posts"][0]["text"] == "📋 التشكيلة | ريال مدريد أمام سيلتا"  # titre seul (9 déc.)
     finally:
         _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)
+    # composition officielle avec ses 11 noms (13 déc.) : le texte part tout de suite, celui du club avant celui d'un média,
+    # puis la carte en 2e post, une fois, dès que les positions sont confirmées
+    con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
+    con.commit()
+    onze_t = ("📋 التشكيلة الرسمية أمام أوساسونا\n\n▪️ الحارس: كورتوا\n▪️ الدفاع: فالفيردي، روديغر، هاوسن، كاريراس\n"
+              "▪️ الوسط: برناردو سيلفا، كامافينغا، أردا غولر\n▪️ الهجوم: فينيسيوس، مبابي، بيلينغهام\n\n#الليغا")
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن", "tweet": onze_t.replace("كاريراس", "كوكوريا")},
+                   {"id": 2, "section": "actus", "titre": "التشكيلة", "texte": "ن", "tweet": onze_t}],
+                  [{"lien": "https://defensacentral.com/once", "titre": "Es oficial: el once", "auteur": "", "source": "Defensa Central", "pays": "es", "type": "info"},
+                   {"lien": "https://www.realmadrid.com/es-ES/noticias/futbol/once-inicial", "titre": "Once inicial", "auteur": "",
+                    "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
+    appels[:] = []
+    posts_onze = lambda: [c["platforms"]["x"]["posts"][0] for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋")]
+    vrai_prochain = _onze.prochain
+    try:
+        _onze.prochain, _onze.attendre = (lambda *a: t.maintenant()), (lambda *a: True)
+        t.vers_typefully(con, {}, Path(tmp))
+        assert posts_onze() == [{"text": onze_t}], posts_onze()
+        _onze.image = lambda dossier=None, utc=None: terrain
+        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, {}, Path(tmp))
+        assert posts_onze()[1:] == [{"text": "📋 تشكيلة ريال مدريد على أرض الملعب أمام أوساسونا", "media_ids": ["onze-x.png"]}], posts_onze()
+        # un média hors de la fenêtre d'avant-match : pas de texte sûr, il attend
+        con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
+        con.commit()
+        g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن", "tweet": onze_t}],
+                      [{"lien": "https://defensacentral.com/once-2", "titre": "Es oficial: el once", "auteur": "", "source": "Defensa Central", "pays": "es", "type": "info"}], db)
+        appels[:] = []
+        _onze.prochain, _onze.image = (lambda *a: None), (lambda *a, **k: None)
+        t.vers_typefully(con, {}, Path(tmp))
+        assert not posts_onze()
+        con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
+        con.commit()
+    finally:
+        _onze.prochain, _onze.image, _onze.attendre = vrai_prochain, (lambda *a, **k: None), (lambda *a: False)
     # tirage (8 déc.) : « 🚨 » en texte seul tout de suite, puis la carte maison toujours en 2e post, une fois par tirage
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القرعة", "texte": "ن",

@@ -1,9 +1,8 @@
-"""Carte de la composition officielle du Real Madrid (cartes.html_compo) : les 11 titulaires numérotés à leur place, jointe au post « 📋 التشكيلة »
-(le texte ne liste plus les joueurs, choix de l'utilisateur du 4 déc.).
+"""Carte de la composition officielle du Real Madrid (cartes.html_compo) : les 11 titulaires numérotés à leur place, publiée en 2e post
+après les 11 noms en texte (choix du 13 déc. : le texte attendait la carte, 14 à 19 min de retard sur trois matchs).
 
-Positions lues sur FotMob (page du match, sans Bright Data) dès que sa composition n'est plus « predicted » (avant la
-confirmation, FotMob recopie le onze du match précédent) ; Sofascore en secours dès que FotMob n'a rien (Edge, sinon
-Bright Data : le 9 déc., FotMob encore « predicted » 25 min après l'annonce du club). Recherche de 1 h 20 avant le coup d'envoi jusqu'au coup d'envoi.
+Positions lues sur Sofascore (Edge, sinon Bright Data) dès que sa composition est « confirmed » ; FotMob en secours, dès que la
+sienne n'est plus « predicted » (avant, un onze supposé ; le 13 déc., encore faux 31 min avant le match). Recherche de 1 h 20 avant le coup d'envoi jusqu'au coup d'envoi.
 
 Usage : python onze.py AAAA-MM-JJTHH:MM:SS   (coup d'envoi UTC d'un match joué : refait son image dans sortie/)
 """
@@ -27,6 +26,18 @@ JOUEURS_AR = {  # nom court arabe, comme dans les tweets ; un nom absent est dem
 }
 
 
+CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
+
+
+def onze_complet(tweet):
+    """Le tweet donne-t-il 11 titulaires différents, tous de l'effectif, dans ses lignes « ▪️ poste: nom، nom » ?"""
+    mots = lambda nom: set(re.findall(r"\w+", nom))  # noqa: E731
+    noms = [mots(n) for l in tweet.splitlines() if l.startswith("▪️") and ":" in l for n in l.split(":", 1)[1].split("،")]
+    # « ألفارو كاريراس » pour « كاريراس », « برناردو » pour « برناردو سيلفا » : reconnu si un seul joueur correspond
+    trouves = [[j for j in JOUEURS_AR.values() if n and (mots(j) <= n or n <= mots(j))] for n in noms]
+    return len(noms) == 11 and all(len(t) == 1 for t in trouves) and len({t[0] for t in trouves}) == 11
+
+
 def prochain(utc=None):
     """Coup d'envoi (UTC) du match de matchs.json dans la fenêtre de la composition (1 h 20 avant, jusqu'au coup d'envoi), sinon None."""
     from calendrier import lire_matchs
@@ -42,7 +53,7 @@ def prochain(utc=None):
 
 
 def attendre(utc=None):
-    """Le post « 📋 التشكيلة » attend son image : un match commence dans moins de 3 h (au coup d'envoi, il part sans elle)."""
+    """Un post « 📋 التشكيلة » sans les 11 noms sûrs attend son image : un match commence dans moins de 3 h (au coup d'envoi, il part sans elle)."""
     from calendrier import lire_matchs
     now = utc or maintenant()
     return any(timedelta(0) < datetime.fromisoformat(m["debut"]) - now < timedelta(hours=3) for m in lire_matchs() if m.get("debut"))
@@ -100,7 +111,7 @@ def sofascore(debut):
     lignes = [1] + [int(n) for n in formation.split("-") if n.isdigit()]
     if len(titulaires) != 11 or sum(lignes) != 11:
         return None
-    # shortcut: chaque ligne supposée donnée de la droite vers la gauche du Real (ordre habituel de Sofascore), à vérifier au 1er secours
+    # shortcut: chaque ligne supposée donnée de la droite vers la gauche du Real (vérifié le 13 déc. en 4-2-3-1), à revoir si un autre système sort inversé
     joueurs, i = [], 0
     for r, n in enumerate(lignes):
         for k in range(n):
@@ -120,19 +131,17 @@ def image(dossier=None, utc=None):
     png = dossier / f"onze-{debut:%Y%m%dT%H%M}.png"
     if png.exists():
         return png
-    try:
-        compo = fotmob(debut)
-    except (OSError, ValueError, KeyError, TypeError) as err:
-        print(f"  ! composition : FotMob illisible ({err})")
-        compo = None
-    if not compo:
+    for nom, source in (("Sofascore", sofascore), ("FotMob", fotmob)):
         try:
-            compo = sofascore(debut)
-        except Exception as err:  # noqa: BLE001 - Sofascore refusé, Bright Data épuisé : passage suivant
-            print(f"  ! composition : Sofascore aussi illisible ({err})")
-    if not compo:
-        return None
-    return rendre(compo, png, debut)
+            compo = source(debut)
+        except Exception as err:  # noqa: BLE001 - source refusée, Bright Data épuisé : la suivante, sinon passage suivant
+            print(f"  ! composition : {nom} illisible ({err})")
+            continue
+        if compo:
+            print(f"  composition : positions de {nom}")
+            return rendre(compo, png, debut)
+        print(f"  composition : pas encore confirmée par {nom}")
+    return None
 
 
 def rendre(compo, png, debut):

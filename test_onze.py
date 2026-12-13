@@ -59,4 +59,28 @@ assert '<i class="titre">8</i><b>فالفيردي</b>' in html
 place = lambda nom: html.split(f"<b>{nom}</b>")[0].rsplit('style="', 1)[1]  # noqa: E731
 assert "left:87.5%" in place("فالفيردي") and "left:12.5%" in place("كوكوريا")
 assert int(place("كورتوا").split("top:")[1].split("px")[0]) > int(place("مبابي").split("top:")[1].split("px")[0])
+# les 11 noms en texte (13 déc.) : 11 joueurs différents de l'effectif, sinon le post attend la carte
+onze_ok = ("📋 التشكيلة الرسمية أمام أوساسونا\n\n▪️ الحارس: كورتوا\n▪️ الدفاع: فالفيردي، روديغر، هاوسن، ألفارو كاريراس\n"
+           "▪️ الوسط: برناردو، كامافينغا، غولر\n▪️ الهجوم: فينيسيوس، مبابي، بيلينغهام\n\n#الليغا")
+assert onze.onze_complet(onze_ok)
+assert not onze.onze_complet(onze_ok.replace("، بيلينغهام", ""))  # 10 noms
+assert not onze.onze_complet(onze_ok.replace("بيلينغهام", "مبابي"))  # deux fois le même
+assert not onze.onze_complet(onze_ok.replace("بيلينغهام", "بودمير"))  # pas de l'effectif
+assert not onze.onze_complet(onze_ok.replace("\n\n#", "\n▪️ البدلاء: لونين، ميليتاو\n\n#"))  # remplaçants mêlés
+assert onze.CONFIRME.search("Es oficial: Mourinho pone") and onze.CONFIRME.search("CONFIRMED lineups") and not onze.CONFIRME.search("Posible once")
+
+# Sofascore d'abord, FotMob seulement s'il n'a rien
+vrais, lus = (onze.prochain, onze.sofascore, onze.fotmob, onze.rendre), []
+onze.prochain, onze.rendre = (lambda utc=None: d), (lambda compo, png, debut: compo)
+onze.fotmob = lambda debut: lus.append("fotmob") or "fotmob"
+try:
+    with tempfile.TemporaryDirectory() as tmp:
+        onze.sofascore = lambda debut: "sofascore"
+        assert onze.image(tmp) == "sofascore" and not lus
+        onze.sofascore = lambda debut: None
+        assert onze.image(tmp) == "fotmob"
+        onze.sofascore = lambda debut: 1 / 0
+        assert onze.image(tmp) == "fotmob"
+finally:
+    onze.prochain, onze.sofascore, onze.fotmob, onze.rendre = vrais
 print("OK onze")

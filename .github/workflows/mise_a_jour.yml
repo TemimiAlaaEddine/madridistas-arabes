@@ -168,3 +168,5 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v5
+        with:
+          timeout: 60000 # 1 min (5 à 10 s d'habitude) : un déploiement bloqué 7 min a retenu le passage suivant (compo du 13 déc.)
