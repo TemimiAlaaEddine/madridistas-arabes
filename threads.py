@@ -560,12 +560,13 @@ Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte 
 ARTICLES
 {articles}
 """
+ACTUALIDAD = "/primer-equipo/actualidad/"  # rubrique fourre-tout du club (onze, tirages, propos des joueurs, arrivée au stade) : triée comme la presse
 REGROUPABLES = ("📰", "📊", "🎤", "🔄", "🏟")  # étiquettes des petites nouvelles ; jamais 🚨 ✅ 🏥 💪 🗣️ 📝 📋 🎙️
 
 
 def a_regrouper(con, t, tweet, nouvelle, motifs):
     """Petite nouvelle (note du tri <= "seuil_divers", 4 par défaut) : pas de post seul, elle attend « على هامش اليوم »."""
-    if not nouvelle or motifs or est_officiel(t) or not tweet.lstrip().startswith(REGROUPABLES):
+    if not nouvelle or motifs or (est_officiel(t) and ACTUALIDAD not in t["lien"]) or not tweet.lstrip().startswith(REGROUPABLES):
         return False
     try:
         note = con.execute("SELECT score FROM decisions WHERE lien = ? ORDER BY date DESC LIMIT 1", (t["lien"],)).fetchone()

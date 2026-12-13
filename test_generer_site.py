@@ -347,6 +347,10 @@ assert not t.a_regrouper(con, {"lien": "https://a/grande"}, "📰 خبر | آس 
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🏥 إصابة | آس | ...", True, [])  # blessure : toujours seule
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🗣️ ريال أبيلا | ...", True, [])  # déclaration autour d'un match
 assert not t.a_regrouper(con, {"lien": "https://www.realmadrid.com/x"}, "📰 خبر | ريال مدريد | ...", True, [])  # site du club
+_ac = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/courtois-13-12-2026"
+con.execute("INSERT INTO decisions VALUES ('2026-12-13T10:00:00', ?, 3)", (_ac,))
+assert t.a_regrouper(con, {"lien": _ac}, "📰 خبر | ريال مدريد | ...", True, [])  # « actualidad » du club : petite nouvelle comme la presse
+assert not any(t.a_regrouper(con, {"lien": _ac}, x, True, []) for x in ("💬 بعد المباراة | ...", "📋 التشكيلة | ...", "🚨 عاجل | ..."))
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", False, [])  # opinion
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", True, ["doublon"])
 assert not t.a_regrouper(con, {"lien": "https://a/inconnue"}, "📰 خبر | ماركا | ...", True, [])  # pas de note : part seule
@@ -609,6 +613,18 @@ office = [{"titre": "Alineaciones probables del Valencia - Real Madrid", "resume
           {"titre": "Comunicado Oficial renovación de Tchouameni", "resume": "", "source": "Real Madrid CF", "lien": "d", "officiel": True}]
 gardes, ecartes = g.trier(office)
 assert [it["type"] for it in gardes] == ["opinion", "info"] and ecartes == [office[0], office[2]]
+# rubrique « actualidad » du club (13 déc.) : toute la rubrique entre, le tri décide ; page pas prête : ni triée ni perdue
+_act = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/"
+_club = next(f for f in g.CONFIG["flux"] if f.get("officiel"))
+import commun
+assert commun.garde(_club, "Huijsen: “Sabemos”", "", _act + "declas-jugador-2-post-real-madrid-osasuna-13-12-2026", [])
+_huijsen, _arrivee = ({"titre": t, "resume": "", "source": "Real Madrid CF (site officiel)", "lien": _act + l, "officiel": True, "publie": "2026-12-13T22:45:00"}
+                      for t, l in (("Huijsen: “Sabemos”", "declas"), ("Así fue la llegada", "asi-fue")))
+g.appeler_claude = lambda prompt, *a: '[{"id": 1, "type": "info"}]'
+assert g.trier([_huijsen, _arrivee]) == ([_huijsen], [_arrivee])
+assert not g.page_pas_prete(_huijsen) and g.page_pas_prete({**_huijsen, "publie": None})
+assert g.page_pas_prete({**_huijsen, "titre": "Noticias del Real Madrid | Web Oficial"})
+assert not g.page_pas_prete({**office[3], "publie": None}), "communiqué : circuit inchangé (a_reessayer)"
 print("OK gardés d'office")
 # compositions probables (28 nov.) : Marca et AS seulement, du Real ; image de la composition ; une ligne, sans Claude
 assert g.est_compo_probable({"titre": "Real Madrid - Alavés: alineaciones probables", "source": "Marca - Real Madrid", "lien": "x"})
@@ -1819,17 +1835,6 @@ print("OK jeton Facebook permanent")
 # revue des sources : même filtre que la collecte, flux en panne en haut, proposition vérifiée avant d'être recommandée
 assert commun.garde({"filtre_lien": ["/cronicas/"]}, "x", "", "https://rm.com/cronicas/a", [])
 assert not commun.garde({"filtre_lien": ["/cronicas/"]}, "Real Madrid", "", "https://rm.com/basket/a", ["real madrid"])
-# propos d'un joueur sur le site du club (Huijsen, 13 déc., jamais vu) : reconnus au titre, pas à l'adresse
-_club = next(f for f in commun.CONFIG["flux"] if f.get("officiel"))
-_act = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/"
-for _l, _t, _garde, _joueur in [
-        ("declas-jugador-2-post-real-madrid-osasuna-j16-liga-13-12-2026", "Huijsen: “Sabemos los jugadores que tenemos arriba”", True, True),
-        ("huijsen-hemos-demostrado-que-somos-una-familia-y-un-equipo-08-12-2026", "Huijsen: “Hemos demostrado que somos una familia”", True, True),
-        ("mourinho-100-victorias-en-liga-con-el-real-madrid-13-12-2026", "Mourinho: “100”", True, False),
-        ("courtois-elegido-el-jugador-mas-saludable-del-2026-13-12-2026", "Courtois, elegido el Jugador Más Saludable de 2026", False, False),
-        ("real-madrid-osasuna-13-12-2026", "Real Madrid-Osasuna: último partido del año", False, False)]:
-    assert commun.garde(_club, _t, "", _act + _l, []) is _garde and commun.declaration_club(_club, _t, _act + _l) is _joueur, _l
-assert not commun.declaration_club({}, "Huijsen: “x”", _act)
 assert commun.garde({"que_le_real": True}, "x", "", "", []) and not commun.garde({}, "Barça gana", "", "", ["real madrid"])
 import sources
 import time

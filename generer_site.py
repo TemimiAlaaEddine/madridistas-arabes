@@ -323,6 +323,10 @@ Garde :
 - conference : conférence de presse d'un entraîneur du Real Madrid, d'un joueur du Real Madrid (avec le club ou en sélection), d'un entraîneur adverse qui parle du Real Madrid, ou d'un sélectionneur national qui parle d'un joueur du Real Madrid (ex. Zidane sur Mbappé, Ancelotti sur Vinícius), en salle de presse seulement ; une interview télé au bord du terrain ou en zone mixte (Movistar, DAZN, Real Madrid TV, beIN), avant ou juste après le match, n'est pas une conférence : classe-la « info » ;
 - info : information importante sur le Real Madrid (blessure, transfert, contrat, déclaration marquante, décision du club, distinction, résultat de la mi-temps ou final, composition officielle), anecdotes et coulisses, tout ce qui touche au Bernabéu (travaux, recettes, événements organisés dans le stade comme le match de NFL ou un concert) et l'économie du club (comptes, bilan annuel, budget, revenus, sponsors, droits TV).
 Écarte : horaires TV, pronostics et paris, directs et faits de jeu pendant un match, autres clubs ou autres sports (dont le basket du Real Madrid et la NFL hors du Bernabéu), compositions probables.
+Articles du « Real Madrid CF (site officiel) » :
+- garde toujours, en info, même si le fait figure dans « DÉJÀ PUBLIÉ » : le onze de départ (« Once inicial », « Onces iniciales »), un tirage au sort ou l'adversaire qu'il désigne, et les propos d'un joueur ou de l'entraîneur du Real Madrid, cités ou racontés ;
+- écarte ce qui n'apprend rien à un supporter : arrivée de l'équipe au stade, horaires et résultats d'une journée, annonce qu'une conférence va avoir lieu, galerie ou vidéo, promotion ;
+- juge le reste comme un article de presse.
 Doublons : si plusieurs articles rapportent le même fait ou les mêmes propos, garde seulement le plus complet ; écarte aussi ce qui figure dans « DÉJÀ PUBLIÉ ».
 Les chroniques ont souvent un titre court, imagé ou ironique (ex. « Aguirre-Mourinho, viejos rockeros », « La paradoja de... ») : s'il peut s'agir d'un regard sur le Real Madrid, garde-le comme opinion, et juge sa qualité sur son chapeau et son sujet, jamais sur son titre.
 En cas de doute, garde.
@@ -494,7 +498,9 @@ def trier(items, deja=(), sujets=()):
             choix[i] = "conference"
         elif it.get("adversaire") or it.get("joueur"):  # déclaration de l'adversaire (28 nov.) ou d'un joueur (2 déc.), déjà filtrée
             choix[i] = "info"
-        elif it.get("officiel"):  # site du club, déjà filtré par rubrique : le tri a écarté le communiqué Tchouaméni (19 nov.)
+        # site du club, déjà filtré par rubrique : le tri a écarté le communiqué Tchouaméni (19 nov.) ; sauf « actualidad »,
+        # jugée par le tri (13 déc. : propos de Huijsen jamais vus, la rubrique n'entrait que par exceptions)
+        elif it.get("officiel") and ACTUALIDAD not in it["lien"]:
             choix[i] = choix.get(i) or "info"
         # conférence de l'entraîneur : un seul thread, tiré de Marca ou AS (choix du 20 nov.) ; gardés d'office pour ne pas
         # être écartés en doublon d'un autre journal, les autres journaux écartés (sinon « déjà publié » bloquerait Marca/AS)
@@ -646,6 +652,15 @@ def est_direct(it):
 PRATIQUE = re.compile(r"a qu[ée] hora|d[óo]nde ver|ver-television|por televisi[óo]n|en qu[ée] canal|qu[ée] canal|"
                       r"sur quelle cha[iî]ne|[àa] quelle heure|where to watch|what time is|tv channel|hangi kanal|"
                       r"pron[óo]stico|apuestas|cuotas|pronostic|betting|onde assistir|que horas", re.I)
+
+
+ACTUALIDAD = threads.ACTUALIDAD
+
+
+def page_pas_prete(it):
+    """Page « actualidad » du club lue avant sa mise en ligne (titre générique, onze du 9 déc., ou sans date) : le tri la
+    jugerait sur rien et l'écarterait pour de bon ; relue au passage suivant."""
+    return bool(it.get("officiel") and ACTUALIDAD in it["lien"] and ("Web Oficial" in it["titre"] or not it.get("publie")))
 
 
 def est_pratique(it):
@@ -1024,7 +1039,7 @@ def main():
         print("Collecte des flux...")
         # liens Google News = redirections : ni auteur ni texte lisible
         items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
-                 if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it)]
+                 if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it) and not page_pas_prete(it)]
         items += recaps_conference(items)
         ajouter_adversaire(items, declarations_adversaire())
         items += declarations_joueurs()
