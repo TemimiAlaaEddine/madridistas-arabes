@@ -303,7 +303,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
 INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
-INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',6,84530,7931);
+INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',8,118328,11496);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -322,9 +322,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',22,44,95280,179916,5425,0.78353);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',23,46,100016,188290,5682,0.8200736);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',12,24,96657,165118,55315,1.2233357);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',13,26,108547,173912,58623,1.29278470000000011e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16591,6 +16591,13 @@ INSERT INTO "articles" VALUES(1566,'2026-12-13T10:14:40','actus','مبابي أ�
 لكنه فعلها من قبل. ففي موسم 2024-25 قلّص من الجولة 15 فارق ثمانية أهداف كان يفصله عن ليفاندوفسكي، واستغرق ذلك 19 مباراة. وفي الجولة 34 تقدّم على البولندي بنتيجة 26-25، وأنهى الموسم بـ31 هدفًا ليتفوق عليه بأربعة أهداف. وبتلك الأهداف الـ31 (62 نقطة) نال أيضًا الحذاء الذهبي، متقدمًا على غيوكيريس (39 هدفًا مع سبورتينغ، أي 58,5 نقطة) وعلى صلاح (58 نقطة).
 
 ويملك مبابي سجلًّا جيدًا أمام أوساسونا، فقد سجل في اثنتين من آخر ثلاث مواجهات: في التعادل 1-1 بإل سادار في فبراير 2025، ومن ركلة جزاء في فوز الملكي 1-0 بالبرنابيو في 19 أغسطس 2025. وجاءت آخر مباراة له بثنائية في مرمى أرسنال بلندن، وصف بعدها مورينيو الهدف الثاني بأنه «جنون».','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','El nuevo reto de Mbappé... es Raphinha','info','["mbappe", "mourinho"]','','','','يدخل مبابي مباراة أوساسونا متأخرًا بثمانية أهداف عن رافينيا في سباق الهداف، وقد سبق أن عوّض فارقًا مماثلًا أمام ليفاندوفسكي','[{"valeur": "8", "libelle": "أهداف تأخر عن رافينيا"}, {"valeur": "31", "libelle": "هدفًا في موسم 2024-25"}, {"valeur": "19", "libelle": "مباراة لتعويض الفارق السابق"}]','{"fr": "Mbappé doit remonter 8 buts sur Raphinha pour un troisième Pichichi", "en": "Mbappé must overturn an 8-goal gap on Raphinha for a third Pichichi", "resume_fr": "Avant Osasuna, Mbappé compte 8 buts de retard sur Raphinha au classement des buteurs, selon AS. En 2024-25, il avait déjà comblé le même écart sur Lewandowski, dépassé à la 34e journée, puis remporté la Botte d''or avec 31 buts.", "resume_en": "Ahead of Osasuna, Mbappé trails Raphinha by 8 goals in the scoring race, according to AS. In 2024-25 he closed the same gap on Lewandowski, overtook him on matchday 34, and won the Golden Boot with 31 goals."}','https://img.asmedia.epimg.net/resizer/v2/7KYFNJYBCFDT3B46DBGUXX6GHY.jpg?auth=01a9e844ddc228107af82d6b61f0e38b3977d1afe8ced5f33eafe1a2f3407ed9&width=1472&height=828&focal=880%2C333','[]');
+INSERT INTO "articles" VALUES(1567,'2026-12-13T10:43:09','actus','«ساعدني على بلوغ مستوى ميسي ورونالدو»: كين يشكر مورينيو','هاري كين يعود إلى سنواته مع مورينيو في توتنهام ويروي كيف فتح له المدرب البرتغالي باب التطور. المهاجم يعاني حاليًا من إصابة في الكاحل رغم موسم هجومي لافت.','قال هاري كين إنه مدين لجوزيه مورينيو بالكثير، بحسب ما نقلته «فوتبول إنترناشونال» عن تصريحاته لوسائل إعلام إنجليزية. عمل المهاجم الإنجليزي مع المدرب البرتغالي في توتنهام، وتعلّم منه أشياء كثيرة على حد قوله.
+
+أوضح كين أنه وضع لنفسه في توتنهام هدف بلوغ مستوى ليونيل ميسي وكريستيانو رونالدو. وروى أن مورينيو أخبره بأنه قادر على مساعدته في الوصول إلى ذلك، «وقد فعل ذلك فعلًا». وأضاف أن المدرب ساعده على تطوير أسلوبه لأنه منحه حرية كبيرة ومكّنه من استخدام كل قدراته على أفضل وجه.
+
+يرى كين أن مورينيو أسهم في تطوره، وأنه شعر بأنه يتحسن عامًا بعد عام حتى بعد رحيل المدرب عن توتنهام. وقال إنه أُعجب بطريقة عمله وتعلّم منه الكثير، وإن تلك التجارب والحوارات كانت مهمة للوصول إلى مستواه الحالي.
+
+على صعيد الأرقام، سجّل كين 10 أهداف وصنع 11 هدفًا في 16 مباراة هذا الموسم، وكان في طريقه لتجاوز موسمه الاستثنائي الماضي (61 هدفًا و7 تمريرات حاسمة في 51 مباراة). لكنه يعاني حاليًا من إصابة في الكاحل.','','','Voetbal International','nl','https://www.vi.nl/nieuws/kane-is-mourinho-dankbaar-voor-rol-in-messi-ronaldo-doel','Kane is Mourinho dankbaar voor rol in Messi/Ronaldo-doel','info','["mourinho"]','','','','قال كين إن مورينيو منحه حرية كبيرة في توتنهام وساعده على تطوير لعبه وبلوغ مستواه الحالي.','[]','{"fr": "Kane remercie Mourinho pour son rôle dans son évolution à Tottenham", "en": "Kane thanks Mourinho for his role in his development at Tottenham", "resume_fr": "Harry Kane dit devoir beaucoup à José Mourinho, qui l''a dirigé à Tottenham. Selon lui, le Portugais lui a donné beaucoup de liberté et l''a aidé à viser le niveau de Messi et Ronaldo. Kane compte 10 buts et 11 passes en 16 matchs cette saison, mais souffre d''une blessure à la cheville.", "resume_en": "Harry Kane says he owes a lot to José Mourinho, who coached him at Tottenham. He says the Portuguese gave him great freedom and helped him aim for the level of Messi and Ronaldo. Kane has 10 goals and 11 assists in 16 games this season, but is dealing with an ankle injury."}','https://webp.vi.cdn.pxr.nl/news/2026/12/13/b412257d23c354bb756389957a9af329246db8c3.jpg?width=1200','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "titre": "Mbappé, tan técnico como rápido", "resume": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "auteur": "Frédéric Hermel", "texte_flux": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "image": "https://img.asmedia.epimg.net/resizer/v2/3U2JO2X6WNK5NFONFWYOFK6LIU.jpg?auth=40e24671046119c6b0f714e9f248597407313f64674a77c91b7e958dfc70b3a7", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:46:05", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 0, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "titre": "¡Que nunca falte la ilusión!", "resume": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "source": "AS - Opinion", "lien": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "auteur": "Uxue M. de Zúñiga", "texte_flux": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "image": "https://img.asmedia.epimg.net/resizer/v2/XI43XAY4WNNBLEIUZNTDQOXK2U.jpg?auth=3c0a59adf31e90a8be6749cb83bb96379fa85ad4683b6749d4d4ae995420f747", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:44:44", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 0, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -18554,6 +18561,7 @@ INSERT INTO "decisions" VALUES(1860,'2026-12-13T10:01:15','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1861,'2026-12-13T10:01:15','PRE_MATCH_24H','https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Defensa Central','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','info',2,2,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1862,'2026-12-13T10:05:39','PRE_MATCH_24H','https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','Foot Mercato','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1863,'2026-12-13T10:20:51','PRE_MATCH_24H','https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','AS','El nuevo reto de Mbappé... es Raphinha','info',1,1,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1864,'2026-12-13T10:45:45','PRE_MATCH_24H','https://www.vi.nl/nieuws/kane-is-mourinho-dankbaar-voor-rol-in-messi-ronaldo-doel','Voetbal International','Kane is Mourinho dankbaar voor rol in Messi/Ronaldo-doel','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21045,6 +21053,7 @@ INSERT INTO "page_facebook" VALUES(1562,'2026-12-13T09:26:46','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1563,'2026-12-13T09:27:00','1443899325477551_122122611819544862');
 INSERT INTO "page_facebook" VALUES(1564,'2026-12-13T10:01:47','1443899325477551_122122619961544862');
 INSERT INTO "page_facebook" VALUES(1566,'2026-12-13T10:21:39','1443899325477551_122122624101544862');
+INSERT INTO "page_facebook" VALUES(1567,'2026-12-13T10:46:14','1443899325477551_122122629813544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47638,6 +47647,13 @@ INSERT INTO "posts" VALUES(1566,'📊 رقم | آس | مبابي يطارد را
 لكنه فعلها من قبل: في موسم 2024-25 عوّض من الجولة 15 فارق ثمانية أهداف عن ليفاندوفسكي خلال 19 مباراة، وتجاوزه في الجولة 34 (26-25) وأنهى الموسم بـ31 هدفًا مقابل 27 للبولندي. وبتلك الأهداف نال الحذاء الذهبي أيضًا.
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-13T10:21:27','buffer:6b1e71acbee0e9daaed3516f','2026-12-13T10:21:35');
+INSERT INTO "posts" VALUES(1567,'📰 خبر | فوتبول إنترناشونال | كين يشكر مورينيو على دوره في تطوره
+
+هاري كين يقول إن مورينيو منحه حرية كبيرة في توتنهام وساعده على الاقتراب من مستوى ميسي ورونالدو، الهدف الذي وضعه لنفسه هناك.
+
+يضيف المهاجم أنه شعر بتحسن عامًا بعد عام حتى بعد رحيل المدرب، وأنه تعلّم من طريقة عمله وحواراته معه الكثير. وسجّل كين هذا الموسم 10 أهداف وصنع 11 في 16 مباراة، لكنه يعاني حاليًا من إصابة في الكاحل.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-13T10:46:10','regroupé','2026-12-13T10:46:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -47699,6 +47715,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T10:05:39',0.01,1797172800,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:48',0.02,1797172800,0.11,1797688800,0.0090098);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:51',0.02,1797172800,0.11,1797688800,0.0358176);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:21:27',0.02,1797172800,0.11,1797688800,0.080851);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:45:45',0.03,1797172800,0.11,1797688800,3.65435999999999955e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:46:10',0.03,1797172800,0.11,1797688800,0.069449);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -51887,4 +51905,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thibaut-courtois
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé','2026-12-13T10:05:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-osasuna-hoy-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra Osasuna hoy en LaLiga EA Sports','2026-12-13T10:20:48');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','El nuevo reto de Mbappé... es Raphinha','2026-12-13T10:21:27');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/kane-is-mourinho-dankbaar-voor-rol-in-messi-ronaldo-doel','Kane is Mourinho dankbaar voor rol in Messi/Ronaldo-doel','2026-12-13T10:46:10');
 COMMIT;
