@@ -18921,6 +18921,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-13T11:45:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T12:31:06');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T13:15:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T15:02:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-13T15:45:52');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -47875,7 +47876,7 @@ INSERT INTO "posts" VALUES(1576,'🗞️ ماذا تقول الصحافة؟ | م
 
 يرى أن الثنائي يتفاهم أكثر داخل الملعب وخارجه بفضل مورينيو، وأن إدخال فينيسيوس معهما هو الصعب، ولذلك يزداد اقتناع المدرب بأن الثلاثة لا يلعبون معًا في المباريات الكبرى كمواجهة أرسنال.
 
-ويعتبر أن مبابي قادر على تسجيل أكثر لأنه أهدر فرصًا واضحة كثيرة، وأن هذا نقص في الدقة يمكن إصلاحه بالعمل. وهو في نظره راضٍ عما يقدمه، لكنه يعرف أن عليه الفوز بألقاب جماعية ليكتب اسمه في تاريخ النادي.',NULL,'a_envoyer','2026-12-13T15:02:45',NULL,NULL);
+ويعتبر أن مبابي قادر على تسجيل أكثر لأنه أهدر فرصًا واضحة كثيرة، وأن هذا نقص في الدقة يمكن إصلاحه بالعمل. وهو في نظره راضٍ عما يقدمه، لكنه يعرف أن عليه الفوز بألقاب جماعية ليكتب اسمه في تاريخ النادي.',NULL,'file','2026-12-13T15:02:45','12638833','2026-12-13T15:45:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
