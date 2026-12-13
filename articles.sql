@@ -302,7 +302,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
-INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',5,85466,20747);
+INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',7,119872,21182);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -321,9 +321,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',16,32,66864,130844,4089,0.5710164);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',17,34,71600,138963,4300,0.60608);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',9,18,60987,136547,47941,1.0317327);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',10,20,72877,146204,48165,1.0737937);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18533,6 +18533,7 @@ INSERT INTO "decisions" VALUES(1853,'2026-12-13T09:01:24','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1854,'2026-12-13T09:05:46','PRE_MATCH_24H','https://as.com/futbol/primera/dos-equipos-de-laboratorio-f202612-n/','AS','Dos equipos de laboratorio','opinion',1,2,1,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'madrid osasuna liga','12220');
 INSERT INTO "decisions" VALUES(1855,'2026-12-13T09:25:41','PRE_MATCH_24H','https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','AS','Mourinho acecha el récord de Guardiola','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1856,'2026-12-13T09:25:41','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','El Español','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1857,'2026-12-13T09:35:38','PRE_MATCH_24H','https://as.com/futbol/primera/pablo-garcia-el-puente-entre-pamplona-y-el-bernabeu-asi-es-la-nueva-vida-del-canario-en-los-banquillos-f202612-n/','AS','Pablo García, el puente entre Pamplona y el Bernabéu: así es la nueva vida del ‘Canario’ en los banquillos','info',0,1,0,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 0) · écarté à la rédaction : portrait d''un ancien joueur devenu entraîneur d''un autre club (Noah FC), sans lien avec l''actualité du Real Madrid','garde',1,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47641,6 +47642,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T09:02:45',0.28,1797154800,0.1,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:05:46',0.29,1797154800,0.1,1797688800,0.0332796);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:25:41',0.31,1797154800,0.1,1797688800,0.0341416);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:26:39',0.31,1797154800,0.1,1797688800,1.24842999999999981e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:38',0.32,1797154800,0.11,1797688800,0.0350636);
+INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:41',0.32,1797154800,0.11,1797688800,0.042061);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51819,4 +51822,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/futuro-vinicius-
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/dos-equipos-de-laboratorio-f202612-n/','Dos equipos de laboratorio','2026-12-13T09:05:46');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','Mourinho acecha el récord de Guardiola','2026-12-13T09:26:39');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','2026-12-13T09:26:39');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/pablo-garcia-el-puente-entre-pamplona-y-el-bernabeu-asi-es-la-nueva-vida-del-canario-en-los-banquillos-f202612-n/','Pablo García, el puente entre Pamplona y el Bernabéu: así es la nueva vida del ‘Canario’ en los banquillos','2026-12-13T09:35:41');
 COMMIT;
