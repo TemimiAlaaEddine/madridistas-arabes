@@ -313,7 +313,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T16','sonnet',5,77734,1430);
 INSERT INTO "appels_claude" VALUES('2026-12-13T17','sonnet',6,98772,4154);
 INSERT INTO "appels_claude" VALUES('2026-12-13T18','sonnet',5,77865,2689);
 INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',3,31085,168);
-INSERT INTO "appels_claude" VALUES('2026-12-13T20','sonnet',3,51811,4259);
+INSERT INTO "appels_claude" VALUES('2026-12-13T20','sonnet',5,88672,5422);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -332,9 +332,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',52,104,233282,457268,10637,1.95897819999999933e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',53,106,238018,467179,11408,2.00680979999999919e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',25,50,206299,352328,114611,2.5761519000000006e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',26,52,218342,362495,115003,2.62194820000000072e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4832,126,0.0207276);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18684,6 +18684,7 @@ INSERT INTO "decisions" VALUES(1901,'2026-12-13T19:20:44','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1902,'2026-12-13T19:51:01','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-real-madrid-osasuna-jornada-liga-20261213203610-di.html','ABC','Estadísticas del Real Madrid - Osasuna de la jornada 16 de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1903,'2026-12-13T20:20:52','LIVE_MATCH','https://as.com/futbol/sin-florentino-tres-anos-despues-f202612-n/','AS','Sin Florentino, tres años después','info',2,3,2,1,1,2,'IGNORE','attend la fin du match','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1904,'2026-12-13T20:25:44','LIVE_MATCH','https://www.footmercato.net/a4542635352989175597-arsenal-arteta-felicite-ses-joueurs','Foot Mercato','Arsenal : Arteta félicite ses joueurs',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1905,'2026-12-13T20:36:01','LIVE_MATCH','https://www.marca.com/radio/2026/12/13/gonzalez-fuertes-sobre-penalti-mbappe-me-parece-poca-cosa-pitar-penalti.html','Marca','González Fuertes, sobre el penalti de Mbappé: "Me parece poca cosa para pitar penalti"','info',1,1,2,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna) · écarté à la rédaction : analyste arbitral de Radio Marca (ni entraîneur ni joueur d''Osasuna) qui commente une action du match en cours','garde',7,'arbitrage athletic-real','11122');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48080,6 +48081,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T19:51:01',0.15,1797192000,0.13,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:20:52',0.01,1797210000,0.14,1797688800,0.0417576);
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:21:22',0.01,1797210000,0.14,1797688800,0.1283238);
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:25:44',0.02,1797210000,0.14,1797688800,0.0402336);
+INSERT INTO "quota_claude" VALUES('2026-12-13T20:36:01',0.02,1797210000,0.14,1797688800,0.0478316);
+INSERT INTO "quota_claude" VALUES('2026-12-13T20:36:07',0.03,1797210000,0.14,1797688800,4.5796300000000005e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52307,4 +52310,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/13/re
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-real-madrid-osasuna-jornada-liga-20261213203610-di.html','Estadísticas del Real Madrid - Osasuna de la jornada 16 de la Liga','2026-12-13T19:51:01');
 INSERT INTO "vus" VALUES('https://as.com/futbol/sin-florentino-tres-anos-despues-f202612-n/','Sin Florentino, tres años después','2026-12-13T20:21:22');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4542635352989175597-arsenal-arteta-felicite-ses-joueurs','Arsenal : Arteta félicite ses joueurs','2026-12-13T20:25:44');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/13/gonzalez-fuertes-sobre-penalti-mbappe-me-parece-poca-cosa-pitar-penalti.html','González Fuertes, sobre el penalti de Mbappé: "Me parece poca cosa para pitar penalti"','2026-12-13T20:36:07');
 COMMIT;
