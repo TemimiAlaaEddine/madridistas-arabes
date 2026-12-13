@@ -312,6 +312,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T15','sonnet',6,101566,17330);
 INSERT INTO "appels_claude" VALUES('2026-12-13T16','sonnet',5,77734,1430);
 INSERT INTO "appels_claude" VALUES('2026-12-13T17','sonnet',6,98772,4154);
 INSERT INTO "appels_claude" VALUES('2026-12-13T18','sonnet',5,77865,2689);
+INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',1,3052,61);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -333,7 +334,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684
 INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',48,96,214338,418952,10330,1.80073379999999927e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',24,48,205641,330412,110552,2.44782810000000061e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4832,126,0.0207276);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -47944,13 +47945,7 @@ INSERT INTO "posts" VALUES(1578,'📰 خبر | ديفينسا سنترال | ك�
 الإعجاب لا يعني أنه اتخذ قرارًا بهذا الشأن. وكان كروس قد خاض 465 مباراة وفاز بـ23 لقبًا في عشر سنوات مع الفريق الملكي.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-13T17:01:40','regroupé','2026-12-13T17:01:40');
-INSERT INTO "posts" VALUES(1579,'📋 التشكيلة الرسمية أمام أوساسونا
-
-فينيسيوس ومبابي وبيلينغهام في الخط الأمامي، وأردا غولر وكامافينغا وبرناردو سيلفا في الوسط
-
-يغيب ديوماندي وإندريك وميليتاو عن التشكيلة الأساسية ويجلسون على دكة البدلاء، في مباراة الجولة 16 من الليغا على ملعب برنابيو.
-
-#ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-13T18:46:03',NULL,NULL);
+INSERT INTO "posts" VALUES(1579,'📋 التشكيلة الرسمية أمام أوساسونا',NULL,'immédiat','2026-12-13T18:46:03','12642730','2026-12-13T19:05:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -48051,6 +48046,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T18:15:44',0.08,1797192000,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:45:47',0.08,1797192000,0.12,1797688800,3.80355999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:46:03',0.09,1797192000,0.12,1797688800,0.1048558);
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:50:52',0.09,1797192000,0.12,1797688800,0.0429876);
+INSERT INTO "quota_claude" VALUES('2026-12-13T19:05:03',0.1,1797192000,0.12,1797688800,0.0102478);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
