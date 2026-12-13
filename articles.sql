@@ -312,7 +312,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T15','sonnet',6,101566,17330);
 INSERT INTO "appels_claude" VALUES('2026-12-13T16','sonnet',5,77734,1430);
 INSERT INTO "appels_claude" VALUES('2026-12-13T17','sonnet',6,98772,4154);
 INSERT INTO "appels_claude" VALUES('2026-12-13T18','sonnet',5,77865,2689);
-INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',2,17051,164);
+INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',3,31085,168);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -331,7 +331,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',49,98,219074,428213,10433,1.83928539999999918e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',50,100,223810,437509,10437,1.87698699999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',24,48,205641,330412,110552,2.44782810000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4832,126,0.0207276);
@@ -18673,6 +18673,7 @@ INSERT INTO "decisions" VALUES(1898,'2026-12-13T18:50:52','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1899,'2026-12-13T18:50:52','PRE_MATCH_24H','https://cadenaser.com/euskadi/2026/12/13/el-metodo-hughes-contra-la-falta-de-gol-del-athletic-solo-el-real-madrid-marca-mas-que-los-de-terzic-a-balon-parado-radio-bilbao/','Cadena SER','El ''método Hughes'' contra la falta de gol del Athletic: solo el Real Madrid marca más que los de Terzic a balón parado',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1900,'2026-12-13T18:50:52','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-mourinho-pone-vinicius-rudiger-carreras-bernardo-silva-titulares-contra-osasuna_347919_102.html','Defensa Central','Oficial: Mourinho pone a Vinicius, Rudiger, Carreras y Bernardo Silva de titulares contra Osasuna',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1901,'2026-12-13T19:20:44','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/13/real-madrid-osasuna-valoracion-comentarios.html','Marca','Uno a uno del Real Madrid contra Osasuna: valoración y comentarios','opinion',1,1,2,2,1,2,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','11121');
+INSERT INTO "decisions" VALUES(1902,'2026-12-13T19:51:01','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-real-madrid-osasuna-jornada-liga-20261213203610-di.html','ABC','Estadísticas del Real Madrid - Osasuna de la jornada 16 de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48051,6 +48052,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T18:46:03',0.09,1797192000,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:50:52',0.09,1797192000,0.12,1797688800,0.0429876);
 INSERT INTO "quota_claude" VALUES('2026-12-13T19:05:03',0.1,1797192000,0.12,1797688800,0.0102478);
 INSERT INTO "quota_claude" VALUES('2026-12-13T19:20:44',0.1,1797192000,0.12,1797688800,0.0385516);
+INSERT INTO "quota_claude" VALUES('2026-12-13T19:51:01',0.15,1797192000,0.13,1797688800,0.0377016);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52274,4 +52276,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-confirmada-de
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/13/el-metodo-hughes-contra-la-falta-de-gol-del-athletic-solo-el-real-madrid-marca-mas-que-los-de-terzic-a-balon-parado-radio-bilbao/','El ''método Hughes'' contra la falta de gol del Athletic: solo el Real Madrid marca más que los de Terzic a balón parado','2026-12-13T18:50:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-mourinho-pone-vinicius-rudiger-carreras-bernardo-silva-titulares-contra-osasuna_347919_102.html','Oficial: Mourinho pone a Vinicius, Rudiger, Carreras y Bernardo Silva de titulares contra Osasuna','2026-12-13T18:50:52');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/13/real-madrid-osasuna-valoracion-comentarios.html','Uno a uno del Real Madrid contra Osasuna: valoración y comentarios','2026-12-13T19:20:44');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-real-madrid-osasuna-jornada-liga-20261213203610-di.html','Estadísticas del Real Madrid - Osasuna de la jornada 16 de la Liga','2026-12-13T19:51:01');
 COMMIT;
