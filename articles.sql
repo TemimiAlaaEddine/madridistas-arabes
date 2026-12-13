@@ -18778,6 +18778,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-12T21:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T05:02:13');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T05:50:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T07:02:01');
+INSERT INTO "heures_opinions" VALUES('2026-12-13T07:45:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -47441,7 +47442,7 @@ INSERT INTO "posts" VALUES(1556,'🧠 قراءة | دييغو مينغوال - �
 
 لا يظهر لاعب آخر من ريال مدريد في القائمة قبل المركز 25، حيث يأتي ديوماندي بتسعة استبدالات. وفي نظره، هذان اللاعبان هما التغيير المعتاد لمورينيو هذا الموسم.
 
-أما مبابي وبيلينغهام فمن الصعب أن يخرجا، فهما ركيزتان ثابتتان، وذلك يعود أيضًا إلى مستواهما.',NULL,'a_envoyer','2026-12-13T07:02:01',NULL,NULL);
+أما مبابي وبيلينغهام فمن الصعب أن يخرجا، فهما ركيزتان ثابتتان، وذلك يعود أيضًا إلى مستواهما.',NULL,'file','2026-12-13T07:02:01','12629933','2026-12-13T07:45:52');
 INSERT INTO "posts" VALUES(1557,'🗣️ أوساسونا | أراساتي: «إذا وجدوا مساحة للركض، قضوا عليك»
 
 مدرب أوساسونا يتحدث عشية مواجهة ريال مدريد في البرنابيو، ويتوقع فريقًا ملكيًا يخرج للفوز مهما كانت التشكيلة.
