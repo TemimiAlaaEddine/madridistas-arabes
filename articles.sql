@@ -303,7 +303,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
 INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
-INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',2,34129,3584);
+INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',3,47113,3588);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -322,7 +322,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',20,40,85808,163400,5195,7.14210799999999923e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',21,42,90544,171646,5199,7.47712399999999943e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',11,22,84767,155476,51206,1.1424847);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
@@ -18546,6 +18546,7 @@ INSERT INTO "decisions" VALUES(1858,'2026-12-13T09:45:46','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1859,'2026-12-13T09:50:44','PRE_MATCH_24H','https://www.managingmadrid.com/116669/real-madrid-vs-osasuna-2026-la-liga-lineups','Managing Madrid','Real Madrid vs Osasuna, 2026 La Liga: Predicted lineups',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1860,'2026-12-13T10:01:15','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-despide-2026-en-bernabeu-osasuna-lleva-21-victorias-72-goles-en-25-partidos_347897_102.html','Defensa Central','El Real Madrid despide el 2026 en el Bernabéu ante Osasuna: lleva 21 victorias y 72 goles en 25 partidos','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','12120');
 INSERT INTO "decisions" VALUES(1861,'2026-12-13T10:01:15','PRE_MATCH_24H','https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Defensa Central','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','info',2,2,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1862,'2026-12-13T10:05:39','PRE_MATCH_24H','https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','Foot Mercato','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47675,6 +47676,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T09:45:46',0.0,1797172800,0.11,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:50:44',0.0,1797172800,0.11,1797688800,0.0331456);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:15',0.01,1797172800,0.11,1797688800,0.0388156);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:39',0.01,1797172800,0.11,1797688800,0.068691);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:05:39',0.01,1797172800,0.11,1797688800,0.0335016);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51858,4 +51860,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/opinion/
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116669/real-madrid-vs-osasuna-2026-la-liga-lineups','Real Madrid vs Osasuna, 2026 La Liga: Predicted lineups','2026-12-13T09:50:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-despide-2026-en-bernabeu-osasuna-lleva-21-victorias-72-goles-en-25-partidos_347897_102.html','El Real Madrid despide el 2026 en el Bernabéu ante Osasuna: lleva 21 victorias y 72 goles en 25 partidos','2026-12-13T10:01:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','2026-12-13T10:01:39');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé','2026-12-13T10:05:39');
 COMMIT;
