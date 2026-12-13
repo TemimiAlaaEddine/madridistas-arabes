@@ -42,7 +42,7 @@ def bright_data(url):
     if not _mois_bright:
         try:
             _mois_bright.append(usage_bright_data()[1])
-        except Exception as err:  # noqa: BLE001 - compteur illisible : on lit quand même (direct) ; rien ne s'arrête seul, seule la limite de la zone protège le solde
+        except Exception as err:  # noqa: BLE001 - compteur illisible : on lit quand même (direct), sans plafond ; Bright Data puise alors dans le solde
             print(f"  ! compteur Bright Data illisible ({err})")
             _mois_bright.append(0)
     if _mois_bright[0] >= 0.9 * CONFIG.get("brightdata_quota_mois", 5000):
