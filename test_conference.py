@@ -97,9 +97,9 @@ def claude(prompt, modele=None, effort=None):
     APPELS.append(prompt)
     if "tableau JSON" in prompt:
         neufs = prompt.split("NOUVEAUX :", 1)[1]
-        return json.dumps([{"id": i, "orateur": "Mourinho", "question": "q", "reponse": corps.split("RESP:", 1)[1].strip()}
+        return json.dumps([{"id": i, "orateur": "Mourinho", "question": "q", "reponse": rep.strip()}
                            for i, corps in re.findall(r"^\[([^\]]+)\] \(.*?, \d\d:\d\d\) (.*?)(?=^\[|\Z)", neufs, re.M | re.S)
-                           if "RESP:" in corps])
+                           for rep in corps.split("RESP:")[1:]])
     return "🎙️ مؤتمر مورينيو | «" + prompt.rsplit("Réponse : ", 1)[1].strip()[:30] + "»"
 
 
@@ -269,6 +269,15 @@ try:
                   texte_article=lambda u: "")
     assert [r["reponse"] for r in sa["reponses"]] == [R1] and sa["reponses"][0]["origine"] == "direct du match (Marca)"
     assert sa["phase"] == "apres"
+    # 13 déc. : Marca complète la même entrée au fil de la conférence ; réponses ajoutées publiées, la 1re jamais republiée
+    c.ETAT.write_text("[]", encoding="utf-8")
+    hg = Horloge(TA)
+    grandit = lambda now: page_marca([(2, TA + timedelta(minutes=19), f"Mourinho en sala de prensa: RESP: {R1}"
+                                       + (f" RESP: {R2}" if now >= TA + timedelta(minutes=25) else ""))]
+                                     if now >= TA + timedelta(minutes=20) else [], "Athletic - Real Madrid en directo", URL_MATCH)
+    sg = c.suivre(publier=False, dormir=hg.dormir, horloge=hg, sauvegarder=sauver_local,
+                  lire=lecteur({**pages_a, URL_MATCH: grandit}, hg), texte_article=lambda u: "")
+    assert [r["reponse"] for r in sg["reponses"]] == [R1, R2], sg["reponses"]
     # direct lancé tard (à blanc à 21:13 le 6 déc., conférence de 17:30 absente du registre) : rien d'avant le lancement - 30 min
     c.ETAT.write_text("[]", encoding="utf-8")
     hl = Horloge(TA + timedelta(hours=3))

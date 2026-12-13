@@ -192,12 +192,19 @@ def directs_conference(utc, lire):
 
 
 def morceaux_direct(journal, url, lire):
-    """[(id, publié UTC, texte)] d'un direct de Marca ou d'AS ; la question d'AS précède sa réponse."""
+    """[(id, publié UTC, texte)] d'un direct de Marca ou d'AS ; la question d'AS précède sa réponse. Id = entrée~contenu :
+    Marca complète la même entrée au fil de la conférence (13 déc. : 1 réponse publiée sur 6), elle doit être relue."""
     if journal == "AS":
-        return [(i, q_t[0], f"« {q_t[1]} »\n{q_t[2]}" if q_t[1] else q_t[2]) for i, *q_t in lire_direct(url, lire)]
-    page = lire(url)
-    PAGES[url] = page
-    return [(i, p, t) for i, p, _, t in entrees_marca(page, url)]
+        morceaux = [(i, p, f"« {q} »\n{t}" if q else t) for i, p, q, t in lire_direct(url, lire)]
+    else:
+        PAGES[url] = page = lire(url)
+        morceaux = [(i, p, t) for i, p, _, t in entrees_marca(page, url)]
+    return [(f"{i}~{hashlib.md5(t.encode()).hexdigest()[:10]}", p, t) for i, p, t in morceaux]
+
+
+def entree(id_):
+    """Entrée d'un morceau de direct, sans l'empreinte de son contenu."""
+    return id_.split("~")[0]
 
 
 def paragraphes(url, texte):
@@ -301,7 +308,7 @@ def signaux(utc=None, page=None, lire=None):
     etat = lire_etat()
     ident, phase, match = conference_du_jour(utc)
     recentes = [s for s in etat if utc - datetime.fromisoformat(s["debut"]) < timedelta(hours=24)]
-    vus = {v for s in recentes for v in s.get("vus", [])}
+    vus = {entree(v) for s in recentes for v in s.get("vus", [])}  # une coquille corrigée après coup ne relance pas un direct
     suivis = {u for s in recentes for u in s.get("directs", [])}
     raisons = []
     for journal, url in directs_conference(utc, lire):
@@ -313,7 +320,7 @@ def signaux(utc=None, page=None, lire=None):
             continue
         if journal == "Marca" and not page_de_conference(PAGES.get(url, "")):
             continue
-        if any(i not in vus and p >= utc - RECENTE for i, p, _ in morceaux):
+        if any(entree(i) not in vus and p >= utc - RECENTE for i, p, _ in morceaux):
             raisons.append(f"direct écrit de conférence ({journal}) : entrée nouvelle")
     try:  # 12 déc. : relancé deux fois après la conférence par des articles qu'un direct n'aurait pas lus
         if flux_en_repli(phase, registre_de(etat, ident)) and any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
@@ -378,7 +385,7 @@ def extraire(neufs, contexte, dernier, quand, deja=()):
     """Questions-réponses de la conférence extraites par Claude (modèle du tri, décision 2) : [{id, orateur, question,
     reponse}], sans celles du registre `deja`, même reformulées (rejeu du 5 déc. : la règle des 80 % laissait passer 5
     réponses sur 10 transcrites autrement par Marca et AS). ValueError si sa réponse n'est pas un tableau JSON."""
-    fmt = lambda ms: "\n".join(f"[{m[0]}] ({m[3]}, {m[1]:%H:%M}) {m[2][:2500]}" for m in ms) or "(aucun)"  # noqa: E731
+    fmt = lambda ms: "\n".join(f"[{m[0]}] ({m[3]}, {m[1]:%H:%M}) {m[2][:8000]}" for m in ms) or "(aucun)"  # noqa: E731
     r = appeler_claude(EXTRACTION.format(quand=quand, nom=CONFIG.get("entraineur", "mourinho").capitalize(),
                                          dernier=dernier or "(aucun)", contexte=fmt(contexte)[:4000], neufs=fmt(neufs)[:14000],
                                          deja="\n".join(f"- {r.get('question') or '?'} : {r['reponse'][:200]}" for r in deja) or "(aucune)"),
@@ -733,7 +740,7 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                 print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
             except ERREURS as err:
                 print(f"! tweet de fin impossible ({err!r})")
-        elif not registre and sum(1 for v in session["vus"] if re.fullmatch(r"[0-9a-f]{32}|.*#link-\d+", v)) >= 5:
+        elif not registre and len({entree(v) for v in session["vus"] if re.fullmatch(r"[0-9a-f]{32}|.*#link-\d+", entree(v))}) >= 5:
             # un direct écrit a avancé (5 entrées et plus) sans aucune réponse extraite : format ou extraction en cause
             session["alerte"] = f"! ALERTE : {len(session['vus'])} morceaux lus, aucune réponse extraite ({', '.join(session['directs'])})"
             print(session["alerte"])
