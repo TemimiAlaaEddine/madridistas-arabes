@@ -310,7 +310,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T13','sonnet',5,79492,7841);
 INSERT INTO "appels_claude" VALUES('2026-12-13T14','sonnet',1,13851,200);
 INSERT INTO "appels_claude" VALUES('2026-12-13T15','sonnet',6,101566,17330);
 INSERT INTO "appels_claude" VALUES('2026-12-13T16','sonnet',5,77734,1430);
-INSERT INTO "appels_claude" VALUES('2026-12-13T17','sonnet',2,35656,3347);
+INSERT INTO "appels_claude" VALUES('2026-12-13T17','sonnet',4,70782,4046);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -329,9 +329,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',41,82,181186,353554,9353,1.52602859999999962e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',42,84,185922,362839,9750,1.56761619999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',22,44,193093,300547,108033,2.30191530000000055e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',23,46,204983,309758,108335,2.34297230000000045e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18650,6 +18650,7 @@ INSERT INTO "decisions" VALUES(1885,'2026-12-13T16:11:00','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1886,'2026-12-13T16:40:45','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/13/dani-garrido-ve-tocado-al-cholo-simeone-no-se-le-han-olvidado-las-criticas-que-se-derivaron-de-un-mal-dia-cadena-ser/','Cadena SER','Dani Garrido ve ''tocado'' al Cholo Simeone: "No se le han olvidado las críticas que se derivaron de un mal día""',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1887,'2026-12-13T16:50:47','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/huijsen-konate-acumulan-192-8458-pases-lleva-real-madrid-en-liga_347917_102.html','Defensa Central','Huijsen y Konaté acumulan el 19,2% de los 8.458 pases que lleva el Real Madrid en la Liga','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'duo huijsen konaté','12110');
 INSERT INTO "decisions" VALUES(1888,'2026-12-13T17:01:16','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/toni-kroos-da-me-gusta-publicacion-defensa-central-plantea-su-futuro-como-entrenador-real-madrid_347918_102.html','Defensa Central','Toni Kroos da ''me gusta'' a la publicación de Defensa Central que plantea su futuro como entrenador del Real Madrid','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(1889,'2026-12-13T17:20:50','PRE_MATCH_24H','https://www.lequipe.fr/Football/Article/Devenu-moins-indispensable-au-real-madrid-et-pousse-au-depart-par-ses-proches-vinicius-pourrait-il-bientot-etre-transfere/1750681#at_medium=RSS_feeds','L''Equipe','Devenu moins indispensable au Real Madrid et poussé au départ par ses proches : Vinicius pourrait-il bientôt être transféré ?','info',2,1,3,0,0,2,'PUBLISH','information (importance 2, intérêt 3) · écarté à la rédaction : déjà publié : Vinicius poussé au départ par ses proches, hiver compliqué, aucun fait nouveau','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48014,14 +48015,12 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T16:40:45',0.05,1797192000,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T16:50:47',0.05,1797192000,0.12,1797688800,0.0411796);
 INSERT INTO "quota_claude" VALUES('2026-12-13T17:01:16',0.05,1797192000,0.12,1797688800,0.0387756);
 INSERT INTO "quota_claude" VALUES('2026-12-13T17:01:40',0.05,1797192000,0.12,1797688800,0.072469);
+INSERT INTO "quota_claude" VALUES('2026-12-13T17:20:50',0.07,1797192000,0.12,1797688800,0.0415876);
+INSERT INTO "quota_claude" VALUES('2026-12-13T17:21:07',0.07,1797192000,0.12,1797688800,0.041057);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/entranable-homenaje-de-san-mames-a-ettori-f202612-n/','2026-12-06T15:41:33',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/huijsen-le-dio-la-mano-al-arbitro-al-descanso-tras-expulsar-a-tchouameni-f202612-v/','2026-12-06T16:31:54',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/real-madrid-tv-explota-tras-la-roja-y-lamine-vio-nada-por-una-entrada-que-flipas-f202612-n/','2026-12-06T16:31:54',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/rebajad-el-tono-el-arbitraje-de-san-mames-encendio-carrusel-con-esta-discusion-entre-roncero-e-iturralde-f202612-v/','2026-12-06T16:51:30',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T21:01:13',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mbappe-esta-en-el-aire-f202612-n/','2026-12-07T02:01:17',1);
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-07/el-pisoton-que-flipas-de-tchouameni.html','2026-12-07T07:01:18',1);
@@ -48066,6 +48065,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-nuevo-reto-d
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T11:01:27',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T15:01:12',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','2026-12-13T15:10:47',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Article/Devenu-moins-indispensable-au-real-madrid-et-pousse-au-depart-par-ses-proches-vinicius-pourrait-il-bientot-etre-transfere/1750681#at_medium=RSS_feeds','2026-12-13T17:20:51',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -52227,4 +52227,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/atletico-madrid-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/13/dani-garrido-ve-tocado-al-cholo-simeone-no-se-le-han-olvidado-las-criticas-que-se-derivaron-de-un-mal-dia-cadena-ser/','Dani Garrido ve ''tocado'' al Cholo Simeone: "No se le han olvidado las críticas que se derivaron de un mal día""','2026-12-13T16:40:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/huijsen-konate-acumulan-192-8458-pases-lleva-real-madrid-en-liga_347917_102.html','Huijsen y Konaté acumulan el 19,2% de los 8.458 pases que lleva el Real Madrid en la Liga','2026-12-13T16:50:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/toni-kroos-da-me-gusta-publicacion-defensa-central-plantea-su-futuro-como-entrenador-real-madrid_347918_102.html','Toni Kroos da ''me gusta'' a la publicación de Defensa Central que plantea su futuro como entrenador del Real Madrid','2026-12-13T17:01:40');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Devenu-moins-indispensable-au-real-madrid-et-pousse-au-depart-par-ses-proches-vinicius-pourrait-il-bientot-etre-transfere/1750681#at_medium=RSS_feeds','Devenu moins indispensable au Real Madrid et poussé au départ par ses proches : Vinicius pourrait-il bientôt être transféré ?','2026-12-13T17:21:07');
 COMMIT;
