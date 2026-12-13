@@ -18751,6 +18751,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-12T20:01:34');
 INSERT INTO "heures_opinions" VALUES('2026-12-12T21:02:11');
 INSERT INTO "heures_opinions" VALUES('2026-12-12T21:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-13T05:02:13');
+INSERT INTO "heures_opinions" VALUES('2026-12-13T05:50:49');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -47374,7 +47375,7 @@ INSERT INTO "posts" VALUES(1554,'🔥 نقاش | كادينا سير | هل يص
 
 ويذهب أريتز غابيلوندو أبعد من ذلك: ريال مدريد على بعد «تعثر واحد» من تسليم اللقب، فبرشلونة جمع كل النقاط إلا ثلاثًا وفليك يحسم الليغا في ديسمبر.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-13T05:02:13',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-13T05:02:13','12628374','2026-12-13T05:50:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
