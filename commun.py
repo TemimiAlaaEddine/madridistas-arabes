@@ -342,7 +342,7 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
             image = ((e.get("media_content") or e.get("media_thumbnail") or [{}])[0].get("url")
                      or next((l.get("href") for l in e.get("links", []) if str(l.get("type", "")).startswith("image")), "") or "")
             trouves.append({"cle": cle, "titre": titre, "resume": resume, "source": source, "lien": lien, "auteur": auteur,
-                            "texte_flux": texte_flux, "image": image if image.startswith(("http://", "https://")) else "",
+                            "texte_flux": texte_flux, "rubriques": [t.get("term") or "" for t in e.get("tags", [])], "image": image if image.startswith(("http://", "https://")) else "",
                             "pays": flux.get("pays"), "autorise": flux.get("autorisation", False),
                             "opinion": flux.get("opinion", False), "officiel": flux.get("officiel", False),
                             "publie": datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") if pub else None})

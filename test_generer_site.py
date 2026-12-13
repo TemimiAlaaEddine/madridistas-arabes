@@ -612,11 +612,16 @@ assert [it["type"] for it in gardes] == ["opinion", "info"] and ecartes == [offi
 print("OK gardés d'office")
 # compositions probables (28 nov.) : Marca et AS seulement, du Real ; image de la composition ; une ligne, sans Claude
 assert g.est_compo_probable({"titre": "Real Madrid - Alavés: alineaciones probables", "source": "Marca - Real Madrid", "lien": "x"})
-assert g.est_compo_probable({"titre": "Posible alineación del Real Madrid contra el Alavés", "source": "AS", "lien": "x"})
 assert not g.est_compo_probable({"titre": "Alineaciones probables del Betis - Sevilla", "source": "Marca", "lien": "x"})
 assert not g.est_compo_probable({"titre": "Predicted lineups Real Madrid", "source": "Managing Madrid", "lien": "x"})
-assert not g.est_compo_probable({"titre": "Alineación posible del Athletic ante el Real Madrid de LaLiga EA Sports", "source": "AS - Real Madrid", "lien": "x"}), "onze de l'adversaire"
-assert g.est_compo_probable({"titre": "Alineación posible del Real Madrid contra el Athletic Club en LaLiga EA Sports", "source": "AS - Real Madrid", "lien": "x"})
+assert g.est_compo_probable({"titre": "Alineaciones probables del Valencia - Real Madrid", "source": "Marca", "lien": "x"}), "les deux équipes"
+assert not g.est_compo_probable({"titre": "Posible alineación del Getafe ante el Real Madrid", "source": "Marca", "lien": "x"}), "une seule équipe"
+# AS : un article par équipe, la première rubrique du flux dit laquelle (13 déc. : onze d'Osasuna publié à tort), quel que soit le titre
+for titre, rubriques, attendu in (("Alineación posible de Osasuna contra Real Madrid en LaLiga EA Sports", ["Osasuna", "Real Madrid"], False),
+                                  ("Alineación posible del Real Madrid contra Osasuna en LaLiga EA Sports", ["Real Madrid", "Osasuna"], True),
+                                  ("Posible once ante el Real Madrid", ["Osasuna", "Real Madrid"], False),
+                                  ("Alineación posible del Real Madrid contra Osasuna", [], False)):
+    assert g.est_compo_probable({"titre": titre, "source": "AS - Real Madrid", "lien": "x", "rubriques": rubriques}) is attendu, titre
 assert g.image_compo({"source": "AS", "image": "https://img.asmedia.epimg.net/resizer/v2/X.jpg?auth=abc&width=1472&height=828&smart=true"})     == "https://img.asmedia.epimg.net/resizer/v2/X.jpg?auth=abc", "AS : sans le recadrage qui coupait le gardien"
 page_marca = ('<meta data-ue-u="og:image" property="og:image" content="https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/27/affiche1.jpeg">'
               '<img src="https://objetos-xlk.estaticos-marca.com/uploads/2026/11/27/affiche1.jpeg">'

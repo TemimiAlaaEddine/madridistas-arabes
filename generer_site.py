@@ -360,9 +360,17 @@ PROBABLE = threads.PROBABLE
 
 # ---------- compositions probables (choix de l'utilisateur, 28 nov.) : une image et une ligne, sans rédaction ----------
 def est_compo_probable(it):
-    """Composition probable du Real Madrid par Marca ou AS : publiée telle quelle, une par média."""
-    return (journal(it) in ("Marca", "AS") and bool(PROBABLE.search(it["titre"])) and "real-madrid" in slug(it["titre"] + " " + it["lien"])
-            and not re.search(r"(probables?|posibles?) del (?!real madrid)", it["titre"], re.I))  # AS : « … del Athletic ante el Real Madrid »
+    """Composition probable du Real Madrid par Marca ou AS : publiée telle quelle, une par média. Marca met les deux équipes dans
+    un article (« Alineaciones probables ») ; AS en fait un par équipe, nommée en première rubrique de son flux (13 déc. : onze
+    d'Osasuna publié comme celui du Real, l'équipe était devinée d'après le titre). Dans le doute : pas publiée."""
+    if (journal(it) not in ("Marca", "AS") or not PROBABLE.search(it["titre"])
+            or "real-madrid" not in slug(it["titre"] + " " + it["lien"])):
+        return False
+    rubriques = it.get("rubriques") or [""]
+    ok = slug(rubriques[0]) == "real-madrid" if journal(it) == "AS" else "alineaciones" in slug(it["titre"])
+    if not ok:
+        print(f"  composition probable refusée, équipe : {rubriques[0] or 'inconnue'} : {it['titre'][:80]}")
+    return ok
 
 
 def image_compo(it, page=None):
