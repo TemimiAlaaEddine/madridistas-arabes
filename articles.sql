@@ -303,7 +303,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
 INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
-INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',8,118328,11496);
+INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',9,131516,11500);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -322,7 +322,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',23,46,100016,188290,5682,0.8200736);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',24,48,104752,196740,5686,8.54391199999999906e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',13,26,108547,173912,58623,1.29278470000000011e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
@@ -18562,6 +18562,7 @@ INSERT INTO "decisions" VALUES(1861,'2026-12-13T10:01:15','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1862,'2026-12-13T10:05:39','PRE_MATCH_24H','https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','Foot Mercato','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1863,'2026-12-13T10:20:51','PRE_MATCH_24H','https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','AS','El nuevo reto de Mbappé... es Raphinha','info',1,1,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1864,'2026-12-13T10:45:45','PRE_MATCH_24H','https://www.vi.nl/nieuws/kane-is-mourinho-dankbaar-voor-rol-in-messi-ronaldo-doel','Voetbal International','Kane is Mourinho dankbaar voor rol in Messi/Ronaldo-doel','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(1865,'2026-12-13T10:50:54','PRE_MATCH_24H','https://www.footmercato.net/a264142712719246922-barca-hansi-flick-senflamme-apres-le-grand-retour-en-forme-de-jules-kounde','Foot Mercato','Barça : Hansi Flick s’enflamme après le grand retour en forme de Jules Koundé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47717,6 +47718,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:51',0.02,1797172800,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:21:27',0.02,1797172800,0.11,1797688800,0.080851);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:45:45',0.03,1797172800,0.11,1797688800,3.65435999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:46:10',0.03,1797172800,0.11,1797688800,0.069449);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:50:54',0.03,1797172800,0.11,1797688800,0.0343176);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -51906,4 +51908,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6369009950129375185-la-pe
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-osasuna-hoy-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra Osasuna hoy en LaLiga EA Sports','2026-12-13T10:20:48');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','El nuevo reto de Mbappé... es Raphinha','2026-12-13T10:21:27');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/kane-is-mourinho-dankbaar-voor-rol-in-messi-ronaldo-doel','Kane is Mourinho dankbaar voor rol in Messi/Ronaldo-doel','2026-12-13T10:46:10');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a264142712719246922-barca-hansi-flick-senflamme-apres-le-grand-retour-en-forme-de-jules-kounde','Barça : Hansi Flick s’enflamme après le grand retour en forme de Jules Koundé','2026-12-13T10:50:54');
 COMMIT;
