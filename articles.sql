@@ -306,7 +306,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
 INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',9,131516,11500);
 INSERT INTO "appels_claude" VALUES('2026-12-13T11','sonnet',7,126286,22476);
 INSERT INTO "appels_claude" VALUES('2026-12-13T12','sonnet',1,13656,462);
-INSERT INTO "appels_claude" VALUES('2026-12-13T13','sonnet',4,65805,7837);
+INSERT INTO "appels_claude" VALUES('2026-12-13T13','sonnet',5,79492,7841);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -325,7 +325,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',32,64,142640,267266,7032,1.15377599999999969e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',33,66,147376,276215,7036,1.19008959999999963e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',17,34,144875,234893,88052,1.8346475);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
@@ -18610,6 +18610,7 @@ INSERT INTO "decisions" VALUES(1871,'2026-12-13T12:01:29','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1872,'2026-12-13T13:01:25','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/yan-diomande-se-supera-en-real-madrid-menos-minutos-casi-mismos-numeros-en-leipzig_347902_102.html','Defensa Central','Yan Diomande se supera en el Real Madrid: menos minutos y casi los mismos números que en el Leipzig','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'diomande intensité faltas','12111');
 INSERT INTO "decisions" VALUES(1873,'2026-12-13T13:10:52','PRE_MATCH_24H','https://www.lagalerna.com/el-factor-arbitral-epica-madrid/','La Galerna','El factor arbitral no entra en la épica del Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage athletic-real','21112');
 INSERT INTO "decisions" VALUES(1874,'2026-12-13T13:45:49','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Ethan-mbappe-absent-du-groupe-du-losc-a-lorient-en-ligue-1/1750630#at_medium=RSS_feeds','L''Equipe','Ethan Mbappé absent du groupe du LOSC à Lorient en Ligue 1',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1875,'2026-12-13T13:55:36','PRE_MATCH_24H','https://cadenaser.com/andalucia/2026/12/13/el-unicaja-de-mal-en-peor-sucumbe-ante-un-acertado-ilerna-lleida-90-84-ser-malaga/','Cadena SER','El Unicaja de mal en peor sucumbe ante un acertado Ilerna Lleida (90-84)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47890,6 +47891,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T13:01:25',0.08,1797172800,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:02:17',0.08,1797172800,0.11,1797688800,0.1702458);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:10:52',0.1,1797172800,0.11,1797688800,0.0402296);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:45:49',0.1,1797172800,0.11,1797688800,0.0361976);
+INSERT INTO "quota_claude" VALUES('2026-12-13T13:55:36',0.1,1797172800,0.11,1797688800,0.0363136);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52090,4 +52092,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cuatro
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/yan-diomande-se-supera-en-real-madrid-menos-minutos-casi-mismos-numeros-en-leipzig_347902_102.html','Yan Diomande se supera en el Real Madrid: menos minutos y casi los mismos números que en el Leipzig','2026-12-13T13:01:25');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-factor-arbitral-epica-madrid/','El factor arbitral no entra en la épica del Madrid','2026-12-13T13:10:52');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Ethan-mbappe-absent-du-groupe-du-losc-a-lorient-en-ligue-1/1750630#at_medium=RSS_feeds','Ethan Mbappé absent du groupe du LOSC à Lorient en Ligue 1','2026-12-13T13:45:49');
+INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/13/el-unicaja-de-mal-en-peor-sucumbe-ante-un-acertado-ilerna-lleida-90-84-ser-malaga/','El Unicaja de mal en peor sucumbe ante un acertado Ilerna Lleida (90-84)','2026-12-13T13:55:36');
 COMMIT;
