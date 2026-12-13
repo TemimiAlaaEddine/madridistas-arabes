@@ -193,5 +193,103 @@
         90
       ]
     ]
+  },
+  "Real Madrid vs Osasuna | 2026-12-13": {
+    "fait": true,
+    "essais": 1,
+    "dernier": "2026-12-13T22:33",
+    "resultat": "https://typefully.com/?d=12646953&a=360421 ; 5 tweets joueurs en brouillon",
+    "claude": {
+      "lus": 1099148,
+      "ecrits": 16288,
+      "tours": 23,
+      "minutes": 2.6,
+      "cout_usd": 0.56,
+      "modeles": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "notes": [
+      [
+        "Arda Güler",
+        9.2,
+        79
+      ],
+      [
+        "Vinícius Júnior",
+        8.6,
+        90
+      ],
+      [
+        "Kylian Mbappé",
+        8,
+        78
+      ],
+      [
+        "Álvaro Carreras",
+        7.8,
+        82
+      ],
+      [
+        "Dean Huijsen",
+        7.6,
+        90
+      ],
+      [
+        "Eduardo Camavinga",
+        7.6,
+        90
+      ],
+      [
+        "Jude Bellingham",
+        7.3,
+        79
+      ],
+      [
+        "Federico Valverde",
+        7.2,
+        90
+      ],
+      [
+        "Bernardo Silva",
+        7.2,
+        80
+      ],
+      [
+        "Carlos Espí",
+        7.2,
+        11
+      ],
+      [
+        "Antonio Rüdiger",
+        7,
+        90
+      ],
+      [
+        "Thiago Pitarch",
+        7,
+        10
+      ],
+      [
+        "Brahim Díaz",
+        6.9,
+        12
+      ],
+      [
+        "Thibaut Courtois",
+        6.8,
+        90
+      ],
+      [
+        "Ferland Mendy",
+        6.7,
+        8
+      ],
+      [
+        "Endrick",
+        6.3,
+        11
+      ]
+    ]
   }
 }
