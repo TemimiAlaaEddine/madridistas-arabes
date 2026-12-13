@@ -316,6 +316,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',3,31085,168);
 INSERT INTO "appels_claude" VALUES('2026-12-13T20','sonnet',7,117945,6340);
 INSERT INTO "appels_claude" VALUES('2026-12-13T21','sonnet',8,141467,6343);
 INSERT INTO "appels_claude" VALUES('2026-12-13T22','sonnet',12,239514,43276);
+INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',5,67989,16284);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -334,11 +335,13 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',66,132,299586,601611,20052,2.63718659999999838e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',67,134,304322,612263,20709,2.68684219999999829e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',35,70,326729,468318,156896,3.47504490000000032e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',36,72,338772,480909,167787,3.63552720000000029e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4832,126,0.0207276);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',1,4,6386,5493,824,0.0308586);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -16745,6 +16748,26 @@ INSERT INTO "articles" VALUES(1589,'2026-12-13T22:46:40','actus','«عندما �
 
 عن البطاقة الصفراء التي نالها:
 أراساتي: «البطاقة الصفراء التي أُشهرت في وجهي في محلها. الأمر الآخر هو أن نكون متساوين في كل شيء، وأتحدث هنا عن المدربين».','Uxue M. de Zúñiga','أوشوي إم. دي ثونيغا','AS','es','https://as.com/futbol/arrasate-cuando-el-real-madrid-huele-la-sangre-ya-sabes-lo-que-pasa-f202612-n/','Arrasate: “Cuando el Real Madrid huele la sangre, ya sabes lo que pasa”','conference','["camavinga", "mbappe"]','','','','عندما يشمّ ريال مدريد رائحة الدم، تعرف ما الذي يحدث','[]','{"fr": "Arrasate : « Quand le Real Madrid sent le sang, on sait ce qui arrive »", "en": "Arrasate: \"When Real Madrid smell blood, you know what happens\"", "resume_fr": "Après la défaite 5-0 d''Osasuna face au Real Madrid, Jagoba Arrasate explique que son équipe a bien défendu en première période avant de se désorganiser. Il souligne le pressing de Camavinga, refuse de parler de l''arbitre malgré le penalty de Mbappé et demande une réaction rapide avant la Copa.", "resume_en": "After Osasuna''s 5-0 defeat to Real Madrid, Jagoba Arrasate says his side defended well in the first half before falling apart. He highlights Camavinga''s pressing, refuses to blame the referee for the Mbappé penalty and demands a quick reaction ahead of the Copa tie."}','https://img.asmedia.epimg.net/resizer/v2/LUOG4WPFTNKMTK5YSZJM3I27HE.jpg?auth=587294fd7a14b51fa1fad194a7619e0a54d94def2074f41674f3e0f1a0c23d32&width=1472&height=828&focal=2569%2C1536','[]');
+INSERT INTO "articles" VALUES(1590,'2026-12-13T22:54:15','actus','«حان وقت تركه في سلام»: مورينيو يدافع عن فينيسيوس','مورينيو يرى في فينيسيوس هدوءًا ونضجًا، ويسخر من كلام مونكايولا عن «الكاسيت»، ويقول إن بيتارش لا ينقصه شيء. وفي الخلفية رقم قياسي: مئة فوز في الليغا خلال 131 مباراة.','تحدث جوزيه مورينيو إلى الصحافة بعد فوز ريال مدريد على أوساسونا، في مباراة شهدت عودة ميندي إلى الملاعب، بحسب «آس». وأضافت «ماركا» تصريحات له عن تياغو بيتارش.
+
+عن المباراة:
+«الشوط الأول كان صعبًا، لأننا واجهنا فريقًا مغلقًا ومنظمًا في الخلف، غيّر نظامه من أربعة مدافعين إلى خمسة وعقّد علينا الأمر. سيطرنا دائمًا لكن دون كثير من الشدة. الشوط الأول، كما قلت في الاستراحة، كان آمنًا وهادئًا لكن بطموح قليل. في الثاني استمتعوا هم والجمهور وحققنا نتيجة جميلة، وانتهت المباراة بطريقة مهمة لنا: ميندي يعود إلى ملعب كرة القدم. شاب نرافقه منذ يوليو وهو يعمل دائمًا. وكان ذلك، كمجموعة، أفضل طريقة لإنهاء المباراة.»
+
+عن فينيسيوس:
+«الجمهور دعمه، لكن... خطأ واحد، إن صحّ أن نسميه خطأ. فرصة تبدو سهلة لكنها ليست كذلك، ولهذا فقط صدرت ردود فعل لم تعجبني. لكنه عمل كثيرًا، وأعتقد أنه دافع. الناس قدّروا كثيرًا تدخلًا دفاعيًا جاء فيه ليساند الظهير داخل منطقتنا. ثم سجّل هدفًا... هدف فينيسيوس. ليس كثيرون قادرين على تسجيل هدف كهذا. أنا سعيد جدًا من أجله. استغللنا الفرصة أيضًا لنمنح ديوماندي بعض الراحة، فقد لعب مباريات متتالية وبذل أمام أرسنال مجهودًا استثنائيًا بكل المقاييس. لكنني سعيد جدًا بمباراة فينيسيوس. المجموعة قوية ولديها خيارات كثيرة عالية الجودة.»
+«حان الوقت لنتركه في سلام. نتركه يلعب كرته. ويمكنكم أن تروا أيضًا أنه لا يدخل في مشاكل داخل الملعب ولا استفزازات مع الخصوم... هو في حالة هادئة جدًا. وبنضج كبير.»
+
+ما رأيك في كلمات مونكايولا في الاستراحة؟
+«حالفه الحظ، لأن هناك ركلة جزاء أخرى على بيلينغهام. حالفه الحظ. لكن هذا... هذا الشريط... لا أدري إن كان بيتاماكس أو باكس من ثلاثين عامًا مضت... لكنه انتهى، خرج من زمنه. لم يعد يُستخدم لا الباكس ولا البيتاماكس.»
+
+ما الذي ينقص تياغو ليحصل على دقائق أكثر هذا الموسم، علمًا أن الموسم الماضي كان مهمًا؟
+«عليه أن يتحلى بالصبر. أن يعمل كما يفعل. ماذا عليه أن يفعل؟ هل كامافينغا يلعب بشكل سيئ؟ (صمت) لا. هل برناردو يلعب بشكل سيئ؟ لا. هل بيلينغهام يلعب بشكل سيئ؟ لا. هل هم مصابون؟ لا. ماذا ينقصه؟ لا شيء. لا ينقصه شيء. يملك جودة كبيرة وطموحًا وحماسًا. لا ينقصه شيء. لكن أحد عشر لاعبًا فقط يمكنهم اللعب. ريال مدريد يملك تشكيلة غنية بخيارات كثيرة. لكي يلعب أحدهم لا يمكن أن يلعب الآخر. لكن لا ينقصه شيء.»
+
+وفي تصريحات نقلتها «ماركا» عن مستقبل بيتارش:
+«لدي أربعة لاعبي وسط، أربعة. تشواميني وكامافينغا وبرناردو وتياغو. لدي أربعة، أربعة. لا أحد يسأل أرتيتا عما إذا كان داومان، هذا الفتى الموهوب جدًا، سيرحل معارًا ليلعب دقائق أكثر. داومان موهبة كبيرة وشاب أيضًا. هنا إن لم يلعب إندريك عليه أن يرحل، وإن لم يلعب بيتارش عليه أن يرحل. هنا في ريال مدريد الأمر دائمًا هكذا. في زمني، في فترتي الأولى هنا، كان الأمر مشابهًا جدًا. إن جاء تياغو ليتحدث معي، لا. لا. المكان هنا جيد جدًا.»
+
+اليوم أصبحت المدرب الذي يبلغ 100 فوز في الليغا بأقل عدد من المباريات: 131، وهو ما لم يحققه غوارديولا الذي احتاج إلى 132 مباراة. كيف تقيّم ذلك؟
+«كان يمكن أن يكون أفضل. كان يمكن أن يكون أفضل. خسرنا مباريات ما كان ينبغي أن نخسرها، وبعضها بخطأ منا. لكن، حسنًا. 131... مئة فوز... رقم جيد. رقم جيد.»','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/mourinho-es-tiempo-de-dejar-a-vinicius-en-paz-f202612-n/','“Es tiempo de dejar a Vinicius en paz”','info','["mourinho", "vinicius", "pitarch", "mendy", "diomande", "camavinga", "bernardo", "bellingham", "endrick"]','','','','مورينيو بعد أوساسونا: حان الوقت لنترك فينيسيوس في سلام، ولن يوافق على رحيل بيتارش في الشتاء','[{"valeur": "131", "libelle": "مباراة لبلوغ 100 فوز في الليغا"}, {"valeur": "132", "libelle": "مباراة احتاجها غوارديولا"}]','{"fr": "Mourinho : « Il est temps de laisser Vinicius en paix »", "en": "Mourinho: \"It''s time to leave Vinicius in peace\"", "resume_fr": "Après la victoire contre Osasuna, Mourinho a défendu Vinicius, calme et mature selon lui. Il a répondu avec ironie aux propos de Moncayola, dit que rien ne manque à Thiago Pitarch et refusé l''idée d''un départ. Il atteint 100 victoires en Liga en 131 matchs.", "resume_en": "After the win over Osasuna, Mourinho defended Vinicius, calm and mature in his words. He answered Moncayola with irony, said Thiago Pitarch lacks nothing and rejected the idea of him leaving. He reached 100 Liga wins in 131 games."}','https://img.asmedia.epimg.net/resizer/v2/IC5JYX26NFHYFBK2SSLDUBRLII.JPG?auth=4653e12384011a75ab795fa9d09e1a9d2646593ef7567a31220595c00bd4b74a&width=1472&height=828&focal=1556%2C223','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.lagalerna.com/notas-del-real-madrid-osasuna-3/','2026-12-13T22:31:10','{"cle": "https://www.lagalerna.com/notas-del-real-madrid-osasuna-3/", "titre": "Las notas del Real Madrid-Osasuna", "resume": "Courtois. (?). Creemos que vestía de naranja. Huijsen. (Bien). Sobrio, atento, sin sobresaltos. Rüdiger. (Bien). Atento, sin sobresaltos, sobrio. Valverde. (Sobresaliente). Presión, ida y vuelta de Montevideo a Madrid si hiciera falta, obuses varios sin diana, ahorrar esfuerzos ni se contempla. Carreras. (Notable). Cumplió con holgura sin veleidades, como vienen haciendo los buenos laterales desde", "source": "La Galerna", "lien": "https://www.lagalerna.com/notas-del-real-madrid-osasuna-3/", "auteur": "", "texte_flux": "Courtois. (?). Creemos que vestía de naranja. Huijsen. (Bien). Sobrio, atento, sin sobresaltos. Rüdiger. (Bien). Atento, sin sobresaltos, sobrio. Valverde. (Sobresaliente). Presión, ida y vuelta de Montevideo a Madrid si hiciera falta, obuses varios sin diana, ahorrar esfuerzos ni se contempla. Carreras. (Notable). Cumplió con holgura sin veleidades, como vienen haciendo los buenos laterales desde que el mundo es mundo. Camavinga. (Notable). Don Eduardo. Intenso y muy diligente al corte. Mou parece haber logrado su versión más fiable. Bernardo Silva. (Bien). Algo desdibujado en una posición más adelantado de lo habitual, que le sirvió para rematar a placer el segundo gol. Bellingham. (Bien). Con presencia entre líneas y con alguna llegada al área, aunque sin la brillantez que nos deslumbra. Güler. (Sobresaliente). Todo se aclara cuando aparece. Su entrenador y sus compañeros ya lo saben. Golazo para certificar otro partido excelso. Vinícius. (Notable). Con ganas de encarar y de agradar. Golazo tremendo a la escuadra que sube su nota. Mbappé. (Bien). Un día más en la oficina. Otro gol, y ya van… Brahim. (Bien). Pocos minutos, pero eléctricos. Endrick. (Bien). Pocos minutos, pero con intención. Pitarch. (Bien). Pocos minutos, pero con salida de pelota. Mendy. (Bien). Pocos minutos, pero con cariñosa bienvenida. Espí. (Sobresaliente). El increíble caso del hombre con más goles que minutos. Mourinho. (Bien). La goleada le da todas las razones, tanto en la alienación (quizá algo extraña), como en los cambios (quizá algo tardíos).", "rubriques": [], "image": "", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T22:12:11", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "madrid osasuna liga"}}');
 INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-13/fiesta-de-fin-de-ano-en-el-bernabeu-con-goleada-del-madrid-a-osasuna.html','2026-12-13T22:31:10','{"cle": "https://elpais.com/deportes/futbol/2026-12-13/fiesta-de-fin-de-ano-en-el-bernabeu-con-goleada-del-madrid-a-osasuna.html", "titre": "Fiesta de fin de año en el Bernabéu con goleada del Madrid a Osasuna", "resume": "El equipo de Mourinho arrasa a un inofensivo Osasuna en el último partido de 2026 en su estadio, que se reconcilió con Vinicius tras su golazo por la escuadra", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-13/fiesta-de-fin-de-ano-en-el-bernabeu-con-goleada-del-madrid-a-osasuna.html", "auteur": "David Álvarez", "texte_flux": "El equipo de Mourinho arrasa a un inofensivo Osasuna en el último partido de 2026 en su estadio, que se reconcilió con Vinicius tras su golazo por la escuadra", "rubriques": ["Fútbol", "Futbolistas", "Entrenadores", "Competiciones", "Deportes", "LaLiga EA Sports", "Real Madrid", "Osasuna", "José Mourinho", "Jagoba Arrasate", "Vinícius Júnior", "Kylian Mbappé", "Arda Güler", "Carlos Espí"], "image": "https://imagenes.elpais.com/resizer/v2/JFH3T4MHJJJ6RHYBSER56ERGSQ.jpg?auth=f3437c23dd2ce4b9486fdcd6544adba3ec820ca56640dd5cf8c75ff83253f941", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-13T22:20:43", "type": "opinion", "_tri": {"id": 5, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "madrid osasuna liga"}}');
@@ -18802,6 +18825,11 @@ INSERT INTO "decisions" VALUES(1951,'2026-12-13T22:41:09','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1952,'2026-12-13T22:41:09','POST_MATCH_24H','https://as.com/futbol/aprobados-y-suspensos-de-osasuna-goleados-en-el-bernabeu-f202612-n/','AS','Aprobados y suspensos de Osasuna: goleados en el Bernabéu',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1953,'2026-12-13T22:50:58','POST_MATCH_24H','https://as.com/futbol/arrasate-cuando-el-real-madrid-huele-la-sangre-ya-sabes-lo-que-pasa-f202612-n/','AS','Arrasate: “Cuando el Real Madrid huele la sangre, ya sabes lo que pasa”','conference',1,1,1,0,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1954,'2026-12-13T22:50:58','POST_MATCH_24H','https://cadenaser.com/navarra/2026/12/13/osasuna-sale-goleado-del-bernabeu-radio-pamplona/','Cadena SER','Osasuna sale goleado del Bernabeu','opinion',1,0,1,1,1,2,'PUBLISH','opinion notée 4/10','garde',4,'madrid osasuna liga','01021');
+INSERT INTO "decisions" VALUES(1955,'2026-12-13T23:01:17','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/13/mourinho-le-cierra-puerta-thiago-pitarch-viene-hablar-le-digo.html','Marca','Mourinho le cierra la puerta a Thiago Pitarch: "Si viene a hablar conmigo, le digo que no"','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : fusionné avec 2','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1956,'2026-12-13T23:01:17','POST_MATCH_24H','https://as.com/futbol/primera/mourinho-es-tiempo-de-dejar-a-vinicius-en-paz-f202612-n/','AS','“Es tiempo de dejar a Vinicius en paz”','info',2,2,3,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna)','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1957,'2026-12-13T23:01:17','POST_MATCH_24H','https://www.managingmadrid.com/coach/116688/mourinho-100-wins-in-131-games-i-couldve-done-better','Managing Madrid','Mourinho: “100 wins in 131 games? I could’ve done better”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1958,'2026-12-13T23:01:17','POST_MATCH_24H','https://www.footmercato.net/a1619752243018588157-liga-jose-mourinho-bat-le-record-de-victoires-de-pep-guardiola','Foot Mercato','Liga : José Mourinho bat le record de victoires de Pep Guardiola',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1959,'2026-12-13T23:01:17','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/13/6b1ef90de4d4d827388b4586.html','El Mundo','Vinicius, un gesto tras el gol y la defensa de Mourinho por los pitos del Bernabéu: "Hasta yo tuve que salir del banquillo... Hay que dejarle en paz"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18811,6 +18839,7 @@ INSERT INTO "divers" VALUES('2026-12-09','buffer:6b19de15ffb6fd582ec17f94');
 INSERT INTO "divers" VALUES('2026-12-10','buffer:6b1b2f62fb84a69829ef4641');
 INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 INSERT INTO "divers" VALUES('2026-12-12','buffer:6b1dd251bee0e9daaea8ba59');
+INSERT INTO "divers" VALUES('2026-12-13','buffer:6b1f2437cc218f1d97d28cab');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -18993,6 +19022,7 @@ INSERT INTO "faits" VALUES(153,1581,'2026-12-13T21:56:08','Mourinho atteint 100 
 INSERT INTO "faits" VALUES(154,1586,'2026-12-13T22:21:16','Le 13 décembre 2026, le Real Madrid a battu Osasuna 5-0 au Bernabéu en Liga (16e journée).');
 INSERT INTO "faits" VALUES(155,1587,'2026-12-13T22:32:50','Le 13 déc. 2026, le Real Madrid bat Osasuna 5-0 au Bernabéu : Mbappé (pén.), Bernardo Silva, Güler, Vinicius et Espí marquent.');
 INSERT INTO "faits" VALUES(156,1589,'2026-12-13T22:51:39','Osasuna battu 5-0 par le Real Madrid en Liga ; Mbappé a ouvert le score sur penalty.');
+INSERT INTO "faits" VALUES(157,1590,'2026-12-13T23:02:30','Mourinho atteint 100 victoires en Liga en 131 matchs, un de moins que Guardiola (132), après la victoire contre Osasuna.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -20266,6 +20296,9 @@ INSERT INTO "liens_x" VALUES('buffer:6b1efe43cc218f1d97c7b3dc','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1f15e95f81751efe31604c','https://twitter.com/ElMadridistAlaa/status/2132234680472612983','2026-12-13T22:02:18');
 INSERT INTO "liens_x" VALUES('buffer:6b1f15eacc218f1d97ceae88','https://twitter.com/ElMadridistAlaa/status/2132234686122320272','2026-12-13T22:02:19');
 INSERT INTO "liens_x" VALUES('buffer:6b1f181b5f81751efe321007','https://twitter.com/ElMadridistAlaa/status/2132237041668616236','2026-12-13T22:11:40');
+INSERT INTO "liens_x" VALUES('buffer:6b1f2422409ff957989a9a39','https://twitter.com/ElMadridistAlaa/status/2132249954139754943','2026-12-13T23:02:59');
+INSERT INTO "liens_x" VALUES('buffer:6b1f2437cc218f1d97d28cab','https://twitter.com/ElMadridistAlaa/status/2132250042039701830','2026-12-13T23:03:20');
+INSERT INTO "liens_x" VALUES('buffer:6b1f24475764005428a6e74f','https://twitter.com/ElMadridistAlaa/status/2132250113368084496','2026-12-13T23:03:37');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -21333,6 +21366,7 @@ INSERT INTO "page_facebook" VALUES(1585,'2026-12-13T22:11:44','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1586,'2026-12-13T22:21:20','1443899325477551_122122816107544862');
 INSERT INTO "page_facebook" VALUES(1588,'2026-12-13T22:32:55','1443899325477551_122122818765544862');
 INSERT INTO "page_facebook" VALUES(1589,'2026-12-13T22:51:43','1443899325477551_122122821435544862');
+INSERT INTO "page_facebook" VALUES(1590,'2026-12-13T23:02:34','1443899325477551_122122823493544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -48234,6 +48268,29 @@ INSERT INTO "posts" VALUES(1589,'🗣️ أوساسونا | أراساتي: «ع
 ويطالب فريقه بردّ سريع: «يجب أن تؤلمنا، لأنك حين تتألم تغيّر أشياء». وأمام أوساسونا مباراة كأس يوم الأربعاء وأخرى في نهاية الأسبوع.
 
 #ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-13T22:51:39',NULL,NULL);
+INSERT INTO "posts" VALUES(1590,'🎙️ مؤتمر مورينيو | أبرز التصريحات: «حان الوقت لنتركه في سلام»
+
+بعد فوز ريال مدريد على أوساسونا، تحدث مورينيو عن المباراة وعودة ميندي، وعن فينيسيوس ومونكايولا ومستقبل بيتارش، وعن رقم المئة فوز في الليغا.
+
+عن المباراة:
+«الشوط الأول كان آمنًا وهادئًا لكن بطموح قليل. في الثاني استمتعوا هم والجمهور وحققنا نتيجة جميلة، وانتهت المباراة بطريقة مهمة لنا: ميندي يعود إلى ملعب كرة القدم. شاب نرافقه منذ يوليو وهو يعمل دائمًا.»
+
+عن فينيسيوس:
+«حان الوقت لنتركه في سلام. نتركه يلعب كرته. ويمكنكم أن تروا أيضًا أنه لا يدخل في مشاكل داخل الملعب ولا استفزازات مع الخصوم... هو في حالة هادئة جدًا. وبنضج كبير.»
+
+ما رأيك في كلمات مونكايولا في الاستراحة؟
+«حالفه الحظ، لأن هناك ركلة جزاء أخرى على بيلينغهام. لكن هذا الشريط... لا أدري إن كان بيتاماكس أو باكس من ثلاثين عامًا مضت... لكنه خرج من زمنه. لم يعد يُستخدم لا الباكس ولا البيتاماكس.»
+
+ما الذي ينقص تياغو ليحصل على دقائق أكثر هذا الموسم، علمًا أن الموسم الماضي كان مهمًا؟
+«عليه أن يتحلى بالصبر. أن يعمل كما يفعل. هل كامافينغا يلعب بشكل سيئ؟ لا. هل برناردو يلعب بشكل سيئ؟ لا. هل بيلينغهام يلعب بشكل سيئ؟ لا. هل هم مصابون؟ لا. ماذا ينقصه؟ لا شيء. يملك جودة كبيرة وطموحًا وحماسًا. لكن أحد عشر لاعبًا فقط يمكنهم اللعب.»
+
+وفي تصريحات نقلتها «ماركا»، قال مورينيو عن احتمال رحيله:
+«إن جاء تياغو ليتحدث معي، لا. لا. المكان هنا جيد جدًا.»
+
+اليوم أصبحت المدرب الذي يبلغ 100 فوز في الليغا بأقل عدد من المباريات: 131، وهو ما لم يحققه غوارديولا الذي احتاج إلى 132 مباراة. كيف تقيّم ذلك؟
+«كان يمكن أن يكون أفضل. خسرنا مباريات ما كان ينبغي أن نخسرها، وبعضها بخطأ منا. لكن، حسنًا. 131... مئة فوز... رقم جيد.»
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'bloqué : conférence : publiée par le direct','2026-12-13T23:02:31','sans','2026-12-13T23:02:31');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -48364,6 +48421,11 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T22:41:09',0.23,1797210000,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:41:15',0.23,1797210000,0.16,1797688800,0.0476383);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:50:58',0.28,1797210000,0.16,1797688800,0.0465776);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:51:39',0.28,1797210000,0.16,1797688800,0.1064903);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:01:17',0.32,1797210000,0.17,1797688800,0.0496556);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:02:30',0.33,1797210000,0.17,1797688800,0.1604823);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:02:58',0.42,1797210000,0.18,1797688800,0.0437042);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:03:18',0.42,1797210000,0.18,1797688800,4.92602000000000039e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:03:31',0.44,1797210000,0.18,1797688800,0.0308586);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -48441,6 +48503,7 @@ INSERT INTO "resumes" VALUES('2026-12-09','buffer:6b19de0a98a36609c6c925b6');
 INSERT INTO "resumes" VALUES('2026-12-10','buffer:6b1b2f4f573182298181e439');
 INSERT INTO "resumes" VALUES('2026-12-11','buffer:6b1c80c4753ad83a1a494a2d');
 INSERT INTO "resumes" VALUES('2026-12-12','buffer:6b1dd2495764005428432420');
+INSERT INTO "resumes" VALUES('2026-12-13','buffer:6b1f2422409ff957989a9a39');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
@@ -48507,7 +48570,7 @@ INSERT INTO "unes" VALUES('2026-12-12','marca','[{"es": "EL MEJOR MOU – Su por
 INSERT INTO "unes" VALUES('2026-12-12','as','[{"es": "GALÁCTICO DIOMANDE — El marfileño demuestra que está a la altura de su precio. Lleva cinco goles y seis asistencias y figura en el top 10 de la Liga en siete registros ofensivos. Es el segundo que más recupera tras pérdida en el Madrid", "ar": "غالاكتيكو يان ديوماندي — الإيفواري يثبت أنه على قدر ثمنه. سجّل خمسة أهداف وقدّم ست تمريرات حاسمة، ويظهر ضمن أفضل عشرة لاعبين في الدوري في سبعة مؤشرات هجومية. وهو ثاني أكثر لاعبي ريال مدريد استعادةً للكرة بعد فقدانها", "fr": "GALACTIQUE DIOMANDE — L''Ivoirien prouve qu''il est à la hauteur de son prix. Il compte cinq buts et six passes décisives et figure dans le top 10 de la Liga dans sept statistiques offensives. C''est le deuxième joueur du Real Madrid qui récupère le plus de ballons après une perte de balle", "en": "GALACTIC DIOMANDE — The Ivorian shows he lives up to his price tag. He has five goals and six assists and ranks in the top 10 of La Liga in seven attacking metrics. He is the second player at Real Madrid who wins the ball back most often after losing it"}]','buffer:6b1c8a0d22c25a30de462e28','122122167771544862');
 INSERT INTO "unes" VALUES('2026-12-13','marca','[{"es": "«Vini, es hora de volar» (Real Madrid-Osasuna, 21.00). El entorno del brasileño le aconseja que ha llegado el momento de cambiar de aires", "ar": "«فيني، حان وقت التحليق». المقربون من البرازيلي ينصحونه بأن الوقت قد حان لتغيير الأجواء (ريال مدريد - أوساسونا، الساعة 21:00). فينيسيوس", "fr": "« Vini, il est temps de s''envoler » (Real Madrid-Osasuna, 21h00). L''entourage du Brésilien lui conseille que le moment est venu de changer d''air", "en": "\"Vini, it''s time to fly\" (Real Madrid-Osasuna, 21:00). The Brazilian''s entourage advises him that the time has come for a change of scenery"}]','buffer:6b1dcd87cc218f1d976e2c92','122122482021544862');
 INSERT INTO "unes" VALUES('2026-12-13','as','[{"es": "\"VINICIUS MERECE RESPETO\" – Mourinho trata de tranquilizar al Bernabéu en el regreso del brasileño a la titularidad", "ar": "\"فينيسيوس يستحق الاحترام\" – مورينيو يحاول تهدئة البرنابيو مع عودة البرازيلي إلى التشكيلة الأساسية", "fr": "« Vinicius mérite le respect » – Mourinho tente de calmer le Bernabéu avant le retour du Brésilien dans le onze de départ", "en": "\"Vinicius deserves respect\" – Mourinho tries to calm the Bernabéu as the Brazilian returns to the starting lineup"}]','buffer:6b1dd48e2efac0defce3401a','122122493739544862');
-INSERT INTO "unes" VALUES('2026-12-14','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-14','marca','[{"es": "''SILVANDO'' — Goleada blanca en la que hasta Bernardo se estrena como goleador en LaLiga; Vinicius marca un golazo y el Bernabéu le aplaude; Espí sigue fiel a su cita con la portería (Real Madrid 5-0 Osasuna)", "ar": "«سيلفاندو» — فوز ساحق للأبيض سجّل فيه حتى برناردو أول أهدافه في الدوري الإسباني؛ فينيسيوس يسجل هدفاً رائعاً والبرنابيو يصفق له؛ وإسبي يبقى وفياً لموعده مع المرمى (ريال مدريد 5-0 أوساسونا)", "fr": "« Silvando » — Large victoire des Blancs où même Bernardo ouvre son compteur en Liga ; Vinicius inscrit un superbe but et le Bernabéu l''applaudit ; Espí reste fidèle à son rendez-vous avec le but (Real Madrid 5-0 Osasuna)", "en": "''Silvando'' — White rout in which even Bernardo scores his first LaLiga goal; Vinicius scores a stunner and the Bernabéu applauds him; Espí stays faithful to his date with the goal (Real Madrid 5-0 Osasuna)"}]','buffer:6b1f24475764005428a6e74f','122122823661544862');
 INSERT INTO "unes" VALUES('2026-12-14','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
@@ -52644,4 +52707,9 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/aprobados-y-suspensos-de-osasuna
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-100-victorias-en-liga-con-el-real-madrid-13-12-2026','Mourinho llega a las 100 victorias en Liga con un récord histórico','2026-12-13T22:41:15');
 INSERT INTO "vus" VALUES('https://cadenaser.com/navarra/2026/12/13/osasuna-sale-goleado-del-bernabeu-radio-pamplona/','Osasuna sale goleado del Bernabeu','2026-12-13T22:50:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/arrasate-cuando-el-real-madrid-huele-la-sangre-ya-sabes-lo-que-pasa-f202612-n/','Arrasate: “Cuando el Real Madrid huele la sangre, ya sabes lo que pasa”','2026-12-13T22:51:39');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116688/mourinho-100-wins-in-131-games-i-couldve-done-better','Mourinho: “100 wins in 131 games? I could’ve done better”','2026-12-13T23:01:17');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1619752243018588157-liga-jose-mourinho-bat-le-record-de-victoires-de-pep-guardiola','Liga : José Mourinho bat le record de victoires de Pep Guardiola','2026-12-13T23:01:17');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/13/6b1ef90de4d4d827388b4586.html','Vinicius, un gesto tras el gol y la defensa de Mourinho por los pitos del Bernabéu: "Hasta yo tuve que salir del banquillo... Hay que dejarle en paz"','2026-12-13T23:01:17');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/13/mourinho-le-cierra-puerta-thiago-pitarch-viene-hablar-le-digo.html','Mourinho le cierra la puerta a Thiago Pitarch: "Si viene a hablar conmigo, le digo que no"','2026-12-13T23:02:31');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-es-tiempo-de-dejar-a-vinicius-en-paz-f202612-n/','“Es tiempo de dejar a Vinicius en paz”','2026-12-13T23:02:31');
 COMMIT;
