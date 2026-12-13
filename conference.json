@@ -1284,9 +1284,10 @@
   "origines": [
    "direct du match (Marca)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "fin": "2026-12-13T22:38:25"
  },
  {
   "conference": "apres-2026-12-13-Real Madrid vs Osasuna",
