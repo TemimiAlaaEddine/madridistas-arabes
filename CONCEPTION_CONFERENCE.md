@@ -42,7 +42,7 @@ Ces critères sont mesurés à chaque conférence (section 11).
 2. **Éviter les doublons par le contenu, ne jamais bloquer.** Un registre des réponses publiées, partagé par toutes les sessions.
    Avant chaque tweet : « cette réponse est-elle déjà dans le registre ? ». Plus aucune règle de blocage par jour ou par durée :
    une relance ou un 2e direct ne coûtent rien.
-3. **S'arrêter seulement au temps.** Fin sur un silence mesuré, jamais sur le classement d'un contenu.
+3. **S'arrêter seulement après un silence.** L'annonce de la fin par une source raccourcit ce silence (13 déc.), elle ne coupe rien.
 4. **Peu de sources, extraction générique.** Le code trouve les pages et en prend le texte nouveau ; Claude en extrait les paires
    question-réponse, quel que soit le format.
 5. **Un seul propriétaire par contenu.** Le direct est le seul à publier les réponses de la conférence du Real ; le passage
@@ -229,12 +229,13 @@ Un tweet raté est retenté une fois (règle du 6 déc., conservée).
 
 Deux règles, plus une limite :
 
-- **après la première réponse publiée** : 20 min sans aucune réponse nouvelle extraite ;
+- **après la première réponse publiée** : 20 min sans aucune réponse nouvelle extraite ; 5 min si une source annonce la fin (état
+  « terminee » rendu par l'extraction, sans liste de mots), et une réponse parue après l'annonce l'annule ;
 - **avant la première réponse** : 90 min sans aucun morceau nouveau dans les sources (le direct d'AS est ouvert des heures avant ;
   chaque entrée nouvelle relance l'attente) ;
 - **limite** : 5 h 50 (un job GitHub dure 6 h au plus).
 
-Plus aucun arrêt sur un contenu (fin annoncée par AS, conférence publiée d'un bloc, lien de Marca). Si la conférence reprend après
+Plus aucun arrêt immédiat sur un contenu (fin annoncée par AS, conférence publiée d'un bloc, lien de Marca). Si la conférence reprend après
 un arrêt, le passage principal voit du nouveau et relance : le registre empêche tout doublon.
 
 Tweet de fin : seulement si la session a publié au moins une réponse.
@@ -316,7 +317,7 @@ Toutes prises le 6 déc., comme proposé.
    Conséquence : si le direct échoue complètement, seul le récapitulatif sort. **Décidé le 6 déc. : oui.**
 2. **Extraction par Claude avec le modèle rapide** (aujourd'hui le tri). Si sa qualité déçoit au rejeu, le modèle de rédaction
    (plus lent, plus cher). **Décidé le 6 déc. : modèle rapide, vérifié au rejeu.**
-3. **Fin au silence de 20 min seulement** : la fin annoncée par AS ne coupe plus le direct, qui finit donc 20 min après la
+3. **Fin au silence de 20 min seulement** (revu le 13 déc. : 5 min après une fin annoncée, §7) : la fin annoncée par AS ne coupe plus le direct, qui finit donc 20 min après la
    dernière réponse (le tweet de fin part 20 min plus tard qu'aujourd'hui). **Décidé le 6 déc. : oui.**
 4. **Récapitulatif dès 4 réponses au registre**, sinon la page du club. **Décidé le 6 déc. : 4.**
 5. **Calendrier du club gardé comme simple indice de lancement**, ou retiré. **Décidé le 6 déc. : gardé, il ne coûte qu'une lecture.**

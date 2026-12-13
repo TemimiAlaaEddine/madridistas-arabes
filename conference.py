@@ -7,7 +7,8 @@ lancé par le passage principal sur un signal observé (signaux), jamais sur une
   que soit le format.
 - Registre des réponses publiées (« reponses » des sessions d'une même conférence, conference.json) : une réponse déjà
   publiée (80 % de texte commun, deja_traduite) n'est jamais republiée, quelle que soit la source ou la session.
-- Fin au temps seulement : 20 min sans réponse nouvelle, 90 min sans rien de neuf avant la première, 5 h 50 au plus.
+- Fin : 5 min sans réponse nouvelle quand une source annonce la fin (état rendu par l'extraction, « terminee »), sinon 20 min ;
+  90 min sans rien de neuf avant la première réponse, 5 h 50 au plus.
 
     python conference.py --a-lancer        (passage principal : « auto » ou rien)
     python conference.py --suivre auto     (workflow dédié) ; --a-blanc : affiche les tweets sans les publier
@@ -34,6 +35,7 @@ FLUX = {"Marca": ["https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml"],
 INTERVALLE = 60  # secondes entre deux lectures, avant la première réponse de la session
 RAPIDE = 15  # dès la première réponse : Marca, AS et Mundo Deportivo publient à moins d'une minute d'écart (1er et 5 déc.)
 SILENCE = timedelta(minutes=20)  # après la dernière réponse publiée de la conférence
+FIN_ANNONCEE = timedelta(minutes=5)  # après l'annonce de la fin : l'autre journal finit d'écrire (12 déc. : Marca 4 min 30 après AS)
 ATTENTE = timedelta(minutes=90)  # avant la première réponse : sans aucun morceau neuf dans les sources
 LIMITE = timedelta(hours=5, minutes=50)  # un job GitHub dure 6 h au plus
 LECTURE_LISTES = timedelta(minutes=5)  # pages de rubrique de Marca et d'AS relues pour trouver un direct ouvert
@@ -368,7 +370,12 @@ Pour chaque réponse, un objet :
 {{"id": "<identifiant du morceau qui contient la réponse>", "orateur": "<nom>", "question": "<la question telle que la source la donne, sinon le thème en quelques mots>", "reponse": "<la réponse recopiée telle quelle, en espagnol, sans la résumer>"}}
 Un paragraphe d'article peut contenir plusieurs réponses ; une réponse coupée sur plusieurs morceaux : un seul objet, avec
 l'identifiant du dernier.
-Réponds UNIQUEMENT avec un tableau JSON ; [] s'il n'y a aucune réponse.
+Dis aussi où en est la conférence : "terminee" vaut true seulement si un morceau NOUVEAU dit que la conférence du Real est finie
+(l'entraîneur ou le dernier orateur quitte la salle, le journaliste clôt son suivi). Dans tous les autres cas, false : un orateur
+laisse la place au suivant ou l'entraîneur est encore attendu, fin du match, de l'entraînement ou de la conférence adverse,
+simple « dernière question », ou rien ne le dit. Dans le doute, false.
+
+Réponds UNIQUEMENT avec un objet JSON : {{"reponses": [<les réponses, [] s'il n'y en a aucune>], "terminee": <true ou false>}}
 
 DÉJÀ PUBLIÉES PENDANT CETTE CONFÉRENCE :
 {deja}
@@ -382,24 +389,26 @@ NOUVEAUX :
 
 
 def extraire(neufs, contexte, dernier, quand, deja=()):
-    """Questions-réponses de la conférence extraites par Claude (modèle du tri, décision 2) : [{id, orateur, question,
-    reponse}], sans celles du registre `deja`, même reformulées (rejeu du 5 déc. : la règle des 80 % laissait passer 5
-    réponses sur 10 transcrites autrement par Marca et AS). ValueError si sa réponse n'est pas un tableau JSON."""
+    """(réponses, terminee) : questions-réponses de la conférence extraites par Claude (modèle du tri, décision 2), [{id,
+    orateur, question, reponse}], et « une source annonce-t-elle la fin de la conférence ? ». Sans
+    celles du registre `deja`, même reformulées (rejeu du 5 déc. : la règle des 80 % laissait passer 5 réponses sur 10
+    transcrites autrement par Marca et AS). ValueError si sa réponse n'est pas l'objet JSON demandé."""
     fmt = lambda ms: "\n".join(f"[{m[0]}] ({m[3]}, {m[1]:%H:%M}) {m[2][:8000]}" for m in ms) or "(aucun)"  # noqa: E731
     r = appeler_claude(EXTRACTION.format(quand=quand, nom=CONFIG.get("entraineur", "mourinho").capitalize(),
                                          dernier=dernier or "(aucun)", contexte=fmt(contexte)[:4000], neufs=fmt(neufs)[:14000],
                                          deja="\n".join(f"- {r.get('question') or '?'} : {r['reponse'][:200]}" for r in deja) or "(aucune)"),
                        CONFIG.get("modele_tri", "sonnet"), "low")
-    m = re.search(r"\[.*\]", r, re.S)
-    if not m:
+    m = re.search(r"\{.*\}", r, re.S)
+    etat = json.loads(m[0]) if m else {}
+    if not isinstance(etat.get("reponses"), list):
         raise ValueError(f"extraction illisible : {r[:200]!r}")
     ids = [x[0] for x in neufs]
     sortie = []
-    for x in json.loads(m[0]):
+    for x in etat["reponses"]:
         if isinstance(x, dict) and (x.get("reponse") or "").strip():
             x["id"] = x.get("id") if x.get("id") in ids else ids[-1]
             sortie.append(x)
-    return sortie
+    return sortie, etat.get("terminee") is True
 
 
 PROMPT_TWEET = """Tu écris en direct, pour le compte X « المدريديستا علاء » (supporters arabes du Real Madrid), un tweet sur une
@@ -550,7 +559,7 @@ ERREURS = (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessErr
 
 def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire=None, texte_article=None):
     """Direct de conférence : lit les sources de la phase, extrait les questions-réponses, publie celles qui ne sont pas au
-    registre, et s'arrête au temps seulement (SILENCE, ATTENTE, LIMITE)."""
+    registre, et s'arrête après un silence (FIN_ANNONCEE si une source annonce la fin, sinon SILENCE), ATTENTE ou LIMITE."""
     import threads
     from commun import lire_page_secours
     from generer_site import texte_complet
@@ -581,7 +590,8 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
     directs, articles, essais, contexte, file = {}, {}, {}, [], []
     listes_lues = direct_match = None
     nouveau = debut  # dernier morceau neuf
-    derniere = debut if registre else None  # dernière réponse de la conférence (relance : 20 min de plus)
+    derniere = debut if registre else None  # dernière réponse de la conférence (relance : un silence de plus)
+    annonce = None  # fin annoncée par une source, et aucune réponse nouvelle extraite depuis
 
     def noter_vus(ids):
         for i in ids:
@@ -709,7 +719,9 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                     paquet = neufs[:40]
                     try:
                         dernier = (session["reponses"] or registre or [{}])[-1].get("orateur")
-                        reps = extraire(paquet, contexte[-8:], dernier, quand, registre)
+                        reps, terminee = extraire(paquet, contexte[-8:], dernier, quand, registre)
+                        if terminee or reps:  # une réponse parue après l'annonce l'annule : la conférence continue
+                            annonce = instant if terminee else None
                     except (ErreurClaude, ValueError, subprocess.SubprocessError) as err:
                         k = paquet[0][0]
                         essais[k] = essais.get(k, 0) + 1
@@ -722,9 +734,10 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                     contexte = (contexte + paquet)[-8:]
                     par_id = {m[0]: m for m in paquet}
                     file += [(rep, par_id[rep["id"]]) for rep in reps]
-                    print(f"{h} {len(paquet)} morceau(x) neuf(s), {len(reps)} réponse(s) extraite(s)")
+                    print(f"{h} {len(paquet)} morceau(x) neuf(s), {len(reps)} réponse(s) extraite(s)"
+                          + (" ; fin de la conférence annoncée" if annonce == instant else ""))
                 else:
-                    print(f"{h} rien de neuf" + (f" ; fin dans {(SILENCE - (instant - derniere)).seconds // 60} min sans réponse"
+                    print(f"{h} rien de neuf" + (f" ; fin {'annoncée' if annonce else 'au silence'}, dernière réponse à {derniere:%H:%M}"
                                                  if derniere else f" ; attente jusqu'à {nouveau + ATTENTE:%H:%M} UTC"))
                 while file:
                     rep, m = file.pop(0)
@@ -744,8 +757,9 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
             if maintenant_ - debut >= LIMITE:
                 print("Limite de 5 h 50 atteinte")
                 break
-            if derniere and maintenant_ - derniere >= SILENCE and not file:
-                print(f"{SILENCE.seconds // 60} min sans réponse nouvelle : fin du direct")
+            silence = FIN_ANNONCEE if annonce else SILENCE
+            if derniere and maintenant_ - max(derniere, annonce or derniere) >= silence and not file:
+                print(f"{silence.seconds // 60} min sans réponse nouvelle{' après la fin annoncée' if annonce else ''} : fin du direct")
                 break
             if not derniere and maintenant_ - nouveau >= ATTENTE:
                 print(f"{ATTENTE.seconds // 60} min sans rien de neuf : fin de l'attente")

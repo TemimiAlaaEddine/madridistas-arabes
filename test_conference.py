@@ -95,11 +95,12 @@ APPELS = []
 def claude(prompt, modele=None, effort=None):
     """Extraction : une réponse par morceau neuf qui contient « RESP: » ; traduction : un tweet qui reprend la réponse."""
     APPELS.append(prompt)
-    if "tableau JSON" in prompt:
+    if "objet JSON" in prompt:
         neufs = prompt.split("NOUVEAUX :", 1)[1]
-        return json.dumps([{"id": i, "orateur": "Mourinho", "question": "q", "reponse": rep.strip()}
+        reps = [{"id": i, "orateur": "Mourinho", "question": "q", "reponse": rep.strip()}
                            for i, corps in re.findall(r"^\[([^\]]+)\] \(.*?, \d\d:\d\d\) (.*?)(?=^\[|\Z)", neufs, re.M | re.S)
-                           for rep in corps.split("RESP:")[1:]])
+                           for rep in corps.split("RESP:")[1:]]
+        return json.dumps({"reponses": reps, "terminee": "FINALIZA" in neufs})
     return "🎙️ مؤتمر مورينيو | «" + prompt.rsplit("Réponse : ", 1)[1].strip()[:30] + "»"
 
 
@@ -237,10 +238,25 @@ try:
     assert s["journal"] == "Marca" and s["fini"] and s["conference"] == "avant-2026-12-09-Arsenal vs Real Madrid"
     publiee = datetime.fromisoformat(s["reponses"][-1]["publiee"])
     assert timedelta(minutes=20) <= datetime.fromisoformat(s["fin"]) - publiee < timedelta(minutes=21), "fin au silence de 20 min"
-    traductions = [p for p in APPELS if "tableau JSON" not in p]
+    traductions = [p for p in APPELS if "objet JSON" not in p]
     assert len(traductions) == 2, "la version d'AS de R1 est écartée sans appel à Claude"
     assert c.lire_etat()[-1]["fini"] and len(c.lire_etat()[-1]["reponses"]) == 2, "registre sauvegardé"
     print("OK direct : Marca et AS lus ensemble, une seule publication par réponse")
+
+    # fin annoncée : 5 min de silence au lieu de 20 ; une réponse parue après l'annonce (2e orateur) l'annule
+    for suite, attendu, silence in ((None, [R1], 5), (R2, [R1, R2], 20)):
+        c.ETAT.write_text("[]", encoding="utf-8")
+        hf = Horloge(T0)
+        fin_as = lambda now, suite=suite: page_as(
+            [(1, T0, "¿El Arsenal?", f"RESP: {R1}")]
+            + ([(2, T0 + timedelta(minutes=3), "¡FINALIZA LA RUEDA DE PRENSA!", "Se despide")] if now >= T0 + timedelta(minutes=3) else [])
+            + ([(3, T0 + timedelta(minutes=6), "¿Bellingham?", f"RESP: {suite}")] if suite and now >= T0 + timedelta(minutes=6) else []))
+        sf = c.suivre(publier=False, dormir=hf.dormir, horloge=hf, sauvegarder=sauver_local,
+                      lire=lecteur({**listes(marca=()), URL_AS: fin_as}, hf), texte_article=lambda u: "")
+        assert [r["reponse"] for r in sf["reponses"]] == attendu
+        repere = T0 + timedelta(minutes=6 if suite else 3)
+        assert timedelta(minutes=silence) <= datetime.fromisoformat(sf["fin"]) - repere < timedelta(minutes=silence + 1), sf["fin"]
+    print("OK fin annoncée")
 
     # relance (2e session de la même conférence) : rien de republié, même si la réponse revient par un article
     h2 = Horloge(T0 + timedelta(minutes=40))
@@ -301,7 +317,7 @@ try:
     c.ETAT.write_text("[]", encoding="utf-8")
     hc = Horloge(T0)
     rates = []
-    c.appeler_claude = lambda p, *a: (rates.append(1), "pas du JSON")[1] if "tableau JSON" in p else claude(p)
+    c.appeler_claude = lambda p, *a: (rates.append(1), "pas du JSON")[1] if "objet JSON" in p else claude(p)
     sc = c.suivre(publier=False, dormir=hc.dormir, horloge=hc, sauvegarder=sauver_local,
                   lire=lecteur({**listes(marca=()), URL_AS: lambda now: page_as([(1, T0, "", f"RESP: {R1}")])}, hc),
                   texte_article=lambda u: "")
