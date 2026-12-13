@@ -1243,13 +1243,49 @@
  {
   "conference": "apres-2026-12-13-Real Madrid vs Osasuna",
   "phase": "apres",
-  "journal": null,
+  "journal": "Marca",
   "debut": "2026-12-13T21:57:02",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/12/6b1c2d15b93452d840769114-directo.html"
+  ],
+  "vus": [
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-14083",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-11951",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-23736",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-6839",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-13955",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-15233",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-13844",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-15654",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-19983",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-31219",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-25331",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-9348",
+   "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#link-34852"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | عن تقييم المباراة\n\n«كان الشوط الأول صعبًا، فهو فريق مغلق جدًا ومنظم جيدًا في الخلف، غيّر نظامه من أربعة مدافعين إلى خمسة وعقّد علينا الأمور. قلت للاعبين في الاستراحة إنه كان شوطًا أول آمنًا وهادئًا، لكن بطموح قليل. في الشوط الثاني استمتعوا هم، واستمتع الجمهور، وحققنا نتيجة جميلة وانتهت بطريقة مهمة لنا، وهي عودة ميندي إلى أرض الملعب. نحن معه منذ يوليو، وهو يعمل دائمًا، وكمجموعة كانت هذه أفضل طريقة لإنهاء المباراة.»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "elprimertiempodifícilesunequipomuycerradobienorganizadoatrásquecambiósusistemadecuatroporunodecincoynoscomplicólavidalesdijealdescansoalosjugadoresquefueunprimertiemposeguroytranquiloperoconpocaambiciónenelsegundosísedivirtieronellossehadivertidolagenteyhemosconseguidounresultadobonitoyqueterminódeunmodoimportanteparanosotrosqueesquemendyregreseauncampodefútbolleacompañamosdesdejuliosiempretrabajandoycomogrupohasidoelmejormododeterminarelpartido",
+    "orateur": "Mourinho",
+    "question": "Valoración del partido",
+    "reponse": "El primer tiempo difícil, es un equipo muy cerrado, bien organizado atrás que cambió su sistema de cuatro por uno de cinco y nos complicó la vida. Les dije al descanso a los jugadores que fue un primer tiempo seguro y tranquilo, pero con poca ambición. En el segundo sí se divirtieron ellos, se ha divertido la gente y hemos conseguido un resultado bonito y que terminó de un modo importante para nosotros que es que Mendy regrese a un campo de fútbol, le acompañamos desde julio, siempre trabajando y como grupo ha sido el mejor modo de terminar el partido.",
+    "tweet": "🎙️ مؤتمر مورينيو | عن تقييم المباراة\n\n«كان الشوط الأول صعبًا، فهو فريق مغلق جدًا ومنظم جيدًا في الخلف، غيّر نظامه من أربعة مدافعين إلى خمسة وعقّد علينا الأمور. قلت للاعبين في الاستراحة إنه كان شوطًا أول آمنًا وهادئًا، لكن بطموح قليل. في الشوط الثاني استمتعوا هم، واستمتع الجمهور، وحققنا نتيجة جميلة وانتهت بطريقة مهمة لنا، وهي عودة ميندي إلى أرض الملعب. نحن معه منذ يوليو، وهو يعمل دائمًا، وكمجموعة كانت هذه أفضل طريقة لإنهاء المباراة.»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct du match (Marca)",
+    "journal": "Marca",
+    "url": "https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html",
+    "parue": "2026-12-13T22:27:57",
+    "publiee": "2026-12-13T22:29:17",
+    "post": "buffer:6b1f1c3c5f81751efe333638"
+   }
+  ],
+  "origines": [
+   "direct du match (Marca)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
