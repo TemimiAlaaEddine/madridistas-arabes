@@ -300,7 +300,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T00','sonnet',3,26794,335);
 INSERT INTO "appels_claude" VALUES('2026-12-13T04','sonnet',2,32340,4654);
 INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
-INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',3,48850,8383);
+INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',5,81846,12229);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -319,9 +319,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',9,18,37874,71923,2067,0.3121854);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',10,20,42526,79568,2224,0.3448046);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',5,10,35891,73656,21291,5.11143100000000072e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',6,12,36549,93693,24980,6.28250900000000056e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16540,6 +16540,11 @@ INSERT INTO "articles" VALUES(1556,'2026-12-13T05:15:00','tactique','غولر ي
 يملك غولر 1315 دقيقة في 20 مباراة، 16 في الليغا و4 في دوري الأبطال، وسجل خمسة أهداف وصنع عشرة. ومع ذلك خرج قبل الصافرة النهائية في كل مباراة تقريبًا، والاستثناء الوحيد كان أمام سيلتا فيغو في البرنابيو.
 
 ولا يظهر لاعب آخر من ريال مدريد في هذه القائمة قبل المركز 25، حيث يأتي ديوماندي بتسعة استبدالات. وفي نظره، هذان اللاعبان هما التغيير المعتاد لمورينيو هذا الموسم، بينما يصعب أن يخرج مبابي وبيلينغهام، الركيزتان الثابتتان، وهو ما يعود أيضًا إلى مستواهما. ولا يُتوقع أن يغيب غولر عن التشكيلة الأساسية أمام أوساسونا.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/arda-guler-es-futbolista-mas-sustituido-real-madrid-todo-campeonato-liga_347874_102.html','Arda Güler es el futbolista más sustituido del Real Madrid y de todo el campeonato de Liga','resume','["guler", "diomande", "mourinho", "mbappe", "bellingham"]','','','','غولر الأكثر استبدالًا في ريال مدريد وفي الليغا كلها: 13 مرة، ولا يبقى حتى الصافرة النهائية إلا نادرًا','[{"valeur": "13", "libelle": "مرة استُبدل فيها في الليغا"}, {"valeur": "1315", "libelle": "دقيقة لعبها في 20 مباراة"}, {"valeur": "10", "libelle": "تمريرات حاسمة هذا الموسم"}]','{"fr": "Güler, le joueur le plus remplacé de LaLiga : 13 fois cette saison", "en": "Güler is the most substituted player in LaLiga: 13 times this season"}','https://defensacentral.com/uploads/s1/52/12/33/1/guler-madrid-futbol-liga.jpeg','[]');
+INSERT INTO "articles" VALUES(1557,'2026-12-12T13:59:34','actus','«إذا وجدوا مساحة للركض قتلوك»: أراساتي يحذّر من ريال مدريد','مدرب أوساسونا يتحدث عشية زيارة البرنابيو عن فريقه ومرضاه وعن الخصم الذي يتوقعه. ويترك الباب مفتوحًا أمام الدفاع بثلاثة مدافعين.','قال مدرب أوساسونا أراساتي عشية مواجهة ريال مدريد في البرنابيو إن فريقه يذهب إلى هناك «بحماس» ويريد نقل تحسّنه الأخير إلى ملعب كبير، بحسب ما نشرت «آس».
+
+على صعيد القائمة، يستعيد أوساسونا روكسون الذي تدرّب طوال الأسبوع ويشعر بحالة جيدة، فيما يغيب أيتور وآبل وموي، ويُنتظر ما ستكشفه الأيام المقبلة بشأن عودة أحدهم. وكان أراساتي قد درّب فريقه بثلاثة مدافعين هذا الأسبوع، وأكد أن ذلك خيار مطروح، موضحًا أن هذا الشكل يُستخدم أساسًا لحماية العرض بصورة أفضل مع إبقاء فرصة الهجوم.
+
+وعن الخصم، قال أراساتي إنه يتوقع ريال مدريد المعروف الذي يخرج دائمًا للفوز، أيًّا كانت التشكيلة: فريق يوسّع الملعب ويفتح اللعب ويلعب جماعيًا من الداخل، وينهي الهجمات بكفاءة وهو من أفضل الفرق في الكرات الثابتة، و«إذا وجد مساحة للركض قتلك». وأقرّ بأن أوساسونا يجمع النقاط منذ أسابيع وجاء من فوز مهم، لكنه لم يقدم مباراة متكاملة، ولذلك يحتاج إلى أداء شبه مثالي. وسئل عن لاعب في ريال مدريد يتمنى إبعاده، فلم يسمّ أحدًا، وقال إن أي تشكيلة سيواجهها فريقه ستبدو قوية.','Uxue M. de Zúñiga','أوشوي إم. دي ثونيغا','AS','es','https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','Arrasate: “Vamos con ilusión y queremos trasladarlo”','info','[]','','','','أراساتي: أوساسونا يذهب إلى البرنابيو بحماس وقد يلجأ إلى الدفاع بثلاثة مدافعين أمام ريال مدريد','[]','{"fr": "Arrasate (Osasuna) avant le Bernabéu : « S''ils ont de l''espace pour courir, ils te tuent »", "en": "Osasuna''s Arrasate ahead of the Bernabéu: \"If they have space to run, they kill you\"", "resume_fr": "La veille du match au Bernabéu, l''entraîneur d''Osasuna Arrasate dit venir avec enthousiasme. Rockson revient, Aitor, Abel et Moi sont absents, et une défense à trois est une option. Il attend un Real Madrid qui joue pour gagner, très fort sur coups de pied arrêtés.", "resume_en": "On the eve of the Bernabéu match, Osasuna coach Arrasate says his side go there with enthusiasm. Rockson returns, Aitor, Abel and Moi are out, and a back three is an option. He expects a Real Madrid that plays to win, very strong on set pieces."}','https://img.asmedia.epimg.net/resizer/v2/HEQACFXQRVATFJCOMXH5INWHDU.jpg?auth=7854c60aa75527cb490ca564e3a30bec80d5dd616125fa793e8b72b5ad4d0400&width=1472&height=828&focal=3513%2C203','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "titre": "Mbappé, tan técnico como rápido", "resume": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "auteur": "Frédéric Hermel", "texte_flux": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "image": "https://img.asmedia.epimg.net/resizer/v2/3U2JO2X6WNK5NFONFWYOFK6LIU.jpg?auth=40e24671046119c6b0f714e9f248597407313f64674a77c91b7e958dfc70b3a7", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:46:05", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 0, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "titre": "¡Que nunca falte la ilusión!", "resume": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "source": "AS - Opinion", "lien": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "auteur": "Uxue M. de Zúñiga", "texte_flux": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "image": "https://img.asmedia.epimg.net/resizer/v2/XI43XAY4WNNBLEIUZNTDQOXK2U.jpg?auth=3c0a59adf31e90a8be6749cb83bb96379fa85ad4683b6749d4d4ae995420f747", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:44:44", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 0, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -18483,6 +18488,7 @@ INSERT INTO "decisions" VALUES(1843,'2026-12-13T07:01:06','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1844,'2026-12-13T07:01:06','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-afronta-final-era-relevo-llull-campazzo-tavares-ya-esta-en-marcha_347882_102.html','Defensa Central','El Real Madrid afronta el final de una era: el relevo de Llull, Campazzo y Tavares ya está en marcha',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1845,'2026-12-13T07:01:06','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/89-participantes-en-encuesta-defensa-central-ficharia-olise-sacrificando-vinicius_347880_102.html','Defensa Central','El 89% de los participantes en la encuesta de Defensa Central ficharía a Olise sacrificando a Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1846,'2026-12-13T07:15:42','PRE_MATCH_24H','https://www.vi.nl/nieuws/vi-live-derby-tussen-lazio-en-roma-ook-arsenal-man-utd-bayern-en-real-spelen','Voetbal International','VI Live: derby tussen Lazio en Roma, ook Arsenal, Man Utd, Bayern en Real spelen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1847,'2026-12-13T07:25:34','PRE_MATCH_24H','https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','AS','Arrasate: “Vamos con ilusión y queremos trasladarlo”','info',1,1,1,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna)','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19910,6 +19916,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1e26de74fb1334093187d6','https://twitter.
 INSERT INTO "liens_x" VALUES('12627739','https://x.com/ElMadridistAlaa/status/2131978676694819063','2026-12-13T05:05:01.774Z');
 INSERT INTO "liens_x" VALUES('12628374','https://x.com/ElMadridistAlaa/status/2131991260911267894','2026-12-13T05:55:02.061Z');
 INSERT INTO "liens_x" VALUES('12629329','https://x.com/ElMadridistAlaa/status/2132008875352342758','2026-12-13T07:05:01.697Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1e4890bee0e9daaec73162','https://twitter.com/ElMadridistAlaa/status/2132014194320904324','2026-12-13T07:26:10');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20954,6 +20961,7 @@ INSERT INTO "page_facebook" VALUES(1544,'2026-12-12T17:03:01','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1548,'2026-12-12T21:02:20','1443899325477551_122122468449544862');
 INSERT INTO "page_facebook" VALUES(1549,'2026-12-12T22:21:25','1443899325477551_122122479063544862');
 INSERT INTO "page_facebook" VALUES(1552,'2026-12-13T04:41:19','1443899325477551_122122552701544862');
+INSERT INTO "page_facebook" VALUES(1557,'2026-12-13T07:26:14','1443899325477551_122122581213544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47433,6 +47441,15 @@ INSERT INTO "posts" VALUES(1556,'🧠 قراءة | دييغو مينغوال - �
 لا يظهر لاعب آخر من ريال مدريد في القائمة قبل المركز 25، حيث يأتي ديوماندي بتسعة استبدالات. وفي نظره، هذان اللاعبان هما التغيير المعتاد لمورينيو هذا الموسم.
 
 أما مبابي وبيلينغهام فمن الصعب أن يخرجا، فهما ركيزتان ثابتتان، وذلك يعود أيضًا إلى مستواهما.',NULL,'a_envoyer','2026-12-13T07:02:01',NULL,NULL);
+INSERT INTO "posts" VALUES(1557,'🗣️ أوساسونا | أراساتي: «إذا وجدوا مساحة للركض، قضوا عليك»
+
+مدرب أوساسونا يتحدث عشية مواجهة ريال مدريد في البرنابيو، ويتوقع فريقًا ملكيًا يخرج للفوز مهما كانت التشكيلة.
+
+يصف أراساتي ريال مدريد بأنه فريق يوسّع الملعب ويلعب جماعيًا من الداخل وينهي الهجمات بكفاءة، وهو من أفضل الفرق في الكرات الثابتة.
+
+وعلى صعيد فريقه، يعود روكسون بعد أسبوع من التدريبات، ويغيب أيتور وآبل وموي. وكان أوساسونا قد تدرّب بثلاثة مدافعين، وأكد أراساتي أنه خيار مطروح لحماية العرض مع إبقاء فرصة الهجوم.
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'immédiat','2026-12-13T07:26:06','buffer:6b1e4890bee0e9daaec73162','2026-12-13T07:26:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -47473,10 +47490,11 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T06:41:00',0.04,1797154800,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:01:06',0.06,1797154800,0.07,1797688800,0.0359092);
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:02:01',0.06,1797154800,0.07,1797688800,0.1306865);
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:15:42',0.15,1797154800,0.09,1797688800,0.0313892);
+INSERT INTO "quota_claude" VALUES('2026-12-13T07:25:34',0.2,1797154800,0.09,1797688800,0.0326192);
+INSERT INTO "quota_claude" VALUES('2026-12-13T07:26:06',0.21,1797154800,0.09,1797688800,1.17107799999999984e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/12-futbolistas-que-jugaron-en-el-athletic-club-y-en-el-real-madrid-f202612-f/','2026-12-06T03:07:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-ataque-sin-precedentes-del-jefazo-de-ferrari-a-mourinho-cuantos-anos-lleva-sin-ganar-f202612-v/','2026-12-06T08:41:12',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','2026-12-06T14:11:11',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','2026-12-06T14:46:32',1);
@@ -47523,6 +47541,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/mourinho-pasa
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-12/el-real-madrid-contra-su-mito.html','2026-12-12T08:01:22',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','2026-12-12T16:10:58',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-militaron-en-el-real-madrid-y-en-el-osasuna-f202612-f/','2026-12-12T21:15:50',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','2026-12-13T07:25:36',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -51641,4 +51660,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-pensamiento-unico-f20
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-afronta-final-era-relevo-llull-campazzo-tavares-ya-esta-en-marcha_347882_102.html','El Real Madrid afronta el final de una era: el relevo de Llull, Campazzo y Tavares ya está en marcha','2026-12-13T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/89-participantes-en-encuesta-defensa-central-ficharia-olise-sacrificando-vinicius_347880_102.html','El 89% de los participantes en la encuesta de Defensa Central ficharía a Olise sacrificando a Vinicius','2026-12-13T07:01:06');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-derby-tussen-lazio-en-roma-ook-arsenal-man-utd-bayern-en-real-spelen','VI Live: derby tussen Lazio en Roma, ook Arsenal, Man Utd, Bayern en Real spelen','2026-12-13T07:15:42');
+INSERT INTO "vus" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','Arrasate: “Vamos con ilusión y queremos trasladarlo”','2026-12-13T07:26:06');
 COMMIT;
