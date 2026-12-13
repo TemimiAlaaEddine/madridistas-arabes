@@ -301,7 +301,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T04','sonnet',2,32340,4654);
 INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
-INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',1,12441,340);
+INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -320,9 +320,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',12,24,47920,99067,3061,0.431718);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',13,26,52656,106789,3128,0.4637536);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',6,12,36549,93693,24980,6.28250900000000056e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',7,14,37207,113134,28155,7.37834700000000065e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16546,6 +16546,11 @@ INSERT INTO "articles" VALUES(1557,'2026-12-12T13:59:34','actus','«إذا وج�
 على صعيد القائمة، يستعيد أوساسونا روكسون الذي تدرّب طوال الأسبوع ويشعر بحالة جيدة، فيما يغيب أيتور وآبل وموي، ويُنتظر ما ستكشفه الأيام المقبلة بشأن عودة أحدهم. وكان أراساتي قد درّب فريقه بثلاثة مدافعين هذا الأسبوع، وأكد أن ذلك خيار مطروح، موضحًا أن هذا الشكل يُستخدم أساسًا لحماية العرض بصورة أفضل مع إبقاء فرصة الهجوم.
 
 وعن الخصم، قال أراساتي إنه يتوقع ريال مدريد المعروف الذي يخرج دائمًا للفوز، أيًّا كانت التشكيلة: فريق يوسّع الملعب ويفتح اللعب ويلعب جماعيًا من الداخل، وينهي الهجمات بكفاءة وهو من أفضل الفرق في الكرات الثابتة، و«إذا وجد مساحة للركض قتلك». وأقرّ بأن أوساسونا يجمع النقاط منذ أسابيع وجاء من فوز مهم، لكنه لم يقدم مباراة متكاملة، ولذلك يحتاج إلى أداء شبه مثالي. وسئل عن لاعب في ريال مدريد يتمنى إبعاده، فلم يسمّ أحدًا، وقال إن أي تشكيلة سيواجهها فريقه ستبدو قوية.','Uxue M. de Zúñiga','أوشوي إم. دي ثونيغا','AS','es','https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','Arrasate: “Vamos con ilusión y queremos trasladarlo”','info','[]','','','','أراساتي: أوساسونا يذهب إلى البرنابيو بحماس وقد يلجأ إلى الدفاع بثلاثة مدافعين أمام ريال مدريد','[]','{"fr": "Arrasate (Osasuna) avant le Bernabéu : « S''ils ont de l''espace pour courir, ils te tuent »", "en": "Osasuna''s Arrasate ahead of the Bernabéu: \"If they have space to run, they kill you\"", "resume_fr": "La veille du match au Bernabéu, l''entraîneur d''Osasuna Arrasate dit venir avec enthousiasme. Rockson revient, Aitor, Abel et Moi sont absents, et une défense à trois est une option. Il attend un Real Madrid qui joue pour gagner, très fort sur coups de pied arrêtés.", "resume_en": "On the eve of the Bernabéu match, Osasuna coach Arrasate says his side go there with enthusiasm. Rockson returns, Aitor, Abel and Moi are out, and a back three is an option. He expects a Real Madrid that plays to win, very strong on set pieces."}','https://img.asmedia.epimg.net/resizer/v2/HEQACFXQRVATFJCOMXH5INWHDU.jpg?auth=7854c60aa75527cb490ca564e3a30bec80d5dd616125fa793e8b72b5ad4d0400&width=1472&height=828&focal=3513%2C203','[]');
+INSERT INTO "articles" VALUES(1558,'2026-12-13T08:30:44','actus','فيلا غولر في لا مورالخا: خمسة طوابق وملعب كرة خاص','ملعب في الحديقة وساونا وجدار للقمصان المؤطرة: هكذا يعيش نجم الميرينغي التركي بعيدًا عن الأضواء.','يقيم أردا غولر، لاعب وسط ريال مدريد والمنتخب التركي البالغ 21 عامًا، في فيلا معزولة من خمسة طوابق في حي لا مورالخا شمال مدريد، حسب ما ذكرت صحيفة «فاناتيك» التركية، وأورده موقع «تركيش فوتبول». يفضّل نجوم الفريق الملكي هذا الحي الراقي لخصوصيته وقربه من مدينة فالديبيباس الرياضية.
+
+تُقدَّر قيمة الفيلا المسوّرة بنحو ثلاثة ملايين دولار، وقد صُمّمت حول روتين اللاعب اليومي في التدريب والتعافي. في الحديقة ملعب كرة قدم خاص يتمرن فيه غولر على المهارات الفنية ويلعب مباريات مصغرة خارج حصص النادي. وفي الداخل صالة رياضية وساونا ومسبح وغرفة ألعاب، لمساعدته على استعادة لياقته بين مباريات الليغا ودوري الأبطال. كما خُصّص جدار لعرض قمصان مؤطرة من محطات مسيرته: فنربخشة وريال مدريد والمنتخب التركي.
+
+وتأتي هذه التفاصيل في وقت يواصل فيه غولر ترسيخ دوره صانع لعب أساسيًا هذا الموسم. فقد قدّم تمريرات حاسمة في الفوز على روما وآيندهوفن في دوري الأبطال، وسجّل وصنع في فوزين بالليغا أمام فالنسيا وريال سوسييداد. ولعب المباراة كاملة في الفوز 4-2 على أرسنال في لندن يوم الأربعاء.','Emre Sarigul','إمري ساريغول','Turkish Football','tr','https://turkish-football.com/inside-arda-gulers-five-storey-madrid-villa-in-la-moraleja/','Inside Arda Güler’s Five-Storey Madrid Villa in La Moraleja','info','["guler"]','','','','يقيم غولر في فيلا من خمسة طوابق في لا مورالخا، فيها ملعب كرة قدم خاص وصالة رياضية وساونا ومسبح','[{"valeur": "5", "libelle": "طوابق في فيلا غولر"}, {"valeur": "3 م$", "libelle": "القيمة التقريبية للفيلا"}]','{"fr": "Arda Güler vit dans une villa de cinq étages à La Moraleja, avec son propre terrain de foot", "en": "Arda Güler lives in a five-storey La Moraleja villa with his own football pitch", "resume_fr": "Selon le journal turc Fanatik, Arda Güler, 21 ans, vit dans une villa de cinq étages à La Moraleja, d''une valeur d''environ 3 millions de dollars. Elle compte un terrain de foot privé, une salle de sport, un sauna, une piscine et un mur de maillots encadrés.", "resume_en": "According to Turkish outlet Fanatik, 21-year-old Arda Güler lives in a five-storey villa in La Moraleja worth about $3 million. It has a private football pitch, gym, sauna, pool and a wall of framed shirts from his career."}','https://turkish-football.com/wp-content/uploads/2023/09/Screenshot-2023-09-26-at-12.23.27.png','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "titre": "Mbappé, tan técnico como rápido", "resume": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "auteur": "Frédéric Hermel", "texte_flux": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "image": "https://img.asmedia.epimg.net/resizer/v2/3U2JO2X6WNK5NFONFWYOFK6LIU.jpg?auth=40e24671046119c6b0f714e9f248597407313f64674a77c91b7e958dfc70b3a7", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:46:05", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 0, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "titre": "¡Que nunca falte la ilusión!", "resume": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "source": "AS - Opinion", "lien": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "auteur": "Uxue M. de Zúñiga", "texte_flux": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "image": "https://img.asmedia.epimg.net/resizer/v2/XI43XAY4WNNBLEIUZNTDQOXK2U.jpg?auth=3c0a59adf31e90a8be6749cb83bb96379fa85ad4683b6749d4d4ae995420f747", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:44:44", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 0, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -18493,6 +18498,7 @@ INSERT INTO "decisions" VALUES(1846,'2026-12-13T07:15:42','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1847,'2026-12-13T07:25:34','PRE_MATCH_24H','https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','AS','Arrasate: “Vamos con ilusión y queremos trasladarlo”','info',1,1,1,1,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Osasuna)','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1848,'2026-12-13T07:40:48','PRE_MATCH_24H','https://www.footmercato.net/a1718629197598774821-real-madrid-le-message-puissant-de-jose-mourinho-sur-la-situation-de-vinicius-jr','Foot Mercato','Real Madrid : le message puissant de José Mourinho sur la situation de Vinicius Jr',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1849,'2026-12-13T08:01:06','PRE_MATCH_24H','https://defensacentral.com/actualidad/arbitro-madrid-osasuna-ha-sacado-3-rojas-blancos-en-3-partidos-madrid-pierde-66-sus-partidos-con-quintero-gonzalez_347886_102.html','Defensa Central','El árbitro del Madrid - Osasuna ha sacado 3 rojas a los blancos en 3 partidos: el Madrid pierde el 66% de sus partidos con Quintero González','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'arbitrage athletic-real','12122');
+INSERT INTO "decisions" VALUES(1850,'2026-12-13T08:35:42','PRE_MATCH_24H','https://turkish-football.com/inside-arda-gulers-five-storey-madrid-villa-in-la-moraleja/','Turkish Football','Inside Arda Güler’s Five-Storey Madrid Villa in La Moraleja','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20968,6 +20974,7 @@ INSERT INTO "page_facebook" VALUES(1548,'2026-12-12T21:02:20','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1549,'2026-12-12T22:21:25','1443899325477551_122122479063544862');
 INSERT INTO "page_facebook" VALUES(1552,'2026-12-13T04:41:19','1443899325477551_122122552701544862');
 INSERT INTO "page_facebook" VALUES(1557,'2026-12-13T07:26:14','1443899325477551_122122581213544862');
+INSERT INTO "page_facebook" VALUES(1558,'2026-12-13T08:36:10','1443899325477551_122122599195544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47456,6 +47463,20 @@ INSERT INTO "posts" VALUES(1557,'🗣️ أوساسونا | أراساتي: «إ
 وعلى صعيد فريقه، يعود روكسون بعد أسبوع من التدريبات، ويغيب أيتور وآبل وموي. وكان أوساسونا قد تدرّب بثلاثة مدافعين، وأكد أراساتي أنه خيار مطروح لحماية العرض مع إبقاء فرصة الهجوم.
 
 #ريال_مدريد_أوساسونا #الليغا',NULL,'immédiat','2026-12-13T07:26:06','buffer:6b1e4890bee0e9daaec73162','2026-12-13T07:26:10');
+INSERT INTO "posts" VALUES(1558,'📰 خبر | فاناتيك | غولر يسكن فيلا من خمسة طوابق وفيها ملعب خاص
+
+الفيلا في حي لا مورالخا شمال مدريد، وتُقدَّر قيمتها بنحو ثلاثة ملايين دولار.
+
+يقيم اللاعب البالغ 21 عامًا في هذا الحي الذي يفضّله نجوم ريال مدريد لخصوصيته وقربه من مدينة فالديبيباس الرياضية.
+
+صُمّمت الفيلا المسوّرة حول روتين غولر اليومي في التدريب والتعافي:
+▪️ ملعب كرة قدم خاص في الحديقة للتمارين الفنية والمباريات المصغرة خارج حصص النادي
+▪️ صالة رياضية وساونا ومسبح وغرفة ألعاب للتعافي بين مباريات الليغا والأبطال
+▪️ جدار لقمصان مؤطرة من فنربخشة وريال مدريد والمنتخب التركي
+
+ويواصل غولر ترسيخ مكانته هذا الموسم: تمريرات حاسمة أمام روما وآيندهوفن في دوري الأبطال، وهدف وتمريرة في فوزين بالليغا على فالنسيا وريال سوسييداد. ولعب 90 دقيقة كاملة في الفوز 4-2 على أرسنال.
+
+#غولر #ريال_مدريد',NULL,'regroupé','2026-12-13T08:36:05','regroupé','2026-12-13T08:36:06');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -47500,6 +47521,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T07:25:34',0.2,1797154800,0.09,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:26:06',0.21,1797154800,0.09,1797688800,1.17107799999999984e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:40:48',0.26,1797154800,0.1,1797688800,0.0522238);
 INSERT INTO "quota_claude" VALUES('2026-12-13T08:01:06',0.26,1797154800,0.1,1797688800,0.0346896);
+INSERT INTO "quota_claude" VALUES('2026-12-13T08:35:42',0.26,1797154800,0.1,1797688800,0.0320356);
+INSERT INTO "quota_claude" VALUES('2026-12-13T08:36:05',0.27,1797154800,0.1,1797688800,0.1095838);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51671,4 +51694,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-derby-tussen-lazio-en
 INSERT INTO "vus" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','Arrasate: “Vamos con ilusión y queremos trasladarlo”','2026-12-13T07:26:06');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1718629197598774821-real-madrid-le-message-puissant-de-jose-mourinho-sur-la-situation-de-vinicius-jr','Real Madrid : le message puissant de José Mourinho sur la situation de Vinicius Jr','2026-12-13T07:40:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arbitro-madrid-osasuna-ha-sacado-3-rojas-blancos-en-3-partidos-madrid-pierde-66-sus-partidos-con-quintero-gonzalez_347886_102.html','El árbitro del Madrid - Osasuna ha sacado 3 rojas a los blancos en 3 partidos: el Madrid pierde el 66% de sus partidos con Quintero González','2026-12-13T08:01:06');
+INSERT INTO "vus" VALUES('https://turkish-football.com/inside-arda-gulers-five-storey-madrid-villa-in-la-moraleja/','Inside Arda Güler’s Five-Storey Madrid Villa in La Moraleja','2026-12-13T08:36:05');
 COMMIT;
