@@ -492,3 +492,17 @@ for _sortie, _ok in ((_bon, True), (_bon + "\n\nWait — the hashtag must use th
         assert not _ok, _sortie
 c.appeler_claude = claude
 print("OK forme du tweet de conférence")
+
+# question sans « ¿? » (Vinicius, 13 déc.) : reste une question ; un thème reste un thème
+for _q, _attendu in (("Cómo está Vinicius en el vestuario", "¿Cómo está Vinicius en el vestuario?"),
+                     ("Por qué no jugó Thiago.", "¿Por qué no jugó Thiago?"), ("¿Y Mbappé?", "¿Y Mbappé?"),
+                     ("Las palabras de Deco", "Thème : Las palabras de Deco"), ("Comodidad del equipo", "Thème : Comodidad del equipo")):
+    assert c.en_question(_q) == _attendu, _q
+# la ligne de contexte d'une plaisanterie passe les contrôles, et traduire transmet bien la question
+_blague = _bon.replace("\n\n«", "\n\n(ردّ مازحًا)\n\n«")
+_prompts = []
+c.appeler_claude = lambda p, *a: _prompts.append(p) or _blague
+assert c.traduire({**_rep, "question": "Cómo está el equipo"}) == _blague
+assert "Question : ¿Cómo está el equipo?" in _prompts[0]
+c.appeler_claude = claude
+print("OK question sans point d'interrogation et contexte")

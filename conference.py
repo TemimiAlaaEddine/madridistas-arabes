@@ -415,6 +415,12 @@ leur graphie arabe courante (Ávila = أبيلا).
 « Exactement » veut dire fidèle au sens de chaque phrase (rien d'ajouté, d'omis ni d'adouci), pas mot à mot : écris-la
 avec les mots qu'un journaliste sportif arabe emploierait, jamais un calque de l'espagnol (9 déc. : « corrupción
 económica » rendu « فساد اقتصادي » au lieu de « فساد مالي »).
+Exception, rare : si une plaisanterie, un double sens ou un sous-entendu rend la réponse incompréhensible à un lecteur arabe
+qui n'a que la question, ajoute avant la réponse une courte ligne de contexte entre parenthèses, hors des «», qui dit ce que
+demandait le journaliste et comment l'orateur a joué dessus (13 déc. : « ¿Cómo está Vinicius en el vestuario? — Creo que está
+desnudo » : « (السؤال كان عن علاقته بزملائه، فردّ مورينيو مازحًا وكأنه سُئل عمّا يفعله اللاعب هناك الآن) »), puis une ligne
+vide. Elle s'en tient à ce que la question et la réponse montrent ; la citation reste exacte. Une réponse claire, même ironique,
+n'en a pas ; dans le doute, pas de ligne.
 ligne vide, puis : #<nom de l'orateur en arabe, espaces remplacés par _> #ريال_مدريد
 Pas de source, pas de média cité, pas de lien, aucun autre émoji, aucun fait absent de la réponse. Pas de limite de longueur.
 Nom arabe de l'orateur : {nom_ar}
@@ -426,6 +432,16 @@ Réponse : {reponse}
 """
 
 
+def en_question(q):
+    """Question ou thème, pour PROMPT_TWEET. Marca ne donne souvent qu'un thème (« Las palabras de Deco »), jamais traduit en
+    question, et oublie parfois les « ¿? » d'une vraie (« Cómo está Vinicius en el vestuario », 13 déc.) : l'accent la trahit."""
+    if "?" in q:
+        return q
+    if re.match(r"(?:(?:por|de|a|con|en|para|desde|hasta) )?(?:qué|cómo|cuál(?:es)?|cuándo|dónde|quién(?:es)?|cuánt[oa]s?)\b", q.strip(), re.I):
+        return f"¿{q.strip(' ¿.')}?"
+    return f"Thème : {q}"
+
+
 def traduire(rep):
     """Tweet arabe d'une réponse extraite (modèle de rédaction)."""
     # nom arabe de nos tweets habituels (« مورينيو »), pas une transcription du nom complet (« خوسيه مورينيو », rejeu du 5 déc.)
@@ -435,8 +451,7 @@ def traduire(rep):
     r = appeler_claude(PROMPT_TWEET.format(nom_ar=f"{nom_ar} (à écrire tel quel, en ligne 1 et dans le hashtag)" if nom_ar else
                                            "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)",
                                            orateur=rep.get("orateur") or "?",
-                                           # Marca ne donne souvent qu'un thème (« Las palabras de Deco ») : jamais traduit en question
-                                           question=q if "?" in (q := rep.get("question") or "") else f"Thème : {q}",
+                                           question=en_question(rep.get("question") or ""),
                                            reponse=rep["reponse"][:6000]),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()
     if not r:
