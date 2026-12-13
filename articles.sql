@@ -308,7 +308,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T11','sonnet',7,126286,22476);
 INSERT INTO "appels_claude" VALUES('2026-12-13T12','sonnet',1,13656,462);
 INSERT INTO "appels_claude" VALUES('2026-12-13T13','sonnet',5,79492,7841);
 INSERT INTO "appels_claude" VALUES('2026-12-13T14','sonnet',1,13851,200);
-INSERT INTO "appels_claude" VALUES('2026-12-13T15','sonnet',1,27556,13146);
+INSERT INTO "appels_claude" VALUES('2026-12-13T15','sonnet',3,62237,13626);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -327,9 +327,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',34,68,152112,285328,7236,1.22901919999999953e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',35,70,152770,298429,7549,1.28462299999999962e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',18,36,145533,261789,101198,2.0737613);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',19,38,157423,270817,101365,2.11273630000000034e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18623,6 +18623,7 @@ INSERT INTO "decisions" VALUES(1875,'2026-12-13T13:55:36','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1876,'2026-12-13T14:01:21','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-recibe-75-mas-faltas-comete-en-liga-99-infracciones-diferencia_347900_102.html','Defensa Central','El Real Madrid recibe un 75% más de faltas de las que comete en Liga: 99 infracciones de diferencia','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10 · écarté à la rédaction : fusionné avec 1','garde',7,'arbitrage athletic-real','12112');
 INSERT INTO "decisions" VALUES(1877,'2026-12-13T14:01:21','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mbappe-bellingham-suman-mas-goles-8-equipos-laliga-concentran-487-tantos-real-madrid_347893_102.html','Defensa Central','Mbappé y Bellingham suman más goles que 8 equipos de LaLiga y concentran el 48,7% de los tantos del Real Madrid','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10 · écarté à la rédaction : fusionné avec 5','garde',7,'records de mbappé','12211');
 INSERT INTO "decisions" VALUES(1878,'2026-12-13T14:01:21','PRE_MATCH_24H','https://defensacentral.com/baloncesto/pedro-martinez-dejo-fuera-discutidos-nick-smith-olivier-sarr-en-partido-en-madrid-metio-126-puntos_347912_102.html','Defensa Central','Pedro Martínez dejó fuera a los discutidos Nick Smith y Olivier Sarr en un partido en el que el Madrid metió 126 puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1879,'2026-12-13T15:10:46','PRE_MATCH_24H','https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','AS','Sale a la luz esto de Cucurella ante el Arsenal: el madridismo loco con su gesto','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte sans contenu : le geste de Cucurella n''est pas décrit, aucun fait à rapporter','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47954,6 +47955,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T13:45:49',0.1,1797172800,0.11,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:55:36',0.1,1797172800,0.11,1797688800,0.0363136);
 INSERT INTO "quota_claude" VALUES('2026-12-13T14:01:21',0.1,1797172800,0.11,1797688800,3.89295999999999947e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T15:02:45',0.0,1797192000,0.11,1797688800,0.2391138);
+INSERT INTO "quota_claude" VALUES('2026-12-13T15:10:46',0.02,1797192000,0.12,1797688800,0.0556038);
+INSERT INTO "quota_claude" VALUES('2026-12-13T15:10:51',0.03,1797192000,0.12,1797688800,3.89749999999999957e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -48005,6 +48008,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-acecha
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','2026-12-13T10:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T11:01:27',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T15:01:12',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','2026-12-13T15:10:47',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -52156,4 +52160,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/13/el-unicaja-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-recibe-75-mas-faltas-comete-en-liga-99-infracciones-diferencia_347900_102.html','El Real Madrid recibe un 75% más de faltas de las que comete en Liga: 99 infracciones de diferencia','2026-12-13T14:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-bellingham-suman-mas-goles-8-equipos-laliga-concentran-487-tantos-real-madrid_347893_102.html','Mbappé y Bellingham suman más goles que 8 equipos de LaLiga y concentran el 48,7% de los tantos del Real Madrid','2026-12-13T14:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-dejo-fuera-discutidos-nick-smith-olivier-sarr-en-partido-en-madrid-metio-126-puntos_347912_102.html','Pedro Martínez dejó fuera a los discutidos Nick Smith y Olivier Sarr en un partido en el que el Madrid metió 126 puntos','2026-12-13T14:01:21');
+INSERT INTO "vus" VALUES('https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','Sale a la luz esto de Cucurella ante el Arsenal: el madridismo loco con su gesto','2026-12-13T15:10:51');
 COMMIT;
