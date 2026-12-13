@@ -303,7 +303,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
 INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
-INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',3,47113,3588);
+INSERT INTO "appels_claude" VALUES('2026-12-13T10','sonnet',6,84530,7931);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -322,9 +322,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',21,42,90544,171646,5199,7.47712399999999943e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',11,22,84767,155476,51206,1.1424847);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',22,44,95280,179916,5425,0.78353);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',12,24,96657,165118,55315,1.2233357);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16585,6 +16585,12 @@ INSERT INTO "articles" VALUES(1564,'2026-12-13T10:00:00','actus','كورتوا �
 تصدى البلجيكي لـ76.4% من التسديدات على مرماه، بواقع 42 تصديًا من 55 تسديدة، وحافظ على نظافة شباكه في خمس مباريات، أي مباراة من كل ثلاث. واستقبل 13 هدفًا مقابل 15.24 هدفًا متوقعًا للمنافسين. ويتفوق عليه فورتونيو وحده في نسبة التصديات (85.7% بـ36 تصديًا من 42 تسديدة).
 
 أما أفضل الحراس المفترضين في الليغا فمعدلاتهم أضعف: أوبلاك 1.25، وخوان غارسيا وأوناي سيمون 1.07 لكل منهما، وألبارو باييس 1.44، علمًا أن حارس بيتيس يتصدر الحراس الذين منعوا أكبر عدد من الأهداف (8.6 مقابل 2.2 لكورتوا). وإذا فاز كورتوا بالجائزة فستكون الرابعة في مسيرته، بعد اثنتين مع أتلتيكو مدريد وواحدة مع ريال مدريد في موسم 2019-20.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','info','["courtois"]','','','','استقبلت شباك كورتوا 13 هدفًا في 15 مباراة بالدوري، بمعدل 0.87، ولا يتقدم عليه سوى فورتونيو','[{"valeur": "0,87", "libelle": "هدف مستقبل في المباراة"}, {"valeur": "76,4%", "libelle": "نسبة تصدياته للتسديدات"}, {"valeur": "5", "libelle": "مباريات بشباك نظيفة"}]','{"fr": "Courtois, sérieux candidat au quatrième Trophée Zamora avec 0,87 but encaissé par match", "en": "Courtois a serious contender for a fourth Zamora Trophy with 0.87 goals conceded per game", "resume_fr": "Courtois a encaissé 13 buts en 15 matchs de Liga (0,87 par match), seul Fortuño (Espanyol, 0,75) fait mieux, avec sept matchs de moins. Le Belge arrête 76,4 % des tirs et a gardé sa cage inviolée cinq fois. Il viserait un quatrième Zamora.", "resume_en": "Courtois has conceded 13 goals in 15 La Liga games (0.87 per game); only Espanyol''s Fortuño (0.75) is better, with seven fewer games played. The Belgian has saved 76.4% of shots and kept five clean sheets. He is eyeing a fourth Zamora Trophy."}','https://defensacentral.com/uploads/s1/52/12/71/0/tc-3.jpeg','[]');
+INSERT INTO "articles" VALUES(1565,'2026-12-13T10:18:01','actus','التشكيلة المتوقعة لريال مدريد أمام أوساسونا حسب صحيفة «آس»','','التشكيلة المتوقعة لريال مدريد أمام أوساسونا حسب صحيفة «آس»','','','AS','es','https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-osasuna-hoy-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra Osasuna hoy en LaLiga EA Sports','info','[]','','','','التشكيلة المتوقعة لريال مدريد أمام أوساسونا حسب صحيفة «آس»','[]','','https://img.asmedia.epimg.net/resizer/v2/TXMYVQ33FNFX7NJUXWENCLWCCY.png?auth=fe9615a72ea075983d7c1fbd2b89e037f7af8ad1cf9990ce24465efe6c3c73aa','[]');
+INSERT INTO "articles" VALUES(1566,'2026-12-13T10:14:40','actus','مبابي أمام تحدٍّ جديد: ثمانية أهداف تفصله عن رافينيا','فعلها في موسم 2024-25 أمام ليفاندوفسكي، ويحتاج اليوم إلى تكرارها إن أراد لقب الهداف الثالث على التوالي. ومواجهة أوساسونا اليوم هي البداية.','يدخل كيليان مبابي مباراة أوساسونا اليوم وهو متأخر بثمانية أهداف عن رافينيا في سباق هدافي الدوري الإسباني، بحسب صحيفة «آس». سجل البرازيلي أمس هدفًا واحدًا فقط في فوز برشلونة الكاسح 6-0 على مالقة في لا روسالا. ولكي ينال مبابي لقب الهداف الثالث على التوالي منذ وصوله إلى إسبانيا، عليه تعويض هذا الفارق.
+
+لكنه فعلها من قبل. ففي موسم 2024-25 قلّص من الجولة 15 فارق ثمانية أهداف كان يفصله عن ليفاندوفسكي، واستغرق ذلك 19 مباراة. وفي الجولة 34 تقدّم على البولندي بنتيجة 26-25، وأنهى الموسم بـ31 هدفًا ليتفوق عليه بأربعة أهداف. وبتلك الأهداف الـ31 (62 نقطة) نال أيضًا الحذاء الذهبي، متقدمًا على غيوكيريس (39 هدفًا مع سبورتينغ، أي 58,5 نقطة) وعلى صلاح (58 نقطة).
+
+ويملك مبابي سجلًّا جيدًا أمام أوساسونا، فقد سجل في اثنتين من آخر ثلاث مواجهات: في التعادل 1-1 بإل سادار في فبراير 2025، ومن ركلة جزاء في فوز الملكي 1-0 بالبرنابيو في 19 أغسطس 2025. وجاءت آخر مباراة له بثنائية في مرمى أرسنال بلندن، وصف بعدها مورينيو الهدف الثاني بأنه «جنون».','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','El nuevo reto de Mbappé... es Raphinha','info','["mbappe", "mourinho"]','','','','يدخل مبابي مباراة أوساسونا متأخرًا بثمانية أهداف عن رافينيا في سباق الهداف، وقد سبق أن عوّض فارقًا مماثلًا أمام ليفاندوفسكي','[{"valeur": "8", "libelle": "أهداف تأخر عن رافينيا"}, {"valeur": "31", "libelle": "هدفًا في موسم 2024-25"}, {"valeur": "19", "libelle": "مباراة لتعويض الفارق السابق"}]','{"fr": "Mbappé doit remonter 8 buts sur Raphinha pour un troisième Pichichi", "en": "Mbappé must overturn an 8-goal gap on Raphinha for a third Pichichi", "resume_fr": "Avant Osasuna, Mbappé compte 8 buts de retard sur Raphinha au classement des buteurs, selon AS. En 2024-25, il avait déjà comblé le même écart sur Lewandowski, dépassé à la 34e journée, puis remporté la Botte d''or avec 31 buts.", "resume_en": "Ahead of Osasuna, Mbappé trails Raphinha by 8 goals in the scoring race, according to AS. In 2024-25 he closed the same gap on Lewandowski, overtook him on matchday 34, and won the Golden Boot with 31 goals."}','https://img.asmedia.epimg.net/resizer/v2/7KYFNJYBCFDT3B46DBGUXX6GHY.jpg?auth=01a9e844ddc228107af82d6b61f0e38b3977d1afe8ced5f33eafe1a2f3407ed9&width=1472&height=828&focal=880%2C333','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "titre": "Mbappé, tan técnico como rápido", "resume": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "auteur": "Frédéric Hermel", "texte_flux": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "image": "https://img.asmedia.epimg.net/resizer/v2/3U2JO2X6WNK5NFONFWYOFK6LIU.jpg?auth=40e24671046119c6b0f714e9f248597407313f64674a77c91b7e958dfc70b3a7", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:46:05", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 0, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "titre": "¡Que nunca falte la ilusión!", "resume": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "source": "AS - Opinion", "lien": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "auteur": "Uxue M. de Zúñiga", "texte_flux": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "image": "https://img.asmedia.epimg.net/resizer/v2/XI43XAY4WNNBLEIUZNTDQOXK2U.jpg?auth=3c0a59adf31e90a8be6749cb83bb96379fa85ad4683b6749d4d4ae995420f747", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:44:44", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 0, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -18547,6 +18553,7 @@ INSERT INTO "decisions" VALUES(1859,'2026-12-13T09:50:44','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1860,'2026-12-13T10:01:15','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-despide-2026-en-bernabeu-osasuna-lleva-21-victorias-72-goles-en-25-partidos_347897_102.html','Defensa Central','El Real Madrid despide el 2026 en el Bernabéu ante Osasuna: lleva 21 victorias y 72 goles en 25 partidos','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','12120');
 INSERT INTO "decisions" VALUES(1861,'2026-12-13T10:01:15','PRE_MATCH_24H','https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Defensa Central','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','info',2,2,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(1862,'2026-12-13T10:05:39','PRE_MATCH_24H','https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','Foot Mercato','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1863,'2026-12-13T10:20:51','PRE_MATCH_24H','https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','AS','El nuevo reto de Mbappé... es Raphinha','info',1,1,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -18730,6 +18737,7 @@ INSERT INTO "faits" VALUES(146,1541,'2026-12-12T16:11:28','Asencio, opéré le 1
 INSERT INTO "faits" VALUES(147,1541,'2026-12-12T16:11:28','Mendy est revenu à l''entraînement collectif fin novembre 2026 après une absence depuis avril.');
 INSERT INTO "faits" VALUES(148,1546,'2026-12-12T20:01:33','Arda Güler a prolongé son contrat avec le Real Madrid jusqu''en 2031 (il courait auparavant jusqu''en 2029).');
 INSERT INTO "faits" VALUES(149,1547,'2026-12-12T21:02:11','Fede Valverde est devenu le latéral droit le plus utilisé par Mourinho (9 titularisations), depuis le 4-1 contre Séville en Liga.');
+INSERT INTO "faits" VALUES(150,1566,'2026-12-13T10:21:27','Mbappé a remporté en 2025 le Pichichi (31 buts, devant Lewandowski de 4 buts) et la Botte d''or 2024-25 (62 points).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19984,6 +19992,8 @@ INSERT INTO "liens_x" VALUES('12631154','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1e64d174fb133409428f54','https://twitter.com/ElMadridistAlaa/status/2132044530815828064','2026-12-13T09:26:43');
 INSERT INTO "liens_x" VALUES('12631815','https://x.com/ElMadridistAlaa/status/2132050399725285789','2026-12-13T09:50:01.873Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1e6d0474fb13340944e514','https://twitter.com/ElMadridistAlaa/status/2132053336899637571','2026-12-13T10:01:42');
+INSERT INTO "liens_x" VALUES('buffer:6b1e71acbee0e9daaed3516f','https://twitter.com/ElMadridistAlaa/status/2132058336946233396','2026-12-13T10:21:35');
+INSERT INTO "liens_x" VALUES('12632367','https://x.com/ElMadridistAlaa/status/2132058335184900182','2026-12-13T10:21:33.790Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -21034,6 +21044,7 @@ INSERT INTO "page_facebook" VALUES(1561,'2026-12-13T09:02:58','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1562,'2026-12-13T09:26:46','1443899325477551_122122611675544862');
 INSERT INTO "page_facebook" VALUES(1563,'2026-12-13T09:27:00','1443899325477551_122122611819544862');
 INSERT INTO "page_facebook" VALUES(1564,'2026-12-13T10:01:47','1443899325477551_122122619961544862');
+INSERT INTO "page_facebook" VALUES(1566,'2026-12-13T10:21:39','1443899325477551_122122624101544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47619,6 +47630,14 @@ INSERT INTO "posts" VALUES(1564,'📊 رقم | ديفينسا سنترال | ك�
 معدلات أوبلاك (1.25) وخوان غارسيا وأوناي سيمون (1.07) أضعف من معدله. ولو فاز بالجائزة فستكون الرابعة في مسيرته، بعد اثنتين مع أتلتيكو مدريد وواحدة مع ريال مدريد موسم 2019-20.
 
 #كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-13T10:01:39','buffer:6b1e6d0474fb13340944e514','2026-12-13T10:01:42');
+INSERT INTO "posts" VALUES(1565,'التشكيلة المتوقعة لريال مدريد أمام أوساسونا حسب صحيفة «آس»',NULL,'immédiat','2026-12-13T10:20:48','12632367','2026-12-13T10:21:32');
+INSERT INTO "posts" VALUES(1566,'📊 رقم | آس | مبابي يطارد رافينيا بفارق 8 أهداف في سباق الهداف
+
+يدخل مبابي مباراة أوساسونا اليوم متأخرًا بثمانية أهداف عن رافينيا، الذي سجل أمس في فوز برشلونة 6-0 على مالقة. وعليه تقليص الفارق إن أراد لقب الهداف الثالث على التوالي.
+
+لكنه فعلها من قبل: في موسم 2024-25 عوّض من الجولة 15 فارق ثمانية أهداف عن ليفاندوفسكي خلال 19 مباراة، وتجاوزه في الجولة 34 (26-25) وأنهى الموسم بـ31 هدفًا مقابل 27 للبولندي. وبتلك الأهداف نال الحذاء الذهبي أيضًا.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-13T10:21:27','buffer:6b1e71acbee0e9daaed3516f','2026-12-13T10:21:35');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -47677,8 +47696,12 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T09:50:44',0.0,1797172800,0.11,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:15',0.01,1797172800,0.11,1797688800,0.0388156);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:39',0.01,1797172800,0.11,1797688800,0.068691);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:05:39',0.01,1797172800,0.11,1797688800,0.0335016);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:48',0.02,1797172800,0.11,1797688800,0.0090098);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:51',0.02,1797172800,0.11,1797688800,0.0358176);
+INSERT INTO "quota_claude" VALUES('2026-12-13T10:21:27',0.02,1797172800,0.11,1797688800,0.080851);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
+INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','2026-12-06T14:11:11',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','2026-12-06T14:46:32',1);
@@ -47727,6 +47750,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-vacia-l
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-militaron-en-el-real-madrid-y-en-el-osasuna-f202612-f/','2026-12-12T21:15:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','2026-12-13T07:25:36',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','2026-12-13T09:25:42',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','2026-12-13T10:20:53',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -51861,4 +51885,6 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116669/real-madrid-vs-o
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-despide-2026-en-bernabeu-osasuna-lleva-21-victorias-72-goles-en-25-partidos_347897_102.html','El Real Madrid despide el 2026 en el Bernabéu ante Osasuna: lleva 21 victorias y 72 goles en 25 partidos','2026-12-13T10:01:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thibaut-courtois-encaja-087-goles-por-partido-en-liga-es-serio-candidato-cuarto-trofeo-zamora_347892_102.html','Thibaut Courtois encaja 0,87 goles por partido en Liga y es serio candidato al cuarto Trofeo Zamora','2026-12-13T10:01:39');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6369009950129375185-la-pepite-du-psg-qui-bouscule-les-plans-de-luis-enrique-le-defi-fou-qui-attend-kylian-mbappe','La pépite du PSG qui bouscule les plans de Luis Enrique, le défi fou qui attend Kylian Mbappé','2026-12-13T10:05:39');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-osasuna-hoy-en-laliga-ea-sports-f202612-n/','Alineación posible del Real Madrid contra Osasuna hoy en LaLiga EA Sports','2026-12-13T10:20:48');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','El nuevo reto de Mbappé... es Raphinha','2026-12-13T10:21:27');
 COMMIT;
