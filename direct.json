@@ -103,9 +103,11 @@
    "changement:127593482",
    "changement:127593483",
    "but:373599895",
-   "var:110116"
+   "var:110116",
+   "fin"
   ],
-  "fini": false,
-  "relais": []
+  "fini": true,
+  "relais": [],
+  "fin_a": "2026-12-13T21:54:20"
  }
 }
