@@ -20056,6 +20056,7 @@ INSERT INTO "liens_x" VALUES('12632367','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12632982','https://x.com/ElMadridistAlaa/status/2132069275263504712','2026-12-13T11:05:02.186Z');
 INSERT INTO "liens_x" VALUES('12633781','https://x.com/ElMadridistAlaa/status/2132080601121599557','2026-12-13T11:50:02.482Z');
 INSERT INTO "liens_x" VALUES('12634886','https://x.com/ElMadridistAlaa/status/2132091924081475933','2026-12-13T12:35:02.134Z');
+INSERT INTO "liens_x" VALUES('12635761','https://x.com/ElMadridistAlaa/status/2132103247645315176','2026-12-13T13:20:01.822Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
