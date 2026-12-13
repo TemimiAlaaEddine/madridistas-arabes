@@ -143,5 +143,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-12",
+  "ordre": [
+   {
+    "lien": "https://as.com/futbol/primera/diomande-cae-de-pie-f202612-n/",
+    "journal": "AS",
+    "titre": "Diomande cae de pie",
+    "score": 5,
+    "grille": "11111",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/diomande-es-futbolista-mas-intenso-real-madrid-nadie-hace-mas-faltas-en-equipo_347853_102.html",
+    "journal": "Defensa Central",
+    "titre": "Diomande es el futbolista más intenso del Real Madrid: nadie hace más faltas que él en el equipo",
+    "score": 5,
+    "grille": "02210",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.marca.com/futbol/real-madrid/2026/12/12/militao-regreso-diferente.html",
+    "journal": "Marca",
+    "titre": "Militao, un regreso muy diferente",
+    "score": 5,
+    "grille": "11111",
+    "publiee": false
+   }
+  ]
  }
 ]
