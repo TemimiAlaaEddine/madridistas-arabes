@@ -300,7 +300,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T00','sonnet',3,26794,335);
 INSERT INTO "appels_claude" VALUES('2026-12-13T04','sonnet',2,32340,4654);
 INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
-INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',2,36476,8379);
+INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',3,48850,8383);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -319,7 +319,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',8,16,33222,64203,2063,0.2807962);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',9,18,37874,71923,2067,0.3121854);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',5,10,35891,73656,21291,5.11143100000000072e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
@@ -18482,6 +18482,7 @@ INSERT INTO "decisions" VALUES(1842,'2026-12-13T06:40:55','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1843,'2026-12-13T07:01:06','PRE_MATCH_24H','https://as.com/futbol/primera/el-pensamiento-unico-f202612-n/','AS','El pensamiento único','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'discours unique mourinho','20111');
 INSERT INTO "decisions" VALUES(1844,'2026-12-13T07:01:06','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-afronta-final-era-relevo-llull-campazzo-tavares-ya-esta-en-marcha_347882_102.html','Defensa Central','El Real Madrid afronta el final de una era: el relevo de Llull, Campazzo y Tavares ya está en marcha',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1845,'2026-12-13T07:01:06','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/89-participantes-en-encuesta-defensa-central-ficharia-olise-sacrificando-vinicius_347880_102.html','Defensa Central','El 89% de los participantes en la encuesta de Defensa Central ficharía a Olise sacrificando a Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1846,'2026-12-13T07:15:42','PRE_MATCH_24H','https://www.vi.nl/nieuws/vi-live-derby-tussen-lazio-en-roma-ook-arsenal-man-utd-bayern-en-real-spelen','Voetbal International','VI Live: derby tussen Lazio en Roma, ook Arsenal, Man Utd, Bayern en Real spelen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -47471,6 +47472,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T06:40:55',0.04,1797154800,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T06:41:00',0.04,1797154800,0.07,1797688800,0.0382925);
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:01:06',0.06,1797154800,0.07,1797688800,0.0359092);
 INSERT INTO "quota_claude" VALUES('2026-12-13T07:02:01',0.06,1797154800,0.07,1797688800,0.1306865);
+INSERT INTO "quota_claude" VALUES('2026-12-13T07:15:42',0.15,1797154800,0.09,1797688800,0.0313892);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51638,4 +51640,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/13/ex
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-pensamiento-unico-f202612-n/','El pensamiento único','2026-12-13T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-afronta-final-era-relevo-llull-campazzo-tavares-ya-esta-en-marcha_347882_102.html','El Real Madrid afronta el final de una era: el relevo de Llull, Campazzo y Tavares ya está en marcha','2026-12-13T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/89-participantes-en-encuesta-defensa-central-ficharia-olise-sacrificando-vinicius_347880_102.html','El 89% de los participantes en la encuesta de Defensa Central ficharía a Olise sacrificando a Vinicius','2026-12-13T07:01:06');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-derby-tussen-lazio-en-roma-ook-arsenal-man-utd-bayern-en-real-spelen','VI Live: derby tussen Lazio en Roma, ook Arsenal, Man Utd, Bayern en Real spelen','2026-12-13T07:15:42');
 COMMIT;
