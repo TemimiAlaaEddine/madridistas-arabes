@@ -322,6 +322,12 @@ try:
     except KeyboardInterrupt:
         pass
     assert c.lire_etat()[-1]["fini"]
+    # run tué net (13 déc.) : session restée ouverte, finie par le direct suivant ; sinon nouvelles et récapitulatif bloqués
+    c.ETAT.write_text(json.dumps([{"conference": "x", "debut": "2026-12-08T17:50:00", "fini": False, "reponses": [{"cle": "a"}]}]), encoding="utf-8")
+    ht = Horloge(T0)
+    c.suivre(publier=False, dormir=ht.dormir, horloge=ht, sauvegarder=sauver_local, lire=lecteur(listes((), ()), ht),
+             texte_article=lambda u: "")
+    assert c.lire_etat()[0]["fini"] and c.lire_etat()[0]["fin"] == "2026-12-08T18:00:00"
     print("OK session finie à l'annulation")
 
     # récapitulatif tiré du registre : au moins 4 réponses, sessions finies depuis moins de 6 h ; sinon la page du club

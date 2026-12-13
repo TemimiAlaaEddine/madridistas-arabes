@@ -193,7 +193,7 @@ def directs_conference(utc, lire):
 
 def morceaux_direct(journal, url, lire):
     """[(id, publié UTC, texte)] d'un direct de Marca ou d'AS ; la question d'AS précède sa réponse. Id = entrée~contenu :
-    Marca complète la même entrée au fil de la conférence (13 déc. : 1 réponse publiée sur 6), elle doit être relue."""
+    Marca complète la même entrée au fil de la conférence (13 déc. : 1 réponse publiée sur 5), elle doit être relue."""
     if journal == "AS":
         morceaux = [(i, p, f"« {q} »\n{t}" if q else t) for i, p, q, t in lire_direct(url, lire)]
     else:
@@ -235,7 +235,7 @@ def session_recente(utc=None):
 def en_direct(utc=None):
     """La conférence est-elle en cours : une session a publié et son tweet de fin n'est pas parti (session pas finie) ? Le
     passage principal retient alors les autres nouvelles, pour ne pas les intercaler au milieu de la conférence. Run annulé :
-    le finally de suivre finit la session ; run tué net : LIMITE, la durée maximale du job, borne l'attente."""
+    le finally de suivre finit la session ; run tué net : le direct suivant la finit, sinon LIMITE borne l'attente."""
     utc = utc or maintenant()
     return any(s.get("reponses") and not s.get("fini") and utc - datetime.fromisoformat(s["debut"]) < LIMITE
                for s in lire_etat()[-5:])
@@ -551,6 +551,9 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
     etat = lire_etat()
     enregistrer = lambda message: (sauvegarder or (sauver if publier else (lambda e, m: None)))(etat, message)  # noqa: E731
     debut = horloge()
+    for s in etat:  # run tué net avant son finally (annulé le 13 déc.) : un seul direct tourne à la fois, il est donc fini
+        if not s.get("fini"):
+            s.update(fini=True, fin=debut.isoformat(timespec="seconds"))
     ident, phase, match = conference_du_jour(debut)
     registre = registre_de(etat, ident)
     vus = {v for s in etat if s.get("conference") == ident for v in s.get("vus", [])}
