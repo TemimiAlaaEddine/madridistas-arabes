@@ -302,7 +302,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
-INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',8,132663,21530);
+INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',9,145558,21534);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -321,7 +321,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',18,36,76336,147016,4648,0.6422496);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',19,38,81072,155173,4652,0.6753952);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',10,20,72877,146204,48165,1.0737937);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
@@ -18536,6 +18536,7 @@ INSERT INTO "decisions" VALUES(1855,'2026-12-13T09:25:41','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1856,'2026-12-13T09:25:41','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','El Español','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1857,'2026-12-13T09:35:38','PRE_MATCH_24H','https://as.com/futbol/primera/pablo-garcia-el-puente-entre-pamplona-y-el-bernabeu-asi-es-la-nueva-vida-del-canario-en-los-banquillos-f202612-n/','AS','Pablo García, el puente entre Pamplona y el Bernabéu: así es la nueva vida del ‘Canario’ en los banquillos','info',0,1,0,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 0) · écarté à la rédaction : portrait d''un ancien joueur devenu entraîneur d''un autre club (Noah FC), sans lien avec l''actualité du Real Madrid','garde',1,NULL,NULL);
 INSERT INTO "decisions" VALUES(1858,'2026-12-13T09:45:46','PRE_MATCH_24H','https://www.marca.com/futbol/primera-division/opinion/2026/12/13/superliga-espanola-ocho-equipos-aperribay-florentino.html','Marca','La ''Superliga española'', de ocho equipos, de Aperribay y Florentino','opinion',1,3,1,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'superliga espagnole florentino','11211');
+INSERT INTO "decisions" VALUES(1859,'2026-12-13T09:50:44','PRE_MATCH_24H','https://www.managingmadrid.com/116669/real-madrid-vs-osasuna-2026-la-liga-lineups','Managing Madrid','Real Madrid vs Osasuna, 2026 La Liga: Predicted lineups',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19971,6 +19972,7 @@ INSERT INTO "liens_x" VALUES('12629933','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b1e5f374e5641fbccb054b0','https://twitter.com/ElMadridistAlaa/status/2132038517270167937','2026-12-13T09:02:49');
 INSERT INTO "liens_x" VALUES('12631154','https://x.com/ElMadridistAlaa/status/2132039078136975643','2026-12-13T09:05:02.822Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1e64d174fb133409428f54','https://twitter.com/ElMadridistAlaa/status/2132044530815828064','2026-12-13T09:26:43');
+INSERT INTO "liens_x" VALUES('12631815','https://x.com/ElMadridistAlaa/status/2132050399725285789','2026-12-13T09:50:01.873Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -47648,6 +47650,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T09:26:39',0.31,1797154800,0.1,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:38',0.32,1797154800,0.11,1797688800,0.0350636);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:41',0.32,1797154800,0.11,1797688800,0.042061);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:45:46',0.0,1797172800,0.11,1797688800,3.61695999999999962e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-13T09:50:44',0.0,1797172800,0.11,1797688800,0.0331456);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
@@ -51828,4 +51831,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-recor
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','2026-12-13T09:26:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/pablo-garcia-el-puente-entre-pamplona-y-el-bernabeu-asi-es-la-nueva-vida-del-canario-en-los-banquillos-f202612-n/','Pablo García, el puente entre Pamplona y el Bernabéu: así es la nueva vida del ‘Canario’ en los banquillos','2026-12-13T09:35:41');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/opinion/2026/12/13/superliga-espanola-ocho-equipos-aperribay-florentino.html','La ''Superliga española'', de ocho equipos, de Aperribay y Florentino','2026-12-13T09:45:46');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116669/real-madrid-vs-osasuna-2026-la-liga-lineups','Real Madrid vs Osasuna, 2026 La Liga: Predicted lineups','2026-12-13T09:50:44');
 COMMIT;
