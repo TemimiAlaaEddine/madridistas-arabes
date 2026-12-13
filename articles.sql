@@ -302,7 +302,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T05','sonnet',3,37852,8612);
 INSERT INTO "appels_claude" VALUES('2026-12-13T06','sonnet',5,79514,1447);
 INSERT INTO "appels_claude" VALUES('2026-12-13T07','sonnet',6,94302,12726);
 INSERT INTO "appels_claude" VALUES('2026-12-13T08','sonnet',3,45002,3582);
-INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',3,49705,12668);
+INSERT INTO "appels_claude" VALUES('2026-12-13T09','sonnet',5,85466,20747);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -321,9 +321,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',15,30,62128,122718,3973,0.5368748);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',16,32,66864,130844,4089,0.5710164);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',1,2,658,2218,8,0.0090218);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',8,16,49097,125542,39978,0.9068897);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',9,18,60987,136547,47941,1.0317327);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',1,2,658,2440,65,0.0104798);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16567,6 +16567,18 @@ INSERT INTO "articles" VALUES(1561,'2026-12-13T09:00:00','actus','عقد فين�
 لم يعد البرازيلي أساسيًا لا جدال فيه، فقد ضم النادي يان ديوماندي مقابل 125 مليون يورو و15 متغيرة، وهي أغلى صفقة في تاريخه. يستطيع الإيفواري اللعب يمينًا، لكنه يتألق أكثر في مركز فينيسيوس، وهو مركزه الدائم مع كوت ديفوار. ومع تراجع مستوى «السابع»، يرى مورينيو أن عليه المراهنة على ديوماندي في مباريات مثل أرسنال.
 
 فينيسيوس، وعمره 26 عامًا، من أعلى اللاعبين أجرًا مع بيلينغهام ومبابي، ويعتبر الجلوس على الدكة خطوة إلى الوراء. لذلك لا يستبعد هو ومحيطه اتفاق رحيل في الصيف. أما في يناير فالأمر صعب، إذ يصعب أن يجد النادي من يدفع أكثر من 100 مليون يورو ويتحمل راتبه المرتفع، فمثل هذه الصفقات تتم عادة في الصيف. وفي الأثناء، علاقته بالجهاز الفني واللاعبين ممتازة ولا توتر في غرفة الملابس.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/futuro-vinicius-en-real-madrid-renovacion-300-millones-contemplar-su-venta-en-2027_347889_102.html','El futuro de Vinicius en el Real Madrid: de una renovación de 300 millones a contemplar su venta en 2027','info','["vinicius", "diomande", "mourinho"]','','','','عقد فينيسيوس بـ300 مليون يورو يدفع أصواتًا في ريال مدريد إلى التفكير في بيعه صيف 2027','[{"valeur": "300 م€", "libelle": "كلفة عقد فينيسيوس لست سنوات"}, {"valeur": "50 م€", "libelle": "كلفة سنوية على النادي"}, {"valeur": "125 م€", "libelle": "ثمن ديوماندي دون المتغيرات"}]','{"fr": "Le contrat de 300 M€ de Vinicius relance le débat sur une vente en 2027", "en": "Vinicius''s €300M contract fuels debate over a 2027 sale", "resume_fr": "Selon Defensa Central, le contrat de Vinicius (6 ans, 50 M€ par an pour le club) suscite un débat au Real. Certains n''excluent pas une vente l''été prochain. Une sortie en janvier paraît très difficile. Son entourage n''écarte pas un accord de départ. L''ambiance reste bonne dans le vestiaire.", "resume_en": "According to Defensa Central, Vinicius''s contract (6 years, €50M a year for the club) is sparking debate at Real Madrid. Some do not rule out a sale next summer. A January exit looks very difficult. His entourage does not exclude a departure deal. The dressing-room atmosphere remains good."}','https://defensacentral.com/uploads/s1/52/12/61/1/vinicius-junior-realmadrid-partido.jpeg','[]');
+INSERT INTO "articles" VALUES(1562,'2026-12-13T09:20:03','actus','مورينيو يطارد رقم غوارديولا: المئة في 131 مباراة','فوز واحد يفصل مورينيو عن انتصاره المئة في الليغا، وإن تحقق أمام أوساسونا فسيكون الأسرع في القرن الحادي والعشرين. وأرقام نسبة الفوز تضعه أيضًا في الصدارة.','يقف مورينيو على بعد فوز واحد من انتصاره المئة في الدوري الإسباني، وإذا تغلب ريال مدريد على أوساسونا يوم الأحد فسيبلغه في مباراته الـ131، أي أسرع من أي مدرب آخر، كما كشفت «آس».
+
+بدأت الرحلة في 29 أغسطس 2010 بتعادل سلبي أمام مايوركا، وجاء أول انتصار في 11 سبتمبر على أوساسونا نفسه بهدف دون رد. ومنذ ذلك الحين حقق 98 انتصارًا آخر، آخرها 4-0 في أنويتا. احتاج غوارديولا إلى 132 مباراة، وأنشيلوتي إلى 139، وزيدان إلى 147، ولويس إنريكي إلى 151، وسيميوني إلى 159. وكان مورينيو قد أضاع فرصة بلوغ الرقم في سان ماميس بالتعادل أمام أتلتيك بلباو. وإن لم يفز الأحد، فأمامه مواجهة ديبورتيفو في 20 ديسمبر، وفوزه في ريازور سيعادل رقم غوارديولا.
+
+ويتصدر مورينيو أيضًا نسبة الفوز بين المدربين الذين بلغوا 100 مباراة في الليغا: 76.3%، أمام غوارديولا (75.32%) وأنشيلوتي (71.05%) وتشافي (69.61%) وزيدان (67.76%).
+
+وتأتي المباراة بعد الخسارة أمام ألافيس 1-2 رغم استحواذ بلغ 74% وسبع تسديدات على المرمى. وبحسب الصحيفة، ركّز مورينيو مع اللاعبين على دقة التسديد، وذكّرهم بأنهم الفريق الذي فاز في عشر مباريات متتالية.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','Mourinho acecha el récord de Guardiola','info','["mourinho"]','','','','مورينيو على بعد فوز واحد من انتصاره المئة في الليغا، وسيبلغه في مباراته الـ131 إذا تغلب على أوساسونا','[{"valeur": "131", "libelle": "مباراة لبلوغ الفوز المئة"}, {"valeur": "76,3%", "libelle": "نسبة فوز مورينيو في الليغا"}, {"valeur": "98", "libelle": "فوزًا حققها منذ 2010"}]','{"fr": "Mourinho à une victoire des 100 succès en Liga, plus vite que Guardiola", "en": "Mourinho one win away from 100 La Liga victories, faster than Guardiola", "resume_fr": "Selon AS, une victoire contre Osasuna dimanche donnerait à Mourinho sa 100e victoire en Liga en 131 matches, contre 132 pour Guardiola, le plus rapide jusqu''ici. Son pourcentage de victoires, 76,3 %, est aussi le meilleur parmi les entraîneurs ayant atteint 100 matches.", "resume_en": "According to AS, a win over Osasuna on Sunday would give Mourinho his 100th La Liga victory in 131 games, against 132 for Guardiola, the fastest so far. His win rate of 76.3% is also the best among coaches who reached 100 league games."}','https://img.asmedia.epimg.net/resizer/v2/6TX7J5XWTFFN5G7FJFRRZLFEWA.jpg?auth=c016023d3630bbd12a4d8c141d1ab6be28d6548bb1b76f7a9cfa33be769cd91a&width=1472&height=828&focal=2723%2C1179','[]');
+INSERT INTO "articles" VALUES(1563,'2026-12-13T09:23:37','actus','اثنان وعشرون عامًا بلا فوز: برنابيو عقدة أوساسونا','فوزان فقط في تاريخ زيارات أوساسونا إلى برنابيو، آخرهما عام 2004 بثلاثية نظيفة أمام فريق من نجوم الغالاكتيكوس.','لم يفز أوساسونا في سانتياغو برنابيو سوى مرتين في تاريخه، وآخرهما قبل 22 عامًا، وهو يزور الملعب الليلة لإغلاق مباريات الأحد، كما تذكّر «إل إسبانيول».
+
+وقع آخر انتصار في 11 أبريل 2004 بنتيجة 3-0، بأهداف فالدو في الدقيقة الثانية وبابلو غارسيا في الشوط الأول وموها في الثاني. واجه أوساسونا يومها ريال مدريد الغالاكتيكوس الذي بدأ بكاسياس وروبرتو كارلوس وزيدان وفيغو وبيكهام وراؤول ورونالدو. وكان فالدو قد تخرّج في أكاديمية الملكي، وانتقل بابلو غارسيا إليه بعد موسمين تقريبًا. أما الفوز الأول فيعود إلى 4 ديسمبر 1990 بنتيجة 4-0.
+
+منذ 2004 لعب أوساسونا 20 مباراة في ملعب الملكي بين الدوري والكأس: 17 هزيمة وثلاثة تعادلات. وأقسى النتائج 7-1 في 2011، بثلاثية لكريستيانو رونالدو وهدفين لبنزيما. وآخر مرة خرج فيها الفريق النافاري بنقطة كانت في الجولة السابعة من موسم 2022-23، حين عادل كيكي غارسيا هدف فينيسيوس.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','info','[]','','','','لم يفز أوساسونا في برنابيو سوى مرتين، وآخرهما قبل 22 عامًا بنتيجة 3-0 في أبريل 2004','[{"valeur": "22", "libelle": "عامًا منذ آخر فوز في برنابيو"}, {"valeur": "2", "libelle": "فوزان فقط في برنابيو"}, {"valeur": "17", "libelle": "هزيمة في 20 زيارة منذ 2004"}]','{"fr": "Osasuna n''a gagné que deux fois au Bernabéu, la dernière il y a 22 ans", "en": "Osasuna have won only twice at the Bernabéu, the last time 22 years ago", "resume_fr": "Selon El Español, Osasuna visite le Bernabéu avec seulement deux victoires à son actif, la dernière le 11 avril 2004 (0-3). Depuis, le bilan est de 17 défaites et 3 nuls en 20 matches, dont un 7-1 en 2011. Le dernier point date de 2022-23, avec un 1-1.", "resume_en": "According to El Español, Osasuna visit the Bernabéu with only two wins there, the last on 11 April 2004 (3-0). Since then they have lost 17 and drawn 3 of 20 matches, including a 7-1 defeat in 2011. Their last point came in 2022-23 in a 1-1 draw."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11041147.jpg?p=f:jpeg/c:1920:1081:nowe:0:101/w:1706/h:960&h=BV5MncyQ','[]');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "titre": "Mbappé, tan técnico como rápido", "resume": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/", "auteur": "Frédéric Hermel", "texte_flux": "Kylian no es maravilloso por ser muy veloz o por ser muy técnico sino por ser las dos cosas al mismo tiempo. Tremendo jugador.", "image": "https://img.asmedia.epimg.net/resizer/v2/3U2JO2X6WNK5NFONFWYOFK6LIU.jpg?auth=40e24671046119c6b0f714e9f248597407313f64674a77c91b7e958dfc70b3a7", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:46:05", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 0, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T00:50:49','{"cle": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "titre": "¡Que nunca falte la ilusión!", "resume": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "source": "AS - Opinion", "lien": "https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/", "auteur": "Uxue M. de Zúñiga", "texte_flux": "Osasuna no gana en el Bernabéu desde hace 22 años, pero viaja con la mente puesta en lograr un resultado positivo.", "image": "https://img.asmedia.epimg.net/resizer/v2/XI43XAY4WNNBLEIUZNTDQOXK2U.jpg?auth=3c0a59adf31e90a8be6749cb83bb96379fa85ad4683b6749d4d4ae995420f747", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-13T00:44:44", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 0, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -18519,6 +18531,8 @@ INSERT INTO "decisions" VALUES(1851,'2026-12-13T09:01:24','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(1852,'2026-12-13T09:01:24','PRE_MATCH_24H','https://defensacentral.com/actualidad/futuro-vinicius-en-real-madrid-renovacion-300-millones-contemplar-su-venta-en-2027_347889_102.html','Defensa Central','El futuro de Vinicius en el Real Madrid: de una renovación de 300 millones a contemplar su venta en 2027','info',2,2,3,0,1,3,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(1853,'2026-12-13T09:01:24','PRE_MATCH_24H','https://www.relevo.com/futbol/champions-league-femenina/champions-femenina-jornada-6-bayern-barca-roma-real-madrid.html','Relevo','El Barça y el Real Madrid cierran la fase liga de la Champions femenina en Múnich y Roma',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1854,'2026-12-13T09:05:46','PRE_MATCH_24H','https://as.com/futbol/primera/dos-equipos-de-laboratorio-f202612-n/','AS','Dos equipos de laboratorio','opinion',1,2,1,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'madrid osasuna liga','12220');
+INSERT INTO "decisions" VALUES(1855,'2026-12-13T09:25:41','PRE_MATCH_24H','https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','AS','Mourinho acecha el récord de Guardiola','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(1856,'2026-12-13T09:25:41','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','El Español','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19952,6 +19966,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1e4890bee0e9daaec73162','https://twitter.
 INSERT INTO "liens_x" VALUES('12629933','https://x.com/ElMadridistAlaa/status/2132020200841306388','2026-12-13T07:50:01.910Z');
 INSERT INTO "liens_x" VALUES('buffer:6b1e5f374e5641fbccb054b0','https://twitter.com/ElMadridistAlaa/status/2132038517270167937','2026-12-13T09:02:49');
 INSERT INTO "liens_x" VALUES('12631154','https://x.com/ElMadridistAlaa/status/2132039078136975643','2026-12-13T09:05:02.822Z');
+INSERT INTO "liens_x" VALUES('buffer:6b1e64d174fb133409428f54','https://twitter.com/ElMadridistAlaa/status/2132044530815828064','2026-12-13T09:26:43');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -20999,6 +21014,8 @@ INSERT INTO "page_facebook" VALUES(1552,'2026-12-13T04:41:19','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1557,'2026-12-13T07:26:14','1443899325477551_122122581213544862');
 INSERT INTO "page_facebook" VALUES(1558,'2026-12-13T08:36:10','1443899325477551_122122599195544862');
 INSERT INTO "page_facebook" VALUES(1561,'2026-12-13T09:02:58','1443899325477551_122122605207544862');
+INSERT INTO "page_facebook" VALUES(1562,'2026-12-13T09:26:46','1443899325477551_122122611675544862');
+INSERT INTO "page_facebook" VALUES(1563,'2026-12-13T09:27:00','1443899325477551_122122611819544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -47542,6 +47559,37 @@ INSERT INTO "posts" VALUES(1561,'🔄 ميركاتو | ديفينسا سنترا
 وفينيسيوس، ابن الـ26 عامًا، يرى أن الدكة خطوة إلى الوراء، ولا يستبعد هو ومحيطه اتفاق رحيل في الصيف. أما في يناير فيصعب أن يدفع نادٍ أكثر من 100 مليون يورو ويتحمل راتبه، والعلاقة مع الجهاز الفني واللاعبين ممتازة بلا توتر.
 
 #فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-13T09:02:45','buffer:6b1e5f374e5641fbccb054b0','2026-12-13T09:02:49');
+INSERT INTO "posts" VALUES(1562,'📊 رقم | آس | مورينيو على بعد فوز من المئة في الليغا
+
+فوز ريال مدريد على أوساسونا الأحد يمنح مورينيو انتصاره المئة في مباراته الـ131، وهو أسرع من وصل إلى الرقم.
+
+بدأ مشواره في 29 أغسطس 2010 بتعادل سلبي أمام مايوركا، وجاء أول فوز له في 11 سبتمبر على أوساسونا بهدف دون رد. حقق بعدها 98 فوزًا، آخرها 4-0 في أنويتا.
+
+عدد المباريات التي احتاجها الآخرون لبلوغ المئة:
+▪️ غوارديولا: 132
+▪️ أنشيلوتي: 139
+▪️ زيدان: 147
+▪️ لويس إنريكي: 151
+▪️ سيميوني: 159
+
+ونسبة فوزه 76.3%، الأعلى بين المدربين الذين بلغوا 100 مباراة، أمام غوارديولا 75.32% وأنشيلوتي 71.05%.
+
+أضاع فرصة بلوغ الرقم في سان ماميس بالتعادل أمام أتلتيك بلباو. وإن لم يفز الأحد، فالمحطة التالية ديبورتيفو في 20 ديسمبر، وفوزه في ريازور يعادل رقم غوارديولا.
+
+تأتي المباراة بعد الخسارة أمام ألافيس 1-2 رغم استحواذ بلغ 74% وسبع تسديدات على المرمى، وكان محور حديثه مع اللاعبين بعدها دقة التسديد.
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'immédiat','2026-12-13T09:26:39','buffer:6b1e64d174fb133409428f54','2026-12-13T09:26:43');
+INSERT INTO "posts" VALUES(1563,'📊 رقم | إل إسبانيول | 22 عامًا منذ آخر فوز لأوساسونا في برنابيو
+
+يزور أوساسونا ريال مدريد في ختام مباريات الأحد، وفي تاريخه فوزان فقط في هذا الملعب.
+
+آخرهما في 11 أبريل 2004 بنتيجة 3-0: سجّل فالدو في الدقيقة الثانية، ثم بابلو غارسيا في الشوط الأول، وأضاف موها الثالث. وكان في تشكيلة الملكي يومها كاسياس وروبرتو كارلوس وزيدان وفيغو وبيكهام وراؤول ورونالدو. أما الفوز الأول فكان في 4 ديسمبر 1990 بنتيجة 4-0.
+
+منذ 2004 زار أوساسونا الملعب 20 مرة بين الدوري والكأس، وخرج بـ17 هزيمة وثلاثة تعادلات. وأقسى النتائج 7-1 في 2011، بثلاثية لكريستيانو رونالدو وهدفين لبنزيما.
+
+آخر نقطة حصل عليها هناك كانت في الجولة السابعة من موسم 2022-23، حين عادل كيكي غارسيا هدف فينيسيوس.
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'regroupé','2026-12-13T09:26:39','regroupé','2026-12-13T09:26:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -47591,10 +47639,11 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T08:36:05',0.27,1797154800,0.1,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:01:24',0.28,1797154800,0.1,1797688800,0.0398416);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:02:45',0.28,1797154800,0.1,1797688800,0.169055);
 INSERT INTO "quota_claude" VALUES('2026-12-13T09:05:46',0.29,1797154800,0.1,1797688800,0.0332796);
+INSERT INTO "quota_claude" VALUES('2026-12-13T09:25:41',0.31,1797154800,0.1,1797688800,0.0341416);
+INSERT INTO "quota_claude" VALUES('2026-12-13T09:26:39',0.31,1797154800,0.1,1797688800,1.24842999999999981e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-ataque-sin-precedentes-del-jefazo-de-ferrari-a-mourinho-cuantos-anos-lleva-sin-ganar-f202612-v/','2026-12-06T08:41:12',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/alineacion-confirmada-del-real-madrid-contra-el-athletic-club-en-laliga-ea-sports-f202612-n/','2026-12-06T14:11:11',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-llegada-de-mbappe-a-san-mames-tras-saber-que-es-suplente-f202612-v/','2026-12-06T14:46:32',1);
 INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-athletic-real-madrid-jornada-liga-20261206153353-di.html','2026-12-06T14:56:49',1);
@@ -47641,6 +47690,7 @@ INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-12
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-vacia-la-enfermeria-f202612-n/','2026-12-12T16:10:58',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-militaron-en-el-real-madrid-y-en-el-osasuna-f202612-f/','2026-12-12T21:15:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','2026-12-13T07:25:36',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','2026-12-13T09:25:42',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -51767,4 +51817,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/barca-
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/champions-league-femenina/champions-femenina-jornada-6-bayern-barca-roma-real-madrid.html','El Barça y el Real Madrid cierran la fase liga de la Champions femenina en Múnich y Roma','2026-12-13T09:01:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/futuro-vinicius-en-real-madrid-renovacion-300-millones-contemplar-su-venta-en-2027_347889_102.html','El futuro de Vinicius en el Real Madrid: de una renovación de 300 millones a contemplar su venta en 2027','2026-12-13T09:02:45');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/dos-equipos-de-laboratorio-f202612-n/','Dos equipos de laboratorio','2026-12-13T09:05:46');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','Mourinho acecha el récord de Guardiola','2026-12-13T09:26:39');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261213/osasuna-calvario-visitar-bernabeu-solo-victorias-anos-ultimo-triunfo-casa-real-madrid/1003744492712_0.html','Osasuna y el calvario de visitar el Bernabéu: tan sólo dos victorias y 22 años del último triunfo en casa del Real Madrid','2026-12-13T09:26:39');
 COMMIT;
