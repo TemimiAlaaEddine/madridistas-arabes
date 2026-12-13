@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 147
+Dernier fait relu : 150
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -27,7 +27,7 @@ Dernier fait relu : 147
 - 2026-11-17 : Le 17 novembre 2026, Vinicius a signé son premier triplé avec le Brésil, contre Singapour (amical), en 12 minutes. Source : Relevo (Antonio Cervera).
 - 2026-11-17 : Vinicius termine 2026 avec 11 buts sous le maillot du Brésil, un record annuel pour un Brésilien depuis Neymar en 2014. Source : Marca (ALBERTO RUBIO).
 - 2026-11-17 : Endrick a marqué et débuté titulaire lors de la victoire 7-0 du Brésil face à Singapour en match amical. Source : Cadena SER.
-- 2026-11-18 : Le Real Madrid a annoncé officiellement le 18 novembre 2026 la prolongation du contrat d'Arda Güler jusqu'au 30 juin 2032. Source : Real Madrid CF (site officiel).
+- 2026-11-18 : Le Real Madrid a annoncé officiellement le 18 novembre 2026 la prolongation du contrat d'Arda Güler jusqu'au 30 juin 2032. Le 12 décembre 2026, Defensa Central indique en revanche qu'il a prolongé jusqu'en 2031 (son contrat courait auparavant jusqu'en 2029) : les deux sources divergent sur l'échéance. Source : Real Madrid CF (site officiel) ; Defensa Central (Carlos Higueras Carrasco) pour 2031 et 2029.
 - 2026-11-19 : Arda Güler a été nommé Jeune joueur révélation de la Ligue des champions 2025-2026 par l'UEFA. Source : ABC (Miguel Zarza).
 - 2026-11-19 : Le Real Madrid a officialisé le 19 novembre 2026 la prolongation d'Aurélien Tchouaméni jusqu'au 30 juin 2032, comme Arda Güler (contrat jusqu'en 2032, novembre 2026). Sources : Marca (NACHO LABARGA), AS (Frédéric Hermel), El Mundo (Abraham P. Romero), Foot Mercato (Max Franco Sanchez).
 - 2026-11-19 : Jude Bellingham a remporté le prix Mahou Five-Star Player d'octobre 2026, mois où le Real Madrid a gagné ses cinq matchs. Source : Managing Madrid (Kiyan Sobhani).
@@ -54,6 +54,7 @@ Dernier fait relu : 147
 - 2026-12-09 : Mbappé a marqué après 87 secondes à l'Emirates, le but le plus rapide d'un visiteur à Arsenal en Ligue des champions. Source : AS (Sergio López).
 - 2026-12-11 : Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid. Source : Foot Mercato (Hanif Ben Berkane).
 - 2026-12-12 : Courtois a prolongé son contrat avec le Real Madrid jusqu'en 2028 (il expirait en 2027). Source : Defensa Central (Lucas Cárdenas).
+- 2026-12-13 : Mbappé a remporté en 2025 le Pichichi (31 buts, devant Lewandowski de 4 buts) et la Botte d'or 2024-25 (62 points). Source : AS (Carlos Forjanes).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -79,7 +80,7 @@ Dernier fait relu : 147
   - Attention : Güler est mesuré sur la saison passée et sur la fiche « Winger ».
 - 2026-11-08 : l'attaque tourne très bien, mais la défense encaisse beaucoup en Europe (7 buts en 4 matchs de LDC). Les deux seules défaites sont venues à l'extérieur (Betis, Atlético). Source : validé par l'utilisateur.
 - 2026-11-24 : contre le PSV en Ligue des champions, Mourinho a remplacé ses deux défenseurs centraux à la mi-temps, une première dans l'histoire de la compétition. Source : Managing Madrid (Sam Leveridge).
-- 2026-11-27 : Mourinho a reconverti Valverde en latéral et associé Bernardo Silva à Tchouaméni dans le double pivot. Source : Defensa Central (Carlos Higueras Carrasco).
+- 2026-11-27 : Mourinho a reconverti Valverde en latéral et associé Bernardo Silva à Tchouaméni dans le double pivot. Le 12 décembre 2026, Valverde est devenu le latéral droit le plus utilisé par Mourinho (9 titularisations), depuis le 4-1 contre Séville en Liga. Source : Defensa Central (Carlos Higueras Carrasco).
 
 ## Matchs de la saison (score, buteurs, faits marquants)
 Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 31 buts marqués, 10 encaissés, 30 points, à égalité avec le Barça (Barça-Atlético à jouer le 9 novembre). LDC : 4 sur 4, 13 buts marqués, 7 encaissés. 8 victoires de suite depuis Villarreal. Sources : ESPN (résultats, classement), UEFA ; validé par l'utilisateur.
