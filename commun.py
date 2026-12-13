@@ -217,7 +217,7 @@ def meta_article(lien, page):
 def lire_pages(flux):
     """Pages de rubriques du site du club : leur sitemap n'est régénéré que par à-coups (communiqué Güler vu 10 h après sa
     mise en ligne le 18 nov., Tchouaméni 35 min le 19), alors que ces pages sont à jour. Seuls les liens récents sont ouverts."""
-    liens = list(dict.fromkeys(l for p in flux["pages"] for l in liens_page(lire_page(p), flux.get("filtre_lien", ["/"]))))
+    liens = list(dict.fromkeys(l for p in flux["pages"] for l in liens_page(lire_page(p), flux.get("filtre_lien", ["/"]) + flux.get("filtre_citation", []))))
     return [meta_article(l, lire_page(l)) for l in liens]
 
 
@@ -293,6 +293,16 @@ def lire_flux(flux):
     return entrees
 
 
+CITATION_TITRE = re.compile(r"[^:\"“”«»]{2,40}:\s*[\"“«]")
+
+
+def declaration_club(flux, titre, lien):
+    """Propos d'un joueur sur le site du club (« Huijsen: “…” », 13 déc.) : rubrique de "filtre_citation", reconnus au titre
+    car l'adresse change à chaque match (declas-jugador-1-…, declaraciones-jugador-1-…, huijsen-hemos-demostrado-…)."""
+    return (any(f in lien for f in flux.get("filtre_citation", [])) and not any(f in lien for f in flux["filtre_lien"])
+            and bool(CITATION_TITRE.match(titre)))
+
+
 def garde(flux, titre, resume, lien, mots):
     """Article qui parle du Real : rubriques voulues d'un site (filtre_lien), tout pour un site consacré au Real
     (que_le_real), sinon un mot-clé dans le titre ou le chapeau ; jamais un titre visé par "exclure_titre" (expression
@@ -300,7 +310,7 @@ def garde(flux, titre, resume, lien, mots):
     if flux.get("exclure_titre") and re.search(flux["exclure_titre"], titre, re.I):
         return False
     if flux.get("filtre_lien"):  # site du club : tout parle du Real, on ne garde que les rubriques voulues
-        return any(f in lien for f in flux["filtre_lien"])
+        return any(f in lien for f in flux["filtre_lien"]) or declaration_club(flux, titre, lien)
     return bool(flux.get("que_le_real") or any(m in (titre + " " + resume).lower() for m in mots))
 
 
@@ -345,6 +355,7 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
                             "texte_flux": texte_flux, "rubriques": [t.get("term") or "" for t in e.get("tags", [])], "image": image if image.startswith(("http://", "https://")) else "",
                             "pays": flux.get("pays"), "autorise": flux.get("autorisation", False),
                             "opinion": flux.get("opinion", False), "officiel": flux.get("officiel", False),
+                            "joueur": declaration_club(flux, titre, lien),  # toujours publiée (selection.noter)
                             "publie": datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") if pub else None})
             n += 1
         print(f"  {flux['nom']} : {n} nouveau(x)")

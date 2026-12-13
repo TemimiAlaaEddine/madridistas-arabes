@@ -1819,6 +1819,17 @@ print("OK jeton Facebook permanent")
 # revue des sources : même filtre que la collecte, flux en panne en haut, proposition vérifiée avant d'être recommandée
 assert commun.garde({"filtre_lien": ["/cronicas/"]}, "x", "", "https://rm.com/cronicas/a", [])
 assert not commun.garde({"filtre_lien": ["/cronicas/"]}, "Real Madrid", "", "https://rm.com/basket/a", ["real madrid"])
+# propos d'un joueur sur le site du club (Huijsen, 13 déc., jamais vu) : reconnus au titre, pas à l'adresse
+_club = next(f for f in commun.CONFIG["flux"] if f.get("officiel"))
+_act = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/"
+for _l, _t, _garde, _joueur in [
+        ("declas-jugador-2-post-real-madrid-osasuna-j16-liga-13-12-2026", "Huijsen: “Sabemos los jugadores que tenemos arriba”", True, True),
+        ("huijsen-hemos-demostrado-que-somos-una-familia-y-un-equipo-08-12-2026", "Huijsen: “Hemos demostrado que somos una familia”", True, True),
+        ("mourinho-100-victorias-en-liga-con-el-real-madrid-13-12-2026", "Mourinho: “100”", True, False),
+        ("courtois-elegido-el-jugador-mas-saludable-del-2026-13-12-2026", "Courtois, elegido el Jugador Más Saludable de 2026", False, False),
+        ("real-madrid-osasuna-13-12-2026", "Real Madrid-Osasuna: último partido del año", False, False)]:
+    assert commun.garde(_club, _t, "", _act + _l, []) is _garde and commun.declaration_club(_club, _t, _act + _l) is _joueur, _l
+assert not commun.declaration_club({}, "Huijsen: “x”", _act)
 assert commun.garde({"que_le_real": True}, "x", "", "", []) and not commun.garde({}, "Barça gana", "", "", ["real madrid"])
 import sources
 import time
