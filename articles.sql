@@ -316,7 +316,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T19','sonnet',3,31085,168);
 INSERT INTO "appels_claude" VALUES('2026-12-13T20','sonnet',7,117945,6340);
 INSERT INTO "appels_claude" VALUES('2026-12-13T21','sonnet',8,141467,6343);
 INSERT INTO "appels_claude" VALUES('2026-12-13T22','sonnet',12,239514,43276);
-INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',7,109295,28791);
+INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',8,124257,28897);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -335,7 +335,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.noms_match',1,2,658,23
 INSERT INTO "appels_prompts" VALUES('2026-12-12','calendrier.nom_arabe_claude',2,4,1316,4440,16,1.8059600000000002e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.unes_du_jour',2,8,13552,10784,1264,5.71471999999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-12','threads.regroupement',2,4,2684,11090,2015,0.0647864);
-INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',68,136,309058,622742,21536,2.73750579999999832e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-13','tri',69,138,313794,632966,21642,2.77993939999999817e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','calendrier.nom_arabe_claude',2,4,1316,4433,16,1.80316000000000017e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','redaction',37,74,350815,494953,179467,3.8097115);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4832,126,0.0207276);
@@ -18866,6 +18866,7 @@ INSERT INTO "decisions" VALUES(1960,'2026-12-13T23:11:03','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1961,'2026-12-13T23:11:03','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/13/jose-mourinho-ganar-liga-barca-gran-equipo-ver-resto.html','Marca','José Mourinho: "¿Ganar la Liga? El Barça es un gran equipo, y eso no tiene nada que ver con el resto"','conference',2,2,2,1,1,2,'PUBLISH','conférence · écarté à la rédaction : fusionné avec 2','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1962,'2026-12-13T23:11:03','POST_MATCH_24H','https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#rueda-de-prensa','Marca','Rueda de prensa de Mourinho, tras el partido','conference',2,1,2,1,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1963,'2026-12-13T23:11:03','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-13/mourinho-pide-el-apoyo-absoluto-de-la-grada-para-vinicius-es-tiempo-de-dejarlo-en-paz.html','El País','Mourinho pide el apoyo absoluto de la grada para Vinicius: “Es tiempo de dejarlo en paz”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1964,'2026-12-13T23:20:50','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/13/jose-mourinho-sobre-vinicius-es-tiempo-de-dejarlo-en-paz-cadena-ser/','Cadena SER','José Mourinho sale en defensa de Vinícius: "Es tiempo de dejarlo en paz"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48494,6 +48495,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T23:03:18',0.42,1797210000,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:03:31',0.44,1797210000,0.18,1797688800,0.0308586);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:11:03',0.47,1797210000,0.19,1797688800,0.0506636);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:12:21',0.48,1797210000,0.19,1797688800,0.1741843);
+INSERT INTO "quota_claude" VALUES('2026-12-13T23:20:50',0.5,1797210000,0.19,1797688800,0.0424336);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52784,4 +52786,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-13/mourinho-pide-el-apoyo-absoluto-de-la-grada-para-vinicius-es-tiempo-de-dejarlo-en-paz.html','Mourinho pide el apoyo absoluto de la grada para Vinicius: “Es tiempo de dejarlo en paz”','2026-12-13T23:11:03');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/13/jose-mourinho-ganar-liga-barca-gran-equipo-ver-resto.html','José Mourinho: "¿Ganar la Liga? El Barça es un gran equipo, y eso no tiene nada que ver con el resto"','2026-12-13T23:12:21');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/r-madrid-osasuna/2026/12/13/01_0101_20261213_186_450-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','2026-12-13T23:12:21');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/rueda-de-prensa-de-mourinho-post-real-madrid-osasuna-j16-liga-13-12-2026','Mourinho: "Se divirtieron los jugadores, se divirtió la gente y conseguimos un resultado bonito"','2026-12-13T23:20:45');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/13/jose-mourinho-sobre-vinicius-es-tiempo-de-dejarlo-en-paz-cadena-ser/','José Mourinho sale en defensa de Vinícius: "Es tiempo de dejarlo en paz"','2026-12-13T23:20:50');
 COMMIT;
