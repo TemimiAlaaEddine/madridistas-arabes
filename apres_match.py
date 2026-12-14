@@ -40,7 +40,7 @@ CONSIGNE = ("/match --date {date}\n\nMode automatique (GitHub Actions) : personn
             "puis les sections « ## » (accroches, hashtags, sources). Graphiques : match.py en liste quelques-uns (chemin et "
             "contenu) ; places-en 2 à 4 dans l'analyse, chacun sur sa propre ligne « [graphique: <chemin>] » à la fin du paragraphe "
             "dont il illustre le propos (un par paragraphe ; tous seront joints au tweet long). "
-            "Écris aussi les tweets joueurs (étape 4 de /match, un tweet par joueur de la sélection de l'étape 6) dans "
+            "Écris aussi les tweets joueurs (étape 4 de /match ; lis fanatique.md avant : le résultat décide des joueurs salués ou critiqués) dans "
             "scripts/<date>-joueurs-<adversaire>.md, même forme, posts longs de 500 à 1 000 caractères, avec la photo du joueur (ligne « [photo: <chemin>] », étape 4 de /match). "
             "Termine ta réponse par les lignes « JOUEURS: scripts/<nom>.md » puis « FICHIER: scripts/<nom>.md » (l'analyse).")
 GRAPHIQUE = re.compile(r"^\[(?:graphique|photo):\s*([^\]]+?)\s*\]\s*$", re.M)  # photo : celle du joueur (tweets joueurs)
