@@ -328,7 +328,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
 INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
 INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
-INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',4,64571,5953);
+INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',5,78607,6151);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -354,7 +354,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',34,68,155667,292918,10833,1.2957047);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',35,70,160835,301784,11031,1.33366949999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',11,22,91193,171965,71184,1.40886330000000015e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19065,6 +19065,8 @@ INSERT INTO "decisions" VALUES(2031,'2026-12-14T14:01:24','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2032,'2026-12-14T14:01:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/cifras-madrid-pedro-martinez-en-acb-12-victorias-1279-puntos-favor-1034-en-contra-100-triunfos_347970_102.html','Defensa Central','Las cifras del Madrid de Pedro Martínez en ACB: 12 victorias, 1.279 puntos a favor, 1.034 en contra y 100% de triunfos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2033,'2026-12-14T14:05:57','POST_MATCH_24H','https://www.marca.com/futbol/primera-division/2026/12/14/temporada-poker-dificil-futbol-espanol-87-anos.html','Marca','Otra temporada sin el ''póker'' más difícil del fútbol español y van... 87 años','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2034,'2026-12-14T14:20:50','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/copa-do-rei-da-espanha/jogo/17-12-2026/real-avila-realmadrid.ghtml','ge.globo','Real Ávila x Real Madrid - Copa do Rei 2026-2027 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2035,'2026-12-14T14:26:01','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/20-12-2026/Deportivolacoruna-realmadrid.ghtml','ge.globo','Deportivo La Coruña x Real Madrid - Campeonato Espanhol 2026/27 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2036,'2026-12-14T14:26:01','POST_MATCH_24H','https://www.vi.nl/nieuws/boliviaanse-oud-international-slaat-arbiter-en-beeindigt-mogelijk-eigen-carriere','Voetbal International','Boliviaanse oud-international slaat arbiter en beëindigt mogelijk eigen carrière',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49118,6 +49120,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T14:01:24',0.1,1797264000,0.39,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:05:57',0.1,1797264000,0.39,1797688800,3.69228000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:06:35',0.1,1797264000,0.39,1797688800,0.1448898);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:20:50',0.12,1797264000,0.39,1797688800,0.0366688);
+INSERT INTO "quota_claude" VALUES('2026-12-14T14:26:01',0.12,1797264000,0.39,1797688800,0.0379648);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53481,4 +53484,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/navarra/2026/12/14/tertulia-hala
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/cifras-madrid-pedro-martinez-en-acb-12-victorias-1279-puntos-favor-1034-en-contra-100-triunfos_347970_102.html','Las cifras del Madrid de Pedro Martínez en ACB: 12 victorias, 1.279 puntos a favor, 1.034 en contra y 100% de triunfos','2026-12-14T14:01:24');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/14/temporada-poker-dificil-futbol-espanol-87-anos.html','Otra temporada sin el ''póker'' más difícil del fútbol español y van... 87 años','2026-12-14T14:06:35');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/copa-do-rei-da-espanha/jogo/17-12-2026/real-avila-realmadrid.ghtml','Real Ávila x Real Madrid - Copa do Rei 2026-2027 - globoesporte.com','2026-12-14T14:20:50');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/20-12-2026/Deportivolacoruna-realmadrid.ghtml','Deportivo La Coruña x Real Madrid - Campeonato Espanhol 2026/27 - globoesporte.com','2026-12-14T14:26:01');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/boliviaanse-oud-international-slaat-arbiter-en-beeindigt-mogelijk-eigen-carriere','Boliviaanse oud-international slaat arbiter en beëindigt mogelijk eigen carrière','2026-12-14T14:26:01');
 COMMIT;
