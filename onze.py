@@ -15,15 +15,23 @@ from pathlib import Path
 from commun import BASE, maintenant, plat
 
 DEBUT = timedelta(minutes=80)  # avant le coup d'envoi
-JOUEURS_AR = {  # nom court arabe, comme dans les tweets ; un nom absent est demandé à Claude
-    "thibaut courtois": "كورتوا", "andriy lunin": "لونين", "sergio mestre": "مستري", "raul asencio": "أسينسيو",
-    "eder militao": "ميليتاو", "dean huijsen": "هاوسن", "trent alexander-arnold": "ترينت", "ibrahima konate": "كوناتي",
+JOUEURS_AR = {  # nom court arabe, donné à Claude dans threads.REGLES ; un nom absent lui est demandé
+    "thibaut courtois": "كورتوا", "andriy lunin": "لونين", "sergio mestre": "ميستري", "raul asencio": "أسينسيو",
+    "eder militao": "ميليتاو", "dean huijsen": "هاوسن", "trent alexander-arnold": "أرنولد", "ibrahima konate": "كوناتي",
     "marc cucurella": "كوكوريا", "alvaro carreras": "كاريراس", "antonio rudiger": "روديغر", "ferland mendy": "ميندي",
     "denzel dumfries": "دمفريز", "jude bellingham": "بيلينغهام", "eduardo camavinga": "كامافينغا", "federico valverde": "فالفيردي",
     "rodrygo": "رودريغو", "aurelien tchouameni": "تشواميني", "arda guler": "أردا غولر", "bernardo silva": "برناردو سيلفا",
     "vinicius junior": "فينيسيوس", "endrick": "إندريك", "kylian mbappe": "مبابي", "carlos espi": "إسبي", "brahim diaz": "إبراهيم دياز",
     "yan diomande": "ديوماندي", "thiago pitarch": "تياغو بيتارش",
+    # Castilla : effectif du club au 13 déc. (realmadrid.com), noms latins de Sofascore ; à revoir chaque été
+    "javi navarro": "نافارو", "ferran quetglas": "كيتغلاس", "diego arroyo": "أرويو", "ilya voloshyn": "فولوشين",
+    "jesus fortea": "فورتيا", "diego aguado": "أغوادو", "mario rivas": "ريفاس", "joan martinez": "خوان مارتينيز",
+    "oscar naasei": "ناسي", "lamini fati": "لاميني", "jorge cestero": "ثيستيرو", "hugo de llanos": "دي يانوس",
+    "pol fortuny": "فورتوني", "alvaro leiva": "ليفا", "izan regueira": "ريغيرا", "sergio martinez": "سيرخيو مارتينيز",
+    "alexis ciria": "ثيريا", "roberto martin": "روبرتو مارتين", "daniel mesonero": "ميسونيرو", "daniel yanez": "يانييز",
+    "rachad fettal": "رشاد فتّال", "angel carvajal": "أنخيل كارفاخال",
 }
+NOMS_EFFECTIF = "، ".join(f"{latin.title()} = {ar}" for latin, ar in JOUEURS_AR.items())  # pour les consignes de rédaction
 
 
 CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
@@ -31,7 +39,7 @@ CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce l
 
 def onze_complet(tweet):
     """Le tweet donne-t-il 11 titulaires différents, tous de l'effectif, dans ses lignes « ▪️ poste: nom، nom » ?"""
-    mots = lambda nom: set(re.findall(r"\w+", nom))  # noqa: E731
+    mots = lambda nom: set(re.findall(r"\w+", re.sub("[\u064b-\u0652]", "", nom)))  # noqa: E731 - sans voyelles ni chadda (« فتّال »)
     noms = [mots(n) for l in tweet.splitlines() if l.startswith("▪️") and ":" in l for n in l.split(":", 1)[1].split("،")]
     # « ألفارو كاريراس » pour « كاريراس », « برناردو » pour « برناردو سيلفا » : reconnu si un seul joueur correspond
     trouves = [[j for j in JOUEURS_AR.values() if n and (mots(j) <= n or n <= mots(j))] for n in noms]

@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
+from onze import NOMS_EFFECTIF
 from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
@@ -79,7 +80,9 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - opinion et débat (« 🔥 نقاش », chroniques, « 🧠 قراءة » hors match précis) : aucun hashtag, la ligne n'existe pas ;
 - sinon : #ريال_مدريد seul.
 
-8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte."""
+8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
+
+9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF)
 
 PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 

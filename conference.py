@@ -27,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 import feedparser
 
 from commun import BASE, CONFIG, ErreurClaude, appeler_claude, maintenant, plat, pousser
+from onze import NOMS_EFFECTIF
 
 ETAT = BASE / "conference.json"  # sessions du direct et leurs réponses publiées (registre) ; lu par le passage principal
 FLUX = {"Marca": ["https://e00-marca.uecdn.es/rss/futbol/real-madrid.xml"],
@@ -420,7 +421,7 @@ ligne 1 : « 🎙️ مؤتمر <nom de l'orateur en arabe> | » puis la questio
 (عن إصابة ميندي، عن تصريحات ديكو), jamais une question inventée ni un thème présenté comme une question.
 ligne vide, puis la réponse complète traduite exactement entre «», sans la résumer ni la couper (rires ou pauses entre
 parenthèses peuvent être omis) ; pronoms et personnes gardés tels que dans l'original ; noms de lieux et de personnes dans
-leur graphie arabe courante (Ávila = أبيلا).
+leur graphie arabe courante (Ávila = أبيلا) ; joueurs du Real toujours ainsi : {effectif}.
 « Exactement » veut dire fidèle au sens de chaque phrase (rien d'ajouté, d'omis ni d'adouci), pas mot à mot : écris-la
 avec les mots qu'un journaliste sportif arabe emploierait, jamais un calque de l'espagnol (9 déc. : « corrupción
 económica » rendu « فساد اقتصادي » au lieu de « فساد مالي »).
@@ -459,7 +460,7 @@ def traduire(rep):
                    if isinstance(v, dict) and v.get("nom") and plat(k) in orateur.split()), None)
     r = appeler_claude(PROMPT_TWEET.format(nom_ar=f"{nom_ar} (à écrire tel quel, en ligne 1 et dans le hashtag)" if nom_ar else
                                            "celui que l'on emploie couramment dans la presse arabe (nom de famille seul)",
-                                           orateur=rep.get("orateur") or "?",
+                                           effectif=NOMS_EFFECTIF, orateur=rep.get("orateur") or "?",
                                            question=en_question(rep.get("question") or ""),
                                            reponse=rep["reponse"][:6000]),
                        CONFIG.get("modele_redaction", "sonnet"), "low").strip()

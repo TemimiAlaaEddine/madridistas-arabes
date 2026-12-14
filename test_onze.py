@@ -7,6 +7,7 @@ from pathlib import Path
 import calendrier
 import fotmob
 import onze
+import threads
 
 with tempfile.TemporaryDirectory() as tmp:
     fichier, calendrier.FICHIER = calendrier.FICHIER, Path(tmp) / "matchs.json"
@@ -66,6 +67,10 @@ assert onze.onze_complet(onze_ok)
 assert not onze.onze_complet(onze_ok.replace("، بيلينغهام", ""))  # 10 noms
 assert not onze.onze_complet(onze_ok.replace("بيلينغهام", "مبابي"))  # deux fois le même
 assert not onze.onze_complet(onze_ok.replace("بيلينغهام", "بودمير"))  # pas de l'effectif
+assert onze.onze_complet(onze_ok.replace("كورتوا", "خافي نافارو").replace("غولر", "سيرخيو مارتينيز"))  # jeunes du Castilla
+assert all(onze.onze_complet(onze_ok.replace("غولر", n)) for n in ("رشاد فتّال", "رشاد فتال", "رشاد", "ترينت ألكسندر-أرنولد"))  # avec ou sans chadda
+assert not onze.onze_complet(onze_ok.replace("غولر", "مارتينيز"))  # Joan ou Sergio ? la carte tranche
+assert len(set(onze.JOUEURS_AR.values())) == len(onze.JOUEURS_AR) and all(f"{l.title()} = {a}" in threads.REGLES for l, a in onze.JOUEURS_AR.items())
 assert not onze.onze_complet(onze_ok.replace("\n\n#", "\n▪️ البدلاء: لونين، ميليتاو\n\n#"))  # remplaçants mêlés
 assert onze.CONFIRME.search("Es oficial: Mourinho pone") and onze.CONFIRME.search("CONFIRMED lineups") and not onze.CONFIRME.search("Posible once")
 
