@@ -329,7 +329,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
 INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
 INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
-INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',5,96000,19260);
+INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -355,7 +355,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',40,80,186675,345951,12285,1.5254815);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',41,82,191843,354862,12352,1.5623163);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',13,26,116699,200249,89408,1.7067979);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19086,6 +19086,7 @@ INSERT INTO "decisions" VALUES(2039,'2026-12-14T15:01:25','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2040,'2026-12-14T15:25:43','POST_MATCH_24H','https://www.vi.nl/nieuws/buttner-keert-na-winterstop-terug-bij-selectie-van-vitesse','Voetbal International','Büttner keert na winterstop terug bij selectie van Vitesse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2041,'2026-12-14T15:51:11','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/vinicius-mejora-su-registro-goleador-con-madrid-sus-ultimos-3-tantos-llegaron-despues-minuto-75_347967_102.html','Defensa Central','Vinicius mejora su registro goleador con el Madrid: sus últimos 3 tantos llegaron después del minuto 75','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','12121');
 INSERT INTO "decisions" VALUES(2042,'2026-12-14T15:51:11','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/diomande-desafia-vinicius-lamine-yamal-2273-conducciones-2808-metros-por-partido-en-liga_347965_102.html','Defensa Central','Diomande desafía a Vinícius y Lamine Yamal: 22,73 conducciones y 280,8 metros por partido en Liga','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','12111');
+INSERT INTO "decisions" VALUES(2043,'2026-12-14T15:55:47','POST_MATCH_24H','https://as.com/futbol/videos/el-elegante-gesto-de-courtois-con-un-joven-madridista-lo-que-hace-habla-muy-bien-de-el-f202612-v/','AS','El elegante gesto de Courtois con un joven madridista: lo que hace habla muy bien de él','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49222,6 +49223,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T15:02:57',0.14,1797264000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:11:43',0.16,1797264000,0.39,1797688800,0.1052053);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:25:43',0.18,1797264000,0.39,1797688800,0.0365048);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:51:11',0.18,1797264000,0.39,1797688800,0.0432588);
+INSERT INTO "quota_claude" VALUES('2026-12-14T15:55:47',0.18,1797264000,0.39,1797688800,0.0368348);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53593,4 +53595,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-g
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/buttner-keert-na-winterstop-terug-bij-selectie-van-vitesse','Büttner keert na winterstop terug bij selectie van Vitesse','2026-12-14T15:25:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-mejora-su-registro-goleador-con-madrid-sus-ultimos-3-tantos-llegaron-despues-minuto-75_347967_102.html','Vinicius mejora su registro goleador con el Madrid: sus últimos 3 tantos llegaron después del minuto 75','2026-12-14T15:51:11');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-desafia-vinicius-lamine-yamal-2273-conducciones-2808-metros-por-partido-en-liga_347965_102.html','Diomande desafía a Vinícius y Lamine Yamal: 22,73 conducciones y 280,8 metros por partido en Liga','2026-12-14T15:51:11');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-elegante-gesto-de-courtois-con-un-joven-madridista-lo-que-hace-habla-muy-bien-de-el-f202612-v/','El elegante gesto de Courtois con un joven madridista: lo que hace habla muy bien de él','2026-12-14T15:55:48');
 COMMIT;
