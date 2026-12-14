@@ -334,7 +334,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
 INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',4,85517,14563);
 INSERT INTO "appels_claude" VALUES('2026-12-14T18','sonnet',6,112251,4469);
 INSERT INTO "appels_claude" VALUES('2026-12-14T19','sonnet',6,119346,19597);
-INSERT INTO "appels_claude" VALUES('2026-12-14T20','sonnet',2,37901,2984);
+INSERT INTO "appels_claude" VALUES('2026-12-14T20','sonnet',3,52854,2988);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -360,7 +360,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',54,108,259027,476424,15596,2.0877747);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',55,110,264195,486207,15600,2.12746750000000028e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',24,48,244859,333082,132362,2.68052990000000024e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19159,6 +19159,7 @@ INSERT INTO "decisions" VALUES(2059,'2026-12-14T19:31:17','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2060,'2026-12-14T19:35:37','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/14/javier-tebas-responde-a-las-quejas-arbitrales-de-mourinho-el-barca-esta-extraordinariamente-bien-el-resto-es-el-relato-cadena-ser/','Cadena SER','Javier Tebas responde a las quejas arbitrales de Mourinho: "El Barça está extraordinariamente bien, el resto es el relato"','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2061,'2026-12-14T19:50:43','POST_MATCH_24H','https://as.com/futbol/internacional/palmeiras-sigue-la-estela-de-mourinho-f202612-n/','AS','Palmeiras sigue la estela de Mourinho','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : Palmeiras et réseaux sociaux des entraîneurs au Brésil, sujet marketing sans lien avec le Real Madrid','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2062,'2026-12-14T20:01:18','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/14/real-madrid-llevara-cabo-31-diciembre-tradicional-entrenamiento-puerta-abierta.html','Marca','El Real Madrid llevará a cabo el 31 de diciembre el tradicional entrenamiento a puerta abierta','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2063,'2026-12-14T20:40:50','POST_MATCH_24H','https://cadenaser.com/cantabria/2026/12/14/el-racing-sube-el-precio-de-las-entradas-del-athletic-al-nivel-de-las-del-real-madrid-radio-santander/','Cadena SER','El Racing sube el precio de las entradas del Athletic al nivel de las del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49488,6 +49489,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T19:50:43',0.44,1797282000,0.44,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:50:48',0.44,1797282000,0.44,1797688800,0.0486839);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:18',0.44,1797282000,0.44,1797688800,0.0402188);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:40',0.45,1797282000,0.44,1797688800,0.0713799);
+INSERT INTO "quota_claude" VALUES('2026-12-14T20:40:50',0.46,1797282000,0.44,1797688800,0.0396928);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53880,4 +53882,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-prom
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/javier-tebas-responde-a-las-quejas-arbitrales-de-mourinho-el-barca-esta-extraordinariamente-bien-el-resto-es-el-relato-cadena-ser/','Javier Tebas responde a las quejas arbitrales de Mourinho: "El Barça está extraordinariamente bien, el resto es el relato"','2026-12-14T19:36:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/palmeiras-sigue-la-estela-de-mourinho-f202612-n/','Palmeiras sigue la estela de Mourinho','2026-12-14T19:50:48');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/14/real-madrid-llevara-cabo-31-diciembre-tradicional-entrenamiento-puerta-abierta.html','El Real Madrid llevará a cabo el 31 de diciembre el tradicional entrenamiento a puerta abierta','2026-12-14T20:01:40');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/14/el-racing-sube-el-precio-de-las-entradas-del-athletic-al-nivel-de-las-del-real-madrid-radio-santander/','El Racing sube el precio de las entradas del Athletic al nivel de las del Real Madrid','2026-12-14T20:40:50');
 COMMIT;
