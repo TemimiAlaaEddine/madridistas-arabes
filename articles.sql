@@ -19428,6 +19428,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T13:11:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T13:55:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T15:02:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T15:45:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T16:31:11');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -49006,7 +49007,7 @@ INSERT INTO "posts" VALUES(1613,'🔥 نقاش | فرناندو س. تافيرو
 
 هدفه الرابع هذا الموسم والثالث في آخر أربع مباريات. وهو العاشر في شباك أوساسونا، أكثر نادٍ سجّل فيه، ولا يتقدم عليه مدريديًا إلا كريستيانو (12). يليه فالنسيا (9) وبرشلونة (8).
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-14T15:11:43',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-14T15:11:43','12670541','2026-12-14T16:31:17');
 INSERT INTO "posts" VALUES(1614,'🔄 ميركاتو | ديفينسا سنترال | مورينيو قد يكتفي بأربعة أظهرة الموسم المقبل
 
 يملك ريال مدريد ستة أظهرة بعد صفقتي كوكوريا ودمفريز. وميندي وأرنولد ودمفريز الأقرب للرحيل إذا وصل عرض مناسب.
