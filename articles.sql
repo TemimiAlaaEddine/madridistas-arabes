@@ -19406,6 +19406,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T12:25:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T13:11:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T13:55:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T15:02:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T15:45:57');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48963,7 +48964,7 @@ INSERT INTO "posts" VALUES(1612,'🗞️ ماذا تقول الصحافة؟ | خ
 
 وهدف البرازيلي عنده لوحة واقعية مفرطة، وقد أضاع قبله تمريرة سهلة من غولر. ثم يدعو الفريق إلى إظهار الجوع في الكأس.
 
-#ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-14T15:02:57',NULL,NULL);
+#ريال_مدريد_أوساسونا #الليغا',NULL,'file','2026-12-14T15:02:57','12669460','2026-12-14T15:46:13');
 INSERT INTO "posts" VALUES(1613,'🔥 نقاش | فرناندو س. تافيرو - آس | هل أعاد برنابيو الثقة إلى فينيسيوس؟
 
 أخطأ فينيسيوس أمام المرمى بعد تمريرة من أردا غولر، فشجّعه الجمهور بدل أن يصفّر. وبعد لحظات سجّل هدفه في شباك أوساسونا.
