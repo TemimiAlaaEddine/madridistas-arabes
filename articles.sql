@@ -19376,6 +19376,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T11:04:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T12:25:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T13:11:01');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T13:55:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48863,7 +48864,7 @@ INSERT INTO "posts" VALUES(1609,'🧠 قراءة | مانويل ماتامورو
 
 وكان ماتاموروس يرى إيمان شقيقه به أمنية أقرب إلى رسالة إلى الملوك الثلاثة، بعد موسمين من تبديد مواهب اللاعب.
 
-لكن الإيمان الذي يهم حقًا، في نظره، هو إيمان كامافينغا بنفسه. فالثقة بالنفس بداية دائرة إيجابية، ومورينيو عرف كيف يُطلقها.',NULL,'a_envoyer','2026-12-14T13:02:12',NULL,NULL);
+لكن الإيمان الذي يهم حقًا، في نظره، هو إيمان كامافينغا بنفسه. فالثقة بالنفس بداية دائرة إيجابية، ومورينيو عرف كيف يُطلقها.',NULL,'file','2026-12-14T13:02:12','12666037','2026-12-14T13:55:48');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
