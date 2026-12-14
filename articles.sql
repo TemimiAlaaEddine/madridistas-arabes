@@ -19492,6 +19492,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T17:15:55');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T18:01:48');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T19:03:22');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T19:46:00');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T20:31:20');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -49207,7 +49208,7 @@ INSERT INTO "posts" VALUES(1622,'🧠 قراءة | دييغو بارغاس - د�
 
 ما غيّر الصورة هو مورينيو الذي دربه في روما. اشتغل على الجانب الذهني والعدوانية الدفاعية، يطلب التركيز والشدة ويمنحه الثقة كي لا يخشى الخطأ. واعترف هاوسن بأن المدرب يلازمه ويساعده على التقدم، وصار في وصف بارغاس أبًا كرويًا له.
 
-ورغم أن عمره 21 عامًا وما زال أمامه مجال للتطور، فهو لا يزال يرتكب أخطاء صغيرة بين الحين والآخر.',NULL,'a_envoyer','2026-12-14T19:03:21',NULL,NULL);
+ورغم أن عمره 21 عامًا وما زال أمامه مجال للتطور، فهو لا يزال يرتكب أخطاء صغيرة بين الحين والآخر.',NULL,'file','2026-12-14T19:03:21','12676215','2026-12-14T20:31:26');
 INSERT INTO "posts" VALUES(1623,'📰 خبر | كادينا سير | تيباس يرد على مورينيو: «برشلونة استثنائي والباقي سردية»
 
 رئيس الليغا علّق على شكاوى مدرب ريال مدريد التحكيمية من حفل جوائز صحيفة «آس» 2026 في مدريد مساء الاثنين.
