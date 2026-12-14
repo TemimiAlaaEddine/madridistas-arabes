@@ -323,7 +323,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T02','sonnet',1,12523,115);
 INSERT INTO "appels_claude" VALUES('2026-12-14T04','sonnet',1,12576,164);
 INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
-INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',6,93821,13057);
+INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -349,7 +349,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',18,36,77489,151823,4866,6.6377290000000011e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',19,38,82657,159824,5303,7.00667700000000115e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',3,6,13359,61113,31328,5.59079900000000074e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',1,2,1342,4443,9,0.0180002);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -16865,6 +16865,7 @@ INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-no
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/radio/2026/12/14/david-sanchez-penalti-real-madrid-meme.html','2026-12-14T07:20:56','{"cle": "https://www.marca.com/radio/2026/12/14/david-sanchez-penalti-real-madrid-meme.html", "titre": "David Sánchez: \"Penalti para el Real Madrid no es un meme\"", "resume": "El presentador de Despierta San Francisco cuestiona la pena máxima señalada en el Bernabéu y sitúa al Barcelona de Hansi Flick como el gran favorito para ganar LaLiga  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/radio/2026/12/14/david-sanchez-penalti-real-madrid-meme.html", "auteur": "AINHOA SÁNCHEZ", "texte_flux": "El presentador de Despierta San Francisco cuestiona la pena máxima señalada en el Bernabéu y sitúa al Barcelona de Hansi Flick como el gran favorito para ganar LaLiga  Leer", "rubriques": ["Real Madrid", "Opinión", "Radio Marca", "Mbappé"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/14/17972324989578.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-14T07:15:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 2, "actualite": 1, "debat": 2}, "sujet": "arbitrage athletic-real"}}');
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/camavinga-f202612-n/','2026-12-14T07:40:55','{"cle": "https://as.com/opinion/camavinga-f202612-n/", "titre": "Camavinga", "resume": "Frente a Arsenal y Osasuna vimos en Camavinga al jugador que habíamos imaginado que podía ser. Y, no por casualidad. Vimos en el Madrid el equipo que habíamos imaginado que el Madrid podía ser.", "source": "AS - Opinion", "lien": "https://as.com/opinion/camavinga-f202612-n/", "auteur": "Manuel Matamoros", "texte_flux": "Frente a Arsenal y Osasuna vimos en Camavinga al jugador que habíamos imaginado que podía ser. Y, no por casualidad. Vimos en el Madrid el equipo que habíamos imaginado que el Madrid podía ser.", "rubriques": ["Opinión", "Real Madrid", "Camavinga"], "image": "https://img.asmedia.epimg.net/resizer/v2/AXRGC43NG5P4VE7CQ6TKBLRXFU.jpg?auth=efa67db664aa13778adbdd451b45908629151af1abe996d6a2348b4978c3a7f2", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-14T07:36:11", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "bernardo ou camavinga"}}');
 INSERT INTO "attente_opinions" VALUES('https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou','2026-12-14T07:50:55','{"cle": "https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou", "titre": "Real Madrid : José Mourinho est en train de réussir son pari fou", "resume": "Longtemps miné par les divisions internes et les problèmes de cohabitation entre ses stars, le Real Madrid semble enfin avoir retrouvé son équilibre sous les ordres de José Mourinho. Les larges (…)", "source": "Foot Mercato", "lien": "https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou", "auteur": "Hanif Ben Berkane", "texte_flux": "Longtemps miné par les divisions internes et les problèmes de cohabitation entre ses stars, le Real Madrid semble enfin avoir retrouvé son équilibre sous les ordres de José Mourinho. Les larges (…)", "rubriques": ["Football, Espagne, Liga, José Mourinho, RMA, Real Madrid"], "image": "https://assets-fr.imgfoot.com/media/cache/1200x675/jose-mourinho-2627-1920x1080.jpg", "pays": "fr", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T07:45:43", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "discours unique mourinho"}}');
+INSERT INTO "attente_opinions" VALUES('https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/','2026-12-14T07:56:00','{"cle": "https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/", "titre": "Güler es un ejemplo de todo y un líder en el vestuario: vean la secuencia de cuánto hizo tras el pitido final", "resume": "Animó a todos sus compañeros, saludó a los árbitros, celebró con Espí, aplaudió al Bernabéu y regresó al vestuario de los últimos saludando a la grada. Arda es ejemplo de todo lo que está bien y Mourinho lo ha forjado.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/", "auteur": "", "texte_flux": "Animó a todos sus compañeros, saludó a los árbitros, celebró con Espí, aplaudió al Bernabéu y regresó al vestuario de los últimos saludando a la grada. Arda es ejemplo de todo lo que está bien y Mourinho lo ha forjado.", "rubriques": ["Arda Güler", "Real Madrid", "Osasuna", "LaLiga EA Sports"], "image": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261214/1249163_002052_video_1200.mp4", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T07:53:40", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "güler titulaire"}}');
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
 INSERT INTO "creneaux" VALUES('2026-12-03 08h (2 h)','2026-12-03T07:01:38','POST_MATCH_24H',45,3,4,20,1);
@@ -18961,6 +18962,7 @@ INSERT INTO "decisions" VALUES(1995,'2026-12-14T07:05:47','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1996,'2026-12-14T07:20:56','POST_MATCH_24H','https://www.marca.com/radio/2026/12/14/david-sanchez-penalti-real-madrid-meme.html','Marca','David Sánchez: "Penalti para el Real Madrid no es un meme"','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage athletic-real','11212');
 INSERT INTO "decisions" VALUES(1997,'2026-12-14T07:40:55','POST_MATCH_24H','https://as.com/opinion/camavinga-f202612-n/','AS','Camavinga','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'bernardo ou camavinga','10121');
 INSERT INTO "decisions" VALUES(1998,'2026-12-14T07:50:55','POST_MATCH_24H','https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou','Foot Mercato','Real Madrid : José Mourinho est en train de réussir son pari fou','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'discours unique mourinho','11111');
+INSERT INTO "decisions" VALUES(1999,'2026-12-14T07:56:00','POST_MATCH_24H','https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/','AS','Güler es un ejemplo de todo y un líder en el vestuario: vean la secuencia de cuánto hizo tras el pitido final','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'güler titulaire','21110');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19275,6 +19277,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T05:02:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T05:50:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T06:31:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T07:15:59');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T07:56:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48595,7 +48598,7 @@ INSERT INTO "posts" VALUES(1599,'🗞️ ماذا تقول الصحافة؟ | غ
 
 ▪️ روبين مارتن - آس: ريال مدريد فاز وأقنع. غولر قدّم مباراة كبيرة أظهر فيها كل موهبته، ووضع فينيسيوس اللمسة الأخيرة بهدف وصفه بالتحفة.
 
-#ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-14T07:02:41',NULL,NULL);
+#ريال_مدريد_أوساسونا #الليغا',NULL,'file','2026-12-14T07:02:41','12657345','2026-12-14T07:56:05');
 INSERT INTO "posts" VALUES(1600,'🗞️ ماذا تقول الصحافة؟ | برناردو أم كامافينغا: من يستحق مكانًا أساسيًا؟
 
 عاد الاثنان إلى وسط الملعب أمام أوساسونا، وأرقامهما تصعّب الاختيار على مورينيو.
@@ -48775,6 +48778,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T07:05:47',0.39,1797246000,0.3,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:20:56',0.5,1797246000,0.31,1797688800,0.0373063);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:40:55',0.69,1797246000,0.34,1797688800,0.0364583);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:50:55',0.82,1797246000,0.36,1797688800,0.0552238);
+INSERT INTO "quota_claude" VALUES('2026-12-14T07:56:00',0.84,1797246000,0.36,1797688800,0.0368948);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53101,4 +53105,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/fut
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/14/david-sanchez-penalti-real-madrid-meme.html','David Sánchez: "Penalti para el Real Madrid no es un meme"','2026-12-14T07:20:56');
 INSERT INTO "vus" VALUES('https://as.com/opinion/camavinga-f202612-n/','Camavinga','2026-12-14T07:40:55');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou','Real Madrid : José Mourinho est en train de réussir son pari fou','2026-12-14T07:50:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/','Güler es un ejemplo de todo y un líder en el vestuario: vean la secuencia de cuánto hizo tras el pitido final','2026-12-14T07:56:00');
 COMMIT;
