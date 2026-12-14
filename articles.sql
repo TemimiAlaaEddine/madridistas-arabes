@@ -332,7 +332,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
 INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
 INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
 INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',4,85517,14563);
-INSERT INTO "appels_claude" VALUES('2026-12-14T18','sonnet',4,74076,3920);
+INSERT INTO "appels_claude" VALUES('2026-12-14T18','sonnet',6,112251,4469);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -358,8 +358,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',49,98,233187,428064,14715,1.88292070000000011e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',19,38,193217,263522,110113,2.17461570000000037e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',50,100,238355,437533,14958,1.92374750000000016e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',20,40,205970,274303,110419,2.22207900000000035e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19131,6 +19131,7 @@ INSERT INTO "decisions" VALUES(2053,'2026-12-14T18:01:21','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2054,'2026-12-14T18:01:21','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/real-madrid-no-contempla-salidas-rudiger-endrick-manchester-united-en-enero_347971_102.html','Defensa Central','El Real Madrid no contempla las salidas de Rudiger y Endrick al Manchester United en enero','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2055,'2026-12-14T18:05:44','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/nueve-goles-en-2-partidos-14-12-2026','Real Madrid CF (site officiel)','Nueve goles en los últimos dos partidos','info',1,1,1,0,1,1,'PUBLISH','site du club · écarté à la rédaction : texte vide, et les 9 buts (4-2 Arsenal, 5-0 Osasuna) sont déjà publiés','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2056,'2026-12-14T18:05:44','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-ante-osasuna-14-12-2026','Real Madrid CF (site officiel)','Así se vivió el triunfo ante Osasuna',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2057,'2026-12-14T18:35:56','POST_MATCH_24H','https://trivela.com.br/espanha/vinicius-junior-e-elogiado-pela-imprensa-espanhola-apos-goleada-do-real-madrid-pesadelo-absoluto/','Trivela','Vinícius Junior é elogiado pela imprensa espanhola após goleada do Real Madrid: ‘Pesadelo absoluto’','info',1,0,1,0,1,3,'IGNORE','déjà publiée · écarté à la rédaction : déjà publié : éloges de la presse après Osasuna et propos de Mourinho sur Vinicius, sans fait nouveau','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49377,6 +49378,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:21',0.17,1797282000,0.41,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:42',0.17,1797282000,0.41,1797688800,0.0692373);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:05:44',0.19,1797282000,0.41,1797688800,4.18807999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:05:49',0.19,1797282000,0.41,1797688800,0.0401513);
+INSERT INTO "quota_claude" VALUES('2026-12-14T18:35:56',0.29,1797282000,0.42,1797688800,4.08267999999999964e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-14T18:36:00',0.29,1797282000,0.42,1797688800,0.0474633);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53763,4 +53766,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ser-ex
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-no-contempla-salidas-rudiger-endrick-manchester-united-en-enero_347971_102.html','El Real Madrid no contempla las salidas de Rudiger y Endrick al Manchester United en enero','2026-12-14T18:01:42');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-ante-osasuna-14-12-2026','Así se vivió el triunfo ante Osasuna','2026-12-14T18:05:44');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/nueve-goles-en-2-partidos-14-12-2026','Nueve goles en los últimos dos partidos','2026-12-14T18:05:49');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-e-elogiado-pela-imprensa-espanhola-apos-goleada-do-real-madrid-pesadelo-absoluto/','Vinícius Junior é elogiado pela imprensa espanhola após goleada do Real Madrid: ‘Pesadelo absoluto’','2026-12-14T18:36:01');
 COMMIT;
