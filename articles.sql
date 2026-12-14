@@ -325,7 +325,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
-INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',7,116147,29772);
+INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',8,137439,30176);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -352,7 +352,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',24,48,103987,206659,8719,9.24320700000000106e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',6,12,39523,111599,58675,1.0371223);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',7,14,52276,120136,59079,1.07658960000000014e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19018,7 +19018,7 @@ INSERT INTO "decisions" VALUES(2004,'2026-12-14T11:01:48','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2005,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.lagalerna.com/predator-adra-cadabra-y-vinicius-dos-santos-aveiro/','La Galerna','Predator, Arda Cadabra y Vinícius dos Santos Aveiro','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'madrid osasuna liga','11111');
 INSERT INTO "decisions" VALUES(2006,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/juan-casillas-bayo-decision-vinicius-20261214094734-nt.html','ABC','La decisión de Vinicius','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10 · écarté à la rédaction : fusionné avec 3','garde',6,'vinicius sur le banc','11112');
 INSERT INTO "decisions" VALUES(2007,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.footmercato.net/a2360511246449594329-real-madrid-jose-mourinho-met-un-enorme-stop-aux-rumeurs-de-depart-autour-de-thiago-pitarch','Foot Mercato','Real Madrid : José Mourinho met un énorme stop aux rumeurs de départ autour de Thiago Pitarch','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
-INSERT INTO "decisions" VALUES(2008,'2026-12-14T11:01:48','POST_MATCH_24H','https://as.com/futbol/fotorrelato/asi-ha-cambiado-el-estadio-bernabeu-a-lo-largo-de-79-anos-f202612-f/','AS','Así ha cambiado el estadio Bernabéu a lo largo de 79 años','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2008,'2026-12-14T11:01:48','POST_MATCH_24H','https://as.com/futbol/fotorrelato/asi-ha-cambiado-el-estadio-bernabeu-a-lo-largo-de-79-anos-f202612-f/','AS','Así ha cambiado el estadio Bernabéu a lo largo de 79 años','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : galerie photo historique, texte fourni réduit à une légende sans actualité du Bernabéu','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2009,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.footmercato.net/a8475781746228359448-real-madrid-ferland-mendy-a-fait-son-grand-retour-apres-225-jours','Foot Mercato','Real Madrid : Ferland Mendy a fait son grand retour après 225 jours','info',2,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2010,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.footmercato.net/a1897767523203437402-real-madrid-la-story-remarquee-de-jj-gabriel-au-bernabeu','Foot Mercato','Real Madrid : la story remarquée de JJ Gabriel au Bernabéu','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2011,'2026-12-14T11:01:48','POST_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-ha-caido-eliminado-en-cada-cinco-primeras-rondas-copa-rey-en-este-siglo_347955_102.html','Defensa Central','El Real Madrid ha caído eliminado en una de cada cinco primeras rondas de Copa del Rey en este siglo','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'copa del rey','12110');
@@ -49007,6 +49007,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:45',0.04,1797264000,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:47',0.04,1797264000,0.38,1797688800,0.0184642);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:20:58',0.05,1797264000,0.38,1797688800,0.0361828);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:21:23',0.05,1797264000,0.38,1797688800,0.0706533);
+INSERT INTO "quota_claude" VALUES('2026-12-14T11:25:45',0.05,1797264000,0.38,1797688800,0.0394673);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53356,4 +53357,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a2360511246449594329-real-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8475781746228359448-real-madrid-ferland-mendy-a-fait-son-grand-retour-apres-225-jours','Real Madrid : Ferland Mendy a fait son grand retour après 225 jours','2026-12-14T11:04:38');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1897767523203437402-real-madrid-la-story-remarquee-de-jj-gabriel-au-bernabeu','Real Madrid : la story remarquée de JJ Gabriel au Bernabéu','2026-12-14T11:04:38');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','2026-12-14T11:21:23');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/asi-ha-cambiado-el-estadio-bernabeu-a-lo-largo-de-79-anos-f202612-f/','Así ha cambiado el estadio Bernabéu a lo largo de 79 años','2026-12-14T11:25:45');
 COMMIT;
