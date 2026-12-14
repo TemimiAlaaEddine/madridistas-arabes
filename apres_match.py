@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import fanatique
-from commun import detail
+from commun import ErreurClaude, appeler_json, detail
 from calendrier import lire_matchs
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
@@ -32,16 +32,48 @@ ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
 OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
 CONSIGNE = ("/match --date {date}\n\nMode automatique (GitHub Actions) : personne ne répond. Lance `python match.py --date {date}`. "
-            "Un seul tweet long X en arabe, écrit comme un texte suivi (jamais une suite de tweets), construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes qui relient le plan et les ajustements de l'entraîneur à ce que les joueurs en ont fait, prouvées par les périodes et les phases ; philosophie de l'utilisateur dans connaissance.md) et 3 de /match (rédaction arabe et relecture obligatoire avant d'enregistrer ; noms arabes de la ligne « Noms arabes » de match.py). Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
+            "Un seul tweet long X en arabe, écrit comme un texte suivi (jamais une suite de tweets), construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes qui relient le plan et les ajustements de l'entraîneur à ce que les joueurs en ont fait, prouvées par les périodes et les phases ; philosophie de l'utilisateur dans connaissance.md) et 3 de /match (une opinion défendue d'un bout à l'autre, sans limite de longueur ; rédaction arabe et relecture obligatoire avant d'enregistrer ; noms arabes de la ligne « Noms arabes » de match.py). Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
             "dépose rien dans Typefully : écris seulement le fichier dans scripts/ (étape 4). Forme du fichier : le titre « # … » "
-            "et une ligne de contexte, puis une ligne « --- », puis les paragraphes du tweet séparés par des lignes « --- » (sans numérotation ; ils seront réunis en un seul tweet long), "
+            "et une ligne de contexte, puis une ligne « --- », puis les parties du tweet (une ligne « 🔹 » et ses paragraphes courts, mise en page de l'étape 3) séparées par des lignes « --- » (sans numérotation ; ils seront réunis en un seul tweet long), "
             "puis les sections « ## » (accroches, hashtags, sources). Graphiques : match.py en liste quelques-uns (chemin et "
-            "contenu) ; places-en 2 à 4 dans l'analyse, chacun sur sa propre ligne « [graphique: <chemin>] » à la fin du paragraphe "
-            "dont il illustre le propos (un par paragraphe ; tous seront joints au tweet long). "
+            "contenu) ; places-en 2 à 4 dans l'analyse, chacun sur sa propre ligne « [graphique: <chemin>] » à la fin de la partie "
+            "dont il illustre le propos (un par partie ; tous seront joints au tweet long). "
             "Écris aussi les tweets joueurs (étape 4 de /match ; lis fanatique.md avant : le résultat décide des joueurs salués ou critiqués) dans "
             "scripts/<date>-joueurs-<adversaire>.md, même forme, posts longs de 500 à 1 000 caractères, avec la photo du joueur (ligne « [photo: <chemin>] », étape 4 de /match). "
             "Termine ta réponse par les lignes « JOUEURS: scripts/<nom>.md » puis « FICHIER: scripts/<nom>.md » (l'analyse).")
 GRAPHIQUE = re.compile(r"^\[(?:graphique|photo):\s*([^\]]+?)\s*\]\s*$", re.M)  # photo : celle du joueur (tweets joueurs)
+
+
+RELECTURE = """Tu es correcteur d'arabe dans un quotidien sportif. Relis le texte ci-dessous mot à mot et relève seulement les fautes
+certaines : orthographe et hamza, accord en genre et en nombre, nombre et nom compté (« ثلاثة مدافعين », « المباريات الثلاث »),
+duel et annexion, déclinaison visible, prépositions, tournure qui n'existe pas en arabe (calque du français ou de l'anglais).
+Ne touche ni au style, ni aux idées, ni aux noms propres, ni aux chiffres : une phrase correcte reste telle quelle.
+Réponds par un tableau JSON, [] s'il n'y a aucune faute : [{{"faute": "2 à 8 mots recopiés exactement du texte", "correction": "les mêmes mots corrigés"}}]
+
+{texte}"""
+
+
+def relire(texte):
+    """Le texte arabe corrigé par des appels séparés à Claude : la séance qui écrit laisse passer ses propres fautes (constat du
+    14 déc.). Trois passages : chacun oublie une ou deux fautes, rarement les mêmes (essais du 14 déc., Opus pas meilleur que
+    Sonnet). Il ne renvoie que des corrections, appliquées ici : le reste du texte ne peut pas changer. Jamais bloquant."""
+    for _ in range(3):
+        try:
+            corrections, _r = appeler_json(RELECTURE.format(texte=texte), CONFIG.get("modele_redaction", "sonnet"), "high")
+        except (ErreurClaude, ValueError) as err:
+            print(f"! relecture de l'arabe interrompue ({err})")
+            return texte
+        for c in corrections:
+            faute, bon = (str(c.get(k) or "").strip() for k in ("faute", "correction")) if isinstance(c, dict) else ("", "")
+            motif = rf"{re.escape(faute)}(?!\w)"  # début libre : « ب », « و », « ال » sont collés au mot
+            # au moins deux mots (un mot seul pourrait être un morceau d'un autre) ; ni chiffre, ni mise en forme, ni effacement
+            if (" " not in faute or not bon or faute == bon or re.search(r"[\n\[\]#]", faute + bon)
+                    or re.findall(r"\d+", faute) != re.findall(r"\d+", bon) or not re.search(motif, texte)):
+                print(f"  relecture, écartée : {faute} → {bon}")
+                continue
+            texte = re.sub(motif, lambda _m: bon, texte)
+            print(f"  relecture : {faute} → {bon}")
+    return texte
 
 
 def cle(m):
@@ -91,7 +123,7 @@ def tweets_du_fichier(texte):
 
 OBSERVATIONS = ("\n\nObservations de l'utilisateur sur ce match (son impression, données avant l'analyse depuis le tableau de "
                 "bord) :\n« {texte} »\nTeste-les avec les données avant de les retenir ou de les nuancer, sans les contredire "
-                "d'emblée ; intègre-les à la lecture du match. Ne les cite pas comme venant de lui.")
+                "d'emblée ; son avis devient la thèse de l'analyse. Ne les cite pas comme venant de lui.")
 
 
 def consigne(m, observations=None):
@@ -132,8 +164,8 @@ def analyser(m, observations=None, conso=None):
     fichier = re.search(r"FICHIER:\s*(scripts/[^\s`*]+\.md)", texte)
     if r.returncode != 0 or not fichier:
         raise ValueError((r.stderr or texte).strip()[-300:] or f"code {r.returncode}")
-    tweets = tweets_du_fichier((BASE / fichier.group(1)).read_text(encoding="utf-8"))
-    post = joindre({"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))},  # un seul tweet long, un paragraphe par bloc du fichier
+    tweets = tweets_du_fichier(relire((BASE / fichier.group(1)).read_text(encoding="utf-8")))
+    post = joindre({"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))},  # un seul tweet long, une partie par bloc du fichier
                    [c for _, images in tweets for c in images][:CONFIG.get("max_images_tweet", 4)])
     corps = {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})", "platforms": {"x": {"enabled": True, "posts": [post]}}}
     quand = publication(m, datetime.now(timezone.utc))
@@ -164,7 +196,7 @@ def deposer_joueurs(m, sortie):
     if not f:
         return " ; tweets joueurs : fichier absent"
     try:
-        tweets = tweets_du_fichier((BASE / f.group(1)).read_text(encoding="utf-8"))
+        tweets = tweets_du_fichier(relire((BASE / f.group(1)).read_text(encoding="utf-8")))
         ref = reference_chiffres(m, [t for t, _ in tweets])
         for i, (t, images) in enumerate(tweets, 1):
             post = joindre({"text": t}, images)

@@ -42,6 +42,25 @@ for mauvais in ("# ثريد\n---\nوحيدة\n## x", "# ثريد\n---\n" + "ا" 
 print("OK fichier")
 
 
+# relecture de l'arabe : seules les corrections sûres sont appliquées, et un échec de Claude ne bloque rien
+_json = a.appeler_json
+_texte = "# عنوان\n---\nبثلاثة قلبي دفاع فاز 5-0\n[graphique: matchs/x/xg.png]\n---\nب"
+a.appeler_json = lambda *_, **__: ([{"faute": "ثلاثة قلبي دفاع", "correction": "ثلاثة قلوب دفاع"}, {"faute": "فاز 5-0", "correction": "فاز 5-1"},
+                                    {"faute": "قلو", "correction": "x"}, {"faute": "[graphique: matchs/x/xg.png]", "correction": "x"},
+                                    {"faute": "ب", "correction": ""}, "x"], "")
+assert a.relire(_texte) == _texte.replace("قلبي", "قلوب"), "chiffre, morceau de mot, image et effacement refusés"
+
+
+def _panne(*_, **__):
+    raise a.ErreurClaude("limite")
+
+
+a.appeler_json = _panne
+assert a.relire(_texte) == _texte
+print("OK relecture")
+a.appeler_json = lambda *_, **__: ([], "")  # la suite ne teste que le dépôt
+
+
 # tweets joueurs : un brouillon par tweet, sans numérotation ; absent ou illisible : jamais bloquant
 import tempfile
 from pathlib import Path
@@ -55,11 +74,13 @@ with tempfile.TemporaryDirectory(dir=a.BASE / "scripts") as _d:
 assert [c["platforms"]["x"]["posts"][0]["text"] for c in _envois] == ["⭐ أداء | غولر", "⭐ أداء | فينيسيوس", "⭐ أداء | كورتوا"]
 assert "fichier absent" in a.deposer_joueurs(celta, "FICHIER: scripts/x.md")
 assert "non déposés" in a.deposer_joueurs(celta, "JOUEURS: scripts/absent.md")
-a.typefully_api = _vrai
+a.typefully_api, a.appeler_json = _vrai, _json
 print("OK tweets joueurs")
 
 assert a.tweets_du_fichier("# لاعبون\n---\n⭐ أداء | غولر\n[photo: matchs/x/photos/07.jpg]\n---\nب") == \
     [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("ب", [])], "ligne de photo lue comme une image et retirée du texte"
+assert a.tweets_du_fichier("# ت\n---\nأطروحة\n---\n🔹 رأي\n\nفقرة 1\n\nفقرة 2\n[graphique: matchs/x/xg.png]\n---\n🔹 رأي 2\n\nب")[1] == \
+    ("🔹 رأي\n\nفقرة 1\n\nفقرة 2", ["matchs/x/xg.png"]), "une partie garde son titre et ses lignes vides"
 print("OK photo")
 
 _t, _c = a.lire_sortie('{"result": "FICHIER: scripts/x.md", "num_turns": 12, "duration_ms": 540000, "total_cost_usd": 1.234,'
