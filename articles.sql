@@ -18979,7 +18979,7 @@ INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 INSERT INTO "divers" VALUES('2026-12-12','buffer:6b1dd251bee0e9daaea8ba59');
 INSERT INTO "divers" VALUES('2026-12-13','buffer:6b1f2437cc218f1d97d28cab');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Claude (rédaction)',24,'2026-12-14T08:20:48','Claude n''a pas répondu (quota ou jeton)',1);
+INSERT INTO "echecs" VALUES('Claude (rédaction)',25,'2026-12-14T08:20:48','Claude n''a pas répondu (quota ou jeton)',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -48818,6 +48818,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T10:01:18',1.0,1797246000,0.38,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:05:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:11:01',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:16:09',1.0,1797246000,0.38,1797688800,0.0);
+INSERT INTO "quota_claude" VALUES('2026-12-14T10:20:46',1.0,1797246000,0.38,1797688800,0.0);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53149,4 +53150,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261214/tie
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/si-se-pito-el-penalti-de-ryan-por-que-no-se-pito-el-posible-de-unai-simon-a-vinicius-f202612-n/','Si se pitó el penalti de Ryan, ¿por qué no se pitó el posible de Unai Simon a Vinicius?','2026-12-14T08:05:42');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/huijsen-supera-valverde-tchouameni-como-madridista-mas-balones-intercepta-en-liga_347950_102.html','Huijsen supera a Valverde y Tchouameni como el madridista que más balones intercepta en la Liga','2026-12-14T08:11:00');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/14/roberto-gomez-sobre-penalti-real-madrid-penalti-politico-arbitro-pita-callar-bocas.html','Roberto Gómez, sobre el penalti al Real Madrid: "Es un penalti político que el árbitro pita para callar bocas"','2026-12-14T08:50:49');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-tiron-de-pelos-de-carreras-a-mbappe-en-el-banquillo-f202612-v/','El tirón de pelos de Carreras a Mbappé en el banquillo','2026-12-14T10:20:46');
 COMMIT;
