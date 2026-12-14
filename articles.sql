@@ -333,7 +333,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
 INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
 INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',4,85517,14563);
 INSERT INTO "appels_claude" VALUES('2026-12-14T18','sonnet',6,112251,4469);
-INSERT INTO "appels_claude" VALUES('2026-12-14T19','sonnet',2,42810,15587);
+INSERT INTO "appels_claude" VALUES('2026-12-14T19','sonnet',4,80599,19306);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -359,8 +359,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',51,102,243523,447342,15304,1.9669643);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',21,42,218723,289379,125660,2.4360723);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',52,104,248691,456965,15525,2.00818710000000022e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',22,44,219381,311715,129158,2.5604661);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16974,6 +16974,13 @@ INSERT INTO "articles" VALUES(1622,'2026-12-14T08:05:13','tactique','25 اعتر
 يملك هاوسن 25 اعتراضًا، ولا يتقدم عليه إلا باث سيس من رايو فاييكانو (30) وتيناغليا من ألافيس (27)، ويتفوق على فالفيردي (22) وتشواميني (21)، وفالفيردي هو الوحيد معه في العشرة الأوائل. في 1304 دقائق و15 مباراة سجّل هدفًا في سان ماميس، وبلغت نسبة تمريراته 94.4%، ويكسب كرتين هوائيتين في المباراة ويقوم بـ5.2 تشتيتات. يقارن بارغاس ذلك بموسم أول كثرت فيه الأخطاء وبدا بعيدًا عن مستواه مع بورنموث والمنتخب.
 
 في نظره، الفارق صنعه مورينيو الذي دربه في روما: اشتغل على الجانب الذهني والعدوانية الدفاعية، يطلب التركيز والشدة ويمنحه الثقة كي لا يخشى الخطأ. وقد اعترف هاوسن بأن المدرب يلازمه. ويرى أن اللاعب البالغ 21 عامًا ما زال أمامه مجال للتطور، وإن ظهرت أخطاء صغيرة بين الحين والآخر.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/huijsen-supera-valverde-tchouameni-como-madridista-mas-balones-intercepta-en-liga_347950_102.html','Huijsen supera a Valverde y Tchouameni como el madridista que más balones intercepta en la Liga','resume','["huijsen", "mourinho", "valverde", "tchouameni"]','','','','صار هاوسن أكثر لاعبي ريال مدريد اعتراضًا للكرات في الليغا بعد أن كان موضع شك الموسم الماضي','[{"valeur": "25", "libelle": "كرة معترَضة في الليغا"}, {"valeur": "94,4%", "libelle": "نسبة نجاح التمرير"}, {"valeur": "5,2", "libelle": "تشتيتات في المباراة"}]','{"fr": "Huijsen, 25 interceptions : de joueur incertain à pilier défensif sous Mourinho", "en": "Huijsen, 25 interceptions: from doubts to defensive pillar under Mourinho"}','https://defensacentral.com/uploads/s1/52/14/20/6/dean.jpeg','[]');
+INSERT INTO "articles" VALUES(1623,'2026-12-14T19:31:19','actus','تيباس يرد على مورينيو: «برشلونة استثنائي والباقي سردية»','رئيس الليغا يعلّق من حفل جوائز «آس» على شكاوى مدرب ريال مدريد التحكيمية، ويتمسك بالجزء الذي يراه الواقع من كلامه.','ردّ خافيير تيباس، رئيس رابطة الليغا، على انتقادات مورينيو التحكيمية، وقال إن «برشلونة في حالة استثنائية، وما عدا ذلك سردية»، بحسب إذاعة «كادينا سير».
+
+جاء تصريحه على هامش حفل جوائز صحيفة «آس» 2026 الذي أُقيم مساء الاثنين 14 ديسمبر في مدريد، إذ تحدث إلى الصحفيين بعد مروره على السجادة الحمراء.
+
+كان مدرب ريال مدريد البرتغالي قد أرجع في أكثر من مناسبة فارق النقاط الأحد عشر الذي يفصل فريقه عن برشلونة إلى اختلاف المعاملة التحكيمية بين الفريقين. وسخر مورينيو من الموضوع بمناسبة مباراة أرسنال في دوري الأبطال، حين قال إن الأفضل عدم ذكر «قضية نيغريرا» في إنجلترا حتى لا يعلم بها أحد خارج إسبانيا.
+
+وقال تيباس إن مورينيو أشار في الجزء الثاني من عبارته إلى أن فريقه بخير، لكن برشلونة في مستوى استثنائي هذا الموسم، وإنه يتمسك بهذا لأنه الواقع. وأضاف أن ريال مدريد في مستوى جيد، وربما أفضل من مواسم أخرى، أما الباقي فسردية «رائجة» تُبنى حاليًا.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/14/javier-tebas-responde-a-las-quejas-arbitrales-de-mourinho-el-barca-esta-extraordinariamente-bien-el-resto-es-el-relato-cadena-ser/','Javier Tebas responde a las quejas arbitrales de Mourinho: "El Barça está extraordinariamente bien, el resto es el relato"','info','["mourinho"]','','','','تيباس: ريال مدريد في مستوى جيد، لكن برشلونة استثنائي، وما عدا ذلك سردية تُبنى حاليًا.','[]','{"fr": "Tebas répond à Mourinho : « Le Barça est extraordinaire, le reste n''est que du récit »", "en": "Tebas answers Mourinho: \"Barça are extraordinary, the rest is narrative\"", "resume_fr": "Lors de la gala des Prix AS à Madrid, le président de LaLiga Javier Tebas a répondu aux plaintes arbitrales de Mourinho sur l''écart de onze points avec le Barça. Il retient que Mourinho a dit que le Barça est extraordinaire et que le Real est à un bon niveau ; le reste, selon lui, est du « relato ».", "resume_en": "At the AS Awards gala in Madrid, LaLiga president Javier Tebas answered Mourinho''s refereeing complaints about the eleven-point gap to Barça. He says Mourinho himself said Barça are extraordinary and Madrid at a good level; the rest, in his words, is \"narrative\"."}','https://cadenaser.com/resizer/v2/344V5LVV6ND5LO26YQBHSX6B3Y.jpg?auth=968e9730d51a9b09493e68da6a04aa64a8e8ba379942e56475e78511d30e22c3&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html','2026-12-14T06:01:41','{"cle": "https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html", "titre": "El Madrid ha dejado su portería a cero en 6 jornadas de las 17 disputadas: Courtois ha recibido 13 goles", "resume": "Los de Mourinho solo han encajado 14 tantos en Liga, cuatro menos que el Barça y ocho menos que el Atlético", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html", "auteur": "Alexis Rodríguez", "texte_flux": "El Real Madrid volvió a dejar su portería a cero frente a Osasuna y ya son seis los partidos de Liga en los que el conjunto blanco no ha recibido ningún gol. Los de Mourinho han encajado 14 tantos en los 17 encuentros disputados, lo que supone una media de 0,82 por partido. De esos 14 goles, 13 los ha recibido Courtois y el otro restante, Lunin. El ucraniano fue el encargado de defender la portería madridista en el Clásico del Camp Nou, encuentro que se saldó con una victoria por 1-2 de los blancos. El belga no pudo jugar aquel partido debido a un proceso gripal. Así pues, el cancerbero de la entidad merengue ha encajado 13 goles en 16 partidos, de modo que su promedio es de 0,81 tantos por encuentro. Además, ha conseguido mantener su portería a cero en el 37,5% de sus compromisos ligueros. Tres partidos en el Bernabéu y otros tres a domicilio Málaga, Villarreal, Racing de Santander, Valencia, Real Sociedad y Osasuna son los seis equipos que no han sido capaces de batir a Courtois en el presente campeonato liguero. Curiosamente, el Madrid ha conseguido tres porterías a cero en el Bernabéu y otras tantas lejos de su feudo. Los compromisos a domicilio en los que no ha encajado han acabado, además, con victorias bastante contundentes: 0-3 en Santander, 0-3 en Mestalla y 0-4 en Anoeta. En lo que respecta a los partidos como local, Mourinho puede presumir de haber conseguido dos goleadas ante Málaga y Osasuna, aunque ante el Villarreal necesitó mantener su portería a cero para llevarse los tres puntos. El aspecto defensivo, importante para Mourinho Un dato que llama la atención es que el Madrid ha recibido menos goles que sus dos grandes rivales en la lucha por el campeonato. El Barça lleva 18 tantos en contra y el Atlético, 22. Eso sí, los azulgranas han marcado 24 goles más que los blancos. Será clave ver si el equipo de Mourinho es capaz de mejorar también en esa faceta durante lo que resta de temporada. El aspecto defensivo está siendo uno de los puntos fuertes del conjunto blanco y, evidentemente, el rendimiento de Courtois tiene bastante que ver con ello.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/11/1/courtois-lunin-real-madrid-porteria-a-cero_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "courtois portería a cero"}}');
@@ -19143,6 +19150,7 @@ INSERT INTO "decisions" VALUES(2056,'2026-12-14T18:05:44','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2057,'2026-12-14T18:35:56','POST_MATCH_24H','https://trivela.com.br/espanha/vinicius-junior-e-elogiado-pela-imprensa-espanhola-apos-goleada-do-real-madrid-pesadelo-absoluto/','Trivela','Vinícius Junior é elogiado pela imprensa espanhola após goleada do Real Madrid: ‘Pesadelo absoluto’','info',1,0,1,0,1,3,'IGNORE','déjà publiée · écarté à la rédaction : déjà publié : éloges de la presse après Osasuna et propos de Mourinho sur Vinicius, sans fait nouveau','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2058,'2026-12-14T19:31:17','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/olise-duplica-diomande-en-ocasiones-creadas-marfileno-supera-en-regates-podrian-complementarse-en-madrid_347976_102.html','Defensa Central','Olise duplica a Diomande en ocasiones creadas y el marfileño le supera en regates: así podrían complementarse en el Madrid','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'olise au real','12111');
 INSERT INTO "decisions" VALUES(2059,'2026-12-14T19:31:17','POST_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-promedia-mas-100-puntos-como-local-en-euroliga-ha-ganado-6-sus-7-encuentros_347980_102.html','Defensa Central','El Real Madrid promedia más de 100 puntos como local en Euroliga y ha ganado 6 de sus 7 encuentros',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2060,'2026-12-14T19:35:37','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/14/javier-tebas-responde-a-las-quejas-arbitrales-de-mourinho-el-barca-esta-extraordinariamente-bien-el-resto-es-el-relato-cadena-ser/','Cadena SER','Javier Tebas responde a las quejas arbitrales de Mourinho: "El Barça está extraordinariamente bien, el resto es el relato"','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20663,6 +20671,7 @@ INSERT INTO "liens_x" VALUES('12671582','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b202f0aeade056de16fd57c','https://twitter.com/ElMadridistAlaa/status/2132536544950993080','2026-12-14T18:01:48');
 INSERT INTO "liens_x" VALUES('12672833','https://x.com/ElMadridistAlaa/status/2132537358583316519','2026-12-14T18:05:01.980Z');
 INSERT INTO "liens_x" VALUES('12674256','https://x.com/ElMadridistAlaa/status/2132552457842819093','2026-12-14T19:05:01.888Z');
+INSERT INTO "liens_x" VALUES('buffer:6b20452bf65e51a1c2a85ab6','https://twitter.com/ElMadridistAlaa/status/2132560303753658538','2026-12-14T19:36:13');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21746,6 +21755,7 @@ INSERT INTO "page_facebook" VALUES(1614,'2026-12-14T16:02:08','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1617,'2026-12-14T17:06:14','1443899325477551_122123094585544862');
 INSERT INTO "page_facebook" VALUES(1618,'2026-12-14T17:21:02','1443899325477551_122123098713544862');
 INSERT INTO "page_facebook" VALUES(1619,'2026-12-14T18:01:59','1443899325477551_122123109369544862');
+INSERT INTO "page_facebook" VALUES(1623,'2026-12-14T19:36:16','1443899325477551_122123127471544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49187,6 +49197,17 @@ INSERT INTO "posts" VALUES(1622,'🧠 قراءة | دييغو بارغاس - د�
 ما غيّر الصورة هو مورينيو الذي دربه في روما. اشتغل على الجانب الذهني والعدوانية الدفاعية، يطلب التركيز والشدة ويمنحه الثقة كي لا يخشى الخطأ. واعترف هاوسن بأن المدرب يلازمه ويساعده على التقدم، وصار في وصف بارغاس أبًا كرويًا له.
 
 ورغم أن عمره 21 عامًا وما زال أمامه مجال للتطور، فهو لا يزال يرتكب أخطاء صغيرة بين الحين والآخر.',NULL,'a_envoyer','2026-12-14T19:03:21',NULL,NULL);
+INSERT INTO "posts" VALUES(1623,'📰 خبر | كادينا سير | تيباس يرد على مورينيو: «برشلونة استثنائي والباقي سردية»
+
+رئيس الليغا علّق على شكاوى مدرب ريال مدريد التحكيمية من حفل جوائز صحيفة «آس» 2026 في مدريد مساء الاثنين.
+
+كان مورينيو قد أرجع فارق النقاط الأحد عشر مع برشلونة إلى اختلاف المعاملة التحكيمية بين الفريقين، وسخر بمناسبة مباراة أرسنال من ذكر «قضية نيغريرا» في إنجلترا.
+
+قال تيباس إن مورينيو ذكر في الجزء الثاني من عبارته أن فريقه بخير، لكن برشلونة في مستوى استثنائي هذا الموسم، وإنه يتمسك بهذا لأنه الواقع. وأضاف أن ريال مدريد في مستوى جيد، وربما أفضل من مواسم أخرى.
+
+أما الباقي فسردية «رائجة» تُبنى حاليًا، على حد قوله.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-14T19:36:02','buffer:6b20452bf65e51a1c2a85ab6','2026-12-14T19:36:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49439,6 +49460,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T18:35:56',0.29,1797282000,0.42,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:36:00',0.29,1797282000,0.42,1797688800,0.0474633);
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:03:21',0.38,1797282000,0.43,1797688800,0.2139933);
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:31:17',0.42,1797282000,0.44,1797688800,0.0432168);
+INSERT INTO "quota_claude" VALUES('2026-12-14T19:35:37',0.43,1797282000,0.44,1797688800,0.0412228);
+INSERT INTO "quota_claude" VALUES('2026-12-14T19:36:02',0.43,1797282000,0.44,1797688800,0.1243938);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53828,4 +53851,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-e-elogiado-pela-imprensa-espanhola-apos-goleada-do-real-madrid-pesadelo-absoluto/','Vinícius Junior é elogiado pela imprensa espanhola após goleada do Real Madrid: ‘Pesadelo absoluto’','2026-12-14T18:36:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/olise-duplica-diomande-en-ocasiones-creadas-marfileno-supera-en-regates-podrian-complementarse-en-madrid_347976_102.html','Olise duplica a Diomande en ocasiones creadas y el marfileño le supera en regates: así podrían complementarse en el Madrid','2026-12-14T19:31:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-promedia-mas-100-puntos-como-local-en-euroliga-ha-ganado-6-sus-7-encuentros_347980_102.html','El Real Madrid promedia más de 100 puntos como local en Euroliga y ha ganado 6 de sus 7 encuentros','2026-12-14T19:31:17');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/javier-tebas-responde-a-las-quejas-arbitrales-de-mourinho-el-barca-esta-extraordinariamente-bien-el-resto-es-el-relato-cadena-ser/','Javier Tebas responde a las quejas arbitrales de Mourinho: "El Barça está extraordinariamente bien, el resto es el relato"','2026-12-14T19:36:02');
 COMMIT;
