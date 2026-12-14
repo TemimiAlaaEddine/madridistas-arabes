@@ -123,10 +123,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
         run: python alertes_match.py
-      - name: "Fil des observations : ouvert au coup d'envoi, question finale à la fin du match"
+      - name: "Fil du match : questions 24 h avant, message au coup d'envoi et à la fin"
         if: always()
         continue-on-error: true
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }} # questions proposées, un appel par match
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
         run: python observations.py

@@ -1315,10 +1315,10 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                            "Relancer l'analyse (essais remis à zéro).",
                            ("Journal de l'analyse", f"{GH}/actions/workflows/apres_match.yml"),
                            commande("Relancer l'analyse", "Relancer : analyse", f"match: {cle}")))
-    elif not avenir and utc < analyse:  # match fini ou en cours : observations possibles jusqu'à l'écriture de l'analyse
+    elif k - timedelta(hours=24) <= utc < analyse:  # fil ouvert 24 h avant (observations.py), lu juste avant l'analyse
         apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully",
-                           f"Donne tes observations avant {hmm(analyse)}, dans le fil ouvert au coup d'envoi.",
-                           bouton=("Ouvrir le fil des observations", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))))
+                           f"Tes questions avant le match, tes observations pendant, ta réponse après : dans le fil, avant {hmm(analyse)}.",
+                           bouton=("Ouvrir le fil du match", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))))
     else:
         apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully"))
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",

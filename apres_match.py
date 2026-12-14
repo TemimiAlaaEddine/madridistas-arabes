@@ -121,7 +121,7 @@ def tweets_du_fichier(texte):
     return list(zip(tweets, images))
 
 
-OBSERVATIONS = ("\n\nObservations de l'utilisateur sur ce match (déjà lues dans son fil ; règle « Observations de l'utilisateur » "
+OBSERVATIONS = ("\n\nFil du match, déjà lu (questions d'avant-match et observations de l'utilisateur ; règle « Fil du match » "
                 "de l'étape 2 de /match) :\n{texte}")
 
 
@@ -266,8 +266,7 @@ def passage(utc=None):
         s["dernier"] = utc.isoformat(timespec="minutes")
         conso = {}
         try:
-            notes_lues = observations_du_match(m, s["essais"] >= ESSAIS)
-            s["resultat"], s["fait"] = analyser(m, notes_lues, conso), True
+            s["resultat"], s["fait"] = analyser(m, observations_du_match(m, s["essais"] >= ESSAIS), conso), True
         except (OSError, ValueError, KeyError) as err:
             s["resultat"] = f"! {err} {detail(err)}".strip()
         if conso:
@@ -279,7 +278,7 @@ def passage(utc=None):
         SUIVI.write_text(json.dumps(suivi, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if s["fait"]:
             import observations
-            observations.fermer(m, bool(notes_lues))
+            observations.fermer(m)
 
 
 if __name__ == "__main__":

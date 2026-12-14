@@ -230,7 +230,7 @@ assert _x["etat"] == "rate" and not _x["bouton"] and _x["action"].startswith("Tr
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 40), [], {}, {}, _m))["Direct du match"]
 assert _x["etat"] == "rate" and "Relancer%20%3A%20match" in _x["bouton"][1] and "debut%3A%202026-11-28T20%3A00%3A00" in _x["bouton"][1]
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 15), [], _direct, {}, _m))["Analyse et tweets joueurs"]
-assert _x["bouton"][0] == "Ouvrir le fil des observations" and "écrite vers 02:00" in _x["detail"] and "Observations%20%3A%20Real%20Madrid%20vs%20Alav%C3%A9s%20%7C%202026-11-28" in _x["bouton"][1]
+assert _x["bouton"][0] == "Ouvrir le fil du match" and "écrite vers 02:00" in _x["detail"] and "Observations%20%3A%20Real%20Madrid%20vs%20Alav%C3%A9s%20%7C%202026-11-28" in _x["bouton"][1]
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct,
                             {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 3, "resultat": "! délai"}}, _m))["Analyse et tweets joueurs"]
 assert _x["etat"] == "rate" and _x["bouton"][0] == "Relancer l'analyse" and "match%3A%20Real%20Madrid" in _x["bouton"][1]

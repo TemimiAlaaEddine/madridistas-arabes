@@ -53,7 +53,7 @@ print("OK commandes")
 
 # consigne de l'analyse : observations de l'utilisateur jointes
 m = {"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure_fixee": True}
-assert "Observations de l'utilisateur" not in apres_match.consigne(m)
+assert "Fil du match" not in apres_match.consigne(m)
 avec = apres_match.consigne(m, "Diomande a tout changé à gauche.")
 assert "Diomande a tout changé à gauche." in avec and avec.startswith(apres_match.consigne(m))
 print("OK consigne d'analyse")
