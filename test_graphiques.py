@@ -18,3 +18,14 @@ assert resume.startswith("2 تسديدة") and carte.count("<circle cx") == 2 + 
 assert g.nom_court(joueur("كورتوا")) == "كورتوا"
 assert g.nom_court({"name": "Yan Diomande", "fieldTranslations": {"shortNameTranslation": {"ar": "ي. ديوماند"}}}) == "ديوماندي", "graphie maison avant Sofascore"
 print("OK")
+
+# momentum : deux buts proches partagent une étiquette, un but en fin de match garde la sienne dans le cadre
+bascules_periodes = lambda *a: [{"mom": 10, "m0": 0, "m1": 90, "nom": "0'-90'"}]
+import bascules
+bascules.periodes = bascules_periodes
+but = lambda m, equipe=g.fotmob.EQUIPE: {"eventType": "Goal", "teamId": equipe, "min": m}
+fm = {"general": {"homeTeam": {"id": g.fotmob.EQUIPE}}, "content": {"momentum": {"main": {"data": [{"minute": m, "value": 5} for m in range(1, 91)]}},
+      "shotmap": {"shots": [but(87), but(51), but(69), but(77), but(89), but(52, 1)]}}}
+svg = g.momentum(fm, ("ريال مدريد", "أوساسونا"))
+assert all(x in svg for x in (">51'<", ">69'<", ">77'<", ">87' 89'<", ">52'<")), "étiquettes séparées, sauf les buts trop proches"
+print("OK momentum")

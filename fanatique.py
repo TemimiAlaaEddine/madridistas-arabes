@@ -7,6 +7,7 @@ l'évaluation par poste (postes.py, du match et de la saison de chaque joueur ci
 faits validés (connaissance.md) et l'histoire du club (histoire.md), que le ton fanatique invoque.
 
     python fanatique.py <fichier de tweets> <dossier du match>     (utilisé par /joueur et /match sur le PC)
+    python fanatique.py <fichier de l'analyse>                     (paragraphes trop chargés en chiffres, /match)
 """
 import json
 import re
@@ -37,6 +38,24 @@ def a_verifier(tweet, reference):
     """Chiffres du tweet absents de la référence (hashtags exclus), dans l'ordre, sans doublon."""
     corps = re.sub(r"#\S+", "", tweet)
     return list(dict.fromkeys(n for n in nombres(corps) if not present(n, reference)))
+
+
+UNITE = r"(?:واحد|اثن|ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|عشر)\w*"
+RAPPORT = re.compile(rf"{UNITE}(?: عشر\w*)? من {UNITE}")  # « تسعة من اثني عشر » : deux nombres en lettres
+REPERE = re.compile(r"\d+-\d+|الدقيق\w+ (?:ال)?\d+(?: و\d+)?")  # score, minute : ils situent, ils ne prouvent rien
+
+
+def trop_de_chiffres(texte, maxi=2):
+    """[(nombre de chiffres, paragraphe)] des paragraphes d'une analyse qui en montrent plus de deux (une comparaison) ; listes
+    « ▪️ », scores et minutes exclus. Constat du 14 déc. : jusqu'à neuf dans un paragraphe malgré la règle."""
+    trop = []
+    for t in tweets_du_fichier(texte):
+        for p in re.split(r"\n\s*\n", t):
+            s = REPERE.sub("", p)
+            n = len(nombres(s)) + 2 * len(RAPPORT.findall(s))
+            if n > maxi and "▪️" not in p:
+                trop.append((n, p.strip()))
+    return trop
 
 
 def blocs(texte):
@@ -97,6 +116,10 @@ def reference(dossier, tweets):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) == 2:
+        trop = trop_de_chiffres(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        print("\n\n".join(f"⛔ {n} chiffres | {p}" for n, p in trop) or "OK")
+        sys.exit()
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     tweets = tweets_du_fichier(Path(sys.argv[1]).read_text(encoding="utf-8"))

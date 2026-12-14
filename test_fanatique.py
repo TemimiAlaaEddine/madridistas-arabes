@@ -23,6 +23,9 @@ assert sorted(f.valeurs(sofa)) == [0.08, 0.31, 54.0]
 fichier = "# عنوان\nسياق\n\n---\n⭐ أداء | غولر\n\nنص\n[photo: matchs/x/photos/01.jpg]\n\n## Préparation\n- 3 passes clés"
 assert f.tweets_du_fichier(fichier) == ["⭐ أداء | غولر\n\nنص"]
 assert f.joueurs_cites(["⭐ أداء | غولر\n\n#غولر #ريال_مدريد"]) == [k for k, p in f.CONFIG["personnes"].items() if p["nom"].endswith("غولر")]
+analyse = ("# ت\n---\n🧠 قراءة | فوز 5-0\n\nسجل في الدقيقة 51 بعد 8 تسديدات من 10 هجمات\n---\n🔹 رأي\n\nفاز بتسعة صراعات من أربعة عشر\n\n"
+           "مرر 195 بعد 127 وسدد 3 مرات\n\n▪️ 1\n▪️ 2\n▪️ 3\n\n## x\n1 2 3")
+assert [n for n, _ in f.trop_de_chiffres(analyse)] == [3], "score, minute, comparaison et liste admis"
 print("OK référence et fichiers")
 
 # séparation : le ton fanatique (« ⭐ ») n'entre jamais dans le passage journalistique
