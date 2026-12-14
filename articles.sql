@@ -18980,6 +18980,7 @@ INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 INSERT INTO "divers" VALUES('2026-12-12','buffer:6b1dd251bee0e9daaea8ba59');
 INSERT INTO "divers" VALUES('2026-12-13','buffer:6b1f2437cc218f1d97d28cab');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
+INSERT INTO "echecs" VALUES('Claude (rédaction)',1,'2026-12-14T08:20:48','Claude n''a pas répondu (quota ou jeton)',0);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -48789,6 +48790,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T07:56:00',0.84,1797246000,0.36,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:01:14',0.87,1797246000,0.36,1797688800,0.0361688);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:05:42',0.91,1797246000,0.37,1797688800,0.0339468);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:11:00',0.96,1797246000,0.37,1797688800,0.0371408);
+INSERT INTO "quota_claude" VALUES('2026-12-14T08:20:47',1.0,1797246000,0.38,1797688800,0.0);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
