@@ -19359,6 +19359,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T07:56:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T08:40:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:04:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T12:25:57');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48764,7 +48765,7 @@ INSERT INTO "posts" VALUES(1603,'🗞️ ماذا تقول الصحافة؟ | غ
 
 ▪️ آس: تنشر مقطعًا لما فعله غولر بعد صافرة النهاية: شجّع زملاءه، وصافح الحكام، واحتفل مع إسبي، وصفّق لبرنابيو، وعاد إلى غرفة الملابس في آخر الصف وهو يحيّي المدرجات.
 
-وترى الصحيفة فيه مثالًا لكل ما هو جيد، وتنسب الفضل في ذلك إلى مورينيو.',NULL,'a_envoyer','2026-12-14T11:03:59',NULL,NULL);
+وترى الصحيفة فيه مثالًا لكل ما هو جيد، وتنسب الفضل في ذلك إلى مورينيو.',NULL,'file','2026-12-14T11:03:59','12663515','2026-12-14T12:26:03');
 INSERT INTO "posts" VALUES(1604,'🔄 ميركاتو | فوت ميركاتو | مورينيو يغلق الباب أمام رحيل بيتارش
 
 بعد الفوز 5-0 على أوساسونا، نفى المدرب أي نية لإعارة اللاعب في يناير، وقد شارك في الربع ساعة الأخيرة في ظهوره الثاني فقط هذا الموسم.
