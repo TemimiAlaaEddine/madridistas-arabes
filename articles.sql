@@ -325,7 +325,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
-INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',9,151138,30243);
+INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -351,8 +351,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',25,50,109155,215188,8786,9.59627500000000077e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',7,14,52276,120136,59079,1.07658960000000014e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',26,52,114323,223853,9027,9.97218300000000112e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',8,16,65029,128679,59396,1.11521090000000011e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19032,6 +19032,8 @@ INSERT INTO "decisions" VALUES(2018,'2026-12-14T11:01:48','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2019,'2026-12-14T11:01:48','POST_MATCH_24H','https://cadenaser.com/comunitat-valenciana/2026/12/14/un-30-en-la-pista-maldita-para-generar-tranquilidad-antes-de-una-semana-tremenda-radio-valencia/','Cadena SER','Un +30 en la pista maldita para generar tranquilidad antes de una semana tremenda',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2020,'2026-12-14T11:20:58','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Cadena SER','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2021,'2026-12-14T11:40:56','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Financement-de-l-uec-des-clubs-espagnols-demandent-des-comptes-a-javier-tebas/1750871#at_medium=RSS_feeds','L''Equipe','Financement de l''UEC : des clubs espagnols demandent des comptes à Javier Tebas','info',2,2,1,2,1,2,'PUBLISH','information (importance 2, intérêt 1)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(2022,'2026-12-14T11:55:49','POST_MATCH_24H','https://as.com/futbol/videos/se-viraliza-la-manera-en-la-que-mourinho-hace-senas-a-brahim-para-decirle-que-se-prepare-para-entrar-al-campo-f202612-v/','AS','Se viraliza la manera en la que Mourinho hace señas a Brahim para decirle que se prepare para entrar al campo','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : vidéo virale anecdotique, texte trop mince pour une information','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2023,'2026-12-14T11:55:49','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-dice-basta-hora-dejar-paz-vinicius-20261214124616-nt.html','ABC','Mourinho dice basta: «Es hora de dejar en paz a Vinicius»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49012,6 +49014,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T11:20:58',0.05,1797264000,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:21:23',0.05,1797264000,0.38,1797688800,0.0706533);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:25:45',0.05,1797264000,0.38,1797688800,0.0394673);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:40:56',0.06,1797264000,0.38,1797688800,0.0353068);
+INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:49',0.06,1797264000,0.38,1797688800,0.0375908);
+INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:55',0.06,1797264000,0.38,1797688800,0.0386213);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53362,4 +53366,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8475781746228359448-real-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1897767523203437402-real-madrid-la-story-remarquee-de-jj-gabriel-au-bernabeu','Real Madrid : la story remarquée de JJ Gabriel au Bernabéu','2026-12-14T11:04:38');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','2026-12-14T11:21:23');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/asi-ha-cambiado-el-estadio-bernabeu-a-lo-largo-de-79-anos-f202612-f/','Así ha cambiado el estadio Bernabéu a lo largo de 79 años','2026-12-14T11:25:45');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-dice-basta-hora-dejar-paz-vinicius-20261214124616-nt.html','Mourinho dice basta: «Es hora de dejar en paz a Vinicius»','2026-12-14T11:55:49');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/se-viraliza-la-manera-en-la-que-mourinho-hace-senas-a-brahim-para-decirle-que-se-prepare-para-entrar-al-campo-f202612-v/','Se viraliza la manera en la que Mourinho hace señas a Brahim para decirle que se prepare para entrar al campo','2026-12-14T11:55:55');
 COMMIT;
