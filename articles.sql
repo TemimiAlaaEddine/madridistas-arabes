@@ -318,7 +318,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T21','sonnet',8,141467,6343);
 INSERT INTO "appels_claude" VALUES('2026-12-13T22','sonnet',12,239514,43276);
 INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',14,228147,37491);
 INSERT INTO "appels_claude" VALUES('2026-12-14T00','sonnet',4,57905,7201);
-INSERT INTO "appels_claude" VALUES('2026-12-14T01','sonnet',1,12530,364);
+INSERT INTO "appels_claude" VALUES('2026-12-14T01','sonnet',2,25057,717);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -344,7 +344,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',4,8,19908,29900,1179,0.1333968);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',5,10,24885,37448,1532,0.1676205);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',1,2,12043,8574,6386,9.93643000000000165e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18909,6 +18909,7 @@ INSERT INTO "decisions" VALUES(1977,'2026-12-14T00:10:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1978,'2026-12-14T00:20:50','POST_MATCH_24H','https://as.com/us/videos/atencion-a-la-obra-de-arte-de-gol-de-vinicius-en-la-goleada-del-real-madrid-f202612-v/','AS','Atención a la obra de arte de gol de Vinicius en la goleada del Real Madrid','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié (but de Vinicius contre Osasuna), simple fait de jeu en vidéo','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1979,'2026-12-14T00:31:07','POST_MATCH_24H','https://as.com/futbol/primera/por-que-se-pito-el-penalti-de-ryan-y-no-se-senalo-como-pena-maxima-lo-de-unai-simon-con-vinicius-f202612-n/','AS','Por qué se pitó el penalti de Ryan y no se señaló como pena máxima lo de Unai Simón con Vinicius','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(1980,'2026-12-14T01:01:17','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116713/top-10-players-real-madrid-5-0-osasuna','Managing Madrid','TOP 10 PLAYERS: Real Madrid 5–0 Osasuna','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12121');
+INSERT INTO "decisions" VALUES(1981,'2026-12-14T01:11:06','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116707/real-madrid-close-out-2026-at-the-bernabeu-with-a-win','Managing Madrid','Real Madrid Close Out 2026 at the Bernabéu With a Win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48592,6 +48593,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T00:20:50',0.61,1797210000,0.2,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T00:31:07',0.62,1797210000,0.2,1797688800,0.0334157);
 INSERT INTO "quota_claude" VALUES('2026-12-14T00:31:51',0.62,1797210000,0.2,1797688800,9.93643000000000165e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T01:01:17',0.0,1797228000,0.2,1797688800,0.0343457);
+INSERT INTO "quota_claude" VALUES('2026-12-14T01:11:06',0.0,1797228000,0.2,1797688800,0.0342237);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52900,4 +52902,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/por-que-se-pito-el-penalti-de-ryan-y-no-se-senalo-como-pena-maxima-lo-de-unai-simon-con-vinicius-f202612-n/','Por qué se pitó el penalti de Ryan y no se señaló como pena máxima lo de Unai Simón con Vinicius','2026-12-14T00:31:51');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/atencion-a-la-obra-de-arte-de-gol-de-vinicius-en-la-goleada-del-real-madrid-f202612-v/','Atención a la obra de arte de gol de Vinicius en la goleada del Real Madrid','2026-12-14T00:31:51');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116713/top-10-players-real-madrid-5-0-osasuna','TOP 10 PLAYERS: Real Madrid 5–0 Osasuna','2026-12-14T01:01:17');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116707/real-madrid-close-out-2026-at-the-bernabeu-with-a-win','Real Madrid Close Out 2026 at the Bernabéu With a Win','2026-12-14T01:11:06');
 COMMIT;
