@@ -18980,7 +18980,7 @@ INSERT INTO "divers" VALUES('2026-12-11','buffer:6b1c80d28e443ce13e8c5afc');
 INSERT INTO "divers" VALUES('2026-12-12','buffer:6b1dd251bee0e9daaea8ba59');
 INSERT INTO "divers" VALUES('2026-12-13','buffer:6b1f2437cc218f1d97d28cab');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Claude (rédaction)',4,'2026-12-14T08:20:48','Claude n''a pas répondu (quota ou jeton)',1);
+INSERT INTO "echecs" VALUES('Claude (rédaction)',5,'2026-12-14T08:20:48','Claude n''a pas répondu (quota ou jeton)',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -19285,6 +19285,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T05:50:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T06:31:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T07:15:59');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T07:56:00');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T08:40:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48619,7 +48620,7 @@ INSERT INTO "posts" VALUES(1600,'🗞️ ماذا تقول الصحافة؟ | ب
 
 بلغت دقة تمريره 96% أمام أتلتيك و80% أمام أرسنال و93% أمام أوساسونا. هو أساسي في المباريات الأربع الأخيرة، وهذا لم يحدث له من قبل هذا الموسم، وصنع هدف ديوماندي الثاني في الإمارات.
 
-ويتساءل عن اللحظة التي سيعود فيها تشواميني: يظن أن مورينيو سيواصل الاعتماد على كامافينغا، لكن برناردو يستحق استمرارية أكبر.',NULL,'a_envoyer','2026-12-14T07:02:41',NULL,NULL);
+ويتساءل عن اللحظة التي سيعود فيها تشواميني: يظن أن مورينيو سيواصل الاعتماد على كامافينغا، لكن برناردو يستحق استمرارية أكبر.',NULL,'file','2026-12-14T07:02:41','12658308','2026-12-14T08:40:56');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -48794,6 +48795,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T08:20:47',1.0,1797246000,0.38,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:25:38',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:31:05',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:35:37',1.0,1797246000,0.38,1797688800,0.0);
+INSERT INTO "quota_claude" VALUES('2026-12-14T08:40:51',1.0,1797246000,0.38,1797688800,0.0);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
