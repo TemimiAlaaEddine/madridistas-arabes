@@ -327,7 +327,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
 INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
 INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
-INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',2,38031,6663);
+INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',3,51813,6962);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -353,7 +353,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',29,58,129827,249582,9952,1.11094670000000017e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',30,60,134995,258194,10251,1.14890550000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',10,20,90535,149585,65654,1.2639735);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19053,6 +19053,7 @@ INSERT INTO "decisions" VALUES(2025,'2026-12-14T12:01:32','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2026,'2026-12-14T12:10:57','POST_MATCH_24H','https://www.relevo.com/futbol/maniatan-a-radu-en-vigo-y-la-lista-de-futbolistas-robados-no-para-de-crecer.html','Relevo','Maniatan a Radu en Vigo y la lista de futbolistas robados no para de crecer','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : سرقة منزل حارس سيلتا؛ خبر عن نادٍ آخر، وذكر ميليتاو عابر','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2027,'2026-12-14T13:01:26','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/endrick-thiago-pitarch-milan-fulham-estan-avisados-mourinho-cierra-puerta_347962_102.html','Defensa Central','Endrick, Thiago Pìtarch, Milan y Fulham están avisados: Mourinho les cierra la puerta','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : même propos de Mourinho sur Endrick et Pitarch déjà publiés, aucun fait nouveau','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2028,'2026-12-14T13:01:26','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/suplentes-mourinho-igualan-en-diciembre-6-goles-marcaron-real-madrid-en-toda-pasada-liga_347960_102.html','Defensa Central','Los suplentes de Mourinho igualan en diciembre los 6 goles que marcaron los del Real Madrid en toda la pasada Liga','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport des remplaçants','12210');
+INSERT INTO "decisions" VALUES(2029,'2026-12-14T13:35:53','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/14/gimenez-el-primero-de-los-jugadores-en-capilla-en-caer-radio-coruna/','Cadena SER','Giménez, el primero de los jugadores en capilla en caer en el Depor',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49081,6 +49082,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T12:10:57',0.07,1797264000,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T12:11:03',0.07,1797264000,0.39,1797688800,4.04193000000000052e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:01:26',0.07,1797264000,0.39,1797688800,0.0405108);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:02:12',0.08,1797264000,0.39,1797688800,0.1083433);
+INSERT INTO "quota_claude" VALUES('2026-12-14T13:35:53',0.09,1797264000,0.39,1797688800,0.0379588);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53438,4 +53440,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4432765621361997402-real-
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/maniatan-a-radu-en-vigo-y-la-lista-de-futbolistas-robados-no-para-de-crecer.html','Maniatan a Radu en Vigo y la lista de futbolistas robados no para de crecer','2026-12-14T12:11:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/suplentes-mourinho-igualan-en-diciembre-6-goles-marcaron-real-madrid-en-toda-pasada-liga_347960_102.html','Los suplentes de Mourinho igualan en diciembre los 6 goles que marcaron los del Real Madrid en toda la pasada Liga','2026-12-14T13:01:26');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endrick-thiago-pitarch-milan-fulham-estan-avisados-mourinho-cierra-puerta_347962_102.html','Endrick, Thiago Pìtarch, Milan y Fulham están avisados: Mourinho les cierra la puerta','2026-12-14T13:02:12');
+INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/14/gimenez-el-primero-de-los-jugadores-en-capilla-en-caer-radio-coruna/','Giménez, el primero de los jugadores en capilla en caer en el Depor','2026-12-14T13:35:53');
 COMMIT;
