@@ -331,7 +331,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
 INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
 INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
 INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
-INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',1,25746,9046);
+INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',3,63542,12679);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -357,8 +357,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',46,92,217683,400169,13551,1.75813830000000015e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',15,30,142205,224100,101840,1.9290805);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',47,94,222851,409293,13696,1.7966051);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',16,32,154958,234847,105328,2.0082278);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16946,6 +16946,13 @@ INSERT INTO "articles" VALUES(1616,'2026-12-14T16:00:00','tactique','غولر ي
 وفي اللعب المفتوح، بعيدًا عن الكرات الثابتة التي يتقنها، يسجل غولر 2.96 مقابل 3.13 للامين يامال و2.92 لإينيغو فيثنتي و2.74 لأليكس بايينا، بينما يقف فينيسيوس عند 1.97. وفي مؤشر المساعدات المتوقعة يتصدر بـ0.49 في المباراة أمام يامال (0.44) وفينيسيوس ونيكو ويليامز (0.33 لكل منهما) وإيسكو (0.30). أما في اللعب المفتوح وحده فيأتي بـ0.34 خلف يامال (0.44) وفيثنتي (0.36).
 
 ويرى بارغاس أن موهبة غولر لم تكن محل شك، والأرقام تسندها اليوم. ويقول إن مورينيو يضعه في حسابه عند اختيار التشكيلة ويعتبره أساسيًا رغم أنه كثيرًا ما يكون أول المستبدَلين. ويشير إلى نموه السريع في الموسمين الأخيرين بعد عامين صعبين مع أنشيلوتي، مع تشابي ألونسو وأربيلوا ثم انطلاقته الكاملة مع مورينيو، وهو لم يتجاوز 21 عامًا.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/nadie-genera-mas-ocasiones-arda-guler-en-liga-504-por-partido-mas-mitad-con-balon-en-juego_347969_102.html','Nadie genera más ocasiones que Arda Güler en la Liga: 5,04 por partido y más de la mitad con el balón en juego','resume','["guler", "vinicius", "mourinho"]','','','','غولر يصنع 5.04 فرصة في كل 90 دقيقة، أكثر من أي لاعب آخر في الليغا','[{"valeur": "5,04", "libelle": "فرصة مصنوعة في 90 دقيقة"}, {"valeur": "2,96", "libelle": "فرصة من اللعب المفتوح"}, {"valeur": "0,49", "libelle": "مساعدات متوقعة في المباراة"}]','{"fr": "Arda Güler, meilleur créateur d''occasions de la Liga : 5,04 par 90 minutes", "en": "Arda Güler, the Liga''s top chance creator: 5.04 per 90 minutes"}','https://defensacentral.com/uploads/s1/52/14/58/6/ss.jpeg','[]');
+INSERT INTO "articles" VALUES(1617,'2026-12-14T17:03:00','actus','قفزة فالفيردي أمام أوساسونا تتحول إلى صورة متداولة','ارتفاع الأوروغواياني في الهواء بدا لافتًا بجانب مساعد الحكم، فتناقلته الحسابات الرياضية بين الإعجاب والسخرية. اللقطة جاءت في مباراة انتهت بخماسية ملكية.','انتشرت صورة للأوروغواياني فيدي فالفيردي على نطاق واسع في مواقع التواصل بعد فوز ريال مدريد 5-0 على أوساسونا في الليغا مساء الأحد، بحسب صحيفة «إل أوبسرفادور».
+
+وقعت اللقطة والنتيجة 2-0. كان فالفيردي يلعب ظهيرًا أيمن، فحاول السيطرة على تحويلة طويلة تجاوزت المدى المتوقع. قفز عاليًا ومدّ ساقه اليمنى ولمس الكرة، لكنه لم يتمكن من إيقافها. وبرز ارتفاعه أكثر بجانب مساعد الحكم القريب من الحركة.
+
+التقطت الكاميرات التلفزيونية المشهد، وتداوله مشجعون وحسابات رياضية احتفوا بالمجهود البهلواني للاعب. وصف أحد التعليقات الصورة بأنها من أكثر صور موسم 2026/27 جنونًا، وقال آخر مازحًا إن قلب شعار البوندسليغا يعطيك فالفيردي.
+
+وانتهت المباراة بخماسية سجلها مبابي وبرناردو سيلفا وأردا غولر وفينيسيوس وإسبي، ما أبقى الفارق مع برشلونة عند ثماني نقاط.','','','El Observador','uy','https://www.elobservador.com.uy/el-impresionante-salto-federico-valverde-cuya-imagen-se-viralizo-las-redes-mira-el-video-n6067154','El impresionante salto de Federico Valverde cuya imagen se viralizó en las redes; mirá el video','info','["valverde"]','','','','قفز فالفيردي عاليًا ومدّ ساقه لإيقاف تحويلة طويلة أمام أوساسونا، فتحولت اللقطة إلى صورة متداولة.','[]','{"fr": "Le saut de Valverde contre Osasuna devient viral", "en": "Valverde''s leap against Osasuna goes viral", "resume_fr": "Après le 5-0 contre Osasuna, une image de Valverde, aligné latéral droit, a fait le tour des réseaux. À 2-0, il a bondi, la jambe droite tendue, pour contrôler un long changement de jeu, sans pouvoir stopper le ballon. Sa hauteur contrastait avec celle du juge de ligne tout proche.", "resume_en": "After the 5-0 win over Osasuna, an image of Valverde, playing at right-back, spread across social media. At 2-0 he leapt with his right leg stretched to control a long switch of play, but could not stop the ball. His height contrasted with the nearby linesman."}','https://media.elobservador.com.uy/p/f3d32c8b74bdb9c88e197e5b6e31c178/adjuntos/362/imagenes/100/794/0100794377/1200x675/smart/el-impresionante-salto-federico-valverde.png','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html','2026-12-14T05:31:09','{"cle": "https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html", "titre": "Mbappé ha marcado 19 penaltis de los 24 que ha lanzado desde que llegó al Madrid: este año lleva un 66% de acierto", "resume": "El francés iguala a Budimir como el jugador que más penaltis ha transformado en Liga desde la temporada 2024-2025", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html", "auteur": "Alexis Rodríguez", "texte_flux": "Mbappé fue el encargado de abrir el marcador frente a Osasuna. El delantero del Real Madrid transformó un penalti en el minuto 23 y ya suma 19 goles desde los once metros en los 24 lanzamientos que ha realizado en Liga desde que llegó al conjunto blanco. Su porcentaje de acierto es del 79,2%. Con el tanto de anoche, el galo ha igualado a Ante Budimir como el futbolista que más penaltis ha marcado en el campeonato doméstico desde la temporada 2024-25. Eso sí, Kylian también es el que más ha lanzado y el que más ha fallado, con un total de cinco. De esos cinco errores, cuatro se deben a intervenciones de los guardametas y solo en una ocasión mandó la pelota fuera. En lo que va de temporada, ha transformado cuatro de los seis penaltis que ha lanzado, de modo que su efectividad se sitúa en el 66,7%. Mbappé ha bajado su porcentaje de acierto Durante sus dos primeras temporadas en el Real Madrid, el francés marcó 15 de los 18 penaltis que lanzó en Liga. Por tanto, su promedio era del 83,3%, casi 17 puntos porcentuales por encima del que registra en el presente curso. De hecho, con solo seis lanzamientos esta temporada ya acumula dos de los cinco errores que ha cometido como madridista en el campeonato liguero. Habrá que ver cómo evolucionan estos registros en lo que resta de campaña. Anoche no falló y consiguió adelantar a los blancos en un encuentro en el que los de Mourinho se marcharon al descanso con una ventaja de tan solo un gol. Sigue siendo determinante El penalti de Mbappé sirvió para encarrilar una victoria que permite al Real Madrid situarse con 40 puntos en la clasificación, a ocho del Barcelona. Los blancos terminaron ganando por 5-0 y hasta cinco futbolistas diferentes vieron puerta. Por delante quedan muchos partidos y es probable que el ''10'' disponga de más oportunidades para mejorar su porcentaje desde los once metros. Eso sí, conviene resaltar que, pese a sus cinco fallos, ningún jugador ha marcado más penaltis que él en Liga desde su llegada a España. El francés continúa siendo la principal referencia goleadora del Real Madrid y buena parte de las opciones del equipo de pelear por los títulos pasan por sus botas.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/03/1/mbappe-real-madrid-penaltis-laliga_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T05:15:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
@@ -19108,6 +19115,7 @@ INSERT INTO "decisions" VALUES(2048,'2026-12-14T16:20:56','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2049,'2026-12-14T16:25:50','POST_MATCH_24H','https://as.com/futbol/primera/el-mejor-madrid-del-ano-f202612-n/','AS','El mejor Madrid del año','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','21120');
 INSERT INTO "decisions" VALUES(2050,'2026-12-14T16:25:50','POST_MATCH_24H','https://www.managingmadrid.com/116739/espi-i-try-to-be-ready-to-seize-opportunities','Managing Madrid','Espi: “I try to be ready to seize opportunities”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2051,'2026-12-14T16:40:53','POST_MATCH_24H','https://cadenaser.com/aragon/2026/12/14/huesca-acogera-la-final-de-la-supercopa-de-espana-femenina-2027-radio-huesca/','Cadena SER','Huesca acogerá la final de la Supercopa de España femenina 2027',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2052,'2026-12-14T17:05:42','POST_MATCH_24H','https://www.elobservador.com.uy/el-impresionante-salto-federico-valverde-cuya-imagen-se-viralizo-las-redes-mira-el-video-n6067154','El Observador','El impresionante salto de Federico Valverde cuya imagen se viralizó en las redes; mirá el video','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21700,6 +21708,7 @@ INSERT INTO "page_facebook" VALUES(1606,'2026-12-14T11:05:17','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1607,'2026-12-14T11:21:27','1443899325477551_122123007597544862');
 INSERT INTO "page_facebook" VALUES(1610,'2026-12-14T14:06:41','1443899325477551_122123049351544862');
 INSERT INTO "page_facebook" VALUES(1614,'2026-12-14T16:02:08','1443899325477551_122123082231544862');
+INSERT INTO "page_facebook" VALUES(1617,'2026-12-14T17:06:14','1443899325477551_122123094585544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49073,6 +49082,13 @@ INSERT INTO "posts" VALUES(1616,'🧠 قراءة | دييغو بارغاس - د�
 وفي المساعدات المتوقعة يتصدر الليغا بـ0.49 في المباراة أمام يامال (0.44) وفينيسيوس ونيكو ويليامز (0.33) وإيسكو (0.30). لكنه في اللعب المفتوح يأتي بـ0.34 خلف يامال (0.44) وفيثنتي (0.36).
 
 ويرى بارغاس أن مورينيو يعدّه لاعبًا لا غنى عنه رغم أنه كثيرًا ما يكون أول المستبدَلين، وأن نموه تسارع بعد عامين صعبين مع أنشيلوتي، وهو لم يتجاوز 21 عامًا.',NULL,'a_envoyer','2026-12-14T17:02:41',NULL,NULL);
+INSERT INTO "posts" VALUES(1617,'📰 خبر | إل أوبسرفادور | قفزة فالفيردي أمام أوساسونا تنتشر في مواقع التواصل
+
+صورة الأوروغواياني محلّقًا في الهواء لإيقاف كرة طويلة، بجانب مساعد الحكم، حصدت تفاعلًا واسعًا بعد الخماسية.
+
+وقعت اللقطة والنتيجة 2-0، حين كان فالفيردي يلعب ظهيرًا أيمن. قفز ومدّ ساقه اليمنى ولمس الكرة، لكنه لم يتمكن من إيقافها. تداولها مشجعون وحسابات رياضية، ووصفها أحدهم بأنها من أكثر صور موسم 2026/27 جنونًا، وقال آخر مازحًا إن قلب شعار البوندسليغا يعطيك فالفيردي.
+
+#فالفيردي #ريال_مدريد',NULL,'regroupé','2026-12-14T17:06:10','regroupé','2026-12-14T17:06:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49314,6 +49330,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T16:20:56',0.02,1797282000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:25:50',0.02,1797282000,0.39,1797688800,0.0412468);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:40:53',0.03,1797282000,0.39,1797688800,3.72968000000000049e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:02:41',0.03,1797282000,0.39,1797688800,0.1437033);
+INSERT INTO "quota_claude" VALUES('2026-12-14T17:05:42',0.05,1797282000,0.39,1797688800,0.0384668);
+INSERT INTO "quota_claude" VALUES('2026-12-14T17:06:09',0.05,1797282000,0.39,1797688800,0.0791473);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53694,4 +53712,5 @@ INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/13/lazio
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-mejor-madrid-del-ano-f202612-n/','El mejor Madrid del año','2026-12-14T16:25:50');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116739/espi-i-try-to-be-ready-to-seize-opportunities','Espi: “I try to be ready to seize opportunities”','2026-12-14T16:25:50');
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/14/huesca-acogera-la-final-de-la-supercopa-de-espana-femenina-2027-radio-huesca/','Huesca acogerá la final de la Supercopa de España femenina 2027','2026-12-14T16:40:53');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/el-impresionante-salto-federico-valverde-cuya-imagen-se-viralizo-las-redes-mira-el-video-n6067154','El impresionante salto de Federico Valverde cuya imagen se viralizó en las redes; mirá el video','2026-12-14T17:06:10');
 COMMIT;
