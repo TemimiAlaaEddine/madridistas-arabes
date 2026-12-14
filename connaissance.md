@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 158
+Dernier fait relu : 163
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -44,7 +44,7 @@ Dernier fait relu : 158
 - 2026-11-28 : Thibaut Courtois a disputé son 350e match avec le Real Madrid contre le PSV, devenant le troisième gardien le plus utilisé de l'histoire du club. Source : HLN (Stephan Keygnaert).
 - 2026-12-02 : Mourinho a dirigé son 197e match comme entraîneur du Real Madrid contre l'Alavés le 28 novembre 2026 (144 victoires, 28 nuls, 25 défaites) et égale Beenhakker au 5e rang. Le 1er décembre 2026 (match contre la Real Sociedad), il a dirigé son 198e match (145 victoires, 28 nuls, 25 défaites) et devient le 5e entraîneur le plus utilisé du club. Le 9 décembre 2026, contre Arsenal en Ligue des champions, il a dirigé son 200e match : 146 victoires, 29 nuls, 25 défaites, avec une moyenne de 2,32 points par match. Source : Real Madrid CF (site officiel) ; Defensa Central (Nano Antón) pour la moyenne de 2,32 points par match.
 - 2026-11-30 : Mbappé a reçu le trophée Pichichi de Marca pour la saison 2025-26 : 25 buts en Liga, devant Muriqi (23) et Budimir (17). Source : Foot Mercato.
-- 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Il est aussi revenu à l'entraînement collectif fin novembre 2026, après une absence depuis avril. Sources : Defensa Central ; AS (Tomás Roncero) pour le retour à l'entraînement collectif.
+- 2026-11-30 : Ferland Mendy est revenu dans le groupe face à l'Alavés (1-2, 28 novembre 2026) après plus de six mois d'absence, sans jouer. Il est aussi revenu à l'entraînement collectif fin novembre 2026, après une absence depuis avril. Il retrouve la compétition le 13 décembre 2026, sept mois après son dernier match. Sources : Defensa Central ; AS (Tomás Roncero) pour le retour à l'entraînement collectif ; El País (David Álvarez) pour le retour à la compétition.
 - 2026-11-29 : Bellingham est suspendu pour le match contre la Real Sociedad (2 décembre 2026), après son expulsion (second jaune) contre l'Alavés. Source : Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Arda Güler a marqué sur coup franc direct contre la Real Sociedad (0-3 à Saint-Sébastien), mettant fin à 129 matchs de Liga sans but du Real sur coup franc direct (dernier précédent : Rodrygo, à Séville, le 27 mai). Sources : Marca (JOEL DEL RÍO), Defensa Central (Alexis Rodríguez).
 - 2026-12-02 : Vinicius a marqué son 130e but avec le Real Madrid lors du 0-4 à Saint-Sébastien contre la Real Sociedad et égale Míchel au 12e rang des buteurs du club. Source : Defensa Central (Alexis Rodríguez).
@@ -55,7 +55,7 @@ Dernier fait relu : 158
 - 2026-12-11 : Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid. Source : Foot Mercato (Hanif Ben Berkane).
 - 2026-12-12 : Courtois a prolongé son contrat avec le Real Madrid jusqu'en 2028 (il expirait en 2027). Source : Defensa Central (Lucas Cárdenas).
 - 2026-12-13 : Mbappé a remporté en 2025 le Pichichi (31 buts, devant Lewandowski de 4 buts) et la Botte d'or 2024-25 (62 points). Source : AS (Carlos Forjanes).
-- 2026-12-13 : Mourinho atteint 100 victoires en Liga en 131 matchs après la victoire 5-0 contre Osasuna (13 décembre 2026), le moins pour un entraîneur, un de moins que Guardiola (132). Sources : El Español ; AS (Fernando S. Tavero) pour la comparaison avec Guardiola.
+- 2026-12-13 : Mourinho atteint 100 victoires en Liga en 131 matchs après la victoire 5-0 contre Osasuna (13 décembre 2026), le moins pour un entraîneur, un de moins que Guardiola (132). Sources : El Español ; AS (Fernando S. Tavero, Mario de la Riva) pour la comparaison avec Guardiola.
 - 2026-12-13 : Courtois a été élu Joueur le plus sain du Real Madrid en 2026 par les supporters (décembre 2026). Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
@@ -130,7 +130,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-12-09 : Le Real Madrid, 6 victoires en 6 matchs, est qualifié mathématiquement pour le top 8 de la phase de ligue de la Ligue des champions. Source : Real Madrid CF (site officiel).
 - 2026-12-10 : Mbappé est le meilleur buteur de la Ligue des champions avec 8 buts en 6 matchs, et il a marqué à chacune des six premières journées de la Ligue des champions 2026-27. Sources : Foot Mercato (Jordan Pardon) ; AS (Sergio López) pour le but à chaque journée.
 - 2026-12-09 : Le Real Madrid a marqué 22 buts en six matches de phase de ligue de Ligue des champions, meilleur total de l'ère moderne de la compétition après six rencontres (décembre 2026). Source : AS (Mario de la Riva).
-- 2026-12-13 : Liga (16e journée), Real Madrid 5-0 Osasuna au Bernabéu. Mbappé ouvre le score sur penalty (21e), puis Bernardo Silva, Güler, Vinicius (78e) et Espí marquent. Sources : El Español ; Defensa Central (Carlos Higueras Carrasco) pour la 16e journée ; Relevo (Joel Sierra) ; AS (Uxue M. de Zúñiga) pour l'ouverture du score de Mbappé sur penalty.
+- 2026-12-13 : Liga (16e journée), Real Madrid 5-0 Osasuna au Bernabéu. Mbappé ouvre le score sur penalty (21e), puis Bernardo Silva, Güler, Vinicius (4-0 à la 78e selon AS ; 77e selon La Galerna) et Espí marquent. Sources : El Español ; Defensa Central (Carlos Higueras Carrasco) pour la 16e journée ; Relevo (Joel Sierra) ; AS (Uxue M. de Zúñiga) pour l'ouverture du score de Mbappé sur penalty ; AS (Tomás Roncero) pour le 4-0 de Vinicius à la 78e ; La Galerna pour la 77e ; AS (Mario de la Riva) pour le score.
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
