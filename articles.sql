@@ -323,7 +323,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T02','sonnet',1,12523,115);
 INSERT INTO "appels_claude" VALUES('2026-12-14T04','sonnet',1,12576,164);
 INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
-INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',2,41509,11638);
+INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',3,54594,11642);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -349,7 +349,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',14,28,61642,115366,3447,0.5021542);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',15,30,66705,123386,3451,0.5347845);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',3,6,13359,61113,31328,5.59079900000000074e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',1,2,1342,4443,9,0.0180002);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18953,6 +18953,7 @@ INSERT INTO "decisions" VALUES(1991,'2026-12-14T06:31:09','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1992,'2026-12-14T06:40:54','POST_MATCH_24H','https://www.vi.nl/video/mourinho-neemt-het-op-voor-veelbesproken-vinicius-laat-hem-met-rust','Voetbal International','Mourinho neemt het op voor veelbesproken Vinícius: ''Laat hem met rust''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1993,'2026-12-14T07:01:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/carlos-espi-hace-historia-en-real-madrid-con-5-goles-en-110-minutos-registro-no-se-veia-1927_347948_102.html','Defensa Central','Carlos Espí hace historia en el Real Madrid con 5 goles en 110 minutos: un registro que no se veía desde 1927','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'carlos espí buteur','12211');
 INSERT INTO "decisions" VALUES(1994,'2026-12-14T07:01:23','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/camavinga-reivindica-su-lugar-como-titular-ha-ganado-80-sus-duelos-en-tres-ultimos-partidos-madrid_347947_102.html','Defensa Central','Camavinga reivindica su lugar como titular: ha ganado el 80% de sus duelos en los tres últimos partidos del Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10 · écarté à la rédaction : fusionné avec 6','garde',7,'bernardo ou camavinga','12112');
+INSERT INTO "decisions" VALUES(1995,'2026-12-14T07:05:47','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/14/bruno-guimaraes-vibra-com-gol-e-fim-de-jejum-do-arsenal-conseguimos-dar-resposta.ghtml','ge.globo','Bruno Guimarães vibra com gol e fim de jejum do Arsenal: "Conseguimos dar resposta"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48760,6 +48761,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T06:31:09',0.11,1797246000,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:40:54',0.19,1797246000,0.27,1797688800,0.0325243);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:01:23',0.36,1797246000,0.3,1797688800,0.0336543);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:02:41',0.36,1797246000,0.3,1797688800,2.26441800000000026e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-14T07:05:47',0.39,1797246000,0.3,1797688800,3.2630299999999994e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53082,4 +53084,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/alkorta-sena
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-neemt-het-op-voor-veelbesproken-vinicius-laat-hem-met-rust','Mourinho neemt het op voor veelbesproken Vinícius: ''Laat hem met rust''','2026-12-14T06:40:54');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos-espi-hace-historia-en-real-madrid-con-5-goles-en-110-minutos-registro-no-se-veia-1927_347948_102.html','Carlos Espí hace historia en el Real Madrid con 5 goles en 110 minutos: un registro que no se veía desde 1927','2026-12-14T07:01:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavinga-reivindica-su-lugar-como-titular-ha-ganado-80-sus-duelos-en-tres-ultimos-partidos-madrid_347947_102.html','Camavinga reivindica su lugar como titular: ha ganado el 80% de sus duelos en los tres últimos partidos del Madrid','2026-12-14T07:01:23');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/14/bruno-guimaraes-vibra-com-gol-e-fim-de-jejum-do-arsenal-conseguimos-dar-resposta.ghtml','Bruno Guimarães vibra com gol e fim de jejum do Arsenal: "Conseguimos dar resposta"','2026-12-14T07:05:47');
 COMMIT;
