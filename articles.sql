@@ -19267,6 +19267,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-13T15:45:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T05:02:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T05:50:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T06:31:10');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T07:15:59');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48570,7 +48571,7 @@ INSERT INTO "posts" VALUES(1598,'🗞️ ماذا تقول الصحافة؟ | ه
 
 يرى أن مورينيو ذكي ويحاول ألّا تنشأ مشكلة خطيرة، لكن فينيسيوس سيجد صعوبة في فهم ما يفعله ديوماندي وما لا يفعله هو.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-14T07:02:41',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-14T07:02:41','12656470','2026-12-14T07:16:04');
 INSERT INTO "posts" VALUES(1599,'🗞️ ماذا تقول الصحافة؟ | غولر نجم خماسية أوساسونا
 
 أرقام المباراة تضعه في المقدمة، وبودكاست «آس» يرى فيها مباراة كبيرة وهدفًا لفينيسيوس يشبه التحفة.
