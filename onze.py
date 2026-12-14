@@ -23,7 +23,8 @@ JOUEURS_AR = {  # nom court arabe, donné à Claude dans threads.REGLES ; un nom
     "rodrygo": "رودريغو", "aurelien tchouameni": "تشواميني", "arda guler": "أردا غولر", "bernardo silva": "برناردو سيلفا",
     "vinicius junior": "فينيسيوس", "endrick": "إندريك", "kylian mbappe": "مبابي", "carlos espi": "إسبي", "brahim diaz": "إبراهيم دياز",
     "yan diomande": "ديوماندي", "thiago pitarch": "تياغو بيتارش",
-    # Castilla : effectif du club au 13 déc. (realmadrid.com), noms latins de Sofascore ; à revoir chaque été
+}
+CASTILLA_AR = {  # effectif du club au 13 déc. (realmadrid.com), noms latins de Sofascore ; à revoir chaque été
     "javi navarro": "نافارو", "ferran quetglas": "كيتغلاس", "diego arroyo": "أرويو", "ilya voloshyn": "فولوشين",
     "jesus fortea": "فورتيا", "diego aguado": "أغوادو", "mario rivas": "ريفاس", "joan martinez": "خوان مارتينيز",
     "oscar naasei": "ناسي", "lamini fati": "لاميني", "jorge cestero": "ثيستيرو", "hugo de llanos": "دي يانوس",
@@ -31,7 +32,9 @@ JOUEURS_AR = {  # nom court arabe, donné à Claude dans threads.REGLES ; un nom
     "alexis ciria": "ثيريا", "roberto martin": "روبرتو مارتين", "daniel mesonero": "ميسونيرو", "daniel yanez": "يانييز",
     "rachad fettal": "رشاد فتّال", "angel carvajal": "أنخيل كارفاخال",
 }
-NOMS_EFFECTIF = "، ".join(f"{latin.title()} = {ar}" for latin, ar in JOUEURS_AR.items())  # pour les consignes de rédaction
+# pour les consignes de rédaction ; les jeunes à part : jamais comptés parmi les absents d'une liste
+NOMS_EFFECTIF = " ; jeunes du Castilla : ".join("، ".join(f"{latin.title()} = {ar}" for latin, ar in d.items()) for d in (JOUEURS_AR, CASTILLA_AR))
+JOUEURS_AR |= CASTILLA_AR
 
 
 CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
@@ -82,7 +85,7 @@ def nom_ar(nom):
 def fotmob(debut):
     """(formation, [(nom, x, y, numéro)], adversaire, [(nom, numéro)] du banc) du Real si FotMob a la composition confirmée,
     sinon None. x : de son but (0) au but adverse (1) ; y : de la gauche (0) à la droite (1) du Real (Valverde arrière droit à
-    0,875 le 2 déc.). Numéros : config.json (cartes.numero)."""
+    0,875 le 2 déc.). Numéros : ceux du match, sinon config.json (cartes.numero)."""
     import fotmob as f
     match = f.match_du(debut)
     if not match:
@@ -98,8 +101,8 @@ def fotmob(debut):
     from calendrier import nom_arabe_claude
     adverse = next((lu[c].get("name") for c in ("homeTeam", "awayTeam") if lu.get(c) and lu[c] is not real), None)
     from cartes import numero
-    return (real.get("formation"), [(nom_ar(j["name"]), j["horizontalLayout"]["x"], j["horizontalLayout"]["y"], numero(j["name"])) for j in titulaires],
-            nom_arabe_claude(adverse) if adverse else "", [(nom_ar(j["name"]), numero(j["name"])) for j in real.get("subs") or []])
+    return (real.get("formation"), [(nom_ar(j["name"]), j["horizontalLayout"]["x"], j["horizontalLayout"]["y"], j.get("shirtNumber") or numero(j["name"])) for j in titulaires],
+            nom_arabe_claude(adverse) if adverse else "", [(nom_ar(j["name"]), j.get("shirtNumber") or numero(j["name"])) for j in real.get("subs") or []])
 
 
 def sofascore(debut):
@@ -123,11 +126,11 @@ def sofascore(debut):
     joueurs, i = [], 0
     for r, n in enumerate(lignes):
         for k in range(n):
-            nom = titulaires[i]["player"]["name"]
-            joueurs.append((nom_ar(nom), 0.1 + 0.77 * r / (len(lignes) - 1), 1 - (k + 0.5) / n, numero(nom)))
+            nom, num = titulaires[i]["player"]["name"], titulaires[i].get("jerseyNumber")
+            joueurs.append((nom_ar(nom), 0.1 + 0.77 * r / (len(lignes) - 1), 1 - (k + 0.5) / n, num or numero(nom)))
             i += 1
     adverse = evt["awayTeam" if evt["homeTeam"]["id"] == SOFA_EQUIPE else "homeTeam"]
-    return formation, joueurs, nom_arabe(adverse), [(nom_ar(j["player"]["name"]), numero(j["player"]["name"])) for j in real.get("players", []) if j.get("substitute")]
+    return formation, joueurs, nom_arabe(adverse), [(nom_ar(j["player"]["name"]), j.get("jerseyNumber") or numero(j["player"]["name"])) for j in real.get("players", []) if j.get("substitute")]
 
 
 def image(dossier=None, utc=None):

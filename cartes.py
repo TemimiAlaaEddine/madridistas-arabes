@@ -65,14 +65,17 @@ def meme_joueur(court, complet):
 
 
 def nom_complet(court):
-    """Nom complet de config.json « numeros_joueurs » d'un nom court du club, s'il n'y en a qu'un ; sinon le nom tel quel."""
-    trouves = [n for n in CONFIG.get("numeros_joueurs", {}) if meme_joueur(court, n)]
+    """Nom complet (config.json « numeros_joueurs », puis onze.JOUEURS_AR) d'un nom court du club, s'il n'y en a qu'un ;
+    sinon le nom tel quel."""
+    from onze import JOUEURS_AR
+    connus = {plat(n).strip(): n for n in CONFIG.get("numeros_joueurs", {})}
+    trouves = [n for n in ({k: k.title() for k in JOUEURS_AR} | connus).values() if meme_joueur(court, n)]
     return trouves[0] if len(trouves) == 1 else court
 
 
 def numero(nom):
-    """Numéro de config.json ; "" pour un joueur absent (jeune appelé pour la première fois : à ajouter à la main, sans quoi
-    la liste part sans carte)."""
+    """Numéro de config.json ; "" pour un joueur absent (jeune appelé pour la première fois) : sa place reste vide sur la
+    carte de la liste ; celle de la composition prend les numéros du match."""
     n = CONFIG.get("numeros_joueurs", {}).get(nom_complet(nom))
     if n is None:
         print(f"  ! cartes : numéro de « {nom} » absent de config.json (numeros_joueurs)")
@@ -379,7 +382,7 @@ def prochain_match(utc=None):
 def image_liste(lien, tweet, dossier):
     """PNG de la carte de la liste des convoqués (lien : la page de convocation du club), ou None : le texte part alors seul."""
     from commun import lire_page
-    from onze import nom_ar
+    from onze import JOUEURS_AR, nom_ar
     # page d'un journal (Marca, 8 déc.) : sans « Temas relacionados », la liste avalait le bas de la page (Florentino sur la carte)
     if "realmadrid.com/" not in lien or "/primer-equipo/convocatorias/" not in lien:
         return None
@@ -393,9 +396,9 @@ def image_liste(lien, tweet, dossier):
         postes = convocation(lire_page(lien))
         if sum(len(n) for _, n in postes) < 11:
             raise ValueError("liste illisible sur la page du club")
-        inconnus = [n for _, noms in postes for n in noms if numero(n) == ""]
-        if inconnus:  # seuls des joueurs connus (numéro dans config.json) vont sur la carte
-            raise ValueError(f"inconnus de numeros_joueurs : {', '.join(n[:40] for n in inconnus)}")
+        inconnus = [n for _, noms in postes for n in noms if plat(nom_complet(n)).strip() not in JOUEURS_AR]
+        if inconnus:  # seuls des joueurs connus vont sur la carte, avec ou sans numéro
+            raise ValueError(f"inconnus de onze.JOUEURS_AR : {', '.join(n[:40] for n in inconnus)}")
         lignes = [(ar, sorted(((numero(n), nom_ar(nom_complet(n))) for n in noms), key=lambda j: (j[0] == "", j[0] or 0)))
                   for ar, noms in postes]
         joueur = vedette([nom_complet(n) for _, noms in postes for n in noms])

@@ -36,7 +36,7 @@ def page(chemin):
             {"status": {"utcTime": "2026-12-06T15:15:00.000Z"}, "pageUrl": "/matches/athletic-vs-real"}]}}}}}
     return {"content": {"lineup": {"lineupType": type_compo[0], "homeTeam": {"id": 8650, "name": "Athletic Club", "starters": []},
                                    "awayTeam": {"id": 8633, "name": "Real Madrid", "formation": "4-2-3-1", "starters": titulaires,
-                                                "subs": [{"name": "Andriy Lunin"}, {"name": "Thiago Pitarch"}]}}}}
+                                                "subs": [{"name": "Andriy Lunin"}, {"name": "Thiago Pitarch"}, {"name": "Jesús Fortea", "shirtNumber": "32"}]}}}}
 
 
 vraie, fotmob.page = fotmob.page, page
@@ -46,7 +46,7 @@ try:
     type_compo[0] = "standard"
     formation, joueurs, adverse, banc = onze.fotmob(datetime(2026, 12, 6, 15, 15))
     assert formation == "4-2-3-1" and joueurs[1] == ("فالفيردي", .292, .875, 8) and joueurs[8][0] == "أردا غولر"
-    assert adverse == "أتلتيك بلباو" and banc == [("لونين", 13), ("تياغو بيتارش", 27)]  # numéros de config.json
+    assert adverse == "أتلتيك بلباو" and banc == [("لونين", 13), ("تياغو بيتارش", 27), ("فورتيا", "32")]  # numéro du match, sinon config.json
 finally:
     fotmob.page, calendrier.nom_arabe_claude = vraie, claude
 

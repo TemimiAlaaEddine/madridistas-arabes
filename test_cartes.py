@@ -83,10 +83,15 @@ try:
         commun.lire_page = lambda u: page.replace("<p>Temas relacionados</p>", " Real Madrid Florentino Pérez, operado de "
                                                   "una rotura del tendón de Aquiles. Comentarios © Unidad Editorial")
         assert cartes.image_liste(club, "", d) is None
-        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Joueur Inconnu")  # joueur sans numéro : pas de carte
+        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Joueur Inconnu")  # joueur inconnu : pas de carte
         assert cartes.image_liste(club, "", d) is None
     with tempfile.TemporaryDirectory() as d:
         commun.lire_page = lambda u: page
         assert cartes.image_liste(club, "", d).name == "liste-20261209T2000.png"
+    with tempfile.TemporaryDirectory() as d:  # jeunes du Castilla : sur la carte, sans numéro si on ne le connaît pas
+        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Fortea, D. Aguado, Mario Rivas")
+        cartes.rendre = lambda html, png: html
+        html = cartes.image_liste(club, "", d)
+        assert '<b class="titre"></b><span>فورتيا' in html and '<b class="titre"></b><span>أغوادو' in html and '33</b><span>ريفاس' in html
 finally:
     commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette = _lire, _prochain, _rendre, _entete, _vedette
