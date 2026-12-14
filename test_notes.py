@@ -1,4 +1,4 @@
-"""Tests des notes des joueurs (notes.py) : lecture des pages, contrôle du relevé, classement, un seul post par match."""
+"""Tests des notes des joueurs (notes.py) : lecture des pages, contrôle du relevé, ordre par poste, un seul post par match."""
 import json
 import sys
 import tempfile
@@ -22,15 +22,31 @@ assert n.valides({"كورتوا": 6, "مبابي": 7.5, "فالفيردي": 8, "
 assert n.oublies({}, "Marc Cucurella — 7.5. Bien\nCourtois: 6\n- Arda Güler (6,5) : oui\nMbappé marque (12e)\nMbappé: MH") == ["كورتوا", "كوكوريا", "أردا غولر"]
 assert (n.arrondi(8.25), n.arrondi(8.0), n.arrondi(7.75)) == ("8.3", "8", "7.8")
 
-# classement : moyenne, ex æquo sur une ligne, noté par un seul média écarté, désaccord le plus grand
+# moyenne, un joueur par ligne dans l'ordre des postes, noté par un seul média écarté, désaccord le plus grand
+EQUIPE = [["كورتوا"], ["فالفيردي", "روديغر", "هاوسن", "كاريراس"], ["أردا غولر", "بيلينغهام"], ["مبابي", "إندريك", "إسبي"]]
 MM = {"كورتوا": 7, "فالفيردي": 8.5, "روديغر": 7.5, "هاوسن": 8, "كاريراس": 8, "أردا غولر": 9.5, "بيلينغهام": 9, "مبابي": 9, "إندريك": 6.5}
 DC = {"كورتوا": 6, "فالفيردي": 7.5, "روديغر": 6.5, "هاوسن": 7, "كاريراس": 7.5, "أردا غولر": 7.5, "بيلينغهام": 7.5, "مبابي": 7.5}
-t = n.tweet("ريال مدريد 5-0 أوساسونا", "#الليغا", {"Managing Madrid": MM, "Defensa Central": DC})
-assert t.startswith("📊 تقييمات اللاعبين | ريال مدريد 5-0 أوساسونا\n\nأردا غولر الأعلى تقييمًا في الصحافة\n\n🥇 أردا غولر: 8.5\n🥈 بيلينغهام، مبابي: 8.3\n▪️ فالفيردي: 8\n"), t
+t = n.tweet("ريال مدريد 5-0 أوساسونا", "#الليغا", EQUIPE, {"Managing Madrid": MM, "Defensa Central": DC})
+assert t.startswith("📊 تقييمات اللاعبين | ريال مدريد 5-0 أوساسونا\n\nأردا غولر الأعلى تقييمًا في الصحافة\n\n▪️ كورتوا: 6.5\n\n▪️ فالفيردي: 8\n▪️ روديغر: 7\n▪️ هاوسن: 7.5\n▪️ كاريراس: 7.8\n\n▪️ أردا غولر: 8.5\n▪️ بيلينغهام: 8.3\n\n▪️ مبابي: 8.3\n\nأكبر"), t
 assert "إندريك" not in t and "أكبر خلاف حول أردا غولر: 9.5 في مانيجينغ مدريد و7.5 في" in t and t.endswith("#الليغا")
-seul = n.tweet("X", "#x", {"Managing Madrid": MM})
+seul = n.tweet("X", "#x", EQUIPE, {"Managing Madrid": MM})
 assert "إندريك: 6.5" in seul and "الأعلى تقييمًا في مانيجينغ مدريد" in seul and "خلاف" not in seul, seul
-assert n.tweet("X", "#x", {"Managing Madrid": {"مبابي": 9}}) is None, "relevé incomplet"
+assert n.tweet("X", "#x", EQUIPE, {"Managing Madrid": {"مبابي": 9}}) is None, "relevé incomplet"
+
+# poste tenu dans le match (Sofascore), titulaires puis remplaçants dans chaque ligne
+import match
+_vrais = (calendrier.evenement, match.sofascore)
+_j = lambda nom, poste: {"player": {"name": nom}, "position": poste}
+calendrier.evenement = lambda debut: {"id": 1, "status": {"type": "finished"}, "homeTeam": {"id": calendrier.SOFA_EQUIPE, "name": "Real Madrid"},
+                                      "awayTeam": {"id": 9, "name": "X", "fieldTranslations": {"nameTranslation": {"ar": "إكس"}}},
+                                      "homeScore": {"current": 2}, "awayScore": {"current": 1}}
+match.sofascore = lambda chemin: {"home": {"players": [_j("Thibaut Courtois", "G"), _j("Federico Valverde", "D"), _j("Arda Güler", "M"),
+                                                       _j("Kylian Mbappé", "F"), _j("Ferland Mendy", "D")]}}
+try:
+    titre, _, lignes = n.entete("2026-12-17T20:00:00")
+    assert titre == "ريال مدريد 2-1 إكس" and lignes == [["كورتوا"], ["فالفيردي", "ميندي"], ["أردا غولر"], ["مبابي"]], lignes
+finally:
+    calendrier.evenement, match.sofascore = _vrais
 
 # un seul post, le lendemain à partir de 6 h ; Marca arrivé avant le coup d'envoi compte, un article du match d'avant non
 vrais = (calendrier.dernier_coup_envoi, n.relever, n.entete, n.maintenant)
@@ -38,7 +54,7 @@ try:
     with tempfile.TemporaryDirectory() as d:
         con = g.connexion(Path(d) / "t.db")
         calendrier.dernier_coup_envoi = lambda utc=None: datetime(2026, 12, 17, 20)
-        n.entete = lambda debut: ("X 0-1 ريال مدريد", "#x")
+        n.entete = lambda debut: ("X 0-1 ريال مدريد", "#x", EQUIPE)
         for quand, lien, media in ((datetime(2026, 12, 16, 9), "vieux", "Marca"), (datetime(2026, 12, 17, 19, 20), "marca", "Marca - Real Madrid"),
                                    (datetime(2026, 12, 18, 3), "mm", "Managing Madrid")):
             n.maintenant = lambda quand=quand: quand

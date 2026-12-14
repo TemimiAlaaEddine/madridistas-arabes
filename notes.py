@@ -1,6 +1,6 @@
 """Notes des joueurs après un match (14 déc.) : un type à part, rattaché au match et non à son heure d'arrivée (le « uno a uno » de
 Marca est mis en ligne avant le coup d'envoi puis rempli). Les articles attendent le lendemain 6 h (Madrid) ; Claude relève les
-notes sur 10, le code fait la moyenne des médias et écrit le classement « 📊 تقييمات اللاعبين »."""
+notes sur 10, le code fait la moyenne des médias et écrit « 📊 تقييمات اللاعبين », un joueur par ligne, du gardien à l'attaquant."""
 import html
 import json
 import re
@@ -105,24 +105,27 @@ def arrondi(n):
     return f"{int(n * 10 + 0.5) / 10:g}"
 
 
-def tweet(match, tags, releve):
-    """Classement des joueurs par moyenne des médias. Un joueur noté par un seul média n'y est pas, sauf s'il n'y a qu'un média."""
+def tweet(match, tags, lignes_equipe, releve):
+    """Moyenne des médias, un joueur par ligne dans l'ordre de `lignes_equipe` (entete), une ligne vide entre gardien, défense,
+    milieu et attaque (choix de l'utilisateur, 14 déc., à la place d'un classement). Un joueur noté par un seul média n'y est pas, sauf s'il n'y a qu'un média."""
     ar = {m: CONFIG.get("noms_ar", {}).get(m, m) for m in releve}
     par_joueur = {}
     for media, notes in releve.items():
         for nom, n in notes.items():
             par_joueur.setdefault(nom, {})[media] = n
     par_joueur = {j: n for j, n in par_joueur.items() if len(n) >= min(2, len(releve))}
-    if len(par_joueur) < 8:  # relevé incomplet : pas un classement de l'équipe
+    if len(par_joueur) < 8:  # relevé incomplet : pas les notes de l'équipe
         return None
     moyenne = {j: sum(n.values()) / len(n) for j, n in par_joueur.items()}
-    rangs = {}
-    for j in sorted(moyenne, key=moyenne.get, reverse=True):
-        rangs.setdefault(arrondi(moyenne[j]), []).append(j)
-    premiers = next(iter(rangs.values()))
+    if absents := par_joueur.keys() - {j for ligne in lignes_equipe for j in ligne}:
+        raise ValueError(f"joueurs notés absents de la composition : {', '.join(absents)}")
+    haute = arrondi(max(moyenne.values()))
+    premiers = [j for ligne in lignes_equipe for j in ligne if j in moyenne and arrondi(moyenne[j]) == haute]
     lignes = [f"📊 تقييمات اللاعبين | {match}", "",
-              f"{' و'.join(premiers)} الأعلى تقييمًا في {'الصحافة' if len(releve) > 1 else next(iter(ar.values()))}", ""]
-    lignes += [f"{('🥇', '🥈')[i] if i < 2 else '▪️'} {'، '.join(js)}: {n}" for i, (n, js) in enumerate(rangs.items())]
+              f"{' و'.join(premiers)} الأعلى تقييمًا في {'الصحافة' if len(releve) > 1 else next(iter(ar.values()))}"]
+    for ligne in lignes_equipe:
+        if notes_ligne := [f"▪️ {j}: {arrondi(moyenne[j])}" for j in ligne if j in moyenne]:
+            lignes += ["", *notes_ligne]
     j = max(par_joueur, key=lambda j: (max(par_joueur[j].values()) - min(par_joueur[j].values()), moyenne[j]))
     haut, bas = max(par_joueur[j], key=par_joueur[j].get), min(par_joueur[j], key=par_joueur[j].get)
     if par_joueur[j][haut] - par_joueur[j][bas] >= ECART:
@@ -131,13 +134,19 @@ def tweet(match, tags, releve):
 
 
 def entete(debut):
-    """(« ريال مدريد 5-0 أوساسونا », hashtags) du match fini, lus sur Sofascore."""
-    from calendrier import evenement, hashtags_match, nom_arabe
+    """(« ريال مدريد 5-0 أوساسونا », hashtags, [gardiens, défenseurs, milieux, attaquants]) du match fini, lus sur Sofascore.
+    Poste tenu dans ce match (Valverde arrière droit), titulaires d'abord dans chaque ligne."""
+    from calendrier import SOFA_EQUIPE, evenement, hashtags_match, nom_arabe
+    from match import sofascore
     e = evenement(debut)
     if not e or e["status"].get("type") != "finished":
         raise ValueError("match introuvable ou pas fini sur Sofascore")
     dom, ext = nom_arabe(e["homeTeam"]), nom_arabe(e["awayTeam"])
-    return f"{dom} {e['homeScore']['current']}-{e['awayScore']['current']} {ext}", hashtags_match(e, dom, ext)
+    # joueurs : donnés dans l'ordre de la formation, remplaçants à la fin
+    joueurs = sofascore(f"event/{e['id']}/lineups")["home" if e["homeTeam"]["id"] == SOFA_EQUIPE else "away"]["players"]
+    return f"{dom} {e['homeScore']['current']}-{e['awayScore']['current']} {ext}", hashtags_match(e, dom, ext), [
+        [JOUEURS_AR[nom] for j in joueurs if j.get("position") == poste and (nom := plat(j["player"]["name"]).strip()) in JOUEURS_AR]
+        for poste in "GDMF"]
 
 
 def publier(con, utc=None):
