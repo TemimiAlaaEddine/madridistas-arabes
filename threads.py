@@ -555,7 +555,10 @@ nos propres tweets, liste plus bas.
 Un seul tweet long en arabe (X Premium) :
 - Début : « 📎 على هامش اليوم | » suivi de la date en arabe (ex. 17 نوفمبر), puis une ligne vide.
 - Puis une ligne par nouvelle, séparées par une ligne vide : « ▪️ » puis le fait en une phrase courte, et la source entre parenthèses
-  en fin de ligne : (ماركا) ; sans source pour une déclaration. Toutes les nouvelles de la liste, un même fait une seule fois.
+  en fin de ligne : (ماركا). Toutes les nouvelles de la liste, un même fait une seule fois.
+- Sans source, même si le tweet de la liste en donne une : une déclaration, et un fait public que tout supporter peut vérifier sans ce
+  média (score, classement, calendrier, buteurs, cartons et suspensions qui en découlent, minutes, remplacements, compositions).
+  La source reste pour ce qu'un média a révélé, calculé ou jugé (blessure, rumeur, coulisse, statistique avancée, avis) et en cas de doute.
 - Dernière ligne : « #ريال_مدريد ».
 Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent de la liste.
 Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]

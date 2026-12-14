@@ -24,7 +24,7 @@ Vérifie chaque point :
 2. Attribution : la source d'origine est nommée en ligne 1 (« étiquette | source | accroche » : journal, et auteur pour une opinion) ;
    une opinion est présentée comme celle de son auteur. Choix du propriétaire, jamais à signaler : pas de source pour une composition
    officielle (📋), la liste des convoqués (📝), une déclaration publique avant ou après un match (🗣️), une conférence de presse (🎙️),
-   ni pour un score, des minutes, des remplacements ou le calendrier ; une interview hors match (🎤) garde la source.
+   ni pour un score, des minutes, des remplacements, le calendrier, le classement ou les cartons ; une interview hors match (🎤) garde la source.
 3. Rumeur : un transfert non confirmé est présenté comme tel (intérêt, contacts), jamais comme conclu. Juge d'après ce que disait
    l'article à la date de publication : ce que le journal rapporte comme bouclé, attribué à ce journal, n'est pas un écart.
 4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune).
