@@ -325,7 +325,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
-INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',5,80468,26370);
+INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',7,116147,29772);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -351,8 +351,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',23,46,98819,198281,8504,8.88137900000000146e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',5,10,26770,102223,55488,0.966469);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',24,48,103987,206659,8719,9.24320700000000106e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',6,12,39523,111599,58675,1.0371223);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16892,6 +16892,11 @@ INSERT INTO "articles" VALUES(1606,'2026-12-14T09:08:45','actus','جيه جيه 
 وبحسب الموقع، فقد أنهى ريال مدريد والمسؤولون الإنجليز الاتفاق على الجوهر، ولم يبقَ سوى الضوء الأخضر الإداري من الهيئة الدولية. وينتظر اللاعب عقد من ثلاث سنوات، وقد يظهر مع كاستيا فور فتح باب التسجيلات في يناير.
 
 ويقيم غابرييل منذ فترة في منطقة مدريد، موزعًا وقته بين حصص التدريب في بوادييا ديل مونتي. وزار فالديبيباس للمرة الأولى للقاء مسؤولي النادي، في خطوة تقرّبه من حلمه بارتداء القميص الأبيض.','Allan Brevi','آلان بريفي','Foot Mercato','fr','https://www.footmercato.net/a1897767523203437402-real-madrid-la-story-remarquee-de-jj-gabriel-au-bernabeu','Real Madrid : la story remarquée de JJ Gabriel au Bernabéu','info','[]','','','','أنهى ريال مدريد الاتفاق مع يونايتد على ضم غابرييل ويبقى الضوء الأخضر من الفيفا','[{"valeur": "16", "libelle": "عامًا عمر اللاعب"}, {"valeur": "3", "libelle": "سنوات مدة العقد"}]','{"fr": "JJ Gabriel au Bernabéu, en attendant le feu vert de la FIFA", "en": "JJ Gabriel spotted at the Bernabéu awaiting FIFA approval", "resume_fr": "Le jeune Anglais JJ Gabriel, 16 ans, a posté une story depuis le Bernabéu lors de Real Madrid-Osasuna. Son transfert de Manchester United attend l''aval de la FIFA pour les mineurs. Un contrat de trois ans l''attend, avec un possible passage par le Castilla en janvier.", "resume_en": "English teenager JJ Gabriel, 16, posted an Instagram story from the Bernabéu during Real Madrid''s win over Osasuna. His move from Manchester United awaits FIFA approval for minors. A three-year contract awaits, with a possible Castilla appearance in January."}','https://assets-fr.imgfoot.com/media/cache/1200x675/jj-gabriel-2627-2.jpg','[]');
+INSERT INTO "articles" VALUES(1607,'2026-12-14T11:15:30','actus','ألكاراز من ساو باولو: برشلونة أقوى الآن، لكن أملي في ريال مدريد باقٍ','نجم التنس الإسباني، المشجع المعروف للملكي، يعلّق على الفارق مع برشلونة بعد مباراة استعراضية في البرازيل. ويقول إن أمله في رؤية ريال مدريد يفوز بكل شيء لم يتغير.','قال نجم التنس الإسباني كارلوس ألكاراز، المصنف الثالث عالميًا، إنه ما زال يأمل أن يفوز ريال مدريد بكل شيء، رغم تقدم برشلونة في صدارة الليغا، بحسب «كادينا سير». جاء ذلك في مؤتمر صحفي عقده السبت في ساو باولو، بعد فوزه 6-4 و6-4 على البرازيلي غوتو ميغيل في مباراة استعراضية أقيمت على ملعب بالميراس.
+
+وأوضح ألكاراز، المعروف بشغفه بالنادي الملكي، أن ريال مدريد فاز بآخر كلاسيكو، لكنه رأى أن برشلونة هو الأفضل حاليًا لأنه قوي ويحقق نتائج جيدة. وأضاف أنه يحاول تشجيع الميرينغي بكل ما يستطيع، وأنه يحتفظ دائمًا بالأمل في أن يحقق الفريق كل الألقاب.
+
+ويحتل ريال مدريد المركز الثاني في الليغا بفارق ثماني نقاط عن برشلونة المتصدر، بينما يتصدر دوري الأبطال وحده بعد فوزه في كل مباريات المرحلة الأولى. ويسافر الفريق إلى أفيلا الخميس لخوض دور الـ32 من كأس الملك عند التاسعة مساءً، ثم يواجه ديبورتيفو لاكورونيا في ريازور الأحد 20 ديسمبر في الساعة نفسها.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','info','[]','','','','ألكاراز يقول إن برشلونة أقوى حاليًا، لكنه يحتفظ بالأمل في أن يفوز ريال مدريد بكل شيء','[]','{"fr": "Alcaraz : « J''espère toujours que le Real Madrid gagnera tout »", "en": "Alcaraz: \"I always hope Real Madrid will win everything\"", "resume_fr": "Depuis São Paulo, après une exhibition remportée face à Guto Miguel, Carlos Alcaraz a reconnu que le Barça est au-dessus pour l''instant en Liga, tout en gardant l''espoir que le Real Madrid gagne tout. Le Real est deuxième, à huit points du Barça, et joue jeudi à Ávila en Coupe du Roi.", "resume_en": "In São Paulo, after winning an exhibition against Guto Miguel, Carlos Alcaraz admitted Barça are above Madrid right now in La Liga, but said he still hopes Real Madrid will win everything. Madrid are second, eight points behind, and play at Ávila on Thursday in the Copa del Rey."}','https://cadenaser.com/resizer/v2/XTJWZ7566FAMNHVIROF72AT2MQ.jpg?auth=0f30842ce63f2c3251123a6174613d32ed3359c993df1cfab40975c5b2fc3a4c&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html','2026-12-13T23:11:03','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html", "titre": "Un partido redondo del Real Madrid", "resume": "La opinión de José Vicente Hernáez  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html", "auteur": "JOSÉ VICENTE HERNÁEZ", "texte_flux": "La opinión de José Vicente Hernáez  Leer", "rubriques": ["Real Madrid"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/14/17972029452310.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-13T23:02:36", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -19025,6 +19030,7 @@ INSERT INTO "decisions" VALUES(2016,'2026-12-14T11:01:48','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2017,'2026-12-14T11:01:48','POST_MATCH_24H','https://www.vi.nl/nieuws/dit-is-te-lezen-in-het-vi-kerstnummer-2026','Voetbal International','Dit is te lezen in het VI Kerstnummer 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2018,'2026-12-14T11:01:48','POST_MATCH_24H','https://as.com/futbol/primera/el-lamento-de-gimenez-quinta-amarilla-y-baja-ante-el-real-madrid-f202612-n/','AS','El lamento de Giménez: quinta amarilla y baja ante el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2019,'2026-12-14T11:01:48','POST_MATCH_24H','https://cadenaser.com/comunitat-valenciana/2026/12/14/un-30-en-la-pista-maldita-para-generar-tranquilidad-antes-de-una-semana-tremenda-radio-valencia/','Cadena SER','Un +30 en la pista maldita para generar tranquilidad antes de una semana tremenda',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2020,'2026-12-14T11:20:58','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Cadena SER','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21596,6 +21602,7 @@ INSERT INTO "page_facebook" VALUES(1595,'2026-12-14T00:31:58','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1604,'2026-12-14T11:04:55','1443899325477551_122123003469544862');
 INSERT INTO "page_facebook" VALUES(1605,'2026-12-14T11:05:07','1443899325477551_122123003577544862');
 INSERT INTO "page_facebook" VALUES(1606,'2026-12-14T11:05:17','1443899325477551_122123003721544862');
+INSERT INTO "page_facebook" VALUES(1607,'2026-12-14T11:21:27','1443899325477551_122123007597544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -48781,6 +48788,15 @@ INSERT INTO "posts" VALUES(1606,'🔄 ميركاتو | فوت ميركاتو | �
 يقيم غابرييل في منطقة مدريد بين حصص التدريب في بوادييا ديل مونتي، وزار فالديبيباس للمرة الأولى للقاء مسؤولي النادي.
 
 #جيه_جيه_غابرييل #ريال_مدريد',NULL,'regroupé','2026-12-14T11:04:38','regroupé','2026-12-14T11:04:44');
+INSERT INTO "posts" VALUES(1607,'📰 خبر | كادينا سير | ألكاراز: «أملي دائمًا أن يفوز ريال مدريد بكل شيء»
+
+نجم التنس الإسباني تحدث من ساو باولو عن الفارق مع برشلونة، بعد فوزه في مباراة استعراضية على البرازيلي غوتو ميغيل.
+
+قال ألكاراز إن ريال مدريد فاز بآخر كلاسيكو، لكن برشلونة هو الأفضل حاليًا لأنه قوي ويحقق نتائج جيدة، وإنه يحاول تشجيع الملكي بكل ما يستطيع.
+
+يحتل الملكي المركز الثاني في الليغا بفارق ثماني نقاط عن برشلونة، ويتصدر دوري الأبطال وحده. يسافر الخميس إلى أفيلا في كأس الملك، ثم يواجه ديبورتيفو في ريازور الأحد 20 ديسمبر.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-14T11:21:23','regroupé','2026-12-14T11:21:23');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -48989,6 +49005,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T11:03:59',0.01,1797264000,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:37',0.04,1797264000,0.38,1797688800,0.0908313);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:45',0.04,1797264000,0.38,1797688800,1.68158000000000022e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:47',0.04,1797264000,0.38,1797688800,0.0184642);
+INSERT INTO "quota_claude" VALUES('2026-12-14T11:20:58',0.05,1797264000,0.38,1797688800,0.0361828);
+INSERT INTO "quota_claude" VALUES('2026-12-14T11:21:23',0.05,1797264000,0.38,1797688800,0.0706533);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53337,4 +53355,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/14/
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2360511246449594329-real-madrid-jose-mourinho-met-un-enorme-stop-aux-rumeurs-de-depart-autour-de-thiago-pitarch','Real Madrid : José Mourinho met un énorme stop aux rumeurs de départ autour de Thiago Pitarch','2026-12-14T11:03:59');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8475781746228359448-real-madrid-ferland-mendy-a-fait-son-grand-retour-apres-225-jours','Real Madrid : Ferland Mendy a fait son grand retour après 225 jours','2026-12-14T11:04:38');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1897767523203437402-real-madrid-la-story-remarquee-de-jj-gabriel-au-bernabeu','Real Madrid : la story remarquée de JJ Gabriel au Bernabéu','2026-12-14T11:04:38');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/alcaraz-no-tira-la-toalla-por-el-real-madrid-en-laliga-pese-al-liderato-del-barca-siempre-tengo-la-esperanza-de-que-ganara-todo-cadena-ser/','Alcaraz no tira la toalla por el Real Madrid en LaLiga pese al liderato del Barça: "Siempre tengo la esperanza de que ganará todo"','2026-12-14T11:21:23');
 COMMIT;
