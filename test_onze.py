@@ -71,6 +71,9 @@ assert onze.onze_complet(onze_ok.replace("كورتوا", "خافي نافارو"
 assert all(onze.onze_complet(onze_ok.replace("غولر", n)) for n in ("رشاد فتّال", "رشاد فتال", "رشاد", "ترينت ألكسندر-أرنولد"))  # avec ou sans chadda
 assert not onze.onze_complet(onze_ok.replace("غولر", "مارتينيز"))  # Joan ou Sergio ? la carte tranche
 assert len(set(onze.JOUEURS_AR.values())) == len(onze.JOUEURS_AR) and all(f"{l.title()} = {a}" in threads.REGLES for l, a in onze.JOUEURS_AR.items())
+juvenil = onze_ok.replace("بيلينغهام", "جاكوبو أورتيغا")
+assert onze.onze_complet(juvenil, club=True) and not onze.onze_complet(juvenil)  # inconnu : le club fait foi, pas un média
+assert not onze.onze_complet(onze_ok.replace("، بيلينغهام", ""), club=True) and not onze.onze_complet(onze_ok.replace("بيلينغهام", "مبابي"), club=True)
 assert not onze.onze_complet(onze_ok.replace("\n\n#", "\n▪️ البدلاء: لونين، ميليتاو\n\n#"))  # remplaçants mêlés
 assert onze.CONFIRME.search("Es oficial: Mourinho pone") and onze.CONFIRME.search("CONFIRMED lineups") and not onze.CONFIRME.search("Posible once")
 

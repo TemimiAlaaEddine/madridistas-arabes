@@ -41,18 +41,24 @@ JOUEURS_AR |= CASTILLA_AR
 CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
 
 
+def noms_des_postes(tweet):
+    """Noms écrits dans les lignes « ▪️ poste: nom، nom » (sauf les absents)."""
+    return [n.strip() for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l for n in l.split(":", 1)[1].split("،")]
+
+
 def reconnus(tweet):
     """Joueurs des lignes « ▪️ poste: nom، nom » (sauf les absents), graphie de JOUEURS_AR ; [] si un nom n'est pas sûr."""
     mots = lambda nom: set(re.findall(r"\w+", re.sub("[\u064b-\u0652]", "", nom)))  # noqa: E731 - sans voyelles ni chadda (« فتّال »)
-    noms = [mots(n) for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l for n in l.split(":", 1)[1].split("،")]
+    noms = [mots(n) for n in noms_des_postes(tweet)]
     # « ألفارو كاريراس » pour « كاريراس », « برناردو » pour « برناردو سيلفا » : reconnu si un seul joueur correspond
     trouves = [[j for j in JOUEURS_AR.values() if n and (mots(j) <= n or n <= mots(j))] for n in noms]
     return [t[0] for t in trouves] if all(len(t) == 1 for t in trouves) else []
 
 
-def onze_complet(tweet):
-    """Le tweet donne-t-il 11 titulaires différents, tous de l'effectif ?"""
-    noms = reconnus(tweet)
+def onze_complet(tweet, club=False):
+    """Le tweet donne-t-il 11 titulaires différents ? Les noms du club font foi, même un jeune inconnu ; ceux d'un média doivent
+    être de l'effectif."""
+    noms = [n for n in noms_des_postes(tweet) if n] if club else reconnus(tweet)
     return len(noms) == 11 == len(set(noms))
 
 

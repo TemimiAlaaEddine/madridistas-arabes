@@ -895,6 +895,17 @@ with tempfile.TemporaryDirectory() as tmp:
         t.vers_typefully(con, {}, Path(tmp))
         t.vers_typefully(con, {}, Path(tmp))
         assert posts_onze()[1:] == [{"text": "📋 تشكيلة ريال مدريد على أرض الملعب أمام أوساسونا", "media_ids": ["onze-x.png"]}], posts_onze()
+        # titulaire inconnu : annoncé par le club, le texte part sans attendre la carte ; par un média, il attend
+        _onze.image = lambda *a, **k: None
+        inconnu = onze_t.replace("أردا غولر", "جاكوبو أورتيغا")
+        for lien, attendu in (("https://defensacentral.com/once-3", []), ("https://www.realmadrid.com/es-ES/noticias/futbol/once-inicial-3", [{"text": inconnu}])):
+            con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
+            con.commit()
+            g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن", "tweet": inconnu}],
+                          [{"lien": lien, "titre": "Es oficial: el once", "auteur": "", "source": "X", "pays": "es", "type": "info"}], db)
+            appels[:] = []
+            t.vers_typefully(con, {}, Path(tmp))
+            assert posts_onze() == attendu, (lien, posts_onze())
         # un média hors de la fenêtre d'avant-match : pas de texte sûr, il attend
         con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
         con.commit()

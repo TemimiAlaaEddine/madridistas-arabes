@@ -1161,9 +1161,10 @@ def vers_typefully(con, couvertures, dossier_couv):
         carte = None
         if est_onze(tweet) and not motifs:  # composition officielle (une par match, controler_post)
             import onze
-            # les 11 noms partent tout de suite, la carte suit en 2e post (carte_onze, choix du 13 déc.) ; un média doit annoncer
-            # le onze comme officiel, dans les 80 min avant le match. Sinon (nom inconnu, onze incomplet) : titre et carte ensemble
-            sur = onze.onze_complet(tweet) and (est_officiel(t) or (onze.CONFIRME.search(t["titre_original"] or "") and onze.prochain()))
+            # les 11 noms partent tout de suite, la carte suit en 2e post (carte_onze, choix du 13 déc.). Le club fait foi ; un média
+            # doit annoncer le onze comme officiel, dans les 80 min avant le match, avec des noms connus. Sinon : titre et carte ensemble
+            club = est_officiel(t)
+            sur = onze.onze_complet(tweet, club) and (club or (onze.CONFIRME.search(t["titre_original"] or "") and onze.prochain()))
             if not sur:
                 print(f"  composition : article {t['article_id']} sans 11 noms sûrs, il attend la carte")
                 carte = onze.image(dossier_couv)
