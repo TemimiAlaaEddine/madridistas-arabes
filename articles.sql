@@ -326,7 +326,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
 INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
 INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
-INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',1,13748,201);
+INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -352,8 +352,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',27,54,119491,232431,9228,1.03406110000000017e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',8,16,65029,128679,59396,1.11521090000000011e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',28,56,124659,240987,9391,1.0704359);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',9,18,77782,138074,59552,1.1556302);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19039,6 +19039,7 @@ INSERT INTO "decisions" VALUES(2022,'2026-12-14T11:55:49','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2023,'2026-12-14T11:55:49','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/mourinho-dice-basta-hora-dejar-paz-vinicius-20261214124616-nt.html','ABC','Mourinho dice basta: «Es hora de dejar en paz a Vinicius»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2024,'2026-12-14T12:01:32','POST_MATCH_24H','https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html','Marca','"Mourinho está refundando el Real Madrid"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'discours unique mourinho','20111');
 INSERT INTO "decisions" VALUES(2025,'2026-12-14T12:01:32','POST_MATCH_24H','https://www.footmercato.net/a4432765621361997402-real-madrid-vinicius-jr-repond-a-yan-diomande','Foot Mercato','Real Madrid : Vinicius Jr répond à Yan Diomandé','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,'vinicius sur le banc','11021');
+INSERT INTO "decisions" VALUES(2026,'2026-12-14T12:10:57','POST_MATCH_24H','https://www.relevo.com/futbol/maniatan-a-radu-en-vigo-y-la-lista-de-futbolistas-robados-no-para-de-crecer.html','Relevo','Maniatan a Radu en Vigo y la lista de futbolistas robados no para de crecer','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : سرقة منزل حارس سيلتا؛ خبر عن نادٍ آخر، وذكر ميليتاو عابر','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49022,6 +49023,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T11:40:56',0.06,1797264000,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:49',0.06,1797264000,0.38,1797688800,0.0375908);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:55',0.06,1797264000,0.38,1797688800,0.0386213);
 INSERT INTO "quota_claude" VALUES('2026-12-14T12:01:32',0.06,1797264000,0.38,1797688800,0.0368428);
+INSERT INTO "quota_claude" VALUES('2026-12-14T12:10:57',0.07,1797264000,0.38,1797688800,0.0363748);
+INSERT INTO "quota_claude" VALUES('2026-12-14T12:11:03',0.07,1797264000,0.39,1797688800,4.04193000000000052e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53376,4 +53379,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-dice-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/se-viraliza-la-manera-en-la-que-mourinho-hace-senas-a-brahim-para-decirle-que-se-prepare-para-entrar-al-campo-f202612-v/','Se viraliza la manera en la que Mourinho hace señas a Brahim para decirle que se prepare para entrar al campo','2026-12-14T11:55:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html','"Mourinho está refundando el Real Madrid"','2026-12-14T12:01:32');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4432765621361997402-real-madrid-vinicius-jr-repond-a-yan-diomande','Real Madrid : Vinicius Jr répond à Yan Diomandé','2026-12-14T12:01:32');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/maniatan-a-radu-en-vigo-y-la-lista-de-futbolistas-robados-no-para-de-crecer.html','Maniatan a Radu en Vigo y la lista de futbolistas robados no para de crecer','2026-12-14T12:11:03');
 COMMIT;
