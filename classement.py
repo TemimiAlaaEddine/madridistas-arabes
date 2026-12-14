@@ -5,16 +5,18 @@ python classement.py               : trios des jours pas encore classés (veille
 python classement.py 2026-12-07 B A C : enregistre le classement du jour, du préféré au moins aimé
 """
 import json
+import re
 import sqlite3
 import sys
 from datetime import date, datetime, timedelta
 from itertools import combinations
 
 from commun import BASE
-from selection import NOTES_MATCH, connexion_decisions
+from selection import connexion_decisions
 
 FICHIER = BASE / "classements.json"
 DEBUT, JOURS = date(2026, 12, 7), 14
+NOTES_MATCH = re.compile(r"(?i)uno (a|por) uno|aprobados y suspensos|player ratings|\bratings\b|\bnotas\b|\bnotes\b|pagelle|calificaciones")  # comptées comme opinions jusqu'au 14 déc.
 
 
 def lire():

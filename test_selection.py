@@ -139,7 +139,7 @@ r = s.rapport(con)
 assert "observation" in r and "REVIEW  AS | U (notes du tri absentes ou invalides)" in r, r
 print("OK rapport")
 
-# plan des opinions (observation, 3 déc.) : heures fixes selon le mode, les mieux notées d'abord, notes de match groupées
+# plan des opinions (observation, 3 déc.) : heures fixes selon le mode, les mieux notées d'abord
 assert s.score_valide({"score": "12"}) == 10 and s.score_valide({}) is None
 assert s.pas_creneau(cal.SEMAINE, None) == 3 and s.pas_creneau(cal.PRE, None) == 2 and s.pas_creneau(cal.LIVE, None) is None
 assert s.pas_creneau(cal.POST, timedelta(hours=4)) == 1 and s.pas_creneau(cal.POST, timedelta(hours=8)) == 2
@@ -178,8 +178,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert [it["lien"] for it in s.choisies(cp, "2026-11-30 09h (3 h)")] == ["a", "d"], "articles entiers, à rédiger"
         # seul un groupe du plan porte « groupe » : la rédaction ne fusionne que lui (6 déc.)
         cp.execute("INSERT INTO plan_opinions (lien, creneau, etat) VALUES ('g1', 'k', 'groupe'), ('g2', 'k', 'groupe'), ('s1', 'k', 'choisie')")
-        s.mettre_en_attente(cp, [op("g1", 7, "Notas del Athletic-Madrid"), op("g2", 7, "Uno a uno"), op("s1", 7)])
-        assert [(it["lien"], it.get("groupe")) for it in s.choisies(cp, "k")] == [("g1", "notes"), ("g2", "notes"), ("s1", None)]
+        s.mettre_en_attente(cp, [op("g1", 7), op("g2", 7), op("s1", 7)])
+        assert [(it["lien"], it.get("groupe")) for it in s.choisies(cp, "k")] == [("g1", ""), ("g2", ""), ("s1", None)]
         assert {l for (l,) in cp.execute("SELECT lien FROM attente_opinions")} == {"b", "c"}, "les choisies quittent l'attente"
         # page refusée : la choisie « a » revient en attente, reprise au passage suivant sans heure fixe, une seule fois
         s.mettre_en_attente(cp, [op("a", 8)])
@@ -188,11 +188,13 @@ with tempfile.TemporaryDirectory() as tmp:
         assert s.planifier(cp, datetime(2026, 11, 30, 10, 30), autres=10, quota=reserve + 15) is None, "une seule fois par heure fixe"
         assert s.planifier(cp, datetime(2026, 11, 30, 4), autres=10, quota=reserve + 15) is None, "5 h à Madrid : la nuit"
         assert s.planifier(cp, datetime(2026, 12, 2, 20, 30), autres=0, quota=reserve + 15) is None, "rien pendant le match"
-        # après-match : l'opinion du match (3 déc.) et l'avant-papier expirent, les notes de match attendent ~2 h après la fin
+        # après-match : l'opinion du match (3 déc.) et l'avant-papier expirent ; les notes des joueurs sont à part (notes.py)
         s.noter(cp, [op("pre", 9)], [], cal.PRE)
         s.noter(cp, [op("live", 7)], [], cal.LIVE)
-        s.noter(cp, [op("n1", 5, "Player Ratings: Real Sociedad 0-4 Real Madrid"), op("n2", 4, "Uno por uno del Real Madrid")], [], cal.POST)
-        s.mettre_en_attente(cp, [op(l, 0) for l in ("pre", "live", "n1", "n2")])
+        s.noter(cp, [op("n1", 5)], [], cal.POST)
+        s.mettre_en_attente(cp, [op(l, 0) for l in ("pre", "live", "n1")])
+        _note = lambda lien, source: {**op(lien, None), "source": source, "type": "notes"}
+        assert s.noter(cp, [_note("m", "Marca - Real Madrid"), _note("as", "AS")], [], cal.LIVE) == {"m": "PUBLISH", "as": "IGNORE"}, "même en match"
         import threads as _th
         assert _th.opinions_retenues(datetime(2026, 12, 2, 21)) and not _th.opinions_retenues(datetime(2026, 12, 2, 16)), "match"
         assert not _th.opinions_retenues(datetime(2026, 12, 2, 22, 40)), "soir du match : opinions jusqu'à minuit (5 déc.)"
@@ -235,8 +237,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert s.planifier(cp, datetime(2026, 12, 3, 5, 10), autres=0, quota=reserve + 100) == "2026-12-03 06h (2 h)", "première à 6 h"
         etats = dict(cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien IN ('pre', 'live', 'c')"))
         assert etats == {"pre": "expirée", "c": "expirée"}, etats
-        assert [r for r in cp.execute("SELECT lien, etat FROM plan_opinions WHERE lien LIKE 'n%' ORDER BY lien")] == [("n1", "groupe"), ("n2", "groupe")]
-        assert cp.execute("SELECT choisis FROM creneaux ORDER BY date DESC").fetchone()[0] == 1, "les notes groupées font un seul post"
+        assert not cp.execute("SELECT 1 FROM plan_opinions WHERE lien IN ('m', 'as')").fetchone(), "les notes ne passent pas par le plan"
         # 7 déc. : une opinion de la semaine n'expire plus au passage en avant-match (match du 2 déc. à 21 h, Madrid)
         _ce = sqlite3.connect(":memory:")
         _ce.executescript("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, typefully TEXT, envoye TEXT);"

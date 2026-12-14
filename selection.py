@@ -11,7 +11,6 @@ compris), le tri actuel décide seul de ce qui est publié. Comparer les deux pe
 """
 import json
 import math
-import re
 from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
@@ -131,6 +130,9 @@ def noter(con, gardes, ecartes, phase):
         confirme = r.get("confirme") is not False
         if actuel == "ecarte":
             decision, motif = "IGNORE", "écarté par le tri"
+        elif it.get("type") == "notes":  # rattachées au match, pas à la phase (14 déc.) : ni score d'opinion ni expiration
+            import notes as notes_joueurs
+            decision, motif = ("PUBLISH", "notes des joueurs, post du lendemain") if notes_joueurs.retenu(it) else ("IGNORE", "notes sans chiffre sur 10")
         elif it.get("joueur"):  # interview d'après-match d'un joueur du Real : chacune part, comme la conférence (2 déc.)
             decision, motif = "PUBLISH", "déclaration d'un joueur après le match"
         elif it.get("adversaire"):  # déclaration de l'adversaire : chacune part, quelles que soient les notes (choix du 3 déc.)
@@ -154,7 +156,7 @@ def noter(con, gardes, ecartes, phase):
 
 # --- plan des opinions, ACTIF depuis le 3 déc. : moins de publications sans perdre de matière. Les opinions retenues attendent
 # dans une salle d'attente (attente_opinions) ; à heures fixes (selon le mode, de 6 h à minuit), les mieux notées (score 0-10)
-# sont rédigées et publiées, dans la limite du plafond du mode ; les notes de match d'après-match font un seul post.
+# sont rédigées et publiées, dans la limite du plafond du mode (notes des joueurs : à part, notes.py).
 # Limite calculée, jamais fixée (choix du 3 déc.) : quota Typefully restant du mois, moins la réserve, moins les autres
 # publications prévues pour chaque jour restant selon son type (match, veille, lendemain, semaine ; moyennes mesurées sur
 # l'historique) ; le reste est la part des opinions, répartie sur les jours restants. Un jour de match chargé se paie donc
@@ -162,7 +164,6 @@ def noter(con, gardes, ecartes, phase):
 EXPIRATION = timedelta(hours=16)  # une opinion d'un match de 14 h (fin ~16 h 30) attend le lendemain 6 h
 DEBUT_JOUR = 6  # aucune opinion de minuit à 6 h, heure de Madrid (3 déc.)
 HISTORIQUE = 21  # jours de mesure des autres publications par type de jour
-NOTES_MATCH = re.compile(r"(?i)uno (a|por) uno|aprobados y suspensos|player ratings|\bratings\b|\bnotas\b|\bnotes\b|pagelle|calificaciones")
 
 
 def pas_creneau(phase_, depuis_coup_envoi):
@@ -285,7 +286,7 @@ def sujets_en_cours(con, utc=None):
 
 
 def choisies(con, cle):
-    """Articles choisis à l'heure fixe `cle`, notes de match groupées d'abord (même lot : fusionnées en un post)."""
+    """Articles choisis à l'heure fixe `cle`, sujets groupés d'abord (même lot : fusionnés en un post)."""
     lignes = con.execute("SELECT p.lien, p.etat, a.item, (SELECT sujet FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1)"
                          " FROM plan_opinions p JOIN attente_opinions a ON a.lien = p.lien"
                          " WHERE p.creneau = ? AND p.etat IN ('groupe', 'choisie') ORDER BY p.etat = 'choisie', p.id", (cle,)).fetchall()
@@ -297,7 +298,7 @@ def choisies(con, cle):
     for _, etat, item, sujet in lignes:
         it = {**json.loads(item), "plan": True}
         if etat == "groupe":
-            it["groupe"] = "notes" if NOTES_MATCH.search(it.get("titre") or "") else (sujet or "")
+            it["groupe"] = sujet or ""
         sortie.append(it)
     return sortie
 
@@ -501,10 +502,7 @@ def planifier(con, utc=None, autres=None, quota=None):
             traites.append((lien, score, titre, sujet, journal))
         else:
             attente.append((lien, score, titre, sujet, journal))
-    # notes de match : un seul post vers 2 h après la fin du match ; avant, elles attendent
-    notes = [o for o in attente if NOTES_MATCH.search(o[2] or "")] if phase_ == POST else []
-    seules = sorted((o for o in attente if o not in notes), key=lambda o: -(o[1] if o[1] is not None else -1))
-    groupe_pret = notes and depuis_match is not None and depuis_match >= DUREE + timedelta(hours=2)
+    seules = sorted(attente, key=lambda o: -(o[1] if o[1] is not None else -1))
 
     aujourdhui, matchs = local.date(), jours_de_match()
     reste = (quota_restant() if quota is None else quota) - CONFIG.get("typefully_reserve", 0)
@@ -519,11 +517,7 @@ def planifier(con, utc=None, autres=None, quota=None):
     if plafond:  # le quota reste la limite dure
         _, choisis, permis = plafond
         budget = min(budget, max(0, permis - choisis))
-    choix = []
-    if groupe_pret and budget:
-        choix.append(("groupe", notes))
-        budget -= 1
-    choix += choisir(con, seules, budget, minuit + timedelta(hours=DEBUT_JOUR))
+    choix = choisir(con, seules, budget, minuit + timedelta(hours=DEBUT_JOUR))
 
     now = utc.isoformat(timespec="seconds")
     for etat, lot in choix:

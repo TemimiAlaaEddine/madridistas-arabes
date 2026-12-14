@@ -29,6 +29,7 @@ from difflib import SequenceMatcher
 from html.parser import HTMLParser
 
 import classement
+import notes
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
 from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
@@ -188,7 +189,7 @@ Chaque article de la liste porte une ligne « Type » (opinion, info ou conferen
 - Ligne « Adversaire : » : l'article vient du flux de ce club, qui joue contre le Real Madrid ; il a été retenu sur une simple citation dans son titre. Lis dans le texte qui parle, et de quoi. Garde-le, avec "adversaire": true, si l'entraîneur ou un joueur actuel de ce club y parle de ce match (avant ou après) ou du Real Madrid, même si le titre ne nomme pas le Real. Si c'est quelqu'un du Real Madrid qui parle, traite-le comme un article ordinaire, avec "adversaire": false. Sinon (ancien joueur, journaliste, autre club, ou sujet sans rapport : contrat, carrière, sélection), écarte-le. Si le texte fourni ne permet pas de savoir qui parle, écarte-le.
 - Doublons : plusieurs articles de la liste qui rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, même sous des angles différents, ex. deux articles sur la même conférence de presse) n'en font qu'un : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média ; écarte les autres (« fusionné avec 1 »).
 - Source officielle : si l'un des doublons vient du site officiel du Real Madrid, réponds avec son id. Présente le fait comme annoncé officiellement par le club (أعلن ريال مدريد رسميًا...) seulement quand le club décide ou communique quelque chose (contrat, transfert, blessure, liste, communiqué) ; un fait que tout le monde a vu (résultat ou récit d'un match, séance d'entraînement, cérémonie) est un compte rendu, sans « رسميًا » ni « أعلن » : « فاز ريال مدريد على أرسنال 4-2 ». Un communiqué officiel du club (« Comunicado oficial ») se publie même si la presse a déjà rapporté le fait dans « DÉJÀ PUBLIÉ » : c'est la confirmation officielle, présentée comme telle.
-- Groupes d'opinions : seules les opinions qui portent la même ligne « Groupe : » se fusionnent, en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente l'avis de chaque auteur du groupe, nommé avec son média, avec tous ses arguments, chiffres, exemples et citations clés, comme pour une opinion seule. Une opinion sans ligne « Groupe : » reste un article à elle seule, même si une autre parle du même match ou du même joueur. Les notes des joueurs d'un même match (uno a uno, aprobados y suspensos, player ratings) données par plusieurs médias se fusionnent de même : pour chaque joueur, ses notes côte à côte avec le média de chacune.
+- Groupes d'opinions : seules les opinions qui portent la même ligne « Groupe : » se fusionnent, en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente l'avis de chaque auteur du groupe, nommé avec son média, avec tous ses arguments, chiffres, exemples et citations clés, comme pour une opinion seule. Une opinion sans ligne « Groupe : » reste un article à elle seule, même si une autre parle du même match ou du même joueur.
 
 2. Section : actus pour toute information, sauf celles sur le Bernabéu, qui vont dans club ; pour une opinion : tactique (jeu, système, rendement des joueurs), mercato (transferts, contrats, recrutement), club (finances, présidence, stade, institutions, droits TV), debats (polémiques et actualité commentée).
 
@@ -319,7 +320,8 @@ def deja_publies(chemin=DB, jours=2):
 PROMPT_TRI = """Tu tries des articles de presse pour un site arabophone sur le Real Madrid (football masculin), d'après leur titre et leur chapeau.
 
 Garde :
-- opinion : chronique, analyse, éditorial ou tribune centrés sur le Real Madrid, y compris chronique d'après-match et notes des joueurs (« uno a uno », « aprobados y suspensos », « player ratings », « notes ») ;
+- opinion : chronique, analyse, éditorial ou tribune centrés sur le Real Madrid, y compris chronique d'après-match ;
+- notes : article qui passe en revue les joueurs du Real Madrid un par un après un match (« uno a uno », « uno por uno », « aprobados y suspensos », « player ratings », « les notes »). Garde-les tous, un par média, même pendant un match : jamais des doublons entre eux ; écarte seulement ceux consacrés à l'adversaire (« Aprobados y suspensos de Osasuna ») ;
 - conference : conférence de presse d'un entraîneur du Real Madrid, d'un joueur du Real Madrid (avec le club ou en sélection), d'un entraîneur adverse qui parle du Real Madrid, ou d'un sélectionneur national qui parle d'un joueur du Real Madrid (ex. Zidane sur Mbappé, Ancelotti sur Vinícius), en salle de presse seulement ; une interview télé au bord du terrain ou en zone mixte (Movistar, DAZN, Real Madrid TV, beIN), avant ou juste après le match, n'est pas une conférence : classe-la « info » ;
 - info : information importante sur le Real Madrid (blessure, transfert, contrat, déclaration marquante, décision du club, distinction, résultat de la mi-temps ou final, composition officielle), anecdotes et coulisses, tout ce qui touche au Bernabéu (travaux, recettes, événements organisés dans le stade comme le match de NFL ou un concert) et l'économie du club (comptes, bilan annuel, budget, revenus, sponsors, droits TV).
 Écarte : horaires TV, pronostics et paris, directs et faits de jeu pendant un match, autres clubs ou autres sports (dont le basket du Real Madrid et la NFL hors du Bernabéu), compositions probables.
@@ -493,7 +495,7 @@ def trier(items, deja=(), sujets=()):
     gardes, ecartes = [], []
     for i, it in enumerate(items, 1):
         if it.get("opinion"):  # rubriques d'opinion : gardées d'office
-            choix[i] = "opinion"
+            choix[i] = "notes" if choix.get(i) == "notes" else "opinion"
         elif it.get("recap"):  # conférence tirée d'un direct : Marca après le match, AS avant (choix du 28 nov.)
             choix[i] = "conference"
         elif it.get("adversaire") or it.get("joueur"):  # déclaration de l'adversaire (28 nov.) ou d'un joueur (2 déc.), déjà filtrée
@@ -511,7 +513,7 @@ def trier(items, deja=(), sujets=()):
             elif choix.get(i) == "conference":
                 del choix[i]
         if i in choix:
-            it["type"] = choix[i] if choix[i] in ("opinion", "conference") else "info"
+            it["type"] = choix[i] if choix[i] in ("opinion", "conference", "notes") else "info"
             it["_tri"] = notes.get(i) or {}  # notes de la politique éditoriale (selection.py)
             gardes.append(it)
         else:
@@ -957,7 +959,7 @@ CONFERENCE_CLUB = re.compile(r"/ruedas-de-prensa/")
 
 
 def opinions_du_plan():
-    """Heure fixe atteinte (selection.planifier) : les opinions choisies, notes de match groupées d'abord (un seul lot, un post)."""
+    """Heure fixe atteinte (selection.planifier) : les opinions choisies."""
     import selection
     con = connexion()
     try:
@@ -1089,6 +1091,14 @@ def main():
                 marquer_vus(refusees, DB)
                 for it in refusees:
                     print(f"    - sélection{' (pendant le match)' if moment == LIVE else ''} : {journal(it)} | {it['titre'][:90]}")
+                # notes des joueurs : gardées pour le post du lendemain (notes.py), hors plan des opinions
+                cotes = [it for it in gardes if it.get("type") == "notes"]
+                if cotes:
+                    con = connexion()
+                    notes.mettre_en_attente(con, [it for it in cotes if notes.retenu(it)])
+                    con.close()
+                    marquer_vus(cotes, DB)
+                    gardes = [it for it in gardes if it not in cotes]
                 # opinion retenue : salle d'attente du plan (3 déc.) ; rédigée seulement si une heure fixe la choisit
                 attendues = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) in ("PUBLISH", "REVIEW")]
                 if attendues:
@@ -1110,6 +1120,9 @@ def main():
                     print(f"  quota Typefully bas : {len(retenues)} opinion(s) non rédigée(s)")
         if not args.test:
             items = opinions_du_plan() + items
+            con = connexion()
+            notes.publier(con)
+            con.close()
         taille = CONFIG.get("max_articles_site", 8)
         lots = [items[i:i + taille] for i in range(0, len(items), taille)][:CONFIG.get("max_lots_site", 5)]
         reste = len(items) - sum(len(lot) for lot in lots)  # repris au prochain passage
