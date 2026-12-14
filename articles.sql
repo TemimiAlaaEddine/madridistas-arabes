@@ -331,7 +331,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
 INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
 INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
 INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
-INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',3,63542,12679);
+INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',4,85517,14563);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -358,7 +358,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',47,94,222851,409293,13696,1.7966051);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',16,32,154958,234847,105328,2.0082278);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',17,34,167711,244067,107212,2.0652271);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16953,6 +16953,9 @@ INSERT INTO "articles" VALUES(1617,'2026-12-14T17:03:00','actus','قفزة فا�
 التقطت الكاميرات التلفزيونية المشهد، وتداوله مشجعون وحسابات رياضية احتفوا بالمجهود البهلواني للاعب. وصف أحد التعليقات الصورة بأنها من أكثر صور موسم 2026/27 جنونًا، وقال آخر مازحًا إن قلب شعار البوندسليغا يعطيك فالفيردي.
 
 وانتهت المباراة بخماسية سجلها مبابي وبرناردو سيلفا وأردا غولر وفينيسيوس وإسبي، ما أبقى الفارق مع برشلونة عند ثماني نقاط.','','','El Observador','uy','https://www.elobservador.com.uy/el-impresionante-salto-federico-valverde-cuya-imagen-se-viralizo-las-redes-mira-el-video-n6067154','El impresionante salto de Federico Valverde cuya imagen se viralizó en las redes; mirá el video','info','["valverde"]','','','','قفز فالفيردي عاليًا ومدّ ساقه لإيقاف تحويلة طويلة أمام أوساسونا، فتحولت اللقطة إلى صورة متداولة.','[]','{"fr": "Le saut de Valverde contre Osasuna devient viral", "en": "Valverde''s leap against Osasuna goes viral", "resume_fr": "Après le 5-0 contre Osasuna, une image de Valverde, aligné latéral droit, a fait le tour des réseaux. À 2-0, il a bondi, la jambe droite tendue, pour contrôler un long changement de jeu, sans pouvoir stopper le ballon. Sa hauteur contrastait avec celle du juge de ligne tout proche.", "resume_en": "After the 5-0 win over Osasuna, an image of Valverde, playing at right-back, spread across social media. At 2-0 he leapt with his right leg stretched to control a long switch of play, but could not stop the ball. His height contrasted with the nearby linesman."}','https://media.elobservador.com.uy/p/f3d32c8b74bdb9c88e197e5b6e31c178/adjuntos/362/imagenes/100/794/0100794377/1200x675/smart/el-impresionante-salto-federico-valverde.png','[]');
+INSERT INTO "articles" VALUES(1618,'2026-12-14T11:16:10','actus','أندية إسبانية تطالب تيباس بتوضيحات بشأن مليون يورو لاتحاد الأندية الأوروبية','يجتمع ريال مدريد مع أندية أخرى من الليغا ظهر الاثنين لتحديد موقف من رئيس الرابطة. السبب دفعة قدرها مليون يورو إلى اتحاد الأندية الأوروبية.','كشفت صحيفة «ليكيب» أن اجتماعًا سيجمع ريال مدريد بأندية أخرى من الدوري الإسباني يوم الاثنين في الواحدة ظهرًا، بهدف تبنّي موقف موحّد من رئيس رابطة الليغا خافيير تيباس.
+
+ويأتي الاجتماع بعد دفع مليون يورو إلى اتحاد الأندية الأوروبية، وهي الدفعة التي تطلب هذه الأندية بسببها توضيحات من تيباس.','Arnaud Hermant','أرنو هيرمان','L''Equipe','fr','https://www.lequipe.fr/Football/Actualites/Financement-de-l-uec-des-clubs-espagnols-demandent-des-comptes-a-javier-tebas/1750871#at_medium=RSS_feeds','Financement de l''UEC : des clubs espagnols demandent des comptes à Javier Tebas','info','[]','','','','ريال مدريد وأندية أخرى من الليغا تجتمع الاثنين لتحديد موقف من تيباس بعد دفع مليون يورو لاتحاد الأندية الأوروبية','[]','{"fr": "Financement de l''UEC : des clubs espagnols, dont le Real Madrid, demandent des comptes à Tebas", "en": "UEC funding: Spanish clubs, including Real Madrid, demand answers from Tebas", "resume_fr": "Selon L''Équipe, le Real Madrid et d''autres clubs du Championnat d''Espagne se réunissent lundi à 13 h pour adopter une position sur le président de la Liga, Javier Tebas, après le versement d''un million d''euros à l''Union des clubs européens.", "resume_en": "According to L''Equipe, Real Madrid and other La Liga clubs meet on Monday at 1 p.m. to agree a position on Liga president Javier Tebas, after a one-million-euro payment to the European club union."}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html','2026-12-14T05:31:09','{"cle": "https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html", "titre": "Mbappé ha marcado 19 penaltis de los 24 que ha lanzado desde que llegó al Madrid: este año lleva un 66% de acierto", "resume": "El francés iguala a Budimir como el jugador que más penaltis ha transformado en Liga desde la temporada 2024-2025", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/mbappe-ha-marcado-19-penaltis-24-ha-lanzado-llego-madrid-este-ano-lleva-66-acierto_347940_102.html", "auteur": "Alexis Rodríguez", "texte_flux": "Mbappé fue el encargado de abrir el marcador frente a Osasuna. El delantero del Real Madrid transformó un penalti en el minuto 23 y ya suma 19 goles desde los once metros en los 24 lanzamientos que ha realizado en Liga desde que llegó al conjunto blanco. Su porcentaje de acierto es del 79,2%. Con el tanto de anoche, el galo ha igualado a Ante Budimir como el futbolista que más penaltis ha marcado en el campeonato doméstico desde la temporada 2024-25. Eso sí, Kylian también es el que más ha lanzado y el que más ha fallado, con un total de cinco. De esos cinco errores, cuatro se deben a intervenciones de los guardametas y solo en una ocasión mandó la pelota fuera. En lo que va de temporada, ha transformado cuatro de los seis penaltis que ha lanzado, de modo que su efectividad se sitúa en el 66,7%. Mbappé ha bajado su porcentaje de acierto Durante sus dos primeras temporadas en el Real Madrid, el francés marcó 15 de los 18 penaltis que lanzó en Liga. Por tanto, su promedio era del 83,3%, casi 17 puntos porcentuales por encima del que registra en el presente curso. De hecho, con solo seis lanzamientos esta temporada ya acumula dos de los cinco errores que ha cometido como madridista en el campeonato liguero. Habrá que ver cómo evolucionan estos registros en lo que resta de campaña. Anoche no falló y consiguió adelantar a los blancos en un encuentro en el que los de Mourinho se marcharon al descanso con una ventaja de tan solo un gol. Sigue siendo determinante El penalti de Mbappé sirvió para encarrilar una victoria que permite al Real Madrid situarse con 40 puntos en la clasificación, a ocho del Barcelona. Los blancos terminaron ganando por 5-0 y hasta cinco futbolistas diferentes vieron puerta. Por delante quedan muchos partidos y es probable que el ''10'' disponga de más oportunidades para mejorar su porcentaje desde los once metros. Eso sí, conviene resaltar que, pese a sus cinco fallos, ningún jugador ha marcado más penaltis que él en Liga desde su llegada a España. El francés continúa siendo la principal referencia goleadora del Real Madrid y buena parte de las opciones del equipo de pelear por los títulos pasan por sus botas.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/03/1/mbappe-real-madrid-penaltis-laliga_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T05:15:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "records de mbappé"}}');
@@ -20629,6 +20632,8 @@ INSERT INTO "liens_x" VALUES('12666037','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12668161','https://x.com/ElMadridistAlaa/status/2132492059793879116','2026-12-14T15:05:01.823Z');
 INSERT INTO "liens_x" VALUES('12669460','https://x.com/ElMadridistAlaa/status/2132503385236726116','2026-12-14T15:50:02.065Z');
 INSERT INTO "liens_x" VALUES('12670541','https://x.com/ElMadridistAlaa/status/2132514709844930845','2026-12-14T16:35:02.030Z');
+INSERT INTO "liens_x" VALUES('buffer:6b202578edc6a9429abe525f','https://twitter.com/ElMadridistAlaa/status/2132526266020446331','2026-12-14T17:20:57');
+INSERT INTO "liens_x" VALUES('12671582','https://x.com/ElMadridistAlaa/status/2132526033828262298','2026-12-14T17:20:01.876Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21710,6 +21715,7 @@ INSERT INTO "page_facebook" VALUES(1607,'2026-12-14T11:21:27','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1610,'2026-12-14T14:06:41','1443899325477551_122123049351544862');
 INSERT INTO "page_facebook" VALUES(1614,'2026-12-14T16:02:08','1443899325477551_122123082231544862');
 INSERT INTO "page_facebook" VALUES(1617,'2026-12-14T17:06:14','1443899325477551_122123094585544862');
+INSERT INTO "page_facebook" VALUES(1618,'2026-12-14T17:21:02','1443899325477551_122123098713544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49090,6 +49096,13 @@ INSERT INTO "posts" VALUES(1617,'📰 خبر | إل أوبسرفادور | قف�
 وقعت اللقطة والنتيجة 2-0، حين كان فالفيردي يلعب ظهيرًا أيمن. قفز ومدّ ساقه اليمنى ولمس الكرة، لكنه لم يتمكن من إيقافها. تداولها مشجعون وحسابات رياضية، ووصفها أحدهم بأنها من أكثر صور موسم 2026/27 جنونًا، وقال آخر مازحًا إن قلب شعار البوندسليغا يعطيك فالفيردي.
 
 #فالفيردي #ريال_مدريد',NULL,'regroupé','2026-12-14T17:06:10','regroupé','2026-12-14T17:06:10');
+INSERT INTO "posts" VALUES(1618,'📰 خبر | ليكيب | ريال مدريد وأندية أخرى تجتمع لتحديد موقف من تيباس
+
+اجتماع يضم ريال مدريد وأندية من الليغا ظهر الاثنين في الواحدة، بعد دفع مليون يورو إلى اتحاد الأندية الأوروبية.
+
+تطالب الأندية رئيس الرابطة خافيير تيباس بتوضيحات بشأن هذه الدفعة.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-14T17:20:52','buffer:6b202578edc6a9429abe525f','2026-12-14T17:20:57');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49333,6 +49346,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T16:40:53',0.03,1797282000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:02:41',0.03,1797282000,0.39,1797688800,0.1437033);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:05:42',0.05,1797282000,0.39,1797688800,0.0384668);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:06:09',0.05,1797282000,0.39,1797688800,0.0791473);
+INSERT INTO "quota_claude" VALUES('2026-12-14T17:20:52',0.12,1797282000,0.4,1797688800,0.0569993);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53714,4 +53728,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-mejor-madrid-del-ano-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116739/espi-i-try-to-be-ready-to-seize-opportunities','Espi: “I try to be ready to seize opportunities”','2026-12-14T16:25:50');
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/14/huesca-acogera-la-final-de-la-supercopa-de-espana-femenina-2027-radio-huesca/','Huesca acogerá la final de la Supercopa de España femenina 2027','2026-12-14T16:40:53');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/el-impresionante-salto-federico-valverde-cuya-imagen-se-viralizo-las-redes-mira-el-video-n6067154','El impresionante salto de Federico Valverde cuya imagen se viralizó en las redes; mirá el video','2026-12-14T17:06:10');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Financement-de-l-uec-des-clubs-espagnols-demandent-des-comptes-a-javier-tebas/1750871#at_medium=RSS_feeds','Financement de l''UEC : des clubs espagnols demandent des comptes à Javier Tebas','2026-12-14T17:20:52');
 COMMIT;
