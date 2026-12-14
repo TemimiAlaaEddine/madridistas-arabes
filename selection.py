@@ -205,9 +205,9 @@ def plafond_du_moment(con, utc):
     du mode compté sur la journée (depuis DEBUT_JOUR, tous modes) et débloqué au prorata de 6 h à minuit (5 déc.). Jour de
     match : avant le coup d'envoi, rythme de l'avant-match jusqu'à fenetre_avant_match_heures avant lui, plafond réduit à la
     part de la journée (6 h-minuit) qui précède cette fenêtre (9 déc. : un plafond fixe de 4 donnait 1 opinion toutes les 4 h
-    pour un match à 21 h, 31 en attente) ; après, plafond_jour_match « apres » de la fin du match (DUREE) à minuit, compté
+    pour un match à 21 h, 31 en attente) ; après, plafond_jour_match « apres » de la fin du match (fin_match) à minuit, compté
     depuis le coup d'envoi. Seule copie du calcul : plan et régie (statut)."""
-    from calendrier import dernier_coup_envoi, phase
+    from calendrier import dernier_coup_envoi, fin_match, phase
     from threads import heure_madrid
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
     pas = pas_creneau(phase_, utc - debut if debut else None)
@@ -228,7 +228,7 @@ def plafond_du_moment(con, utc):
             plafond = round(plafond * (limite - ouverture) / (fermeture - ouverture))
             fermeture = limite
     elif phase_ == POST and debut and debut >= ouverture and "apres" in jour_match:  # soir du match
-        plafond, depuis, ouverture = jour_match["apres"], debut, debut + DUREE
+        plafond, depuis, ouverture = jour_match["apres"], debut, fin_match(debut)
         ecart = CONFIG.get("ecart_opinions_minutes")
         if ecart:  # match tardif : seulement ce qui sort avant minuit, espacé ; le reste attend le lendemain 6 h (plafond après-match)
             plafond = min(plafond, 1 + int((fermeture - ouverture) / timedelta(minutes=ecart)))

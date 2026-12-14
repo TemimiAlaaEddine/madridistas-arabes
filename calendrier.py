@@ -16,7 +16,7 @@ from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, pl
 
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
-DUREE = timedelta(hours=2, minutes=30)  # prolongation et arrêts de jeu compris
+DUREE = timedelta(hours=2, minutes=30)  # fin supposée tant que le suivi ne l'a pas vue (fin_match)
 SOFA_EQUIPE = 2829  # Real Madrid sur Sofascore
 MI_TEMPS = 31  # status.code Sofascore de la mi-temps (« Halftime ») ; « 1st half » est 6, « 2nd half » 7
 ARCHIVE = BASE / "sortie" / "direct"  # réponses de Sofascore où le score a changé sans tweet : artefact « reponses-direct » (14 jours)
@@ -152,8 +152,15 @@ def conferences(page, apres):
 PRE, LIVE, POST, SEMAINE = "PRE_MATCH_24H", "LIVE_MATCH", "POST_MATCH_24H", "WEEK_MODE"
 
 
+def fin_match(debut):
+    """Fin (UTC) du match commencé à `debut` : vue par le suivi dédié (direct.json), sinon coup d'envoi + DUREE. 14 déc. : avec
+    DUREE seule, 18 opinions d'après-match et 7 articles de notes refusés « pendant le match » en trois matchs."""
+    fin_a = (lire_direct().get(debut.isoformat()) or {}).get("fin_a")
+    return datetime.fromisoformat(fin_a) if fin_a else debut + DUREE
+
+
 def phase(utc=None):
-    """Phase éditoriale, une seule à la fois (P2 de l'audit du 28 nov.) : LIVE_MATCH du coup d'envoi à 2 h 30 après (heure
+    """Phase éditoriale, une seule à la fois (P2 de l'audit du 28 nov.) : LIVE_MATCH du coup d'envoi à la fin (fin_match, heure
     fixée seulement), puis POST_MATCH_24H pendant 24 h, PRE_MATCH_24H dans les 24 h avant un match, sinon WEEK_MODE. Les
     modules prioritaires (conférence, compositions, liste) se superposent à la phase, ils ne la remplacent pas."""
     return phase_et_match(utc)[0]
@@ -169,11 +176,13 @@ def phase_et_match(utc=None):
         matchs = {}
     for debut in lire_direct():
         matchs.setdefault(debut, (True, None))
-    ecarts = sorted((utc - datetime.fromisoformat(d), fixee, nom) for d, (fixee, nom) in matchs.items())
-    for phase_, dans in ((LIVE, lambda e, fixee: fixee and timedelta(0) <= e < DUREE),
-                         (POST, lambda e, fixee: (DUREE if fixee else timedelta(0)) <= e < DUREE + timedelta(hours=24)),  # sans heure : jamais LIVE
-                         (PRE, lambda e, fixee: timedelta(hours=-24) <= e < timedelta(0))):
-        m = next((nom for e, fixee, nom in ecarts if dans(e, fixee)), False)
+    # fini : sans heure fixée, jamais LIVE
+    ecarts = sorted((utc - k, not fixee or utc >= fin_match(k), nom) for k, fixee, nom in
+                    ((datetime.fromisoformat(d), fixee, nom) for d, (fixee, nom) in matchs.items()))
+    for phase_, dans in ((LIVE, lambda e, fini: timedelta(0) <= e and not fini),
+                         (POST, lambda e, fini: timedelta(0) <= e < DUREE + timedelta(hours=24) and fini),
+                         (PRE, lambda e, fini: timedelta(hours=-24) <= e < timedelta(0))):
+        m = next((nom for e, fini, nom in ecarts if dans(e, fini)), False)
         if m is not False:
             return phase_, m
     return SEMAINE, None
@@ -191,13 +200,13 @@ def dernier_coup_envoi(utc=None):
 
 
 def match_courant(utc):
-    """Le match de matchs.json en cours (du coup d'envoi à 2 h 30 après, heure fixée seulement), sinon None."""
+    """Le match de matchs.json en cours (du coup d'envoi à fin_match, heure fixée seulement), sinon None."""
     try:
         matchs = lire_matchs()
     except (OSError, ValueError):
         return None
     return next((m for m in matchs if m["heure_fixee"] and datetime.fromisoformat(m["debut"]) <= utc
-                 < datetime.fromisoformat(m["debut"]) + DUREE), None)
+                 < fin_match(datetime.fromisoformat(m["debut"]))), None)
 
 
 def match_en_cours(utc=None):

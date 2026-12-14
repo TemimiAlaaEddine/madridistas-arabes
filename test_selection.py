@@ -32,6 +32,18 @@ with tempfile.TemporaryDirectory() as tmp:
         cal.FICHIER.write_text("[]", encoding="utf-8")
         cal.lire_direct = lambda: {"2026-11-28T20:00:00": {"fini": True}}
         assert cal.phase(datetime(2026, 11, 29, 9)) == cal.POST
+        # vraie fin vue par le suivi (14 déc.) : l'après-match commence là, et non 2 h 30 après le coup d'envoi ; coup d'envoi à
+        # 21 h 30 à Madrid : avec 2 h 30, la fin tombait à minuit pile (division par zéro dans le plafond du soir)
+        cal.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs X", "debut": "2026-12-17T20:30:00", "heure_fixee": True}]), encoding="utf-8")
+        cal.lire_direct = lambda: {"2026-12-17T20:30:00": {"cles": ["début"], "fini": False}}
+        assert cal.phase(datetime(2026, 12, 17, 22, 30)) == cal.LIVE, "fin pas encore vue : repli sur 2 h 30"
+        assert cal.match_en_cours(datetime(2026, 12, 17, 22, 30))
+        cal.lire_direct = lambda: {"2026-12-17T20:30:00": {"fini": True, "fin_a": "2026-12-17T22:26:00"}}
+        assert cal.phase(datetime(2026, 12, 17, 22, 25)) == cal.LIVE and cal.phase(datetime(2026, 12, 17, 22, 26)) == cal.POST
+        assert not cal.match_en_cours(datetime(2026, 12, 17, 22, 30)), "la critique n'est plus écartée par le tri"
+        _cf = sqlite3.connect(":memory:")
+        s.connexion_plan(_cf)
+        assert s.plafond_du_moment(_cf, datetime(2026, 12, 17, 22, 30))[1:] == (0, 1), "33 min avant minuit : une seule opinion"
     finally:
         cal.FICHIER, cal.lire_direct = vrai
 print("OK phases")
