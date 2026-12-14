@@ -1195,12 +1195,17 @@ def vers_typefully(con, couvertures, dossier_couv):
             else:
                 textes = [x for x in (tweet, reponse) if x]
 
+            import notes
+            tableau = None if motifs else notes.image(con, t["article_id"], dossier_couv)  # notes des joueurs seulement
+
             def par_typefully():
                 # liste et onze : avec leur carte maison (sans carte : texte seul, celle du onze suit, carte_onze) ; tirage : texte seul, sa carte suit (carte_tirage)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
                     medias = medias_thread(t, couvertures, dossier_couv)
+                    if image := tableau and typefully_image(tableau[0].name, tableau[0].read_bytes()):
+                        medias, textes[0] = [image, *medias], tableau[1]  # tableau puis photo de l'article ; sinon la liste en texte
                 posts = [{"text": x} for x in textes]
                 if medias:
                     posts[0]["media_ids"] = medias
@@ -1229,6 +1234,8 @@ def vers_typefully(con, couvertures, dossier_couv):
         statut = f"bloqué : {', '.join(motifs)}" if motifs else ("immédiat" if quand == "now" else "file")
         if motifs:
             print(f"  ! Typefully : article {t['article_id']} mis en brouillon ({', '.join(motifs)})")
+        if tableau:
+            con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (textes[0], t["article_id"]))
         con.execute("UPDATE posts SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
                     (ident, statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
         if sortie:

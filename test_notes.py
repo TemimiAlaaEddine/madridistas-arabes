@@ -27,9 +27,12 @@ EQUIPE = [["كورتوا"], ["فالفيردي", "روديغر", "هاوسن", "
 MM = {"كورتوا": 7, "فالفيردي": 8.5, "روديغر": 7.5, "هاوسن": 8, "كاريراس": 8, "أردا غولر": 9.5, "بيلينغهام": 9, "مبابي": 9, "إندريك": 6.5}
 DC = {"كورتوا": 6, "فالفيردي": 7.5, "روديغر": 6.5, "هاوسن": 7, "كاريراس": 7.5, "أردا غولر": 7.5, "بيلينغهام": 7.5, "مبابي": 7.5}
 t = n.tweet("ريال مدريد 5-0 أوساسونا", "#الليغا", EQUIPE, {"Managing Madrid": MM, "Defensa Central": DC})
+t, court, medias, lignes = t
+assert court.startswith("📊 تقييمات اللاعبين | ريال مدريد 5-0 أوساسونا\n\nأردا غولر الأعلى تقييمًا في الصحافة\n\nأكبر خلاف") and "▪️" not in court and court.endswith("\n\n#الليغا"), court
+assert medias == ["مانيجينغ مدريد", "ديفينسا سنترال"] and lignes[0] == [("كورتوا", ["7", "6"], "6.5")] and len(lignes) == 4, (medias, lignes)
 assert t.startswith("📊 تقييمات اللاعبين | ريال مدريد 5-0 أوساسونا\n\nأردا غولر الأعلى تقييمًا في الصحافة\n\n▪️ كورتوا: 6.5\n\n▪️ فالفيردي: 8\n▪️ روديغر: 7\n▪️ هاوسن: 7.5\n▪️ كاريراس: 7.8\n\n▪️ أردا غولر: 8.5\n▪️ بيلينغهام: 8.3\n\n▪️ مبابي: 8.3\n\nأكبر"), t
 assert "إندريك" not in t and "أكبر خلاف حول أردا غولر: 9.5 في مانيجينغ مدريد و7.5 في" in t and t.endswith("#الليغا")
-seul = n.tweet("X", "#x", EQUIPE, {"Managing Madrid": MM})
+seul = n.tweet("X", "#x", EQUIPE, {"Managing Madrid": MM})[0]
 assert "إندريك: 6.5" in seul and "الأعلى تقييمًا في مانيجينغ مدريد" in seul and "خلاف" not in seul, seul
 assert n.tweet("X", "#x", EQUIPE, {"Managing Madrid": {"مبابي": 9}}) is None, "relevé incomplet"
 
@@ -43,8 +46,9 @@ calendrier.evenement = lambda debut: {"id": 1, "status": {"type": "finished"}, "
 match.sofascore = lambda chemin: {"home": {"players": [_j("Thibaut Courtois", "G"), _j("Federico Valverde", "D"), _j("Arda Güler", "M"),
                                                        _j("Kylian Mbappé", "F"), _j("Ferland Mendy", "D")]}}
 try:
-    titre, _, lignes = n.entete("2026-12-17T20:00:00")
+    titre, _, lignes, score = n.entete("2026-12-17T20:00:00")
     assert titre == "ريال مدريد 2-1 إكس" and lignes == [["كورتوا"], ["فالفيردي", "ميندي"], ["أردا غولر"], ["مبابي"]], lignes
+    assert score == (1, 2), "adversaire puis Real, dans l'ordre des blasons"
 finally:
     calendrier.evenement, match.sofascore = _vrais
 
@@ -54,7 +58,7 @@ try:
     with tempfile.TemporaryDirectory() as d:
         con = g.connexion(Path(d) / "t.db")
         calendrier.dernier_coup_envoi = lambda utc=None: datetime(2026, 12, 17, 20)
-        n.entete = lambda debut: ("X 0-1 ريال مدريد", "#x", EQUIPE)
+        n.entete = lambda debut: ("X 0-1 ريال مدريد", "#x", EQUIPE, (0, 1))
         for quand, lien, media in ((datetime(2026, 12, 16, 9), "vieux", "Marca"), (datetime(2026, 12, 17, 19, 20), "marca", "Marca - Real Madrid"),
                                    (datetime(2026, 12, 18, 3), "mm", "Managing Madrid")):
             n.maintenant = lambda quand=quand: quand
@@ -75,6 +79,31 @@ try:
         a, p = con.execute("SELECT * FROM articles").fetchone(), con.execute("SELECT * FROM posts").fetchone()
         assert a["lien"] == "marca" and not g.threads.est_nouvelle(a) and p["statut"] == "a_envoyer" and p["tweet"].startswith("📊")
         assert g.threads.controler_post(con, a["id"], p["tweet"]) == []
+        # envoi : tableau puis photo avec le texte court ; carte impossible ou refusée : la liste et la photo
+        import cartes
+        T = g.threads
+        remplaces = {(T, "reglage"): lambda *a: "x", (T, "typefully_image"): lambda nom, contenu: None if refus else nom,
+                     (T, "medias_thread"): lambda *a: ["photo"], (T, "typefully_api"): lambda chemin, corps: envois.append(corps) or {"id": 1},
+                     (T, "heure_opinion"): lambda con: None, (T, "quota_typefully_bas"): lambda: False, (T, "opinions_retenues"): lambda: False,
+                     (T, "carte_tirage"): lambda con: None, (T, "carte_onze"): lambda *a: None,
+                     (cartes, "entete_match"): lambda debut: {"theme": "liga", "competition": "الليغا", "real": "", "adverse": "", "ligue": "", "adv": ""},
+                     (cartes, "rendre"): lambda html, png: png.write_text(html, encoding="utf-8") and png if edge else None}
+        avant = {k: getattr(*k) for k in remplaces}
+        try:
+            for k, v in remplaces.items():
+                setattr(*k, v)
+            for edge, refus, images in ((False, False, ["photo"]), (True, True, ["photo"]), (True, False, [f"notes-{a['id']}.png", "photo"])):
+                envois = []
+                con.execute("UPDATE posts SET typefully = NULL, tweet = ?", (p["tweet"],))
+                assert T.vers_typefully(con, {}, Path(d)) == 1
+                [envoi] = envois[0]["platforms"]["x"]["posts"]
+                garde = con.execute("SELECT tweet FROM posts").fetchone()[0]
+                assert envoi["media_ids"] == images and envoi["text"] == garde and ("▪️" in garde) == (len(images) == 1), envoi
+            html = (Path(d) / f"notes-{a['id']}.png").read_text(encoding="utf-8")
+            assert html.count('class="bloc"') == 4 and "كورتوا" in html and "ماركا" in html
+        finally:
+            for k, v in avant.items():
+                setattr(*k, v)
         con.close()
 finally:
     calendrier.dernier_coup_envoi, n.relever, n.entete, n.maintenant = vrais

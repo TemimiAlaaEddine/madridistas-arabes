@@ -340,6 +340,37 @@ font-style:normal;font-size:30px;font-weight:900;color:#0a1628;box-shadow:0 6px 
     return page(m["theme"], m["ligue"], corps, css)
 
 
+def html_notes(m, score, medias, lignes):
+    """Notes des joueurs par journal. score : (buts de l'adversaire, buts du Real), dans l'ordre des blasons ; medias : noms arabes ;
+    lignes : [[(joueur, [note ou None par média], moyenne)]] du gardien aux attaquants ; notes déjà écrites (« 7.5 »)."""
+    joueurs = [j for ligne in lignes for j in ligne]
+    haut = min(74, (1350 - 64 - 24 - 400 - 14 * (len(lignes) - 1)) // len(joueurs))
+    meilleure = max(float(j[2]) for j in joueurs)
+    colonnes = f"grid-template-columns:minmax(0,1.5fr) repeat({len(medias)},minmax(0,1fr)) 150px"
+    tete = "".join(f"<span>{e(x)}</span>" for x in medias)
+    blocs = "".join('<div class="bloc">' + "".join(
+        f'<div class="r{" top" if float(moy) == meilleure else ""}" style="{colonnes};height:{haut}px"><b>{e(nom)}</b>'
+        + "".join(f'<span class="{"" if n else "vide"}">{n or "–"}</span>' for n in notes) + f'<i class="titre">{moy}</i></div>'
+        for nom, notes, moy in ligne) + "</div>" for ligne in lignes if ligne)
+    adv = f'<img src="{m["adverse"]}">' if m["adverse"] else ""
+    real = f'<img src="{m["real"]}">' if m["real"] else ""
+    corps = f"""<div class="tete"><div class="titres"><div class="surtitre">{e(m["competition"])}</div>
+<h1 class="titre">تقييمات الصحافة</h1><h2>لاعبو ريال مدريد، من 10</h2></div>
+<div class="score titre">{adv}<em>{score[0]}</em><u>-</u><em>{score[1]}</em>{real}</div></div>
+<div class="table"><div class="r noms" style="{colonnes}"><b></b>{tete}<i>المتوسط</i></div>{blocs}</div>{pied("")}"""
+    css = f""".tete{{position:absolute;left:56px;right:56px;top:48px;display:flex;justify-content:space-between;align-items:center}}
+.surtitre{{font-size:28px;font-weight:700;color:{OR}}} h1{{margin:0;font-size:62px;font-weight:900;line-height:1.15}} h2{{margin:4px 0 0;font-size:30px;font-weight:700;color:#dfe6f2}}
+.score{{direction:ltr;display:flex;align-items:center;gap:16px;font-size:64px;font-weight:900}} .score img{{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 12px #0009)}}
+.score em{{font-style:normal}} .score u{{text-decoration:none;color:{OR}}}
+.table{{position:absolute;left:56px;right:56px;top:275px}}
+.r{{display:grid;align-items:center;text-align:center;font-size:30px;font-weight:700;color:#dfe6f2;padding-right:20px}}
+.r b{{text-align:right;font-size:31px;font-weight:800;color:#fff;white-space:nowrap}} .r i{{font-style:normal;font-size:31px;font-weight:800;color:{OR}}}
+.bloc{{background:#ffffff0f;border-right:6px solid {OR};margin-bottom:14px}} .bloc .r+.r{{border-top:1px solid #ffffff1f}}
+.noms{{height:104px;font-size:25px;line-height:1.25;color:#e8edf6;padding-left:0;border-right:6px solid transparent}} .noms i{{font-size:27px}}
+.noms span{{padding:0 16px}} .vide{{opacity:.4}} .top{{background:{OR}}} .r.top,.r.top b,.r.top i{{color:#071226}}"""
+    return page(m["theme"], m["ligue"], corps, css)
+
+
 def rendre(html, png):
     """PNG fabriqué par Edge, ou None (Edge absent ou en échec)."""
     from couvertures import EDGE, capture

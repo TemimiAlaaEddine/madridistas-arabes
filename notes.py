@@ -1,12 +1,13 @@
 """Notes des joueurs après un match (14 déc.) : un type à part, rattaché au match et non à son heure d'arrivée (le « uno a uno » de
 Marca est mis en ligne avant le coup d'envoi puis rempli). Les articles attendent le lendemain 6 h (Madrid) ; Claude relève les
-notes sur 10, le code fait la moyenne des médias et écrit « 📊 تقييمات اللاعبين », un joueur par ligne, du gardien à l'attaquant."""
+notes sur 10, le code fait la moyenne des médias et écrit « 📊 تقييمات اللاعبين » : le tableau des notes en image (cartes.html_notes), sinon un joueur par ligne, du gardien à l'attaquant."""
 import html
 import json
 import re
 import sqlite3
 import subprocess
-from datetime import timedelta
+from datetime import datetime, timedelta
+from pathlib import Path
 
 import threads
 from commun import CONFIG, ErreurClaude, appeler_claude, appeler_json, lire_page_secours, maintenant, plat
@@ -36,6 +37,7 @@ def retenu(it):
 def connexion_notes(con):
     con.execute("CREATE TABLE IF NOT EXISTS attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER)")
+    con.execute("CREATE TABLE IF NOT EXISTS cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT)")  # l'envoi peut se faire à un passage suivant
 
 
 def mettre_en_attente(con, items):
@@ -106,7 +108,8 @@ def arrondi(n):
 
 
 def tweet(match, tags, lignes_equipe, releve):
-    """Moyenne des médias, un joueur par ligne dans l'ordre de `lignes_equipe` (entete), une ligne vide entre gardien, défense,
+    """(texte complet, texte court qui accompagne le tableau, médias en arabe, lignes du tableau), ou None.
+    Moyenne des médias, un joueur par ligne dans l'ordre de `lignes_equipe` (entete), une ligne vide entre gardien, défense,
     milieu et attaque (choix de l'utilisateur, 14 déc., à la place d'un classement). Un joueur noté par un seul média n'y est pas, sauf s'il n'y a qu'un média."""
     ar = {m: CONFIG.get("noms_ar", {}).get(m, m) for m in releve}
     par_joueur = {}
@@ -121,20 +124,24 @@ def tweet(match, tags, lignes_equipe, releve):
         raise ValueError(f"joueurs notés absents de la composition : {', '.join(absents)}")
     haute = arrondi(max(moyenne.values()))
     premiers = [j for ligne in lignes_equipe for j in ligne if j in moyenne and arrondi(moyenne[j]) == haute]
-    lignes = [f"📊 تقييمات اللاعبين | {match}", "",
-              f"{' و'.join(premiers)} الأعلى تقييمًا في {'الصحافة' if len(releve) > 1 else next(iter(ar.values()))}"]
-    for ligne in lignes_equipe:
-        if notes_ligne := [f"▪️ {j}: {arrondi(moyenne[j])}" for j in ligne if j in moyenne]:
-            lignes += ["", *notes_ligne]
+    tete = [f"📊 تقييمات اللاعبين | {match}", "",
+            f"{' و'.join(premiers)} الأعلى تقييمًا في {'الصحافة' if len(releve) > 1 else next(iter(ar.values()))}"]
+    tableau = [[(j, [f"{n[j]:g}" if j in n else None for n in releve.values()], arrondi(moyenne[j])) for j in ligne if j in moyenne]
+               for ligne in lignes_equipe]
+    liste = [x for ligne in tableau if ligne for x in ("", *(f"▪️ {j}: {moy}" for j, _, moy in ligne))]
+    desaccord = []
     j = max(par_joueur, key=lambda j: (max(par_joueur[j].values()) - min(par_joueur[j].values()), moyenne[j]))
     haut, bas = max(par_joueur[j], key=par_joueur[j].get), min(par_joueur[j], key=par_joueur[j].get)
     if par_joueur[j][haut] - par_joueur[j][bas] >= ECART:
-        lignes += ["", f"أكبر خلاف حول {j}: {par_joueur[j][haut]:g} في {ar[haut]} و{par_joueur[j][bas]:g} في {ar[bas]}"]
-    return "\n".join(lignes + ["", f"{'المتوسط' if len(releve) > 1 else 'التقييم'} من 10: {'، '.join(ar.values())}", "", tags])
+        desaccord = ["", f"أكبر خلاف حول {j}: {par_joueur[j][haut]:g} في {ar[haut]} و{par_joueur[j][bas]:g} في {ar[bas]}"]
+    echelle = ["", f"{'المتوسط' if len(releve) > 1 else 'التقييم'} من 10: {'، '.join(ar.values())}"]
+    return ("\n".join([*tete, *liste, *desaccord, *echelle, "", tags]), "\n".join([*tete, *desaccord, "", tags]),
+            list(ar.values()), [ligne for ligne in tableau if ligne])
 
 
 def entete(debut):
-    """(« ريال مدريد 5-0 أوساسونا », hashtags, [gardiens, défenseurs, milieux, attaquants]) du match fini, lus sur Sofascore.
+    """(« ريال مدريد 5-0 أوساسونا », hashtags, [gardiens, défenseurs, milieux, attaquants],
+    (buts de l'adversaire, buts du Real)) du match fini, lus sur Sofascore.
     Poste tenu dans ce match (Valverde arrière droit), titulaires d'abord dans chaque ligne."""
     from calendrier import SOFA_EQUIPE, evenement, hashtags_match, nom_arabe
     from match import sofascore
@@ -143,10 +150,29 @@ def entete(debut):
         raise ValueError("match introuvable ou pas fini sur Sofascore")
     dom, ext = nom_arabe(e["homeTeam"]), nom_arabe(e["awayTeam"])
     # joueurs : donnés dans l'ordre de la formation, remplaçants à la fin
-    joueurs = sofascore(f"event/{e['id']}/lineups")["home" if e["homeTeam"]["id"] == SOFA_EQUIPE else "away"]["players"]
-    return f"{dom} {e['homeScore']['current']}-{e['awayScore']['current']} {ext}", hashtags_match(e, dom, ext), [
+    domicile = e["homeTeam"]["id"] == SOFA_EQUIPE
+    joueurs = sofascore(f"event/{e['id']}/lineups")["home" if domicile else "away"]["players"]
+    buts = (e["homeScore"]["current"], e["awayScore"]["current"])
+    return f"{dom} {buts[0]}-{buts[1]} {ext}", hashtags_match(e, dom, ext), [
         [JOUEURS_AR[nom] for j in joueurs if j.get("position") == poste and (nom := plat(j["player"]["name"]).strip()) in JOUEURS_AR]
-        for poste in "GDMF"]
+        for poste in "GDMF"], buts[::-1] if domicile else buts
+
+
+def image(con, article_id, dossier):
+    """(PNG du tableau, texte court) du post des notes, ou None : pas un post de notes, un seul média (rien à comparer) ou carte impossible."""
+    connexion_notes(con)
+    r = con.execute("SELECT donnees FROM cartes_notes WHERE article_id = ?", (article_id,)).fetchone()
+    if not r:
+        return None
+    d = json.loads(r[0])
+    try:
+        import cartes
+        png = cartes.rendre(cartes.html_notes(cartes.entete_match(datetime.fromisoformat(d["debut"])), d["score"], d["medias"], d["lignes"]),
+                            Path(dossier) / f"notes-{article_id}.png")
+    except Exception as err:  # noqa: BLE001 - FotMob ou Claude en échec : les notes partent en liste
+        print(f"  ! tableau des notes impossible ({err}) : liste en texte")
+        return None
+    return (png, d["texte"]) if png else None
 
 
 def publier(con, utc=None):
@@ -167,13 +193,15 @@ def publier(con, utc=None):
     con.commit()
     try:
         releve = relever(items, strict=not essais)
-        texte = tweet(*entete(cle), releve) if releve else None
+        *titre, score = entete(cle) if releve else (None,)
+        notes = tweet(*titre, releve) if releve else None
     except (ErreurClaude, OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as err:
         print(f"  ! notes des joueurs ({err}) : essai {essais + 1}/{ESSAIS}")
         return 0
-    if not texte:
+    if not notes:
         print(f"  ! notes des joueurs : relevé incomplet ({ {m: len(n) for m, n in releve.items()} }) : essai {essais + 1}/{ESSAIS}")
         return 0
+    texte, court, medias, lignes = notes
     tete = next((it for it in items if it["source"].split(" - ")[0] in releve and it.get("image")), items[0])
     journal = tete["source"].split(" - ")[0]
     detail = "\n\n".join(f"{m}: " + "، ".join(f"{j} {n:g}" for j, n in notes.items()) for m, notes in releve.items())
@@ -186,6 +214,9 @@ def publier(con, utc=None):
     if cur.rowcount:
         threads.connexion_posts(con)
         threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal, "lien": tete["lien"]}, texte)
+        if len(releve) > 1:
+            con.execute("INSERT OR REPLACE INTO cartes_notes VALUES (?,?)", (cur.lastrowid, json.dumps(
+                {"debut": cle, "score": score, "medias": medias, "lignes": lignes, "texte": court}, ensure_ascii=False)))
     con.execute("UPDATE notes_match SET fini = 1 WHERE debut = ?", (cle,))
     con.commit()
     print(f"  Notes des joueurs : {len(releve)} média(s), {', '.join(releve)}")
