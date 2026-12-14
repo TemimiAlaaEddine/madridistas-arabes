@@ -559,6 +559,10 @@ Un seul tweet long en arabe (X Premium) :
 - Sans source, même si le tweet de la liste en donne une : une déclaration, et un fait public que tout supporter peut vérifier sans ce
   média (score, classement, calendrier, buteurs, cartons et suspensions qui en découlent, minutes, remplacements, compositions).
   La source reste pour ce qu'un média a révélé, calculé ou jugé (blessure, rumeur, coulisse, statistique avancée, avis) et en cas de doute.
+- « [avant le match] » marque une nouvelle écrite avant un match du Real joué depuis ; le lecteur, lui, connaît le résultat. N'annonce
+  jamais ce match comme à venir (ni enjeu, ni « s'il est averti », ni classement d'avant) : garde ce qui reste vrai après, au passé si
+  besoin, et laisse de côté une nouvelle qui n'avait d'intérêt qu'avant le match (le tweet garde au moins une ligne).
+  Ne devine pas ce qui s'est passé pendant le match.
 - Dernière ligne : « #ريال_مدريد ».
 Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent de la liste.
 Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]
@@ -630,9 +634,13 @@ def resume_du_jour(con, utc=None):
 def divers_du_jour(con, utc=None):
     """« 📎 على هامش اليوم » : les petites nouvelles de la veille mises de côté par a_regrouper (choix du 5 déc.), après minuit
     comme le « حصاد »."""
+    from calendrier import dernier_coup_envoi
+    coup = dernier_coup_envoi(utc)
+    coup = coup.isoformat(timespec="seconds") if coup else ""
+
     def blocs(de, a):
-        return [f"- {tw}" for (tw,) in con.execute("SELECT tweet FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ?"
-                                                   " ORDER BY envoye", (de, a)).fetchall()]
+        return [f"- {'[avant le match] ' if quand < coup else ''}{tw}" for tw, quand in con.execute(
+            "SELECT tweet, envoye FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ? ORDER BY envoye", (de, a)).fetchall()]
     return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 20), blocs)
 
 

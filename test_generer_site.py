@@ -358,6 +358,8 @@ con.execute("CREATE TABLE posts (tweet TEXT, statut TEXT, envoye TEXT)")
 con.executemany("INSERT INTO posts VALUES (?, ?, ?)", [("📰 ماغو بوب", "regroupé", "2026-12-04T19:00:00"), ("📊 735 ألف", "regroupé", "2026-12-04T15:00:00"),
                                                      ("📰 عاجل", "immédiat", "2026-12-04T12:00:00"), ("📰 أمس", "regroupé", "2026-12-03T12:00:00")])
 prompts, envois = [], []
+import calendrier as _cal_div
+_vrai_coup, _cal_div.dernier_coup_envoi = _cal_div.dernier_coup_envoi, lambda utc=None: datetime(2026, 12, 4, 17)
 try:
     t.appeler_claude = lambda p, *a: (prompts.append(p), '["📎 على هامش اليوم | 4 ديسمبر\\n\\n▪️ رقم (ديفينسا سنترال)\\n\\n▪️ ساحر (ديفينسا سنترال)\\n\\n#ريال_مدريد"]')[1]
     t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 8})[1]
@@ -366,6 +368,9 @@ try:
     assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 20)) == 0 and len(envois) == 1  # une seule fois
 finally:
     t.appeler_claude, t.typefully_api, t.reglage = vrai
+    _cal_div.dernier_coup_envoi = _vrai_coup
+# 14 déc. : « أي إنذار أمام أوساسونا » publié après le match ; la nouvelle d'avant le coup d'envoi est marquée, pas celle d'après
+assert "- [avant le match] 📊 735" in prompts[0] and "- 📰 ماغو بوب" in prompts[0]
 assert "ماغو بوب" in prompts[0] and "735" in prompts[0] and "عاجل" not in prompts[0] and "أمس" not in prompts[0]
 assert prompts[0].index("735") < prompts[0].index("ماغو بوب")  # dans l'ordre de la journée
 assert envois[0]["platforms"]["x"]["posts"][0]["text"].startswith("📎 على هامش اليوم | 4 ديسمبر")
