@@ -1505,10 +1505,20 @@
   "journal": null,
   "debut": "2026-12-14T12:02:01",
   "directs": [],
-  "vus": [],
+  "vus": [
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#c67ca267ce",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#ca291e04ee",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#4e716cca70",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#962684a168",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#5f6d512a09",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#37aad79b77",
+   "https://www.marca.com/radio/2026/12/14/mourinho-refundando-real-madrid.html#26514e6c0f"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-14T13:32:36"
  }
 ]
