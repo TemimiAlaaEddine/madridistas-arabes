@@ -317,6 +317,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T20','sonnet',7,117945,6340);
 INSERT INTO "appels_claude" VALUES('2026-12-13T21','sonnet',8,141467,6343);
 INSERT INTO "appels_claude" VALUES('2026-12-13T22','sonnet',12,239514,43276);
 INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',14,228147,37491);
+INSERT INTO "appels_claude" VALUES('2026-12-14T00','sonnet',1,12492,239);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -342,6 +343,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',1,2,4977,7513,239,0.0329437);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -18891,6 +18893,11 @@ INSERT INTO "decisions" VALUES(1969,'2026-12-13T23:50:51','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1970,'2026-12-13T23:50:51','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/courtois-elegido-el-jugador-mas-saludable-del-2026-13-12-2026','Real Madrid CF (site officiel)','Courtois, elegido el Jugador Más Saludable de 2026','info',1,2,1,0,1,1,'PUBLISH','site du club','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(1971,'2026-12-13T23:50:51','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-fue-la-llegada-del-real-madrid-al-bernabeu-13-12-2026','Real Madrid CF (site officiel)','Así fue la llegada del Real Madrid al Bernabéu',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1972,'2026-12-13T23:50:51','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-16a-jornada-de-liga-11-12-2026','Real Madrid CF (site officiel)','Horarios y resultados de la 16ª jornada de Liga',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1973,'2026-12-14T00:10:50','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-2-0-bernardo-13-12-2026','Real Madrid CF (site officiel)','El 2-0 Bernardo Silva se estrena en la Liga',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1974,'2026-12-14T00:10:50','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-3-0-arda-guler-13-12-2026','Real Madrid CF (site officiel)','El 3-0 Arda Güler no perdona desde la frontal del área',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1975,'2026-12-14T00:10:50','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-4-0-vini-13-12-2026','Real Madrid CF (site officiel)','El golazo de la noche Vini Jr la puso en la escuadra',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1976,'2026-12-14T00:10:50','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-5-0-espi-13-12-2026','Real Madrid CF (site officiel)','Espí firmó el quinto del Madrid',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(1977,'2026-12-14T00:10:50','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/video-primer-gol-rmvsosasuna-j16-liga-13-12-2026','Real Madrid CF (site officiel)','Mbappé hizo el 1-0 y abrió el camino de la victoria',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48559,6 +48566,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-13T23:41:41',0.55,1797210000,0.2,1797
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:42:12',0.56,1797210000,0.2,1797688800,0.0265582);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:50:51',0.6,1797210000,0.2,1797688800,0.0622498);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:51:11',0.6,1797210000,0.2,1797688800,0.0721083);
+INSERT INTO "quota_claude" VALUES('2026-12-14T00:10:50',0.61,1797210000,0.2,1797688800,0.0329437);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52859,4 +52867,9 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-16a-jornada-de-liga-11-12-2026','Horarios y resultados de la 16ª jornada de Liga','2026-12-13T23:50:51');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-bernabeu-mostro-su-indignacion-por-el-caso-negreira-13-12-2026','El Bernabéu vuelve a mostrar su indignación por el caso Negreira','2026-12-13T23:51:11');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/courtois-elegido-el-jugador-mas-saludable-del-2026-13-12-2026','Courtois, elegido el Jugador Más Saludable de 2026','2026-12-13T23:51:11');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-2-0-bernardo-13-12-2026','El 2-0 Bernardo Silva se estrena en la Liga','2026-12-14T00:10:50');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-3-0-arda-guler-13-12-2026','El 3-0 Arda Güler no perdona desde la frontal del área','2026-12-14T00:10:50');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-4-0-vini-13-12-2026','El golazo de la noche Vini Jr la puso en la escuadra','2026-12-14T00:10:50');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/gol-5-0-espi-13-12-2026','Espí firmó el quinto del Madrid','2026-12-14T00:10:50');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/video-primer-gol-rmvsosasuna-j16-liga-13-12-2026','Mbappé hizo el 1-0 y abrió el camino de la victoria','2026-12-14T00:10:50');
 COMMIT;
