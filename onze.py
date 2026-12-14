@@ -56,11 +56,11 @@ def onze_complet(tweet):
     return len(noms) == 11 == len(set(noms))
 
 
-def avec_absents(tweet):
+def avec_absents(tweet, presents=None):
     """Liste des convoqués avec sa ligne « ▪️ الغائبون: » calculée : l'équipe première moins les convoqués (l'article ne cite que
-    quelques absents, ou aucun : Athletic, 5 déc.). Tel quel si la liste est incomplète ou un nom pas sûr."""
-    presents = reconnus(tweet)
-    if len(presents) < 18:
+    quelques absents, ou aucun : Athletic, 5 déc.). presents : noms arabes lus sur la page du club (cartes.presents) ; sinon
+    ceux du tweet, laissé tel quel si la liste est incomplète ou un nom pas sûr."""
+    if presents is None and len(presents := reconnus(tweet)) < 18:
         return tweet
     absents = [j for j in PREMIERE if j not in presents]
     lignes = [l for l in tweet.split("\n") if not re.match(r"(?:▪️\s*)?الغائب\w*\s*:", l)]

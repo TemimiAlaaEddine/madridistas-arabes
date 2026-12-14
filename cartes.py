@@ -379,13 +379,58 @@ def prochain_match(utc=None):
     return next((d for d in debuts if d > now), None)
 
 
-def image_liste(lien, tweet, dossier):
-    """PNG de la carte de la liste des convoqués (lien : la page de convocation du club), ou None : le texte part alors seul."""
+def connu(nom):
+    """Nom arabe (onze.JOUEURS_AR) d'un nom court du club, ou None."""
+    from onze import JOUEURS_AR
+    return JOUEURS_AR.get(plat(nom_complet(nom)).strip())
+
+
+def presents(postes):
+    """Noms arabes des convoqués connus : l'équipe première moins eux = les absents (onze.avec_absents)."""
+    return [connu(n) for _, noms in postes for n in noms if connu(n)]
+
+
+NOM_COURT = re.compile(r"(?:[^\W\d_]+\.?['’-]?\s?){1,3}")  # « Fortea », « D. Aguado », « Hugo de Llanos » ; jamais un bout de page
+
+
+def liste_du_club(lien):
+    """convocation() de la page du club, ou None (page d'un journal, illisible). Un jeune inconnu (Juvenil) passe, comme sur la
+    carte de la composition (14 déc.) : 3 au plus, d'un nom court qui ne peut pas être celui d'un joueur de l'équipe première."""
     from commun import lire_page
-    from onze import JOUEURS_AR, nom_ar
+    from onze import CASTILLA_AR, JOUEURS_AR
     # page d'un journal (Marca, 8 déc.) : sans « Temas relacionados », la liste avalait le bas de la page (Florentino sur la carte)
     if "realmadrid.com/" not in lien or "/primer-equipo/convocatorias/" not in lien:
         return None
+    try:
+        postes = convocation(lire_page(lien))
+        if sum(len(n) for _, n in postes) < 18:
+            raise ValueError("liste illisible sur la page du club")
+        inconnus = [n for _, noms in postes for n in noms if not connu(n)]
+        premiere = [k for k in JOUEURS_AR if k not in CASTILLA_AR]
+        if len(inconnus) > 3 or any(not NOM_COURT.fullmatch(n) or any(meme_joueur(n, k) for k in premiere) for n in inconnus):
+            raise ValueError(f"noms pas sûrs : {', '.join(n[:40] for n in inconnus)}")
+    except Exception as err:  # noqa: BLE001 - réseau ou page changée : la liste part en texte seul
+        print(f"  ! liste du club illisible ({err}) : texte seul")
+        return None
+    if inconnus:
+        print(f"  ! cartes : {', '.join(inconnus)} absent(s) de onze.JOUEURS_AR, nom arabe pris dans le tweet, sinon écrit par Claude")
+    return postes
+
+
+def nom_du_tweet(tweet, rang, place, nombre):
+    """Graphie d'un inconnu dans le tweet, à la même place que sur la page du club (même nom sur la carte et dans le texte) ;
+    None si la ligne n'a pas le même nombre de noms ou si la place est prise par un joueur connu."""
+    from onze import reconnus
+    lignes = [l.split(":", 1)[1].split("،") for l in (tweet or "").splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l]
+    if rang >= len(lignes) or len(lignes[rang]) != nombre:
+        return None
+    nom = lignes[rang][place].strip(" .")
+    return nom if nom and not reconnus(f"▪️ :{nom}") else None
+
+
+def image_liste(postes, tweet, dossier):
+    """PNG de la carte de la liste des convoqués (postes : liste_du_club), ou None : le texte part alors seul."""
+    from onze import nom_ar
     debut = prochain_match()
     if not debut:
         return None
@@ -393,17 +438,11 @@ def image_liste(lien, tweet, dossier):
     if png.exists():
         return png
     try:
-        postes = convocation(lire_page(lien))
-        if sum(len(n) for _, n in postes) < 11:
-            raise ValueError("liste illisible sur la page du club")
-        inconnus = [n for _, noms in postes for n in noms if plat(nom_complet(n)).strip() not in JOUEURS_AR]
-        if inconnus:  # seuls des joueurs connus vont sur la carte, avec ou sans numéro
-            raise ValueError(f"inconnus de onze.JOUEURS_AR : {', '.join(n[:40] for n in inconnus)}")
-        lignes = [(ar, sorted(((numero(n), nom_ar(nom_complet(n))) for n in noms), key=lambda j: (j[0] == "", j[0] or 0)))
-                  for ar, noms in postes]
+        lignes = [(ar, sorted(((numero(n), connu(n) or nom_du_tweet(tweet, r, k, len(noms)) or nom_ar(n)) for k, n in enumerate(noms)),
+                              key=lambda j: (j[0] == "", j[0] or 0))) for r, (ar, noms) in enumerate(postes)]
         joueur = vedette([nom_complet(n) for _, noms in postes for n in noms])
         html = html_liste(entete_match(debut), lignes, absents_du_tweet(tweet), portrait_detoure(joueur) if joueur else None)
-    except Exception as err:  # noqa: BLE001 - page, FotMob ou Claude en échec : la liste part en texte seul
+    except Exception as err:  # noqa: BLE001 - FotMob ou Claude en échec : la liste part en texte seul
         print(f"  ! carte de la liste impossible ({err}) : texte seul")
         return None
     return rendre(html, png)

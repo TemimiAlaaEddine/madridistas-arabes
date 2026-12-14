@@ -166,7 +166,7 @@ TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remp
 import onze as _onze
 _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
 import cartes as _cartes
-_cartes.image_liste = _cartes.image_tirage = _cartes.image_tableau = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
+_cartes.liste_du_club = _cartes.image_liste = _cartes.image_tirage = _cartes.image_tableau = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
 art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
 tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
@@ -964,14 +964,17 @@ with tempfile.TemporaryDirectory() as tmp:
     carte_l.write_bytes(b"png")
     vus_l = []
     try:
-        _cartes.image_liste = lambda lien, tweet, dossier: vus_l.append(lien) or carte_l
+        # page du club : un inconnu du Juvenil, Konaté et Asencio absents (le tweet oubliait les autres)
+        _cartes.liste_du_club = lambda lien: vus_l.append(lien) or [("الدفاع", ["Juvenil Nuevo", *(n for n in _cartes.CONFIG["numeros_joueurs"] if n not in ("Raúl Asencio", "Rodrygo"))])]
+        _cartes.image_liste = lambda postes, tweet, dossier: carte_l
         appels[:] = []
         t.vers_typefully(con, {}, Path(tmp))
         liste_l = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📝 القائمة | قائمة ريال مدريد")]
         assert len(liste_l) == 1 and liste_l[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["liste-x.png"], appels
+        assert "▪️ الغائبان: أسينسيو، رودريغو\n" in liste_l[0]["platforms"]["x"]["posts"][0]["text"], liste_l
         assert vus_l == ["https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x"]
     finally:
-        _cartes.image_liste = lambda *a, **k: None
+        _cartes.liste_du_club = _cartes.image_liste = lambda *a, **k: None
     con.close()
 print("OK Typefully")
 

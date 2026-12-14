@@ -1174,7 +1174,10 @@ def vers_typefully(con, couvertures, dossier_couv):
                 con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
         elif est_liste(tweet) and not motifs:  # liste des convoqués : la carte maison part avec le texte (option A, 8 déc.)
             import cartes
-            carte = cartes.image_liste(t["lien"], tweet, dossier_couv)  # None (liste d'un journal, page du club illisible, joueur inconnu) : texte seul
+            if postes := cartes.liste_du_club(t["lien"]):  # None (liste d'un journal, page du club illisible) : texte seul
+                tweet = avec_absents(tweet, cartes.presents(postes))
+                con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
+                carte = cartes.image_liste(postes, tweet, dossier_couv)
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         sortie = None if nouvelle or motifs else heure_opinion(con)

@@ -77,21 +77,26 @@ try:
     cartes.rendre, cartes.entete_match, cartes.vedette = (lambda html, png: png), (lambda d: m), (lambda noms: None)
     lus = []
     commun.lire_page = lambda u: lus.append(u) or page
-    with tempfile.TemporaryDirectory() as d:
-        assert cartes.image_liste("https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados.html", "", d) is None
-        assert lus == []  # page d'un journal : pas même lue
-        commun.lire_page = lambda u: page.replace("<p>Temas relacionados</p>", " Real Madrid Florentino Pérez, operado de "
-                                                  "una rotura del tendón de Aquiles. Comentarios © Unidad Editorial")
-        assert cartes.image_liste(club, "", d) is None
-        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Joueur Inconnu")  # joueur inconnu : pas de carte
-        assert cartes.image_liste(club, "", d) is None
+    assert cartes.liste_du_club("https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados.html") is None
+    assert lus == []  # page d'un journal : pas même lue
+    commun.lire_page = lambda u: page.replace("<p>Temas relacionados</p>", " Real Madrid Florentino Pérez, operado de "
+                                              "una rotura del tendón de Aquiles. Comentarios © Unidad Editorial")
+    assert cartes.liste_du_club(club) is None
+    for refus in ("Uno, Dos, Tres, Cuatro", "Temas 2026", "Ver todos los patrocinadores"):  # 4 inconnus, bouts de page
+        commun.lire_page = lambda u: page.replace("Mendy", f"Mendy, {refus}")
+        assert cartes.liste_du_club(club) is None, refus
+    commun.lire_page = lambda u: page.replace("Á. Carreras", "Álvaro")  # Carreras ou Leiva ? pas sûr : pas de carte, pas de faux absent
+    assert cartes.liste_du_club(club) is None
     with tempfile.TemporaryDirectory() as d:
         commun.lire_page = lambda u: page
-        assert cartes.image_liste(club, "", d).name == "liste-20261209T2000.png"
-    with tempfile.TemporaryDirectory() as d:  # jeunes du Castilla : sur la carte, sans numéro si on ne le connaît pas
-        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Fortea, D. Aguado, Mario Rivas")
+        assert cartes.image_liste(cartes.liste_du_club(club), "", d).name == "liste-20261209T2000.png"
+    with tempfile.TemporaryDirectory() as d:  # jeunes du Castilla sans numéro connu, et un inconnu du Juvenil écrit comme dans le tweet
+        commun.lire_page = lambda u: page.replace("Mendy", "Mendy, Fortea, D. Aguado, Mario Rivas, J. Nuevo")
         cartes.rendre = lambda html, png: html
-        html = cartes.image_liste(club, "", d)
-        assert '<b class="titre"></b><span>فورتيا' in html and '<b class="titre"></b><span>أغوادو' in html and '33</b><span>ريفاس' in html
+        postes_c = cartes.liste_du_club(club)
+        assert len(cartes.presents(postes_c)) == sum(len(n) for _, n in postes_c) - 1
+        defense = "ميليتاو، هاوسن، أرنولد، كوكوريا، كاريراس، روديغر، ميندي، فورتيا، أغوادو، ريفاس، نويفو، دمفريز"
+        html = cartes.image_liste(postes_c, f"📝 القائمة | ن\n\n▪️ الحراس: كورتوا، لونين، ميستري\n▪️ الدفاع: {defense}", d)
+        assert '<b class="titre"></b><span>فورتيا' in html and '<b class="titre"></b><span>نويفو' in html and '33</b><span>ريفاس' in html
 finally:
     commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette = _lire, _prochain, _rendre, _entete, _vedette
