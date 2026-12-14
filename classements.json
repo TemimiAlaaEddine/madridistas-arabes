@@ -172,5 +172,34 @@
     "publiee": false
    }
   ]
+ },
+ {
+  "jour": "2026-12-13",
+  "ordre": [
+   {
+    "lien": "https://as.com/futbol/primera/dos-equipos-de-laboratorio-f202612-n/",
+    "journal": "AS",
+    "titre": "Dos equipos de laboratorio",
+    "score": 7,
+    "grille": "12220",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/actualidad/arda-guler-es-futbolista-mas-sustituido-real-madrid-todo-campeonato-liga_347874_102.html",
+    "journal": "Defensa Central",
+    "titre": "Arda Güler es el futbolista más sustituido del Real Madrid y de todo el campeonato de Liga",
+    "score": 7,
+    "grille": "12211",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/13/6b1f1cd321efa0fd4b8b458a.html",
+    "journal": "El Mundo",
+    "titre": "Incontenible Real Madrid",
+    "score": 7,
+    "grille": "21121",
+    "publiee": false
+   }
+  ]
  }
 ]
