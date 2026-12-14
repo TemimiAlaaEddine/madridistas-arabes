@@ -627,6 +627,8 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                             "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}), relais=suivi.setdefault("relais", []))
                     print(f"{h} >> tweet « {cle} »{'' if publier else ' (à blanc, non publié)'} :\n   " + texte.replace("\n", "\n   "))
                     suivi["cles"].append(cle)
+                    suivi.setdefault("reperes", []).append(  # minute et score des observations de l'utilisateur (observations.situer)
+                        [horloge().isoformat(timespec="seconds"), cle, f"{cle_etat[1] or 0}-{cle_etat[2] or 0}"])
                     partis += 1
                     suivi["fini"] = cle == "fin"
                     if suivi["fini"]:  # heure réelle de fin (prolongation) : la conférence d'après-match est cherchée 30 min après

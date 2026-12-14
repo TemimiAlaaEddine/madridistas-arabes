@@ -10,7 +10,7 @@ les actions Opta de WhoScored (xG, xGOT de FotMob) ; 3. tout est ramené à 90 m
 possession adverse (moins de ballons à défendre quand son équipe a le ballon), puis comparées au repère du rôle (moyenne et écart
 des joueurs du même rôle dans les matchs enregistrés, les deux équipes) ; 4. le joueur est aussi comparé à lui-même (ses matchs
 enregistrés) : « hors de ses habitudes ». Ce que les actions ne voient pas : courses et appels sans ballon, pressing sans contact,
-placement ; une observation de l'utilisateur (observations.md du match) le complète.
+placement ; une observation de l'utilisateur (observations.py) le complète.
 """
 import json
 import statistics

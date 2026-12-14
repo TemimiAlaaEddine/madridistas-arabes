@@ -7,7 +7,7 @@ Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 5 h après l
 mode automatique et écrit l'analyse et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
 Typefully : l'analyse en un tweet long, programmée le lendemain du match à 8 h (heure de Madrid) si l'utilisateur ne l'a pas
 publiée avant (choix du 2 déc.), puis un brouillon par joueur, sans date, relu et publié à la main (choix du 29 nov.). Les observations que
-l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
+l'utilisateur a écrites dans le fil du match (observations.py) sont jointes à la consigne.
 Heure pas encore fixée : on compte depuis 21 h UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
 Secrets GitHub : CLAUDE_CODE_OAUTH_TOKEN, TYPEFULLY_API_KEY, BRIGHTDATA_API_TOKEN.
@@ -121,13 +121,12 @@ def tweets_du_fichier(texte):
     return list(zip(tweets, images))
 
 
-OBSERVATIONS = ("\n\nObservations de l'utilisateur sur ce match (son impression, données avant l'analyse depuis le tableau de "
-                "bord) :\n« {texte} »\nTeste-les avec les données avant de les retenir ou de les nuancer, sans les contredire "
-                "d'emblée ; son avis devient la thèse de l'analyse. Ne les cite pas comme venant de lui.")
+OBSERVATIONS = ("\n\nObservations de l'utilisateur sur ce match (déjà lues dans son fil ; règle « Observations de l'utilisateur » "
+                "de l'étape 2 de /match) :\n{texte}")
 
 
 def consigne(m, observations=None):
-    """Consigne de /match pour ce match, avec les observations de l'utilisateur s'il en a donné (commandes.py)."""
+    """Consigne de /match pour ce match, avec les observations de l'utilisateur s'il en a donné (observations.py)."""
     return CONSIGNE.format(date=date_madrid(m)) + (OBSERVATIONS.format(texte=observations.strip()) if observations else "")
 
 
@@ -239,6 +238,19 @@ def notes_du_match(m):
     return []
 
 
+def observations_du_match(m, dernier_essai):
+    """Notes du fil (observations.py). Fil illisible : nouvel essai plus tard, pour ne pas écrire sans elles ; au dernier
+    essai, l'analyse part sans."""
+    import observations
+    try:
+        return observations.lire(m)
+    except (subprocess.SubprocessError, OSError, ValueError) as err:
+        if not dernier_essai:
+            raise ValueError(f"fil des observations illisible ({err})")
+        print(f"! fil des observations illisible ({err}) : analyse sans elles")
+        return ""
+
+
 def charger():
     matchs = lire_matchs()
     suivi = json.loads(SUIVI.read_text(encoding="utf-8")) if SUIVI.exists() else {}
@@ -254,7 +266,8 @@ def passage(utc=None):
         s["dernier"] = utc.isoformat(timespec="minutes")
         conso = {}
         try:
-            s["resultat"], s["fait"] = analyser(m, s.get("observations"), conso), True
+            notes_lues = observations_du_match(m, s["essais"] >= ESSAIS)
+            s["resultat"], s["fait"] = analyser(m, notes_lues, conso), True
         except (OSError, ValueError, KeyError) as err:
             s["resultat"] = f"! {err} {detail(err)}".strip()
         if conso:
@@ -264,6 +277,9 @@ def passage(utc=None):
             s["notes"] = notes
         print(f"{m['match']} ({date_madrid(m)}, essai {s['essais']}) : {s['resultat']}")
         SUIVI.write_text(json.dumps(suivi, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if s["fait"]:
+            import observations
+            observations.fermer(m, bool(notes_lues))
 
 
 if __name__ == "__main__":

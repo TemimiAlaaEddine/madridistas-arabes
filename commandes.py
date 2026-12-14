@@ -1,11 +1,10 @@
 """Commandes du tableau de bord (workflow commandes.yml) : une issue ouverte par le propriétaire du dépôt, préparée par un bouton
-de la carte « Match » (statut.py), est exécutée aussitôt. Demande du 29 nov. : un raté doit pouvoir se rattraper en un clic, et
-l'utilisateur veut pouvoir donner ses observations avant l'écriture de l'analyse d'après-match.
+de la carte « Match » (statut.py), est exécutée aussitôt. Demande du 29 nov. : un raté doit pouvoir se rattraper en un clic.
+Les observations sur un match ont leur propre fil (observations.py).
 
   « Relancer : conférence »  corps « heure: <UTC ISO> »  -> direct de conférence (conference_direct.yml, journal auto)
   « Relancer : match »       corps « debut: <UTC ISO> »  -> suivi du match en direct (suivi_direct.yml)
   « Relancer : analyse »     corps « match: <clé> »      -> essais remis à zéro dans suivi_matchs.json, puis apres_match.yml
-  « Observations : <clé> »   corps = le texte            -> ajouté (avec l'heure) dans suivi_matchs.json, donné à Claude avant l'analyse
 
 Titre et corps arrivent par l'environnement (TITRE, CORPS), jamais dans une commande shell ; chaque paramètre est vérifié
 (format, match connu) avant de lancer quoi que ce soit. Le résumé (sortie standard) devient le commentaire de fermeture.
@@ -15,13 +14,11 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
 
 from commun import BASE
 
 SUIVI = BASE / "suivi_matchs.json"
 ISO = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?$")
-MAX_OBSERVATIONS = 3000
 
 
 def parametre(corps, nom):
@@ -77,23 +74,6 @@ def executer(titre, corps, lanceur=lancer):
         ecrire_suivi(suivi)
         lanceur("apres_match.yml")
         return f"✅ Analyse relancée pour {cle} (essais remis à zéro)."
-    if titre.startswith("Observations : "):
-        cle = titre[len("Observations : "):].strip()
-        if cle not in cles_connues():
-            raise ValueError(f"match inconnu : {cle!r}")
-        texte = (corps or "").strip()
-        if not texte:
-            raise ValueError("observations vides")
-        suivi = lire_suivi()
-        s = suivi.setdefault(cle, {"fait": False, "essais": 0})
-        # chaque envoi s'ajoute aux précédents (bouton « Compléter mes observations »), heure UTC devant
-        note = f"[{datetime.now(timezone.utc):%H:%M} UTC] {texte}"
-        s["observations"] = "\n\n".join(filter(None, [s.get("observations"), note]))[:MAX_OBSERVATIONS]
-        ecrire_suivi(suivi)
-        if s.get("fait") or s.get("essais"):
-            return (f"⚠️ Observations notées pour {cle}, mais l'analyse est déjà {'écrite' if s.get('fait') else 'en cours'} : "
-                    "elles n'y figureront pas.")
-        return f"✅ Observations notées pour {cle} : l'analyse en tiendra compte (brouillon Typefully, à relire et publier)."
     raise ValueError(f"commande inconnue : {titre!r}")
 
 

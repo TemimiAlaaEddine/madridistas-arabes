@@ -1211,6 +1211,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     """Le match du moment (fini depuis moins de 26 h 30, sinon le prochain) et l'état de chaque étape, de l'avant à l'après :
     convoqués, compositions probables, conférences et récapitulatifs, adversaire, direct, joueurs, analyse. None sans match.
     Données déjà là : matchs.json, direct.json, conference.json, suivi_matchs.json et la base (aucune requête)."""
+    from urllib.parse import quote
     import apres_match
     from calendrier import lire_direct, lire_matchs
     try:
@@ -1303,7 +1304,6 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     cle = f"{m['match']} | {m['debut'][:10]}"
     s = suivi.get(cle) or {}
     analyse = apres_match.moment(m)
-    obs = " · tes observations sont notées" if s.get("observations") else ""
     c = s.get("claude") or {}  # consommation de l'analyse (apres_match.lire_sortie) ; coût estimé au tarif API, pas facturé
     conso = f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
     if s.get("fait"):
@@ -1316,12 +1316,11 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                            ("Journal de l'analyse", f"{GH}/actions/workflows/apres_match.yml"),
                            commande("Relancer l'analyse", "Relancer : analyse", f"match: {cle}")))
     elif not avenir and utc < analyse:  # match fini ou en cours : observations possibles jusqu'à l'écriture de l'analyse
-        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully{obs}",
-                           f"Donne tes observations avant {hmm(analyse)} : Claude les teste avec les chiffres et les intègre.",
-                           bouton=commande("Donner mes observations" if not obs else "Compléter mes observations", f"Observations : {cle}",
-                                           "Écris ici ton impression du match (qui a pesé, ce qui a manqué, le tournant), puis « Submit new issue ».")))
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully",
+                           f"Donne tes observations avant {hmm(analyse)}, dans le fil ouvert au coup d'envoi.",
+                           bouton=("Ouvrir le fil des observations", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))))
     else:
-        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully{obs}"))
+        apres.append(etape("avenir", "Analyse et tweets joueurs", f"écrite vers {hmm(analyse)}, en brouillon Typefully"))
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
             "avant": avant, "pendant": pendant, "apres": apres}
 

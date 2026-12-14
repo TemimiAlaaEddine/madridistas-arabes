@@ -123,6 +123,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
         run: python alertes_match.py
+      - name: "Fil des observations : ouvert au coup d'envoi, question finale à la fin du match"
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: python observations.py
 
   # tableau de bord de l'équipe (statut.py) sur GitHub Pages, même si le passage a échoué : c'est là qu'on le voit
   tableau:

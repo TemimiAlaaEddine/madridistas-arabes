@@ -2217,6 +2217,7 @@ with tempfile.TemporaryDirectory() as d:
     assert appels.count("event/77/incidents") == 7, appels  # chaque minute dès le coup d'envoi
     assert appels.count("event/77") == 3, appels  # statut : coup d'envoi, reprise après la pause, fin confirmée après « FT »
     fin_direct = calendrier.lire_direct()["2026-11-21T20:00:00"]
+    assert [r[1] for r in fin_direct["reperes"]] == cles and fin_direct["reperes"][1][2] == "0-1", fin_direct["reperes"]
     assert fin_direct["cles"] == cles and fin_direct["fini"] and fin_direct["fin_a"] == horloge[0].isoformat(timespec="seconds"), fin_direct
     assert not calendrier.ARCHIVE.exists(), "chaque changement de score a eu son tweet : rien gardé"
     # score changé sans tweet (but déjà parti, suivi relancé) : la réponse brute de Sofascore est gardée, une fois

@@ -2,12 +2,12 @@ name: Commandes du tableau de bord
 
 on:
   issues:
-    types: [opened] # issue « Relancer : … » ou « Observations : … » ouverte par un bouton de la carte « Match »
+    types: [opened] # issue « Relancer : … » ouverte par un bouton de la carte « Match »
 
 concurrency: commandes
 
 permissions:
-  contents: write # observations et relance de l'analyse : suivi_matchs.json
+  contents: write # relance de l'analyse : suivi_matchs.json
   issues: write
   actions: write # gh workflow run (conférence, match, analyse)
 
@@ -16,7 +16,7 @@ jobs:
     # seul le propriétaire du dépôt peut commander : une issue d'un autre compte est ignorée
     if: >-
       ${{ github.event.issue.user.login == github.repository_owner &&
-          (startsWith(github.event.issue.title, 'Relancer : ') || startsWith(github.event.issue.title, 'Observations : ')) }}
+          startsWith(github.event.issue.title, 'Relancer : ') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
