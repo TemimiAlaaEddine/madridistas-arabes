@@ -330,7 +330,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
 INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
 INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
-INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',2,37879,3942);
+INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',3,52045,4002);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -356,7 +356,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',42,84,197011,363956,12908,1.6047731);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',43,86,202179,372952,12968,1.64187790000000011e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',14,28,129452,211109,92794,1.78537719999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19097,6 +19097,7 @@ INSERT INTO "decisions" VALUES(2043,'2026-12-14T15:55:47','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2044,'2026-12-14T16:01:31','POST_MATCH_24H','https://defensacentral.com/baloncesto/madrid-ya-ha-puesto-en-marcha-plan-renovar-andres-feliz_347975_102.html','Defensa Central','El Madrid ya ha puesto en marcha el plan para renovar a Andrés Feliz','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : basket du Real Madrid (Andrés Feliz, entraîneur Pedro Martínez)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2045,'2026-12-14T16:01:31','POST_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-tiene-6-laterales-mourinho-podria-quedarse-con-solo-4-proxima-temporada_347973_102.html','Defensa Central','El Real Madrid tiene 6 laterales y Mourinho podría quedarse con sólo 4 la próxima temporada','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2046,'2026-12-14T16:01:31','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/nadie-genera-mas-ocasiones-arda-guler-en-liga-504-por-partido-mas-mitad-con-balon-en-juego_347969_102.html','Defensa Central','Nadie genera más ocasiones que Arda Güler en la Liga: 5,04 por partido y más de la mitad con el balón en juego','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'güler titulaire','12111');
+INSERT INTO "decisions" VALUES(2047,'2026-12-14T16:05:53','POST_MATCH_24H','https://as.com/futbol/videos/esto-de-mourinho-y-mendy-tienen-que-verlo-vean-la-curiosa-manera-en-la-que-el-tecnico-anima-al-lateral-f202612-v/','AS','Esto de Mourinho y Mendy tienen que verlo: ojo a la curiosa manera en la que el técnico anima al lateral','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49247,6 +49248,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T15:51:11',0.18,1797264000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:55:47',0.18,1797264000,0.39,1797688800,0.0368348);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:01:31',0.0,1797282000,0.39,1797688800,4.24567999999999959e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:01:56',0.01,1797282000,0.39,1797688800,7.85792999999999908e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-14T16:05:53',0.02,1797282000,0.39,1797688800,0.0371048);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53622,4 +53624,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-elegante-gesto-de-cour
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/nadie-genera-mas-ocasiones-arda-guler-en-liga-504-por-partido-mas-mitad-con-balon-en-juego_347969_102.html','Nadie genera más ocasiones que Arda Güler en la Liga: 5,04 por partido y más de la mitad con el balón en juego','2026-12-14T16:01:31');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-ya-ha-puesto-en-marcha-plan-renovar-andres-feliz_347975_102.html','El Madrid ya ha puesto en marcha el plan para renovar a Andrés Feliz','2026-12-14T16:01:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-tiene-6-laterales-mourinho-podria-quedarse-con-solo-4-proxima-temporada_347973_102.html','El Real Madrid tiene 6 laterales y Mourinho podría quedarse con sólo 4 la próxima temporada','2026-12-14T16:01:56');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-de-mourinho-y-mendy-tienen-que-verlo-vean-la-curiosa-manera-en-la-que-el-tecnico-anima-al-lateral-f202612-v/','Esto de Mourinho y Mendy tienen que verlo: ojo a la curiosa manera en la que el técnico anima al lateral','2026-12-14T16:05:53');
 COMMIT;
