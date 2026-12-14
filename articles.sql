@@ -19373,6 +19373,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T08:40:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:04:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T12:25:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T13:11:01');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48846,7 +48847,7 @@ INSERT INTO "posts" VALUES(1608,'🧠 قراءة | أليكسيس رودريغي
 
 قبل مواجهة آيندهوفن في 24 نوفمبر كان البدلاء قد سجلوا تسعة أهداف، ثم أضاف بيلينغهام هدفه أمام الفريق الهولندي وإسبي هدفه أمام أوساسونا.
 
-في نظر رودريغيز، الفريق الذي ينتظره برنامج مزدحم يحتاج إلى من يجيب عند الحاجة. ومورينيو حقق في 17 مباراة ما حققه بدلاء الموسم الماضي في 38.',NULL,'a_envoyer','2026-12-14T13:02:12',NULL,NULL);
+في نظر رودريغيز، الفريق الذي ينتظره برنامج مزدحم يحتاج إلى من يجيب عند الحاجة. ومورينيو حقق في 17 مباراة ما حققه بدلاء الموسم الماضي في 38.',NULL,'file','2026-12-14T13:02:12','12664752','2026-12-14T13:11:06');
 INSERT INTO "posts" VALUES(1609,'🧠 قراءة | مانويل ماتاموروس - آس | كامافينغا الحقيقي ظهر أمام أرسنال وأوساسونا
 
 في المباراتين ظهر الفرنسي باللاعب الذي كان يُنتظر منه، وظهر ريال مدريد بالفريق الذي كان يُنتظر منه.
