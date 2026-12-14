@@ -3,11 +3,14 @@ from datetime import datetime
 
 import cartes
 
-# page de convocation du club (5 déc.) : « Á. Carreras » et « Vini Jr. » ont un point au milieu de la liste
-page = ("<p><strong>CONVOCATORIA DEL REAL MADRID:</strong></p><p><strong>Porteros</strong>: Courtois, Lunin y Mestre.</p>"
-        "<p><strong>Defensas</strong>: Militão, Huijsen, Trent, Cucurella, Á. Carreras, Rüdiger, Mendy y Dumfries.</p>"
-        "<p><strong>Centrocampistas</strong>: Bellingham, Camavinga, Valverde, Tchouameni, Arda Güler, Bernardo y Thiago.</p>"
-        "<p><strong>Delanteros</strong>: Vini Jr., Endrick, Mbappé, C. Espí, Brahim y Yan Diomande.</p><p>Temas relacionados</p>")
+# page de convocation du club (5 déc.) : la liste lue dans « articleBody », jamais dans le reste de la page (Florentino sur la
+# carte le 8 déc.) ; « Á. Carreras » et « Vini Jr. » ont un point au milieu de la liste
+page = (r'<p>Porteros: Menú, Entradas y Tienda.</p><script type="application/ld+json">{"@type":"NewsArticle","articleBody":"Esta es la '
+        r'\"convocatoria\" (Dazn).\n\nCONVOCATORIA DEL REAL MADRID:\n Porteros: Courtois, Lunin y Mestre.\n'
+        r"Defensas: Militão, Huijsen, Trent, Cucurella, Á. Carreras, Rüdiger, Mendy y Dumfries.\n"
+        r"Centrocampistas: Bellingham, Camavinga, Valverde, Tchouameni, Arda Güler, Bernardo y Thiago.\n"
+        r'Delanteros: Vini Jr., Endrick, Mbappé, C. Espí, Brahim y Yan Diomande.","publisher":{"name":"Real Madrid"}}</script>'
+        "<p>Florentino Pérez, operado de una rotura del tendón de Aquiles.</p>")
 postes = cartes.convocation(page)
 assert [p for p, _ in postes] == ["حراسة المرمى", "الدفاع", "الوسط", "الهجوم"]
 assert [len(n) for _, n in postes] == [3, 8, 7, 6], postes
@@ -65,8 +68,7 @@ html = cartes.html_tableau((moi, autre), {i: "data:x" for i in moi + autre}, "da
 assert html.count('<img class="b') == 16 and html.count('class="b real"') == 1 and "عاجل" not in html and 'class="filigrane"' not in html
 print("OK cartes")
 
-# carte de la liste (8 déc.) : page d'un journal -> pas de carte ; page qui déborde (pas de « Temas relacionados » :
-# titres et menus pris pour des joueurs, Florentino sur la carte) -> pas de carte ; page du club propre -> carte
+# carte de la liste (8 déc.) : page d'un journal ou page du club illisible -> pas de carte ; page du club -> carte
 import tempfile
 import commun
 from datetime import timedelta
@@ -79,12 +81,9 @@ try:
     commun.lire_page = lambda u: lus.append(u) or page
     assert cartes.liste_du_club("https://www.marca.com/futbol/real-madrid/2026/12/08/lista-convocados.html") is None
     assert lus == []  # page d'un journal : pas même lue
-    commun.lire_page = lambda u: page.replace("<p>Temas relacionados</p>", " Real Madrid Florentino Pérez, operado de "
-                                              "una rotura del tendón de Aquiles. Comentarios © Unidad Editorial")
-    assert cartes.liste_du_club(club) is None
-    for refus in ("Uno, Dos, Tres, Cuatro", "Temas 2026", "Ver todos los patrocinadores"):  # 4 inconnus, bouts de page
-        commun.lire_page = lambda u: page.replace("Mendy", f"Mendy, {refus}")
-        assert cartes.liste_du_club(club) is None, refus
+    for refus in (page.replace("articleBody", "autre"), page.replace("Centrocampistas:", "Medios:")):  # page du club changée : pas de carte
+        commun.lire_page = lambda u: refus
+        assert cartes.liste_du_club(club) is None
     commun.lire_page = lambda u: page.replace("Á. Carreras", "Álvaro")  # Carreras ou Leiva ? pas sûr : pas de carte, pas de faux absent
     assert cartes.liste_du_club(club) is None
     with tempfile.TemporaryDirectory() as d:

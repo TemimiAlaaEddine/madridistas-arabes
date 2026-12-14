@@ -354,14 +354,13 @@ POSTES = (("Porteros", "حراسة المرمى"), ("Defensas", "الدفاع"),
 
 
 def convocation(page_html):
-    """[(poste arabe, [noms courts])] de la page de convocation du club (« Porteros: Courtois, Lunin y Mestre. »)."""
-    texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", page_html, flags=re.S)))
-    import html
-    texte = html.unescape(texte)
-    suivant = "|".join(es for es, _ in POSTES)
+    """[(poste arabe, [noms courts])] de la page de convocation du club : texte de l'article dans ses données structurées
+    (« articleBody »), une ligne par poste (« Porteros: Courtois, Lunin y Mestre. »), jamais les menus ni le bas de la page."""
+    m = re.search(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', page_html)
+    texte = json.loads(m.group(1), strict=False) if m else ""
     lignes = []
-    for es, ar in POSTES:  # jusqu'au poste suivant : « Á. Carreras » et « Vini Jr. » ont leur point
-        m = re.search(rf"\b{es}\s*:\s*(.+?)\.?\s*(?=(?:{suivant})\s*:|Temas relacionados|$)", texte)
+    for es, ar in POSTES:
+        m = re.search(rf"^\s*{es}\s*:\s*(.+?)\.?\s*$", texte, re.M)
         if m:
             lignes.append((ar, [n.strip() for n in re.split(r",| y ", m.group(1)) if n.strip()]))
     return lignes
@@ -390,25 +389,19 @@ def presents(postes):
     return [connu(n) for _, noms in postes for n in noms if connu(n)]
 
 
-NOM_COURT = re.compile(r"(?:[^\W\d_]+\.?['’-]?\s?){1,3}")  # « Fortea », « D. Aguado », « Hugo de Llanos » ; jamais un bout de page
-
-
 def liste_du_club(lien):
-    """convocation() de la page du club, ou None (page d'un journal, illisible). Un jeune inconnu (Juvenil) passe, comme sur la
-    carte de la composition (14 déc.) : 3 au plus, d'un nom court qui ne peut pas être celui d'un joueur de l'équipe première."""
+    """convocation() de la page du club, ou None (page d'un journal, illisible). Ses noms font foi, même un jeune inconnu ; un
+    nom qui peut être celui de plusieurs joueurs (« Álvaro ») fausserait les absents : texte seul."""
     from commun import lire_page
-    from onze import CASTILLA_AR, JOUEURS_AR
-    # page d'un journal (Marca, 8 déc.) : sans « Temas relacionados », la liste avalait le bas de la page (Florentino sur la carte)
     if "realmadrid.com/" not in lien or "/primer-equipo/convocatorias/" not in lien:
         return None
     try:
         postes = convocation(lire_page(lien))
-        if sum(len(n) for _, n in postes) < 18:
-            raise ValueError("liste illisible sur la page du club")
+        if len(postes) < len(POSTES):
+            raise ValueError("les quatre postes ne sont pas dans l'article")
         inconnus = [n for _, noms in postes for n in noms if not connu(n)]
-        premiere = [k for k in JOUEURS_AR if k not in CASTILLA_AR]
-        if len(inconnus) > 3 or any(not NOM_COURT.fullmatch(n) or any(meme_joueur(n, k) for k in premiere) for n in inconnus):
-            raise ValueError(f"noms pas sûrs : {', '.join(n[:40] for n in inconnus)}")
+        if ambigus := [n for n in inconnus if any(meme_joueur(n, complet) for complet in CONFIG.get("numeros_joueurs", {}))]:
+            raise ValueError(f"plusieurs joueurs possibles : {', '.join(ambigus)}")
     except Exception as err:  # noqa: BLE001 - réseau ou page changée : la liste part en texte seul
         print(f"  ! liste du club illisible ({err}) : texte seul")
         return None
