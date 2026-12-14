@@ -1064,7 +1064,7 @@ TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opini
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
          "💬 بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
-         "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "🗞️ ماذا تقول الصحافة؟": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
+         "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "🗞️ آراء الصحافة": "Revue de presse (opinions)", "🗞️ ماذا تقول الصحافة؟": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
 ICONES = {v: k.split()[0] for k, v in TYPES.items()}  # « Lecture (opinion) » -> 🧠
 OPINIONS = {"Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
 

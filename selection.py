@@ -444,7 +444,7 @@ def part_opinions(reste, deja, moyennes, matchs, aujourdhui, heure, jours_restan
 def choisir(con, seules, budget, debut_jour):
     """[(état, lot)] des opinions choisies à une heure fixe (5 déc.). `seules` : (lien, score, titre, sujet, journal), les mieux
     notées d'abord. Malus de diversité : la 2e opinion d'un journal dans la journée perd 1 point, les suivantes 2. Une opinion
-    choisie emmène jusqu'à 2 autres opinions en attente sur le même sujet : un seul post « 🗞️ ماذا تقول الصحافة؟ » (même lot de rédaction)."""
+    choisie emmène jusqu'à 2 autres opinions en attente sur le même sujet : un seul post « 🗞️ آراء الصحافة » (même lot de rédaction)."""
     from collections import Counter
     par_journal = Counter(j for (j,) in con.execute(
         "SELECT (SELECT journal FROM decisions WHERE lien = p.lien ORDER BY id DESC LIMIT 1) FROM plan_opinions p"
