@@ -322,7 +322,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T01','sonnet',2,25057,717);
 INSERT INTO "appels_claude" VALUES('2026-12-14T02','sonnet',1,12523,115);
 INSERT INTO "appels_claude" VALUES('2026-12-14T04','sonnet',1,12576,164);
 INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
-INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',3,38338,1017);
+INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -348,7 +348,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',12,24,51516,99804,3156,0.4359756);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',13,26,56579,107585,3245,0.4684999);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',2,4,12701,33110,19892,3.32638100000000047e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',1,2,1342,4443,9,0.0180002);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18938,6 +18938,7 @@ INSERT INTO "decisions" VALUES(1988,'2026-12-14T06:01:41','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1989,'2026-12-14T06:01:41','POST_MATCH_24H','https://defensacentral.com/baloncesto/duane-washington-andreas-obst-dos-grandes-peligros-en-alas-bayern-visita-real-madrid_347923_102.html','Defensa Central','Duane Washington y Andreas Obst, los dos grandes peligros en las alas del Bayern para la visita al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1990,'2026-12-14T06:20:56','POST_MATCH_24H','https://www.lequipe.fr/Football/Video/Liga-mourinho-deja-100-victoires-en-liga-avec-la-casa-blanca/20247660#at_medium=RSS_feeds','L''Equipe','Mourinho, déjà 100 victoires en Liga avec la Casa Blanca',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1991,'2026-12-14T06:31:09','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/14/alkorta-senala-el-mayor-problema-para-vinicius-tras-la-irrupcion-de-diomande-ahi-no-llega-ni-al-5-cadena-ser/','Cadena SER','Alkorta señala el mayor problema para Vinicius tras la irrupción de Diomande: "Ahí no llega ni al 5"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'vinicius sur le banc','21122');
+INSERT INTO "decisions" VALUES(1992,'2026-12-14T06:40:54','POST_MATCH_24H','https://www.vi.nl/video/mourinho-neemt-het-op-voor-veelbesproken-vinicius-laat-hem-met-rust','Voetbal International','Mourinho neemt het op voor veelbesproken Vinícius: ''Laat hem met rust''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20420,6 +20421,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b1f2d36cc218f1d97d5507c','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b1f2d564e5641fbccf0a5d9','https://twitter.com/ElMadridistAlaa/status/2132259840915345652','2026-12-13T23:42:16');
 INSERT INTO "liens_x" VALUES('12653018','https://x.com/ElMadridistAlaa/status/2132341065323790423','2026-12-14T05:05:01.997Z');
 INSERT INTO "liens_x" VALUES('12653966','https://x.com/ElMadridistAlaa/status/2132353646998475100','2026-12-14T05:55:01.668Z');
+INSERT INTO "liens_x" VALUES('12655477','https://x.com/ElMadridistAlaa/status/2132363714137567731','2026-12-14T06:35:01.851Z');
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
 INSERT INTO "page_facebook" VALUES(2,'avant',NULL);
@@ -48689,6 +48691,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T05:50:47',0.33,1797228000,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:01:41',0.02,1797246000,0.25,1797688800,0.0388423);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:20:56',0.11,1797246000,0.26,1797688800,0.0331143);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:31:09',0.11,1797246000,0.26,1797688800,0.0323163);
+INSERT INTO "quota_claude" VALUES('2026-12-14T06:40:54',0.19,1797246000,0.27,1797688800,0.0325243);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53008,4 +53011,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/duane-washington-andreas-obst-dos-grandes-peligros-en-alas-bayern-visita-real-madrid_347923_102.html','Duane Washington y Andreas Obst, los dos grandes peligros en las alas del Bayern para la visita al Real Madrid','2026-12-14T06:01:41');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-mourinho-deja-100-victoires-en-liga-avec-la-casa-blanca/20247660#at_medium=RSS_feeds','Mourinho, déjà 100 victoires en Liga avec la Casa Blanca','2026-12-14T06:20:56');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/alkorta-senala-el-mayor-problema-para-vinicius-tras-la-irrupcion-de-diomande-ahi-no-llega-ni-al-5-cadena-ser/','Alkorta señala el mayor problema para Vinicius tras la irrupción de Diomande: "Ahí no llega ni al 5"','2026-12-14T06:31:09');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-neemt-het-op-voor-veelbesproken-vinicius-laat-hem-met-rust','Mourinho neemt het op voor veelbesproken Vinícius: ''Laat hem met rust''','2026-12-14T06:40:54');
 COMMIT;
