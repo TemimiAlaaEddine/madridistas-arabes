@@ -330,7 +330,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
 INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',7,106418,6369);
 INSERT INTO "appels_claude" VALUES('2026-12-14T15','sonnet',6,110081,19327);
-INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',5,80573,4519);
+INSERT INTO "appels_claude" VALUES('2026-12-14T16','sonnet',6,94772,4585);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -356,7 +356,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',45,90,212515,391140,13485,1.72084150000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',46,92,217683,400169,13551,1.75813830000000015e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',14,28,129452,211109,92794,1.78537719999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19102,6 +19102,7 @@ INSERT INTO "decisions" VALUES(2047,'2026-12-14T16:05:53','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2048,'2026-12-14T16:20:56','POST_MATCH_24H','https://www.theguardian.com/football/2026/dec/13/lazio-roma-milan-napoli-real-madrid-bayern-munich-european-football','The Guardian','European football: Leaders Lazio win fiery Rome derby while Bayern Munich lose',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2049,'2026-12-14T16:25:50','POST_MATCH_24H','https://as.com/futbol/primera/el-mejor-madrid-del-ano-f202612-n/','AS','El mejor Madrid del año','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','21120');
 INSERT INTO "decisions" VALUES(2050,'2026-12-14T16:25:50','POST_MATCH_24H','https://www.managingmadrid.com/116739/espi-i-try-to-be-ready-to-seize-opportunities','Managing Madrid','Espi: “I try to be ready to seize opportunities”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2051,'2026-12-14T16:40:53','POST_MATCH_24H','https://cadenaser.com/aragon/2026/12/14/huesca-acogera-la-final-de-la-supercopa-de-espana-femenina-2027-radio-huesca/','Cadena SER','Huesca acogerá la final de la Supercopa de España femenina 2027',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49257,6 +49258,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T16:01:56',0.01,1797282000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:05:53',0.02,1797282000,0.39,1797688800,0.0371048);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:20:56',0.02,1797282000,0.39,1797688800,0.0377168);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:25:50',0.02,1797282000,0.39,1797688800,0.0412468);
+INSERT INTO "quota_claude" VALUES('2026-12-14T16:40:53',0.03,1797282000,0.39,1797688800,3.72968000000000049e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53636,4 +53638,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-de-mourinho-y-mendy-
 INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/13/lazio-roma-milan-napoli-real-madrid-bayern-munich-european-football','European football: Leaders Lazio win fiery Rome derby while Bayern Munich lose','2026-12-14T16:20:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-mejor-madrid-del-ano-f202612-n/','El mejor Madrid del año','2026-12-14T16:25:50');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116739/espi-i-try-to-be-ready-to-seize-opportunities','Espi: “I try to be ready to seize opportunities”','2026-12-14T16:25:50');
+INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/14/huesca-acogera-la-final-de-la-supercopa-de-espana-femenina-2027-radio-huesca/','Huesca acogerá la final de la Supercopa de España femenina 2027','2026-12-14T16:40:53');
 COMMIT;
