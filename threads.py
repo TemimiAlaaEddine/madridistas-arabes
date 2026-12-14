@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from onze import NOMS_EFFECTIF, avec_absents
+from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
 from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
@@ -126,7 +126,7 @@ def preparer(a, tweet):
     tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
     if not tweet or longueur(tweet) > LIMITE_LONG or NON_TRADUIT.search(re.sub(r"https?://\S+|#\S+", "", tweet)):
         return None
-    return avec_absents(tweet) if est_liste(tweet) else tweet, None
+    return tweet, None
 
 
 # 4 mots latins à la suite = phrase restée en espagnol (citation de Roncero, 7 déc.) ; 3 laisse passer « NH Collection Eurobuilding »
@@ -197,8 +197,7 @@ def fin_du_direct(con):
 
 def convoques(tweet):
     """Noms des lignes de poste (« ▪️ الحراس: كورتوا، لونين ») : une liste complète en compte 18 à 26."""
-    return sum(len([n for n in l.split(":", 1)[-1].split("،") if n.strip()])
-               for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l)
+    return sum(bool(n) for noms in lignes_des_postes(tweet) for n in noms)
 
 
 def connexion_posts(con):
@@ -1175,9 +1174,11 @@ def vers_typefully(con, couvertures, dossier_couv):
                 con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
         elif est_liste(tweet) and not motifs:  # liste des convoqués : la carte maison part avec le texte (option A, 8 déc.)
             import cartes
-            if postes := cartes.liste_du_club(t["lien"]):  # None (liste d'un journal, page du club illisible) : texte seul
-                tweet = avec_absents(tweet, cartes.presents(postes))
-                con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
+            import onze
+            postes, debut = cartes.liste_du_club(t["lien"]), cartes.prochain_match()  # postes None (journal, page illisible) : texte seul
+            tweet = avec_absents(tweet, postes and cartes.presents(postes), debut and onze.raisons_absences(debut))
+            con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
+            if postes:
                 carte = cartes.image_liste(postes, tweet, dossier_couv)
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None

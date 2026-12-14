@@ -165,6 +165,7 @@ import threads as t
 TELECHARGER = t.telecharger_image  # vraie fonction : des tests plus bas la remplacent sans la remettre
 import onze as _onze
 _onze.image, _onze.attendre = (lambda *a, **k: None), (lambda *a: False)  # ni de lecture de FotMob
+_onze.raisons_absences = lambda debut: None  # ni de Sofascore
 import cartes as _cartes
 _cartes.liste_du_club = _cartes.image_liste = _cartes.image_tirage = _cartes.image_tableau = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
@@ -973,19 +974,21 @@ with tempfile.TemporaryDirectory() as tmp:
                     "titre": "T15", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
     carte_l = Path(tmp) / "liste-x.png"
     carte_l.write_bytes(b"png")
-    vus_l = []
+    vus_l, _prochain_match = [], _cartes.prochain_match
     try:
         # page du club : un inconnu du Juvenil, Konaté et Asencio absents (le tweet oubliait les autres)
         _cartes.liste_du_club = lambda lien: vus_l.append(lien) or [("الدفاع", ["Juvenil Nuevo", *(n for n in _cartes.CONFIG["numeros_joueurs"] if n not in ("Raúl Asencio", "Rodrygo"))])]
         _cartes.image_liste = lambda postes, tweet, dossier: carte_l
+        _onze.raisons_absences, _cartes.prochain_match = (lambda debut: {"أسينسيو": "blessé", "تشواميني": "suspendu"}), (lambda: t.maintenant())
         appels[:] = []
         t.vers_typefully(con, {}, Path(tmp))
         liste_l = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📝 القائمة | قائمة ريال مدريد")]
         assert len(liste_l) == 1 and liste_l[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["liste-x.png"], appels
-        assert "▪️ الغائبان: أسينسيو، رودريغو\n" in liste_l[0]["platforms"]["x"]["posts"][0]["text"], liste_l
+        assert "\n▪️ المصابون: أسينسيو\n▪️ خارج القائمة: رودريغو\n\n#" in liste_l[0]["platforms"]["x"]["posts"][0]["text"], liste_l
         assert vus_l == ["https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x"]
     finally:
-        _cartes.liste_du_club = _cartes.image_liste = lambda *a, **k: None
+        _cartes.liste_du_club = _cartes.image_liste = _onze.raisons_absences = lambda *a, **k: None
+        _cartes.prochain_match = _prochain_match
     con.close()
 print("OK Typefully")
 
@@ -1023,8 +1026,11 @@ liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إ�
 assert t.convoques(liste) == 23
 # absents calculés (14 déc.) : ligne oubliée, incomplète ou avec un jeune du Castilla, même résultat ; un nom inconnu : on ne touche à rien
 for ligne in ("", "▪️ الغائبون: إندريك\n", "▪️ الغائبون: إندريك، ثيريا\n"):
-    assert t.preparer(art, liste.replace("▪️ الغائبون: أسينسيو، ميندي، رودريغو، إندريك\n", ligne))[0] == liste, ligne
-assert t.preparer(art, liste.replace("أسينسيو، ", "").replace("إسبي", "فلان"))[0].count("أسينسيو") == 0
+    assert _onze.avec_absents(liste.replace("▪️ الغائبون: أسينسيو، ميندي، رودريغو، إندريك\n", ligne)) == liste, ligne
+assert _onze.avec_absents(liste.replace("أسينسيو، ", "").replace("إسبي", "فلان")).count("أسينسيو") == 0
+par_raison = _onze.avec_absents(liste, raisons={"رودريغو": "blessé", "أسينسيو": "blessé", "إندريك": "suspendu", "مبابي": "blessé"})  # Mbappé convoqué : pas absent
+assert "▪️ المصابون: أسينسيو، رودريغو\n▪️ الموقوفون: إندريك\n▪️ خارج القائمة: ميندي\n\n#" in par_raison and "الغائبون" not in par_raison
+assert _onze.avec_absents(par_raison) == liste and t.convoques(par_raison) == 23  # recalculé sans doublon de lignes
 assert t.preparer(art, liste) == (liste, None) and t.controler_post(con, 1, liste) == []  # liste : sans source ni crédit
 partielle = "📝 القائمة | إندريك خارج القائمة\n\n▪️ الحاضرون: مبابي، فينيسيوس، بيلينغهام، فالفيردي، كورتوا، كوناتي، دمفريز، ديوماندي"
 assert t.controler_post(con, 1, partielle) == ["doublon : liste incomplète"]  # Foot Mercato, 23 nov.

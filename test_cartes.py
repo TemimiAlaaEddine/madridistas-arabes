@@ -42,14 +42,16 @@ assert cartes.vedette([n for n in tous if n != "Antonio Rüdiger"], suivi).name 
 assert cartes.vedette(["Arda Güler", "Vinícius Júnior", "Sergio Mestre"], suivi).name == "Vinícius.png"  # Mestre sans portrait
 assert cartes.vedette(tous, {}) is None and cartes.vedette(["Thiago"], suivi) is None
 
-assert cartes.absents_du_tweet("📝 القائمة | ...\n\n▪️ الغائبون: كوناتي، أسينسيو، رودريغو\n\n#ريال_مدريد") == ["كوناتي", "أسينسيو", "رودريغو"]
-assert cartes.absents_du_tweet("▪️ الغائبان: أسينسيو، رودريغو") == ["أسينسيو", "رودريغو"]
+assert cartes.absents_du_tweet("📝 القائمة | ...\n\n▪️ الغائبون: كوناتي، أسينسيو، رودريغو\n\n#ريال_مدريد") == [("الغائبون", ["كوناتي", "أسينسيو", "رودريغو"])]
+groupes = cartes.absents_du_tweet("📝 القائمة | مبابي خارج القائمة: راحة\n\n▪️ المصابون: أسينسيو، رودريغو\n▪️ الموقوفون: تشواميني\n▪️ خارج القائمة: ميندي")
+assert groupes == [("المصابون", ["أسينسيو", "رودريغو"]), ("الموقوفون", ["تشواميني"]), ("خارج القائمة", ["ميندي"])]  # même texte que le tweet
 assert cartes.date_ar(datetime(2026, 12, 9, 20, 0)) == "الأربعاء 9 ديسمبر <i>|</i> 23:00 بتوقيت مكة"
 assert cartes.LIGUES[42] == "c1" and set(cartes.LIGUES.values()) <= set(cartes.THEMES)
 
 # carte de la liste : un seul grand emblème (blason du Real en filigrane seulement avec les étoiles de la C1), jamais « 🚨 عاجل »
 m = {"theme": "liga", "real": "data:r", "adverse": "", "ligue": "", "adv": "أرسنال", "competition": "الليغا", "date": "x", "stade": ""}
 html = cartes.html_liste(m, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
+assert "<b>المصابون:</b> أسينسيو · رودريغو <b>الموقوفون:</b> تشواميني" in cartes.html_liste(m, [], groupes, None) and 'class="absents"' not in html
 assert 'class="filigrane"' not in html and "عاجل" not in html and "1 لاعبًا" in html
 assert 'class="filigrane"' in cartes.html_liste({**m, "theme": "c1"}, [("حراسة المرمى", [(1, "كورتوا")])], [], None)
 # tableau jusqu'à la finale (8es de la C1) : moitié du Real d'abord, ordre des drawOrder ; incomplet ou sans le Real : None

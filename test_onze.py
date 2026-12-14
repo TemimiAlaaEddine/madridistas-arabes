@@ -77,6 +77,27 @@ assert not onze.onze_complet(onze_ok.replace("، بيلينغهام", ""), club=
 assert not onze.onze_complet(onze_ok.replace("\n\n#", "\n▪️ البدلاء: لونين، ميليتاو\n\n#"))  # remplaçants mêlés
 assert onze.CONFIRME.search("Es oficial: Mourinho pone") and onze.CONFIRME.search("CONFIRMED lineups") and not onze.CONFIRME.search("Posible once")
 
+# raisons des absences : Sofascore, FotMob en secours ; malade, incertain ou choix du coach : ni blessé ni suspendu
+import match
+vrais = match.sofascore, calendrier.evenement, fotmob.match_du, fotmob.page
+try:
+    calendrier.evenement = lambda debut: {"id": 1, "homeTeam": {"id": 9}, "awayTeam": {"id": calendrier.SOFA_EQUIPE}}
+    manque = lambda nom, raison, texte, type_="missing": {"player": {"name": nom}, "type": type_, "reason": raison, "description": texte}  # noqa: E731
+    match.sofascore = lambda chemin: {"home": {}, "away": {"missingPlayers": [
+        manque("Raúl Asencio", 1, "Leg Injury"), manque("Rodrygo", 1, None), manque("Aurélien Tchouaméni", 13, "red_card_suspension"),
+        manque("Endrick", 1, "Illness"), manque("Ferland Mendy", 1, "Thigh Injury", "doubtful"), manque("Brahim Díaz", 4, "coach_decision"),
+        manque("Inconnu", 1, "Leg Injury")]}}
+    assert onze.raisons_absences(d) == {"أسينسيو": "blessé", "رودريغو": "blessé", "تشواميني": "suspendu"}
+    match.sofascore = lambda chemin: {"home": {}, "away": {}}
+    fotmob.match_du = lambda debut: {"pageUrl": "x"}
+    fotmob.page = lambda chemin: {"content": {"lineup": {"homeTeam": {"id": 9}, "awayTeam": {"id": fotmob.EQUIPE, "unavailable": [
+        {"name": "Rodrygo", "unavailability": {"type": "injury"}}, {"name": "Endrick", "unavailability": {"type": "suspension"}}]}}}}
+    assert onze.raisons_absences(d) == {"رودريغو": "blessé", "إندريك": "suspendu"}
+    fotmob.match_du = lambda debut: None
+    assert onze.raisons_absences(d) is None
+finally:
+    match.sofascore, calendrier.evenement, fotmob.match_du, fotmob.page = vrais
+
 # Sofascore d'abord, FotMob seulement s'il n'a rien
 vrais, lus = (onze.prochain, onze.sofascore, onze.fotmob, onze.rendre), []
 onze.prochain, onze.rendre = (lambda utc=None: d), (lambda compo, png, debut: compo)

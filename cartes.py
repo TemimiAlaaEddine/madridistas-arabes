@@ -254,16 +254,18 @@ def pied(gauche):
 # ---------------------------------------------------------------- cartes
 
 def html_liste(m, lignes, absents, joueur):
-    """lignes : [(titre, [(numéro, nom arabe)])] ; joueur : portrait détouré (data:) ou None."""
+    """lignes : [(titre, [(numéro, nom arabe)])] ; absents : [(titre, [noms])] ; joueur : portrait détouré (data:) ou None."""
     n = sum(len(js) for _, js in lignes)
     colonnes = "".join(f'<div class="col"><h3 class="titre">{e(t)}</h3>' + "".join(
         f'<div class="j"><b class="titre">{num}</b><span>{e(nom)}</span></div>' for num, nom in js) + "</div>" for t, js in lignes)
+    # groupes à la suite, pas une ligne chacun : avec 9 défenseurs il ne reste qu'une ligne en bas
+    groupes = " ".join(f'<b>{e(t)}:</b> {e(" · ".join(noms))}' for t, noms in absents)
     filigrane = f'<img class="filigrane" src="{m["real"]}">' if m["theme"] in ("c1", "neutre") else ""  # un seul emblème par carte
     portrait_html = f'<img class="joueur" src="{joueur}">' if joueur else ""
     corps = f"""<div class="scene">{filigrane}{portrait_html}</div>
 <div class="tete">{affiche(m, 92)}<div class="surtitre">قائمة ريال مدريد · {e(m["competition"])}</div>
 <h1 class="titre">{n} لاعبًا</h1><h2 class="titre">لمواجهة {e(m["adv"])}</h2>{bandeau(m)}</div>
-<div class="liste">{colonnes}</div>{f'<div class="absents"><b>غائبون:</b> {e(" · ".join(absents))}</div>' if absents else ""}
+<div class="liste">{colonnes}</div>{f'<div class="absents">{groupes}</div>' if groupes else ""}
 {pied(f"ملعب {m['stade']}" if m["stade"] else "")}"""
     css = f""".filigrane{{position:absolute;width:760px;left:-200px;top:40px;opacity:.06;filter:grayscale(1) brightness(2)}}
 .joueur{{position:absolute;left:-20px;top:40px;height:600px;filter:drop-shadow(0 18px 30px #000c);
@@ -275,7 +277,7 @@ h1{{margin:0;font-size:84px;line-height:1.05;font-weight:900}} h2{{margin:6px 0 
 .col h3{{margin:0 0 12px;padding-bottom:8px;font-size:27px;font-weight:800;color:{OR};border-bottom:2px solid {OR}66}}
 .j{{display:flex;align-items:baseline;gap:12px;height:51px;font-size:27px;font-weight:700;white-space:nowrap}}
 .j b{{width:42px;flex:none;text-align:center;font-size:25px;font-weight:800;color:{OR}}}
-.absents{{position:absolute;right:56px;left:56px;bottom:84px;font-size:24px;font-weight:600;color:#aab6ca}} .absents b{{color:#fff;font-weight:800}}"""
+.absents{{position:absolute;right:56px;left:56px;bottom:84px;font-size:24px;font-weight:600;color:#aab6ca}} .absents b{{color:{OR};font-weight:800}} .absents b:not(:first-child){{margin-right:22px}}"""
     return page(m["theme"], m["ligue"], corps, css)
 
 
@@ -367,8 +369,10 @@ def convocation(page_html):
 
 
 def absents_du_tweet(tweet):
-    m = re.search(r"الغائب\w*\s*:\s*(.+)", tweet or "")  # « الغائبون » ou, au duel, « الغائبان »
-    return [n.strip() for n in re.split(r"[،,]", m.group(1)) if n.strip()] if m else []
+    """[(titre, [noms])] des lignes d'absents du tweet (onze.avec_absents) : la carte et le texte disent la même chose."""
+    from onze import LIGNE_ABSENTS
+    return [(m.group(1), [n.strip() for n in re.split(r"[،,]", m.group(2)) if n.strip()])
+            for m in map(LIGNE_ABSENTS.match, (tweet or "").splitlines()) if m]
 
 
 def prochain_match(utc=None):
@@ -413,8 +417,8 @@ def liste_du_club(lien):
 def nom_du_tweet(tweet, rang, place, nombre):
     """Graphie d'un inconnu dans le tweet, à la même place que sur la page du club (même nom sur la carte et dans le texte) ;
     None si la ligne n'a pas le même nombre de noms ou si la place est prise par un joueur connu."""
-    from onze import reconnus
-    lignes = [l.split(":", 1)[1].split("،") for l in (tweet or "").splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l]
+    from onze import lignes_des_postes, reconnus
+    lignes = lignes_des_postes(tweet or "")
     if rang >= len(lignes) or len(lignes[rang]) != nombre:
         return None
     nom = lignes[rang][place].strip(" .")

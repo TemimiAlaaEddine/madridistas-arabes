@@ -41,9 +41,19 @@ JOUEURS_AR |= CASTILLA_AR
 CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
 
 
+# titres fixes, sans accord avec le nombre (choix de l'utilisateur, 14 déc.)
+RAISONS = (("blessé", "المصابون"), ("suspendu", "الموقوفون"), (None, "خارج القائمة"))
+LIGNE_ABSENTS = re.compile(r"\s*(?:▪️\s*)?(الغائب\w*|المصابون|الموقوفون|خارج القائمة)\s*:\s*(.*)")  # « الغائبان » : écrit par Claude
+
+
+def lignes_des_postes(tweet):
+    """Noms écrits dans chaque ligne « ▪️ poste: nom، nom », sans les lignes d'absents."""
+    return [[n.strip() for n in l.split(":", 1)[1].split("،")] for l in tweet.splitlines()
+            if l.startswith("▪️") and ":" in l and not LIGNE_ABSENTS.match(l)]
+
+
 def noms_des_postes(tweet):
-    """Noms écrits dans les lignes « ▪️ poste: nom، nom » (sauf les absents)."""
-    return [n.strip() for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l for n in l.split(":", 1)[1].split("،")]
+    return [n for noms in lignes_des_postes(tweet) for n in noms]
 
 
 def reconnus(tweet):
@@ -62,17 +72,18 @@ def onze_complet(tweet, club=False):
     return len(noms) == 11 == len(set(noms))
 
 
-def avec_absents(tweet, presents=None):
-    """Liste des convoqués avec sa ligne « ▪️ الغائبون: » calculée : l'équipe première moins les convoqués (l'article ne cite que
-    quelques absents, ou aucun : Athletic, 5 déc.). presents : noms arabes lus sur la page du club (cartes.presents) ; sinon
-    ceux du tweet, laissé tel quel si la liste est incomplète ou un nom pas sûr."""
+def avec_absents(tweet, presents=None, raisons=None):
+    """Liste des convoqués avec ses absents calculés : l'équipe première moins les convoqués (l'article ne cite que quelques
+    absents, ou aucun : Athletic, 5 déc.), par raison (raisons_absences) : blessés, suspendus, puis « خارج القائمة », toujours vrai
+    (repos, choix, gêne) ; « الغائبون » si aucune source ne donne de raison. presents : noms arabes lus sur la page du club
+    (cartes.presents) ; sinon ceux du tweet, laissé tel quel si la liste est incomplète ou un nom pas sûr."""
     if presents is None and len(presents := reconnus(tweet)) < 18:
         return tweet
     absents = [j for j in PREMIERE if j not in presents]
-    lignes = [l for l in tweet.split("\n") if not re.match(r"(?:▪️\s*)?الغائب\w*\s*:", l)]
-    if absents:
-        titre = {1: "الغائب", 2: "الغائبان"}.get(len(absents), "الغائبون")
-        lignes.insert(max(i for i, l in enumerate(lignes) if l.startswith("▪️")) + 1, f"▪️ {titre}: {'، '.join(absents)}")
+    groupes = [(titre, [j for j in absents if raisons.get(j) == r]) for r, titre in RAISONS] if raisons else [("الغائبون", absents)]
+    lignes = [l for l in tweet.split("\n") if not LIGNE_ABSENTS.match(l)]
+    fin = max(i for i, l in enumerate(lignes) if l.startswith("▪️")) + 1
+    lignes[fin:fin] = [f"▪️ {titre}: {'، '.join(noms)}" for titre, noms in groupes if noms]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
 
 
@@ -107,6 +118,41 @@ def nom_ar(nom):
         return ar if len(ar) < 30 and re.search(r"[؀-ۿ]", ar) else nom
     except BaseException:  # noqa: BLE001 - Claude absent ou en échec : le nom latin plutôt que pas d'image
         return nom
+
+
+def raisons_absences(debut):
+    """{nom arabe: « blessé » ou « suspendu »} du Real pour le match, lu sur Sofascore, FotMob en secours ; None sans rien. Un
+    malade ou un joueur incertain n'est ni l'un ni l'autre."""
+    def lire_sofascore():
+        from calendrier import SOFA_EQUIPE, evenement
+        from match import sofascore as lire
+        evt = evenement(debut.isoformat())
+        cote = lire(f"event/{evt['id']}/lineups")["home" if evt["homeTeam"]["id"] == SOFA_EQUIPE else "away"]
+        for j in cote.get("missingPlayers") or []:
+            texte = (j.get("description") or "").lower()
+            if j.get("type") != "missing" or re.search(r"illness|virus|gastro|unknown", texte):
+                continue
+            if "suspension" in texte or j.get("reason") in (3, 11, 12, 13):  # cartons (relevé de 45 matchs, 14 déc.)
+                yield j["player"]["name"], "suspendu"
+            elif j.get("reason") == 1:
+                yield j["player"]["name"], "blessé"
+
+    def lire_fotmob():
+        import fotmob as f
+        lu = f.page(f.match_du(debut)["pageUrl"])["content"]["lineup"]
+        for c in ("homeTeam", "awayTeam"):
+            for j in (lu[c].get("unavailable") or []) if lu[c].get("id") == f.EQUIPE else []:
+                if quoi := {"injury": "blessé", "suspension": "suspendu"}.get((j.get("unavailability") or {}).get("type")):
+                    yield j["name"], quoi
+
+    for nom, lecture in (("Sofascore", lire_sofascore), ("FotMob", lire_fotmob)):
+        try:
+            if lu := {JOUEURS_AR[plat(n).strip()]: r for n, r in lecture() if plat(n).strip() in JOUEURS_AR}:
+                print(f"  absences : raisons de {nom}")
+                return lu
+        except Exception as err:  # noqa: BLE001 - source en panne ou match pas encore en ligne : la suivante, sinon « الغائبون »
+            print(f"  ! absences : {nom} illisible ({err})")
+    return None
 
 
 def fotmob(debut):
