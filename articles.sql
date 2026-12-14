@@ -335,7 +335,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T17','sonnet',4,85517,14563);
 INSERT INTO "appels_claude" VALUES('2026-12-14T18','sonnet',6,112251,4469);
 INSERT INTO "appels_claude" VALUES('2026-12-14T19','sonnet',6,119346,19597);
 INSERT INTO "appels_claude" VALUES('2026-12-14T20','sonnet',3,52854,2988);
-INSERT INTO "appels_claude" VALUES('2026-12-14T21','sonnet',1,25093,5715);
+INSERT INTO "appels_claude" VALUES('2026-12-14T21','sonnet',3,63691,9667);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -361,8 +361,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',55,110,264195,486207,15600,2.12746750000000028e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',25,50,257598,345434,138077,2.78836580000000022e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',56,112,269363,496116,15660,2.16822430000000032e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',26,52,270337,356212,141969,2.87167570000000038e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16993,6 +16993,13 @@ INSERT INTO "articles" VALUES(1625,'2026-12-14T19:30:00','mercato','أوليز �
 في دوري الأبطال يصل اللاعبان إلى منطقة الخصم بالعدد نفسه من الاختراقات بالكرة (16)، لكن من طريقين مختلفين. الفرنسي ابن الخامسة والعشرين أكثر توزيعًا: 226 تمريرة مقابل 142، و31 تمريرة إلى منطقة الجزاء مقابل 7، و36 مراوغة مقابل 23. أما ديوماندي، ابن العشرين في عامه الأول مع الفريق، فيشارك في هدف كل 69 دقيقة، ويستعيد 16 كرة مقابل 7. وفي البطولات المحلية يصنع أوليز 4.19 فرصة لكل 90 دقيقة مقابل 1.90، ويسدد 45 مرة مقابل 17، بينما يتقدم ديوماندي في المراوغة: 49 ناجحة (4.43 لكل 90 دقيقة) مقابل 24 (2.45).
 
 في نظر إيغيراس، يتكامل الاثنان في ريال مدريد 2027/2028: أوليز صانع لعب غزير الإنتاج، وديوماندي عمودي وشرس ومفيد دفاعيًا. وهو قادر على اللعب جناحًا أيسر كما فعل هذا الموسم، وأداؤه هناك أفضل، لكنه سيترك هذا المركز إن جاء أوليز. غير أن مباراة فينيسيوس الكبيرة أمام أوساسونا تُبقي كل شيء مفتوحًا، فالفريق معه أقوى، ويملك مورينيو بدائل أوفر لموسم مزدحم.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/olise-duplica-diomande-en-ocasiones-creadas-marfileno-supera-en-regates-podrian-complementarse-en-madrid_347976_102.html','Olise duplica a Diomande en ocasiones creadas y el marfileño le supera en regates: así podrían complementarse en el Madrid','resume','["diomande", "vinicius", "mourinho"]','','','','أوليز يصنع فرصًا بضعف ديوماندي، لكن الإيفواري يتفوق عليه في المراوغة الناجحة','[{"valeur": "4,19", "libelle": "فرصة مصنوعة لأوليز لكل 90 دقيقة"}, {"valeur": "49", "libelle": "مراوغة ناجحة لديوماندي في الليغا"}, {"valeur": "69", "libelle": "دقيقة لكل مشاركة في هدف لديوماندي"}]','{"fr": "Olise crée deux fois plus d''occasions que Diomande, mais l''Ivoirien dribble davantage", "en": "Olise creates twice as many chances as Diomande, but the Ivorian dribbles more", "resume_fr": "Dans Defensa Central, Carlos Higueras Carrasco compare Olise (Bayern) et Diomande avec les chiffres de la saison : Olise crée 4,19 occasions par 90 minutes contre 1,90, Diomande réussit 49 dribbles contre 24 en championnat. Selon lui, ils pourraient se compléter au Real en 2027/2028 si Vinicius partait.", "resume_en": "In Defensa Central, Carlos Higueras Carrasco compares Bayern''s Olise and Diomande using this season''s numbers: Olise creates 4.19 chances per 90 minutes to 1.90, while Diomande completes 49 dribbles to 24 in league play. He argues they could complement each other at Real Madrid in 2027/2028 if Vinicius left."}','https://defensacentral.com/uploads/s1/52/14/70/6/yan-diomande-michale-olise.jpeg','[]');
+INSERT INTO "articles" VALUES(1626,'2026-12-14T21:06:49','actus','مبابي ينال تكريم «آس» الخاص: 22 هدفًا موندياليًا و25 في الليغا','منحت صحيفة «آس» مهاجم ريال مدريد تكريمًا خاصًا في جوائزها للرياضة. وغاب مبابي عن الحفل وردّ بفيديو شكر فيه الصحيفة.','كرّمت صحيفة «آس» كيليان مبابي بتكريم خاص في حفل جوائزها للرياضة 2026، تقديرًا لمونديال كبير قدّمه ولأنه هداف الدوري الإسباني ودوري أبطال أوروبا في الموسم الماضي.
+
+غاب مهاجم ريال مدريد عن الحفل الذي أُقيم في فندق بالاس بمدريد، وأرسل فيديو قال فيه: «أقدّر كثيرًا هذا التكريم». وهنّأ في الفيديو جميع الفائزين.
+
+سجّل مبابي 10 أهداف مع فرنسا في المونديال، فنال الحذاء الذهبي وتجاوز رقم ميسي ليصبح الهداف التاريخي لكؤوس العالم برصيد 22 هدفًا، وذلك في نصف عدد البطولات التي لعبها الأرجنتيني. توّج بلقب 2018، وحلّ وصيفًا في 2022، وأنهى نسخة الولايات المتحدة والمكسيك وكندا في المركز الرابع مع المنتخب الفرنسي.
+
+وفي الموسم الماضي تصدّر هدافي دوري الأبطال بـ15 هدفًا، على بعد هدفين من الرقم القياسي الذي يحمله كريستيانو (17 هدفًا عام 2014 مع ريال مدريد). كما نال لقب البيتشيتشي الثاني على التوالي بعد أن أنهى الليغا بـ25 هدفًا.','Tomás Roncero','توماس رونسيرو','AS','es','https://as.com/futbol/mbappe-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','Mbappé, reconocido en los Premios AS del Deporte 2026','info','["mbappe"]','','','','مبابي يتسلم تكريمًا خاصًا من «آس» بعد مونديال كبير وصدارة هدافي الليغا والأبطال','[{"valeur": "22", "libelle": "هدفًا في كؤوس العالم"}, {"valeur": "15", "libelle": "هدفًا في دوري الأبطال"}, {"valeur": "25", "libelle": "هدفًا في الليغا"}]','{"fr": "Mbappé reçoit une mention spéciale aux Premios AS del Deporte 2026", "en": "Mbappé receives a special mention at the 2026 AS Sports Awards", "resume_fr": "Le journal AS a décerné une mention spéciale à Mbappé pour son Mondial et pour ses titres de meilleur buteur de la Liga (25 buts) et de la Ligue des champions (15 buts) la saison passée. Absent du gala, il a remercié le journal par vidéo.", "resume_en": "AS newspaper gave Mbappé a special mention for his World Cup and for finishing as top scorer in both La Liga (25 goals) and the Champions League (15 goals) last season. Absent from the gala, he thanked the paper in a video."}','https://img.asmedia.epimg.net/resizer/v2/6OH4KNISVJBRFLMCD5MK6WSGBQ.JPG?auth=13ecc6f33eca574f6fc622fbc3b6185f59fe6e43a67dbc59fdc1e0cf76d5f967&width=1472&height=828&focal=2847%2C726','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html','2026-12-14T06:01:41','{"cle": "https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html", "titre": "El Madrid ha dejado su portería a cero en 6 jornadas de las 17 disputadas: Courtois ha recibido 13 goles", "resume": "Los de Mourinho solo han encajado 14 tantos en Liga, cuatro menos que el Barça y ocho menos que el Atlético", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/mourinho-solo-han-encajado-14-tantos-en-liga-cuatro-menos-barca-ocho-menos-atletico_347944_102.html", "auteur": "Alexis Rodríguez", "texte_flux": "El Real Madrid volvió a dejar su portería a cero frente a Osasuna y ya son seis los partidos de Liga en los que el conjunto blanco no ha recibido ningún gol. Los de Mourinho han encajado 14 tantos en los 17 encuentros disputados, lo que supone una media de 0,82 por partido. De esos 14 goles, 13 los ha recibido Courtois y el otro restante, Lunin. El ucraniano fue el encargado de defender la portería madridista en el Clásico del Camp Nou, encuentro que se saldó con una victoria por 1-2 de los blancos. El belga no pudo jugar aquel partido debido a un proceso gripal. Así pues, el cancerbero de la entidad merengue ha encajado 13 goles en 16 partidos, de modo que su promedio es de 0,81 tantos por encuentro. Además, ha conseguido mantener su portería a cero en el 37,5% de sus compromisos ligueros. Tres partidos en el Bernabéu y otros tres a domicilio Málaga, Villarreal, Racing de Santander, Valencia, Real Sociedad y Osasuna son los seis equipos que no han sido capaces de batir a Courtois en el presente campeonato liguero. Curiosamente, el Madrid ha conseguido tres porterías a cero en el Bernabéu y otras tantas lejos de su feudo. Los compromisos a domicilio en los que no ha encajado han acabado, además, con victorias bastante contundentes: 0-3 en Santander, 0-3 en Mestalla y 0-4 en Anoeta. En lo que respecta a los partidos como local, Mourinho puede presumir de haber conseguido dos goleadas ante Málaga y Osasuna, aunque ante el Villarreal necesitó mantener su portería a cero para llevarse los tres puntos. El aspecto defensivo, importante para Mourinho Un dato que llama la atención es que el Madrid ha recibido menos goles que sus dos grandes rivales en la lucha por el campeonato. El Barça lleva 18 tantos en contra y el Atlético, 22. Eso sí, los azulgranas han marcado 24 goles más que los blancos. Será clave ver si el equipo de Mourinho es capaz de mejorar también en esa faceta durante lo que resta de temporada. El aspecto defensivo está siendo uno de los puntos fuertes del conjunto blanco y, evidentemente, el rendimiento de Courtois tiene bastante que ver con ello.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/11/1/courtois-lunin-real-madrid-porteria-a-cero_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "courtois portería a cero"}}');
@@ -19165,6 +19172,7 @@ INSERT INTO "decisions" VALUES(2060,'2026-12-14T19:35:37','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2061,'2026-12-14T19:50:43','POST_MATCH_24H','https://as.com/futbol/internacional/palmeiras-sigue-la-estela-de-mourinho-f202612-n/','AS','Palmeiras sigue la estela de Mourinho','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : Palmeiras et réseaux sociaux des entraîneurs au Brésil, sujet marketing sans lien avec le Real Madrid','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2062,'2026-12-14T20:01:18','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/14/real-madrid-llevara-cabo-31-diciembre-tradicional-entrenamiento-puerta-abierta.html','Marca','El Real Madrid llevará a cabo el 31 de diciembre el tradicional entrenamiento a puerta abierta','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2063,'2026-12-14T20:40:50','POST_MATCH_24H','https://cadenaser.com/cantabria/2026/12/14/el-racing-sube-el-precio-de-las-entradas-del-athletic-al-nivel-de-las-del-real-madrid-radio-santander/','Cadena SER','El Racing sube el precio de las entradas del Athletic al nivel de las del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2064,'2026-12-14T21:15:45','POST_MATCH_24H','https://as.com/futbol/mbappe-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','AS','Mbappé, reconocido en los Premios AS del Deporte 2026','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19366,6 +19374,8 @@ INSERT INTO "faits" VALUES(160,1601,'2026-12-14T11:03:59','Le 13 déc. 2026, le 
 INSERT INTO "faits" VALUES(161,1612,'2026-12-14T15:02:57','Le Real Madrid bat Osasuna 5-0 en Liga au Bernabéu le 13 décembre 2026, avec un but de Vinicius à la 77e minute.');
 INSERT INTO "faits" VALUES(162,1615,'2026-12-14T17:02:41','Le Real Madrid a battu Osasuna 5-0 au Bernabéu en Liga.');
 INSERT INTO "faits" VALUES(163,1615,'2026-12-14T17:02:41','Mourinho atteint 100 victoires en Liga en 131 matchs, plus vite que Guardiola (132).');
+INSERT INTO "faits" VALUES(164,1626,'2026-12-14T21:16:14','Mbappé est le meilleur buteur de l''histoire des Coupes du monde avec 22 buts, après 10 buts au Mondial 2026 (Soulier d''or).');
+INSERT INTO "faits" VALUES(165,1626,'2026-12-14T21:16:14','Mbappé a reçu une mention spéciale aux Premios AS del Deporte 2026.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19499,6 +19509,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T18:01:48');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T19:03:22');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T19:46:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T20:31:20');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T21:16:18');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -20690,6 +20701,7 @@ INSERT INTO "liens_x" VALUES('12674256','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b20452bf65e51a1c2a85ab6','https://twitter.com/ElMadridistAlaa/status/2132560303753658538','2026-12-14T19:36:13');
 INSERT INTO "liens_x" VALUES('12675205','https://x.com/ElMadridistAlaa/status/2132563782132203994','2026-12-14T19:50:01.800Z');
 INSERT INTO "liens_x" VALUES('12676215','https://x.com/ElMadridistAlaa/status/2132575108044820690','2026-12-14T20:35:02.136Z');
+INSERT INTO "liens_x" VALUES('buffer:6b205ca093f8a271d9399505','https://twitter.com/ElMadridistAlaa/status/2132585493044842583','2026-12-14T21:16:18');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21776,6 +21788,7 @@ INSERT INTO "page_facebook" VALUES(1619,'2026-12-14T18:01:59','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1623,'2026-12-14T19:36:16','1443899325477551_122123127471544862');
 INSERT INTO "page_facebook" VALUES(1624,'2026-12-14T20:01:45','1443899325477551_122123132541544862');
 INSERT INTO "page_facebook" VALUES(1625,'2026-12-14T21:02:07','1443899325477551_122123142915544862');
+INSERT INTO "page_facebook" VALUES(1626,'2026-12-14T21:16:28','1443899325477551_122123145687544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49257,7 +49270,14 @@ INSERT INTO "posts" VALUES(1625,'🔄 ميركاتو | كارلوس إيغيرا
 
 غير أن مباراة فينيسيوس الكبيرة أمام أوساسونا تُبقي كل شيء مفتوحًا. فالفريق معه أقوى، ويملك مورينيو بدائل أوفر لموسم بروزنامة مزدحمة.
 
-#ديوماندي #ريال_مدريد',NULL,'a_envoyer','2026-12-14T21:02:01',NULL,NULL);
+#ديوماندي #ريال_مدريد',NULL,'file','2026-12-14T21:02:01','12677135','2026-12-14T21:16:25');
+INSERT INTO "posts" VALUES(1626,'📰 خبر | آس | مبابي ينال تكريمًا خاصًا في جوائز آس للرياضة 2026
+
+كرّمت الصحيفة مهاجم ريال مدريد على مونديال كبير وعلى صدارته هدافي الليغا ودوري الأبطال الموسم الماضي. غاب عن الحفل في فندق بالاس وشكرها بفيديو.
+
+سجّل 10 أهداف مع فرنسا ونال الحذاء الذهبي، وبلغ 22 هدفًا في كؤوس العالم متجاوزًا رقم ميسي. وفي الموسم الماضي أنهى الأبطال بـ15 هدفًا والليغا بـ25.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-14T21:16:15','buffer:6b205ca093f8a271d9399505','2026-12-14T21:16:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49518,6 +49538,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:18',0.44,1797282000,0.44,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:40',0.45,1797282000,0.44,1797688800,0.0713799);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:40:50',0.46,1797282000,0.44,1797688800,0.0396928);
 INSERT INTO "quota_claude" VALUES('2026-12-14T21:02:01',0.0,1797300000,0.44,1797688800,1.07835899999999984e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-14T21:15:45',0.01,1797300000,0.44,1797688800,4.07567999999999958e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-14T21:16:14',0.01,1797300000,0.44,1797688800,8.33098999999999923e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53911,4 +53933,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/14/javier-tebas
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/palmeiras-sigue-la-estela-de-mourinho-f202612-n/','Palmeiras sigue la estela de Mourinho','2026-12-14T19:50:48');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/14/real-madrid-llevara-cabo-31-diciembre-tradicional-entrenamiento-puerta-abierta.html','El Real Madrid llevará a cabo el 31 de diciembre el tradicional entrenamiento a puerta abierta','2026-12-14T20:01:40');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/14/el-racing-sube-el-precio-de-las-entradas-del-athletic-al-nivel-de-las-del-real-madrid-radio-santander/','El Racing sube el precio de las entradas del Athletic al nivel de las del Real Madrid','2026-12-14T20:40:50');
+INSERT INTO "vus" VALUES('https://as.com/futbol/bellingham-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','Bellingham, reconocido en los Premios AS del Deporte 2026','2026-12-14T21:15:46');
+INSERT INTO "vus" VALUES('https://as.com/futbol/mbappe-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','Mbappé, reconocido en los Premios AS del Deporte 2026','2026-12-14T21:16:15');
 COMMIT;
