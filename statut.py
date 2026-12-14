@@ -1211,6 +1211,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     """Le match du moment (fini depuis moins de 26 h 30, sinon le prochain) et l'état de chaque étape, de l'avant à l'après :
     convoqués, compositions probables, conférences et récapitulatifs, adversaire, direct, joueurs, analyse. None sans match.
     Données déjà là : matchs.json, direct.json, conference.json, suivi_matchs.json et la base (aucune requête)."""
+    import apres_match
     from calendrier import lire_direct, lire_matchs
     try:
         import conference
@@ -1301,7 +1302,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     apres.append(etape_adversaire(con, m, k, k + timedelta(hours=26)))
     cle = f"{m['match']} | {m['debut'][:10]}"
     s = suivi.get(cle) or {}
-    analyse = k + timedelta(hours=2, minutes=30)
+    analyse = apres_match.moment(m)
     obs = " · tes observations sont notées" if s.get("observations") else ""
     c = s.get("claude") or {}  # consommation de l'analyse (apres_match.lire_sortie) ; coût estimé au tarif API, pas facturé
     conso = f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
@@ -1360,6 +1361,7 @@ def recap_etape(con, nom, debut, fin, fin_match, sinon):
 def agenda(utc, matchs=None, calendrier_club=None):
     """Ce que le système fera seul dans les 48 h : [(heure UTC, quoi)], dans l'ordre. calendrier_club : page du calendrier du
     club (conférences d'avant-match annoncées) ou None si illisible."""
+    import apres_match
     from calendrier import conferences, lire_matchs
     try:
         matchs = matchs if matchs is not None else lire_matchs()
@@ -1368,11 +1370,11 @@ def agenda(utc, matchs=None, calendrier_club=None):
     fin, evts = utc + timedelta(hours=48), []
     for m in matchs:
         k = datetime.fromisoformat(m["debut"])
-        if utc < k + timedelta(hours=2, minutes=30) and k - timedelta(hours=72) < fin:
+        if utc < apres_match.moment(m) and k - timedelta(hours=72) < fin:
             evts += [(k - timedelta(hours=72), f"Liste des convoqués cherchée ({m['match']})"),
                      (k, f"Coup d'envoi et direct : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
                      (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé à la fin du match"),
-                     (k + timedelta(hours=2, minutes=30), "Analyse d'après-match et tweets joueurs (brouillons Typefully)")]
+                     (apres_match.moment(m), "Analyse d'après-match et tweets joueurs (brouillons Typefully)")]
     try:
         for h in conferences(calendrier_club, utc) if calendrier_club else []:
             evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé au plus tard ici (dès qu'un direct écrit de Marca ou d'AS ouvre)"),

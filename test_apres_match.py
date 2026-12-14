@@ -8,26 +8,17 @@ psv = {"match": "Real Madrid vs PSV", "debut": "2026-11-24T20:00:00", "heure_fix
 osasuna = {"match": "Real Madrid vs Osasuna", "debut": "2026-12-13T00:00:00", "heure_fixee": False}
 matchs = [celta, psv, osasuna]
 
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 15)) == [], "trop tôt (2 h 15 après le coup d'envoi)"
-# prolongation : le suivi du match (direct.json) n'a pas vu la fin, ou l'a vue tard
-_long = {"2026-11-21T20:00:00": {"cles": ["début"], "fini": False}}
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 30), _long) == [], "suivi pas fini : prolongation en cours"
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 30), _long) == [celta], "suivi planté : coup d'envoi + 3 h 30"
-_fin = {"2026-11-21T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-21T22:50:00"}}
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 0), _fin) == [], "fin à 22:50 : pas avant 23:25"
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 23, 25), _fin) == [celta]
-_tot = {"2026-11-21T20:00:00": {"cles": ["fin"], "fini": True, "fin_a": "2026-11-21T21:50:00"}}
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 15), _tot) == [], "fin normale : jamais avant 2 h 30"
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 21, 22, 30)) == [celta]
-assert a.a_analyser(matchs, {a.cle(celta): {"fait": True, "essais": 1}}, datetime(2026, 11, 21, 23)) == [], "déjà fait"
-assert a.a_analyser(matchs, {a.cle(celta): {"fait": False, "essais": 3}}, datetime(2026, 11, 21, 23)) == [], "3 essais au plus"
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 23, 22, 0)) == [celta], "rattrapé dans les 2 jours (PC éteint le soir du match)"
-assert a.a_analyser(matchs, {}, datetime(2026, 11, 23, 22, 45)) == [], "plus de 2 jours : abandonné"
-assert a.a_analyser(matchs, {}, datetime(2026, 12, 13, 23, 0)) == [], "heure pas fixée : pas avant 23 h 30 UTC"
-assert a.a_analyser(matchs, {}, datetime(2026, 12, 13, 23, 30)) == [osasuna]
-_essai = {a.cle(celta): {"fait": False, "essais": 1, "dernier": "2026-11-21T22:30"}}
-assert a.a_analyser(matchs, _essai, datetime(2026, 11, 21, 22, 55)) == [], "30 min au moins entre deux essais"
-assert a.a_analyser(matchs, _essai, datetime(2026, 11, 21, 23, 0)) == [celta]
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 22, 0, 45)) == [], "trop tôt (4 h 45 après le coup d'envoi)"
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 22, 1, 0)) == [celta], "5 h après le coup d'envoi"
+assert a.a_analyser(matchs, {a.cle(celta): {"fait": True, "essais": 1}}, datetime(2026, 11, 22, 2)) == [], "déjà fait"
+assert a.a_analyser(matchs, {a.cle(celta): {"fait": False, "essais": 3}}, datetime(2026, 11, 22, 2)) == [], "3 essais au plus"
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 24, 0, 30)) == [celta], "rattrapé dans les 2 jours (PC éteint le soir du match)"
+assert a.a_analyser(matchs, {}, datetime(2026, 11, 24, 1, 15)) == [], "plus de 2 jours : abandonné"
+assert a.a_analyser(matchs, {}, datetime(2026, 12, 14, 1, 30)) == [], "heure pas fixée : pas avant 2 h UTC le lendemain"
+assert a.a_analyser(matchs, {}, datetime(2026, 12, 14, 2, 0)) == [osasuna]
+_essai = {a.cle(celta): {"fait": False, "essais": 1, "dernier": "2026-11-22T01:00"}}
+assert a.a_analyser(matchs, _essai, datetime(2026, 11, 22, 1, 25)) == [], "30 min au moins entre deux essais"
+assert a.a_analyser(matchs, _essai, datetime(2026, 11, 22, 1, 30)) == [celta]
 from datetime import timezone
 _soir = datetime(2026, 11, 21, 23, 0, tzinfo=timezone.utc)
 assert a.publication(celta, _soir) == "2026-11-22T08:00:00+01:00", "lendemain 8 h, heure d'hiver"

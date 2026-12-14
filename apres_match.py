@@ -3,12 +3,12 @@
 
 Usage : python apres_match.py            (analyse le match fini, s'il y en a un)
         python apres_match.py --a-faire  (affiche le match à analyser, ou rien : le workflow n'installe Claude Code que si besoin)
-Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 2 h 30 après le coup d'envoi, Claude Code lance /match en
+Les matchs viennent de matchs.json (calendrier.py, revue du lundi). 5 h après le coup d'envoi, Claude Code lance /match en
 mode automatique et écrit l'analyse et les tweets joueurs dans scripts/ ; ce script les dépose ensuite en brouillons dans
 Typefully : l'analyse en un tweet long, programmée le lendemain du match à 8 h (heure de Madrid) si l'utilisateur ne l'a pas
 publiée avant (choix du 2 déc.), puis un brouillon par joueur, sans date, relu et publié à la main (choix du 29 nov.). Les observations que
 l'utilisateur a données avant depuis le tableau de bord (commandes.py, suivi_matchs.json « observations ») sont jointes à la consigne.
-Heure pas encore fixée : on attend 23 h 30 UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
+Heure pas encore fixée : on compte depuis 21 h UTC le jour du match. 3 essais par match, espacés de 30 min au moins (WhoScored met parfois du
 temps à publier les stats), rattrapage pendant 2 jours. Suivi dans suivi_matchs.json (enregistré dans le dépôt).
 Secrets GitHub : CLAUDE_CODE_OAUTH_TOKEN, TYPEFULLY_API_KEY, BRIGHTDATA_API_TOKEN.
 """
@@ -22,14 +22,12 @@ from pathlib import Path
 
 import fanatique
 from commun import detail
-from calendrier import lire_direct, lire_matchs
-from conference import MATCH_LONG
+from calendrier import lire_matchs
 from threads import CONFIG, LIMITE_LONG, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
 BASE = Path(__file__).parent
 SUIVI = BASE / "suivi_matchs.json"
-ATTENTE = timedelta(hours=2, minutes=30)  # coup d'envoi + 2 h 30 : match fini, stats publiées
-APRES_FIN = timedelta(minutes=35)  # fin réelle vue par le suivi du match + 35 min : stats publiées
+ATTENTE = timedelta(hours=5)  # après le coup d'envoi, prolongation comprise : conférences et premières chroniques parues (choix du 14 déc. ; 49 des 64 articles de la nuit, 0 à 2 h 30)
 ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
 OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
@@ -50,16 +48,10 @@ def cle(m):
     return f"{m['match']} | {m['debut'][:10]}"
 
 
-def moment(m, direct=None):
-    """Quand lancer l'analyse (UTC) : coup d'envoi + 2 h 30, ou 23 h 30 UTC le jour même si l'heure n'est pas fixée.
-    Prolongation (direct.json du suivi du match) : pas avant la fin vue + 35 min ; suivi pas fini, coup d'envoi + MATCH_LONG
-    (suivi planté), comme conference.a_lancer."""
+def moment(m):
+    """Quand lancer l'analyse (UTC) : coup d'envoi (21 h UTC si l'heure n'est pas fixée) + ATTENTE."""
     d = datetime.fromisoformat(m["debut"])
-    t = (d if m["heure_fixee"] else d.replace(hour=21, minute=0)) + ATTENTE
-    s = (direct or {}).get(m["debut"]) or {}
-    if s.get("fin_a"):
-        return max(t, datetime.fromisoformat(s["fin_a"]) + APRES_FIN)
-    return max(t, d + MATCH_LONG) if s and not s.get("fini") else t
+    return (d if m["heure_fixee"] else d.replace(hour=21, minute=0)) + ATTENTE
 
 
 def date_madrid(m):
@@ -76,13 +68,12 @@ def publication(m, maintenant):
     return quand.isoformat() if quand > maintenant else None
 
 
-def a_analyser(matchs, suivi, utc, direct=None):
+def a_analyser(matchs, suivi, utc):
     """Matchs finis depuis moins de 2 jours, pas encore analysés, moins de 3 essais, dernier essai il y a 30 min au moins."""
     def pret(s):
         return not s.get("fait") and s.get("essais", 0) < ESSAIS and (
             "dernier" not in s or utc - datetime.fromisoformat(s["dernier"]) >= ESPACEMENT)
-    direct = lire_direct() if direct is None else direct
-    return [m for m in matchs if utc - timedelta(days=2) < moment(m, direct) <= utc and pret(suivi.get(cle(m), {}))]
+    return [m for m in matchs if utc - timedelta(days=2) < moment(m) <= utc and pret(suivi.get(cle(m), {}))]
 
 
 def tweets_du_fichier(texte):
