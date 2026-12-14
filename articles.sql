@@ -328,7 +328,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',3,39411,1009);
 INSERT INTO "appels_claude" VALUES('2026-12-14T11','sonnet',11,186271,30801);
 INSERT INTO "appels_claude" VALUES('2026-12-14T12','sonnet',3,49624,520);
 INSERT INTO "appels_claude" VALUES('2026-12-14T13','sonnet',4,65686,7121);
-INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',1,13861,100);
+INSERT INTO "appels_claude" VALUES('2026-12-14T14','sonnet',3,50684,5825);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -354,8 +354,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',32,64,145331,275588,10510,1.2221131);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',10,20,90535,149585,65654,1.2639735);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',33,66,150499,284201,10705,1.2590359);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',11,22,91193,171965,71184,1.40886330000000015e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -16910,6 +16910,11 @@ INSERT INTO "articles" VALUES(1609,'2026-12-14T07:36:11','tactique','مورين�
 لكن إبراز كامافينغا الذي رأيناه في المباراتين هو، بحسب الكاتب، طريقة للإشارة إلى التميز الجماعي. فهو دليل نجاح في بناء الفريق، وهو التحدي الأول الذي كان ينتظر المدرب البرتغالي بعد موسمين سابقين، ونتيجة واضحة لعمل المدرب وجهازه الفني.
 
 ويستعيد ماتاماروس حديثًا مع شقيقه كيكو في منتصف أغسطس عن طريقة إكمال التشكيلة. كان كيكو يصرّ على بقاء كامافينغا، وهو في وصفه «معجزة» بدنية وتقنية، رغم اعترافه بأن أمامه الكثير ليتحسن تكتيكيًا. وكان الكاتب يرى إيمان شقيقه بالفرنسي أمنية أقرب إلى رسالة إلى الملوك الثلاثة، بعد موسمين من تبديد مواهبه. لكنه يرى اليوم أن الإيمان الذي يهم حقًا هو إيمان كامافينغا بنفسه، فالثقة بالنفس بداية دائرة إيجابية، ومورينيو عرف كيف يشغّلها.','Manuel Matamoros','مانويل ماتاموروس','AS','es','https://as.com/opinion/camavinga-f202612-n/','Camavinga','resume','["camavinga", "mourinho"]','','','','الإيمان الذي يهم حقًا هو إيمان كامافينغا بنفسه، ومورينيو عرف كيف يُطلق هذه الدائرة','[]','{"fr": "Camavinga enfin à son niveau : Mourinho a trouvé la clé, selon Matamoros", "en": "Camavinga at last: Mourinho found the key, writes AS''s Matamoros"}','https://img.asmedia.epimg.net/resizer/v2/AXRGC43NG5P4VE7CQ6TKBLRXFU.jpg?auth=efa67db664aa13778adbdd451b45908629151af1abe996d6a2348b4978c3a7f2&width=1472&height=828&focal=1608%2C1329','[]');
+INSERT INTO "articles" VALUES(1610,'2026-12-14T13:56:17','actus','87 عامًا على آخر فريق فاز بالمباريات الأربع أمام ريال مدريد وبرشلونة','فريقان فقط في تاريخ الليغا هزما العملاقين مرتين لكل منهما في الموسم نفسه، وآخرهما قبل 87 عامًا. وبعد خسارة أوساسونا في البرنابيو، لن يتكرر الأمر في الدور الأول هذا الموسم.','أكدت خسارة أوساسونا الثقيلة في سانتياغو برنابيو يوم الأحد أن أي فريق لن يفوز على ريال مدريد وبرشلونة معًا في الدور الأول من الليغا، بحسب «ماركا». فبرشلونة لم يخسر في 16 جولة سوى أمام ريال مدريد (1-2)، بينما سقط الملكي أمام بيتيس (1-0) وأتلتيكو مدريد (2-1) خارج أرضه، وأمام ألافيس (1-2) في البرنابيو.
+
+والفوز بالمباريات الأربع على العملاقين في موسم واحد لم يتحقق إلا مرتين في تاريخ الليغا. الأولى مع راسينغ سانتاندير موسم 1935-36: فاز 4-0 على برشلونة و4-3 على ريال مدريد في سارديناريو، ثم 2-3 في كورتس و2-4 في تشامارتين، لكنه أنهى الموسم رابعًا، واللقب ذهب إلى أتلتيك بلباو. والثانية مع إشبيلية موسم 1939-40: فاز 2-1 على برشلونة و3-2 على ريال مدريد في نيرفيون، ثم 1-2 و1-3 خارج أرضه. وضاع منه اللقب بتعادل 3-3 أمام هيركوليس في الجولة الأخيرة، فتوّج أتلتيكو أفييسيون.
+
+واقتربت أربع حالات أخرى من الإنجاز بثلاثة انتصارات وتعادل: أتلتيك بلباو مرتين (1929-30 بلقب دون أي خسارة، و1945-46)، وأتلتيكو أفييسيون موسم 1940-41 الذي توّج باللقب أيضًا، وسلتا فيغو موسم 1947-48.','TOMAS CAMPOS','توماس كامبوس','Marca','es','https://www.marca.com/futbol/primera-division/2026/12/14/temporada-poker-dificil-futbol-espanol-87-anos.html','Otra temporada sin el ''póker'' más difícil del fútbol español y van... 87 años','info','[]','','','','فريقان فقط فازا بالمباريات الأربع على ريال مدريد وبرشلونة في موسم واحد، وآخرهما إشبيلية قبل 87 عامًا.','[{"valeur": "87", "libelle": "عامًا منذ آخر إنجاز مماثل"}, {"valeur": "2", "libelle": "فريقان فقط حققا الإنجاز"}, {"valeur": "4", "libelle": "مباريات ليغا أمام العملاقين"}]','{"fr": "87 ans que personne n''a gagné les quatre matchs de Liga contre le Real Madrid et le Barça", "en": "87 years since a team won all four league games against Real Madrid and Barcelona", "resume_fr": "Après la défaite d''Osasuna au Bernabéu, aucune équipe ne battra les deux géants lors de la première moitié de saison. Selon Marca, seuls Racing Santander (1935-36) et Séville (1939-40) ont gagné les quatre matchs de Liga contre le Real et le Barça en une saison.", "resume_en": "After Osasuna''s defeat at the Bernabéu, no team will beat both giants in the first half of the league season. According to Marca, only Racing Santander (1935-36) and Sevilla (1939-40) have won all four league games against Real Madrid and Barcelona in a single season."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/24/6b05e30ba27b0.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html','2026-12-13T23:11:03','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html", "titre": "Un partido redondo del Real Madrid", "resume": "La opinión de José Vicente Hernáez  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/14/partido-redondo-real-madrid.html", "auteur": "JOSÉ VICENTE HERNÁEZ", "texte_flux": "La opinión de José Vicente Hernáez  Leer", "rubriques": ["Real Madrid"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/14/17972029452310.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-13T23:02:36", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 2, "debat": 0}, "sujet": "madrid osasuna liga"}}');
@@ -19058,6 +19063,7 @@ INSERT INTO "decisions" VALUES(2029,'2026-12-14T13:35:53','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2030,'2026-12-14T13:41:10','POST_MATCH_24H','https://trivela.com.br/europa/gabriel-jesus-alysson-melhores-brasileiros-na-europa-ultimo-fim-semana/','Trivela','Gabriel Jesus, Alysson e mais: Os melhores brasileiros na Europa no último fim de semana',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2031,'2026-12-14T14:01:24','POST_MATCH_24H','https://cadenaser.com/navarra/2026/12/14/tertulia-hala-rojillos-tras-la-derrota-de-osasuna-ante-el-real-madrid-radio-pamplona/','Cadena SER','Tertulia ''Hala Rojillos'' tras la derrota de Osasuna ante el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2032,'2026-12-14T14:01:24','POST_MATCH_24H','https://defensacentral.com/baloncesto/cifras-madrid-pedro-martinez-en-acb-12-victorias-1279-puntos-favor-1034-en-contra-100-triunfos_347970_102.html','Defensa Central','Las cifras del Madrid de Pedro Martínez en ACB: 12 victorias, 1.279 puntos a favor, 1.034 en contra y 100% de triunfos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2033,'2026-12-14T14:05:57','POST_MATCH_24H','https://www.marca.com/futbol/primera-division/2026/12/14/temporada-poker-dificil-futbol-espanol-87-anos.html','Marca','Otra temporada sin el ''póker'' más difícil del fútbol español y van... 87 años','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20559,6 +20565,7 @@ INSERT INTO "liens_x" VALUES('12661376','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12662421','https://x.com/ElMadridistAlaa/status/2132442987284320723','2026-12-14T11:50:02.091Z');
 INSERT INTO "liens_x" VALUES('12663515','https://x.com/ElMadridistAlaa/status/2132453084723024152','2026-12-14T12:30:09.653Z');
 INSERT INTO "liens_x" VALUES('12664752','https://x.com/ElMadridistAlaa/status/2132464381825081654','2026-12-14T13:15:02.982Z');
+INSERT INTO "liens_x" VALUES('12666037','https://x.com/ElMadridistAlaa/status/2132476220914946307','2026-12-14T14:02:05.594Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21637,6 +21644,7 @@ INSERT INTO "page_facebook" VALUES(1604,'2026-12-14T11:04:55','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1605,'2026-12-14T11:05:07','1443899325477551_122123003577544862');
 INSERT INTO "page_facebook" VALUES(1606,'2026-12-14T11:05:17','1443899325477551_122123003721544862');
 INSERT INTO "page_facebook" VALUES(1607,'2026-12-14T11:21:27','1443899325477551_122123007597544862');
+INSERT INTO "page_facebook" VALUES(1610,'2026-12-14T14:06:41','1443899325477551_122123049351544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -48868,6 +48876,22 @@ INSERT INTO "posts" VALUES(1609,'🧠 قراءة | مانويل ماتامورو
 وكان ماتاموروس يرى إيمان شقيقه به أمنية أقرب إلى رسالة إلى الملوك الثلاثة، بعد موسمين من تبديد مواهب اللاعب.
 
 لكن الإيمان الذي يهم حقًا، في نظره، هو إيمان كامافينغا بنفسه. فالثقة بالنفس بداية دائرة إيجابية، ومورينيو عرف كيف يُطلقها.',NULL,'file','2026-12-14T13:02:12','12666037','2026-12-14T13:55:48');
+INSERT INTO "posts" VALUES(1610,'📊 رقم | ماركا | 87 عامًا ولم ينجح أي فريق في هزيمة ريال مدريد وبرشلونة مرتين
+
+بعد خسارة أوساسونا في البرنابيو، تأكد أن لا فريق سيفوز على العملاقين في الدور الأول هذا الموسم.
+
+برشلونة لم يخسر في 16 جولة سوى أمام ريال مدريد (1-2). أما الملكي فسقط أمام بيتيس (1-0) وأتلتيكو مدريد (2-1) خارج أرضه، وأمام ألافيس (1-2) في البرنابيو.
+
+الإنجاز لم يتحقق إلا مرتين في تاريخ الليغا:
+
+▪️ راسينغ سانتاندير 1935-36: 4-0 على برشلونة و4-3 على ريال مدريد في سارديناريو، ثم 2-3 في كورتس و2-4 في تشامارتين. أنهى الموسم رابعًا واللقب لأتلتيك بلباو
+▪️ إشبيلية 1939-40: 2-1 على برشلونة و3-2 على ريال مدريد في نيرفيون، ثم 1-2 و1-3 خارج أرضه
+
+وضاع اللقب من إشبيلية بتعادل 3-3 أمام هيركوليس في الجولة الأخيرة، فتوّج أتلتيكو أفييسيون.
+
+واقتربت أربع حالات من الإنجاز بثلاثة انتصارات وتعادل: أتلتيك بلباو في 1929-30 (توّج بلا أي خسارة) وفي 1945-46، وأتلتيكو أفييسيون في 1940-41 (توّج أيضًا)، وسلتا فيغو في 1947-48.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-14T14:06:35','regroupé','2026-12-14T14:06:37');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49090,6 +49114,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T13:02:12',0.08,1797264000,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:35:53',0.09,1797264000,0.39,1797688800,0.0379588);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:41:10',0.09,1797264000,0.39,1797688800,3.69228000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:01:24',0.1,1797264000,0.39,1797688800,3.62848000000000059e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-14T14:05:57',0.1,1797264000,0.39,1797688800,3.69228000000000056e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-14T14:06:35',0.1,1797264000,0.39,1797688800,0.1448898);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53451,4 +53477,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/14/gimenez-el-pr
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/gabriel-jesus-alysson-melhores-brasileiros-na-europa-ultimo-fim-semana/','Gabriel Jesus, Alysson e mais: Os melhores brasileiros na Europa no último fim de semana','2026-12-14T13:41:11');
 INSERT INTO "vus" VALUES('https://cadenaser.com/navarra/2026/12/14/tertulia-hala-rojillos-tras-la-derrota-de-osasuna-ante-el-real-madrid-radio-pamplona/','Tertulia ''Hala Rojillos'' tras la derrota de Osasuna ante el Real Madrid','2026-12-14T14:01:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/cifras-madrid-pedro-martinez-en-acb-12-victorias-1279-puntos-favor-1034-en-contra-100-triunfos_347970_102.html','Las cifras del Madrid de Pedro Martínez en ACB: 12 victorias, 1.279 puntos a favor, 1.034 en contra y 100% de triunfos','2026-12-14T14:01:24');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/14/temporada-poker-dificil-futbol-espanol-87-anos.html','Otra temporada sin el ''póker'' más difícil del fútbol español y van... 87 años','2026-12-14T14:06:35');
 COMMIT;
