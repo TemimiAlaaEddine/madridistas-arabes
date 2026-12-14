@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 150
+Dernier fait relu : 158
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -55,6 +55,8 @@ Dernier fait relu : 150
 - 2026-12-11 : Yan Diomandé a été élu joueur du mois de novembre 2026 au Real Madrid. Source : Foot Mercato (Hanif Ben Berkane).
 - 2026-12-12 : Courtois a prolongé son contrat avec le Real Madrid jusqu'en 2028 (il expirait en 2027). Source : Defensa Central (Lucas Cárdenas).
 - 2026-12-13 : Mbappé a remporté en 2025 le Pichichi (31 buts, devant Lewandowski de 4 buts) et la Botte d'or 2024-25 (62 points). Source : AS (Carlos Forjanes).
+- 2026-12-13 : Mourinho atteint 100 victoires en Liga en 131 matchs après la victoire 5-0 contre Osasuna (13 décembre 2026), le moins pour un entraîneur, un de moins que Guardiola (132). Sources : El Español ; AS (Fernando S. Tavero) pour la comparaison avec Guardiola.
+- 2026-12-13 : Courtois a été élu Joueur le plus sain du Real Madrid en 2026 par les supporters (décembre 2026). Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -109,9 +111,10 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 | 2 déc. | Liga | Real Sociedad (ext.) | 4-0 | Camavinga, Rüdiger, Güler (coup franc), Vinícius |
 | 6 déc. | Liga | Athletic Club (ext.) | 1-1 | Huijsen 55' |
 | 9 déc. | LDC | Arsenal (ext.) | 4-2 | Mbappé (2), Diomande, Bellingham |
+| 13 déc. | Liga | Osasuna | 5-0 | Mbappé 21' (pén.), B. Silva, Güler, Vinícius 78', Espí |
 
 - Points douteux : les minutes varient de 1 à 2 min selon les sources (Real Sociedad : LaLiga suivi, un autre site donne 40', 60', 68', 80'). Elche 25' : crédité à Güler, mais le compte rendu officiel du Real le donne en c.s.c. du gardien Dituro. Málaga 26' : c.s.c. de Herrero provoqué par Bellingham, parfois attribué à Bellingham. Leipzig 52' : majorité pour Güler, une source dit Mbappé.
-- Buteurs toutes compétitions au 9 décembre (but d'Elche compté pour Güler) : Mbappé 22 (dont 14 en Liga), Bellingham 8, Güler 6, Diomande 5, Espí 4, Valverde 4, Rüdiger 3, Vinícius 3, Camavinga, Carreras, Endrick, Huijsen et B. Silva 1 chacun, plus 1 c.s.c. (Herrero).
+- Buteurs toutes compétitions au 13 décembre (but d'Elche compté pour Güler) : Mbappé 23 (dont 15 en Liga), Bellingham 8, Güler 7, Diomande 5, Espí 5, Valverde 4, Vinícius 4, Rüdiger 3, B. Silva 2, Camavinga, Carreras, Endrick et Huijsen 1 chacun, plus 1 c.s.c. (Herrero).
 - 2026-11-07, J12 : Valence 0-3 Real Madrid à Mestalla. Valverde (28e), Güler (36e), Mbappé (75e, 13e but en Liga) ; Gayà expulsé (79e). Source : Foot Mercato (Jordan Pardon).
 - 2026-11-07, J12 : Güler meilleure note du match (9,2 : 1 but, 1 passe décisive, 3 passes clés) ; tirs 19 contre 4 (11 cadrés contre 2). Source : WhoScored.
 - 2026-11-24 : avec le 5-1 contre le PSV, le Real a gagné ses 10 derniers matchs toutes compétitions (Villarreal, Roma, Séville, Leipzig, Barcelone, Racing, AEK, Valence, Celta, PSV), depuis la défaite contre l'Atlético le 20 septembre. Sources : résultats de cette page, confirmés par le calendrier FotMob (vérifié le 2026-11-22 pour les 9 premiers) ; Cadena SER (Jon Barco, Pedja Mijatovic) pour la dixième victoire.
@@ -127,6 +130,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-12-09 : Le Real Madrid, 6 victoires en 6 matchs, est qualifié mathématiquement pour le top 8 de la phase de ligue de la Ligue des champions. Source : Real Madrid CF (site officiel).
 - 2026-12-10 : Mbappé est le meilleur buteur de la Ligue des champions avec 8 buts en 6 matchs, et il a marqué à chacune des six premières journées de la Ligue des champions 2026-27. Sources : Foot Mercato (Jordan Pardon) ; AS (Sergio López) pour le but à chaque journée.
 - 2026-12-09 : Le Real Madrid a marqué 22 buts en six matches de phase de ligue de Ligue des champions, meilleur total de l'ère moderne de la compétition après six rencontres (décembre 2026). Source : AS (Mario de la Riva).
+- 2026-12-13 : Liga (16e journée), Real Madrid 5-0 Osasuna au Bernabéu. Mbappé ouvre le score sur penalty (21e), puis Bernardo Silva, Güler, Vinicius (78e) et Espí marquent. Sources : El Español ; Defensa Central (Carlos Higueras Carrasco) pour la 16e journée ; Relevo (Joel Sierra) ; AS (Uxue M. de Zúñiga) pour l'ouverture du score de Mbappé sur penalty.
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
@@ -161,6 +165,7 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 - 2026-11-28 : Le 28 novembre 2020, l'Alavés a battu le Real Madrid 2-1 au Di Stéfano (Lucas Pérez sur penalty et Joselu ; Casemiro pour Madrid). Source : Defensa Central (Carlos Higueras Carrasco).
 - 2026-12-09 : Le Juvenil A du Real Madrid a fait 2-2 à Arsenal en UEFA Youth League (buts de Lezcano et Mateo Garrido) et s'est qualifié pour les seizièmes de finale, invaincu (5 victoires, 2 nuls), dans les quatre premiers. Source : Real Madrid CF (site officiel) ; AS (EFE).
 - 2026-12-09 : Yáñez est devenu le joueur le plus utilisé de l'histoire de la UEFA Youth League avec 29 matchs, devant Pedro Álvaro (Benfica). Source : Real Madrid CF (site officiel).
+- 2026-12-13 : Florentino Pérez a été opéré le 5 décembre 2026 d'une rupture du tendon d'Achille droit, avec deux à trois semaines de convalescence à domicile. Source : AS (Fernando S. Tavero).
 
 ## À classer
 
