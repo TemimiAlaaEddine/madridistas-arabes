@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
-from onze import NOMS_EFFECTIF
+from onze import NOMS_EFFECTIF, avec_absents
 from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
@@ -126,7 +126,7 @@ def preparer(a, tweet):
     tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
     if not tweet or longueur(tweet) > LIMITE_LONG or NON_TRADUIT.search(re.sub(r"https?://\S+|#\S+", "", tweet)):
         return None
-    return tweet, None
+    return avec_absents(tweet) if est_liste(tweet) else tweet, None
 
 
 # 4 mots latins à la suite = phrase restée en espagnol (citation de Roncero, 7 déc.) ; 3 laisse passer « NH Collection Eurobuilding »
@@ -198,7 +198,7 @@ def fin_du_direct(con):
 def convoques(tweet):
     """Noms des lignes de poste (« ▪️ الحراس: كورتوا، لونين ») : une liste complète en compte 18 à 26."""
     return sum(len([n for n in l.split(":", 1)[-1].split("،") if n.strip()])
-               for l in tweet.splitlines() if l.startswith("▪️") and ":" in l)
+               for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l)
 
 
 def connexion_posts(con):

@@ -16,7 +16,7 @@ from commun import BASE, maintenant, plat
 
 DEBUT = timedelta(minutes=80)  # avant le coup d'envoi
 JOUEURS_AR = {  # nom court arabe, donné à Claude dans threads.REGLES ; un nom absent lui est demandé
-    "thibaut courtois": "كورتوا", "andriy lunin": "لونين", "sergio mestre": "ميستري", "raul asencio": "أسينسيو",
+    "thibaut courtois": "كورتوا", "andriy lunin": "لونين", "raul asencio": "أسينسيو",
     "eder militao": "ميليتاو", "dean huijsen": "هاوسن", "trent alexander-arnold": "أرنولد", "ibrahima konate": "كوناتي",
     "marc cucurella": "كوكوريا", "alvaro carreras": "كاريراس", "antonio rudiger": "روديغر", "ferland mendy": "ميندي",
     "denzel dumfries": "دمفريز", "jude bellingham": "بيلينغهام", "eduardo camavinga": "كامافينغا", "federico valverde": "فالفيردي",
@@ -25,7 +25,7 @@ JOUEURS_AR = {  # nom court arabe, donné à Claude dans threads.REGLES ; un nom
     "yan diomande": "ديوماندي", "thiago pitarch": "تياغو بيتارش",
 }
 CASTILLA_AR = {  # effectif du club au 13 déc. (realmadrid.com), noms latins de Sofascore ; à revoir chaque été
-    "javi navarro": "نافارو", "ferran quetglas": "كيتغلاس", "diego arroyo": "أرويو", "ilya voloshyn": "فولوشين",
+    "sergio mestre": "ميستري", "javi navarro": "نافارو", "ferran quetglas": "كيتغلاس", "diego arroyo": "أرويو", "ilya voloshyn": "فولوشين",
     "jesus fortea": "فورتيا", "diego aguado": "أغوادو", "mario rivas": "ريفاس", "joan martinez": "خوان مارتينيز",
     "oscar naasei": "ناسي", "lamini fati": "لاميني", "jorge cestero": "ثيستيرو", "hugo de llanos": "دي يانوس",
     "pol fortuny": "فورتوني", "alvaro leiva": "ليفا", "izan regueira": "ريغيرا", "sergio martinez": "سيرخيو مارتينيز",
@@ -34,19 +34,40 @@ CASTILLA_AR = {  # effectif du club au 13 déc. (realmadrid.com), noms latins de
 }
 # pour les consignes de rédaction ; les jeunes à part : jamais comptés parmi les absents d'une liste
 NOMS_EFFECTIF = " ; jeunes du Castilla : ".join("، ".join(f"{latin.title()} = {ar}" for latin, ar in d.items()) for d in (JOUEURS_AR, CASTILLA_AR))
+PREMIERE = list(JOUEURS_AR.values())  # équipe première : à jour à chaque départ, un joueur vendu serait dit absent à chaque liste
 JOUEURS_AR |= CASTILLA_AR
 
 
 CONFIRME = re.compile(r"ofici|confirm", re.I)  # titre d'un média qui annonce le onze officiel (« Es oficial », « CONFIRMED », « compositions officielles »)
 
 
-def onze_complet(tweet):
-    """Le tweet donne-t-il 11 titulaires différents, tous de l'effectif, dans ses lignes « ▪️ poste: nom، nom » ?"""
+def reconnus(tweet):
+    """Joueurs des lignes « ▪️ poste: nom، nom » (sauf les absents), graphie de JOUEURS_AR ; [] si un nom n'est pas sûr."""
     mots = lambda nom: set(re.findall(r"\w+", re.sub("[\u064b-\u0652]", "", nom)))  # noqa: E731 - sans voyelles ni chadda (« فتّال »)
-    noms = [mots(n) for l in tweet.splitlines() if l.startswith("▪️") and ":" in l for n in l.split(":", 1)[1].split("،")]
+    noms = [mots(n) for l in tweet.splitlines() if l.startswith("▪️") and ":" in l and "الغائب" not in l for n in l.split(":", 1)[1].split("،")]
     # « ألفارو كاريراس » pour « كاريراس », « برناردو » pour « برناردو سيلفا » : reconnu si un seul joueur correspond
     trouves = [[j for j in JOUEURS_AR.values() if n and (mots(j) <= n or n <= mots(j))] for n in noms]
-    return len(noms) == 11 and all(len(t) == 1 for t in trouves) and len({t[0] for t in trouves}) == 11
+    return [t[0] for t in trouves] if all(len(t) == 1 for t in trouves) else []
+
+
+def onze_complet(tweet):
+    """Le tweet donne-t-il 11 titulaires différents, tous de l'effectif ?"""
+    noms = reconnus(tweet)
+    return len(noms) == 11 == len(set(noms))
+
+
+def avec_absents(tweet):
+    """Liste des convoqués avec sa ligne « ▪️ الغائبون: » calculée : l'équipe première moins les convoqués (l'article ne cite que
+    quelques absents, ou aucun : Athletic, 5 déc.). Tel quel si la liste est incomplète ou un nom pas sûr."""
+    presents = reconnus(tweet)
+    if len(presents) < 18:
+        return tweet
+    absents = [j for j in PREMIERE if j not in presents]
+    lignes = [l for l in tweet.split("\n") if not re.match(r"(?:▪️\s*)?الغائب\w*\s*:", l)]
+    if absents:
+        titre = {1: "الغائب", 2: "الغائبان"}.get(len(absents), "الغائبون")
+        lignes.insert(max(i for i, l in enumerate(lignes) if l.startswith("▪️")) + 1, f"▪️ {titre}: {'، '.join(absents)}")
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
 
 
 def prochain(utc=None):

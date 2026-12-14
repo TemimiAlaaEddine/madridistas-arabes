@@ -1003,10 +1003,14 @@ finally:
 assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
 assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"
-         "▪️ الدفاع: ميليتاو، هاوسن، ترينت، كوناتي، كوكوريا، كاريراس، روديغر، دمفريز\n"
+         "▪️ الدفاع: ميليتاو، هاوسن، أرنولد، كوناتي، كوكوريا، كاريراس، روديغر، دمفريز\n"
          "▪️ الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، غولر، برناردو، بيتارش\n"
-         "▪️ الهجوم: فينيسيوس، مبابي، إسبي، إبراهيم، ديوماندي\n\nالغائبون: إندريك، ميندي، رودريغو، أسينسيو")
+         "▪️ الهجوم: فينيسيوس، مبابي، إسبي، إبراهيم، ديوماندي\n▪️ الغائبون: أسينسيو، ميندي، رودريغو، إندريك\n\n#الليغا")
 assert t.convoques(liste) == 23
+# absents calculés (14 déc.) : ligne oubliée, incomplète ou avec un jeune du Castilla, même résultat ; un nom inconnu : on ne touche à rien
+for ligne in ("", "▪️ الغائبون: إندريك\n", "▪️ الغائبون: إندريك، ثيريا\n"):
+    assert t.preparer(art, liste.replace("▪️ الغائبون: أسينسيو، ميندي، رودريغو، إندريك\n", ligne))[0] == liste, ligne
+assert t.preparer(art, liste.replace("أسينسيو، ", "").replace("إسبي", "فلان"))[0].count("أسينسيو") == 0
 assert t.preparer(art, liste) == (liste, None) and t.controler_post(con, 1, liste) == []  # liste : sans source ni crédit
 partielle = "📝 القائمة | إندريك خارج القائمة\n\n▪️ الحاضرون: مبابي، فينيسيوس، بيلينغهام، فالفيردي، كورتوا، كوناتي، دمفريز، ديوماندي"
 assert t.controler_post(con, 1, partielle) == ["doublon : liste incomplète"]  # Foot Mercato, 23 nov.
