@@ -19350,6 +19350,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T07:15:59');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T07:56:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T08:40:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T11:04:47');
+INSERT INTO "heures_opinions" VALUES('2026-12-14T11:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -48739,7 +48740,7 @@ INSERT INTO "posts" VALUES(1602,'🗞️ ماذا تقول الصحافة؟ | ك
 
 لذلك فهامش الصدمة فيها أضيق بكثير، وهذا ما يُهمل في الحسابات، وهو في نظره «خطأ فادح».
 
-ويمازح بأن الجمهور لن يجد مساعدة من السماء أمام أفيلا، وأن البطولة الوحيدة الأقل تعذيبًا للمدريديين هي السوبر، لأنها لا تتجاوز مباراتين.',NULL,'a_envoyer','2026-12-14T11:03:59',NULL,NULL);
+ويمازح بأن الجمهور لن يجد مساعدة من السماء أمام أفيلا، وأن البطولة الوحيدة الأقل تعذيبًا للمدريديين هي السوبر، لأنها لا تتجاوز مباراتين.',NULL,'file','2026-12-14T11:03:59','12662421','2026-12-14T11:45:50');
 INSERT INTO "posts" VALUES(1603,'🗞️ ماذا تقول الصحافة؟ | غولر أنهى مباراة واحدة فقط في الليغا هذا الموسم
 
 أرقام التبديلات عند مورينيو تلفت النظر، وصحيفتان تقرآنها وتقرآن غولر من زاويتين مختلفتين.
