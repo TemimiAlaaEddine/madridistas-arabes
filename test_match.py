@@ -159,3 +159,15 @@ except ValueError as err:
     assert "plafond" in str(err), err
 m._mois_bright.clear()
 print("OK quota Bright Data")
+
+# presse du match : conférences des 48 h d'avant, tout (hors mercato) de 1 h 45 à 24 h après
+import sqlite3
+from datetime import datetime as _dt
+_con = sqlite3.connect(":memory:")
+_con.execute("CREATE TABLE articles (date, journal, auteur, titre_original, texte, section, mode)")
+_con.executemany("INSERT INTO articles VALUES (?, 'AS', '', ?, 'x', ?, ?)", [
+    ("2026-12-11T19:00:00", "trop vieille", "actus", "conference"), ("2026-12-12T09:18:59", "avant", "actus", "conference"),
+    ("2026-12-12T10:00:00", "avant, pas une conférence", "actus", "info"), ("2026-12-13T21:00:00", "pendant", "actus", "info"),
+    ("2026-12-13T22:42:46", "après", "actus", "conference"), ("2026-12-13T23:00:00", "rumeur", "mercato", "info"),
+    ("2026-12-14T21:00:00", "trop tard", "actus", "info")])
+assert [[x[3] for x in p] for p in m.presse(_con, _dt(2026, 12, 13, 20))] == [["avant"], ["après"]]

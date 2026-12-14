@@ -12,9 +12,10 @@ FotMob (stats Opta par mi-temps, momentum, couloirs d'attaque) : page de match l
 import html
 import json
 import re
+import sqlite3
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import bascules
@@ -24,7 +25,8 @@ import onze
 from connaissance import sans_accents
 import whoscored
 from couvertures import EDGE
-from commun import CONFIG, curl, plat
+from calendrier import lire_matchs
+from commun import CONFIG, DB_PATH, curl, plat, restaurer_base
 from threads import reglage
 
 DOSSIER = Path(__file__).parent / "matchs"
@@ -163,6 +165,7 @@ def main():
     reel = d["home"] if d["home"]["teamId"] == WS_EQUIPE else d["away"]
     print("\nNoms arabes des joueurs du Real (graphie à reprendre telle quelle, hashtags compris ; « ? » = graphie de beIN et Kooora) : "
           + "، ".join(f"{j['nom']} = {onze.JOUEURS_AR.get(plat(j['nom']).strip(), '?')}" for j in whoscored.joueurs(reel)))
+    partie_presse(date)
     tirs = None
     try:
         tirs = partie_sofascore(dossier, date)
@@ -174,6 +177,39 @@ def main():
         except Exception as err:  # un calcul raté ne doit pas faire échouer l'analyse
             print(f"! Lecture du match impossible ({err!r})")
         partie_photos(d, dossier, date)
+
+
+def presse(con, debut):
+    """(conférences d'avant-match, articles d'après-match) de la base, hors mercato, les plus longs d'abord : les conférences des
+    48 h avant le coup d'envoi, des deux entraîneurs ; tout ce qui est paru de 1 h 45 à 24 h après."""
+    def lire(de, a, filtre):
+        return con.execute("SELECT date, journal, auteur, titre_original, texte FROM articles WHERE date >= ? AND date < ? "
+                           f"AND section != 'mercato' AND {filtre} ORDER BY length(texte) DESC",
+                           [(debut + timedelta(hours=h)).isoformat() for h in (de, a)]).fetchall()
+    return lire(-48, 0, "mode = 'conference'"), lire(1.75, 24, "1")
+
+
+def partie_presse(date):
+    """Déclarations d'avant et d'après-match et chroniques, affichées avec les stats : laissée à Claude, la recherche dans la base
+    n'a été faite dans aucune des 4 analyses automatiques du 2 au 13 déc. Jamais bloquant."""
+    try:
+        debut = next((datetime.fromisoformat(m["debut"]) for m in lire_matchs() if m["debut"][:10] == date.isoformat()), None)
+        if not debut:
+            print("\n! Presse du match : match absent de matchs.json, cherche dans la base (connaissance.py)")
+            return
+        restaurer_base(DB_PATH)
+        con = sqlite3.connect(DB_PATH)
+        avant, apres = presse(con, debut)
+        con.close()
+    except (OSError, ValueError, sqlite3.Error) as err:
+        print(f"\n! Presse du match indisponible ({err!r})")
+        return
+    for titre, articles in (("Conférences d'avant-match : ce que les entraîneurs annonçaient, à comparer à ce qui s'est passé", avant),
+                            ("Presse d'après-match : ce que l'entraîneur et les joueurs disent de leur match explique ou contredit "
+                             "les chiffres, à confronter à la lecture du match, dans l'analyse comme dans les tweets joueurs", apres)):
+        print(f"\n######## {titre} ({len(articles)} articles de la base)")
+        for quand, journal, auteur, titre_original, texte in articles:
+            print(f"\n[{quand[:16]} UTC, {journal}{', ' + auteur if auteur else ''}] {titre_original}\n{texte}")
 
 
 def partie_photos(d, dossier, date):
