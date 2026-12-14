@@ -324,7 +324,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T04','sonnet',1,12576,164);
 INSERT INTO "appels_claude" VALUES('2026-12-14T05','sonnet',4,56547,13843);
 INSERT INTO "appels_claude" VALUES('2026-12-14T06','sonnet',4,51184,1106);
 INSERT INTO "appels_claude" VALUES('2026-12-14T07','sonnet',7,106992,13494);
-INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',1,13142,376);
+INSERT INTO "appels_claude" VALUES('2026-12-14T08','sonnet',2,26281,531);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -350,7 +350,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',20,40,87825,167796,5679,7.36836500000000116e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',21,42,92993,175765,5834,7.70783300000000171e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',3,6,13359,61113,31328,5.59079900000000074e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',1,2,1342,4443,9,0.0180002);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18966,6 +18966,7 @@ INSERT INTO "decisions" VALUES(1997,'2026-12-14T07:40:55','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1998,'2026-12-14T07:50:55','POST_MATCH_24H','https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou','Foot Mercato','Real Madrid : José Mourinho est en train de réussir son pari fou','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'discours unique mourinho','11111');
 INSERT INTO "decisions" VALUES(1999,'2026-12-14T07:56:00','POST_MATCH_24H','https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/','AS','Güler es un ejemplo de todo y un líder en el vestuario: vean la secuencia de cuánto hizo tras el pitido final','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'güler titulaire','21110');
 INSERT INTO "decisions" VALUES(2000,'2026-12-14T08:01:14','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261214/tiempo-dejar-paz-vinicius-golazo-version-madura-tender-puentes-bernabeu/1003744493137_0.html','El Español','"Es tiempo de dejar en paz a Vinicius": un golazo y una versión más madura para tender puentes con el Bernabéu','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11121');
+INSERT INTO "decisions" VALUES(2001,'2026-12-14T08:05:42','POST_MATCH_24H','https://as.com/futbol/primera/si-se-pito-el-penalti-de-ryan-por-que-no-se-pito-el-posible-de-unai-simon-a-vinicius-f202612-n/','AS','Si se pitó el penalti de Ryan, ¿por qué no se pitó el posible de Unai Simon a Vinicius?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48784,6 +48785,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T07:40:55',0.69,1797246000,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:50:55',0.82,1797246000,0.36,1797688800,0.0552238);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:56:00',0.84,1797246000,0.36,1797688800,0.0368948);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:01:14',0.87,1797246000,0.36,1797688800,0.0361688);
+INSERT INTO "quota_claude" VALUES('2026-12-14T08:05:42',0.91,1797246000,0.37,1797688800,0.0339468);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53112,4 +53114,5 @@ INSERT INTO "vus" VALUES('https://as.com/opinion/camavinga-f202612-n/','Camaving
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3191414350147734658-real-madrid-jose-mourinho-est-en-train-de-reussir-son-pari-fou','Real Madrid : José Mourinho est en train de réussir son pari fou','2026-12-14T07:50:55');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/guler-es-un-ejemplo-de-todo-y-un-lider-en-el-vestuario-vean-la-secuencia-de-cuanto-hizo-tras-el-pitido-final-f202612-v/','Güler es un ejemplo de todo y un líder en el vestuario: vean la secuencia de cuánto hizo tras el pitido final','2026-12-14T07:56:00');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261214/tiempo-dejar-paz-vinicius-golazo-version-madura-tender-puentes-bernabeu/1003744493137_0.html','"Es tiempo de dejar en paz a Vinicius": un golazo y una versión más madura para tender puentes con el Bernabéu','2026-12-14T08:01:14');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/si-se-pito-el-penalti-de-ryan-por-que-no-se-pito-el-posible-de-unai-simon-a-vinicius-f202612-n/','Si se pitó el penalti de Ryan, ¿por qué no se pitó el posible de Unai Simon a Vinicius?','2026-12-14T08:05:42');
 COMMIT;
