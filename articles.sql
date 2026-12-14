@@ -320,6 +320,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-13T23','sonnet',14,228147,37491);
 INSERT INTO "appels_claude" VALUES('2026-12-14T00','sonnet',4,57905,7201);
 INSERT INTO "appels_claude" VALUES('2026-12-14T01','sonnet',2,25057,717);
 INSERT INTO "appels_claude" VALUES('2026-12-14T02','sonnet',1,12523,115);
+INSERT INTO "appels_claude" VALUES('2026-12-14T04','sonnet',1,12576,164);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -345,7 +346,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.noms_match',2,4,1316,4
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.meme_nouvelle',1,2,658,3100,9,0.0125598);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.regroupement',2,4,2684,13392,3912,0.0929644);
 INSERT INTO "appels_prompts" VALUES('2026-12-13','threads.unes_du_jour',2,8,13468,10571,1377,5.74168000000000039e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',6,12,25543,49311,1647,0.2162923);
+INSERT INTO "appels_prompts" VALUES('2026-12-14','tri',7,14,26201,61227,1811,0.2656661);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',1,2,12043,8574,6386,9.93643000000000165e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -18913,6 +18914,7 @@ INSERT INTO "decisions" VALUES(1979,'2026-12-14T00:31:07','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(1980,'2026-12-14T01:01:17','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-data-analysis/116713/top-10-players-real-madrid-5-0-osasuna','Managing Madrid','TOP 10 PLAYERS: Real Madrid 5–0 Osasuna','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12121');
 INSERT INTO "decisions" VALUES(1981,'2026-12-14T01:11:06','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116707/real-madrid-close-out-2026-at-the-bernabeu-with-a-win','Managing Madrid','Real Madrid Close Out 2026 at the Bernabéu With a Win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(1982,'2026-12-14T02:50:52','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116721/player-ratings-real-madrid-5-0-osasuna','Managing Madrid','Player Ratings: Real Madrid 5–0 Osasuna','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'madrid osasuna liga','02121');
+INSERT INTO "decisions" VALUES(1983,'2026-12-14T04:10:49','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/14/mourinho-pede-apoio-a-vini-jr-apos-golaco-e-hora-de-deixa-lo-em-paz.ghtml','ge.globo','Mourinho pede apoio a Vini Jr. após golaço: "É hora de deixá-lo em paz"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -48599,6 +48601,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T00:31:51',0.62,1797210000,0.2,1797
 INSERT INTO "quota_claude" VALUES('2026-12-14T01:01:17',0.0,1797228000,0.2,1797688800,0.0343457);
 INSERT INTO "quota_claude" VALUES('2026-12-14T01:11:06',0.0,1797228000,0.2,1797688800,0.0342237);
 INSERT INTO "quota_claude" VALUES('2026-12-14T02:50:52',0.01,1797228000,0.2,1797688800,0.0486718);
+INSERT INTO "quota_claude" VALUES('2026-12-14T04:10:49',0.01,1797228000,0.21,1797688800,4.93737999999999954e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52909,4 +52912,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/atencion-a-la-obra-de-arte-de
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/116713/top-10-players-real-madrid-5-0-osasuna','TOP 10 PLAYERS: Real Madrid 5–0 Osasuna','2026-12-14T01:01:17');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116707/real-madrid-close-out-2026-at-the-bernabeu-with-a-win','Real Madrid Close Out 2026 at the Bernabéu With a Win','2026-12-14T01:11:06');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116721/player-ratings-real-madrid-5-0-osasuna','Player Ratings: Real Madrid 5–0 Osasuna','2026-12-14T02:50:52');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/14/mourinho-pede-apoio-a-vini-jr-apos-golaco-e-hora-de-deixa-lo-em-paz.ghtml','Mourinho pede apoio a Vini Jr. após golaço: "É hora de deixá-lo em paz"','2026-12-14T04:10:49');
 COMMIT;
