@@ -358,7 +358,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',5,87119,3707);
 INSERT INTO "appels_claude" VALUES('2026-12-15T20','sonnet',2,42063,9163);
 INSERT INTO "appels_claude" VALUES('2026-12-15T21','sonnet',2,31878,482);
 INSERT INTO "appels_claude" VALUES('2026-12-15T22','sonnet',2,31874,65);
-INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',4,45358,3563);
+INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',5,56543,4028);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -390,7 +390,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,334
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',63,126,324904,585933,16501,2.54148440000000075e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',2,8,12800,9966,442,4.55799999999999955e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,19919,14028,907,0.0671979);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',30,60,322077,381990,180140,3.36168769999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
@@ -21132,6 +21132,7 @@ INSERT INTO "liens_x" VALUES('12705808','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b21c6ba7c4af8f7e6abb673','https://twitter.com/ElMadridistAlaa/status/2132974292115542223','2026-12-15T23:01:15');
 INSERT INTO "liens_x" VALUES('buffer:6b21c6ca807eb274112e1199','https://twitter.com/ElMadridistAlaa/status/2132974360054882496','2026-12-15T23:01:31');
 INSERT INTO "liens_x" VALUES('buffer:6b21cb5b7c4af8f7e6ad4bc4','https://twitter.com/ElMadridistAlaa/status/2132979267969429686','2026-12-15T23:21:01');
+INSERT INTO "liens_x" VALUES('buffer:6b21cdaf47f497f327605bc9','https://twitter.com/ElMadridistAlaa/status/2132981769028673750','2026-12-15T23:30:58');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -50685,6 +50686,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:13',0.0,1797392400,0.52,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:30',0.01,1797392400,0.52,1797688800,4.54322000000000059e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:48',0.01,1797392400,0.52,1797688800,0.0433587);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:56',0.01,1797392400,0.52,1797688800,0.0266757);
+INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,1797688800,2.16179000000000023e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -50837,7 +50839,7 @@ INSERT INTO "unes" VALUES('2026-12-14','as','[{"es": "VINICIUS SE SUBE AL CARRO 
 INSERT INTO "unes" VALUES('2026-12-15','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-16','marca','[{"es": "EL MADRID VIAJA A CHINA PARA ARREGLAR EL LÍO MBAPPÉ (Reunión para cerrar la crisis generada en octubre por la polémica sobre Mao)", "ar": "ريال مدريد يسافر إلى الصين لحل مشكلة مبابي (اجتماع لإنهاء الأزمة التي اندلعت في أكتوبر بسبب الجدل حول ماو)", "fr": "Le Real Madrid se rend en Chine pour régler l''affaire Mbappé (Réunion pour clore la crise née en octobre de la polémique sur Mao)", "en": "Real Madrid travel to China to fix the Mbappé mess (Meeting to close the crisis sparked in October by the Mao controversy)"}]','buffer:6b21cb5b7c4af8f7e6ad4bc4','122123535561544862');
-INSERT INTO "unes" VALUES('2026-12-16','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-16','as','[{"es": "''KILLER'' DE EUROPA — ESPÍ es el futbolista con mejor promedio goleador de las cinco grandes ligas. Solo necesita 22 minutos para marcar por los 55 de Raphinha o los 64 de Emegha", "ar": "«قاتل» أوروبا — إسبي هو اللاعب صاحب أفضل معدل تهديفي في الدوريات الخمسة الكبرى. يحتاج إلى 22 دقيقة فقط للتسجيل، مقابل 55 دقيقة لرافينيا و64 دقيقة لإيمغها", "fr": "« KILLER » D''EUROPE — Espí est le joueur avec la meilleure moyenne de buts des cinq grands championnats. Il lui suffit de 22 minutes pour marquer, contre 55 pour Raphinha ou 64 pour Emegha", "en": "EUROPE''S ''KILLER'' — Espí is the player with the best scoring average in the five major leagues. He needs just 22 minutes to score, versus 55 for Raphinha or 64 for Emegha"}]','buffer:6b21cdaf47f497f327605bc9','122123537049544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
