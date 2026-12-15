@@ -347,7 +347,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
 INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',10,153907,6375);
 INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',6,98162,5866);
 INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',6,106870,25607);
-INSERT INTO "appels_claude" VALUES('2026-12-15T12','sonnet',1,14149,104);
+INSERT INTO "appels_claude" VALUES('2026-12-15T12','sonnet',2,28274,194);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -378,7 +378,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',29,58,144466,248827,8876,1.0986306);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',30,60,149773,257643,8966,1.1353293);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',12,24,116625,155992,88511,1.5207885);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19348,6 +19348,7 @@ INSERT INTO "decisions" VALUES(2106,'2026-12-15T11:10:59','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2107,'2026-12-15T11:25:39','WEEK_MODE','https://as.com/futbol/primera/vuelve-asencio-f202612-n/','AS','Vuelve Asencio','info',2,2,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2108,'2026-12-15T11:50:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026','Real Madrid CF (site officiel)','Horarios de los dieciseisavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2109,'2026-12-15T12:01:08','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ni-bernardo-silva-ni-guler-ni-bellingham-camavinga-se-ha-convertido-en-comodin-tactico-mourinho_347997_102.html','Defensa Central','Ni Bernardo Silva, ni Güler ni Bellingham: Camavinga se ha convertido en el comodín táctico de Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'bernardo ou camavinga','11111');
+INSERT INTO "decisions" VALUES(2110,'2026-12-15T12:05:34','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/asencio-vuelta.html','Marca','Asencio está de vuelta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50071,6 +50072,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T11:25:39',0.13,1797337200,0.49,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:31:12',0.14,1797337200,0.49,1797688800,0.0699419);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:50:48',0.14,1797337200,0.49,1797688800,3.59786999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:01:08',0.14,1797337200,0.49,1797688800,0.0369347);
+INSERT INTO "quota_claude" VALUES('2026-12-15T12:05:34',0.15,1797337200,0.49,1797688800,3.66986999999999938e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54513,4 +54515,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/pr
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vuelve-asencio-f202612-n/','Vuelve Asencio','2026-12-15T11:31:12');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026','Horarios de los dieciseisavos de final de la Copa del Rey','2026-12-15T11:50:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-bernardo-silva-ni-guler-ni-bellingham-camavinga-se-ha-convertido-en-comodin-tactico-mourinho_347997_102.html','Ni Bernardo Silva, ni Güler ni Bellingham: Camavinga se ha convertido en el comodín táctico de Mourinho','2026-12-15T12:01:08');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/asencio-vuelta.html','Asencio está de vuelta','2026-12-15T12:05:34');
 COMMIT;
