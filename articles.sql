@@ -19735,6 +19735,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T11:31:16');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T12:15:58');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T13:01:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T14:03:17');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T14:45:40');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -49841,7 +49842,7 @@ INSERT INTO "posts" VALUES(1648,'🔄 ميركاتو | أليكسيس رودري
 
 وفي نظره، سيكون حاسمًا أن نرى كيف سينهي روديغر وميليتاو الموسم، فتخطيط 2027-28 مرتبط بمستواهما.
 
-#ريال_مدريد',NULL,'a_envoyer','2026-12-15T14:03:16',NULL,NULL);
+#ريال_مدريد',NULL,'file','2026-12-15T14:03:16','12697001','2026-12-15T14:45:46');
 INSERT INTO "posts" VALUES(1649,'🔥 نقاش | لا غالرنا | هل يرد ريال مدريد على التحكيم أم يتجاهله؟
 
 بعد بلوغه المئة فوز في الليغا في 131 مباراة، قال مورينيو: «كان يمكن أن يكون أفضل».
