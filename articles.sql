@@ -355,7 +355,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',9,167952,8901);
 INSERT INTO "appels_claude" VALUES('2026-12-15T17','sonnet',5,105507,25190);
 INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',10,187688,12441);
 INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',5,87119,3707);
-INSERT INTO "appels_claude" VALUES('2026-12-15T20','sonnet',1,26101,9159);
+INSERT INTO "appels_claude" VALUES('2026-12-15T20','sonnet',2,42063,9163);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -386,7 +386,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',57,114,293062,522068,15946,2.27726620000000057e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',58,116,298369,532721,15950,2.3204529000000007e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',30,60,322077,381990,180140,3.36168769999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19528,6 +19528,7 @@ INSERT INTO "decisions" VALUES(2151,'2026-12-15T19:05:44','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(2152,'2026-12-15T19:10:59','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/uefa-e-entidades-do-futebol-propoem-tres-semanas-de-ferias-e-dois-dias-entre-jogos.ghtml','ge.globo','Uefa e entidades do futebol propõem três semanas de férias e dois dias entre jogos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2153,'2026-12-15T19:30:55','WEEK_MODE','https://defensacentral.com/actualidad/guler-bellingham-participan-directamente-en-23-goles-madrid-en-liga-toman-mando-anotador-mbappe_348031_102.html','Defensa Central','Güler y Bellingham participan directamente en 23 goles del Madrid en Liga y toman el mando anotador tras Mbappé','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'güler titulaire','12111');
 INSERT INTO "decisions" VALUES(2154,'2026-12-15T19:35:44','WEEK_MODE','https://cadenaser.com/aragon/2026/12/15/la-sd-huesca-prepara-la-visita-del-real-madrid-castilla-buscando-recuperar-el-credito-perdido-con-su-aficion-radio-huesca/','Cadena SER','La SD Huesca prepara la visita del Real Madrid Castilla buscando recuperar el crédito perdido con su afición',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2155,'2026-12-15T20:30:53','WEEK_MODE','https://www.footmercato.net/a305939200931448338-la-video-osee-de-zlatan-ibrahimovic-qui-secoue-les-reseaux-sociaux','Foot Mercato','La vidéo osée de Zlatan Ibrahimovic qui secoue les réseaux sociaux',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50657,6 +50658,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T19:10:59',0.16,1797374400,0.52,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:30:55',0.16,1797374400,0.52,1797688800,0.0428507);
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:35:44',0.16,1797374400,0.52,1797688800,4.30367000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:02:13',0.16,1797374400,0.52,1797688800,1.46003700000000014e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-15T20:30:53',0.18,1797374400,0.52,1797688800,4.31866999999999945e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55145,4 +55147,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/bellingham-mourinho-bas
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/uefa-e-entidades-do-futebol-propoem-tres-semanas-de-ferias-e-dois-dias-entre-jogos.ghtml','Uefa e entidades do futebol propõem três semanas de férias e dois dias entre jogos','2026-12-15T19:10:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/guler-bellingham-participan-directamente-en-23-goles-madrid-en-liga-toman-mando-anotador-mbappe_348031_102.html','Güler y Bellingham participan directamente en 23 goles del Madrid en Liga y toman el mando anotador tras Mbappé','2026-12-15T19:30:55');
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/15/la-sd-huesca-prepara-la-visita-del-real-madrid-castilla-buscando-recuperar-el-credito-perdido-con-su-aficion-radio-huesca/','La SD Huesca prepara la visita del Real Madrid Castilla buscando recuperar el crédito perdido con su afición','2026-12-15T19:35:44');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a305939200931448338-la-video-osee-de-zlatan-ibrahimovic-qui-secoue-les-reseaux-sociaux','La vidéo osée de Zlatan Ibrahimovic qui secoue les réseaux sociaux','2026-12-15T20:30:53');
 COMMIT;
