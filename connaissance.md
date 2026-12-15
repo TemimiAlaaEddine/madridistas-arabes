@@ -2,13 +2,13 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 163
+Dernier fait relu : 169
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
 - Saison 2025-26 : aucun titre, avec Xabi Alonso puis Álvaro Arbeloa (promu de la Castilla en cours de saison ; validé par l'utilisateur le 2026-11-20). Ensuite : José Mourinho nommé entraîneur, Florentino Pérez réélu. Source : validé par l'utilisateur (2026-11-08).
 - Été 2026, arrivées (6, environ 225 M€, plus grosse dépense sur un mercato depuis 2019) : Yan Diomande (ailier, RB Leipzig, 125 M€ hors bonus selon SI et Foot Mercato, environ 107 M£ selon TEAMtalk ; recrue la plus chère de l'histoire du Real Madrid), Marc Cucurella (arrière gauche, Chelsea, 55 M€), Carlos Espí (attaquant, Levante, 25 M€), Denzel Dumfries (arrière droit, Inter, 20 M€), Ibrahima Konaté (défenseur central, Liverpool, libre), Bernardo Silva (milieu, Manchester City, libre). Sources : Sports Illustrated ; Foot Mercato (Allan Brevi) pour le record et les 125 M€ hors bonus de Diomandé ; validé par l'utilisateur le 2026-11-21.
-- Été 2026, départs : fins de contrat de Carvajal (libre), Alaba (Udinese) et Ceballos (Betis) ; ventes de Gonzalo García (Fulham, environ 40 M€, avec option de rachat selon Marca), César Palacios (Fulham), Fran García (Betis), Víctor Valdepeñas (Fiorentina) ; Mastantuono prêté à la Fiorentina. Sources : TEAMtalk ; Marca (ALBERTO RUBIO) pour l'option de rachat.
+- Été 2026, départs : fins de contrat de Carvajal (libre), Alaba (Udinese) et Ceballos (Betis) ; ventes de Gonzalo García (Fulham, environ 40 M€, avec option de rachat selon Marca), César Palacios (Fulham), Fran García (Betis), Víctor Valdepeñas (Fiorentina, 8 M€, le 31 juillet 2026 ; le Real Madrid garde 50 % des droits et une option de rachat de 10 à 12 M€ sur trois saisons) ; Mastantuono prêté à la Fiorentina. Sources : TEAMtalk ; Marca (ALBERTO RUBIO) pour l'option de rachat ; Defensa Central (Alexis Rodríguez) pour Valdepeñas.
 - Été 2026 : Nico Paz passe la saison à Côme, avec une option de rachat pour le Real. Source : Les Nouvelles du Foot.
 - Nico Paz : le Real a vendu 100 % de ses droits à Côme pour environ 60 M€ et garde une option de rachat de 80 M€, activable seulement du 1er au 15 juillet 2027. Le directeur sportif de Côme, Lodi, confirme l'option. Sources : Defensa Central (Diego Vargas, 2026-10-21), OneFootball, Marca (Alberto Rubio, 2026-11-11), ABC (Rubén Cañizares, 2026-11-20) ; validé par l'utilisateur le 2026-11-18.
 - Nico Paz, Serie A 2026-27 (début novembre) : environ 3 buts et 3 passes décisives en 824 minutes, 10 titularisations. Source : FotMob ; validé par l'utilisateur le 2026-11-18.
@@ -57,6 +57,8 @@ Dernier fait relu : 163
 - 2026-12-13 : Mbappé a remporté en 2025 le Pichichi (31 buts, devant Lewandowski de 4 buts) et la Botte d'or 2024-25 (62 points). Source : AS (Carlos Forjanes).
 - 2026-12-13 : Mourinho atteint 100 victoires en Liga en 131 matchs après la victoire 5-0 contre Osasuna (13 décembre 2026), le moins pour un entraîneur, un de moins que Guardiola (132). Sources : El Español ; AS (Fernando S. Tavero, Mario de la Riva) pour la comparaison avec Guardiola.
 - 2026-12-13 : Courtois a été élu Joueur le plus sain du Real Madrid en 2026 par les supporters (décembre 2026). Source : Real Madrid CF (site officiel).
+- 2026-12-14 : Mbappé est le meilleur buteur de l'histoire des Coupes du monde avec 22 buts, après 10 buts au Mondial 2026 (Soulier d'or). Source : AS (Tomás Roncero).
+- 2026-12-14 : Mbappé a reçu une mention spéciale aux Premios AS del Deporte 2026. Source : AS (Tomás Roncero).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -82,7 +84,7 @@ Dernier fait relu : 163
   - Attention : Güler est mesuré sur la saison passée et sur la fiche « Winger ».
 - 2026-11-08 : l'attaque tourne très bien, mais la défense encaisse beaucoup en Europe (7 buts en 4 matchs de LDC). Les deux seules défaites sont venues à l'extérieur (Betis, Atlético). Source : validé par l'utilisateur.
 - 2026-11-24 : contre le PSV en Ligue des champions, Mourinho a remplacé ses deux défenseurs centraux à la mi-temps, une première dans l'histoire de la compétition. Source : Managing Madrid (Sam Leveridge).
-- 2026-11-27 : Mourinho a reconverti Valverde en latéral et associé Bernardo Silva à Tchouaméni dans le double pivot. Le 12 décembre 2026, Valverde est devenu le latéral droit le plus utilisé par Mourinho (9 titularisations), depuis le 4-1 contre Séville en Liga. Source : Defensa Central (Carlos Higueras Carrasco).
+- 2026-11-27 : Mourinho a reconverti Valverde en latéral et associé Bernardo Silva à Tchouaméni dans le double pivot. Saison 2026/27 : il aligne Valverde latéral droit, devant Trent Alexander-Arnold et Dumfries, dans la plupart des matchs de Liga (1 280 minutes jouées en Liga). Le 12 décembre 2026, Valverde est devenu le latéral droit le plus utilisé par Mourinho (9 titularisations), depuis le 4-1 contre Séville en Liga. Au 15 décembre 2026, il est l'arrière droit titulaire : 8 des 9 derniers matches de Liga et 3 des 4 derniers de Ligue des champions. Sources : Defensa Central (Carlos Higueras Carrasco, Nano Antón), Trivela (Axel Clody), AS (Manu de Juan).
 
 ## Matchs de la saison (score, buteurs, faits marquants)
 Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 31 buts marqués, 10 encaissés, 30 points, à égalité avec le Barça (Barça-Atlético à jouer le 9 novembre). LDC : 4 sur 4, 13 buts marqués, 7 encaissés. 8 victoires de suite depuis Villarreal. Sources : ESPN (résultats, classement), UEFA ; validé par l'utilisateur.
