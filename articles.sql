@@ -346,7 +346,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
 INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',10,153907,6375);
 INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',6,98162,5866);
-INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',4,70768,22417);
+INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',5,92710,25603);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -379,7 +379,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',27,54,133852,231136,8768,1.02571719999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',11,22,103886,146791,85325,1.4508466);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',12,24,116625,155992,88511,1.5207885);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17110,6 +17110,11 @@ INSERT INTO "articles" VALUES(1645,'2026-12-15T09:11:32','debats','«جين مو
 في نظر المقال، لا يهم إن رأى مونكايولا لقطة مبابي بسيطة أم لا، فالمشكلة في هذا الإيحاء الصامت، وهو ما يسميه «جين مونكايولا» المنتشر في إسبانيا: ميل جماعي إلى الخضوع للأقوياء، ولولاه لما وقعت قضية نيغريرا. وكما تحتاج المافيا إلى الصمت لتبقى، يحتاج فساد الكرة الإسبانية إلى من يسكت. ويضيف أن بابلو غونزاليس فويرتس، محلل التحكيم في راديو ماركا، رأى اللقطة قليلة على ركلة جزاء، وهو الحكم الذي احتسب في موسم 2023-2024 ركلة مثيرة للجدل ضد لاس بالماس أمام برشلونة.
 
 ويذكّر المقال بأن 18 ناديًا من أصل 19 متأثرًا بالقضية ظلّت صامتة، وبأن أتلتيك بلباو ساوى في تغريدة بين نيغريرا وانتقاد فيديوهات «ريال مدريد تي في» للتحكيم، وأيّده أتلتيكو وإشبيلية. وفي قراءته، إما أن الإدارات مشتراة، وإما أن الجماهير ترتاح لأن مدريد لا ينافس بنزاهة.','','','La Galerna','es','https://www.lagalerna.com/el-gen-moncayola/','El gen Moncayola','resume','["mbappe"]','','','','عبارة «نعرف أين نحن» تلخّص في نظر «لا غالرنا» جبنًا وطنيًا ومنظومة ترى الظلم ولا تتحرك.','[]','{"fr": "Le « gène Moncayola » : ce que révèle le « on sait où on est »", "en": "The \"Moncayola gene\": what \"we know where we are\" reveals"}','https://www.lagalerna.com/wp-content/uploads/2026/12/moncayola.jpg','[]');
+INSERT INTO "articles" VALUES(1646,'2026-12-15T11:20:14','actus','أسينسيو يعود إلى المجموعة ويُخلي قائمة المصابين عند مورينيو','المدافع الشاب الذي لم يلعب أي دقيقة هذا الموسم يتدرب مع زملائه اليوم، لكن مشاركته الأولى لن تأتي قبل العام الجديد.','انضم أسينسيو إلى تدريبات ريال مدريد الجماعية اليوم، بحسب «آس»، ليُفرغ بذلك قائمة المصابين في الفريق الملكي بالكامل. وكانت الصحيفة قد أشارت من قبل إلى أن النادي خطّط لعودة المدافع الشاب إلى جزء من التدريب مع المجموعة هذا الأسبوع.
+
+كان أسينسيو يتدرب منفردًا طوال أسابيع. وقرر في نهاية سبتمبر الخضوع لعملية جراحية بسبب شرخ في عظمة الظنبوب بالساق اليمنى، بعد أن بدأ العلاج تحفظيًا ثم انتهى به الأمر في غرفة العمليات.
+
+لم يشارك المدافع في أي دقيقة هذا الموسم. وهو، مع رودريغو، واحد من لاعبَين فقط في الفريق الأول لم يكونا متاحين لمورينيو منذ انطلاق الموسم. ولا يُنتظر أن يدخل أسينسيو قائمة المباريات أو يخوض دقائقه الأولى قبل مطلع العام المقبل. وبعودته لا يجد المدرب البرتغالي أي لاعب مصاب حاليًا، وسيكون على المدافع أن يستعيد لياقته ليزيد الخيارات أمام مورينيو.','Daniel López','دانييل لوبيز','AS','es','https://as.com/futbol/primera/vuelve-asencio-f202612-n/','Vuelve Asencio','info','["asencio", "mourinho", "rodrygo"]','','','','انضم أسينسيو إلى تدريبات ريال مدريد الجماعية اليوم ليُفرغ قائمة المصابين بالكامل','[]','{"fr": "Asencio rejoint le groupe à l''entraînement : l''infirmerie du Real Madrid est vide", "en": "Asencio joins group training: Real Madrid''s injury list is empty", "resume_fr": "Selon AS, Raúl Asencio s''est entraîné avec le groupe aujourd''hui après des semaines de travail individuel, ce qui vide l''infirmerie de Mourinho. Opéré fin septembre d''une fissure du tibia droit, il n''a joué aucune minute cette saison et ne devrait pas être convoqué avant le début de l''année prochaine.", "resume_en": "According to AS, Raúl Asencio trained with the group today after weeks of individual work, which empties Mourinho''s treatment room. Operated on in late September for a fissure in his right tibia, he has not played a minute this season and is not expected to be in a squad before the start of next year."}','https://img.asmedia.epimg.net/resizer/v2/NVFQVIDTLVAPVGW4BE42IEDWII.png?auth=9056679fb566de2964771676109198d1d1f522f6ffbeb65095fc217cea75ace1&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html','2026-12-15T06:01:16','{"cle": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "titre": "Vinicius marca el 75% de sus goles con Cucurella sobre el césped y el 25% con Carreras", "resume": "El ''7'' anotó su cuarto gol del curso ante Osasuna con el ''18'' en el campo tras varias titularidades del ex del Chelsea", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "El Real Madrid ha entrado en una gran dinámica con sus últimos encuentros, recuperando el ritmo que tuvo después del primer ''parón'' de selecciones, cuando llegó a sumar hasta 10 triunfos seguidos entre Liga y Champions League, y, con la goleada frente a Osasuna (5-0), hasta Vinicius Junior se ha sumado a la fiesta. El extremo se sacó un auténtico golazo para colocar el 4-0 ante los rojillos y alcanzar su cuarto tanto de la temporada y, además, desafiando las estadísticas. Vini firmó su primera diana de la campaña estando protegido en su carril por Álvaro Carreras, puesto que los otros tres anteriores los realizó acompañado de Marc Cucurella. Sin embargo, el catalán entró dentro de las rotaciones de José Mourinho y apostó por la titularidad del ex del Benfica, que cuajó un gran encuentro, aunque fue sustituido en el tramo final por Ferland Mendy, que debutó en este curso. De esta manera, Vinicius ha ''mojado'' con Cucurella mucho más que con Carreras, ya que los goles del brasileño con el primero suponen el 75% de los que lleva en este curso por sólo el 25% restante que registra con el canterano merengue. Lo que contradice el relato oficial de que Vini se siente más incómodo con Cucu que con Carreras. Con ambos mantiene una gran relación en el vestuario, por lo que ha podido saber Defensa Central. Estos datos reflejan que Vinicius, con Cucurella, tiene un perfil de lateral que favorece sus espacios y desmarques y su rendimiento puede ir a más, si bien Carreras ha jugado menos. De hecho, el internacional español sólo se ha perdido el duelo con Osasuna en este curso, habiendo participado en los 22 encuentros anteriores y atesorando 1.579 minutos. El gallego, en cambio, ha disputado 12 choques y suma 487''. Vinicius sale del pozo El gran trabajo de Vinicius contra Osasuna, sustituyendo a Yan Diomande al frente del costado izquierdo, se vio reflejado en el apoyo que le brindó el Santiago Bernabéu desde el primer momento. Con ocho regates, dos disparos y su gol (que ya son 12 ante los navarros, su ''víctima'' favorita) en la goleada, empezó a labrar su particular remontada y abandonar el pozo negro en el que ha estado durante las últimas semanas. El atacante se ve con confianza y eso siempre es bueno. Con este encuentro liguero, Vini ya ha llegado a los 1.346 minutos disputados en esta temporada, habiendo participado en 18 encuentros entre Liga y Copa de Europa. En total, el astro fluminense suma cuatro goles y tres asistencias. A excepción del partido de Champions con el Arsenal, Vinicius sólo se perdió cuatro partidos por su sanción en el campeonato doméstico.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/91/1/vinicius-junior-carreras-cucurella_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 2, "actualite": 1, "debat": 0}, "sujet": "stats vinicius cucurella"}}');
@@ -19685,6 +19690,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T08:45:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T09:26:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T10:10:34');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T10:50:58');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T11:31:16');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -20889,6 +20895,7 @@ INSERT INTO "liens_x" VALUES('12688558','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12689412','https://x.com/ElMadridistAlaa/status/2132770168292233537','2026-12-15T09:30:08.130Z');
 INSERT INTO "liens_x" VALUES('12690361','https://x.com/ElMadridistAlaa/status/2132781469772984469','2026-12-15T10:15:02.652Z');
 INSERT INTO "liens_x" VALUES('12691133','https://x.com/ElMadridistAlaa/status/2132791533443399694','2026-12-15T10:55:01.913Z');
+INSERT INTO "liens_x" VALUES('buffer:6b212502e5b7d3c7aa64bcc3','https://twitter.com/ElMadridistAlaa/status/2132800649444106443','2026-12-15T11:31:16');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21984,6 +21991,7 @@ INSERT INTO "page_facebook" VALUES(1634,'2026-12-15T07:46:29','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1640,'2026-12-15T09:26:12','1443899325477551_122123336151544862');
 INSERT INTO "page_facebook" VALUES(1641,'2026-12-15T10:16:17','1443899325477551_122123364681544862');
 INSERT INTO "page_facebook" VALUES(1642,'2026-12-15T10:51:07','1443899325477551_122123375133544862');
+INSERT INTO "page_facebook" VALUES(1646,'2026-12-15T11:31:26','1443899325477551_122123383539544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49691,7 +49699,7 @@ INSERT INTO "posts" VALUES(1643,'🗞️ آراء الصحافة | هل يبقى
 
 في نظره، كان برنابيو سيصفّر لو أضاع فينيسيوس فرصته المحققة عند التقدم 1-0، لكن مساندته الدفاعية غيّرت موقف الجمهور. ويقول: «علّم ديوماندي فينيسيوس ما هو علاج إعادة الإدماج».
 
-ثم جاء الهدف الخيالي، وبحسبه وُلدت مصالحة غير نهائية لكنها في الطريق. أما في الأيام الكبرى فسيبقى بديلًا، ومباراة أرسنال في دوري الأبطال خير دليل.',NULL,'a_envoyer','2026-12-15T11:03:38',NULL,NULL);
+ثم جاء الهدف الخيالي، وبحسبه وُلدت مصالحة غير نهائية لكنها في الطريق. أما في الأيام الكبرى فسيبقى بديلًا، ومباراة أرسنال في دوري الأبطال خير دليل.',NULL,'file','2026-12-15T11:03:38','12692313','2026-12-15T11:31:21');
 INSERT INTO "posts" VALUES(1644,'🔥 نقاش | لا غالرنا | هل عرفت الصحافة الإسبانية بقصة نيغريرا منذ 2009؟
 
 تسجيل قديم لإذاعة «كادينا سير» يعود إلى 14 سبتمبر 2009، نشره موقع «فوتبولغيت»، يعيد فتح الملف. باكو غونزاليس يذكر فيه مرتين تعاون نيغريرا مع برشلونة، ولا أحد من زملائه يسأله.
@@ -49738,6 +49746,15 @@ INSERT INTO "posts" VALUES(1645,'🔥 نقاش | لا غالرنا | ماذا ت
 كان ينوي مقارنة تصريحات قادة ومدربي الفرق التي اكتسحها برشلونة في كامب نو بتصريحات مدريد، لكنه يرى أن عبارة مونكايولا تكفي.
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T11:03:38',NULL,NULL);
+INSERT INTO "posts" VALUES(1646,'💪 عودة | آس | أسينسيو يتدرب مع المجموعة ويُفرغ قائمة المصابين
+
+انضم المدافع إلى زملائه اليوم بعد أسابيع من التدريب المنفرد، ولم يعد في صفوف مورينيو أي مصاب.
+
+خضع أسينسيو لعملية جراحية في نهاية سبتمبر بسبب شرخ في عظمة الظنبوب بالساق اليمنى، بعد أن بدأ العلاج تحفظيًا. ولم يلعب أي دقيقة هذا الموسم.
+
+لا يُنتظر أن يدخل قائمة المباريات أو يخوض دقائقه الأولى قبل مطلع العام المقبل.
+
+#أسينسيو #ريال_مدريد',NULL,'immédiat','2026-12-15T11:31:12','buffer:6b212502e5b7d3c7aa64bcc3','2026-12-15T11:31:16');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50046,6 +50063,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T11:01:01',0.1,1797337200,0.49,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:03:38',0.11,1797337200,0.49,1797688800,0.2840459);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:10:59',0.13,1797337200,0.49,1797688800,0.0366707);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:25:39',0.13,1797337200,0.49,1797688800,3.62227000000000035e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T11:31:12',0.14,1797337200,0.49,1797688800,0.0699419);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54485,4 +54503,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/15/el-alegato-d
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-presidente-del-como-desvela-el-futuro-de-nico-paz-solo-lo-saben-tres-personas-f202612-v/','El presidente del Como desvela el futuro de Nico Paz: solo lo saben tres personas','2026-12-15T10:50:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/fede-valverde-ha-ganado-100-duelos-aereos-lleva-9-nadie-mas-ha-logrado-en-liga_347996_102.html','Fede Valverde ha ganado el 100% de los duelos aéreos: lleva 9 y nadie más lo ha logrado en la Liga','2026-12-15T11:01:01');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/presidente-pasar-nico-paz.html','El presidente del Como: "Todo puede pasar con Nico Paz"','2026-12-15T11:10:59');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vuelve-asencio-f202612-n/','Vuelve Asencio','2026-12-15T11:31:12');
 COMMIT;
