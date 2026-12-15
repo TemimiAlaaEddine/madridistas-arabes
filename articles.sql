@@ -20875,6 +20875,7 @@ INSERT INTO "liens_x" VALUES('12687786','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12688558','https://x.com/ElMadridistAlaa/status/2132760076356399113','2026-12-15T08:50:01.954Z');
 INSERT INTO "liens_x" VALUES('12689412','https://x.com/ElMadridistAlaa/status/2132770168292233537','2026-12-15T09:30:08.130Z');
 INSERT INTO "liens_x" VALUES('12690361','https://x.com/ElMadridistAlaa/status/2132781469772984469','2026-12-15T10:15:02.652Z');
+INSERT INTO "liens_x" VALUES('12691133','https://x.com/ElMadridistAlaa/status/2132791533443399694','2026-12-15T10:55:01.913Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
