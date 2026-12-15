@@ -201,5 +201,34 @@
     "publiee": false
    }
   ]
+ },
+ {
+  "jour": "2026-12-14",
+  "ordre": [
+   {
+    "lien": "https://www.lagalerna.com/la-copa-mola-hay-menos-margen-para-el-mangazo/",
+    "journal": "La Galerna",
+    "titre": "La Copa mola: hay menos margen para el mangazo",
+    "score": 6,
+    "grille": "11211",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/diomande-desafia-vinicius-lamine-yamal-2273-conducciones-2808-metros-por-partido-en-liga_347965_102.html",
+    "journal": "Defensa Central",
+    "titre": "Diomande desafía a Vinícius y Lamine Yamal: 22,73 conducciones y 280,8 metros por partido en Liga",
+    "score": 6,
+    "grille": "12111",
+    "publiee": false
+   },
+   {
+    "lien": "https://www.elespanol.com/deportes/futbol/20261214/tiempo-dejar-paz-vinicius-golazo-version-madura-tender-puentes-bernabeu/1003744493137_0.html",
+    "journal": "El Español",
+    "titre": "\"Es tiempo de dejar en paz a Vinicius\": un golazo y una versión más madura para tender puentes con el Bernabéu",
+    "score": 6,
+    "grille": "11121",
+    "publiee": true
+   }
+  ]
  }
 ]
