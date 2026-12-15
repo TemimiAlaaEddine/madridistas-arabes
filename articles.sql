@@ -344,7 +344,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',5,84082,27124);
 INSERT INTO "appels_claude" VALUES('2026-12-15T06','sonnet',3,47865,4055);
 INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
-INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',1,13699,425);
+INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',2,27316,508);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -375,7 +375,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',13,26,59554,111956,4409,4.97921399999999958e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',14,28,64861,120264,4492,0.5325181);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',6,12,52272,82783,55451,0.8908932);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19283,6 +19283,7 @@ INSERT INTO "decisions" VALUES(2084,'2026-12-15T08:15:51','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2085,'2026-12-15T08:45:55','WEEK_MODE','https://www.ondacero.es/deportes/futbol/sera-vinicius-suplente-mourinho-grandes-citas-real-madrid-esta-temporada_202612156b208ce7ecb81f0eaeeb9031.html','Onda Cero','¿Será Vinicius suplente para Mourinho en las grandes citas del Real Madrid esta temporada?','opinion',1,1,3,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','11122');
 INSERT INTO "decisions" VALUES(2086,'2026-12-15T09:01:09','WEEK_MODE','https://as.com/futbol/el-gordo-de-navidad-por-adelantado-cuanto-ingresa-un-equipo-modesto-que-recibe-a-real-madrid-o-barcelona-f202612-n/','AS','‘El Gordo de Navidad’, por adelantado: cuánto ingresa un equipo modesto que recibe a Real Madrid o Barcelona','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2087,'2026-12-15T09:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-fondo-armario-real-madrid-puede-decidir-temporada_347995_102.html','Defensa Central','Los expertos en fútbol coinciden: el fondo de armario del Real Madrid puede decidir la temporada','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport des remplaçants','11111');
+INSERT INTO "decisions" VALUES(2088,'2026-12-15T09:05:32','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/15/6b210081fc6c83426f8b457f.html','El Mundo','Gerard López cuestiona el penalti a Mbappé contra Osasuna: "Los jugadores del Madrid tienen tendencia a tirarse"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49874,6 +49875,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T08:10:53',0.04,1797337200,0.48,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:15:51',0.05,1797337200,0.48,1797688800,3.42327000000000047e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:45:55',0.05,1797337200,0.48,1797688800,0.0346727);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:01:09',0.05,1797337200,0.48,1797688800,3.83446999999999954e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T09:05:32',0.05,1797337200,0.48,1797688800,3.45966999999999941e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54294,4 +54296,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thiago-pitarch-c
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/mourinho-esquiva-la-sancion-f202612-n/','Mourinho esquiva la sanción','2026-12-15T08:15:51');
 INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/sera-vinicius-suplente-mourinho-grandes-citas-real-madrid-esta-temporada_202612156b208ce7ecb81f0eaeeb9031.html','¿Será Vinicius suplente para Mourinho en las grandes citas del Real Madrid esta temporada?','2026-12-15T08:45:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-fondo-armario-real-madrid-puede-decidir-temporada_347995_102.html','Los expertos en fútbol coinciden: el fondo de armario del Real Madrid puede decidir la temporada','2026-12-15T09:01:09');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/15/6b210081fc6c83426f8b457f.html','Gerard López cuestiona el penalti a Mbappé contra Osasuna: "Los jugadores del Madrid tienen tendencia a tirarse"','2026-12-15T09:05:32');
 COMMIT;
