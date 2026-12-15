@@ -354,7 +354,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',7,122406,13642);
 INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',9,167952,8901);
 INSERT INTO "appels_claude" VALUES('2026-12-15T17','sonnet',5,105507,25190);
 INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',10,187688,12441);
-INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',2,40100,3314);
+INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',3,55804,3504);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -385,7 +385,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',54,108,277141,490976,15553,2.14736410000000077e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',55,110,282448,501371,15743,2.19137880000000073e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',29,58,309260,368708,170981,3.21568399999999954e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19510,6 +19510,7 @@ INSERT INTO "decisions" VALUES(2148,'2026-12-15T18:35:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2149,'2026-12-15T18:55:45','WEEK_MODE','https://www.marca.com/radio/2026/12/15/vinicius-sombra-hazard-bale-jugador-renuncia-pasta.html','Marca','Vinicius, ante la sombra de Hazard y Bale: “Ningún jugador renuncia a pasta”','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11112');
 INSERT INTO "decisions" VALUES(2150,'2026-12-15T18:55:45','WEEK_MODE','https://as.com/videos/se-ha-viralizado-entre-los-madridistas-y-todos-hablan-de-trent-sorprende-a-muchos-f202612-v/','AS','Se ha viralizado entre los madridistas y todos hablan de Trent: sorprende a muchos','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte trop mince : course virale sans résultat ni détail, liste des participants incohérente (Cucurella cité deux fois)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2151,'2026-12-15T19:05:44','WEEK_MODE','https://trivela.com.br/espanha/bellingham-mourinho-bastidores-relacao-disse-tudo-queria-ouvir/','Trivela','‘Mourinho disse tudo o que eu queria ouvir’: Bellingham revela bastidores da relação com técnico','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(2152,'2026-12-15T19:10:59','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/uefa-e-entidades-do-futebol-propoem-tres-semanas-de-ferias-e-dois-dias-entre-jogos.ghtml','ge.globo','Uefa e entidades do futebol propõem três semanas de férias e dois dias entre jogos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21092,6 +21093,7 @@ INSERT INTO "liens_x" VALUES('12701326','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2183f193c5b5ab8e44bd0d','https://twitter.com/ElMadridistAlaa/status/2132902586902622454','2026-12-15T18:16:20');
 INSERT INTO "liens_x" VALUES('12702159','https://x.com/ElMadridistAlaa/status/2132906056548544516','2026-12-15T18:30:06.365Z');
 INSERT INTO "liens_x" VALUES('buffer:6b218fa2354c4ab9172a80af','https://twitter.com/ElMadridistAlaa/status/2132915141301699067','2026-12-15T19:06:12');
+INSERT INTO "liens_x" VALUES('12703007','https://x.com/ElMadridistAlaa/status/2132916103844405345','2026-12-15T19:10:01.857Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -50577,6 +50579,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T18:55:45',0.14,1797374400,0.51,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:55:51',0.14,1797374400,0.51,1797688800,0.0460317);
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:05:44',0.15,1797374400,0.51,1797688800,0.0424367);
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:06:08',0.15,1797374400,0.51,1797688800,0.0804117);
+INSERT INTO "quota_claude" VALUES('2026-12-15T19:10:59',0.16,1797374400,0.52,1797688800,0.0440147);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55062,4 +55065,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/re
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/vinicius-sombra-hazard-bale-jugador-renuncia-pasta.html','Vinicius, ante la sombra de Hazard y Bale: “Ningún jugador renuncia a pasta”','2026-12-15T18:55:45');
 INSERT INTO "vus" VALUES('https://as.com/videos/se-ha-viralizado-entre-los-madridistas-y-todos-hablan-de-trent-sorprende-a-muchos-f202612-v/','Se ha viralizado entre los madridistas y todos hablan de Trent: sorprende a muchos','2026-12-15T18:55:51');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/bellingham-mourinho-bastidores-relacao-disse-tudo-queria-ouvir/','‘Mourinho disse tudo o que eu queria ouvir’: Bellingham revela bastidores da relação com técnico','2026-12-15T19:06:08');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/uefa-e-entidades-do-futebol-propoem-tres-semanas-de-ferias-e-dois-dias-entre-jogos.ghtml','Uefa e entidades do futebol propõem três semanas de férias e dois dias entre jogos','2026-12-15T19:10:59');
 COMMIT;
