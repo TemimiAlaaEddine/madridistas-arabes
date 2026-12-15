@@ -338,6 +338,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T20','sonnet',3,52854,2988);
 INSERT INTO "appels_claude" VALUES('2026-12-14T21','sonnet',5,103189,13288);
 INSERT INTO "appels_claude" VALUES('2026-12-14T23','sonnet',4,41067,6101);
 INSERT INTO "appels_claude" VALUES('2026-12-15T00','sonnet',1,12474,361);
+INSERT INTO "appels_claude" VALUES('2026-12-15T02','sonnet',1,10722,84);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -369,6 +370,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,334
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',1,2,5168,7304,361,3.33467999999999958e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -49579,6 +49581,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T23:02:00',0.03,1797300000,0.45,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:10:54',0.04,1797300000,0.45,1797688800,0.0619838);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:11:02',0.04,1797300000,0.45,1797688800,0.019579);
 INSERT INTO "quota_claude" VALUES('2026-12-15T00:10:53',0.04,1797300000,0.45,1797688800,3.33467999999999958e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T02:20:52',0.0,1797319200,0.45,1797688800,0.0189043);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -49727,7 +49730,7 @@ INSERT INTO "unes" VALUES('2026-12-13','as','[{"es": "\"VINICIUS MERECE RESPETO\
 INSERT INTO "unes" VALUES('2026-12-14','marca','[{"es": "''SILVANDO'' — Goleada blanca en la que hasta Bernardo se estrena como goleador en LaLiga; Vinicius marca un golazo y el Bernabéu le aplaude; Espí sigue fiel a su cita con la portería (Real Madrid 5-0 Osasuna)", "ar": "«سيلفاندو» — فوز ساحق للأبيض سجّل فيه حتى برناردو أول أهدافه في الدوري الإسباني؛ فينيسيوس يسجل هدفاً رائعاً والبرنابيو يصفق له؛ وإسبي يبقى وفياً لموعده مع المرمى (ريال مدريد 5-0 أوساسونا)", "fr": "« Silvando » — Large victoire des Blancs où même Bernardo ouvre son compteur en Liga ; Vinicius inscrit un superbe but et le Bernabéu l''applaudit ; Espí reste fidèle à son rendez-vous avec le but (Real Madrid 5-0 Osasuna)", "en": "''Silvando'' — White rout in which even Bernardo scores his first LaLiga goal; Vinicius scores a stunner and the Bernabéu applauds him; Espí stays faithful to his date with the goal (Real Madrid 5-0 Osasuna)"}]','buffer:6b1f24475764005428a6e74f','122122823661544862');
 INSERT INTO "unes" VALUES('2026-12-14','as','[{"es": "VINICIUS SE SUBE AL CARRO — Un gran gol del brasileño, que fue titular, adorna el triunfo del Madrid ante Osasuna • Mbappé, Bernardo, Güler y Espí también marcaron", "ar": "فينيسيوس يركب القطار — هدف رائع للبرازيلي، الذي بدأ أساسياً، يزيّن فوز ريال مدريد على أوساسونا • مبابي وبرناردو سيلفا وأردا غولر وإسبي سجّلوا أيضاً", "fr": "VINICIUS MONTE DANS LE TRAIN — Un superbe but du Brésilien, titulaire, orne la victoire du Real Madrid face à Osasuna • Mbappé, Bernardo Silva, Güler et Espí ont aussi marqué", "en": "VINICIUS JUMPS ON THE BANDWAGON — A great goal from the Brazilian, who started, adorns Madrid''s win over Osasuna • Mbappé, Bernardo Silva, Güler and Espí also scored"}, {"es": "R. MADRID-OSASUNA 5-0", "ar": "ريال مدريد 5-0 أوساسونا", "fr": "Real Madrid-Osasuna 5-0", "en": "Real Madrid-Osasuna 5-0"}]','buffer:6b1f2d564e5641fbccf0a5d9','122122830633544862');
 INSERT INTO "unes" VALUES('2026-12-15','marca','[]','sans','sans');
-INSERT INTO "unes" VALUES('2026-12-15','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
