@@ -19564,6 +19564,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-14T19:46:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T20:31:20');
 INSERT INTO "heures_opinions" VALUES('2026-12-14T21:16:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T05:01:41');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T05:50:50');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -49387,7 +49388,7 @@ INSERT INTO "posts" VALUES(1629,'🔥 نقاش | ديفيد ألفاريز - إ�
 
 ومهارته ما زالت هناك، تحت مظهر اللاعب التائه الذي يبدو أن مكانه في النادي يفلت منه، وهو صاحب ثاني أعلى راتب في الفريق. ويفسّر من في النادي الهدف هكذا: «سجّل هدفًا رائعًا كأنه يقول: ها أنا ذا».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T05:11:48',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-15T05:11:48','12685421','2026-12-15T05:50:55');
 INSERT INTO "posts" VALUES(1630,'🔥 نقاش | روبرتو موراليس - آس | هل غيّر تصفيق برنابيو مسار فينيسيوس؟
 
 أضاع فينيسيوس فرصة تبدو مستحيلة الإضاعة، فخرجت صافرات الاستهجان، ثم جاء ردّ لم يتوقعه أحد.
