@@ -340,7 +340,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T23','sonnet',4,41067,6101);
 INSERT INTO "appels_claude" VALUES('2026-12-15T00','sonnet',1,12474,361);
 INSERT INTO "appels_claude" VALUES('2026-12-15T02','sonnet',1,10722,84);
 INSERT INTO "appels_claude" VALUES('2026-12-15T04','sonnet',1,12513,437);
-INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',1,21096,4183);
+INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',2,43182,12290);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -373,7 +373,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',2,4,5826,19157,798,0.0851986);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',1,2,658,20436,4183,0.1236438);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',2,4,13397,29781,12290,0.2433717);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17020,10 +17020,14 @@ INSERT INTO "articles" VALUES(1628,'2026-12-14T23:00:53','tactique','غولر ي
 في نظره، لا يريد المدرب البرتغالي غولر محصورًا في مركز واحد ولا مقيّدًا بمهام جامدة. يستخدمه خلف المهاجم، وينطلق به من الجهة اليمنى، وأحيانًا من مناطق أعمق في الوسط، ويتيح له تبادل المواقع مع فالفيردي وبيلينغهام ولاعب الارتكاز. ومن اليمين تمنحه قدمه اليسرى فرصة رسم تحركات قطرية نحو الداخل، وصناعة اللعب، والتناغم مع انطلاقات مبابي وبقية المهاجمين. مورينيو لا يبحث، بحسبه، عن جناح ملتصق بالخط، بل عن لاعب يقرأ المساحات ويجد التمريرة الأخيرة.
 
 لكن الحرية وحدها لا تكفي دون ثقة ومسؤولية. غولر ثامن أكثر لاعبي الفريق مشاركة من حيث الدقائق، ورسالة دكة البدلاء واضحة: مسموح له بالمجازفة وطلب الكرة وتحمّل البطولة، مقابل أن يحوّل موهبته إلى أرقام. وقد بدأت النتائج تنصف هذا الرهان، إذ بلغ 18 مساهمة تهديفية مقابل 20 في الموسم الماضي كله. في رأي ديل ريو، مورينيو لم يعلّمه لعبًا مختلفًا، بل تركه يلعب كما يعرف.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','La explosión de Güler no tiene límites','resume','["guler", "mourinho", "valverde", "bellingham", "mbappe"]','','','','لم يعلّم مورينيو غولر لعبًا مختلفًا، بل سمح له بأن يلعب كما يعرف','[{"valeur": "6", "libelle": "أهداف تعادل مواسمه الثلاثة السابقة"}, {"valeur": "18", "libelle": "مساهمة تهديفية هذا الموسم"}, {"valeur": "8", "libelle": "ترتيبه في الدقائق داخل الفريق"}]','{"fr": "Güler égale en une demi-saison ses six buts des trois années précédentes : Mourinho ne lui met aucune limite", "en": "Güler already matches his six goals from the previous three seasons: Mourinho puts no limits on him"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/14/6b1fd76fc16ec.jpeg','[]');
+INSERT INTO "articles" VALUES(1629,'2026-12-15T04:30:01','debats','ثلاثة أمتار بين دموع 2019 وهدف 2026: فينيسيوس يصالح برنابيو مرتين','هدف الأحد في مرمى أوساسونا يكاد يكون نسخة من هدف 2019، لكن الفارق بين فتى في التاسعة عشرة ونجم في السادسة والعشرين هو ما يرويه المقال.','ثلاثة أمتار فقط تفصل بين دموع فينيسيوس بعد هدفه في مرمى أوساسونا عام 2019 وهدفه في المرمى نفسه مساء الأحد. هكذا يبني ديفيد ألفاريز مقاله في «إل باييس»: هدفان شبه متطابقين، في ظرف نفسي متقارب وبعد صفير من مدرجات برنابيو، لكن بين الفتى ابن التاسعة عشرة والنجم ابن السادسة والعشرين مسارًا كاملًا.
+
+في 2019 كان فينيسيوس رهانًا بـ45 مليون يورو يعاني من تصويبه المرتبك، وعاد من إصابة في الكاحل ليقضي 16 مباراة بلا هدف، قبل أن يطلب من زيدان مساعدته ويبقى معه في التدريب مرتين أسبوعيًا. اليوم توّج بدوري الأبطال مرتين وجدّد عقده براتب يقارب 25 مليون يورو، لكنه فقد بريقه، وصار ديوماندي، أغلى صفقة في تاريخ النادي، صاحب جناحه الأيسر.
+
+في نظر ألفاريز، الدرس في التفاصيل: هدف 2019 غيّرت مساره قدم مدافع، أما هدف الأحد فتسديدة دقيقة إلى زاوية بعيدة، ثمرة سنوات من العمل. وأكمل البرازيلي مباراة جادة وهادئة، وضغط 18 مرة، الثاني في الفريق بعد كامافينغا. يقول مورينيو: «لا يستطيع لاعبون كثيرون فعل ذلك»، وفي النادي يرون في الهدف رسالة: «ها أنا ذا».','David Álvarez','ديفيد ألفاريز','El País','es','https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html','Dos redenciones de Vinicius en tres metros: de las lágrimas del gol a Osasuna en 2019 al de 2026','resume','["vinicius", "mourinho", "diomande", "camavinga"]','','','','بين فينيسيوس 2019 وفينيسيوس 2026 ثلاثة أمتار فقط، لكن بينهما مسار من فتى واعد إلى نجم يبحث عن بريقه','[{"valeur": "3", "libelle": "أمتار بين الهدفين"}, {"valeur": "16", "libelle": "مباراة بلا هدف في 2019"}, {"valeur": "18", "libelle": "ضغطة أمام أوساسونا"}]','{"fr": "Deux rédemptions de Vinicius à trois mètres d''écart : Osasuna 2019 et 2026", "en": "Vinicius''s two redemptions three metres apart: Osasuna in 2019 and 2026"}','https://imagenes.elpais.com/resizer/v2/JZSEZIYMVVET7C24ZGEAVNQSYU.jpg?auth=068bbf38d3dd7b00c7015cd4da8dcdb487223c03777cb5a2814f52cfe97de9e8&width=1200','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html','2026-12-15T05:01:11','{"cle": "https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html", "titre": "Dos redenciones de Vinicius en tres metros: de las lágrimas del gol a Osasuna en 2019 al de 2026", "resume": "El brasileño le marcó al equipo navarro un tanto gemelo del que anotó el domingo, casi desde el mismo sitio, y también en una época difícil en la que le pitaba el Bernabéu", "source": "El País - Deportes", "lien": "https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html", "auteur": "David Álvarez", "texte_flux": "El brasileño le marcó al equipo navarro un tanto gemelo del que anotó el domingo, casi desde el mismo sitio, y también en una época difícil en la que le pitaba el Bernabéu", "rubriques": ["Fútbol", "Futbolistas", "Entrenadores", "Competiciones", "Deportes", "Vinícius Júnior", "Real Madrid", "José Mourinho", "Carlo Ancelotti", "Zinedine Zidane", "Osasuna", "Yan Diomande", "Camavinga"], "image": "https://imagenes.elpais.com/resizer/v2/JZSEZIYMVVET7C24ZGEAVNQSYU.jpg?auth=068bbf38d3dd7b00c7015cd4da8dcdb487223c03777cb5a2814f52cfe97de9e8", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T04:30:01", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 2, "actualite": 1, "debat": 1}, "sujet": "vinicius sur le banc"}, "plan": true, "groupe": "vinicius sur le banc", "illisible": true}');
-INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','2026-12-15T05:01:11','{"cle": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "titre": "El gol que nació de la grada", "resume": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "auteur": "Roberto Morales", "texte_flux": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "rubriques": ["Real Madrid", "Vinícius Júnior"], "image": "https://img.asmedia.epimg.net/resizer/v2/ENUIQDTRPZOSBEAAUDMRKECW4M.jpg?auth=4a07665653ca73d6d84fb544ab5947c3452e9959c79a4069a4ebc6b10a6cac51", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T00:06:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 0, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 1, "debat": 1}, "sujet": "vinicius sur le banc"}, "plan": true, "groupe": "vinicius sur le banc", "illisible": true}');
+INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','2026-12-15T05:10:50','{"cle": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "titre": "El gol que nació de la grada", "resume": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "auteur": "Roberto Morales", "texte_flux": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "rubriques": ["Real Madrid", "Vinícius Júnior"], "image": "https://img.asmedia.epimg.net/resizer/v2/ENUIQDTRPZOSBEAAUDMRKECW4M.jpg?auth=4a07665653ca73d6d84fb544ab5947c3452e9959c79a4069a4ebc6b10a6cac51", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T00:06:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 0, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 1, "debat": 1}, "sujet": "vinicius sur le banc"}, "plan": true, "groupe": "vinicius sur le banc", "illisible": true}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -20735,6 +20739,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b205ca093f8a271d9399505','https://twitter.
 INSERT INTO "liens_x" VALUES('12677135','https://x.com/ElMadridistAlaa/status/2132586431478718926','2026-12-14T21:20:01.867Z');
 INSERT INTO "liens_x" VALUES('buffer:6b20754bcc96372284362d3a','https://twitter.com/ElMadridistAlaa/status/2132611979332268385','2026-12-14T23:01:33');
 INSERT INTO "liens_x" VALUES('buffer:6b207569f00666398b922fe4','https://twitter.com/ElMadridistAlaa/status/2132612100870586404','2026-12-14T23:02:02');
+INSERT INTO "liens_x" VALUES('12684543','https://x.com/ElMadridistAlaa/status/2132703454225477881','2026-12-15T05:05:02.212Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -49338,6 +49343,29 @@ INSERT INTO "posts" VALUES(1628,'🧠 قراءة | خويل ديل ريو - ما
 لكن الحرية تحتاج إلى ثقة ومسؤولية. غولر ثامن أكثر لاعبي الفريق مشاركة من حيث الدقائق، ورسالة المدرب واضحة: مسموح له بالمجازفة وطلب الكرة وتحمّل البطولة، لكن عليه أن يحوّل موهبته إلى أرقام. يريد مورينيو لاعبًا حاسمًا ومنتظمًا وطموحًا.
 
 وقد بدأت الأرقام تنصفه: 18 مساهمة تهديفية، مقابل 20 في الموسم الماضي كله. ولم يحاول مورينيو تغيير طبيعته الكروية، بل منحه المساحة ليتحرك والثقة ليقرر.',NULL,'file','2026-12-15T05:01:41','12684543','2026-12-15T05:01:46');
+INSERT INTO "posts" VALUES(1629,'🔥 نقاش | ديفيد ألفاريز - إل باييس | هل يكتب فينيسيوس مصالحة ثانية مع برنابيو؟
+
+ثلاثة أمتار فقط تفصل بين هدفه في مرمى أوساسونا عام 2019 وهدفه الأحد. المرمى نفسه، والخصم نفسه، وصفير المدرجات قبل الهدفين.
+
+تُظهر السجلات أن البرازيلي ابتعد ثلاثة أمتار إلى اليسار عن نقطة التسديد القديمة. هدفان شبه متطابقين، لكن بينهما فتى في التاسعة عشرة ونجم في السادسة والعشرين، فاز بدوري الأبطال مرتين وسجّل في النهائيين.
+
+في 2019 كان رهانًا كلّف 45 مليون يورو حين كان في السادسة عشرة، وهدفًا لسخرية الجمهور بسبب تصويبه المرتبك. اليوم جدّد عقده براتب يقارب 25 مليون يورو في الموسم، لكنه فقد بريقه. في نظر ألفاريز، فينيسيوس 2019 لم يفعل ما يريده الجمهور، وفينيسيوس 2026 عاجز عن تكرار ما أبهر به سابقًا.
+
+قبل سبع سنوات سقط على ركبتيه وبكى: «بكيت لأن الأمر كان معقدًا بعد إصابتي. كان الأمر يكلفني كثيرًا ولم أكن سعيدًا كما أنا عادة». كان قد تعرض في مارس لتمزق في أربطة الكاحل الأيمن وغاب حتى مايو، وعاد ليجد زيدان على الدكة بدل سولاري، وزيدان يشك في اندفاعه الفوضوي. ومن فبراير إلى سبتمبر لعب 16 مباراة بلا هدف.
+
+لم يستسلم. طلب من زيدان المساعدة في إنهاء الهجمات، فكانا يبقيان وحدهما في ملعب التدريب مرتين أسبوعيًا بعد ذهاب الآخرين إلى الاستحمام، وأحيانًا ناب عن المدرب مساعده دافيد بيتّوني.
+
+وهذه المرة أيضًا لم يستسلم، كما قال مورينيو عشية المباراة: «منذ وصولي، فينيسيوس لا غبار على سلوكه المهني. يعمل كثيرًا، وقد اعترف بخطئه حين قال إنه لم يصل في أفضل حالاته، ومنذ ذلك الحين يعمل دائمًا ليتحسن».
+
+كان عليه أن يعوّض عمل الصيف الذي لم ينجزه، كما اعترف في معسكر البرازيل، وبحسب مصادر عدة تتعامل معه باستمرار، كان يحتاج إلى ترتيب رأسه بعد نهاية علاقة عاطفية معقدة. وفي الوقت نفسه رأى ديوماندي، أغلى صفقة في تاريخ ريال مدريد، يستحوذ على جناحه الأيسر، وهذا التباين في المستوى زاد غضب برنابيو.
+
+لكن المدرجات أرسلت الأحد إشارات تهدئة. أكمل مباراة جادة وهادئة، وضغط 18 مرة، الثاني في الفريق بعد كامافينغا (20)، وتعامل مع الكرة بحكمة ودقة، حتى جاءت التسديدة التي أنهت مقاومة برنابيو. قال مورينيو: «سجّل هدفًا على طريقة فينيسيوس. لا يستطيع لاعبون كثيرون فعل ذلك».
+
+هدف 2019 كان موجهًا إلى الوسط، ولم يتجاوز الحارس روبن مارتينيس إلا لأن الكرة ارتطمت بقدم راؤول نافاس فتغيّر مسارها. أما هدف الأحد فضربة دقيقة إلى زاوية بعيدة، خلاصة عمل سنوات استيقظ قبل شهر مع أنشيلوتي، حاميه الأكبر: ففي 14 نوفمبر سجّل لليابان بقميص البرازيل هدفين من خارج المنطقة، من كل جهة، ودخلت الكرتان قرب القائم.
+
+ومهارته ما زالت هناك، تحت مظهر اللاعب التائه الذي يبدو أن مكانه في النادي يفلت منه، وهو صاحب ثاني أعلى راتب في الفريق. ويفسّر من في النادي الهدف هكذا: «سجّل هدفًا رائعًا كأنه يقول: ها أنا ذا».
+
+ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T05:11:48',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49610,6 +49638,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T00:10:53',0.04,1797300000,0.45,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T02:20:52',0.0,1797319200,0.45,1797688800,0.0189043);
 INSERT INTO "quota_claude" VALUES('2026-12-15T04:40:47',0.0,1797319200,0.45,1797688800,0.0518518);
 INSERT INTO "quota_claude" VALUES('2026-12-15T05:01:41',0.09,1797319200,0.46,1797688800,0.1236438);
+INSERT INTO "quota_claude" VALUES('2026-12-15T05:11:48',0.12,1797319200,0.46,1797688800,0.1197279);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
