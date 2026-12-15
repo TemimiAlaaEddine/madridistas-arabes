@@ -340,7 +340,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T23','sonnet',4,41067,6101);
 INSERT INTO "appels_claude" VALUES('2026-12-15T00','sonnet',1,12474,361);
 INSERT INTO "appels_claude" VALUES('2026-12-15T02','sonnet',1,10722,84);
 INSERT INTO "appels_claude" VALUES('2026-12-15T04','sonnet',1,12513,437);
-INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',2,43182,12290);
+INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',5,84082,27124);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -371,9 +371,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',2,4,5826,19157,798,0.0851986);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',3,6,6484,31584,1733,0.1443264);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',2,4,13397,29781,12290,0.2433717);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',3,6,26136,40443,26181,0.4262076);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17025,9 +17026,24 @@ INSERT INTO "articles" VALUES(1629,'2026-12-15T04:30:01','debats','ثلاثة أ
 في 2019 كان فينيسيوس رهانًا بـ45 مليون يورو يعاني من تصويبه المرتبك، وعاد من إصابة في الكاحل ليقضي 16 مباراة بلا هدف، قبل أن يطلب من زيدان مساعدته ويبقى معه في التدريب مرتين أسبوعيًا. اليوم توّج بدوري الأبطال مرتين وجدّد عقده براتب يقارب 25 مليون يورو، لكنه فقد بريقه، وصار ديوماندي، أغلى صفقة في تاريخ النادي، صاحب جناحه الأيسر.
 
 في نظر ألفاريز، الدرس في التفاصيل: هدف 2019 غيّرت مساره قدم مدافع، أما هدف الأحد فتسديدة دقيقة إلى زاوية بعيدة، ثمرة سنوات من العمل. وأكمل البرازيلي مباراة جادة وهادئة، وضغط 18 مرة، الثاني في الفريق بعد كامافينغا. يقول مورينيو: «لا يستطيع لاعبون كثيرون فعل ذلك»، وفي النادي يرون في الهدف رسالة: «ها أنا ذا».','David Álvarez','ديفيد ألفاريز','El País','es','https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html','Dos redenciones de Vinicius en tres metros: de las lágrimas del gol a Osasuna en 2019 al de 2026','resume','["vinicius", "mourinho", "diomande", "camavinga"]','','','','بين فينيسيوس 2019 وفينيسيوس 2026 ثلاثة أمتار فقط، لكن بينهما مسار من فتى واعد إلى نجم يبحث عن بريقه','[{"valeur": "3", "libelle": "أمتار بين الهدفين"}, {"valeur": "16", "libelle": "مباراة بلا هدف في 2019"}, {"valeur": "18", "libelle": "ضغطة أمام أوساسونا"}]','{"fr": "Deux rédemptions de Vinicius à trois mètres d''écart : Osasuna 2019 et 2026", "en": "Vinicius''s two redemptions three metres apart: Osasuna in 2019 and 2026"}','https://imagenes.elpais.com/resizer/v2/JZSEZIYMVVET7C24ZGEAVNQSYU.jpg?auth=068bbf38d3dd7b00c7015cd4da8dcdb487223c03777cb5a2814f52cfe97de9e8&width=1200','[]');
+INSERT INTO "articles" VALUES(1630,'2026-12-15T00:06:12','debats','هدف وُلد في المدرجات: تصفيق برنابيو قبل ضربة فينيسيوس','جاء الرد على صافرات الاستهجان من المدرجات قبل أن يأتي من قدم فينيسيوس. ويرى روبرتو موراليس أن انتصاره الأهم في تلك الليلة كان عاطفيًا.','بدأ أهم أهداف فينيسيوس منذ زمن بعيدًا عن الكرة. أضاع البرازيلي فرصة تبدو مستحيلة الإضاعة، فارتفعت صافرات من حكموا عليه منذ مدة، ثم جاءها ردّ لم يتوقعه أحد: موجة تصفيق عمّت برنابيو ودفنت الاستهجان، قبل أن يطلب مورينيو الودّ للاعبه. وبعد ثوانٍ سدّد كرة بمسار رائع في الزاوية. يقول روبرتو موراليس في «آس» إن أحدًا لن يعرف كم حملت الكرة من ذلك التصفيق، لكن جمال الهدف يصعب فهمه دون ما سبقه.
+
+في نظره، لم يقدّم فينيسيوس مباراة كبيرة، لكن شعوره بحب جمهوره دفعه إلى هدف رائع وتمريرة حاسمة في الختام. وانتصاره الأهم كان عاطفيًا: جاء من تجربة الدكة في الإمارات، حيث شعر أنه قابل للاستغناء في يوم كبير، وعاد أساسيًا تحت ضغط أسبوع بدأت فيه التسريبات حول مستقبله، فأجاب في الملعب.
+
+لفتت الكاتبَ صورة غير مألوفة للبرازيلي: بلا احتجاج على الحكم ولا مواجهة مع الخصم، وبلا الإيماءات التي يحرّك بها برنابيو، كأنه يزن كل ردة فعل خشية أن تُستخدم ضده. هنا يضع الحدّ: عليه أن ينضج دون أن يتخلى عن جرأته وتمرده التنافسي اللذين اقتربا به من الكرة الذهبية. والجروح تحتاج وقتًا لتلتئم وفينيسيوس لا يزال بعيدًا عن مستواه، لكنه شعر من جديد أن من ينتظرون الاحتفال بأهدافه أكثر ممن ينتظرون أخطاءه.','Roberto Morales','روبرتو موراليس','AS','es','https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','El gol que nació de la grada','resume','["vinicius", "mourinho"]','','','','بدأ أهم أهداف فينيسيوس منذ زمن في المدرجات، قبل أن تصل الكرة إلى الزاوية','[]','{"fr": "Le but né des tribunes : les applaudissements du Bernabéu avant la frappe de Vinicius", "en": "The goal born in the stands: the Bernabéu''s applause before Vinicius''s strike"}','https://img.asmedia.epimg.net/resizer/v2/ENUIQDTRPZOSBEAAUDMRKECW4M.jpg?auth=4a07665653ca73d6d84fb544ab5947c3452e9959c79a4069a4ebc6b10a6cac51&width=1472&height=828&focal=1641%2C1245','[]');
+INSERT INTO "articles" VALUES(1631,'2026-12-15T05:13:25','actus','جيرارد لوبيز يتهم لاعبي ريال مدريد بالسقوط وفالدانو يردّ','ركلة الجزاء التي احتجّ عليها لاعبو أوساسونا أعادت فتح جدل قديم على شاشة «موفيستار». وجاء الرد من فالدانو، ثم من مورينيو بسخرية.','قال جيرارد لوبيز، لاعب برشلونة السابق والمحلل حاليًا في «موفيستار بلس ديبورتيس»، إن لاعبي ريال مدريد يميلون عادةً إلى السقوط بسهولة عندما يشعرون بالاحتكاك، وذلك تعليقًا على ركلة الجزاء التي احتُسبت لمبابي أمام أوساسونا في برنابيو، كما نقلت «ماركا». وكان لاعبو أوساسونا قد احتجّوا عليها.
+
+وفي برنامج «لا كاسا ديل فوتبول» مع خوان ما كاستانيو، رأى لوبيز أن المدافع تصرّف بتخبّط وأخطأ في اللقطة، وأكد أن الأمر ليس جديدًا لا مع مبابي هذا الموسم ولا مع فينيسيوس أو بيلينغهام. ردّ خورخي فالدانو، لاعب ريال مدريد بين 1984 و1987 ومدربه بين 1994 و1996، بأن النادي لا تُحتسب له ركلات جزاء كافية ليُبنى على هذا الافتراض. فأجاب لوبيز: «لن يبقى سوى أن تُحتسب لريال مدريد كل الاحتكاكات داخل المنطقة».
+
+وكان مونكايولا، لاعب أوساسونا، قد قال بعد الخسارة 0-5 إنهم يعرفون أين هم وعدد ركلات الجزاء التي تُحتسب لريال مدريد. وردّ عليه مورينيو في المؤتمر الصحفي بسخرية، فذكّره بدفعة دييغو ريكو لبيلينغهام، وقال إنه محظوظ لأن هناك ركلة جزاء أخرى على اللاعب، ووصف هذا الخطاب بأنه شريط قديم عمره ثلاثون عامًا، خارج الزمن.','ENRIQUE CORBELLA','إنريكي كوربيا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/15/ex-barca-denuncia-norma-jugadores-real-madrid-tendencia-tirarse.html','Un ex del Barça denuncia que "por norma los jugadores del Real Madrid tienen tendencia a tirarse"','info','["mbappe", "mourinho", "vinicius", "bellingham"]','','','','قال جيرارد لوبيز إن لاعبي ريال مدريد يميلون إلى السقوط بسهولة عند الاحتكاك، وردّ فالدانو','[]','{"fr": "Gerard López accuse les joueurs du Real Madrid de plonger, Valdano réplique", "en": "Gerard López accuses Real Madrid players of diving, Valdano hits back", "resume_fr": "Sur Movistar, l''ex-Barcelonais Gerard López a jugé que les joueurs du Real Madrid ont tendance à tomber au moindre contact, à propos du penalty de Mbappé contre Osasuna. Jorge Valdano a répondu que le Real n''obtient pas assez de penaltis. Mourinho avait ironisé sur Moncayola.", "resume_en": "On Movistar, ex-Barcelona player Gerard López said Real Madrid players tend to go down at the slightest contact, regarding Mbappé''s penalty against Osasuna. Jorge Valdano replied that Madrid don''t get enough penalties for that. Mourinho had earlier mocked Moncayola."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/15/6b20ca8c0e74a.jpeg','[]');
+INSERT INTO "articles" VALUES(1632,'2026-12-15T05:15:00','actus','أتلتيكو مينيرو يرفض 18 مليونًا من كومو في فيتاو','مدافع برازيلي في الثامنة عشرة يتابعه ريال مدريد، وكومو سبق الجميع بعرض لم يقنع ناديه. والمدافع ليس الوحيد على لائحة الأندية الأوروبية.','رفض أتلتيكو مينيرو البرازيلي عرضًا من كومو الإيطالي يصل إلى 18 مليون يورو لضم المدافع فيتاو، البالغ 18 عامًا، حسب ما نُشر في إيطاليا، كما ذكرت «ديفينسا سنترال». وتبلغ قيمة شرط فسخ عقده 20 مليون يورو، وقد ترتفع مع الوقت بسبب الاهتمام الأوروبي. وكان اللاعب قد انضم إلى أتلتيكو مينيرو في يناير من هذا العام.
+
+يتابع ريال مدريد حالته ضمن أولوياته بعيدة المدى لتعزيز محور الدفاع الذي يُنتظر أن يشهد رحيلات في الصيف المقبل، لكنه ليس الوحيد. فبحسب ما ذُكر من إنجلترا، يراقبه أيضًا إيبسويتش وبرايتون ونيوكاسل. ويلعب فيتاو مع منتخب البرازيل تحت 20 عامًا، وتوّج ببطولة أمريكا الجنوبية تحت 17 وشارك في كأس العالم للفئة، ويطمح إلى دخول قوائم أنشيلوتي مع المنتخب الأول.
+
+يضم ريال مدريد حاليًا خمسة مدافعين: هاوسن وكوناتي وروديغر وميليتاو وأسينسيو. ينتهي عقد الألماني روديغر في نهاية الموسم ومن المرجح ألا يستمر، أما ميليتاو فعقده حتى 2028 ويجب انتظار مستواه بعد إصاباته الخطيرة. وأسينسيو، الذي خضع لعملية في كسر الظنبوب أواخر سبتمبر، لم يظهر بعد هذا الموسم وقد يرحل إن وصلت عروض، لكن مورينيو لا يريد أي رحيل في يناير.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/atletico-mineiro-rechaza-oferta-18-millones-por-vitao-central-seguido-por-real-madrid_347985_102.html','El Atlético Mineiro rechaza una oferta de 18 millones por Vitão, central seguido por el Real Madrid','info','["rudiger", "militao", "asencio", "huijsen", "konate", "mourinho"]','','','','رفض أتلتيكو مينيرو عرضًا من كومو بقيمة 18 مليون يورو لضم فيتاو الذي يتابعه ريال مدريد','[{"valeur": "18 م€", "libelle": "عرض كومو المرفوض"}, {"valeur": "20 م€", "libelle": "شرط فسخ عقد فيتاو"}, {"valeur": "18", "libelle": "عامًا عمر المدافع"}]','{"fr": "Atlético Mineiro refuse 18 M€ de Côme pour Vitão, défenseur suivi par le Real Madrid", "en": "Atlético Mineiro reject €18m Como offer for Vitão, a defender tracked by Real Madrid", "resume_fr": "Selon la presse italienne, Atlético Mineiro a refusé une offre de Côme allant jusqu''à 18 M€ pour Vitão, défenseur brésilien de 18 ans (clause de 20 M€). Le Real Madrid le suit pour renforcer l''axe de sa défense l''été prochain, mais Ipswich, Brighton et Newcastle le suivent aussi.", "resume_en": "According to Italian press, Atlético Mineiro turned down a Como offer of up to €18m for Vitão, an 18-year-old Brazilian defender with a €20m release clause. Real Madrid are monitoring him to reinforce central defence next summer, as are Ipswich, Brighton and Newcastle."}','https://defensacentral.com/uploads/s1/52/14/84/6/vitao-atletico-mineiro-partido.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','2026-12-15T05:10:50','{"cle": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "titre": "El gol que nació de la grada", "resume": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "auteur": "Roberto Morales", "texte_flux": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "rubriques": ["Real Madrid", "Vinícius Júnior"], "image": "https://img.asmedia.epimg.net/resizer/v2/ENUIQDTRPZOSBEAAUDMRKECW4M.jpg?auth=4a07665653ca73d6d84fb544ab5947c3452e9959c79a4069a4ebc6b10a6cac51", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T00:06:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 0, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 1, "debat": 1}, "sujet": "vinicius sur le banc"}, "plan": true, "groupe": "vinicius sur le banc", "illisible": true}');
+INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html','2026-12-15T05:20:55','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html", "titre": "Mourinho y la frase de Rodney Marsh", "resume": "''Al otro lado del espejo'', una opinión de Alfredo Relaño  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html", "auteur": "Alfredo Relaño", "texte_flux": "''Al otro lado del espejo'', una opinión de Alfredo Relaño  Leer", "rubriques": ["Real Madrid", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/15/17973115770924.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T05:13:02", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "discours unique mourinho"}}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -19204,6 +19220,10 @@ INSERT INTO "decisions" VALUES(2065,'2026-12-14T21:35:39','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2066,'2026-12-14T23:10:54','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','Marca','La explosión de Güler no tiene límites','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12121');
 INSERT INTO "decisions" VALUES(2067,'2026-12-15T00:10:53','WEEK_MODE','https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','AS','El gol que nació de la grada','opinion',1,0,2,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'vinicius sur le banc','11011');
 INSERT INTO "decisions" VALUES(2068,'2026-12-15T04:40:47','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html','El País','Dos redenciones de Vinicius en tres metros: de las lágrimas del gol a Osasuna en 2019 al de 2026','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','12211');
+INSERT INTO "decisions" VALUES(2069,'2026-12-15T05:20:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/ex-barca-denuncia-norma-jugadores-real-madrid-tendencia-tirarse.html','Marca','Un ex del Barça denuncia que "por norma los jugadores del Real Madrid tienen tendencia a tirarse"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2070,'2026-12-15T05:20:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html','Marca','Mourinho y la frase de Rodney Marsh','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'discours unique mourinho','11121');
+INSERT INTO "decisions" VALUES(2071,'2026-12-15T05:20:55','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-no-se-da-mal-copa-rey-con-madrid-disputo-2-finales-en-sus-3-primeras-temporadas_347981_102.html','Defensa Central','A Mourinho no se le da mal la Copa del Rey con el Madrid: disputó 2 finales en sus 3 primeras temporadas','opinion',1,1,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'copa del rey','01110');
+INSERT INTO "decisions" VALUES(2072,'2026-12-15T05:20:55','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/atletico-mineiro-rechaza-oferta-18-millones-por-vitao-central-seguido-por-real-madrid_347985_102.html','Defensa Central','El Atlético Mineiro rechaza una oferta de 18 millones por Vitão, central seguido por el Real Madrid','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21828,6 +21848,8 @@ INSERT INTO "page_facebook" VALUES(1624,'2026-12-14T20:01:45','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1625,'2026-12-14T21:02:07','1443899325477551_122123142915544862');
 INSERT INTO "page_facebook" VALUES(1626,'2026-12-14T21:16:28','1443899325477551_122123145687544862');
 INSERT INTO "page_facebook" VALUES(1627,'2026-12-14T21:36:11','1443899325477551_122123148927544862');
+INSERT INTO "page_facebook" VALUES(1631,'2026-12-15T05:22:35','1443899325477551_122123257635544862');
+INSERT INTO "page_facebook" VALUES(1632,'2026-12-15T05:22:46','1443899325477551_122123257785544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49366,6 +49388,38 @@ INSERT INTO "posts" VALUES(1629,'🔥 نقاش | ديفيد ألفاريز - إ�
 ومهارته ما زالت هناك، تحت مظهر اللاعب التائه الذي يبدو أن مكانه في النادي يفلت منه، وهو صاحب ثاني أعلى راتب في الفريق. ويفسّر من في النادي الهدف هكذا: «سجّل هدفًا رائعًا كأنه يقول: ها أنا ذا».
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T05:11:48',NULL,NULL);
+INSERT INTO "posts" VALUES(1630,'🔥 نقاش | روبرتو موراليس - آس | هل غيّر تصفيق برنابيو مسار فينيسيوس؟
+
+أضاع فينيسيوس فرصة تبدو مستحيلة الإضاعة، فخرجت صافرات الاستهجان، ثم جاء ردّ لم يتوقعه أحد.
+
+عمّت برنابيو موجة تصفيق دفنت الصافرات، قبل أن يطلب مورينيو الودّ للاعبه. وبعد ثوانٍ سدّد فينيسيوس كرة بمسار رائع في الزاوية. يقول موراليس إن أحدًا لن يعرف كم من ذلك التصفيق سافر مع الكرة، لكن جمال الهدف يصعب فهمه دون ما سبقه.
+
+في نظره، لم يقدّم فينيسيوس مباراة كبيرة، لكن عاطفة جمهوره دفعته إلى هدف رائع وتمريرة حاسمة في الختام. وانتصاره الأهم كان عاطفيًا: جاء من دكة البدلاء في الإمارات حيث شعر أنه قابل للاستغناء في يوم كبير، وعاد أساسيًا وسط أسبوع بدأت فيه التسريبات حول مستقبله.
+
+ولفتت موراليس صورة غير مألوفة للاعب: بلا احتجاج على الحكم، بلا مواجهة مع الخصم، وبلا الإيماءات التي يحرّك بها برنابيو، كأنه يزن كل ردة فعل خشية أن تُستخدم ضده. هنا يضع الحدّ: عليه أن ينضج دون أن يتخلى عن جرأته وتمرده التنافسي اللذين اقتربا به من الكرة الذهبية.
+
+الجروح تحتاج وقتًا لتلتئم، وفينيسيوس لا يزال بعيدًا عن مستواه، لكنه شعر من جديد أن من ينتظرون الاحتفال بأهدافه أكثر ممن ينتظرون أخطاءه.
+
+ما رأيكم؟ 👇',NULL,'bloqué : doublon du tweet de l''article 1613','2026-12-15T05:22:27','sans','2026-12-15T05:22:30');
+INSERT INTO "posts" VALUES(1631,'📰 خبر | ماركا | جيرارد لوبيز: لاعبو ريال مدريد يميلون إلى السقوط
+
+قال المحلل في «موفيستار» ولاعب برشلونة السابق ذلك تعليقًا على ركلة الجزاء التي احتُسبت لمبابي أمام أوساسونا، وكان لاعبو الفريق النافري قد احتجّوا عليها.
+
+اعتبر لوبيز في «لا كاسا ديل فوتبول» أن المدافع تصرّف بتخبّط وأخطأ في اللقطة، وأن «القاعدة أن لاعبي ريال مدريد يميلون إلى السقوط بسهولة عندما يشعرون بالاحتكاك»، وأن الأمر ليس جديدًا مع مبابي ولا مع فينيسيوس أو بيلينغهام. ردّ فالدانو بأن النادي لا تُحتسب له ركلات جزاء كافية ليُبنى على هذا الافتراض، فأجاب لوبيز: «لن يبقى سوى أن تُحتسب لريال مدريد كل الاحتكاكات داخل المنطقة».
+
+وكان مونكايولا قد قال بعد الخسارة 0-5 إنهم يعرفون عدد ركلات الجزاء التي تُحتسب لريال مدريد. فذكّره مورينيو بدفعة دييغو ريكو لبيلينغهام، وقال إنه محظوظ لأن هناك ركلة جزاء أخرى على اللاعب، ووصف هذا الخطاب بشريط قديم عمره ثلاثون عامًا.
+
+#ريال_مدريد_أوساسونا #الليغا',NULL,'regroupé','2026-12-15T05:22:27','regroupé','2026-12-15T05:22:28');
+INSERT INTO "posts" VALUES(1632,'🔄 ميركاتو | ديفينسا سنترال | أتلتيكو مينيرو يرفض 18 مليونًا في فيتاو
+
+رفض النادي البرازيلي عرض كومو الإيطالي، حسب ما نُشر في إيطاليا، لضم مدافع في الثامنة عشرة يتابعه ريال مدريد.
+🟡 مفاوضات
+
+يبلغ شرط فسخ عقد فيتاو 20 مليون يورو وقد يرتفع مع الاهتمام الأوروبي، وكان قد انضم إلى أتلتيكو مينيرو في يناير. ويدرجه ريال مدريد ضمن أولوياته بعيدة المدى لتعزيز محور الدفاع، فيما يراقبه إيبسويتش وبرايتون ونيوكاسل حسب ما ذُكر من إنجلترا.
+
+يضم الفريق الآن خمسة مدافعين: هاوسن وكوناتي وروديغر وميليتاو وأسينسيو. ينتهي عقد روديغر في نهاية الموسم ويُرجَّح ألا يستمر، وينتظر ميليتاو (عقده حتى 2028) مستواه بعد إصاباته الخطيرة، أما أسينسيو فقد يرحل إن وصلت عروض. لكن مورينيو لا يريد أي رحيل في يناير.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-15T05:22:27','regroupé','2026-12-15T05:22:28');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49639,6 +49693,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T02:20:52',0.0,1797319200,0.45,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T04:40:47',0.0,1797319200,0.45,1797688800,0.0518518);
 INSERT INTO "quota_claude" VALUES('2026-12-15T05:01:41',0.09,1797319200,0.46,1797688800,0.1236438);
 INSERT INTO "quota_claude" VALUES('2026-12-15T05:11:48',0.12,1797319200,0.46,1797688800,0.1197279);
+INSERT INTO "quota_claude" VALUES('2026-12-15T05:20:55',0.19,1797319200,0.47,1797688800,0.0591278);
+INSERT INTO "quota_claude" VALUES('2026-12-15T05:22:27',0.2,1797319200,0.47,1797688800,0.1828359);
+INSERT INTO "quota_claude" VALUES('2026-12-15T05:22:30',0.22,1797319200,0.48,1797688800,0.0151498);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54041,4 +54098,8 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/sergio-castellon-real-m
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','La explosión de Güler no tiene límites','2026-12-14T23:10:54');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','El gol que nació de la grada','2026-12-15T00:10:53');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-15/dos-redenciones-de-vinicius-en-tres-metros-de-las-lagrimas-del-gol-a-osasuna-en-2019-al-de-2026.html','Dos redenciones de Vinicius en tres metros: de las lágrimas del gol a Osasuna en 2019 al de 2026','2026-12-15T04:40:47');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-no-se-da-mal-copa-rey-con-madrid-disputo-2-finales-en-sus-3-primeras-temporadas_347981_102.html','A Mourinho no se le da mal la Copa del Rey con el Madrid: disputó 2 finales en sus 3 primeras temporadas','2026-12-15T05:20:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html','Mourinho y la frase de Rodney Marsh','2026-12-15T05:20:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/ex-barca-denuncia-norma-jugadores-real-madrid-tendencia-tirarse.html','Un ex del Barça denuncia que "por norma los jugadores del Real Madrid tienen tendencia a tirarse"','2026-12-15T05:22:27');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/atletico-mineiro-rechaza-oferta-18-millones-por-vitao-central-seguido-por-real-madrid_347985_102.html','El Atlético Mineiro rechaza una oferta de 18 millones por Vitão, central seguido por el Real Madrid','2026-12-15T05:22:27');
 COMMIT;
