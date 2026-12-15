@@ -19822,6 +19822,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T14:03:17');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T14:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T15:31:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T17:02:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T17:45:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50080,7 +50081,7 @@ INSERT INTO "posts" VALUES(1658,'🔥 نقاش | ريكاردو رييس - را�
 
 ثم نقل لاتيغو سيرانو النقاش إلى ريال مدريد: «انظروا إلى ريال مدريد، فمورينيو يُجري تبديلاته في الدقيقة 75 وفريقه متقدم بثلاثة أهداف».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T17:02:56',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-15T17:02:56','12701326','2026-12-15T17:45:46');
 INSERT INTO "posts" VALUES(1659,'🔥 نقاش | دافيد برنابيو - راديو ماركا | هل تكفي أرقام مبابي مع غياب الألقاب؟
 
 سجال حاد بينه وبين إيرين خونكيرا في «لا تريبو» يوم الثلاثاء، حول أداء مبابي وعامين خاليين من الألقاب لريال مدريد.
