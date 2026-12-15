@@ -351,7 +351,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T12','sonnet',4,64220,734);
 INSERT INTO "appels_claude" VALUES('2026-12-15T13','sonnet',2,28355,359);
 INSERT INTO "appels_claude" VALUES('2026-12-15T14','sonnet',4,78180,24670);
 INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',7,122406,13642);
-INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',5,99405,7796);
+INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',6,114443,7945);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -382,7 +382,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',42,84,213457,369431,12194,1.62117770000000027e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',43,86,218764,379160,12343,1.66211840000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',20,40,206456,254941,132290,2.3633896);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19435,6 +19435,7 @@ INSERT INTO "decisions" VALUES(2128,'2026-12-15T16:01:10','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2129,'2026-12-15T16:01:10','WEEK_MODE','https://cadenaser.com/nacional/2026/12/15/el-real-madrid-y-otros-clubes-historicos-realentizan-el-proyecto-definitivo-de-reforma-de-la-euroliga-cadena-ser/','Cadena SER','El Real Madrid y otros clubes históricos realentizan el proyecto definitivo de reforma de la Euroliga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2130,'2026-12-15T16:10:48','WEEK_MODE','https://as.com/futbol/videos/esto-es-la-premier-y-esto-es-el-real-madrid-tremendo-alegato-de-neville-con-un-final-apoteosico-f202612-v/','AS','Esto es la Premier y esto es el Real Madrid: tremendo alegato de Neville con un final apoteósico','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : texte fourni réduit à un chapeau : on ne sait pas ce que dit Neville, rien à rédiger sans inventer','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2131,'2026-12-15T16:10:48','WEEK_MODE','https://trivela.com.br/espanha/mbappe-superar-recorde-pessoal-messi-cr7-seleto-grupo/','Trivela','Mbappé busca superar recorde pessoal e entrar em seleto grupo que conta com Messi e CR7','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2132,'2026-12-15T16:35:49','WEEK_MODE','https://www.managingmadrid.com/116760/asencio-rejoins-real-madrid-squad-in-training','Managing Madrid','Asencio rejoins Real Madrid squad in training',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50342,6 +50343,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T16:01:34',0.12,1797356400,0.5,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:10:48',0.13,1797356400,0.5,1797688800,0.0442807);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:11:27',0.13,1797356400,0.5,1797688800,8.32139000000000073e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:15:45',0.14,1797356400,0.5,1797688800,0.0421839);
+INSERT INTO "quota_claude" VALUES('2026-12-15T16:35:49',0.14,1797356400,0.5,1797688800,0.0409407);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54807,4 +54809,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/15/el-real-madr
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/superordenador-opta-da-1375-opciones-real-madrid-remontar-liga_348026_102.html','El superordenador de Opta le da un 13,75% de opciones al Real Madrid para remontar la Liga','2026-12-15T16:01:34');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mbappe-superar-recorde-pessoal-messi-cr7-seleto-grupo/','Mbappé busca superar recorde pessoal e entrar em seleto grupo que conta com Messi e CR7','2026-12-15T16:11:27');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/esto-es-la-premier-y-esto-es-el-real-madrid-tremendo-alegato-de-neville-con-un-final-apoteosico-f202612-v/','Esto es la Premier y esto es el Real Madrid: tremendo alegato de Neville con un final apoteósico','2026-12-15T16:15:42');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116760/asencio-rejoins-real-madrid-squad-in-training','Asencio rejoins Real Madrid squad in training','2026-12-15T16:35:49');
 COMMIT;
