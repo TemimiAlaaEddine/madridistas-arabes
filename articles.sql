@@ -353,7 +353,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T14','sonnet',4,78180,24670);
 INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',7,122406,13642);
 INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',9,167952,8901);
 INSERT INTO "appels_claude" VALUES('2026-12-15T17','sonnet',5,105507,25190);
-INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',2,39741,3673);
+INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',3,55164,3870);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -384,7 +384,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',48,96,245299,429454,14045,1.88298790000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',49,98,250606,439568,14242,1.92594860000000034e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',25,50,270151,313154,160407,2.8838011);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19478,6 +19478,7 @@ INSERT INTO "decisions" VALUES(2139,'2026-12-15T18:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2140,'2026-12-15T18:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/olise-realiza-82-mas-pases-area-lamine-yamal-en-champions-podria-potenciar-mbappe-en-real-madrid_348029_102.html','Defensa Central','Olise realiza un 82% más de pases al área que Lamine Yamal en Champions: así podría potenciar a Mbappé en el Real Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'olise au real','12110');
 INSERT INTO "decisions" VALUES(2141,'2026-12-15T18:01:03','WEEK_MODE','https://defensacentral.com/actualidad/diomande-suma-9-participaciones-gol-en-sus-primeros-20-partidos-con-madrid-frente-6-rodrygo-en-sus-ultimos-20-antes-lesionarse_348016_102.html','Defensa Central','Diomandé suma 9 participaciones de gol en sus primeros 20 partidos con el Madrid frente a las 6 de Rodrygo en sus últimos 20 antes de lesionarse','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'diomande rodrygo','12211');
 INSERT INTO "decisions" VALUES(2142,'2026-12-15T18:01:03','WEEK_MODE','https://defensacentral.com/baloncesto/ndiaye-pide-paso-en-real-madrid-tiene-minutos-en-acb-pero-sigue-sin-protagonismo-en-europa_348032_102.html','Defensa Central','Ndiaye pide paso en el Real Madrid: tiene minutos en ACB, pero sigue sin protagonismo en Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2143,'2026-12-15T18:05:36','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/la-copa-arranca-en-avila-15-12-2026','Real Madrid CF (site officiel)','La Copa arranca en Ávila',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50492,6 +50493,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:40',0.0,1797374400,0.5,17976
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:45',0.01,1797374400,0.5,1797688800,4.55698999999999965e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:03',0.01,1797374400,0.5,1797688800,0.0512467);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:24',0.02,1797374400,0.5,1797688800,0.0740599);
+INSERT INTO "quota_claude" VALUES('2026-12-15T18:05:36',0.02,1797374400,0.5,1797688800,0.0429607);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54969,4 +54971,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/olise-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/diomande-suma-9-participaciones-gol-en-sus-primeros-20-partidos-con-madrid-frente-6-rodrygo-en-sus-ultimos-20-antes-lesionarse_348016_102.html','Diomandé suma 9 participaciones de gol en sus primeros 20 partidos con el Madrid frente a las 6 de Rodrygo en sus últimos 20 antes de lesionarse','2026-12-15T18:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/ndiaye-pide-paso-en-real-madrid-tiene-minutos-en-acb-pero-sigue-sin-protagonismo-en-europa_348032_102.html','Ndiaye pide paso en el Real Madrid: tiene minutos en ACB, pero sigue sin protagonismo en Europa','2026-12-15T18:01:03');
 INSERT INTO "vus" VALUES('https://www.2playbook.com/media/laliga-reparte-1576-millones-clubes-por-tv-en-2025-2026-con-barca-lider_24622_102.html','LaLiga reparte 1.576 millones a los clubes por la TV en 2025-2026 con el Barça líder','2026-12-15T18:01:24');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/la-copa-arranca-en-avila-15-12-2026','La Copa arranca en Ávila','2026-12-15T18:05:36');
 COMMIT;
