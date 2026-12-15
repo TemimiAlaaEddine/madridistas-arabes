@@ -15,7 +15,6 @@ Usage :
 import argparse
 import html
 import json
-import os
 import re
 import sqlite3
 import sys
@@ -519,27 +518,7 @@ def trier(items, deja=(), sujets=()):
             gardes.append(it)
         else:
             ecartes.append(it)
-    # mur payant (14 déc.) : matière 0, le tri n'a vu que le début (classement : El Mundo derrière son mur mis dernier)
-    ops = [it for it in gardes if it["type"] == "opinion" and isinstance(it["_tri"].get("grille"), dict)]
-    with ThreadPoolExecutor(8) as ex:
-        for it, payant in zip(ops, ex.map(mur_payant, ops)):
-            if payant:
-                it["_tri"]["grille"]["matiere"] = 0
     return gardes, ecartes
-
-
-def mur_payant(it):
-    """Vrai si la page est réservée aux abonnés ou aux inscrits (balise isAccessibleForFree de Google, mur Marca). Lue sans
-    Bright Data : une page refusée n'est pas jugée. Marca avec le compte de l'utilisateur (MARCA_COOKIE) est lue en entier."""
-    try:
-        brut = lire_page(it["lien"])
-    except Exception:  # noqa: BLE001 - page refusée ou injoignable : jugée à la lecture (a_reessayer)
-        return False
-    if MUR_MARCA in brut:
-        return True
-    if os.environ.get("MARCA_COOKIE") and (urllib.parse.urlsplit(it["lien"]).hostname or "").endswith("marca.com"):
-        return False
-    return bool(re.search(r'"isAccessibleForFree"\s*:\s*"?false', brut, re.I))
 
 
 # ---------- base ----------

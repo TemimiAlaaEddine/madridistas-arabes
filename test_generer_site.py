@@ -543,20 +543,6 @@ lot = [{"titre": f"T{i}", "resume": "r", "source": "Marca", "lien": f"https://m/
 g.appeler_claude = lambda prompt, *a: '[{"id": 1, "type": "opinion"}, {"id": 3, "type": "info"}, {"id": 9, "type": "info"}]'
 gardes, ecartes = g.trier(lot)
 assert [it["titre"] for it in gardes] == ["T0", "T2"] and gardes[0]["type"] == "opinion" and ecartes == [lot[1]]
-# mur payant (14 déc.) : matière 0 ; Marca avec le cookie du compte lue en entier ; page refusée non jugée
-_pages = {"https://m/0": '{"isAccessibleForFree": false}', "https://m/1": "<p>libre</p>",
-          "https://www.marca.com/2": '{"isAccessibleForFree": false}'}
-_vrai_lp, g.lire_page = g.lire_page, lambda u: _pages[u]
-os_env = __import__("os").environ
-os_env["MARCA_COOKIE"] = "REGMARCA=x"
-try:
-    _lot = [{"titre": f"T{i}", "resume": "r", "source": "X", "lien": l} for i, l in enumerate([*_pages, "https://m/refus"])]
-    _g = '{"these": 1, "matiere": 2, "angle": 1, "actualite": 1, "debat": 1}'
-    g.appeler_claude = lambda prompt, *a: "[" + ",".join(f'{{"id": {i}, "type": "opinion", "grille": {_g}}}' for i in range(1, 5)) + "]"
-    assert [it["_tri"]["grille"]["matiere"] for it in g.trier(_lot)[0]] == [0, 2, 2, 2]
-finally:
-    g.lire_page = _vrai_lp
-    del os_env["MARCA_COOKIE"]
 g.appeler_claude = lambda prompt, *a: "désolé"
 assert g.trier(lot) is None
 long = {"lien": "http://localhost:1/x", "texte_flux": "د" * 6500 + "و" * 4000 + "ف" * 1500}
