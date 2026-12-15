@@ -19891,6 +19891,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T17:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T18:26:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T19:06:12');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T20:02:14');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T20:46:02');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50283,7 +50284,7 @@ INSERT INTO "posts" VALUES(1667,'🔄 ميركاتو | نانو أنطون - د�
 
 يزداد وضوح رحيل روديغر في الصيف، وقد يرحل أسينسيو أيضًا. هذا يفتح الباب أمام جاكوبو الذي يملك النادي بند إعادة شراء بـ8 ملايين يورو. وبما أن كوناتي جاء حرًّا، يكون النادي قد ضمّ مدافعين كبيرين في موسمين.
 
-#جاكوبو_رامون #ريال_مدريد',NULL,'a_envoyer','2026-12-15T20:02:13',NULL,NULL);
+#جاكوبو_رامون #ريال_مدريد',NULL,'file','2026-12-15T20:02:13','12704790','2026-12-15T20:46:10');
 INSERT INTO "posts" VALUES(1668,'🔄 ميركاتو | نانو أنطون - ديفينسا سنترال | شلوتربيك أقوى دفاعيًا وباستوني أفضل بالكرة
 
 المدافعان الأعسران على قائمة ريال مدريد المحتملة لصيف 2027، وكلاهما في الـ27 من عمره. والأرقام تفرّق بينهما بوضوح.
