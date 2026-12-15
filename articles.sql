@@ -351,7 +351,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T12','sonnet',4,64220,734);
 INSERT INTO "appels_claude" VALUES('2026-12-15T13','sonnet',2,28355,359);
 INSERT INTO "appels_claude" VALUES('2026-12-15T14','sonnet',4,78180,24670);
 INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',7,122406,13642);
-INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',2,38012,3378);
+INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',4,77000,7571);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -382,9 +382,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',41,82,208150,359612,11747,1.57689700000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',42,84,213457,369431,12194,1.62117770000000027e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',18,36,180978,234158,128319,2.2379918);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',19,38,193717,245277,132065,2.3212057);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17171,6 +17171,11 @@ INSERT INTO "articles" VALUES(1655,'2026-12-15T16:00:00','actus','حاسوب «�
 وعلى صعيد المركز الثاني، يرجّح التوقع أن يحسمه ريال مدريد بنسبة 76.93% مقابل 13.61% لبرشلونة.
 
 ويأتي ذلك مع تحسّن واضح في أداء فريق مورينيو، خصوصًا بعد الفوز على أرسنال وأوساسونا. وكان المدرب البرتغالي قد قال في مؤتمره الأخير إن مؤشرات كثيرة تدل على أن الفريق يسير في الطريق الصحيح. والدور الأول لم ينتهِ بعد، والكلاسيكو في برنابيو لم يُلعب بعد.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/superordenador-opta-da-1375-opciones-real-madrid-remontar-liga_348026_102.html','El superordenador de Opta le da un 13,75% de opciones al Real Madrid para remontar la Liga','info','["mourinho"]','','','','يمنح حاسوب أوبتا ريال مدريد 13.75% فقط من فرص التتويج بالليغا مقابل 86.11% لبرشلونة','[{"valeur": "13,75%", "libelle": "حظوظ ريال مدريد باللقب"}, {"valeur": "86,11%", "libelle": "حظوظ برشلونة باللقب"}, {"valeur": "8", "libelle": "نقاط الفارق مع برشلونة"}]','{"fr": "Le supercalculateur d''Opta ne donne que 13,75 % de chances au Real Madrid pour la Liga", "en": "Opta''s supercomputer gives Real Madrid only a 13.75% chance of winning La Liga", "resume_fr": "Selon Defensa Central, le supercalculateur d''Opta donne 86,11 % de chances de titre à Barcelone, leader avec 48 points après 17 matchs, contre 13,75 % au Real Madrid, deuxième avec 40 points. L''Atlético est à 0,14 %. Le Clásico au Bernabéu reste à jouer.", "resume_en": "According to Defensa Central, Opta''s supercomputer gives Barcelona, leaders with 48 points after 17 games, an 86.11% chance of the title, against 13.75% for second-placed Real Madrid on 40 points. Atlético are at 0.14%. The Clásico at the Bernabéu is still to come."}','https://defensacentral.com/uploads/s1/52/15/83/8/madrid-futbol-liga-mourinho.jpeg','[]');
+INSERT INTO "articles" VALUES(1656,'2026-12-15T16:00:00','actus','الخمسون هدفًا: الحاجز الوحيد الذي لم يتخطّه مبابي مع ناديه','23 هدفًا حتى الآن و38 مباراة محتملة ومعدل مطلوب يقارب 0.70 هدف في المباراة. هكذا يبدو طريق مبابي إلى قائمة ضمّت ميسي ورونالدو.','لم يبلغ كيليان مبابي في أي موسم حاجز الخمسين هدفًا مع ناديه، ويملك هذا الموسم فرصة جديدة لدخول القائمة التي تضم ميسي ورونالدو، بحسب موقع «تريفيلا» البرازيلي. سجّل المهاجم الفرنسي 23 هدفًا في 23 مباراة، وصنع 5 أهداف في 1972 دقيقة لعب.
+
+إذا بلغ ريال مدريد نهائيات كل المسابقات التي يشارك فيها، فسيخوض مبابي 38 مباراة إضافية، ويحتاج حينها إلى معدل قريب من 0.70 هدف في المباراة ليصل إلى الخمسين. ومن تجاوزوا هذا الرقم: ميسي ست مرات وأفضلها 73 هدفًا موسم 2011/12 مع برشلونة، ورونالدو خمس مرات وأفضلها 61 هدفًا، وكين 61، وسواريز 59، وليفاندوفسكي 55، وهالاند 52.
+
+سجّل مبابي 44 هدفًا في موسمه الأول مع ريال مدريد و42 في الثاني. أبعده التهاب معوي حاد في الموسم الأول عن جزء كبير من كأس العالم للأندية، وغاب عن أربع مباريات في الليغا. وفي الموسم الثاني أصيب في الركبة في يناير، فلم يسجل سوى هدفين في الليغا بين مارس ومايو. وكان أفضل مواسمه مع باريس سان جيرمان قد انتهى عند 44 هدفًا أيضًا.','Guilherme Calvano','غيليرمي كالفانو','Trivela','br','https://trivela.com.br/espanha/mbappe-superar-recorde-pessoal-messi-cr7-seleto-grupo/','Mbappé busca superar recorde pessoal e entrar em seleto grupo que conta com Messi e CR7','info','["mbappe"]','','','','لم يبلغ مبابي الخمسين هدفًا في أي موسم مع ناديه، وهو الآن عند 23 هدفًا','[{"valeur": "23", "libelle": "هدفًا لمبابي هذا الموسم"}, {"valeur": "38", "libelle": "مباراة إضافية محتملة"}, {"valeur": "0,70", "libelle": "هدف في المباراة مطلوب"}]','{"fr": "Mbappé n''a jamais dépassé les 50 buts en une saison avec un club : il en est à 23", "en": "Mbappé has never scored 50 goals in a season for a club: he is on 23", "resume_fr": "Selon Trivela, Mbappé compte 23 buts en 23 matchs cette saison mais n''a jamais atteint 50 buts en une saison avec un club. Si le Real Madrid atteint toutes les finales, il pourrait jouer 38 matchs de plus et aurait besoin d''environ 0,70 but par match. Messi, Ronaldo, Kane, Suárez, Lewandowski et Haaland ont déjà passé ce seuil.", "resume_en": "According to Trivela, Mbappé has 23 goals in 23 games this season but has never reached 50 goals in a season for a club. If Real Madrid reach every final, he could play 38 more games and would need about 0.70 goals per game. Messi, Ronaldo, Kane, Suárez, Lewandowski and Haaland have all passed that mark."}','https://trivela.com.br/thumbor/GoCJsNk3aHepFknpktkznSoqNCM=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F12%2Fmbappe-real-madrid-e1797346343601.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html','2026-12-15T06:01:16','{"cle": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "titre": "Vinicius marca el 75% de sus goles con Cucurella sobre el césped y el 25% con Carreras", "resume": "El ''7'' anotó su cuarto gol del curso ante Osasuna con el ''18'' en el campo tras varias titularidades del ex del Chelsea", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "El Real Madrid ha entrado en una gran dinámica con sus últimos encuentros, recuperando el ritmo que tuvo después del primer ''parón'' de selecciones, cuando llegó a sumar hasta 10 triunfos seguidos entre Liga y Champions League, y, con la goleada frente a Osasuna (5-0), hasta Vinicius Junior se ha sumado a la fiesta. El extremo se sacó un auténtico golazo para colocar el 4-0 ante los rojillos y alcanzar su cuarto tanto de la temporada y, además, desafiando las estadísticas. Vini firmó su primera diana de la campaña estando protegido en su carril por Álvaro Carreras, puesto que los otros tres anteriores los realizó acompañado de Marc Cucurella. Sin embargo, el catalán entró dentro de las rotaciones de José Mourinho y apostó por la titularidad del ex del Benfica, que cuajó un gran encuentro, aunque fue sustituido en el tramo final por Ferland Mendy, que debutó en este curso. De esta manera, Vinicius ha ''mojado'' con Cucurella mucho más que con Carreras, ya que los goles del brasileño con el primero suponen el 75% de los que lleva en este curso por sólo el 25% restante que registra con el canterano merengue. Lo que contradice el relato oficial de que Vini se siente más incómodo con Cucu que con Carreras. Con ambos mantiene una gran relación en el vestuario, por lo que ha podido saber Defensa Central. Estos datos reflejan que Vinicius, con Cucurella, tiene un perfil de lateral que favorece sus espacios y desmarques y su rendimiento puede ir a más, si bien Carreras ha jugado menos. De hecho, el internacional español sólo se ha perdido el duelo con Osasuna en este curso, habiendo participado en los 22 encuentros anteriores y atesorando 1.579 minutos. El gallego, en cambio, ha disputado 12 choques y suma 487''. Vinicius sale del pozo El gran trabajo de Vinicius contra Osasuna, sustituyendo a Yan Diomande al frente del costado izquierdo, se vio reflejado en el apoyo que le brindó el Santiago Bernabéu desde el primer momento. Con ocho regates, dos disparos y su gol (que ya son 12 ante los navarros, su ''víctima'' favorita) en la goleada, empezó a labrar su particular remontada y abandonar el pozo negro en el que ha estado durante las últimas semanas. El atacante se ve con confianza y eso siempre es bueno. Con este encuentro liguero, Vini ya ha llegado a los 1.346 minutos disputados en esta temporada, habiendo participado en 18 encuentros entre Liga y Copa de Europa. En total, el astro fluminense suma cuatro goles y tres asistencias. A excepción del partido de Champions con el Arsenal, Vinicius sólo se perdió cuatro partidos por su sanción en el campeonato doméstico.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/91/1/vinicius-junior-carreras-cucurella_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 2, "actualite": 1, "debat": 0}, "sujet": "stats vinicius cucurella"}}');
@@ -19428,6 +19433,8 @@ INSERT INTO "decisions" VALUES(2126,'2026-12-15T15:50:43','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2127,'2026-12-15T15:50:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/victor-valdepenas-sufre-grave-lesion-real-madrid-conserva-50-sus-derechos-opcion-recompra_348010_102.html','Defensa Central','Víctor Valdepeñas sufre una grave lesión: el Real Madrid conserva el 50% de sus derechos y una opción de recompra','info',1,3,1,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2128,'2026-12-15T16:01:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/superordenador-opta-da-1375-opciones-real-madrid-remontar-liga_348026_102.html','Defensa Central','El superordenador de Opta le da un 13,75% de opciones al Real Madrid para remontar la Liga','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2129,'2026-12-15T16:01:10','WEEK_MODE','https://cadenaser.com/nacional/2026/12/15/el-real-madrid-y-otros-clubes-historicos-realentizan-el-proyecto-definitivo-de-reforma-de-la-euroliga-cadena-ser/','Cadena SER','El Real Madrid y otros clubes históricos realentizan el proyecto definitivo de reforma de la Euroliga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2130,'2026-12-15T16:10:48','WEEK_MODE','https://as.com/futbol/videos/esto-es-la-premier-y-esto-es-el-real-madrid-tremendo-alegato-de-neville-con-un-final-apoteosico-f202612-v/','AS','Esto es la Premier y esto es el Real Madrid: tremendo alegato de Neville con un final apoteósico','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2131,'2026-12-15T16:10:48','WEEK_MODE','https://trivela.com.br/espanha/mbappe-superar-recorde-pessoal-messi-cr7-seleto-grupo/','Trivela','Mbappé busca superar recorde pessoal e entrar em seleto grupo que conta com Messi e CR7','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19467,6 +19474,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-13T15:51:07',0,10,693,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-14T04:01:06',0,9,653,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-14T16:01:56',0,11,650,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-15T04:10:53',0,2,643,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-15T16:11:27',0,9,635,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -22100,6 +22108,7 @@ INSERT INTO "page_facebook" VALUES(1652,'2026-12-15T15:01:58','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1653,'2026-12-15T15:51:46','1443899325477551_122123450271544862');
 INSERT INTO "page_facebook" VALUES(1654,'2026-12-15T15:51:58','1443899325477551_122123450385544862');
 INSERT INTO "page_facebook" VALUES(1655,'2026-12-15T16:01:48','1443899325477551_122123452815544862');
+INSERT INTO "page_facebook" VALUES(1656,'2026-12-15T16:11:36','1443899325477551_122123454807544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49984,6 +49993,23 @@ INSERT INTO "posts" VALUES(1655,'📊 رقم | ديفينسا سنترال | ح�
 الدور الأول لم ينتهِ بعد، والكلاسيكو في برنابيو لم يُلعب بعد.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-15T16:01:34','buffer:6b2164630d561e904c0bdfd9','2026-12-15T16:01:44');
+INSERT INTO "posts" VALUES(1656,'📊 رقم | تريفيلا | مبابي يطارد حاجز الخمسين هدفًا لأول مرة
+
+سجّل 23 هدفًا في 23 مباراة هذا الموسم، ولم يتخطَّ الخمسين في موسم واحد مع أي نادٍ.
+
+إذا بلغ ريال مدريد نهائيات كل المسابقات، فسيخوض مبابي 38 مباراة إضافية، ويحتاج إلى معدل قريب من 0.70 هدف في المباراة.
+
+ومن تجاوزوا الخمسين في موسم واحد:
+▪️ ميسي: ست مرات، وأفضلها 73 هدفًا موسم 2011/12 مع برشلونة
+▪️ رونالدو: خمس مرات، وأفضلها 61 هدفًا
+▪️ كين: 61 هدفًا
+▪️ سواريز: 59 هدفًا
+▪️ ليفاندوفسكي: 55 هدفًا
+▪️ هالاند: 52 هدفًا
+
+سجّل مبابي 44 هدفًا في موسمه الأول مع ريال مدريد و42 في الثاني. أبعده التهاب معوي حاد عن جزء كبير من كأس العالم للأندية، ثم إصابة الركبة في يناير، فلم يسجل سوى هدفين في الليغا بين مارس ومايو. وكان أفضل مواسمه مع باريس سان جيرمان قد انتهى عند 44 هدفًا.
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-15T16:11:27','regroupé','2026-12-15T16:11:30');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50313,6 +50339,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T15:50:43',0.1,1797356400,0.49,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:51:31',0.1,1797356400,0.5,1797688800,1.23323900000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:01:10',0.11,1797356400,0.5,1797688800,3.98327000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:01:34',0.12,1797356400,0.5,1797688800,0.0756079);
+INSERT INTO "quota_claude" VALUES('2026-12-15T16:10:48',0.13,1797356400,0.5,1797688800,0.0442807);
+INSERT INTO "quota_claude" VALUES('2026-12-15T16:11:27',0.13,1797356400,0.5,1797688800,8.32139000000000073e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54776,4 +54804,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-e
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/victor-valdepenas-sufre-grave-lesion-real-madrid-conserva-50-sus-derechos-opcion-recompra_348010_102.html','Víctor Valdepeñas sufre una grave lesión: el Real Madrid conserva el 50% de sus derechos y una opción de recompra','2026-12-15T15:51:31');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/15/el-real-madrid-y-otros-clubes-historicos-realentizan-el-proyecto-definitivo-de-reforma-de-la-euroliga-cadena-ser/','El Real Madrid y otros clubes históricos realentizan el proyecto definitivo de reforma de la Euroliga','2026-12-15T16:01:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/superordenador-opta-da-1375-opciones-real-madrid-remontar-liga_348026_102.html','El superordenador de Opta le da un 13,75% de opciones al Real Madrid para remontar la Liga','2026-12-15T16:01:34');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mbappe-superar-recorde-pessoal-messi-cr7-seleto-grupo/','Mbappé busca superar recorde pessoal e entrar em seleto grupo que conta com Messi e CR7','2026-12-15T16:11:27');
 COMMIT;
