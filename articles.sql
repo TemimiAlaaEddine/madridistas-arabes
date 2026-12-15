@@ -19696,6 +19696,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T09:26:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T10:10:34');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T10:50:58');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T11:31:16');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T12:15:58');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -49730,7 +49731,7 @@ INSERT INTO "posts" VALUES(1644,'🔥 نقاش | لا غالرنا | هل عرف
 
 ولم يسأل أحد غونزاليس عام 2009 عمّا يعرفه عن تعاون نيغريرا مع برشلونة، ويتساءل المقال: هل يهتم زميل في المهنة بسؤاله الآن؟
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T11:03:38',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-15T11:03:38','12693488','2026-12-15T12:16:21');
 INSERT INTO "posts" VALUES(1645,'🔥 نقاش | لا غالرنا | ماذا تعني عبارة مونكايولا «نعرف أين نحن»؟
 
 في استراحة مباراة الأحد في برنابيو، علّق قائد أوساسونا مونكايولا لـ«دازن» على ركلة الجزاء التي منحت ريال مدريد التقدم 1-0 بعد دفع مبابي. المقال يرى أن في جوابه ما يستحق التوقف.
