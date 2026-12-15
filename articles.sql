@@ -50819,6 +50819,8 @@ INSERT INTO "unes" VALUES('2026-12-14','marca','[{"es": "''SILVANDO'' — Golead
 INSERT INTO "unes" VALUES('2026-12-14','as','[{"es": "VINICIUS SE SUBE AL CARRO — Un gran gol del brasileño, que fue titular, adorna el triunfo del Madrid ante Osasuna • Mbappé, Bernardo, Güler y Espí también marcaron", "ar": "فينيسيوس يركب القطار — هدف رائع للبرازيلي، الذي بدأ أساسياً، يزيّن فوز ريال مدريد على أوساسونا • مبابي وبرناردو سيلفا وأردا غولر وإسبي سجّلوا أيضاً", "fr": "VINICIUS MONTE DANS LE TRAIN — Un superbe but du Brésilien, titulaire, orne la victoire du Real Madrid face à Osasuna • Mbappé, Bernardo Silva, Güler et Espí ont aussi marqué", "en": "VINICIUS JUMPS ON THE BANDWAGON — A great goal from the Brazilian, who started, adorns Madrid''s win over Osasuna • Mbappé, Bernardo Silva, Güler and Espí also scored"}, {"es": "R. MADRID-OSASUNA 5-0", "ar": "ريال مدريد 5-0 أوساسونا", "fr": "Real Madrid-Osasuna 5-0", "en": "Real Madrid-Osasuna 5-0"}]','buffer:6b1f2d564e5641fbccf0a5d9','122122830633544862');
 INSERT INTO "unes" VALUES('2026-12-15','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
+INSERT INTO "unes" VALUES('2026-12-16','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-16','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
