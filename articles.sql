@@ -345,7 +345,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T06','sonnet',3,47865,4055);
 INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
 INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',10,153907,6375);
-INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',1,13705,73);
+INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',3,49174,3226);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -376,9 +376,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',21,42,102010,179374,7231,0.800091);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',22,44,107317,187847,7291,0.8351177);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',8,16,65669,113405,58652,1.0467389);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',9,18,78408,122351,61745,1.1147308);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17086,6 +17086,13 @@ INSERT INTO "articles" VALUES(1640,'2026-12-15T09:21:16','actus','مبابي ي�
 وتُظهر اللقطات المتداولة مبابي وهو يزفر بضيق أثناء توجهه إلى دكة البدلاء. وفي المشهد نفسه بدا فينيسيوس متفاجئًا، إذ ظنّ في البداية أن الاستبدال يخصّه هو لا زميله.
 
 وبينما كان برشلونة يُجري تدويرًا في تشكيلته، كان هذا الاستبدال هو الحدث الذي شغل الحديث في ريال مدريد. وقد أضحكت اللقطة كثيرًا من المتابعين على مواقع التواصل الاجتماعي.','vdevillaire','فديفيلير','Foot Mercato','fr','https://www.footmercato.net/a6428211252851963273-lagacement-curieux-de-kylian-mbappe-contre-jose-mourinho-les-coupables-de-la-crise-au-bayern-munich','L’agacement curieux de Kylian Mbappé contre José Mourinho, les coupables de la crise au Bayern Munich','info','["mbappe", "vinicius"]','','','','كشفت «سبورت» أن مبابي أبدى انزعاجًا كبيرًا لحظة استبداله أمام أوساسونا في الدقيقة 79 بعد أن افتتح التسجيل.','[]','{"fr": "Mbappé très agacé par son remplacement contre Osasuna", "en": "Mbappé visibly annoyed at being substituted against Osasuna", "resume_fr": "Selon Sport, Kylian Mbappé a montré un net agacement en sortant à la 79e minute contre Osasuna, alors qu''il avait ouvert le score sur penalty. On le voit souffler en rejoignant le banc, tandis que Vinicius, surpris, croyait que c''était lui qui sortait. La séquence a amusé de nombreux internautes.", "resume_en": "According to Sport, Kylian Mbappé showed clear annoyance when substituted in the 79th minute against Osasuna, having opened the scoring from the penalty spot. He was seen sighing on his way to the bench, while a surprised Vinicius first thought he was the one coming off. The clip amused many users on social media."}','https://assets-fr.imgfoot.com/media/cache/1200x675/photo-rvp-6b20f4e4a5981.jpg','[]');
+INSERT INTO "articles" VALUES(1641,'2026-12-15T10:13:45','actus','عقوبة 2013 سقطت بالتقادم: مورينيو على دكة الكأس أمام ريال أفيلا','يعود مورينيو إلى خط التماس في كأس الملك بعد أكثر من 13 عامًا، وكان هناك سؤال عن إيقاف قديم. الاتحاد الإسباني يؤكد أن العقوبة انتهت منذ زمن طويل.','يعود جوزيه مورينيو الخميس إلى خط التماس في مباراة بكأس الملك لأول مرة منذ أكثر من ثلاث عشرة سنة، دون أن يطاله إيقاف يعود إلى ولايته الأولى مع ريال مدريد. أكدت مصادر في الاتحاد الإسباني لصحيفة «آس» أن العقوبة سقطت بالتقادم منذ زمن طويل، وهو ما نقلته «فوتبول إنترناشونال».
+
+تعود العقوبة إلى 17 مايو 2013، حين التقى ريال مدريد وأتلتيكو مدريد في نهائي الكأس على ملعب برنابيو. فاز فريق سيميوني 2-1 بعد التمديد، وطُرد في تلك الليلة كريستيانو رونالدو ومورينيو معًا. وأُوقف المدرب مباراتين بسبب اعتراضه على التحكيم.
+
+بعد النهائي غادر مورينيو مدريد وعاد إلى تشيلسي، فطُرح السؤال: هل عليه قضاء الإيقاف عند عودته إلى الكأس؟ لائحة الاتحاد الإسباني تعلّق مدة التقادم حين يغادر الشخص كرة القدم الإسبانية، لكن قانونًا أعلى منها يحدد مدة التقادم بثلاث سنوات، وبذلك انتهت العقوبة.
+
+سيجلس مورينيو إذن على الدكة أمام ريال أفيلا، فريق الدرجة الرابعة الذي أقصى خيتافي في الدور السابق.','','','Voetbal International','nl','https://www.vi.nl/nieuws/mourinho-ontsnapt-ruim-dertien-jaar-na-dato-nog-aan-bekerschorsing','Mourinho ontsnapt ruim dertien jaar na dato nog aan bekerschorsing','info','["mourinho"]','','','','عقوبة مورينيو من نهائي كأس 2013 سقطت بالتقادم، وسيجلس على الدكة أمام ريال أفيلا.','[]','{"fr": "Mourinho échappe à une suspension de Coupe vieille de 2013 : elle est prescrite", "en": "Mourinho avoids a 2013 Copa del Rey suspension: it has expired", "resume_fr": "Mourinho sera sur le banc jeudi contre le Real Ávila en Coupe du Roi, pour la première fois depuis plus de 13 ans. Sa suspension de deux matchs, héritée de la finale de 2013 contre l''Atlético, est prescrite selon des sources de la fédération citées par AS.", "resume_en": "Mourinho will be on the touchline on Thursday against Real Ávila in the Copa del Rey, for the first time in over 13 years. Federation sources told AS that his two-match ban from the 2013 final against Atlético expired long ago."}','https://webp.vi.cdn.pxr.nl/news/2026/12/15/11315853b0185a98497f45365bab9291ef1e206f.jpg?width=1200','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html','2026-12-15T06:01:16','{"cle": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "titre": "Vinicius marca el 75% de sus goles con Cucurella sobre el césped y el 25% con Carreras", "resume": "El ''7'' anotó su cuarto gol del curso ante Osasuna con el ''18'' en el campo tras varias titularidades del ex del Chelsea", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "El Real Madrid ha entrado en una gran dinámica con sus últimos encuentros, recuperando el ritmo que tuvo después del primer ''parón'' de selecciones, cuando llegó a sumar hasta 10 triunfos seguidos entre Liga y Champions League, y, con la goleada frente a Osasuna (5-0), hasta Vinicius Junior se ha sumado a la fiesta. El extremo se sacó un auténtico golazo para colocar el 4-0 ante los rojillos y alcanzar su cuarto tanto de la temporada y, además, desafiando las estadísticas. Vini firmó su primera diana de la campaña estando protegido en su carril por Álvaro Carreras, puesto que los otros tres anteriores los realizó acompañado de Marc Cucurella. Sin embargo, el catalán entró dentro de las rotaciones de José Mourinho y apostó por la titularidad del ex del Benfica, que cuajó un gran encuentro, aunque fue sustituido en el tramo final por Ferland Mendy, que debutó en este curso. De esta manera, Vinicius ha ''mojado'' con Cucurella mucho más que con Carreras, ya que los goles del brasileño con el primero suponen el 75% de los que lleva en este curso por sólo el 25% restante que registra con el canterano merengue. Lo que contradice el relato oficial de que Vini se siente más incómodo con Cucu que con Carreras. Con ambos mantiene una gran relación en el vestuario, por lo que ha podido saber Defensa Central. Estos datos reflejan que Vinicius, con Cucurella, tiene un perfil de lateral que favorece sus espacios y desmarques y su rendimiento puede ir a más, si bien Carreras ha jugado menos. De hecho, el internacional español sólo se ha perdido el duelo con Osasuna en este curso, habiendo participado en los 22 encuentros anteriores y atesorando 1.579 minutos. El gallego, en cambio, ha disputado 12 choques y suma 487''. Vinicius sale del pozo El gran trabajo de Vinicius contra Osasuna, sustituyendo a Yan Diomande al frente del costado izquierdo, se vio reflejado en el apoyo que le brindó el Santiago Bernabéu desde el primer momento. Con ocho regates, dos disparos y su gol (que ya son 12 ante los navarros, su ''víctima'' favorita) en la goleada, empezó a labrar su particular remontada y abandonar el pozo negro en el que ha estado durante las últimas semanas. El atacante se ve con confianza y eso siempre es bueno. Con este encuentro liguero, Vini ya ha llegado a los 1.346 minutos disputados en esta temporada, habiendo participado en 18 encuentros entre Liga y Copa de Europa. En total, el astro fluminense suma cuatro goles y tres asistencias. A excepción del partido de Champions con el Arsenal, Vinicius sólo se perdió cuatro partidos por su sanción en el campeonato doméstico.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/91/1/vinicius-junior-carreras-cucurella_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 2, "actualite": 1, "debat": 0}, "sujet": "stats vinicius cucurella"}}');
@@ -19307,6 +19314,7 @@ INSERT INTO "decisions" VALUES(2096,'2026-12-15T09:35:34','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2097,'2026-12-15T09:40:52','WEEK_MODE','https://www.lagalerna.com/ser-o-no-ser-periodista-he-ahi-la-cuestion/','La Galerna','SER o no SER periodista, he ahí la cuestión','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'affaire negreira','21212');
 INSERT INTO "decisions" VALUES(2098,'2026-12-15T09:45:39','WEEK_MODE','https://as.com/futbol/videos/sufrio-a-mourinho-durante-dos-anos-y-medio-madridistas-atentos-a-esto-que-apunta-herrera-f202612-v/','AS','‘Sufrió’ a Mourinho durante dos años y medio: madridistas, atentos a esto que apunta Herrera','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2099,'2026-12-15T10:05:38','WEEK_MODE','https://as.com/futbol/gerard-lopez-los-jugadores-del-madrid-tienen-tendencia-a-tirarse-f202612-n/','AS','Gerard López: “Los jugadores del Madrid tienen tendencia a tirarse”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2100,'2026-12-15T10:15:49','WEEK_MODE','https://www.vi.nl/nieuws/mourinho-ontsnapt-ruim-dertien-jaar-na-dato-nog-aan-bekerschorsing','Voetbal International','Mourinho ontsnapt ruim dertien jaar na dato nog aan bekerschorsing','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20854,6 +20862,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b20f04c80293ebbbd4252bb','https://twitter.
 INSERT INTO "liens_x" VALUES('12687786','https://x.com/ElMadridistAlaa/status/2132748752574411152','2026-12-15T08:05:02.198Z');
 INSERT INTO "liens_x" VALUES('12688558','https://x.com/ElMadridistAlaa/status/2132760076356399113','2026-12-15T08:50:01.954Z');
 INSERT INTO "liens_x" VALUES('12689412','https://x.com/ElMadridistAlaa/status/2132770168292233537','2026-12-15T09:30:08.130Z');
+INSERT INTO "liens_x" VALUES('12690361','https://x.com/ElMadridistAlaa/status/2132781469772984469','2026-12-15T10:15:02.652Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21947,6 +21956,7 @@ INSERT INTO "page_facebook" VALUES(1632,'2026-12-15T05:22:46','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1633,'2026-12-15T06:01:50','1443899325477551_122123267145544862');
 INSERT INTO "page_facebook" VALUES(1634,'2026-12-15T07:46:29','1443899325477551_122123293137544862');
 INSERT INTO "page_facebook" VALUES(1640,'2026-12-15T09:26:12','1443899325477551_122123336151544862');
+INSERT INTO "page_facebook" VALUES(1641,'2026-12-15T10:16:17','1443899325477551_122123364681544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49622,6 +49632,17 @@ INSERT INTO "posts" VALUES(1640,'📰 خبر | سبورت | مبابي يزفر 
 وأضحكت اللقطة كثيرًا من المتابعين على مواقع التواصل الاجتماعي.
 
 #مبابي #ريال_مدريد',NULL,'regroupé','2026-12-15T09:26:00','regroupé','2026-12-15T09:26:01');
+INSERT INTO "posts" VALUES(1641,'📰 خبر | آس | عقوبة مورينيو من نهائي 2013 سقطت بالتقادم
+
+مورينيو سيكون على خط التماس الخميس أمام ريال أفيلا في كأس الملك، لأول مرة منذ أكثر من 13 عامًا.
+
+العقوبة تعود إلى نهائي 17 مايو 2013 أمام أتلتيكو مدريد على برنابيو (1-2 بعد التمديد). في تلك الليلة طُرد رونالدو ومورينيو، وأُوقف المدرب مباراتين بسبب اعتراضه على التحكيم.
+
+بعد رحيله إلى تشيلسي ظل السؤال مطروحًا، لأن لائحة الاتحاد الإسباني تعلّق التقادم حين يغادر الشخص الكرة الإسبانية. لكن قانونًا أعلى منها يحدد مدة التقادم بثلاث سنوات، وبحسب مصادر في الاتحاد فالعقوبة سقطت منذ زمن بعيد.
+
+أفيلا من الدرجة الرابعة، وهو الذي أقصى خيتافي في الدور السابق.
+
+#مورينيو #ريال_مدريد',NULL,'regroupé','2026-12-15T10:16:12','regroupé','2026-12-15T10:16:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49921,6 +49942,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T09:35:34',0.08,1797337200,0.48,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:40:52',0.08,1797337200,0.48,1797688800,0.0379167);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:45:39',0.08,1797337200,0.48,1797688800,0.0384447);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:05:38',0.08,1797337200,0.48,1797688800,0.0348487);
+INSERT INTO "quota_claude" VALUES('2026-12-15T10:15:49',0.09,1797337200,0.48,1797688800,0.0350267);
+INSERT INTO "quota_claude" VALUES('2026-12-15T10:16:12',0.09,1797337200,0.48,1797688800,0.0679919);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54354,4 +54377,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/quesada-nos-hubiera-gustado-juga
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/ser-o-no-ser-periodista-he-ahi-la-cuestion/','SER o no SER periodista, he ahí la cuestión','2026-12-15T09:40:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sufrio-a-mourinho-durante-dos-anos-y-medio-madridistas-atentos-a-esto-que-apunta-herrera-f202612-v/','‘Sufrió’ a Mourinho durante dos años y medio: madridistas, atentos a esto que apunta Herrera','2026-12-15T09:45:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/gerard-lopez-los-jugadores-del-madrid-tienen-tendencia-a-tirarse-f202612-n/','Gerard López: “Los jugadores del Madrid tienen tendencia a tirarse”','2026-12-15T10:05:38');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-ontsnapt-ruim-dertien-jaar-na-dato-nog-aan-bekerschorsing','Mourinho ontsnapt ruim dertien jaar na dato nog aan bekerschorsing','2026-12-15T10:16:12');
 COMMIT;
