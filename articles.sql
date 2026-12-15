@@ -354,6 +354,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',7,122406,13642);
 INSERT INTO "appels_claude" VALUES('2026-12-15T16','sonnet',9,167952,8901);
 INSERT INTO "appels_claude" VALUES('2026-12-15T17','sonnet',5,105507,25190);
 INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',10,187688,12441);
+INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',2,40100,3314);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -384,9 +385,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',53,106,271834,480668,15486,2.10492740000000067e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',54,108,277141,490976,15553,2.14736410000000077e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',28,56,296443,357044,167734,3.13527229999999956e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',29,58,309260,368708,170981,3.21568399999999954e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17222,6 +17223,13 @@ INSERT INTO "articles" VALUES(1664,'2026-12-15T18:30:28','actus','ريال مد�
 كما أوقف التلفزيون الرسمي الصيني بثّ مباريات الليغا، ما قد يقلّص عائدات الرابطة التي وزّعت 1432 مليون يورو الموسم الماضي، نال منها ريال مدريد نحو 160 مليونًا.
 
 وبعد حراك دبلوماسي في آسيا من الدوحة إلى الصين، قرّب النادي المواقف وخفّض التوتر، وتقبّل الجانب الصيني تفسيراته. ويرى ريال مدريد الأزمة منتهية أو مخفّفة كثيرًا، بعدما صدرت بيانات اعتذار عن النادي ومبابي ثم الرابطة.','SERGIO RODRÍGUEZ C.','سيرخيو رودريغيث','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/15/real-madrid-viaja-china-cerrar-caso-mbappe.html','El Real Madrid viaja a China para cerrar el ''caso Mbappé''','info','["mbappe"]','','','','وفد ريال مدريد يلتقي شركات صينية ومسؤولين من بكين في هونغ كونغ، والنادي يعتبر أزمة مبابي منتهية أو شبه منتهية','[{"valeur": "10-15%", "libelle": "حصة الصين من مبيعات المنتجات الدولية"}, {"valeur": "1432 م€", "libelle": "ما وزّعته الليغا الموسم الماضي"}, {"valeur": "160 م€", "libelle": "حصة ريال مدريد من العائدات"}]','{"fr": "Le Real Madrid à Hong Kong pour tourner la page de l''affaire Mbappé avec la Chine", "en": "Real Madrid in Hong Kong to close the Mbappé row with China", "resume_fr": "Des représentants du Real Madrid ont rencontré à Hong Kong des entreprises chinoises et des représentants du gouvernement de Pékin après l''affaire Mbappé-Mao d''octobre. Selon Marca, les tensions sont retombées et le club juge la crise surmontée ou très atténuée.", "resume_en": "Real Madrid representatives met Chinese companies and Beijing government officials in Hong Kong after the October Mbappé-Mao row. According to Marca, tensions have eased and the club considers the crisis overcome or greatly reduced."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/15/6b21695fa757b.jpeg','[]');
+INSERT INTO "articles" VALUES(1665,'2026-12-15T19:00:00','actus','«قال لي كل ما أردت سماعه»: بيلينغهام يكشف كواليس علاقته بمورينيو','قبل كأس العالم، جلس بيلينغهام مع مورينيو وخرج بصورة واضحة عن مركزه وحدود حريته. لاعب الوسط الإنجليزي يقول إن مستواه يتحسن كثيرًا تحت قيادة مدربه.','قال جود بيلينغهام إن خوسيه مورينيو أعطاه قبل كأس العالم كل ما كان يريد سماعه، وذلك في مقابلة مع القناة الرسمية للكرة الذهبية نقلتها «تريفيلا».
+
+وأوضح لاعب الوسط الإنجليزي أنه تحدث مع المدرب البرتغالي قبل البطولة، فوجد وضوحًا في المركز الذي سيلعب فيه، وحرية كافية لتطوير كرته. وأضاف أنه نشأ وهو يرى في مورينيو مرجعًا في إنجلترا، ويتذكر حواراته ومؤتمراته الصحفية. في البداية كان منبهرًا به، أما اليوم فيعدّ التعلم منه وسماع حكاياته امتيازًا، ويشعر أن مستواه يتحسن كثيرًا معه.
+
+وكان بيلينغهام قد غادر برمنغهام سيتي إلى بوروسيا دورتموند وهو في السابعة عشرة، ثم انضم إلى ريال مدريد عام 2023 وارتدى القميص رقم 5 الذي ارتبط باسم زيدان. سجل 23 هدفًا وصنع 13 في موسمه الأول.
+
+وفي الموسم الحالي لعب 22 مباراة وسجل 8 أهداف وصنع 8، وفق الإحصاءات المنشورة مع المقال. ويصفه مورينيو منذ وصوله بأنه من أفضل لاعبي العالم.','Guilherme Calvano','غيليرمي كالفانو','Trivela','br','https://trivela.com.br/espanha/bellingham-mourinho-bastidores-relacao-disse-tudo-queria-ouvir/','‘Mourinho disse tudo o que eu queria ouvir’: Bellingham revela bastidores da relação com técnico','info','["bellingham", "mourinho"]','','','','قال بيلينغهام إن مورينيو أعطاه قبل كأس العالم كل ما أراد سماعه عن مركزه والحرية التي سينالها','[]','{"fr": "Bellingham sur Mourinho : « Il m''a dit tout ce que je voulais entendre »", "en": "Bellingham on Mourinho: \"He told me everything I wanted to hear\"", "resume_fr": "Dans un entretien à la chaîne officielle du Ballon d''Or, Bellingham raconte qu''avant la Coupe du monde, Mourinho lui a dit où il jouerait et quelle liberté il aurait. Il grandissait avec le Portugais comme référence en Angleterre, et estime que son jeu progresse beaucoup avec lui.", "resume_en": "In an interview with the official Ballon d''Or channel, Bellingham says that before the World Cup Mourinho told him where he would play and how much freedom he would have. He grew up looking up to the Portuguese coach in England and feels his game is improving a lot under him."}','https://trivela.com.br/thumbor/hHUPngE62XMnW3-XO57DxyoVIME=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F12%2Fbellingham-jose-mourinho-e1797353516527.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html','2026-12-15T06:01:16','{"cle": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "titre": "Vinicius marca el 75% de sus goles con Cucurella sobre el césped y el 25% con Carreras", "resume": "El ''7'' anotó su cuarto gol del curso ante Osasuna con el ''18'' en el campo tras varias titularidades del ex del Chelsea", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/vinicius-marca-75-sus-goles-con-cucurella-sobre-cesped-25-con-carreras_347988_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "El Real Madrid ha entrado en una gran dinámica con sus últimos encuentros, recuperando el ritmo que tuvo después del primer ''parón'' de selecciones, cuando llegó a sumar hasta 10 triunfos seguidos entre Liga y Champions League, y, con la goleada frente a Osasuna (5-0), hasta Vinicius Junior se ha sumado a la fiesta. El extremo se sacó un auténtico golazo para colocar el 4-0 ante los rojillos y alcanzar su cuarto tanto de la temporada y, además, desafiando las estadísticas. Vini firmó su primera diana de la campaña estando protegido en su carril por Álvaro Carreras, puesto que los otros tres anteriores los realizó acompañado de Marc Cucurella. Sin embargo, el catalán entró dentro de las rotaciones de José Mourinho y apostó por la titularidad del ex del Benfica, que cuajó un gran encuentro, aunque fue sustituido en el tramo final por Ferland Mendy, que debutó en este curso. De esta manera, Vinicius ha ''mojado'' con Cucurella mucho más que con Carreras, ya que los goles del brasileño con el primero suponen el 75% de los que lleva en este curso por sólo el 25% restante que registra con el canterano merengue. Lo que contradice el relato oficial de que Vini se siente más incómodo con Cucu que con Carreras. Con ambos mantiene una gran relación en el vestuario, por lo que ha podido saber Defensa Central. Estos datos reflejan que Vinicius, con Cucurella, tiene un perfil de lateral que favorece sus espacios y desmarques y su rendimiento puede ir a más, si bien Carreras ha jugado menos. De hecho, el internacional español sólo se ha perdido el duelo con Osasuna en este curso, habiendo participado en los 22 encuentros anteriores y atesorando 1.579 minutos. El gallego, en cambio, ha disputado 12 choques y suma 487''. Vinicius sale del pozo El gran trabajo de Vinicius contra Osasuna, sustituyendo a Yan Diomande al frente del costado izquierdo, se vio reflejado en el apoyo que le brindó el Santiago Bernabéu desde el primer momento. Con ocho regates, dos disparos y su gol (que ya son 12 ante los navarros, su ''víctima'' favorita) en la goleada, empezó a labrar su particular remontada y abandonar el pozo negro en el que ha estado durante las últimas semanas. El atacante se ve con confianza y eso siempre es bueno. Con este encuentro liguero, Vini ya ha llegado a los 1.346 minutos disputados en esta temporada, habiendo participado en 18 encuentros entre Liga y Copa de Europa. En total, el astro fluminense suma cuatro goles y tres asistencias. A excepción del partido de Champions con el Arsenal, Vinicius sólo se perdió cuatro partidos por su sanción en el campeonato doméstico.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/14/91/1/vinicius-junior-carreras-cucurella_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T06:00:00", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 2, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 0, "matiere": 2, "angle": 2, "actualite": 1, "debat": 0}, "sujet": "stats vinicius cucurella"}}');
@@ -19501,6 +19509,7 @@ INSERT INTO "decisions" VALUES(2147,'2026-12-15T18:15:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2148,'2026-12-15T18:35:46','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/real-madrid-viaja-china-cerrar-caso-mbappe.html','Marca','El Real Madrid viaja a China para cerrar el ''caso Mbappé''','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2149,'2026-12-15T18:55:45','WEEK_MODE','https://www.marca.com/radio/2026/12/15/vinicius-sombra-hazard-bale-jugador-renuncia-pasta.html','Marca','Vinicius, ante la sombra de Hazard y Bale: “Ningún jugador renuncia a pasta”','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11112');
 INSERT INTO "decisions" VALUES(2150,'2026-12-15T18:55:45','WEEK_MODE','https://as.com/videos/se-ha-viralizado-entre-los-madridistas-y-todos-hablan-de-trent-sorprende-a-muchos-f202612-v/','AS','Se ha viralizado entre los madridistas y todos hablan de Trent: sorprende a muchos','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte trop mince : course virale sans résultat ni détail, liste des participants incohérente (Cucurella cité deux fois)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2151,'2026-12-15T19:05:44','WEEK_MODE','https://trivela.com.br/espanha/bellingham-mourinho-bastidores-relacao-disse-tudo-queria-ouvir/','Trivela','‘Mourinho disse tudo o que eu queria ouvir’: Bellingham revela bastidores da relação com técnico','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19861,6 +19870,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T15:31:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T17:02:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T17:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T18:26:00');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T19:06:12');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -21081,6 +21091,7 @@ INSERT INTO "liens_x" VALUES('12700505','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12701326','https://x.com/ElMadridistAlaa/status/2132895973009719525','2026-12-15T17:50:02.315Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2183f193c5b5ab8e44bd0d','https://twitter.com/ElMadridistAlaa/status/2132902586902622454','2026-12-15T18:16:20');
 INSERT INTO "liens_x" VALUES('12702159','https://x.com/ElMadridistAlaa/status/2132906056548544516','2026-12-15T18:30:06.365Z');
+INSERT INTO "liens_x" VALUES('buffer:6b218fa2354c4ab9172a80af','https://twitter.com/ElMadridistAlaa/status/2132915141301699067','2026-12-15T19:06:12');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22189,6 +22200,7 @@ INSERT INTO "page_facebook" VALUES(1661,'2026-12-15T17:07:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1662,'2026-12-15T18:01:29','1443899325477551_122123475345544862');
 INSERT INTO "page_facebook" VALUES(1663,'2026-12-15T18:16:26','1443899325477551_122123478603544862');
 INSERT INTO "page_facebook" VALUES(1664,'2026-12-15T18:36:18','1443899325477551_122123485473544862');
+INSERT INTO "page_facebook" VALUES(1665,'2026-12-15T19:06:21','1443899325477551_122123494869544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50155,7 +50167,7 @@ INSERT INTO "posts" VALUES(1660,'🧠 قراءة | مانو دي خوان - آس
 
 بعد الفوز على أوساسونا سُئل مورينيو عن إمكانية رحيل تياغو، فأجاب: «عندي أربعة لاعبي وسط: تشواميني وكامافينغا وبرناردو وتياغو. أربعة». وفي نظر الكاتب هذا دليل جديد على أن مورينيو أدخل فالفيردي في قائمة الأظهرة. والنتيجة وضع غير مألوف: ستة أظهرة، ثلاثة يمنى وثلاثة يسرى.
 
-ويبقى السؤال عن دور أرنولد ودمفريز. الأول وصل بنحو 8 ملايين يورو مقابل المشاركة في كأس العالم للأندية، والثاني هذا الصيف بـ20 مليونًا، وكلاهما الآن في ظل فالفيردي، «الرقم 2» عند مورينيو.',NULL,'a_envoyer','2026-12-15T17:06:51',NULL,NULL);
+ويبقى السؤال عن دور أرنولد ودمفريز. الأول وصل بنحو 8 ملايين يورو مقابل المشاركة في كأس العالم للأندية، والثاني هذا الصيف بـ20 مليونًا، وكلاهما الآن في ظل فالفيردي، «الرقم 2» عند مورينيو.',NULL,'file','2026-12-15T17:06:51','12703007','2026-12-15T19:06:17');
 INSERT INTO "posts" VALUES(1661,'🔄 ميركاتو | ذي أوبجكتيف | هالاند يتفق مع ريال مدريد على حق مجاراة أي عرض
 
 مصادر مقرّبة من الملف تقول إن الاتفاق أُبرم مع اللاعب نفسه لا مع مانشستر سيتي، ويسري إذا غادر النرويجي النادي.
@@ -50201,6 +50213,17 @@ INSERT INTO "posts" VALUES(1664,'📰 خبر | ماركا | ريال مدريد 
 منذ ذلك الحين تحرّك النادي دبلوماسيًا في آسيا، من الدوحة إلى الصين، وقدّم تفسيرات تقبّلها الجانب الصيني. وكان النادي ومبابي ثم الرابطة قد أصدروا بيانات اعتذار، والآن انتقلت الكلمات المكتوبة إلى لقاء وجهًا لوجه في هونغ كونغ.
 
 #مبابي #ريال_مدريد',NULL,'regroupé','2026-12-15T18:36:14','regroupé','2026-12-15T18:36:14');
+INSERT INTO "posts" VALUES(1665,'🎤 مقابلة | الكرة الذهبية | بيلينغهام: «قال لي كل ما أردت سماعه»
+
+بيلينغهام يتحدث عن علاقته بمورينيو في مقابلة مع القناة الرسمية للكرة الذهبية، ويكشف ما دار بينهما قبل كأس العالم.
+
+يقول لاعب الوسط الإنجليزي: «تحدثت معه قبل كأس العالم، وقال لي كل ما أردت سماعه عن المركز الذي سألعب فيه والحرية التي سيمنحني إياها».
+
+ويضيف أنه نشأ وهو يرى في مورينيو مرجعًا في إنجلترا، ويتذكر مقابلاته ومؤتمراته الصحفية. في البداية كان منبهرًا، أما اليوم فيرى أن التعلم منه وسماع حكاياته امتياز، ويقول: «أشعر أن مستواي يتحسن كثيرًا معه».
+
+وهذا الموسم لعب بيلينغهام 22 مباراة وسجل 8 أهداف وصنع 8.
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-15T19:06:08','buffer:6b218fa2354c4ab9172a80af','2026-12-15T19:06:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50552,6 +50575,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T18:35:46',0.12,1797374400,0.51,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:36:14',0.13,1797374400,0.51,1797688800,8.62416999999999905e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:55:45',0.14,1797374400,0.51,1797688800,0.0477547);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:55:51',0.14,1797374400,0.51,1797688800,0.0460317);
+INSERT INTO "quota_claude" VALUES('2026-12-15T19:05:44',0.15,1797374400,0.51,1797688800,0.0424367);
+INSERT INTO "quota_claude" VALUES('2026-12-15T19:06:08',0.15,1797374400,0.51,1797688800,0.0804117);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55036,4 +55061,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/real-madrid-viaja-china-cerrar-caso-mbappe.html','El Real Madrid viaja a China para cerrar el ''caso Mbappé''','2026-12-15T18:36:14');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/vinicius-sombra-hazard-bale-jugador-renuncia-pasta.html','Vinicius, ante la sombra de Hazard y Bale: “Ningún jugador renuncia a pasta”','2026-12-15T18:55:45');
 INSERT INTO "vus" VALUES('https://as.com/videos/se-ha-viralizado-entre-los-madridistas-y-todos-hablan-de-trent-sorprende-a-muchos-f202612-v/','Se ha viralizado entre los madridistas y todos hablan de Trent: sorprende a muchos','2026-12-15T18:55:51');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/bellingham-mourinho-bastidores-relacao-disse-tudo-queria-ouvir/','‘Mourinho disse tudo o que eu queria ouvir’: Bellingham revela bastidores da relação com técnico','2026-12-15T19:06:08');
 COMMIT;
