@@ -343,7 +343,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T04','sonnet',1,12513,437);
 INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',5,84082,27124);
 INSERT INTO "appels_claude" VALUES('2026-12-15T06','sonnet',3,47865,4055);
 INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
-INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',3,52752,22960);
+INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',4,66318,23027);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -374,7 +374,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',10,20,43633,87032,3814,3.90671299999999943e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',11,22,48940,95289,3881,4.24903999999999948e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',6,12,52272,82783,55451,0.8908932);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19276,6 +19276,7 @@ INSERT INTO "decisions" VALUES(2080,'2026-12-15T07:45:48','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2081,'2026-12-15T08:01:18','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/brahim-afronta-copa-rey-haber-jugado-315-minutos-con-mourinho-sumar-solo-tres-titularidades_347993_102.html','Defensa Central','Brahim afronta la Copa del Rey tras haber jugado 315 minutos con Mourinho y sumar solo tres titularidades','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'copa del rey','02121');
 INSERT INTO "decisions" VALUES(2082,'2026-12-15T08:01:18','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-bernardo-silva-nueve-jugadores-madrid-ya-han-marcado-en-liga-champions-esta-temporada_347992_102.html','Defensa Central','De Mbappé a Bernardo Silva: nueve jugadores del Madrid ya han marcado en Liga y Champions esta temporada','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'apport des remplaçants','02110');
 INSERT INTO "decisions" VALUES(2083,'2026-12-15T08:10:53','WEEK_MODE','https://defensacentral.com/actualidad/thiago-pitarch-carlos-espi-son-2-unicos-jugadores-no-han-sido-titulares-con-mourinho-hasta-ahora_347994_102.html','Defensa Central','Thiago Pitarch y Carlos Espí son los 2 únicos jugadores que no han sido titulares con Mourinho hasta ahora','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'apport des remplaçants','01111');
+INSERT INTO "decisions" VALUES(2084,'2026-12-15T08:15:51','WEEK_MODE','https://as.com/futbol/copa_del_rey/mourinho-esquiva-la-sancion-f202612-n/','AS','Mourinho esquiva la sanción','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49862,6 +49863,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T07:46:18',0.01,1797337200,0.48,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:01:18',0.02,1797337200,0.48,1797688800,0.0380447);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:03:41',0.02,1797337200,0.48,1797688800,0.2744279);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:10:53',0.04,1797337200,0.48,1797688800,0.0370467);
+INSERT INTO "quota_claude" VALUES('2026-12-15T08:15:51',0.05,1797337200,0.48,1797688800,3.42327000000000047e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54279,4 +54281,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/brahim-afronta-copa-rey-haber-jugado-315-minutos-con-mourinho-sumar-solo-tres-titularidades_347993_102.html','Brahim afronta la Copa del Rey tras haber jugado 315 minutos con Mourinho y sumar solo tres titularidades','2026-12-15T08:01:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-bernardo-silva-nueve-jugadores-madrid-ya-han-marcado-en-liga-champions-esta-temporada_347992_102.html','De Mbappé a Bernardo Silva: nueve jugadores del Madrid ya han marcado en Liga y Champions esta temporada','2026-12-15T08:01:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thiago-pitarch-carlos-espi-son-2-unicos-jugadores-no-han-sido-titulares-con-mourinho-hasta-ahora_347994_102.html','Thiago Pitarch y Carlos Espí son los 2 únicos jugadores que no han sido titulares con Mourinho hasta ahora','2026-12-15T08:10:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/mourinho-esquiva-la-sancion-f202612-n/','Mourinho esquiva la sanción','2026-12-15T08:15:51');
 COMMIT;
