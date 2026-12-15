@@ -1,31 +1,5 @@
 [
  {
-  "match": "Athletic Club vs Real Madrid",
-  "debut": "2026-12-06T15:15:00",
-  "heure_fixee": true,
-  "competition": "La Liga",
-  "journee": "15",
-  "tour": null,
-  "stade": "San Mamés",
-  "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/athletic_a/",
-   "Marca": "https://e00-marca.uecdn.es/rss/futbol/athletic.xml"
-  }
- },
- {
-  "match": "Arsenal vs Real Madrid",
-  "debut": "2026-12-09T20:00:00",
-  "heure_fixee": true,
-  "competition": "Champions League",
-  "journee": "6",
-  "tour": null,
-  "stade": "Emirates Stadium",
-  "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/arsenal_fc_a/",
-   "Marca": "https://e00-marca.uecdn.es/rss/futbol/arsenal.xml"
-  }
- },
- {
   "match": "Real Madrid vs Osasuna",
   "debut": "2026-12-13T20:00:00",
   "heure_fixee": true,
@@ -46,9 +20,7 @@
   "journee": null,
   "tour": "Dieciseisavos de final",
   "stade": "Estadio Municipal Adolfo Suárez",
-  "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/real_avila_cf_a/"
-  }
+  "flux": {}
  },
  {
   "match": "Deportivo de A Coruña vs Real Madrid",
@@ -74,6 +46,31 @@
   "flux": {
    "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/getafe_cf_a/",
    "Marca": "https://e00-marca.uecdn.es/rss/futbol/getafe.xml"
+  }
+ },
+ {
+  "match": "Real Madrid vs Levante",
+  "debut": "2027-01-10T00:00:00",
+  "heure_fixee": false,
+  "competition": "La Liga",
+  "journee": "19",
+  "tour": null,
+  "stade": "Estadio Santiago Bernabéu",
+  "flux": {
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/levante.xml"
+  }
+ },
+ {
+  "match": "Málaga vs Real Madrid",
+  "debut": "2027-01-17T00:00:00",
+  "heure_fixee": false,
+  "competition": "La Liga",
+  "journee": "20",
+  "tour": null,
+  "stade": "Estadio La Rosaleda",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/malaga_cf_a/",
+   "Marca": "https://e00-marca.uecdn.es/rss/futbol/malaga.xml"
   }
  }
 ]
