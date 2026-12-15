@@ -342,7 +342,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T02','sonnet',1,10722,84);
 INSERT INTO "appels_claude" VALUES('2026-12-15T04','sonnet',1,12513,437);
 INSERT INTO "appels_claude" VALUES('2026-12-15T05','sonnet',5,84082,27124);
 INSERT INTO "appels_claude" VALUES('2026-12-15T06','sonnet',3,47865,4055);
-INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',2,26311,388);
+INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -373,9 +373,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',7,14,27712,62944,2689,2.8146519999999997e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',8,16,33019,70809,2901,3.15579899999999968e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',4,8,38875,49282,29668,4.97711500000000028e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',5,10,39533,69613,33404,0.6164653);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17048,6 +17048,11 @@ INSERT INTO "articles" VALUES(1633,'2026-12-15T06:00:00','actus','لونين ي�
 وأبلغ مورينيو الحارسين أن الخطة المبدئية تجعل لونين الحارس الأول في الكأس. لكنه، بحسب الصحيفة، لم يضمن له اللعب حتى نهائي محتمل، بل وعده بالتواجد في أفيلا والأدوار التالية فقط. ولا يريد المدرب أن يخلف كلمته إذا التقى برشلونة في نصف النهائي واضطر إلى إشراك كورتوا. ولونين اختيار مضمون، فقد خاض الكلاسيكو الأول في كامب نو (1-2) وكان حاسمًا في الفوز، بينما غاب كورتوا بسبب الإنفلونزا.
 
 ومن المتوقع أن يريح مورينيو مبابي وفالفيردي وبيلينغهام، وأن تأخذ «الوحدة B» فرصتها أمام أفيلا، الذي يلعب في «سيغوندا فيديراسيون» وأقصى خيتافي من الكأس. ومن المرشحين للمشاركة إبراهيم دياز وديوماندي وتياغو بيتارش وإسبي. وفي مباراة ديبورتيفو لاكورونيا الأحد 20 ديسمبر، يعود كورتوا، الذي جدد عقده حتى 2028، إلى مرماه.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/mourinho-apuesta-por-lunin-como-portero-titular-madrid-en-copa-rey_347987_102.html','Mourinho apuesta por Lunin como portero titular del Madrid en la Copa del Rey','info','["lunin", "courtois", "mourinho"]','','','','مورينيو يختار لونين حارسًا أساسيًا أمام أفيلا في الكأس دون أن يضمن له اللعب حتى النهائي','[]','{"fr": "Lunin sera dans les buts du Real Madrid à Ávila en Coupe du Roi", "en": "Lunin to start in goal for Real Madrid at Ávila in the Copa del Rey", "resume_fr": "Selon Defensa Central, Mourinho aligne Lunin à la place de Courtois en Coupe du Roi contre le Real Ávila, le 17 décembre. Il ne lui a pas garanti de jouer jusqu''à une éventuelle finale. Courtois reviendra contre La Corogne le 20 décembre.", "resume_en": "According to Defensa Central, Mourinho will start Lunin ahead of Courtois in the Copa del Rey against Real Ávila on 17 December. He has not guaranteed him a place all the way to a possible final. Courtois returns against Deportivo La Coruña on 20 December."}','https://defensacentral.com/uploads/s1/52/14/88/6/andryi-lunin-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1634,'2026-12-15T07:40:22','actus','أرسنال قد يدفع 108 ملايين جنيه لضم فينيسيوس الصيف المقبل','محلّل بريطاني يتحدث عن «طلاق ودّي» بين البرازيلي والنادي الملكي، ويضع أرسنال في مقدمة الأسماء المحتملة. التوقيت هو ما لم يُحسم بعد، بحسب رأيه.','قال الخبير في الكرة الأوروبية أندي براسيل لإذاعة «توك سبورت» البريطانية إن فينيسيوس وريال مدريد يسيران نحو انفصال ودّي، وربما في الميركاتو الصيفي المقبل، وإن أرسنال قد يدفع بين 100 و108 ملايين جنيه إسترليني (نحو 730 إلى 790 مليون ريال برازيلي) لضم اللاعب. ونقلت الخبر شبكة «غلوبو إسبورتي» البرازيلية. وهو تقدير شخصي من محلّل، لا خبر مؤكد من أي من الطرفين.
+
+وفي برنامجه على الإذاعة، قال براسيل إن المسألة «مسألة وقت فقط». وكان أرسنال قد أبدى اهتمامًا بالجناح البرازيلي في الميركاتو الأخير، وقد يعود إلى المحاولة، لكن براسيل يتوقع دخول أندية أخرى على الخط.
+
+ويشير التقرير إلى أن فينيسيوس سجّل أربعة أهداف وصنع ثلاثة في 18 مباراة هذا الموسم. وفي نظر براسيل، غيّر وصول مبابي الأجواء داخل الفريق، فشعر البرازيلي بتقدير أقل. ويرى أيضًا أن هناك ندمًا لدى الطرفين على تجديد العقد الذي وقّعه اللاعب قبل أقل من ستة أشهر.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/arsenal-pode-pagar-quase-r-800-milhoes-por-vini-jr-diz-radio-inglesa.ghtml','Arsenal pode pagar quase R$ 800 milhões por Vini Jr., diz rádio inglesa','info','["vinicius", "mbappe"]','','','','يرى الخبير أندي براسيل أن أرسنال قد يدفع بين 100 و108 ملايين جنيه لضم فينيسيوس في الصيف.','[{"valeur": "100-108 م£", "libelle": "السعر المحتمل لفينيسيوس"}, {"valeur": "4", "libelle": "أهداف في 18 مباراة"}, {"valeur": "3", "libelle": "تمريرات حاسمة هذا الموسم"}]','{"fr": "Arsenal pourrait payer jusqu''à 108 millions de livres pour Vinicius", "en": "Arsenal could pay up to £108m for Vinicius", "resume_fr": "Sur talkSPORT, l''analyste Andy Brassell estime que Vinicius et le Real Madrid vont vers une séparation à l''amiable, peut-être l''été prochain. Arsenal pourrait payer 100 à 108 millions de livres. Il s''agit d''une analyse, pas d''une information confirmée.", "resume_en": "On talkSPORT, analyst Andy Brassell says Vinicius and Real Madrid are heading for an amicable split, possibly next summer. Arsenal could pay £100-108m. This is an analyst''s view, not a confirmed report."}','https://s2-ge.glbimg.com/Gya7nC0HY3xj7bgyZRZrjl05tC4=/2061x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/Q/RAgnF5RNygnGNt1Awl7g/2026-10-21t185104z-931691367-up1emal1gd3w8-rtrmadp-3-soccer-champions-rma-rbl.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html','2026-12-15T05:20:55','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html", "titre": "Mourinho y la frase de Rodney Marsh", "resume": "''Al otro lado del espejo'', una opinión de Alfredo Relaño  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/15/mourinho-frase-rodney-marsh.html", "auteur": "Alfredo Relaño", "texte_flux": "''Al otro lado del espejo'', una opinión de Alfredo Relaño  Leer", "rubriques": ["Real Madrid", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/15/17973115770924.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T05:13:02", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "discours unique mourinho"}}');
@@ -19242,6 +19247,7 @@ INSERT INTO "decisions" VALUES(2076,'2026-12-15T06:40:55','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2077,'2026-12-15T07:01:29','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-supera-registros-zil-21-anos-participa-en-gol-cada-94-minutos-frente-113-aleman_347991_102.html','Defensa Central','Arda Güler supera los registros de Özil a los 21 años: participa en un gol cada 94 minutos frente a los 113 del alemán','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12211');
 INSERT INTO "decisions" VALUES(2078,'2026-12-15T07:25:42','WEEK_MODE','https://www.marca.com/radio/2026/12/15/roberto-gomez-final-mundial-juegue-bernabeu-cuestion.html','Marca','Roberto Gómez: "Que la final del Mundial se juegue en el Bernabéu es una cuestión de Estado"','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'finale mondial bernabéu','21211');
 INSERT INTO "decisions" VALUES(2079,'2026-12-15T07:25:42','WEEK_MODE','https://www.footmercato.net/a8072161357951826221-real-madrid-kylian-mbappe-a-remporte-un-nouveau-trophee','Foot Mercato','Real Madrid : Kylian Mbappé a remporté un nouveau trophée',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2080,'2026-12-15T07:45:48','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/arsenal-pode-pagar-quase-r-800-milhoes-por-vini-jr-diz-radio-inglesa.ghtml','ge.globo','Arsenal pode pagar quase R$ 800 milhões por Vini Jr., diz rádio inglesa','info',2,1,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20781,6 +20787,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b207569f00666398b922fe4','https://twitter.
 INSERT INTO "liens_x" VALUES('12684543','https://x.com/ElMadridistAlaa/status/2132703454225477881','2026-12-15T05:05:02.212Z');
 INSERT INTO "liens_x" VALUES('buffer:6b20d7c780293ebbbd3aa822','https://twitter.com/ElMadridistAlaa/status/2132717727575863714','2026-12-15T06:01:45');
 INSERT INTO "liens_x" VALUES('12685421','https://x.com/ElMadridistAlaa/status/2132716035350606295','2026-12-15T05:55:01.786Z');
+INSERT INTO "liens_x" VALUES('buffer:6b20f04c80293ebbbd4252bb','https://twitter.com/ElMadridistAlaa/status/2132744056090374225','2026-12-15T07:46:22');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -21872,6 +21879,7 @@ INSERT INTO "page_facebook" VALUES(1627,'2026-12-14T21:36:11','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1631,'2026-12-15T05:22:35','1443899325477551_122123257635544862');
 INSERT INTO "page_facebook" VALUES(1632,'2026-12-15T05:22:46','1443899325477551_122123257785544862');
 INSERT INTO "page_facebook" VALUES(1633,'2026-12-15T06:01:50','1443899325477551_122123267145544862');
+INSERT INTO "page_facebook" VALUES(1634,'2026-12-15T07:46:29','1443899325477551_122123293137544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -49451,6 +49459,18 @@ INSERT INTO "posts" VALUES(1633,'📰 خبر | ديفينسا سنترال | ل�
 وكان لونين قد خاض الكلاسيكو الأول في كامب نو (1-2) وكان حاسمًا، بينما غاب كورتوا بسبب الإنفلونزا. ويعود كورتوا أمام ديبورتيفو لاكورونيا الأحد 20 ديسمبر.
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-15T06:01:41','buffer:6b20d7c780293ebbbd3aa822','2026-12-15T06:01:45');
+INSERT INTO "posts" VALUES(1634,'🔄 ميركاتو | توك سبورت | أرسنال قد يدفع 108 ملايين جنيه لضم فينيسيوس
+🔴 شائعة
+
+الخبير أندي براسيل يرى أن فينيسيوس وريال مدريد يتجهان إلى «طلاق ودّي»، وربما في الصيف المقبل.
+
+يقدّر المبلغ بين 100 و108 ملايين جنيه إسترليني، وقد يعود أرسنال إلى المحاولة بعد اهتمامه باللاعب في الميركاتو الأخير، فيما يتوقع براسيل دخول أندية أخرى على الخط.
+
+يقول براسيل إن المسألة «مسألة وقت فقط». وفي نظره، غيّر وصول مبابي الأجواء داخل الفريق فشعر البرازيلي بتقدير أقل، كما يرى ندمًا لدى الطرفين على تجديد العقد قبل أقل من ستة أشهر.
+
+سجّل فينيسيوس أربعة أهداف وصنع ثلاثة في 18 مباراة هذا الموسم.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-15T07:46:18','buffer:6b20f04c80293ebbbd4252bb','2026-12-15T07:46:22');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -49732,6 +49752,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T06:01:41',0.23,1797319200,0.48,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T06:40:55',0.23,1797319200,0.48,1797688800,0.0358307);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:01:29',0.23,1797319200,0.48,1797688800,0.0326347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:25:42',0.0,1797337200,0.48,1797688800,0.0350867);
+INSERT INTO "quota_claude" VALUES('2026-12-15T07:45:48',0.0,1797337200,0.48,1797688800,3.41147000000000047e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T07:46:18',0.01,1797337200,0.48,1797688800,1.18753799999999992e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54145,4 +54167,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/david-sanchez-a
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-supera-registros-zil-21-anos-participa-en-gol-cada-94-minutos-frente-113-aleman_347991_102.html','Arda Güler supera los registros de Özil a los 21 años: participa en un gol cada 94 minutos frente a los 113 del alemán','2026-12-15T07:01:29');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/roberto-gomez-final-mundial-juegue-bernabeu-cuestion.html','Roberto Gómez: "Que la final del Mundial se juegue en el Bernabéu es una cuestión de Estado"','2026-12-15T07:25:42');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8072161357951826221-real-madrid-kylian-mbappe-a-remporte-un-nouveau-trophee','Real Madrid : Kylian Mbappé a remporté un nouveau trophée','2026-12-15T07:25:42');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/15/arsenal-pode-pagar-quase-r-800-milhoes-por-vini-jr-diz-radio-inglesa.ghtml','Arsenal pode pagar quase R$ 800 milhões por Vini Jr., diz rádio inglesa','2026-12-15T07:46:18');
 COMMIT;
