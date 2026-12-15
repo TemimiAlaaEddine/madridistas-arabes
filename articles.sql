@@ -350,7 +350,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',6,106870,25607);
 INSERT INTO "appels_claude" VALUES('2026-12-15T12','sonnet',4,64220,734);
 INSERT INTO "appels_claude" VALUES('2026-12-15T13','sonnet',2,28355,359);
 INSERT INTO "appels_claude" VALUES('2026-12-15T14','sonnet',4,78180,24670);
-INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',2,38376,5969);
+INSERT INTO "appels_claude" VALUES('2026-12-15T15','sonnet',3,53133,5973);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -381,7 +381,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',36,72,181615,312206,11290,1.3800295);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',37,74,186922,321654,11294,1.4183962);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',16,32,155500,211549,117725,2.03906);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19398,6 +19398,7 @@ INSERT INTO "decisions" VALUES(2118,'2026-12-15T15:01:09','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2119,'2026-12-15T15:01:09','WEEK_MODE','https://defensacentral.com/actualidad/55-entradas-42-intercepciones-schlotterbeck-supera-bastoni-en-defensa-pero-italiano-es-mejor-con-pelota_348013_102.html','Defensa Central','55 entradas y 42 intercepciones: Schlotterbeck supera a Bastoni en defensa, pero el italiano es mejor con la pelota','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'cibles défenseur central','12111');
 INSERT INTO "decisions" VALUES(2120,'2026-12-15T15:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/olise-es-unico-jugador-europa-supera-arda-guler-en-pases-clave-esta-temporada_348009_102.html','Defensa Central','Olise es el único jugador de Europa que supera a Arda Güler en pases clave esta temporada','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'olise au real','12111');
 INSERT INTO "decisions" VALUES(2121,'2026-12-15T15:01:09','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-protege-su-gran-joya-pedro-martinez-descarta-acelerar-salto-mer-kutluay_348022_102.html','Defensa Central','El Real Madrid protege a su gran joya: Pedro Martínez descarta acelerar el salto de Ömer Kutluay',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2122,'2026-12-15T15:10:41','WEEK_MODE','https://trivela.com.br/mundo/lei-bosman-31-anos-transformou-carreiras-cafu-mbappe-craques/','Trivela','Lei Bosman completa 31 anos e transformou carreiras de Cafu, Rivaldo, Mbappé e outros craques',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50240,6 +50241,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T14:16:04',0.05,1797356400,0.49,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:16:33',0.06,1797356400,0.49,1797688800,0.0849379);
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:01:09',0.07,1797356400,0.49,1797688800,0.0459547);
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:01:49',0.07,1797356400,0.49,1797688800,0.0968519);
+INSERT INTO "quota_claude" VALUES('2026-12-15T15:10:41',0.08,1797356400,0.49,1797688800,0.0383667);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54695,4 +54697,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/55-entradas-42-i
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/olise-es-unico-jugador-europa-supera-arda-guler-en-pases-clave-esta-temporada_348009_102.html','Olise es el único jugador de Europa que supera a Arda Güler en pases clave esta temporada','2026-12-15T15:01:09');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-protege-su-gran-joya-pedro-martinez-descarta-acelerar-salto-mer-kutluay_348022_102.html','El Real Madrid protege a su gran joya: Pedro Martínez descarta acelerar el salto de Ömer Kutluay','2026-12-15T15:01:09');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/trabajaremos-tema-penaltis-da-casualidad.html','"Trabajaremos el tema de los penaltis por si se da la casualidad..."','2026-12-15T15:01:49');
+INSERT INTO "vus" VALUES('https://trivela.com.br/mundo/lei-bosman-31-anos-transformou-carreiras-cafu-mbappe-craques/','Lei Bosman completa 31 anos e transformou carreiras de Cafu, Rivaldo, Mbappé e outros craques','2026-12-15T15:10:41');
 COMMIT;
