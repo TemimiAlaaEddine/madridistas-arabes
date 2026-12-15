@@ -230,5 +230,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-15",
+  "ordre": [
+   {
+    "lien": "https://www.lagalerna.com/el-gen-moncayola/",
+    "journal": "La Galerna",
+    "titre": "El gen Moncayola",
+    "score": 7,
+    "grille": "21112",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/arda-guler-supera-registros-zil-21-anos-participa-en-gol-cada-94-minutos-frente-113-aleman_347991_102.html",
+    "journal": "Defensa Central",
+    "titre": "Arda Güler supera los registros de Özil a los 21 años: participa en un gol cada 94 minutos frente a los 113 del alemán",
+    "score": 7,
+    "grille": "12211",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.marca.com/radio/2026/12/15/penalti-mbappe-sigue-incendiando-debate-penaltitos-carvajal-nunca-le-pitaron.html",
+    "journal": "Marca",
+    "titre": "El penalti a Mbappé sigue incendiando el debate: “Es uno de esos penaltitos que a Carvajal nunca le pitaron”",
+    "score": 7,
+    "grille": "11122",
+    "publiee": false
+   }
+  ]
  }
 ]
