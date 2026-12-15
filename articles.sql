@@ -19849,6 +19849,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T14:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T15:31:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T17:02:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T17:45:41');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T18:26:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50124,7 +50125,7 @@ INSERT INTO "posts" VALUES(1659,'🔥 نقاش | دافيد برنابيو - ر�
 
 وذكّرها بالآمال التي صاحبت وصول مبابي إلى برنابيو: «عامان بلا ألقاب مع مبابي، وكنتم ستلتهمون العالم، وها أنتم في القاع».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-15T17:02:56',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-15T17:02:56','12702159','2026-12-15T18:26:05');
 INSERT INTO "posts" VALUES(1660,'🧠 قراءة | مانو دي خوان - آس | فالفيردي لم يعد لاعب وسط عند مورينيو
 
 بدأ ظهيرًا أيمن في ثمانية من آخر تسع مباريات في الليغا، وفي ثلاث من آخر أربع في دوري الأبطال. والمباراة الوحيدة التي لم يلعبها غاب فيها عن الفريق.
