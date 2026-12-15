@@ -357,6 +357,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T18','sonnet',10,187688,12441);
 INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',5,87119,3707);
 INSERT INTO "appels_claude" VALUES('2026-12-15T20','sonnet',2,42063,9163);
 INSERT INTO "appels_claude" VALUES('2026-12-15T21','sonnet',2,31878,482);
+INSERT INTO "appels_claude" VALUES('2026-12-15T22','sonnet',1,15952,61);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -387,7 +388,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',60,120,308983,553981,16432,2.41138230000000053e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',61,122,314290,564624,16493,2.45509900000000058e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',30,60,322077,381990,180140,3.36168769999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19533,6 +19534,7 @@ INSERT INTO "decisions" VALUES(2154,'2026-12-15T19:35:44','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(2155,'2026-12-15T20:30:53','WEEK_MODE','https://www.footmercato.net/a305939200931448338-la-video-osee-de-zlatan-ibrahimovic-qui-secoue-les-reseaux-sociaux','Foot Mercato','La vidéo osée de Zlatan Ibrahimovic qui secoue les réseaux sociaux',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2156,'2026-12-15T21:15:44','WEEK_MODE','https://cadenaser.com/andalucia/2026/12/15/el-unicaja-gana-con-dos-tiros-libres-de-kendrick-perry-al-final-a-un-combativo-pallacanestro-reggiana-73-74-ser-malaga/','Cadena SER','El Unicaja gana con dos tiros libres de Kendrick Perry al final a un combativo Pallacanestro Reggiana (73-74)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2157,'2026-12-15T21:36:01','WEEK_MODE','https://www.marca.com/radio/2026/12/15/penalti-mbappe-sigue-incendiando-debate-penaltitos-carvajal-nunca-le-pitaron.html','Marca','El penalti a Mbappé sigue incendiando el debate: “Es uno de esos penaltitos que a Carvajal nunca le pitaron”','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage du madrid','11122');
+INSERT INTO "decisions" VALUES(2158,'2026-12-15T22:20:45','WEEK_MODE','https://www.footmercato.net/a1070407522989946793-des-representants-du-real-madrid-se-sont-rendus-en-chine','Foot Mercato','Des représentants du Real Madrid se sont rendus en Chine',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50669,6 +50671,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T20:02:13',0.16,1797374400,0.52,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:30:53',0.18,1797374400,0.52,1797688800,4.31866999999999945e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:15:44',0.18,1797374400,0.52,1797688800,0.0431347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:36:01',0.18,1797374400,0.52,1797688800,4.77946999999999955e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T22:20:45',0.19,1797374400,0.52,1797688800,0.0437167);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55162,4 +55165,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/15/la-sd-huesca-p
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a305939200931448338-la-video-osee-de-zlatan-ibrahimovic-qui-secoue-les-reseaux-sociaux','La vidéo osée de Zlatan Ibrahimovic qui secoue les réseaux sociaux','2026-12-15T20:30:53');
 INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/15/el-unicaja-gana-con-dos-tiros-libres-de-kendrick-perry-al-final-a-un-combativo-pallacanestro-reggiana-73-74-ser-malaga/','El Unicaja gana con dos tiros libres de Kendrick Perry al final a un combativo Pallacanestro Reggiana (73-74)','2026-12-15T21:15:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/penalti-mbappe-sigue-incendiando-debate-penaltitos-carvajal-nunca-le-pitaron.html','El penalti a Mbappé sigue incendiando el debate: “Es uno de esos penaltitos que a Carvajal nunca le pitaron”','2026-12-15T21:36:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1070407522989946793-des-representants-du-real-madrid-se-sont-rendus-en-chine','Des représentants du Real Madrid se sont rendus en Chine','2026-12-15T22:20:45');
 COMMIT;
