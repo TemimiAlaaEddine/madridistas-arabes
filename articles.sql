@@ -345,6 +345,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T06','sonnet',3,47865,4055);
 INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
 INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',10,153907,6375);
+INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',1,13705,73);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -375,7 +376,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',20,40,96703,170978,7158,0.7652423);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',21,42,102010,179374,7231,0.800091);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',8,16,65669,113405,58652,1.0467389);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19305,6 +19306,7 @@ INSERT INTO "decisions" VALUES(2095,'2026-12-15T09:25:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2096,'2026-12-15T09:35:34','WEEK_MODE','https://as.com/futbol/quesada-nos-hubiera-gustado-jugar-antes-el-sabado-y-no-haber-llegado-a-las-4-de-la-manana-f202612-n/','AS','Quesada: “Nos hubiera gustado jugar antes el sábado y no haber llegado a las 4 de la mañana”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2097,'2026-12-15T09:40:52','WEEK_MODE','https://www.lagalerna.com/ser-o-no-ser-periodista-he-ahi-la-cuestion/','La Galerna','SER o no SER periodista, he ahí la cuestión','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'affaire negreira','21212');
 INSERT INTO "decisions" VALUES(2098,'2026-12-15T09:45:39','WEEK_MODE','https://as.com/futbol/videos/sufrio-a-mourinho-durante-dos-anos-y-medio-madridistas-atentos-a-esto-que-apunta-herrera-f202612-v/','AS','‘Sufrió’ a Mourinho durante dos años y medio: madridistas, atentos a esto que apunta Herrera','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2099,'2026-12-15T10:05:38','WEEK_MODE','https://as.com/futbol/gerard-lopez-los-jugadores-del-madrid-tienen-tendencia-a-tirarse-f202612-n/','AS','Gerard López: “Los jugadores del Madrid tienen tendencia a tirarse”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49917,6 +49919,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T09:26:00',0.07,1797337200,0.48,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:35:34',0.08,1797337200,0.48,1797688800,0.0353847);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:40:52',0.08,1797337200,0.48,1797688800,0.0379167);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:45:39',0.08,1797337200,0.48,1797688800,0.0384447);
+INSERT INTO "quota_claude" VALUES('2026-12-15T10:05:38',0.08,1797337200,0.48,1797688800,0.0348487);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54349,4 +54352,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6428211252851963273-lagac
 INSERT INTO "vus" VALUES('https://as.com/futbol/quesada-nos-hubiera-gustado-jugar-antes-el-sabado-y-no-haber-llegado-a-las-4-de-la-manana-f202612-n/','Quesada: “Nos hubiera gustado jugar antes el sábado y no haber llegado a las 4 de la mañana”','2026-12-15T09:35:34');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/ser-o-no-ser-periodista-he-ahi-la-cuestion/','SER o no SER periodista, he ahí la cuestión','2026-12-15T09:40:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sufrio-a-mourinho-durante-dos-anos-y-medio-madridistas-atentos-a-esto-que-apunta-herrera-f202612-v/','‘Sufrió’ a Mourinho durante dos años y medio: madridistas, atentos a esto que apunta Herrera','2026-12-15T09:45:40');
+INSERT INTO "vus" VALUES('https://as.com/futbol/gerard-lopez-los-jugadores-del-madrid-tienen-tendencia-a-tirarse-f202612-n/','Gerard López: “Los jugadores del Madrid tienen tendencia a tirarse”','2026-12-15T10:05:38');
 COMMIT;
