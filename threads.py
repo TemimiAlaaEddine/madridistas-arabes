@@ -933,16 +933,20 @@ def publier_buffer(texte, images=()):
              "assets": [{"image": {"url": u}} for u in images]}
     try:
         r = buffer_api(CREER_BUFFER, {"i": corps})["createPost"]
+        if "post" not in r:
+            raise ValueError(r.get("message") or "post refusé par Buffer")
+        if r["post"]["status"] == "error":  # Buffer relance seul (15 déc. : publié 2 s après, puis doublon par Typefully)
+            raise BufferIncertain("Buffer : publication en erreur")
+        return r["post"]
     except BufferIncertain:
-        post = deja_sur_buffer(texte)  # parti malgré la coupure : pas de doublon par Typefully
+        time.sleep(ATTENTE_BUFFER_INCERTAIN)  # le post peut paraître après la réponse
+        post = deja_sur_buffer(texte)  # parti malgré tout : pas de doublon par Typefully
         if post:
             return post
         raise
-    if "post" not in r:
-        raise ValueError(r.get("message") or "post refusé par Buffer")
-    if r["post"]["status"] == "error":
-        raise ValueError("Buffer : publication en erreur")
-    return r["post"]
+
+
+ATTENTE_BUFFER_INCERTAIN = 20  # secondes ; relance de Buffer vue 2 s après l'erreur (15 déc.), 10x de marge
 
 
 def reste_buffer(con=None):

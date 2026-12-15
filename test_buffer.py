@@ -40,6 +40,7 @@ try:
     assert t.publier_x("liste", "📝 القائمة", ["https://x/img.jpg"], par_typefully) == "77" and len(typefully) == 1
     t.buffer_api = faux([urllib.error.HTTPError("https://api.buffer.com", 429, "Too Many Requests", {}, None)])
     assert t.publier_x("direct", "⚽", typefully=par_typefully) == "77" and len(typefully) == 2
+    t.ATTENTE_BUFFER_INCERTAIN = 0
     # 3. coupure réseau mais le post est parti : retrouvé dans Buffer, pas de doublon par Typefully
     appels.clear()
     t.buffer_api = faux([t.BufferIncertain("timed out"),
@@ -49,6 +50,12 @@ try:
     # 4. coupure réseau et rien dans Buffer : Typefully
     t.buffer_api = faux([t.BufferIncertain("timed out"), {"posts": {"edges": []}}])
     assert t.publier_x("direct", "⚽ 3", typefully=par_typefully) == "77" and len(typefully) == 3
+    # 4 bis. statut « error » : incertain comme une coupure (Buffer relance seul, 15 déc.)
+    t.buffer_api = faux([{"createPost": {"post": {"id": "e1", "status": "error"}}}, {"posts": {"edges": [{"node": {"id": "b4", "text": "📰 هالاند"}}]}}])
+    assert t.publier_x("direct", "📰 هالاند", typefully=par_typefully) == "buffer:b4" and len(typefully) == 3
+    t.buffer_api = faux([{"createPost": {"post": {"id": "e2", "status": "error"}}}, {"posts": {"edges": []}}])
+    assert t.publier_x("direct", "📰 هالاند", typefully=par_typefully) == "77" and len(typefully) == 4
+    typefully.pop()  # les compteurs des cas suivants restent ceux d'origine
     # 5. catégorie non confiée à Buffer, ou pas de clé : Typefully directement
     t.buffer_api = faux([])
     assert t.publier_x("une", "📰", typefully=par_typefully) == "77" and len(typefully) == 4
