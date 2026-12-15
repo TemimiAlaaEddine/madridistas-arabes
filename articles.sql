@@ -346,7 +346,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T07','sonnet',4,60476,4336);
 INSERT INTO "appels_claude" VALUES('2026-12-15T08','sonnet',5,79904,23130);
 INSERT INTO "appels_claude" VALUES('2026-12-15T09','sonnet',10,153907,6375);
 INSERT INTO "appels_claude" VALUES('2026-12-15T10','sonnet',6,98162,5866);
-INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',2,42604,22253);
+INSERT INTO "appels_claude" VALUES('2026-12-15T11','sonnet',3,56687,22357);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -377,7 +377,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',25,50,123238,213590,8604,9.52823799999999887e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',26,52,128545,222364,8708,9.89494499999999943e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',11,22,103886,146791,85325,1.4508466);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
@@ -19337,6 +19337,7 @@ INSERT INTO "decisions" VALUES(2102,'2026-12-15T10:50:44','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2103,'2026-12-15T10:50:44','WEEK_MODE','https://as.com/futbol/videos/el-presidente-del-como-desvela-el-futuro-de-nico-paz-solo-lo-saben-tres-personas-f202612-v/','AS','El presidente del Como desvela el futuro de Nico Paz: solo lo saben tres personas','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2104,'2026-12-15T10:50:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/15/el-alegato-de-roncero-despues-del-apoyo-del-bernabeu-a-vinicius-diomande-le-ha-ensenado-cual-es-el-jarabe-de-la-reinsercion-cadena-ser/','Cadena SER','El alegato de Roncero después del apoyo del Bernabéu a Vinicius: "Diomande le ha enseñado cuál es el jarabe de la reinserción"','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'vinicius sur le banc','20122');
 INSERT INTO "decisions" VALUES(2105,'2026-12-15T11:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/fede-valverde-ha-ganado-100-duelos-aereos-lleva-9-nadie-mas-ha-logrado-en-liga_347996_102.html','Defensa Central','Fede Valverde ha ganado el 100% de los duelos aéreos: lleva 9 y nadie más lo ha logrado en la Liga','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'valverde latéral droit','12211');
+INSERT INTO "decisions" VALUES(2106,'2026-12-15T11:10:59','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/presidente-pasar-nico-paz.html','Marca','El presidente del Como: "Todo puede pasar con Nico Paz"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50042,6 +50043,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:44',0.1,1797337200,0.48,1797
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:57',0.1,1797337200,0.48,1797688800,0.0520699);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:01:01',0.1,1797337200,0.49,1797688800,3.85127000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:03:38',0.11,1797337200,0.49,1797688800,0.2840459);
+INSERT INTO "quota_claude" VALUES('2026-12-15T11:10:59',0.13,1797337200,0.49,1797688800,0.0366707);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54480,4 +54482,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/tenso-enganchon
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/15/el-alegato-de-roncero-despues-del-apoyo-del-bernabeu-a-vinicius-diomande-le-ha-ensenado-cual-es-el-jarabe-de-la-reinsercion-cadena-ser/','El alegato de Roncero después del apoyo del Bernabéu a Vinicius: "Diomande le ha enseñado cuál es el jarabe de la reinserción"','2026-12-15T10:50:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-presidente-del-como-desvela-el-futuro-de-nico-paz-solo-lo-saben-tres-personas-f202612-v/','El presidente del Como desvela el futuro de Nico Paz: solo lo saben tres personas','2026-12-15T10:50:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/fede-valverde-ha-ganado-100-duelos-aereos-lleva-9-nadie-mas-ha-logrado-en-liga_347996_102.html','Fede Valverde ha ganado el 100% de los duelos aéreos: lleva 9 y nadie más lo ha logrado en la Liga','2026-12-15T11:01:01');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/presidente-pasar-nico-paz.html','El presidente del Como: "Todo puede pasar con Nico Paz"','2026-12-15T11:10:59');
 COMMIT;
