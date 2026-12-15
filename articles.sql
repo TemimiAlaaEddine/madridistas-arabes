@@ -337,6 +337,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-14T19','sonnet',6,119346,19597);
 INSERT INTO "appels_claude" VALUES('2026-12-14T20','sonnet',3,52854,2988);
 INSERT INTO "appels_claude" VALUES('2026-12-14T21','sonnet',5,103189,13288);
 INSERT INTO "appels_claude" VALUES('2026-12-14T23','sonnet',4,41067,6101);
+INSERT INTO "appels_claude" VALUES('2026-12-15T00','sonnet',1,12474,361);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -367,6 +368,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',1,2,5168,7304,361,3.33467999999999958e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17011,6 +17013,7 @@ INSERT INTO "articles" VALUES(1627,'2026-12-14T21:30:00','actus','رفض برش�
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','2026-12-14T23:10:54','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html", "titre": "La explosión de Güler no tiene límites", "resume": "Mourinho ha encontrado la fórmula para potenciar el talento del turco, que ya ha igualado los seis goles de sus tres temporadas anteriores en el Madrid  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html", "auteur": "JOEL DEL RÍO", "texte_flux": "Mourinho ha encontrado la fórmula para potenciar el talento del turco, que ya ha igualado los seis goles de sus tres temporadas anteriores en el Madrid  Leer", "rubriques": ["Real Madrid", "Arda Güler", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/15/17972892487248.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-14T23:00:53", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "güler titulaire"}}');
+INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','2026-12-15T00:10:53','{"cle": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "titre": "El gol que nació de la grada", "resume": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "source": "AS - Opinion", "lien": "https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/", "auteur": "Roberto Morales", "texte_flux": "Una corriente de aplausos se extendió por el estadio hasta sepultar la reprobación. Antes incluso de que Mourinho reclamase cariño para su jugador.", "rubriques": ["Real Madrid", "Vinícius Júnior"], "image": "https://img.asmedia.epimg.net/resizer/v2/ENUIQDTRPZOSBEAAUDMRKECW4M.jpg?auth=4a07665653ca73d6d84fb544ab5947c3452e9959c79a4069a4ebc6b10a6cac51", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T00:06:12", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 0, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 0, "actualite": 1, "debat": 1}, "sujet": "vinicius sur le banc"}}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -19184,6 +19187,7 @@ INSERT INTO "decisions" VALUES(2063,'2026-12-14T20:40:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2064,'2026-12-14T21:15:45','POST_MATCH_24H','https://as.com/futbol/mbappe-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','AS','Mbappé, reconocido en los Premios AS del Deporte 2026','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2065,'2026-12-14T21:35:39','POST_MATCH_24H','https://trivela.com.br/espanha/sergio-castellon-real-madrid-recusou-barcelona-sonho-avos/','Trivela','O jovem do Real Madrid que recusou Barcelona e clubes ingleses para realizar sonho dos avós','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2066,'2026-12-14T23:10:54','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','Marca','La explosión de Güler no tiene límites','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'güler titulaire','12121');
+INSERT INTO "decisions" VALUES(2067,'2026-12-15T00:10:53','WEEK_MODE','https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','AS','El gol que nació de la grada','opinion',1,0,2,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'vinicius sur le banc','11011');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -49574,6 +49578,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-14T23:01:31',0.03,1797300000,0.45,179
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:02:00',0.03,1797300000,0.45,1797688800,0.0603842);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:10:54',0.04,1797300000,0.45,1797688800,0.0619838);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:11:02',0.04,1797300000,0.45,1797688800,0.019579);
+INSERT INTO "quota_claude" VALUES('2026-12-15T00:10:53',0.04,1797300000,0.45,1797688800,3.33467999999999958e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53974,4 +53979,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/bellingham-reconocido-en-los-pre
 INSERT INTO "vus" VALUES('https://as.com/futbol/mbappe-reconocido-en-los-premios-as-del-deporte-2026-f202612-n/','Mbappé, reconocido en los Premios AS del Deporte 2026','2026-12-14T21:16:15');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/sergio-castellon-real-madrid-recusou-barcelona-sonho-avos/','O jovem do Real Madrid que recusou Barcelona e clubes ingleses para realizar sonho dos avós','2026-12-14T21:36:06');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/explosion-gueler-limites.html','La explosión de Güler no tiene límites','2026-12-14T23:10:54');
+INSERT INTO "vus" VALUES('https://as.com/opinion/el-gol-que-nacio-de-la-grada-f202612-n/','El gol que nació de la grada','2026-12-15T00:10:53');
 COMMIT;
