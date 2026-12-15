@@ -358,7 +358,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T19','sonnet',5,87119,3707);
 INSERT INTO "appels_claude" VALUES('2026-12-15T20','sonnet',2,42063,9163);
 INSERT INTO "appels_claude" VALUES('2026-12-15T21','sonnet',2,31878,482);
 INSERT INTO "appels_claude" VALUES('2026-12-15T22','sonnet',2,31874,65);
-INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',2,17301,3201);
+INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',4,45358,3563);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -389,8 +389,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-14','redaction',27,54,283076,367749
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.meme_nouvelle',3,6,3342,13166,27,5.32802000000000067e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.regroupement',2,4,2000,13417,5461,0.108486);
 INSERT INTO "appels_prompts" VALUES('2026-12-14','threads.unes_du_jour',1,4,6370,4061,269,0.019579);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',62,124,319597,575237,16497,2.49812570000000055e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',1,4,6363,4355,84,0.0189043);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','tri',63,126,324904,585933,16501,2.54148440000000075e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',2,8,12800,9966,442,4.55799999999999955e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',30,60,322077,381990,180140,3.36168769999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
@@ -19538,6 +19538,7 @@ INSERT INTO "decisions" VALUES(2156,'2026-12-15T21:15:44','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(2157,'2026-12-15T21:36:01','WEEK_MODE','https://www.marca.com/radio/2026/12/15/penalti-mbappe-sigue-incendiando-debate-penaltitos-carvajal-nunca-le-pitaron.html','Marca','El penalti a Mbappé sigue incendiando el debate: “Es uno de esos penaltitos que a Carvajal nunca le pitaron”','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage du madrid','11122');
 INSERT INTO "decisions" VALUES(2158,'2026-12-15T22:20:45','WEEK_MODE','https://www.footmercato.net/a1070407522989946793-des-representants-du-real-madrid-se-sont-rendus-en-chine','Foot Mercato','Des représentants du Real Madrid se sont rendus en Chine',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2159,'2026-12-15T22:41:05','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-pierde-contra-bayern-en-casa-pesar-29-puntos-maledon_348042_102.html','Defensa Central','El Madrid pierde contra el Bayern en casa a pesar de los 29 puntos de Maledon',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2160,'2026-12-15T23:20:48','WEEK_MODE','https://as.com/futbol/videos/0-goles-en-4-penaltis-y-un-show-galactico-vean-la-exhibicion-en-copa-del-que-fue-el-elegido-de-ancelotti-f202612-v/','AS','¡0 goles en 4 penaltis y un show galáctico! Vean la exhibición en Copa del que fue el elegido de Ancelotti',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21130,6 +21131,7 @@ INSERT INTO "liens_x" VALUES('12704790','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12705808','https://x.com/ElMadridistAlaa/status/2132952594972921888','2026-12-15T21:35:01.988Z');
 INSERT INTO "liens_x" VALUES('buffer:6b21c6ba7c4af8f7e6abb673','https://twitter.com/ElMadridistAlaa/status/2132974292115542223','2026-12-15T23:01:15');
 INSERT INTO "liens_x" VALUES('buffer:6b21c6ca807eb274112e1199','https://twitter.com/ElMadridistAlaa/status/2132974360054882496','2026-12-15T23:01:31');
+INSERT INTO "liens_x" VALUES('buffer:6b21cb5b7c4af8f7e6ad4bc4','https://twitter.com/ElMadridistAlaa/status/2132979267969429686','2026-12-15T23:21:01');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -50681,6 +50683,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T22:20:45',0.19,1797374400,0.52,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T22:41:05',0.0,1797392400,0.52,1797688800,4.30266999999999941e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:13',0.0,1797392400,0.52,1797688800,0.0479738);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:30',0.01,1797392400,0.52,1797688800,4.54322000000000059e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:48',0.01,1797392400,0.52,1797688800,0.0433587);
+INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:56',0.01,1797392400,0.52,1797688800,0.0266757);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -50832,7 +50836,7 @@ INSERT INTO "unes" VALUES('2026-12-14','marca','[{"es": "''SILVANDO'' — Golead
 INSERT INTO "unes" VALUES('2026-12-14','as','[{"es": "VINICIUS SE SUBE AL CARRO — Un gran gol del brasileño, que fue titular, adorna el triunfo del Madrid ante Osasuna • Mbappé, Bernardo, Güler y Espí también marcaron", "ar": "فينيسيوس يركب القطار — هدف رائع للبرازيلي، الذي بدأ أساسياً، يزيّن فوز ريال مدريد على أوساسونا • مبابي وبرناردو سيلفا وأردا غولر وإسبي سجّلوا أيضاً", "fr": "VINICIUS MONTE DANS LE TRAIN — Un superbe but du Brésilien, titulaire, orne la victoire du Real Madrid face à Osasuna • Mbappé, Bernardo Silva, Güler et Espí ont aussi marqué", "en": "VINICIUS JUMPS ON THE BANDWAGON — A great goal from the Brazilian, who started, adorns Madrid''s win over Osasuna • Mbappé, Bernardo Silva, Güler and Espí also scored"}, {"es": "R. MADRID-OSASUNA 5-0", "ar": "ريال مدريد 5-0 أوساسونا", "fr": "Real Madrid-Osasuna 5-0", "en": "Real Madrid-Osasuna 5-0"}]','buffer:6b1f2d564e5641fbccf0a5d9','122122830633544862');
 INSERT INTO "unes" VALUES('2026-12-15','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
-INSERT INTO "unes" VALUES('2026-12-16','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-16','marca','[{"es": "EL MADRID VIAJA A CHINA PARA ARREGLAR EL LÍO MBAPPÉ (Reunión para cerrar la crisis generada en octubre por la polémica sobre Mao)", "ar": "ريال مدريد يسافر إلى الصين لحل مشكلة مبابي (اجتماع لإنهاء الأزمة التي اندلعت في أكتوبر بسبب الجدل حول ماو)", "fr": "Le Real Madrid se rend en Chine pour régler l''affaire Mbappé (Réunion pour clore la crise née en octobre de la polémique sur Mao)", "en": "Real Madrid travel to China to fix the Mbappé mess (Meeting to close the crisis sparked in October by the Mao controversy)"}]','buffer:6b21cb5b7c4af8f7e6ad4bc4','122123535561544862');
 INSERT INTO "unes" VALUES('2026-12-16','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
@@ -55177,4 +55181,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/15/el-unicaja-
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/15/penalti-mbappe-sigue-incendiando-debate-penaltitos-carvajal-nunca-le-pitaron.html','El penalti a Mbappé sigue incendiando el debate: “Es uno de esos penaltitos que a Carvajal nunca le pitaron”','2026-12-15T21:36:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1070407522989946793-des-representants-du-real-madrid-se-sont-rendus-en-chine','Des représentants du Real Madrid se sont rendus en Chine','2026-12-15T22:20:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-pierde-contra-bayern-en-casa-pesar-29-puntos-maledon_348042_102.html','El Madrid pierde contra el Bayern en casa a pesar de los 29 puntos de Maledon','2026-12-15T22:41:05');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/0-goles-en-4-penaltis-y-un-show-galactico-vean-la-exhibicion-en-copa-del-que-fue-el-elegido-de-ancelotti-f202612-v/','¡0 goles en 4 penaltis y un show galáctico! Vean la exhibición en Copa del que fue el elegido de Ancelotti','2026-12-15T23:20:48');
 COMMIT;
