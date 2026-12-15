@@ -19894,6 +19894,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T18:26:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T19:06:12');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T20:02:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T20:46:02');
+INSERT INTO "heures_opinions" VALUES('2026-12-15T21:31:05');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50304,7 +50305,7 @@ INSERT INTO "posts" VALUES(1668,'🔄 ميركاتو | نانو أنطون - د�
 
 يبقى مصير روديغر وأسينسيو، القابلين للرحيل صيفًا، شرطًا مسبقًا. وقد تصل عروض جيدة من أندية أخرى.
 
-#ريال_مدريد',NULL,'a_envoyer','2026-12-15T20:02:13',NULL,NULL);
+#ريال_مدريد',NULL,'file','2026-12-15T20:02:13','12705808','2026-12-15T21:31:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
