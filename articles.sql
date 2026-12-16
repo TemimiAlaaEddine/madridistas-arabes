@@ -367,7 +367,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
 INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
-INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',3,55837,14199);
+INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',4,70059,14203);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -403,7 +403,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',23,46,115535,197128,5296,8.5311749999999975e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',24,48,120974,205909,5300,8.88829399999999769e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',11,22,116669,140316,70101,1.2739849);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19664,6 +19664,7 @@ INSERT INTO "decisions" VALUES(2191,'2026-12-16T10:25:32','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2192,'2026-12-16T10:30:57','WEEK_MODE','https://www.marca.com/radio/2026/12/16/aitor-karanka-reivindica-esencia-mourinho-iba-venir-competir.html','Marca','Aitor Karanka reivindica la esencia de Mourinho: "Iba a venir a competir y a ser él mismo"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2193,'2026-12-16T11:06:06','WEEK_MODE','https://www.lequipe.fr/Football/Article/Konate-toure-calodat-dia-quatre-curiosites-tactiques-du-debut-de-saison-de-ligue-1/1751242#at_medium=RSS_feeds','L''Equipe','Konaté, Touré, Calodat, Dia : quatre curiosités tactiques du début de saison de Ligue 1',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2194,'2026-12-16T11:10:39','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-deja-puerta-abierta-entrar-en-nba-con-apoyo-panathinaikos-zalgiris-asvel-villeurbanne_348052_102.html','Defensa Central','El Madrid deja la puerta abierta a entrar en la NBA con el apoyo de Panathinaikos, Zalgiris y ASVEL Villeurbanne',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2195,'2026-12-16T11:15:51','WEEK_MODE','https://www.footmercato.net/a5971892507004403341-jean-louis-triaud-de-retour-a-bordeaux','Foot Mercato','Jean-Louis Triaud de retour à Bordeaux',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51131,6 +51132,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T10:31:27',0.02,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:02:32',0.03,1797432600,0.56,1797688800,0.2013957);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:06:05',0.05,1797432600,0.56,1797688800,3.58719000000000051e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:10:39',0.05,1797432600,0.56,1797688800,0.0356479);
+INSERT INTO "quota_claude" VALUES('2026-12-16T11:15:51',0.05,1797432600,0.56,1797688800,3.57119000000000047e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55662,4 +55664,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/laporta-medita-otro-discurso-inc
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/16/aitor-karanka-reivindica-esencia-mourinho-iba-venir-competir.html','Aitor Karanka reivindica la esencia de Mourinho: "Iba a venir a competir y a ser él mismo"','2026-12-16T10:31:27');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Konate-toure-calodat-dia-quatre-curiosites-tactiques-du-debut-de-saison-de-ligue-1/1751242#at_medium=RSS_feeds','Konaté, Touré, Calodat, Dia : quatre curiosités tactiques du début de saison de Ligue 1','2026-12-16T11:06:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-deja-puerta-abierta-entrar-en-nba-con-apoyo-panathinaikos-zalgiris-asvel-villeurbanne_348052_102.html','El Madrid deja la puerta abierta a entrar en la NBA con el apoyo de Panathinaikos, Zalgiris y ASVEL Villeurbanne','2026-12-16T11:10:39');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5971892507004403341-jean-louis-triaud-de-retour-a-bordeaux','Jean-Louis Triaud de retour à Bordeaux','2026-12-16T11:15:51');
 COMMIT;
