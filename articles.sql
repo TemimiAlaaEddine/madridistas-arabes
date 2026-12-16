@@ -371,7 +371,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
-INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',6,106523,7027);
+INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',9,148267,10807);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -407,8 +407,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',45,90,235193,396996,9479,1.70647329999999963e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',21,42,244839,245357,115323,2.1592259);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',46,92,240632,406543,9781,1.7482291999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',22,44,257656,255481,118792,2.2356976);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17440,6 +17441,13 @@ INSERT INTO "articles" VALUES(1693,'2026-12-16T13:50:00','actus','ريال مد�
 وجاء البيان قصيرًا، واكتفى بتأكيد الإعارة ومدتها، فيما يبقى اللاعب تابعًا لريال مدريد خلال فترة وجوده في تينيريفي.
 
 ولم يذكر النادي في بيانه أي تفاصيل أخرى عن الصفقة.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Comunicado Oficial: Shulga','info','[]','','','','أعلن ريال مدريد رسميًا إعارة ماكس شولغا إلى لا لاغونا تينيريفي حتى نهاية موسم 2026-2027','[]','{"fr": "Real Madrid prête Max Shulga à La Laguna Tenerife jusqu''à la fin de la saison", "en": "Real Madrid loan Max Shulga to La Laguna Tenerife until the end of the season", "resume_fr": "Le Real Madrid a annoncé dans un communiqué officiel l''accord avec La Laguna Tenerife pour le prêt de Max Shulga jusqu''à la fin de la saison 2026-2027.", "resume_en": "Real Madrid announced in an official statement an agreement with La Laguna Tenerife for the loan of Max Shulga until the end of the 2026-2027 season."}','https://assets.realmadrid.com/is/image/realmadrid/ND-SHULGA_SG18861?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1694,'2026-12-16T15:13:24','actus','مورينيو يفصل مبابي وبيلينغهام عن المجموعة قبل رحلة أفيلا','غاب فينيسيوس وهاوسن عن العشب، وظهر رودريغو بين المسافرين المحتملين، وبدا إندريك جادًّا في التمارين. القائمة تُعلن صباح الخميس.','تدرّب ريال مدريد عصر الأربعاء في فالديبيباس استعدادًا لمباراة ريال أفيلا في كأس الملك يوم الخميس الساعة 21:00. وفصل مورينيو اللاعبين الذين لن يسافروا عن بقية المجموعة، كما كشفت «آس»، وهم بيلينغهام ومبابي وكوناتي وكوكوريا وفالفيردي، إضافة إلى أسينسيو الذي لا يزال في طور التعافي من الإصابة.
+
+ولم يظهر فينيسيوس وهاوسن على العشب بسبب مشكلتين بدنيتين طفيفتين. وكان مورينيو قد قال في المؤتمر الصحفي إنه يأمل أن يكون البرازيلي جاهزًا، وإن لديه «لمسة» بسيطة من المباراة الأخيرة. وسيتدرب الفريق مجددًا صباح الخميس، ثم يُعلن المدرب القائمة.
+
+وشارك في الحصة عدد من لاعبي الشباب سيكملون القائمة: ليبيرتو وناسي وثيستيرو وأنخيل كارفاخال. وظهر رودريغو ضمن مجموعة المسافرين، ما يوحي بأنه قد يدخل قائمة لأول مرة بعد قطع الرباط الصليبي والغضروف، وسيُحسم الأمر يوم الخميس.
+
+وبرز إندريك بين من سيسافرون، وبدا جادًّا في التمارين بعد رسائل وجّهها له مورينيو في المؤتمر الصحفي، إثر انتقاد وكيله قلة دقائقه. والفكرة أن يشارك، لكن الصحيفة تتساءل إن كان المدرب سيعيد التفكير بعد الجدل. وكان مورينيو قد أعلن أن التشكيلة ستضم لاعبي الفريق الأول فقط، وأن لاعبي الشباب سيكونون على الدكة.','Manu de Juan','مانو دي خوان','AS','es','https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','info','["mourinho", "mbappe", "bellingham", "konate", "cucurella", "valverde", "asencio", "vinicius", "huijsen", "rodrygo", "endrick"]','','','','فصل مورينيو مبابي وبيلينغهام وكوناتي وكوكوريا وفالفيردي عن المجموعة، فلن يسافروا إلى أفيلا.','[]','{"fr": "Rotation massive à Ávila : Mbappé, Bellingham et quatre autres ne voyagent pas", "en": "Massive rotation for Ávila: Mbappé, Bellingham and four others won''t travel", "resume_fr": "Avant le match de Coupe du Roi à Ávila (jeudi, 21h), Mourinho a fait travailler à part Bellingham, Mbappé, Konaté, Cucurella, Valverde et Asencio, qui ne voyagent pas. Vinicius et Huijsen, légèrement touchés, sont incertains ; Rodrygo pourrait faire son retour dans une liste. La liste sera connue jeudi.", "resume_en": "Ahead of the Copa del Rey tie at Ávila (Thursday, 9pm), Mourinho trained Bellingham, Mbappé, Konaté, Cucurella, Valverde and Asencio separately, as they won''t travel. Vinicius and Huijsen, with minor knocks, are doubtful; Rodrygo may return in a squad list. The list comes Thursday."}','https://img.asmedia.epimg.net/resizer/v2/U3VMOSCIJJHURHYZ4Q4IJH2YJI.jpeg?auth=8d33329d32cecf3744c8b99b0ea04c8e65fa1f5ee6d76cebace668813464d9c9&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19787,6 +19795,8 @@ INSERT INTO "decisions" VALUES(2223,'2026-12-16T15:05:35','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(2224,'2026-12-16T15:10:41','WEEK_MODE','https://trivela.com.br/espanha/mourinho-endrick-alfineta-empresario-crava-futuro/','Trivela','‘Talvez jogasse mais’: Mourinho alfineta empresário de Endrick e crava futuro do atacante',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2225,'2026-12-16T15:10:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/cucurella-confiesa-la-conversacion-con-messi-por-la-que-pidio-su-expulsion-en-la-final-del-mundial-claro-que-me-asuste-cadena-ser/','Cadena SER','Cucurella confiesa la conversación con Messi por la que pidió su expulsión en la final del Mundial: "Claro que me asusté..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2226,'2026-12-16T15:16:12','WEEK_MODE','https://www.footmercato.net/a4553091522937453002-leonardo-jardim-revele-lincroyable-boulette-commise-par-monaco-avec-kylian-mbappe','Foot Mercato','Leonardo Jardim révèle l’incroyable boulette commise par Monaco avec Kylian Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2227,'2026-12-16T15:20:38','WEEK_MODE','https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','AS','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','info',1,1,2,2,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(2228,'2026-12-16T15:20:38','WEEK_MODE','https://cadenaser.com/aragon/2026/12/16/salva-tiene-la-receta-para-la-sd-huesca-tenemos-que-encontrar-la-regularidad-radio-huesca/','Cadena SER','Salva tiene la receta para la SD Huesca: "Tenemos que encontrar la regularidad"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21412,6 +21422,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b22a10a66e21c629ae95d59','https://twitter.
 INSERT INTO "liens_x" VALUES('12724168','https://x.com/ElMadridistAlaa/status/2133209286465777752','2026-12-16T14:35:02.066Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22a7de417d64217e92ae79','https://twitter.com/ElMadridistAlaa/status/2133216047897493661','2026-12-16T15:01:54');
 INSERT INTO "liens_x" VALUES('buffer:6b22a8d46ec9b5e19db22613','https://twitter.com/ElMadridistAlaa/status/2133217072960127009','2026-12-16T15:05:59');
+INSERT INTO "liens_x" VALUES('buffer:6b22ac66c0caded622e217c3','https://twitter.com/ElMadridistAlaa/status/2133220904993788309','2026-12-16T15:21:13');
+INSERT INTO "liens_x" VALUES('12725294','https://x.com/ElMadridistAlaa/status/2133220611266854954','2026-12-16T15:20:02.137Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22538,6 +22550,7 @@ INSERT INTO "page_facebook" VALUES(1690,'2026-12-16T14:51:50','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1691,'2026-12-16T14:52:04','1443899325477551_122123780031544862');
 INSERT INTO "page_facebook" VALUES(1692,'2026-12-16T15:02:00','1443899325477551_122123782719544862');
 INSERT INTO "page_facebook" VALUES(1693,'2026-12-16T15:06:03','1443899325477551_122123783595544862');
+INSERT INTO "page_facebook" VALUES(1694,'2026-12-16T15:21:17','1443899325477551_122123788047544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50993,6 +51006,19 @@ INSERT INTO "posts" VALUES(1693,'🔄 ميركاتو | ريال مدريد | ش�
 تمتد الإعارة حتى نهاية موسم 2026-2027.
 
 #شولغا #ريال_مدريد',NULL,'immédiat','2026-12-16T15:05:55','buffer:6b22a8d46ec9b5e19db22613','2026-12-16T15:05:59');
+INSERT INTO "posts" VALUES(1694,'🏋️ تدريبات | آس | ستة لاعبين لن يسافروا إلى أفيلا
+
+مبابي وبيلينغهام وكوناتي وكوكوريا وفالفيردي تدربوا بمعزل عن المجموعة، ومعهم أسينسيو العائد من الإصابة.
+
+غاب فينيسيوس وهاوسن عن العشب بسبب مشكلتين بدنيتين طفيفتين، وستُحسم مشاركتهما بعد حصة صباح الخميس. وكان مورينيو قد قال إنه يأمل أن يكون فينيسيوس جاهزًا.
+
+وظهر رودريغو بين المسافرين، وقد يدخل قائمة لأول مرة بعد قطع الرباط الصليبي والغضروف.
+
+وبدا إندريك جادًّا في التمارين بعد رسائل مورينيو إثر انتقاد وكيله قلة دقائقه. والفكرة أن يشارك، لكن الجدل قد يغيّر حسابات المدرب.
+
+ويرافق الفريق أربعة من الشباب: ليبيرتو وناسي وثيستيرو وأنخيل كارفاخال، وسيكونون على الدكة، فالتشكيلة ستضم لاعبي الفريق الأول فقط.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T15:21:05','buffer:6b22ac66c0caded622e217c3','2026-12-16T15:21:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51428,6 +51454,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:35',0.04,1797450600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:55',0.04,1797450600,0.57,1797688800,0.0674877);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:10:41',0.05,1797450600,0.57,1797688800,0.0412659);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:16:12',0.05,1797450600,0.57,1797688800,0.0393639);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:20:38',0.06,1797450600,0.58,1797688800,0.0417559);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:21:05',0.06,1797450600,0.58,1797688800,0.0764717);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:21:07',0.07,1797450600,0.58,1797688800,1.01041999999999989e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55991,4 +56020,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7833234944517500381-si-so
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mourinho-endrick-alfineta-empresario-crava-futuro/','‘Talvez jogasse mais’: Mourinho alfineta empresário de Endrick e crava futuro do atacante','2026-12-16T15:10:41');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/cucurella-confiesa-la-conversacion-con-messi-por-la-que-pidio-su-expulsion-en-la-final-del-mundial-claro-que-me-asuste-cadena-ser/','Cucurella confiesa la conversación con Messi por la que pidió su expulsión en la final del Mundial: "Claro que me asusté..."','2026-12-16T15:10:41');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4553091522937453002-leonardo-jardim-revele-lincroyable-boulette-commise-par-monaco-avec-kylian-mbappe','Leonardo Jardim révèle l’incroyable boulette commise par Monaco avec Kylian Mbappé','2026-12-16T15:16:12');
+INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/16/salva-tiene-la-receta-para-la-sd-huesca-tenemos-que-encontrar-la-regularidad-radio-huesca/','Salva tiene la receta para la SD Huesca: "Tenemos que encontrar la regularidad"','2026-12-16T15:20:38');
+INSERT INTO "vus" VALUES('https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','2026-12-16T15:21:05');
 COMMIT;
