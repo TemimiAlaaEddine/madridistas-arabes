@@ -362,7 +362,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',7,97114,4536);
 INSERT INTO "appels_claude" VALUES('2026-12-16T02','sonnet',1,12960,413);
 INSERT INTO "appels_claude" VALUES('2026-12-16T04','sonnet',1,12977,4);
 INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
-INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',2,34579,3524);
+INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -398,7 +398,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',7,14,28511,63234,1728,2.73095100000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',8,16,33950,71243,1853,0.306929);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',2,4,13475,34144,21319,0.3511215);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19570,6 +19570,8 @@ INSERT INTO "decisions" VALUES(2168,'2026-12-16T05:40:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2169,'2026-12-16T05:50:32','WEEK_MODE','https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Marca','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2170,'2026-12-16T06:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/54-participantes-en-encuesta-defensa-central-ficharia-olise-por-delante-haaland-real-madrid_348018_102.html','Defensa Central','El 54% de los participantes en la encuesta de Defensa Central ficharía a Olise por delante de Haaland para el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2171,'2026-12-16T06:01:02','WEEK_MODE','https://defensacentral.com/baloncesto/queda-clasificacion-euroliga-derrota-madrid-bayern-munich-en-jornada-17_348036_102.html','Defensa Central','Así queda la clasificación de la Euroliga tras la derrota del Madrid ante el Bayern de Múnich en la jornada 17',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2172,'2026-12-16T06:30:46','WEEK_MODE','https://www.marca.com/futbol/liga-italiana/2026/12/16/nico-paz-real-madrid-pendiente-habla-futuro-rinde-cesc-fabregas.html','Marca','Nico Paz, con el Real Madrid pendiente, habla de su futuro y se rinde a Cesc Fábregas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2173,'2026-12-16T06:30:46','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/cucurella-revela-o-que-messi-disse-ao-pedir-sua-expulsao-na-final-da-copa.ghtml','ge.globo','Cucurella revela o que Messi disse ao pedir sua expulsão na final da Copa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19938,6 +19940,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T20:46:02');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T21:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T05:03:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T05:50:33');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T06:30:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50424,7 +50427,7 @@ INSERT INTO "posts" VALUES(1671,'🧠 قراءة | أشرف لمدرهري - م�
 
 يرى لمدرهري أن الفارق بين الثلاثة الأوائل في الليغا وبقية الفرق كبير، ولذلك من المنطقي أن يفضل أغلب الخصوم التراجع وضغط المساحة أمام ريال مدريد. ووجد الفريق الحلول في الشوط الأول، لكنه بدا أقل إقناعًا في صناعة الخطر الحقيقي مقارنة بالشوط الثاني.
 
-#ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-16T05:03:03',NULL,NULL);
+#ريال_مدريد_أوساسونا #الليغا',NULL,'file','2026-12-16T05:03:03','12714144','2026-12-16T06:30:52');
 INSERT INTO "posts" VALUES(1672,'🔄 ميركاتو | ديفينسا سنترال | 54% يفضّلون أوليز على هالاند لريال مدريد
 
 استطلاع بين قراء الموقع منح أوليز 54% مقابل 46% لهالاند، بفارق ثماني نقاط فقط.
@@ -50817,6 +50820,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T05:40:37',0.03,1797414000,0.53,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:50:32',0.04,1797414000,0.53,1797688800,0.0326299);
 INSERT INTO "quota_claude" VALUES('2026-12-16T06:01:02',0.04,1797414000,0.53,1797688800,3.39979000000000045e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T06:01:25',0.04,1797414000,0.53,1797688800,6.83516999999999874e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T06:30:46',0.05,1797414000,0.53,1797688800,0.0338339);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55325,4 +55329,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"','2026-12-16T05:50:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/queda-clasificacion-euroliga-derrota-madrid-bayern-munich-en-jornada-17_348036_102.html','Así queda la clasificación de la Euroliga tras la derrota del Madrid ante el Bayern de Múnich en la jornada 17','2026-12-16T06:01:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/54-participantes-en-encuesta-defensa-central-ficharia-olise-por-delante-haaland-real-madrid_348018_102.html','El 54% de los participantes en la encuesta de Defensa Central ficharía a Olise por delante de Haaland para el Real Madrid','2026-12-16T06:01:25');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/liga-italiana/2026/12/16/nico-paz-real-madrid-pendiente-habla-futuro-rinde-cesc-fabregas.html','Nico Paz, con el Real Madrid pendiente, habla de su futuro y se rinde a Cesc Fábregas','2026-12-16T06:30:46');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/16/cucurella-revela-o-que-messi-disse-ao-pedir-sua-expulsao-na-final-da-copa.ghtml','Cucurella revela o que Messi disse ao pedir sua expulsão na final da Copa','2026-12-16T06:30:46');
 COMMIT;
