@@ -367,7 +367,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
 INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
-INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',8,127037,14966);
+INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -404,7 +404,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',28,56,142730,241123,6063,1.039507);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',11,22,116669,140316,70101,1.2739849);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',12,24,129486,149644,73627,1.34784260000000011e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17349,6 +17349,13 @@ INSERT INTO "articles" VALUES(1684,'2026-12-16T07:00:00','tactique','فالفي�
 في الأرقام، سجّل فالفيردي هذا الموسم 4 أهداف وصنع 3 في 1,753 دقيقة (22 مباراة)، مقابل 3 أهداف و4 تمريرات حاسمة لحكيمي في 1,517 دقيقة (19 مباراة). ويلفت الكاتب إلى أن كثيرًا من دقائق الأوروغوياني جاءت في خط الوسط، خاصة في بداية الموسم. أما خريطة الحرارة فتُظهر أنه يغطي مساحة أكبر، بينما يتوغل المغربي أكثر نحو العمق، بحسب خصائص كل منهما وأسلوب فريقه.
 
 وبحسب ما عرفته الصحيفة، سيبقى فالفيردي على الجهة اليمنى حتى نهاية الموسم، بعدما تولى شارة القيادة وقاد الفريق إلى روح العمل والتضحية. وهذا يضرّ بدمفريز وأرنولد، اللذين سيواجهان قرارًا مهمًا في الصيف المقبل.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/fede-valverde-mejora-defensivamente-achraf-construye-mas-pero-llega-menos-area-rival_348040_102.html','Fede Valverde mejora defensivamente a Achraf y construye más, pero llega menos al área rival','resume','["valverde", "trent", "dumfries", "mourinho"]','','','','فالفيردي أفضل دفاعيًا من حكيمي ويبني أكثر، لكنه يصل أقل إلى منطقة الخصم','[{"valeur": "22", "libelle": "مباراة لفالفيردي هذا الموسم"}, {"valeur": "1.753", "libelle": "دقيقة لعبها فالفيردي"}, {"valeur": "19", "libelle": "مباراة لحكيمي"}]','{"fr": "Valverde meilleur défensivement que Hakimi, mais moins présent dans la surface adverse", "en": "Valverde better than Hakimi defensively, but less present in the opposition box"}','https://defensacentral.com/uploads/s1/52/16/17/4/valverde-madrid-futbol-mourinho.jpeg','[]');
+INSERT INTO "articles" VALUES(1685,'2026-12-16T11:52:29','actus','وكيل إندريك بعد غولدن بوي: «لو سمحوا له باللعب على الأقل...»','منشور قصير لوكيل المهاجم البرازيلي على إنستغرام يعيد الحديث عن مكانة إندريك ومستقبله في ريال مدريد.','نشر فريدريكو بينا، وكيل أعمال إندريك، عدة منشورات على «إنستغرام» يشيد فيها بمهاجم ريال مدريد، وكتب في أحدها: «لو سمحوا له باللعب على الأقل...»، بحسب صحيفة «آس».
+
+جاءت المنشورات بعد إعلان جائزة «غولدن بوي» 2026 التي تمنحها صحيفة «توتوسبورت» في نوفمبر. كان إندريك بين المرشحين الخمسة والعشرين النهائيين، لكنه لم يدخل المراكز الثلاثة الأولى. ذهبت الجائزة إلى مدافع برشلونة كوبارسي، وحلّ زميله ديوماندي ثانيًا («سيلفر بوي»)، وجاء زائير-إيمري ثالثًا.
+
+بينا هو مؤسس شركة «روك نيشن» ورئيسها التنفيذي، وقد خصّ إندريك بعدة ستوريز تضمنت فيديوهات، إضافة إلى منشور كتب فيه «أفضل برازيلي في غولدن بوي 2026».
+
+تأتي هذه الرسائل وسط اهتمام واسع بمستقبل المهاجم السابق لبالميراس، إذ نُسبت إليه وجهات عدة، وقد يجد في الشتاء بابًا للرحيل، رغم أن مورينيو قد يمنحه دورًا مهمًا. وتُمنح الجائزة سنويًا لأفضل لاعب شاب دون 21 عامًا في الكرة الأوروبية منذ 2003، وهذه نسختها الرابعة والعشرون.','Héctor Pérez','هيكتور بيريز','AS','es','https://as.com/futbol/internacional/el-agente-de-endrick-si-al-menos-le-dejaran-jugar-f202612-n/','El agente de Endrick: “Si al menos le dejaran jugar...”','info','["endrick", "diomande"]','','','','وكيل إندريك يكتب «لو سمحوا له باللعب على الأقل...» بعد غياب موكّله عن منصة غولدن بوي 2026','[]','{"fr": "L''agent d''Endrick après le Golden Boy : « Si au moins on le laissait jouer... »", "en": "Endrick''s agent after the Golden Boy: \"If only they let him play...\"", "resume_fr": "Frederico Pena, agent d''Endrick, a publié plusieurs stories sur Instagram pour vanter son joueur après le Golden Boy 2026 de Tuttosport. Endrick faisait partie des 25 finalistes mais n''a pas fini sur le podium : Cubarsí, Diomande et Zaïre-Emery. Selon AS, l''agent a écrit : « Si au moins on le laissait jouer... ».", "resume_en": "Endrick''s agent Frederico Pena posted several Instagram stories praising his client after Tuttosport''s 2026 Golden Boy. Endrick was among the 25 finalists but missed the podium: Cubarsí, Diomande and Zaïre-Emery. According to AS, the agent wrote: \"If only they let him play...\"."}','https://img.asmedia.epimg.net/resizer/v2/MCXSYDS6QFEI3ASHVJDNKYW53A.jpg?auth=a35344ffc7a827ae24dafee9ccca530267bc8ffc2ad2eea23de07a8f8396314d&width=1472&height=828&focal=354%2C167','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19883,6 +19890,7 @@ INSERT INTO "faits" VALUES(167,1654,'2026-12-15T15:51:31','Le 31 juillet 2026, V
 INSERT INTO "faits" VALUES(168,1657,'2026-12-15T17:02:56','Mourinho aligne Valverde latéral droit dans la plupart des matchs de Liga cette saison (1 280 minutes jouées en Liga).');
 INSERT INTO "faits" VALUES(169,1660,'2026-12-15T17:06:51','Federico Valverde est devenu l''arrière droit titulaire de Mourinho : 8 des 9 derniers matches de Liga et 3 des 4 derniers de Ligue des champions (15 déc. 2026).');
 INSERT INTO "faits" VALUES(170,1679,'2026-12-16T09:31:18','Le gardien David Kravets, 16 ans (Juvenil C), prolonge avec le Real Madrid jusqu''en 2028, selon AS (16 déc. 2026).');
+INSERT INTO "faits" VALUES(171,1685,'2026-12-16T11:55:59','Yan Diomande a fini deuxième du Golden Boy 2026 de Tuttosport, derrière Cubarsí et devant Zaïre-Emery (nov. 2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -22403,6 +22411,7 @@ INSERT INTO "page_facebook" VALUES(1678,'2026-12-16T09:11:02','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1679,'2026-12-16T09:31:28','1443899325477551_122123700849544862');
 INSERT INTO "page_facebook" VALUES(1680,'2026-12-16T10:21:10','1443899325477551_122123711661544862');
 INSERT INTO "page_facebook" VALUES(1681,'2026-12-16T10:31:32','1443899325477551_122123714619544862');
+INSERT INTO "page_facebook" VALUES(1685,'2026-12-16T11:56:04','1443899325477551_122123737389544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50736,6 +50745,15 @@ INSERT INTO "posts" VALUES(1684,'🧠 قراءة | دييغو مينغوال - �
 خريطة الحرارة تُظهر أن فالفيردي يغطي مساحة أكبر، بينما يتوغل حكيمي أكثر نحو العمق، بحسب خصائص كل منهما وأسلوب فريقه.
 
 وبحسب ما عرفته الصحيفة، سيبقى فالفيردي على الجهة اليمنى حتى نهاية الموسم. وهذا يضرّ بدمفريز وأرنولد، اللذين سيواجهان قرارًا مهمًا في الصيف المقبل.',NULL,'a_envoyer','2026-12-16T11:02:32',NULL,NULL);
+INSERT INTO "posts" VALUES(1685,'📰 خبر | آس | وكيل إندريك: «لو سمحوا له باللعب على الأقل...»
+
+فريدريكو بينا ينشر عدة ستوريز على إنستغرام يشيد فيها بمهاجم ريال مدريد بعد جائزة غولدن بوي 2026.
+
+كان إندريك بين المرشحين الخمسة والعشرين النهائيين، لكنه غاب عن المراكز الثلاثة الأولى: كوبارسي أولًا، وديوماندي ثانيًا، وزائير-إيمري ثالثًا.
+
+وكتب بينا في أحد المنشورات «أفضل برازيلي في غولدن بوي 2026».
+
+#إندريك #ريال_مدريد',NULL,'regroupé','2026-12-16T11:55:59','regroupé','2026-12-16T11:55:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51144,6 +51162,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T11:20:51',0.05,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:25:31',0.06,1797432600,0.56,1797688800,0.0373559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:35:49',0.06,1797432600,0.56,1797688800,0.0369499);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:50:39',0.06,1797432600,0.56,1797688800,3.63979000000000038e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T11:55:59',0.06,1797432600,0.56,1797688800,0.0738577);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55679,4 +55698,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5971892507004403341-jean-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-recado-al-real-madrid-que-ensalza-la-gestion-de-flick-en-el-barca-hay-equipos-donde-los-jugadores-eligen-los-partidos-cadena-ser/','El ''recado'' al Real Madrid que ensalza la gestión de Flick en el Barça: "Hay equipos donde los jugadores eligen los partidos"','2026-12-16T11:20:51');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-levante-se-jugara-el-sabado-9-de-enero-a-las-21-00-h-16-12-2026','El Real Madrid-Levante se jugará el sábado, 9 de enero, a las 21:00 h','2026-12-16T11:25:31');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Droit-tv-de-la-liga-le-fc-barcelone-detrone-le-real-madrid-avec-167-51-millions-d-euros-de-revenus-pour-la-saison-2025-2026/1751271#at_medium=RSS_feeds','Droit TV de la Liga : Le FC Barcelone détrône le Real Madrid avec 167,51 millions d''euros de revenus pour la saison 2025-2026','2026-12-16T11:35:49');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-agente-de-endrick-si-al-menos-le-dejaran-jugar-f202612-n/','El agente de Endrick: “Si al menos le dejaran jugar...”','2026-12-16T11:55:59');
 COMMIT;
