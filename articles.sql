@@ -20044,6 +20044,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T08:45:35');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T09:31:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T10:15:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T11:02:32');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T11:45:37');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50718,7 +50719,7 @@ INSERT INTO "posts" VALUES(1683,'🔥 نقاش | لا غالرنا | من يرا
 
 وأخيرًا، أطلقت الليغا حملة تحذّر من سرقة البيانات لمن يشاهد بثًا بديلًا، لكن بيانات مستخدميها هي التي سُرقت. وطلبت من المفوضية الأوروبية إدراج «بروتون»، المتخصصة في حماية البيانات، في قائمة مراقبة القرصنة.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-16T11:02:32',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-16T11:02:32','12720246','2026-12-16T11:45:45');
 INSERT INTO "posts" VALUES(1684,'🧠 قراءة | دييغو مينغوال - ديفينسا سنترال | فالفيردي يتفوق دفاعيًا على حكيمي لكنه أقل حضورًا في منطقة الخصم
 
 مقارنة بالأرقام بين ظهير مدريد الجديد وحكيمي، الذي يراه كثيرون أفضل ظهير أيمن في العالم.
