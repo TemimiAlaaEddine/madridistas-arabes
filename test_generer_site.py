@@ -2099,8 +2099,12 @@ with tempfile.TemporaryDirectory() as d:
                              {"id": 5, "incidentType": "card", "incidentClass": "yellow", "time": 20, "isHome": True, "player": {"name": "X"}}]
         assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 15)) == 1  # carton jaune : pas de tweet
         assert textes()[-1].startswith("⚽ هدف لـسيلتا فيغو") and "بابلو دوران 6'" in textes()[-1] and "ريال مدريد 0 - 1 سيلتا فيغو" in textes()[-1]
-        assert "ما زال الوقت أمامنا" in textes()[-1]  # but encaissé : contexte de soutien
-        assert "فاموس ريال! 💪" in textes()[-1] and "هلا مدريد! 🤍" in textes()[0]  # voix de supporter : soutien après un but encaissé
+        assert "\n\nسيلتا فيغو يفتتح التسجيل\n\n#" in textes()[-1] and "💪" not in textes()[-1], textes()[-1]  # but encaissé : constat froid
+        assert "هلا مدريد! 🤍" in textes()[0]
+        assert calendrier.contexte_but(1, 0, 1, 1, False, "س", 0, False, False) == "س يعادل"
+        assert calendrier.contexte_but(1, 1, 1, 2, False, "س", 0, False, False) == "س يتقدم"
+        assert calendrier.contexte_but(2, 0, 2, 1, False, "س", 0, False, False) == "س يقلّص الفارق"
+        assert calendrier.contexte_but(0, 1, 0, 2, False, "س", 0, False, False) == "س يوسّع الفارق"
         sofa["panne"] = True
         assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 40)) == 0  # Bright Data refuse : repris au passage suivant
         del sofa["panne"]
@@ -2150,6 +2154,14 @@ with tempfile.TemporaryDirectory() as d:
     assert calendrier.hashtags_match({"homeTeam": {"id": 2817}, "awayTeam": {"id": 2829}}, "برشلونة", "ريال مدريد") == "#برشلونة_ريال_مدريد #الكلاسيكو"
     assert calendrier.hashtags_match({"homeTeam": {}, "awayTeam": {}}, "ريال مدريد", "ب.ج") == "#ريال_مدريد_ب_ج", "compétition inconnue, ponctuation"
     assert tw["but:9"].startswith("⚽🔥 G" + "o" * 19 + "l\n\n") and "Starfelt 30' (ضد مرماه)" in tw["but:9"] and "سيلتا فيغو 0 - 1 ريال مدريد" in tw["but:9"]
+    # 0-1, 1-1, 2-1 (remontada), 2-2, 3-2 : le 3-2 n'est pas une 2e remontada
+    calendrier.appeler_claude = lambda *a: "سيلتا فيغو"
+    try:
+        r = dict(calendrier.tweets_du_match(evt(7, "inprogress", "2nd half", 3, 2), [but(1, 10, "X", 0, 1), but(2, 20, "Mbappé", 1, 1),
+                 but(3, 30, "Mbappé", 2, 1), but(4, 40, "X", 2, 2), but(5, 50, "Güler", 3, 2)]))
+    finally:
+        calendrier.appeler_claude = vrai[1]
+    assert "ريمونتادا!" in r["but:3"] and "ريال مدريد يتقدم من جديد" in r["but:5"], r["but:5"]
     assert "ريال مدريد يفتتح التسجيل" in tw["but:9"] and "ثنائية" not in tw["but:9"], tw["but:9"]  # csc : pas compté au buteur
     # doublé, puis changements de la pause (même minute) regroupés ; ceux déjà partis ne sont pas republiés
     sub = lambda i, n: {"id": i, "incidentType": "substitution", "time": 46, "isHome": True, "playerIn": {"name": f"In{n}"}, "playerOut": {"name": f"Out{n}"}}

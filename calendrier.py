@@ -338,12 +338,14 @@ def contexte_but(r0, a0, r1, a1, pour_real, adversaire, buts_joueur, menee, tard
         elif buts_joueur == 3:
             ligne += "\nهاتريك! 🎩"
         return ligne
+    # but adverse : constat froid, sans soutien (choix de l'utilisateur, 16 déc.)
     if a1 == r1:
-        return f"التعادل لـ{adversaire}، والمباراة ما زالت مفتوحة\n\nفاموس ريال! 💪"
+        return f"{adversaire} يعادل"
     if a1 < r1:
-        return f"{adversaire} يقلّص الفارق، وريال مدريد ما زال متقدماً\n\nفاموس ريال! 💪"
-    return ("ما زال الوقت أمامنا، ونثق في العودة\n\nفاموس ريال! 💪" if a1 - r1 == 1
-            else "المهمة صعبة، لكن ريال مدريد اعتاد العودة\n\nفاموس ريال! 💪")
+        return f"{adversaire} يقلّص الفارق"
+    if a0 > r0:
+        return f"{adversaire} يوسّع الفارق"
+    return f"{adversaire} يفتتح التسجيل" if a0 == 0 and r0 == 0 else f"{adversaire} يتقدم"
 
 
 # décisions de la VAR (incident Sofascore « varDecision ») : classe -> (phrase si la décision de l'arbitre est confirmée,
@@ -431,7 +433,7 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
             contexte = contexte_but(r0, a0, r1, a1, pour_real, adversaire,
                                     marqueurs[joueur(i)] if pour_real and i.get("incidentClass") != "ownGoal" and not sans_nom else 0,
                                     menee, tardif)
-            menee = menee or r1 < a1
+            menee = r1 < a1 or (menee and r1 <= a1)  # remontada : mené depuis la dernière fois où le Real menait
             if f"but:{cle}?" in deja:  # but déjà tweeté sans nom : buteur donné dès qu'il est connu
                 if not sans_nom:
                     tweets.append((f"but:{cle}", f"⚽ مسجّل الهدف: {buts[-1][2:]}\n\n{courant}{tag}"))
