@@ -369,7 +369,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
 INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
-INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',2,28658,336);
+INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,7 +406,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',34,68,175364,294320,7312,1.2680724);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',14,28,155120,167469,74242,1.427864);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',15,30,167937,177341,77968,1.5058977);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17358,6 +17358,11 @@ INSERT INTO "articles" VALUES(1685,'2026-12-16T11:52:29','actus','وكيل إن�
 بينا هو مؤسس شركة «روك نيشن» ورئيسها التنفيذي، وقد خصّ إندريك بعدة ستوريز تضمنت فيديوهات، إضافة إلى منشور كتب فيه «أفضل برازيلي في غولدن بوي 2026».
 
 تأتي هذه الرسائل وسط اهتمام واسع بمستقبل المهاجم السابق لبالميراس، إذ نُسبت إليه وجهات عدة، وقد يجد في الشتاء بابًا للرحيل، رغم أن مورينيو قد يمنحه دورًا مهمًا. وتُمنح الجائزة سنويًا لأفضل لاعب شاب دون 21 عامًا في الكرة الأوروبية منذ 2003، وهذه نسختها الرابعة والعشرون.','Héctor Pérez','هيكتور بيريز','AS','es','https://as.com/futbol/internacional/el-agente-de-endrick-si-al-menos-le-dejaran-jugar-f202612-n/','El agente de Endrick: “Si al menos le dejaran jugar...”','info','["endrick", "diomande"]','','','','وكيل إندريك يكتب «لو سمحوا له باللعب على الأقل...» بعد غياب موكّله عن منصة غولدن بوي 2026','[]','{"fr": "L''agent d''Endrick après le Golden Boy : « Si au moins on le laissait jouer... »", "en": "Endrick''s agent after the Golden Boy: \"If only they let him play...\"", "resume_fr": "Frederico Pena, agent d''Endrick, a publié plusieurs stories sur Instagram pour vanter son joueur après le Golden Boy 2026 de Tuttosport. Endrick faisait partie des 25 finalistes mais n''a pas fini sur le podium : Cubarsí, Diomande et Zaïre-Emery. Selon AS, l''agent a écrit : « Si au moins on le laissait jouer... ».", "resume_en": "Endrick''s agent Frederico Pena posted several Instagram stories praising his client after Tuttosport''s 2026 Golden Boy. Endrick was among the 25 finalists but missed the podium: Cubarsí, Diomande and Zaïre-Emery. According to AS, the agent wrote: \"If only they let him play...\"."}','https://img.asmedia.epimg.net/resizer/v2/MCXSYDS6QFEI3ASHVJDNKYW53A.jpg?auth=a35344ffc7a827ae24dafee9ccca530267bc8ffc2ad2eea23de07a8f8396314d&width=1472&height=828&focal=354%2C167','[]');
+INSERT INTO "articles" VALUES(1686,'2026-12-16T12:59:34','actus','نسي موناكو تجديد عقد مبابي: جاردين يروي القصة','المدرب الذي أطلق مبابي في الفريق الأول يكشف كيف كان اللاعب على وشك الخروج من موناكو بلا عقد، ودور والدته في بقائه.','كشف ليوناردو جاردين، المدرب السابق لموناكو، أن النادي الفرنسي نسي تجديد عقد كيليان مبابي حين كان لاعبًا في فئة تحت 17 عامًا وعقده يقترب من نهايته. جاء ذلك في حديث لصحيفة «ريكورد» نقلته «آس».
+
+ويقول جاردين (52 عامًا)، الذي أنهى مؤخرًا مرحلته مع فلامنغو بعد التتويج بالدوري البرازيلي 2026، إنه شاهد مباراة لفئة تحت 17 عامًا بالصدفة فلفتته موهبة الفتى. صعّده إلى تحت 20 عامًا ثم إلى الفريق الأول، وانتقده كثيرون لأن النادي اشترى لاعبين ليمنحهم الفرصة وهو يراهن على ناشئ. وبعدها قال له رئيس النادي فاديم فاسيلييف إن الجميع صار يريد هذا الفتى.
+
+وروى جاردين أنه تحدث مع والدة مبابي وأخبرها أن مانشستر سيتي وتشيلسي وريال مدريد سيطلبون ابنها، لكنه وعدها بأن يصنع منه لاعبًا في موناكو. ضربت الأم الطاولة وقالت «حسنًا». وفي الموسم التالي انفجرت موهبة مبابي وباعه موناكو إلى باريس سان جيرمان بـ180 مليون يورو. لعب مبابي 60 مباراة وسجل 27 هدفًا مع جاردين، الذي أشركه لأول مرة في ديسمبر 2015 أمام كاين لدقيقتين، ثم سجل هدفه الأول أمام تروا في فبراير 2016.','Pablo M. Fuentenebro','بابلو م. فوينتينيبرو','AS','es','https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','info','["mbappe"]','','','','نسي موناكو تجديد عقد مبابي وهو في فئة تحت 17 عامًا، بحسب مدربه السابق جاردين','[]','{"fr": "Jardim : « Monaco avait oublié de renouveler le contrat de Mbappé »", "en": "Jardim: \"Monaco forgot to renew Mbappé''s contract\"", "resume_fr": "Leonardo Jardim, ancien entraîneur de Monaco, raconte à Record que Mbappé, en U17, était presque libre de tout contrat car le club avait oublié de le prolonger. Il l''a promu en U20 puis en équipe première, et a convaincu la mère du joueur de rester. Monaco l''a ensuite vendu 180 M€ au PSG.", "resume_en": "Leonardo Jardim, former Monaco coach, told Record that Mbappé was close to being out of contract in the U17s because the club forgot to extend his deal. He promoted him to the U20s and then the first team, and persuaded the player''s mother to stay. Monaco later sold him to PSG for €180m."}','https://img.asmedia.epimg.net/resizer/v2/ZDVDAFWLENOIXPFW3WHWMWIFBI.jpg?auth=0d1e903b3337a7a03f0444e0fade7d02ff0ddb7579bd7a9f1cb579171e7e9477&width=1472&height=828&focal=283%2C103','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -22423,6 +22428,7 @@ INSERT INTO "page_facebook" VALUES(1679,'2026-12-16T09:31:28','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1680,'2026-12-16T10:21:10','1443899325477551_122123711661544862');
 INSERT INTO "page_facebook" VALUES(1681,'2026-12-16T10:31:32','1443899325477551_122123714619544862');
 INSERT INTO "page_facebook" VALUES(1685,'2026-12-16T11:56:04','1443899325477551_122123737389544862');
+INSERT INTO "page_facebook" VALUES(1686,'2026-12-16T13:31:22','1443899325477551_122123760759544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50765,6 +50771,15 @@ INSERT INTO "posts" VALUES(1685,'📰 خبر | آس | وكيل إندريك: «�
 وكتب بينا في أحد المنشورات «أفضل برازيلي في غولدن بوي 2026».
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-16T11:55:59','regroupé','2026-12-16T11:55:59');
+INSERT INTO "posts" VALUES(1686,'🎤 مقابلة | ريكورد | جاردين: «نسوا تجديد عقد مبابي»
+
+كشف ليوناردو جاردين، مدرب موناكو السابق، أن مبابي كان في فئة تحت 17 عامًا وعقده على وشك الانتهاء، لأن «لا أحد كان يؤمن به».
+
+صعّده جاردين إلى تحت 20 عامًا ثم إلى الفريق الأول، وانتقده كثيرون لأن النادي اشترى لاعبين لإطلاقهم وهو يراهن على ناشئ. وقال له الرئيس فاديم فاسيلييف: «ليوناردو، الجميع يريد هذا الفتى الآن».
+
+وحذّر جاردين والدة مبابي من أن مانشستر سيتي وتشيلسي وريال مدريد سيطلبون ابنها، ووعدها بأن يصنع منه لاعبًا في موناكو. ضربت الطاولة بيدها وقالت: «حسنًا». وبعد موسم انفجرت موهبة مبابي وباعه موناكو إلى باريس سان جيرمان بـ180 مليون يورو.
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-16T13:31:18','regroupé','2026-12-16T13:31:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51182,6 +51197,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:57',0.08,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:35:36',0.08,1797432600,0.56,1797688800,0.0379099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:10:42',0.09,1797432600,0.56,1797688800,0.0375059);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:15:40',0.09,1797432600,0.56,1797688800,3.80538999999999946e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T13:31:18',0.09,1797432600,0.56,1797688800,7.80337000000000113e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55722,4 +55738,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellin
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-16-12-2026','Comunicado Oficial: fallecimiento de Jim Fox','2026-12-16T12:05:34');
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/16/manel-menendez-queremos-competirle-al-real-madrid-ser-avila/','Manel Menéndez: "Queremos competirle al Real Madrid"','2026-12-16T12:30:57');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/gerard-lopez-opina-sobre-ultimos-penaltis-favor-real-madrid-creo-arbitros-superinfluenciados-20261216_3494582.html','Gerard López opina sobre los últimos penaltis a favor del Real Madrid: "Creo que los árbitros están súperinfluenciados ahora"','2026-12-16T13:10:42');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','2026-12-16T13:31:18');
 COMMIT;
