@@ -307,6 +307,17 @@ def cri_but(r0, a0, r1, a1, tardif, temps=0):
             5: "مانيتا! 🖐️🤍"}.get(r1, "مهرجان أهداف! 🎉")
 
 
+# souhait de la reprise selon le score à la pause (choix de l'utilisateur, 16 déc.) ; choisi par le numéro du match :
+# le même pendant un match, différent d'un match à l'autre
+SOUHAITS = {"devant": ("إن شاء الله نحافظ على التقدم ونزيد", "يا رب نكمل بنفس الروح", "بإذن الله شوط ثانٍ يحسم الأمور"),
+            "egal": ("إن شاء الله هدف الفوز في هذا الشوط", "يا رب يكون الهدف لنا", "بإذن الله النقاط الثلاث تبقى في مدريد"),
+            "mene": ("إن شاء الله العودة في هذا الشوط", "يا رب ريمونتادا جديدة", "بإذن الله الشوط الثاني لنا")}
+
+
+def souhait_reprise(match, real, adv):
+    return SOUHAITS["devant" if real > adv else "egal" if real == adv else "mene"][match % 3]
+
+
 # chant du buteur sous le cri (fragment du nom Sofascore, sans accents) ; joueur absent : son nom suivi de « !!! »
 CHANTS = {"mbappe": "كيلياااان!", "vinicius": "فينيييي!", "bellingham": "جود! جود! جود!", "guler": "أرداااا!",
           "valverde": "فيدييي!", "diomande": "ديومانديييي!", "espi": "إسبيييي!", "rudiger": "روديغرررر!",
@@ -475,7 +486,7 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
     # reprise : seulement avant le 1er but ou carton du 2e acte (rattrapée plus tard, elle partirait après ses buts) ;
     # les changements faits à la pause sont datés de la 46e (Real-Celta) : ils ne comptent pas
     if statut.get("code") == 7 and not any(i.get("incidentType") in ("goal", "card") and (i.get("time") or 0) > 45 for i in incidents):
-        tweets.append(("reprise", f"▶️ انطلاق الشوط الثاني\n\n{score}\n\nفاموس ريال! 💪{tag}"))
+        tweets.append(("reprise", f"▶️ انطلاق الشوط الثاني\n\n{score}\n\n{souhait_reprise(e.get('id') or 0, real, adv)} 🤍{tag}"))
     if statut.get("type") == "finished":
         suite = "فوز ريال مدريد! هلا مدريد 🤍" if real > adv else "تعادل، والموسم طويل 💪" if real == adv else "خسارة مؤلمة، وسنعود أقوى 🤍"
         tweets.append(("fin", f"🏁 نهاية المباراة\n\n{score}\n\n{suite}" + ("\n\n" + "\n".join(buts) if buts else "")

@@ -2227,7 +2227,8 @@ with tempfile.TemporaryDirectory() as d:
         mt.sofascore, t.typefully_api, calendrier.sauver_direct = vrai2
     assert cles == ["début", "but:1", "mi-temps", "reprise", "but:2", "changement:4", "fin"] and sauves == [f"Direct : {c}" for c in cles], (cles, sauves)
     assert attentes.count(calendrier.PAUSE_MI_TEMPS) == 1, attentes  # pas de lecture pendant la mi-temps, une seule pause
-    assert textes()[-4].startswith("▶️ انطلاق الشوط الثاني") and "ريال مدريد 0 - 1 سيلتا فيغو" in textes()[-4]
+    assert textes()[-4].startswith("▶️ انطلاق الشوط الثاني\n\nريال مدريد 0 - 1 سيلتا فيغو\n\nبإذن الله الشوط الثاني لنا 🤍\n\n#"), textes()[-4]  # mené, match 77
+    assert len({calendrier.souhait_reprise(m, 1, 0) for m in range(3)}) == 3 and calendrier.souhait_reprise(4, 1, 1) == "يا رب يكون الهدف لنا"
     assert textes()[-2].startswith("🔄 تبديل لريال مدريد 79'") and "🟢⬆️ كارلوس إسبي" in textes()[-2] and "🔴⬇️ Eduardo Camavinga (إصابة)" in textes()[-2], textes()[-2]
     assert textes()[-1].startswith("🏁 نهاية المباراة") and len(envois) == 7  # rien ne part deux fois, arrêt à la fin
     assert appels[0] == "team/2829/events/next/0" and "team/2829/events/next/0" not in appels[1:]  # ensuite : event/77 seul
