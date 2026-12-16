@@ -365,7 +365,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
 INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
-INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',7,119927,7316);
+INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -401,7 +401,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',16,32,77462,136737,4325,0.5980082);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',17,34,82901,145172,4380,0.6328461);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',7,14,65401,97611,48861,8.85622100000000078e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19626,6 +19626,7 @@ INSERT INTO "decisions" VALUES(2181,'2026-12-16T09:00:59','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2182,'2026-12-16T09:10:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Defensa Central','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2183,'2026-12-16T09:30:50','WEEK_MODE','https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','AS','Lunin, Voloshyn... y Kravets: renovado','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2184,'2026-12-16T09:35:35','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/agente-de-endrick-critica-falta-de-espaco-ao-atacante-se-pelo-menos-deixassem-ele-jogar.ghtml','ge.globo','Agente de Endrick critica falta de espaço ao atacante: "Se pelo menos deixassem ele jogar"','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : texte vide : seulement une légende de photo, impossible de rédiger sans inventer','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2185,'2026-12-16T09:50:37','WEEK_MODE','https://www.vi.nl/nieuws/europese-commissie-start-onderzoek-naar-overheidssteun-bij-real-madrid','Voetbal International','''Europese Commissie start onderzoek naar overheidssteun bij Real Madrid''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51003,6 +51004,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T09:30:50',0.27,1797414000,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:31:18',0.27,1797414000,0.56,1797688800,7.44056999999999913e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:35',0.27,1797414000,0.56,1797688800,0.0347919);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:41',0.28,1797414000,0.56,1797688800,0.0372677);
+INSERT INTO "quota_claude" VALUES('2026-12-16T09:50:37',0.0,1797432600,0.56,1797688800,0.0348379);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55524,4 +55526,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lunin-ha-encajad
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','2026-12-16T09:10:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','Lunin, Voloshyn... y Kravets: renovado','2026-12-16T09:31:18');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/agente-de-endrick-critica-falta-de-espaco-ao-atacante-se-pelo-menos-deixassem-ele-jogar.ghtml','Agente de Endrick critica falta de espaço ao atacante: "Se pelo menos deixassem ele jogar"','2026-12-16T09:35:41');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/europese-commissie-start-onderzoek-naar-overheidssteun-bij-real-madrid','''Europese Commissie start onderzoek naar overheidssteun bij Real Madrid''','2026-12-16T09:50:37');
 COMMIT;
