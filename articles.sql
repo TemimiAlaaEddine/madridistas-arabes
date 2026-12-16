@@ -376,7 +376,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
 INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
-INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',4,82153,10798);
+INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',5,98385,10975);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -412,7 +412,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',72,144,382046,666240,13680,2.84025259999999901e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',73,146,387485,677031,13857,2.88573449999999898e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',35,70,412118,411874,175651,3.44535780000000091e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',1,2,658,2250,10,9.16979999999999878e-03);
@@ -19907,6 +19907,7 @@ INSERT INTO "decisions" VALUES(2256,'2026-12-16T19:20:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2257,'2026-12-16T19:31:25','WEEK_MODE','https://defensacentral.com/baloncesto/renovacion-maledon-cada-vez-mas-prioritaria-real-madrid-otro-recital-bayern_348068_102.html','Defensa Central','La renovación de Maledon, cada vez más prioritaria para el Real Madrid tras otro recital ante el Bayern',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2258,'2026-12-16T20:06:29','PRE_MATCH_24H','https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','AS','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2259,'2026-12-16T20:11:45','PRE_MATCH_24H','https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Defensa Central','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2260,'2026-12-16T20:21:42','PRE_MATCH_24H','https://www.vi.nl/nieuws/mourinho-opent-aanval-op-zaakwaarnemer-endrick-real-is-veel-groter-dan-dat','Voetbal International','Mourinho opent aanval op zaakwaarnemer Endrick: ''Real is veel groter dan dat''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51813,6 +51814,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T20:02:32',0.0,1797469200,0.59,1797
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:06:29',0.02,1797469200,0.59,1797688800,0.0434419);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:11:45',0.02,1797469200,0.59,1797688800,0.0434579);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:12:30',0.02,1797469200,0.59,1797688800,0.1152517);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:21:42',0.03,1797469200,0.59,1797688800,0.0454819);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56411,4 +56413,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunic
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/renovacion-maledon-cada-vez-mas-prioritaria-real-madrid-otro-recital-bayern_348068_102.html','La renovación de Maledon, cada vez más prioritaria para el Real Madrid tras otro recital ante el Bayern','2026-12-16T19:31:25');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','2026-12-16T20:12:30');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','2026-12-16T20:12:30');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-opent-aanval-op-zaakwaarnemer-endrick-real-is-veel-groter-dan-dat','Mourinho opent aanval op zaakwaarnemer Endrick: ''Real is veel groter dan dat''','2026-12-16T20:21:42');
 COMMIT;
