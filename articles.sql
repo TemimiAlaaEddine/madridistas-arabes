@@ -366,7 +366,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
-INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',1,14041,519);
+INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',3,50072,3577);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -402,8 +402,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',18,36,88340,153772,4899,6.72983999999999915e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',7,14,65401,97611,48861,8.85622100000000078e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',19,38,93779,162420,4966,7.08793899999999865e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',8,16,78218,106734,51852,9.53309800000000096e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17319,6 +17319,13 @@ INSERT INTO "articles" VALUES(1679,'2026-12-16T09:25:24','actus','كرافيتس
 تشير الصحيفة إلى أنه يتميز بردود فعله وبقدرته على التواصل مع زملائه، وبإجادته اللعب بالقدمين. فقد بدأ طفلًا لاعب جناح في أوسيرا، ثم انتقل في سن الثامنة إلى إنتر بروميساس، وهناك أُسندت إليه حراسة المرمى حين أُصيب الحارس الأساسي، فلم يتخلَّ عنها بعد ذلك.
 
 والداه أوكرانيان، والدته كريستينا من تيرنوبل ووالده إيفان من لفيف. تردد صغيرًا بين المنتخب الإسباني والأوكراني، ثم اختار تمثيل بلد أسرته، وخاض مباراتين مع منتخب تحت 16 عامًا. يعد كريستيانو رونالدو قدوته، ويطمح إلى السير على خطى دافيد رايا وكورتوا. ويُذكر أن لونين وفولوشين يمثلان الدولة نفسها في النادي.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','Lunin, Voloshyn... y Kravets: renovado','info','["lunin", "courtois"]','','','','اتفق ريال مدريد على تجديد عقد الحارس الشاب ديفيد كرافيتس، الدولي الأوكراني تحت 16 عامًا، حتى عام 2028','[{"valeur": "16", "libelle": "عامًا عمر الحارس"}, {"valeur": "2028", "libelle": "نهاية العقد الجديد"}]','{"fr": "Le jeune gardien David Kravets, 16 ans, prolonge avec le Real Madrid jusqu''en 2028", "en": "Young goalkeeper David Kravets, 16, extends his Real Madrid contract until 2028", "resume_fr": "Selon AS, le Real Madrid a trouvé un accord avec David Kravets, gardien de 16 ans du Juvenil C, pour une prolongation jusqu''en 2028. Né à Madrid de parents ukrainiens, il est international ukrainien des moins de 16 ans. Blessé à l''épaule, il doit revenir en février.", "resume_en": "According to AS, Real Madrid have agreed a new contract until 2028 with David Kravets, a 16-year-old goalkeeper in the Juvenil C team. Born in Madrid to Ukrainian parents, he is an Ukraine U-16 international. A shoulder injury is expected to keep him out until February."}','https://img.asmedia.epimg.net/resizer/v2/A3CZLQNM3JFBHBJPIATKSTLJOE.jpeg?auth=04c53e8c223468422b57e07de537a97590280d29194e1a41cce91c8a5b4ffa07&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1680,'2026-12-16T10:19:40','actus','ريال مدريد في لاكورونيا: رحلة قصيرة تنتهي بعودة فجرًا','غداء رسمي مع إدارة ديبورتيفو ثم مباراة ريازور، وطائرة العودة تقلع بعد منتصف الليل.','ينتقل ريال مدريد يوم الأحد 20 ديسمبر إلى لاكورونيا لمواجهة ديبورتيفو في الليغا على ملعب ريازور، الساعة 21:00، وسيقيم في فندق «إن إتش كوليكشن فينيستيري»، بحسب ما كشفت صحيفة «إل إسبانيول».
+
+تقلع الطائرة الخاصة من مطار باراخاس في مدريد الساعة 11:00 (الرحلة IB1401)، وتهبط في مطار ألفيدرو قرابة 12:10. ومن هناك تنقل الحافلة اللاعبين والجهاز الفني إلى الفندق في جادة باروتي وسط المدينة، وهو من أشهر فنادق لاكورونيا ويستضيف عادة الفرق والوفود الرياضية الزائرة.
+
+يتضمن برنامج اليوم غداءً رسميًا بين إدارتي ديبورتيفو وريال مدريد الساعة 14:00 في مطعم آربوري دي فيرا بمونتي سان بيدرو، وهو اللقاء المؤسسي نفسه الذي أقيم خلال زيارة برشلونة. وفي المساء تنتقل البعثة بالحافلة إلى ريازور.
+
+الإقامة قصيرة. بعد صافرة النهاية تعود البعثة مباشرة إلى ألفيدرو لتستقل الرحلة IB1402 نحو مدريد، المقررة 00:15 فجر الاثنين 21 ديسمبر، على أن تصل إلى المبنى 4 في باراخاس قرابة 01:30.','','','El Español','es','https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','info','[]','','','','يسافر ريال مدريد إلى لاكورونيا الأحد لمواجهة ديبورتيفو ويقيم في فندق فينيستيري ثم يعود فجر الاثنين','[]','{"fr": "Le Real Madrid à La Corogne : arrivée dimanche, hôtel Finisterre, retour à l''aube", "en": "Real Madrid in A Coruña: arriving Sunday, staying at the Finisterre, back before dawn", "resume_fr": "Selon El Español, le Real Madrid s''envole dimanche 20 décembre à 11h pour A Coruña, où il affronte le Deportivo à 21h à Riazor. L''équipe loge à l''hôtel NH Collection Finisterre, déjeune avec les dirigeants du Deportivo à 14h, puis repart juste après le match : arrivée à Madrid vers 1h30 lundi.", "resume_en": "According to El Español, Real Madrid fly to A Coruña on Sunday 20 December at 11:00 to face Deportivo at Riazor at 21:00. The squad stays at the NH Collection Finisterre, has lunch with Deportivo''s board at 14:00, and flies straight back after the match, landing in Madrid around 01:30 on Monday."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11423803.jpg?p=f:jpeg/c:1279:720:nowe:0:165/w:1706/h:960&h=ceSpY17Q','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/','2026-12-15T16:41:13','{"cle": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "titre": "Ander y Giménez, sois muy grandes", "resume": "Es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar...", "source": "AS - Opinion", "lien": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "En estos últimos días hemos tenido la oportunidad de escuchar la opinión libre y objetiva de dos futbolistas acreditados y con un currículo fuera de dudas sobre lo que significa el Madrid . Hablo de José María Giménez , leyenda charrúa y del Atleti que ahora triunfa en el Depor , y Ander Herrera , icono del Athletic Club , Manchester United , PSG , Boca Juniors y, ahora, emblema y símbolo del nuevo y reactivado Real Zaragoza . El uruguayo y el bilbaíno coincidieron en señalar que, pese a quien le pese, hay que reconocer que “ el Madrid es el club más grande del fútbol mundial ”. La pura verdad. En una sociedad tan polarizada y estructurada a nivel deportivo en torno al antimadridismo sociológico, es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar . El Madrid es admirado en el mundo entero... y odiado por media España . Seguir leyendo", "rubriques": ["Ander Herrera", "Giménez", "Real Madrid", "LaLiga EA Sports", "Real Zaragoza", "Atlético de Madrid", "Deportivo"], "image": "https://img.asmedia.epimg.net/resizer/v2/WTO7NJOU2BKJ3GQNMBF53PS7KU.jpg?auth=21c9628b8510541d1583529b739157962bbd007af59a2ba8a76c3d344cc8b140", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T16:34:32", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "reconnaissance du madrid"}}');
@@ -19631,6 +19638,8 @@ INSERT INTO "decisions" VALUES(2184,'2026-12-16T09:35:35','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2185,'2026-12-16T09:50:37','WEEK_MODE','https://www.vi.nl/nieuws/europese-commissie-start-onderzoek-naar-overheidssteun-bij-real-madrid','Voetbal International','''Europese Commissie start onderzoek naar overheidssteun bij Real Madrid''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2186,'2026-12-16T10:10:37','WEEK_MODE','https://www.lagalerna.com/la-gran-muralla-de-tebas/','La Galerna','La Gran Muralla de Tebas','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'arbitrage du madrid','21112');
 INSERT INTO "decisions" VALUES(2187,'2026-12-16T10:10:37','WEEK_MODE','https://palco23.mundodeportivo.com/clubes/fc-barcelona-lidera-el-reparto-de-los-derechos-audiovisuales-de-laliga-con-1675-millones-de-euros','Palco23','FC Barcelona lidera el reparto de los derechos audiovisuales de LaLiga con 167,5 millones',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2188,'2026-12-16T10:20:41','WEEK_MODE','https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','El Español','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2189,'2026-12-16T10:20:41','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-est-vise-par-une-enquete-de-la-commission-europeenne-a-propos-d-aides-publiques-illegales-concernant-son-centre-d-entrainement/1751250#at_medium=RSS_feeds','L''Equipe','Le Real Madrid est visé par une enquête de la Commission européenne à propos d''aides publiques illégales concernant son centre d''entraînement',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21241,6 +21250,7 @@ INSERT INTO "liens_x" VALUES('12715846','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12716671','https://x.com/ElMadridistAlaa/status/2133122463584378887','2026-12-16T08:50:02.205Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2252279e49901090255a49','https://twitter.com/ElMadridistAlaa/status/2133124035508580542','2026-12-16T08:56:16');
 INSERT INTO "liens_x" VALUES('12717713','https://x.com/ElMadridistAlaa/status/2133133788469485946','2026-12-16T09:35:01.922Z');
+INSERT INTO "liens_x" VALUES('12718553','https://x.com/ElMadridistAlaa/status/2133145113107022005','2026-12-16T10:20:01.886Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22357,6 +22367,7 @@ INSERT INTO "page_facebook" VALUES(1672,'2026-12-16T06:01:30','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1677,'2026-12-16T08:56:21','1443899325477551_122123680851544862');
 INSERT INTO "page_facebook" VALUES(1678,'2026-12-16T09:11:02','1443899325477551_122123686269544862');
 INSERT INTO "page_facebook" VALUES(1679,'2026-12-16T09:31:28','1443899325477551_122123700849544862');
+INSERT INTO "page_facebook" VALUES(1680,'2026-12-16T10:21:10','1443899325477551_122123711661544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50617,6 +50628,15 @@ INSERT INTO "posts" VALUES(1679,'🔄 ميركاتو | آس | ريال مدري�
 والداه أوكرانيان، فاختار بعد تردد تمثيل أوكرانيا بدل إسبانيا، وخاض مباراتين مع منتخب تحت 16 عامًا. قدوته كريستيانو رونالدو، ومرجعاه رايا وكورتوا.
 
 #ديفيد_كرافيتس #ريال_مدريد',NULL,'regroupé','2026-12-16T09:31:18','regroupé','2026-12-16T09:31:18');
+INSERT INTO "posts" VALUES(1680,'📰 خبر | إل إسبانيول | ريال مدريد يسافر إلى لاكورونيا الأحد ويقيم في فندق فينيستيري
+
+الطائرة تقلع من مدريد الساعة 11:00 وتهبط في ألفيدرو قرابة 12:10، قبل مباراة ديبورتيفو في ريازور الساعة 21:00.
+
+غداء رسمي بين إدارتي النادين الساعة 14:00 في مطعم آربوري دي فيرا، وهو اللقاء المؤسسي نفسه الذي أقيم في زيارة برشلونة.
+
+بعد المباراة تعود البعثة مباشرة إلى المطار، والرحلة نحو مدريد مقررة 00:15 فجر الاثنين، مع وصول قرابة 01:30.
+
+#ديبورتيفو_ريال_مدريد #الليغا',NULL,'regroupé','2026-12-16T10:21:03','regroupé','2026-12-16T10:21:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51011,6 +51031,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:35',0.27,1797414000,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:41',0.28,1797414000,0.56,1797688800,0.0372677);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:50:37',0.0,1797432600,0.56,1797688800,0.0348379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:10:37',0.0,1797432600,0.56,1797688800,0.0401379);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,1797688800,0.0358099);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:21:03',0.01,1797432600,0.56,1797688800,0.0676877);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55535,4 +55557,6 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/fut
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/europese-commissie-start-onderzoek-naar-overheidssteun-bij-real-madrid','''Europese Commissie start onderzoek naar overheidssteun bij Real Madrid''','2026-12-16T09:50:37');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-gran-muralla-de-tebas/','La Gran Muralla de Tebas','2026-12-16T10:10:37');
 INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/clubes/fc-barcelona-lidera-el-reparto-de-los-derechos-audiovisuales-de-laliga-con-1675-millones-de-euros','FC Barcelona lidera el reparto de los derechos audiovisuales de LaLiga con 167,5 millones','2026-12-16T10:10:37');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-est-vise-par-une-enquete-de-la-commission-europeenne-a-propos-d-aides-publiques-illegales-concernant-son-centre-d-entrainement/1751250#at_medium=RSS_feeds','Le Real Madrid est visé par une enquête de la Commission européenne à propos d''aides publiques illégales concernant son centre d''entraînement','2026-12-16T10:20:41');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','2026-12-16T10:21:03');
 COMMIT;
