@@ -365,7 +365,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
 INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
-INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',3,48769,3432);
+INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',5,84948,6981);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -401,8 +401,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',14,28,66584,119982,4198,0.5286224);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',5,10,39767,79728,45104,0.7739487);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',15,30,72023,128326,4265,0.5632163);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',6,12,52584,89303,48586,8.48354400000000064e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17311,6 +17311,13 @@ INSERT INTO "articles" VALUES(1678,'2026-12-16T09:01:19','actus','كورتيغا
 لكنّ الصحفي أضاف أن الاستفسار داخل النادي ومن المقرّبين من مورينيو يُظهر أن الوضع لا يمكن أن يستمر على المدى المتوسط والبعيد. فوجود ثلاثة أظهرة يمنى في تشكيلة ناد كبير مثل ريال مدريد ليس أمرًا طبيعيًا، خصوصًا أن فالفيردي يشغل هذا المركز أصلًا.
 
 وتأتي هذه التصريحات بينما يركّز الفريق على ريال أفيلا في دور الـ32 من كأس الملك، ومع الدور الذي يلعبه فالفيردي في الظهير الأيمن.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','info','["dumfries", "trent", "valverde", "mourinho"]','','','','استبعد كورتيغانا رحيل أرنولد أو دمفريز عن ريال مدريد في يناير، لكنه يرى الوضع غير قابل للاستمرار طويلًا','[]','{"fr": "Dumfries et Trent n''envisagent pas de quitter le Real Madrid en janvier", "en": "Dumfries and Trent are not planning to leave Real Madrid in January", "resume_fr": "Selon Mario Cortegana (The Athletic), les proches de Trent Alexander-Arnold et de Denzel Dumfries n''envisagent aucun départ en janvier. Mais le club et l''entourage de Mourinho jugent la situation intenable à moyen terme : trois latéraux droits, avec Valverde déjà à ce poste.", "resume_en": "According to Mario Cortegana (The Athletic), those close to Trent Alexander-Arnold and Denzel Dumfries are not considering an exit in January. But the club and Mourinho''s circle see the situation as unsustainable in the medium term: three right-backs, with Valverde already playing there."}','https://defensacentral.com/uploads/s1/52/16/35/2/trent-dumfries-madrid-futbol.jpeg','[]');
+INSERT INTO "articles" VALUES(1679,'2026-12-16T09:25:24','actus','كرافيتس، حارس الشباب ابن الـ16 عامًا، يمدد عقده مع ريال مدريد حتى 2028','بدأ لاعب جناح في طفولته، ثم تحول إلى حراسة المرمى بالصدفة. اليوم يرتبط بريال مدريد حتى 2028 ويحمل قميص أوكرانيا.','اتفق ريال مدريد على تجديد عقد حارس المرمى الشاب ديفيد كرافيتس ياناشتشاك حتى عام 2028، بحسب ما كشفت «آس». يبلغ اللاعب 16 عامًا (وُلد في مدريد يوم 7 يناير 2010)، ويحرس مرمى فريق الشباب سي، وهو دولي مع أوكرانيا تحت 16 عامًا.
+
+يتواجد كرافيتس في لا فابريكا منذ 2023، قادمًا من سيوداد دي خيتافي، بعدما تابعه كشافو النادي مدة طويلة بينما كانت أندية أخرى تقدم عروضها. أبعدته إصابة في الكتف عن بداية الموسم، ومن المتوقع أن يعود في فبراير.
+
+تشير الصحيفة إلى أنه يتميز بردود فعله وبقدرته على التواصل مع زملائه، وبإجادته اللعب بالقدمين. فقد بدأ طفلًا لاعب جناح في أوسيرا، ثم انتقل في سن الثامنة إلى إنتر بروميساس، وهناك أُسندت إليه حراسة المرمى حين أُصيب الحارس الأساسي، فلم يتخلَّ عنها بعد ذلك.
+
+والداه أوكرانيان، والدته كريستينا من تيرنوبل ووالده إيفان من لفيف. تردد صغيرًا بين المنتخب الإسباني والأوكراني، ثم اختار تمثيل بلد أسرته، وخاض مباراتين مع منتخب تحت 16 عامًا. يعد كريستيانو رونالدو قدوته، ويطمح إلى السير على خطى دافيد رايا وكورتوا. ويُذكر أن لونين وفولوشين يمثلان الدولة نفسها في النادي.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','Lunin, Voloshyn... y Kravets: renovado','info','["lunin", "courtois"]','','','','اتفق ريال مدريد على تجديد عقد الحارس الشاب ديفيد كرافيتس، الدولي الأوكراني تحت 16 عامًا، حتى عام 2028','[{"valeur": "16", "libelle": "عامًا عمر الحارس"}, {"valeur": "2028", "libelle": "نهاية العقد الجديد"}]','{"fr": "Le jeune gardien David Kravets, 16 ans, prolonge avec le Real Madrid jusqu''en 2028", "en": "Young goalkeeper David Kravets, 16, extends his Real Madrid contract until 2028", "resume_fr": "Selon AS, le Real Madrid a trouvé un accord avec David Kravets, gardien de 16 ans du Juvenil C, pour une prolongation jusqu''en 2028. Né à Madrid de parents ukrainiens, il est international ukrainien des moins de 16 ans. Blessé à l''épaule, il doit revenir en février.", "resume_en": "According to AS, Real Madrid have agreed a new contract until 2028 with David Kravets, a 16-year-old goalkeeper in the Juvenil C team. Born in Madrid to Ukrainian parents, he is an Ukraine U-16 international. A shoulder injury is expected to keep him out until February."}','https://img.asmedia.epimg.net/resizer/v2/A3CZLQNM3JFBHBJPIATKSTLJOE.jpeg?auth=04c53e8c223468422b57e07de537a97590280d29194e1a41cce91c8a5b4ffa07&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/','2026-12-15T16:41:13','{"cle": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "titre": "Ander y Giménez, sois muy grandes", "resume": "Es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar...", "source": "AS - Opinion", "lien": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "En estos últimos días hemos tenido la oportunidad de escuchar la opinión libre y objetiva de dos futbolistas acreditados y con un currículo fuera de dudas sobre lo que significa el Madrid . Hablo de José María Giménez , leyenda charrúa y del Atleti que ahora triunfa en el Depor , y Ander Herrera , icono del Athletic Club , Manchester United , PSG , Boca Juniors y, ahora, emblema y símbolo del nuevo y reactivado Real Zaragoza . El uruguayo y el bilbaíno coincidieron en señalar que, pese a quien le pese, hay que reconocer que “ el Madrid es el club más grande del fútbol mundial ”. La pura verdad. En una sociedad tan polarizada y estructurada a nivel deportivo en torno al antimadridismo sociológico, es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar . El Madrid es admirado en el mundo entero... y odiado por media España . Seguir leyendo", "rubriques": ["Ander Herrera", "Giménez", "Real Madrid", "LaLiga EA Sports", "Real Zaragoza", "Atlético de Madrid", "Deportivo"], "image": "https://img.asmedia.epimg.net/resizer/v2/WTO7NJOU2BKJ3GQNMBF53PS7KU.jpg?auth=21c9628b8510541d1583529b739157962bbd007af59a2ba8a76c3d344cc8b140", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T16:34:32", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "reconnaissance du madrid"}}');
@@ -19617,6 +19624,7 @@ INSERT INTO "decisions" VALUES(2179,'2026-12-16T08:30:47','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2180,'2026-12-16T08:55:45','WEEK_MODE','https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html','Marca','La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2181,'2026-12-16T09:00:59','WEEK_MODE','https://defensacentral.com/actualidad/lunin-ha-encajado-13-goles-en-sus-ultimos-7-partidos-copa-rey-con-real-madrid_348046_102.html','Defensa Central','Lunin ha encajado 13 goles en sus últimos 7 partidos de Copa del Rey con el Real Madrid','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'copa del rey','12121');
 INSERT INTO "decisions" VALUES(2182,'2026-12-16T09:10:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Defensa Central','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2183,'2026-12-16T09:30:50','WEEK_MODE','https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','AS','Lunin, Voloshyn... y Kravets: renovado','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19829,6 +19837,7 @@ INSERT INTO "faits" VALUES(166,1651,'2026-12-15T14:16:33','Saison 2026/27 : Mour
 INSERT INTO "faits" VALUES(167,1654,'2026-12-15T15:51:31','Le 31 juillet 2026, Víctor Valdepeñas a rejoint la Fiorentina pour 8 M€ ; le Real Madrid garde 50 % des droits et une option de rachat de 10 à 12 M€ sur trois saisons.');
 INSERT INTO "faits" VALUES(168,1657,'2026-12-15T17:02:56','Mourinho aligne Valverde latéral droit dans la plupart des matchs de Liga cette saison (1 280 minutes jouées en Liga).');
 INSERT INTO "faits" VALUES(169,1660,'2026-12-15T17:06:51','Federico Valverde est devenu l''arrière droit titulaire de Mourinho : 8 des 9 derniers matches de Liga et 3 des 4 derniers de Ligue des champions (15 déc. 2026).');
+INSERT INTO "faits" VALUES(170,1679,'2026-12-16T09:31:18','Le gardien David Kravets, 16 ans (Juvenil C), prolonge avec le Real Madrid jusqu''en 2028, selon AS (16 déc. 2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -19988,6 +19997,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T05:50:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T06:30:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T08:03:03');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T08:45:35');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T09:31:18');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -22338,6 +22348,7 @@ INSERT INTO "page_facebook" VALUES(1669,'2026-12-16T05:03:13','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1672,'2026-12-16T06:01:30','1443899325477551_122123625321544862');
 INSERT INTO "page_facebook" VALUES(1677,'2026-12-16T08:56:21','1443899325477551_122123680851544862');
 INSERT INTO "page_facebook" VALUES(1678,'2026-12-16T09:11:02','1443899325477551_122123686269544862');
+INSERT INTO "page_facebook" VALUES(1679,'2026-12-16T09:31:28','1443899325477551_122123700849544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50549,7 +50560,7 @@ INSERT INTO "posts" VALUES(1675,'🧠 قراءة | بورخا دياث - ديف�
 
 أما غولر فمفاجأة الموسم: كان أمامه أن يثبت نفسه، وهو يفعل ذلك بمستوى نجم عالمي، بخمسة أهداف في الليغا مثل بيلينغهام. وهو أفضل صانع أهداف في الفريق بسبع تمريرات حاسمة، ويجد المساحة بين الدفاعات للتمريرة الأخيرة.
 
-الأهداف موزعة، فقد سجّل في الليغا اثنا عشر لاعبًا: إسبي بأربعة وديوماندي وفينيسيوس بثلاثة. لكن أهمية غولر وبيلينغهام تتجاوز ذلك: الإنجليزي سجّل أهدافًا حاسمة أمام إسبانيول وسيلتا في فوزين بفارق هدف، وغولر صنع أمام إسبانيول وإلتشي وفالنسيا وسجّل في الأخيرة.',NULL,'a_envoyer','2026-12-16T08:03:03',NULL,NULL);
+الأهداف موزعة، فقد سجّل في الليغا اثنا عشر لاعبًا: إسبي بأربعة وديوماندي وفينيسيوس بثلاثة. لكن أهمية غولر وبيلينغهام تتجاوز ذلك: الإنجليزي سجّل أهدافًا حاسمة أمام إسبانيول وسيلتا في فوزين بفارق هدف، وغولر صنع أمام إسبانيول وإلتشي وفالنسيا وسجّل في الأخيرة.',NULL,'file','2026-12-16T08:03:03','12717713','2026-12-16T09:31:23');
 INSERT INTO "posts" VALUES(1676,'🧠 قراءة | دييغو مينغوال - ديفينسا سنترال | كوكوريا الأول في ريال مدريد: 38 تدخلًا دفاعيًا ناجحًا
 
 الظهير الذي بدأ الموسم متعثرًا صار أكثر لاعبي الفريق افتكاكًا للكرة.
@@ -50587,6 +50598,17 @@ INSERT INTO "posts" VALUES(1678,'🔄 ميركاتو | ذا أثلتيك | أر�
 لكن الاستفسار داخل النادي ومن المقرّبين من مورينيو يُظهر أن الوضع لا يمكن أن يستمر على المدى المتوسط والبعيد. وجود ثلاثة أظهرة يمنى في تشكيلة ريال مدريد ليس أمرًا طبيعيًا، خصوصًا أن فالفيردي يشغل هذا المركز أصلًا.
 
 #دمفريز #ريال_مدريد',NULL,'regroupé','2026-12-16T09:10:58','regroupé','2026-12-16T09:10:58');
+INSERT INTO "posts" VALUES(1679,'🔄 ميركاتو | آس | ريال مدريد يمدد عقد الحارس الشاب كرافيتس حتى 2028
+
+ديفيد كرافيتس، حارس فريق الشباب سي، يبلغ 16 عامًا ويلعب مع أوكرانيا تحت 16 عامًا. وُلد في مدريد ويرتبط الآن بالنادي حتى 2028.
+
+يتواجد في لا فابريكا منذ 2023 قادمًا من سيوداد دي خيتافي، بينما كانت أندية أخرى تتابعه. أبعدته إصابة في الكتف عن بداية الموسم، ومن المتوقع أن يعود في فبراير.
+
+بدأ طفلًا لاعب جناح، ثم تحول إلى حراسة المرمى في إنتر بروميساس حين أُصيب الحارس الأساسي، ولم يترك القفازين بعدها.
+
+والداه أوكرانيان، فاختار بعد تردد تمثيل أوكرانيا بدل إسبانيا، وخاض مباراتين مع منتخب تحت 16 عامًا. قدوته كريستيانو رونالدو، ومرجعاه رايا وكورتوا.
+
+#ديفيد_كرافيتس #ريال_مدريد',NULL,'regroupé','2026-12-16T09:31:18','regroupé','2026-12-16T09:31:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50975,6 +50997,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T08:56:06',0.25,1797414000,0.55,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:00:59',0.26,1797414000,0.55,1797688800,0.0371399);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:37',0.26,1797414000,0.56,1797688800,0.0342179);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:58',0.26,1797414000,0.56,1797688800,0.0656157);
+INSERT INTO "quota_claude" VALUES('2026-12-16T09:30:50',0.27,1797414000,0.56,1797688800,3.45939000000000038e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T09:31:18',0.27,1797414000,0.56,1797688800,7.44056999999999913e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55494,4 +55518,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/haalan
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html','La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái','2026-12-16T08:56:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lunin-ha-encajado-13-goles-en-sus-ultimos-7-partidos-copa-rey-con-real-madrid_348046_102.html','Lunin ha encajado 13 goles en sus últimos 7 partidos de Copa del Rey con el Real Madrid','2026-12-16T09:00:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','2026-12-16T09:10:58');
+INSERT INTO "vus" VALUES('https://as.com/futbol/mas_futbol/lunin-voloshyn-y-kravets-renovado-f202612-n/','Lunin, Voloshyn... y Kravets: renovado','2026-12-16T09:31:18');
 COMMIT;
