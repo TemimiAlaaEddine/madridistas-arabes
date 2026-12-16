@@ -379,7 +379,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
 INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',8,155020,15127);
 INSERT INTO "appels_claude" VALUES('2026-12-16T21','sonnet',3,43049,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',3,49290,102);
-INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',3,35204,4365);
+INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -420,6 +420,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',37,74,437752,434282
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21584,6 +21585,7 @@ INSERT INTO "liens_x" VALUES('12731283','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2308dda1fbb595bd6ad24c','https://twitter.com/ElMadridistAlaa/status/2133320189118754838','2026-12-16T21:55:43');
 INSERT INTO "liens_x" VALUES('buffer:6b231831b6be098f593c70eb','https://twitter.com/ElMadridistAlaa/status/2133336642484113783','2026-12-16T23:01:06');
 INSERT INTO "liens_x" VALUES('buffer:6b2318469cdc00899a5f2455','https://twitter.com/ElMadridistAlaa/status/2133336730040258780','2026-12-16T23:01:27');
+INSERT INTO "liens_x" VALUES('buffer:6b231f3555ab2eb5f029d121','https://twitter.com/ElMadridistAlaa/status/2133344179560321269','2026-12-16T23:31:03');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -51881,6 +51883,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T22:50:43',0.06,1797469200,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:03',0.07,1797469200,0.59,1797688800,0.0471638);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:26',0.07,1797469200,0.59,1797688800,0.0613582);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:10:40',0.07,1797469200,0.59,1797688800,0.0469199);
+INSERT INTO "quota_claude" VALUES('2026-12-16T23:31:00',0.08,1797469200,0.59,1797688800,2.78337000000000028e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52035,7 +52038,7 @@ INSERT INTO "unes" VALUES('2026-12-15','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-16','marca','[{"es": "EL MADRID VIAJA A CHINA PARA ARREGLAR EL LÍO MBAPPÉ (Reunión para cerrar la crisis generada en octubre por la polémica sobre Mao)", "ar": "ريال مدريد يسافر إلى الصين لحل مشكلة مبابي (اجتماع لإنهاء الأزمة التي اندلعت في أكتوبر بسبب الجدل حول ماو)", "fr": "Le Real Madrid se rend en Chine pour régler l''affaire Mbappé (Réunion pour clore la crise née en octobre de la polémique sur Mao)", "en": "Real Madrid travel to China to fix the Mbappé mess (Meeting to close the crisis sparked in October by the Mao controversy)"}]','buffer:6b21cb5b7c4af8f7e6ad4bc4','122123535561544862');
 INSERT INTO "unes" VALUES('2026-12-16','as','[{"es": "''KILLER'' DE EUROPA — ESPÍ es el futbolista con mejor promedio goleador de las cinco grandes ligas. Solo necesita 22 minutos para marcar por los 55 de Raphinha o los 64 de Emegha", "ar": "«قاتل» أوروبا — إسبي هو اللاعب صاحب أفضل معدل تهديفي في الدوريات الخمسة الكبرى. يحتاج إلى 22 دقيقة فقط للتسجيل، مقابل 55 دقيقة لرافينيا و64 دقيقة لإيمغها", "fr": "« KILLER » D''EUROPE — Espí est le joueur avec la meilleure moyenne de buts des cinq grands championnats. Il lui suffit de 22 minutes pour marquer, contre 55 pour Raphinha ou 64 pour Emegha", "en": "EUROPE''S ''KILLER'' — Espí is the player with the best scoring average in the five major leagues. He needs just 22 minutes to score, versus 55 for Raphinha or 64 for Emegha"}]','buffer:6b21cdaf47f497f327605bc9','122123537049544862');
-INSERT INTO "unes" VALUES('2026-12-17','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-17','marca','[{"es": "MOU SE PONE SERIO", "ar": "مورينيو يتشدد", "fr": "Mou passe en mode sérieux", "en": "Mou gets serious"}, {"es": "Aviso a la plantilla: «No nos puede eliminar el Ávila». Recado a Endrick: «El Madrid es mucho más grande que un jugador»", "ar": "تحذير للتشكيلة: «لا يمكن لأفيلا أن يقصينا». رسالة إلى إندريك: «ريال مدريد أكبر بكثير من لاعب واحد»", "fr": "Avertissement à l''effectif : « Ávila ne peut pas nous éliminer ». Message à Endrick : « Le Real Madrid est bien plus grand qu''un joueur »", "en": "Warning to the squad: \"Ávila can''t knock us out\". Message to Endrick: \"Madrid is much bigger than one player\""}, {"es": "Fer Pérez: «Me haría ilusión el Madrid y hacer una palomita a Mbappé»", "ar": "فير بيريز: «سيسعدني اللعب ضد ريال مدريد وتنفيذ حركة «بالوميتا» أمام مبابي»", "fr": "Fer Pérez : « Le Real Madrid me ferait rêver, et faire une « palomita » à Mbappé »", "en": "Fer Pérez: \"I''d love to face Madrid and do a ''palomita'' on Mbappé\""}, {"es": "Roma-Real Madrid 1-6", "ar": "روما - ريال مدريد 1-6", "fr": "Roma-Real Madrid 1-6", "en": "Roma-Real Madrid 1-6"}]','buffer:6b231f3555ab2eb5f029d121','122123887743544862');
 INSERT INTO "unes" VALUES('2026-12-17','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
