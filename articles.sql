@@ -371,7 +371,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
-INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',2,38082,4167);
+INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',4,76535,6716);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -407,8 +407,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',42,84,218876,368165,9052,1.58523559999999985e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',20,40,232022,234889,112890,2.0917382);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',43,86,224315,377890,9168,1.62584349999999977e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',21,42,244839,245357,115323,2.1592259);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17435,6 +17435,11 @@ INSERT INTO "articles" VALUES(1692,'2026-12-16T14:56:40','actus','مورينيو
 لن يقضي هؤلاء اليوم في راحة تامة، إذ لديهم تدريب صباح الغد بينما يستقل زملاؤهم الحافلة إلى أفيلا. وسيسافر الفريق بعدد لا بأس به من لاعبي الأكاديمية، وهو مقتنع بأنه سيتأهل إذا خاض المباراة بالموقف المطلوب.
 
 وقال مورينيو إن المشكلة ليست في التغييرات ولا في التدوير بل في الموقف: إذا لم يفز الفريق على أفيلا، وعليه أن يفوز، فلن يكون السبب التغييرات. وأضاف أن حالة أرضية الملعب لن تكون عذرًا. وهو يفرّق بين من يلعب سيئًا في يوم سيئ ومن يلعب سيئًا لأنه لا يريد، فمن يخون المجموعة عليه «صليب ثقيل».','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html','Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila','info','["mourinho", "mbappe", "cucurella", "konate", "courtois", "valverde", "bellingham", "vinicius", "huijsen"]','','','','ستة أساسيين، بينهم مبابي وكورتوا وبيلينغهام، لن يسافروا مع ريال مدريد إلى أفيلا','[]','{"fr": "Mourinho laisse six titulaires à Madrid avant le déplacement à Ávila", "en": "Mourinho leaves six starters in Madrid ahead of the trip to Ávila", "resume_fr": "Selon Marca, Mbappé, Cucurella, Konaté, Courtois, Valverde et Bellingham ne voyageront pas à Ávila pour la Coupe du Roi, et le doute persiste pour Vinicius et Huijsen, gênés physiquement. Mourinho prévient que celui qui trahit le groupe portera une lourde croix.", "resume_en": "According to Marca, Mbappé, Cucurella, Konaté, Courtois, Valverde and Bellingham will not travel to Ávila for the Copa del Rey, and Vinicius and Huijsen are doubtful with minor discomfort. Mourinho warns that anyone who betrays the group will carry a heavy cross."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/16/6b22a683bfce5.jpeg','[]');
+INSERT INTO "articles" VALUES(1693,'2026-12-16T13:50:00','actus','ريال مدريد يعير شولغا إلى تينيريفي حتى نهاية الموسم','اتفق النادي الملكي مع لا لاغونا تينيريفي على انتقال اللاعب معارًا لما تبقى من موسم 2026-2027.','أعلن ريال مدريد رسميًا، في بيان نشره النادي، الاتفاق مع لا لاغونا تينيريفي على إعارة لاعبه ماكس شولغا حتى نهاية موسم 2026-2027.
+
+وجاء البيان قصيرًا، واكتفى بتأكيد الإعارة ومدتها، فيما يبقى اللاعب تابعًا لريال مدريد خلال فترة وجوده في تينيريفي.
+
+ولم يذكر النادي في بيانه أي تفاصيل أخرى عن الصفقة.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Comunicado Oficial: Shulga','info','[]','','','','أعلن ريال مدريد رسميًا إعارة ماكس شولغا إلى لا لاغونا تينيريفي حتى نهاية موسم 2026-2027','[]','{"fr": "Real Madrid prête Max Shulga à La Laguna Tenerife jusqu''à la fin de la saison", "en": "Real Madrid loan Max Shulga to La Laguna Tenerife until the end of the season", "resume_fr": "Le Real Madrid a annoncé dans un communiqué officiel l''accord avec La Laguna Tenerife pour le prêt de Max Shulga jusqu''à la fin de la saison 2026-2027.", "resume_en": "Real Madrid announced in an official statement an agreement with La Laguna Tenerife for the loan of Max Shulga until the end of the 2026-2027 season."}','https://assets.realmadrid.com/is/image/realmadrid/ND-SHULGA_SG18861?wid=1200&hei=675','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19776,6 +19781,9 @@ INSERT INTO "decisions" VALUES(2217,'2026-12-16T15:01:13','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2218,'2026-12-16T15:01:13','WEEK_MODE','https://as.com/futbol/videos/el-serio-aviso-de-mourinho-ante-un-posible-escenario-de-batacazo-en-avila-la-frase-final-es-demoledora-f202612-v/','AS','El serio aviso de Mourinho ante un posible escenario de batacazo en Ávila: la frase final es demoledora','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : fusionné avec 1','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2219,'2026-12-16T15:01:13','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-arremete-dureza-endrick-agente-diera-tranquilidad-20261216155652-nt.html','ABC','Mourinho arremete con dureza contra Endrick y su agente: «Si le diera tranquilidad, quizás jugaría más»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2220,'2026-12-16T15:01:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cucurella-valverde-mbappe-bellingham-konate-tendran-descanso-no-viajaran-avila_348066_102.html','Defensa Central','Cucurella, Valverde, Mbappé, Bellingham y Konaté tendrán descanso y no viajarán a Ávila',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2221,'2026-12-16T15:05:35','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: Shulga','info',1,2,1,1,1,1,'PUBLISH','site du club','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2222,'2026-12-16T15:05:35','WEEK_MODE','https://www.footmercato.net/a7833234944517500381-si-son-agent-lui-apportait-la-tranquillite-desprit-il-jouerait-peut-etre-davantage-jose-mourinho-cartonne-lentourage-dendrick','Foot Mercato','«Si son agent lui apportait la tranquillité d’esprit, il jouerait peut-être davantage», José Mourinho cartonne l’entourage d’Endrick','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : conférence de Mourinho et son message aux agents d''Endrick, sans fait nouveau','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2223,'2026-12-16T15:05:35','WEEK_MODE','https://trivela.com.br/alemanha/karl-perde-status-inegociavel-bayern-de-munique-define-valor-fechar-negocio/','Trivela','A reviravolta de Karl no Bayern que pode animar o Real Madrid no mercado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19990,6 +19998,7 @@ INSERT INTO "faits" VALUES(168,1657,'2026-12-15T17:02:56','Mourinho aligne Valve
 INSERT INTO "faits" VALUES(169,1660,'2026-12-15T17:06:51','Federico Valverde est devenu l''arrière droit titulaire de Mourinho : 8 des 9 derniers matches de Liga et 3 des 4 derniers de Ligue des champions (15 déc. 2026).');
 INSERT INTO "faits" VALUES(170,1679,'2026-12-16T09:31:18','Le gardien David Kravets, 16 ans (Juvenil C), prolonge avec le Real Madrid jusqu''en 2028, selon AS (16 déc. 2026).');
 INSERT INTO "faits" VALUES(171,1685,'2026-12-16T11:55:59','Yan Diomande a fini deuxième du Golden Boy 2026 de Tuttosport, derrière Cubarsí et devant Zaïre-Emery (nov. 2026).');
+INSERT INTO "faits" VALUES(172,1693,'2026-12-16T15:05:55','Max Shulga est prêté par le Real Madrid à La Laguna Tenerife jusqu''à la fin de la saison 2026-2027 (communiqué officiel du 16 déc. 2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -21398,6 +21407,7 @@ INSERT INTO "liens_x" VALUES('12721249','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b22a10a66e21c629ae95d59','https://twitter.com/ElMadridistAlaa/status/2133208704560267612','2026-12-16T14:32:43');
 INSERT INTO "liens_x" VALUES('12724168','https://x.com/ElMadridistAlaa/status/2133209286465777752','2026-12-16T14:35:02.066Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22a7de417d64217e92ae79','https://twitter.com/ElMadridistAlaa/status/2133216047897493661','2026-12-16T15:01:54');
+INSERT INTO "liens_x" VALUES('buffer:6b22a8d46ec9b5e19db22613','https://twitter.com/ElMadridistAlaa/status/2133217072960127009','2026-12-16T15:05:59');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22523,6 +22533,7 @@ INSERT INTO "page_facebook" VALUES(1689,'2026-12-16T14:32:51','sans : conférenc
 INSERT INTO "page_facebook" VALUES(1690,'2026-12-16T14:51:50','1443899325477551_122123779869544862');
 INSERT INTO "page_facebook" VALUES(1691,'2026-12-16T14:52:04','1443899325477551_122123780031544862');
 INSERT INTO "page_facebook" VALUES(1692,'2026-12-16T15:02:00','1443899325477551_122123782719544862');
+INSERT INTO "page_facebook" VALUES(1693,'2026-12-16T15:06:03','1443899325477551_122123783595544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50971,6 +50982,13 @@ INSERT INTO "posts" VALUES(1692,'📰 خبر | ماركا | ستة أساسيي�
 ويرى مورينيو أن المشكلة ليست في التغييرات بل في الموقف، وأن حالة أرضية الملعب لن تكون عذرًا. ويفرّق بين من يلعب سيئًا في يوم سيئ ومن يلعب سيئًا لأنه لا يريد: «من يخون المجموعة عليه صليب… ثقيل».
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T15:01:42','buffer:6b22a7de417d64217e92ae79','2026-12-16T15:01:54');
+INSERT INTO "posts" VALUES(1693,'🔄 ميركاتو | ريال مدريد | شولغا معارًا إلى تينيريفي حتى نهاية الموسم
+
+أعلن ريال مدريد رسميًا الاتفاق مع لا لاغونا تينيريفي على إعارة ماكس شولغا.
+
+تمتد الإعارة حتى نهاية موسم 2026-2027.
+
+#شولغا #ريال_مدريد',NULL,'immédiat','2026-12-16T15:05:55','buffer:6b22a8d46ec9b5e19db22613','2026-12-16T15:05:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51402,6 +51420,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T14:51:46',0.01,1797450600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:55:41',0.02,1797450600,0.57,1797688800,0.0529057);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:13',0.03,1797450600,0.57,1797688800,4.35438999999999964e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:42',0.03,1797450600,0.57,1797688800,7.92476999999999903e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:35',0.04,1797450600,0.57,1797688800,4.06078999999999953e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:55',0.04,1797450600,0.57,1797688800,0.0674877);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55959,4 +55979,7 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-arrem
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucurella-valverde-mbappe-bellingham-konate-tendran-descanso-no-viajaran-avila_348066_102.html','Cucurella, Valverde, Mbappé, Bellingham y Konaté tendrán descanso y no viajarán a Ávila','2026-12-16T15:01:13');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html','Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila','2026-12-16T15:01:42');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-serio-aviso-de-mourinho-ante-un-posible-escenario-de-batacazo-en-avila-la-frase-final-es-demoledora-f202612-v/','El serio aviso de Mourinho ante un posible escenario de batacazo en Ávila: la frase final es demoledora','2026-12-16T15:01:42');
+INSERT INTO "vus" VALUES('https://trivela.com.br/alemanha/karl-perde-status-inegociavel-bayern-de-munique-define-valor-fechar-negocio/','A reviravolta de Karl no Bayern que pode animar o Real Madrid no mercado','2026-12-16T15:05:35');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Comunicado Oficial: Shulga','2026-12-16T15:05:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7833234944517500381-si-son-agent-lui-apportait-la-tranquillite-desprit-il-jouerait-peut-etre-davantage-jose-mourinho-cartonne-lentourage-dendrick','«Si son agent lui apportait la tranquillité d’esprit, il jouerait peut-être davantage», José Mourinho cartonne l’entourage d’Endrick','2026-12-16T15:05:55');
 COMMIT;
