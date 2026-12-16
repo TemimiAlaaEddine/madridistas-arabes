@@ -1524,13 +1524,39 @@
  {
   "conference": "avant-2026-12-17-Real Ávila vs Real Madrid",
   "phase": "avant",
-  "journal": null,
+  "journal": "AS",
   "debut": "2026-12-16T13:51:02",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/"
+  ],
+  "vus": [
+   "61c3e429304639cb8a5694e652e412ea~4549094dce",
+   "0fc9995f58af3140a84751419bafa421~174c7c1c1a",
+   "455c642ececd3ff4b50dfae931e91e9b~b7c3034906"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | عن المباراة\n\n«أتعامل معها بجدية. كما هي الحال دائمًا. في كل بلد عملت فيه. الكأس بطولة، وحتى لو كانت أمام فرق من مستوى أدنى، فنحن نلعبها باحترام. لولا ما يحدث الآن، فقد أُقصي تسعة فرق من الدرجة الأولى على ما أعتقد. كل الفرق لديها الجودة والتنظيم، إضافة إلى دافع اللعب ضد فريق أقوى، وإضافة إلى دافع اللعب على أرضها. الأمر ليس سهلًا»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "loafrontoseriocomosiempreencadapaísenqueheestadolacopaesunacompeticiónaunqueseaconequiposdenivelinferiorlojugamosconrespetosinopasaloqueestápasandonueveequiposdeprimerayaeliminadoscreotodoslosequipostienencalidadyorganizaciónmáslamotivacióndejugarcontraunequiposuperiormáslamotivacióndejugarencasanoesfácil",
+    "orateur": "Mourinho",
+    "question": "El partido",
+    "reponse": "Lo afronto serio. Como siempre. En cada país en que he estado. La Copa es una competición, aunque sea con equipos de nivel inferior, lo jugamos con respeto. Si no pasa lo que está pasando, nueve equipos de Primera ya eliminados, creo. Todos los equipos tienen calidad y organización, más la motivación de jugar contra un equipo superior, más la motivación de jugar en casa. No es fácil",
+    "tweet": "🎙️ مؤتمر مورينيو | عن المباراة\n\n«أتعامل معها بجدية. كما هي الحال دائمًا. في كل بلد عملت فيه. الكأس بطولة، وحتى لو كانت أمام فرق من مستوى أدنى، فنحن نلعبها باحترام. لولا ما يحدث الآن، فقد أُقصي تسعة فرق من الدرجة الأولى على ما أعتقد. كل الفرق لديها الجودة والتنظيم، إضافة إلى دافع اللعب ضد فريق أقوى، وإضافة إلى دافع اللعب على أرضها. الأمر ليس سهلًا»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct écrit (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/",
+    "parue": "2026-12-16T13:57:47",
+    "publiee": "2026-12-16T13:58:34",
+    "post": "buffer:6b229909ee6694bd89c92f34"
+   }
+  ],
+  "origines": [
+   "direct écrit (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
