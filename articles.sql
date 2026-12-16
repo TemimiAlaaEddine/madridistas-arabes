@@ -374,7 +374,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
-INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',3,56645,7672);
+INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',4,79527,7904);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -411,7 +411,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',62,124,327656,562583,12969,2.41303559999999928e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',28,56,322399,333611,154147,2.9082659000000004e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',29,58,335216,343674,154379,2.95212360000000062e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19814,7 +19814,7 @@ INSERT INTO "decisions" VALUES(2199,'2026-12-16T11:50:39','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2200,'2026-12-16T12:01:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-guler-se-revalorizan-en-60-millones-mientras-vinicius-otros-5-madridistas-pierden-63-segun-transfermarkt_348053_102.html','Defensa Central','Bellingham y Güler se revalorizan en 60 millones mientras Vinicius y otros 5 madridistas pierden 63, según Transfermarkt','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'valeurs transfermarkt','12111');
 INSERT INTO "decisions" VALUES(2201,'2026-12-16T12:05:31','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-16-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: fallecimiento de Jim Fox','info',1,1,1,1,1,1,'PUBLISH','site du club · écarté à la rédaction : basket du Real Madrid (décès d''un ancien joueur de basket)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2202,'2026-12-16T12:30:50','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/16/manel-menendez-queremos-competirle-al-real-madrid-ser-avila/','Cadena SER','Manel Menéndez: "Queremos competirle al Real Madrid"','conference',1,1,1,1,1,2,'PUBLISH','conférence · écarté à la rédaction : texte tronqué : aucune déclaration de Menéndez au-delà du titre, et le coach d''Ávila a déjà été couvert dans « DÉJÀ PUBL','garde',NULL,NULL,NULL);
-INSERT INTO "decisions" VALUES(2203,'2026-12-16T12:35:36','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leonardo-jardim-ancien-entraineur-de-monaco-personne-ne-croyait-en-mbappe/1751280#at_medium=RSS_feeds','L''Equipe','Leonardo Jardim, premier entraîneur de l''attaquant à Monaco : « Personne ne croyait en Mbappé »','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2203,'2026-12-16T12:35:36','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Leonardo-jardim-ancien-entraineur-de-monaco-personne-ne-croyait-en-mbappe/1751280#at_medium=RSS_feeds','L''Equipe','Leonardo Jardim, premier entraîneur de l''attaquant à Monaco : « Personne ne croyait en Mbappé »','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : déjà publié (Jardim sur Mbappé à Monaco) ; le texte fourni n''apporte aucun fait nouveau','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2204,'2026-12-16T13:10:42','WEEK_MODE','https://www.cope.es/programas/el-partidazo-de-cope/noticias/gerard-lopez-opina-sobre-ultimos-penaltis-favor-real-madrid-creo-arbitros-superinfluenciados-20261216_3494582.html','COPE','Gerard López opina sobre los últimos penaltis a favor del Real Madrid: "Creo que los árbitros están súperinfluenciados ahora"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2205,'2026-12-16T13:15:40','WEEK_MODE','https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','AS','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2206,'2026-12-16T14:01:18','WEEK_MODE','https://defensacentral.com/baloncesto/regreso-abalde-jantunen-plantea-cambio-roles-en-real-madrid_348057_102.html','Defensa Central','El regreso de Abalde y Jantunen plantea un cambio de roles en el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
@@ -51660,6 +51660,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T17:55:33',0.18,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,1797688800,1.66761800000000015e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:05:36',0.21,1797450600,0.58,1797688800,0.0420379);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:15:45',0.22,1797450600,0.58,1797688800,4.38577000000000064e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56246,4 +56247,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endric
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116799/official-huijsen-injury-report','OFFICIAL: Huijsen injury report','2026-12-16T18:02:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','2026-12-16T18:02:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','2026-12-16T18:02:29');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Leonardo-jardim-ancien-entraineur-de-monaco-personne-ne-croyait-en-mbappe/1751280#at_medium=RSS_feeds','Leonardo Jardim, premier entraîneur de l''attaquant à Monaco : « Personne ne croyait en Mbappé »','2026-12-16T18:15:45');
 COMMIT;
