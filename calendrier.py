@@ -293,13 +293,30 @@ def hashtags_match(e, dom, ext):
     return f"{match} {comp}" if comp else match
 
 
-def cri_but(r0, a0, r1, a1, tardif):
-    """Titre d'un but du Real selon ce qu'il change (choix de l'utilisateur, 6 déc.) : plus le but compte, plus le cri est long."""
+def cri_but(r0, a0, r1, a1, tardif, temps=0):
+    """Titre d'un but du Real selon ce qu'il change (choix de l'utilisateur, 6 et 16 déc.) : plus le but compte, plus le cri
+    est long ; le « Goool » s'allonge avec la minute et les autres buts ont un cri par rang, pour que deux tweets d'un même
+    match ne se ressemblent jamais."""
     if r0 <= a0 and r1 > a1:  # le Real passe devant ; dans les dernières minutes : but de la victoire
-        return "G" + "O" * 108 + "L" if tardif else "Gooooooooooooooool"
-    if r1 == a1:  # égalisation
-        return "G" + "O" * 30 + "L" if tardif else "Goooooooool"
-    return "هدددف لريال مدريد!"
+        return "G" + "O" * 108 + "L" if tardif else "G" + "o" * (14 + temps // 6) + "l"
+    if r1 == a1:  # égalisation : plus courte qu'un but qui donne l'avantage à la même minute
+        return "G" + "O" * 30 + "L" if tardif else "G" + "o" * (7 + temps // 8) + "l"
+    if r1 < a1:  # toujours mené
+        return "هدددف! هيا مدريد! 🔥" if a1 - r1 == 1 else "ما زال فينا نفس! 💪"
+    return {2: "وهدف ثانٍ! 🔥", 3: "والثالث!! الليلة ليلة مدريد 🤍", 4: "الرابع! مدريد لا ترحم 🔥",
+            5: "مانيتا! 🖐️🤍"}.get(r1, "مهرجان أهداف! 🎉")
+
+
+# chant du buteur sous le cri (fragment du nom Sofascore, sans accents) ; joueur absent : son nom suivi de « !!! »
+CHANTS = {"mbappe": "كيلياااان!", "vinicius": "فينيييي!", "bellingham": "جود! جود! جود!", "guler": "أرداااا!",
+          "valverde": "فيدييي!", "diomande": "ديومانديييي!", "espi": "إسبيييي!", "rudiger": "روديغرررر!",
+          "silva": "برناردووو!", "camavinga": "كامافينغااا!", "huijsen": "هوييييسن!", "endrick": "إندريييك!",
+          "carreras": "كاريراااس!"}
+
+
+def chant(incident):
+    nom = plat((incident.get("player") or {}).get("name") or incident.get("playerName"))
+    return next((c for k, c in CHANTS.items() if k in nom), f"{joueur(incident)}!!!")
 
 
 def contexte_but(r0, a0, r1, a1, pour_real, adversaire, buts_joueur, menee, tardif):
@@ -313,7 +330,7 @@ def contexte_but(r0, a0, r1, a1, pour_real, adversaire, buts_joueur, menee, tard
             ligne = ("ريمونتادا! ريال مدريد يقلب الطاولة 🔥" if menee else "ريال مدريد يفتتح التسجيل 🔥" if r0 == 0
                      else "ريال مدريد يتقدم من جديد 🔥")
         else:
-            ligne = f"ريال مدريد يوسّع الفارق إلى {r1 - a1} أهداف 🔥" if r1 - a1 >= 3 else "ريال مدريد يعزز تقدمه 🔥"
+            ligne = f"ريال مدريد يوسّع الفارق إلى {r1 - a1} أهداف 🔥" if r1 - a1 >= 3 else "ريال مدريد يعزز تقدمه بفارق هدفين 🔥"
         if tardif and r1 - a1 in (0, 1):
             ligne += "\nفي الوقت القاتل! ⏱️"
         if buts_joueur == 2:
@@ -421,7 +438,10 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
                 continue
             if sans_nom:
                 ligne = ligne[2:]  # « ? 56' » : minute seule
-            texte = (f"⚽🔥 {cri_but(r0, a0, r1, a1, tardif)}\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
+            cri = cri_but(r0, a0, r1, a1, tardif, i.get("time") or 0)
+            if not sans_nom and i.get("incidentClass") != "ownGoal":
+                cri += f"\n{chant(i)}"
+            texte = (f"⚽🔥 {cri}\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
                      else f"⚽ هدف لـ{adversaire}\n\n{ligne}\n\n{courant}\n\n{contexte}")  # but adverse : ton froid
             tweets.append((f"but:{cle}" + ("?" if sans_nom else ""), texte + tag))
         elif i.get("incidentType") == "card" and i.get("incidentClass") in ("red", "yellowRed"):
