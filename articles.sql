@@ -371,7 +371,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
-INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',10,163218,10811);
+INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',11,178184,11178);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -407,7 +407,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',47,94,246071,416053,9785,1.78685709999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',48,96,251510,425578,10152,1.82917499999999977e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',22,44,257656,255481,118792,2.2356976);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19798,6 +19798,7 @@ INSERT INTO "decisions" VALUES(2226,'2026-12-16T15:16:12','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2227,'2026-12-16T15:20:38','WEEK_MODE','https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','AS','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','info',1,1,2,2,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2228,'2026-12-16T15:20:38','WEEK_MODE','https://cadenaser.com/aragon/2026/12/16/salva-tiene-la-receta-para-la-sd-huesca-tenemos-que-encontrar-la-regularidad-radio-huesca/','Cadena SER','Salva tiene la receta para la SD Huesca: "Tenemos que encontrar la regularidad"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2229,'2026-12-16T15:25:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2230,'2026-12-16T15:35:38','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/16/jose-mourinho-si-el-real-avila-nos-elimina-los-culpables-seremos-nosotros-ser-avila/','Cadena SER','José Mourinho: "Si el Real Ávila nos elimina, los culpables seremos nosotros"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51459,6 +51460,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T15:20:38',0.06,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:21:05',0.06,1797450600,0.58,1797688800,0.0764717);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:21:07',0.07,1797450600,0.58,1797688800,1.01041999999999989e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:25:48',0.07,1797450600,0.58,1797688800,0.0386279);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:35:38',0.08,1797450600,0.58,1797688800,4.23179000000000055e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56024,4 +56026,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/cucurella-co
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4553091522937453002-leonardo-jardim-revele-lincroyable-boulette-commise-par-monaco-avec-kylian-mbappe','Leonardo Jardim révèle l’incroyable boulette commise par Monaco avec Kylian Mbappé','2026-12-16T15:16:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/16/salva-tiene-la-receta-para-la-sd-huesca-tenemos-que-encontrar-la-regularidad-radio-huesca/','Salva tiene la receta para la SD Huesca: "Tenemos que encontrar la regularidad"','2026-12-16T15:20:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','2026-12-16T15:21:05');
+INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/16/jose-mourinho-si-el-real-avila-nos-elimina-los-culpables-seremos-nosotros-ser-avila/','José Mourinho: "Si el Real Ávila nos elimina, los culpables seremos nosotros"','2026-12-16T15:35:38');
 COMMIT;
