@@ -370,7 +370,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
-INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',6,108766,23744);
+INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',7,123689,24168);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,7 +406,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',38,76,197120,330542,7546,1.417492);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',39,78,202559,340024,7970,1.4602079);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',17,34,193571,202483,101478,1.8441371);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19744,6 +19744,9 @@ INSERT INTO "decisions" VALUES(2207,'2026-12-16T14:10:45','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(2208,'2026-12-16T14:20:53','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2209,'2026-12-16T14:30:57','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html','Marca','Mourinho se lanza contra los agentes de Endrick: "Si le dieran tranquilidad psicológica igual jugaba más"','conference',2,2,2,2,1,2,'PUBLISH','conférence · écarté à la rédaction : fusionné avec 2','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2210,'2026-12-16T14:30:57','WEEK_MODE','https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','AS','Rueda de prensa de Mourinho, en directo','conference',1,1,2,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2211,'2026-12-16T14:40:46','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Des-representants-du-real-madrid-se-rendent-a-hong-kong-pour-tourner-la-page-de-la-polemique-kylian-mbappe-en-chine/1751314#at_medium=RSS_feeds','L''Equipe','Des représentants du Real Madrid se rendent à Hong Kong pour tourner la page de la polémique Kylian Mbappé en Chine',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2212,'2026-12-16T14:40:46','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/mourinho-rebate-criticas-de-agente-de-endrick-quem-esta-ao-redor-muitas-vezes-so-ve-dinheiro.ghtml','ge.globo','Mourinho rebate críticas de agente de Endrick: "Quem está ao redor muitas vezes só vê dinheiro"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2213,'2026-12-16T14:40:46','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html','El Mundo','Mourinho explota contra Endrick y su agente: "Si le diera tranquilidad psicológica, a lo mejor jugaría más"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51324,6 +51327,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T14:10:45',0.15,1797432600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:20:53',0.18,1797432600,0.57,1797688800,3.68559000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:30:57',0.18,1797432600,0.57,1797688800,0.0383799);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:32:41',0.18,1797432600,0.57,1797688800,0.2055417);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:40:46',0.22,1797432600,0.57,1797688800,0.0427159);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55870,4 +55874,8 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-agente-de
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-16-12-2026','Mourinho: “Afronto la Copa con seriedad porque estos partidos nunca son fáciles”','2026-12-16T14:30:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html','Mourinho se lanza contra los agentes de Endrick: "Si le dieran tranquilidad psicológica igual jugaba más"','2026-12-16T14:32:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','2026-12-16T14:32:41');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Des-representants-du-real-madrid-se-rendent-a-hong-kong-pour-tourner-la-page-de-la-polemique-kylian-mbappe-en-chine/1751314#at_medium=RSS_feeds','Des représentants du Real Madrid se rendent à Hong Kong pour tourner la page de la polémique Kylian Mbappé en Chine','2026-12-16T14:40:46');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/mourinho-rebate-criticas-de-agente-de-endrick-quem-esta-ao-redor-muitas-vezes-so-ve-dinheiro.ghtml','Mourinho rebate críticas de agente de Endrick: "Quem está ao redor muitas vezes só vê dinheiro"','2026-12-16T14:40:46');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html','Mourinho explota contra Endrick y su agente: "Si le diera tranquilidad psicológica, a lo mejor jugaría más"','2026-12-16T14:40:46');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/mourinho-lanza-un-dardo-a-endrick-si-su-agente-le-da-tranquilidad-psicologica-a-lo-mejor-jugaria-mas-cadena-ser/','Mourinho lanza un dardo a Endrick: "Si su agente le da tranquilidad psicológica, a lo mejor jugaría más"','2026-12-16T14:40:46');
 COMMIT;
