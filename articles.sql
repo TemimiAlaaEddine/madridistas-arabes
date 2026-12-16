@@ -370,7 +370,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
-INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',8,138379,24526);
+INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',10,177320,31651);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,8 +406,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',40,80,207998,349273,8328,1.5013318);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',17,34,193571,202483,101478,1.8441371);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',41,82,213437,358431,8646,1.54169169999999988e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',18,36,206388,214006,108285,1.9595848);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17413,6 +17413,20 @@ INSERT INTO "articles" VALUES(1689,'2026-12-16T14:19:37','actus','مورينيو
 
 عن اختبار البدلاء
 مورينيو: «لا، لا... بيتارش سيلعب، لا يمكنه الرحيل. المُختبَر هو أنا، فحين خسرنا أمام ألافيس بدا وكأنني مطلوب ومطارد».','','','AS','es','https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','conference','["mourinho", "endrick", "lunin", "vinicius", "espi", "pitarch"]','','','','لا يمكن أن نخرج أمام أفيلا، مع كل الاحترام لهم. وإن حدث ذلك فنحن المذنبون','[]','{"fr": "Mourinho avant l''Ávila : « Si on est éliminés, les coupables, c''est nous »", "en": "Mourinho before Ávila: “If we go out, we are the ones to blame”", "conf_fr": "▪️ La Coupe : « Nous ne pouvons pas être éliminés par Ávila, avec tout le respect pour eux. Si cela arrive, les coupables, c''est nous. »\n▪️ Garder les joueurs heureux : « Le plus difficile, c''est de garder heureux les joueurs et leurs agents. Leur entourage voit l''argent devant ses yeux et pense à des choses dont les joueurs n''ont pas besoin. »\n▪️ Lunin : « Demain il joue, sur le banc il y a Mestre et Javi Navarro. Je ne répartis pas les compétitions. »\n▪️ Repos : « La décision est logique à cause de l''accumulation de minutes et de petits pépins, comme Valverde, Konaté, Mbappé... »\n▪️ Endrick : « Je ne lui demande rien, juste de travailler chaque jour. Les joueurs ont besoin de stabilité. Cette histoire avec le Milan... je préfère me taire. »\n▪️ Les agents : « C''est la première fois qu''il nous parle, et j''espère que ce sera la dernière. Mettre la pression sur un club comme le Real Madrid... le Real Madrid peut se moquer de tout le monde. »\n▪️ Pitarch : « Il va jouer, il ne peut pas partir. C''est moi qui suis à l''examen : quand on a perdu contre Alavés, on aurait dit que j''étais recherché. »", "conf_en": "▪️ The Cup: “We cannot be knocked out by Ávila, with all due respect to them. If it happens, we are the ones to blame.”\n▪️ Keeping players happy: “The hardest thing is keeping players and their agents happy. Their entourage sees the money in front of their eyes and starts thinking about things players don''t need.”\n▪️ Lunin: “He plays tomorrow, Mestre and Javi Navarro are on the bench. I don''t hand out competitions.”\n▪️ Rest: “The decision is logical because of accumulated minutes and small issues, like Valverde, Konaté, Mbappé...”\n▪️ Endrick: “I ask nothing of him, just to work every day. Players need stability. This Milan story... I prefer to stay quiet.”\n▪️ The agents: “It''s the first time he has spoken to us, and I hope it''s the last. Putting pressure on a club like Real Madrid... Real Madrid can laugh at everyone.”\n▪️ Pitarch: “He will play, he cannot leave. I''m the one under examination: after the Alavés defeat it looked like I was wanted.”", "resume_fr": "À la veille du match de Coupe du Roi contre le Real Ávila, Mourinho a insisté sur le sérieux et le respect de l''adversaire. Il a aussi répondu aux agents d''Endrick, confirmé Lunin dans les buts demain, et dit que Pitarch ne partira pas.", "resume_en": "On the eve of the Copa del Rey tie at Real Ávila, Mourinho stressed seriousness and respect for the opponent. He also answered Endrick''s agents, confirmed Lunin in goal tomorrow, and said Pitarch will not leave."}','','[]');
+INSERT INTO "articles" VALUES(1690,'2026-12-16T14:48:18','actus','كوكوريا يروي حواره مع ميسي في نهائي المونديال: خفت أن أُطرد','في وثائقي المنتخب الإسباني، يكشف الظهير ما دار بينه وبين قائد الأرجنتين بعدما غطّى فمه أثناء الحديث، وكيف خشي العقوبة.','كشف مارك كوكوريا تفاصيل حواره مع ليونيل ميسي خلال نهائي كأس العالم 2026، الذي فازت فيه إسبانيا على الأرجنتين وتوّجت بطلة للعالم. وأقرّ الظهير بأنه خشي أن يُطرد لأنه غطّى فمه وهو يتحدث إلى قائد الأرجنتين، بحسب ما نقلت «إل أوبسرفادور».
+
+جاء ذلك في الوثائقي «فريق اسمه إسبانيا، أبطال العالم 2026». كان باو كوبارسي ممددًا على العشب بعد تدخل إنزو فرنانديز، الذي انتهى بإنذاره الثاني وطرده، فاقترب كوكوريا من ميسي وغطّى فمه وسأله كيف تقع عنده الكرات المرتدة دائمًا.
+
+اشتكى ميسي بانفعال للحكم ليتحقق من الحركة، استنادًا إلى «قانون بريستياني»، لكن الأمر لم يتطور. وقال كوكوريا إنه خاف فعلًا، لأنه شعر أن القاعدة قد تكلّفه الطرد من دون أن يرتكب شيئًا. وتواصل الحديث بينهما في الملعب، وسأله ميسي: «ألن تفعل أنت الشيء نفسه؟».
+
+ويتكوّن الوثائقي من أربع حلقات تتابع كواليس منتخب لويس دي لا فوينتي في المونديال، وتعرض مشاعر اللاعبين قبل كل مباراة، ورواية الأبطال بعد الشجار الذي اندلع في نهاية النهائي، حين تلقى رودري لكمة في صدره من ناويل مولينا.','','','El Observador','uy','https://www.elobservador.com.uy/cucurella-revelo-la-charla-que-tuvo-lionel-messi-y-que-temio-ser-expulsado-la-final-del-mundial-2026-n6067411','Cucurella reveló la charla que tuvo con Lionel Messi y que temió ser expulsado en la final del Mundial 2026','info','["cucurella"]','','','','كوكوريا يقر بأنه خشي الطرد في نهائي المونديال بعدما غطّى فمه أثناء حديثه مع ميسي','[]','{"fr": "Cucurella raconte son échange avec Messi en finale du Mondial et sa peur d''être expulsé", "en": "Cucurella reveals his exchange with Messi in the World Cup final and his fear of being sent off", "resume_fr": "Dans le documentaire de la sélection espagnole, Cucurella raconte qu''il a couvert sa bouche pour parler à Messi en finale du Mondial 2026 contre l''Argentine. Messi a protesté auprès de l''arbitre au nom de la « loi Prestianni ». Cucurella dit avoir eu peur d''être expulsé sans rien avoir fait.", "resume_en": "In the Spanish national team documentary, Cucurella says he covered his mouth while talking to Messi in the 2026 World Cup final against Argentina. Messi protested to the referee under the ''Prestianni law''. Cucurella says he feared being sent off for doing nothing."}','https://media.elobservador.com.uy/p/427de90ce630a455393dbb7373aee551/adjuntos/362/imagenes/100/794/0100794949/1200x675/smart/lionel-messi-y-marc-cucurella.jpg','[]');
+INSERT INTO "articles" VALUES(1691,'2026-12-16T14:40:56','actus','تيباس: إذا بقي إنفانتينو، نهائي المونديال لن يُلعب في إسبانيا','بعد الجمعية العامة للاتحاد، تحدث رئيس الليغا عن الاتحاد وعن ظل روبياليس، وعن علاقته بالحكومة وبرحلة ريال مدريد إلى الصين.','قال خافيير تيباس، رئيس الليغا ونائب رئيس الاتحاد الإسباني، إنه واثق من أن نهائي كأس العالم لن يُقام في إسبانيا إذا بقي جاني إنفانتينو على رأس الفيفا. جاء ذلك في تصريحات أدلى بها أمام الصحفيين بعد الجمعية العامة، نقلتها «آس».
+
+وفي ملف الاتحاد، أكد أن العمل يسير بالحس السليم منذ وصول رافاييل لوزان، وأن زيادة الرعاة دليل على ثقتهم، وقال إنه لا يريد العودة إلى عهد روبياليس. وعن حكومة مقبلة محتملة، طالبها باحترام المؤسسات أكثر، وقال إنه لم يلتقِ وزير الدولة منذ مدة طويلة، بينما تصله شكاوى كثيرة تأتي من الجهة نفسها.
+
+وأضاف أن الكرة المحترفة ليست ناديًا أو اثنين بل 42 ناديًا، وأن رأيها يجب أن يُؤخذ في الحسبان أكثر.
+
+أما عن رحلة ريال مدريد إلى الصين وهونغ كونغ بعد تصريحات مبابي، فقال إنه لا يعرف تفاصيلها ولا من التقاهم النادي، وإنهم «حاولوا حلّ الأمر على الأرجح». وتطرق كذلك إلى فيديو أتلتيك بلباو، معتبرًا أنه أظهر أن السردية التي تُبنى ليست صحيحة.','Ruby Arés','روبي أريس','AS','es','https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','info','[]','','','','تيباس يؤكد أن نهائي المونديال لن يُلعب في إسبانيا إذا استمر إنفانتينو في رئاسة الفيفا','[]','{"fr": "Tebas : « Si Infantino reste, la finale du Mondial ne se jouera pas en Espagne »", "en": "Tebas: ''If Infantino stays, the World Cup final won''t be played in Spain''", "resume_fr": "Après l''Assemblée générale de la Fédération, Javier Tebas a déclaré qu''il était sûr que la finale du Mondial ne se jouerait pas en Espagne si Infantino restait à la tête de la FIFA. Il a aussi évoqué la Fédération, le gouvernement et le voyage du Real Madrid en Chine, dont il dit ignorer les détails.", "resume_en": "After the Federation''s General Assembly, Javier Tebas said he was sure the World Cup final would not be played in Spain if Infantino stays at the head of FIFA. He also discussed the Federation, the government and Real Madrid''s trip to China, whose details he said he does not know."}','https://img.asmedia.epimg.net/resizer/v2/FILPLXYH2ZFKLNJTUFGG4T6H5U.jpg?auth=9231bf9cd58a91ab68b1db8e38ce86b5fcbb0bb87767b066a94518005a304525&width=1472&height=828&focal=2508%2C1254','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19749,6 +19763,7 @@ INSERT INTO "decisions" VALUES(2212,'2026-12-16T14:40:46','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2213,'2026-12-16T14:40:46','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html','El Mundo','Mourinho explota contra Endrick y su agente: "Si le diera tranquilidad psicológica, a lo mejor jugaría más"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2214,'2026-12-16T14:46:07','WEEK_MODE','https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','AS','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2215,'2026-12-16T14:46:07','WEEK_MODE','https://as.com/futbol/mourinho-endrick-jugaria-mas-si-su-agente-le-diese-tranquilidad-f202612-n/','AS','Mourinho: “Endrick jugaría más si su agente le diese tranquilidad”','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2216,'2026-12-16T14:50:57','WEEK_MODE','https://www.elobservador.com.uy/cucurella-revelo-la-charla-que-tuvo-lionel-messi-y-que-temio-ser-expulsado-la-final-del-mundial-2026-n6067411','El Observador','Cucurella reveló la charla que tuvo con Lionel Messi y que temió ser expulsado en la final del Mundial 2026','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22492,6 +22507,8 @@ INSERT INTO "page_facebook" VALUES(1685,'2026-12-16T11:56:04','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1686,'2026-12-16T13:31:22','1443899325477551_122123760759544862');
 INSERT INTO "page_facebook" VALUES(1688,'2026-12-16T14:02:21','1443899325477551_122123768175544862');
 INSERT INTO "page_facebook" VALUES(1689,'2026-12-16T14:32:51','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(1690,'2026-12-16T14:51:50','1443899325477551_122123779869544862');
+INSERT INTO "page_facebook" VALUES(1691,'2026-12-16T14:52:04','1443899325477551_122123780031544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50905,6 +50922,30 @@ INSERT INTO "posts" VALUES(1689,'🎙️ مؤتمر مورينيو | أبرز ا
 «لا، لا... بيتارش سيلعب، لا يمكنه الرحيل. المُختبَر هو أنا، فحين خسرنا أمام ألافيس بدا وكأنني مطلوب ومطارد»
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T14:32:41','buffer:6b22a10a66e21c629ae95d59','2026-12-16T14:32:43');
+INSERT INTO "posts" VALUES(1690,'📰 خبر | إل أوبسرفادور | كوكوريا: خفت أن أُطرد في نهائي المونديال
+
+كشف ظهير ريال مدريد في وثائقي المنتخب الإسباني ما دار بينه وبين ميسي بعدما غطّى فمه أثناء الحديث معه.
+
+وقع ذلك بعد تدخل إنزو فرنانديز على كوبارسي، الذي انتهى بإنذاره الثاني وطرده. اقترب كوكوريا من ميسي وغطّى فمه وسأله كيف تقع عنده الكرات المرتدة دائمًا.
+
+اشتكى ميسي بانفعال للحكم ليتحقق من الحركة استنادًا إلى «قانون بريستياني»، لكن الأمر لم يتطور. قال كوكوريا إنه خاف فعلًا لأنه شعر أن القاعدة قد تكلّفه الطرد دون أن يفعل شيئًا.
+
+واستمر الحديث بينهما في الملعب، وسأله ميسي: «ألن تفعل أنت الشيء نفسه؟».
+
+ويتناول الوثائقي، في أربع حلقات، كواليس منتخب إسبانيا في المونديال، بما فيها رواية اللاعبين بعد الشجار الذي أعقب النهائي، حين تلقى رودري لكمة في صدره من ناويل مولينا.
+
+#كوكوريا #ريال_مدريد',NULL,'regroupé','2026-12-16T14:51:46','regroupé','2026-12-16T14:51:47');
+INSERT INTO "posts" VALUES(1691,'📰 خبر | آس | تيباس: إذا بقي إنفانتينو، النهائي لن يُلعب في إسبانيا
+
+تحدث رئيس الليغا بعد الجمعية العامة للاتحاد الإسباني عن الفيفا والاتحاد والحكومة، وعن رحلة ريال مدريد إلى الصين.
+
+قال تيباس إنه لا يملك أي يقين بشأن إقامة النهائي في إسبانيا، وإنه كان يؤكد دائمًا أنه إذا استمر إنفانتينو فلن يُلعب هناك.
+
+وعن الاتحاد، قال إن العمل يسير بالحس السليم منذ وصول لوزان وإن الرعاة زادوا، ولا يريد العودة إلى عهد روبياليس. وطالب أي حكومة مقبلة باحترام المؤسسات أكثر، فهو لم يلتقِ وزير الدولة منذ مدة طويلة.
+
+وعن رحلة ريال مدريد إلى الصين وهونغ كونغ بعد تصريحات مبابي، قال إنه لا يعرف تفاصيلها ولا من التقاهم النادي، وإنهم على الأرجح حاولوا حلّ الأمر.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-16T14:51:46','regroupé','2026-12-16T14:51:47');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51331,6 +51372,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T14:30:57',0.18,1797432600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:32:41',0.18,1797432600,0.57,1797688800,0.2055417);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:40:46',0.22,1797432600,0.57,1797688800,0.0427159);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:46:07',0.22,1797432600,0.57,1797688800,4.11239000000000048e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:50:57',0.0,1797450600,0.57,1797688800,0.0403599);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:51:46',0.01,1797450600,0.57,1797688800,1.15447699999999986e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55881,4 +55924,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Des-represe
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/16/mourinho-rebate-criticas-de-agente-de-endrick-quem-esta-ao-redor-muitas-vezes-so-ve-dinheiro.ghtml','Mourinho rebate críticas de agente de Endrick: "Quem está ao redor muitas vezes só vê dinheiro"','2026-12-16T14:40:46');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html','Mourinho explota contra Endrick y su agente: "Si le diera tranquilidad psicológica, a lo mejor jugaría más"','2026-12-16T14:40:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/mourinho-lanza-un-dardo-a-endrick-si-su-agente-le-da-tranquilidad-psicologica-a-lo-mejor-jugaria-mas-cadena-ser/','Mourinho lanza un dardo a Endrick: "Si su agente le da tranquilidad psicológica, a lo mejor jugaría más"','2026-12-16T14:40:46');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/cucurella-revelo-la-charla-que-tuvo-lionel-messi-y-que-temio-ser-expulsado-la-final-del-mundial-2026-n6067411','Cucurella reveló la charla que tuvo con Lionel Messi y que temió ser expulsado en la final del Mundial 2026','2026-12-16T14:51:46');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','2026-12-16T14:51:46');
 COMMIT;
