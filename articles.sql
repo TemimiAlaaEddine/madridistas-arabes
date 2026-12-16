@@ -365,7 +365,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
 INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
-INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',1,13684,362);
+INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',3,48769,3432);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -401,8 +401,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',13,26,61145,111732,4131,4.9440450000000008e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',4,8,26950,71153,42101,0.708333);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',14,28,66584,119982,4198,0.5286224);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',5,10,39767,79728,45104,0.7739487);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17304,6 +17304,13 @@ INSERT INTO "articles" VALUES(1677,'2026-12-16T08:49:25','actus','القضاء �
 صدر الحكم رقم 367/2026 يوم 9 ديسمبر عن القسم التاسع عشر، وأيّد بالكامل قرار المحكمة الابتدائية رقم 53 في مدريد الصادر في 7 مايو 2024. وكانت تلك المحكمة قد ردّت مطالب النادي برئاسة فلورنتينو بيريز، الذي طعن في قانونية قرارات دبي وفي مساسها بحقه الأساسي في الانتماء إلى الرابطة.
 
 رأى القضاة أن مشاركة النادي عن بُعد، بطلب منه، ضمنت له حقوق الحضور والتدخل والتصويت، وأن النظام الأساسي لليغا لا يحدد مكانًا بعينه لعقد جمعياتها. كما أيدوا تطبيق المرسوم الملكي 177/1981 الذي يمنح 40 يومًا للطعن في قرارات الهيئات الرياضية، فاعتبروا أن دعوى البطلان سقطت بالتقادم. وحتى لو تُركت مسألة المهلة جانبًا، رأت المحكمة أن النادي لم يثبت أن قرارات دبي خالفت أي قاعدة إلزامية.','MANUEL MALAGÓN','مانويل مالاغون','Marca','es','https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html','La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái','info','["florentino"]','','','','رفضت المحكمة الإقليمية في مدريد استئناف ريال مدريد ضد الليغا بشأن جمعية دبي وألزمته بدفع التكاليف','[]','{"fr": "La justice rejette l''appel du Real Madrid contre LaLiga sur l''Assemblée de Dubaï", "en": "Court rejects Real Madrid''s appeal against LaLiga over the Dubai Assembly", "resume_fr": "La Audiencia Provincial de Madrid a rejeté l''appel du Real Madrid contre LaLiga au sujet de l''Assemblée extraordinaire tenue à Dubaï le 7 décembre 2022, et lui impose les frais de procédure. Elle juge que la participation télématique du club, à sa demande, garantissait ses droits, et que l''action en nullité était prescrite (délai de 40 jours).", "resume_en": "The Audiencia Provincial de Madrid has dismissed Real Madrid''s appeal against LaLiga over the extraordinary Assembly held in Dubai on 7 December 2022, and ordered the club to pay the costs. It ruled that the club''s remote participation, at its own request, guaranteed its rights, and that the nullity claim was time-barred (40-day limit)."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/11/21/6b016343a1328.jpeg','[]');
+INSERT INTO "articles" VALUES(1678,'2026-12-16T09:01:19','actus','كورتيغانا: أرنولد ودمفريز لا ينويان مغادرة ريال مدريد في يناير','المقرّبون من اللاعبين يرفضون التفكير في الرحيل الآن. لكن محيط مورينيو يرى أن وجود ثلاثة أظهرة يمنى وضع لن يستمر طويلًا.','استبعد الصحفي ماريو كورتيغانا، من «ذا أثلتيك»، رحيل أرنولد أو دمفريز عن ريال مدريد في يناير. جاء ذلك في حديثه على قناة روبن مارتن في «يوتيوب»، بحسب موقع «ديفينسا سنترال».
+
+وقال كورتيغانا إن المقرّبين من اللاعبين يؤكدون أنهم لا يفكرون في الرحيل الآن ولا يريدون النظر أبعد من ذلك. وبحسبه، يقول محيط دمفريز إنه وصل للتو، وإن رغبته في اللعب أكثر أمر طبيعي، لكنهم غير قلقين في الوقت الحالي.
+
+لكنّ الصحفي أضاف أن الاستفسار داخل النادي ومن المقرّبين من مورينيو يُظهر أن الوضع لا يمكن أن يستمر على المدى المتوسط والبعيد. فوجود ثلاثة أظهرة يمنى في تشكيلة ناد كبير مثل ريال مدريد ليس أمرًا طبيعيًا، خصوصًا أن فالفيردي يشغل هذا المركز أصلًا.
+
+وتأتي هذه التصريحات بينما يركّز الفريق على ريال أفيلا في دور الـ32 من كأس الملك، ومع الدور الذي يلعبه فالفيردي في الظهير الأيمن.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','info','["dumfries", "trent", "valverde", "mourinho"]','','','','استبعد كورتيغانا رحيل أرنولد أو دمفريز عن ريال مدريد في يناير، لكنه يرى الوضع غير قابل للاستمرار طويلًا','[]','{"fr": "Dumfries et Trent n''envisagent pas de quitter le Real Madrid en janvier", "en": "Dumfries and Trent are not planning to leave Real Madrid in January", "resume_fr": "Selon Mario Cortegana (The Athletic), les proches de Trent Alexander-Arnold et de Denzel Dumfries n''envisagent aucun départ en janvier. Mais le club et l''entourage de Mourinho jugent la situation intenable à moyen terme : trois latéraux droits, avec Valverde déjà à ce poste.", "resume_en": "According to Mario Cortegana (The Athletic), those close to Trent Alexander-Arnold and Denzel Dumfries are not considering an exit in January. But the club and Mourinho''s circle see the situation as unsustainable in the medium term: three right-backs, with Valverde already playing there."}','https://defensacentral.com/uploads/s1/52/16/35/2/trent-dumfries-madrid-futbol.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/','2026-12-15T16:41:13','{"cle": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "titre": "Ander y Giménez, sois muy grandes", "resume": "Es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar...", "source": "AS - Opinion", "lien": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "En estos últimos días hemos tenido la oportunidad de escuchar la opinión libre y objetiva de dos futbolistas acreditados y con un currículo fuera de dudas sobre lo que significa el Madrid . Hablo de José María Giménez , leyenda charrúa y del Atleti que ahora triunfa en el Depor , y Ander Herrera , icono del Athletic Club , Manchester United , PSG , Boca Juniors y, ahora, emblema y símbolo del nuevo y reactivado Real Zaragoza . El uruguayo y el bilbaíno coincidieron en señalar que, pese a quien le pese, hay que reconocer que “ el Madrid es el club más grande del fútbol mundial ”. La pura verdad. En una sociedad tan polarizada y estructurada a nivel deportivo en torno al antimadridismo sociológico, es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar . El Madrid es admirado en el mundo entero... y odiado por media España . Seguir leyendo", "rubriques": ["Ander Herrera", "Giménez", "Real Madrid", "LaLiga EA Sports", "Real Zaragoza", "Atlético de Madrid", "Deportivo"], "image": "https://img.asmedia.epimg.net/resizer/v2/WTO7NJOU2BKJ3GQNMBF53PS7KU.jpg?auth=21c9628b8510541d1583529b739157962bbd007af59a2ba8a76c3d344cc8b140", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T16:34:32", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "reconnaissance du madrid"}}');
@@ -19609,6 +19616,7 @@ INSERT INTO "decisions" VALUES(2178,'2026-12-16T08:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2179,'2026-12-16T08:30:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/haaland-gana-589-sus-duelos-aereos-mbappe-completa-506-sus-regates-dos-perfiles-complementarios-madrid_348045_102.html','Defensa Central','Haaland gana el 58,9% de sus duelos aéreos y Mbappé completa el 50,6% de sus regates: dos perfiles complementarios para el Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'haaland au real','12111');
 INSERT INTO "decisions" VALUES(2180,'2026-12-16T08:55:45','WEEK_MODE','https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html','Marca','La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2181,'2026-12-16T09:00:59','WEEK_MODE','https://defensacentral.com/actualidad/lunin-ha-encajado-13-goles-en-sus-ultimos-7-partidos-copa-rey-con-real-madrid_348046_102.html','Defensa Central','Lunin ha encajado 13 goles en sus últimos 7 partidos de Copa del Rey con el Real Madrid','opinion',1,1,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'copa del rey','12121');
+INSERT INTO "decisions" VALUES(2182,'2026-12-16T09:10:37','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Defensa Central','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22329,6 +22337,7 @@ INSERT INTO "page_facebook" VALUES(1668,'2026-12-15T20:02:44','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1669,'2026-12-16T05:03:13','1443899325477551_122123614905544862');
 INSERT INTO "page_facebook" VALUES(1672,'2026-12-16T06:01:30','1443899325477551_122123625321544862');
 INSERT INTO "page_facebook" VALUES(1677,'2026-12-16T08:56:21','1443899325477551_122123680851544862');
+INSERT INTO "page_facebook" VALUES(1678,'2026-12-16T09:11:02','1443899325477551_122123686269544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50569,6 +50578,15 @@ INSERT INTO "posts" VALUES(1677,'📰 خبر | ماركا | القضاء يرف�
 المحكمة أيدت أيضًا تطبيق المرسوم الملكي 177/1981 الذي يمنح 40 يومًا للطعن في قرارات الهيئات الرياضية، فاعتبرت دعوى البطلان ساقطة بالتقادم. وحتى بغض النظر عن المهلة، لم يثبت النادي أن قرارات دبي خالفت أي قاعدة إلزامية.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-16T08:56:06','buffer:6b2252279e49901090255a49','2026-12-16T08:56:16');
+INSERT INTO "posts" VALUES(1678,'🔄 ميركاتو | ذا أثلتيك | أرنولد ودمفريز لا يفكران في الرحيل في يناير
+
+الصحفي ماريو كورتيغانا يؤكد أن المقرّبين من اللاعبين لا يتصورون الخروج الآن، ولا يريدون النظر أبعد من ذلك.
+
+محيط دمفريز يقول إنه وصل للتو، وإن رغبته في اللعب أكثر أمر طبيعي، لكنهم غير قلقين في الوقت الحالي.
+
+لكن الاستفسار داخل النادي ومن المقرّبين من مورينيو يُظهر أن الوضع لا يمكن أن يستمر على المدى المتوسط والبعيد. وجود ثلاثة أظهرة يمنى في تشكيلة ريال مدريد ليس أمرًا طبيعيًا، خصوصًا أن فالفيردي يشغل هذا المركز أصلًا.
+
+#دمفريز #ريال_مدريد',NULL,'regroupé','2026-12-16T09:10:58','regroupé','2026-12-16T09:10:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50955,6 +50973,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T08:30:47',0.22,1797414000,0.55,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T08:55:45',0.25,1797414000,0.55,1797688800,0.0339299);
 INSERT INTO "quota_claude" VALUES('2026-12-16T08:56:06',0.25,1797414000,0.55,1797688800,0.0700237);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:00:59',0.26,1797414000,0.55,1797688800,0.0371399);
+INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:37',0.26,1797414000,0.56,1797688800,0.0342179);
+INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:58',0.26,1797414000,0.56,1797688800,0.0656157);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55473,4 +55493,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/bernardo-silva-p
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/haaland-gana-589-sus-duelos-aereos-mbappe-completa-506-sus-regates-dos-perfiles-complementarios-madrid_348045_102.html','Haaland gana el 58,9% de sus duelos aéreos y Mbappé completa el 50,6% de sus regates: dos perfiles complementarios para el Madrid','2026-12-16T08:30:47');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html','La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái','2026-12-16T08:56:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/lunin-ha-encajado-13-goles-en-sus-ultimos-7-partidos-copa-rey-con-real-madrid_348046_102.html','Lunin ha encajado 13 goles en sus últimos 7 partidos de Copa del Rey con el Real Madrid','2026-12-16T09:00:59');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mario-cortegana-anuncia-decision-dumfries-alexander-arnold-no-salir-madrid-en-enero_348047_102.html','Mario Cortegana anuncia la decisión de Dumfries y Alexander Arnold de no salir del Madrid en enero','2026-12-16T09:10:58');
 COMMIT;
