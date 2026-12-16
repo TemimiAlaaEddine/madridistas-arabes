@@ -1725,13 +1725,46 @@
  {
   "conference": "avant-2026-12-17-Real Ávila vs Real Madrid",
   "phase": "avant",
-  "journal": null,
+  "journal": "Marca",
   "debut": "2026-12-16T14:33:16",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html",
+   "https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/"
+  ],
+  "vus": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-18652~a5b4854772",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-8447~cd5bc61d24",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-30077~5be98524c5",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-9874~c134d3fe24",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-28948~06fdf17846",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-27056~ea5e3ed0cd",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-13883~3dfee40276",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-8727~f5472d867f",
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html#link-26205~51cbce3900"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | عن الاستعداد للمباراة في أبيلا\n\n«بدأنا فعلًا التدرب على ركلات الجزاء. أنا لا أذهب إلى أبيلا للتنزه، سنذهب للعمل، بجدية. وإذا كان معنا بعد ذلك خنوص رضيع مشوي في الحافلة، فهذا ممتاز»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "yahemosempezadoaentrenarlospenaltisyonovoyaávilaapasearvamosatrabajarenserioysiluegotenemosuncochinilloenelautobúsperfecto",
+    "orateur": "Mourinho",
+    "question": "Preparación del partido en Ávila",
+    "reponse": "Ya hemos empezado a entrenar los penaltis. Yo no voy a Ávila a pasear, vamos a trabajar, en serio. Y si luego tenemos un cochinillo en el autobús, perfecto",
+    "tweet": "🎙️ مؤتمر مورينيو | عن الاستعداد للمباراة في أبيلا\n\n«بدأنا فعلًا التدرب على ركلات الجزاء. أنا لا أذهب إلى أبيلا للتنزه، سنذهب للعمل، بجدية. وإذا كان معنا بعد ذلك خنوص رضيع مشوي في الحافلة، فهذا ممتاز»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct écrit (Marca)",
+    "journal": "Marca",
+    "url": "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html",
+    "parue": "2026-12-16T14:03:56",
+    "publiee": "2026-12-16T14:33:35",
+    "post": "buffer:6b22a13e3c9f9dc86c658016"
+   }
+  ],
+  "origines": [
+   "direct écrit (Marca)"
+  ],
+  "fini": false,
+  "relais": []
  }
 ]
