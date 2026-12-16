@@ -20004,6 +20004,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T06:30:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T08:03:03');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T08:45:35');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T09:31:18');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T10:15:37');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50584,7 +50585,7 @@ INSERT INTO "posts" VALUES(1676,'🧠 قراءة | دييغو مينغوال - �
 
 النقطة الوحيدة التي يمكن أن تؤخذ عليه هجومية، فعليه أن يصبح سلاحًا إضافيًا لمورينيو. والتأقلم لم يكن سهلًا لأن زميله على الجناح تغيّر: بدأ الموسم مع فينيسيوس وهو الآن بجانب ديوماندي، وهما لاعبان مختلفان تمامًا لكن كليهما يشغل مساحة كبيرة في الهجوم.
 
-المهم في نظره أنه مفيد في أكثر من موقع، وخصوصًا حيث يحتاجه المدرب البرتغالي.',NULL,'a_envoyer','2026-12-16T08:03:03',NULL,NULL);
+المهم في نظره أنه مفيد في أكثر من موقع، وخصوصًا حيث يحتاجه المدرب البرتغالي.',NULL,'file','2026-12-16T08:03:03','12718553','2026-12-16T10:15:42');
 INSERT INTO "posts" VALUES(1677,'📰 خبر | ماركا | القضاء يرفض استئناف ريال مدريد ضد الليغا في قضية جمعية دبي
 
 المحكمة الإقليمية في مدريد أيدت حكم 2024 بالكامل، وألزمت النادي بدفع تكاليف الدعوى في الدرجة الثانية.
