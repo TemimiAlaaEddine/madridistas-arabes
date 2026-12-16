@@ -374,7 +374,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
-INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',5,95160,7908);
+INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',6,110839,8098);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -410,7 +410,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',63,126,333095,572775,12973,2.45439149999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',64,128,338534,583013,13163,2.49779139999999921e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',29,58,335216,343674,154379,2.95212360000000062e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19862,6 +19862,7 @@ INSERT INTO "decisions" VALUES(2247,'2026-12-16T18:01:38','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2248,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Defensa Central','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'copa del rey','12111');
 INSERT INTO "decisions" VALUES(2249,'2026-12-16T18:05:36','WEEK_MODE','https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','HLN','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2250,'2026-12-16T18:20:56','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-necesita-proteger-tavares-34-anos-31-partidos-esta-temporada-no-ha-descansado-ni-partido-en-todo-curso_348075_102.html','Defensa Central','El Real Madrid necesita proteger a Tavares: 34 años y 31 partidos esta temporada, no ha descansado ni un partido en todo el curso',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2251,'2026-12-16T18:35:45','WEEK_MODE','https://as.com/futbol/videos/asi-luce-el-estadio-del-avila-a-24-horas-de-recibir-al-madrid-f202612-v/','AS','Así luce el estadio del Ávila a 24 horas de recibir al Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21498,6 +21499,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b22c2a73fd99e01e59a8b93','https://twitter.
 INSERT INTO "liens_x" VALUES('12727712','https://x.com/ElMadridistAlaa/status/2133247034669048228','2026-12-16T17:05:02.142Z');
 INSERT INTO "liens_x" VALUES('12728597','https://x.com/ElMadridistAlaa/status/2133258360241934728','2026-12-16T17:50:02.263Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22d23783c7d510210788e3','https://twitter.com/ElMadridistAlaa/status/2133261510457606344','2026-12-16T18:02:33');
+INSERT INTO "liens_x" VALUES('12729733','https://x.com/ElMadridistAlaa/status/2133269685940695188','2026-12-16T18:35:02.580Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -51664,6 +51666,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:05:36',0.21,1797450600,0.58,1797688800,0.0420379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:15:45',0.22,1797450600,0.58,1797688800,4.38577000000000064e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:20:56',0.22,1797450600,0.58,1797688800,0.0413559);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:35:45',0.22,1797450600,0.58,1797688800,4.33999000000000051e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
