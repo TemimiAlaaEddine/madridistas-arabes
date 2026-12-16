@@ -373,7 +373,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
-INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',3,58237,21917);
+INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',4,73548,22136);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -409,7 +409,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',57,114,300461,512276,11699,2.19636809999999949e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',58,116,305900,522146,11918,2.23858599999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',27,54,321741,308973,147333,2.7415041);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19841,6 +19841,7 @@ INSERT INTO "decisions" VALUES(2238,'2026-12-16T16:50:48','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2239,'2026-12-16T16:55:43','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html','Marca','Huijsen, lesionado en la rodilla','info',3,2,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL,NULL);
 INSERT INTO "decisions" VALUES(2240,'2026-12-16T17:01:11','WEEK_MODE','https://defensacentral.com/actualidad/es-oficial-madrid-anuncia-lesion-huijsen-en-ligamento-rodilla_348072_102.html','Defensa Central','Es oficial: el Madrid anuncia la lesión de Huijsen en el ligamento de la rodilla','info',3,1,3,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real · écarté à la rédaction : déjà publié : blessure de Huijsen (entorse du genou), rien de vraiment nouveau','garde',8,NULL,NULL);
 INSERT INTO "decisions" VALUES(2241,'2026-12-16T17:10:39','WEEK_MODE','https://trivela.com.br/europa/leonardo-jardim-mbappe-monaco-mae-sua-aposta-salvaram/','Trivela','Leonardo Jardim revela como sua aposta e a mãe salvaram Mbappé no Monaco',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2242,'2026-12-16T17:15:50','WEEK_MODE','https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-tacle-l-agent-d-endrick/20247808#at_medium=RSS_feeds','L''Equipe','Mourinho tacle l''agent d''Endrick',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51605,6 +51606,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T16:56:03',0.12,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:01:11',0.13,1797450600,0.58,1797688800,4.10938999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:03:31',0.14,1797450600,0.58,1797688800,0.2773837);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:10:39',0.17,1797450600,0.58,1797688800,0.0412179);
+INSERT INTO "quota_claude" VALUES('2026-12-16T17:15:50',0.18,1797450600,0.58,1797688800,0.0422179);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56184,4 +56186,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/huijsen-lesion-en-la-rod
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html','Huijsen, lesionado en la rodilla','2026-12-16T16:56:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/es-oficial-madrid-anuncia-lesion-huijsen-en-ligamento-rodilla_348072_102.html','Es oficial: el Madrid anuncia la lesión de Huijsen en el ligamento de la rodilla','2026-12-16T17:03:31');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/leonardo-jardim-mbappe-monaco-mae-sua-aposta-salvaram/','Leonardo Jardim revela como sua aposta e a mãe salvaram Mbappé no Monaco','2026-12-16T17:10:39');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-tacle-l-agent-d-endrick/20247808#at_medium=RSS_feeds','Mourinho tacle l''agent d''Endrick','2026-12-16T17:15:50');
 COMMIT;
