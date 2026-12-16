@@ -1779,7 +1779,14 @@
    "direct écrit (Marca)",
    "direct écrit (Marca)"
   ],
-  "fini": false,
-  "relais": []
+  "fini": true,
+  "relais": [
+   {
+    "date": "2026-12-16T14:38:59",
+    "categorie": "conference",
+    "erreur": "Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+   }
+  ],
+  "fin": "2026-12-16T14:39:00"
  }
 ]
