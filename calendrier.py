@@ -310,7 +310,7 @@ def cri_but(r0, a0, r1, a1, tardif, temps=0):
 # souhait de la reprise selon le score à la pause (choix de l'utilisateur, 16 déc.) ; choisi par le numéro du match :
 # le même pendant un match, différent d'un match à l'autre
 SOUHAITS = {"devant": ("إن شاء الله نحافظ على التقدم ونزيد", "يا رب نكمل بنفس الروح", "بإذن الله شوط ثانٍ يحسم الأمور"),
-            "egal": ("إن شاء الله هدف الفوز في هذا الشوط", "يا رب يكون الهدف لنا", "بإذن الله النقاط الثلاث تبقى في مدريد"),
+            "egal": ("إن شاء الله هدف الفوز في هذا الشوط", "يا رب يكون الهدف لنا", "بإذن الله الفوز في النهاية"),
             "mene": ("إن شاء الله العودة في هذا الشوط", "يا رب ريمونتادا جديدة", "بإذن الله الشوط الثاني لنا")}
 
 
