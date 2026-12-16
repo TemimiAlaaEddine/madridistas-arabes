@@ -20246,6 +20246,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T14:32:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T15:16:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T17:03:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T17:45:43');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T18:30:50');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -51161,7 +51162,7 @@ INSERT INTO "posts" VALUES(1699,'🧠 قراءة | إلياس إسرائيل - �
 
 صار يشعر بأهميته، ويتقدم ويفاجئ، وقدمه أفضل مما يُتوقع من لاعب بدني. وينسجم مع تشواميني ومع غولر.
 
-وكلما قلّ الكلام عن الحكام وكثر عن الكرة، فهذه أفضل علامة على أن ريال مدريد يعمل.',NULL,'a_envoyer','2026-12-16T17:03:31',NULL,NULL);
+وكلما قلّ الكلام عن الحكام وكثر عن الكرة، فهذه أفضل علامة على أن ريال مدريد يعمل.',NULL,'file','2026-12-16T17:03:31','12729733','2026-12-16T18:30:55');
 INSERT INTO "posts" VALUES(1700,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | خمسة لاعبين فقط سجّلوا وصنعوا في مباراة واحدة مع مورينيو
 
 سجّل ريال مدريد 66 هدفًا في 23 مباراة، 44 في الليغا و22 في دوري الأبطال. لكن الجمع بين الهدف والتمريرة في اللقاء نفسه لم ينجح فيه سوى مبابي وغولر وديوماندي وبيلينغهام وفينيسيوس.
