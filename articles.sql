@@ -360,6 +360,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T21','sonnet',2,31878,482);
 INSERT INTO "appels_claude" VALUES('2026-12-15T22','sonnet',2,31874,65);
 INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',7,97114,4536);
 INSERT INTO "appels_claude" VALUES('2026-12-16T02','sonnet',1,12960,413);
+INSERT INTO "appels_claude" VALUES('2026-12-16T04','sonnet',1,12977,4);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -395,7 +396,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',1,2,658,12300,413,0.0533998);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',2,4,1316,24617,417,0.1027776);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -19545,6 +19546,7 @@ INSERT INTO "decisions" VALUES(2160,'2026-12-15T23:20:48','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2161,'2026-12-15T23:40:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/15/los-heroes-de-ce-europa-y-antequera-pactan-repartirse-a-real-madrid-y-barca-en-octavos-de-copa-yo-lo-firmaria-cadena-ser/','Cadena SER','Los héroes de CE Europa y Antequera ''pactan'' repartirse a Real Madrid y Barça en octavos de Copa: "Yo lo firmaría"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : autres clubs (Europa, Antequera) : le Real Madrid n''est cité que comme adversaire hypothétique au tirage','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2162,'2026-12-15T23:40:41','WEEK_MODE','https://as.com/videos/euroliga/resumen-del-real-madrid-vs-bayern-de-euroliga-f202612-v/','AS','Resumen del Real Madrid vs. Bayern de Euroliga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2163,'2026-12-16T02:20:42','WEEK_MODE','https://www.managingmadrid.com/managing-madrid-editorials/116764/real-madrid-osasuna-low-block-tactical-analysis','Managing Madrid','How Real Madrid Dismantled Osasuna’s Low Block: Mourinho’s Tactical Solutions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bloc bas osasuna','12220');
+INSERT INTO "decisions" VALUES(2164,'2026-12-16T04:40:37','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-16/silvia-cristobal-la-defensa-multiusos-que-encandila-a-pau-quesada-y-sonia-bermudez-le-vemos-un-potencial-enorme.html','El País','Silvia Cristóbal, la defensa multiusos que encandila a Pau Quesada y Sonia Bermúdez: “Le vemos un potencial enorme”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -50697,6 +50699,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,179
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:41',0.02,1797392400,0.52,1797688800,0.0459667);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:45',0.02,1797392400,0.52,1797688800,0.0981258);
 INSERT INTO "quota_claude" VALUES('2026-12-16T02:20:42',0.04,1797392400,0.53,1797688800,0.0533998);
+INSERT INTO "quota_claude" VALUES('2026-12-16T04:40:37',0.0,1797414000,0.53,1797688800,0.0493778);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55197,4 +55200,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/0-goles-en-4-penaltis-y-u
 INSERT INTO "vus" VALUES('https://as.com/videos/euroliga/resumen-del-real-madrid-vs-bayern-de-euroliga-f202612-v/','Resumen del Real Madrid vs. Bayern de Euroliga','2026-12-15T23:40:41');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/15/los-heroes-de-ce-europa-y-antequera-pactan-repartirse-a-real-madrid-y-barca-en-octavos-de-copa-yo-lo-firmaria-cadena-ser/','Los héroes de CE Europa y Antequera ''pactan'' repartirse a Real Madrid y Barça en octavos de Copa: "Yo lo firmaría"','2026-12-15T23:40:45');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116764/real-madrid-osasuna-low-block-tactical-analysis','How Real Madrid Dismantled Osasuna’s Low Block: Mourinho’s Tactical Solutions','2026-12-16T02:20:42');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-16/silvia-cristobal-la-defensa-multiusos-que-encandila-a-pau-quesada-y-sonia-bermudez-le-vemos-un-potencial-enorme.html','Silvia Cristóbal, la defensa multiusos que encandila a Pau Quesada y Sonia Bermúdez: “Le vemos un potencial enorme”','2026-12-16T04:40:37');
 COMMIT;
