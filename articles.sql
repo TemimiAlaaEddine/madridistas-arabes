@@ -368,7 +368,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
 INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
-INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',3,50192,544);
+INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',5,86294,1357);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -404,8 +404,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',30,60,153608,258816,6562,1.11636480000000015e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',13,26,142303,158442,73672,1.3847703);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',31,62,159047,267631,6805,1.1546027);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',14,28,155120,167469,74242,1.427864);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -19681,6 +19681,7 @@ INSERT INTO "decisions" VALUES(2198,'2026-12-16T11:35:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2199,'2026-12-16T11:50:39','WEEK_MODE','https://as.com/futbol/internacional/el-agente-de-endrick-si-al-menos-le-dejaran-jugar-f202612-n/','AS','El agente de Endrick: “Si al menos le dejaran jugar...”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2200,'2026-12-16T12:01:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-guler-se-revalorizan-en-60-millones-mientras-vinicius-otros-5-madridistas-pierden-63-segun-transfermarkt_348053_102.html','Defensa Central','Bellingham y Güler se revalorizan en 60 millones mientras Vinicius y otros 5 madridistas pierden 63, según Transfermarkt','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'valeurs transfermarkt','12111');
 INSERT INTO "decisions" VALUES(2201,'2026-12-16T12:05:31','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-16-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: fallecimiento de Jim Fox','info',1,1,1,1,1,1,'PUBLISH','site du club · écarté à la rédaction : basket du Real Madrid (décès d''un ancien joueur de basket)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2202,'2026-12-16T12:30:50','WEEK_MODE','https://cadenaser.com/castillayleon/2026/12/16/manel-menendez-queremos-competirle-al-real-madrid-ser-avila/','Cadena SER','Manel Menéndez: "Queremos competirle al Real Madrid"','conference',1,1,1,1,1,2,'PUBLISH','conférence · écarté à la rédaction : texte tronqué : aucune déclaration de Menéndez au-delà du titre, et le coach d''Ávila a déjà été couvert dans « DÉJÀ PUBL','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20058,6 +20059,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T09:31:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T10:15:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T11:02:32');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T11:45:37');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T12:30:58');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50748,7 +50750,7 @@ INSERT INTO "posts" VALUES(1684,'🧠 قراءة | دييغو مينغوال - �
 
 خريطة الحرارة تُظهر أن فالفيردي يغطي مساحة أكبر، بينما يتوغل حكيمي أكثر نحو العمق، بحسب خصائص كل منهما وأسلوب فريقه.
 
-وبحسب ما عرفته الصحيفة، سيبقى فالفيردي على الجهة اليمنى حتى نهاية الموسم. وهذا يضرّ بدمفريز وأرنولد، اللذين سيواجهان قرارًا مهمًا في الصيف المقبل.',NULL,'a_envoyer','2026-12-16T11:02:32',NULL,NULL);
+وبحسب ما عرفته الصحيفة، سيبقى فالفيردي على الجهة اليمنى حتى نهاية الموسم. وهذا يضرّ بدمفريز وأرنولد، اللذين سيواجهان قرارًا مهمًا في الصيف المقبل.',NULL,'file','2026-12-16T11:02:32','12721249','2026-12-16T12:31:03');
 INSERT INTO "posts" VALUES(1685,'📰 خبر | آس | وكيل إندريك: «لو سمحوا له باللعب على الأقل...»
 
 فريدريكو بينا ينشر عدة ستوريز على إنستغرام يشيد فيها بمهاجم ريال مدريد بعد جائزة غولدن بوي 2026.
@@ -51170,6 +51172,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T11:55:59',0.06,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:01:17',0.07,1797432600,0.56,1797688800,4.02279000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:31',0.07,1797432600,0.56,1797688800,0.0366299);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:34',0.07,1797432600,0.56,1797688800,0.0369277);
+INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:50',0.08,1797432600,0.56,1797688800,0.0382379);
+INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:57',0.08,1797432600,0.56,1797688800,0.0430937);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55708,4 +55712,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Droit-tv-de
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-agente-de-endrick-si-al-menos-le-dejaran-jugar-f202612-n/','El agente de Endrick: “Si al menos le dejaran jugar...”','2026-12-16T11:55:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-guler-se-revalorizan-en-60-millones-mientras-vinicius-otros-5-madridistas-pierden-63-segun-transfermarkt_348053_102.html','Bellingham y Güler se revalorizan en 60 millones mientras Vinicius y otros 5 madridistas pierden 63, según Transfermarkt','2026-12-16T12:01:17');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-16-12-2026','Comunicado Oficial: fallecimiento de Jim Fox','2026-12-16T12:05:34');
+INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/16/manel-menendez-queremos-competirle-al-real-madrid-ser-avila/','Manel Menéndez: "Queremos competirle al Real Madrid"','2026-12-16T12:30:57');
 COMMIT;
