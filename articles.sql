@@ -361,7 +361,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T22','sonnet',2,31874,65);
 INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',7,97114,4536);
 INSERT INTO "appels_claude" VALUES('2026-12-16T02','sonnet',1,12960,413);
 INSERT INTO "appels_claude" VALUES('2026-12-16T04','sonnet',1,12977,4);
-INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',4,65667,19001);
+INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -397,7 +397,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',5,10,17633,47651,1408,0.2064673);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',6,12,23072,55409,1513,0.2390972);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',1,2,658,25650,18010,0.2827698);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19559,6 +19559,7 @@ INSERT INTO "decisions" VALUES(2165,'2026-12-16T05:00:55','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2166,'2026-12-16T05:20:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-diomande-empatan-en-tiempo-juego-llevan-64-minutos-madrid-esta-temporada_348021_102.html','Defensa Central','Vinicius y Diomande empatan en tiempo de juego: llevan el 64% de los minutos del Madrid esta temporada','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius sur le banc','11121');
 INSERT INTO "decisions" VALUES(2167,'2026-12-16T05:20:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-tiene-11-jugadores-ya-han-ganado-copa-rey-cucurella-gano-con-barcelona-courtois-con-atletico_348017_102.html','Defensa Central','El Madrid tiene 11 jugadores que ya han ganado la Copa del Rey: Cucurella la ganó con el Barcelona y Courtois con el Atlético','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'copa del rey','01110');
 INSERT INTO "decisions" VALUES(2168,'2026-12-16T05:40:37','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','Marca','Camavinga explica todo lo bueno de Mou','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'camavinga de mourinho','21110');
+INSERT INTO "decisions" VALUES(2169,'2026-12-16T05:50:32','WEEK_MODE','https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Marca','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -19926,6 +19927,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-15T20:02:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T20:46:02');
 INSERT INTO "heures_opinions" VALUES('2026-12-15T21:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T05:03:04');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T05:50:33');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50385,7 +50387,7 @@ INSERT INTO "posts" VALUES(1670,'🔥 نقاش | ديفيد سانشيث - أو�
 
 ويختم وصفه لحاضر الفريق: «هذا هو ريال مدريد الموجود: فينيسيوس على فترات، ومبابي يُهدي أهدافه لشوكاس... حسنًا، هي المرحلة التي علينا أن نعيشها».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-16T05:03:03',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-16T05:03:03','12713442','2026-12-16T05:50:38');
 INSERT INTO "posts" VALUES(1671,'🧠 قراءة | أشرف لمدرهري - مانيجينغ مدريد | كيف فكّك مورينيو كتلة أوساسونا المتراجعة؟
 
 لعب أوساسونا بخمسة مدافعين (5-3-2 أو 5-4-1) وترك مساحة ضيقة أمام ريال مدريد. وبحسب لمدرهري، كان الفريق الملكي أخطر بكثير في الشوط الثاني.
@@ -50786,6 +50788,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T05:00:55',0.0,1797414000,0.53,1797
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:03:03',0.01,1797414000,0.53,1797688800,0.2827698);
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:20:45',0.03,1797414000,0.53,1797688800,0.0371039);
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:40:37',0.03,1797414000,0.53,1797688800,0.0350739);
+INSERT INTO "quota_claude" VALUES('2026-12-16T05:50:32',0.04,1797414000,0.53,1797688800,0.0326299);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55291,4 +55294,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-tiene-11-jugadores-ya-han-ganado-copa-rey-cucurella-gano-con-barcelona-courtois-con-atletico_348017_102.html','El Madrid tiene 11 jugadores que ya han ganado la Copa del Rey: Cucurella la ganó con el Barcelona y Courtois con el Atlético','2026-12-16T05:20:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-diomande-empatan-en-tiempo-juego-llevan-64-minutos-madrid-esta-temporada_348021_102.html','Vinicius y Diomande empatan en tiempo de juego: llevan el 64% de los minutos del Madrid esta temporada','2026-12-16T05:20:45');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','Camavinga explica todo lo bueno de Mou','2026-12-16T05:40:37');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"','2026-12-16T05:50:32');
 COMMIT;
