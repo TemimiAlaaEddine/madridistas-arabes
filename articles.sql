@@ -372,7 +372,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
-INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',3,52734,654);
+INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',4,75246,4653);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -409,7 +409,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',52,104,273266,464087,11034,1.99422259999999984e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',23,46,270473,265143,119086,2.2785713);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',24,48,283290,274836,123085,2.358619);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17449,6 +17449,11 @@ INSERT INTO "articles" VALUES(1694,'2026-12-16T15:13:24','actus','مورينيو
 وشارك في الحصة عدد من لاعبي الشباب سيكملون القائمة: ليبيرتو وناسي وثيستيرو وأنخيل كارفاخال. وظهر رودريغو ضمن مجموعة المسافرين، ما يوحي بأنه قد يدخل قائمة لأول مرة بعد قطع الرباط الصليبي والغضروف، وسيُحسم الأمر يوم الخميس.
 
 وبرز إندريك بين من سيسافرون، وبدا جادًّا في التمارين بعد رسائل وجّهها له مورينيو في المؤتمر الصحفي، إثر انتقاد وكيله قلة دقائقه. والفكرة أن يشارك، لكن الصحيفة تتساءل إن كان المدرب سيعيد التفكير بعد الجدل. وكان مورينيو قد أعلن أن التشكيلة ستضم لاعبي الفريق الأول فقط، وأن لاعبي الشباب سيكونون على الدكة.','Manu de Juan','مانو دي خوان','AS','es','https://as.com/futbol/rotacion-masiva-para-avila-no-viajan-mbappe-cucurella-konate-bellingham-f202612-n/','Rotación masiva para Ávila: no viajan Mbappé, Cucurella, Konaté, Bellingham...','info','["mourinho", "mbappe", "bellingham", "konate", "cucurella", "valverde", "asencio", "vinicius", "huijsen", "rodrygo", "endrick"]','','','','فصل مورينيو مبابي وبيلينغهام وكوناتي وكوكوريا وفالفيردي عن المجموعة، فلن يسافروا إلى أفيلا.','[]','{"fr": "Rotation massive à Ávila : Mbappé, Bellingham et quatre autres ne voyagent pas", "en": "Massive rotation for Ávila: Mbappé, Bellingham and four others won''t travel", "resume_fr": "Avant le match de Coupe du Roi à Ávila (jeudi, 21h), Mourinho a fait travailler à part Bellingham, Mbappé, Konaté, Cucurella, Valverde et Asencio, qui ne voyagent pas. Vinicius et Huijsen, légèrement touchés, sont incertains ; Rodrygo pourrait faire son retour dans une liste. La liste sera connue jeudi.", "resume_en": "Ahead of the Copa del Rey tie at Ávila (Thursday, 9pm), Mourinho trained Bellingham, Mbappé, Konaté, Cucurella, Valverde and Asencio separately, as they won''t travel. Vinicius and Huijsen, with minor knocks, are doubtful; Rodrygo may return in a squad list. The list comes Thursday."}','https://img.asmedia.epimg.net/resizer/v2/U3VMOSCIJJHURHYZ4Q4IJH2YJI.jpeg?auth=8d33329d32cecf3744c8b99b0ea04c8e65fa1f5ee6d76cebace668813464d9c9&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(1695,'2026-12-16T14:30:10','actus','ريال مدريد يواصل الاستعداد لأفيلا: فينيسيوس وهاوسن يتدربان في الداخل','حصة جديدة في مدينة ريال مدريد الرياضية قبل مباراة الظهور في كأس الملك. فينيسيوس وهاوسن عملا في الداخل، وأسينسيو شارك في جزء من التدريب مع المجموعة.','أجرى ريال مدريد حصة تدريبية في مدينة ريال مدريد الرياضية، ضمن تحضيراته لمباراة الظهور في كأس الملك. يلاقي فريق مورينيو ريال أفيلا في دور الـ32 من البطولة، يوم الخميس الساعة 21:00، على ملعب أدولفو سواريز البلدي. وهي أولى مباريات الفريق في المسابقة هذا الموسم، وتنقلها أورانج تي في وموفيستار+.
+
+بدأ اللاعبون الحصة بتمارين تنشيط على العشب، ثم انتقلوا إلى الاستحواذ وتدوير الكرة، وبعدها إلى مرحلة تكتيكية. وخاض الفريق سلسلة مباريات مصغرة على مساحة ضيقة، قبل أن تُختتم الحصة بتسديدات على المرمى.
+
+على صعيد الحضور، عمل فينيسيوس وهاوسن في الداخل ولم يتدربا على العشب، فيما شارك أسينسيو مع المجموعة في جزء من التدريب.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','El Real Madrid sigue preparando el debut en la Copa del Rey','info','["mourinho", "vinicius", "huijsen", "asencio"]','','','','ريال مدريد يتدرب استعدادًا لأفيلا في كأس الملك، وفينيسيوس وهاوسن يعملان في الداخل وأسينسيو يشارك جزئيًا','[]','{"fr": "Le Real Madrid prépare son entrée en Coupe du Roi contre Ávila : Vinicius et Huijsen travaillent en intérieur", "en": "Real Madrid prepare for Copa del Rey tie at Ávila: Vinicius and Huijsen work indoors", "resume_fr": "Le Real Madrid s''est entraîné à la Ciudad Real Madrid avant son entrée en Coupe du Roi, jeudi à 21h contre le Real Ávila. Vinicius et Huijsen ont travaillé en intérieur, Asencio a fait une partie de la séance avec le groupe.", "resume_en": "Real Madrid trained at Ciudad Real Madrid ahead of their Copa del Rey debut against Real Ávila on Thursday at 21:00. Vinicius and Huijsen worked indoors, while Asencio did part of the session with the group."}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_DB13154?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_DB13154?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12298?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11584?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12563-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13168?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12161-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12340?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13154?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11863?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13131?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11559?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12312?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11659?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11773?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13076?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13110?wid=1200"]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -21436,6 +21441,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b22a7de417d64217e92ae79','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b22a8d46ec9b5e19db22613','https://twitter.com/ElMadridistAlaa/status/2133217072960127009','2026-12-16T15:05:59');
 INSERT INTO "liens_x" VALUES('buffer:6b22ac66c0caded622e217c3','https://twitter.com/ElMadridistAlaa/status/2133220904993788309','2026-12-16T15:21:13');
 INSERT INTO "liens_x" VALUES('12725294','https://x.com/ElMadridistAlaa/status/2133220611266854954','2026-12-16T15:20:02.137Z');
+INSERT INTO "liens_x" VALUES('buffer:6b22bdfb3fd99e01e5991413','https://twitter.com/ElMadridistAlaa/status/2133239786634653728','2026-12-16T16:36:14');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22563,6 +22569,7 @@ INSERT INTO "page_facebook" VALUES(1691,'2026-12-16T14:52:04','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1692,'2026-12-16T15:02:00','1443899325477551_122123782719544862');
 INSERT INTO "page_facebook" VALUES(1693,'2026-12-16T15:06:03','1443899325477551_122123783595544862');
 INSERT INTO "page_facebook" VALUES(1694,'2026-12-16T15:21:17','1443899325477551_122123788047544862');
+INSERT INTO "page_facebook" VALUES(1695,'2026-12-16T16:36:18','1443899325477551_122123811891544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51031,6 +51038,15 @@ INSERT INTO "posts" VALUES(1694,'🏋️ تدريبات | آس | ستة لاعب
 ويرافق الفريق أربعة من الشباب: ليبيرتو وناسي وثيستيرو وأنخيل كارفاخال، وسيكونون على الدكة، فالتشكيلة ستضم لاعبي الفريق الأول فقط.
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T15:21:05','buffer:6b22ac66c0caded622e217c3','2026-12-16T15:21:13');
+INSERT INTO "posts" VALUES(1695,'🏋️ تدريبات | ريال مدريد | فينيسيوس وهاوسن يتدربان في الداخل وأسينسيو جزئيًا مع المجموعة
+
+ريال مدريد يتدرب في مدينة ريال مدريد الرياضية استعدادًا لمباراة ريال أفيلا في كأس الملك، الخميس الساعة 21:00.
+
+بدأت الحصة بتمارين تنشيط على العشب، ثم الاستحواذ وتدوير الكرة ومرحلة تكتيكية.
+
+بعدها مباريات مصغرة على مساحة ضيقة، وتسديدات على المرمى في الختام.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T16:36:05','buffer:6b22bdfb3fd99e01e5991413','2026-12-16T16:36:14');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51476,6 +51492,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T15:55:34',0.08,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:01:01',0.09,1797450600,0.58,1797688800,0.0420839);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:43',0.09,1797450600,0.58,1797688800,4.00959000000000037e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:53',0.1,1797450600,0.58,1797688800,0.0428737);
+INSERT INTO "quota_claude" VALUES('2026-12-16T16:36:05',0.1,1797450600,0.58,1797688800,0.0800477);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56048,4 +56065,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/solo-dos-equipos-han-ganado-madrid-domicilio-en-ultimas-dos-euroligas-panathinaikos-bayern_348069_102.html','Solo dos equipos han ganado al Madrid a domicilio en las últimas dos Euroligas: Panathinaikos y Bayern','2026-12-16T16:01:01');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/real-avila-real-madrid-tv-horario-y-como-ver-la-copa-del-rey-online-hoy-f202612-n/','Real Ávila - Real Madrid: TV, horario y cómo ver la Copa del Rey online hoy','2026-12-16T16:05:43');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116796/real-madrid-expected-to-rest-seven-starters-against-avila','Real Madrid expected to rest seven starters against Ávila','2026-12-16T16:05:53');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','El Real Madrid sigue preparando el debut en la Copa del Rey','2026-12-16T16:36:05');
 COMMIT;
