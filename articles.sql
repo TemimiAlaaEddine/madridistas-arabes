@@ -370,7 +370,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
-INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',2,39991,8000);
+INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',3,54496,8132);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,7 +406,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',35,70,180803,303188,7316,1.3041323);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',36,72,186242,312252,7448,1.3422562);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',16,32,180754,190204,85964,1.6385954);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19703,6 +19703,7 @@ INSERT INTO "decisions" VALUES(2203,'2026-12-16T12:35:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2204,'2026-12-16T13:10:42','WEEK_MODE','https://www.cope.es/programas/el-partidazo-de-cope/noticias/gerard-lopez-opina-sobre-ultimos-penaltis-favor-real-madrid-creo-arbitros-superinfluenciados-20261216_3494582.html','COPE','Gerard López opina sobre los últimos penaltis a favor del Real Madrid: "Creo que los árbitros están súperinfluenciados ahora"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2205,'2026-12-16T13:15:40','WEEK_MODE','https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','AS','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2206,'2026-12-16T14:01:18','WEEK_MODE','https://defensacentral.com/baloncesto/regreso-abalde-jantunen-plantea-cambio-roles-en-real-madrid_348057_102.html','Defensa Central','El regreso de Abalde y Jantunen plantea un cambio de roles en el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2207,'2026-12-16T14:10:45','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/el-agente-de-endrick-critica-su-falta-de-minutos-en-el-real-madrid-si-al-menos-le-dejaran-jugar-cadena-ser/','Cadena SER','El agente de Endrick critica su falta de minutos en el Real Madrid: "Si al menos le dejaran jugar..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51249,6 +51250,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T13:15:40',0.09,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:31:18',0.09,1797432600,0.56,1797688800,7.80337000000000113e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:01:18',0.11,1797432600,0.57,1797688800,0.0360599);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:02:16',0.12,1797432600,0.57,1797688800,0.1326977);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:10:45',0.15,1797432600,0.57,1797688800,3.81238999999999952e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55791,4 +55793,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/16/manel-m
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/gerard-lopez-opina-sobre-ultimos-penaltis-favor-real-madrid-creo-arbitros-superinfluenciados-20261216_3494582.html','Gerard López opina sobre los últimos penaltis a favor del Real Madrid: "Creo que los árbitros están súperinfluenciados ahora"','2026-12-16T13:10:42');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','2026-12-16T13:31:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/regreso-abalde-jantunen-plantea-cambio-roles-en-real-madrid_348057_102.html','El regreso de Abalde y Jantunen plantea un cambio de roles en el Real Madrid','2026-12-16T14:01:18');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-agente-de-endrick-critica-su-falta-de-minutos-en-el-real-madrid-si-al-menos-le-dejaran-jugar-cadena-ser/','El agente de Endrick critica su falta de minutos en el Real Madrid: "Si al menos le dejaran jugar..."','2026-12-16T14:10:45');
 COMMIT;
