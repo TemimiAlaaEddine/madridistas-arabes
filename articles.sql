@@ -19970,6 +19970,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T05:03:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T05:50:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T06:30:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T08:03:03');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T08:45:35');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -50513,7 +50514,7 @@ INSERT INTO "posts" VALUES(1674,'🧠 قراءة | دييغو مينغوال - �
 
 وبعد الفوز على أوساسونا قال مورينيو عن اللاعبين الأقل مشاركة: «عليه أن يتحلى بالصبر ويواصل ما يفعله».
 
-ويُنتظر أن يلعب الاثنان معًا أساسيين أمام ريال أفيلا الخميس في دور الـ32 من كأس الملك، مع توقع تدوير مورينيو للتشكيلة.',NULL,'a_envoyer','2026-12-16T08:03:03',NULL,NULL);
+ويُنتظر أن يلعب الاثنان معًا أساسيين أمام ريال أفيلا الخميس في دور الـ32 من كأس الملك، مع توقع تدوير مورينيو للتشكيلة.',NULL,'file','2026-12-16T08:03:03','12716671','2026-12-16T08:45:41');
 INSERT INTO "posts" VALUES(1675,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | غولر وبيلينغهام شاركا في 23 هدفًا بالليغا
 
 مجموع مساهماتهما المباشرة في أهداف ريال مدريد بالدوري يمنح مبابي سندًا في الخط الثاني.
