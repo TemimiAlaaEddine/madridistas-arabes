@@ -372,7 +372,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
-INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',7,127615,5185);
+INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -408,8 +408,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',54,108,284144,483200,11342,2.0748504);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',25,50,296107,284391,123309,2.4003647);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',55,110,289583,492697,11409,2.11405629999999966e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',26,52,308924,294016,125706,2.4641204);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17454,6 +17454,11 @@ INSERT INTO "articles" VALUES(1695,'2026-12-16T14:30:10','actus','ريال مد�
 بدأ اللاعبون الحصة بتمارين تنشيط على العشب، ثم انتقلوا إلى الاستحواذ وتدوير الكرة، وبعدها إلى مرحلة تكتيكية. وخاض الفريق سلسلة مباريات مصغرة على مساحة ضيقة، قبل أن تُختتم الحصة بتسديدات على المرمى.
 
 على صعيد الحضور، عمل فينيسيوس وهاوسن في الداخل ولم يتدربا على العشب، فيما شارك أسينسيو مع المجموعة في جزء من التدريب.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','El Real Madrid sigue preparando el debut en la Copa del Rey','info','["mourinho", "vinicius", "huijsen", "asencio"]','','','','ريال مدريد يتدرب استعدادًا لأفيلا في كأس الملك، وفينيسيوس وهاوسن يعملان في الداخل وأسينسيو يشارك جزئيًا','[]','{"fr": "Le Real Madrid prépare son entrée en Coupe du Roi contre Ávila : Vinicius et Huijsen travaillent en intérieur", "en": "Real Madrid prepare for Copa del Rey tie at Ávila: Vinicius and Huijsen work indoors", "resume_fr": "Le Real Madrid s''est entraîné à la Ciudad Real Madrid avant son entrée en Coupe du Roi, jeudi à 21h contre le Real Ávila. Vinicius et Huijsen ont travaillé en intérieur, Asencio a fait une partie de la séance avec le groupe.", "resume_en": "Real Madrid trained at Ciudad Real Madrid ahead of their Copa del Rey debut against Real Ávila on Thursday at 21:00. Vinicius and Huijsen worked indoors, while Asencio did part of the session with the group."}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_DB13154?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_DB13154?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12298?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11584?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12563-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13168?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12161-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12340?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13154?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11863?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13131?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11559?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12312?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11659?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11773?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13076?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB13110?wid=1200"]');
+INSERT INTO "articles" VALUES(1696,'2026-12-16T16:48:16','actus','هاوسن يختم 2026 مصابًا: التواء في الركبة اليمنى','غياب مدافع ريال مدريد يشمل مباراة أفيلا ولقاء ديبورتيفو في ريازور. والنادي لم يحدد بعدُ مدة الغياب.','أُصيب مدافع ريال مدريد دين هاوسن بالتواء في الرباط الجانبي الخارجي للركبة اليمنى، كما كشفت «ماركا» في تقرير روبن خيمينيز، لينهي عامه بأسوأ صورة ممكنة.
+
+غاب اللاعب عن حصة التدريب التي سبقت مواجهة ريال أفيلا، وسيفوته هذا اللقاء، إضافة إلى مباراة الأحد أمام ديبورتيفو لاكورونيا على ملعب ريازور، وهي آخر مباريات ريال مدريد في 2026.
+
+وأوضح النادي في بيانه الطبي أن الفحوص التي أجراها الأطباء اليوم أظهرت إصابة هاوسن بالتواء في الرباط الجانبي الخارجي للركبة اليمنى، وأن حالته «بانتظار التطور». ولم يذكر البيان موعدًا للعودة.','RUBÉN JIMÉNEZ','روبن خيمينيز','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html','Huijsen, lesionado en la rodilla','info','["huijsen"]','','','','هاوسن مصاب بالتواء في الرباط الجانبي الخارجي للركبة اليمنى وسيغيب عن مباراتي أفيلا وديبورتيفو','[]','{"fr": "Huijsen blessé au genou : il manquera Ávila et La Corogne", "en": "Huijsen injured in the knee: out for Ávila and Deportivo", "resume_fr": "Dean Huijsen souffre d''une entorse du ligament latéral externe du genou droit, selon Marca et le bulletin médical du club. Il manquera le match à Ávila et celui de dimanche à Riazor contre le Deportivo, dernier de 2026. Son évolution reste à suivre.", "resume_en": "Dean Huijsen has a sprained lateral collateral ligament in his right knee, according to Marca and the club''s medical report. He will miss the game at Ávila and Sunday''s trip to Riazor against Deportivo, the last of 2026. His recovery is still being monitored."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/16/6b22c0b974324.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19815,6 +19820,7 @@ INSERT INTO "decisions" VALUES(2235,'2026-12-16T16:05:43','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2236,'2026-12-16T16:05:43','WEEK_MODE','https://as.com/futbol/copa_del_rey/real-avila-real-madrid-tv-horario-y-como-ver-la-copa-del-rey-online-hoy-f202612-n/','AS','Real Ávila - Real Madrid: TV, horario y cómo ver la Copa del Rey online hoy',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2237,'2026-12-16T16:45:44','WEEK_MODE','https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-nous-ne-pouvons-pas-nous-faire-eliminer-par-avila/20247806#at_medium=RSS_feeds','L''Equipe','Mourinho : « Nous ne pouvons pas nous faire éliminer par Avila »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2238,'2026-12-16T16:50:48','WEEK_MODE','https://as.com/futbol/videos/tras-el-meneo-al-arsenal-vuelve-el-ninguneo-de-rooney-y-las-estrellas-de-la-premier-al-real-madrid-no-aprenden-ni-con-15-champions-f202612-v/','AS','Tras el meneo al Arsenal vuelve el ninguneo de Rooney y las estrellas de la Premier al Real Madrid: no aprenden ni con 15 Champions','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : texte réduit à un chapeau : les réponses de Rooney et des stars de la Premier League ne figurent pas, rien à rédiger san','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2239,'2026-12-16T16:55:43','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html','Marca','Huijsen, lesionado en la rodilla','info',3,2,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21444,6 +21450,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b22a8d46ec9b5e19db22613','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b22ac66c0caded622e217c3','https://twitter.com/ElMadridistAlaa/status/2133220904993788309','2026-12-16T15:21:13');
 INSERT INTO "liens_x" VALUES('12725294','https://x.com/ElMadridistAlaa/status/2133220611266854954','2026-12-16T15:20:02.137Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22bdfb3fd99e01e5991413','https://twitter.com/ElMadridistAlaa/status/2133239786634653728','2026-12-16T16:36:14');
+INSERT INTO "liens_x" VALUES('buffer:6b22c2a73fd99e01e59a8b93','https://twitter.com/ElMadridistAlaa/status/2133244796676289001','2026-12-16T16:56:09');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22572,6 +22579,7 @@ INSERT INTO "page_facebook" VALUES(1692,'2026-12-16T15:02:00','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1693,'2026-12-16T15:06:03','1443899325477551_122123783595544862');
 INSERT INTO "page_facebook" VALUES(1694,'2026-12-16T15:21:17','1443899325477551_122123788047544862');
 INSERT INTO "page_facebook" VALUES(1695,'2026-12-16T16:36:18','1443899325477551_122123811891544862');
+INSERT INTO "page_facebook" VALUES(1696,'2026-12-16T16:56:12','1443899325477551_122123817267544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51049,6 +51057,13 @@ INSERT INTO "posts" VALUES(1695,'🏋️ تدريبات | ريال مدريد | 
 بعدها مباريات مصغرة على مساحة ضيقة، وتسديدات على المرمى في الختام.
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T16:36:05','buffer:6b22bdfb3fd99e01e5991413','2026-12-16T16:36:14');
+INSERT INTO "posts" VALUES(1696,'🏥 إصابة | ماركا | هاوسن مصاب بالتواء في الرباط الجانبي للركبة
+
+سيغيب المدافع عن مواجهة ريال أفيلا وعن لقاء ديبورتيفو لاكورونيا الأحد في ريازور، آخر مباريات ريال مدريد في 2026.
+
+كان هاوسن قد غاب عن حصة التدريب التي سبقت مباراة أفيلا. وأظهرت الفحوص التي أجراها الأطباء اليوم التواءً في الرباط الجانبي الخارجي للركبة اليمنى، وحالته بحسب بيان النادي «بانتظار التطور».
+
+#هاوسن #ريال_مدريد',NULL,'immédiat','2026-12-16T16:56:03','buffer:6b22c2a73fd99e01e59a8b93','2026-12-16T16:56:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51498,6 +51513,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T16:36:05',0.1,1797450600,0.58,1797
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:45:44',0.11,1797450600,0.58,1797688800,0.0397379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:50:48',0.11,1797450600,0.58,1797688800,0.0408899);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:50:53',0.12,1797450600,0.58,1797688800,0.0417457);
+INSERT INTO "quota_claude" VALUES('2026-12-16T16:55:43',0.12,1797450600,0.58,1797688800,0.0392059);
+INSERT INTO "quota_claude" VALUES('2026-12-16T16:56:03',0.12,1797450600,0.58,1797688800,0.0637557);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56073,4 +56090,6 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116796/real-madrid-expe
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','El Real Madrid sigue preparando el debut en la Copa del Rey','2026-12-16T16:36:05');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-nous-ne-pouvons-pas-nous-faire-eliminer-par-avila/20247806#at_medium=RSS_feeds','Mourinho : « Nous ne pouvons pas nous faire éliminer par Avila »','2026-12-16T16:45:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/tras-el-meneo-al-arsenal-vuelve-el-ninguneo-de-rooney-y-las-estrellas-de-la-premier-al-real-madrid-no-aprenden-ni-con-15-champions-f202612-v/','Tras el meneo al Arsenal vuelve el ninguneo de Rooney y las estrellas de la Premier al Real Madrid: no aprenden ni con 15 Champions','2026-12-16T16:50:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/huijsen-lesion-en-la-rodilla-f202612-n/','Huijsen, lesión en la rodilla','2026-12-16T16:55:43');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html','Huijsen, lesionado en la rodilla','2026-12-16T16:56:03');
 COMMIT;
