@@ -371,7 +371,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
-INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',4,76535,6716);
+INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',5,91598,6939);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -407,7 +407,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',43,86,224315,377890,9168,1.62584349999999977e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',44,88,229754,387512,9391,1.66710939999999974e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',21,42,244839,245357,115323,2.1592259);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19784,6 +19784,8 @@ INSERT INTO "decisions" VALUES(2220,'2026-12-16T15:01:13','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2221,'2026-12-16T15:05:35','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: Shulga','info',1,2,1,1,1,1,'PUBLISH','site du club','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2222,'2026-12-16T15:05:35','WEEK_MODE','https://www.footmercato.net/a7833234944517500381-si-son-agent-lui-apportait-la-tranquillite-desprit-il-jouerait-peut-etre-davantage-jose-mourinho-cartonne-lentourage-dendrick','Foot Mercato','«Si son agent lui apportait la tranquillité d’esprit, il jouerait peut-être davantage», José Mourinho cartonne l’entourage d’Endrick','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : conférence de Mourinho et son message aux agents d''Endrick, sans fait nouveau','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2223,'2026-12-16T15:05:35','WEEK_MODE','https://trivela.com.br/alemanha/karl-perde-status-inegociavel-bayern-de-munique-define-valor-fechar-negocio/','Trivela','A reviravolta de Karl no Bayern que pode animar o Real Madrid no mercado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2224,'2026-12-16T15:10:41','WEEK_MODE','https://trivela.com.br/espanha/mourinho-endrick-alfineta-empresario-crava-futuro/','Trivela','‘Talvez jogasse mais’: Mourinho alfineta empresário de Endrick e crava futuro do atacante',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2225,'2026-12-16T15:10:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/cucurella-confiesa-la-conversacion-con-messi-por-la-que-pidio-su-expulsion-en-la-final-del-mundial-claro-que-me-asuste-cadena-ser/','Cadena SER','Cucurella confiesa la conversación con Messi por la que pidió su expulsión en la final del Mundial: "Claro que me asusté..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51422,6 +51424,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:13',0.03,1797450600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:42',0.03,1797450600,0.57,1797688800,7.92476999999999903e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:35',0.04,1797450600,0.57,1797688800,4.06078999999999953e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T15:05:55',0.04,1797450600,0.57,1797688800,0.0674877);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:10:41',0.05,1797450600,0.57,1797688800,0.0412659);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55982,4 +55985,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-serio-aviso-de-mourinh
 INSERT INTO "vus" VALUES('https://trivela.com.br/alemanha/karl-perde-status-inegociavel-bayern-de-munique-define-valor-fechar-negocio/','A reviravolta de Karl no Bayern que pode animar o Real Madrid no mercado','2026-12-16T15:05:35');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-shulga-16-12-2026','Comunicado Oficial: Shulga','2026-12-16T15:05:55');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7833234944517500381-si-son-agent-lui-apportait-la-tranquillite-desprit-il-jouerait-peut-etre-davantage-jose-mourinho-cartonne-lentourage-dendrick','«Si son agent lui apportait la tranquillité d’esprit, il jouerait peut-être davantage», José Mourinho cartonne l’entourage d’Endrick','2026-12-16T15:05:55');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/mourinho-endrick-alfineta-empresario-crava-futuro/','‘Talvez jogasse mais’: Mourinho alfineta empresário de Endrick e crava futuro do atacante','2026-12-16T15:10:41');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/cucurella-confiesa-la-conversacion-con-messi-por-la-que-pidio-su-expulsion-en-la-final-del-mundial-claro-que-me-asuste-cadena-ser/','Cucurella confiesa la conversación con Messi por la que pidió su expulsión en la final del Mundial: "Claro que me asusté..."','2026-12-16T15:10:41');
 COMMIT;
