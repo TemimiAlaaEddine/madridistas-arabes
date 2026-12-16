@@ -366,7 +366,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
-INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',3,50072,3577);
+INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',5,86199,3906);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -402,8 +402,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',19,38,93779,162420,4966,7.08793899999999865e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',8,16,78218,106734,51852,9.53309800000000096e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',20,40,99218,171004,5082,7.44837799999999883e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',9,18,91035,116017,52065,9.9385750000000006e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -19640,6 +19640,8 @@ INSERT INTO "decisions" VALUES(2186,'2026-12-16T10:10:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2187,'2026-12-16T10:10:37','WEEK_MODE','https://palco23.mundodeportivo.com/clubes/fc-barcelona-lidera-el-reparto-de-los-derechos-audiovisuales-de-laliga-con-1675-millones-de-euros','Palco23','FC Barcelona lidera el reparto de los derechos audiovisuales de LaLiga con 167,5 millones',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2188,'2026-12-16T10:20:41','WEEK_MODE','https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','El Español','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2189,'2026-12-16T10:20:41','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-est-vise-par-une-enquete-de-la-commission-europeenne-a-propos-d-aides-publiques-illegales-concernant-son-centre-d-entrainement/1751250#at_medium=RSS_feeds','L''Equipe','Le Real Madrid est visé par une enquête de la Commission européenne à propos d''aides publiques illégales concernant son centre d''entraînement',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2190,'2026-12-16T10:25:32','WEEK_MODE','https://as.com/futbol/primera/bellingham-pega-un-subidon-f202612-n/','AS','Bellingham pega un subidón','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2191,'2026-12-16T10:25:32','WEEK_MODE','https://as.com/futbol/laporta-medita-otro-discurso-incendiario-contra-el-real-madrid-el-jueves-en-la-cena-de-navidad-f202612-n/','AS','Laporta medita otro discurso incendiario contra el Real Madrid el jueves en la Cena de Navidad','info',1,2,2,1,0,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : article sur le Barça: dîner de Noël de Laporta, discours hypothétique contre le Real Madrid, rien de nouveau','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51033,6 +51035,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T09:50:37',0.0,1797432600,0.56,1797
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:10:37',0.0,1797432600,0.56,1797688800,0.0401379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,1797688800,0.0358099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:21:03',0.01,1797432600,0.56,1797688800,0.0676877);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:32',0.01,1797432600,0.56,1797688800,0.0360439);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:37',0.02,1797432600,0.56,1797688800,0.0405477);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55559,4 +55563,6 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-gran-muralla-de-tebas/','
 INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/clubes/fc-barcelona-lidera-el-reparto-de-los-derechos-audiovisuales-de-laliga-con-1675-millones-de-euros','FC Barcelona lidera el reparto de los derechos audiovisuales de LaLiga con 167,5 millones','2026-12-16T10:10:37');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-est-vise-par-une-enquete-de-la-commission-europeenne-a-propos-d-aides-publiques-illegales-concernant-son-centre-d-entrainement/1751250#at_medium=RSS_feeds','Le Real Madrid est visé par une enquête de la Commission européenne à propos d''aides publiques illégales concernant son centre d''entraînement','2026-12-16T10:20:41');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','2026-12-16T10:21:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/bellingham-pega-un-subidon-f202612-n/','Bellingham pega un subidón','2026-12-16T10:25:32');
+INSERT INTO "vus" VALUES('https://as.com/futbol/laporta-medita-otro-discurso-incendiario-contra-el-real-madrid-el-jueves-en-la-cena-de-navidad-f202612-n/','Laporta medita otro discurso incendiario contra el Real Madrid el jueves en la Cena de Navidad','2026-12-16T10:25:37');
 COMMIT;
