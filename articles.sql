@@ -370,7 +370,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
-INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',4,69004,8136);
+INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',6,108766,23744);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,8 +406,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',37,74,191681,321319,7452,1.3791121);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',16,32,180754,190204,85964,1.6385954);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',38,76,197120,330542,7546,1.417492);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',17,34,193571,202483,101478,1.8441371);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17376,6 +17376,43 @@ INSERT INTO "articles" VALUES(1688,'2026-12-16T08:21:33','mercato','هالاند
 في المراوغة يسجل مبابي 2.5 مراوغة في المباراة بنسبة 50.6%، مقابل 0.5 لهالاند بنسبة 47.1%. وعلى الأرض ينقلب الحال: هالاند يخوض 1.3 صراع فقط وينجح في 38.5%، رغم قوته البدنية، بينما يخوض مبابي 4.5 صراع ويفوز في 51%، كما حدث أمام أرسنال حين لم يستطع المدافع إيقافه وهو يمسكه.
 
 ويضيف دياث أن مبابي لم يصنع في الليغا سوى ثلاثة أهداف، مع أنه يمرر 1.4 تمريرة طويلة في المباراة بدقة 76.7% وصنع سبع فرص محققة، وكان ينقصه من يسجلها. أما هالاند فيسدد 1.7 تسديدة على المرمى في الدوري الإنجليزي، وأهدر 11 فرصة محققة مقابل 18 لمبابي. وخريطة الحرارة تضع النرويجي في العمق والفرنسي يميل إلى اليسار.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/haaland-gana-589-sus-duelos-aereos-mbappe-completa-506-sus-regates-dos-perfiles-complementarios-madrid_348045_102.html','Haaland gana el 58,9% de sus duelos aéreos y Mbappé completa el 50,6% de sus regates: dos perfiles complementarios para el Madrid','resume','["mbappe", "vinicius"]','','','','يكسب هالاند 58.9% من صراعاته الهوائية ويكمل مبابي 50.6% من مراوغاته، وهذا ما يجعلهما متكاملين','[{"valeur": "58,9%", "libelle": "صراعات هالاند الهوائية الناجحة"}, {"valeur": "50,6%", "libelle": "مراوغات مبابي الناجحة"}, {"valeur": "18 مقابل 11", "libelle": "فرص مبابي وهالاند المهدرة"}]','{"fr": "Haaland roi des duels aériens, Mbappé du dribble : deux profils complémentaires", "en": "Haaland in the air, Mbappé on the dribble: two complementary profiles", "resume_fr": "Borja Díaz (Defensa Central) étudie un duo Haaland-Mbappé au Real Madrid si Vinicius part. Haaland gagne 58,9 % de ses duels aériens, Mbappé réussit 50,6 % de ses dribbles. Mbappé déborde et centre, Haaland finit : selon lui, les deux se complètent.", "resume_en": "Borja Díaz (Defensa Central) looks at a Haaland-Mbappé pairing at Real Madrid if Vinicius leaves. Haaland wins 58.9% of aerial duels, Mbappé completes 50.6% of dribbles. Mbappé beats his man and crosses, Haaland finishes: he sees them as complementary."}','https://defensacentral.com/uploads/s1/52/16/29/3/mbappe-haaland-complementan.jpeg','[]');
+INSERT INTO "articles" VALUES(1689,'2026-12-16T14:19:37','actus','مورينيو قبل أفيلا: «لا يمكن أن نخرج»، ورسالة حادة إلى وكلاء إندريك','عشية مواجهة ريال أفيلا في الكأس، شدّد مورينيو على الجدية واحترام الخصم، ثم توجّه إلى وكلاء إندريك بلا مواربة. وتحدث أيضًا عن لونين والراحة وفينيسيوس وبيتارش.','تحدث جوزيه مورينيو في مؤتمره الصحفي في فالديبيباس عشية مواجهة ريال أفيلا في كأس الملك. وهذا قبل الأخير من مؤتمراته هذا العام، وبعده مؤتمر ما قبل مواجهة ديبورتيفو السبت، بحسب «ماركا». هذه أبرز تصريحاته كما نقلتها «آس» و«ماركا».
+
+عن المباراة
+مورينيو: «أخوضها بجدية. كما أفعل دائمًا، في كل بلد عملت فيه. الكأس مسابقة، وحتى لو كانت أمام فرق من مستوى أدنى فإننا نلعبها باحترام. وإن لم يكن كذلك، فهذا ما يحدث الآن: تسعة فرق من الدرجة الأولى خرجت بالفعل، على ما أعتقد. كل الفرق لديها الجودة والتنظيم، إضافة إلى حافز اللعب ضد فريق أقوى، وحافز اللعب على أرضها. الأمر ليس سهلًا».
+
+عن الكأس
+مورينيو: «ربما لم تؤخذ البطولة بجدية، واعتُبرت مسابقة أدنى لا يكون الحافز فيها عاليًا. في حالتي، وصلنا هنا إلى نهائيين وأقصانا مرشح للفوز بالبطولة. لم يحدث أن أقصاني فريق من درجة أدنى، ومع فرحتي برؤية فريق كهذا يعيش يومه، كان ينتابني دائمًا شعور سلبي بأننا لم نكن جديين. هذه المباريات لا تُخسر لأن أربعة أو خمسة لاعبين لا يلعبون، ولا بسبب منح الراحة. تُخسر بسبب غياب الحافز والاحتراف والاحترام عند من هم في الملعب. لا يمكن أن نخرج أمام أفيلا، مع كل الاحترام لهم. وإن حدث ذلك فنحن المذنبون، وهو شعور لا يعجبني إطلاقًا. قد تكون لدي عيوب كثيرة، لكن عدم الاحتراف كل يوم ليس واحدًا منها».
+
+عن إبقاء اللاعبين سعداء
+مورينيو: «أصعب ما في الأمر هو إبقاء اللاعبين سعداء، وإبقاء وكلائهم سعداء، لأن هذا يلعب وذاك لا. إبقاؤهم سعداء أقل تعقيدًا من إبقاء محيطهم سعيدًا، خصوصًا أن المحيط يرى المال أمام عينيه ويبدأ بالتفكير في أمور لا يحتاجها اللاعبون، فهم يحتاجون إلى الهدوء. أعتقد أن اللاعب المحترف الجاد الطموح يريد أن يلعب. أرى إسبي يدخل عشر دقائق ويبقى مبتسمًا ويعمل. غدًا سيكون أساسيًا. أما إن كنت قادرًا على تحفيز جميع من في الملعب فلا أعرف، الأمر يتوقف عليهم أكثر. الرسالة أننا جاهزون، كما نجهز كل المباريات. ليس وقت الكلام، بل وقت العمل. نخوضها بجدية، وعلينا أن نفوز بالمباراة».
+
+عن تصريحات فريدريكو بينا ولماذا لا يلعب إندريك أكثر (بحسب «ماركا»)
+مورينيو: «لو منحه وكيله الطمأنينة النفسية، ربما لعب أكثر».
+
+عن لونين
+مورينيو: «لا أستطيع القول إنه سيلعب كل المباريات. غدًا يلعب، وعلى مقاعد البدلاء ميستري ونافارو. لا أستطيع القول إنه سيلعب الكأس كلها. قد يلعب دوري الأبطال، وقد يلعب الليغا... أنا لا أوزّع البطولات».
+
+عن منح الراحة
+مورينيو: «الفكرة أن اللاعبين الأكثر دقائق أو الذين يعانون من مشكلات لا يلعبون. لكن القرار لهم. لن أكشف شيئًا. سترون من سيخضع لتدريب مختلف. هو قرار منطقي بسبب تراكم الدقائق وبعض المتاعب الصغيرة التي يحملونها، مثل فالفيردي وكوناتي ومبابي... أمور صغيرة. وهناك آخرون سيسعدهم أن يلعبوا. ميليتاو وإبراهيم دياز... لاعبون بجودة عالية».
+
+عن قوله عام 2010 إنه سيقضي على لاعبيه إن تكرر ما حدث في ألكوركون
+مورينيو: «الحقيقة أنه إذا كان هناك لاعب يلعب بشكل سيئ، فلكل منا يوم سيئ. أما إذا لعب ثلاثة أو أربعة بشكل سيئ فنحن في ورطة. لست غبيًا، أستطيع بسهولة أن أميّز اللاعب الذي يلعب بشكل سيئ لأنه ليس يومه، من الآخر الذي يلعب بشكل سيئ لأنه لا يريد أن يكون هنا. من يرتكب الأخطاء يجد دعمي دائمًا. أما من يخون المجموعة فيُشطب اسمه، وشطبًا ثقيلًا. لكنني لا أعتقد ذلك. أعتقد أن من سيلعبون سيحترمون زملاءهم».
+
+عن الحديث مع إندريك
+مورينيو: «لا أطلب منه شيئًا، أطلب ما هو عادي، ما أطلبه من الجميع: أن يعمل كل يوم ليلعب دقيقة أو تسعين. بالنسبة لي الأمر بسيط. لاعب عمره 18 عامًا في نادٍ مثل ريال مدريد يجب أن يعرف أن الوصول واللعب في كل مباراة وكل دقيقة أمر صعب. اللاعبون يحتاجون إلى الاستقرار، وإلى العمل مع المدرب نفسه وقتًا طويلًا ومع الزملاء أنفسهم، وإلى التطور. لا يحتاج إلى أربعة مدربين في 12 شهرًا، ولا إلى تغيير الفريق أربع مرات في عامين. قصة إندريك هذه مع ميلان... أفضّل أن أصمت». وبحسب «ماركا»، قال أيضًا: «مع 19 عامًا يحتاج اللاعبون إلى الاستقرار».
+
+عن فينيسيوس
+مورينيو: «كان بملابس التدريب، الجو بارد... (ضحك). لديه ألم بسيط من آخر مباراة، لكن لا شيء، آمل أن يكون بخير وأن يلعب غدًا. الأحد عشر الذين سيبدؤون هم أحد عشر لاعبًا من الفريق الأول، وسترون في التدريب لاعبي كاستيا الذين سيجلسون على الدكة. سيكون هناك برد وثلج وجليد وأرضية صلبة وغرفة ملابس صغيرة... كل شيء على ما يرام. علينا أن نذهب بجدية ونفوز».
+
+عن عدم رؤيته إندريك مركّزًا
+مورينيو: «لا أريد أن أذهب أبعد ولا أن أعطي الأمر أهمية أكبر. ريال مدريد أكبر بكثير من مدرب أو وكيل أو لاعب. قال ريال مدريد ما يراه بشأن مستقبل اللاعب، قاله للاعب ولوكيله. نعرف العلاقة الكبيرة والعميقة بين الوكلاء والنادي، يتحدثون كل يوم. لكن ريال مدريد قال ما كان عليه أن يقوله: اللاعب سيستمر».
+
+عن التعامل مع الوكلاء
+مورينيو: «هي المرة الأولى التي يتحدث فيها إلينا، وآمل أن تكون الأخيرة. ليس لدي اهتمام كبير. لاعب موهوب يشتريه ريال مدريد، والنادي يستثمر في الأفضل، سواء لعبوا أكثر أو أقل. المدرب يحبه ويرى أنه مهم للمستقبل وللحاضر. قلت إنه في ظروف عادية، وفي مرات كثيرة بغياب مبابي، كان إندريك سيلعب، فهو يستطيع اللعب على الجناح، سريع ويسجل... إنه لنا. وهو هنا في وضع جيد جدًا. إن جعلوه يعتقد أنه ليس بخير هنا، فهم لا يساعدونه. الضغط على نادٍ مثل ريال مدريد... أعتقد أن ريال مدريد يستطيع أن يسخر من الجميع. وإن أظهر لي اللاعب وجهًا عابسًا فلا يعجبني ذلك وستزداد صعوبة وضعه. لننتظر الحادي والثلاثين من يناير ونبدأ الحديث عن سوق الصيف». وبحسب «ماركا»، قال أيضًا: «إذا ضغطتَ على ريال مدريد، فقد يضحك منك ريال مدريد».
+
+عن اختبار البدلاء
+مورينيو: «لا، لا... بيتارش سيلعب، لا يمكنه الرحيل. المُختبَر هو أنا، فحين خسرنا أمام ألافيس بدا وكأنني مطلوب ومطارد».','','','AS','es','https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','conference','["mourinho", "endrick", "lunin", "vinicius", "espi", "pitarch"]','','','','لا يمكن أن نخرج أمام أفيلا، مع كل الاحترام لهم. وإن حدث ذلك فنحن المذنبون','[]','{"fr": "Mourinho avant l''Ávila : « Si on est éliminés, les coupables, c''est nous »", "en": "Mourinho before Ávila: “If we go out, we are the ones to blame”", "conf_fr": "▪️ La Coupe : « Nous ne pouvons pas être éliminés par Ávila, avec tout le respect pour eux. Si cela arrive, les coupables, c''est nous. »\n▪️ Garder les joueurs heureux : « Le plus difficile, c''est de garder heureux les joueurs et leurs agents. Leur entourage voit l''argent devant ses yeux et pense à des choses dont les joueurs n''ont pas besoin. »\n▪️ Lunin : « Demain il joue, sur le banc il y a Mestre et Javi Navarro. Je ne répartis pas les compétitions. »\n▪️ Repos : « La décision est logique à cause de l''accumulation de minutes et de petits pépins, comme Valverde, Konaté, Mbappé... »\n▪️ Endrick : « Je ne lui demande rien, juste de travailler chaque jour. Les joueurs ont besoin de stabilité. Cette histoire avec le Milan... je préfère me taire. »\n▪️ Les agents : « C''est la première fois qu''il nous parle, et j''espère que ce sera la dernière. Mettre la pression sur un club comme le Real Madrid... le Real Madrid peut se moquer de tout le monde. »\n▪️ Pitarch : « Il va jouer, il ne peut pas partir. C''est moi qui suis à l''examen : quand on a perdu contre Alavés, on aurait dit que j''étais recherché. »", "conf_en": "▪️ The Cup: “We cannot be knocked out by Ávila, with all due respect to them. If it happens, we are the ones to blame.”\n▪️ Keeping players happy: “The hardest thing is keeping players and their agents happy. Their entourage sees the money in front of their eyes and starts thinking about things players don''t need.”\n▪️ Lunin: “He plays tomorrow, Mestre and Javi Navarro are on the bench. I don''t hand out competitions.”\n▪️ Rest: “The decision is logical because of accumulated minutes and small issues, like Valverde, Konaté, Mbappé...”\n▪️ Endrick: “I ask nothing of him, just to work every day. Players need stability. This Milan story... I prefer to stay quiet.”\n▪️ The agents: “It''s the first time he has spoken to us, and I hope it''s the last. Putting pressure on a club like Real Madrid... Real Madrid can laugh at everyone.”\n▪️ Pitarch: “He will play, he cannot leave. I''m the one under examination: after the Alavés defeat it looked like I was wanted.”", "resume_fr": "À la veille du match de Coupe du Roi contre le Real Ávila, Mourinho a insisté sur le sérieux et le respect de l''adversaire. Il a aussi répondu aux agents d''Endrick, confirmé Lunin dans les buts demain, et dit que Pitarch ne partira pas.", "resume_en": "On the eve of the Copa del Rey tie at Real Ávila, Mourinho stressed seriousness and respect for the opponent. He also answered Endrick''s agents, confirmed Lunin in goal tomorrow, and said Pitarch will not leave."}','','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19705,6 +19742,8 @@ INSERT INTO "decisions" VALUES(2205,'2026-12-16T13:15:40','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2206,'2026-12-16T14:01:18','WEEK_MODE','https://defensacentral.com/baloncesto/regreso-abalde-jantunen-plantea-cambio-roles-en-real-madrid_348057_102.html','Defensa Central','El regreso de Abalde y Jantunen plantea un cambio de roles en el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2207,'2026-12-16T14:10:45','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/el-agente-de-endrick-critica-su-falta-de-minutos-en-el-real-madrid-si-al-menos-le-dejaran-jugar-cadena-ser/','Cadena SER','El agente de Endrick critica su falta de minutos en el Real Madrid: "Si al menos le dejaran jugar..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2208,'2026-12-16T14:20:53','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2209,'2026-12-16T14:30:57','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html','Marca','Mourinho se lanza contra los agentes de Endrick: "Si le dieran tranquilidad psicológica igual jugaba más"','conference',2,2,2,2,1,2,'PUBLISH','conférence · écarté à la rédaction : fusionné avec 2','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2210,'2026-12-16T14:30:57','WEEK_MODE','https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','AS','Rueda de prensa de Mourinho, en directo','conference',1,1,2,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20083,6 +20122,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T10:15:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T11:02:32');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T11:45:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T12:30:58');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T14:32:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -21323,6 +21363,7 @@ INSERT INTO "liens_x" VALUES('12718553','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12719343','https://x.com/ElMadridistAlaa/status/2133156438172434552','2026-12-16T11:05:02.021Z');
 INSERT INTO "liens_x" VALUES('12720246','https://x.com/ElMadridistAlaa/status/2133167763254587760','2026-12-16T11:50:02.085Z');
 INSERT INTO "liens_x" VALUES('12721249','https://x.com/ElMadridistAlaa/status/2133179088601055247','2026-12-16T12:35:02.348Z');
+INSERT INTO "liens_x" VALUES('buffer:6b22a10a66e21c629ae95d59','https://twitter.com/ElMadridistAlaa/status/2133208704560267612','2026-12-16T14:32:43');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22444,6 +22485,7 @@ INSERT INTO "page_facebook" VALUES(1681,'2026-12-16T10:31:32','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1685,'2026-12-16T11:56:04','1443899325477551_122123737389544862');
 INSERT INTO "page_facebook" VALUES(1686,'2026-12-16T13:31:22','1443899325477551_122123760759544862');
 INSERT INTO "page_facebook" VALUES(1688,'2026-12-16T14:02:21','1443899325477551_122123768175544862');
+INSERT INTO "page_facebook" VALUES(1689,'2026-12-16T14:32:51','sans : conférence publiée depuis le site du club');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50811,7 +50853,7 @@ INSERT INTO "posts" VALUES(1687,'🧠 قراءة | بورخا دياث - ديف�
 
 يربط دياث هذا التراجع بصعود كامافينغا. الفرنسي استغل التوقف الدولي ليستعيد مستواه، وظهر ذلك في الكلاسيكو حين دخل بديلًا وصنع هدفًا لمبابي بعد انطلاقة فردية. ومنذ مباراة ألافيس لعب أساسيًا أمام ريال سوسيداد وأتلتيك وأرسنال وأوساسونا، وأكمل الدقائق الـ90 في الأربع.
 
-في نظر دياث، صار كامافينغا منافسًا مباشرًا لبرناردو على المركز كلما كان تشواميني متاحًا.',NULL,'a_envoyer','2026-12-16T14:02:16',NULL,NULL);
+في نظر دياث، صار كامافينغا منافسًا مباشرًا لبرناردو على المركز كلما كان تشواميني متاحًا.',NULL,'file','2026-12-16T14:02:16','12724168','2026-12-16T14:32:51');
 INSERT INTO "posts" VALUES(1688,'🔄 ميركاتو | بورخا دياث - ديفينسا سنترال | هالاند يكسب 58.9% من الكرات الهوائية ومبابي 50.6% من مراوغاته
 
 إذا رحل فينيسيوس وجاء هالاند، فالأرقام تقول إن النرويجي والفرنسي يكمل أحدهما الآخر في هجوم واحد.
@@ -50831,6 +50873,32 @@ INSERT INTO "posts" VALUES(1688,'🔄 ميركاتو | بورخا دياث - د�
 مبابي صنع ثلاثة أهداف فقط في الليغا، مع أنه يمرر 1.4 تمريرة طويلة في المباراة بدقة 76.7% وصنع سبع فرص محققة. ينقصه من يسجلها. وهالاند يسدد 1.7 تسديدة على المرمى في الدوري الإنجليزي، وأهدر 11 فرصة محققة مقابل 18 لمبابي.
 
 وتضع خريطة الحرارة هالاند في العمق ومبابي يميل إلى اليسار.',NULL,'a_envoyer','2026-12-16T14:02:16',NULL,NULL);
+INSERT INTO "posts" VALUES(1689,'🎙️ مؤتمر مورينيو | أبرز التصريحات: «لا يمكن أن نخرج أمام أفيلا، مع كل الاحترام لهم. وإن حدث ذلك فنحن المذنبون»
+
+عشية مواجهة ريال أفيلا في كأس الملك، تحدث مورينيو عن الكأس وإندريك ووكلائه ولونين وبيتارش.
+
+عن الكأس:
+«هذه المباريات لا تُخسر لأن أربعة أو خمسة لاعبين لا يلعبون، ولا بسبب منح الراحة. تُخسر بسبب غياب الحافز والاحتراف والاحترام عند من هم في الملعب. لا يمكن أن نخرج أمام أفيلا، مع كل الاحترام لهم. وإن حدث ذلك فنحن المذنبون»
+
+عن إبقاء اللاعبين سعداء:
+«أصعب ما في الأمر هو إبقاء اللاعبين سعداء، وإبقاء وكلائهم سعداء. إبقاؤهم سعداء أقل تعقيدًا من إبقاء محيطهم سعيدًا، خصوصًا أن المحيط يرى المال أمام عينيه ويبدأ بالتفكير في أمور لا يحتاجها اللاعبون، فهم يحتاجون إلى الهدوء»
+
+عن تصريحات فريدريكو بينا ولماذا لا يلعب إندريك أكثر (بحسب «ماركا»):
+«لو منحه وكيله الطمأنينة النفسية، ربما لعب أكثر»
+
+عن الحديث مع إندريك:
+«لا أطلب منه شيئًا، أطلب ما أطلبه من الجميع: أن يعمل كل يوم ليلعب دقيقة أو تسعين. اللاعبون يحتاجون إلى الاستقرار. لا يحتاج إلى أربعة مدربين في 12 شهرًا، ولا إلى تغيير الفريق أربع مرات في عامين. قصة إندريك هذه مع ميلان... أفضّل أن أصمت»
+
+عن التعامل مع الوكلاء:
+«هي المرة الأولى التي يتحدث فيها إلينا، وآمل أن تكون الأخيرة. إن جعلوه يعتقد أنه ليس بخير هنا، فهم لا يساعدونه. الضغط على نادٍ مثل ريال مدريد... أعتقد أن ريال مدريد يستطيع أن يسخر من الجميع. لننتظر الحادي والثلاثين من يناير ونبدأ الحديث عن سوق الصيف»
+
+عن لونين:
+«لا أستطيع القول إنه سيلعب كل المباريات. غدًا يلعب، وعلى مقاعد البدلاء ميستري ونافارو. أنا لا أوزّع البطولات»
+
+عن اختبار البدلاء:
+«لا، لا... بيتارش سيلعب، لا يمكنه الرحيل. المُختبَر هو أنا، فحين خسرنا أمام ألافيس بدا وكأنني مطلوب ومطارد»
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T14:32:41','buffer:6b22a10a66e21c629ae95d59','2026-12-16T14:32:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51253,6 +51321,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T14:01:18',0.11,1797432600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:02:16',0.12,1797432600,0.57,1797688800,0.1326977);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:10:45',0.15,1797432600,0.57,1797688800,3.81238999999999952e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:20:53',0.18,1797432600,0.57,1797688800,3.68559000000000039e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:30:57',0.18,1797432600,0.57,1797688800,0.0383799);
+INSERT INTO "quota_claude" VALUES('2026-12-16T14:32:41',0.18,1797432600,0.57,1797688800,0.2055417);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55796,4 +55866,7 @@ INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/not
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/jardim-el-monaco-se-olvido-de-renovar-el-contrato-de-mbappe-f202612-n/','Jardim: “El Mónaco se olvidó de renovar el contrato de Mbappé”','2026-12-16T13:31:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/regreso-abalde-jantunen-plantea-cambio-roles-en-real-madrid_348057_102.html','El regreso de Abalde y Jantunen plantea un cambio de roles en el Real Madrid','2026-12-16T14:01:18');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-agente-de-endrick-critica-su-falta-de-minutos-en-el-real-madrid-si-al-menos-le-dejaran-jugar-cadena-ser/','El agente de Endrick critica su falta de minutos en el Real Madrid: "Si al menos le dejaran jugar..."','2026-12-16T14:10:45');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-16-12-2026','Mourinho: “Afronto la Copa con seriedad porque estos partidos nunca son fáciles”','2026-12-16T14:30:54');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-lanza-agentes-endrick-le-dieran-tranquilidad-psicologica-igual-jugaba.html','Mourinho se lanza contra los agentes de Endrick: "Si le dieran tranquilidad psicológica igual jugaba más"','2026-12-16T14:32:41');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','2026-12-16T14:32:41');
 COMMIT;
