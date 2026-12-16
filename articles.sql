@@ -20226,6 +20226,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T12:30:58');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T14:32:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T15:16:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T17:03:31');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T17:45:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -51122,7 +51123,7 @@ INSERT INTO "posts" VALUES(1698,'🔥 نقاش | دييغو مينغوال - د�
 
 وما لا تقيسه الأرقام هو المعنويات: انسجام لم يُعرف منذ عهد أنشيلوتي، ولاعبون يحتفلون بالأهداف معًا بعيدًا عن الفردية.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-16T17:03:31',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-16T17:03:31','12728597','2026-12-16T17:45:48');
 INSERT INTO "posts" VALUES(1699,'🧠 قراءة | إلياس إسرائيل - ماركا | كامافينغا هو الدليل على بصمة مورينيو
 
 يرى إسرائيل أن مورينيو يخفف الضغط عن غرفة الملابس ويرفع لاعبين فوق مستواهم السابق.
