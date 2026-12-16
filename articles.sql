@@ -366,7 +366,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',3,48029,3649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T07','sonnet',1,13422,897);
 INSERT INTO "appels_claude" VALUES('2026-12-16T08','sonnet',5,91076,21801);
 INSERT INTO "appels_claude" VALUES('2026-12-16T09','sonnet',8,133803,7371);
-INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',5,86199,3906);
+INSERT INTO "appels_claude" VALUES('2026-12-16T10','sonnet',7,122746,7957);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -402,8 +402,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',20,40,99218,171004,5082,7.44837799999999883e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',9,18,91035,116017,52065,9.9385750000000006e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',21,42,104657,179542,5288,7.81597699999999839e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',10,20,103852,125766,55910,1.07258920000000013e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17326,6 +17326,13 @@ INSERT INTO "articles" VALUES(1680,'2026-12-16T10:19:40','actus','ريال مد�
 يتضمن برنامج اليوم غداءً رسميًا بين إدارتي ديبورتيفو وريال مدريد الساعة 14:00 في مطعم آربوري دي فيرا بمونتي سان بيدرو، وهو اللقاء المؤسسي نفسه الذي أقيم خلال زيارة برشلونة. وفي المساء تنتقل البعثة بالحافلة إلى ريازور.
 
 الإقامة قصيرة. بعد صافرة النهاية تعود البعثة مباشرة إلى ألفيدرو لتستقل الرحلة IB1402 نحو مدريد، المقررة 00:15 فجر الاثنين 21 ديسمبر، على أن تصل إلى المبنى 4 في باراخاس قرابة 01:30.','','','El Español','es','https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','info','[]','','','','يسافر ريال مدريد إلى لاكورونيا الأحد لمواجهة ديبورتيفو ويقيم في فندق فينيستيري ثم يعود فجر الاثنين','[]','{"fr": "Le Real Madrid à La Corogne : arrivée dimanche, hôtel Finisterre, retour à l''aube", "en": "Real Madrid in A Coruña: arriving Sunday, staying at the Finisterre, back before dawn", "resume_fr": "Selon El Español, le Real Madrid s''envole dimanche 20 décembre à 11h pour A Coruña, où il affronte le Deportivo à 21h à Riazor. L''équipe loge à l''hôtel NH Collection Finisterre, déjeune avec les dirigeants du Deportivo à 14h, puis repart juste après le match : arrivée à Madrid vers 1h30 lundi.", "resume_en": "According to El Español, Real Madrid fly to A Coruña on Sunday 20 December at 11:00 to face Deportivo at Riazor at 21:00. The squad stays at the NH Collection Finisterre, has lunch with Deportivo''s board at 14:00, and flies straight back after the match, landing in Madrid around 01:30 on Monday."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11423803.jpg?p=f:jpeg/c:1279:720:nowe:0:165/w:1706/h:960&h=ceSpY17Q','[]');
+INSERT INTO "articles" VALUES(1681,'2026-12-16T10:23:43','actus','كارانكا: مورينيو أصبح أكثر هدوءًا لكن جوهره لم يتغير','المدير الفني للتطوير ولمنتخب إسبانيا الأول يرى أن مورينيو الحالي هو نفسه القديم في العمق. ويتحدث أيضًا عن لاعبين اختاروا منتخبات أخرى وعن مباراة فرنسا في المونديال.','قال أيتور كارانكا، المدير الفني للتطوير ولمنتخب إسبانيا الأول للرجال، إن جوزيه مورينيو أصبح «أكثر هدوءًا، ربما هذه هي الكلمة»، لكن جوهره لم يتغير. جاء ذلك في حوار ببرنامج «لا بيزارا دي كينتانا»، بحسب «ماركا».
+
+وأضاف كارانكا، الذي عمل سابقًا مع المدرب البرتغالي: «جوهر جوزيه هو ما تراه». وذكّر بأنه توقع قبل عودة مورينيو إلى دكة ريال مدريد أنه سيأتي ليتنافس وليكون نفسه. ووصفه بأنه «مدرب كبير جدًا»، وأشاد بمباراة أرسنال التي منحت الفريق صدارة مجموعته في دوري الأبطال. وقال إن ريال مدريد يحاول تدريجيًا استعادة «ختمه، ذلك الجين الفائز»، وتطرق إلى مستوى برشلونة بقيادة فليك وإلى متطلبات النادي الخاصة في أوروبا.
+
+وفي محور آخر، شرح كيف يرصد الاتحاد اللاعبين مزدوجي الجنسية عبر الاتحادات الإقليمية وقسم الكشافة. واعترف بأن رحيل بعضهم إلى منتخبات أخرى «شوكة عالقة، طبعًا»، وقال إن إسبانيا لا تضمن استدعاءً ولا دقائق لعب، وإن اللاعب هو المتضرر غالبًا من الوعود التي لا تتحقق.
+
+وعن المونديال، اختار مباراة فرنسا مباراته المفضلة، وقال إن التوتر داخل المعسكر كان أكبر مما بدا من الخارج، وإن أداء إسبانيا أزال أي شك في مستواها.','PABLO VILLA','بابلو فيا','Marca','es','https://www.marca.com/radio/2026/12/16/aitor-karanka-reivindica-esencia-mourinho-iba-venir-competir.html','Aitor Karanka reivindica la esencia de Mourinho: "Iba a venir a competir y a ser él mismo"','info','["mourinho"]','','','','قال كارانكا إن مورينيو أصبح أكثر هدوءًا لكن جوهره لم يتغير، وإنه جاء ليتنافس وليكون نفسه','[]','{"fr": "Karanka : Mourinho est plus apaisé, mais son essence n''a pas changé", "en": "Karanka: Mourinho is calmer, but his essence hasn''t changed", "resume_fr": "Dans l''émission La Pizarra de Quintana, Aitor Karanka, directeur technique du développement et de la sélection espagnole, dit que Mourinho est « plus apaisé » mais que son essence reste intacte. Il salue le match contre Arsenal et évoque aussi les joueurs binationaux et le match contre la France au Mondial.", "resume_en": "On La Pizarra de Quintana, Aitor Karanka, technical director of development and of Spain''s senior men''s team, said Mourinho is \"calmer\" but his essence is intact. He praised the Arsenal match and also discussed dual-national players and the World Cup game against France."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/16/hrKzQ1h8cIxire_Gi.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/','2026-12-15T16:41:13','{"cle": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "titre": "Ander y Giménez, sois muy grandes", "resume": "Es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar...", "source": "AS - Opinion", "lien": "https://as.com/opinion/ander-y-gimenez-sois-muy-grandes-f202612-n/", "auteur": "Tomás Roncero", "texte_flux": "En estos últimos días hemos tenido la oportunidad de escuchar la opinión libre y objetiva de dos futbolistas acreditados y con un currículo fuera de dudas sobre lo que significa el Madrid . Hablo de José María Giménez , leyenda charrúa y del Atleti que ahora triunfa en el Depor , y Ander Herrera , icono del Athletic Club , Manchester United , PSG , Boca Juniors y, ahora, emblema y símbolo del nuevo y reactivado Real Zaragoza . El uruguayo y el bilbaíno coincidieron en señalar que, pese a quien le pese, hay que reconocer que “ el Madrid es el club más grande del fútbol mundial ”. La pura verdad. En una sociedad tan polarizada y estructurada a nivel deportivo en torno al antimadridismo sociológico, es de agradecer que dos profesionales que jamás jugaron de blanco en el Bernabéu no duden en reconocer la máxima que se comparte unánimemente más allá de los Pirineos y del Estrecho de Gibraltar . El Madrid es admirado en el mundo entero... y odiado por media España . Seguir leyendo", "rubriques": ["Ander Herrera", "Giménez", "Real Madrid", "LaLiga EA Sports", "Real Zaragoza", "Atlético de Madrid", "Deportivo"], "image": "https://img.asmedia.epimg.net/resizer/v2/WTO7NJOU2BKJ3GQNMBF53PS7KU.jpg?auth=21c9628b8510541d1583529b739157962bbd007af59a2ba8a76c3d344cc8b140", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-15T16:34:32", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 0, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "reconnaissance du madrid"}}');
@@ -19642,6 +19649,7 @@ INSERT INTO "decisions" VALUES(2188,'2026-12-16T10:20:41','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2189,'2026-12-16T10:20:41','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-est-vise-par-une-enquete-de-la-commission-europeenne-a-propos-d-aides-publiques-illegales-concernant-son-centre-d-entrainement/1751250#at_medium=RSS_feeds','L''Equipe','Le Real Madrid est visé par une enquête de la Commission européenne à propos d''aides publiques illégales concernant son centre d''entraînement',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2190,'2026-12-16T10:25:32','WEEK_MODE','https://as.com/futbol/primera/bellingham-pega-un-subidon-f202612-n/','AS','Bellingham pega un subidón','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2191,'2026-12-16T10:25:32','WEEK_MODE','https://as.com/futbol/laporta-medita-otro-discurso-incendiario-contra-el-real-madrid-el-jueves-en-la-cena-de-navidad-f202612-n/','AS','Laporta medita otro discurso incendiario contra el Real Madrid el jueves en la Cena de Navidad','info',1,2,2,1,0,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : article sur le Barça: dîner de Noël de Laporta, discours hypothétique contre le Real Madrid, rien de nouveau','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2192,'2026-12-16T10:30:57','WEEK_MODE','https://www.marca.com/radio/2026/12/16/aitor-karanka-reivindica-esencia-mourinho-iba-venir-competir.html','Marca','Aitor Karanka reivindica la esencia de Mourinho: "Iba a venir a competir y a ser él mismo"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22370,6 +22378,7 @@ INSERT INTO "page_facebook" VALUES(1677,'2026-12-16T08:56:21','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1678,'2026-12-16T09:11:02','1443899325477551_122123686269544862');
 INSERT INTO "page_facebook" VALUES(1679,'2026-12-16T09:31:28','1443899325477551_122123700849544862');
 INSERT INTO "page_facebook" VALUES(1680,'2026-12-16T10:21:10','1443899325477551_122123711661544862');
+INSERT INTO "page_facebook" VALUES(1681,'2026-12-16T10:31:32','1443899325477551_122123714619544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50639,6 +50648,13 @@ INSERT INTO "posts" VALUES(1680,'📰 خبر | إل إسبانيول | ريال 
 بعد المباراة تعود البعثة مباشرة إلى المطار، والرحلة نحو مدريد مقررة 00:15 فجر الاثنين، مع وصول قرابة 01:30.
 
 #ديبورتيفو_ريال_مدريد #الليغا',NULL,'regroupé','2026-12-16T10:21:03','regroupé','2026-12-16T10:21:04');
+INSERT INTO "posts" VALUES(1681,'🎤 مقابلة | لا بيزارا دي كينتانا | كارانكا: «قلت إنه سيأتي ليتنافس وليكون جوزيه مورينيو»
+
+المدير الفني للتطوير ولمنتخب إسبانيا الأول يرى أن مورينيو أصبح «أكثر هدوءًا»، لكن «جوهر جوزيه هو ما تراه».
+
+وأشاد كارانكا بمباراة أرسنال التي منحت ريال مدريد صدارة مجموعته في دوري الأبطال، وقال إن الفريق يحاول استعادة «ختمه، ذلك الجين الفائز». وتحدث كذلك عن مستوى برشلونة بقيادة فليك وعن متطلبات ريال مدريد الخاصة في أوروبا.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-16T10:31:27','regroupé','2026-12-16T10:31:28');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51037,6 +51053,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:21:03',0.01,1797432600,0.56,1797688800,0.0676877);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:32',0.01,1797432600,0.56,1797688800,0.0360439);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:37',0.02,1797432600,0.56,1797688800,0.0405477);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:30:57',0.02,1797432600,0.56,1797688800,0.0367599);
+INSERT INTO "quota_claude" VALUES('2026-12-16T10:31:27',0.02,1797432600,0.56,1797688800,0.0787317);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55565,4 +55583,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-mad
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261216/paso-real-madrid-coruna-llegara-domingo-alojara-finisterre/1003744496327_0.html','Así será el paso del Real Madrid por A Coruña: llegará el domingo y se alojará en el Finisterre','2026-12-16T10:21:03');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/bellingham-pega-un-subidon-f202612-n/','Bellingham pega un subidón','2026-12-16T10:25:32');
 INSERT INTO "vus" VALUES('https://as.com/futbol/laporta-medita-otro-discurso-incendiario-contra-el-real-madrid-el-jueves-en-la-cena-de-navidad-f202612-n/','Laporta medita otro discurso incendiario contra el Real Madrid el jueves en la Cena de Navidad','2026-12-16T10:25:37');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/16/aitor-karanka-reivindica-esencia-mourinho-iba-venir-competir.html','Aitor Karanka reivindica la esencia de Mourinho: "Iba a venir a competir y a ser él mismo"','2026-12-16T10:31:27');
 COMMIT;
