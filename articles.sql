@@ -374,7 +374,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
-INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',8,150108,11827);
+INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -410,7 +410,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',65,130,343973,593209,13395,2.54144329999999918e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',66,132,349412,603506,13467,2.58389919999999939e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',30,60,348033,354487,157876,3.0316313000000008e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19869,6 +19869,7 @@ INSERT INTO "decisions" VALUES(2249,'2026-12-16T18:05:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2250,'2026-12-16T18:20:56','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-necesita-proteger-tavares-34-anos-31-partidos-esta-temporada-no-ha-descansado-ni-partido-en-todo-curso_348075_102.html','Defensa Central','El Real Madrid necesita proteger a Tavares: 34 años y 31 partidos esta temporada, no ha descansado ni un partido en todo el curso',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2251,'2026-12-16T18:35:45','WEEK_MODE','https://as.com/futbol/videos/asi-luce-el-estadio-del-avila-a-24-horas-de-recibir-al-madrid-f202612-v/','AS','Así luce el estadio del Ávila a 24 horas de recibir al Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2252,'2026-12-16T18:45:43','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/huijsen-sufre-un-esguince-en-el-ligamento-lateral-externo-de-la-rodilla-derecha-y-se-despide-hasta-2027-cadena-ser/','Cadena SER','Huijsen sufre un esguince en el ligamento lateral externo de la rodilla derecha y se despide hasta 2027','info',2,1,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL);
+INSERT INTO "decisions" VALUES(2253,'2026-12-16T18:55:39','WEEK_MODE','https://www.footmercato.net/a9072200785022373036-nouveau-revers-judiciaire-pour-le-real-madrid','Foot Mercato','Nouveau revers judiciaire pour le Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51687,6 +51688,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T18:20:56',0.22,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:35:45',0.22,1797450600,0.58,1797688800,4.33999000000000051e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:45:43',0.23,1797450600,0.58,1797688800,0.0436519);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:46:09',0.23,1797450600,0.59,1797688800,0.0795077);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:55:39',0.24,1797450600,0.59,1797688800,4.24559000000000047e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56277,4 +56279,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Leonardo-ja
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-necesita-proteger-tavares-34-anos-31-partidos-esta-temporada-no-ha-descansado-ni-partido-en-todo-curso_348075_102.html','El Real Madrid necesita proteger a Tavares: 34 años y 31 partidos esta temporada, no ha descansado ni un partido en todo el curso','2026-12-16T18:20:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/asi-luce-el-estadio-del-avila-a-24-horas-de-recibir-al-madrid-f202612-v/','Así luce el estadio del Ávila a 24 horas de recibir al Madrid','2026-12-16T18:40:45');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/huijsen-sufre-un-esguince-en-el-ligamento-lateral-externo-de-la-rodilla-derecha-y-se-despide-hasta-2027-cadena-ser/','Huijsen sufre un esguince en el ligamento lateral externo de la rodilla derecha y se despide hasta 2027','2026-12-16T18:46:09');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a9072200785022373036-nouveau-revers-judiciaire-pour-le-real-madrid','Nouveau revers judiciaire pour le Real Madrid','2026-12-16T18:55:39');
 COMMIT;
