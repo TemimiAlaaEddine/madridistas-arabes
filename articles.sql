@@ -376,7 +376,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
 INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
-INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',6,114589,11345);
+INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',8,155020,15127);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -412,8 +412,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',74,148,392924,687794,14227,2.93303439999999904e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',35,70,412118,411874,175651,3.44535780000000091e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',75,150,398363,698600,14294,2.97747629999999885e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',36,72,424935,423239,179366,3.5292535000000007e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',1,2,658,2250,10,9.16979999999999878e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17527,6 +17527,13 @@ INSERT INTO "articles" VALUES(1709,'2026-12-16T20:00:00','actus','أفيلا ت�
 اثنتا عشرة مقاطعة إسبانية لم يلعب فيها أي فريق في الدرجة الأولى، أفيلا إحداها. وكانت الكأس بنظام المباراة الواحدة على ملعب الفريق الأدنى درجة المفتاح الوحيد لزيارتها. فقد زار الملكي طليطلة، حيث خسر أمام طليطلة 1-2 في ديسمبر 2000، وكاسيريس في يناير 2023 أمام كاسيريينيو، إضافة إلى أورينسي وثيوداد ريال وبالينثيا.
 
 وتبقى مقاطعات سيغوفيا وتيرويل وكوينكا وثامورا ولوغو وغوادالاخارا بلا مباراة رسمية للفريق الأول.','Álvaro de Miguel','ألفارو دي ميغيل','AS','es','https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','info','[]','','','','ريال مدريد يخوض الخميس أول مباراة رسمية له في أفيلا، بعد 102 عام على مباراته الودية الوحيدة هناك.','[{"valeur": "102", "libelle": "عامًا منذ الودية الوحيدة"}, {"valeur": "6000+", "libelle": "تذكرة بيعت للمباراة"}, {"valeur": "12", "libelle": "مقاطعة بلا فريق في الدرجة الأولى"}]','{"fr": "Real Madrid joue pour la première fois officiellement à Ávila", "en": "Real Madrid play their first official match in Ávila", "resume_fr": "Le Real Madrid dispute jeudi à Ávila son premier match officiel dans la province, 102 ans après un unique amical en 1924. Plus de 6 000 billets ont été vendus. Six provinces restent sans visite officielle de l''équipe première : Ségovie, Teruel, Cuenca, Zamora, Lugo et Guadalajara.", "resume_en": "Real Madrid play their first official match in Ávila on Thursday, 102 years after a single friendly there in 1924. More than 6,000 tickets have been sold. Six provinces still have no official visit from the first team: Segovia, Teruel, Cuenca, Zamora, Lugo and Guadalajara."}','https://img.asmedia.epimg.net/resizer/v2/YRDQV7ZE7NCSDCI6RJPEDMEHM4.jpg?auth=24485c7c62768adbbeb85efd1ef75924e1170d2f3d57c21d3e5e696a876704c1&width=1472&height=828&focal=2877%2C1151','[]');
+INSERT INTO "articles" VALUES(1710,'2026-12-16T19:35:37','actus','رودريغو يعود إلى الوكلاء بعد أربع سنوات ويستعد لعام 2027 الصعب','بعد غياب عشرة أشهر عن الملاعب، يغيّر مهاجم ريال مدريد محيطه المهني، وينتظره عام يبدأ بسباق مع الوقت لاستعادة مكانه في الملكي والسيليساو.','أبرم رودريغو اتفاقًا مع الوكيل البرازيلي جوليانو بيرتولوتشي ليتولى إدارة مسيرته، بحسب موقع «غلوبو إسبورتي». وبذلك يعود مهاجم ريال مدريد إلى العمل مع وكيل بعد أربع سنوات.
+
+يدير بيرتولوتشي أعمال عدد من لاعبي المنتخب البرازيلي، منهم ماركينيوس وغابرييل ماغالهايش وبرونو غيمارايش. أما رودريغو فكان بلا وكيل منذ نهاية 2022، حين أنهى شراكته مع نيك أركوري من شركة «أونيك» بعد عشر سنوات من العمل معًا. ومنذ ذلك الحين تولى والده إريك غويس المفاوضات التجارية.
+
+الاتفاق الجديد لا يعني رغبة في مغادرة النادي. فاللاعب البالغ 25 عامًا يرتبط بعقد مع ريال مدريد حتى منتصف 2028، ولا ينوي الرحيل في فترة الانتقالات المقبلة. لكن المتوقع أن يعود إلى الحديث مع النادي عن مستقبله العام المقبل، فقد تناول معه قبل الإصابة تمديد العقد، ثم توقفت المحادثات بعد جراحة الركبة اليمنى في مارس.
+
+ميدانيًا، يتدرب رودريغو مع زملائه، لكنه يبحث عن لياقته وإيقاع المباريات بعد غياب طويل، ويُنتظر السماح له بالعودة إلى المباريات في النصف الثاني من يناير. وستكون أول قائمة لأنشيلوتي مع البرازيل في 2027 في مارس.','','','ge.globo','br','https://ge.globo.com/videos/futebol-internacional/noticia/2026/12/16/rodrygo-fecha-com-bertolucci-volta-a-ter-agente-apos-quatro-anos-e-se-prepara-para-2027-desafiador.ghtml','Rodrygo fecha com Bertolucci, volta a ter agente após quatro anos e se prepara para 2027 desafiador','info','["rodrygo"]','','','','رودريغو يتعاقد مع الوكيل جوليانو بيرتولوتشي بعد أربع سنوات بلا وكيل، دون أن يعني ذلك رغبة في مغادرة ريال مدريد','[]','{"fr": "Rodrygo engage l''agent Giuliano Bertolucci après quatre ans sans agent", "en": "Rodrygo signs agent Giuliano Bertolucci after four years without one", "resume_fr": "Selon ge.globo, Rodrygo a choisi Giuliano Bertolucci pour gérer sa carrière, sans agent depuis fin 2022. Cela ne signifie pas un départ : il est sous contrat jusqu''en 2028. Il s''entraîne avec le groupe et pourrait rejouer dans la seconde quinzaine de janvier.", "resume_en": "According to ge.globo, Rodrygo has chosen Giuliano Bertolucci to manage his career, having had no agent since late 2022. It does not signal an exit: he is under contract until 2028. He is training with the squad and could return in the second half of January."}','https://s2-ge.glbimg.com/-fSNXf5zp_0a0mS4VhAKdS_AVow=/1280x0/filters:format(jpeg)/https://s03.video.glbimg.com/x720/15176110.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
@@ -19909,6 +19916,7 @@ INSERT INTO "decisions" VALUES(2258,'2026-12-16T20:06:29','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2259,'2026-12-16T20:11:45','PRE_MATCH_24H','https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Defensa Central','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2260,'2026-12-16T20:21:42','PRE_MATCH_24H','https://www.vi.nl/nieuws/mourinho-opent-aanval-op-zaakwaarnemer-endrick-real-is-veel-groter-dan-dat','Voetbal International','Mourinho opent aanval op zaakwaarnemer Endrick: ''Real is veel groter dan dat''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2261,'2026-12-16T20:36:29','PRE_MATCH_24H','https://www.managingmadrid.com/coach/116802/mourinho-the-most-difficult-thing-is-keeping-players-happy-and-keeping-their-agents-happy','Managing Madrid','Mourinho: “The most difficult thing is keeping players happy, and keeping their agents happy”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2262,'2026-12-16T20:46:09','PRE_MATCH_24H','https://ge.globo.com/videos/futebol-internacional/noticia/2026/12/16/rodrygo-fecha-com-bertolucci-volta-a-ter-agente-apos-quatro-anos-e-se-prepara-para-2027-desafiador.ghtml','ge.globo','Rodrygo fecha com Bertolucci, volta a ter agente após quatro anos e se prepara para 2027 desafiador','info',1,2,1,0,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22690,6 +22698,7 @@ INSERT INTO "page_facebook" VALUES(1704,'2026-12-16T19:06:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1706,'2026-12-16T19:26:28','1443899325477551_122123853873544862');
 INSERT INTO "page_facebook" VALUES(1708,'2026-12-16T20:12:35','1443899325477551_122123861379544862');
 INSERT INTO "page_facebook" VALUES(1709,'2026-12-16T20:12:46','1443899325477551_122123861547544862');
+INSERT INTO "page_facebook" VALUES(1710,'2026-12-16T20:46:50','1443899325477551_122123866299544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51337,6 +51346,17 @@ INSERT INTO "posts" VALUES(1709,'📰 خبر | آس | ريال مدريد يخو
 وتبقى سيغوفيا وتيرويل وكوينكا وثامورا ولوغو وغوادالاخارا بلا زيارة رسمية للفريق الأول.
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-16T20:12:30','regroupé','2026-12-16T20:12:31');
+INSERT INTO "posts" VALUES(1710,'📰 خبر | غلوبو إسبورتي | رودريغو يختار جوليانو بيرتولوتشي وكيلًا لأعماله
+
+يعود مهاجم ريال مدريد إلى العمل مع وكيل بعد أربع سنوات، ويدير بيرتولوتشي أيضًا ماركينيوس وغابرييل ماغالهايش وبرونو غيمارايش.
+
+كان رودريغو بلا وكيل منذ نهاية 2022، حين أنهى شراكته مع نيك أركوري بعد عشر سنوات، وتولى والده إريك غويس المفاوضات التجارية.
+
+الاتفاق لا يعني رغبة في الرحيل: عقده مع ريال مدريد حتى منتصف 2028 ولا ينوي المغادرة. لكن المتوقع أن يعود الحديث مع النادي عن مستقبله العام المقبل، بعد أن توقفت مناقشات التمديد إثر جراحة الركبة اليمنى في مارس.
+
+ميدانيًا، يتدرب مع زملائه ويبحث عن لياقته بعد عشرة أشهر من الغياب، ويُنتظر أن يعود إلى المباريات في النصف الثاني من يناير.
+
+#رودريغو #ريال_مدريد',NULL,'regroupé','2026-12-16T20:46:42','regroupé','2026-12-16T20:46:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51817,6 +51837,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T20:11:45',0.02,1797469200,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:12:30',0.02,1797469200,0.59,1797688800,0.1152517);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:21:42',0.03,1797469200,0.59,1797688800,0.0454819);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:36:29',0.04,1797469200,0.59,1797688800,0.0472999);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:08',0.04,1797469200,0.59,1797688800,0.0444419);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:42',0.04,1797469200,0.59,1797688800,0.0838957);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56417,4 +56439,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/juegan-angel-car
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','2026-12-16T20:12:30');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-opent-aanval-op-zaakwaarnemer-endrick-real-is-veel-groter-dan-dat','Mourinho opent aanval op zaakwaarnemer Endrick: ''Real is veel groter dan dat''','2026-12-16T20:21:42');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116802/mourinho-the-most-difficult-thing-is-keeping-players-happy-and-keeping-their-agents-happy','Mourinho: “The most difficult thing is keeping players happy, and keeping their agents happy”','2026-12-16T20:36:29');
+INSERT INTO "vus" VALUES('https://ge.globo.com/videos/futebol-internacional/noticia/2026/12/16/rodrygo-fecha-com-bertolucci-volta-a-ter-agente-apos-quatro-anos-e-se-prepara-para-2027-desafiador.ghtml','Rodrygo fecha com Bertolucci, volta a ter agente após quatro anos e se prepara para 2027 desafiador','2026-12-16T20:46:43');
 COMMIT;
