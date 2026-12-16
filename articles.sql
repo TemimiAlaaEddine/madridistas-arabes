@@ -374,7 +374,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
-INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',2,40999,7605);
+INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',3,56645,7672);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -410,7 +410,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',61,122,322217,552378,12902,2.37099769999999932e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',62,124,327656,562583,12969,2.41303559999999928e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',28,56,322399,333611,154147,2.9082659000000004e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19860,6 +19860,7 @@ INSERT INTO "decisions" VALUES(2245,'2026-12-16T18:01:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2246,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','Defensa Central','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2247,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Defensa Central','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','info',3,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(2248,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Defensa Central','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'copa del rey','12111');
+INSERT INTO "decisions" VALUES(2249,'2026-12-16T18:05:36','WEEK_MODE','https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','HLN','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51658,6 +51659,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T17:25:38',0.18,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:55:33',0.18,1797450600,0.58,1797688800,0.0417039);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,1797688800,1.66761800000000015e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:05:36',0.21,1797450600,0.58,1797688800,0.0420379);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
