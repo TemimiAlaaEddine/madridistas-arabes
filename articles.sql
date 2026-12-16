@@ -378,7 +378,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
 INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',8,155020,15127);
 INSERT INTO "appels_claude" VALUES('2026-12-16T21','sonnet',3,43049,2647);
-INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',1,16369,4);
+INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',2,32808,98);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -414,7 +414,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',77,154,409241,720365,14365,3.06634209999999862e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',78,156,414680,731363,14459,3.11182199999999875e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',37,74,437752,434282,181936,3.60041120000000081e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
@@ -19930,6 +19930,7 @@ INSERT INTO "decisions" VALUES(2261,'2026-12-16T20:36:29','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2262,'2026-12-16T20:46:09','PRE_MATCH_24H','https://ge.globo.com/videos/futebol-internacional/noticia/2026/12/16/rodrygo-fecha-com-bertolucci-volta-a-ter-agente-apos-quatro-anos-e-se-prepara-para-2027-desafiador.ghtml','ge.globo','Rodrygo fecha com Bertolucci, volta a ter agente após quatro anos e se prepara para 2027 desafiador','info',1,2,1,0,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2263,'2026-12-16T21:15:42','PRE_MATCH_24H','https://www.footmercato.net/a4640379766734007818-le-message-du-real-madrid-apres-le-sacre-du-psg-en-coupe-intercontinentale','Foot Mercato','Le message du Real Madrid après le sacre du PSG en Coupe Intercontinentale','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2264,'2026-12-16T22:00:56','PRE_MATCH_24H','https://as.com/futbol/videos/surrealista-video-de-ibrahimovic-las-redes-alucinando-f202612-v/','AS','Surrealista vídeo de Ibrahimovic: las redes, alucinando',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2265,'2026-12-16T22:20:46','PRE_MATCH_24H','https://www.footmercato.net/a9049326194157600696-ac-milan-real-madrid-fc-barcelone-le-psg-est-en-train-de-rentrer-dans-la-cours-des-tres-grands','Foot Mercato','AC Milan, Real Madrid, FC Barcelone… le PSG est en train de rentrer dans la cours des très grands !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51868,6 +51869,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T21:15:42',0.05,1797469200,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T21:16:03',0.05,1797469200,0.59,1797688800,0.0711577);
 INSERT INTO "quota_claude" VALUES('2026-12-16T21:55:39',0.06,1797469200,0.59,1797688800,0.0091658);
 INSERT INTO "quota_claude" VALUES('2026-12-16T22:00:56',0.06,1797469200,0.59,1797688800,0.0442999);
+INSERT INTO "quota_claude" VALUES('2026-12-16T22:20:46',0.06,1797469200,0.59,1797688800,4.54799000000000036e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56474,4 +56476,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/videos/futebol-internacional/noti
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4640379766734007818-le-message-du-real-madrid-apres-le-sacre-du-psg-en-coupe-intercontinentale','Le message du Real Madrid après le sacre du PSG en Coupe Intercontinentale','2026-12-16T21:16:03');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/posible-alineacion-del-real-madrid-contra-el-real-avila-en-copa-del-rey-f202612-n/','Posible alineación del Real Madrid contra el Real Ávila en Copa del Rey','2026-12-16T21:55:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/surrealista-video-de-ibrahimovic-las-redes-alucinando-f202612-v/','Surrealista vídeo de Ibrahimovic: las redes, alucinando','2026-12-16T22:00:56');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a9049326194157600696-ac-milan-real-madrid-fc-barcelone-le-psg-est-en-train-de-rentrer-dans-la-cours-des-tres-grands','AC Milan, Real Madrid, FC Barcelone… le PSG est en train de rentrer dans la cours des très grands !','2026-12-16T22:20:46');
 COMMIT;
