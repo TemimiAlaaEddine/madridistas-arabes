@@ -1812,11 +1812,15 @@
   "phase": "avant",
   "journal": null,
   "debut": "2026-12-16T15:02:36",
-  "directs": [],
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html",
+   "https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/"
+  ],
   "vus": [],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-16T15:23:30"
  }
 ]
