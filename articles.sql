@@ -376,7 +376,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
 INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
-INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',1,24167,4535);
+INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',2,40164,4602);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -412,7 +412,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',70,140,371168,645124,13546,2.75335279999999915e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',71,142,376607,655680,13613,2.79679469999999907e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',34,68,399301,398705,169522,3.33010610000000095e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',1,2,658,2250,10,9.16979999999999878e-03);
@@ -19895,6 +19895,7 @@ INSERT INTO "decisions" VALUES(2254,'2026-12-16T19:05:34','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(2255,'2026-12-16T19:15:57','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-jim-fox-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club · écarté à la rédaction : basket du Real Madrid : décès d''un ancien joueur de la section basket','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2256,'2026-12-16T19:20:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-galliani-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2257,'2026-12-16T19:31:25','WEEK_MODE','https://defensacentral.com/baloncesto/renovacion-maledon-cada-vez-mas-prioritaria-real-madrid-otro-recital-bayern_348068_102.html','Defensa Central','La renovación de Maledon, cada vez más prioritaria para el Real Madrid tras otro recital ante el Bayern',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2258,'2026-12-16T20:06:29','PRE_MATCH_24H','https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','AS','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21539,6 +21540,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b22dc723ebe6ab4b3d09a0f','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b22e4946cc3958aef0565ea','https://twitter.com/ElMadridistAlaa/status/2133281224583999984','2026-12-16T19:20:53');
 INSERT INTO "liens_x" VALUES('12730574','https://x.com/ElMadridistAlaa/status/2133281008187564520','2026-12-16T19:20:01.813Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22e5ddc1701d6494a0c059','https://twitter.com/ElMadridistAlaa/status/2133282607756361864','2026-12-16T19:26:24');
+INSERT INTO "liens_x" VALUES('12731283','https://x.com/ElMadridistAlaa/status/2133292333097697671','2026-12-16T20:05:01.911Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -51773,6 +51775,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T19:20:50',0.26,1797450600,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:26:20',0.26,1797450600,0.59,1797688800,0.0778057);
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:31:25',0.27,1797450600,0.59,1797688800,0.0425559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:02:32',0.0,1797469200,0.59,1797688800,0.0920277);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:06:29',0.02,1797469200,0.59,1797688800,0.0434419);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
