@@ -1870,5 +1870,17 @@
   "origines": [],
   "fini": true,
   "fin": "2026-12-16T16:36:47"
+ },
+ {
+  "conference": "avant-2026-12-17-Real Ávila vs Real Madrid",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-16T16:41:16",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
