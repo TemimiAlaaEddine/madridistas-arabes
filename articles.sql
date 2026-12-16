@@ -371,6 +371,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T11','sonnet',9,149184,18492);
 INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
+INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',2,38082,4167);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -406,8 +407,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',41,82,213437,358431,8646,1.54169169999999988e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',19,38,219205,224801,109129,2.0124905);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',42,84,218876,368165,9052,1.58523559999999985e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',20,40,232022,234889,112890,2.0917382);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17427,6 +17428,13 @@ INSERT INTO "articles" VALUES(1691,'2026-12-16T14:40:56','actus','تيباس: إ
 وأضاف أن الكرة المحترفة ليست ناديًا أو اثنين بل 42 ناديًا، وأن رأيها يجب أن يُؤخذ في الحسبان أكثر.
 
 أما عن رحلة ريال مدريد إلى الصين وهونغ كونغ بعد تصريحات مبابي، فقال إنه لا يعرف تفاصيلها ولا من التقاهم النادي، وإنهم «حاولوا حلّ الأمر على الأرجح». وتطرق كذلك إلى فيديو أتلتيك بلباو، معتبرًا أنه أظهر أن السردية التي تُبنى ليست صحيحة.','Ruby Arés','روبي أريس','AS','es','https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','info','[]','','','','تيباس يؤكد أن نهائي المونديال لن يُلعب في إسبانيا إذا استمر إنفانتينو في رئاسة الفيفا','[]','{"fr": "Tebas : « Si Infantino reste, la finale du Mondial ne se jouera pas en Espagne »", "en": "Tebas: ''If Infantino stays, the World Cup final won''t be played in Spain''", "resume_fr": "Après l''Assemblée générale de la Fédération, Javier Tebas a déclaré qu''il était sûr que la finale du Mondial ne se jouerait pas en Espagne si Infantino restait à la tête de la FIFA. Il a aussi évoqué la Fédération, le gouvernement et le voyage du Real Madrid en Chine, dont il dit ignorer les détails.", "resume_en": "After the Federation''s General Assembly, Javier Tebas said he was sure the World Cup final would not be played in Spain if Infantino stays at the head of FIFA. He also discussed the Federation, the government and Real Madrid''s trip to China, whose details he said he does not know."}','https://img.asmedia.epimg.net/resizer/v2/FILPLXYH2ZFKLNJTUFGG4T6H5U.jpg?auth=9231bf9cd58a91ab68b1db8e38ce86b5fcbb0bb87767b066a94518005a304525&width=1472&height=828&focal=2508%2C1254','[]');
+INSERT INTO "articles" VALUES(1692,'2026-12-16T14:56:40','actus','مورينيو يترك ستة أساسيين في مدريد قبل رحلة أفيلا','الراحة هنا لا تعني العطلة، فالمستبعدون يتدربون صباح الغد. ومورينيو يحذّر من «صليب ثقيل» ينتظر من يخون المجموعة.','لن يسافر مبابي وكوكوريا وكوناتي وكورتوا وفالفيردي وبيلينغهام مع ريال مدريد إلى أفيلا لمواجهة ريال أفيلا في كأس الملك، بحسب «ماركا». وكان مورينيو قد أوضح نواياه قبل التدريب بقوله: «الذين هم خارج المجموعة لن يذهبوا إلى أفيلا».
+
+خمسة من هؤلاء كانوا بالفعل بعيدين عن المجموعة في الحصة التدريبية، وهم مبابي وكوكوريا وكوناتي وبيلينغهام وفالفيردي، ويضاف إليهم كورتوا الذي لن يكون في أفيلا أيضًا. ويبقى الشك قائمًا حول فينيسيوس وهاوسن، فلم يظهرا في أي مجموعة بسبب بعض الآلام.
+
+لن يقضي هؤلاء اليوم في راحة تامة، إذ لديهم تدريب صباح الغد بينما يستقل زملاؤهم الحافلة إلى أفيلا. وسيسافر الفريق بعدد لا بأس به من لاعبي الأكاديمية، وهو مقتنع بأنه سيتأهل إذا خاض المباراة بالموقف المطلوب.
+
+وقال مورينيو إن المشكلة ليست في التغييرات ولا في التدوير بل في الموقف: إذا لم يفز الفريق على أفيلا، وعليه أن يفوز، فلن يكون السبب التغييرات. وأضاف أن حالة أرضية الملعب لن تكون عذرًا. وهو يفرّق بين من يلعب سيئًا في يوم سيئ ومن يلعب سيئًا لأنه لا يريد، فمن يخون المجموعة عليه «صليب ثقيل».','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html','Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila','info','["mourinho", "mbappe", "cucurella", "konate", "courtois", "valverde", "bellingham", "vinicius", "huijsen"]','','','','ستة أساسيين، بينهم مبابي وكورتوا وبيلينغهام، لن يسافروا مع ريال مدريد إلى أفيلا','[]','{"fr": "Mourinho laisse six titulaires à Madrid avant le déplacement à Ávila", "en": "Mourinho leaves six starters in Madrid ahead of the trip to Ávila", "resume_fr": "Selon Marca, Mbappé, Cucurella, Konaté, Courtois, Valverde et Bellingham ne voyageront pas à Ávila pour la Coupe du Roi, et le doute persiste pour Vinicius et Huijsen, gênés physiquement. Mourinho prévient que celui qui trahit le groupe portera une lourde croix.", "resume_en": "According to Marca, Mbappé, Cucurella, Konaté, Courtois, Valverde and Bellingham will not travel to Ávila for the Copa del Rey, and Vinicius and Huijsen are doubtful with minor discomfort. Mourinho warns that anyone who betrays the group will carry a heavy cross."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/16/6b22a683bfce5.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16T05:40:37','{"cle": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "titre": "Camavinga explica todo lo bueno de Mou", "resume": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "source": "Marca - Opinion", "lien": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html", "auteur": "ELÍAS ISRAEL", "texte_flux": "''En Copa de Balón'', una opinión de Elías Israel  Leer", "rubriques": ["Real Madrid", "Opinión", "Eduardo Camavinga", "José Mourinho"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/16/17973993064143.jpg", "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2026-12-16T05:35:15", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 0, "confirme": true, "grille": {"these": 2, "matiere": 1, "angle": 1, "actualite": 1, "debat": 0}, "sujet": "camavinga de mourinho"}}');
@@ -19764,6 +19772,10 @@ INSERT INTO "decisions" VALUES(2213,'2026-12-16T14:40:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2214,'2026-12-16T14:46:07','WEEK_MODE','https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','AS','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2215,'2026-12-16T14:46:07','WEEK_MODE','https://as.com/futbol/mourinho-endrick-jugaria-mas-si-su-agente-le-diese-tranquilidad-f202612-n/','AS','Mourinho: “Endrick jugaría más si su agente le diese tranquilidad”','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : même conférence de Mourinho avant Ávila déjà publiée (direct, message aux agents d''Endrick, Lunin titulaire), sans fait ','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2216,'2026-12-16T14:50:57','WEEK_MODE','https://www.elobservador.com.uy/cucurella-revelo-la-charla-que-tuvo-lionel-messi-y-que-temio-ser-expulsado-la-final-del-mundial-2026-n6067411','El Observador','Cucurella reveló la charla que tuvo con Lionel Messi y que temió ser expulsado en la final del Mundial 2026','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2217,'2026-12-16T15:01:13','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html','Marca','Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila','info',2,2,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2218,'2026-12-16T15:01:13','WEEK_MODE','https://as.com/futbol/videos/el-serio-aviso-de-mourinho-ante-un-posible-escenario-de-batacazo-en-avila-la-frase-final-es-demoledora-f202612-v/','AS','El serio aviso de Mourinho ante un posible escenario de batacazo en Ávila: la frase final es demoledora','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : fusionné avec 1','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2219,'2026-12-16T15:01:13','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-arremete-dureza-endrick-agente-diera-tranquilidad-20261216155652-nt.html','ABC','Mourinho arremete con dureza contra Endrick y su agente: «Si le diera tranquilidad, quizás jugaría más»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2220,'2026-12-16T15:01:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cucurella-valverde-mbappe-bellingham-konate-tendran-descanso-no-viajaran-avila_348066_102.html','Defensa Central','Cucurella, Valverde, Mbappé, Bellingham y Konaté tendrán descanso y no viajarán a Ávila',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21385,6 +21397,7 @@ INSERT INTO "liens_x" VALUES('12720246','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12721249','https://x.com/ElMadridistAlaa/status/2133179088601055247','2026-12-16T12:35:02.348Z');
 INSERT INTO "liens_x" VALUES('buffer:6b22a10a66e21c629ae95d59','https://twitter.com/ElMadridistAlaa/status/2133208704560267612','2026-12-16T14:32:43');
 INSERT INTO "liens_x" VALUES('12724168','https://x.com/ElMadridistAlaa/status/2133209286465777752','2026-12-16T14:35:02.066Z');
+INSERT INTO "liens_x" VALUES('buffer:6b22a7de417d64217e92ae79','https://twitter.com/ElMadridistAlaa/status/2133216047897493661','2026-12-16T15:01:54');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22509,6 +22522,7 @@ INSERT INTO "page_facebook" VALUES(1688,'2026-12-16T14:02:21','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1689,'2026-12-16T14:32:51','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1690,'2026-12-16T14:51:50','1443899325477551_122123779869544862');
 INSERT INTO "page_facebook" VALUES(1691,'2026-12-16T14:52:04','1443899325477551_122123780031544862');
+INSERT INTO "page_facebook" VALUES(1692,'2026-12-16T15:02:00','1443899325477551_122123782719544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50946,6 +50960,17 @@ INSERT INTO "posts" VALUES(1691,'📰 خبر | آس | تيباس: إذا بقي 
 وعن رحلة ريال مدريد إلى الصين وهونغ كونغ بعد تصريحات مبابي، قال إنه لا يعرف تفاصيلها ولا من التقاهم النادي، وإنهم على الأرجح حاولوا حلّ الأمر.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-16T14:51:46','regroupé','2026-12-16T14:51:47');
+INSERT INTO "posts" VALUES(1692,'📰 خبر | ماركا | ستة أساسيين لن يسافروا مع ريال مدريد إلى أفيلا
+
+مبابي وكوكوريا وكوناتي وكورتوا وفالفيردي وبيلينغهام خارج رحلة كأس الملك، والشك يحوم حول فينيسيوس وهاوسن.
+
+قال مورينيو قبل التدريب: «الذين هم خارج المجموعة لن يذهبوا إلى أفيلا». ولم يظهر فينيسيوس وهاوسن في أي مجموعة بسبب بعض الآلام.
+
+سيتدرب المستبعدون صباح الغد، بينما يستقل زملاؤهم الحافلة، ويسافر الفريق مع عدد كبير من لاعبي الأكاديمية.
+
+ويرى مورينيو أن المشكلة ليست في التغييرات بل في الموقف، وأن حالة أرضية الملعب لن تكون عذرًا. ويفرّق بين من يلعب سيئًا في يوم سيئ ومن يلعب سيئًا لأنه لا يريد: «من يخون المجموعة عليه صليب… ثقيل».
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-16T15:01:42','buffer:6b22a7de417d64217e92ae79','2026-12-16T15:01:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51375,6 +51400,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T14:46:07',0.22,1797432600,0.57,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:50:57',0.0,1797450600,0.57,1797688800,0.0403599);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:51:46',0.01,1797450600,0.57,1797688800,1.15447699999999986e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:55:41',0.02,1797450600,0.57,1797688800,0.0529057);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:13',0.03,1797450600,0.57,1797688800,4.35438999999999964e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T15:01:42',0.03,1797450600,0.57,1797688800,7.92476999999999903e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55928,4 +55955,8 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/mourinho-lan
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/cucurella-revelo-la-charla-que-tuvo-lionel-messi-y-que-temio-ser-expulsado-la-final-del-mundial-2026-n6067411','Cucurella reveló la charla que tuvo con Lionel Messi y que temió ser expulsado en la final del Mundial 2026','2026-12-16T14:51:46');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/','Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”','2026-12-16T14:51:46');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mourinho-endrick-jugaria-mas-si-su-agente-le-diese-tranquilidad-f202612-n/','Mourinho: “Endrick jugaría más si su agente le diese tranquilidad”','2026-12-16T14:55:41');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-arremete-dureza-endrick-agente-diera-tranquilidad-20261216155652-nt.html','Mourinho arremete con dureza contra Endrick y su agente: «Si le diera tranquilidad, quizás jugaría más»','2026-12-16T15:01:13');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cucurella-valverde-mbappe-bellingham-konate-tendran-descanso-no-viajaran-avila_348066_102.html','Cucurella, Valverde, Mbappé, Bellingham y Konaté tendrán descanso y no viajarán a Ávila','2026-12-16T15:01:13');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html','Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila','2026-12-16T15:01:42');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-serio-aviso-de-mourinho-ante-un-posible-escenario-de-batacazo-en-avila-la-frase-final-es-demoledora-f202612-v/','El serio aviso de Mourinho ante un posible escenario de batacazo en Ávila: la frase final es demoledora','2026-12-16T15:01:42');
 COMMIT;
