@@ -362,6 +362,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-15T23','sonnet',7,97114,4536);
 INSERT INTO "appels_claude" VALUES('2026-12-16T02','sonnet',1,12960,413);
 INSERT INTO "appels_claude" VALUES('2026-12-16T04','sonnet',1,12977,4);
 INSERT INTO "appels_claude" VALUES('2026-12-16T05','sonnet',5,78866,19106);
+INSERT INTO "appels_claude" VALUES('2026-12-16T06','sonnet',2,34579,3524);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -397,8 +398,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',6,12,23072,55409,1513,0.2390972);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',1,2,658,25650,18010,0.2827698);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',7,14,28511,63234,1728,2.73095100000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',2,4,13475,34144,21319,0.3511215);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17268,6 +17269,13 @@ INSERT INTO "articles" VALUES(1671,'2026-12-16T02:13:22','tactique','كيف فك
 الحل الأول هو سحب خط وسط الخصم نحو جهة الكرة ثم تحويلها إلى الجهة المعاكسة، حيث يتفوق ريال عدديًا ونوعيًا، وفيها يثبّت مبابي وفينيسيوس المدافع والظهير. والثاني هو المثلثات على الأطراف: ممرر ومنطلق ولاعب مراوغ، مع تبادل مبابي وبرناردو سيلفا المواقع. والثالث هو الركض خلف الدفاع، وهدف برناردو سيلفا الثاني مثال عليه: كاريراس يثبّت بويومو، ومبابي يتسلل خلفه، وبيلينغهام يمرر كرة بينية، فيصل غولر وتعود الكرة لبرناردو عند القائم البعيد.
 
 ويضيف لمدرهري حلًا فرديًا: كاريراس يخترق الدفاع بالكرة ويقطع الخطوط، وهذا ما يميزه عن كوكوريا. وفي نظره، الفارق بين الثلاثة الكبار وبقية الليغا واسع، لذلك سيواصل الخصوم التراجع أمام ريال مدريد.','AchrafLamdarhri','أشرف لمدرهري','Managing Madrid','us','https://www.managingmadrid.com/managing-madrid-editorials/116764/real-madrid-osasuna-low-block-tactical-analysis','How Real Madrid Dismantled Osasuna’s Low Block: Mourinho’s Tactical Solutions','resume','["mourinho", "mbappe", "bernardo", "carreras", "guler", "vinicius", "bellingham", "valverde"]','','','','حلول ريال مدريد أمام كتلة أوساسونا: تحويل اللعب، ومثلثات الأطراف، والركض خلف الدفاع','[]','{"fr": "Comment le Real de Mourinho a percé le bloc bas d''Osasuna", "en": "How Mourinho''s Real Madrid broke down Osasuna''s low block"}','https://platform.managingmadrid.com/wp-content/uploads/sites/103/2026/12/gettyimages-2309733454.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200','[]');
+INSERT INTO "articles" VALUES(1672,'2026-12-16T06:00:00','actus','استطلاع «ديفينسا سنترال»: 54% يفضّلون أوليز على هالاند','قراء الموقع منقسمون بين الفرنسي والنرويجي، لكن أوليز يتقدم بفارق ضئيل. السبب الأبرز: انسجامه مع تشكيلة ريال مدريد الحالية.','اختار 54% من المشاركين في استطلاع أجرته «ديفينسا سنترال» ضم الفرنسي مايكل أوليز إلى ريال مدريد بدل النرويجي إيرلينغ هالاند، مقابل 46% فضّلوا مهاجم مانشستر سيتي، كما كتب أليكسيس رودريغيز. الفارق ثماني نقاط مئوية فقط.
+
+يربط الموقع هذا التفضيل بمدى انسجام كل لاعب مع التشكيلة الحالية. مع هالاند، سيضطر مبابي إلى التحرك نحو الجناح الأيسر، ويلعب ديوماندي على اليمين. أما مع أوليز، فيبقى مبابي رأس الحربة، ويستغل الإيفواري الجهة اليسرى.
+
+رقميًا، سجّل هالاند 18 هدفًا في 1753 دقيقة هذا الموسم، بينما سجّل أوليز 15 هدفًا وصنع ثمانية في 1560 دقيقة. وبذلك شارك الفرنسي في خمسة أهداف أكثر رغم أنه لعب 193 دقيقة أقل.
+
+ويرتبط الملف بمستقبل فينيسيوس، إذ لا يبدو سهلًا إتمام صفقة بهذا الحجم دون رحيل كبير قبل موسم 2027-2028. كما أن عقد أوليز مع بايرن ميونخ يمتد حتى 2029، والنادي البافاري لا يريد التفريط فيه بسهولة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/54-participantes-en-encuesta-defensa-central-ficharia-olise-por-delante-haaland-real-madrid_348018_102.html','El 54% de los participantes en la encuesta de Defensa Central ficharía a Olise por delante de Haaland para el Real Madrid','info','["mbappe", "diomande", "vinicius", "florentino"]','','','','اختار 54% من المشاركين في الاستطلاع ضم أوليز إلى ريال مدريد بدل هالاند الذي نال 46%','[{"valeur": "54%", "libelle": "صوّتوا لصالح أوليز"}, {"valeur": "46%", "libelle": "صوّتوا لصالح هالاند"}, {"valeur": "18", "libelle": "هدف لهالاند هذا الموسم"}]','{"fr": "Sondage : 54 % des lecteurs préfèrent Olise à Haaland pour le Real Madrid", "en": "Poll: 54% of readers prefer Olise to Haaland for Real Madrid", "resume_fr": "Dans un sondage de Defensa Central, 54 % des participants signeraient Olise (Bayern) plutôt que Haaland (46 %). Le site met en avant son meilleur encaissement avec Mbappé en pointe et Diomande à gauche. Olise est lié au Bayern jusqu''en 2029.", "resume_en": "In a Defensa Central poll, 54% of participants would sign Olise (Bayern) over Haaland (46%). The site points to his better fit, with Mbappé staying up front and Diomande on the left. Olise is under contract with Bayern until 2029."}','https://defensacentral.com/uploads/s1/52/15/60/2/encuesta-defensa-central-olise-haaland.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/15/remontada-dificil-mendy.html','2026-12-15T15:15:49','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/15/remontada-dificil-mendy.html", "titre": "La remontada más difícil de Mendy", "resume": "El lateral siempre ha acabado jugando pese al calvario de lesiones, pero ahora el reto es mayúsculo con Cucurella y Carreras  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/15/remontada-dificil-mendy.html", "auteur": "J. L. CALDERÓN", "texte_flux": "El lateral siempre ha acabado jugando pese al calvario de lesiones, pero ahora el reto es mayúsculo con Cucurella y Carreras  Leer", "rubriques": ["Real Madrid", "Ferland Mendy", "Marc Cucurella", "Álvaro Carreras"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/14/17972623487977.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-15T15:07:16", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}, "sujet": "retour de mendy"}}');
@@ -19560,6 +19568,8 @@ INSERT INTO "decisions" VALUES(2166,'2026-12-16T05:20:45','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2167,'2026-12-16T05:20:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-tiene-11-jugadores-ya-han-ganado-copa-rey-cucurella-gano-con-barcelona-courtois-con-atletico_348017_102.html','Defensa Central','El Madrid tiene 11 jugadores que ya han ganado la Copa del Rey: Cucurella la ganó con el Barcelona y Courtois con el Atlético','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'copa del rey','01110');
 INSERT INTO "decisions" VALUES(2168,'2026-12-16T05:40:37','WEEK_MODE','https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','Marca','Camavinga explica todo lo bueno de Mou','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'camavinga de mourinho','21110');
 INSERT INTO "decisions" VALUES(2169,'2026-12-16T05:50:32','WEEK_MODE','https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Marca','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2170,'2026-12-16T06:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/54-participantes-en-encuesta-defensa-central-ficharia-olise-por-delante-haaland-real-madrid_348018_102.html','Defensa Central','El 54% de los participantes en la encuesta de Defensa Central ficharía a Olise por delante de Haaland para el Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(2171,'2026-12-16T06:01:02','WEEK_MODE','https://defensacentral.com/baloncesto/queda-clasificacion-euroliga-derrota-madrid-bayern-munich-en-jornada-17_348036_102.html','Defensa Central','Así queda la clasificación de la Euroliga tras la derrota del Madrid ante el Bayern de Múnich en la jornada 17',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21158,6 +21168,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b21c6ca807eb274112e1199','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b21cb5b7c4af8f7e6ad4bc4','https://twitter.com/ElMadridistAlaa/status/2132979267969429686','2026-12-15T23:21:01');
 INSERT INTO "liens_x" VALUES('buffer:6b21cdaf47f497f327605bc9','https://twitter.com/ElMadridistAlaa/status/2132981769028673750','2026-12-15T23:30:58');
 INSERT INTO "liens_x" VALUES('12712743','https://x.com/ElMadridistAlaa/status/2133065840274870468','2026-12-16T05:05:01.802Z');
+INSERT INTO "liens_x" VALUES('12713442','https://x.com/ElMadridistAlaa/status/2133078426462605785','2026-12-16T05:55:02.555Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22270,6 +22281,7 @@ INSERT INTO "page_facebook" VALUES(1665,'2026-12-15T19:06:21','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1667,'2026-12-15T20:02:27','1443899325477551_122123505873544862');
 INSERT INTO "page_facebook" VALUES(1668,'2026-12-15T20:02:44','1443899325477551_122123506023544862');
 INSERT INTO "page_facebook" VALUES(1669,'2026-12-16T05:03:13','1443899325477551_122123614905544862');
+INSERT INTO "page_facebook" VALUES(1672,'2026-12-16T06:01:30','1443899325477551_122123625321544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -50413,6 +50425,20 @@ INSERT INTO "posts" VALUES(1671,'🧠 قراءة | أشرف لمدرهري - م�
 يرى لمدرهري أن الفارق بين الثلاثة الأوائل في الليغا وبقية الفرق كبير، ولذلك من المنطقي أن يفضل أغلب الخصوم التراجع وضغط المساحة أمام ريال مدريد. ووجد الفريق الحلول في الشوط الأول، لكنه بدا أقل إقناعًا في صناعة الخطر الحقيقي مقارنة بالشوط الثاني.
 
 #ريال_مدريد_أوساسونا #الليغا',NULL,'a_envoyer','2026-12-16T05:03:03',NULL,NULL);
+INSERT INTO "posts" VALUES(1672,'🔄 ميركاتو | ديفينسا سنترال | 54% يفضّلون أوليز على هالاند لريال مدريد
+
+استطلاع بين قراء الموقع منح أوليز 54% مقابل 46% لهالاند، بفارق ثماني نقاط فقط.
+
+مع هالاند، يتحرك مبابي إلى الجناح الأيسر ويلعب ديوماندي على اليمين. مع أوليز، يبقى مبابي رأس الحربة ويلعب الإيفواري على اليسار.
+
+▪️ هالاند: 18 هدفًا في 1753 دقيقة
+▪️ أوليز: 15 هدفًا و8 تمريرات حاسمة في 1560 دقيقة
+
+شارك الفرنسي في خمسة أهداف أكثر رغم أنه لعب 193 دقيقة أقل.
+
+عقد أوليز مع بايرن ميونخ حتى 2029، والنادي البافاري لا يريد التفريط فيه بسهولة.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-16T06:01:25','regroupé','2026-12-16T06:01:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -50789,6 +50815,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T05:03:03',0.01,1797414000,0.53,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:20:45',0.03,1797414000,0.53,1797688800,0.0371039);
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:40:37',0.03,1797414000,0.53,1797688800,0.0350739);
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:50:32',0.04,1797414000,0.53,1797688800,0.0326299);
+INSERT INTO "quota_claude" VALUES('2026-12-16T06:01:02',0.04,1797414000,0.53,1797688800,3.39979000000000045e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-16T06:01:25',0.04,1797414000,0.53,1797688800,6.83516999999999874e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55295,4 +55323,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-diomande-empatan-en-tiempo-juego-llevan-64-minutos-madrid-esta-temporada_348021_102.html','Vinicius y Diomande empatan en tiempo de juego: llevan el 64% de los minutos del Madrid esta temporada','2026-12-16T05:20:45');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','Camavinga explica todo lo bueno de Mou','2026-12-16T05:40:37');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/seleccion/2026/12/16/cucurella-desvela-charla-messi-pidio-expulsion-final-mundial-harias.html','Cucurella desvela su charla con Messi cuando pidió su expulsión en la final del Mundial: "¿Tú no lo harías?"','2026-12-16T05:50:32');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/queda-clasificacion-euroliga-derrota-madrid-bayern-munich-en-jornada-17_348036_102.html','Así queda la clasificación de la Euroliga tras la derrota del Madrid ante el Bayern de Múnich en la jornada 17','2026-12-16T06:01:02');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/54-participantes-en-encuesta-defensa-central-ficharia-olise-por-delante-haaland-real-madrid_348018_102.html','El 54% de los participantes en la encuesta de Defensa Central ficharía a Olise por delante de Haaland para el Real Madrid','2026-12-16T06:01:25');
 COMMIT;
