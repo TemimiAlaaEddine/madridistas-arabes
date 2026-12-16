@@ -374,6 +374,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
 INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
+INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',2,40999,7605);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -409,8 +410,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',60,120,316778,542118,12111,2.32149979999999933e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',27,54,321741,308973,147333,2.7415041);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',61,122,322217,552378,12902,2.37099769999999932e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',28,56,322399,333611,154147,2.9082659000000004e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17480,8 +17481,19 @@ INSERT INTO "articles" VALUES(1700,'2026-12-16T16:00:00','tactique','مبابي 
 مبابي هداف الفريق بـ23 هدفًا لكنه صنع خمسة فقط، ومع ذلك جمع الاثنين في أربع مباريات، وهو الأكثر في الفريق: أمام إلتشي ولايبزيغ، وسجّل ثنائية أمام رايو وآيندهوفن. أمام سلتا صنع هدفًا لبيلينغهام دون أن يسجل. وغولر أكثر من صنع الأهداف بـ12 تمريرة، وجمع الاثنين أمام فالنسيا وأوساسونا. وديوماندي فعلها أمام لايبزيغ وأرسنال وإشبيلية، وحسم لقاء فياريال وكان مؤثرًا أمام إلتشي.
 
 أما فينيسيوس فسجّل أربعة وصنع ثلاثة، وهو رقم يراه دياث ضعيفًا على لاعب يفترض أن يقود، وقد جمع الاثنين أمام ريال سوسيداد في الذهاب. وبيلينغهام، الثاني في التسجيل بثمانية أهداف خلف مبابي، سجّل هدفًا رائعًا وصنع آخر أمام آيندهوفن وقاد العودة في الشوط الثاني.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mbappe-vinicius-5-jugadores-madrid-han-marcado-asistido-en-mismo-partido-con-mourinho_348063_102.html','De Mbappé a Vinicius: 5 jugadores del Madrid han marcado y asistido en un mismo partido con Mourinho','resume','["mbappe", "guler", "diomande", "bellingham", "vinicius", "espi", "valverde"]','','','','خمسة لاعبين فقط جمعوا الهدف والتمريرة الحاسمة في مباراة واحدة منذ وصول مورينيو','[{"valeur": "66", "libelle": "هدفًا في 23 مباراة"}, {"valeur": "23", "libelle": "هدفًا لمبابي"}, {"valeur": "12", "libelle": "تمريرة حاسمة لغولر"}]','{"fr": "Mbappé a marqué et passé dans quatre matchs : qui d''autre avec Mourinho ?", "en": "Mbappé scored and assisted in four games: who else has done it under Mourinho?"}','https://defensacentral.com/uploads/s1/52/16/98/1/jugadores-madrid-gol-asistencia.jpeg','[]');
+INSERT INTO "articles" VALUES(1701,'2026-12-16T18:00:00','actus','درجتان وإحساس بثلاث تحت الصفر: برد أفيلا ينتظر ريال مدريد','يبدأ ريال مدريد مشواره في الكأس على ملعب لم يزره من قبل، وفي أجواء قاسية. والتاريخ القريب يذكّره بأن الدور الأول كثيرًا ما يكون فخًا.','يستعد ريال مدريد لخوض أولى مبارياته في كأس الملك أمام ريال أفيلا مساء الخميس 17 ديسمبر، في دور الـ32 على ملعب أدولفو سواريز البلدي، وسط برد قارس بحسب «ديفينسا سنترال».
+
+عند التاسعة مساءً تتوقع النشرة سماءً غائمة جدًا دون أمطار، لكن الحرارة ستكون درجتين فقط مع إحساس حراري بثلاث درجات تحت الصفر. تهدأ الرياح حتى منتصف الليل، ثم قد تظهر الأمطار وعواصف محتملة ورياح تصل سرعتها إلى 45 كم/س فجر الجمعة. ويغيب هاوسن عن المباراة بسبب التواء في الرباط الجانبي الخارجي للركبة اليمنى.
+
+ويحلّ الملكي على فريق يحتل المركز قبل الأخير في المجموعة الخامسة من سيغوندا فيديراسيون، وهي المجموعة التي يلعب فيها ريال مدريد C أيضًا. تعادل أفيلا 3-3 في زيارته غوادالاخارا، وأقصى غيتافي 1-0 في الدور السابق. أما ريال مدريد فلم يفز إلا بست بطولات من آخر 45 نسخة، وخرج الموسم الماضي من دور الـ16 أمام ألباسيتي 2-3، وسبق أن تعثر أمام توليدو وريال أونيون وألكوركون.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','info','["huijsen"]','','','','يخوض ريال مدريد أولى مبارياته في الكأس أمام أفيلا بحرارة درجتين وإحساس بثلاث درجات تحت الصفر','[{"valeur": "2°", "libelle": "درجة الحرارة وقت المباراة"}, {"valeur": "-3°", "libelle": "الإحساس الحراري"}, {"valeur": "45 كم/س", "libelle": "سرعة الرياح فجر الجمعة"}]','{"fr": "Cold welcome in Ávila: 2°C and a feels-like of -3°C for Real Madrid''s Copa tie", "en": "Freezing welcome in Ávila: 2°C and a feels-like of -3°C for Real Madrid''s Copa tie", "resume_fr": "Real Madrid joue jeudi 17 décembre à 21h à Ávila (32es de finale de Coupe du Roi) : 2°C, ressenti -3°C, vent jusqu''à 45 km/h dans la nuit. Ávila est avant-dernier de son groupe de Segunda Federación. Le Real n''a gagné que 6 Coupes sur les 45 dernières. Huijsen est absent (entorse du genou).", "resume_en": "Real Madrid play at Ávila on Thursday 17 December at 9pm (Copa del Rey round of 32): 2°C, feels like -3°C, winds up to 45 km/h overnight. Ávila are second-bottom of their Segunda Federación group. Madrid have won only 6 of the last 45 Cups. Huijsen is out with a knee sprain."}','https://defensacentral.com/uploads/s1/52/17/23/7/estadio-adolfo-suarez-copa.jpeg','[]');
+INSERT INTO "articles" VALUES(1702,'2026-12-16T18:00:00','actus','فلورنتينو يريد مبابي وبيلينغهام حتى 2031 أو 2032','يفكر الرئيس في تأمين نجميه لخمس سنوات إضافية على الأقل. وبيلينغهام أقرب إلى التوقيع، فيما يبقى ملف مبابي إلى 2027.','يريد فلورنتينو بيريز تمديد عقدي مبابي وبيلينغهام حتى 2031 أو 2032، بحسب ما علمته «ديفينسا سنترال». عقد اللاعبين ينتهي في 2029، وهذان العامان هما اللذان يجري تداولهما في مكاتب فالديبيباس.
+
+ملف بيلينغهام هو الأكثر تقدمًا، فالنادي بدأ العمل عليه وهناك اتصالات، والأجواء جيدة لأن الطرفين يريدان الاستمرار. ويستعد فلورنتينو لرفع راتبه ليقترب مما يتقاضاه فينيسيوس، وهو 25 مليون يورو صافية بعد تجديده الصيف الماضي. أما مبابي فيتقاضى نحو 30 مليونًا، وهو الأعلى أجرًا في الفريق. وترى الصحيفة أن الاتفاق مع بيلينغهام قد يُغلق خلال أسابيع، وأن اللاعب وعائلته سعيدان في مدريد ولا يفكران في الرحيل، حتى إلى البريميرليغ.
+
+في المقابل، لم يبدأ التحرك بعد مع مبابي، وستُفتح مفاوضات تجديده اعتبارًا من 2027. يعتقد النادي أن الأمر سيكون أعقد قليلًا، لكنه لا يتوقع مشاكل لأن اللاعب مرتاح في مدريد ويفكر في البقاء. وسجل مبابي 23 هدفًا هذا الموسم، وبيلينغهام ثمانية، وهو ثاني الهدافين.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','info','["bellingham", "mbappe", "florentino", "vinicius"]','','','','يريد فلورنتينو تمديد عقدي مبابي وبيلينغهام حتى 2031 أو 2032 بدل 2029','[{"valeur": "23", "libelle": "هدفًا لمبابي هذا الموسم"}, {"valeur": "8", "libelle": "أهداف لبيلينغهام"}, {"valeur": "2031", "libelle": "أو 2032 نهاية العقد المنشود"}]','{"fr": "Pérez veut prolonger Mbappé et Bellingham jusqu''en 2031 ou 2032", "en": "Pérez wants to extend Mbappé and Bellingham until 2031 or 2032", "resume_fr": "Selon Defensa Central, Florentino Pérez veut prolonger Mbappé et Bellingham (contrats jusqu''en 2029) jusqu''en 2031 ou 2032. Le dossier Bellingham est le plus avancé, avec des contacts en cours et un accord possible d''ici quelques semaines. Pour Mbappé, les discussions s''ouvriront à partir de 2027.", "resume_en": "According to Defensa Central, Florentino Pérez wants to extend Mbappé and Bellingham (contracts run to 2029) until 2031 or 2032. Bellingham''s case is the most advanced, with contacts under way and a deal possible within weeks. Talks with Mbappé will open from 2027."}','https://defensacentral.com/uploads/s1/52/17/09/9/mbappe-bellingham-renovacion.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
+INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','2026-12-16T18:01:38','{"cle": "https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html", "titre": "Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos", "resume": "Endrick marca un gol por partido en Copa del Rey desde que llegó al Real Madrid", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html", "auteur": "Borja Díaz", "texte_flux": "Endrick solo ha logrado un gol en lo que llevamos de temporada, el que anotó en Champions ante la Roma. Sin embargo, este jueves llega la Copa del Rey, su competición fetiche desde que está en el Real Madrid. Es donde ha marcado la mayoría de sus tantos. Antes de disputar el partido frente al Ávila este jueves 17 de diciembre, Endrick ha marcado 5 goles en Copa. Eso supone el 62,5% de los que ha conseguido en el Real Madrid. Y es que solo ha anotado ocho, repartidos en uno en Liga, dos en Champions y los mencionados en el torneo del KO. Endrick tendrá una buena oportunidad en los dieciseisavos si Mourinho decide darle minutos. Debería ser titular para poder seguir mejorando su cuenta goleadora y así demandar más protagonismo con sus actuaciones. Y también para seguir con esa buena relación que tiene hasta ahora con la Copa. Endrick marca más de un gol por partido en Copa Endrick ha disputado 437 minutos en Copa del Rey habiendo logrado cinco goles desde su llegada al Real Madrid. Eso se traduce en que necesita 87,4 minutos para ver portería. Es en la competición donde tiene mejor ratio ya que en Liga y Champions sube mucho más. Con tan solo 200 minutos disputados en Champions, Endrick ha sido capaz de marcar dos goles. Eso le deja en uno cada 100 minutos, y es que en muchas ocasiones sale desde el banquillo. Algo similar en Liga donde ha disputado 465 minutos y solo ha logrado un tanto. Endrick ha sido titular en cinco partidos de Copa Gran parte de la culpa de que en Copa sea donde consigue sus mejores registros está en que ha sido titular en cinco partidos. Lo fue la temporada pasada en la victoria ante el Talavera en dieciseisavos. Aunque en esa ocasión se quedó sin marcar y fue sustituido en el minuto 77. Su gran año llegó en la temporada 2024 – 2025 donde participó en todos los partidos del Madrid. Fue suplente ante el Celta en octavos, pero esa fue su gran noche anotando un doblete para dar la clasificación a los blancos. Y también entró desde el banquillo en la final ante el Barcelona. Sus goles ante el Leganés, y la Real Sociedad, en la ida y en la vuelta, permitieron a los blancos alcanzar la final. Esos han sido los cinco tantos que ha conseguido Endrick hasta la fecha en Copa del Rey. Ante el Ávila buscará seguir aumentando sus cifras y colaborando para que el equipo blanco siga pasando rondas.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/17/04/5/endrick-goles-copa-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-16T18:00:00", "type": "opinion", "_tri": {"id": 4, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "copa del rey"}}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -19844,6 +19856,10 @@ INSERT INTO "decisions" VALUES(2241,'2026-12-16T17:10:39','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(2242,'2026-12-16T17:15:50','WEEK_MODE','https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-tacle-l-agent-d-endrick/20247808#at_medium=RSS_feeds','L''Equipe','Mourinho tacle l''agent d''Endrick',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2243,'2026-12-16T17:25:38','WEEK_MODE','https://trivela.com.br/sem-categoria/leonardo-jardim-mbappe-monaco-mae-sua-aposta-salvaram/','Trivela','Leonardo Jardim revela como sua aposta e a mãe salvaram Mbappé no Monaco',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2244,'2026-12-16T17:55:33','WEEK_MODE','https://www.footmercato.net/a7436780201758669284-real-madrid-entorse-du-genou-pour-dean-huijsen','Foot Mercato','Real Madrid : entorse du genou pour Dean Huijsen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2245,'2026-12-16T18:01:38','WEEK_MODE','https://www.managingmadrid.com/116799/official-huijsen-injury-report','Managing Madrid','OFFICIAL: Huijsen injury report','info',2,1,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real · écarté à la rédaction : déjà publié : blessure de Huijsen (entorse du ligament latéral externe du genou droit), rien de vraiment nouveau','garde',7,NULL,NULL);
+INSERT INTO "decisions" VALUES(2246,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','Defensa Central','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2247,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Defensa Central','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','info',3,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',7,NULL,NULL);
+INSERT INTO "decisions" VALUES(2248,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Defensa Central','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'copa del rey','12111');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21478,6 +21494,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b22bdfb3fd99e01e5991413','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b22c2a73fd99e01e59a8b93','https://twitter.com/ElMadridistAlaa/status/2133244796676289001','2026-12-16T16:56:09');
 INSERT INTO "liens_x" VALUES('12727712','https://x.com/ElMadridistAlaa/status/2133247034669048228','2026-12-16T17:05:02.142Z');
 INSERT INTO "liens_x" VALUES('12728597','https://x.com/ElMadridistAlaa/status/2133258360241934728','2026-12-16T17:50:02.263Z');
+INSERT INTO "liens_x" VALUES('buffer:6b22d23783c7d510210788e3','https://twitter.com/ElMadridistAlaa/status/2133261510457606344','2026-12-16T18:02:33');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22607,6 +22624,8 @@ INSERT INTO "page_facebook" VALUES(1693,'2026-12-16T15:06:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1694,'2026-12-16T15:21:17','1443899325477551_122123788047544862');
 INSERT INTO "page_facebook" VALUES(1695,'2026-12-16T16:36:18','1443899325477551_122123811891544862');
 INSERT INTO "page_facebook" VALUES(1696,'2026-12-16T16:56:12','1443899325477551_122123817267544862');
+INSERT INTO "page_facebook" VALUES(1701,'2026-12-16T18:02:39','1443899325477551_122123837535544862');
+INSERT INTO "page_facebook" VALUES(1702,'2026-12-16T18:02:54','1443899325477551_122123837685544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51156,6 +51175,30 @@ INSERT INTO "posts" VALUES(1700,'🧠 قراءة | بورخا دياث - ديف�
 ▪️ فينيسيوس: أربعة أهداف وثلاث تمريرات، وهو رقم قليل على لاعب يفترض أن يقود، وجمع الاثنين أمام ريال سوسيداد في الذهاب.
 
 ▪️ بيلينغهام: ثمانية أهداف، الثاني بعد مبابي، وأمام آيندهوفن سجّل هدفًا رائعًا وصنع آخر وقاد العودة في الشوط الثاني.',NULL,'a_envoyer','2026-12-16T17:03:31',NULL,NULL);
+INSERT INTO "posts" VALUES(1701,'📰 خبر | ديفينسا سنترال | البرد يستقبل ريال مدريد في أفيلا
+
+مباراة الكأس أمام ريال أفيلا الخميس عند 21:00 ستُلعب بحرارة درجتين وإحساس بثلاث درجات تحت الصفر.
+
+السماء غائمة جدًا دون أمطار، والرياح هادئة حتى منتصف الليل، ثم قد تصل سرعتها إلى 45 كم/س فجر الجمعة. ويغيب هاوسن بسبب التواء في الركبة اليمنى.
+
+يلعب أفيلا في المجموعة الخامسة من سيغوندا فيديراسيون، وهو قبل الأخير فيها، وتعادل 3-3 مع غوادالاخارا، وأقصى غيتافي 1-0 في الدور السابق.
+
+وفاز ريال مدريد بست كؤوس فقط من آخر 45 نسخة، وخرج الموسم الماضي أمام ألباسيتي 2-3 في دور الـ16. ومن عثراته القديمة توليدو وريال أونيون وألكوركون.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-16T18:02:29','regroupé','2026-12-16T18:02:29');
+INSERT INTO "posts" VALUES(1702,'🔄 ميركاتو | ديفينسا سنترال | فلورنتينو يريد تمديد عقدي مبابي وبيلينغهام حتى 2031 أو 2032
+
+عقد اللاعبين ينتهي في 2029، والنادي يريد تأمين استمرارهما خمس سنوات إضافية على الأقل.
+
+ملف بيلينغهام هو الأكثر تقدمًا: بدأ العمل عليه وهناك اتصالات، والطرفان يريدان الاستمرار. ويستعد فلورنتينو لرفع راتبه ليقترب مما يتقاضاه فينيسيوس (25 مليون يورو صافية)، وقد يُغلق الاتفاق خلال أسابيع. اللاعب وعائلته سعيدان في مدريد ولا يفكران في الرحيل، حتى إلى البريميرليغ.
+
+مع مبابي، الأعلى أجرًا في الفريق بنحو 30 مليونًا، لم يبدأ التحرك بعد، وستُفتح المفاوضات اعتبارًا من 2027. يعتقد النادي أن الأمر أعقد قليلًا، لكنه لا يتوقع مشاكل لأن اللاعب مرتاح ويفكر في البقاء.
+
+سجل مبابي 23 هدفًا هذا الموسم، وبيلينغهام ثمانية وهو ثاني الهدافين، ولم يرتح الفرنسي في أي مباراة مع مورينيو.
+
+🟡 مفاوضات
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-16T18:02:29','buffer:6b22d23783c7d510210788e3','2026-12-16T18:02:33');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51613,6 +51656,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T17:10:39',0.17,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:15:50',0.18,1797450600,0.58,1797688800,0.0422179);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:25:38',0.18,1797450600,0.58,1797688800,0.0412099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:55:33',0.18,1797450600,0.58,1797688800,0.0417039);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
+INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,1797688800,1.66761800000000015e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56195,4 +56240,8 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/europa/leonardo-jardim-mbappe-m
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-tacle-l-agent-d-endrick/20247808#at_medium=RSS_feeds','Mourinho tacle l''agent d''Endrick','2026-12-16T17:15:50');
 INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/leonardo-jardim-mbappe-monaco-mae-sua-aposta-salvaram/','Leonardo Jardim revela como sua aposta e a mãe salvaram Mbappé no Monaco','2026-12-16T17:25:38');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7436780201758669284-real-madrid-entorse-du-genou-pour-dean-huijsen','Real Madrid : entorse du genou pour Dean Huijsen','2026-12-16T17:55:33');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','2026-12-16T18:01:38');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116799/official-huijsen-injury-report','OFFICIAL: Huijsen injury report','2026-12-16T18:02:29');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','2026-12-16T18:02:29');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','2026-12-16T18:02:29');
 COMMIT;
