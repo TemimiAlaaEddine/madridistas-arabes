@@ -376,7 +376,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
 INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
-INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',2,40164,4602);
+INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',4,82153,10798);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -412,8 +412,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',71,142,376607,655680,13613,2.79679469999999907e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',34,68,399301,398705,169522,3.33010610000000095e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',72,144,382046,666240,13680,2.84025259999999901e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',35,70,412118,411874,175651,3.44535780000000091e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',1,2,658,2250,10,9.16979999999999878e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17517,6 +17517,16 @@ INSERT INTO "articles" VALUES(1707,'2026-12-16T18:00:00','tactique','الكأس 
 الأرقام تقول ذلك بوضوح: 437 دقيقة في الكأس أنتجت خمسة أهداف، أي هدفًا كل 87.4 دقيقة، وهو أفضل معدل له. في دوري الأبطال سجّل هدفين في 200 دقيقة، بمعدل هدف كل 100 دقيقة، وفي الليغا هدفًا واحدًا في 465 دقيقة، وغالبًا ما يدخل فيها من دكة البدلاء.
 
 يرى دياث أن جزءًا كبيرًا من التفسير هو أن إندريك بدأ خمس مباريات في الكأس. موسم 2024-2025 كان الأبرز: شارك في كل مباريات الفريق، وسجّل ثنائية أمام سلتا في ثمن النهائي بعدما بدأ من الدكة، ثم أضاف أهدافه أمام ليغانيس وريال سوسيداد في الذهاب والإياب، ودخل بديلًا في النهائي أمام برشلونة. أما الموسم الماضي فبدأ أمام تالافيرا بلا أهداف وخرج في الدقيقة 77. وفي نظره، يجب أن يكون أساسيًا أمام أفيلا إذا قرر مورينيو إشراكه، ليرفع رصيده ويطالب بدور أكبر.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','resume','["endrick", "mourinho"]','','','','خمسة من أهداف إندريك الثمانية بقميص ريال مدريد جاءت في كأس الملك، أي 62.5% من رصيده','[{"valeur": "62,5%", "libelle": "من أهدافه جاءت في الكأس"}, {"valeur": "87,4", "libelle": "دقيقة لكل هدف في الكأس"}, {"valeur": "437", "libelle": "دقيقة لعبها في الكأس"}]','{"fr": "Endrick et la Coupe du Roi : 5 buts en 437 minutes", "en": "Endrick and the Copa del Rey: 5 goals in 437 minutes"}','https://defensacentral.com/uploads/s1/52/17/04/0/endrick-goles-copa-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(1708,'2026-12-16T20:07:24','actus','ثلاثة من الكاستيا يتدربون مع الكبار قبل رحلة أفيلا','كارفاخال وناسي وليبيرتو نافاسكويس في حصة فالديبيباس الأخيرة، وثيستيرو قد يلحق بهم. غياب كوكوريا قد يفتح باب الجبهة اليسرى أمام لاعب من الفريق الثالث.','يخوض ريال مدريد أولى مبارياته في كأس الملك أمام ريال أفيلا يوم الخميس 17 ديسمبر عند الساعة 21:00، ويتجه مورينيو إلى الاستعانة بعدد من لاعبي الفريق الرديف، بحسب «ديفينسا سنترال». وكان أنخيل كارفاخال وناسي وليبيرتو نافاسكويس بين لاعبي لافابريكا الذين شاركوا في آخر حصة تدريبية للفريق الأول في فالديبيباس قبل السفر. وحضر ثيستيرو التدريب مع الكبار أيضًا ويُرجَّح أن يدخل قائمة المسافرين.
+
+كارفاخال مهاجم، وناسي قلب دفاع، وثيستيرو لاعب وسط، وهم من الكاستيا. أما ليبيرتو فظهير أيسر في ريال مدريد سي، الذي يتقاسم مع ريال أفيلا المجموعة الخامسة من «سيغوندا فيديراسيون». وكوكوريا لن يكون متاحًا لمورينيو في هذه المباراة.
+
+وأكد مورينيو أن حارسي المرمى الاحتياطيين هما جافي نافارو وسيرخيو ميستري، وأن لونين سيكون أساسيًا في ملعب أدولفو سواريز البلدي. وبعد الكأس يسافر الفريق إلى ريازور لمواجهة ديبورتيفو لاكورونيا في الجولة 17 من الليغا، الأحد 20 ديسمبر عند 21:00.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','info','["lunin", "cucurella"]','','','','كارفاخال وناسي وليبيرتو نافاسكويس تدربوا مع الفريق الأول في فالديبيباس قبل السفر إلى أفيلا لمواجهة الكأس.','[]','{"fr": "Trois joueurs du Castilla avec le groupe pro avant Ávila", "en": "Three Castilla players train with the first team ahead of Ávila", "resume_fr": "Avant le 16e de finale de Coupe du Roi contre le Real Ávila (jeudi 17 décembre, 21h), Carvajal, Naasei et Liberto Navascués ont participé à la dernière séance à Valdebebas. Cestero pourrait aussi voyager. Cucurella ne sera pas disponible ; Navarro et Mestre sont les gardiens remplaçants, Lunin titulaire.", "resume_en": "Ahead of the Copa del Rey round of 32 at Real Ávila (Thursday 17 December, 9pm), Carvajal, Naasei and Liberto Navascués took part in the last session at Valdebebas. Cestero may also travel. Cucurella is unavailable; Navarro and Mestre are the backup goalkeepers, with Lunin starting."}','https://defensacentral.com/uploads/s1/52/17/35/7/jose-mourinho-carvajal-naseei.jpeg','[]');
+INSERT INTO "articles" VALUES(1709,'2026-12-16T20:00:00','actus','أفيلا تدخل خريطة ريال مدريد الرسمية لأول مرة','بعد 102 عام على مباراة ودية وحيدة، يزور الملكي المدينة المسوّرة في مباراة رسمية. وما زالت ست مقاطعات أخرى بلا زيارة رسمية للفريق الأول.','يحلّ ريال مدريد ضيفًا على ريال أفيلا يوم الخميس 17 ديسمبر عند 21:00 على ملعب أدولفو سواريز في دور الـ32 من كأس الملك، ليسجّل أول مباراة رسمية له في المقاطعة، بحسب «آس». سبق للفريق أن لعب في أفيلا مرة واحدة فقط، في مباراة ودية خيرية ضمن احتفالات القديسة تيريزا عام 1924. وقد بيعت أكثر من 6000 تذكرة، والفريق الذي يدربه مانيل مينينديز يستقبل الملكي بعد تجاوزه يونيونيستاس سالامانكا وخيتافي.
+
+اثنتا عشرة مقاطعة إسبانية لم يلعب فيها أي فريق في الدرجة الأولى، أفيلا إحداها. وكانت الكأس بنظام المباراة الواحدة على ملعب الفريق الأدنى درجة المفتاح الوحيد لزيارتها. فقد زار الملكي طليطلة، حيث خسر أمام طليطلة 1-2 في ديسمبر 2000، وكاسيريس في يناير 2023 أمام كاسيريينيو، إضافة إلى أورينسي وثيوداد ريال وبالينثيا.
+
+وتبقى مقاطعات سيغوفيا وتيرويل وكوينكا وثامورا ولوغو وغوادالاخارا بلا مباراة رسمية للفريق الأول.','Álvaro de Miguel','ألفارو دي ميغيل','AS','es','https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','info','[]','','','','ريال مدريد يخوض الخميس أول مباراة رسمية له في أفيلا، بعد 102 عام على مباراته الودية الوحيدة هناك.','[{"valeur": "102", "libelle": "عامًا منذ الودية الوحيدة"}, {"valeur": "6000+", "libelle": "تذكرة بيعت للمباراة"}, {"valeur": "12", "libelle": "مقاطعة بلا فريق في الدرجة الأولى"}]','{"fr": "Real Madrid joue pour la première fois officiellement à Ávila", "en": "Real Madrid play their first official match in Ávila", "resume_fr": "Le Real Madrid dispute jeudi à Ávila son premier match officiel dans la province, 102 ans après un unique amical en 1924. Plus de 6 000 billets ont été vendus. Six provinces restent sans visite officielle de l''équipe première : Ségovie, Teruel, Cuenca, Zamora, Lugo et Guadalajara.", "resume_en": "Real Madrid play their first official match in Ávila on Thursday, 102 years after a single friendly there in 1924. More than 6,000 tickets have been sold. Six provinces still have no official visit from the first team: Segovia, Teruel, Cuenca, Zamora, Lugo and Guadalajara."}','https://img.asmedia.epimg.net/resizer/v2/YRDQV7ZE7NCSDCI6RJPEDMEHM4.jpg?auth=24485c7c62768adbbeb85efd1ef75924e1170d2f3d57c21d3e5e696a876704c1&width=1472&height=828&focal=2877%2C1151','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
@@ -19896,6 +19906,7 @@ INSERT INTO "decisions" VALUES(2255,'2026-12-16T19:15:57','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2256,'2026-12-16T19:20:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-galliani-16-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2257,'2026-12-16T19:31:25','WEEK_MODE','https://defensacentral.com/baloncesto/renovacion-maledon-cada-vez-mas-prioritaria-real-madrid-otro-recital-bayern_348068_102.html','Defensa Central','La renovación de Maledon, cada vez más prioritaria para el Real Madrid tras otro recital ante el Bayern',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2258,'2026-12-16T20:06:29','PRE_MATCH_24H','https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','AS','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2259,'2026-12-16T20:11:45','PRE_MATCH_24H','https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Defensa Central','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22675,6 +22686,8 @@ INSERT INTO "page_facebook" VALUES(1702,'2026-12-16T18:02:54','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1703,'2026-12-16T18:46:17','1443899325477551_122123845167544862');
 INSERT INTO "page_facebook" VALUES(1704,'2026-12-16T19:06:03','1443899325477551_122123849571544862');
 INSERT INTO "page_facebook" VALUES(1706,'2026-12-16T19:26:28','1443899325477551_122123853873544862');
+INSERT INTO "page_facebook" VALUES(1708,'2026-12-16T20:12:35','1443899325477551_122123861379544862');
+INSERT INTO "page_facebook" VALUES(1709,'2026-12-16T20:12:46','1443899325477551_122123861547544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51300,6 +51313,28 @@ INSERT INTO "posts" VALUES(1707,'🧠 قراءة | بورخا دياث - ديف�
 الموسم الماضي بدأ أمام تالافيرا في دور الـ32 بلا أهداف، وخرج في الدقيقة 77.
 
 في نظر دياث، على إندريك أن يبدأ أمام أفيلا إذا قرر مورينيو إشراكه، ليرفع رصيده التهديفي ويطالب بدور أكبر بأدائه، وليحافظ على علاقته الجيدة بالكأس.',NULL,'file','2026-12-16T20:02:32','12731283','2026-12-16T20:02:41');
+INSERT INTO "posts" VALUES(1708,'📰 خبر | ديفينسا سنترال | ثلاثة من الكاستيا مع الفريق الأول قبل أفيلا
+
+كارفاخال وناسي وليبيرتو نافاسكويس شاركوا في آخر حصة تدريبية في فالديبيباس قبل السفر لمواجهة ريال أفيلا في الكأس.
+
+ثيستيرو كان حاضرًا أيضًا ويُرجَّح أن يدخل قائمة المسافرين.
+
+كارفاخال مهاجم، وناسي قلب دفاع، وثيستيرو لاعب وسط. أما ليبيرتو فظهير أيسر في ريال مدريد سي، وكوكوريا لن يكون متاحًا في هذه المباراة.
+
+مورينيو أكد أن جافي نافارو وسيرخيو ميستري حارسان احتياطيان، ولونين سيبدأ أساسيًا.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-16T20:12:30','regroupé','2026-12-16T20:12:31');
+INSERT INTO "posts" VALUES(1709,'📰 خبر | آس | ريال مدريد يخوض أول مباراة رسمية في أفيلا
+
+يزور الملكي ملعب أدولفو سواريز الخميس في كأس الملك، بعد 102 عام على مباراته الودية الوحيدة في المدينة.
+
+كانت تلك المباراة خيرية ضمن احتفالات القديسة تيريزا عام 1924. وبيعت أكثر من 6000 تذكرة لمواجهة الخميس.
+
+اثنتا عشرة مقاطعة لم يلعب فيها أي فريق في الدرجة الأولى، وزار الملكي بعضها في الكأس: طليطلة وكاسيريس وأورينسي وثيوداد ريال وبالينثيا.
+
+وتبقى سيغوفيا وتيرويل وكوينكا وثامورا ولوغو وغوادالاخارا بلا زيارة رسمية للفريق الأول.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-16T20:12:30','regroupé','2026-12-16T20:12:31');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51776,6 +51811,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T19:26:20',0.26,1797450600,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:31:25',0.27,1797450600,0.59,1797688800,0.0425559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:02:32',0.0,1797469200,0.59,1797688800,0.0920277);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:06:29',0.02,1797469200,0.59,1797688800,0.0434419);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:11:45',0.02,1797469200,0.59,1797688800,0.0434579);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:12:30',0.02,1797469200,0.59,1797688800,0.1152517);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56372,4 +56409,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/16/real-
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-jim-fox-16-12-2026','Comunicado Oficial: fallecimiento de Jim Fox','2026-12-16T19:20:50');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-galliani-16-12-2026','Comunicado Oficial','2026-12-16T19:26:20');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/renovacion-maledon-cada-vez-mas-prioritaria-real-madrid-otro-recital-bayern_348068_102.html','La renovación de Maledon, cada vez más prioritaria para el Real Madrid tras otro recital ante el Bayern','2026-12-16T19:31:25');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/juegan-angel-carvajal-nassei-liberto-3-jugadores-castilla-convocados-por-mourinho-copa-rey_348081_102.html','Así juegan Ángel Carvajal, Nassei y Liberto, los 3 jugadores del Castilla convocados por Mourinho para la Copa del Rey','2026-12-16T20:12:30');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/avila-territorio-inexplorado-las-provincias-en-las-que-aun-no-ha-jugado-el-real-madrid-f202612-n/','¿Ávila, territorio inexplorado? Las provincias en las que aún no ha jugado el Real Madrid','2026-12-16T20:12:30');
 COMMIT;
