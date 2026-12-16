@@ -372,7 +372,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T12','sonnet',6,100648,1528);
 INSERT INTO "appels_claude" VALUES('2026-12-16T13','sonnet',3,51349,4062);
 INSERT INTO "appels_claude" VALUES('2026-12-16T14','sonnet',11,200934,32495);
 INSERT INTO "appels_claude" VALUES('2026-12-16T15','sonnet',13,208204,11700);
-INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',4,75246,4653);
+INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',5,90197,4768);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -408,7 +408,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.unes_du_jour',3,12,199
 INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859,180398,3.45981349999999965e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',52,104,273266,464087,11034,1.99422259999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',53,106,278705,473597,11149,2.0339605);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',24,48,283290,274836,123085,2.358619);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19813,6 +19813,7 @@ INSERT INTO "decisions" VALUES(2233,'2026-12-16T16:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2234,'2026-12-16T16:01:01','WEEK_MODE','https://defensacentral.com/baloncesto/solo-dos-equipos-han-ganado-madrid-domicilio-en-ultimas-dos-euroligas-panathinaikos-bayern_348069_102.html','Defensa Central','Solo dos equipos han ganado al Madrid a domicilio en las últimas dos Euroligas: Panathinaikos y Bayern',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2235,'2026-12-16T16:05:43','WEEK_MODE','https://www.managingmadrid.com/116796/real-madrid-expected-to-rest-seven-starters-against-avila','Managing Madrid','Real Madrid expected to rest seven starters against Ávila','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié (rotation et titulaires absents pour Ávila), pas de fait vraiment nouveau','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2236,'2026-12-16T16:05:43','WEEK_MODE','https://as.com/futbol/copa_del_rey/real-avila-real-madrid-tv-horario-y-como-ver-la-copa-del-rey-online-hoy-f202612-n/','AS','Real Ávila - Real Madrid: TV, horario y cómo ver la Copa del Rey online hoy',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2237,'2026-12-16T16:45:44','WEEK_MODE','https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-nous-ne-pouvons-pas-nous-faire-eliminer-par-avila/20247806#at_medium=RSS_feeds','L''Equipe','Mourinho : « Nous ne pouvons pas nous faire éliminer par Avila »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -51493,6 +51494,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T16:01:01',0.09,1797450600,0.58,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:43',0.09,1797450600,0.58,1797688800,4.00959000000000037e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:53',0.1,1797450600,0.58,1797688800,0.0428737);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:36:05',0.1,1797450600,0.58,1797688800,0.0800477);
+INSERT INTO "quota_claude" VALUES('2026-12-16T16:45:44',0.11,1797450600,0.58,1797688800,0.0397379);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56066,4 +56068,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/solo-dos-equipos
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/real-avila-real-madrid-tv-horario-y-como-ver-la-copa-del-rey-online-hoy-f202612-n/','Real Ávila - Real Madrid: TV, horario y cómo ver la Copa del Rey online hoy','2026-12-16T16:05:43');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116796/real-madrid-expected-to-rest-seven-starters-against-avila','Real Madrid expected to rest seven starters against Ávila','2026-12-16T16:05:53');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-16-12-2026','El Real Madrid sigue preparando el debut en la Copa del Rey','2026-12-16T16:36:05');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Coupe-du-roi-real-madrid-mourinho-nous-ne-pouvons-pas-nous-faire-eliminer-par-avila/20247806#at_medium=RSS_feeds','Mourinho : « Nous ne pouvons pas nous faire éliminer par Avila »','2026-12-16T16:45:44');
 COMMIT;
