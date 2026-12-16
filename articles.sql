@@ -376,6 +376,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T16','sonnet',9,164997,7649);
 INSERT INTO "appels_claude" VALUES('2026-12-16T17','sonnet',6,104402,22329);
 INSERT INTO "appels_claude" VALUES('2026-12-16T18','sonnet',9,165846,11899);
 INSERT INTO "appels_claude" VALUES('2026-12-16T19','sonnet',8,137619,7200);
+INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',1,24167,4535);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -412,7 +413,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-15','redaction',31,62,322735,405859
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.meme_nouvelle',1,2,658,3750,8,0.0151498);
 INSERT INTO "appels_prompts" VALUES('2026-12-15','threads.regroupement',2,4,2000,15297,3201,0.093406);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','tri',70,140,371168,645124,13546,2.75335279999999915e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',33,66,386484,387357,164987,3.23807840000000091e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-16','redaction',34,68,399301,398705,169522,3.33010610000000095e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,1342,2469,9,1.01041999999999989e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',1,2,658,2250,10,9.16979999999999878e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17511,9 +17512,13 @@ INSERT INTO "articles" VALUES(1706,'2026-12-16T19:11:00','actus','ريال مد�
 وتمنى النادي الملكي لغالياني النجاح في هذه المرحلة الجديدة. كما نقل إليه الرئيس ومجلس الإدارة محبتهما وتقديرهما، فهو شخصية تجمعهم بها سنوات طويلة من الصداقة والتعاون والشغف بكرة القدم.
 
 ولم يتضمن البيان تفاصيل أخرى عن الانتخاب نفسه، وجاء مخصصًا للتهنئة وتمنيات التوفيق.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-galliani-16-12-2026','Comunicado Oficial','info','[]','','','','ريال مدريد يهنئ أدريانو غالياني بانتخابه رئيسًا جديدًا للاتحاد الإيطالي لكرة القدم ويتمنى له النجاح','[]','{"fr": "Le Real Madrid félicite Galliani pour son élection à la tête de la fédération italienne", "en": "Real Madrid congratulate Galliani on his election as Italian FA president", "resume_fr": "Dans un communiqué officiel, le Real Madrid, son président et sa Junta Directiva félicitent Adriano Galliani, élu nouveau président de la Fédération italienne de football. Le club salue une figure historique du football italien et mondial, avec laquelle il partage de longues années d''amitié et de collaboration.", "resume_en": "In an official statement, Real Madrid, its president and its board congratulate Adriano Galliani on his election as the new president of the Italian Football Federation. The club hails a historic figure of Italian and world football, with whom it has shared many years of friendship and collaboration."}','https://assets.realmadrid.com/is/image/realmadrid/FOTO_ESCUDO_COMUNICADO_OFICIAL?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1707,'2026-12-16T18:00:00','tactique','الكأس تعرف إندريك: خمسة أهداف في 437 دقيقة فقط','هدف واحد فقط هذا الموسم في كل المسابقات، لكن إندريك يصل إلى مواجهة أفيلا وهو يملك مع الكأس سجلًا لا يشبه أي بطولة أخرى. هل يمنحه مورينيو فرصة البداية؟','خمسة من أهداف إندريك الثمانية بقميص ريال مدريد جاءت في كأس الملك، أي 62.5% من رصيده، كما يرصد بورخا دياث في «ديفينسا سنترال». هدفه الوحيد هذا الموسم سجّله في دوري الأبطال أمام روما، ومع ذلك يدخل مباراة أفيلا في دور الـ32 وهو يعرف أن هذه البطولة هي الأقرب إليه.
+
+الأرقام تقول ذلك بوضوح: 437 دقيقة في الكأس أنتجت خمسة أهداف، أي هدفًا كل 87.4 دقيقة، وهو أفضل معدل له. في دوري الأبطال سجّل هدفين في 200 دقيقة، بمعدل هدف كل 100 دقيقة، وفي الليغا هدفًا واحدًا في 465 دقيقة، وغالبًا ما يدخل فيها من دكة البدلاء.
+
+يرى دياث أن جزءًا كبيرًا من التفسير هو أن إندريك بدأ خمس مباريات في الكأس. موسم 2024-2025 كان الأبرز: شارك في كل مباريات الفريق، وسجّل ثنائية أمام سلتا في ثمن النهائي بعدما بدأ من الدكة، ثم أضاف أهدافه أمام ليغانيس وريال سوسيداد في الذهاب والإياب، ودخل بديلًا في النهائي أمام برشلونة. أما الموسم الماضي فبدأ أمام تالافيرا بلا أهداف وخرج في الدقيقة 77. وفي نظره، يجب أن يكون أساسيًا أمام أفيلا إذا قرر مورينيو إشراكه، ليرفع رصيده ويطالب بدور أكبر.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','resume','["endrick", "mourinho"]','','','','خمسة من أهداف إندريك الثمانية بقميص ريال مدريد جاءت في كأس الملك، أي 62.5% من رصيده','[{"valeur": "62,5%", "libelle": "من أهدافه جاءت في الكأس"}, {"valeur": "87,4", "libelle": "دقيقة لكل هدف في الكأس"}, {"valeur": "437", "libelle": "دقيقة لعبها في الكأس"}]','{"fr": "Endrick et la Coupe du Roi : 5 buts en 437 minutes", "en": "Endrick and the Copa del Rey: 5 goals in 437 minutes"}','https://defensacentral.com/uploads/s1/52/17/04/0/endrick-goles-copa-madrid.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','2026-12-16T18:01:38','{"cle": "https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html", "titre": "Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos", "resume": "Endrick marca un gol por partido en Copa del Rey desde que llegó al Real Madrid", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html", "auteur": "Borja Díaz", "texte_flux": "Endrick solo ha logrado un gol en lo que llevamos de temporada, el que anotó en Champions ante la Roma. Sin embargo, este jueves llega la Copa del Rey, su competición fetiche desde que está en el Real Madrid. Es donde ha marcado la mayoría de sus tantos. Antes de disputar el partido frente al Ávila este jueves 17 de diciembre, Endrick ha marcado 5 goles en Copa. Eso supone el 62,5% de los que ha conseguido en el Real Madrid. Y es que solo ha anotado ocho, repartidos en uno en Liga, dos en Champions y los mencionados en el torneo del KO. Endrick tendrá una buena oportunidad en los dieciseisavos si Mourinho decide darle minutos. Debería ser titular para poder seguir mejorando su cuenta goleadora y así demandar más protagonismo con sus actuaciones. Y también para seguir con esa buena relación que tiene hasta ahora con la Copa. Endrick marca más de un gol por partido en Copa Endrick ha disputado 437 minutos en Copa del Rey habiendo logrado cinco goles desde su llegada al Real Madrid. Eso se traduce en que necesita 87,4 minutos para ver portería. Es en la competición donde tiene mejor ratio ya que en Liga y Champions sube mucho más. Con tan solo 200 minutos disputados en Champions, Endrick ha sido capaz de marcar dos goles. Eso le deja en uno cada 100 minutos, y es que en muchas ocasiones sale desde el banquillo. Algo similar en Liga donde ha disputado 465 minutos y solo ha logrado un tanto. Endrick ha sido titular en cinco partidos de Copa Gran parte de la culpa de que en Copa sea donde consigue sus mejores registros está en que ha sido titular en cinco partidos. Lo fue la temporada pasada en la victoria ante el Talavera en dieciseisavos. Aunque en esa ocasión se quedó sin marcar y fue sustituido en el minuto 77. Su gran año llegó en la temporada 2024 – 2025 donde participó en todos los partidos del Madrid. Fue suplente ante el Celta en octavos, pero esa fue su gran noche anotando un doblete para dar la clasificación a los blancos. Y también entró desde el banquillo en la final ante el Barcelona. Sus goles ante el Leganés, y la Real Sociedad, en la ida y en la vuelta, permitieron a los blancos alcanzar la final. Esos han sido los cinco tantos que ha conseguido Endrick hasta la fecha en Copa del Rey. Ante el Ávila buscará seguir aumentando sus cifras y colaborando para que el equipo blanco siga pasando rondas.", "rubriques": ["Real Madrid"], "image": "https://defensacentral.com/uploads/s1/52/17/04/5/endrick-goles-copa-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-16T18:00:00", "type": "opinion", "_tri": {"id": 4, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 2, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "copa del rey"}}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -17629,6 +17634,7 @@ INSERT INTO "creneaux" VALUES('2026-12-16 09h (3 h)','2026-12-16T08:01:02','WEEK
 INSERT INTO "creneaux" VALUES('2026-12-16 12h (3 h)','2026-12-16T11:00:54','WEEK_MODE',588,0,19,7,3);
 INSERT INTO "creneaux" VALUES('2026-12-16 15h (3 h)','2026-12-16T14:01:18','WEEK_MODE',585,0,14,5,3);
 INSERT INTO "creneaux" VALUES('2026-12-16 18h (3 h)','2026-12-16T17:01:11','WEEK_MODE',583,0,10,4,4);
+INSERT INTO "creneaux" VALUES('2026-12-16 20h (2 h)','2026-12-16T20:01:57','PRE_MATCH_24H',579,0,5,1,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT);
@@ -20276,6 +20282,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T17:03:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T17:45:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T18:30:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T19:15:59');
+INSERT INTO "heures_opinions" VALUES('2026-12-16T20:02:34');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -23197,6 +23204,7 @@ INSERT INTO "plan_opinions" VALUES(527,'https://defensacentral.com/real-madrid-n
 INSERT INTO "plan_opinions" VALUES(528,'https://defensacentral.com/actualidad/madrid-mourinho-ha-marcado-en-primeros-15-minutos-5-sus-23-partidos-con-xabi-alonso-hizo-en-2-23_348060_102.html','2026-12-16 18h (3 h)','choisie',6,'El Madrid de Mourinho ha marcado en los primeros 15 minutos de 5 de sus 23 partidos: con Xabi Alonso lo hizo en 2 de 23');
 INSERT INTO "plan_opinions" VALUES(529,'https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16 18h (3 h)','choisie',5,'Camavinga explica todo lo bueno de Mou');
 INSERT INTO "plan_opinions" VALUES(530,'https://defensacentral.com/real-madrid-noticias/mbappe-vinicius-5-jugadores-madrid-han-marcado-asistido-en-mismo-partido-con-mourinho_348063_102.html','2026-12-16 18h (3 h)','choisie',5,'De Mbappé a Vinicius: 5 jugadores del Madrid han marcado y asistido en un mismo partido con Mourinho');
+INSERT INTO "plan_opinions" VALUES(531,'https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','2026-12-16 20h (2 h)','choisie',6,'Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -51274,6 +51282,22 @@ INSERT INTO "posts" VALUES(1706,'✅ رسميًا | ريال مدريد | يهن
 وتمنى ريال مدريد له النجاح في مرحلته الجديدة، ونقل الرئيس ومجلس الإدارة إليه محبتهما وتقديرهما، بعد سنوات طويلة من الصداقة والتعاون والشغف المشترك بكرة القدم.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-16T19:26:20','buffer:6b22e5ddc1701d6494a0c059','2026-12-16T19:26:24');
+INSERT INTO "posts" VALUES(1707,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | 62.5% من أهداف إندريك جاءت في الكأس
+
+خمسة من ثمانية أهداف سجّلها إندريك بقميص ريال مدريد جاءت في كأس الملك. ويصل إلى مباراة أفيلا يوم الخميس بهدف واحد فقط هذا الموسم، سجّله في دوري الأبطال أمام روما.
+
+معدله في كل بطولة:
+▪️ الكأس: 5 أهداف في 437 دقيقة، أي هدف كل 87.4 دقيقة
+▪️ دوري الأبطال: هدفان في 200 دقيقة، أي هدف كل 100 دقيقة
+▪️ الليغا: هدف واحد في 465 دقيقة
+
+الكأس هي البطولة التي يملك فيها أفضل معدل، وفي الأخريين يدخل غالبًا من دكة البدلاء.
+
+يشرح دياث الفارق بأن إندريك بدأ خمس مباريات في الكأس. موسم 2024-2025 كان الأبرز: شارك في كل مباريات الفريق، وسجّل ثنائية أمام سلتا في ثمن النهائي بعدما بدأ من الدكة. وجاءت أهدافه أمام ليغانيس وريال سوسيداد في الذهاب والإياب، ودخل بديلًا في النهائي أمام برشلونة.
+
+الموسم الماضي بدأ أمام تالافيرا في دور الـ32 بلا أهداف، وخرج في الدقيقة 77.
+
+في نظر دياث، على إندريك أن يبدأ أمام أفيلا إذا قرر مورينيو إشراكه، ليرفع رصيده التهديفي ويطالب بدور أكبر بأدائه، وليحافظ على علاقته الجيدة بالكأس.',NULL,'file','2026-12-16T20:02:32','12731283','2026-12-16T20:02:41');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51748,6 +51772,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T19:20:46',0.26,1797450600,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:20:50',0.26,1797450600,0.59,1797688800,0.0433737);
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:26:20',0.26,1797450600,0.59,1797688800,0.0778057);
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:31:25',0.27,1797450600,0.59,1797688800,0.0425559);
+INSERT INTO "quota_claude" VALUES('2026-12-16T20:02:32',0.0,1797469200,0.59,1797688800,0.0920277);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
