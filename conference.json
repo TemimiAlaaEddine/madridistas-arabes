@@ -1890,13 +1890,46 @@
  {
   "conference": "apres-2026-12-17-Real Ávila vs Real Madrid",
   "phase": "apres",
-  "journal": null,
+  "journal": "Marca",
   "debut": "2026-12-17T21:56:49",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2026/12/16/6b21718fb93452d840a771f8-directo.html"
+  ],
+  "vus": [
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-3995~429d024647",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-12399~a59960ee5b",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-33969~d71292f2ca",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-24733~aaf2a34946",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-5136~02468be7b8",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-9120~87b8170c58",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-19448~61cad2d5c9",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-26593~71ba851c6a",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-31208~a48b05d57a",
+   "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#link-24954~10697acdc9"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | عن تقييم المباراة وأداء إندريك\n\n«طلبتُ منهم أن يقدّموا مباراة جدّية وأن يحترموا المنافس. طبعًا هناك ظروف تحيط بمباراة كهذه، لكنهم قدّموا مباراة جدّية. مباراة إندريك كانت جدّية وفيها عمل كبير، وهي تعني لي الكثير، فالفتى يملك موهبة كبيرة، لكننا رأيناه في الدقيقة الثمانين وما بعدها يعمل دفاعيًا من أجل الفريق. أحيانًا نقول إن التأثير هو تسجيل هدف أو هدفين، أما بالنسبة لي فالتأثير هو هذا أيضًا»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "leshabíapedidohacerunpartidoseriorespetaraladversarioobviamentehaycondicionantesenunpartidocomoesteperohanhechounpartidoserioelpartidodeendrickesserioydemuchotrabajoparamítieneunsignificadoimportanteelchicotienemuchotalentoperolehemosvistoenelminuto80yalgotrabajardefensivamenteparaelequipoavecesdecimosqueelimpactoesmeterungolodosparamíimpactotambiénesesto",
+    "orateur": "Mourinho",
+    "question": "Valoración del partido y del partido de Endrick",
+    "reponse": "Les había pedido hacer un partido serio, respetar al adversario, obviamente hay condicionantes en un partido como este pero han hecho un partido serio. El partido de Endrick es serio y de mucho trabajo, para mí tiene un significado importante, el chico tiene mucho talento, pero le hemos visto en el minuto 80 y algo trabajar defensivamente para el equipo. A veces decimos que el impacto es meter un gol o dos, para mí impacto también es esto",
+    "tweet": "🎙️ مؤتمر مورينيو | عن تقييم المباراة وأداء إندريك\n\n«طلبتُ منهم أن يقدّموا مباراة جدّية وأن يحترموا المنافس. طبعًا هناك ظروف تحيط بمباراة كهذه، لكنهم قدّموا مباراة جدّية. مباراة إندريك كانت جدّية وفيها عمل كبير، وهي تعني لي الكثير، فالفتى يملك موهبة كبيرة، لكننا رأيناه في الدقيقة الثمانين وما بعدها يعمل دفاعيًا من أجل الفريق. أحيانًا نقول إن التأثير هو تسجيل هدف أو هدفين، أما بالنسبة لي فالتأثير هو هذا أيضًا»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct du match (Marca)",
+    "journal": "Marca",
+    "url": "https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html",
+    "parue": "2026-12-17T22:02:19",
+    "publiee": "2026-12-17T22:04:18",
+    "post": "buffer:6b245c61fe56bf747cccb379"
+   }
+  ],
+  "origines": [
+   "direct du match (Marca)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
