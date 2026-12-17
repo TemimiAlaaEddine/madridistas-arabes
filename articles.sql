@@ -395,7 +395,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',15,217916,15579);
 INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
 INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
-INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',3,61190,3816);
+INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',4,78647,3883);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -437,7 +437,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',61,122,324525,637937,14280,2.7272445);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',62,124,330103,649814,14347,2.77598429999999973e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',39,78,463386,479542,164716,3.61182259999999955e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
@@ -20298,6 +20298,7 @@ INSERT INTO "decisions" VALUES(2353,'2026-12-17T18:01:23','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2354,'2026-12-17T18:01:23','PRE_MATCH_24H','https://defensacentral.com/baloncesto/tavares-jones-contra-neal-sako-kameron-taylor-batalla-bajo-aros-en-real-madrid-valencia-basket_348120_102.html','Defensa Central','Tavares y Jones contra Neal Sako y Kameron Taylor: batalla bajo los aros en el Real Madrid - Valencia Basket',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2355,'2026-12-17T18:10:57','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/pedja-mijatovic-el-origen-de-la-epoca-dorada-del-real-madrid-en-la-champions-todavia-me-dicen-que-con-nosotros-comenzo-todo-cadena-ser/','Cadena SER','Pedja Mijatovic, el origen de la época dorada del Real Madrid en la Champions: "Todavía me dicen que con nosotros comenzó todo"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2356,'2026-12-17T18:10:57','PRE_MATCH_24H','https://www.hln.be/primera-division/de-baard-is-getrimd-het-monster-is-wakker-hoe-miscast-jose-mourinho-plots-beter-doet-dan-pep-guardiola~a52aea03/','HLN','De baard is getrimd, het monster is wakker: hoe ‘miscast’ José Mourinho plots beter doet dan Pep Guardiola',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2357,'2026-12-17T18:25:38','PRE_MATCH_24H','https://as.com/futbol/videos/la-promesa-de-un-jugador-del-avila-a-su-hermana-si-ganan-al-real-madrid-no-te-lo-esperas-de-un-jugador-2-rfef-f202612-v/','AS','La promesa de un jugador del Ávila a su hermana si ganan al Real Madrid: no te lo esperas de un jugador 2ª RFEF','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -52986,6 +52987,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T17:01:54',0.14,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:01:23',0.15,1797534600,0.65,1797688800,6.83998000000000105e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:10:57',0.15,1797534600,0.65,1797688800,0.0511658);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:11:25',0.16,1797534600,0.65,1797688800,0.1364558);
+INSERT INTO "quota_claude" VALUES('2026-12-17T18:25:38',0.17,1797534600,0.65,1797688800,0.0487398);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
