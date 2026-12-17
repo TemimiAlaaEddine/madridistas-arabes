@@ -392,7 +392,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T11','sonnet',6,111408,15490);
 INSERT INTO "appels_claude" VALUES('2026-12-17T12','sonnet',9,182792,9975);
 INSERT INTO "appels_claude" VALUES('2026-12-17T13','sonnet',9,171239,15225);
 INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',15,217916,15579);
-INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',2,44637,11151);
+INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',3,61696,11244);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -434,7 +434,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',51,102,273665,516124,11882,2.21088650000000042e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',52,104,279243,527603,11975,2.2582943);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',35,70,424277,417945,150911,3.2234577);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
@@ -20252,6 +20252,7 @@ INSERT INTO "decisions" VALUES(2338,'2026-12-17T14:35:42','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2339,'2026-12-17T14:55:59','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/moha-delantero-del-avila-tengo-amigos-del-madrid-y-me-dicen-que-no-les-marque-cadena-ser/','Cadena SER','Moha, delantero del Ávila: “Tengo amigos del Madrid y me dicen que no les marque”','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2340,'2026-12-17T15:01:10','PRE_MATCH_24H','https://defensacentral.com/actualidad/nico-paz-superaria-zidane-seria-fichaje-mas-caro-madrid-procedente-serie-si-recompra-por-80-millones_348105_102.html','Defensa Central','Nico Paz superaría a Zidane y sería el fichaje más caro del Madrid procedente de la Serie A si lo recompra por 80 millones','opinion',1,2,2,0,0,3,'PUBLISH','opinion notée 6/10','garde',6,'avenir de nico paz','12111');
 INSERT INTO "decisions" VALUES(2341,'2026-12-17T15:01:10','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/entrada-mas-barata-publico-general-en-avila-real-madrid-vale-100-euros-mismo-ver-leipzig-en-bernabeu-en-champions_348097_102.html','Defensa Central','La entrada más barata para el público general en el Ávila-Real Madrid vale 100 euros: lo mismo que ver al Leipzig en el Bernabéu en Champions','info',1,2,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2342,'2026-12-17T15:05:38','PRE_MATCH_24H','https://as.com/futbol/primera/asencio-operado-de-una-nueva-fisura-en-la-tibia-f202612-n/','AS','Asencio, operado de una nueva fisura en la tibia',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -52871,6 +52872,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T14:55:59',0.04,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:56:29',0.04,1797534600,0.65,1797688800,0.0896337);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:01:10',0.06,1797534600,0.65,1797688800,0.0511978);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:02:22',0.06,1797534600,0.65,1797688800,0.1671117);
+INSERT INTO "quota_claude" VALUES('2026-12-17T15:05:38',0.08,1797534600,0.65,1797688800,0.0474078);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57555,4 +57557,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116827/real-madrid-anno
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/moha-delantero-del-avila-tengo-amigos-del-madrid-y-me-dicen-que-no-les-marque-cadena-ser/','Moha, delantero del Ávila: “Tengo amigos del Madrid y me dicen que no les marque”','2026-12-17T14:56:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/nico-paz-superaria-zidane-seria-fichaje-mas-caro-madrid-procedente-serie-si-recompra-por-80-millones_348105_102.html','Nico Paz superaría a Zidane y sería el fichaje más caro del Madrid procedente de la Serie A si lo recompra por 80 millones','2026-12-17T15:01:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/entrada-mas-barata-publico-general-en-avila-real-madrid-vale-100-euros-mismo-ver-leipzig-en-bernabeu-en-champions_348097_102.html','La entrada más barata para el público general en el Ávila-Real Madrid vale 100 euros: lo mismo que ver al Leipzig en el Bernabéu en Champions','2026-12-17T15:02:22');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asencio-operado-de-una-nueva-fisura-en-la-tibia-f202612-n/','Asencio, operado de una nueva fisura en la tibia','2026-12-17T15:05:38');
 COMMIT;
