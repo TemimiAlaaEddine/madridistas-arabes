@@ -400,7 +400,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',8,126115,1217);
 INSERT INTO "appels_claude" VALUES('2026-12-17T20','sonnet',1,18157,150);
 INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',6,124535,5107);
 INSERT INTO "appels_claude" VALUES('2026-12-17T22','sonnet',12,253754,45857);
-INSERT INTO "appels_claude" VALUES('2026-12-17T23','sonnet',4,66274,11976);
+INSERT INTO "appels_claude" VALUES('2026-12-17T23','sonnet',5,84498,12111);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -442,7 +442,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',83,166,447241,909651,21298,3.89664009999999949e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',84,168,452819,922295,21433,3.94912789999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',49,98,579397,630913,219031,4.77209769999999888e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
@@ -20446,6 +20446,7 @@ INSERT INTO "decisions" VALUES(2408,'2026-12-17T22:50:57','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2409,'2026-12-17T23:01:02','POST_MATCH_24H','https://as.com/opinion/endrick-enturbia-el-triunfo-f202612-n/','AS','Endrick enturbia el triunfo','opinion',1,1,3,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','11122');
 INSERT INTO "decisions" VALUES(2410,'2026-12-17T23:01:02','POST_MATCH_24H','https://as.com/futbol/el-madrid-considera-un-pecado-de-juventud-el-acto-de-rebeldia-de-endrick-f202612-n/','AS','El Madrid considera un pecado de juventud el acto de rebeldía de Endrick','info',2,1,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2411,'2026-12-17T23:01:02','POST_MATCH_24H','https://www.footmercato.net/a4756038546098506472-droits-tv-nouvelle-humiliation-en-vue-pour-la-l1','Foot Mercato','Droits TV : nouvelle humiliation en vue pour la L1',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2412,'2026-12-17T23:11:11','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Lasse-par-son-faible-temps-de-jeu-endrick-ne-se-projette-plus-au-real-madrid-je-veux-partir/1751713#at_medium=RSS_feeds','L''Equipe','Lassé par son faible temps de jeu, Endrick ne se projette plus au Real Madrid : « Je veux partir »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53365,6 +53366,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:02',0.31,1797552600,0.69,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:28',0.32,1797552600,0.69,1797688800,0.0874537);
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:51',0.32,1797552600,0.69,1797688800,0.0535462);
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:02:39',0.33,1797552600,0.69,1797688800,1.08768200000000009e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-17T23:11:11',0.34,1797552600,0.69,1797688800,0.0524878);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58126,4 +58128,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/los-tres-goles-del-r
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-enturbia-el-triunfo-f202612-n/','Endrick enturbia el triunfo','2026-12-17T23:01:02');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4756038546098506472-droits-tv-nouvelle-humiliation-en-vue-pour-la-l1','Droits TV : nouvelle humiliation en vue pour la L1','2026-12-17T23:01:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-madrid-considera-un-pecado-de-juventud-el-acto-de-rebeldia-de-endrick-f202612-n/','El Madrid considera un pecado de juventud el acto de rebeldía de Endrick','2026-12-17T23:01:28');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Lasse-par-son-faible-temps-de-jeu-endrick-ne-se-projette-plus-au-real-madrid-je-veux-partir/1751713#at_medium=RSS_feeds','Lassé par son faible temps de jeu, Endrick ne se projette plus au Real Madrid : « Je veux partir »','2026-12-17T23:11:11');
 COMMIT;
