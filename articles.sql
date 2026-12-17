@@ -393,7 +393,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T12','sonnet',9,182792,9975);
 INSERT INTO "appels_claude" VALUES('2026-12-17T13','sonnet',9,171239,15225);
 INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',15,217916,15579);
 INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
-INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',4,76718,4924);
+INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -435,7 +435,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',58,116,312711,597434,13743,2.5586691);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',59,118,318289,609186,13887,2.6076789);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',37,74,449911,441482,156142,3.3724871);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
@@ -20278,6 +20278,7 @@ INSERT INTO "decisions" VALUES(2348,'2026-12-17T16:01:18','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2349,'2026-12-17T16:15:55','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/17/complicada-ecuacion-haaland-madrid-barca.html','Marca','La complicada ''ecuación Haaland'' para Madrid y Barça','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'haaland au real','11111');
 INSERT INTO "decisions" VALUES(2350,'2026-12-17T16:25:41','PRE_MATCH_24H','https://www.footmercato.net/a1977656153656592436-le-real-madrid-bientot-libere-du-boycott-chinois-apres-la-polemique-de-mbappe','Foot Mercato','Le Real Madrid bientôt libéré du boycott chinois après la polémique de Mbappé ?','info',1,1,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2351,'2026-12-17T16:25:41','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/optimismo-en-marruecos-con-la-final-del-mundial-2030-en-los-parametros-de-fifa-el-bernabeu-y-el-hassan-ii-estan-empatados-cadena-ser/','Cadena SER','Optimismo en Marruecos con la final del Mundial 2030: "En los parámetros de FIFA, el Bernabéu y el Hassan II están empatados"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2352,'2026-12-17T16:31:21','PRE_MATCH_24H','https://www.lequipe.fr/Medias/Actualites/Javier-tebas-optimiste-sur-la-fin-du-black-out-des-matches-du-real-madrid-en-chine-avant-debut-2027/1751574#at_medium=RSS_feeds','L''Equipe','Javier Tebas optimiste sur la fin du black-out des matches du Real Madrid en Chine avant début 2027',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20323,6 +20324,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-15T16:11:27',0,9,635,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-16T04:20:30',0,4,626,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-16T16:20:43',0,24,604,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-17T04:30:49',0,6,590,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-17T16:31:21',0,16,579,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -52929,6 +52931,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T16:01:18',0.11,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:15:55',0.11,1797534600,0.65,1797688800,0.0479638);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:25:41',0.12,1797534600,0.65,1797688800,0.0509238);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:26:07',0.12,1797534600,0.65,1797688800,0.0865917);
+INSERT INTO "quota_claude" VALUES('2026-12-17T16:31:21',0.13,1797534600,0.65,1797688800,0.0490098);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57623,4 +57626,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/pedrerol-sobre-f
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/complicada-ecuacion-haaland-madrid-barca.html','La complicada ''ecuación Haaland'' para Madrid y Barça','2026-12-17T16:15:55');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/optimismo-en-marruecos-con-la-final-del-mundial-2030-en-los-parametros-de-fifa-el-bernabeu-y-el-hassan-ii-estan-empatados-cadena-ser/','Optimismo en Marruecos con la final del Mundial 2030: "En los parámetros de FIFA, el Bernabéu y el Hassan II están empatados"','2026-12-17T16:25:41');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1977656153656592436-le-real-madrid-bientot-libere-du-boycott-chinois-apres-la-polemique-de-mbappe','Le Real Madrid bientôt libéré du boycott chinois après la polémique de Mbappé ?','2026-12-17T16:26:07');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Medias/Actualites/Javier-tebas-optimiste-sur-la-fin-du-black-out-des-matches-du-real-madrid-en-chine-avant-debut-2027/1751574#at_medium=RSS_feeds','Javier Tebas optimiste sur la fin du black-out des matches du Real Madrid en Chine avant début 2027','2026-12-17T16:31:21');
 COMMIT;
