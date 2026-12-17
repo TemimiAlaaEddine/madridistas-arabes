@@ -5,9 +5,14 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import calendrier
+import conference
 import statut as s
 
 sys.stdout.reconfigure(encoding="utf-8")
+# jamais les vrais conference.json et direct.json : leurs notes « relais » (16 déc.) ajoutaient une alerte Buffer au test
+conference.lire_etat = lambda: []
+calendrier.lire_direct = lambda: {}
 UTC = datetime(2026, 11, 23, 17, 0)  # 18 h à Madrid
 RIEN = Path("inexistant")
 
