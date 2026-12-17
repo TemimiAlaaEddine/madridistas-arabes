@@ -391,7 +391,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T10','sonnet',8,135548,9857);
 INSERT INTO "appels_claude" VALUES('2026-12-17T11','sonnet',6,111408,15490);
 INSERT INTO "appels_claude" VALUES('2026-12-17T12','sonnet',9,182792,9975);
 INSERT INTO "appels_claude" VALUES('2026-12-17T13','sonnet',9,171239,15225);
-INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',12,159100,11434);
+INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',13,175892,11560);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -433,7 +433,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',48,96,256931,482485,11029,2.0661151);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',49,98,262509,493697,11155,2.11278490000000029e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',33,66,398643,390509,136468,2.9667123);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
@@ -20225,6 +20225,7 @@ INSERT INTO "decisions" VALUES(2334,'2026-12-17T14:01:09','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2335,'2026-12-17T14:05:48','PRE_MATCH_24H','https://turkish-football.com/hakan-calhanoglu-backs-real-madrid-star-arda-guler-to-win-the-ballon-dor-he-is-our-diamond/','Turkish Football','Hakan Çalhanoğlu Backs Real Madrid Star Arda Güler to Win the Ballon d’Or: “He Is Our Diamond”','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2336,'2026-12-17T14:10:52','PRE_MATCH_24H','https://cadenaser.com/galicia/2026/12/17/cuando-riazor-era-la-pesadilla-del-real-madrid-18-temporadas-sin-ganar-al-deportivo-en-a-coruna-radio-coruna/','Cadena SER','Cuando Riazor era la pesadilla del Real Madrid: 18 temporadas sin ganar al Deportivo en A Coruña','info',1,2,1,0,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2337,'2026-12-17T14:21:05','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/raul-asencio-recae-de-su-lesion-y-vuelve-a-ser-operado-de-la-tibia-de-su-pierna-derecha-cadena-ser/','Cadena SER','Raúl Asencio recae de su lesión y vuelve a ser operado de la tibia de su pierna derecha','info',2,2,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2338,'2026-12-17T14:35:42','PRE_MATCH_24H','https://www.managingmadrid.com/116827/real-madrid-announce-squad-for-copa-del-rey-match-against-avila','Managing Madrid','Real Madrid announce squad for Copa del Rey match against Ávila',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21912,6 +21913,7 @@ INSERT INTO "liens_x" VALUES('12750793','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b23e67dab927ad60098e1b5','https://twitter.com/ElMadridistAlaa/status/2133558156093456527','2026-12-17T13:41:20');
 INSERT INTO "liens_x" VALUES('12751890','https://x.com/ElMadridistAlaa/status/2133560349203046408','2026-12-17T13:50:01.944Z');
 INSERT INTO "liens_x" VALUES('buffer:6b23efedbf80dbf1b5dd2253','https://twitter.com/ElMadridistAlaa/status/2133568286633636215','2026-12-17T14:21:35');
+INSERT INTO "liens_x" VALUES('12753053','https://x.com/ElMadridistAlaa/status/2133571672603308356','2026-12-17T14:35:01.548Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -52755,6 +52757,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:31',0.02,1797534600,0.64,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:36',0.03,1797534600,0.65,1797688800,0.0104762);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:25:40',0.03,1797534600,0.65,1797688800,1.0484199999999999e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:31:08',0.04,1797534600,0.65,1797688800,0.0104762);
+INSERT INTO "quota_claude" VALUES('2026-12-17T14:35:42',0.04,1797534600,0.65,1797688800,0.0466698);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57435,4 +57438,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/trent-
 INSERT INTO "vus" VALUES('https://turkish-football.com/hakan-calhanoglu-backs-real-madrid-star-arda-guler-to-win-the-ballon-dor-he-is-our-diamond/','Hakan Çalhanoğlu Backs Real Madrid Star Arda Güler to Win the Ballon d’Or: “He Is Our Diamond”','2026-12-17T14:06:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/17/cuando-riazor-era-la-pesadilla-del-real-madrid-18-temporadas-sin-ganar-al-deportivo-en-a-coruna-radio-coruna/','Cuando Riazor era la pesadilla del Real Madrid: 18 temporadas sin ganar al Deportivo en A Coruña','2026-12-17T14:11:25');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/raul-asencio-recae-de-su-lesion-y-vuelve-a-ser-operado-de-la-tibia-de-su-pierna-derecha-cadena-ser/','Raúl Asencio recae de su lesión y vuelve a ser operado de la tibia de su pierna derecha','2026-12-17T14:21:31');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116827/real-madrid-announce-squad-for-copa-del-rey-match-against-avila','Real Madrid announce squad for Copa del Rey match against Ávila','2026-12-17T14:35:42');
 COMMIT;
