@@ -382,6 +382,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',3,49290,102);
 INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
 INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',7,121685,11051);
 INSERT INTO "appels_claude" VALUES('2026-12-17T04','sonnet',2,37009,3856);
+INSERT INTO "appels_claude" VALUES('2026-12-17T05','sonnet',2,25765,5581);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -424,8 +425,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',4,8,16975,39316,940,0.1683775);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',4,8,26950,64007,13354,0.392279);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',5,10,39767,73797,18846,0.4876447);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',1,2,658,2496,89,0.0109438);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17571,9 +17573,13 @@ INSERT INTO "articles" VALUES(1715,'2026-12-17T04:00:00','actus','ريال مد�
 ورد مورينيو في المؤتمر الصحفي قبل مواجهة ريال أفيلا في الكأس: «ريال مدريد أكبر بكثير من مدرب أو وكيل أو لاعب. اللاعب سيبقى». وأوضح أنه يعتمد عليه بديلًا لمبابي في المقدمة أو على الجهة اليمنى.
 
 ويأتي ذلك في وقت يضغط فيه ميلان لضم اللاعب في يناير، وتتحدث الصحيفة عن مبلغ قد يقارب 70 مليون يورو. لكنّ موقف النادي يبرّد هذه الآمال ويوقف أي مفاوضات قريبة.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261217/estalla-caso-endrick-club-mourinho-mantienen-puerta-cerrada-enero-dan-tiron-orejas-entorno/1003744497594_0.html','Estalla el caso Endrick: el club y Mourinho mantienen la puerta cerrada en enero y dan un tirón de orejas a su entorno','info','["endrick", "mourinho"]','','','','ريال مدريد لا ينوي التخلي عن إندريك في يناير ويدعم مدربه في مواجهة ضغوط محيط اللاعب','[{"valeur": "171", "libelle": "دقيقة لعبها هذا الموسم"}, {"valeur": "12", "libelle": "دقيقة أمام أوساسونا"}, {"valeur": "70 م€", "libelle": "رقم يرتبط بعرض ميلان"}]','{"fr": "Le Real Madrid et Mourinho ferment la porte à un départ d''Endrick en janvier", "en": "Real Madrid and Mourinho shut the door on an Endrick exit in January", "resume_fr": "Selon El Español, le Real Madrid refuse de laisser partir Endrick en janvier et soutient Mourinho face à l''agent du joueur, Frederico Pena, qui regrettait son manque de temps de jeu (171 minutes cette saison). Le Milan insiste, avec un montant évoqué d''environ 70 M€.", "resume_en": "According to El Español, Real Madrid will not let Endrick leave in January and backs Mourinho after the player''s agent, Frederico Pena, complained about his lack of playing time (171 minutes this season). Milan keep pushing, with a figure of around €70m mentioned."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11426581.jpg?p=f:jpeg/w:1706/h:960&h=Qf0I03BY','[]');
+INSERT INTO "articles" VALUES(1716,'2026-12-17T00:32:47','debats','«مشكلة مستعصية»: كيف قرأ «إل ساندرين» أزمة إندريك ووكيله','رفض مورينيو رحيل إندريك في الشتاء، ووكيله يطالب بدقائق أكثر. ضيوف «إل لارغيرو» اختلفوا في من يخسر من هذا الشدّ.','بين وكيل يطالب بدقائق أكثر ومدرب يرفض التفريط في لاعبه، يبدو ملف إندريك عالقًا عشية مباراة ريال أفيلا في دور الـ32 من كأس الملك. هذا ما ناقشه ضيوف فقرة «إل ساندرين» في برنامج «إل لارغيرو» على إذاعة كادينا سير. الفريق مطالب بالتأهل حتى لا يقع في فضيحة تُفسد موسمًا بدأ يتعقّد في الليغا، ومبابي سيستريح. ومورينيو يرى في إندريك أفضل بديل له، لكن تصريحات الوكيل لا تخدم اللاعب.
+
+محيط المهاجم البرازيلي يطالب بدقائق أكثر بأكثر من وسيلة، وهذا أزعج مورينيو الذي ردّ في المؤتمر الصحفي: «لو منحوه الطمأنينة النفسية ربما لعب أكثر. ريال مدريد يستطيع أن يسخر من الجميع ولا تعجبني الوجوه العابسة». ومع قلة دقائقه يرفض المدرب السماح له بالرحيل في الميركاتو الشتوي، لأن النادي يرى أن الفريق افتقده الموسم الماضي.
+
+ميغيل أنخيل تشازاري وحده رأى في الأمر جانبًا إيجابيًا: من لا يبكِ لا يرضع، وربما يفتح مورينيو عينيه على اللاعب أو يتركه يرحل ليلعب 40 مباراة، فبقاؤه على الدكة لا يفيد. أما خافيير هيرايث وأريتس غابيلوندو وياغو دي فيغا فلا يشاركونه الرأي. غابيلوندو، الصحفي في «آس»، يعدّها مشكلة مستعصية لأن إندريك طلب الرحيل إلى ليون الموسم الماضي، و«لم يتحلَّ بالصبر ولم يعرف كيف يكون بديلًا في ريال مدريد». ويقول دي فيغا إنه لو كان مكانه لطلب من وكيله أن يصمت لأنه يضرّه.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','Endrick, "un problema enquistado" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho','resume','["endrick", "mourinho"]','','','','يرى غابيلوندو أن إندريك لم يتحلَّ بالصبر ولم يعرف كيف يكون بديلًا في ريال مدريد','[]','{"fr": "Endrick et son agent : un « problème enraciné » selon les débatteurs de la SER", "en": "Endrick and his agent: a \"deep-rooted problem\" according to the SER panel"}','https://cadenaser.com/resizer/v2/CIV34GDQYJEKPC64DPJOFXZ4EE.jpg?auth=f8323093a450ca9a0776dc5e9c1a5545993dfc550f16a05382464f89e349085d&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','2026-12-17T00:40:52','{"cle": "https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/", "titre": "Endrick, \"un problema enquistado\" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho", "resume": "El Sanedrín debate sobre el presente y el futuro del brasileño tras el dardo de Mourinho", "source": "Cadena SER - Deportes", "lien": "https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/", "auteur": "", "texte_flux": "El Real Madrid se prepara para resolver un partido en el que tiene mucho más que perder que ganar, y se trata del encuentro contra el Real Ávila de los dieciseisavos de final de la Copa del Rey. El equipo de José Mourinho irá a este partido con la obligación de pasar a la siguiente ronda si no quiere un escándalo por parte de prensa y afición que mancharía por completo una temporada que se está empezando a complicar en el campeonato de Liga. Ante la ilusión del Real Ávila, representada por su director general en El Larguero , el oficio de un equipo que quiere volver a ganar un título dos años después. Y ninguno con un camino más corto como la Copa del Rey. En cuatro partidos puedes plantarte en la gran final y disputar por fin un título, como ansía el madridismo. Esa es la lucha que mañana protagonizará el Real Madrid sin su mayor referente sobre el campo. Kylian Mbappé descansa y no estará en el partido. En su lugar podría entrar Endrick, al que Mourinho ve como el mejor relevo del francés sobre el terreno de juego, pero los últimos hechos no ayudan a pensar que el brasileño pueda jugar, tras las declaraciones de su representante. El entorno del brasileño está exigiendo por diferentes vías más minutos sobre el verde, en un mensaje que no ha gustado para nada a José Mourinho cuando se lo advirtieron diferentes periodistas en rueda de prensa. \"Si le dieran tranquilidad psicológica, igual jugaba más (...) El Real Madrid puede reírse de todos y no me gustan los jugadores con mala cara\" , aseguró el portugués tajante contra los agentes del delantero. Los pocos minutos de Endrick contrastan con la negativa de Mourinho a dejarlo marchar. El Real Madrid cree que le faltó un jugador como Endrick la temporada pasada y por eso no le quiere permitir que se vaya en el mercado invernal. Solamente Miguel Ángel Chazarri, periodista de la SER en Sevilla, ve esto como algo positivo para Endrick: \"Tampoco tengo claro que esto le venga muy mal a Endrick. Al final, aquí quien no llora, no mama. Igual, a partir de ahora, Mourinho abre los ojos con este futbolista. A lo mejor pueden dejarle al jugador que se vaya para jugar 40 partidos. El chico se quiere marchar y tenerlo en el banquillo no sirve para nada\". No comparten esta visión ni Javier Herráez, ni Aritz Gabilondo, ni Yago de Vega en ''El Sanedrín'' de ''El Larguero ''. Para Gabilondo, se trata de un \"problema enquistado\" porque Endrick ya ha pasado por la misma situación la pasada temporada cuando pidió marcharse al Olympique de Lyon. \"No tuvo paciencia y no supo ser suplente del Real Madrid\", aseguró el periodista del diario AS. Yago de Vega valoró tajante que \"si fuera Endrick, le diría a mi representante que estuviese callado porque me estás perjudicando\". Seguir leyendo", "rubriques": ["Endrick", "Real Madrid", "José Mourinho"], "image": "https://cadenaser.com/resizer/v2/CIV34GDQYJEKPC64DPJOFXZ4EE.jpg?auth=f8323093a450ca9a0776dc5e9c1a5545993dfc550f16a05382464f89e349085d&width=7488&height=4992&smart=true", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-17T00:32:47", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 2, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 2, "debat": 1}, "sujet": "caso endrick"}}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER);
 INSERT INTO "creneaux" VALUES('2026-12-03 06h (2 h)','2026-12-03T06:11:13','POST_MATCH_24H',45,3,5,22,1);
@@ -17691,6 +17697,7 @@ INSERT INTO "creneaux" VALUES('2026-12-16 15h (3 h)','2026-12-16T14:01:18','WEEK
 INSERT INTO "creneaux" VALUES('2026-12-16 18h (3 h)','2026-12-16T17:01:11','WEEK_MODE',583,0,10,4,4);
 INSERT INTO "creneaux" VALUES('2026-12-16 20h (2 h)','2026-12-16T20:01:57','PRE_MATCH_24H',579,0,5,1,1);
 INSERT INTO "creneaux" VALUES('2026-12-16 22h (2 h)','2026-12-16T21:00:53','PRE_MATCH_24H',578,0,3,0,0);
+INSERT INTO "creneaux" VALUES('2026-12-17 06h (2 h)','2026-12-17T05:00:49','PRE_MATCH_24H',578,0,29,1,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT);
@@ -20357,11 +20364,13 @@ INSERT INTO "heures_opinions" VALUES('2026-12-16T17:45:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T18:30:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T19:15:59');
 INSERT INTO "heures_opinions" VALUES('2026-12-16T20:02:34');
+INSERT INTO "heures_opinions" VALUES('2026-12-17T05:01:32');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
 INSERT INTO "jours_match" VALUES('2026-12-09T20:00:00','buffer:6b18e0c06c8b830c75fde8c2');
 INSERT INTO "jours_match" VALUES('2026-12-13T20:00:00','buffer:6b1e26de74fb1334093187d6');
+INSERT INTO "jours_match" VALUES('2026-12-17T20:00:00','buffer:6b236cb37f34d5a51fd7de79');
 CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT);
 INSERT INTO "liens_x" VALUES('11921647','https://x.com/ElMadridistAlaa/status/2121554993568440794','2026-11-14T10:45:21.616Z');
 INSERT INTO "liens_x" VALUES('11921645','https://x.com/ElMadridistAlaa/status/2121554172197916795','2026-11-14T10:41:51.772Z');
@@ -21621,6 +21630,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b231f3555ab2eb5f029d121','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b23266a9d055cc19dadad5d','https://twitter.com/ElMadridistAlaa/status/2133351921909932434','2026-12-17T00:01:49');
 INSERT INTO "liens_x" VALUES('buffer:6b2328ae9d055cc19daea4f5','https://twitter.com/ElMadridistAlaa/status/2133354351288586395','2026-12-17T00:11:28');
 INSERT INTO "liens_x" VALUES('buffer:6b2360e44de1011d29f6db60','https://twitter.com/ElMadridistAlaa/status/2133414706907934795','2026-12-17T04:11:18');
+INSERT INTO "liens_x" VALUES('buffer:6b236cb37f34d5a51fd7de79','https://twitter.com/ElMadridistAlaa/status/2133427383323533517','2026-12-17T05:01:40');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -23294,6 +23304,7 @@ INSERT INTO "plan_opinions" VALUES(528,'https://defensacentral.com/actualidad/ma
 INSERT INTO "plan_opinions" VALUES(529,'https://www.marca.com/futbol/real-madrid/opinion/2026/12/16/camavinga-explica-bueno-mou.html','2026-12-16 18h (3 h)','choisie',5,'Camavinga explica todo lo bueno de Mou');
 INSERT INTO "plan_opinions" VALUES(530,'https://defensacentral.com/real-madrid-noticias/mbappe-vinicius-5-jugadores-madrid-han-marcado-asistido-en-mismo-partido-con-mourinho_348063_102.html','2026-12-16 18h (3 h)','choisie',5,'De Mbappé a Vinicius: 5 jugadores del Madrid han marcado y asistido en un mismo partido con Mourinho');
 INSERT INTO "plan_opinions" VALUES(531,'https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','2026-12-16 20h (2 h)','choisie',6,'Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos');
+INSERT INTO "plan_opinions" VALUES(532,'https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','2026-12-17 06h (2 h)','choisie',6,'Endrick, "un problema enquistado" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -51470,6 +51481,25 @@ INSERT INTO "posts" VALUES(1715,'🔄 ميركاتو | إل إسبانيول | �
 ميلان يضغط لضمه في يناير، والحديث عن مبلغ قد يقارب 70 مليون يورو.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-17T04:11:12','buffer:6b2360e44de1011d29f6db60','2026-12-17T04:11:18');
+INSERT INTO "posts" VALUES(1716,'🔥 نقاش | كادينا سير | هل يضرّ وكيلُ إندريك موكّله؟
+
+«إل ساندرين» في «إل لارغيرو» يناقش حاضر المهاجم البرازيلي ومستقبله بعد رسالة مورينيو الحادة إلى محيطه.
+
+ريال مدريد يواجه ريال أفيلا في دور الـ32 من الكأس وعليه التأهل، وإلا فالفضيحة تنتظره في موسم بدأ يتعقّد في الليغا. والكأس أقصر طريق إلى اللقب: أربع مباريات تفصله عن النهائي.
+
+مبابي سيستريح، ومورينيو يرى في إندريك أفضل بديل للفرنسي. لكن تصريحات وكيله لا تساعده، فمحيطه يطالب بدقائق أكثر بأكثر من وسيلة.
+
+وهذا ما أزعج مورينيو، فردّ في المؤتمر الصحفي: «لو منحوه الطمأنينة النفسية ربما لعب أكثر … ريال مدريد يستطيع أن يسخر من الجميع ولا تعجبني الوجوه العابسة».
+
+ومع قلة دقائق اللاعب يرفض مورينيو رحيله. النادي يرى أن الفريق افتقد لاعبًا مثل إندريك الموسم الماضي، ولذلك لا يريد السماح له بالمغادرة في الميركاتو الشتوي.
+
+تشازاري، صحفي كادينا سير في إشبيلية، هو الوحيد الذي رأى في الأمر جانبًا إيجابيًا: «لست متأكدًا أن هذا يضرّ إندريك كثيرًا. في النهاية من لا يبكِ لا يرضع. ربما يفتح مورينيو عينيه على هذا اللاعب من الآن. وربما يتركونه يرحل ليلعب 40 مباراة. اللاعب يريد الرحيل، وبقاؤه على الدكة لا يفيد».
+
+هيرايث وغابيلوندو ودي فيغا لا يشاركونه الرأي. غابيلوندو، الصحفي في «آس»، يعدّها مشكلة مستعصية لأن إندريك مرّ بالموقف نفسه الموسم الماضي حين طلب الرحيل إلى ليون: «لم يتحلَّ بالصبر ولم يعرف كيف يكون بديلًا في ريال مدريد».
+
+أما دي فيغا فيقول: «لو كنت إندريك لطلبت من وكيلي أن يصمت، لأنك تضرّني».
+
+ما رأيكم؟ 👇',NULL,'file','2026-12-17T05:01:31','12740731','2026-12-17T05:01:36');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51971,6 +52001,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T00:40:52',0.1,1797469200,0.6,17976
 INSERT INTO "quota_claude" VALUES('2026-12-17T00:40:58',0.11,1797469200,0.6,1797688800,4.66517000000000042e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T04:10:44',0.0,1797498600,0.6,1797688800,0.0545238);
 INSERT INTO "quota_claude" VALUES('2026-12-17T04:11:12',0.01,1797498600,0.6,1797688800,1.26931799999999983e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-17T05:01:31',0.04,1797498600,0.6,1797688800,0.0953657);
+INSERT INTO "quota_claude" VALUES('2026-12-17T05:01:39',0.05,1797498600,0.6,1797688800,0.0109438);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
