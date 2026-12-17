@@ -399,7 +399,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
 INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',8,126115,1217);
 INSERT INTO "appels_claude" VALUES('2026-12-17T20','sonnet',1,18157,150);
 INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',6,124535,5107);
-INSERT INTO "appels_claude" VALUES('2026-12-17T22','sonnet',8,184285,34952);
+INSERT INTO "appels_claude" VALUES('2026-12-17T22','sonnet',11,235195,45311);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -441,11 +441,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',80,160,430507,870735,20019,3.72650069999999944e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',47,94,553763,602461,205965,4.52505829999999864e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',81,162,436085,883984,20597,3.78583849999999966e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',48,96,566580,617606,215737,4.68464399999999869e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',7,14,8710,18324,63,0.074825);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17867,6 +17867,25 @@ INSERT INTO "articles" VALUES(1763,'2026-12-17T22:22:24','actus','إندريك �
 قبل تصريح اللاعب، أثنى مورينيو كثيرًا عليه في المؤتمر الصحفي بعد المباراة. قال المدرب إن أداء إندريك في تلك الليلة يعني له الكثير لأنه بذل جهدًا كبيرًا من الدقيقة الأولى حتى النهاية، وسعى إلى صناعة الخطورة في الهجوم وساهم كذلك في الدفاع، مضيفًا أنه سعيد جدًا به.
 
 وسبق للمدرب البرتغالي أن قال أكثر من مرة إنه يحب اللاعب ويعتمد عليه في التشكيلة. لكنه لا ينجح في منحه دقائق كافية: فابن العشرين عامًا لم يبدأ أساسيًا هذا الموسم إلا في مباراتين، بما فيها مباراة أفيلا.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/17/endrick-avisa-que-quer-deixar-o-real-madrid.ghtml','Endrick avisa que quer deixar o Real Madrid','info','["endrick", "mourinho"]','','','','إندريك أبلغ برغبته في مغادرة ريال مدريد في مقابلة بعد مباراة أفيلا في كأس الملك','[]','{"fr": "Endrick dit vouloir quitter le Real Madrid après le match d''Ávila", "en": "Endrick says he wants to leave Real Madrid after the Ávila game", "resume_fr": "Selon ge.globo, Endrick a fait savoir qu''il voulait quitter le Real Madrid dans une interview après le match de Coupe du Roi à Ávila. Mourinho l''avait félicité pour son investissement. L''attaquant de 20 ans n''a débuté que deux matches cette saison.", "resume_en": "According to ge.globo, Endrick said in an interview after the Copa del Rey game at Ávila that he wants to leave Real Madrid. Mourinho had praised his effort. The 20-year-old has started only two games this season."}','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/17/None','[]');
+INSERT INTO "articles" VALUES(1764,'2026-12-17T22:17:10','actus','«مباراة إندريك جادة»: مورينيو يشرح معنى «التأثير» بعد أفيلا','بعد تأهل ريال مدريد إلى دور الـ16 من الكأس، تحدث مورينيو عن إندريك وفينيسيوس وعن الصغار الذين يحلمون بمواجهة الكبار. وقال إن التأثير لا يعني تسجيل هدف أو هدفين فقط.','تحدث مورينيو إلى الصحافة بعد تأهل ريال مدريد إلى دور الـ16 من كأس الملك على حساب ريال أفيلا. وهذه تصريحاته كما نقلتها «ماركا».
+
+عن تقييم المباراة ومباراة إندريك
+مورينيو: «طلبت منهم أن يقدموا مباراة جادة وأن يحترموا الخصم. من الواضح أن هناك ظروفًا تحيط بمباراة كهذه، لكنهم قدموا مباراة جادة. مباراة إندريك جادة وفيها عمل كثير، ولها عندي معنى مهم. الفتى موهوب جدًا، وقد رأيناه في الدقيقة 80 وما بعدها يعمل دفاعيًا من أجل الفريق. أحيانًا نقول إن التأثير هو تسجيل هدف أو هدفين، أما بالنسبة لي فالتأثير هو هذا أيضًا.»
+
+عن حجم ما يكسبه ريال مدريد أو يخسره في مباريات كهذه
+مورينيو: «هي مباريات معقدة. خروج عشرة أندية من الدرجة الأولى أمر دال جدًا. هذا فريق من سيغوندا فيديراسيون يلعب وينافس ولديه تنظيم. كان بإمكانه تسجيل الهدف الأول في الدقيقة الأولى، وبعد التقدم 3-1 آمن بالمعجزة. هذه أشياء رائعة في الكأس. احترامي لهم هو أنني جئت إلى هنا بهذا الفريق. لا أظنهم كانوا سيسعدون لو جئنا بفريق آخر. سعادتهم أن يقيسوا أنفسهم ويتنافسوا ويلعبوا أمام فريق كله من كبار اللاعبين. ولاعبيّ أدّوا واجبهم، فلعبوا باحترام للكأس وللخصم ولريال مدريد.»
+
+عن مباراة فينيسيوس بوصفه قائدًا
+مورينيو: «مباراة جادة، وهذا ما طلبته من الجميع، وخصوصًا من القائد. عمل بجد. هذه مباريات يكون فيها الحافز كله عند الخصم، وهو هنا أفيلا. الحافز عند هؤلاء المدافعين أن يقيسوا أنفسهم بلاعبين مثل فينيسيوس. أدى فينيسيوس عمله، وعمل جيدًا من أجل الفريق، وسجل هدفه، ثم يرتاح طبعًا، فهناك مباراة أخرى يوم الأحد.»
+
+عن سبب عدم إراحة فينيسيوس
+مورينيو: «حين ننظر إلى الدقائق التي لعبها، مع تراكم المباريات، والإيقاف بسبب البطاقة الحمراء الذي لم يستطع فيه المشاركة، ومباراة أبقيته أنا فيها على دكة البدلاء، فلا يمكن مقارنة حمله البدني ودقائقه بمن بقوا في مدريد. لذلك أفادته هذه المباراة كثيرًا ليتنافس ويضيف.»
+
+عن الحافز وحالة الملعب ورسالة الاستراحة
+مورينيو: «ما قلته لهم هو في الأساس ما قلته أمس في المؤتمر الصحفي. أتفهم أن يكون الحافز أقل قليلًا، وأتفهم حتى قدرًا من الخوف من ملعب كان يُظن أنه أسوأ مما كان عليه فعلًا. العشب لم يكن فظيعًا. لكن الخوف من البرد، أنا نفسي كنت أخشى إصابة محتملة في مباراة كهذه. في النهاية كانوا منضبطين، وتنافسوا بشكل صحيح، وكان الحكم هادئًا ويدير المباراة جيدًا. أما لاعبوني فقلت لهم: العبوا من أجل الفوز. في الاستراحة قلت لهم إن الخصم ما زال يعتقد أن الأمر ممكن، وإنه لا يجوز أن نترك المباراة تجرجر إلى النهاية، حيث يمكن لخطأ أو لكرة على الجناح أو لكرة ثابتة أن تعقّد كل شيء. كان علينا أن ندخل بقوة وجدية وننهي المباراة بسرعة. وقد فعلوا ذلك: بلا إصابات ولا مشاكل. كل شيء على ما يرام.»
+
+عن نظام الكأس: هل تفضل القرعة بالمصنفين أم القرعة المفتوحة؟
+مورينيو: «بصراحة لا أعرف. لا أعرف ماذا تفضل الأندية الصغيرة. ربما تفضل ألا تلتقي ببعضها، حتى لو سمح لها ذلك بالذهاب أبعد في المسابقة. وربما تفضل أن تعيش ليالي كهذه. من ناحية المنافسة الخالصة، كانت القرعة المفتوحة تمامًا أفضل بالطبع، فقد يأتيك من الجولة الأولى برشلونة - ريال مدريد أو بيتيس - ريال مدريد، فيخرج ناديان كبيران. لكن ربما هم يريدون هذا. بالنسبة لهم، الأمل ربما هو هذا. لا أعرف كيف أجيب بالضبط. ما أستطيع قوله إنني أحترم الكأس دائمًا، وأحترم الأندية الأصغر دائمًا: أحترم النتيجة، وأحترم أيضًا أن أعطيهم ما يريدونه. هم يريدون اللعب. لم أحضر فالفيردي ولم أترك أردا غولر على دكة البدلاء صدفة، لكنهم يريدون اللعب أمام فينيسيوس، ويريدون اللعب أمام برناردو، ويريدون اللعب أمام روديغر. هذه هي أمنية الكأس. وعشرة أندية خارج المسابقة... هذه هي القصة التي كتبها الصغار. قصة عظيمة. عشرة خارج المسابقة.»','','','Marca','es','https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','conference','["mourinho", "endrick", "vinicius"]','','','','مورينيو يؤكد أن التأثير ليس تسجيل هدف أو هدفين فقط، ويشيد بعمل إندريك الدفاعي أمام أفيلا','[]','{"fr": "Mourinho après Ávila : «Le match d''Endrick est sérieux, pour moi l''impact, c''est aussi ça»", "en": "Mourinho after Ávila: «Endrick''s game was serious, impact is also this»", "conf_fr": "▪️ Endrick : «Le match d''Endrick est sérieux et plein de travail, il a un sens important pour moi. On l''a vu à la 80e minute et après travailler défensivement pour l''équipe. L''impact, pour moi, c''est aussi ça.»\n▪️ Vinicius capitaine : «Un match sérieux, ce que j''ai demandé à tous, surtout à un capitaine. Il a fait son travail, a marqué, puis il se repose : il y a un autre match dimanche.»\n▪️ Pourquoi pas de repos pour Vinicius : «Avec l''accumulation de matches, la suspension pour carton rouge, on ne peut pas comparer sa charge à celle de ceux restés à Madrid.»\n▪️ Enjeu de ces matches : «Dix équipes de Première sont éliminées. Un équipe de Segunda Federación a cru au miracle. Leur bonheur est de se mesurer à une équipe de grands joueurs.»\n▪️ Mi-temps : «Il fallait entrer fort, sérieux et fermer le match vite. Sans blessures, sans problèmes.»\n▪️ Format de la Coupe : «J''ai toujours du respect pour la Coupe et les petits. Ils veulent jouer contre Vinicius, Bernardo, Rüdiger. C''est l''espoir de la Coupe.»", "conf_en": "▪️ Endrick: «Endrick''s game is serious and full of work, it has an important meaning for me. We saw him from the 80th minute on working defensively for the team. For me impact is also this.»\n▪️ Vinicius as captain: «A serious game, what I asked of everyone, especially a captain. He did his job, scored, and now he rests: there is another match on Sunday.»\n▪️ Why Vinicius did not rest: «With the accumulation of matches and the red-card suspension, his workload cannot be compared with those who stayed in Madrid.»\n▪️ What is at stake: «Ten top-flight teams are out. A Segunda Federación side believed in the miracle. Their happiness is to measure themselves against a team of great players.»\n▪️ Half-time: «We had to start strong, serious, and close the game quickly. No injuries, no problems.»\n▪️ Cup format: «I always respect the Cup and the smaller clubs. They want to play against Vinicius, Bernardo, Rüdiger. That is the hope of the Cup.»", "resume_fr": "Après la qualification du Real Madrid en huitièmes de la Coupe du Roi face au Real Ávila, Mourinho a salué un match sérieux. Il a défendu le travail défensif d''Endrick, expliqué pourquoi Vinicius a joué et dit respecter la Coupe et les petits clubs.", "resume_en": "After Real Madrid''s Copa del Rey qualification for the last 16 against Real Ávila, Mourinho praised a serious performance. He defended Endrick''s defensive work, explained why Vinicius played and said he respects the Cup and the smaller clubs."}','','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html','2026-12-17T19:46:01','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html", "titre": "El uno a uno del Real Madrid frente al Ávila: comentarios y valoraciones", "resume": "Mourinho revoluciona el once para la Copa pero mantiene a Vinicius  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html", "auteur": "PABLO POLO", "texte_flux": "Mourinho revoluciona el once para la Copa pero mantiene a Vinicius  Leer", "rubriques": ["Real Madrid"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/17/17975363732900.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-17T19:39:42", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-real-avila-real-madrid-notas-partido_348126_102.html','2026-12-17T22:01:03','{"cle": "https://defensacentral.com/real-madrid-noticias/por-real-avila-real-madrid-notas-partido_348126_102.html", "titre": "Uno por uno del Real Ávila - Real Madrid: notas del partido", "resume": "El conjunto merengue se estrena en la Copa repleto de suplentes y cumpliendo sin brillo ante un rival de Primera RFEF", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-real-avila-real-madrid-notas-partido_348126_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués se dejó un grueso de los titulares indiscutibles en la capital y apostó por hasta nueve cambios en el once titular, dejando solamente a Álvaro Carreras y Vinicius Junior con respecto al encuentro liguero anterior con Osasuna. Apostó por Aurelién Tchouaméni de central al inicio, pero lo sustituyó después por Antonio Rüdiger. Sorprendió, como contra el Inter de Milán en Champions, al decantarse por una banda derecha conformada por Denzel Dumfries y Trent Alexander-Arnold, que se desempeñó por delante de pivote. Hizo debutar a dos canteranos. Lunin: 7 El meta volvió a ser titular después de su partidazo en el Clásico contra el Barça. Intervino más de la cuenta y siempre con acierto. Dumfries: 6,5 El holandés fue de más a menos. Marcó el primer gol del encuentro, rematando tras un gran pase de Brahim Díaz, pero se desfondó con el paso del tiempo. Fue sustituido al final del duelo. Tchouaméni: 6 El ''14'' volvió a ser retrasado posicionalmente, pasando a formar el eje de la zaga junto a Éder Militao. Cumplió correctamente y fue contundente al corte, intentando dar salida al Madrid con el balón desde atrás. Fue cambiado al inicio del segundo tiempo por Rüdiger, con el que se contaba de inicio. Militao: 6,5 El brasileño, después de sus graves lesiones, necesita minutos y asentarse poco a poco en el equipo, algo que sabe muy bien Mourinho. Destacó a la hora de sacar la bola jugada y, además, en el plano ofensivo, tuvo varios cabezazos que pudieron acabar siendo goles del Madrid. Carreras: 6,5 El gallego hizo de Marc Cucurella en el costado izquierdo, sin tener demasiadas dificultades ante un Ávila guerrero que combatió como pudo. Muy bien y seguro con los pies. Dio un gran pase a Vinicius para marcar el tercero. Fue sustituido en el tramo final del choque. Thiago: 7 Primera titularidad para el canterano, que el curso pasado se convirtió casi en un intocable para Álvaro Arbeloa. Se convirtió en uno de los ejes del Madrid con el balón, si bien con dificultades porque el Ávila inentó siempre cerrar espacio. Sin el cuero, que es donde sobresale, volvió a dejar claro que es un jugador de primer nivel. Fue sustituido en el 65''. Trent: 6,5 El inglés se ubicó en el centro del campo, formando el doble pivote con Thiago. Estuvo más cómodo que cuando jugó por delante de Dumfries en Champions. Se atrevió incluso a golpear al balón desde fuera del área, pero el disparo se fue lejano de la meta de Cortés. Endrick: 6,5 El ''9'' se desempeñó como extremo derecho, aunque con libertad de movimientos. Se convirtió en protagonista en la previa luego de que su agente pidiera más minutos para el futbolista, que realizó un gran esfuerzo físico, pero sin mucha disciplina táctica. Brahim: 7 El internacional marroquí, con pocos minutos en el curso, es muy valorado por Mourinho, que intentó explotarlo como falso enganche en un once muy ofensivo. Asistió a Dumfries para romper el luminoso del Adolfo Suárez y se atrevió a fabricarse sus propias jugadas en zona peligrosa. Vinicius: 6,5 El extremo fue de los pocos que se salvó de la ''revolución'' en la alineación. Quizá Mourinho busca darle mimo, sobre todo después del golazo que anotó contra Osasuna. En un duelo sin más, el ''7'' tuvo un perfil voluntarioso, al igual que desde el inicio de la temporada, pero continúa lejos de su mejor versión. Pese a todo, marcó el gol de la sentencia total, el 0-3. Fue sustituido en el tramo final del choque. Espí: 7 En ausencia de Kylian Mbappé, el valenciano fue el referente ofensivo del equipo, avalado por una increíble media goleadora (acumula cinco tantos en 112 minutos). Muy activo durante todo el choque, acabó ''mojando'' tras un pase en largo desde la banda de Endrick que remató con la pierna derecha. Rüdiger: 6 Entró en el 45'' por Tchouaméni. Bernardo: 6 Entró en el 65'' por Thiago. Ángel Carvajal: 5,5 Entró en el 76'' por Vinicius. El canterano debutó con el primer equipo. Mendy: 5,5 Entró en el 76'' por Carreras. Naasei: Entró en el 85'' por Dumfries. Debutó con los ''mayores''.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/18/57/7/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-17T21:57:43", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -20400,6 +20419,14 @@ INSERT INTO "decisions" VALUES(2392,'2026-12-17T22:31:05','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2393,'2026-12-17T22:31:05','POST_MATCH_24H','https://as.com/futbol/aprobados-y-suspensos-del-real-madrid-en-avila-gelido-vinicius-espi-factura-f202612-n/','AS','Aprobados y suspensos del Real Madrid en Ávila: gélido Vinicius, Espí factura','notes',1,1,2,2,1,2,'IGNORE','notes sans chiffre sur 10','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2394,'2026-12-17T22:31:05','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/17/endrick-avisa-que-quer-deixar-o-real-madrid.ghtml','ge.globo','Endrick avisa que quer deixar o Real Madrid','info',3,3,3,3,1,3,'PUBLISH','information (importance 3, intérêt 3)','garde',8,NULL,NULL);
 INSERT INTO "decisions" VALUES(2395,'2026-12-17T22:31:05','POST_MATCH_24H','https://as.com/futbol/videos/resumen-y-goles-del-avila-vs-real-madrid-dieciseisavos-de-final-copa-del-rey-24-25-f202612-v/','AS','Resumen y goles del Ávila vs Real Madrid, dieciseisavos de final Copa del Rey 24-25',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2396,'2026-12-17T22:40:51','POST_MATCH_24H','https://www.lagalerna.com/las-notas-del-real-avila-real-madrid/','La Galerna','Las notas del Real Ávila - Real Madrid','notes',1,1,2,1,1,3,'IGNORE','notes sans chiffre sur 10','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2397,'2026-12-17T22:40:51','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/17/mourinho-partido-endrick-serio-trabajo-mi-significado-importante.html','Marca','Mourinho: "El partido de Endrick es serio y de mucho trabajo, para mí tiene un significado importante"','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : fusionné avec 2','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2398,'2026-12-17T22:40:51','POST_MATCH_24H','https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#rueda-de-prensa','Marca','Rueda de prensa de Mourinho, tras el partido','conference',2,1,2,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2399,'2026-12-17T22:40:51','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/17/endrick-suelta-bomba-quiero-salir.html','Marca','Endrick suelta la bomba: "Quiero salir"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2400,'2026-12-17T22:40:51','POST_MATCH_24H','https://www.footmercato.net/a208220396480298873-je-veux-quitter-le-real-madrid-endrick-lache-une-bombe-sur-son-avenir','Foot Mercato','« Je veux quitter le Real Madrid » : Endrick lâche une bombe sur son avenir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2401,'2026-12-17T22:40:51','POST_MATCH_24H','https://as.com/futbol/videos/endrick-quiero-salir-f202612-v/','AS','Endrick: “Quiero salir”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2402,'2026-12-17T22:40:51','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/endrick-pide-salir-del-real-madrid-yo-quiero-salir-tener-minutos-y-jugar-cadena-ser/','Cadena SER','Endrick responde al aviso de Mourinho: "Quiero salir, tener minutos y poder jugar"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2403,'2026-12-17T22:40:51','POST_MATCH_24H','https://cadenaser.com/comunitat-valenciana/2026/12/17/el-valencia-basket-no-puede-competir-contra-un-arbitraje-euroliga-para-ganar-al-real-madrid-107-101-radio-valencia/','Cadena SER','El Valencia Basket no puede competir contra un arbitraje Euroliga para ganar al Real Madrid (107-101)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -20812,6 +20839,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-17T15:15:53');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T16:01:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T17:01:55');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T22:02:13');
+INSERT INTO "heures_opinions" VALUES('2026-12-17T22:42:19');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -22104,6 +22132,9 @@ INSERT INTO "liens_x" VALUES('buffer:6b240d224185d867b42f13d5','https://twitter.
 INSERT INTO "liens_x" VALUES('12756850','https://x.com/ElMadridistAlaa/status/2133609425319641371','2026-12-17T17:05:02.559Z');
 INSERT INTO "liens_x" VALUES('buffer:6b242f1be9232525cb502ce1','https://twitter.com/ElMadridistAlaa/status/2133636126434853313','2026-12-17T18:51:09');
 INSERT INTO "liens_x" VALUES('12762878','https://x.com/ElMadridistAlaa/status/2133684921868935447','2026-12-17T22:05:02.343Z');
+INSERT INTO "liens_x" VALUES('buffer:6b2465364487d8c96905b0a4','https://twitter.com/ElMadridistAlaa/status/2133694220565123489','2026-12-17T22:42:00');
+INSERT INTO "liens_x" VALUES('buffer:6b2465481944729d88906905','https://twitter.com/ElMadridistAlaa/status/2133694296461054271','2026-12-17T22:42:17');
+INSERT INTO "liens_x" VALUES('12763456','https://x.com/ElMadridistAlaa/status/2133694299800047991','2026-12-17T22:42:18.242Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -23280,6 +23311,7 @@ INSERT INTO "page_facebook" VALUES(1759,'2026-12-17T22:23:03','sans : conférenc
 INSERT INTO "page_facebook" VALUES(1760,'2026-12-17T22:23:08','1443899325477551_122124221865544862');
 INSERT INTO "page_facebook" VALUES(1761,'2026-12-17T22:23:23','1443899325477551_122124221997544862');
 INSERT INTO "page_facebook" VALUES(1763,'2026-12-17T22:32:01','1443899325477551_122124224049544862');
+INSERT INTO "page_facebook" VALUES(1764,'2026-12-17T22:42:24','sans : conférence publiée depuis le site du club');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -52592,7 +52624,7 @@ INSERT INTO "posts" VALUES(1760,'📊 رقم | فوت ميركاتو | إسبي 
 
 ومن بين لاعبي الدرجة الأولى الذين أحرزوا خمسة أهداف رسمية على الأقل في موسم واحد، لم يسجّل أحد بهذه الوتيرة في تاريخ الكرة الإسبانية.
 
-#إسبي #ريال_مدريد',NULL,'a_envoyer','2026-12-17T22:23:03',NULL,NULL);
+#إسبي #ريال_مدريد',NULL,'immédiat','2026-12-17T22:23:03','buffer:6b2465364487d8c96905b0a4','2026-12-17T22:42:00');
 INSERT INTO "posts" VALUES(1761,'📊 رقم | ديفينسا سنترال | 69% استحواذ و572 تمريرة في أفيلا
 
 سيطر ريال مدريد على الأرقام، رغم أن النتيجة بدت متقاربة (3-1).
@@ -52605,7 +52637,7 @@ INSERT INTO "posts" VALUES(1761,'📊 رقم | ديفينسا سنترال | 69%
 
 وكان أفيلا الأكثر ارتكابًا للأخطاء (11 مقابل 6)، ولم تُستخدم تقنية الفيديو في هذا الدور.
 
-#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'a_envoyer','2026-12-17T22:23:03',NULL,NULL);
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-17T22:23:03','regroupé','2026-12-17T22:42:00');
 INSERT INTO "posts" VALUES(1762,'🧠 قراءة | لويس نييتو - آس | «لا مزاح»: ريال مدريد يعبر أفيلا بلا بريق
 
 فوز 3-1 بتشكيلة احتياطية لم تتعب ولم تُمتع. نييتو يرى أن الفريق أدى المطلوب فقط.
@@ -52626,7 +52658,7 @@ INSERT INTO "posts" VALUES(1762,'🧠 قراءة | لويس نييتو - آس | 
 
 بعد ذلك انفتح دفاع أفيلا وسجل فينيسيوس، واحتفل مع أطفال المدرجات. ويراه نييتو لاعبًا أقل انفعالًا.
 
-#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'a_envoyer','2026-12-17T22:31:52',NULL,NULL);
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'file','2026-12-17T22:31:52','12763458','2026-12-17T22:42:24');
 INSERT INTO "posts" VALUES(1763,'🔄 ميركاتو | غلوبو إسبورتي | إندريك يعلن رغبته في مغادرة ريال مدريد
 
 قال المهاجم البرازيلي ذلك في مقابلة بعد مباراة ريال أفيلا في كأس الملك. كان أساسيًا وقدّم تمريرة حاسمة.
@@ -52635,7 +52667,27 @@ INSERT INTO "posts" VALUES(1763,'🔄 ميركاتو | غلوبو إسبورتي
 
 قال المدرب أكثر من مرة إنه يحب اللاعب ويعتمد عليه، لكنه لا يمنحه دقائق كافية. ابن العشرين عامًا لم يبدأ أساسيًا هذا الموسم إلا في مباراتين، بما فيهما مباراة أفيلا.
 
-#إندريك #ريال_مدريد',NULL,'a_envoyer','2026-12-17T22:31:52',NULL,NULL);
+#إندريك #ريال_مدريد',NULL,'immédiat','2026-12-17T22:31:52','12763456','2026-12-17T22:42:16');
+INSERT INTO "posts" VALUES(1764,'🎙️ مؤتمر مورينيو | أبرز التصريحات: «أحترم الكأس دائمًا، وأحترم الأندية الأصغر دائمًا»
+
+بعد تأهل ريال مدريد إلى دور الـ16 من كأس الملك على حساب ريال أفيلا، تحدث مورينيو عن إندريك وفينيسيوس وعن الأندية الصغيرة.
+
+عن تقييم المباراة ومباراة إندريك:
+«طلبت منهم أن يقدموا مباراة جادة وأن يحترموا الخصم. مباراة إندريك جادة وفيها عمل كثير، ولها عندي معنى مهم. الفتى موهوب جدًا، وقد رأيناه في الدقيقة 80 وما بعدها يعمل دفاعيًا من أجل الفريق. أحيانًا نقول إن التأثير هو تسجيل هدف أو هدفين، أما بالنسبة لي فالتأثير هو هذا أيضًا»
+
+عن مباراة فينيسيوس بوصفه قائدًا:
+«مباراة جادة، وهذا ما طلبته من الجميع، وخصوصًا من القائد. عمل بجد. هذه مباريات يكون فيها الحافز كله عند الخصم. أدى فينيسيوس عمله، وسجل هدفه، ثم يرتاح طبعًا، فهناك مباراة أخرى يوم الأحد»
+
+عن سبب عدم إراحة فينيسيوس:
+«مع تراكم المباريات، والإيقاف بسبب البطاقة الحمراء، ومباراة أبقيته أنا فيها على الدكة، لا يمكن مقارنة حمله البدني ودقائقه بمن بقوا في مدريد. لذلك أفادته هذه المباراة كثيرًا ليتنافس ويضيف»
+
+عن حجم ما يكسبه ريال مدريد أو يخسره في مباريات كهذه:
+«خروج عشرة أندية من الدرجة الأولى أمر دال جدًا. هذا فريق من سيغوندا فيديراسيون يلعب وينافس ولديه تنظيم. كان بإمكانه تسجيل الهدف الأول في الدقيقة الأولى، وبعد 3-1 آمن بالمعجزة. سعادتهم أن يقيسوا أنفسهم ويلعبوا أمام فريق كله من كبار اللاعبين»
+
+عن نظام الكأس: هل تفضل القرعة بالمصنفين أم القرعة المفتوحة؟
+«لا أعرف ماذا تفضل الأندية الصغيرة. ربما تفضل أن تعيش ليالي كهذه. أحترم الكأس دائمًا، وأحترم الأندية الأصغر دائمًا. هم يريدون اللعب أمام فينيسيوس، ويريدون اللعب أمام برناردو، ويريدون اللعب أمام روديغر. هذه هي أمنية الكأس. وعشرة أندية خارج المسابقة... هذه هي القصة التي كتبها الصغار»
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-17T22:41:57','buffer:6b2465481944729d88906905','2026-12-17T22:42:17');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -53266,10 +53318,14 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T22:21:18',0.19,1797552600,0.68,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T22:23:03',0.19,1797552600,0.68,1797688800,2.17533700000000024e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T22:31:05',0.23,1797552600,0.68,1797688800,0.0595218);
 INSERT INTO "quota_claude" VALUES('2026-12-17T22:31:52',0.24,1797552600,0.68,1797688800,0.1259257);
+INSERT INTO "quota_claude" VALUES('2026-12-17T22:40:51',0.26,1797552600,0.68,1797688800,0.0593378);
+INSERT INTO "quota_claude" VALUES('2026-12-17T22:41:57',0.26,1797552600,0.68,1797688800,0.1595857);
+INSERT INTO "quota_claude" VALUES('2026-12-17T22:42:19',0.28,1797552600,0.68,1797688800,1.1320199999999999e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
 INSERT INTO "relais_buffer" VALUES('2026-12-15T17:06:55','nouvelle','Buffer : publication en erreur');
+INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-lider-en-la-catedral-f202612-n/','2026-12-06T21:01:13',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mbappe-esta-en-el-aire-f202612-n/','2026-12-07T02:01:17',1);
@@ -58008,4 +58064,12 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/orellana-cid-en-el-real-avil
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/1-3-el-madrid-se-toma-la-copa-en-serio/','1-3: El Madrid se toma la Copa en serio','2026-12-17T22:31:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-avila-vs-real-madrid-dieciseisavos-de-final-copa-del-rey-24-25-f202612-v/','Resumen y goles del Ávila vs Real Madrid, dieciseisavos de final Copa del Rey 24-25','2026-12-17T22:31:05');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/17/endrick-avisa-que-quer-deixar-o-real-madrid.ghtml','Endrick avisa que quer deixar o Real Madrid','2026-12-17T22:31:52');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/las-notas-del-real-avila-real-madrid/','Las notas del Real Ávila - Real Madrid','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/endrick-suelta-bomba-quiero-salir.html','Endrick suelta la bomba: "Quiero salir"','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a208220396480298873-je-veux-quitter-le-real-madrid-endrick-lache-une-bombe-sur-son-avenir','« Je veux quitter le Real Madrid » : Endrick lâche une bombe sur son avenir','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/endrick-quiero-salir-f202612-v/','Endrick: “Quiero salir”','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/endrick-pide-salir-del-real-madrid-yo-quiero-salir-tener-minutos-y-jugar-cadena-ser/','Endrick responde al aviso de Mourinho: "Quiero salir, tener minutos y poder jugar"','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/17/el-valencia-basket-no-puede-competir-contra-un-arbitraje-euroliga-para-ganar-al-real-madrid-107-101-radio-valencia/','El Valencia Basket no puede competir contra un arbitraje Euroliga para ganar al Real Madrid (107-101)','2026-12-17T22:40:51');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/mourinho-partido-endrick-serio-trabajo-mi-significado-importante.html','Mourinho: "El partido de Endrick es serio y de mucho trabajo, para mí tiene un significado importante"','2026-12-17T22:41:57');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-del-rey/real-avila-r-madrid/2026/12/17/01_0105_20261217_7101_186-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','2026-12-17T22:41:57');
 COMMIT;
