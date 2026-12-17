@@ -383,7 +383,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
 INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',7,121685,11051);
 INSERT INTO "appels_claude" VALUES('2026-12-17T04','sonnet',2,37009,3856);
 INSERT INTO "appels_claude" VALUES('2026-12-17T05','sonnet',6,99867,15027);
-INSERT INTO "appels_claude" VALUES('2026-12-17T06','sonnet',2,37405,3557);
+INSERT INTO "appels_claude" VALUES('2026-12-17T06','sonnet',4,74497,4134);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -425,8 +425,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',7,14,33292,66223,1765,0.2858992);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',8,16,78218,103617,31024,7.32561799999999929e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',8,16,38731,75294,2195,0.3270311);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',9,18,91035,113378,31171,7.74361499999999924e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',1,2,658,2496,89,0.0109438);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -19999,6 +19999,7 @@ INSERT INTO "decisions" VALUES(2276,'2026-12-17T05:20:51','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2277,'2026-12-17T06:00:52','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/ruben-dias-gusta-mourinho-real-madrid-podria-intentar-su-fichaje-si-city-es-sancionado_348086_102.html','Defensa Central','Rúben Dias gusta a Mourinho y el Real Madrid podría intentar su fichaje si el City es sancionado','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2278,'2026-12-17T06:00:52','PRE_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-valencia-basket-son-equipos-mas-puntos-meten-en-euroliga-946-media-blancos-934-naranjas_348080_102.html','Defensa Central','Real Madrid y Valencia Basket son los equipos que más puntos meten en la Euroliga: 94,6 de media los blancos y 93,4 los naranjas',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2279,'2026-12-17T06:00:52','PRE_MATCH_24H','https://defensacentral.com/actualidad/posible-alineacion-madrid-contra-avila-lunin-thiago-pitarch-espi-seran-titulares_348087_102.html','Defensa Central','Posible alineación del Madrid contra el Ávila: Lunin, Thiago Pitarch y Espí serán titulares',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2280,'2026-12-17T06:10:52','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/barcelona-ve-brecha-para-contratar-haaland-e-acompanha-futuro-do-city.ghtml','ge.globo','Barcelona vê brecha para contratar Haaland e acompanha futuro do Manchester City','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : Barcelone et Haaland, autre club sans lien avec le Real Madrid','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -52070,6 +52071,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T05:20:51',0.06,1797498600,0.6,1797
 INSERT INTO "quota_claude" VALUES('2026-12-17T05:21:25',0.06,1797498600,0.6,1797688800,0.0885697);
 INSERT INTO "quota_claude" VALUES('2026-12-17T06:00:52',0.07,1797498600,0.6,1797688800,0.0377499);
 INSERT INTO "quota_claude" VALUES('2026-12-17T06:01:19',0.07,1797498600,0.6,1797688800,0.0762337);
+INSERT INTO "quota_claude" VALUES('2026-12-17T06:10:52',0.08,1797498600,0.6,1797688800,0.0411319);
+INSERT INTO "quota_claude" VALUES('2026-12-17T06:10:58',0.08,1797498600,0.61,1797688800,0.0417997);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56692,4 +56695,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/si
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-valencia-basket-son-equipos-mas-puntos-meten-en-euroliga-946-media-blancos-934-naranjas_348080_102.html','Real Madrid y Valencia Basket son los equipos que más puntos meten en la Euroliga: 94,6 de media los blancos y 93,4 los naranjas','2026-12-17T06:00:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/posible-alineacion-madrid-contra-avila-lunin-thiago-pitarch-espi-seran-titulares_348087_102.html','Posible alineación del Madrid contra el Ávila: Lunin, Thiago Pitarch y Espí serán titulares','2026-12-17T06:00:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ruben-dias-gusta-mourinho-real-madrid-podria-intentar-su-fichaje-si-city-es-sancionado_348086_102.html','Rúben Dias gusta a Mourinho y el Real Madrid podría intentar su fichaje si el City es sancionado','2026-12-17T06:01:19');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/barcelona-ve-brecha-para-contratar-haaland-e-acompanha-futuro-do-city.ghtml','Barcelona vê brecha para contratar Haaland e acompanha futuro do Manchester City','2026-12-17T06:10:58');
 COMMIT;
