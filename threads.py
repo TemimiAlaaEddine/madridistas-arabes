@@ -1106,8 +1106,10 @@ def vers_typefully(con, couvertures, dossier_couv):
     n, plafond, echec = 0, False, None
     import conference
     # conférence du Real : le direct est seul à publier ses réponses (décision 1 du 6 déc.) ; une réponse partie il y a moins
-    # de 20 min retient les autres nouvelles (pas au milieu de la conférence)
-    direct = conference.en_direct()
+    # de 20 min retient les autres nouvelles (pas au milieu de la conférence) ; dès le lancement du direct, pas à sa 1re réponse
+    # (17 déc. : opinion partie à 22 h 05, direct lancé à 21 h 56, 1re réponse à 22 h 04)
+    session = conference.session_recente()
+    direct = conference.en_direct() or bool(session and not session.get("fini"))
     retenir = opinions_retenues()
     quota_bas = quota_typefully_bas()
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons

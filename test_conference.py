@@ -156,6 +156,14 @@ try:
     c.ETAT.write_text(json.dumps([{"conference": "x", "debut": "2026-12-08T17:50:00", "vus": [f"{URL_MARCA}#link-1"],
                                    "directs": [URL_AS], "fini": True}]), encoding="utf-8")
     assert c.signaux(T0, page=vide, lire=lecteur(pages, h)) == []
+    # 16 déc. : entrée jamais vue mais plus vieille que la dernière session - 30 min : aucune session ne la lirait, pas de relance
+    c.ETAT.write_text(json.dumps([{"conference": "x", "debut": (T0 - timedelta(minutes=20)).isoformat(), "vus": [], "fini": True}]),
+                      encoding="utf-8")
+    vieille = {**pages, URL_MARCA: lambda now: page_marca([(1, T0 - timedelta(minutes=60), "Ya estamos en el Emirates")])}
+    assert c.signaux(T0, page=vide, lire=lecteur(vieille, h)) == [], "entrée d'avant la dernière session"
+    assert c.signaux(T0, page=vide, lire=lecteur(pages, h)) == ["direct écrit de conférence (Marca) : entrée nouvelle"]
+    c.ETAT.write_text(json.dumps([{"conference": "x", "debut": "2026-12-08T17:50:00", "vus": [f"{URL_MARCA}#link-1"],
+                                   "directs": [URL_AS], "fini": True}]), encoding="utf-8")
     pages2 = {**listes(marca=(URL_MERCATO,)), URL_MERCATO: lambda now: page_marca([(5, T0, "Fichajes")], "Mercado en directo", URL_MERCATO),
               URL_AS: lambda now: page_as([])}
     assert c.signaux(T0, page=vide, lire=lecteur(pages2, h)) == []

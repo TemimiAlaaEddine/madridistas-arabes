@@ -313,6 +313,9 @@ def signaux(utc=None, page=None, lire=None):
     recentes = [s for s in etat if utc - datetime.fromisoformat(s["debut"]) < timedelta(hours=24)]
     vus = {entree(v) for s in recentes for v in s.get("vus", [])}  # une coquille corrigée après coup ne relance pas un direct
     suivis = {u for s in recentes for u in s.get("directs", [])}
+    # même fenêtre que la session (lancement - FRAIS) : une entrée plus vieille, aucune session ne la lit ni ne la note vue
+    # (16 déc. : 6 entrées de 13 h 42-14 h 02 jamais notées, 6 relances vides jusqu'à 16 h 41)
+    depuis = max([utc - RECENTE] + [datetime.fromisoformat(s["debut"]) - FRAIS for s in recentes])
     raisons = []
     for journal, url in directs_conference(utc, lire):
         try:
@@ -323,7 +326,7 @@ def signaux(utc=None, page=None, lire=None):
             continue
         if journal == "Marca" and not page_de_conference(PAGES.get(url, "")):
             continue
-        if any(entree(i) not in vus and p >= utc - RECENTE for i, p, _ in morceaux):
+        if any(entree(i) not in vus and p >= depuis for i, p, _ in morceaux):
             raisons.append(f"direct écrit de conférence ({journal}) : entrée nouvelle")
     try:  # 12 déc. : relancé deux fois après la conférence par des articles qu'un direct n'aurait pas lus
         if flux_en_repli(phase, registre_de(etat, ident)) and any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
