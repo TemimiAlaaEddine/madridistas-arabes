@@ -380,7 +380,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',8,155020,15127);
 INSERT INTO "appels_claude" VALUES('2026-12-16T21','sonnet',3,43049,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',3,49290,102);
 INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
-INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',3,47413,3974);
+INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',5,84795,9897);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -422,8 +422,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',1,2,5439,8396,175,0.0358819);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',1,2,658,21486,3186,0.1178738);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',2,4,10878,17114,306,0.0726118);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',2,4,13475,31890,8978,0.2186955);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -17556,6 +17556,13 @@ INSERT INTO "articles" VALUES(1713,'2026-12-16T23:55:00','actus','«ولمَ ل�
 يلعب أفيلا في دوري «سيغوندا فيديراسيون» ويحتل المركز الثالث من القاع. وقد أقصى جيتافي في الدور السابق وبلغ الدور الثالث، حيث تدخل أندية السوبر كوب المنافسة. وكان الفريق قد ودّع الكأس في الدور الثاني في العامين الماضيين. وقال دومينغيز: «كنا نتمنى أن يوقعنا القرعة مع أحد فرق السوبر كوب».
 
 وطمأن مدير النادي جمهور ريال مدريد بشأن أرضية الملعب، مؤكدًا أنها ستكون في حالة ممتازة رغم البرد. وعن التحضيرات قال إنه لم ينم تقريبًا منذ نحو ثلاثة أسابيع بسبب التوتر، وإن الليلة لن تختلف. وأضاف أن النادي عقد أربعة اجتماعات أمنية لهذه المباراة، بينها اجتماع مع فريق الأمن في ريال مدريد، إضافة إلى اجتماع أخير قبل صافرة البداية.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','info','[]','','','','مدير ريال أفيلا يقول إن ناديه يحلم بإقصاء ريال مدريد من كأس الملك ويعد بالمحاولة','[]','{"fr": "Le directeur général du Real Ávila rêve d''éliminer le Real Madrid en Coupe : « Pourquoi pas ? »", "en": "Real Ávila''s general manager dreams of knocking Real Madrid out of the Cup: \"Why not?\"", "resume_fr": "Pablo Domínguez, directeur général du Real Ávila, a déclaré sur la Cadena SER que son club « rêve » d''éliminer le Real Madrid en seizièmes de la Coupe du Roi. Il n''a presque pas dormi depuis trois semaines, quatre réunions de sécurité ont eu lieu, et il assure que la pelouse sera en bon état malgré le froid.", "resume_en": "Pablo Domínguez, general manager of Real Ávila, told Cadena SER that his club \"dreams\" of eliminating Real Madrid in the Copa del Rey round of 32. He has barely slept in three weeks, four security meetings have been held, and he says the pitch will be in good condition despite the cold."}','https://cadenaser.com/resizer/v2/HGZREMWT2JGULAXCWLITVSU24E.jpg?auth=ec0d5d02ec0880240b5103194ba70d4dd4d2480cc070b74e512e1af1ba59dd68&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1714,'2026-12-17T00:02:01','actus','«سبق أن حدث كوركونازو»: جناح أفيلا يخاطب ريال مدريد','يعد أنطونيو مولينا بصبغ شعره بالأبيض إن أطاح فريقه بالملكي الليلة. وأمه المشجعة لبرشلونة طلبت منه فقط أن يستمتع بالمباراة.','قال أنطونيو مولينا، جناح ريال أفيلا، إن الكوركونازو سبق أن حدث ويمكن أن يتكرر، وإن هذه هي رسالة فريقه قبل مواجهة ريال مدريد الليلة في كأس الملك. جاء ذلك في حديث أجرته معه «آس»: «سبق أن حدث كوركونازو ويمكن أن يحدث مجددًا، هذه رسالتنا».
+
+وُلد مولينا في هويلفا عام 2003، ومرّ بفرق الشباب في ريكرياتيفو وإلتشي وبورغوس وخيتافي، قبل أن ينضم الصيف الماضي إلى ريال أفيلا قادمًا من أرنتيرو. وبدأ هدفا فريقه في هذه الكأس من قدميه، وسيكون الليلة سلاح أفيلا على الجهة اليمنى. يفكر منذ الأحد فيمن سيواجهه هناك، كاريراس أو ميندي، ويتخيّل نفسه يسجّل هدفًا أو يصنعه.
+
+وكشف أن والدته مشجعة لبرشلونة، لكنها طلبت منه أن يستمتع بالمباراة إلى أقصى حد. وغرفة ملابس الفريق منقسمة بين مشجعي ريال مدريد وبرشلونة، وهو من الفريق الثاني. وقال إنه سيصبغ شعره بالأبيض إذا فاز فريقه، وإن زملاءه يطلبون منه احتفالات مختلفة إن سجّل، منها رقصة فينيسيوس.
+
+وأوضح أن الفريق يتعامل مع الأسبوع كأي أسبوع آخر، رغم ثقل الحمل بثلاث مباريات لم يعتادوها، فالدوري هو شغلهم اليومي والكأس مكافأة.','Mario de la Riva,Víctor Martín J.,Álvaro Camacho','ماريو دي لا ريفا، فيكتور مارتين خ.، ألفارو كاماتشو','AS','es','https://as.com/futbol/copa_del_rey/antonio-molina-ya-hubo-un-alcorconazo-y-puede-volver-a-pasar-ese-es-nuestro-mensaje-f202612-n/','Antonio Molina: “Ya hubo un Alcorconazo y puede volver a pasar, ese es nuestro mensaje”','info','["carreras", "mendy"]','','','','قال جناح ريال أفيلا أنطونيو مولينا إن الكوركونازو سبق أن حدث ويمكن أن يتكرر أمام ريال مدريد','[]','{"fr": "Molina (Real Ávila) : « Il y a déjà eu un Alcorconazo, il peut se reproduire »", "en": "Molina (Real Ávila): \"There has already been an Alcorconazo, it can happen again\"", "resume_fr": "Dans un entretien à AS avant le match de Coupe du Roi de ce soir, l''ailier du Real Ávila Antonio Molina dit que son équipe veut rééditer l''Alcorconazo. Il pense à Carreras ou Mendy sur son côté, raconte que sa mère, supportrice du Barça, lui a demandé de profiter, et promet de se teindre les cheveux en blanc en cas de victoire.", "resume_en": "In an interview with AS ahead of tonight''s Copa del Rey tie, Real Ávila winger Antonio Molina says his team wants to repeat the Alcorconazo. He is thinking about facing Carreras or Mendy, says his Barça-supporting mother told him to enjoy it, and promises to dye his hair white if they win."}','https://img.asmedia.epimg.net/resizer/v2/FNWXGAU4NVH7ZNJASM4PYQYQDE.JPG?auth=fb7de16107d01a211d199afd87b0bf71c67f2da84da1098ee8c5e2fa05077b7b&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
@@ -19926,7 +19933,7 @@ INSERT INTO "decisions" VALUES(2245,'2026-12-16T18:01:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2246,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-se-encontrara-en-avila-con-2-grados-sensacion-termica-3-rachas-viento-45-km-h_348073_102.html','Defensa Central','El Real Madrid se encontrará en Ávila con 2 grados, una sensación térmica de -3 y rachas de viento de 45 km/h','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2247,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-perez-quiere-renovar-mbappe-bellingham-hasta-2031-2032_348067_102.html','Defensa Central','Florentino Pérez quiere renovar a Mbappé y Bellingham hasta 2031 o 2032','info',3,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(2248,'2026-12-16T18:01:38','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/endrick-ha-marcado-625-sus-goles-con-real-madrid-en-copa-rey-5-tantos-en-437-minutos_348065_102.html','Defensa Central','Endrick ha marcado el 62,5% de sus goles con el Real Madrid en la Copa del Rey: 5 tantos en 437 minutos','opinion',1,2,2,1,1,3,'PUBLISH','opinion notée 6/10','garde',6,'copa del rey','12111');
-INSERT INTO "decisions" VALUES(2249,'2026-12-16T18:05:36','WEEK_MODE','https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','HLN','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(2249,'2026-12-16T18:05:36','WEEK_MODE','https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','HLN','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : investissement privé de Courtois dans un concept de golf, sans lien avec le football du Real','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2250,'2026-12-16T18:20:56','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-necesita-proteger-tavares-34-anos-31-partidos-esta-temporada-no-ha-descansado-ni-partido-en-todo-curso_348075_102.html','Defensa Central','El Real Madrid necesita proteger a Tavares: 34 años y 31 partidos esta temporada, no ha descansado ni un partido en todo el curso',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2251,'2026-12-16T18:35:45','WEEK_MODE','https://as.com/futbol/videos/asi-luce-el-estadio-del-avila-a-24-horas-de-recibir-al-madrid-f202612-v/','AS','Así luce el estadio del Ávila a 24 horas de recibir al Madrid','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2252,'2026-12-16T18:45:43','WEEK_MODE','https://cadenaser.com/nacional/2026/12/16/huijsen-sufre-un-esguince-en-el-ligamento-lateral-externo-de-la-rodilla-derecha-y-se-despide-hasta-2027-cadena-ser/','Cadena SER','Huijsen sufre un esguince en el ligamento lateral externo de la rodilla derecha y se despide hasta 2027','info',2,1,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL);
@@ -19946,6 +19953,8 @@ INSERT INTO "decisions" VALUES(2265,'2026-12-16T22:20:46','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2266,'2026-12-16T22:50:43','PRE_MATCH_24H','https://www.vi.nl/nieuws/rehm-wil-niets-weten-van-vertrek-ik-vecht-voor-de-club-en-ik-hou-van-de-club','Voetbal International','Rehm wil niets weten van vertrek: ''Ik vecht voor de club en ik hou van de club''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2267,'2026-12-16T23:10:40','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/carlos-martinez-entrenador-rayo-majadahonda-bromea-eliminar-osasuna-mi-padre-me-decir-toque-real-madrid-20261216_3495358.html','COPE','Carlos Martínez, entrenador del Rayo Majadahonda, bromea tras eliminar a Osasuna: "Mi padre me va a decir que nos toque el Real Madrid"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2268,'2026-12-17T00:00:56','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','Cadena SER','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2269,'2026-12-17T00:10:41','PRE_MATCH_24H','https://as.com/futbol/copa_del_rey/antonio-molina-ya-hubo-un-alcorconazo-y-puede-volver-a-pasar-ese-es-nuestro-mensaje-f202612-n/','AS','Antonio Molina: “Ya hubo un Alcorconazo y puede volver a pasar, ese es nuestro mensaje”','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL);
+INSERT INTO "decisions" VALUES(2270,'2026-12-17T00:10:41','PRE_MATCH_24H','https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','HLN','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : investissement privé de Courtois dans un concept de golf, sans lien avec le football du Real','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21597,6 +21606,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b231831b6be098f593c70eb','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b2318469cdc00899a5f2455','https://twitter.com/ElMadridistAlaa/status/2133336730040258780','2026-12-16T23:01:27');
 INSERT INTO "liens_x" VALUES('buffer:6b231f3555ab2eb5f029d121','https://twitter.com/ElMadridistAlaa/status/2133344179560321269','2026-12-16T23:31:03');
 INSERT INTO "liens_x" VALUES('buffer:6b23266a9d055cc19dadad5d','https://twitter.com/ElMadridistAlaa/status/2133351921909932434','2026-12-17T00:01:49');
+INSERT INTO "liens_x" VALUES('buffer:6b2328ae9d055cc19daea4f5','https://twitter.com/ElMadridistAlaa/status/2133354351288586395','2026-12-17T00:11:28');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22736,6 +22746,7 @@ INSERT INTO "page_facebook" VALUES(1709,'2026-12-16T20:12:46','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1710,'2026-12-16T20:46:50','1443899325477551_122123866299544862');
 INSERT INTO "page_facebook" VALUES(1711,'2026-12-16T21:16:07','1443899325477551_122123870799544862');
 INSERT INTO "page_facebook" VALUES(1713,'2026-12-17T00:01:25','1443899325477551_122123891727544862');
+INSERT INTO "page_facebook" VALUES(1714,'2026-12-17T00:11:32','1443899325477551_122123893371544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51415,6 +51426,19 @@ INSERT INTO "posts" VALUES(1713,'📰 خبر | كادينا سير | «ولمَ 
 وأكد أن أرضية الملعب ستكون في حالة ممتازة رغم البرد.
 
 #ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-17T00:01:21','regroupé','2026-12-17T00:01:21');
+INSERT INTO "posts" VALUES(1714,'🗣️ ريال أفيلا | أنطونيو مولينا: «سبق أن حدث كوركونازو ويمكن أن يحدث مجددًا، هذه رسالتنا»
+
+جناح ريال أفيلا يتحدث إلى آس قبل مواجهة ريال مدريد الليلة في كأس الملك. هدفا فريقه في البطولة هذا الموسم بدآ من قدميه.
+
+يفكر مولينا منذ الأحد فيمن سيقابله على جهته اليمنى، كاريراس أو ميندي، ويتخيّل نفسه يسجّل أو يصنع هدفًا.
+
+والدته مشجعة لبرشلونة، لكنها طلبت منه أن يستمتع بالمباراة إلى أقصى حد. وغرفة الملابس منقسمة بين مشجعي ريال مدريد وبرشلونة، وهو من الفريق الثاني.
+
+وعد بصبغ شعره بالأبيض إذا فاز فريقه، وزملاؤه يطلبون منه احتفالات مختلفة إن سجّل، منها رقصة فينيسيوس.
+
+يتعامل الفريق مع الأسبوع كأي أسبوع آخر رغم ثقل الحمل بثلاث مباريات، فالدوري هو شغلهم اليومي والكأس مكافأة.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-17T00:11:25','buffer:6b2328ae9d055cc19daea4f5','2026-12-17T00:11:28');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51910,6 +51934,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T23:31:00',0.08,1797469200,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T00:00:56',0.08,1797469200,0.59,1797688800,0.0358819);
 INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:21',0.08,1797469200,0.59,1797688800,0.1178738);
 INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:42',0.09,1797469200,0.6,1797688800,2.37620000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-17T00:10:41',0.09,1797469200,0.6,1797688800,0.0367299);
+INSERT INTO "quota_claude" VALUES('2026-12-17T00:11:25',0.1,1797469200,0.6,1797688800,0.1008217);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56521,4 +56547,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9049326194157600696-ac-mi
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rehm-wil-niets-weten-van-vertrek-ik-vecht-voor-de-club-en-ik-hou-van-de-club','Rehm wil niets weten van vertrek: ''Ik vecht voor de club en ik hou van de club''','2026-12-16T22:50:43');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/carlos-martinez-entrenador-rayo-majadahonda-bromea-eliminar-osasuna-mi-padre-me-decir-toque-real-madrid-20261216_3495358.html','Carlos Martínez, entrenador del Rayo Majadahonda, bromea tras eliminar a Osasuna: "Mi padre me va a decir que nos toque el Real Madrid"','2026-12-16T23:10:40');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','2026-12-17T00:01:21');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/antonio-molina-ya-hubo-un-alcorconazo-y-puede-volver-a-pasar-ese-es-nuestro-mensaje-f202612-n/','Antonio Molina: “Ya hubo un Alcorconazo y puede volver a pasar, ese es nuestro mensaje”','2026-12-17T00:11:25');
+INSERT INTO "vus" VALUES('https://www.hln.be/belgisch-voetbal/verrassende-samenwerking-thibaut-courtois-investeert-in-golfconcept-van-sk-beveren-spits-lennart-mertens~afbf2d79/','Verrassende samenwerking: Thibaut Courtois investeert in golfconcept van SK Beveren-spits Lennart Mertens','2026-12-17T00:11:25');
 COMMIT;
