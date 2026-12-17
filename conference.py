@@ -766,10 +766,13 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
                 print(f"{ATTENTE.seconds // 60} min sans rien de neuf : fin de l'attente")
                 break
             dormir(RAPIDE if session["reponses"] or file else INTERVALLE)
-        if session["reponses"]:  # cette session a publié : on annonce la fin
+        # cette session a publié : on annonce la fin, une fois par conférence (16 déc. : une relance sur Marca l'a reposté, doublon refusé par X)
+        deja_fin = any(s.get("tweet_fin") for s in etat if s.get("conference") == ident)
+        if session["reponses"] and not deja_fin:
             fin = tweet_de_fin(horloge(), orateurs(session["tweets"]))
             try:
                 poster("نهاية المؤتمر", fin)
+                session["tweet_fin"] = True
                 print(f">> tweet de fin{'' if publier else ' (à blanc)'} :\n   " + fin.replace("\n", "\n   "))
             except ERREURS as err:
                 print(f"! tweet de fin impossible ({err!r})")

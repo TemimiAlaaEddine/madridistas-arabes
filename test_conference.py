@@ -269,6 +269,15 @@ try:
     assert "https://as.com/art" in s2["vus"], "lien du flux noté vu : le passage principal ne relance pas dessus"
     print("OK relance sans doublon")
 
+    # 16 déc. : une relance publie une réponse neuve (Marca après AS) mais ne reposte pas le tweet de fin
+    assert any(s.get("tweet_fin") for s in c.lire_etat()), "la première session a noté son tweet de fin"
+    h3 = Horloge(T0 + timedelta(minutes=70))
+    tard = lambda now: page_as([(4, T0 + timedelta(minutes=71), "¿Otra?", "RESP: Una respuesta nueva que nadie había publicado antes hoy")])
+    s3 = c.suivre(publier=False, dormir=h3.dormir, horloge=h3, sauvegarder=sauver_local,
+                  lire=lecteur({**listes(marca=()), URL_AS: tard}, h3), texte_article=lambda u: "")
+    assert s3["reponses"] and not s3.get("tweet_fin"), s3
+    print("OK relance : tweet de fin une seule fois")
+
     # après le match : la conférence passe dans le direct du match de Marca (entrées après la fin) et l'article lié
     c.ETAT.write_text("[]", encoding="utf-8")
     TA = datetime(2026, 12, 6, 17, 15)  # fin du match : 15:15 + 2 h
