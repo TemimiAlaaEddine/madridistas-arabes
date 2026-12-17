@@ -398,7 +398,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
 INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
 INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',8,126115,1217);
 INSERT INTO "appels_claude" VALUES('2026-12-17T20','sonnet',1,18157,150);
-INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',3,61976,778);
+INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',4,80119,957);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -440,7 +440,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',74,148,397039,795115,16347,3.38392989999999915e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',75,150,402617,807678,16526,3.43653369999999913e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',42,84,489678,528812,170356,3.86794379999999948e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
@@ -20326,6 +20326,7 @@ INSERT INTO "decisions" VALUES(2366,'2026-12-17T19:55:54','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2367,'2026-12-17T20:26:00','LIVE_MATCH','https://www.vi.nl/nieuws/dumfries-betaalt-vertrouwen-mourinho-terug-met-eerste-treffer-voor-real','Voetbal International','Dumfries betaalt vertrouwen Mourinho terug met eerste treffer voor Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2368,'2026-12-17T21:01:14','LIVE_MATCH','https://www.marca.com/futbol/real-madrid/2026/12/17/dumfries-estrena.html','Marca','Dumfries se estrena','info',1,1,2,2,1,2,'PUBLISH','urgent pendant le match · écarté à la rédaction : but raconté pendant le match (fait de jeu) ; le score sera publié à la mi-temps et au coup de sifflet final','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2369,'2026-12-17T21:41:26','LIVE_MATCH','https://cadenaser.com/nacional/2026/12/17/si-estas-jugando-en-el-real-madrid-es-un-privilegio-que-tienes-disfrutalo-el-mensaje-de-roncero-a-vinicius-y-endrick-cadena-ser/','Cadena SER','"Si estás jugando en el Real Madrid, es un privilegio que tienes, disfrútalo": el mensaje de Roncero a Vinicius y Endrick',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2370,'2026-12-17T21:50:56','LIVE_MATCH','https://as.com/futbol/videos/se-va-a-analizar-con-lupa-la-reaccion-de-endrick-tras-hacer-el-jugadon-de-la-noche-en-el-gol-de-espi-f202612-v/','AS','Se va a analizar con lupa: la reacción de Endrick tras hacer el jugadón de la noche en el gol de Espí',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53051,6 +53052,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T20:26:00',0.02,1797552600,0.66,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:14',0.02,1797552600,0.66,1797688800,0.0544678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:20',0.03,1797552600,0.66,1797688800,0.1043838);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:41:26',0.03,1797552600,0.66,1797688800,0.0507458);
+INSERT INTO "quota_claude" VALUES('2026-12-17T21:50:56',0.04,1797552600,0.66,1797688800,0.0526038);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57765,4 +57767,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/17/thiago-pitarch-
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dumfries-betaalt-vertrouwen-mourinho-terug-met-eerste-treffer-voor-real','Dumfries betaalt vertrouwen Mourinho terug met eerste treffer voor Real','2026-12-17T20:26:00');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/dumfries-estrena.html','Dumfries se estrena','2026-12-17T21:01:20');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/si-estas-jugando-en-el-real-madrid-es-un-privilegio-que-tienes-disfrutalo-el-mensaje-de-roncero-a-vinicius-y-endrick-cadena-ser/','"Si estás jugando en el Real Madrid, es un privilegio que tienes, disfrútalo": el mensaje de Roncero a Vinicius y Endrick','2026-12-17T21:41:26');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/se-va-a-analizar-con-lupa-la-reaccion-de-endrick-tras-hacer-el-jugadon-de-la-noche-en-el-gol-de-espi-f202612-v/','Se va a analizar con lupa: la reacción de Endrick tras hacer el jugadón de la noche en el gol de Espí','2026-12-17T21:50:56');
 COMMIT;
