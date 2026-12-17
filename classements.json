@@ -259,5 +259,34 @@
     "publiee": false
    }
   ]
+ },
+ {
+  "jour": "2026-12-16",
+  "ordre": [
+   {
+    "lien": "https://defensacentral.com/actualidad/lunin-ha-encajado-13-goles-en-sus-ultimos-7-partidos-copa-rey-con-real-madrid_348046_102.html",
+    "journal": "Defensa Central",
+    "titre": "Lunin ha encajado 13 goles en sus últimos 7 partidos de Copa del Rey con el Real Madrid",
+    "score": 7,
+    "grille": "12121",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.lagalerna.com/la-gran-muralla-de-tebas/",
+    "journal": "La Galerna",
+    "titre": "La Gran Muralla de Tebas",
+    "score": 7,
+    "grille": "21112",
+    "publiee": true
+   },
+   {
+    "lien": "https://cadenaser.com/nacional/2026/12/16/el-recado-al-real-madrid-que-ensalza-la-gestion-de-flick-en-el-barca-hay-equipos-donde-los-jugadores-eligen-los-partidos-cadena-ser/",
+    "journal": "Cadena SER",
+    "titre": "El 'recado' al Real Madrid que ensalza la gestión de Flick en el Barça: \"Hay equipos donde los jugadores eligen los partidos\"",
+    "score": 6,
+    "grille": "11112",
+    "publiee": true
+   }
+  ]
  }
 ]
