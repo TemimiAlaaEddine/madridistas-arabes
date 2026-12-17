@@ -380,6 +380,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T20','sonnet',8,155020,15127);
 INSERT INTO "appels_claude" VALUES('2026-12-16T21','sonnet',3,43049,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',3,49290,102);
 INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
+INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',3,47413,3974);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -421,6 +422,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',1,2,5439,8396,175,0.0358819);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',1,2,658,21486,3186,0.1178738);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -17547,6 +17551,11 @@ INSERT INTO "articles" VALUES(1711,'2026-12-16T21:12:33','actus','ريال مد�
 
 وكان ريال مدريد قد سبق باريس إلى هذا النوع من التتويج المتتالي، وهو ما جعل «فوت ميركاتو» يذكّر بأن النادي الإسباني نفسه ضمن هذه القائمة الضيقة.','Jordan Pardon','جوردان باردون','Foot Mercato','fr','https://www.footmercato.net/a4640379766734007818-le-message-du-real-madrid-apres-le-sacre-du-psg-en-coupe-intercontinentale','Le message du Real Madrid après le sacre du PSG en Coupe Intercontinentale','info','[]','','','','ريال مدريد يهنّئ باريس سان جيرمان وجماهيره على لقب إنتركونتيننتال المستحق بعد الفوز على ماميلودي صنداونز','[]','{"fr": "Le Real Madrid félicite le PSG pour sa Coupe Intercontinentale", "en": "Real Madrid congratulate PSG on their Intercontinental Cup win", "resume_fr": "Après la victoire du PSG (2-0) contre Mamelodi Sundowns en Coupe Intercontinentale, le Real Madrid a publié un message de félicitations au club, à ses supporters, à Nasser Al-Khelaifi et à Luis Enrique. Paris s''impose pour la deuxième année de suite, comme le Real en 2016, 2017 et 2018.", "resume_en": "After PSG beat Mamelodi Sundowns 2-0 in the Intercontinental Cup, Real Madrid posted a message congratulating the club, its fans, Nasser Al-Khelaifi and Luis Enrique. Paris win it for a second year running, as Real Madrid did in 2016, 2017 and 2018."}','https://assets-fr.imgfoot.com/media/cache/1200x675/psg-mamelodi.jpg','[]');
 INSERT INTO "articles" VALUES(1712,'2026-12-16T21:48:05','actus','التشكيلة المتوقعة لريال مدريد أمام ريال أفيلا حسب صحيفة «آس»','','التشكيلة المتوقعة لريال مدريد أمام ريال أفيلا حسب صحيفة «آس»','','','AS','es','https://as.com/futbol/copa_del_rey/posible-alineacion-del-real-madrid-contra-el-real-avila-en-copa-del-rey-f202612-n/','Posible alineación del Real Madrid contra el Real Ávila en Copa del Rey','info','[]','','','','التشكيلة المتوقعة لريال مدريد أمام ريال أفيلا حسب صحيفة «آس»','[]','','https://img.asmedia.epimg.net/resizer/v2/GNJHFWF7U5FCJGOGKOUNSFACGM.png?auth=2e30d33f7fc80bd180a5ba112e019fea834a1c7a60b63d3f2359d191ecda0745','[]');
+INSERT INTO "articles" VALUES(1713,'2026-12-16T23:55:00','actus','«ولمَ لا؟ سنحاول»: مدير ريال أفيلا يحلم بإقصاء ريال مدريد من الكأس','لم ينم مدير النادي منذ نحو ثلاثة أسابيع من شدة التوتر، وعقد أربعة اجتماعات أمنية بينها واحد مع فريق الأمن في ريال مدريد. المباراة غدًا على ملعب أدولفو سواريز.','قال بابلو دومينغيز، المدير العام لريال أفيلا، إن ناديه «يحلم» بإقصاء ريال مدريد من دور الـ32 في كأس الملك. جاءت تصريحاته في برنامج «إل لارغيرو» على إذاعة «كادينا سير» قبل مباراة الغد على ملعب أدولفو سواريز. وقال: «ولمَ لا؟ سنحاول».
+
+يلعب أفيلا في دوري «سيغوندا فيديراسيون» ويحتل المركز الثالث من القاع. وقد أقصى جيتافي في الدور السابق وبلغ الدور الثالث، حيث تدخل أندية السوبر كوب المنافسة. وكان الفريق قد ودّع الكأس في الدور الثاني في العامين الماضيين. وقال دومينغيز: «كنا نتمنى أن يوقعنا القرعة مع أحد فرق السوبر كوب».
+
+وطمأن مدير النادي جمهور ريال مدريد بشأن أرضية الملعب، مؤكدًا أنها ستكون في حالة ممتازة رغم البرد. وعن التحضيرات قال إنه لم ينم تقريبًا منذ نحو ثلاثة أسابيع بسبب التوتر، وإن الليلة لن تختلف. وأضاف أن النادي عقد أربعة اجتماعات أمنية لهذه المباراة، بينها اجتماع مع فريق الأمن في ريال مدريد، إضافة إلى اجتماع أخير قبل صافرة البداية.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','info','[]','','','','مدير ريال أفيلا يقول إن ناديه يحلم بإقصاء ريال مدريد من كأس الملك ويعد بالمحاولة','[]','{"fr": "Le directeur général du Real Ávila rêve d''éliminer le Real Madrid en Coupe : « Pourquoi pas ? »", "en": "Real Ávila''s general manager dreams of knocking Real Madrid out of the Cup: \"Why not?\"", "resume_fr": "Pablo Domínguez, directeur général du Real Ávila, a déclaré sur la Cadena SER que son club « rêve » d''éliminer le Real Madrid en seizièmes de la Coupe du Roi. Il n''a presque pas dormi depuis trois semaines, quatre réunions de sécurité ont eu lieu, et il assure que la pelouse sera en bon état malgré le froid.", "resume_en": "Pablo Domínguez, general manager of Real Ávila, told Cadena SER that his club \"dreams\" of eliminating Real Madrid in the Copa del Rey round of 32. He has barely slept in three weeks, four security meetings have been held, and he says the pitch will be in good condition despite the cold."}','https://cadenaser.com/resizer/v2/HGZREMWT2JGULAXCWLITVSU24E.jpg?auth=ec0d5d02ec0880240b5103194ba70d4dd4d2480cc070b74e512e1af1ba59dd68&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
@@ -19936,6 +19945,7 @@ INSERT INTO "decisions" VALUES(2264,'2026-12-16T22:00:56','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2265,'2026-12-16T22:20:46','PRE_MATCH_24H','https://www.footmercato.net/a9049326194157600696-ac-milan-real-madrid-fc-barcelone-le-psg-est-en-train-de-rentrer-dans-la-cours-des-tres-grands','Foot Mercato','AC Milan, Real Madrid, FC Barcelone… le PSG est en train de rentrer dans la cours des très grands !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2266,'2026-12-16T22:50:43','PRE_MATCH_24H','https://www.vi.nl/nieuws/rehm-wil-niets-weten-van-vertrek-ik-vecht-voor-de-club-en-ik-hou-van-de-club','Voetbal International','Rehm wil niets weten van vertrek: ''Ik vecht voor de club en ik hou van de club''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2267,'2026-12-16T23:10:40','PRE_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/carlos-martinez-entrenador-rayo-majadahonda-bromea-eliminar-osasuna-mi-padre-me-decir-toque-real-madrid-20261216_3495358.html','COPE','Carlos Martínez, entrenador del Rayo Majadahonda, bromea tras eliminar a Osasuna: "Mi padre me va a decir que nos toque el Real Madrid"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2268,'2026-12-17T00:00:56','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','Cadena SER','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','info',1,1,1,1,1,2,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21586,6 +21596,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b2308dda1fbb595bd6ad24c','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b231831b6be098f593c70eb','https://twitter.com/ElMadridistAlaa/status/2133336642484113783','2026-12-16T23:01:06');
 INSERT INTO "liens_x" VALUES('buffer:6b2318469cdc00899a5f2455','https://twitter.com/ElMadridistAlaa/status/2133336730040258780','2026-12-16T23:01:27');
 INSERT INTO "liens_x" VALUES('buffer:6b231f3555ab2eb5f029d121','https://twitter.com/ElMadridistAlaa/status/2133344179560321269','2026-12-16T23:31:03');
+INSERT INTO "liens_x" VALUES('buffer:6b23266a9d055cc19dadad5d','https://twitter.com/ElMadridistAlaa/status/2133351921909932434','2026-12-17T00:01:49');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22724,6 +22735,7 @@ INSERT INTO "page_facebook" VALUES(1708,'2026-12-16T20:12:35','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1709,'2026-12-16T20:12:46','1443899325477551_122123861547544862');
 INSERT INTO "page_facebook" VALUES(1710,'2026-12-16T20:46:50','1443899325477551_122123866299544862');
 INSERT INTO "page_facebook" VALUES(1711,'2026-12-16T21:16:07','1443899325477551_122123870799544862');
+INSERT INTO "page_facebook" VALUES(1713,'2026-12-17T00:01:25','1443899325477551_122123891727544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51392,6 +51404,17 @@ INSERT INTO "posts" VALUES(1711,'📰 خبر | فوت ميركاتو | ريال 
 
 #ريال_مدريد',NULL,'regroupé','2026-12-16T21:16:03','regroupé','2026-12-16T21:16:03');
 INSERT INTO "posts" VALUES(1712,'التشكيلة المتوقعة لريال مدريد أمام ريال أفيلا حسب صحيفة «آس»',NULL,'immédiat','2026-12-16T21:55:39','buffer:6b2308dda1fbb595bd6ad24c','2026-12-16T21:55:43');
+INSERT INTO "posts" VALUES(1713,'📰 خبر | كادينا سير | «ولمَ لا؟» مدير ريال أفيلا يحلم بإقصاء ريال مدريد
+
+بابلو دومينغيز، المدير العام للنادي، قال إن فريقه سيحاول مفاجأة الملكي في دور الـ32 من كأس الملك على ملعب أدولفو سواريز.
+
+أفيلا يحتل المركز الثالث من القاع في «سيغوندا فيديراسيون»، وقد أقصى جيتافي في الدور السابق. وكان قد ودّع الكأس في الدور الثاني في العامين الماضيين.
+
+وقال دومينغيز إنه لم ينم تقريبًا منذ نحو ثلاثة أسابيع بسبب التوتر. وعقد النادي أربعة اجتماعات أمنية لهذه المباراة، بينها اجتماع مع فريق الأمن في ريال مدريد.
+
+وأكد أن أرضية الملعب ستكون في حالة ممتازة رغم البرد.
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2026-12-17T00:01:21','regroupé','2026-12-17T00:01:21');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -51884,6 +51907,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:03',0.07,1797469200,0.59,179
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:26',0.07,1797469200,0.59,1797688800,0.0613582);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:10:40',0.07,1797469200,0.59,1797688800,0.0469199);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:31:00',0.08,1797469200,0.59,1797688800,2.78337000000000028e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-17T00:00:56',0.08,1797469200,0.59,1797688800,0.0358819);
+INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:21',0.08,1797469200,0.59,1797688800,0.1178738);
+INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:42',0.09,1797469200,0.6,1797688800,2.37620000000000018e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -52039,7 +52065,7 @@ INSERT INTO "unes" VALUES('2026-12-15','as','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-16','marca','[{"es": "EL MADRID VIAJA A CHINA PARA ARREGLAR EL LÍO MBAPPÉ (Reunión para cerrar la crisis generada en octubre por la polémica sobre Mao)", "ar": "ريال مدريد يسافر إلى الصين لحل مشكلة مبابي (اجتماع لإنهاء الأزمة التي اندلعت في أكتوبر بسبب الجدل حول ماو)", "fr": "Le Real Madrid se rend en Chine pour régler l''affaire Mbappé (Réunion pour clore la crise née en octobre de la polémique sur Mao)", "en": "Real Madrid travel to China to fix the Mbappé mess (Meeting to close the crisis sparked in October by the Mao controversy)"}]','buffer:6b21cb5b7c4af8f7e6ad4bc4','122123535561544862');
 INSERT INTO "unes" VALUES('2026-12-16','as','[{"es": "''KILLER'' DE EUROPA — ESPÍ es el futbolista con mejor promedio goleador de las cinco grandes ligas. Solo necesita 22 minutos para marcar por los 55 de Raphinha o los 64 de Emegha", "ar": "«قاتل» أوروبا — إسبي هو اللاعب صاحب أفضل معدل تهديفي في الدوريات الخمسة الكبرى. يحتاج إلى 22 دقيقة فقط للتسجيل، مقابل 55 دقيقة لرافينيا و64 دقيقة لإيمغها", "fr": "« KILLER » D''EUROPE — Espí est le joueur avec la meilleure moyenne de buts des cinq grands championnats. Il lui suffit de 22 minutes pour marquer, contre 55 pour Raphinha ou 64 pour Emegha", "en": "EUROPE''S ''KILLER'' — Espí is the player with the best scoring average in the five major leagues. He needs just 22 minutes to score, versus 55 for Raphinha or 64 for Emegha"}]','buffer:6b21cdaf47f497f327605bc9','122123537049544862');
 INSERT INTO "unes" VALUES('2026-12-17','marca','[{"es": "MOU SE PONE SERIO", "ar": "مورينيو يتشدد", "fr": "Mou passe en mode sérieux", "en": "Mou gets serious"}, {"es": "Aviso a la plantilla: «No nos puede eliminar el Ávila». Recado a Endrick: «El Madrid es mucho más grande que un jugador»", "ar": "تحذير للتشكيلة: «لا يمكن لأفيلا أن يقصينا». رسالة إلى إندريك: «ريال مدريد أكبر بكثير من لاعب واحد»", "fr": "Avertissement à l''effectif : « Ávila ne peut pas nous éliminer ». Message à Endrick : « Le Real Madrid est bien plus grand qu''un joueur »", "en": "Warning to the squad: \"Ávila can''t knock us out\". Message to Endrick: \"Madrid is much bigger than one player\""}, {"es": "Fer Pérez: «Me haría ilusión el Madrid y hacer una palomita a Mbappé»", "ar": "فير بيريز: «سيسعدني اللعب ضد ريال مدريد وتنفيذ حركة «بالوميتا» أمام مبابي»", "fr": "Fer Pérez : « Le Real Madrid me ferait rêver, et faire une « palomita » à Mbappé »", "en": "Fer Pérez: \"I''d love to face Madrid and do a ''palomita'' on Mbappé\""}, {"es": "Roma-Real Madrid 1-6", "ar": "روما - ريال مدريد 1-6", "fr": "Roma-Real Madrid 1-6", "en": "Roma-Real Madrid 1-6"}]','buffer:6b231f3555ab2eb5f029d121','122123887743544862');
-INSERT INTO "unes" VALUES('2026-12-17','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-17','as','[{"es": "LA MURALLA DEL ÁVILA — Equipo y ciudad sueñan con resistir al Madrid: \"Lo que ya ha pasado puede volver a pasar\", avisan", "ar": "سور أبيلا — الفريق والمدينة يحلمان بالصمود أمام ريال مدريد: «ما حدث من قبل يمكن أن يحدث مجدداً»، يحذّرون", "fr": "LA MURAILLE D''ÁVILA — L''équipe et la ville rêvent de résister au Real Madrid : « Ce qui est déjà arrivé peut se reproduire », préviennent-ils", "en": "ÁVILA''S WALL — The team and the city dream of holding out against Real Madrid: \"What has already happened can happen again,\" they warn"}, {"es": "Recado de Mou a Endrick: \"Si su agente le diera tranquilidad quizá jugaría más\"", "ar": "رسالة مورينيو إلى إندريك: «لو منحه وكيله الهدوء ربما كان سيلعب أكثر»", "fr": "Message de Mourinho à Endrick : « Si son agent lui apportait de la tranquillité, il jouerait peut-être davantage »", "en": "Mourinho''s message to Endrick: \"If his agent gave him some peace of mind, he might play more\""}, {"es": "Huijsen, lesionado", "ar": "هاوسن مصاب", "fr": "Huijsen blessé", "en": "Huijsen injured"}]','buffer:6b23266a9d055cc19dadad5d','122123891877544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
@@ -56494,4 +56520,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/surrealista-video-de-ibra
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9049326194157600696-ac-milan-real-madrid-fc-barcelone-le-psg-est-en-train-de-rentrer-dans-la-cours-des-tres-grands','AC Milan, Real Madrid, FC Barcelone… le PSG est en train de rentrer dans la cours des très grands !','2026-12-16T22:20:46');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rehm-wil-niets-weten-van-vertrek-ik-vecht-voor-de-club-en-ik-hou-van-de-club','Rehm wil niets weten van vertrek: ''Ik vecht voor de club en ik hou van de club''','2026-12-16T22:50:43');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/carlos-martinez-entrenador-rayo-majadahonda-bromea-eliminar-osasuna-mi-padre-me-decir-toque-real-madrid-20261216_3495358.html','Carlos Martínez, entrenador del Rayo Majadahonda, bromea tras eliminar a Osasuna: "Mi padre me va a decir que nos toque el Real Madrid"','2026-12-16T23:10:40');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/16/el-director-general-del-real-avila-suena-con-eliminar-al-real-madrid-y-por-que-no-lo-vamos-a-intentar-cadena-ser/','El director general del Real Ávila "sueña" con eliminar al Real Madrid: "¿Y por qué no? Lo vamos a intentar"','2026-12-17T00:01:21');
 COMMIT;
