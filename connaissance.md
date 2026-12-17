@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 169
+Dernier fait relu : 173
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -59,6 +59,10 @@ Dernier fait relu : 169
 - 2026-12-13 : Courtois a été élu Joueur le plus sain du Real Madrid en 2026 par les supporters (décembre 2026). Source : Real Madrid CF (site officiel).
 - 2026-12-14 : Mbappé est le meilleur buteur de l'histoire des Coupes du monde avec 22 buts, après 10 buts au Mondial 2026 (Soulier d'or). Source : AS (Tomás Roncero).
 - 2026-12-14 : Mbappé a reçu une mention spéciale aux Premios AS del Deporte 2026. Source : AS (Tomás Roncero).
+- 2026-12-16 : Le gardien David Kravets, 16 ans (Juvenil C), prolonge avec le Real Madrid jusqu'en 2028 (AS, 16 déc. 2026). Source : AS (Fernando S. Tavero).
+- 2026-12-16 : Yan Diomande a fini deuxième du Golden Boy 2026 de Tuttosport, derrière Cubarsí et devant Zaïre-Emery (novembre 2026). Source : AS (Héctor Pérez).
+- 2026-12-16 : Max Shulga est prêté par le Real Madrid à La Laguna Tenerife jusqu'à la fin de la saison 2026-2027 (communiqué officiel du 16 décembre 2026). Source : Real Madrid CF (site officiel).
+- 2026-12-16 : Huijsen souffre d'une entorse du ligament latéral externe du genou droit : absent à Ávila et à La Corogne, retour attendu contre Getafe en janvier (16 décembre 2026). Source : Cadena SER.
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
