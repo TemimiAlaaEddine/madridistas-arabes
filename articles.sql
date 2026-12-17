@@ -397,6 +397,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
 INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
 INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',8,126115,1217);
+INSERT INTO "appels_claude" VALUES('2026-12-17T20','sonnet',1,18157,150);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -438,7 +439,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',71,142,380305,757508,15800,3.22634649999999911e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',72,144,385883,770085,15950,3.27871629999999925e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',41,82,489020,503686,169975,3.76355999999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
@@ -20321,6 +20322,7 @@ INSERT INTO "decisions" VALUES(2363,'2026-12-17T19:31:18','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2364,'2026-12-17T19:46:01','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html','Marca','El uno a uno del Real Madrid frente al Ávila: comentarios y valoraciones','notes',1,1,2,2,1,2,'PUBLISH','notes des joueurs, post du lendemain','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2365,'2026-12-17T19:50:53','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-avila-real-madrid-dieciseisavos-copa-rey-20261217204228-di.html','ABC','Estadísticas del Ávila - Real Madrid de dieciseisavos de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2366,'2026-12-17T19:55:54','PRE_MATCH_24H','https://www.marca.com/radio/2026/12/17/thiago-pitarch-endrick-sentenciados-son-dos-jugadores-hay-dar-salida-mercado.html','Marca','Thiago Pitarch y Endrick, sentenciados: “Son dos jugadores a los que hay que dar salida en este mercado”','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','21121');
+INSERT INTO "decisions" VALUES(2367,'2026-12-17T20:26:00','LIVE_MATCH','https://www.vi.nl/nieuws/dumfries-betaalt-vertrouwen-mourinho-terug-met-eerste-treffer-voor-real','Voetbal International','Dumfries betaalt vertrouwen Mourinho terug met eerste treffer voor Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53042,6 +53044,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T19:31:18',0.01,1797552600,0.66,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:46:01',0.01,1797552600,0.66,1797688800,0.0489078);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:50:53',0.01,1797552600,0.66,1797688800,0.0499358);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:55:54',0.02,1797552600,0.66,1797688800,0.0530318);
+INSERT INTO "quota_claude" VALUES('2026-12-17T20:26:00',0.02,1797552600,0.66,1797688800,0.0523698);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57753,4 +57756,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-et-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html','El uno a uno del Real Madrid frente al Ávila: comentarios y valoraciones','2026-12-17T19:46:01');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-avila-real-madrid-dieciseisavos-copa-rey-20261217204228-di.html','Estadísticas del Ávila - Real Madrid de dieciseisavos de la Copa del Rey','2026-12-17T19:50:53');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/17/thiago-pitarch-endrick-sentenciados-son-dos-jugadores-hay-dar-salida-mercado.html','Thiago Pitarch y Endrick, sentenciados: “Son dos jugadores a los que hay que dar salida en este mercado”','2026-12-17T19:55:54');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dumfries-betaalt-vertrouwen-mourinho-terug-met-eerste-treffer-voor-real','Dumfries betaalt vertrouwen Mourinho terug met eerste treffer voor Real','2026-12-17T20:26:00');
 COMMIT;
