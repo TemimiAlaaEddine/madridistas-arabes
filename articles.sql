@@ -396,7 +396,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
 INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
 INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
-INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',1,17556,165);
+INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',2,35122,169);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -438,7 +438,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',65,130,346837,685585,14838,2.92566369999999942e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',66,132,352415,697571,14842,2.97420949999999928e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',41,82,489020,503686,169975,3.76355999999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
@@ -20313,6 +20313,7 @@ INSERT INTO "decisions" VALUES(2357,'2026-12-17T18:25:38','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2358,'2026-12-17T18:30:55','PRE_MATCH_24H','https://www.footmercato.net/a3076648640427328818-sporting-cp-paulo-fonseca-est-cash-sur-endrick','Foot Mercato','Sporting CP : Paulo Fonseca est cash sur Endrick','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2359,'2026-12-17T18:50:51','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-avila-17-12-2026','Real Madrid CF (site officiel)','Once inicial del Real Madrid contra el Ávila','info',3,1,3,3,1,1,'PUBLISH','site du club','garde',8,NULL,NULL);
 INSERT INTO "decisions" VALUES(2360,'2026-12-17T19:00:54','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-mourinho-sale-en-avila-con-vinicius-endrick-tchouameni-como-titulares_348122_102.html','Defensa Central','Oficial: Mourinho sale en Ávila con Vinicius, Endrick y Tchouaméni como titulares',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2361,'2026-12-17T19:05:34','PRE_MATCH_24H','https://as.com/futbol/copa_del_rey/polemica-analisis-y-reacciones-del-real-avila-real-madrid-de-laliga-ea-sports-f202612-d/','AS','Polémica, análisis y reacciones del Real Ávila - Real Madrid de LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53027,6 +53028,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T18:31:19',0.18,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:50:51',0.19,1797534600,0.65,1797688800,0.0488918);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:51:07',0.2,1797534600,0.65,1797688800,0.0712117);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:00:54',0.2,1797534600,0.65,1797688800,0.0501158);
+INSERT INTO "quota_claude" VALUES('2026-12-17T19:05:34',0.21,1797534600,0.66,1797688800,0.0485458);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53187,7 +53189,7 @@ CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
-INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:00:55');
+INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:05:35');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -57731,4 +57733,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-promesa-de-un-jugador-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3076648640427328818-sporting-cp-paulo-fonseca-est-cash-sur-endrick','Sporting CP : Paulo Fonseca est cash sur Endrick','2026-12-17T18:31:19');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-avila-17-12-2026','Once inicial del Real Madrid contra el Ávila','2026-12-17T18:51:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-mourinho-sale-en-avila-con-vinicius-endrick-tchouameni-como-titulares_348122_102.html','Oficial: Mourinho sale en Ávila con Vinicius, Endrick y Tchouaméni como titulares','2026-12-17T19:00:54');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/polemica-analisis-y-reacciones-del-real-avila-real-madrid-de-laliga-ea-sports-f202612-d/','Polémica, análisis y reacciones del Real Ávila - Real Madrid de LaLiga EA Sports','2026-12-17T19:05:34');
 COMMIT;
