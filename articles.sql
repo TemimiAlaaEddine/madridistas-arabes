@@ -396,7 +396,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
 INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
 INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
-INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',2,35122,169);
+INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',3,38278,259);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -441,7 +441,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517
 INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',66,132,352415,697571,14842,2.97420949999999928e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',41,82,489020,503686,169975,3.76355999999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',7,14,8710,18324,63,0.074825);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -53029,6 +53029,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T18:50:51',0.19,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:51:07',0.2,1797534600,0.65,1797688800,0.0712117);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:00:54',0.2,1797534600,0.65,1797688800,0.0501158);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:05:34',0.21,1797534600,0.66,1797688800,0.0485458);
+INSERT INTO "quota_claude" VALUES('2026-12-17T19:10:52',0.0,1797552600,0.66,1797688800,0.0109538);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53189,7 +53190,7 @@ CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
-INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:05:35');
+INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:10:41');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -53198,6 +53199,7 @@ INSERT INTO "visuels_convocation" VALUES('2129267423345832434','buffer:6b144b8e1
 CREATE TABLE visuels_onze (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_onze" VALUES('2129575702278062433','buffer:6b156b541835e1e9e957224d','2026-12-06T14:04:07');
 CREATE TABLE visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
+INSERT INTO "visuels_tirage" VALUES('onze-1756','12759464','2026-12-17T19:10:58');
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
