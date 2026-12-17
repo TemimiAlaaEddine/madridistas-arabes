@@ -395,7 +395,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',15,217916,15579);
 INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
 INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
-INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',6,120916,7270);
+INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -437,8 +437,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',63,126,335681,661694,14606,2.82665609999999967e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',40,80,476203,491532,167844,3.69234829999999947e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',64,128,341259,673609,14673,2.87554789999999949e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',41,82,489020,503686,169975,3.76355999999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',7,14,8710,18324,63,0.074825);
@@ -17810,6 +17810,11 @@ INSERT INTO "articles" VALUES(1755,'2026-12-17T18:25:41','actus','فونسيكا
 جاء التصريح في مؤتمر صحفي بعد تأهل سبورتينغ في كأس البرتغال. وقال المدرب: «هو لاعب لم نتحدث عنه أبدًا، ولا يمكن التفكير في الأمر». وأضاف أنه يعرف أن عشرات الأندية تطارد إندريك، لكن الموضوع لم يُفتح قط داخل سبورتينغ.
 
 ويفكر فونسيكا في سوق الانتقالات المقبلة وفي اللاعبين القادرين على تعزيز فريقه، لكن إندريك ليس بينهم. وكان المدرب قد عمل مع اللاعب خلال الأشهر الستة الأولى من العام في ليون، ومع ذلك يستبعد التعاقد معه.','Maxime Barbaud','ماكسيم باربو','Foot Mercato','fr','https://www.footmercato.net/a3076648640427328818-sporting-cp-paulo-fonseca-est-cash-sur-endrick','Sporting CP : Paulo Fonseca est cash sur Endrick','info','["endrick"]','','','','أغلق فونسيكا باب سبورتينغ لشبونة أمام إندريك وقال إن اسمه لم يُطرح يومًا داخل النادي','[]','{"fr": "Fonseca ferme la porte à Endrick au Sporting", "en": "Fonseca rules out Endrick at Sporting", "resume_fr": "Devenu entraîneur du Sporting CP, Paulo Fonseca exclut de recruter Endrick, qu''il a dirigé à l''OL pendant les six premiers mois de l''année. Selon lui, le joueur n''a jamais été évoqué au club, même s''il sait que des dizaines de clubs le courtisent.", "resume_en": "Now Sporting CP coach, Paulo Fonseca rules out signing Endrick, whom he coached at Lyon during the first six months of the year. He says the player was never discussed at the club, though he knows dozens of clubs are chasing him."}','https://assets-fr.imgfoot.com/media/cache/1200x675/fonsecaendrick.jpg','[]');
+INSERT INTO "articles" VALUES(1756,'2026-12-17T10:20:00','actus','لونين وإندريك وإسبي أساسيون أمام ريال أفيلا في كأس الملك','ثلاثة من شباب الفريق يبدأون المباراة، وتياغو بيتارش وإبراهيم دياز في الوسط. على الدكة كامافينغا وأردا غولر وروديغر وستة من الكاستيا.','أعلن ريال مدريد تشكيلته لمواجهة ريال أفيلا في دور الـ32 من كأس الملك، على ملعب «أدولفو سواريز» البلدي، عند التاسعة مساءً.
+
+يبدأ المباراة من الحراسة لونين، وأمامه في الدفاع دمفريز وكاريراس وميليتاو وأرنولد. وفي الوسط يلعب تشواميني وتياغو بيتارش وإبراهيم دياز. أما الهجوم فيقوده ثلاثي مؤلف من فينيسيوس وإندريك وإسبي.
+
+وعلى دكة البدلاء: ميستري ونافارو وكامافينغا وأردا غولر وبرناردو سيلفا وروديغر وميندي وديوماندي وثيستيرو وناسي وكارفاخال. وتنقل المباراة عبر «أورانج تي في» و«موفيستار+».','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-avila-17-12-2026','Once inicial del Real Madrid contra el Ávila','info','["lunin", "dumfries", "carreras", "tchouameni", "militao", "trent", "pitarch", "brahim", "vinicius", "endrick", "espi"]','','','','لونين في المرمى، وفينيسيوس وإندريك وإسبي في الهجوم، أمام ريال أفيلا في دور الـ32 من كأس الملك','[]','{"fr": "Le onze du Real Madrid à Ávila : Lunin, Endrick et Espí titulaires en Coupe du Roi", "en": "Real Madrid''s lineup at Ávila: Lunin, Endrick and Espí start in the Copa del Rey", "resume_fr": "Le Real Madrid a annoncé son onze pour le 32e de finale de Coupe du Roi à Ávila (21h) : Lunin, Dumfries, Carreras, Militão, Trent, Tchouaméni, Thiago, Brahim, Vinicius, Endrick et Espí. Camavinga, Güler et Rüdiger sont sur le banc.", "resume_en": "Real Madrid have named their XI for the Copa del Rey round-of-32 tie at Ávila (9pm): Lunin, Dumfries, Carreras, Militão, Trent, Tchouaméni, Thiago, Brahim, Vinicius, Endrick and Espí. Camavinga, Güler and Rüdiger are on the bench."}','https://assets.realmadrid.com/is/image/realmadrid/ND-06-PREVIAS-ALEGRIA-ENDRICK-ESPI_MJ14623?wid=1200&hei=675','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_opinions" VALUES('https://cadenaser.com/nacional/2026/12/17/no-creo-que-a-trent-y-dumfries-les-haga-mucha-gracia-el-papel-motivador-de-jose-mourinho-dispara-su-valor-en-avila-cadena-ser/','2026-12-17T11:31:15','{"cle": "https://cadenaser.com/nacional/2026/12/17/no-creo-que-a-trent-y-dumfries-les-haga-mucha-gracia-el-papel-motivador-de-jose-mourinho-dispara-su-valor-en-avila-cadena-ser/", "titre": "\"No creo que a Trent y Dumfries les haga mucha gracia...\": el papel motivador de José Mourinho dispara su valor en Ávila", "resume": "El Real Madrid debuta en la Copa del Rey este jueves (21:00h) frente al Real Ávila", "source": "Cadena SER - Deportes", "lien": "https://cadenaser.com/nacional/2026/12/17/no-creo-que-a-trent-y-dumfries-les-haga-mucha-gracia-el-papel-motivador-de-jose-mourinho-dispara-su-valor-en-avila-cadena-ser/", "auteur": "", "texte_flux": "Diez campanadas tempranas se han llevado por delante a diez equipos de Primera División en la Copa del Rey antes incluso del debut del Real Madrid en la competición. Los de la capital española se estrenan este jueves (21:00 hora peninsular española) en Ávila a sabiendas ya de los peligros que ocultan los clubes modestos del fútbol español. Pese a que la competición se ha puesto ya patas arriba en estos dieciseisavos, las múltiples novedades en la convocatoria madridista adelantan rotaciones masivas que implican un reto extra para José Mourinho en su búsqueda de mantener conectado a sus menos habituales a lo largo del curso. El mayor desafío del Real Madrid está, según incidió el exfutbolista José Mari Bakero en la previa de El Bar de Sique y Flaki , en el aspecto psicológico: \"Es lógico que si vas a jugar contra un rival inferior, mentalmente tu preparación cuesta más que si juegas contra alguien con quien te estás jugando LaLiga o la Champions\". \"El equilibrio de los grandes jugadores y equipos que aspiran a ganar títulos es mantener esa regularidad mental para que, el día que no tengas bueno, sea de un 7''5-8. Si esa mentalidad la bajas a un 6, hay mil circunstancias que te pueden superar\", advirtió. Para Bakero, el ejemplo del camino a seguir lo marca un FC Barcelona que cumplió en su primera prueba copera presumiendo de colectivo en lugar de estrellas. \"Tu obligación estando en equipos como Barça o Madrid es estar lo más cercano al 100% en esos momentos\", alegó en directo. 🫵🏼‼️ José Mari Bakero remarcan la importancia de competir también en Copa del Rey para los futbolistas en #elBar257 🧠 \"Tu preparación cuesta, pero el equilibrio de los grandes es conseguir esa regularidad mental. Si bajas, te pueden superar\" pic.twitter.com/1x86oVnvCW — Carrusel Deportivo (@carrusel) December 17, 2026 Enfrente del Real Madrid estará en esta eliminatoria un Real Ávila para el que la ilusión por el partido es máxima. Además, comentó al respecto el exojeador Manolo Romero que \"los equipos cada vez están mejor preparados\" y que, en contraposición, \"el Madrid va a jugar con gente que no ha jugado en todo el año\". \"Contra el Real Ávila, a un grado y en ese campo...\" Es por ello que el periodista Eloy Lecina prevé un escenario en el que el papel de José Mourinho jugará un papel crucial con jugadores concretos. \"Va a ser mucho más fácil hoy que, sin hablar Mourinho, Carlos Espí, Endrick o Thiago Pitarch salgan a por todas. Y hoy, seguro coincidan en el campo Trent y Dumfries, que sí que van a necesitar discurso de Mourinho para encenderles. No creo que les haga mucha gracia que el partido que van a jugar esta temporada, porque lo está jugando todo Fede (Valverde), sea contra el Real Ávila, a un grado y en ese campo\", diferenció desde los estudios de Radio Barcelona. ❤️👏🏼 Palabra de CAPITÁN, palabra de José Mari Bakero 🫂 \"La cohesión de equipo y la personalidad es lo que hace que FUNCIONE\" 🤫 \"Lo más importante del deporte, como en la vida, es lo que se hace en SILENCIO\" 🔥☕ En #elBar257 pic.twitter.com/HkkrPDOTZ4 — Carrusel Deportivo (@carrusel) December 17, 2026 Y es que, metiendo todos estos condicionantes en un cóctel, Bakero zanjó el debate resumiendo que \"lo más importante en el deporte es el trabajo que se hace en silencio\". \"La manera en cómo enfocas, en cómo el entrenador habla, cómo los compañeros se autoexigen...\", enumeró, dejando claro cuáles son los deberes que debe cumplir el Real Madrid en su debut copero. Seguir leyendo", "rubriques": ["Real Madrid", "José Mourinho", "Copa Rey Fútbol"], "image": "https://cadenaser.com/resizer/v2/YJ5IDM7ZCFFJ5KS5BAVSZPSVOI.png?auth=5b543dd3eeb776a29b2e5b1540960ab2ab59347983140fe65748c1b24ad43201&width=1920&height=1080&smart=true", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-17T11:26:43", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 1, "originalite": 1, "interet": 1, "urgence": 1, "confirme": true, "grille": {"these": 1, "matiere": 1, "angle": 1, "actualite": 1, "debat": 1}, "sujet": "madrid de mourinho"}}');
@@ -20305,6 +20310,7 @@ INSERT INTO "decisions" VALUES(2355,'2026-12-17T18:10:57','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2356,'2026-12-17T18:10:57','PRE_MATCH_24H','https://www.hln.be/primera-division/de-baard-is-getrimd-het-monster-is-wakker-hoe-miscast-jose-mourinho-plots-beter-doet-dan-pep-guardiola~a52aea03/','HLN','De baard is getrimd, het monster is wakker: hoe ‘miscast’ José Mourinho plots beter doet dan Pep Guardiola',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2357,'2026-12-17T18:25:38','PRE_MATCH_24H','https://as.com/futbol/videos/la-promesa-de-un-jugador-del-avila-a-su-hermana-si-ganan-al-real-madrid-no-te-lo-esperas-de-un-jugador-2-rfef-f202612-v/','AS','La promesa de un jugador del Ávila a su hermana si ganan al Real Madrid: no te lo esperas de un jugador 2ª RFEF','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2358,'2026-12-17T18:30:55','PRE_MATCH_24H','https://www.footmercato.net/a3076648640427328818-sporting-cp-paulo-fonseca-est-cash-sur-endrick','Foot Mercato','Sporting CP : Paulo Fonseca est cash sur Endrick','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2359,'2026-12-17T18:50:51','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-avila-17-12-2026','Real Madrid CF (site officiel)','Once inicial del Real Madrid contra el Ávila','info',3,1,3,3,1,1,'PUBLISH','site du club','garde',8,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22002,6 +22008,7 @@ INSERT INTO "liens_x" VALUES('12754215','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12755321','https://x.com/ElMadridistAlaa/status/2133594325091312007','2026-12-17T16:05:02.371Z');
 INSERT INTO "liens_x" VALUES('buffer:6b240d224185d867b42f13d5','https://twitter.com/ElMadridistAlaa/status/2133599649768321053','2026-12-17T16:26:12');
 INSERT INTO "liens_x" VALUES('12756850','https://x.com/ElMadridistAlaa/status/2133609425319641371','2026-12-17T17:05:02.559Z');
+INSERT INTO "liens_x" VALUES('buffer:6b242f1be9232525cb502ce1','https://twitter.com/ElMadridistAlaa/status/2133636126434853313','2026-12-17T18:51:09');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -23172,6 +23179,7 @@ INSERT INTO "page_facebook" VALUES(1752,'2026-12-17T16:26:17','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1753,'2026-12-17T17:02:04','1443899325477551_122124147837544862');
 INSERT INTO "page_facebook" VALUES(1754,'2026-12-17T18:11:28','1443899325477551_122124168951544862');
 INSERT INTO "page_facebook" VALUES(1755,'2026-12-17T18:31:22','1443899325477551_122124172575544862');
+INSERT INTO "page_facebook" VALUES(1756,'2026-12-17T18:51:35','1443899325477551_122124178101544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -52401,6 +52409,14 @@ INSERT INTO "posts" VALUES(1755,'🔄 ميركاتو | فوت ميركاتو | �
 يعرف فونسيكا أن عشرات الأندية تطارد إندريك، وقد عمل معه خلال الأشهر الستة الأولى من العام في ليون.
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-17T18:31:19','regroupé','2026-12-17T18:31:20');
+INSERT INTO "posts" VALUES(1756,'📋 التشكيلة الرسمية أمام ريال أفيلا
+
+▪️ الحارس: لونين
+▪️ الدفاع: دمفريز، كاريراس، ميليتاو، أرنولد
+▪️ الوسط: تشواميني، تياغو بيتارش، إبراهيم دياز
+▪️ الهجوم: فينيسيوس، إندريك، إسبي
+
+#ريال_أفيلا_ريال_مدريد #كأس_الملك',NULL,'immédiat','2026-12-17T18:51:07','buffer:6b242f1be9232525cb502ce1','2026-12-17T18:51:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -53006,6 +53022,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T18:11:25',0.16,1797534600,0.65,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:25:38',0.17,1797534600,0.65,1797688800,0.0487398);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:30:55',0.18,1797534600,0.65,1797688800,0.0506718);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:31:19',0.18,1797534600,0.65,1797688800,0.0805257);
+INSERT INTO "quota_claude" VALUES('2026-12-17T18:50:51',0.19,1797534600,0.65,1797688800,0.0488918);
+INSERT INTO "quota_claude" VALUES('2026-12-17T18:51:07',0.2,1797534600,0.65,1797688800,0.0712117);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -53166,6 +53184,7 @@ CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
+INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T18:51:09');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -57707,4 +57726,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/de-baard-is-getrim
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/pedja-mijatovic-el-origen-de-la-epoca-dorada-del-real-madrid-en-la-champions-todavia-me-dicen-que-con-nosotros-comenzo-todo-cadena-ser/','Pedja Mijatovic, el origen de la época dorada del Real Madrid en la Champions: "Todavía me dicen que con nosotros comenzó todo"','2026-12-17T18:11:25');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-promesa-de-un-jugador-del-avila-a-su-hermana-si-ganan-al-real-madrid-no-te-lo-esperas-de-un-jugador-2-rfef-f202612-v/','La promesa de un jugador del Ávila a su hermana si ganan al Real Madrid: no te lo esperas de un jugador 2ª RFEF','2026-12-17T18:30:56');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3076648640427328818-sporting-cp-paulo-fonseca-est-cash-sur-endrick','Sporting CP : Paulo Fonseca est cash sur Endrick','2026-12-17T18:31:19');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-contra-el-avila-17-12-2026','Once inicial del Real Madrid contra el Ávila','2026-12-17T18:51:07');
 COMMIT;
