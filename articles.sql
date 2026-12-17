@@ -382,7 +382,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-16T22','sonnet',3,49290,102);
 INSERT INTO "appels_claude" VALUES('2026-12-16T23','sonnet',4,45966,5386);
 INSERT INTO "appels_claude" VALUES('2026-12-17T00','sonnet',7,121685,11051);
 INSERT INTO "appels_claude" VALUES('2026-12-17T04','sonnet',2,37009,3856);
-INSERT INTO "appels_claude" VALUES('2026-12-17T05','sonnet',2,25765,5581);
+INSERT INTO "appels_claude" VALUES('2026-12-17T05','sonnet',4,62496,9806);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -424,8 +424,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',4,8,16975,39316,940,0.1683775);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',5,10,39767,73797,18846,0.4876447);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',5,10,22414,48125,1147,0.2062314);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',6,12,52584,83459,22864,0.5677584);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',1,2,658,2496,89,0.0109438);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -17578,6 +17578,11 @@ INSERT INTO "articles" VALUES(1716,'2026-12-17T00:32:47','debats','«مشكلة 
 محيط المهاجم البرازيلي يطالب بدقائق أكثر بأكثر من وسيلة، وهذا أزعج مورينيو الذي ردّ في المؤتمر الصحفي: «لو منحوه الطمأنينة النفسية ربما لعب أكثر. ريال مدريد يستطيع أن يسخر من الجميع ولا تعجبني الوجوه العابسة». ومع قلة دقائقه يرفض المدرب السماح له بالرحيل في الميركاتو الشتوي، لأن النادي يرى أن الفريق افتقده الموسم الماضي.
 
 ميغيل أنخيل تشازاري وحده رأى في الأمر جانبًا إيجابيًا: من لا يبكِ لا يرضع، وربما يفتح مورينيو عينيه على اللاعب أو يتركه يرحل ليلعب 40 مباراة، فبقاؤه على الدكة لا يفيد. أما خافيير هيرايث وأريتس غابيلوندو وياغو دي فيغا فلا يشاركونه الرأي. غابيلوندو، الصحفي في «آس»، يعدّها مشكلة مستعصية لأن إندريك طلب الرحيل إلى ليون الموسم الماضي، و«لم يتحلَّ بالصبر ولم يعرف كيف يكون بديلًا في ريال مدريد». ويقول دي فيغا إنه لو كان مكانه لطلب من وكيله أن يصمت لأنه يضرّه.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','Endrick, "un problema enquistado" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho','resume','["endrick", "mourinho"]','','','','يرى غابيلوندو أن إندريك لم يتحلَّ بالصبر ولم يعرف كيف يكون بديلًا في ريال مدريد','[]','{"fr": "Endrick et son agent : un « problème enraciné » selon les débatteurs de la SER", "en": "Endrick and his agent: a \"deep-rooted problem\" according to the SER panel"}','https://cadenaser.com/resizer/v2/CIV34GDQYJEKPC64DPJOFXZ4EE.jpg?auth=f8323093a450ca9a0776dc5e9c1a5545993dfc550f16a05382464f89e349085d&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(1717,'2026-12-17T05:00:00','actus','ميلان مستعد لدفع 70 إلى 80 مليون يورو من أجل إندريك','المبلغ ليس العقدة: ميلان يقبل شروط ريال مدريد المالية والتعاقدية، لكنّ النادي الملكي ما زال يرفض فكرة رحيل المهاجم البرازيلي.','كشف موقع «غلوبو إسبورتي» أن ميلان مستعد لعرض ما بين 70 و80 مليون يورو لضم المهاجم البرازيلي إندريك، مع قبول شروط ريال مدريد المالية والتعاقدية. ووفق الموقع، تبقى العقبة الوحيدة أمام الصفقة رفض النادي الإسباني التخلي عن اللاعب، والسؤال المطروح هو هل سيغيّر موقفه أمام عرض بهذا الحجم.
+
+ويرغب إندريك في ارتداء قميص ميلان، حيث يرى فرصة لمساحة أكبر في اللعب ومباريات أكثر تتابعًا، بينما يسعى النادي الإيطالي إلى التعاقد معه بشكل نهائي. وكانت صحيفة «لا غازيتا ديلو سبورت» ذكرت أن العملية قد تتضمن بند إعادة شراء لمصلحة ريال مدريد.
+
+وأكد مورينيو الأربعاء أنه يعوّل على إندريك لبقية الموسم، وقال: «ريال مدريد قال ما كان عليه أن يقوله. اللاعب سيستمر». ومنذ عودته من إعارة ليون، لم يبدأ المهاجم سوى مباراة واحدة أساسيًا هذا الموسم.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/milan-se-mostra-disposto-a-atender-exigencias-por-endrick-mas-real-madrid-resiste.ghtml','Milan se mostra disposto a atender exigências por Endrick, mas Real Madrid resiste','info','["endrick", "mourinho"]','','','','ميلان مستعد لدفع 70 إلى 80 مليون يورو لضم إندريك، والعقبة الوحيدة رفض ريال مدريد التخلي عنه','[{"valeur": "70-80 م€", "libelle": "عرض ميلان المحتمل لإندريك"}, {"valeur": "1", "libelle": "مباراة أساسية هذا الموسم"}]','{"fr": "Milan prêt à payer 70 à 80 millions d''euros pour Endrick", "en": "Milan ready to pay €70-80 million for Endrick", "resume_fr": "Selon ge, Milan est prêt à offrir 70 à 80 M€ pour Endrick et à accepter les conditions financières et contractuelles du Real Madrid. Le seul obstacle : le refus du club de le laisser partir. La Gazzetta évoque une clause de rachat. Mourinho a redit mercredi que le joueur resterait.", "resume_en": "According to ge, Milan are ready to offer €70-80 million for Endrick and accept Real Madrid''s financial and contractual conditions. The only obstacle is the club''s refusal to let him go. La Gazzetta mentions a buy-back clause. Mourinho repeated on Wednesday that the player will stay."}','https://s2-ge.glbimg.com/FmwezWgApUB2h0f6sBA1APLtRgY=/1280x0/filters:format(jpeg)/https://s03.video.glbimg.com/x720/15305146.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
@@ -19974,6 +19979,7 @@ INSERT INTO "decisions" VALUES(2270,'2026-12-17T00:10:41','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2271,'2026-12-17T00:40:52','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/polemico-post-agente-caras-feas-sombra-pedro-20261217012259-nt.html','ABC','Un polémico post de su agente, caras feas y la sombra de Pedro León: Mourinho hace estallar el caso Endrick','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : post de l''agent d''Endrick et propos de Mourinho en conférence, sans fait vraiment nouveau','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2272,'2026-12-17T00:40:52','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','Cadena SER','Endrick, "un problema enquistado" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'caso endrick','11121');
 INSERT INTO "decisions" VALUES(2273,'2026-12-17T04:10:44','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261217/estalla-caso-endrick-club-mourinho-mantienen-puerta-cerrada-enero-dan-tiron-orejas-entorno/1003744497594_0.html','El Español','Estalla el caso Endrick: el club y Mourinho mantienen la puerta cerrada en enero y dan un tirón de orejas a su entorno','info',2,2,3,1,1,3,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2274,'2026-12-17T05:10:38','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/milan-se-mostra-disposto-a-atender-exigencias-por-endrick-mas-real-madrid-resiste.ghtml','ge.globo','Milan se mostra disposto a atender exigências por Endrick, mas Real Madrid resiste','info',2,1,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21631,6 +21637,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b23266a9d055cc19dadad5d','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b2328ae9d055cc19daea4f5','https://twitter.com/ElMadridistAlaa/status/2133354351288586395','2026-12-17T00:11:28');
 INSERT INTO "liens_x" VALUES('buffer:6b2360e44de1011d29f6db60','https://twitter.com/ElMadridistAlaa/status/2133414706907934795','2026-12-17T04:11:18');
 INSERT INTO "liens_x" VALUES('buffer:6b236cb37f34d5a51fd7de79','https://twitter.com/ElMadridistAlaa/status/2133427383323533517','2026-12-17T05:01:40');
+INSERT INTO "liens_x" VALUES('buffer:6b236eeedf101201b0d4e8b2','https://twitter.com/ElMadridistAlaa/status/2133429780833800408','2026-12-17T05:11:12');
+INSERT INTO "liens_x" VALUES('12740731','https://x.com/ElMadridistAlaa/status/2133428228111114500','2026-12-17T05:05:01.843Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
 INSERT INTO "page_facebook" VALUES(1,'avant',NULL);
@@ -22772,6 +22780,7 @@ INSERT INTO "page_facebook" VALUES(1711,'2026-12-16T21:16:07','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1713,'2026-12-17T00:01:25','1443899325477551_122123891727544862');
 INSERT INTO "page_facebook" VALUES(1714,'2026-12-17T00:11:32','1443899325477551_122123893371544862');
 INSERT INTO "page_facebook" VALUES(1715,'2026-12-17T04:11:22','1443899325477551_122123942553544862');
+INSERT INTO "page_facebook" VALUES(1717,'2026-12-17T05:11:18','1443899325477551_122123951427544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -51500,6 +51509,16 @@ INSERT INTO "posts" VALUES(1716,'🔥 نقاش | كادينا سير | هل يض
 أما دي فيغا فيقول: «لو كنت إندريك لطلبت من وكيلي أن يصمت، لأنك تضرّني».
 
 ما رأيكم؟ 👇',NULL,'file','2026-12-17T05:01:31','12740731','2026-12-17T05:01:36');
+INSERT INTO "posts" VALUES(1717,'🔄 ميركاتو | غلوبو إسبورتي | ميلان مستعد لدفع 70 إلى 80 مليون يورو لإندريك
+
+ميلان يقبل شروط ريال مدريد المالية والتعاقدية، والعقبة الوحيدة رفض النادي الملكي التخلي عن المهاجم البرازيلي.
+🟡 مفاوضات
+
+وكانت «لا غازيتا ديلو سبورت» ذكرت أن العملية قد تتضمن بند إعادة شراء لمصلحة ريال مدريد. ويرى إندريك في ميلان فرصة للعب أكثر، فهو لم يبدأ سوى مباراة واحدة أساسيًا هذا الموسم منذ عودته من إعارة ليون.
+
+وأكد مورينيو الأربعاء أنه يعوّل عليه: «ريال مدريد قال ما كان عليه أن يقوله. اللاعب سيستمر».
+
+#إندريك #ريال_مدريد',NULL,'immédiat','2026-12-17T05:11:08','buffer:6b236eeedf101201b0d4e8b2','2026-12-17T05:11:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -52003,6 +52022,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T04:10:44',0.0,1797498600,0.6,17976
 INSERT INTO "quota_claude" VALUES('2026-12-17T04:11:12',0.01,1797498600,0.6,1797688800,1.26931799999999983e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T05:01:31',0.04,1797498600,0.6,1797688800,0.0953657);
 INSERT INTO "quota_claude" VALUES('2026-12-17T05:01:39',0.05,1797498600,0.6,1797688800,0.0109438);
+INSERT INTO "quota_claude" VALUES('2026-12-17T05:10:38',0.05,1797498600,0.6,1797688800,0.0378539);
+INSERT INTO "quota_claude" VALUES('2026-12-17T05:11:08',0.05,1797498600,0.6,1797688800,0.0801137);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56619,4 +56640,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/belgisch-voetbal/verrassende-samenw
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/endrick-un-problema-enquistado-para-el-real-madrid-las-exigencias-de-su-representante-provocan-la-rabia-de-mourinho-cadena-ser/','Endrick, "un problema enquistado" para el Real Madrid: las exigencias de su representante provocan la rabia de Mourinho','2026-12-17T00:40:52');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/polemico-post-agente-caras-feas-sombra-pedro-20261217012259-nt.html','Un polémico post de su agente, caras feas y la sombra de Pedro León: Mourinho hace estallar el caso Endrick','2026-12-17T00:40:58');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261217/estalla-caso-endrick-club-mourinho-mantienen-puerta-cerrada-enero-dan-tiron-orejas-entorno/1003744497594_0.html','Estalla el caso Endrick: el club y Mourinho mantienen la puerta cerrada en enero y dan un tirón de orejas a su entorno','2026-12-17T04:11:12');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/17/milan-se-mostra-disposto-a-atender-exigencias-por-endrick-mas-real-madrid-resiste.ghtml','Milan se mostra disposto a atender exigências por Endrick, mas Real Madrid resiste','2026-12-17T05:11:08');
 COMMIT;
