@@ -396,7 +396,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T15','sonnet',7,137464,13319);
 INSERT INTO "appels_claude" VALUES('2026-12-17T16','sonnet',5,94050,5068);
 INSERT INTO "appels_claude" VALUES('2026-12-17T17','sonnet',1,25340,5151);
 INSERT INTO "appels_claude" VALUES('2026-12-17T18','sonnet',8,163384,9468);
-INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',6,91039,599);
+INSERT INTO "appels_claude" VALUES('2026-12-17T19','sonnet',7,108565,758);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -438,7 +438,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.meme_nouvelle',1,2,134
 INSERT INTO "appels_prompts" VALUES('2026-12-16','calendrier.nom_arabe_claude',2,4,1316,4499,20,0.0183356);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.regroupement',2,4,2000,16691,4155,1.08522000000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-16','threads.unes_du_jour',1,4,6517,4241,1021,2.78337000000000028e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',69,138,369149,733592,15182,3.12337889999999918e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',70,140,374727,745538,15341,3.17331469999999926e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',41,82,489020,503686,169975,3.76355999999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
@@ -20318,6 +20318,7 @@ INSERT INTO "decisions" VALUES(2361,'2026-12-17T19:05:34','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2362,'2026-12-17T19:20:48','PRE_MATCH_24H','https://www.managingmadrid.com/116830/avila-vs-real-madrid-2026-copa-del-rey-live-online-stream','Managing Madrid','CONFIRMED lineups: Ávila vs Real Madrid, 2026 Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2363,'2026-12-17T19:31:18','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Endrick-et-thiago-pitarch-titulaires-avec-un-real-madrid-remanie-en-16es-de-finale-de-coupe-du-roi/1751644#at_medium=RSS_feeds','L''Equipe','Endrick et Thiago Pitarch titulaires avec un Real Madrid remanié en 16es de finale de Coupe du Roi',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2364,'2026-12-17T19:46:01','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html','Marca','El uno a uno del Real Madrid frente al Ávila: comentarios y valoraciones','notes',1,1,2,2,1,2,'PUBLISH','notes des joueurs, post du lendemain','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2365,'2026-12-17T19:50:53','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-avila-real-madrid-dieciseisavos-copa-rey-20261217204228-di.html','ABC','Estadísticas del Ávila - Real Madrid de dieciseisavos de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53037,6 +53038,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T19:10:52',0.0,1797552600,0.66,1797
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:20:48',0.0,1797552600,0.66,1797688800,0.0502858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:31:18',0.01,1797552600,0.66,1797688800,0.0499758);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:46:01',0.01,1797552600,0.66,1797688800,0.0489078);
+INSERT INTO "quota_claude" VALUES('2026-12-17T19:50:53',0.01,1797552600,0.66,1797688800,0.0499358);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57746,4 +57748,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/polemica-analisis-y
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116830/avila-vs-real-madrid-2026-copa-del-rey-live-online-stream','CONFIRMED lineups: Ávila vs Real Madrid, 2026 Copa del Rey','2026-12-17T19:20:48');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Endrick-et-thiago-pitarch-titulaires-avec-un-real-madrid-remanie-en-16es-de-finale-de-coupe-du-roi/1751644#at_medium=RSS_feeds','Endrick et Thiago Pitarch titulaires avec un Real Madrid remanié en 16es de finale de Coupe du Roi','2026-12-17T19:31:18');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/17/real-madrid-frente-avila-comentarios-valoraciones.html','El uno a uno del Real Madrid frente al Ávila: comentarios y valoraciones','2026-12-17T19:46:01');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-avila-real-madrid-dieciseisavos-copa-rey-20261217204228-di.html','Estadísticas del Ávila - Real Madrid de dieciseisavos de la Copa del Rey','2026-12-17T19:50:53');
 COMMIT;
