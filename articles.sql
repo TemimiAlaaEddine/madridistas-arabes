@@ -391,7 +391,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T10','sonnet',8,135548,9857);
 INSERT INTO "appels_claude" VALUES('2026-12-17T11','sonnet',6,111408,15490);
 INSERT INTO "appels_claude" VALUES('2026-12-17T12','sonnet',9,182792,9975);
 INSERT INTO "appels_claude" VALUES('2026-12-17T13','sonnet',9,171239,15225);
-INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',11,155194,11425);
+INSERT INTO "appels_claude" VALUES('2026-12-17T14','sonnet',12,159100,11434);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -437,7 +437,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','tri',48,96,256931,482485,11029
 INSERT INTO "appels_prompts" VALUES('2026-12-17','redaction',33,66,398643,390509,136468,2.9667123);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200,4226,613,2.37620000000000018e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',2,4,1316,4992,178,0.0218876);
-INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',6,12,7368,15762,54,0.0643488);
+INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',7,14,8710,18324,63,0.074825);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20627,6 +20627,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-17T11:15:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T11:55:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T13:02:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-17T13:46:12');
+INSERT INTO "heures_opinions" VALUES('2026-12-17T14:31:08');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -52148,7 +52149,7 @@ INSERT INTO "posts" VALUES(1744,'🗞️ آراء الصحافة | هل انته
 
 ويضيف أنه صار منذ نهاية هذا الأسبوع المدرب الأكثر نجاحًا في تاريخ الليغا، وأن أرقامه أفضل من أرقام بيب غوارديولا.
 
-ويسأل ساخرًا: هل قال أحد إن مورينيو انتهى؟',NULL,'a_envoyer','2026-12-17T14:11:25',NULL,NULL);
+ويسأل ساخرًا: هل قال أحد إن مورينيو انتهى؟',NULL,'file','2026-12-17T14:11:25','12753053','2026-12-17T14:31:13');
 INSERT INTO "posts" VALUES(1745,'📰 خبر | كادينا سير | ريازور: 18 موسمًا بلا فوز لريال مدريد
 
 يعود الملكي الأحد إلى الملعب بعد ثمانية أعوام، وقد قضى فيه بين 1991 و2010 قرابة عقدين دون انتصار.
@@ -52753,6 +52754,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:05',0.02,1797534600,0.64,179
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:31',0.02,1797534600,0.64,1797688800,0.0795537);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:36',0.03,1797534600,0.65,1797688800,0.0104762);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:25:40',0.03,1797534600,0.65,1797688800,1.0484199999999999e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-17T14:31:08',0.04,1797534600,0.65,1797688800,0.0104762);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
