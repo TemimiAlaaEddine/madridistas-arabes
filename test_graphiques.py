@@ -29,3 +29,7 @@ fm = {"general": {"homeTeam": {"id": g.fotmob.EQUIPE}}, "content": {"momentum": 
 svg = g.momentum(fm, ("ريال مدريد", "أوساسونا"))
 assert all(x in svg for x in (">51'<", ">69'<", ">77'<", ">87' 89'<", ">52'<")), "étiquettes séparées, sauf les buts trop proches"
 print("OK momentum")
+
+# Sofascore sans xG ni xA par joueur (Real Ávila, Coupe) : pas de graphique des joueurs, au lieu de tout faire échouer
+assert g.joueurs({"home": {"players": [{"player": {"name": "Endrick"}, "statistics": {"minutesPlayed": 90}}]}}, True) is None
+print("OK joueurs sans xG")

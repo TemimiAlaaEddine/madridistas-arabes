@@ -140,6 +140,8 @@ def joueurs(compos, rm_dom):
     lst = [(nom_court(p["player"]), (p.get("statistics") or {}).get("expectedGoals", 0), (p.get("statistics") or {}).get("expectedAssists", 0))
            for p in compos["home" if rm_dom else "away"]["players"]]
     lst = sorted((j for j in lst if j[1] + j[2] > 0), key=lambda j: -(j[1] + j[2]))[:7]
+    if not lst:  # petits matchs de Coupe (Real Ávila, 17 déc. 2026) : Sofascore sans xG ni xA par joueur
+        return None
     lw, lab, ligne = 1040, 220, 74
     vmax = max(j[1] + j[2] for j in lst) * 1.18
     W = lambda v: (lw - lab - 20) * v / vmax
@@ -221,8 +223,8 @@ def generer(dossier):
                         "xG cumulé des deux équipes minute par minute, buts marqués"))
         resume, corps = carte_tirs(tirs, rm_dom, officiel[True])
         a_faire.append(("tirs", "خريطة تسديدات ريال مدريد", resume, corps, "position de chaque tir du Real Madrid, taille = xG, plein = but"))
-    if d.get("lineups"):
-        a_faire.append(("joueurs", "الأخطر في ريال مدريد", "الأهداف المتوقعة والتمريرات الحاسمة المتوقعة لكل لاعب", joueurs(d["lineups"], rm_dom),
+    if d.get("lineups") and (corps := joueurs(d["lineups"], rm_dom)):
+        a_faire.append(("joueurs", "الأخطر في ريال مدريد", "الأهداف المتوقعة والتمريرات الحاسمة المتوقعة لكل لاعب", corps,
                         "xG + xA des 7 joueurs du Real Madrid les plus dangereux"))
     fm = Path(dossier) / "fotmob.json"
     if fm.exists():  # momentum Opta de FotMob : les périodes de la lecture du match
