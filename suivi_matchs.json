@@ -294,8 +294,7 @@
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
     "fait": false,
-    "essais": 3,
-    "resultat": "! --date 2026-12-17` plus tard. Si l'erreur persiste, il faut vérifier le crédit et le token Bright Data (`brightdata_api_token` dans `secrets.json`). Il faut aussi regarder si WhoScored a changé la structure de la page, ou s'il ne couvre pas ce match de Coupe.\n\nJOUEURS: (non créé)\nFICHIER: (non créé)",
+    "essais": 0,
     "claude": {
       "lus": 266572,
       "ecrits": 1566,
@@ -305,7 +304,6 @@
       "modeles": [
         "claude-sonnet-5-5"
       ]
-    },
-    "dernier": "2026-12-18T02:31"
+    }
   }
 }

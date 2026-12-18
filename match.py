@@ -154,29 +154,56 @@ def main():
         date = datetime.strptime(j, "%d-%m-%y").date()
         print(f"Match : {dom} {score} {ext} ({date})")
     page = bright_data(f"https://www.whoscored.com/Matches/{ws_id}/Live")
-    d = whoscored.lire(page)
+    try:
+        d = whoscored.lire(page)
+    except ValueError:  # petits tours de Coupe (Real Ávila, 17 déc. 2026) : page sans matchCentreData
+        if not date:
+            raise
+        d = None
     date = date or datetime.fromisoformat(d["startTime"]).date()
-    adversaire = d["away"]["name"] if d["home"]["teamId"] == WS_EQUIPE else d["home"]["name"]
-    dossier = DOSSIER / f"{date}-{re.sub(r'[^a-z0-9]+', '-', adversaire.lower()).strip('-')}"
+    if d:
+        adversaire = d["away"]["name"] if d["home"]["teamId"] == WS_EQUIPE else d["home"]["name"]
+    else:
+        adversaire = ext if dom == "Real Madrid" else dom
+    dossier = DOSSIER / f"{date}-{re.sub(r'[^a-z0-9]+', '-', sans_accents(adversaire).lower()).strip('-')}"
     dossier.mkdir(parents=True, exist_ok=True)
     (dossier / "whoscored.html").write_text(page, encoding="utf-8")
-    print(f"Pages gardées dans {dossier}\n\n######## WhoScored")
-    whoscored.afficher(d)
-    reel = d["home"] if d["home"]["teamId"] == WS_EQUIPE else d["away"]
-    print("\nNoms arabes des joueurs du Real (graphie à reprendre telle quelle, hashtags compris ; « ? » = graphie de beIN et Kooora) : "
-          + "، ".join(f"{j['nom']} = {onze.JOUEURS_AR.get(plat(j['nom']).strip(), '?')}" for j in whoscored.joueurs(reel)))
+    print(f"Pages gardées dans {dossier}")
+    if d:
+        print("\n######## WhoScored")
+        whoscored.afficher(d)
+        reel = d["home"] if d["home"]["teamId"] == WS_EQUIPE else d["away"]
+        noms_arabes([j["nom"] for j in whoscored.joueurs(reel)])
+    else:
+        print("\n! WhoScored ne couvre pas ce match en détail (pas de matchCentreData) : stats, notes et compos de Sofascore, "
+              "pas de lecture du match en 6 étapes (ni phases, ni évaluation par poste). Dis-le dans le résumé.")
     partie_presse(date)
-    tirs = None
+    tirs = compos = None
     try:
-        tirs = partie_sofascore(dossier, date)
+        tirs, compos = partie_sofascore(dossier, date)
     finally:  # même sans Sofascore : la lecture du match repose sur WhoScored et FotMob (Opta)
         f = partie_fotmob(dossier, date)
-        try:
-            print("\n######## Lecture du match en 6 étapes (bascules.py ; indices chiffrés à interpréter avec le score et le contexte)")
-            print("\n".join(bascules.analyser(d, tirs, f)))
-        except Exception as err:  # un calcul raté ne doit pas faire échouer l'analyse
-            print(f"! Lecture du match impossible ({err!r})")
-        partie_photos(d, dossier, date)
+        if d:
+            try:
+                print("\n######## Lecture du match en 6 étapes (bascules.py ; indices chiffrés à interpréter avec le score et le contexte)")
+                print("\n".join(bascules.analyser(d, tirs, f)))
+            except Exception as err:  # un calcul raté ne doit pas faire échouer l'analyse
+                print(f"! Lecture du match impossible ({err!r})")
+            noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
+            f0 = reel["formations"][0]
+            numeros = [(noms.get(p, "?"), n) for p, n in zip(f0["playerIds"], f0["jerseyNumbers"])]
+        elif compos:
+            real = compos["home" if compos["_real_domicile"] else "away"]["players"]
+            noms_arabes([p["player"]["name"] for p in real if (p.get("statistics") or {}).get("minutesPlayed")])
+            numeros = [(p["player"]["name"], p.get("shirtNumber") or p.get("jerseyNumber")) for p in real]
+        else:
+            sys.exit("Ni WhoScored ni Sofascore n'ont les données de ce match : pas d'analyse possible.")
+        partie_photos(numeros, dossier, date)
+
+
+def noms_arabes(noms):
+    print("\nNoms arabes des joueurs du Real (graphie à reprendre telle quelle, hashtags compris ; « ? » = graphie de beIN et Kooora) : "
+          + "، ".join(f"{n} = {onze.JOUEURS_AR.get(plat(n).strip(), '?')}" for n in noms))
 
 
 def presse(con, debut):
@@ -212,7 +239,7 @@ def partie_presse(date):
             print(f"\n[{quand[:16]} UTC, {journal}{', ' + auteur if auteur else ''}] {titre_original}\n{texte}")
 
 
-def partie_photos(d, dossier, date):
+def partie_photos(numeros, dossier, date):
     """Galerie du club (photos des tweets joueurs) et numéros de maillot du Real pour reconnaître les joueurs : jamais bloquant."""
     try:
         galerie.nettoyer(DOSSIER, datetime.now().date())
@@ -223,15 +250,12 @@ def partie_photos(d, dossier, date):
     if not faits:
         print("\n! Pas encore de chronique du club pour ce match : tweets joueurs sans photo")
         return
-    real = d["home"] if d["home"]["teamId"] == WS_EQUIPE else d["away"]
-    noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
-    f = real["formations"][0]
-    numeros = ", ".join(f"{noms.get(p, '?')} {n}" for p, n in zip(f["playerIds"], f["jerseyNumbers"]))
     rel = (dossier / "photos").relative_to(Path(__file__).parent).as_posix()
-    print(f"\n######## Photos du match (galerie du club) : {len(faits)} dans {rel} (NN.jpg), planches planche-N.jpg ; numéros du Real : {numeros}")
+    print(f"\n######## Photos du match (galerie du club) : {len(faits)} dans {rel} (NN.jpg), planches planche-N.jpg ; numéros du Real : "
+          + ", ".join(f"{nom} {n}" for nom, n in numeros))
     # joueurs mis en avant par le club (nom de ses photos) : ce sont eux qui ont leur tweet, avec la photo du club
-    mots = {noms.get(p, "?"): {m.upper() for m in sans_accents(noms.get(p, "")).replace("-", " ").split() if len(m) >= 3}
-            | ALIAS.get(noms.get(p, ""), set()) for p in f["playerIds"] if p in noms}
+    mots = {nom: {m.upper() for m in sans_accents(nom).replace("-", " ").split() if len(m) >= 3} | ALIAS.get(nom, set())
+            for nom, _ in numeros if nom != "?"}
     try:
         club = galerie.mis_en_avant(galerie.etiquette([i for _, i in faits]), mots)
     except Exception as err:  # articles du club illisibles : sélection de postes.py
@@ -263,18 +287,18 @@ def partie_fotmob(dossier, date):
 
 
 def partie_sofascore(dossier, date):
-    """Stats, compos, carte des tirs et graphiques Sofascore ; renvoie les tirs (None si Sofascore manque)."""
+    """Stats, compos, carte des tirs et graphiques Sofascore ; renvoie (tirs, compos), (None, None) si Sofascore manque."""
     # même match côté Sofascore : celui du même jour parmi les derniers matchs du club
     try:  # sur GitHub Actions, Sofascore peut refuser les serveurs : l'analyse continue avec WhoScored seul
         evts = sofascore(f"team/{SOFA_EQUIPE}/events/last/0")["events"]
         evt = next((e for e in reversed(evts) if datetime.fromtimestamp(e["startTimestamp"]).date() == date), None)
         if not evt:
             print("\n! Sofascore : match introuvable à cette date")
-            return None
+            return None, None
         stats, compos = sofascore(f"event/{evt['id']}/statistics"), sofascore(f"event/{evt['id']}/lineups")
     except (subprocess.SubprocessError, OSError, AttributeError, ValueError, KeyError) as err:
         print(f"\n! Sofascore indisponible ({err!r}) : continue avec WhoScored seul")
-        return None
+        return None, None
     try:
         tirs = sofascore(f"event/{evt['id']}/shotmap")["shotmap"]
     except (subprocess.SubprocessError, OSError, ValueError, KeyError):
@@ -282,16 +306,17 @@ def partie_sofascore(dossier, date):
     (dossier / "sofascore.json").write_text(json.dumps({"event": evt, "statistics": stats, "lineups": compos, "shotmap": tirs}), encoding="utf-8")
     print("\n######## Sofascore")
     resume_sofascore(stats, compos)
+    compos["_real_domicile"] = evt["homeTeam"]["id"] == SOFA_EQUIPE
     import graphiques  # ici : Edge et la police Cairo ne servent que si Sofascore a répondu
     try:
         faits = graphiques.generer(dossier)
     except Exception as err:  # un graphique raté ne doit pas faire échouer l'analyse
         print(f"\n! Graphiques impossibles ({err!r}) : thread sans graphiques")
-        return tirs
+        return tirs, compos
     print("\n######## Graphiques (à joindre au thread : ligne « [graphique: <chemin>] » dans le tweet qui en parle)")
     for nom, quoi in faits:
         print(f"   {(dossier / 'graphiques' / nom).relative_to(Path(__file__).parent).as_posix()} : {quoi}")
-    return tirs
+    return tirs, compos
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["--quota"]:  # compteur mensuel Bright Data (workflow principal, alerte à 80 %)
