@@ -30,6 +30,7 @@ SUIVI = BASE / "suivi_matchs.json"
 ATTENTE = timedelta(hours=5)  # après le coup d'envoi, prolongation comprise : conférences et premières chroniques parues (choix du 14 déc. ; 49 des 64 articles de la nuit, 0 à 2 h 30)
 ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
+REDACTEUR = "opus"  # essai du 18 déc. (Ávila, même consigne) : 0,8 tournure traduite pour 1 000 caractères contre 2,1 avec Sonnet ; ~1,75 $ par match au lieu de ~1,05 $
 OUTILS = ["Bash(python *)", "Read", "Grep", "Glob", "Edit(scripts/**)", "WebSearch", "WebFetch", "Skill"]  # sans Agent : un sous-agent relit tout le contexte, /match n'en a pas besoin
 CONSIGNE = ("/match --date {date}\n\nMode automatique (GitHub Actions) : personne ne répond. Lance `python match.py --date {date}`. "
             "Un seul tweet long X en arabe, écrit comme un texte suivi (jamais une suite de tweets), construit selon les étapes 2 (lecture du match en 6 étapes : récit, périodes, bascules, phases, joueurs ; idées fortes qui relient le plan et les ajustements de l'entraîneur à ce que les joueurs en ont fait, prouvées par les périodes et les phases ; philosophie de l'utilisateur dans connaissance.md) et 3 de /match (une opinion défendue d'un bout à l'autre, sans limite de longueur ; rédaction arabe et relecture obligatoire avant d'enregistrer ; noms arabes de la ligne « Noms arabes » de match.py). Ne pose aucune question, ne modifie pas connaissance.md, saute l'étape 6 et ne "
@@ -152,7 +153,7 @@ def analyser(m, observations=None, conso=None):
     if not exe:
         raise ValueError("Claude Code introuvable")
     try:
-        r = subprocess.run([exe, "-p", consigne(m, observations), "--output-format", "json", "--allowedTools", *OUTILS], cwd=BASE,
+        r = subprocess.run([exe, "-p", consigne(m, observations), "--model", REDACTEUR, "--output-format", "json", "--allowedTools", *OUTILS], cwd=BASE,
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=1800)
     except subprocess.TimeoutExpired:
         raise ValueError("pas de réponse de Claude en 30 minutes")
