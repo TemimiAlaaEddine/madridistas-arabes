@@ -21291,6 +21291,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T17:02:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T17:45:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T19:02:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T19:46:04');
+INSERT INTO "heures_opinions" VALUES('2026-12-18T20:30:56');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -53805,7 +53806,7 @@ INSERT INTO "posts" VALUES(1808,'🔥 نقاش | سانتي كانييزاريس
 
 وتبقى رسالته للاعب مباشرة: «إندريك يملك الحل في الملعب، لا في النقاشات».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-18T19:02:37',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-18T19:02:37','12789170','2026-12-18T20:31:02');
 INSERT INTO "posts" VALUES(1809,'🗣️ ديبورتيفو | ليو رومان: «علينا أن نقدّم 100% نحن الأحد عشر الذين سيبدأون، ومعنا البدلاء»
 
 حارس ديبورتيفو يحدد ما يحتاجه فريقه لمجاراة ريال مدريد في ريازور، في آخر جولة من العام.
