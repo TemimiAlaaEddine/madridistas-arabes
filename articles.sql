@@ -420,7 +420,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',14,266880,14899);
 INSERT INTO "appels_claude" VALUES('2026-12-18T17','sonnet',11,196897,18128);
 INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',10,208747,9775);
 INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',8,174863,13535);
-INSERT INTO "appels_claude" VALUES('2026-12-18T20','sonnet',2,44583,3763);
+INSERT INTO "appels_claude" VALUES('2026-12-18T20','sonnet',3,62812,3767);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -468,7 +468,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',88,176,471704,975750,23853,4.1890524);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',89,178,489931,975750,23857,4.19091909999999945e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',47,94,565922,625271,157367,4.1315342);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20856,6 +20856,7 @@ INSERT INTO "decisions" VALUES(2536,'2026-12-18T19:30:58','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2537,'2026-12-18T19:41:00','POST_MATCH_24H','https://cadenaser.com/aragon/2026/12/18/albert-rude-quiere-que-el-huesca-hable-en-el-campo-radio-huesca/','Cadena SER','Albert Rudé quiere que el Huesca hable en el campo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2538,'2026-12-18T19:45:55','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/time-da-terceira-divisao-da-espanha-faz-festa-por-pegar-real-madrid-na-copa-do-rei-veja.ghtml','ge.globo','Time da Terceira Divisão da Espanha faz festa por pegar Real Madrid na Copa do Rei; veja','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : déjà publié : tirage au sort et adversaire (Europa) ; seule la joie des joueurs d''Europa s''ajoute, sans fait vraiment no','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2539,'2026-12-18T20:01:09','POST_MATCH_24H','https://www.marca.com/radio/2026/12/18/leo-roman-marca-camino-dar-sorpresa-madrid-dar-100-11-salgan.html','Marca','Leo Román marca el camino para dar la sorpresa ante el Madrid: "Tenemos que dar el 100% los 11 que salgan"','info',0,1,1,0,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Deportivo de A Coruña)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(2540,'2026-12-18T20:16:08','POST_MATCH_24H','https://trivela.com.br/europa/mercado-bola-europeu-endrick-quer-deixar-real-united-esbarra-mateta/','Trivela','Mercado da bola europeu: Manchester United esbarra em camisa 9, Olise recebe conselho ousado e mais',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54615,6 +54616,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T19:45:55',0.34,1797626400,0.83,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:46:03',0.34,1797626400,0.83,1797688800,0.0567977);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:01:09',0.34,1797626400,0.83,1797688800,0.0528282);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:01:35',0.35,1797626400,0.83,1797688800,0.0909797);
+INSERT INTO "quota_claude" VALUES('2026-12-18T20:16:08',0.36,1797626400,0.83,1797688800,0.0018667);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59488,4 +59490,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/armoni-brooks-ba
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/18/albert-rude-quiere-que-el-huesca-hable-en-el-campo-radio-huesca/','Albert Rudé quiere que el Huesca hable en el campo','2026-12-18T19:41:00');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/time-da-terceira-divisao-da-espanha-faz-festa-por-pegar-real-madrid-na-copa-do-rei-veja.ghtml','Time da Terceira Divisão da Espanha faz festa por pegar Real Madrid na Copa do Rei; veja','2026-12-18T19:46:03');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/18/leo-roman-marca-camino-dar-sorpresa-madrid-dar-100-11-salgan.html','Leo Román marca el camino para dar la sorpresa ante el Madrid: "Tenemos que dar el 100% los 11 que salgan"','2026-12-18T20:01:35');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/mercado-bola-europeu-endrick-quer-deixar-real-united-esbarra-mateta/','Mercado da bola europeu: Manchester United esbarra em camisa 9, Olise recebe conselho ousado e mais','2026-12-18T20:16:08');
 COMMIT;
