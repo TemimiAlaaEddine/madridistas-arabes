@@ -423,7 +423,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',8,174863,13535);
 INSERT INTO "appels_claude" VALUES('2026-12-18T20','sonnet',6,126187,10069);
 INSERT INTO "appels_claude" VALUES('2026-12-18T21','sonnet',4,91015,9473);
 INSERT INTO "appels_claude" VALUES('2026-12-18T22','sonnet',3,64219,3819);
-INSERT INTO "appels_claude" VALUES('2026-12-18T23','sonnet',2,19956,5621);
+INSERT INTO "appels_claude" VALUES('2026-12-18T23','sonnet',3,31307,6470);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -472,7 +472,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',95,190,518999,1057432,25580,4.5378079);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',3,12,20250,14190,2822,0.087029);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',51,102,617190,681842,175238,4.54167099999999912e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
@@ -22662,6 +22662,7 @@ INSERT INTO "liens_x" VALUES('12790070','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12790837','https://x.com/ElMadridistAlaa/status/2134047308610416898','2026-12-18T22:05:02.113Z');
 INSERT INTO "liens_x" VALUES('buffer:6b25bb39df824b962d1627da','https://twitter.com/ElMadridistAlaa/status/2134061452935733572','2026-12-18T23:01:14');
 INSERT INTO "liens_x" VALUES('buffer:6b25bb5a3479764fc8b0c86a','https://twitter.com/ElMadridistAlaa/status/2134061588936003674','2026-12-18T23:01:47');
+INSERT INTO "liens_x" VALUES('buffer:6b25bd9f0f5247b3d59a71cd','https://twitter.com/ElMadridistAlaa/status/2134064030138438049','2026-12-18T23:11:29');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -54733,6 +54734,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T22:11:23',0.05,1797644400,0.84,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T22:50:48',0.07,1797644400,0.84,1797688800,7.55038000000000098e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T23:01:11',0.07,1797644400,0.84,1797688800,0.0520618);
 INSERT INTO "quota_claude" VALUES('2026-12-18T23:01:45',0.08,1797644400,0.84,1797688800,7.61641999999999874e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T23:11:26',0.08,1797644400,0.84,1797688800,0.0284658);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54873,7 +54875,7 @@ INSERT INTO "unes" VALUES('2026-12-17','as','[{"es": "LA MURALLA DEL ÁVILA — 
 INSERT INTO "unes" VALUES('2026-12-18','marca','[{"es": "MISIÓN CUMPLIDA. Clasificado para los octavos de Copa del Rey. Un Madrid sin brillo gana cómodamente en Ávila (Real Ávila 1-3 Real Madrid). Dumfries, Espi y Vinicius, los goleadores", "ar": "المهمة أُنجزت. التأهل إلى دور الستة عشر من كأس الملك. ريال مدريد بلا بريق يفوز بسهولة في أبيلا (ريال أبيلا 1-3 ريال مدريد). دمفريز وإسبي وفينيسيوس هم الهدافون", "fr": "MISSION ACCOMPLIE. Qualifié pour les huitièmes de finale de la Coupe du Roi. Un Real Madrid sans éclat s''impose aisément à Ávila (Real Ávila 1-3 Real Madrid). Dumfries, Espi et Vinicius, les buteurs", "en": "MISSION ACCOMPLISHED. Qualified for the Copa del Rey round of 16. A Madrid without sparkle win comfortably in Ávila (Real Ávila 1-3 Real Madrid). Dumfries, Espi and Vinicius were the scorers"}, {"es": "Endrick se harta: \"Quiero salir, quiero tener minutos y jugar\"", "ar": "إندريك يطفح به الكيل: \"أريد الرحيل، أريد الحصول على دقائق لعب وأن ألعب\"", "fr": "Endrick en a assez : « Je veux partir, je veux avoir des minutes et jouer »", "en": "Endrick has had enough: \"I want to leave, I want to get minutes and play\""}]','buffer:6b2477d19ad967ec1edbb188','122124236709544862');
 INSERT INTO "unes" VALUES('2026-12-18','as','[{"es": "«Quiero salir» — Endrick anuncia que desea irse tras el triunfo del Madrid en Ávila. El club no le dejará marcharse pese a la oferta del Milan, que está dispuesto a pagar 80 M€", "ar": "«أريد الرحيل» — إندريك يعلن رغبته في الرحيل بعد فوز مدريد في آبيلا. النادي لن يسمح له بالرحيل رغم عرض ميلان المستعد لدفع 80 مليون يورو", "fr": "« Je veux partir » — Endrick annonce qu''il souhaite partir après la victoire du Madrid à Ávila. Le club ne le laissera pas partir malgré l''offre du Milan, prêt à payer 80 M€", "en": "\"I want to leave\" — Endrick announces he wants to go after Madrid''s win in Ávila. The club will not let him leave despite Milan''s offer, as they are willing to pay €80M"}, {"es": "ASENCIO vuelve a sufrir una fractura de tibia y estará otros dos meses más de baja", "ar": "أسينسيو يعاني مجددًا من كسر في الظنبوب وسيغيب شهرين إضافيين", "fr": "ASENCIO souffre de nouveau d''une fracture du tibia et sera absent deux mois de plus", "en": "ASENCIO suffers another tibia fracture and will be out for two more months"}, {"es": "R. Ávila 1 - R. Madrid 3 (Copa del Rey)", "ar": "ريال آبيلا 1 - 3 ريال مدريد (كأس الملك)", "fr": "R. Ávila 1 - R. Madrid 3 (Coupe du Roi)", "en": "R. Ávila 1 - R. Madrid 3 (Copa del Rey)"}, {"es": "EUROLIGA: El Madrid supera al Valencia (107-101) en el pulso anotador entre Feliz y Brooks", "ar": "الدوري الأوروبي لكرة السلة: مدريد يتفوق على فالنسيا (107-101) في صراع التسجيل بين فيليس وبروكس", "fr": "EUROLIGUE : le Madrid bat Valence (107-101) dans le duel de marqueurs entre Feliz et Brooks", "en": "EUROLEAGUE: Madrid beat Valencia (107-101) in the scoring duel between Feliz and Brooks"}]','buffer:6b2477ecc0c7ba1de1640b89','122124236865544862');
 INSERT INTO "unes" VALUES('2026-12-19','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-19','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-19','as','[{"es": "ENDRICK QUÉDATE", "ar": "إندريك، ابقَ", "fr": "Endrick, reste", "en": "Endrick, stay"}, {"es": "UN DUELO CENTENARIO: Al Europa, fundador de la Liga, le cae el Madrid", "ar": "مواجهة عمرها قرن: أوروبا، أحد مؤسسي الليغا، أوقعته القرعة أمام ريال مدريد", "fr": "Un duel centenaire : l''Europa, fondateur de la Liga, tombe sur le Real Madrid", "en": "A centenary duel: Europa, a founder of La Liga, draw Real Madrid"}, {"es": "CHAMPIONS FEMENINA: El Madrid se vuelve a ver con la Roma y evitaría al Barça hasta la final", "ar": "دوري أبطال أوروبا للسيدات: ريال مدريد يلتقي روما مجددًا وسيتفادى برشلونة حتى النهائي", "fr": "Ligue des champions féminine : le Real Madrid retrouve la Roma et éviterait le Barça jusqu''à la finale", "en": "Women''s Champions League: Real Madrid meet Roma again and would avoid Barça until the final"}]','buffer:6b25bd9f0f5247b3d59a71cd','122124559287544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
