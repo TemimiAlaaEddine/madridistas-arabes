@@ -414,7 +414,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T10','sonnet',8,152278,4605);
 INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',6,116181,11730);
 INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',15,285454,9810);
 INSERT INTO "appels_claude" VALUES('2026-12-18T13','sonnet',8,169501,21765);
-INSERT INTO "appels_claude" VALUES('2026-12-18T14','sonnet',2,33652,473);
+INSERT INTO "appels_claude" VALUES('2026-12-18T14','sonnet',3,50374,637);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -462,7 +462,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',55,110,292030,580349,14557,2.4963889999999993e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',56,112,297608,591491,14721,2.54315879999999916e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',27,54,321741,345322,89936,2.3129301);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20696,6 +20696,7 @@ INSERT INTO "decisions" VALUES(2489,'2026-12-18T14:01:18','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2490,'2026-12-18T14:01:18','POST_MATCH_24H','https://defensacentral.com/baloncesto/real-madrid-ha-anotado-206-puntos-en-sus-dos-ultimos-partidos-euroliga-pero-ha-encajado-201_348172_102.html','Defensa Central','El Real Madrid ha anotado 206 puntos en sus dos últimos partidos de Euroliga, pero ha encajado 201',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2491,'2026-12-18T14:06:03','POST_MATCH_24H','https://trivela.com.br/espanha/real-madrid-mourinho-errando-com-thiago-pitarch/','Trivela','Mercado do Real Madrid: Por que Mourinho está cometendo um erro com Pitarch','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'avenir de pitarch','21211');
 INSERT INTO "decisions" VALUES(2492,'2026-12-18T14:06:03','POST_MATCH_24H','https://cadenaser.com/comunitat-valenciana/2026/12/18/pedro-por-fin-se-digna-a-pronunciar-las-palabras-valencia-basket-pero-no-dice-la-verdad-radio-valencia/','Cadena SER','Pedro por fin se digna a pronunciar las palabras ''Valencia Basket''... pero no dice la verdad',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2493,'2026-12-18T14:36:08','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Le-tirage-des-8es-de-finale-de-coupe-d-espagne-avec-une-d3-pour-le-real-madrid-et-le-barca-a-gijon/1751817#at_medium=RSS_feeds','L''Equipe','Le tirage des 8es de finale de Coupe d''Espagne avec une D3 pour le Real Madrid et le Barça à Gijon',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54118,6 +54119,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T13:45:49',0.15,1797607200,0.8,1797
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:45:53',0.16,1797607200,0.8,1797688800,4.98637000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T14:01:18',0.16,1797607200,0.8,1797688800,0.0465278);
 INSERT INTO "quota_claude" VALUES('2026-12-18T14:06:03',0.17,1797607200,0.8,1797688800,0.0492938);
+INSERT INTO "quota_claude" VALUES('2026-12-18T14:36:08',0.17,1797607200,0.8,1797688800,0.0467698);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58936,4 +58938,5 @@ INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/cruces-octavos
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-ha-anotado-206-puntos-en-sus-dos-ultimos-partidos-euroliga-pero-ha-encajado-201_348172_102.html','El Real Madrid ha anotado 206 puntos en sus dos últimos partidos de Euroliga, pero ha encajado 201','2026-12-18T14:01:18');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-mourinho-errando-com-thiago-pitarch/','Mercado do Real Madrid: Por que Mourinho está cometendo um erro com Pitarch','2026-12-18T14:06:03');
 INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/18/pedro-por-fin-se-digna-a-pronunciar-las-palabras-valencia-basket-pero-no-dice-la-verdad-radio-valencia/','Pedro por fin se digna a pronunciar las palabras ''Valencia Basket''... pero no dice la verdad','2026-12-18T14:06:03');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-tirage-des-8es-de-finale-de-coupe-d-espagne-avec-une-d3-pour-le-real-madrid-et-le-barca-a-gijon/1751817#at_medium=RSS_feeds','Le tirage des 8es de finale de Coupe d''Espagne avec une D3 pour le Real Madrid et le Barça à Gijon','2026-12-18T14:36:08');
 COMMIT;
