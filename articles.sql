@@ -21309,6 +21309,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T17:45:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T19:02:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T19:46:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T20:30:56');
+INSERT INTO "heures_opinions" VALUES('2026-12-18T21:15:49');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -53871,7 +53872,7 @@ INSERT INTO "posts" VALUES(1811,'🔥 نقاش | جويل غيريرو - آس | 
 
 الفوز سيُنهي صيامًا يبلغ 781 يومًا، الأطول منذ موسم 2010-11، وهو الموسم الذي أنهى فيه مورينيو نفسه جفافًا من 966 يومًا بكأس الملك.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-18T21:02:00',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-18T21:02:00','12790070','2026-12-18T21:15:54');
 INSERT INTO "posts" VALUES(1812,'🧠 قراءة | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | كاريراس يتصدر ريال مدريد بـ14.9 تمريرة كاسرة للخطوط
 
 الرقم لكل 90 دقيقة في الليغا، وصاحبه ظهير أيسر احتياطي لا يلعب كثيرًا.
