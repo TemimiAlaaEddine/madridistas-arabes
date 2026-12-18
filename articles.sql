@@ -407,7 +407,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T02','sonnet',1,15036,352);
 INSERT INTO "appels_claude" VALUES('2026-12-18T03','sonnet',1,15046,391);
 INSERT INTO "appels_claude" VALUES('2026-12-18T05','sonnet',7,98274,12148);
 INSERT INTO "appels_claude" VALUES('2026-12-18T06','sonnet',1,15442,655);
-INSERT INTO "appels_claude" VALUES('2026-12-18T07','sonnet',9,100238,15257);
+INSERT INTO "appels_claude" VALUES('2026-12-18T07','sonnet',12,143561,15994);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -455,11 +455,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',13,26,57754,139037,3966,0.6016354);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',14,28,63332,149067,4183,0.6444872);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',5,10,39767,85717,32938,0.6762447);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',6,12,52584,97110,33449,0.7282124);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',6,12,8052,14809,54,6.0605199999999991e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',7,14,9394,16966,63,6.94613999999999926e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20552,6 +20552,7 @@ INSERT INTO "decisions" VALUES(2433,'2026-12-18T06:01:06','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2434,'2026-12-18T06:01:06','POST_MATCH_24H','https://defensacentral.com/actualidad/69-encuestados-en-defensa-central-sacaria-once-tchouameni-bernardo-silva-camavinga-dar-entrada-nico-paz_348123_102.html','Defensa Central','El 69% de los encuestados en Defensa Central sacaría del once a Tchouaméni, Bernardo Silva o Camavinga para dar entrada a Nico Paz','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bernardo ou camavinga','11112');
 INSERT INTO "decisions" VALUES(2435,'2026-12-18T07:01:21','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/endrick-sigue-pasos-odegaard-morata-pidieron-salir-real-madrid-sus-traspasos-dejaron-120-millones_348149_102.html','Defensa Central','Endrick sigue los pasos de Odegaard y Morata: pidieron salir del Real Madrid y sus traspasos dejaron 120 millones','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','12121');
 INSERT INTO "decisions" VALUES(2436,'2026-12-18T07:05:44','POST_MATCH_24H','https://as.com/futbol/internacional/olise-esta-el-club-mas-prestigioso-del-mundo-el-real-madrid-f202612-n/','AS','“¿Olise? Está el club más prestigioso del mundo, el Real Madrid”','info',0,1,1,0,0,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(2437,'2026-12-18T07:20:52','POST_MATCH_24H','https://www.footmercato.net/a4206627126314977771-le-real-madrid-a-frappe-un-grand-coup-en-coulisses-apres-la-sortie-fracassante-dendrick','Foot Mercato','Le Real Madrid a frappé un grand coup en coulisses après la sortie fracassante d’Endrick','info',2,1,3,2,1,3,'PUBLISH','information (importance 2, intérêt 3) · écarté à la rédaction : déjà publié : sortie d''Endrick après Ávila, réaction sereine du club (AS), offre de Milan ; seuls s''ajoutent des avis de','garde',6,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53685,6 +53686,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T07:06:13',0.29,1797589200,0.74,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:06:15',0.3,1797589200,0.74,1797688800,0.0088642);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:11:19',0.35,1797589200,0.75,1797688800,8.91619999999999912e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:15:41',0.37,1797589200,0.75,1797688800,0.0089082);
+INSERT INTO "quota_claude" VALUES('2026-12-18T07:20:52',0.42,1797589200,0.76,1797688800,0.0428518);
+INSERT INTO "quota_claude" VALUES('2026-12-18T07:20:58',0.42,1797589200,0.76,1797688800,0.0519677);
+INSERT INTO "quota_claude" VALUES('2026-12-18T07:20:59',0.42,1797589200,0.76,1797688800,0.0088562);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58472,4 +58476,5 @@ INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/not
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/69-encuestados-en-defensa-central-sacaria-once-tchouameni-bernardo-silva-camavinga-dar-entrada-nico-paz_348123_102.html','El 69% de los encuestados en Defensa Central sacaría del once a Tchouaméni, Bernardo Silva o Camavinga para dar entrada a Nico Paz','2026-12-18T06:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endrick-sigue-pasos-odegaard-morata-pidieron-salir-real-madrid-sus-traspasos-dejaron-120-millones_348149_102.html','Endrick sigue los pasos de Odegaard y Morata: pidieron salir del Real Madrid y sus traspasos dejaron 120 millones','2026-12-18T07:01:21');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/olise-esta-el-club-mas-prestigioso-del-mundo-el-real-madrid-f202612-n/','“¿Olise? Está el club más prestigioso del mundo, el Real Madrid”','2026-12-18T07:06:13');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4206627126314977771-le-real-madrid-a-frappe-un-grand-coup-en-coulisses-apres-la-sortie-fracassante-dendrick','Le Real Madrid a frappé un grand coup en coulisses après la sortie fracassante d’Endrick','2026-12-18T07:20:58');
 COMMIT;
