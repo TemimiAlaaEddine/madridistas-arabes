@@ -172,7 +172,8 @@ def main():
         adversaire = ext if dom == "Real Madrid" else dom
     dossier = DOSSIER / f"{date}-{re.sub(r'[^a-z0-9]+', '-', sans_accents(adversaire).lower()).strip('-')}"
     dossier.mkdir(parents=True, exist_ok=True)
-    (dossier / "whoscored.html").write_text(page, encoding="utf-8")
+    if d:  # page sans matchCentreData jamais gardée : postes et bascules lisent tout whoscored.html comme un match complet
+        (dossier / "whoscored.html").write_text(page, encoding="utf-8")
     print(f"Pages gardées dans {dossier}")
     if d:
         print("\n######## WhoScored")
