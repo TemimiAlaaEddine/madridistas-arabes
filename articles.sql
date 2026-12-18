@@ -409,7 +409,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T05','sonnet',7,98274,12148);
 INSERT INTO "appels_claude" VALUES('2026-12-18T06','sonnet',1,15442,655);
 INSERT INTO "appels_claude" VALUES('2026-12-18T07','sonnet',21,231648,20009);
 INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',12,190492,8592);
-INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',2,39146,452);
+INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',3,54994,710);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -457,7 +457,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',25,50,124690,261368,6479,1.122831);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',26,52,130268,271636,6737,1.1670448);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',11,22,116669,151829,44149,1.0605169);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20589,6 +20589,7 @@ INSERT INTO "decisions" VALUES(2448,'2026-12-18T08:45:49','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2449,'2026-12-18T08:45:49','POST_MATCH_24H','https://www.ondacero.es/deportes/futbol/endrick-estalla-pide-salir-madrid-evidente-que-mourinho-gusta_202612186b2481f7a7447d0a78c51c7a.html','Onda Cero','Endrick estalla y pide salir del Madrid: "Es evidente que a Mourinho no le gusta"','opinion',NULL,NULL,NULL,NULL,1,3,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : déjà publié : le souhait d''Endrick de partir après Ávila est largement couvert, et le texte n''apporte aucun fait nouveau','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2450,'2026-12-18T08:56:10','POST_MATCH_24H','https://www.footmercato.net/a490005589028243337-real-madrid-un-journaliste-clashe-endrick','Foot Mercato','Real Madrid : un journaliste clashe Endrick','opinion',1,0,2,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'caso endrick','10021');
 INSERT INTO "decisions" VALUES(2451,'2026-12-18T09:15:37','POST_MATCH_24H','https://www.footmercato.net/a4859455807339521766-lespagne-reagit-au-coup-de-pression-dendrick-les-cinq-renforts-attendus-par-manchester-united','Foot Mercato','L’Espagne réagit au coup de pression d’Endrick, les cinq renforts attendus par Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2452,'2026-12-18T09:20:53','POST_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261218/endrick-tensa-cuerda-promesa-protagonismo-mourinho-acto-rebeldia-desafia-postura-club/1003744499456_0.html','El Español','Endrick tensa la cuerda: de la promesa de protagonismo de Mourinho a un acto de rebeldía que desafía la postura del club',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53790,6 +53791,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T08:45:49',0.64,1797589200,0.79,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:56:10',0.64,1797589200,0.79,1797688800,0.0447918);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:01:21',0.65,1797589200,0.79,1797688800,0.0462957);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:15:37',0.65,1797589200,0.79,1797688800,4.30597999999999953e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T09:20:53',0.65,1797589200,0.79,1797688800,0.0442138);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58592,4 +58594,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/ojala-fuera-un-cuento/','Oja
 INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/endrick-estalla-pide-salir-madrid-evidente-que-mourinho-gusta_202612186b2481f7a7447d0a78c51c7a.html','Endrick estalla y pide salir del Madrid: "Es evidente que a Mourinho no le gusta"','2026-12-18T08:45:49');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a490005589028243337-real-madrid-un-journaliste-clashe-endrick','Real Madrid : un journaliste clashe Endrick','2026-12-18T08:56:10');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4859455807339521766-lespagne-reagit-au-coup-de-pression-dendrick-les-cinq-renforts-attendus-par-manchester-united','L’Espagne réagit au coup de pression d’Endrick, les cinq renforts attendus par Manchester United','2026-12-18T09:15:37');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261218/endrick-tensa-cuerda-promesa-protagonismo-mourinho-acto-rebeldia-desafia-postura-club/1003744499456_0.html','Endrick tensa la cuerda: de la promesa de protagonismo de Mourinho a un acto de rebeldía que desafía la postura del club','2026-12-18T09:20:53');
 COMMIT;
