@@ -294,18 +294,18 @@
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
     "fait": false,
-    "essais": 2,
-    "resultat": "! b seuls. C'est un vrai chantier, à décider avec l'utilisateur.\n- Faire une analyse qualitative, à partir de la presse d'après-match et du fil du match fourni (les avis sur Pitarch et sur Endrick), mais sans chiffres de lecture ni graphiques.\n\nJOUEURS: aucun fichier écrit\nFICHIER: aucun fichier écrit",
+    "essais": 3,
+    "resultat": "! --date 2026-12-17` plus tard. Si l'erreur persiste, il faut vérifier le crédit et le token Bright Data (`brightdata_api_token` dans `secrets.json`). Il faut aussi regarder si WhoScored a changé la structure de la page, ou s'il ne couvre pas ce match de Coupe.\n\nJOUEURS: (non créé)\nFICHIER: (non créé)",
     "claude": {
-      "lus": 425077,
-      "ecrits": 2526,
-      "tours": 11,
-      "minutes": 0.6,
-      "cout_usd": 0.19,
+      "lus": 266572,
+      "ecrits": 1566,
+      "tours": 7,
+      "minutes": 0.8,
+      "cout_usd": 0.14,
       "modeles": [
         "claude-sonnet-5-5"
       ]
     },
-    "dernier": "2026-12-18T01:51"
+    "dernier": "2026-12-18T02:31"
   }
 }
