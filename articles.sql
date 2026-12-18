@@ -416,7 +416,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',15,285454,9810);
 INSERT INTO "appels_claude" VALUES('2026-12-18T13','sonnet',8,169501,21765);
 INSERT INTO "appels_claude" VALUES('2026-12-18T14','sonnet',5,83714,1103);
 INSERT INTO "appels_claude" VALUES('2026-12-18T15','sonnet',8,171974,16024);
-INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',3,58437,1855);
+INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',5,99899,2552);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -464,9 +464,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',64,128,342232,682196,17317,2.93643319999999885e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',65,130,347810,693753,17656,2.98661299999999885e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',32,64,373667,421792,105685,2.78151270000000039e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',33,66,386484,433298,106043,2.83240240000000032e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20742,6 +20742,8 @@ INSERT INTO "decisions" VALUES(2504,'2026-12-18T16:01:25','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2505,'2026-12-18T16:01:25','POST_MATCH_24H','https://defensacentral.com/actualidad/seis-fichajes-mourinho-suman-14-goles-7-asistencias-han-marcado-203-tantos-real-madrid_348177_102.html','Defensa Central','Los seis fichajes de Mourinho suman 14 goles y 7 asistencias: han marcado el 20,3% de los tantos del Real Madrid','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'recrues de mourinho','12111');
 INSERT INTO "decisions" VALUES(2506,'2026-12-18T16:01:25','POST_MATCH_24H','https://defensacentral.com/baloncesto/agujero-deja-luwawu-cabarrot-en-real-madrid-pedro-martinez-pierde-mucho-mas-puntos_348174_102.html','Defensa Central','El agujero que deja Luwawu-Cabarrot en el Real Madrid: Pedro Martínez pierde mucho más que puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2507,'2026-12-18T16:05:52','POST_MATCH_24H','https://www.footmercato.net/a3233215972407453901-brahim-thiam-debut-juillet-il-ny-avait-que-cinq-joueurs-dans-leffectif-de-chambly','Foot Mercato','Brahim Thiam : « début juillet, il n’y avait que cinq joueurs dans l’effectif de Chambly »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2508,'2026-12-18T16:15:52','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-18-12-2026','Real Madrid CF (site officiel)','El Real Madrid prepara el partido contra el Deportivo','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2509,'2026-12-18T16:15:52','POST_MATCH_24H','https://as.com/futbol/videos/el-grandioso-detalle-de-vinicius-con-la-gente-de-avila-f202612-v/','AS','El grandioso detalle de Vinicius con la gente de Ávila','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte de deux phrases sans contenu à rédiger, geste envers les supporters d''Ávila déjà couvert par « DÉJÀ PUBLIÉ »','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54255,6 +54257,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T15:56:46',0.03,1797626400,0.81,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T16:01:25',0.04,1797626400,0.81,1797688800,0.0513418);
 INSERT INTO "quota_claude" VALUES('2026-12-18T16:01:40',0.05,1797626400,0.81,1797688800,0.0608677);
 INSERT INTO "quota_claude" VALUES('2026-12-18T16:05:52',0.05,1797626400,0.81,1797688800,0.0465818);
+INSERT INTO "quota_claude" VALUES('2026-12-18T16:15:52',0.06,1797626400,0.81,1797688800,0.0501798);
+INSERT INTO "quota_claude" VALUES('2026-12-18T16:15:59',0.06,1797626400,0.81,1797688800,0.0508897);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54281,6 +54285,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/copa_del_rey/las-razone
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/quagliata-mbappe-ya-es-imparable-en-la-play-pero-en-la-realidad-tambien-f202612-n/','2026-12-18T12:20:55',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/abrazo-bajo-la-tormenta-f202612-n/','2026-12-18T15:41:01',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/la-comida-de-navidad-del-real-madrid-f202612-f/','2026-12-18T16:01:26',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-grandioso-detalle-de-vinicius-con-la-gente-de-avila-f202612-v/','2026-12-18T16:15:53',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -59089,4 +59094,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/seis-fichajes-mo
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/agujero-deja-luwawu-cabarrot-en-real-madrid-pedro-martinez-pierde-mucho-mas-puntos_348174_102.html','El agujero que deja Luwawu-Cabarrot en el Real Madrid: Pedro Martínez pierde mucho más que puntos','2026-12-18T16:01:25');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/la-comida-de-navidad-del-real-madrid-f202612-f/','La comida de Navidad del Real Madrid','2026-12-18T16:01:40');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3233215972407453901-brahim-thiam-debut-juillet-il-ny-avait-que-cinq-joueurs-dans-leffectif-de-chambly','Brahim Thiam : « début juillet, il n’y avait que cinq joueurs dans l’effectif de Chambly »','2026-12-18T16:05:52');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-grandioso-detalle-de-vinicius-con-la-gente-de-avila-f202612-v/','El grandioso detalle de Vinicius con la gente de Ávila','2026-12-18T16:15:52');
 COMMIT;
