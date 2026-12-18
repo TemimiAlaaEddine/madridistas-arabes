@@ -486,6 +486,7 @@
   "modele_tri": "sonnet",
   "modele_redaction": "sonnet",
   "brightdata_quota_mois": 5000,
+  "brightdata_seuil_relecture": 0.95,
   "numeros_joueurs": {
     "Thibaut Courtois": 1,
     "Andriy Lunin": 13,

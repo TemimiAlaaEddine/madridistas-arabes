@@ -231,14 +231,14 @@ _quota_bright = []
 
 
 def quota_bright_ok():
-    """Projection du mois sous le seuil (80 %, 95 % en décembre 2026) du quota Bright Data (compteur officiel, lu une fois par processus) ; vrai s'il est illisible."""
+    """Projection du mois sous le seuil de relecture (config.json « brightdata_seuil_relecture », 80 % par défaut) du quota
+    Bright Data (compteur officiel, lu une fois par processus) ; vrai s'il est illisible."""
     if not _quota_bright:
         try:
             from match import usage_bright_data
             _, mois, quota = usage_bright_data()
             now = datetime.now(timezone.utc)
-            # décembre 2026 : 95 % (choix du 18 déc., projection à 94 %) ; 80 % ensuite, sans rien changer en janvier
-            seuil = 0.95 if (now.year, now.month) == (2026, 12) else 0.8
+            seuil = CONFIG.get("brightdata_seuil_relecture", 0.8)
             _quota_bright.append(mois / now.day * calendar.monthrange(now.year, now.month)[1] < seuil * quota)
         except Exception as err:  # noqa: BLE001 - compteur illisible : la relecture reste permise, la régie le signale
             print(f"  ! quota Bright Data illisible ({err}) : relectures permises")
