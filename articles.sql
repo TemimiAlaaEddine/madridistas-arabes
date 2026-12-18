@@ -412,7 +412,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',12,190492,8592);
 INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',9,167058,5934);
 INSERT INTO "appels_claude" VALUES('2026-12-18T10','sonnet',8,152278,4605);
 INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',6,116181,11730);
-INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',1,16096,437);
+INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',3,57419,1114);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -460,9 +460,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',40,80,208360,417386,11095,1.80148999999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',41,82,213938,427999,11397,1.84752379999999982e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',18,36,206388,234845,61787,1.57796079999999983e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',19,38,219205,247156,62162,1.63224049999999976e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20630,6 +20630,7 @@ INSERT INTO "decisions" VALUES(2465,'2026-12-18T11:15:50','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2466,'2026-12-18T11:30:51','POST_MATCH_24H','https://www.footmercato.net/a628663386643291322-real-madrid-letonnante-reaction-de-jose-mourinho-apres-la-sortie-dendrick','Foot Mercato','Real Madrid : l’étonnante réaction de José Mourinho après la sortie d’Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2467,'2026-12-18T11:35:46','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/antes-de-endrick-veja-outros-jogadores-que-pediram-publicamente-para-deixar-o-real-madrid.ghtml','ge.globo','Antes de Endrick: veja outros nomes que pediram publicamente para deixar o Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : même angle déjà publié (précédents de joueurs ayant demandé à partir, cas Endrick) ; rien de vraiment nouveau','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2468,'2026-12-18T12:01:14','POST_MATCH_24H','https://defensacentral.com/actualidad/vinicius-suma-5-goles-con-madrid-esta-temporada-pero-4-ellos-llegaron-con-menos-dos-tantos-ventaja_348157_102.html','Defensa Central','Vinicius suma 5 goles con el Madrid esta temporada, pero 4 de ellos llegaron con al menos dos tantos de ventaja','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'rendement de vinicius','12112');
+INSERT INTO "decisions" VALUES(2469,'2026-12-18T12:05:48','POST_MATCH_24H','https://trivela.com.br/espanha/linha-tempo-endrick-vai-sair-real-madrid/','Trivela','Endrick que sair do Real Madrid: A linha do tempo que mostra a montanha russa até a véspera da abertura da janela','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : chronologie du dossier Endrick (désir de départ, offre du Milan refusée) déjà publié, aucun fait vraiment nouveau','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53920,6 +53921,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T11:30:51',0.03,1797607200,0.79,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:46',0.03,1797607200,0.79,1797688800,0.0463738);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:52',0.04,1797607200,0.79,1797688800,0.0539897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:01:14',0.04,1797607200,0.79,1797688800,0.0469958);
+INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:48',0.04,1797607200,0.79,1797688800,0.0460338);
+INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:55',0.05,1797607200,0.79,1797688800,0.0542797);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58711,4 +58714,5 @@ INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/not
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a628663386643291322-real-madrid-letonnante-reaction-de-jose-mourinho-apres-la-sortie-dendrick','Real Madrid : l’étonnante réaction de José Mourinho après la sortie d’Endrick','2026-12-18T11:30:51');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/antes-de-endrick-veja-outros-jogadores-que-pediram-publicamente-para-deixar-o-real-madrid.ghtml','Antes de Endrick: veja outros nomes que pediram publicamente para deixar o Real Madrid','2026-12-18T11:35:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-suma-5-goles-con-madrid-esta-temporada-pero-4-ellos-llegaron-con-menos-dos-tantos-ventaja_348157_102.html','Vinicius suma 5 goles con el Madrid esta temporada, pero 4 de ellos llegaron con al menos dos tantos de ventaja','2026-12-18T12:01:14');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/linha-tempo-endrick-vai-sair-real-madrid/','Endrick que sair do Real Madrid: A linha do tempo que mostra a montanha russa até a véspera da abertura da janela','2026-12-18T12:05:55');
 COMMIT;
