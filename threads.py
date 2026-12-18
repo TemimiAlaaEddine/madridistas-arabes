@@ -159,8 +159,8 @@ def est_liste(tweet):
 def est_tirage(t, tweet):
     """Résultat d'un tirage au sort (« 🚨 », choix du 5 déc.) : texte seul tout de suite, puis la carte maison du tirage en
     2e post (carte_tirage, choix du 8 déc.)."""
-    return tweet.lstrip().startswith("🚨") and bool(TIRAGE.search(plat(" ".join(
-        str(t[k] or "") for k in ("titre_original", "chapeau", "lien") if k in t.keys()))))
+    return tweet.lstrip().startswith("🚨") and ("sujet" in t.keys() and t["sujet"] == "tirage" or bool(TIRAGE.search(plat(" ".join(
+        str(t[k] or "") for k in ("titre_original", "chapeau", "lien") if k in t.keys())))))  # sujet : signalé par le tri
 
 
 def est_onze(tweet):

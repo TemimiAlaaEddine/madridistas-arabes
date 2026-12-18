@@ -968,6 +968,12 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         _cartes.image_tableau = lambda *a, **k: None
     assert t.competition_tirage({"titre_original": "Sorteo de la fase liga de la Champions", "chapeau": "", "lien": "", "tweet": "🚨"}) is None
+    # tirage sans « sorteo » (Marca, 18 déc.) : reconnu par le drapeau du tri, gardé dans articles.sujet
+    _marca = {"titre": "El Europa, rival del Real Madrid en octavos de Copa del Rey", "resume": "", "_tri": {"tirage": True}}
+    assert g.est_tirage(_marca) and not g.est_tirage({**_marca, "_tri": {"tirage": False}})
+    _sans = {"titre_original": _marca["titre"], "chapeau": "", "lien": "https://www.marca.com/x/europa-rival-real-madrid-octavos-copa-rey.html"}
+    assert t.est_tirage({**_sans, "sujet": "tirage"}, "🚨 عاجل | ماركا") and not t.est_tirage({**_sans, "sujet": ""}, "🚨 عاجل | ماركا")
+    assert not t.est_tirage({**_sans, "sujet": "tirage"}, "📰 ماركا")  # le tweet doit être un « 🚨 »
     assert t.competition_tirage({"titre_original": "", "chapeau": "", "lien": "x", "tweet": "🚨 قرعة كأس الملك"}) == "Copa del Rey"
     # liste des convoqués avec sa carte maison (option A, 8 déc.) : la carte part avec le texte, par Typefully
     con.execute("UPDATE posts SET envoye = '2026-01-01T00:00:00' WHERE tweet LIKE '📝%'")  # la liste du match précédent

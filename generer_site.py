@@ -349,8 +349,9 @@ Pour une opinion, ajoute "grille" : cinq critères notés 0, 1 ou 2 (additionné
 Pour une opinion, ajoute aussi "sujet" : 2 à 4 mots en français, en minuscules, qui nomment le débat dont elle fait partie, pas son angle : deux chroniques sur le même débat ont le même sujet même si leurs thèses diffèrent (ex. « arbitrage athletic-real » pour la rouge de Tchouaméni, le VAR ou Mourinho contre les arbitres ; « course au titre » pour l'écart avec le Barça ou la profondeur d'effectif ; « bernardo ou camavinga » ; « güler titulaire »). Si elle se rattache à un sujet de « SUJETS EN COURS », même de loin, recopie exactement ce libellé.
 Pour une info, ajoute "score" de 0 à 10, en te servant de toute l'échelle : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, record ou course à un trophée d'un joueur du Real (Zamora, Pichichi…), 7-8 nouvelle importante : blessure d'un titulaire, décision du club, tirage au sort ou adversaire désigné du Real (6 au moins), 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
 Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
+Pour une info, ajoute "tirage" : true si elle donne le résultat d'un tirage au sort qui désigne l'adversaire du Real Madrid, même sans le mot « sorteo » (ex. « El Europa, rival del Real Madrid en octavos »), sinon false.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {{"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}}, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true}}]"""
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "grille": {{"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "debat": 1}}, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true, "tirage": false}}]"""
 
 DONNEES_TRI = """{match}SUJETS EN COURS :
 {sujets}
@@ -617,7 +618,7 @@ def enregistrer(reponses, items, chemin=DB):
             (it.get("publie") or now, section, r["titre"], r.get("chapeau", ""), r["texte"], auteur, auteur_ar,
              journal(it), it.get("pays"), it["lien"], it["titre"], "traduction" if it.get("autorise") else "conference" if it.get("type") == "conference"
              else "info" if it.get("type") == "info" else "resume",
-             json.dumps(personnes), via, rapporteur, "",  # sujet : plus demandé à Claude (servait aux pages joueurs du site)
+             json.dumps(personnes), via, rapporteur, "tirage" if est_tirage(it) else "",  # sujet : « tirage » lu par threads.est_tirage
              str(r.get("citation") or "")[:200], json.dumps(chiffres_valides(r.get("chiffres")), ensure_ascii=False),
              # adresse entière ou rien : coupée à 500 caractères (HLN, 28 nov.), Facebook la refusait et bloquait la Page 5 h
              # vidéo d'AS donnée comme image (….mp4, 7 déc.) : Buffer la refusait et Typefully a repris le post sur son quota
@@ -686,6 +687,12 @@ def ordonner(items):
 ATTENTE_SEANCE_H = 6  # page provisoire puis galerie : tweet de 21 min à 4 h 03 après la mise en ligne (9 séances, 19 nov.-8 déc.), 2 h de marge
 PROVISOIRE = re.compile(r"se esta entrenando")  # titre de la page provisoire, sans accents (plat)
 STABLE_SEANCE_MIN = 30  # estimation : galerie complète quand la page n'a plus bougé depuis 30 min (heure d'ajout des photos inconnue)
+def est_tirage(it):
+    """Tirage au sort qui désigne l'adversaire du Real : signalé par le tri (18 déc. : « El Europa, rival del Real Madrid en
+    octavos », Marca, sans « sorteo » : ni attente du club, ni carte), sinon reconnu au mot (article repris sans tri)."""
+    return (it.get("_tri") or {}).get("tirage") is True or bool(TIRAGE.search(plat(it.get("titre", "") + " " + it.get("resume", ""))))
+
+
 ATTENTE_CLUB_H = 0.5  # passé ce délai sans page du club, la presse part (elle sera écartée en doublon si le club est passé)
 
 
@@ -710,7 +717,7 @@ def a_reessayer(it):
             return False
     if age >= CONFIG.get("attente_page_heures", 6):
         return False
-    if not it.get("officiel") and TIRAGE.search(plat(it.get("titre", "") + " " + it.get("resume", ""))) and age < ATTENTE_CLUB_H:
+    if not it.get("officiel") and est_tirage(it) and age < ATTENTE_CLUB_H:
         return True  # tirage : le club d'abord, avec son visuel (choix du 5 déc. ; Marca 6 min avant le club le 4 déc.)
     if it.get("officiel") and "Web Oficial" in it.get("titre", ""):  # titre générique du site : page lue avant d'être prête
         return True  # (communiqué Courtois du 20 nov. lu à 11:01 sans contenu, jamais relu)
