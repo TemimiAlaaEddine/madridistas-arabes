@@ -402,6 +402,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',6,124535,5107);
 INSERT INTO "appels_claude" VALUES('2026-12-17T22','sonnet',12,253754,45857);
 INSERT INTO "appels_claude" VALUES('2026-12-17T23','sonnet',9,174726,25559);
 INSERT INTO "appels_claude" VALUES('2026-12-18T00','sonnet',7,107042,10674);
+INSERT INTO "appels_claude" VALUES('2026-12-18T01','sonnet',1,15088,422);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -449,7 +450,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',4,8,22312,37605,1087,0.1635372);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',5,10,27890,47113,1509,0.206351);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',1,2,12817,11197,7614,1.22213700000000008e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20500,6 +20501,7 @@ INSERT INTO "decisions" VALUES(2423,'2026-12-18T00:10:55','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2424,'2026-12-18T00:31:05','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/manuel-merinero-dos-aprietos-urbanisticos-real-madrid-20261218011230-nt.html','ABC','Las cuentas del Real Madrid, en alerta','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2425,'2026-12-18T00:31:05','POST_MATCH_24H','https://as.com/futbol/copa_del_rey/real-avila-real-madrid-copa-del-rey-hoy-en-vivo-f202612-d/?joueur#2bd7ddaeb6823646a00c03332dfc06fa','AS','Fustos: Gol de penalti: "El gol es mío, me da igual que le haya dado a Lunin. El gol es para mí. Tenía claro que tenía que darle con todo". Compitiendo : "Hem','info',NULL,NULL,NULL,NULL,1,2,'PUBLISH','toujours publiée · déclaration de l''adversaire (Real Ávila)','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2426,'2026-12-18T00:40:54','POST_MATCH_24H','https://www.abc.es/deportes/real-madrid/endrick-desafia-madrid-mourinho-quiero-salir-20261218012205-nt.html','ABC','Endrick desafía al Madrid y a Mourinho: «Quiero salir»',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2427,'2026-12-18T01:01:05','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-news/116841/real-madrid-avila-3-1-copa-del-rey-round-of-16','Managing Madrid','Real Madrid Beat Ávila 3-1 to Reach Copa del Rey Round of 16','opinion',1,0,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'copa del rey','11010');
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53491,6 +53493,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T00:10:55',0.0,1797570600,0.7,17976
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:31:05',0.0,1797570600,0.7,1797688800,4.2709800000000006e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:31:58',0.01,1797570600,0.7,1797688800,1.22213700000000008e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:40:54',0.05,1797570600,0.7,1797688800,4.12658000000000052e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T01:01:05',0.05,1797570600,0.7,1797688800,0.0428138);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58268,4 +58271,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/manuel-meriner
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/real-avila-real-madrid-copa-del-rey-hoy-en-vivo-f202612-d/?joueur#2bd7ddaeb6823646a00c03332dfc06fa','Fustos: Gol de penalti: "El gol es mío, me da igual que le haya dado a Lunin. El gol es para mí. Tenía claro que tenía que darle con todo". Compitiendo : "Hem','2026-12-18T00:31:58');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/endrick-desafia-madrid-mourinho-quiero-salir-20261218012205-nt.html','Endrick desafía al Madrid y a Mourinho: «Quiero salir»','2026-12-18T00:40:54');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/18/6b247f4fe4d4d88b2f8b459e.html','Endrick desafía a Mourinho y al Madrid y pide irse al Milán: "Quiero salir"','2026-12-18T00:40:54');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/116841/real-madrid-avila-3-1-copa-del-rey-round-of-16','Real Madrid Beat Ávila 3-1 to Reach Copa del Rey Round of 16','2026-12-18T01:01:05');
 COMMIT;
