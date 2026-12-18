@@ -411,7 +411,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T07','sonnet',21,231648,20009);
 INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',12,190492,8592);
 INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',9,167058,5934);
 INSERT INTO "appels_claude" VALUES('2026-12-18T10','sonnet',8,152278,4605);
-INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',4,74978,11000);
+INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',6,116181,11730);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -459,9 +459,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',38,76,197204,396267,10318,1.70812039999999987e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',39,78,202782,406870,10658,1.7544942);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',17,34,193571,222644,61397,1.5239710999999998e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',18,36,206388,234845,61787,1.57796079999999983e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20626,6 +20626,7 @@ INSERT INTO "decisions" VALUES(2463,'2026-12-18T11:01:15','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2464,'2026-12-18T11:01:15','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/elliot-anderson-suma-253-pases-rompen-lineas-en-premier-alternativa-madrid-si-sancionan-city_348159_102.html','Defensa Central','Elliot Anderson suma 253 pases que rompen líneas en la Premier: una alternativa para el Madrid si sancionan al City','opinion',1,1,1,0,0,3,'PUBLISH','opinion notée 6/10','garde',6,'sanction city fichajes','12111');
 INSERT INTO "decisions" VALUES(2465,'2026-12-18T11:15:50','POST_MATCH_24H','https://www.cope.es/programas/el-partidazo-de-cope/noticias/juanma-castano-dinero-vender-real-madrid-endrick-le-saca-demostrado-revaloriza-escudo-20261218_3496138.html','COPE','Juanma Castaño y el dinero por el que podría vender el Real Madrid a Endrick: "Si le saca más, está demostrado que lo que revaloriza es el escudo"','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','21121');
 INSERT INTO "decisions" VALUES(2466,'2026-12-18T11:30:51','POST_MATCH_24H','https://www.footmercato.net/a628663386643291322-real-madrid-letonnante-reaction-de-jose-mourinho-apres-la-sortie-dendrick','Foot Mercato','Real Madrid : l’étonnante réaction de José Mourinho après la sortie d’Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2467,'2026-12-18T11:35:46','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/antes-de-endrick-veja-outros-jogadores-que-pediram-publicamente-para-deixar-o-real-madrid.ghtml','ge.globo','Antes de Endrick: veja outros nomes que pediram publicamente para deixar o Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : même angle déjà publié (précédents de joueurs ayant demandé à partir, cas Endrick) ; rien de vraiment nouveau','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53911,6 +53912,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T11:01:15',0.01,1797607200,0.79,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:02:27',0.01,1797607200,0.79,1797688800,0.1534897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:15:50',0.03,1797607200,0.79,1797688800,0.0470598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:30:51',0.03,1797607200,0.79,1797688800,4.61378000000000065e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:46',0.03,1797607200,0.79,1797688800,0.0463738);
+INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:52',0.04,1797607200,0.79,1797688800,0.0539897);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58700,4 +58703,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/elliot
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7262210961226218734-real-madrid-les-3-raisons-qui-ont-pousse-endrick-a-lacher-sa-bombe','Real Madrid : les 3 raisons qui ont poussé Endrick à lâcher sa bombe','2026-12-18T11:02:27');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/juanma-castano-dinero-vender-real-madrid-endrick-le-saca-demostrado-revaloriza-escudo-20261218_3496138.html','Juanma Castaño y el dinero por el que podría vender el Real Madrid a Endrick: "Si le saca más, está demostrado que lo que revaloriza es el escudo"','2026-12-18T11:15:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a628663386643291322-real-madrid-letonnante-reaction-de-jose-mourinho-apres-la-sortie-dendrick','Real Madrid : l’étonnante réaction de José Mourinho après la sortie d’Endrick','2026-12-18T11:30:51');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/antes-de-endrick-veja-outros-jogadores-que-pediram-publicamente-para-deixar-o-real-madrid.ghtml','Antes de Endrick: veja outros nomes que pediram publicamente para deixar o Real Madrid','2026-12-18T11:35:52');
 COMMIT;
