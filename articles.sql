@@ -421,7 +421,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T17','sonnet',11,196897,18128);
 INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',10,208747,9775);
 INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',8,174863,13535);
 INSERT INTO "appels_claude" VALUES('2026-12-18T20','sonnet',6,126187,10069);
-INSERT INTO "appels_claude" VALUES('2026-12-18T21','sonnet',1,27647,8575);
+INSERT INTO "appels_claude" VALUES('2026-12-18T21','sonnet',2,46038,8676);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -469,7 +469,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',91,182,501295,1000920,24555,4.2997235);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',92,184,506977,1013627,24656,4.35213369999999955e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',49,98,591556,654117,171546,4.3912796);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20875,6 +20875,7 @@ INSERT INTO "decisions" VALUES(2540,'2026-12-18T20:16:08','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2541,'2026-12-18T20:25:51','POST_MATCH_24H','https://www.footmercato.net/a6285575212978650214-real-madrid-du-nouveau-concernant-lavenir-de-rodrygo','Foot Mercato','Real Madrid : du nouveau concernant l’avenir de Rodrygo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2542,'2026-12-18T20:25:51','POST_MATCH_24H','https://cadenaser.com/cataluna/2026/12/18/hector-ibar-president-del-ce-europa-de-cap-manera-contemplem-jugar-contra-el-real-madrid-a-un-lloc-que-no-sigui-el-nou-sardenya-sercat/','Cadena SER','Héctor Ibar, president del CE Europa: “De cap manera contemplem jugar contra el Real Madrid a un lloc que no sigui el Nou Sardenya”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2543,'2026-12-18T20:40:43','POST_MATCH_24H','https://www.elmundo.es/deportes/futbol/2026/12/18/6b251e20e4d4d870468b4592.html','El Mundo','Fred Pena, el agente que agita a Endrick e inquieta al Madrid: los dos "no" de Mourinho, la negociación de Vinicius y mensajes cruzados','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2544,'2026-12-18T21:05:39','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-en-avila-18-12-2026','Real Madrid CF (site officiel)','Así se vivió el triunfo en Ávila',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54689,6 +54690,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T20:25:51',0.36,1797626400,0.83,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:40:43',0.0,1797644400,0.83,1797688800,0.0532382);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:41:24',0.01,1797644400,0.83,1797688800,1.1339769999999999e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-18T21:02:00',0.01,1797644400,0.84,1797688800,0.1463477);
+INSERT INTO "quota_claude" VALUES('2026-12-18T21:05:39',0.03,1797644400,0.84,1797688800,0.0524102);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59566,4 +59568,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/europa/mercado-bola-europeu-end
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6285575212978650214-real-madrid-du-nouveau-concernant-lavenir-de-rodrygo','Real Madrid : du nouveau concernant l’avenir de Rodrygo','2026-12-18T20:25:51');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/18/hector-ibar-president-del-ce-europa-de-cap-manera-contemplem-jugar-contra-el-real-madrid-a-un-lloc-que-no-sigui-el-nou-sardenya-sercat/','Héctor Ibar, president del CE Europa: “De cap manera contemplem jugar contra el Real Madrid a un lloc que no sigui el Nou Sardenya”','2026-12-18T20:25:51');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/18/6b251e20e4d4d870468b4592.html','Fred Pena, el agente que agita a Endrick e inquieta al Madrid: los dos "no" de Mourinho, la negociación de Vinicius y mensajes cruzados','2026-12-18T20:41:24');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-en-avila-18-12-2026','Así se vivió el triunfo en Ávila','2026-12-18T21:05:39');
 COMMIT;
