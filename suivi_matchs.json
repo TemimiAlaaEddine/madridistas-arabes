@@ -294,8 +294,7 @@
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
     "fait": false,
-    "essais": 1,
-    "dernier": "2026-12-18T01:01",
+    "essais": 0,
     "resultat": "! uls.** Ce serait un changement de `match.py` (il exige WhoScored pour la première étape) et une analyse sans phases ni évaluation par poste. Je ne l'ai pas fait de ma propre initiative, parce que ça change la méthode.\n\nPas de lignes `JOUEURS:` ni `FICHIER:` cette fois, puisqu'aucun fichier n'existe.",
     "claude": {
       "lus": 374226,
