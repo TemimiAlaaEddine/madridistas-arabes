@@ -293,17 +293,101 @@
     ]
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
-    "fait": false,
-    "essais": 0,
+    "fait": true,
+    "essais": 1,
     "claude": {
-      "lus": 266572,
-      "ecrits": 1566,
-      "tours": 7,
-      "minutes": 0.8,
-      "cout_usd": 0.14,
+      "lus": 1110295,
+      "ecrits": 23652,
+      "tours": 22,
+      "minutes": 3.8,
+      "cout_usd": 0.69,
       "modeles": [
         "claude-sonnet-5-5"
       ]
-    }
+    },
+    "dernier": "2026-12-18T06:41",
+    "resultat": "https://typefully.com/?d=12770633&a=360421 ; 4 tweets joueurs en brouillon",
+    "notes": [
+      [
+        "Denzel Dumfries",
+        9.6,
+        86
+      ],
+      [
+        "Endrick",
+        8.7,
+        90
+      ],
+      [
+        "Andriy Lunin",
+        8.2,
+        90
+      ],
+      [
+        "Vinícius Júnior",
+        8.1,
+        77
+      ],
+      [
+        "Trent Alexander-Arnold",
+        8,
+        90
+      ],
+      [
+        "Álvaro Carreras",
+        7.3,
+        77
+      ],
+      [
+        "Aurélien Tchouaméni",
+        7.3,
+        45
+      ],
+      [
+        "Éder Militão",
+        7.2,
+        90
+      ],
+      [
+        "Brahim Díaz",
+        7.2,
+        90
+      ],
+      [
+        "Thiago Pitarch",
+        7.2,
+        64
+      ],
+      [
+        "Carlos Espí",
+        7,
+        90
+      ],
+      [
+        "Antonio Rüdiger",
+        6.9,
+        45
+      ],
+      [
+        "Bernardo Silva",
+        6.6,
+        26
+      ],
+      [
+        "Ángel Carvajal",
+        6.4,
+        13
+      ],
+      [
+        "Ferland Mendy",
+        6.2,
+        13
+      ],
+      [
+        "Oscar Naasei",
+        6,
+        8
+      ]
+    ]
   }
 }
