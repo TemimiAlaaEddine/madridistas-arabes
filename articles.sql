@@ -413,7 +413,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',9,167058,5934);
 INSERT INTO "appels_claude" VALUES('2026-12-18T10','sonnet',8,152278,4605);
 INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',6,116181,11730);
 INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',15,285454,9810);
-INSERT INTO "appels_claude" VALUES('2026-12-18T13','sonnet',6,128223,21539);
+INSERT INTO "appels_claude" VALUES('2026-12-18T13','sonnet',8,169501,21765);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -461,9 +461,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',52,104,275296,546770,13999,2.35480759999999955e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',53,106,280874,557857,14084,2.40056739999999946e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',26,52,308924,333530,89795,2.2630664);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',27,54,321741,345322,89936,2.3129301);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20688,6 +20688,7 @@ INSERT INTO "decisions" VALUES(2484,'2026-12-18T13:01:05','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2485,'2026-12-18T13:20:53','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/var-condiciona-sede-europa-real-madrid-campo-cesped-artificial-62-metros-ancho-4000-localidades_348171_102.html','Defensa Central','El VAR condiciona la sede del Europa-Real Madrid: un campo de césped artificial de 62 metros de ancho y 4.000 localidades','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2486,'2026-12-18T13:31:02','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/18/dia-mourinho-hizo-socio-europa-perdio-dos-finales.html','Marca','El día que Mourinho se hizo socio del Europa... contra el que perdió dos finales','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2487,'2026-12-18T13:31:02','POST_MATCH_24H','https://as.com/futbol/copa_del_rey/europa-una-vila-matagigantes-f202612-n/','AS','Europa: una Vila ‘matagigantes’','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2488,'2026-12-18T13:45:49','POST_MATCH_24H','https://as.com/futbol/copa_del_rey/mourinho-fue-socio-del-europa-f202612-n/','AS','Mourinho fue socio del Europa','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : déjà publié : Mourinho socio du Europa et les deux finales perdues, aucun fait nouveau','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21112,6 +21113,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T08:30:53');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T11:02:27');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T11:46:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T13:02:07');
+INSERT INTO "heures_opinions" VALUES('2026-12-18T13:45:53');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -53333,7 +53335,7 @@ INSERT INTO "posts" VALUES(1788,'🧠 قراءة | نانو أنطون - ديف�
 
 لا أحد في النادي يجرؤ على وضع سقف لمستقبله، فقد دخل التاريخ مع منتخب إنجلترا وهو في الثالثة والعشرين، وتعدّه أساطير بلاده من أفضل لاعبيها عبر التاريخ. ما زال أمامه الكثير ليحظى بالمكانة نفسها في مدريد، لكنه يسير في الطريق الصحيح.
 
-ويبني شخصية قائد تنتقل إلى زملائه، فيجعله ذلك من أكثر اللاعبين احترامًا ومحبة. إعلان التجديد لم يصدر رسميًا بعد، لكن كل شيء يتجه إلى إغلاقه قريبًا لأن الطرفين يريدان الاستمرار معًا.',NULL,'a_envoyer','2026-12-18T13:02:06',NULL,NULL);
+ويبني شخصية قائد تنتقل إلى زملائه، فيجعله ذلك من أكثر اللاعبين احترامًا ومحبة. إعلان التجديد لم يصدر رسميًا بعد، لكن كل شيء يتجه إلى إغلاقه قريبًا لأن الطرفين يريدان الاستمرار معًا.',NULL,'file','2026-12-18T13:02:06','12779523','2026-12-18T13:45:58');
 INSERT INTO "posts" VALUES(1789,'📰 خبر | ديفينسا سنترال | ملعب يوروبا - ريال مدريد في الكأس لم يُحسم بعد
 
 مباراة دور الـ16 مبدئيًا على «نو سردينيا»، لكن الملعب يتسع لـ4.000 متفرج فقط وأرضيته عشب صناعي.
@@ -54104,6 +54106,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T13:20:53',0.12,1797607200,0.8,1797
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:21:15',0.12,1797607200,0.8,1797688800,7.88116999999999845e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:31:02',0.13,1797607200,0.8,1797688800,0.0487878);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:32:00',0.14,1797607200,0.8,1797688800,0.1377217);
+INSERT INTO "quota_claude" VALUES('2026-12-18T13:45:49',0.15,1797607200,0.8,1797688800,4.57597999999999963e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T13:45:53',0.16,1797607200,0.8,1797688800,4.98637000000000038e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58917,4 +58921,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/18/el-real-madr
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/var-condiciona-sede-europa-real-madrid-campo-cesped-artificial-62-metros-ancho-4000-localidades_348171_102.html','El VAR condiciona la sede del Europa-Real Madrid: un campo de césped artificial de 62 metros de ancho y 4.000 localidades','2026-12-18T13:21:15');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/18/dia-mourinho-hizo-socio-europa-perdio-dos-finales.html','El día que Mourinho se hizo socio del Europa... contra el que perdió dos finales','2026-12-18T13:32:01');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/europa-una-vila-matagigantes-f202612-n/','Europa: una Vila ‘matagigantes’','2026-12-18T13:32:01');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/mourinho-fue-socio-del-europa-f202612-n/','Mourinho fue socio del Europa','2026-12-18T13:45:53');
 COMMIT;
