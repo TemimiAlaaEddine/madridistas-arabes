@@ -481,7 +481,6 @@ def image_liste(postes, tweet, dossier):
 PROMPT_TIRAGE = """Voici un tweet en arabe sur le résultat d'un tirage au sort qui concerne le Real Madrid. Extrais :
 - "adversaire_latin" : le nom de l'adversaire du Real en lettres latines, tel que l'écrit la presse espagnole ;
 - "adversaire" : son nom en arabe, comme dans le tweet ;
-- "division" : la division de l'adversaire en arabe courte (ex. « الدرجة الثانية للهواة », « الليغا », « الدوري الإنجليزي »), ou "" ;
 - "tour" : le tour en arabe (ex. « دور الـ32 », « ثمن النهائي ») ;
 - "blocs" : 2 ou 3 cases courtes [titre, valeur] en arabe, d'après le tweet seulement : match unique -> [["الموعد", ...], ["الملعب", ...],
   ["النظام", "مباراة واحدة"]] ; aller-retour -> [["الذهاب", date], ["الإياب", date]]. Pas de case dont le tweet ne donne pas la valeur.
@@ -489,6 +488,26 @@ Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul objet, sans texte 
 
 {tweet}
 """
+
+
+# divisions par nom FotMob (primaryLeagueName) ; une autre : rien sur la carte, jamais devinée
+DIVISIONS = {"LaLiga": "الليغا", "LaLiga2": "الدرجة الثانية", "Primera Federación": "الدرجة الأولى للهواة",
+             "Segunda Federación": "الدرجة الثانية للهواة", "Tercera Federación": "الدرجة الثالثة للهواة",
+             "Premier League": "الدوري الإنجليزي", "Serie A": "الدوري الإيطالي", "Bundesliga": "الدوري الألماني",
+             "Ligue 1": "الدوري الفرنسي", "Liga Portugal": "الدوري البرتغالي", "Eredivisie": "الدوري الهولندي"}
+
+
+def division(equipe):
+    """Division de l'adversaire en arabe, lue sur sa page FotMob, "" si inconnue (18 déc. : Claude l'écrivait de mémoire,
+    absente du tweet). L'adresse doit porter le nom de l'équipe : « /overview/x » rend une page vide."""
+    import fotmob
+    nom = re.sub(r"[^a-z0-9]+", "-", plat(equipe["name"])).strip("-")
+    try:
+        ligue = fotmob.page(f"/teams/{equipe['id']}/overview/{nom}")["fallback"][f"team-{equipe['id']}"]["details"]["primaryLeagueName"]
+    except Exception as err:  # noqa: BLE001 - FotMob : la carte part sans division
+        print(f"  ! division de l'adversaire illisible ({err})")
+        return ""
+    return DIVISIONS.get(ligue, "")
 
 
 def image_tirage(tweet, dossier, utc=None):
@@ -513,7 +532,7 @@ def image_tirage(tweet, dossier, utc=None):
         competition = NOMS_COMPETITION.get(theme, "")
         html = html_tirage(theme, b64(logo("league", ligue)) if ligue else "", b64(logo("team", 8633)), b64(blason), couleur(blason),
                            f"قرعة {d.get('tour', '')}" + (f" · {competition}" if competition else ""),
-                           d["adversaire"], d.get("division", ""), "الليغا", [tuple(b) for b in d.get("blocs", [])][:3], competition)
+                           d["adversaire"], division(adverse), "الليغا", [tuple(b) for b in d.get("blocs", [])][:3], competition)
     except Exception as err:  # noqa: BLE001 - Claude, FotMob : nouvel essai à la vérification suivante
         print(f"  ! carte du tirage impossible ({err})")
         return None
