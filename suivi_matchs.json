@@ -294,11 +294,11 @@
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
     "fait": false,
-    "essais": 1,
-    "resultat": "! ules ni phases, avec les notes, les xG et la finition par tireur. Je peux le faire si vous le demandez.\n- Écrire à la main, à partir de votre réponse d'après-match, une analyse courte sans étapes 3 à 5.\n\nJe n'ai donc pas de ligne `JOUEURS:` ni `FICHIER:` à donner. Rien n'a été déposé dans Typefully.",
+    "essais": 2,
+    "resultat": "! b seuls. C'est un vrai chantier, à décider avec l'utilisateur.\n- Faire une analyse qualitative, à partir de la presse d'après-match et du fil du match fourni (les avis sur Pitarch et sur Endrick), mais sans chiffres de lecture ni graphiques.\n\nJOUEURS: aucun fichier écrit\nFICHIER: aucun fichier écrit",
     "claude": {
-      "lus": 420112,
-      "ecrits": 2681,
+      "lus": 425077,
+      "ecrits": 2526,
       "tours": 11,
       "minutes": 0.6,
       "cout_usd": 0.19,
@@ -306,6 +306,6 @@
         "claude-sonnet-5-5"
       ]
     },
-    "dernier": "2026-12-18T01:15"
+    "dernier": "2026-12-18T01:51"
   }
 }
