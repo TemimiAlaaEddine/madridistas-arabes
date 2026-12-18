@@ -408,7 +408,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T03','sonnet',1,15046,391);
 INSERT INTO "appels_claude" VALUES('2026-12-18T05','sonnet',7,98274,12148);
 INSERT INTO "appels_claude" VALUES('2026-12-18T06','sonnet',1,15442,655);
 INSERT INTO "appels_claude" VALUES('2026-12-18T07','sonnet',21,231648,20009);
-INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',6,86992,7082);
+INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',8,127008,7592);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -456,9 +456,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',19,38,91222,199774,5257,0.8608642);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',20,40,96800,209967,5324,0.902868);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',9,18,91035,129895,43409,9.62809500000000095e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',10,20,103852,141319,43852,1.01422120000000015e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20582,6 +20582,7 @@ INSERT INTO "decisions" VALUES(2441,'2026-12-18T07:46:20','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2442,'2026-12-18T07:46:20','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-madrid-minimiza-declaracao-de-endrick-e-classifica-atitude-como-erro-juvenil.ghtml','ge.globo','Real Madrid minimiza declaração de Endrick e classifica atitude como “erro juvenil”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2443,'2026-12-18T08:00:57','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/agente-endrick-da-me-gusta-video-en-brasileno-pide-marcharse-real-madrid_348151_102.html','Defensa Central','El agente de Endrick da ''me gusta'' a un vídeo en el que el brasileño pide marcharse del Real Madrid','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2444,'2026-12-18T08:10:51','POST_MATCH_24H','https://www.vi.nl/nieuws/dumfries-steelt-show-tegen-dappere-vierdeklasser-onverwachte-redder-van-real','Voetbal International','Dumfries steelt show tegen dappere vierdeklasser: ''Onverwachte redder van Real''','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2445,'2026-12-18T08:15:40','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/18/endrick-agente-guerra.html','Marca','Endrick y su agente van a la guerra','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié : propos d''Endrick après Ávila, offre du Milan (80 M€), position du club et de Mourinho, rôle de l''agent','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53767,6 +53768,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T08:01:25',0.58,1797589200,0.78,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:01:27',0.58,1797589200,0.78,1797688800,0.0100962);
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:10:51',0.58,1797589200,0.78,1797688800,4.36157999999999962e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:11:19',0.58,1797589200,0.78,1797688800,0.0805997);
+INSERT INTO "quota_claude" VALUES('2026-12-18T08:15:40',0.59,1797589200,0.78,1797688800,0.0420038);
+INSERT INTO "quota_claude" VALUES('2026-12-18T08:15:45',0.59,1797589200,0.78,1797688800,0.0514117);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58562,4 +58565,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/roncero-dijo-basta-el-enf
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-madrid-minimiza-declaracao-de-endrick-e-classifica-atitude-como-erro-juvenil.ghtml','Real Madrid minimiza declaração de Endrick e classifica atitude como “erro juvenil”','2026-12-18T07:46:20');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/agente-endrick-da-me-gusta-video-en-brasileno-pide-marcharse-real-madrid_348151_102.html','El agente de Endrick da ''me gusta'' a un vídeo en el que el brasileño pide marcharse del Real Madrid','2026-12-18T08:01:23');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dumfries-steelt-show-tegen-dappere-vierdeklasser-onverwachte-redder-van-real','Dumfries steelt show tegen dappere vierdeklasser: ''Onverwachte redder van Real''','2026-12-18T08:11:20');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/18/endrick-agente-guerra.html','Endrick y su agente van a la guerra','2026-12-18T08:15:45');
 COMMIT;
