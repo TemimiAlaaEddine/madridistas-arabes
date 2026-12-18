@@ -405,7 +405,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T00','sonnet',7,107042,10674);
 INSERT INTO "appels_claude" VALUES('2026-12-18T01','sonnet',2,30115,623);
 INSERT INTO "appels_claude" VALUES('2026-12-18T02','sonnet',1,15036,352);
 INSERT INTO "appels_claude" VALUES('2026-12-18T03','sonnet',1,15046,391);
-INSERT INTO "appels_claude" VALUES('2026-12-18T05','sonnet',6,82923,12144);
+INSERT INTO "appels_claude" VALUES('2026-12-18T05','sonnet',7,98274,12148);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -453,7 +453,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',9,18,40362,94894,2678,0.4104282);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',10,20,45940,104665,2682,0.450114);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',3,6,26292,48857,18355,0.3816192);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20525,6 +20525,7 @@ INSERT INTO "decisions" VALUES(2428,'2026-12-18T01:11:07','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2429,'2026-12-18T02:10:58','POST_MATCH_24H','https://as.com/opinion/avila-llama-a-la-rebelion-f202612-n/','AS','Ávila llama a la rebelión','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 7/10 · écarté à la rédaction : fusionné avec 3','garde',7,'caso endrick','11122');
 INSERT INTO "decisions" VALUES(2430,'2026-12-18T03:51:02','POST_MATCH_24H','https://as.com/us/videos/as-mundial/as-mundial-endrick-se-baja-del-barco-del-real-madrid-f202612-v-2/','AS','AS Mundial |Endrick se baja del barco del Real Madrid','opinion',1,0,1,0,1,2,'PUBLISH','opinion notée 4/10 · écarté à la rédaction : simple présentation d''une émission vidéo, sans contenu d''opinion','garde',4,'caso endrick','10021');
 INSERT INTO "decisions" VALUES(2431,'2026-12-18T05:20:46','POST_MATCH_24H','https://defensacentral.com/actualidad/mourinho-molesto-con-endrick-por-hacer-publico-su-deseo-marcharse-real-madrid_348150_102.html','Defensa Central','Mourinho, molesto con Endrick por hacer público su deseo de marcharse del Real Madrid','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(2432,'2026-12-18T05:31:14','POST_MATCH_24H','https://www.lequipe.fr/Football/Article/Des-cours-avec-rafel-pol-une-semaine-de-stage-avec-pochettino-un-diplome-remis-par-florentino-perez-alexis-capela-l-entraineur-de-milizac-qui-va-defier-le-psg-s-est-forme-avec-les-grands-noms-du-foot/1751682#at_medium=RSS_feeds','L''Equipe','Des cours avec Rafel Pol, une semaine de stage avec Pochettino, un diplôme remis par Florentino Perez : Alexis Capela, l''entraîneur de Milizac, qui va défier le PSG, s''est formé avec les grands noms d',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53583,6 +53584,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:16',0.13,1797570600,0.71,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:19',0.13,1797570600,0.71,1797688800,0.0082722);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:20:46',0.0,1797589200,0.71,1797688800,6.02877999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:21:10',0.01,1797589200,0.71,1797688800,7.66656999999999894e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T05:31:14',0.01,1797589200,0.71,1797688800,0.0396858);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58365,4 +58367,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/endrick-no-se-guarda-nada-con
 INSERT INTO "vus" VALUES('https://as.com/opinion/avila-llama-a-la-rebelion-f202612-n/','Ávila llama a la rebelión','2026-12-18T02:10:58');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/as-mundial/as-mundial-endrick-se-baja-del-barco-del-real-madrid-f202612-v-2/','AS Mundial |Endrick se baja del barco del Real Madrid','2026-12-18T03:51:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-molesto-con-endrick-por-hacer-publico-su-deseo-marcharse-real-madrid_348150_102.html','Mourinho, molesto con Endrick por hacer público su deseo de marcharse del Real Madrid','2026-12-18T05:21:10');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Des-cours-avec-rafel-pol-une-semaine-de-stage-avec-pochettino-un-diplome-remis-par-florentino-perez-alexis-capela-l-entraineur-de-milizac-qui-va-defier-le-psg-s-est-forme-avec-les-grands-noms-du-foot/1751682#at_medium=RSS_feeds','Des cours avec Rafel Pol, une semaine de stage avec Pochettino, un diplôme remis par Florentino Perez : Alexis Capela, l''entraîneur de Milizac, qui va défier le PSG, s''est formé avec les grands noms du foot','2026-12-18T05:31:14');
 COMMIT;
