@@ -673,8 +673,9 @@ def une_frontpages(code, jour):
 def lire_frontpages(page):
     """(date de la une « jj/mm/aaaa », adresse de la grande image) lues dans une page de frontpages.com, None pour ce qui manque."""
     date, adresse = re.search(r'alt="Cover [^"]*?(\d{2}/\d{2}/\d{4})"', page), re.search(r"atob\('([A-Za-z0-9+/=]+)'\)", page)
-    chemin = base64.b64decode(adresse[1]).decode() if adresse else ""
-    return date[1] if date else None, "https://www.frontpages.com" + chemin if chemin.startswith("/g/") else None
+    # adresse relative (/g/…) jusqu'au 17 déc. 2026, puis complète sur img.giornalone.it/g/…
+    url = urllib.parse.urljoin("https://www.frontpages.com", base64.b64decode(adresse[1]).decode()) if adresse else ""
+    return date[1] if date else None, url if urllib.parse.urlsplit(url).path.startswith("/g/") else None
 
 
 def en_jpeg(image):

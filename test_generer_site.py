@@ -1,4 +1,5 @@
 """Vérification rapide : python test_generer_site.py"""
+import base64
 import io
 import json
 import sys
@@ -526,6 +527,9 @@ from datetime import date
 try:
     assert t.une_frontpages("marca", date(2026, 11, 20)) == "https://www.frontpages.com/g/2026/11/19/marca-233709y1w5xt1.webp"
     assert t.une_frontpages("marca", date(2026, 11, 21)) is None
+    t.lire_page = lambda url: _fp.replace("L2cvMjAyNi8xMS8xOS9tYXJjYS0yMzM3MDl5MXc1eHQxLndlYnA=", base64.b64encode(
+        b"https://img.giornalone.it/g/2026/12/18/marca-002539piv4cxo.webp").decode())  # adresse complète depuis le 17 déc.
+    assert t.une_frontpages("marca", date(2026, 11, 20)) == "https://img.giornalone.it/g/2026/12/18/marca-002539piv4cxo.webp"
 finally:
     t.lire_page = vrai
 from datetime import date
