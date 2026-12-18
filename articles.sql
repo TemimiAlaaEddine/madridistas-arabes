@@ -419,7 +419,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T15','sonnet',8,171974,16024);
 INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',14,266880,14899);
 INSERT INTO "appels_claude" VALUES('2026-12-18T17','sonnet',11,196897,18128);
 INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',10,208747,9775);
-INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',2,49907,12175);
+INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',4,94666,12894);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -467,9 +467,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',83,166,443294,913606,22917,3.92825539999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',84,168,448976,926138,23252,3.98230559999999922e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',44,88,527471,584753,153180,3.9237351);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',45,90,540288,598477,153564,3.9837568);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20842,6 +20842,8 @@ INSERT INTO "decisions" VALUES(2530,'2026-12-18T18:26:17','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2531,'2026-12-18T18:30:52','POST_MATCH_24H','https://www.vi.nl/nieuws/mourinho-zorgt-met-kerstfoto-voor-nieuw-hoofdstuk-in-endrick-soap','Voetbal International','Mourinho zorgt met kerstfoto voor nieuw hoofdstuk in ''Endrick-soap''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2532,'2026-12-18T18:41:14','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/alvaro-carreras-por-delante-cucurella-guler-lidera-madrid-con-149-pases-rompen-lineas-por-cada-90-minutos-en-liga_348187_102.html','Defensa Central','Álvaro Carreras, por delante de Cucurella y Güler: lidera al Madrid con 14,9 pases que rompen líneas por cada 90 minutos en Liga','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'carreras passes cassant lignes','12111');
 INSERT INTO "decisions" VALUES(2533,'2026-12-18T19:10:54','POST_MATCH_24H','https://as.com/futbol/primera/dos-anos-sin-tocar-metal-f202612-n/','AS','Dos años sin tocar metal','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'sécheresse de titres','11111');
+INSERT INTO "decisions" VALUES(2534,'2026-12-18T19:25:45','POST_MATCH_24H','https://cadenaser.com/castillayleon/2026/12/18/oscar-de-frutos-y-su-duelo-de-copa-del-rey-ante-el-real-madrid-es-como-que-vives-en-una-pelicula-no-te-lo-crees-radio-aranda/','Cadena SER','Óscar de Frutos y su duelo de Copa del Rey ante el Real Madrid: "Es como que vives en una película, no te lo crees"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : propos d''un joueur d''Ávila sur le match, sujet déjà couvert (Moha, Molina, Fustos, joueur coréen)','garde',2,NULL,NULL);
+INSERT INTO "decisions" VALUES(2535,'2026-12-18T19:25:45','POST_MATCH_24H','https://www.footmercato.net/a1035738487219964243-kai-rooney-lautre-pepite-de-manchester-united-qui-veut-faire-oublier-jj-gabriel','Foot Mercato','Kai Rooney, l’autre pépite de Manchester United qui veut faire oublier JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54576,6 +54578,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T18:30:52',0.25,1797626400,0.82,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:41:14',0.25,1797626400,0.82,1797688800,0.0530418);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:02:37',0.27,1797626400,0.82,1797688800,0.1956377);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:10:54',0.32,1797626400,0.83,1797688800,7.31797999999999893e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:45',0.32,1797626400,0.83,1797688800,0.0540502);
+INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:51',0.33,1797626400,0.83,1797688800,0.0600217);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59443,4 +59447,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/el-regalo-premio-de
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-zorgt-met-kerstfoto-voor-nieuw-hoofdstuk-in-endrick-soap','Mourinho zorgt met kerstfoto voor nieuw hoofdstuk in ''Endrick-soap''','2026-12-18T18:30:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alvaro-carreras-por-delante-cucurella-guler-lidera-madrid-con-149-pases-rompen-lineas-por-cada-90-minutos-en-liga_348187_102.html','Álvaro Carreras, por delante de Cucurella y Güler: lidera al Madrid con 14,9 pases que rompen líneas por cada 90 minutos en Liga','2026-12-18T18:41:14');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/dos-anos-sin-tocar-metal-f202612-n/','Dos años sin tocar metal','2026-12-18T19:10:54');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1035738487219964243-kai-rooney-lautre-pepite-de-manchester-united-qui-veut-faire-oublier-jj-gabriel','Kai Rooney, l’autre pépite de Manchester United qui veut faire oublier JJ Gabriel','2026-12-18T19:25:45');
+INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/18/oscar-de-frutos-y-su-duelo-de-copa-del-rey-ante-el-real-madrid-es-como-que-vives-en-una-pelicula-no-te-lo-crees-radio-aranda/','Óscar de Frutos y su duelo de Copa del Rey ante el Real Madrid: "Es como que vives en una película, no te lo crees"','2026-12-18T19:25:51');
 COMMIT;
