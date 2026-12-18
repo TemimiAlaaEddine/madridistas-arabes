@@ -1772,6 +1772,25 @@ with tempfile.TemporaryDirectory() as _tmp:
             assert not any(conference.RECAP.search(x["lien"]) for x in _j), "jamais pris pour un récapitulatif de conférence"
             assert g.texte_complet(_j[0]).startswith("Güler (jugador del Real Madrid, en DAZN)"), "texte de l'entrée, pas la page"
             assert g.declarations_joueurs(_ko + timedelta(hours=6), Path(_tmp) / "j.db") == [], "plus de 5 h après le coup d'envoi"
+            # 17 déc. : AS refuse les programmes (403) : relue par Bright Data si le quota du mois le permet, sinon rien d'AS
+            import match as _match
+            _vrais_bd = (commun.quota_bright_ok, _match.bright_data)
+
+            def _refus_as(u):
+                if u == conference.LISTE_AS:
+                    raise urllib.error.HTTPError(u, 403, "Forbidden", None, None)
+                return _pages.get(u, u)
+            try:
+                commun.lire_page, _match.bright_data = _refus_as, lambda u: _pages[u]
+                commun.quota_bright_ok = lambda: True
+                _j2 = g.declarations_joueurs(_ko + timedelta(hours=2, minutes=30), Path(_tmp) / "j2.db")
+                assert f"{_as_url}?joueur#b" in {x["lien"] for x in _j2}, "liste d'AS relue par Bright Data"
+                commun.quota_bright_ok = lambda: False
+                _j3 = g.declarations_joueurs(_ko + timedelta(hours=2, minutes=30), Path(_tmp) / "j3.db")
+                assert not any(x["lien"].startswith(_as_url) for x in _j3), "quota bas : pas de Bright Data"
+            finally:
+                commun.quota_bright_ok, _match.bright_data = _vrais_bd
+                commun.lire_page = lambda u: _pages.get(u, u)
             # photo (3 déc.) : celle du direct, sinon d'un article, seulement si la légende nomme d'abord l'orateur
             assert not g.montre("Real Madrid coach Jose Mourinho before the match", "Camavinga"), "2 déc. : Mourinho pour Camavinga"
             assert g.montre("Camavinga adelanta al Madrid tras una jugada individual de Diomande.", "Camavinga")

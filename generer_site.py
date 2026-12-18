@@ -894,10 +894,14 @@ def declarations_joueurs(utc=None, chemin=DB):
     """Déclarations d'après-match des joueurs (Real : « 💬 بعد المباراة », adversaire : marquées « adversaire ») tirées des
     directs écrits du match de Marca et d'AS, de 1 h 40 à 5 h après le coup d'envoi. Retenues seulement si l'orateur est sûr :
     signature d'AS avec son club, ou joueur du Real (FICHES) nommé en tête chez Marca ; jamais l'entraîneur du Real (sa
-    conférence a son propre circuit). Lecture simple seulement (gratuite) : page refusée, rien ce passage-là."""
+    conférence a son propre circuit). Lecture simple (gratuite) ; page refusée : relue par Bright Data si la projection du
+    quota du mois le permet (17 déc. : AS refusé de 23 h 20 à 00 h 20), sinon rien ce passage-là."""
+    import subprocess
+    import urllib.error
     import conference
+    import match
     from calendrier import lire_matchs
-    from commun import db, deja_vu, lire_page
+    from commun import db, deja_vu, lire_page, quota_bright_ok, REFUS
     utc = utc or maintenant()
     try:
         matchs = lire_matchs()
@@ -913,6 +917,11 @@ def declarations_joueurs(utc=None, chemin=DB):
         try:
             return lire_page(u)
         except OSError as err:
+            if isinstance(err, urllib.error.HTTPError) and err.code in REFUS and quota_bright_ok():
+                try:
+                    return match.bright_data(u)
+                except (OSError, ValueError, subprocess.SubprocessError) as err2:
+                    err = err2
             print(f"  ! direct illisible, déclarations des joueurs au prochain passage ({u[:60]} : {err})")
             return ""
     jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}
