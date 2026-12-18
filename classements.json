@@ -288,5 +288,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-17",
+  "ordre": [
+   {
+    "lien": "https://www.marca.com/radio/2026/12/17/thiago-pitarch-endrick-sentenciados-son-dos-jugadores-hay-dar-salida-mercado.html",
+    "journal": "Marca",
+    "titre": "Thiago Pitarch y Endrick, sentenciados: “Son dos jugadores a los que hay que dar salida en este mercado”",
+    "score": 7,
+    "grille": "21121",
+    "publiee": false
+   },
+   {
+    "lien": "https://defensacentral.com/actualidad/centrocampistas-madrid-han-marcado-21-goles-esta-temporada-llevan-6-mas-todos-delanteros-equipo-sin-contar-mbappe_348121_102.html",
+    "journal": "Defensa Central",
+    "titre": "Los centrocampistas del Madrid han marcado 21 goles esta temporada: llevan 6 más que todos los delanteros del equipo sin contar a Mbappé",
+    "score": 7,
+    "grille": "12211",
+    "publiee": false
+   },
+   {
+    "lien": "https://trivela.com.br/espanha/copa-do-rei/vini-jr-mantem-endrick-aproveita-militao-vacila-real-madrid/",
+    "journal": "Trivela",
+    "titre": "Vini Jr mantém forma, Endrick aproveita chance rara e Militão vacila em vitória do Real",
+    "score": 7,
+    "grille": "11221",
+    "publiee": true
+   }
+  ]
  }
 ]
