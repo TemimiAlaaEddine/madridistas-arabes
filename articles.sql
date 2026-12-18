@@ -422,7 +422,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',10,208747,9775);
 INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',8,174863,13535);
 INSERT INTO "appels_claude" VALUES('2026-12-18T20','sonnet',6,126187,10069);
 INSERT INTO "appels_claude" VALUES('2026-12-18T21','sonnet',4,91015,9473);
-INSERT INTO "appels_claude" VALUES('2026-12-18T22','sonnet',2,45473,3510);
+INSERT INTO "appels_claude" VALUES('2026-12-18T22','sonnet',3,64219,3819);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -470,7 +470,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',94,188,518341,1039346,25271,4.4623041);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',95,190,518999,1057432,25580,4.5378079);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',51,102,617190,681842,175238,4.54167099999999912e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
@@ -20888,6 +20888,7 @@ INSERT INTO "decisions" VALUES(2544,'2026-12-18T21:05:39','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2545,'2026-12-18T21:46:27','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-volta-a-fechar-a-porta-e-saida-de-endrick-deve-ficar-para-janela-do-meio-do-ano-veja-condicoes.ghtml','ge.globo','Real volta a fechar a porta e saída de Endrick deve ficar para janela do meio do ano; veja condições','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : porte fermée en janvier, offre du Milan de 80 M€ avec rachat, position de Mourinho, aucun fait vraiment no','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2546,'2026-12-18T22:10:57','POST_MATCH_24H','https://as.com/futbol/internacional/el-milan-no-ira-a-la-guerra-con-el-madrid-por-endrick-f202612-n/','AS','El Milan no irá a la guerra con el Madrid por Endrick','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié (Milan, Endrick, offre de 60 à 80 M€ avec rachat) ; seuls détails nouveaux mineurs','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2547,'2026-12-18T22:10:57','POST_MATCH_24H','https://www.footmercato.net/a1656254792400690844-le-real-madrid-va-faire-un-cadeau-a-manchester-united-pour-jj-gabriel','Foot Mercato','Le Real Madrid va faire un cadeau à Manchester United pour JJ Gabriel','info',1,2,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2548,'2026-12-18T22:50:48','WEEK_MODE','https://www.vi.nl/nieuws/enrique-gecharmeerd-van-vinicius-junior-arsenal-persoonlijk-akkoord-met-nusa','Voetbal International','''Enrique gecharmeerd van Vinícius Júnior, Arsenal persoonlijk akkoord met Nusa''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54724,6 +54725,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T21:46:27',0.04,1797644400,0.84,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T21:46:35',0.04,1797644400,0.84,1797688800,0.0611497);
 INSERT INTO "quota_claude" VALUES('2026-12-18T22:10:57',0.05,1797644400,0.84,1797688800,0.0555962);
 INSERT INTO "quota_claude" VALUES('2026-12-18T22:11:23',0.05,1797644400,0.84,1797688800,8.92417000000000071e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-18T22:50:48',0.07,1797644400,0.84,1797688800,7.55038000000000098e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59607,4 +59609,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/real-volta-a-fechar-a-porta-e-saida-de-endrick-deve-ficar-para-janela-do-meio-do-ano-veja-condicoes.ghtml','Real volta a fechar a porta e saída de Endrick deve ficar para janela do meio do ano; veja condições','2026-12-18T21:46:35');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/el-milan-no-ira-a-la-guerra-con-el-madrid-por-endrick-f202612-n/','El Milan no irá a la guerra con el Madrid por Endrick','2026-12-18T22:11:23');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1656254792400690844-le-real-madrid-va-faire-un-cadeau-a-manchester-united-pour-jj-gabriel','Le Real Madrid va faire un cadeau à Manchester United pour JJ Gabriel','2026-12-18T22:11:23');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/enrique-gecharmeerd-van-vinicius-junior-arsenal-persoonlijk-akkoord-met-nusa','''Enrique gecharmeerd van Vinícius Júnior, Arsenal persoonlijk akkoord met Nusa''','2026-12-18T22:50:48');
 COMMIT;
