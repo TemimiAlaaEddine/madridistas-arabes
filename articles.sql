@@ -418,7 +418,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T14','sonnet',5,83714,1103);
 INSERT INTO "appels_claude" VALUES('2026-12-18T15','sonnet',8,171974,16024);
 INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',14,266880,14899);
 INSERT INTO "appels_claude" VALUES('2026-12-18T17','sonnet',11,196897,18128);
-INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',4,86240,5021);
+INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',6,130045,5618);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -466,9 +466,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',78,156,420324,847703,21686,3.65001639999999927e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',79,158,425902,859842,22007,3.7023441999999993e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',41,82,489020,539679,137482,3.5826020000000005e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',42,84,501837,552946,137758,3.63971570000000044e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20816,6 +20816,7 @@ INSERT INTO "decisions" VALUES(2525,'2026-12-18T18:01:13','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2526,'2026-12-18T18:01:13','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/florentino-perez-exige-entre-100-110-millones-euros-milan-por-traspaso-endrick_348180_102.html','Defensa Central','Florentino Pérez exige entre 100 y 110 millones de euros al Milan por el traspaso de Endrick','info',2,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL);
 INSERT INTO "decisions" VALUES(2527,'2026-12-18T18:01:13','POST_MATCH_24H','https://defensacentral.com/baloncesto/damian-jones-anota-15-mas-tavares-es-jugador-mas-eficaz-real-madrid-en-europa_348175_102.html','Defensa Central','Damian Jones anota un 1,5% más que Tavares y es el jugador más eficaz del Real Madrid en Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2528,'2026-12-18T18:05:46','POST_MATCH_24H','https://as.com/futbol/videos/mbappe-es-un-animal-vean-la-ultima-salvajada-rompiendo-a-sus-companeros-en-el-entrenamiento-f202612-v/','AS','Mbappé es un animal: vean la última salvajada rompiendo a sus compañeros en el entrenamiento','info',0,1,2,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 2) · écarté à la rédaction : simple teaser d''une vidéo d''entraînement de Mbappé, sans fait ni information exploitable','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2529,'2026-12-18T18:10:52','POST_MATCH_24H','https://trivela.com.br/europa/olise-psg-antes-real-madrid-papin-bayern/','Trivela','‘Se fosse Olise, iria para o PSG antes do Real Madrid’, argumenta Papin, ex-Bola de Ouro','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : propos de Papin sur Olise (PSG plutôt que le Real) déjà publiés, aucun fait vraiment nouveau','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54480,6 +54481,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:13',0.19,1797626400,0.82,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:43',0.2,1797626400,0.82,1797688800,9.58777000000000101e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:46',0.21,1797626400,0.82,1797688800,0.0503078);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:51',0.22,1797626400,0.82,1797688800,0.0508117);
+INSERT INTO "quota_claude" VALUES('2026-12-18T18:10:52',0.22,1797626400,0.82,1797688800,0.0523278);
+INSERT INTO "quota_claude" VALUES('2026-12-18T18:10:56',0.23,1797626400,0.82,1797688800,5.71136999999999964e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59338,4 +59341,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/18/canizares-senal
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-anota-15-mas-tavares-es-jugador-mas-eficaz-real-madrid-en-europa_348175_102.html','Damian Jones anota un 1,5% más que Tavares y es el jugador más eficaz del Real Madrid en Europa','2026-12-18T18:01:13');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-perez-exige-entre-100-110-millones-euros-milan-por-traspaso-endrick_348180_102.html','Florentino Pérez exige entre 100 y 110 millones de euros al Milan por el traspaso de Endrick','2026-12-18T18:01:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/mbappe-es-un-animal-vean-la-ultima-salvajada-rompiendo-a-sus-companeros-en-el-entrenamiento-f202612-v/','Mbappé es un animal: vean la última salvajada rompiendo a sus compañeros en el entrenamiento','2026-12-18T18:05:51');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/olise-psg-antes-real-madrid-papin-bayern/','‘Se fosse Olise, iria para o PSG antes do Real Madrid’, argumenta Papin, ex-Bola de Ouro','2026-12-18T18:10:56');
 COMMIT;
