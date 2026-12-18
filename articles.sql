@@ -401,7 +401,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-17T20','sonnet',1,18157,150);
 INSERT INTO "appels_claude" VALUES('2026-12-17T21','sonnet',6,124535,5107);
 INSERT INTO "appels_claude" VALUES('2026-12-17T22','sonnet',12,253754,45857);
 INSERT INTO "appels_claude" VALUES('2026-12-17T23','sonnet',9,174726,25559);
-INSERT INTO "appels_claude" VALUES('2026-12-18T00','sonnet',3,37947,2072);
+INSERT INTO "appels_claude" VALUES('2026-12-18T00','sonnet',4,52833,2388);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -449,7 +449,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',1,2,5578,9266,99,0.0386158);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',2,4,11156,18572,415,0.0795616);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20481,6 +20481,9 @@ INSERT INTO "decisions" VALUES(2417,'2026-12-17T23:31:11','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2418,'2026-12-17T23:31:11','POST_MATCH_24H','https://as.com/futbol/videos/la-frase-de-espi-en-pleno-huracan-de-endrick-que-no-puede-ser-mas-antitetica-va-a-henchir-el-pecho-del-madridista-f202612-v/','AS','La frase de Espí en pleno huracán de Endrick que no puede ser más antitética: va a henchir el pecho del madridista',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2419,'2026-12-17T23:31:11','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-17/endrick-pide-salir-del-real-madrid.html','El País','Endrick pide salir del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2420,'2026-12-18T00:01:09','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/17/roncero-analiza-la-bomba-de-endrick-el-madrid-no-puede-ceder-en-el-pulso-cadena-ser/','Cadena SER','Roncero analiza la bomba de Endrick: "El Madrid no puede ceder en el pulso"','opinion',2,1,3,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'caso endrick','21122');
+INSERT INTO "decisions" VALUES(2421,'2026-12-18T00:10:55','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-1-asi-llego-el-primer-gol-de-dumfries-con-el-madrid-17-12-2026','Real Madrid CF (site officiel)','El 0-1 así llegó el primer gol de Dumfries con el Madrid',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2422,'2026-12-18T00:10:55','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-2-espi-aprovecho-una-gran-asistencia-de-endrick-17-12-2026','Real Madrid CF (site officiel)','El 0-2 Espí aprovechó la asistencia de Endrick',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2423,'2026-12-18T00:10:55','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-3-vini-jr-marco-por-segundo-partido-consecutivo-17-12-2026','Real Madrid CF (site officiel)','El 0-3 Vini Jr marcó por segundo partido consecutivo',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53445,6 +53448,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-17T23:32:16',0.36,1797552600,0.69,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:09',0.4,1797552600,0.7,1797688800,0.0386158);
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:18',0.4,1797552600,0.7,1797688800,0.0241385);
 INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:46',0.41,1797552600,0.7,1797688800,0.0344247);
+INSERT INTO "quota_claude" VALUES('2026-12-18T00:10:55',0.0,1797570600,0.7,1797688800,0.0409458);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58215,4 +58219,7 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-17/endrick-
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugador-post-avila-rm-copa-del-rey-17-12-2026','Carlos Espí: “Estoy muy contento por el gol y porque estamos en octavos”','2026-12-17T23:32:16');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/el-real-madrid-sostiene-que-endrick-es-el-jugador-16-o-17-de-la-plantilla-y-que-si-se-va-se-iria-un-suplente-cadena-ser/','El Real Madrid sostiene que Endrick es el jugador "16 o 17" de la plantilla y que "si se va, se iría un suplente"','2026-12-17T23:32:16');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/17/roncero-analiza-la-bomba-de-endrick-el-madrid-no-puede-ceder-en-el-pulso-cadena-ser/','Roncero analiza la bomba de Endrick: "El Madrid no puede ceder en el pulso"','2026-12-18T00:01:09');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-1-asi-llego-el-primer-gol-de-dumfries-con-el-madrid-17-12-2026','El 0-1 así llegó el primer gol de Dumfries con el Madrid','2026-12-18T00:10:55');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-2-espi-aprovecho-una-gran-asistencia-de-endrick-17-12-2026','El 0-2 Espí aprovechó la asistencia de Endrick','2026-12-18T00:10:55');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-0-3-vini-jr-marco-por-segundo-partido-consecutivo-17-12-2026','El 0-3 Vini Jr marcó por segundo partido consecutivo','2026-12-18T00:10:55');
 COMMIT;
