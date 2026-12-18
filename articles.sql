@@ -412,7 +412,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T08','sonnet',12,190492,8592);
 INSERT INTO "appels_claude" VALUES('2026-12-18T09','sonnet',9,167058,5934);
 INSERT INTO "appels_claude" VALUES('2026-12-18T10','sonnet',8,152278,4605);
 INSERT INTO "appels_claude" VALUES('2026-12-18T11','sonnet',6,116181,11730);
-INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',9,179821,8906);
+INSERT INTO "appels_claude" VALUES('2026-12-18T12','sonnet',11,219944,9345);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -460,9 +460,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',44,88,230672,459859,12111,1.98378919999999969e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',45,90,236250,470688,12178,2.02833699999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',22,44,257656,282501,69240,1.84825759999999972e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',23,46,270473,293396,69612,1.89684329999999978e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',14,28,18788,32788,126,0.1343468);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20647,6 +20647,8 @@ INSERT INTO "decisions" VALUES(2470,'2026-12-18T12:15:57','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2471,'2026-12-18T12:20:54','POST_MATCH_24H','https://as.com/futbol/primera/quagliata-mbappe-ya-es-imparable-en-la-play-pero-en-la-realidad-tambien-f202612-n/','AS','Quagliata: “Mbappé ya es imparable en la play, pero en la realidad también”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : déjà publié : mêmes propos de Quagliata en conférence avant Depor-Real Madrid, rien de vraiment nouveau','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2472,'2026-12-18T12:31:07','POST_MATCH_24H','https://www.marca.com/futbol/copa-rey/2026/12/18/europa-rival-real-madrid-octavos-copa-rey.html','Marca','El Europa, rival del Real Madrid en octavos de Copa del Rey','info',2,1,2,2,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',7,NULL,NULL);
 INSERT INTO "decisions" VALUES(2473,'2026-12-18T12:31:07','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-madrid-se-medira-con-club-esportiu-europa-en-octavos-final-copa-rey_348169_102.html','Defensa Central','Oficial: el Madrid se medirá con el Club Esportiu Europa en los octavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2474,'2026-12-18T12:35:56','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-octavos-de-final-de-la-copa-del-rey-18-12-2026','Real Madrid CF (site officiel)','Europa-Real Madrid en los octavos de final de la Copa del Rey','info',2,1,2,2,1,1,'PUBLISH','site du club · écarté à la rédaction : tirage Europa-Real Madrid en 16es de la Copa del Rey déjà publié, rien de vraiment nouveau','garde',6,NULL,NULL);
+INSERT INTO "decisions" VALUES(2475,'2026-12-18T12:35:56','POST_MATCH_24H','https://elpais.com/deportes/futbol/2026-12-18/el-sorteo-de-los-octavos-de-la-copa-del-rey-en-directo.html','El País','CE Europa-Real Madrid, Sporting de Gijón-Barcelona y Rayo Majadahonda-Atlético, en los octavos de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -53975,6 +53977,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T12:20:54',0.06,1797607200,0.79,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:21:02',0.06,1797607200,0.79,1797688800,0.0547857);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:07',0.07,1797607200,0.8,1797688800,0.0455298);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:28',0.07,1797607200,0.8,1797688800,0.0744577);
+INSERT INTO "quota_claude" VALUES('2026-12-18T12:35:56',0.08,1797607200,0.8,1797688800,0.0445478);
+INSERT INTO "quota_claude" VALUES('2026-12-18T12:36:01',0.08,1797607200,0.8,1797688800,0.0485857);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58772,4 +58776,8 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/18/quagliata-no-
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/quagliata-mbappe-ya-es-imparable-en-la-play-pero-en-la-realidad-tambien-f202612-n/','Quagliata: “Mbappé ya es imparable en la play, pero en la realidad también”','2026-12-18T12:21:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-madrid-se-medira-con-club-esportiu-europa-en-octavos-final-copa-rey_348169_102.html','Oficial: el Madrid se medirá con el Club Esportiu Europa en los octavos de final de la Copa del Rey','2026-12-18T12:31:07');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/18/europa-rival-real-madrid-octavos-copa-rey.html','El Europa, rival del Real Madrid en octavos de Copa del Rey','2026-12-18T12:31:28');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-18/el-sorteo-de-los-octavos-de-la-copa-del-rey-en-directo.html','CE Europa-Real Madrid, Sporting de Gijón-Barcelona y Rayo Majadahonda-Atlético, en los octavos de la Copa del Rey','2026-12-18T12:35:56');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261218/europa-real-madrid-sporting-rayo-majadahonda-atletico-grandes-partidos-octavos-copa-rey/1003744499781_0.html','Europa-Real Madrid, Sporting -Barça y Rayo Majadahonda-Atlético, los grandes partidos de los octavos de la Copa del Rey','2026-12-18T12:35:56');
+INSERT INTO "vus" VALUES('https://cadenaser.com/video/nacional/2026/12/18/ce-europa-real-madrid-sporting-barca-rayo-majadahonda-atletico-en-octavos-de-final-de-copa-del-rey-cadena-ser/','CE Europa-Real Madrid, Sporting-Barça, Rayo Majadahonda-Atlético, en octavos de final de Copa del Rey','2026-12-18T12:35:56');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-octavos-de-final-de-la-copa-del-rey-18-12-2026','Europa-Real Madrid en los octavos de final de la Copa del Rey','2026-12-18T12:36:01');
 COMMIT;
