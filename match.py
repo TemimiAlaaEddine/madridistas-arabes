@@ -15,6 +15,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -49,6 +50,10 @@ def bright_data(url):
             _mois_bright.append(0)
     if _mois_bright[0] >= 0.9 * CONFIG.get("brightdata_quota_mois", 5000):
         raise ValueError(f"Bright Data : plafond atteint ({_mois_bright[0]} requêtes ce mois-ci), lecture refusée pour {url}")
+    # une ligne par requête, avec le code qui la demande (18 déc. : 2 710 requêtes en décembre, dont une part sans trace)
+    appelant = next((f"{Path(f.filename).stem}.{f.name}" for f in reversed(traceback.extract_stack()[:-1])
+                     if f.name not in ("bright_data", "sofascore", "lire_page_secours", "lu")), "?")
+    print(f"  [Bright Data] {appelant} : {url[:90]}", file=sys.stderr, flush=True)  # stderr : des workflows lisent stdout
     corps = json.dumps({"zone": "mcp_unlocker", "url": url, "format": "raw"})
     page = curl("https://api.brightdata.com/request", "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
                 "-H", "Content-Type: application/json", "-d", corps, delai=180)

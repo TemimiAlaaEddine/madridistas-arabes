@@ -244,16 +244,17 @@ def quota_bright_ok():
     return _quota_bright[0]
 
 
-def lire_page_secours(url, une_fois=False):
+def lire_page_secours(url, une_fois=False, si_quota=False):
     """Page lue simplement (gratuit) ; refusée par le site (REFUS), relue par Bright Data (payant), seule règle du projet.
     `une_fois` (pages d'articles, redemandées à chaque passage tant qu'elles sont refusées : 69 essais pour un article de
     L'Équipe fin nov.) : une seule relecture par lien, notée dans la table relus_bright, et seulement si le quota du mois le
-    permet ; sinon l'erreur d'origine remonte. Sans `une_fois` (directs, listes de conférence, relus chaque minute) : toujours.
+    permet ; sinon l'erreur d'origine remonte. `si_quota` (directs du match pour les déclarations des joueurs, 18 déc.) :
+    à chaque refus, seulement si le quota du mois le permet. Sans l'un ni l'autre (direct de conférence) : toujours.
     Bright Data en échec : ValueError (réponse vide) ou subprocess.CalledProcessError."""
     try:
         return lire_page(url)
     except urllib.error.HTTPError as err:
-        if err.code not in REFUS:
+        if err.code not in REFUS or (si_quota and not quota_bright_ok()):
             raise
         if not une_fois:
             import match

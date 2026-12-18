@@ -897,11 +897,9 @@ def declarations_joueurs(utc=None, chemin=DB):
     conférence a son propre circuit). Lecture simple (gratuite) ; page refusée : relue par Bright Data si la projection du
     quota du mois le permet (17 déc. : AS refusé de 23 h 20 à 00 h 20), sinon rien ce passage-là."""
     import subprocess
-    import urllib.error
     import conference
-    import match
     from calendrier import lire_matchs
-    from commun import db, deja_vu, lire_page, quota_bright_ok, REFUS
+    from commun import db, deja_vu, lire_page_secours
     utc = utc or maintenant()
     try:
         matchs = lire_matchs()
@@ -915,13 +913,8 @@ def declarations_joueurs(utc=None, chemin=DB):
 
     def lire(u):
         try:
-            return lire_page(u)
-        except OSError as err:
-            if isinstance(err, urllib.error.HTTPError) and err.code in REFUS and quota_bright_ok():
-                try:
-                    return match.bright_data(u)
-                except (OSError, ValueError, subprocess.SubprocessError) as err2:
-                    err = err2
+            return lire_page_secours(u, si_quota=True)
+        except (OSError, ValueError, subprocess.SubprocessError) as err:
             print(f"  ! direct illisible, déclarations des joueurs au prochain passage ({u[:60]} : {err})")
             return ""
     jours = {(utc - timedelta(days=k)).strftime("%Y/%m/%d") for k in (0, 1)}

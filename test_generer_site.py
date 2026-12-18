@@ -1791,6 +1791,20 @@ with tempfile.TemporaryDirectory() as _tmp:
             finally:
                 commun.quota_bright_ok, _match.bright_data = _vrais_bd
                 commun.lire_page = lambda u: _pages.get(u, u)
+            # 18 déc. : chaque requête Bright Data journalisée avec le code qui la demande (pas lire_page_secours ni sofascore)
+            import contextlib
+            import io
+            _vrais_curl = (_match.curl, list(_match._mois_bright))
+            try:
+                _match.curl, _match._mois_bright[:] = (lambda *a, **k: b"<html>ok</html>"), [0]
+                commun.lire_page = _refus_as
+                _err = io.StringIO()
+                with contextlib.redirect_stderr(_err):
+                    commun.lire_page_secours(conference.LISTE_AS)
+                assert f"[Bright Data] test_generer_site.<module> : {conference.LISTE_AS}" in _err.getvalue(), _err.getvalue()
+            finally:
+                _match.curl, _match._mois_bright[:] = _vrais_curl[0], _vrais_curl[1]
+                commun.lire_page = lambda u: _pages.get(u, u)
             # photo (3 déc.) : celle du direct, sinon d'un article, seulement si la légende nomme d'abord l'orateur
             assert not g.montre("Real Madrid coach Jose Mourinho before the match", "Camavinga"), "2 déc. : Mourinho pour Camavinga"
             assert g.montre("Camavinga adelanta al Madrid tras una jugada individual de Diomande.", "Camavinga")
