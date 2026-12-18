@@ -281,13 +281,13 @@ h1{{margin:0;font-size:84px;line-height:1.05;font-weight:900}} h2{{margin:6px 0 
     return page(m["theme"], m["ligue"], corps, css)
 
 
-def html_tirage(theme, logo_ligue, real, adverse, teinte, surtitre, nom_adv, div_adv, div_real, blocs, pied_texte):
+def html_tirage(theme, logo_ligue, real, adverse, teinte, surtitre, nom_adv, blocs, pied_texte):
     cases = "".join(f"<div><small>{e(k)}</small><span>{e(v)}</span></div>" for k, v in blocs)
     corps = f"""<div class="cote r"></div><div class="cote a"></div><div class="diag"></div>
 <div class="haut">{f'<img class="clogo" src="{logo_ligue}">' if logo_ligue else ""}<div class="surtitre">{e(surtitre)}</div>
 <h1 class="titre">منافس ريال مدريد</h1></div>
-<div class="duel"><div class="eq"><div class="halo"><img src="{adverse}"></div><b>{e(nom_adv)}</b><em>{e(div_adv)}</em></div>
-<div class="eq"><div class="halo"><img src="{real}"></div><b>ريال مدريد</b><em>{e(div_real)}</em></div></div>
+<div class="duel"><div class="eq"><div class="halo"><img src="{adverse}"></div><b>{e(nom_adv)}</b></div>
+<div class="eq"><div class="halo"><img src="{real}"></div><b>ريال مدريد</b></div></div>
 <div class="x">×</div>{f'<div class="match">{cases}</div>' if blocs else ""}{pied(pied_texte)}"""
     css = f""".cote{{position:absolute;top:0;bottom:0;width:50%}} .cote.r{{right:0;background:linear-gradient(200deg,#ffffff44 -30%,transparent 50%)}}
 .cote.a{{left:0;background:linear-gradient(160deg,{teinte}aa -30%,transparent 50%)}}
@@ -299,7 +299,6 @@ def html_tirage(theme, logo_ligue, real, adverse, teinte, surtitre, nom_adv, div
 .halo{{width:400px;height:400px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#ffffff22 0,#ffffff08 55%,transparent 70%)}}
 .halo img{{width:310px;height:310px;object-fit:contain;filter:drop-shadow(0 16px 30px #000c)}}
 .eq b{{margin-top:14px;font-family:Alexandria;font-size:44px;font-weight:800;direction:rtl;white-space:nowrap}}
-.eq em{{font-style:normal;font-size:24px;font-weight:600;color:#aab6ca;direction:rtl}}
 .x{{position:absolute;top:540px;left:0;right:0;text-align:center;font-family:Alexandria;font-size:110px;font-weight:900;color:{OR};text-shadow:0 6px 24px #000}}
 .match{{position:absolute;left:56px;right:56px;bottom:130px;background:#ffffff12;border-top:5px solid {OR};padding:20px 28px;display:grid;
 grid-template-columns:repeat({max(len(blocs), 1)},1fr);gap:20px}}
@@ -490,26 +489,6 @@ Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul objet, sans texte 
 """
 
 
-# divisions par nom FotMob (primaryLeagueName) ; une autre : rien sur la carte, jamais devinée
-DIVISIONS = {"LaLiga": "الليغا", "LaLiga2": "الدرجة الثانية", "Primera Federación": "الدرجة الأولى للهواة",
-             "Segunda Federación": "الدرجة الثانية للهواة", "Tercera Federación": "الدرجة الثالثة للهواة",
-             "Premier League": "الدوري الإنجليزي", "Serie A": "الدوري الإيطالي", "Bundesliga": "الدوري الألماني",
-             "Ligue 1": "الدوري الفرنسي", "Liga Portugal": "الدوري البرتغالي", "Eredivisie": "الدوري الهولندي"}
-
-
-def division(equipe):
-    """Division de l'adversaire en arabe, lue sur sa page FotMob, "" si inconnue (18 déc. : Claude l'écrivait de mémoire,
-    absente du tweet). L'adresse doit porter le nom de l'équipe : « /overview/x » rend une page vide."""
-    import fotmob
-    nom = re.sub(r"[^a-z0-9]+", "-", plat(equipe["name"])).strip("-")
-    try:
-        ligue = fotmob.page(f"/teams/{equipe['id']}/overview/{nom}")["fallback"][f"team-{equipe['id']}"]["details"]["primaryLeagueName"]
-    except Exception as err:  # noqa: BLE001 - FotMob : la carte part sans division
-        print(f"  ! division de l'adversaire illisible ({err})")
-        return ""
-    return DIVISIONS.get(ligue, "")
-
-
 def image_tirage(tweet, dossier, utc=None):
     """PNG de la carte du tirage d'après le post « 🚨 », ou None (adversaire pas encore au calendrier FotMob du Real :
     nouvel essai à la vérification suivante)."""
@@ -532,7 +511,7 @@ def image_tirage(tweet, dossier, utc=None):
         competition = NOMS_COMPETITION.get(theme, "")
         html = html_tirage(theme, b64(logo("league", ligue)) if ligue else "", b64(logo("team", 8633)), b64(blason), couleur(blason),
                            f"قرعة {d.get('tour', '')}" + (f" · {competition}" if competition else ""),
-                           d["adversaire"], division(adverse), "الليغا", [tuple(b) for b in d.get("blocs", [])][:3], competition)
+                           d["adversaire"], [tuple(b) for b in d.get("blocs", [])][:3], competition)
     except Exception as err:  # noqa: BLE001 - Claude, FotMob : nouvel essai à la vérification suivante
         print(f"  ! carte du tirage impossible ({err})")
         return None

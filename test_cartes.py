@@ -102,15 +102,3 @@ try:
 finally:
     commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette = _lire, _prochain, _rendre, _entete, _vedette
 
-# division de l'adversaire : lue sur FotMob, jamais devinée (18 déc.)
-import fotmob
-_vraie, _lues = fotmob.page, []
-try:
-    fotmob.page = lambda chemin: _lues.append(chemin) or {"fallback": {"team-189639": {"details": {"primaryLeagueName": "Primera Federación"}}}}
-    assert cartes.division({"id": 189639, "name": "CE Europa"}) == "الدرجة الأولى للهواة" and _lues == ["/teams/189639/overview/ce-europa"]
-    fotmob.page = lambda chemin: {"fallback": {"team-1": {"details": {"primaryLeagueName": "Liga inconnue"}}}}
-    assert cartes.division({"id": 1, "name": "X"}) == ""
-    fotmob.page = lambda chemin: (_ for _ in ()).throw(ValueError("vide"))
-    assert cartes.division({"id": 1, "name": "X"}) == ""
-finally:
-    fotmob.page = _vraie
