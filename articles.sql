@@ -21049,6 +21049,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T07:02:39');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T07:46:22');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T08:30:53');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T11:02:27');
+INSERT INTO "heures_opinions" VALUES('2026-12-18T11:46:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -53195,7 +53196,7 @@ INSERT INTO "posts" VALUES(1784,'🔄 ميركاتو | دييغو مينغوال
 
 يذكر الكاتب أن مورينيو وجوني كالافات على علم بالاسم، وأن كل شيء مرتبط بمصير سيتي وتحركات الأندية الكبرى. وأندرسون ليس الخيار الوحيد، فريال مدريد لن يدخل مزادًا، وهو ما يتوقع حدوثه مع كثير من لاعبي فريق مارسكا.
 
-#ريال_مدريد',NULL,'a_envoyer','2026-12-18T11:02:27',NULL,NULL);
+#ريال_مدريد',NULL,'file','2026-12-18T11:02:27','12776734','2026-12-18T11:46:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
