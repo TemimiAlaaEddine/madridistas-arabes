@@ -72,6 +72,11 @@ try:
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == ["comment"] and o.FIN in appels[-1][-1]
     suivi[apres_match.cle(M)] = {"essais": 1}
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == [], "analyse partie"
+    n = len(appels)
+    o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md et -joueurs-avila.md : un commentaire par texte, puis fermeture
+    postes = [a[-1] for a in appels[n:] if a[1] == "comment"]
+    assert "close" in appels[-1] and len(postes) > 1 and postes[0].startswith("🧠"), appels[n:]
+    assert all(p.startswith("⭐") for p in postes[1:]) and not any("[photo" in p or "[graphique" in p for p in postes), postes
 
     # fil illisible : l'analyse attend l'essai suivant, sauf au dernier
     def panne(*_):

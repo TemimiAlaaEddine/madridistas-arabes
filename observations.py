@@ -170,8 +170,16 @@ def fermer(m):
     try:
         fil = trouver(m)
         if fil:
+            # les textes ici, copiables sur téléphone sans ouvrir Typefully (demande du 18 déc.) ; images seulement dans Typefully
+            fichiers = lambda genre: sorted((BASE / "scripts").glob(f"{apres_match.date_madrid(m)}-{genre}-*.md"))  # noqa: E731
+            analyses, joueurs = fichiers("analyse"), fichiers("joueurs")
+            textes = [apres_match.texte_publie(f) for f in analyses[-1:]] + [  # un commentaire par texte, rien d'autre : copié d'un appui long
+                t for f in joueurs[-1:] for t, _ in apres_match.tweets_du_fichier(f.read_text(encoding="utf-8"))]
+            for t in textes:
+                gh("issue", "comment", str(fil["number"]), "--body", t)
             gh("issue", "close", str(fil["number"]), "--comment",
-               "✅ Analyse écrite, en brouillon dans Typefully. Un message ajouté maintenant n'y figurera pas.")
+               f"✅ Analyse écrite ({len(textes)} textes ci-dessus, aussi en brouillon dans Typefully avec les images). "
+               "Un message ajouté maintenant n'y figurera pas.")
     except (subprocess.CalledProcessError, OSError, ValueError) as err:
         print(f"! fil des observations pas fermé ({err})")
 

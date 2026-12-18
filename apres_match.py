@@ -122,6 +122,11 @@ def tweets_du_fichier(texte):
     return list(zip(tweets, images))
 
 
+def texte_publie(chemin):
+    """Le tweet long de l'analyse tel que publié, sans les lignes « [graphique: …] »."""
+    return tags_a_la_fin("\n\n".join(t for t, _ in tweets_du_fichier(chemin.read_text(encoding="utf-8"))))
+
+
 OBSERVATIONS = ("\n\nFil du match, déjà lu (questions d'avant-match et observations de l'utilisateur ; règle « Fil du match » "
                 "de l'étape 2 de /match) :\n{texte}")
 
@@ -164,9 +169,10 @@ def analyser(m, observations=None, conso=None):
     fichier = re.search(r"FICHIER:\s*(scripts/[^\s`*]+\.md)", texte)
     if r.returncode != 0 or not fichier:
         raise ValueError((r.stderr or texte).strip()[-300:] or f"code {r.returncode}")
-    tweets = tweets_du_fichier(relire((BASE / fichier.group(1)).read_text(encoding="utf-8")))
-    post = joindre({"text": tags_a_la_fin("\n\n".join(t for t, _ in tweets))},  # un seul tweet long, une partie par bloc du fichier
-                   [c for _, images in tweets for c in images][:CONFIG.get("max_images_tweet", 4)])
+    chemin = BASE / fichier.group(1)
+    chemin.write_text(relire(chemin.read_text(encoding="utf-8")), encoding="utf-8")  # relu : le fichier gardé est le texte publié
+    post = joindre({"text": texte_publie(chemin)},  # un seul tweet long, une partie par bloc du fichier
+                   [c for _, images in tweets_du_fichier(chemin.read_text(encoding="utf-8")) for c in images][:CONFIG.get("max_images_tweet", 4)])
     corps = {"draft_title": f"تحليل {m['match']} ({date_madrid(m)})", "platforms": {"x": {"enabled": True, "posts": [post]}}}
     quand = publication(m, datetime.now(timezone.utc))
     if quand:  # programmé : relu et modifiable jusque-là ; publié à la main avant, il ne repart pas une deuxième fois
@@ -196,7 +202,9 @@ def deposer_joueurs(m, sortie):
     if not f:
         return " ; tweets joueurs : fichier absent"
     try:
-        tweets = tweets_du_fichier(relire((BASE / f.group(1)).read_text(encoding="utf-8")))
+        chemin = BASE / f.group(1)
+        chemin.write_text(relire(chemin.read_text(encoding="utf-8")), encoding="utf-8")  # relu : le fichier gardé est le texte publié
+        tweets = tweets_du_fichier(chemin.read_text(encoding="utf-8"))
         ref = reference_chiffres(m, [t for t, _ in tweets])
         for i, (t, images) in enumerate(tweets, 1):
             post = joindre({"text": t}, images)
