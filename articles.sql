@@ -22452,6 +22452,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b25241b170ef80f0f1efcc5','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b2527a1860507697de6e221','https://twitter.com/ElMadridistAlaa/status/2133902978868224110','2026-12-18T12:31:31');
 INSERT INTO "liens_x" VALUES('12778511','https://x.com/ElMadridistAlaa/status/2133911415597711803','2026-12-18T13:05:02.699Z');
 INSERT INTO "liens_x" VALUES('12779523','https://x.com/ElMadridistAlaa/status/2133922737857183994','2026-12-18T13:50:02.096Z');
+INSERT INTO "liens_x" VALUES('12781327','https://x.com/ElMadridistAlaa/status/2133941611541532692','2026-12-18T15:05:01.936Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
