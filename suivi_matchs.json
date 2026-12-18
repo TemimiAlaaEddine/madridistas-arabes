@@ -294,17 +294,18 @@
   },
   "Real Ávila vs Real Madrid | 2026-12-17": {
     "fait": false,
-    "essais": 0,
-    "resultat": "! uls.** Ce serait un changement de `match.py` (il exige WhoScored pour la première étape) et une analyse sans phases ni évaluation par poste. Je ne l'ai pas fait de ma propre initiative, parce que ça change la méthode.\n\nPas de lignes `JOUEURS:` ni `FICHIER:` cette fois, puisqu'aucun fichier n'existe.",
+    "essais": 1,
+    "resultat": "! ules ni phases, avec les notes, les xG et la finition par tireur. Je peux le faire si vous le demandez.\n- Écrire à la main, à partir de votre réponse d'après-match, une analyse courte sans étapes 3 à 5.\n\nJe n'ai donc pas de ligne `JOUEURS:` ni `FICHIER:` à donner. Rien n'a été déposé dans Typefully.",
     "claude": {
-      "lus": 374226,
-      "ecrits": 2334,
-      "tours": 10,
-      "minutes": 0.8,
-      "cout_usd": 0.18,
+      "lus": 420112,
+      "ecrits": 2681,
+      "tours": 11,
+      "minutes": 0.6,
+      "cout_usd": 0.19,
       "modeles": [
         "claude-sonnet-5-5"
       ]
-    }
+    },
+    "dernier": "2026-12-18T01:15"
   }
 }
