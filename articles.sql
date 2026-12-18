@@ -419,7 +419,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T15','sonnet',8,171974,16024);
 INSERT INTO "appels_claude" VALUES('2026-12-18T16','sonnet',14,266880,14899);
 INSERT INTO "appels_claude" VALUES('2026-12-18T17','sonnet',11,196897,18128);
 INSERT INTO "appels_claude" VALUES('2026-12-18T18','sonnet',10,208747,9775);
-INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',6,130771,12902);
+INSERT INTO "appels_claude" VALUES('2026-12-18T19','sonnet',8,174863,13535);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -467,9 +467,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.unes_du_jour',1,4,7200
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.noms_match',3,6,1974,7488,268,0.0328414);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.meme_nouvelle',8,16,10052,21097,72,0.0861452);
 INSERT INTO "appels_prompts" VALUES('2026-12-17','threads.regroupement',2,4,2684,19192,8527,1.62314400000000025e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',86,172,460340,950875,23260,4.08247799999999916e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','tri',87,174,466022,963326,23597,4.13622419999999912e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.unes_du_jour',2,8,13732,9361,1973,0.0585632);
-INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',45,90,540288,598477,153564,3.9837568);
+INSERT INTO "appels_prompts" VALUES('2026-12-18','redaction',46,92,553105,611615,153860,4.0405545);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.0472418);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
@@ -20846,6 +20846,7 @@ INSERT INTO "decisions" VALUES(2534,'2026-12-18T19:25:45','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2535,'2026-12-18T19:25:45','POST_MATCH_24H','https://www.footmercato.net/a1035738487219964243-kai-rooney-lautre-pepite-de-manchester-united-qui-veut-faire-oublier-jj-gabriel','Foot Mercato','Kai Rooney, l’autre pépite de Manchester United qui veut faire oublier JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2536,'2026-12-18T19:30:58','POST_MATCH_24H','https://defensacentral.com/baloncesto/armoni-brooks-bate-record-enamora-real-madrid-su-fichaje-vuelve-estar-en-radar_348188_102.html','Defensa Central','Armoni Brooks bate un récord y enamora al Real Madrid: su fichaje vuelve a estar en el radar',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2537,'2026-12-18T19:41:00','POST_MATCH_24H','https://cadenaser.com/aragon/2026/12/18/albert-rude-quiere-que-el-huesca-hable-en-el-campo-radio-huesca/','Cadena SER','Albert Rudé quiere que el Huesca hable en el campo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2538,'2026-12-18T19:45:55','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/time-da-terceira-divisao-da-espanha-faz-festa-por-pegar-real-madrid-na-copa-do-rei-veja.ghtml','ge.globo','Time da Terceira Divisão da Espanha faz festa por pegar Real Madrid na Copa do Rei; veja','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : déjà publié : tirage au sort et adversaire (Europa) ; seule la joie des joueurs d''Europa s''ajoute, sans fait vraiment no','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21277,6 +21278,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T15:46:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T17:02:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T17:45:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-18T19:02:37');
+INSERT INTO "heures_opinions" VALUES('2026-12-18T19:46:04');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -53775,7 +53777,7 @@ INSERT INTO "posts" VALUES(1807,'🧠 قراءة | كارلوس إيغيراس �
 
 في المقابل يتفوق ديوماندي في مجمل الاستعادات بنحو 65%، ويتجاوز 77% في التدخلات، فمداه أبعد نحو الخلف لمساندة الوسط وللتراجع الدفاعي. ويبقى هذا الجانب، في نظره، نقطة ضعف فينيسيوس.
 
-وفي أفيلا أشركه مورينيو أساسيًا فكان قائد الفريق، وسجّل هدفًا قبل أن يخرج في الدقائق الأخيرة. قال المدرب: «قدّم مباراة جادة، وهذا ما أطلبه من الجميع وخاصة من القائد».',NULL,'a_envoyer','2026-12-18T19:02:37',NULL,NULL);
+وفي أفيلا أشركه مورينيو أساسيًا فكان قائد الفريق، وسجّل هدفًا قبل أن يخرج في الدقائق الأخيرة. قال المدرب: «قدّم مباراة جادة، وهذا ما أطلبه من الجميع وخاصة من القائد».',NULL,'file','2026-12-18T19:02:37','12787629','2026-12-18T19:46:09');
 INSERT INTO "posts" VALUES(1808,'🔥 نقاش | سانتي كانييزاريس - راديو ماركا | هل يضرّ الوكلاء لاعبيهم وهم يحاولون إرضاءهم؟
 
 تحدث الحارس السابق لريال مدريد وفالنسيا عن قضية إندريك ودور الوكلاء في كرة القدم اليوم.
@@ -54584,6 +54586,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:45',0.32,1797626400,0.83,179
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:51',0.33,1797626400,0.83,1797688800,0.0600217);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:30:58',0.33,1797626400,0.83,1797688800,0.0500722);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:41:00',0.33,1797626400,0.83,1797688800,0.0501002);
+INSERT INTO "quota_claude" VALUES('2026-12-18T19:45:55',0.34,1797626400,0.83,1797688800,0.0537462);
+INSERT INTO "quota_claude" VALUES('2026-12-18T19:46:03',0.34,1797626400,0.83,1797688800,0.0567977);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59455,4 +59459,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a1035738487219964243-kai-r
 INSERT INTO "vus" VALUES('https://cadenaser.com/castillayleon/2026/12/18/oscar-de-frutos-y-su-duelo-de-copa-del-rey-ante-el-real-madrid-es-como-que-vives-en-una-pelicula-no-te-lo-crees-radio-aranda/','Óscar de Frutos y su duelo de Copa del Rey ante el Real Madrid: "Es como que vives en una película, no te lo crees"','2026-12-18T19:25:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/armoni-brooks-bate-record-enamora-real-madrid-su-fichaje-vuelve-estar-en-radar_348188_102.html','Armoni Brooks bate un récord y enamora al Real Madrid: su fichaje vuelve a estar en el radar','2026-12-18T19:30:58');
 INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/18/albert-rude-quiere-que-el-huesca-hable-en-el-campo-radio-huesca/','Albert Rudé quiere que el Huesca hable en el campo','2026-12-18T19:41:00');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/18/time-da-terceira-divisao-da-espanha-faz-festa-por-pegar-real-madrid-na-copa-do-rei-veja.ghtml','Time da Terceira Divisão da Espanha faz festa por pegar Real Madrid na Copa do Rei; veja','2026-12-18T19:46:03');
 COMMIT;
