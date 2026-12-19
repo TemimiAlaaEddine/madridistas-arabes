@@ -435,7 +435,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
 INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
 INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',21,208799,13452);
-INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',3,25039,314);
+INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',5,46032,431);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -490,9 +490,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',40,80,223578,432023,11877,1.8693798);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',41,82,229427,443353,11985,1.9163687);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',22,44,233338,318475,99206,2.28938179999999968e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',26,52,34208,64819,234,2.65140799999999954e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',27,54,35550,67287,243,2.75240999999999957e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21150,6 +21150,7 @@ INSERT INTO "decisions" VALUES(2609,'2026-12-19T12:46:22','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2610,'2026-12-19T13:01:07','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-suma-83-disparos-en-liga-con-real-madrid-mas-bellingham-arda-guler-juntos_348208_102.html','Defensa Central','Mbappé suma 83 disparos en Liga con el Real Madrid: más que Bellingham y Arda Güler juntos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bota de oro mbappé','12111');
 INSERT INTO "decisions" VALUES(2611,'2026-12-19T13:01:07','WEEK_MODE','https://www.footmercato.net/a8454560422337637310-real-madrid-le-groupe-convoque-pour-le-deplacement-a-la-corogne-avec-endrick','Foot Mercato','Real Madrid : le groupe convoqué pour le déplacement à La Corogne avec Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2612,'2026-12-19T13:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/razon-por-pedro-martinez-esta-quemando-tavares-madrid-encaja-213-puntos-menos-con-en-pista_348212_102.html','Defensa Central','La razón por la que Pedro Martínez está ''quemando'' a Tavares: el Madrid encaja 21,3 puntos menos con él en pista',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2613,'2026-12-19T13:10:46','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/oficial-endrick-estara-en-riazor-mbappe-bellingham-vuelven-lista-medirse-deportivo-coruna_348219_102.html','Defensa Central','Oficial: Endrick estará en Riazor, Mbappé y Bellingham vuelven a la lista para medirse al Deportivo de A Coruña',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55433,6 +55434,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T12:55:38',0.24,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:01:07',0.24,1797689400,0.88,1797688800,0.0498209);
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:01:09',0.25,1797689400,0.88,1797688800,0.0100962);
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:05:57',0.25,1797689400,0.88,1797688800,0.0100882);
+INSERT INTO "quota_claude" VALUES('2026-12-19T13:10:46',0.25,1797689400,0.88,1797688800,0.0469889);
+INSERT INTO "quota_claude" VALUES('2026-12-19T13:10:48',0.25,1797689400,0.88,1797688800,0.0101002);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60393,4 +60396,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/mo
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-suma-83-disparos-en-liga-con-real-madrid-mas-bellingham-arda-guler-juntos_348208_102.html','Mbappé suma 83 disparos en Liga con el Real Madrid: más que Bellingham y Arda Güler juntos','2026-12-19T13:01:07');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8454560422337637310-real-madrid-le-groupe-convoque-pour-le-deplacement-a-la-corogne-avec-endrick','Real Madrid : le groupe convoqué pour le déplacement à La Corogne avec Endrick','2026-12-19T13:01:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/razon-por-pedro-martinez-esta-quemando-tavares-madrid-encaja-213-puntos-menos-con-en-pista_348212_102.html','La razón por la que Pedro Martínez está ''quemando'' a Tavares: el Madrid encaja 21,3 puntos menos con él en pista','2026-12-19T13:01:07');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-endrick-estara-en-riazor-mbappe-bellingham-vuelven-lista-medirse-deportivo-coruna_348219_102.html','Oficial: Endrick estará en Riazor, Mbappé y Bellingham vuelven a la lista para medirse al Deportivo de A Coruña','2026-12-19T13:10:46');
 COMMIT;
