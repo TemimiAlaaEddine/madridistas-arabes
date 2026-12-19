@@ -442,7 +442,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T16','sonnet',7,147945,11997);
 INSERT INTO "appels_claude" VALUES('2026-12-19T17','sonnet',1,28862,11075);
 INSERT INTO "appels_claude" VALUES('2026-12-19T18','sonnet',3,61434,1602);
 INSERT INTO "appels_claude" VALUES('2026-12-19T19','sonnet',5,85039,3264);
-INSERT INTO "appels_claude" VALUES('2026-12-19T20','sonnet',2,45551,6543);
+INSERT INTO "appels_claude" VALUES('2026-12-19T20','sonnet',3,63893,6704);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -497,7 +497,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',58,116,318478,656783,17189,2.8311018);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',59,118,324327,669274,17350,2.8832647);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',31,62,287896,502273,155241,3.59041559999999959e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,37550,73119,261,0.298957);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
@@ -21256,6 +21256,7 @@ INSERT INTO "decisions" VALUES(2638,'2026-12-19T19:31:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2639,'2026-12-19T19:31:07','WEEK_MODE','https://defensacentral.com/baloncesto/damian-jones-anota-875-sus-tiros-dos-sorprende-tambien-triple-mas-61-acierto_348234_102.html','Defensa Central','Damian Jones anota un 87,5% de sus tiros de dos y sorprende también desde el triple: más de un 61% de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2640,'2026-12-19T19:55:48','WEEK_MODE','https://www.hln.be/primera-division/live-fc-barcelona-wil-kloof-met-real-madrid-verder-uitdiepen~aee32c6c/','HLN','LIVE. FC Barcelona wil kloof met Real Madrid verder uitdiepen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2641,'2026-12-19T20:01:14','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/bellingham-es-mucho-mas-goles-asistencias-destaca-en-duelos-conducciones-regates-pases-largos_348227_102.html','Defensa Central','Bellingham es mucho más que goles y asistencias: destaca en duelos, conducciones, regates y pases largos','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bellingham complet','12111');
+INSERT INTO "decisions" VALUES(2642,'2026-12-19T20:05:41','PRE_MATCH_24H','https://www.footmercato.net/a8994645341287618171-le-real-madrid-repond-fermement-a-lac-milan-pour-endrick','Foot Mercato','Le Real Madrid répond fermement à l’AC Milan pour Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23071,6 +23072,7 @@ INSERT INTO "liens_x" VALUES('12808915','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12809664','https://x.com/ElMadridistAlaa/status/2134345522941133081','2026-12-19T17:50:01.915Z');
 INSERT INTO "liens_x" VALUES('12810475','https://x.com/ElMadridistAlaa/status/2134355601027461239','2026-12-19T18:30:04.767Z');
 INSERT INTO "liens_x" VALUES('buffer:6b26d6d48853afb10bdfb2e9','https://twitter.com/ElMadridistAlaa/status/2134365976342786197','2026-12-19T19:11:18');
+INSERT INTO "liens_x" VALUES('12812276','https://x.com/ElMadridistAlaa/status/2134379496568688663','2026-12-19T20:05:01.844Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -55826,6 +55828,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T19:31:07',0.04,1797725400,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T19:55:48',0.08,1797725400,0.02,1798293600,0.0496689);
 INSERT INTO "quota_claude" VALUES('2026-12-19T20:01:14',0.11,1797725400,0.02,1798293600,0.0507289);
 INSERT INTO "quota_claude" VALUES('2026-12-19T20:01:57',0.11,1797725400,0.02,1798293600,0.1715198);
+INSERT INTO "quota_claude" VALUES('2026-12-19T20:05:41',0.15,1797725400,0.03,1798293600,0.0521629);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60817,4 +60820,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/brahim-endrick-c
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-anota-875-sus-tiros-dos-sorprende-tambien-triple-mas-61-acierto_348234_102.html','Damian Jones anota un 87,5% de sus tiros de dos y sorprende también desde el triple: más de un 61% de acierto','2026-12-19T19:31:07');
 INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/live-fc-barcelona-wil-kloof-met-real-madrid-verder-uitdiepen~aee32c6c/','LIVE. FC Barcelona wil kloof met Real Madrid verder uitdiepen','2026-12-19T19:55:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-es-mucho-mas-goles-asistencias-destaca-en-duelos-conducciones-regates-pases-largos_348227_102.html','Bellingham es mucho más que goles y asistencias: destaca en duelos, conducciones, regates y pases largos','2026-12-19T20:01:14');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8994645341287618171-le-real-madrid-repond-fermement-a-lac-milan-pour-endrick','Le Real Madrid répond fermement à l’AC Milan pour Endrick','2026-12-19T20:05:41');
 COMMIT;
