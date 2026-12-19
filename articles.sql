@@ -21715,6 +21715,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T17:02:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T17:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T18:25:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T20:01:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T20:46:01');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54894,7 +54895,7 @@ INSERT INTO "posts" VALUES(1849,'🧠 قراءة | بورخا دياث - ديف�
 
 هجوميًا يتقدم كامافينغا. لكل منهما تمريرة حاسمة في الدوري، وزاد كامافينغا هدفًا. الأهداف المتوقعة 0.59 له و0.38 لتشواميني، والمراوغات 0.3 مقابل 0.1. ويخسر كامافينغا الكرة 3.1 مرة مقابل 4 لتشواميني.
 
-لذلك يرى دياث أن الاثنين يكمّل أحدهما الآخر، وعليه يعتمد مورينيو على هذا الثنائي في خط الوسط في المباريات الأخيرة.',NULL,'a_envoyer','2026-12-19T20:01:57',NULL,NULL);
+لذلك يرى دياث أن الاثنين يكمّل أحدهما الآخر، وعليه يعتمد مورينيو على هذا الثنائي في خط الوسط في المباريات الأخيرة.',NULL,'file','2026-12-19T20:01:57','12813313','2026-12-19T20:46:06');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
