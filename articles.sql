@@ -22985,6 +22985,7 @@ INSERT INTO "liens_x" VALUES('12803554','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12804483','https://x.com/ElMadridistAlaa/status/2134277575346442510','2026-12-19T13:20:01.928Z');
 INSERT INTO "liens_x" VALUES('12805507','https://x.com/ElMadridistAlaa/status/2134288899619102932','2026-12-19T14:05:01.866Z');
 INSERT INTO "liens_x" VALUES('12806177','https://x.com/ElMadridistAlaa/status/2134300224449663157','2026-12-19T14:50:01.918Z');
+INSERT INTO "liens_x" VALUES('12806941','https://x.com/ElMadridistAlaa/status/2134311549057822954','2026-12-19T15:35:01.939Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
