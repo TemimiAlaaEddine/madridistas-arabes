@@ -1569,7 +1569,7 @@ try:
     # consigne en consigne système (fichier, relu depuis le cache de Claude), données en message ; compteur par prompt
     vus = []
     def repond(cmd, **k):
-        vus.append((Path(cmd[cmd.index("--append-system-prompt-file") + 1]).read_text(encoding="utf-8"), k["input"]))
+        vus.append((Path(cmd[cmd.index("--append-system-prompt-file") + 1]).read_text(encoding="utf-8"), k["input"], k["env"]))
         limite = {"type": "rate_limit_event", "rate_limit_info": {"unifiedWindows": {
             "five_hour": {"utilization": 0.14, "resetsAt": 1797105600}, "seven_day": {"utilization": 0.02, "resetsAt": 1797688800}}}}
         return subprocess.CompletedProcess(cmd, 0, json.dumps(limite) + "\n" + json.dumps({"type": "result", "result": "[]", "total_cost_usd": 0.01, "usage": {
@@ -1584,7 +1584,11 @@ try:
     jour = commun.maintenant().strftime("%Y-%m-%d")
     assert commun.PAR_PROMPT[(jour, "test_generer_site.essai_libelle")] == [1, 2, 9000, 500, 40, 0.01], commun.PAR_PROMPT
     assert (jour, "tri") in commun.PAR_PROMPT
+    assert vus[0][2] is None, "cache gardé par défaut : le tri et la rédaction relisent leur consigne"
     assert len(commun.QUOTA) == 2 and commun.QUOTA[0][1:] == (0.14, 1797105600, 0.02, 1797688800, 0.01), commun.QUOTA
+    commun.QUOTA.clear()
+    commun.appeler_json("z", nom="tri", cache=False)
+    assert vus[2][2]["DISABLE_PROMPT_CACHING"] == "1" and "PATH" in {k.upper() for k in vus[2][2]}, "long appel unique : sans cache, reste de l'environnement gardé"
     commun.QUOTA.clear()
     # quota atteint : la vraie cause (texte du résultat) dans l'erreur, pas les compteurs du JSON
     commun.subprocess.run = lambda cmd, **k: subprocess.CompletedProcess(cmd, 1, json.dumps(

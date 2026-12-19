@@ -377,11 +377,12 @@ class ErreurClaude(RuntimeError):
     """Claude n'a pas répondu (quota, jeton expiré, délai dépassé) : le passage continue sans rédaction."""
 
 
-def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom=None):
+def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom=None, cache=True):
     """Réponse de Claude. outils="Read" : lecture d'une image (une du jour). consigne : instructions fixes du prompt, envoyées
     en consigne système, que Claude relit depuis son cache d'un appel à l'autre (10 fois moins cher qu'en message, mesuré le
     10 déc.) ; prompt : ce qui change à chaque appel (articles, état du match). nom : étiquette du compteur par prompt,
-    par défaut le fichier et la fonction qui appellent (« conference.traduire »)."""
+    par défaut le fichier et la fonction qui appellent (« conference.traduire »). cache=False : un long appel unique, que rien ne
+    relira ; Claude Code met sinon tout le prompt en cache pour une heure, au double du prix d'une lecture simple."""
     exe = shutil.which("claude")
     if not exe:
         sys.exit("Claude Code introuvable. Installe-le et connecte-toi à ton compte (lance `claude` une fois).")
@@ -399,7 +400,7 @@ def appeler_claude(prompt, modele=None, effort=None, outils="", consigne="", nom
     try:
         r = subprocess.run(
             cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
-            timeout=CONFIG.get("delai_claude_secondes", 600),
+            timeout=CONFIG.get("delai_claude_secondes", 600), env=None if cache else {**os.environ, "DISABLE_PROMPT_CACHING": "1"},
         )
     except subprocess.TimeoutExpired as err:
         raise ErreurClaude(f"pas de réponse en {err.timeout:.0f} s") from err
@@ -503,18 +504,18 @@ def extraire_json(texte):
     return sortie
 
 
-def appeler_json(prompt, modele=None, effort=None, appel=None, consigne="", nom=None):
+def appeler_json(prompt, modele=None, effort=None, appel=None, consigne="", nom=None, **options):
     """Tableau JSON demandé à Claude, avec UNE relance qui lui donne l'erreur (audit du 28 nov. : une réponse illisible
     renvoyait le lot à Claude à chaque passage). (tableau, réponse brute) ; ValueError si la relance échoue aussi.
-    appel : l'appeler_claude du module appelant (les tests le remplacent là) ; consigne et nom : voir appeler_claude."""
+    appel : l'appeler_claude du module appelant (les tests le remplacent là) ; consigne, nom, options (cache) : voir appeler_claude."""
     appel = appel or appeler_claude
-    reponse = appel(prompt, modele, effort, "", consigne, nom)  # positionnels : les doublures des tests prennent *a
+    reponse = appel(prompt, modele, effort, "", consigne, nom, **options)  # positionnels : les doublures des tests prennent *a
     try:
         return extraire_json(reponse), reponse
     except ValueError as err:  # JSONDecodeError en est un
         print(f"  ! réponse illisible ({err}), une relance")
         reponse = appel(f"{prompt}\n\nTA RÉPONSE PRÉCÉDENTE ÉTAIT ILLISIBLE ({err}). Réponds UNIQUEMENT avec le tableau "
-                        "JSON demandé, valide, sans texte avant ni après, sans bloc de code.", modele, effort, "", consigne, nom)
+                        "JSON demandé, valide, sans texte avant ni après, sans bloc de code.", modele, effort, "", consigne, nom, **options)
         try:
             return extraire_json(reponse), reponse
         except ValueError as err2:

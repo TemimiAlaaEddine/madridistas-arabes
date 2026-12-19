@@ -5,7 +5,7 @@ description: Analyse d'après-match du Real Madrid en une commande : récupère 
 
 # Analyse d'après-match : stats → texte → brouillon Typefully
 
-Ce qui suit la commande précise la demande : `/match` (dernier match, tweet long X en arabe), `/match facebook français`, `/match 1994027` (identifiant WhoScored d'un match précis), `/match --date 2026-11-22` (le match de ce jour ; c'est ce que lance `apres_match.py` sur GitHub Actions, 5 h après le coup d'envoi).
+Ce qui suit la commande précise la demande : `/match` (dernier match, tweet long X en arabe), `/match facebook français`, `/match 1994027` (identifiant WhoScored d'un match précis), `/match --date 2026-11-22` (le match de ce jour). Sur GitHub Actions, `apres_match.py` écrit l'analyse 5 h après le coup d'envoi en un seul appel à Claude, sans outils : il lit ici les étapes 2, 3 et la ligne « Enregistrer », repérées par leur début (ne les renomme pas sans lui).
 
 1. **Stats** : lance `python match.py` (ou `python match.py <id>`, ou `python match.py --date <date>`). Avec `--date`, si le match n'est pas encore terminé sur WhoScored, arrête-toi et dis-le. Le script affiche les systèmes, notes et stats par joueur de WhoScored, les stats d'équipe par mi-temps et par joueur de Sofascore (et ses graphiques), puis la **lecture du match en 6 étapes** (bascules.py, voir l'étape 2). FotMob est lu au passage : s'il manque, les périodes sont les mi-temps et l'xG vient de Sofascore. En cas d'échec :
    - erreur Bright Data (curl, code 22) : la clé `brightdata_api_token` manque dans `secrets.json`, ou le compte est à court de crédit ;

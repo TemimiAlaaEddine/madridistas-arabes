@@ -1307,7 +1307,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     relance = {"lien": ("Journal de l'après-match", f"{GH}/actions/workflows/apres_match.yml"),
                "bouton": commande("Relancer", "Relancer : analyse", f"match: {cle}")}
 
-    def conso_de(e):  # consommation (apres_match.lire_sortie, PAR_PROMPT) ; coût estimé au tarif API, pas facturé
+    def conso_de(e):  # consommation (apres_match.noter_depense) ; coût estimé au tarif API, pas facturé
         c = e.get("claude")
         return f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
     j = s.get("joueurs") or {}

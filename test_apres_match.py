@@ -86,14 +86,47 @@ assert a.tweets_du_fichier("# ت\n---\nأطروحة\n---\n🔹 رأي\n\nفقر�
     ("🔹 رأي\n\nفقرة 1\n\nفقرة 2", ["matchs/x/xg.png"]), "une partie garde son titre et ses lignes vides"
 print("OK photo")
 
-_t, _c = a.lire_sortie('{"result": "FICHIER: scripts/x.md", "num_turns": 12, "duration_ms": 540000, "total_cost_usd": 1.234,'
-                       ' "usage": {"input_tokens": 10, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 50000,'
-                       ' "output_tokens": 3000}, "modelUsage": {"claude-opus-5-5": {}}}')
-assert _t == "FICHIER: scripts/x.md" and _c == {"lus": 52010, "ecrits": 3000, "tours": 12, "minutes": 9.0, "cout_usd": 1.23,
-                                                 "modeles": ["claude-opus-5-5"]}
-assert a.lire_sortie("pas du json") == ("pas du json", {}), "sortie illisible : texte brut, sans consommation"
-assert "Agent" not in a.OUTILS
+# consommation : comptée à part pour chaque étape du même programme
+_pp = dict(a.PAR_PROMPT)
+a.PAR_PROMPT.clear()
+a.PAR_PROMPT[("j", "joueurs")] = [1, 10, 0, 0, 5, 0.5]
+_av, _sv = a.depense(), {}
+a.noter_depense(_sv, _av)
+assert _sv == {}, "aucun appel pendant l'étape : rien de noté"
+a.PAR_PROMPT[("j", "analyse")] = [2, 50000, 100, 20, 3000, 1.234]
+a.noter_depense(_sv, _av)
+assert _sv == {"claude": {"lus": 50120, "ecrits": 3000, "tours": 2, "cout_usd": 1.23}}, _sv
+a.PAR_PROMPT.clear()
+a.PAR_PROMPT.update(_pp)
 print("OK consommation de Claude")
+
+# analyse : un appel sans outils ni cache, règles lues à leur source, contrôles par le code
+_c = a.consigne()
+assert all(x in _c for x in ("Étape 6, les joueurs", "rédaction arabe", "une ligne `---`, puis les parties", "Tweet long X", a.REGLES))
+assert "Publication Facebook**" not in _c and "Photo du joueur" not in _c, "seulement ce qui sert à l'analyse"
+_msg = a.message(celta, "STATS", "J'ai aimé Güler")
+assert "Caméléon tactique" in _msg and "STATS" in _msg and "J'ai aimé Güler" in _msg and "## Effectif et staff" not in _msg
+_charge = "سدد 12 مرة ومرر 30 كرة وفاز بـ9 صراعات"
+_rep = f"Voici.\n```\n# عنوان\nسياق\n---\nأطروحة\n---\n🔹 رأي\n\n{_charge}\n[graphique: matchs/x/xg.png]\n\n## المصادر\n- x\n```"
+_vus, _vraies = [], (a.appeler_claude, a.appeler_json, a.relire)
+a.appeler_claude = lambda *x, **k: _vus.append(k) or _rep
+a.relire = lambda t: t
+a.appeler_json = lambda *_, **__: ([{"n": 1, "paragraphe": "سدد 12 مرة وفاز بأغلب صراعاته"}, {"n": 2, "paragraphe": "x"}, "x"], "")
+_t = a.rediger_analyse(celta, "STATS")
+assert _t.startswith("# عنوان") and "```" not in _t and _charge not in _t and "سدد 12 مرة وفاز بأغلب صراعاته\n[graphique: matchs/x/xg.png]" in _t
+assert _vus[0]["cache"] is False and not _vus[0].get("outils")
+a.appeler_json = lambda *_, **__: ([{"n": 1, "paragraphe": "سدد 13 مرة"}], "")
+assert _charge in a.rediger_analyse(celta, "STATS"), "nombre nouveau : réécriture refusée"
+for _mauvaise in ("Je n'ai pas les données.", "# عنوان\n---\nوحيدة"):
+    a.appeler_claude = lambda *_, **__: _mauvaise
+    try:
+        a.rediger_analyse(celta, "STATS")
+        raise AssertionError("aurait dû refuser")
+    except ValueError:
+        pass
+a.appeler_claude, a.appeler_json, a.relire = _vraies
+assert a.alerte_chiffres("سدد 12 مرة", {3.0}).startswith("⛔") and a.alerte_chiffres("سدد 12 مرة", {12.0}) == a.alerte_chiffres("12", set()) == ""
+print("OK analyse en un appel")
 
 # étape des tweets joueurs : 35 min après la fin réelle, suivie à part de l'analyse
 _fin = a.fin_match
@@ -130,7 +163,7 @@ def _redige(prompt, *_, consigne="", **__):
 
 
 a.appeler_json, a.choisir_photos = _redige, lambda joueurs, photos: {1: "matchs/x/photos/07.jpg"} if "07.jpg" in photos else {}
-_texte = a.rediger_joueurs(celta, "STATS\n######## Photos du match : 07.jpg", "J'ai aimé Güler")
+_texte = a.rediger_joueurs(celta, "STATS", "######## Photos du match : 07.jpg", "J'ai aimé Güler")
 assert a.tweets_du_fichier(_texte) == [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("⭐ أداء | x", [])], _texte
 assert "STATS" in _recu[0][0] and "07.jpg" not in _recu[0][0] and "J'ai aimé Güler" in _recu[0][0]
 assert "Module fanatique" in _recu[0][1] and "rédaction arabe" in _recu[0][1], "règles lues à leur source"
