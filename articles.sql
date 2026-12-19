@@ -440,7 +440,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T14','sonnet',5,106068,25639);
 INSERT INTO "appels_claude" VALUES('2026-12-19T15','sonnet',3,52870,881);
 INSERT INTO "appels_claude" VALUES('2026-12-19T16','sonnet',7,147945,11997);
 INSERT INTO "appels_claude" VALUES('2026-12-19T17','sonnet',1,28862,11075);
-INSERT INTO "appels_claude" VALUES('2026-12-19T18','sonnet',1,18422,921);
+INSERT INTO "appels_claude" VALUES('2026-12-19T18','sonnet',3,61434,1602);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -495,8 +495,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',53,106,294424,590142,16239,2.5526124);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',28,56,285922,425382,145712,3.18735219999999941e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',54,108,300273,602353,16677,2.6064253);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',29,58,286580,449672,145955,3.28701199999999937e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',28,56,36892,69753,252,2.85333199999999953e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21230,6 +21230,7 @@ INSERT INTO "decisions" VALUES(2631,'2026-12-19T18:01:06','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2632,'2026-12-19T18:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-esta-entre-delanteros-mas-lineas-rompe-en-conduccion-546-por-cada-90-minutos_348225_102.html','Defensa Central','Mbappé está entre los delanteros que más líneas rompe en conducción: 5,46 por cada 90 minutos','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'carreras passes cassant lignes','12110');
 INSERT INTO "decisions" VALUES(2633,'2026-12-19T18:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-mourinho-llega-riazor-con-8-victorias-27-goles-en-sus-ultimos-9-partidos-domicilio_348216_102.html','Defensa Central','El Madrid de Mourinho llega a Riazor con 8 victorias y 27 goles en sus últimos 9 partidos a domicilio','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,'rendement offensif décembre','02120');
 INSERT INTO "decisions" VALUES(2634,'2026-12-19T18:01:06','WEEK_MODE','https://www.managingmadrid.com/116896/real-madrid-announce-squad-for-la-liga-match-against-deportivo','Managing Madrid','Real Madrid announce squad for La Liga match against Deportivo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2635,'2026-12-19T18:05:49','WEEK_MODE','https://www.footmercato.net/a5637443207141030059-jt-foot-mercato-endrick-voit-enfin-le-bout-du-tunnel','Foot Mercato','JT Foot Mercato : Endrick voit enfin le bout du tunnel','info',1,0,1,0,0,3,'IGNORE','déjà publiée · écarté à la rédaction : bulletin JT de simple teaser, sans contenu propre ; Endrick-Milan et conférences de Mourinho déjà publiés','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55738,6 +55739,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T16:16:30',0.05,1797707400,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T16:40:51',0.06,1797707400,0.01,1798293600,4.98649000000000036e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T17:02:18',0.06,1797707400,0.01,1798293600,1.76207700000000022e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-19T18:01:06',0.08,1797707400,0.01,1798293600,0.0803278);
+INSERT INTO "quota_claude" VALUES('2026-12-19T18:05:49',0.08,1797707400,0.01,1798293600,0.0538129);
+INSERT INTO "quota_claude" VALUES('2026-12-19T18:05:53',0.08,1797707400,0.01,1798293600,9.96597999999999928e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60722,4 +60725,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/camavinga-conduc
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-esta-entre-delanteros-mas-lineas-rompe-en-conduccion-546-por-cada-90-minutos_348225_102.html','Mbappé está entre los delanteros que más líneas rompe en conducción: 5,46 por cada 90 minutos','2026-12-19T18:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-mourinho-llega-riazor-con-8-victorias-27-goles-en-sus-ultimos-9-partidos-domicilio_348216_102.html','El Madrid de Mourinho llega a Riazor con 8 victorias y 27 goles en sus últimos 9 partidos a domicilio','2026-12-19T18:01:06');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116896/real-madrid-announce-squad-for-la-liga-match-against-deportivo','Real Madrid announce squad for La Liga match against Deportivo','2026-12-19T18:01:06');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5637443207141030059-jt-foot-mercato-endrick-voit-enfin-le-bout-du-tunnel','JT Foot Mercato : Endrick voit enfin le bout du tunnel','2026-12-19T18:05:53');
 COMMIT;
