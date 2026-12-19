@@ -425,6 +425,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T21','sonnet',4,91015,9473);
 INSERT INTO "appels_claude" VALUES('2026-12-18T22','sonnet',3,64219,3819);
 INSERT INTO "appels_claude" VALUES('2026-12-18T23','sonnet',6,78959,8366);
 INSERT INTO "appels_claude" VALUES('2026-12-19T00','sonnet',3,55404,1061);
+INSERT INTO "appels_claude" VALUES('2026-12-19T01','sonnet',1,15605,105);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -479,7 +480,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',2,4,11698,19585,672,0.0862378);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',3,6,17547,29339,777,0.1268927);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',1,2,658,23457,389,0.0977878);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20903,6 +20904,7 @@ INSERT INTO "decisions" VALUES(2550,'2026-12-18T23:40:56','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(2551,'2026-12-19T00:10:59','WEEK_MODE','https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-avila-endrick-20261219010045-nt.html','ABC','Ávila en Endrick','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'caso endrick','11121');
 INSERT INTO "decisions" VALUES(2552,'2026-12-19T00:10:59','WEEK_MODE','https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','ABC','Villares, capitán del Dépor: «La diferencia entre Segunda RFEF y Primera División es la velocidad a la que pasa todo»','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : entretien avec le capitaine du Deportivo sur sa carrière et les catégories, sans propos sur le Real Madrid','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2553,'2026-12-19T00:50:44','WEEK_MODE','https://as.com/opinion/endrick-no-es-romario-f202612-n/','AS','Endrick no es Romario','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 9/10','garde',9,'caso endrick','21222');
+INSERT INTO "decisions" VALUES(2554,'2026-12-19T01:20:48','WEEK_MODE','https://www.managingmadrid.com/coach/116876/two-cup-finals-and-a-membership-card-mourinhos-history-with-ce-europa','Managing Madrid','Two cup finals and a membership card: Mourinho’s history with CE Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54754,6 +54756,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-18T23:40:56',0.09,1797644400,0.84,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T00:10:59',0.09,1797644400,0.84,1797688800,0.0460749);
 INSERT INTO "quota_claude" VALUES('2026-12-19T00:11:08',0.1,1797644400,0.84,1797688800,0.0977878);
 INSERT INTO "quota_claude" VALUES('2026-12-19T00:50:44',0.1,1797644400,0.84,1797688800,0.0401629);
+INSERT INTO "quota_claude" VALUES('2026-12-19T01:20:48',0.11,1797644400,0.84,1797688800,0.0406549);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -54902,7 +54905,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:10:41');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-18T22:11:33');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-19T01:20:49');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -59645,4 +59648,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/18/endrick-ha-d
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-avila-endrick-20261219010045-nt.html','Ávila en Endrick','2026-12-19T00:10:59');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','Villares, capitán del Dépor: «La diferencia entre Segunda RFEF y Primera División es la velocidad a la que pasa todo»','2026-12-19T00:11:08');
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-no-es-romario-f202612-n/','Endrick no es Romario','2026-12-19T00:50:44');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116876/two-cup-finals-and-a-membership-card-mourinhos-history-with-ce-europa','Two cup finals and a membership card: Mourinho’s history with CE Europa','2026-12-19T01:20:48');
 COMMIT;
