@@ -2061,7 +2061,9 @@
    "69e30eedf27a376fafd4f219feaf5bd6~62f9bfde53",
    "https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-intrahistoria-fotografia-endrick-verdadero-significado-rm-nation.html",
    "bf4003f5fa24301894bb6f45afc78890~ce5f7a8823",
-   "57f0a86f64023cd39b700167a3870711~d30b591eb1"
+   "57f0a86f64023cd39b700167a3870711~d30b591eb1",
+   "bf4003f5fa24301894bb6f45afc78890~dc83d16674",
+   "29df4e55ddf432a6bfd8f50b99663364~b478c7ee1d"
   ],
   "tweets": [
    "🎙️ مؤتمر مورينيو | كيف تواجه المباراة؟\n\n«مباراة مهمة مثل كل المباريات. صعبة. نادٍ في تطوّر مستمر. يسعدني ذلك كثيرًا، لأنني أتألم عندما تمرّ الأندية بفترات صعبة. المدرب يقوم بعمل رائع، بمبادئ واضحة جدًا. جماهير كبيرة ستكون متحمسة جدًا. بالنسبة لنا هي مباراة مهمة للغاية بطبيعة الحال، فهناك الفارق عن المتصدر. الفوز بالمباراة أمر أساسي.»\n\n#مورينيو #ريال_مدريد",
@@ -2234,8 +2236,10 @@
    "direct écrit (AS)",
    "direct écrit (AS)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "tweet_fin": true,
+  "fin": "2026-12-19T09:29:27"
  }
 ]
