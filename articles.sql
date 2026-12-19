@@ -433,7 +433,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
 INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
 INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
-INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',11,118423,25053);
+INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',13,139343,25429);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -488,9 +488,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',32,64,176786,341873,9576,1.4810586);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',33,66,182635,353129,9943,1.53034149999999979e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',18,36,182070,271370,85391,1.95766899999999988e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',7,14,8710,17951,63,0.073333);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',8,16,10052,20420,72,8.34371999999999891e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21100,6 +21100,8 @@ INSERT INTO "decisions" VALUES(2597,'2026-12-19T11:01:03','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2598,'2026-12-19T11:01:03','WEEK_MODE','https://www.footmercato.net/a4467702339657987395-real-madrid-jose-mourinho-nen-peut-plus-des-conferences-de-presse','Foot Mercato','Real Madrid : José Mourinho n’en peut plus des conférences de presse !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2599,'2026-12-19T11:20:52','WEEK_MODE','https://as.com/futbol/videos/va-a-llamar-la-atencion-al-madridismo-espi-consolando-a-endrick-f202612-v/','AS','Va a llamar la atención al madridismo: Espí, consolando a Endrick','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2600,'2026-12-19T11:20:52','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/19/mourinho-manda-indireta-ao-milan-e-declara-portas-mais-fechadas-no-caso-de-endrick.ghtml','ge.globo','Mourinho manda indireta ao Milan e declara "portas mais fechadas" no caso de Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2601,'2026-12-19T11:35:47','WEEK_MODE','https://www.lagalerna.com/los-fantasmas-dickens/','La Galerna','Los fantasmas portanalíticos de Dickens','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'chronique de noël','10110');
+INSERT INTO "decisions" VALUES(2602,'2026-12-19T11:35:47','WEEK_MODE','https://cadenaser.com/nacional/2026/12/19/diego-ribas-a-la-tercera-que-nos-dijeron-esto-es-el-real-madrid-dimos-las-gracias-y-nos-fuimos-cadena-ser/','Cadena SER','Diego Ribas: "A la tercera que nos dijeron ''esto es el Real Madrid'' dimos las gracias y nos fuimos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55297,6 +55299,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T11:21:12',0.17,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:21:14',0.18,1797689400,0.88,1797688800,0.0100962);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:25:41',0.18,1797689400,0.88,1797688800,0.0100882);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:31:24',0.18,1797689400,0.88,1797688800,1.0092199999999999e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T11:35:47',0.18,1797689400,0.88,1797688800,4.92829000000000044e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T11:35:50',0.18,1797689400,0.88,1797688800,1.01041999999999989e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60241,4 +60245,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4467702339657987395-real-
 INSERT INTO "vus" VALUES('https://as.com/futbol/reportajes/objetivo-secuestrar-a-di-stefano-f202612-n/','Objetivo: secuestrar a Di Stéfano','2026-12-19T11:03:43');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/12/19/mourinho-manda-indireta-ao-milan-e-declara-portas-mais-fechadas-no-caso-de-endrick.ghtml','Mourinho manda indireta ao Milan e declara "portas mais fechadas" no caso de Endrick','2026-12-19T11:20:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/va-a-llamar-la-atencion-al-madridismo-espi-consolando-a-endrick-f202612-v/','Va a llamar la atención al madridismo: Espí, consolando a Endrick','2026-12-19T11:21:13');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/los-fantasmas-dickens/','Los fantasmas portanalíticos de Dickens','2026-12-19T11:35:47');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/19/diego-ribas-a-la-tercera-que-nos-dijeron-esto-es-el-real-madrid-dimos-las-gracias-y-nos-fuimos-cadena-ser/','Diego Ribas: "A la tercera que nos dijeron ''esto es el Real Madrid'' dimos las gracias y nos fuimos"','2026-12-19T11:35:47');
 COMMIT;
