@@ -434,7 +434,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
 INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
-INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',9,81873,8792);
+INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',11,102773,9035);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -489,9 +489,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',36,72,200182,386607,10998,1.6765702);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',37,74,206031,397845,11232,1.7244511);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',20,40,207704,295267,95192,2.1538383999999997e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',17,34,22130,42616,153,1.74274999999999985e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',18,36,23472,45083,162,1.84371199999999985e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21131,6 +21131,7 @@ INSERT INTO "decisions" VALUES(2603,'2026-12-19T11:46:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2604,'2026-12-19T12:06:18','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-contra-el-aek-de-atenas-03-11-2026','Real Madrid CF (site officiel)','Convocatoria del Real Madrid contra el AEK de Atenas','info',1,1,2,2,1,1,'PUBLISH','site du club','garde',5,NULL,NULL);
 INSERT INTO "decisions" VALUES(2605,'2026-12-19T12:06:18','WEEK_MODE','https://as.com/futbol/primera/adama-y-el-encontronazo-con-cucurella-no-hay-ningun-mal-rollo-es-muy-buen-tio-f202612-n/','AS','Adama y el encontronazo con Cucurella: “No hay ningún mal rollo, es muy buen tío”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2606,'2026-12-19T12:15:48','WEEK_MODE','https://www.lagalerna.com/nada-perdido/','La Galerna','Nada perdido','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'sécheresse de titres','21111');
+INSERT INTO "decisions" VALUES(2607,'2026-12-19T12:25:44','WEEK_MODE','https://www.vi.nl/video/mourinho-gaat-niet-met-endrick-in-gesprek-over-vertrekwens','Voetbal International','Mourinho gaat niet met Endrick in gesprek over vertrekwens',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55385,6 +55386,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T12:11:05',0.21,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:15:48',0.21,1797689400,0.88,1797688800,0.0488089);
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:15:50',0.22,1797689400,0.88,1797688800,0.0101002);
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:20:35',0.22,1797689400,0.88,1797688800,0.0100962);
+INSERT INTO "quota_claude" VALUES('2026-12-19T12:25:44',0.22,1797689400,0.88,1797688800,0.0478809);
+INSERT INTO "quota_claude" VALUES('2026-12-19T12:25:46',0.22,1797689400,0.88,1797688800,0.0100962);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60338,4 +60341,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-contra-el-aek-de-atenas-03-11-2026','Convocatoria del Real Madrid contra el AEK de Atenas','2026-12-19T12:07:18');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/adama-y-el-encontronazo-con-cucurella-no-hay-ningun-mal-rollo-es-muy-buen-tio-f202612-n/','Adama y el encontronazo con Cucurella: “No hay ningún mal rollo, es muy buen tío”','2026-12-19T12:07:18');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/nada-perdido/','Nada perdido','2026-12-19T12:15:48');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-gaat-niet-met-endrick-in-gesprek-over-vertrekwens','Mourinho gaat niet met Endrick in gesprek over vertrekwens','2026-12-19T12:25:44');
 COMMIT;
