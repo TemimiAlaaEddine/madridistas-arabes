@@ -432,7 +432,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
 INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
 INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
-INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',4,75054,8425);
+INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',5,91680,8429);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -487,7 +487,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',26,52,141692,276124,7566,1.19442919999999963e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',27,54,147541,286899,7570,1.2381580999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',14,28,130802,215249,60836,1.48249219999999981e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21065,6 +21065,7 @@ INSERT INTO "decisions" VALUES(2583,'2026-12-19T10:01:03','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2584,'2026-12-19T10:01:03','WEEK_MODE','https://www.footmercato.net/a4932966846904900087-real-madrid-la-reponse-sans-pitie-de-jose-mourinho-aux-envies-de-depart-dendrick','Foot Mercato','Real Madrid : la réponse sans pitié de José Mourinho aux envies de départ d’Endrick !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2585,'2026-12-19T10:05:42','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-19/mourinho-sobre-endrick-si-la-puerta-estaba-cerrada-ahora-mas-todavia.html','El País','Mourinho, sobre Endrick: “Si la puerta estaba cerrada, ahora más todavía”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2586,'2026-12-19T10:10:46','WEEK_MODE','https://as.com/futbol/primera/endrick-de-circunstancias-f202612-n/','AS','Endrick, de circunstancias','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 5/10','garde',5,'caso endrick','11021');
+INSERT INTO "decisions" VALUES(2587,'2026-12-19T10:15:40','WEEK_MODE','https://www.vi.nl/nieuws/vitesse-spreekt-ondanks-eerdere-twijfels-vertrouwen-uit-in-rehm','Voetbal International','Vitesse spreekt ondanks eerdere twijfels vertrouwen uit in Rehm',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21505,6 +21506,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-18T22:01:12');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T05:01:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T08:02:24');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T09:32:41');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T10:15:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54207,7 +54209,7 @@ INSERT INTO "posts" VALUES(1819,'🧠 قراءة | دييغو مينغوال - �
 
 الأهداف توزعت على أحد عشر لاعبًا: مبابي وفينيسيوس بثلاثة أهداف لكل منهما، وهو ما يؤكد في نظره تعافي البرازيلي، ثم إسبي وأردا غولر بهدفين لكل منهما. وسجّل كامافينغا وروديغر وهاوسن وبيلينغهام وديوماندي وبرناردو سيلفا ودمفريز هدفًا واحدًا.
 
-مورينيو طلب من لاعبيه جهدًا إضافيًا، فالمضيف لن يهدي شيئًا والروزنامة قاسية. والمطلوب في غاليسيا الفوز، خصوصًا أن المباراة تأتي بعد لقاء برشلونة وريال سوسيداد، فتبقى فرصة خصم نقاط من المتصدرين واردة.',NULL,'a_envoyer','2026-12-19T08:02:24',NULL,NULL);
+مورينيو طلب من لاعبيه جهدًا إضافيًا، فالمضيف لن يهدي شيئًا والروزنامة قاسية. والمطلوب في غاليسيا الفوز، خصوصًا أن المباراة تأتي بعد لقاء برشلونة وريال سوسيداد، فتبقى فرصة خصم نقاط من المتصدرين واردة.',NULL,'file','2026-12-19T08:02:24','12801331','2026-12-19T10:15:47');
 INSERT INTO "posts" VALUES(1820,'📰 خبر | ماركا | مورينيو: «48 مؤتمرًا صحفيًا في ستة أشهر»
 
 بنبرة ساخرة، استعرض المدرب البرتغالي أسوأ ما في أشهره الستة الأخيرة، وقال إنه طلب من مسؤول الصحافة كاربخوسا تخطي بعض المؤتمرات.
@@ -55150,6 +55152,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T10:01:03',0.1,1797689400,0.87,1797
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:01:54',0.1,1797689400,0.87,1797688800,0.1269137);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:05:42',0.11,1797689400,0.87,1797688800,0.0448289);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:10:46',0.11,1797689400,0.87,1797688800,4.73829000000000055e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T10:15:40',0.12,1797689400,0.87,1797688800,0.0437289);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60075,4 +60078,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4932966846904900087-real-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-acusa-milan-niega-haya-caso-endrick.html','Mourinho acusa al Milan y niega que haya ''caso Endrick''','2026-12-19T10:01:54');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-19/mourinho-sobre-endrick-si-la-puerta-estaba-cerrada-ahora-mas-todavia.html','Mourinho, sobre Endrick: “Si la puerta estaba cerrada, ahora más todavía”','2026-12-19T10:05:42');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/endrick-de-circunstancias-f202612-n/','Endrick, de circunstancias','2026-12-19T10:10:46');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vitesse-spreekt-ondanks-eerdere-twijfels-vertrouwen-uit-in-rehm','Vitesse spreekt ondanks eerdere twijfels vertrouwen uit in Rehm','2026-12-19T10:15:40');
 COMMIT;
