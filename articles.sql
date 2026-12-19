@@ -21685,6 +21685,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T15:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T16:11:22');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T17:02:18');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T17:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T18:25:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54812,7 +54813,7 @@ INSERT INTO "posts" VALUES(1846,'🧠 قراءة | بورخا دياث - ديف�
 
 غولر يتولى الركنيات ويتفاهم جيدًا مع مبابي في تحركاته. وسجّل 6 أهداف، ما يجعله ثالث الهدافين مع إسبي خلف مبابي وبيلينغهام، وهو أعلى رصيد له مع الفريق.
 
-خلف غولر يأتي بيلينغهام بـ8 تمريرات ثم ديوماندي بـ6، وإبراهيم ومبابي بـ5، وفالفيردي وفينيسيوس بـ3.',NULL,'a_envoyer','2026-12-19T17:02:18',NULL,NULL);
+خلف غولر يأتي بيلينغهام بـ8 تمريرات ثم ديوماندي بـ6، وإبراهيم ومبابي بـ5، وفالفيردي وفينيسيوس بـ3.',NULL,'file','2026-12-19T17:02:18','12810475','2026-12-19T18:25:52');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
