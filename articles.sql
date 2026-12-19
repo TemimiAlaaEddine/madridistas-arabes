@@ -432,7 +432,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
 INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
 INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
-INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',8,150374,9244);
+INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -487,8 +487,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',29,58,159239,308816,8163,1.33293389999999978e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',15,30,143619,227505,61058,1.53502189999999982e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',30,60,165088,319651,8522,1.38045279999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',16,32,156436,239184,61455,1.58699359999999978e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21071,6 +21071,8 @@ INSERT INTO "decisions" VALUES(2589,'2026-12-19T10:25:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2590,'2026-12-19T10:25:45','WEEK_MODE','https://www.managingmadrid.com/116890/mourinho-milan-endrick-quotes-2026','Managing Madrid','Mourinho aims criticism at AC Milan over Endrick saga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2591,'2026-12-19T10:31:11','WEEK_MODE','https://as.com/futbol/videos/la-respuesta-de-mourinho-sobre-jugar-en-el-campo-del-europa-mucho-honor-f202612-v/','AS','La respuesta de Mourinho sobre jugar en el campo del Europa: mucho honor','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2592,'2026-12-19T10:31:11','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261219/mourinho-cierra-puerta-endrick-acusa-milan-cerrada-ahora-todavia/1003744500848_0.html','El Español','Mourinho blinda a Endrick y acusa al Milan: "Si la puerta estaba cerrada, ahora está más cerrada todavía"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2593,'2026-12-19T10:35:40','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-19-12-2026','Real Madrid CF (site officiel)','El Real Madrid se está entrenando','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2594,'2026-12-19T10:35:40','WEEK_MODE','https://www.footmercato.net/a7013948660690515957-lac-milan-refuse-dentrer-en-guerre-avec-le-real-lattitude-etrange-du-barca-dans-le-dossier-haaland','Foot Mercato','L’AC Milan refuse d’entrer en guerre avec le Real, l’attitude étrange du Barça dans le dossier Haaland','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : الجزء الخاص بإندريك منشور سابقًا (عرض ميلان وخيار إعادة الشراء، غداء عيد الميلاد، إعارة روما)، والباقي عن برشلونة (هالان','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55162,6 +55164,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T10:15:40',0.12,1797689400,0.87,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:45',0.12,1797689400,0.87,1797688800,4.84748999999999943e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:49',0.12,1797689400,0.87,1797688800,0.0525297);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:31:11',0.13,1797689400,0.87,1797688800,0.0463009);
+INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:40',0.13,1797689400,0.87,1797688800,4.75188999999999958e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:45',0.13,1797689400,0.87,1797688800,0.0519717);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60093,4 +60097,6 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-deja-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116890/mourinho-milan-endrick-quotes-2026','Mourinho aims criticism at AC Milan over Endrick saga','2026-12-19T10:25:45');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-futbol-es-una-carcel-de-oro-bellingham-no-se-puede-pasear-f202612-n/','“El fútbol es una cárcel de oro, Bellingham no puede pasear...”','2026-12-19T10:25:49');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261219/mourinho-cierra-puerta-endrick-acusa-milan-cerrada-ahora-todavia/1003744500848_0.html','Mourinho blinda a Endrick y acusa al Milan: "Si la puerta estaba cerrada, ahora está más cerrada todavía"','2026-12-19T10:31:11');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-mourinho-sobre-jugar-en-el-campo-del-europa-mucho-honor-f202612-v/','Cuantísimo honor: la respuesta de Mourinho sobre jugar en el campo del Europa','2026-12-19T10:35:40');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7013948660690515957-lac-milan-refuse-dentrer-en-guerre-avec-le-real-lattitude-etrange-du-barca-dans-le-dossier-haaland','L’AC Milan refuse d’entrer en guerre avec le Real, l’attitude étrange du Barça dans le dossier Haaland','2026-12-19T10:35:45');
 COMMIT;
