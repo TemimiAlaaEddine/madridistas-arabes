@@ -56050,7 +56050,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:10:41');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-19T19:31:08');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-19T22:40:52');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
