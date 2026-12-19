@@ -2019,13 +2019,50 @@
  {
   "conference": "avant-2026-12-20-Deportivo de A Coruña vs Real Madrid",
   "phase": "avant",
-  "journal": null,
+  "journal": "AS",
   "debut": "2026-12-19T08:03:20",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-deportivo-real-madrid-en-vivo-f202612-d/"
+  ],
+  "vus": [
+   "bf4003f5fa24301894bb6f45afc78890~6045f31c9e",
+   "1fd06f20a7b7356e964889b85d45e909~0d1b826582",
+   "d16acd0d071835a48a7132ce8f478ef2~ed73c0b996",
+   "587603ad4a6734fe8a1f787304e9d1bf~8fedd06b27",
+   "63c39d4d1ecb3b4e83be695dd2deaa2d~4d18b5e24d",
+   "39eb9c95b9003d4699c64a6a3f0b4940~97db88e6ab",
+   "bf4003f5fa24301894bb6f45afc78890~a7c08c39c4",
+   "bf4003f5fa24301894bb6f45afc78890~014968f59a",
+   "c04074be99d53289b24fb16adf7b939f~e96f5c49e5",
+   "bf4003f5fa24301894bb6f45afc78890~7da351d7c8",
+   "bf4003f5fa24301894bb6f45afc78890~382fe47e7d",
+   "864e6eaa1fdd3cbe9f8534a56c89b271~665708c0b6",
+   "bf4003f5fa24301894bb6f45afc78890~d319914097",
+   "bda5e5edaa0a305d8febe9459f5f5ca7~4cab5f01ea"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | كيف تواجه المباراة؟\n\n«مباراة مهمة مثل كل المباريات. صعبة. نادٍ في تطوّر مستمر. يسعدني ذلك كثيرًا، لأنني أتألم عندما تمرّ الأندية بفترات صعبة. المدرب يقوم بعمل رائع، بمبادئ واضحة جدًا. جماهير كبيرة ستكون متحمسة جدًا. بالنسبة لنا هي مباراة مهمة للغاية بطبيعة الحال، فهناك الفارق عن المتصدر. الفوز بالمباراة أمر أساسي.»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "importantecomotodosdifícilunclubencrecimientomealegramuchoporquemedapenacuandoclubespasanpormomentosdifícileselentrenadorhaceungrantrabajoconprincipiosmuyclarosunagranaficiónqueestarámuyemocionadaparanosotrosesunpartidoimportantísimoobviamenteahíestáladistanciaconellíderesfundamentalganarelpartido",
+    "orateur": "José Mourinho",
+    "question": "¿Cómo encara el encuentro?",
+    "reponse": "Importante como todos. Difícil. Un club en crecimiento. Me alegra mucho, porque me da pena cuando clubes pasan por momentos difíciles. El entrenador hace un gran trabajo, con principios muy claros. Una gran afición que estará muy emocionada. Para nosotros es un partido importantísimo obviamente, ahí está la distancia con el líder. Es fundamental ganar el partido.",
+    "tweet": "🎙️ مؤتمر مورينيو | كيف تواجه المباراة؟\n\n«مباراة مهمة مثل كل المباريات. صعبة. نادٍ في تطوّر مستمر. يسعدني ذلك كثيرًا، لأنني أتألم عندما تمرّ الأندية بفترات صعبة. المدرب يقوم بعمل رائع، بمبادئ واضحة جدًا. جماهير كبيرة ستكون متحمسة جدًا. بالنسبة لنا هي مباراة مهمة للغاية بطبيعة الحال، فهناك الفارق عن المتصدر. الفوز بالمباراة أمر أساسي.»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct écrit (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-deportivo-real-madrid-en-vivo-f202612-d/",
+    "parue": "2026-12-19T09:02:07",
+    "publiee": "2026-12-19T09:03:00",
+    "post": "buffer:6b264843d0c4ec9f2a4b9086"
+   }
+  ],
+  "origines": [
+   "direct écrit (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
