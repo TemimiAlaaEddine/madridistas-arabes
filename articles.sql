@@ -445,6 +445,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T19','sonnet',5,85039,3264);
 INSERT INTO "appels_claude" VALUES('2026-12-19T20','sonnet',5,101334,6851);
 INSERT INTO "appels_claude" VALUES('2026-12-19T21','sonnet',1,27195,8741);
 INSERT INTO "appels_claude" VALUES('2026-12-19T22','sonnet',5,109595,1059);
+INSERT INTO "appels_claude" VALUES('2026-12-19T23','sonnet',3,28518,6009);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -503,6 +504,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',64,128,344300,743635,1814
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',34,68,301997,568053,164392,3.9464677);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,37550,73119,261,0.298957);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',1,4,6515,5688,464,0.0280515);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21289,6 +21292,7 @@ INSERT INTO "divers" VALUES('2026-12-15','buffer:6b21c6ca807eb274112e1199');
 INSERT INTO "divers" VALUES('2026-12-16','buffer:6b2318469cdc00899a5f2455');
 INSERT INTO "divers" VALUES('2026-12-17','buffer:6b246a0ffe56bf747cd0f0df');
 INSERT INTO "divers" VALUES('2026-12-18','buffer:6b25bb5a3479764fc8b0c86a');
+INSERT INTO "divers" VALUES('2026-12-19','buffer:6b270ce8544619e160c9acd8');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -23096,6 +23100,9 @@ INSERT INTO "liens_x" VALUES('12812276','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12813313','https://x.com/ElMadridistAlaa/status/2134390821248254141','2026-12-19T20:50:01.843Z');
 INSERT INTO "liens_x" VALUES('12815095','https://x.com/ElMadridistAlaa/status/2134402145575371147','2026-12-19T21:35:01.815Z');
 INSERT INTO "liens_x" VALUES('12816259','https://x.com/ElMadridistAlaa/status/2134414728445485154','2026-12-19T22:25:01.751Z');
+INSERT INTO "liens_x" VALUES('buffer:6b270cc8cdca2b4c2a44813a','https://twitter.com/ElMadridistAlaa/status/2134423903078322218','2026-12-19T23:01:29');
+INSERT INTO "liens_x" VALUES('buffer:6b270ce8544619e160c9acd8','https://twitter.com/ElMadridistAlaa/status/2134424035089899710','2026-12-19T23:02:01');
+INSERT INTO "liens_x" VALUES('buffer:6b270cf5ba690c34a105a84c','https://twitter.com/ElMadridistAlaa/status/2134424094309302327','2026-12-19T23:02:15');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -55893,6 +55900,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T22:30:46',0.89,1797725400,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T22:30:49',0.89,1797725400,0.12,1798293600,0.1065938);
 INSERT INTO "quota_claude" VALUES('2026-12-19T22:50:52',0.9,1797725400,0.12,1798293600,0.0528679);
 INSERT INTO "quota_claude" VALUES('2026-12-19T22:50:56',0.9,1797725400,0.12,1798293600,0.0558385);
+INSERT INTO "quota_claude" VALUES('2026-12-19T23:01:28',0.9,1797725400,0.12,1798293600,0.0503758);
+INSERT INTO "quota_claude" VALUES('2026-12-19T23:01:59',0.91,1797725400,0.13,1798293600,0.0625102);
+INSERT INTO "quota_claude" VALUES('2026-12-19T23:02:12',0.91,1797725400,0.13,1798293600,0.0280515);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55967,6 +55977,7 @@ INSERT INTO "resumes" VALUES('2026-12-15','buffer:6b21c6ba7c4af8f7e6abb673');
 INSERT INTO "resumes" VALUES('2026-12-16','buffer:6b231831b6be098f593c70eb');
 INSERT INTO "resumes" VALUES('2026-12-17','buffer:6b2469df9ad967ec1ed6a0bf');
 INSERT INTO "resumes" VALUES('2026-12-18','buffer:6b25bb39df824b962d1627da');
+INSERT INTO "resumes" VALUES('2026-12-19','buffer:6b270cc8cdca2b4c2a44813a');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
@@ -56046,7 +56057,7 @@ INSERT INTO "unes" VALUES('2026-12-18','as','[{"es": "«Quiero salir» — Endri
 INSERT INTO "unes" VALUES('2026-12-19','marca','[{"es": "«En Alemania me preguntan por las remontadas y aún no sé explicarlo» (habla Lucas Vázquez, jugador del Bayer Leverkusen y excanterano del Real Madrid: «En el Madrid la normalidad es ganar, empatar parece una catástrofe»)", "ar": "«في ألمانيا يسألونني عن العودات في النتيجة وما زلت لا أعرف كيف أشرحها» (يتحدث لوكاس باثكيز، لاعب باير ليفركوزن واللاعب السابق لريال مدريد: «في مدريد الطبيعي هو الفوز، والتعادل يبدو كارثة»)", "fr": "« En Allemagne, on me pose des questions sur les remontadas et je ne sais toujours pas les expliquer » (c''est Lucas Vázquez, joueur du Bayer Leverkusen et ancien du Real Madrid, qui parle : « Au Real Madrid, la normalité, c''est gagner ; faire match nul semble une catastrophe »)", "en": "\"In Germany they ask me about the comebacks and I still can''t explain them\" (Lucas Vázquez, Bayer Leverkusen player and former Real Madrid man, speaking: \"At Real Madrid the norm is to win; a draw seems like a catastrophe\")"}, {"es": "Prefieren a Endrick antes que el dinero (Mourinho y el club apuestan por la continuidad del brasileño)", "ar": "يفضّلون إندريك على المال (مورينيو والنادي يراهنان على استمرار البرازيلي)", "fr": "Ils préfèrent Endrick à l''argent (Mourinho et le club misent sur la continuité du Brésilien)", "en": "They prefer Endrick to the money (Mourinho and the club are betting on the Brazilian staying)"}, {"es": "La suerte sonríe al Real Madrid", "ar": "الحظ يبتسم لريال مدريد", "fr": "La chance sourit au Real Madrid", "en": "Luck smiles on Real Madrid"}]','buffer:6b25c2402b6ec5ec49474109','122124561957544862');
 INSERT INTO "unes" VALUES('2026-12-19','as','[{"es": "ENDRICK QUÉDATE", "ar": "إندريك، ابقَ", "fr": "Endrick, reste", "en": "Endrick, stay"}, {"es": "UN DUELO CENTENARIO: Al Europa, fundador de la Liga, le cae el Madrid", "ar": "مواجهة عمرها قرن: أوروبا، أحد مؤسسي الليغا، أوقعته القرعة أمام ريال مدريد", "fr": "Un duel centenaire : l''Europa, fondateur de la Liga, tombe sur le Real Madrid", "en": "A centenary duel: Europa, a founder of La Liga, draw Real Madrid"}, {"es": "CHAMPIONS FEMENINA: El Madrid se vuelve a ver con la Roma y evitaría al Barça hasta la final", "ar": "دوري أبطال أوروبا للسيدات: ريال مدريد يلتقي روما مجددًا وسيتفادى برشلونة حتى النهائي", "fr": "Ligue des champions féminine : le Real Madrid retrouve la Roma et éviterait le Barça jusqu''à la finale", "en": "Women''s Champions League: Real Madrid meet Roma again and would avoid Barça until the final"}]','buffer:6b25bd9f0f5247b3d59a71cd','122124559287544862');
 INSERT INTO "unes" VALUES('2026-12-20','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-20','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-20','as','[{"es": "SUPERPARTIDO — Mourinho recupera su equipo de gala para la visita al Deportivo en un duelo con aroma a historia", "ar": "مباراة كبرى — مورينيو يستعيد تشكيلته الأقوى لزيارة ديبورتيفو في مواجهة تفوح منها رائحة التاريخ", "fr": "SUPERMATCH — Mourinho retrouve son équipe de gala pour la visite au Deportivo, dans un duel qui a un parfum d''histoire", "en": "SUPERMATCH — Mourinho recovers his gala side for the visit to Deportivo in a duel with a whiff of history"}, {"es": "El Madrid vuelve a jugar un encuentro oficial en Riazor 3.409 días después", "ar": "ريال مدريد يعود للعب مباراة رسمية في ريازور بعد 3409 أيام", "fr": "Le Real Madrid rejoue un match officiel à Riazor 3 409 jours plus tard", "en": "Madrid play an official match at Riazor again 3,409 days later"}]','buffer:6b270cf5ba690c34a105a84c','122124828435544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
