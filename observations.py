@@ -5,10 +5,11 @@ Un match répond à des questions posées avant lui : sans elles, les analyses r
   24 h avant       le fil s'ouvre avec 3 ou 4 questions proposées par Claude (conférences, presse, fin de notre dernière analyse) ;
                    l'utilisateur les corrige ou ajoute les siennes
   coup d'envoi     un message rappelle les questions ; il écrit ses notes, la minute et le score sont ajoutés à la lecture
-  fin du match     un message lui demande la réponse du match, en une phrase : c'est la thèse de l'analyse
+  fin du match     un message lui demande qui il salue et critique (tweets joueurs, écrits 35 min après la fin puis postés ici), et la
+                   réponse du match en une phrase : c'est la thèse de l'analyse
 
-Chaque message le mentionne (notification de l'application GitHub). apres_match.py lit le fil juste avant l'analyse, puis le
-ferme. Rien n'est recopié ailleurs : un message corrigé ou supprimé avant l'analyse l'est aussi pour elle.
+Chaque message le mentionne (notification de l'application GitHub). apres_match.py lit le fil avant les tweets joueurs et avant
+l'analyse, puis le ferme. Rien n'est recopié ailleurs : un message corrigé ou supprimé avant l'analyse l'est aussi pour elle.
 
     python observations.py                     (passage principal ; GH_TOKEN, écriture des issues)
     python observations.py --date AAAA-MM-JJ   (affiche le fil du match de ce jour, pour /match lancé à la main)
@@ -26,20 +27,22 @@ import apres_match
 from alertes_match import gh
 from calendrier import fin_match, lire_direct
 from commun import BASE, CONFIG, DB_PATH, ErreurClaude, appeler_json, maintenant, restaurer_base
+from threads import heure_madrid
 
 OUVERTURE_AVANT = timedelta(hours=24)  # la conférence d'avant-match, la veille, est déjà passée
 DEBUT, FIN = "<!-- coup d'envoi -->", "<!-- question finale -->"  # reconnaissent les messages déjà postés
 ROBOTS = ("app/github-actions", "github-actions")  # auteur d'une issue, d'un commentaire
-REGLE = ("L'analyse part 5 h après le coup d'envoi ; jusque-là, tu peux ajouter, corriger ou supprimer un message. "
+REGLE = ("Les tweets joueurs sont écrits 35 min après la fin du match, l'analyse 5 h après le coup d'envoi ; jusque-là, tu peux "
+         "ajouter, corriger ou supprimer un message. "
          "Ce fil est public.")
 NOTER = ("Écris ce que tu vois, un commentaire par idée (la dictée du clavier suffit). La minute et le score sont ajoutés tout seuls.")
 PREPARER = ("@{proprietaire} {match} : à quelles questions ce match doit-il répondre ?\n\n{questions}\n\nRéponds ici : celles que tu "
             "gardes, les tiennes, ton pronostic si tu veux. Tes messages passent avant ces propositions.\n\n" + REGLE)
 COUP_ENVOI = DEBUT + "\n@{proprietaire} Le match commence. " + NOTER + "{rappel}"
 TARD = "@{proprietaire} {match} a commencé. " + NOTER + "\n\n" + REGLE  # fil pas ouvert la veille
-FINAL = (FIN + "\n@{proprietaire} C'est fini. Deux questions pour l'analyse :\n\n1. Quelle réponse le match a-t-il donnée, en une "
-         "phrase ? C'est la thèse. Un fait imprévu peut compter plus que les questions d'avant-match.\n2. Un joueur dont le travail ne "
-         "se voit pas dans les chiffres ?")
+FINAL = (FIN + "\n@{proprietaire} C'est fini.\n\n1. Pour les tweets joueurs, avant {heure} (heure de Madrid) : qui salues-tu, qui critiques-tu, et "
+         "pourquoi ? Pense aussi au joueur dont le travail ne se voit pas dans les chiffres.\n2. Pour l'analyse, plus tard : quelle réponse "
+         "le match a-t-il donnée, en une phrase ? C'est la thèse. Un fait imprévu peut compter plus que les questions d'avant-match.")
 QUESTION = re.compile(r"^\d+\. .+", re.M)
 
 PROMPT = """Tu prépares, avec un supporter du Real Madrid qui écrit des analyses, le match {match} ({competition}, {debut} UTC).
@@ -165,20 +168,26 @@ def lire(m):
     return mettre_en_forme(fil, m, lire_direct().get(m["debut"], {}), proprietaire()) if fil else ""
 
 
+def poster_joueurs(m, chemin):
+    """Les tweets joueurs dans le fil, un commentaire par texte, copiables sur téléphone ; le fil reste ouvert pour l'analyse. Jamais bloquant."""
+    try:
+        fil = trouver(m)
+        for t, _ in apres_match.tweets_du_fichier(chemin.read_text(encoding="utf-8")) if fil else []:
+            gh("issue", "comment", str(fil["number"]), "--body", t)
+    except (subprocess.CalledProcessError, OSError, ValueError) as err:
+        print(f"! tweets joueurs pas postés dans le fil ({err})")
+
+
 def fermer(m):
     """Ferme le fil une fois l'analyse écrite ; jamais bloquant, elle est déjà déposée."""
     try:
         fil = trouver(m)
         if fil:
-            # les textes ici, copiables sur téléphone sans ouvrir Typefully (demande du 18 déc.) ; images seulement dans Typefully
-            fichiers = lambda genre: sorted((BASE / "scripts").glob(f"{apres_match.date_madrid(m)}-{genre}-*.md"))  # noqa: E731
-            analyses, joueurs = fichiers("analyse"), fichiers("joueurs")
-            textes = [apres_match.texte_publie(f) for f in analyses[-1:]] + [  # un commentaire par texte, rien d'autre : copié d'un appui long
-                t for f in joueurs[-1:] for t, _ in apres_match.tweets_du_fichier(f.read_text(encoding="utf-8"))]
-            for t in textes:
-                gh("issue", "comment", str(fil["number"]), "--body", t)
+            # le texte ici, copiable sur téléphone sans ouvrir Typefully (demande du 18 déc.) ; images seulement dans Typefully
+            for f in sorted((BASE / "scripts").glob(f"{apres_match.date_madrid(m)}-analyse-*.md"))[-1:]:
+                gh("issue", "comment", str(fil["number"]), "--body", apres_match.texte_publie(f))  # rien d'autre : copié d'un appui long
             gh("issue", "close", str(fil["number"]), "--comment",
-               f"✅ Analyse écrite ({len(textes)} textes ci-dessus, aussi en brouillon dans Typefully avec les images). "
+               "✅ Analyse écrite (ci-dessus, aussi en brouillon dans Typefully avec les images). "
                "Un message ajouté maintenant n'y figurera pas.")
     except (subprocess.CalledProcessError, OSError, ValueError) as err:
         print(f"! fil des observations pas fermé ({err})")
@@ -202,7 +211,8 @@ def passage(utc):
             continue
         poste = lambda marque: any(marque in c["body"] for c in fil["comments"])  # noqa: E731
         if utc >= fin_match(debut):
-            message = None if poste(FIN) else FINAL.format(proprietaire=proprietaire())
+            message = None if poste(FIN) else FINAL.format(
+                proprietaire=proprietaire(), heure=f"{heure_madrid(apres_match.moment_joueurs(m)):%H:%M}")
         elif utc >= debut and fil["createdAt"].rstrip("Z") < m["debut"] and not poste(DEBUT):
             rappel = "\n".join(QUESTION.findall(fil["body"]))
             message = COUP_ENVOI.format(proprietaire=proprietaire(), rappel=f"\n\nLes questions proposées hier, avec les tiennes plus haut :\n\n{rappel}" if rappel else "")

@@ -15,7 +15,7 @@ permissions:
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60 # tweets joueurs et analyse dans le même passage, en cas de rattrapage
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,4 +50,4 @@ jobs:
           git config user.name "apres-match"
           git config user.email "actions@users.noreply.github.com"
           git add suivi_matchs.json scripts
-          git diff --cached --quiet || (git commit -m "Analyse d'après-match : $MATCH" && git pull --rebase -X theirs && git push) # theirs = cette analyse : « fait » n'est jamais perdu
+          git diff --cached --quiet || (git commit -m "Après-match : $MATCH" && git pull --rebase -X theirs && git push) # theirs = cette analyse : « fait » n'est jamais perdu

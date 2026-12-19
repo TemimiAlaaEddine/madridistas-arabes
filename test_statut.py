@@ -208,7 +208,8 @@ _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
 _sessions = [{"journal": "Marca", "debut": "2026-11-28T22:10:00", "tweets": ["a", "b"], "fini": True}]
 _direct = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "but:2", "rouge:3", "var:4", "changement:5+6", "fin"], "fin_a": "2026-11-28T21:55:37"}}
-_suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "https://typefully.com/?d=1 ; 5 tweets joueurs en brouillon"}}
+_suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "https://typefully.com/?d=1",
+          "joueurs": {"fait": True, "essais": 1, "resultat": "5 tweets joueurs en brouillon"}}}
 _c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)
 _etat = {x["nom"]: (x["etat"], x["detail"]) for p in ("avant", "pendant", "apres") for x in _c[p]}
 assert _c["match"] == "Real Madrid vs Alavés" and _c["quand"] == "samedi 28/11 à 21:00", _c
@@ -219,7 +220,8 @@ assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
 assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "3 tweets")
-assert _etat["Analyse et tweets joueurs"][1] == "thread d'analyse et 5 tweets joueurs en brouillon dans Typefully, à relire et publier"
+assert _etat["Analyse"] == ("ok", "en brouillon dans Typefully, à relire et publier")
+assert _etat["Tweets joueurs"] == ("ok", "5 tweets joueurs en brouillon dans Typefully, à relire et publier dans l'ordre")
 # rien d'envoyé avant le match : « aucune trouvée », ou celles que la rédaction a écartées, avec la raison (13 déc.)
 _adv = lambda: s.etape_adversaire(c10, _m[0], datetime(2026, 11, 26, 20), datetime(2026, 11, 28, 20))["detail"]  # noqa: E731
 assert _adv() == "aucune trouvée", _adv()
@@ -234,11 +236,11 @@ _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct, {}, 
 assert _x["etat"] == "rate" and not _x["bouton"] and _x["action"].startswith("Trop tard"), "plus de 3 h après la fin"
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 40), [], {}, {}, _m))["Direct du match"]
 assert _x["etat"] == "rate" and "Relancer%20%3A%20match" in _x["bouton"][1] and "debut%3A%202026-11-28T20%3A00%3A00" in _x["bouton"][1]
-_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 15), [], _direct, {}, _m))["Analyse et tweets joueurs"]
+_x = _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 15), [], _direct, {}, _m))["Analyse"]
 assert _x["bouton"][0] == "Ouvrir le fil du match" and "écrite vers 02:00" in _x["detail"] and "Observations%20%3A%20Real%20Madrid%20vs%20Alav%C3%A9s%20%7C%202026-11-28" in _x["bouton"][1]
 _x = _par_nom(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), [], _direct,
-                            {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 3, "resultat": "! délai"}}, _m))["Analyse et tweets joueurs"]
-assert _x["etat"] == "rate" and _x["bouton"][0] == "Relancer l'analyse" and "match%3A%20Real%20Madrid" in _x["bouton"][1]
+                            {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 3, "resultat": "! délai"}}, _m))["Analyse"]
+assert _x["etat"] == "rate" and _x["bouton"][0] == "Relancer" and "match%3A%20Real%20Madrid" in _x["bouton"][1]
 assert 'class="bouton"' in s.match_html(s.carte_match(c10, datetime(2026, 11, 28, 23, 0), [], _direct, {}, _m), [])
 # seuils : direct du match muet raté 10 min après le coup d'envoi ; conférence non lancée ratée 30 min après la fin
 assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 5), [], {}, {}, _m))["Direct du match"]["etat"] == "avenir"

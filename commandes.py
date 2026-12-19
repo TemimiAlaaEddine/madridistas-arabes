@@ -4,7 +4,7 @@ Les observations sur un match ont leur propre fil (observations.py).
 
   « Relancer : conférence »  corps « heure: <UTC ISO> »  -> direct de conférence (conference_direct.yml, journal auto)
   « Relancer : match »       corps « debut: <UTC ISO> »  -> suivi du match en direct (suivi_direct.yml)
-  « Relancer : analyse »     corps « match: <clé> »      -> essais remis à zéro dans suivi_matchs.json, puis apres_match.yml
+  « Relancer : analyse »     corps « match: <clé> »      -> essais remis à zéro (tweets joueurs et analyse) dans suivi_matchs.json, puis apres_match.yml
 
 Titre et corps arrivent par l'environnement (TITRE, CORPS), jamais dans une commande shell ; chaque paramètre est vérifié
 (format, match connu) avant de lancer quoi que ce soit. Le résumé (sortie standard) devient le commentaire de fermeture.
@@ -67,10 +67,12 @@ def executer(titre, corps, lanceur=lancer):
             raise ValueError(f"match inconnu : {cle!r}")
         suivi = lire_suivi()
         s = suivi.setdefault(cle, {"fait": False, "essais": 0})
-        if s.get("fait"):
+        a_refaire = [e for e in (s, s.get("joueurs")) if e and not e.get("fait")]
+        if not a_refaire:
             raise ValueError("l'analyse de ce match est déjà faite : rien relancé (pas de doublon)")
-        s["essais"] = 0
-        s.pop("dernier", None)
+        for e in a_refaire:
+            e["essais"] = 0
+            e.pop("dernier", None)
         ecrire_suivi(suivi)
         lanceur("apres_match.yml")
         return f"✅ Analyse relancée pour {cle} (essais remis à zéro)."

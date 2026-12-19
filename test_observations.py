@@ -38,7 +38,7 @@ def faux_gh(*a):
 
 try:
     o.gh, o.lire_direct, o.proprietaire = faux_gh, lambda: DIRECT, lambda: "moi"
-    o.fin_match = lambda debut: datetime(2026, 12, 17, 21, 54)
+    o.fin_match = apres_match.fin_match = lambda debut: datetime(2026, 12, 17, 21, 54)
     suivi = {}
     apres_match.charger = lambda: ([M], suivi)
     ecrits = lambda utc: (appels.clear(), o.passage(utc), [a[1] for a in appels if a[1] not in ("list", "view")])[2]  # noqa: E731
@@ -70,13 +70,16 @@ try:
     fil["comments"].append(msg("github-actions", "20:04:30", o.DEBUT))
     assert ecrits(datetime(2026, 12, 17, 21, 0)) == [], "message du début déjà posté"
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == ["comment"] and o.FIN in appels[-1][-1]
+    assert "avant 23:29 (heure de Madrid)" in appels[-1][-1], appels[-1][-1]
     suivi[apres_match.cle(M)] = {"essais": 1}
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == [], "analyse partie"
     n = len(appels)
-    o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md et -joueurs-avila.md : un commentaire par texte, puis fermeture
+    o.poster_joueurs(M, o.BASE / "scripts" / "2026-12-17-joueurs-avila.md")  # un commentaire par texte, fil laissé ouvert
+    assert all(a[1] != "close" for a in appels[n:])
+    o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md, puis fermeture
     postes = [a[-1] for a in appels[n:] if a[1] == "comment"]
-    assert "close" in appels[-1] and len(postes) > 1 and postes[0].startswith("🧠"), appels[n:]
-    assert all(p.startswith("⭐") for p in postes[1:]) and not any("[photo" in p or "[graphique" in p for p in postes), postes
+    assert "close" in appels[-1] and len(postes) > 1 and postes[-1].startswith("🧠"), appels[n:]
+    assert all(p.startswith("⭐") for p in postes[:-1]) and not any("[photo" in p or "[graphique" in p for p in postes), postes
 
     # fil illisible : l'analyse attend l'essai suivant, sauf au dernier
     def panne(*_):
@@ -91,4 +94,5 @@ try:
     o.fermer(M)  # jamais bloquant
 finally:
     o.gh, o.fin_match, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere = vrais
+    apres_match.fin_match = o.fin_match
 print("OK observations")

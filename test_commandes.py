@@ -40,7 +40,12 @@ with tempfile.TemporaryDirectory() as tmp:
         assert "Analyse relancée" in c.executer("Relancer : analyse", f"match: {CLE}", lanceur) and lances[-1] == ("apres_match.yml",)
         s = json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]
         assert s["essais"] == 0 and "dernier" not in s
-        s["fait"] = True
+        s["fait"], s["joueurs"] = True, {"fait": False, "essais": 5, "dernier": "2026-11-28T23:30"}
+        c.SUIVI.write_text(json.dumps({CLE: s}), encoding="utf-8")
+        c.executer("Relancer : analyse", f"match: {CLE}", lanceur)  # analyse faite, tweets joueurs ratés : eux seuls repartent
+        s = json.loads(c.SUIVI.read_text(encoding="utf-8"))[CLE]
+        assert s["joueurs"] == {"fait": False, "essais": 0} and s["fait"]
+        s["joueurs"]["fait"] = True
         c.SUIVI.write_text(json.dumps({CLE: s}), encoding="utf-8")
         try:
             c.executer("Relancer : analyse", f"match: {CLE}", lanceur)
