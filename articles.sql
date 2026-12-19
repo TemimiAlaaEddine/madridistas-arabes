@@ -432,7 +432,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
 INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
 INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
-INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',2,41971,7874);
+INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',3,58512,8022);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -487,7 +487,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',24,48,129994,254743,7015,1.10221739999999979e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',25,50,135843,265433,7163,1.14704629999999974e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',14,28,130802,215249,60836,1.48249219999999981e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21062,6 +21062,7 @@ INSERT INTO "decisions" VALUES(2581,'2026-12-19T09:50:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2582,'2026-12-19T09:55:44','WEEK_MODE','https://as.com/futbol/videos/la-primera-imagen-de-endrick-tras-pedir-abiertamente-su-salida-juzguen-ustedes-f202612-v/','AS','La primera imagen de Endrick tras pedir abiertamente su salida: juzguen ustedes','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : sujet Endrick déjà publié, texte sans fait nouveau (simple impression sur sa mine à l''entraînement)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2583,'2026-12-19T10:01:03','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-acusa-milan-niega-haya-caso-endrick.html','Marca','Mourinho acusa al Milan y niega que haya ''caso Endrick''','conference',2,2,3,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2584,'2026-12-19T10:01:03','WEEK_MODE','https://www.footmercato.net/a4932966846904900087-real-madrid-la-reponse-sans-pitie-de-jose-mourinho-aux-envies-de-depart-dendrick','Foot Mercato','Real Madrid : la réponse sans pitié de José Mourinho aux envies de départ d’Endrick !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2585,'2026-12-19T10:05:42','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-19/mourinho-sobre-endrick-si-la-puerta-estaba-cerrada-ahora-mas-todavia.html','El País','Mourinho, sobre Endrick: “Si la puerta estaba cerrada, ahora más todavía”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55145,6 +55146,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T09:55:44',0.09,1797689400,0.87,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:55:48',0.09,1797689400,0.87,1797688800,0.0464057);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:01:03',0.1,1797689400,0.87,1797688800,0.0469049);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:01:54',0.1,1797689400,0.87,1797688800,0.1269137);
+INSERT INTO "quota_claude" VALUES('2026-12-19T10:05:42',0.11,1797689400,0.87,1797688800,0.0448289);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60068,4 +60070,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-primera-imagen-de-endrick-tras-pedir-abiertamente-su-salida-juzguen-ustedes-f202612-v/','La primera imagen de Endrick tras pedir abiertamente su salida: juzguen ustedes','2026-12-19T09:55:44');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4932966846904900087-real-madrid-la-reponse-sans-pitie-de-jose-mourinho-aux-envies-de-depart-dendrick','Real Madrid : la réponse sans pitié de José Mourinho aux envies de départ d’Endrick !','2026-12-19T10:01:03');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-acusa-milan-niega-haya-caso-endrick.html','Mourinho acusa al Milan y niega que haya ''caso Endrick''','2026-12-19T10:01:54');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-19/mourinho-sobre-endrick-si-la-puerta-estaba-cerrada-ahora-mas-todavia.html','Mourinho, sobre Endrick: “Si la puerta estaba cerrada, ahora más todavía”','2026-12-19T10:05:42');
 COMMIT;
