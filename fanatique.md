@@ -32,28 +32,30 @@ L'enjeu déplace l'humeur d'un cran : un nul au Clásico ou une élimination se 
 
 **3. Les chiffres prouvent le verdict.** Liste « ▪️ » de 3 à 5 chiffres : ce que le joueur a apporté s'il est salué, ce qui a coûté s'il est critiqué. Un chiffre qui ne prouve rien sort.
 
-**4. La voix d'un supporter, pas d'un rapport.** L'émotion d'abord, puis le moment qui l'a provoquée, les chiffres, ce qui s'est passé sur le terrain, et le dernier mot, souvent adressé au joueur. « نحن », « أنا », « يا جود ». Chaque tweet commence et finit à sa manière.
+**4. La voix d'un supporter qui comprend le jeu, pas d'un rapport.** L'émotion et un avis net, qu'on peut contester, d'abord ; puis le moment qui l'a provoqué et les chiffres. Après la liste, une seule idée menée jusqu'au bout : pourquoi le joueur a réussi ou échoué (ce qu'il a compris du match, ce dont il a besoin pour être bon, le rôle que l'entraîneur lui a donné), jamais une deuxième série d'actions. Le dernier mot, souvent adressé au joueur, découle de cette idée. Des mots simples, aucune théorie. Une explication que personne n'a confirmée se dit comme une lecture (« أظن »). « نحن », « أنا », « يا جود ». Chaque tweet commence et finit à sa manière.
 
-**Forme** : 500 à 1 000 caractères (vérifier avec `threads.longueur`), les ~280 premiers se suffisent ; la longueur vient du récit (le moment, le rôle, l'adversaire direct, le choix de l'entraîneur), pas de chiffres en plus. « ⭐ أداء | » + nom du joueur et accroche de 10 mots au plus, ligne vide entre les blocs, puis le nom du joueur en hashtag arabe et #ريال_مدريد.
+**Forme** : 500 à 1 000 caractères (vérifier avec `threads.longueur`), les ~280 premiers se suffisent ; la longueur vient de l'explication (le moment, le rôle, l'adversaire direct, le choix de l'entraîneur), pas de chiffres en plus. « ⭐ أداء | » + nom du joueur et accroche de 10 mots au plus, ligne vide entre les blocs, puis le nom du joueur en hashtag arabe et #ريال_مدريد.
 
 **Sans résultat** (/joueur en mode saison ou forme) : la tendance du joueur donne l'humeur.
 
 Deux exemples validés pour le ton (ne pas en reprendre les phrases) :
 
-> ⭐ أداء | فينيسيوس: هذا هو رقم 7 الذي نعرفه
+> ⭐ أداء | إندريك: وجد مكانه بعيدًا عن مركزه
 >
-> حين تصل الكرة إلى فينيسيوس على اليسار، أقف من مكاني قبل أن يبدأ. الليلة وقفت كثيرًا.
+> يتحدث الجميع عن رغبته في الرحيل، وأنا ما زلت أفكر في ما فعله بأفيلا من الجناح. هذا اللاعب أكبر من أن يكون مجرد بديل لمبابي.
 >
-> ▪️ سجل الهدف الرابع في الدقيقة 77
-> ▪️ نجح في 4 مراوغات من 5
-> ▪️ لمس الكرة 12 مرة داخل المنطقة
-> ▪️ تقدم بالكرة 11 مرة نحو مرمى أوساسونا
+> ▪️ صنع هدف إسبي
+> ▪️ تقدّم بالكرة 7 مرات
+> ▪️ فاز بعشرة صراعات من 17
+> ▪️ سدد مرتين على المرمى
 >
-> أوساسونا أغلق منطقته بخمسة مدافعين، وفي مباريات كهذه يختفي كثير من الأجنحة. فينيسيوس لم يختفِ. ظل يطلب الكرة من كاريراس ويهاجم مدافعه مرة بعد مرة، حتى جاء هدفه.
+> أغلق أفيلا العمق، وفي مباريات كهذه يختفي المهاجم الذي ينتظر الكرة داخل المنطقة. على اليمين وجد إندريك مساحة ينطلق فيها، وأظن أن هذا ما يحتاج إليه ليكون خطيرًا. من هناك جاء هدف إسبي: انطلق من وسط الملعب وأرسل العرضية إلى القائم البعيد.
 >
-> من يريد أن يناقشني في فينيسيوس فليشاهد هذه المباراة أولًا. استمتعوا به، فلاعب مثله لا يأتي كل يوم.
+> أضاع الكرة 18 مرة، ولا يزعجني ذلك كثيرًا، فمن يحاول بهذا القدر يخطئ.
 >
-> #فينيسيوس #ريال_مدريد
+> يا إندريك، قد يكون الجناح طريقك إلى التشكيلة. ابقَ معنا واسلكه.
+>
+> #إندريك #ريال_مدريد
 
 > ⭐ أداء | بيلينغهام: خذلتنا الليلة يا جود
 >
