@@ -130,6 +130,16 @@ except ValueError:
 # tri : notes rattachées aux articles gardés ; illisible après relance : None (le passage ne rédige rien)
 g.appeler_claude = lambda p, *a: '[{"id": 1, "type": "info", "importance": 2, "originalite": 1, "interet": 2, "urgence": 0, "confirme": false}]'
 gardes, ecartes = g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}])
+# 19 déc. : bascule jugée par le tri, « 🚨 عاجل » posé par le code
+import threads as _t
+_b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type": "info", "_tri": {**n(imp=2), **k}}
+_con = sqlite3.connect(":memory:")
+s.noter(_con, [_b("oui", bascule=True), _b("rumeur", bascule=True, confirme=False), _b("non", bascule=False), _b("tirage", tirage=True)], [], cal.SEMAINE)
+assert [s.est_bascule(_con, x) for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
+_e = lambda lien, tweet: _t.etiquette_urgente(_con, {"lien": lien}, tweet)
+assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
+assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
+assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
 assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
 g.appeler_claude = lambda p, *a: "désolé"
 assert g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}]) is None

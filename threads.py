@@ -51,9 +51,8 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
 Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de presse (« 🎙️ مؤتمر »), liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ » avant ou après, « 💬 بعد المباراة »), résultat (« ⏱️ نهاية المباراة »), composition officielle (« 📋 التشكيلة »), regroupements (« 🗞️ آراء الصحافة » : chaque avis porte son auteur et son média dans le texte). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
 
 4. Étiquette de la ligne 1 : la première de cette liste qui s'applique.
-- « 🚨 عاجل | » : événement clé de la saison : tirage au sort d'une compétition du Real (adversaire connu), annonce officielle majeure (signature, départ ou prolongation d'un joueur de l'équipe première, changement d'entraîneur ou de président, sanction de plusieurs matchs), blessure grave, transfert conclu.
 - « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
-- « ✅ رسميًا | » : autre annonce officielle du club ou de la fédération, moins importante (accord, nomination, fondation, événement, communiqué mineur) ; jamais pour un compte rendu.
+- « ✅ رسميًا | » : annonce officielle du club ou de la fédération ; jamais pour un compte rendu.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
 - « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » : tout article qui donne le onze de départ choisi par le Real pour un match, annoncé par le club ou par un média, même s'il commente les choix (forme en 5).
 - « ⏱️ نهاية المباراة | » : résultat.
@@ -136,10 +135,24 @@ def preparer(a, tweet):
 NON_TRADUIT = re.compile(r"[A-Za-zÀ-ÿ'’]+(?:[\s,.;:!?¿¡-]+[A-Za-zÀ-ÿ'’]+){3,}")
 
 
+# étiquettes que « 🚨 عاجل » peut remplacer : « étiquette | source | accroche » ; les autres (📝, 📋, 🎙️, 💬…) commandent une forme
+REMPLACABLES = ("📰", "🔄", "✅", "🏥", "💪")
+
+
+def etiquette_urgente(con, a, tweet):
+    """« 🚨 عاجل » à la place de l'étiquette du rédacteur quand le tri a vu une bascule (19 déc. : fin du dossier Endrick sortie
+    en « 🔄 ميركاتو », la liste d'événements des REGLES ne la prévoyait pas). Le tri juge, le code pose l'étiquette."""
+    from selection import est_bascule
+    if tweet.startswith(REMPLACABLES) and SOURCE.match(tweet) and est_bascule(con, a["lien"]):
+        return "🚨 عاجل |" + tweet.split("|", 1)[1]
+    return tweet
+
+
 def enregistrer_post(con, article_id, a, tweet):
     """Enregistre le tweet d'un article à envoyer ; False s'il est inutilisable (réécrit par decouper au passage suivant)."""
     pret = preparer(a, tweet)
     if pret:
+        pret = etiquette_urgente(con, a, pret[0]), pret[1]
         con.execute("INSERT OR IGNORE INTO posts (article_id, tweet, reponse, statut, date) VALUES (?,?,?,?,?)",
                     (article_id, *pret, "a_envoyer", maintenant().isoformat(timespec="seconds")))
     return bool(pret)

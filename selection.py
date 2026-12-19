@@ -80,6 +80,8 @@ def connexion_decisions(con):
         con.execute("ALTER TABLE decisions ADD COLUMN sujet TEXT")
     if "grille" not in colonnes:  # détail de la grille d'une opinion (7 déc.) : départager les égalités au bilan du classement
         con.execute("ALTER TABLE decisions ADD COLUMN grille TEXT")
+    if "bascule" not in colonnes:  # 19 déc. : info qui change un dossier majeur, seule source de « 🚨 عاجل » (threads.etiquette_urgente)
+        con.execute("ALTER TABLE decisions ADD COLUMN bascule INTEGER")
 
 
 GRILLE = ("these", "matiere", "angle", "actualite", "debat")  # barème des opinions (5 déc.) : 5 critères notés 0-2
@@ -118,6 +120,13 @@ def deja_gardes(con, liens, heures=6):
     return {lien: t for lien, (t, d) in derniere.items() if t and not (t == "opinion" and d == "IGNORE")}
 
 
+def est_bascule(con, lien):
+    """Le tri a-t-il jugé que cette info change un dossier majeur ? Lu en base : vaut aussi pour un article repris sans tri."""
+    connexion_decisions(con)
+    r = con.execute("SELECT bascule FROM decisions WHERE lien = ? ORDER BY id DESC LIMIT 1", (lien,)).fetchone()
+    return bool(r and r[0])
+
+
 def noter(con, gardes, ecartes, phase):
     """Enregistre la décision de chaque article trié (notes du tri dans it["_tri"]) ; actuel : ce que le tri actuel a fait
     (garde / ecarte), pour comparer pendant l'observation. Retourne {lien: décision}."""
@@ -145,10 +154,11 @@ def noter(con, gardes, ecartes, phase):
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
                      *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
-                     str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r)))
+                     str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r),
+                     int(it.get("type") == "info" and confirme and (r.get("bascule") is True or r.get("tirage") is True))))
         sortie[it["lien"]] = decision
     con.commit()
     return sortie
