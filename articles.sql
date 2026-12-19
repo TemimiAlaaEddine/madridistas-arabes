@@ -430,7 +430,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T04','sonnet',2,39549,735);
 INSERT INTO "appels_claude" VALUES('2026-12-19T05','sonnet',2,39139,5427);
 INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
 INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
-INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',3,60703,14599);
+INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -485,7 +485,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',13,26,65655,138976,3740,0.5999215);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',14,28,71504,149223,3744,0.6415384);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',8,16,66059,131199,29242,8.23853899999999916e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20958,6 +20958,7 @@ INSERT INTO "decisions" VALUES(2564,'2026-12-19T07:45:44','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2565,'2026-12-19T07:50:48','WEEK_MODE','https://as.com/futbol/primera/los-espejos-de-endrick-f202612-n/','AS','Los espejos de Endrick','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','11221');
 INSERT INTO "decisions" VALUES(2566,'2026-12-19T08:00:47','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-fue-socio-europa-rival-real-madrid-en-copa-perdio-dos-finales-ellos-en-su-etapa-en-barca_348197_102.html','Defensa Central','Mourinho fue socio del Europa, rival del Real Madrid en Copa, y perdió dos finales ante ellos en su etapa en el Barça',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2567,'2026-12-19T08:20:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-aceptarias-hipotetico-intercambio-entre-vinicius-lamine-yamal_348201_102.html','Defensa Central','Vota en la encuesta: ¿aceptarías un hipotético intercambio entre Vinicius y Lamine Yamal?','opinion',1,1,2,0,0,3,'PUBLISH','opinion notée 5/10','garde',5,'rendement de vinicius','01112');
+INSERT INTO "decisions" VALUES(2568,'2026-12-19T08:55:44','WEEK_MODE','https://www.footmercato.net/a5626915593064019528-le-losc-reintegre-ethan-mbappe-dans-son-groupe-pour-la-coupe-de-france','Foot Mercato','Le LOSC réintègre Ethan Mbappé dans son groupe pour la Coupe de France',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54928,6 +54929,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T07:50:48',0.14,1797671400,0.86,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:00:47',0.14,1797671400,0.86,1797688800,4.1022899999999994e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:02:24',0.14,1797671400,0.86,1797688800,2.06805699999999981e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:20:43',0.16,1797671400,0.86,1797688800,0.0453529);
+INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59834,4 +59836,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/di
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/los-espejos-de-endrick-f202612-n/','Los espejos de Endrick','2026-12-19T07:50:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-fue-socio-europa-rival-real-madrid-en-copa-perdio-dos-finales-ellos-en-su-etapa-en-barca_348197_102.html','Mourinho fue socio del Europa, rival del Real Madrid en Copa, y perdió dos finales ante ellos en su etapa en el Barça','2026-12-19T08:00:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-aceptarias-hipotetico-intercambio-entre-vinicius-lamine-yamal_348201_102.html','Vota en la encuesta: ¿aceptarías un hipotético intercambio entre Vinicius y Lamine Yamal?','2026-12-19T08:20:43');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5626915593064019528-le-losc-reintegre-ethan-mbappe-dans-son-groupe-pour-la-coupe-de-france','Le LOSC réintègre Ethan Mbappé dans son groupe pour la Coupe de France','2026-12-19T08:55:44');
 COMMIT;
