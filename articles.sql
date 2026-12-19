@@ -437,7 +437,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
 INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',21,208799,13452);
 INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',7,66988,687);
 INSERT INTO "appels_claude" VALUES('2026-12-19T14','sonnet',5,106068,25639);
-INSERT INTO "appels_claude" VALUES('2026-12-19T15','sonnet',1,17683,564);
+INSERT INTO "appels_claude" VALUES('2026-12-19T15','sonnet',2,35266,679);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -492,7 +492,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',46,92,258672,501363,13835,2.1698532);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',47,94,264521,513095,13950,2.2185201);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',24,48,246813,358628,123806,2.6973492999999995e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',28,56,36892,69753,252,2.85333199999999953e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
@@ -21182,6 +21182,7 @@ INSERT INTO "decisions" VALUES(2618,'2026-12-19T14:30:54','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2619,'2026-12-19T15:01:18','WEEK_MODE','https://defensacentral.com/actualidad/pierde-real-madrid-sin-huijsen-en-riazor-79-despejes-40-intercepciones-944-precision-en-pase_348217_102.html','Defensa Central','Lo que pierde el Real Madrid sin Huijsen en Riazor: 79 despejes, 40 intercepciones y un 94,4% de precisión en el pase','opinion',1,2,1,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'absence huijsen riazor','12121');
 INSERT INTO "decisions" VALUES(2620,'2026-12-19T15:01:18','WEEK_MODE','https://defensacentral.com/actualidad/noah-okafor-delantero-mas-se-parece-endrick-segun-plataforma-estadistica-pctile_348209_102.html','Defensa Central','Noah Okafor, el delantero que más se parece a Endrick según la plataforma estadística ''PcTile''','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','11221');
 INSERT INTO "decisions" VALUES(2621,'2026-12-19T15:01:18','WEEK_MODE','https://defensacentral.com/baloncesto/damian-jones-pradilla-tienen-dos-caras-en-real-madrid-sus-numeros-cambian-radicalmente-en-europa_348215_102.html','Defensa Central','Damian Jones y Pradilla tienen dos caras en el Real Madrid: sus números cambian radicalmente en Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2622,'2026-12-19T15:10:45','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-pagar-multa-desnecessaria-manchester-united-jj-gabriel/','Trivela','Real Madrid aceita pagar multa ‘desnecessária’ ao Manchester United por JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55579,6 +55580,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T14:10:45',0.0,1797707400,0.0,17982
 INSERT INTO "quota_claude" VALUES('2026-12-19T14:30:54',0.01,1797707400,0.0,1798293600,0.0494129);
 INSERT INTO "quota_claude" VALUES('2026-12-19T14:31:02',0.01,1797707400,0.0,1798293600,0.0504577);
 INSERT INTO "quota_claude" VALUES('2026-12-19T15:01:18',0.01,1797707400,0.0,1798293600,5.35569000000000045e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T15:10:45',0.02,1797707400,0.0,1798293600,0.0486669);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60549,4 +60551,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Carlo-ancel
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/pierde-real-madrid-sin-huijsen-en-riazor-79-despejes-40-intercepciones-944-precision-en-pase_348217_102.html','Lo que pierde el Real Madrid sin Huijsen en Riazor: 79 despejes, 40 intercepciones y un 94,4% de precisión en el pase','2026-12-19T15:01:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/noah-okafor-delantero-mas-se-parece-endrick-segun-plataforma-estadistica-pctile_348209_102.html','Noah Okafor, el delantero que más se parece a Endrick según la plataforma estadística ''PcTile''','2026-12-19T15:01:18');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-pradilla-tienen-dos-caras-en-real-madrid-sus-numeros-cambian-radicalmente-en-europa_348215_102.html','Damian Jones y Pradilla tienen dos caras en el Real Madrid: sus números cambian radicalmente en Europa','2026-12-19T15:01:18');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-pagar-multa-desnecessaria-manchester-united-jj-gabriel/','Real Madrid aceita pagar multa ‘desnecessária’ ao Manchester United por JJ Gabriel','2026-12-19T15:10:45');
 COMMIT;
