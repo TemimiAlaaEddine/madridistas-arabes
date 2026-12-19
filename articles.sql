@@ -21729,6 +21729,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T18:25:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T20:01:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T20:46:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T21:30:54');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T22:20:44');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54943,7 +54944,7 @@ INSERT INTO "posts" VALUES(1851,'🧠 قراءة | نانو أنطون - ديف�
 
 وينوي ريال مدريد تمديد عقده حتى 30 يونيو 2032، والقرار متخذ. يريد النادي رفع راتبه إلى 25 مليون يورو صافية، حتى لا يظهر جدل حول مستقبله ولا يغريه مشروع آخر.
 
-بيلينغهام سعيد في مدريد: يتحدث الإسبانية بسهولة ويحب ثقافة البلد، والأهم أنه مقتنع بالمشروع الذي يُبنى في النادي. ويتمنى أنطون أن يرفع قريبًا ألقابًا أكثر مما رفع.',NULL,'a_envoyer','2026-12-19T21:01:52',NULL,NULL);
+بيلينغهام سعيد في مدريد: يتحدث الإسبانية بسهولة ويحب ثقافة البلد، والأهم أنه مقتنع بالمشروع الذي يُبنى في النادي. ويتمنى أنطون أن يرفع قريبًا ألقابًا أكثر مما رفع.',NULL,'file','2026-12-19T21:01:52','12816259','2026-12-19T22:20:49');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
