@@ -434,7 +434,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
 INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
 INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
-INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',16,155593,13085);
+INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',19,201177,13434);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -489,9 +489,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',38,76,211880,409114,11471,1.772506);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',21,42,220521,306713,98976,2.23874809999999957e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',21,42,27498,52486,189,0.2146678);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',39,78,217729,420455,11581,1.81955889999999986e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',22,44,233338,318475,99206,2.28938179999999968e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',22,44,28840,54953,198,0.224764);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21144,6 +21144,7 @@ INSERT INTO "decisions" VALUES(2605,'2026-12-19T12:06:18','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2606,'2026-12-19T12:15:48','WEEK_MODE','https://www.lagalerna.com/nada-perdido/','La Galerna','Nada perdido','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'sécheresse de titres','21111');
 INSERT INTO "decisions" VALUES(2607,'2026-12-19T12:25:44','WEEK_MODE','https://www.vi.nl/video/mourinho-gaat-niet-met-endrick-in-gesprek-over-vertrekwens','Voetbal International','Mourinho gaat niet met Endrick in gesprek over vertrekwens',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2608,'2026-12-19T12:40:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-deportivo-19-12-2026','Real Madrid CF (site officiel)','Convocatoria del Real Madrid frente al Deportivo','info',1,1,2,2,1,1,'PUBLISH','site du club','garde',5,NULL,NULL);
+INSERT INTO "decisions" VALUES(2609,'2026-12-19T12:46:22','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-convoca-endrick-medirse-deportivo.html','Marca','Mourinho convoca a Endrick para medirse al Deportivo','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : convocation contre le Deportivo déjà publiée, rien de nouveau','garde',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55419,6 +55420,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T12:35:41',0.22,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:40:48',0.22,1797689400,0.88,1797688800,0.0480549);
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:41:15',0.23,1797689400,0.88,1797688800,0.0849097);
 INSERT INTO "quota_claude" VALUES('2026-12-19T12:41:17',0.23,1797689400,0.88,1797688800,0.0100962);
+INSERT INTO "quota_claude" VALUES('2026-12-19T12:46:22',0.23,1797689400,0.88,1797688800,0.0470529);
+INSERT INTO "quota_claude" VALUES('2026-12-19T12:46:25',0.24,1797689400,0.88,1797688800,0.0506337);
+INSERT INTO "quota_claude" VALUES('2026-12-19T12:46:27',0.24,1797689400,0.88,1797688800,0.0100962);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60375,4 +60379,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/nada-perdido/','Nada perdido
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-gaat-niet-met-endrick-in-gesprek-over-vertrekwens','Mourinho gaat niet met Endrick in gesprek over vertrekwens','2026-12-19T12:25:44');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/alineaciones-probables-deportivo-real-madrid-jornada-17-liga-ea-sports.html','Alineaciones probables del Deportivo-Real Madrid de la jornada 17 de la Liga EA Sports','2026-12-19T12:30:53');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-deportivo-19-12-2026','Convocatoria del Real Madrid frente al Deportivo','2026-12-19T12:41:15');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/mourinho-convoca-endrick-medirse-deportivo.html','Mourinho convoca a Endrick para medirse al Deportivo','2026-12-19T12:46:25');
 COMMIT;
