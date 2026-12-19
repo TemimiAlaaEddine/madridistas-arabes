@@ -444,6 +444,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T18','sonnet',3,61434,1602);
 INSERT INTO "appels_claude" VALUES('2026-12-19T19','sonnet',5,85039,3264);
 INSERT INTO "appels_claude" VALUES('2026-12-19T20','sonnet',5,101334,6851);
 INSERT INTO "appels_claude" VALUES('2026-12-19T21','sonnet',1,27195,8741);
+INSERT INTO "appels_claude" VALUES('2026-12-19T22','sonnet',1,18956,90);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -498,7 +499,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',61,122,331204,699834,17497,3.0076704);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',62,124,331862,718130,17587,3.0818242);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',32,64,288554,528808,163982,3.7840353999999996e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,37550,73119,261,0.298957);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
@@ -21269,6 +21270,7 @@ INSERT INTO "decisions" VALUES(2641,'2026-12-19T20:01:14','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2642,'2026-12-19T20:05:41','PRE_MATCH_24H','https://www.footmercato.net/a8994645341287618171-le-real-madrid-repond-fermement-a-lac-milan-pour-endrick','Foot Mercato','Le Real Madrid répond fermement à l’AC Milan pour Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2643,'2026-12-19T20:25:37','PRE_MATCH_24H','https://as.com/futbol/videos/la-locura-que-puede-vivirse-en-el-camp-nou-en-el-barca-real-sociedad-f202612-v/','AS','El escalofriante dato del Deportivo - Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2644,'2026-12-19T20:30:57','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Orlando-gill-titulaire-dans-les-buts-de-lille-pour-le-match-de-coupe-de-france-a-valenciennes/1752147#at_medium=RSS_feeds','L''Equipe','Orlando Gill titulaire dans les buts de Lille pour le match de Coupe de France à Valenciennes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2645,'2026-12-19T22:10:52','PRE_MATCH_24H','https://trivela.com.br/espanha/la-liga/raphinha-barcelona-encosta-neymar-reforca-recado-real-madrid/','Trivela','Raphinha encosta em Neymar com gols relâmpagos, e Barcelona reforça recado cruel ao Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55881,6 +55883,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T20:05:41',0.15,1797725400,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T20:25:37',0.42,1797725400,0.06,1798293600,7.37517999999999923e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T20:30:57',0.47,1797725400,0.07,1798293600,5.06538999999999947e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T21:01:52',0.64,1797725400,0.09,1798293600,0.1936198);
+INSERT INTO "quota_claude" VALUES('2026-12-19T22:10:52',0.88,1797725400,0.12,1798293600,0.0741538);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60877,4 +60880,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellin
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8994645341287618171-le-real-madrid-repond-fermement-a-lac-milan-pour-endrick','Le Real Madrid répond fermement à l’AC Milan pour Endrick','2026-12-19T20:05:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-locura-que-puede-vivirse-en-el-camp-nou-en-el-barca-real-sociedad-f202612-v/','El escalofriante dato del Deportivo - Real Madrid','2026-12-19T20:25:37');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Orlando-gill-titulaire-dans-les-buts-de-lille-pour-le-match-de-coupe-de-france-a-valenciennes/1752147#at_medium=RSS_feeds','Orlando Gill titulaire dans les buts de Lille pour le match de Coupe de France à Valenciennes','2026-12-19T20:30:57');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/la-liga/raphinha-barcelona-encosta-neymar-reforca-recado-real-madrid/','Raphinha encosta em Neymar com gols relâmpagos, e Barcelona reforça recado cruel ao Real Madrid','2026-12-19T22:10:52');
 COMMIT;
