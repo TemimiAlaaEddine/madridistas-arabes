@@ -426,6 +426,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-18T22','sonnet',3,64219,3819);
 INSERT INTO "appels_claude" VALUES('2026-12-18T23','sonnet',6,78959,8366);
 INSERT INTO "appels_claude" VALUES('2026-12-19T00','sonnet',3,55404,1061);
 INSERT INTO "appels_claude" VALUES('2026-12-19T01','sonnet',1,15605,105);
+INSERT INTO "appels_claude" VALUES('2026-12-19T04','sonnet',2,39549,735);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -480,8 +481,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',3,6,17547,29339,777,0.1268927);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',1,2,658,23457,389,0.0977878);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',4,8,18205,44315,1016,0.1892565);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',2,4,1316,46710,885,0.1958296);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20905,6 +20906,7 @@ INSERT INTO "decisions" VALUES(2551,'2026-12-19T00:10:59','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2552,'2026-12-19T00:10:59','WEEK_MODE','https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','ABC','Villares, capitán del Dépor: «La diferencia entre Segunda RFEF y Primera División es la velocidad a la que pasa todo»','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : entretien avec le capitaine du Deportivo sur sa carrière et les catégories, sans propos sur le Real Madrid','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2553,'2026-12-19T00:50:44','WEEK_MODE','https://as.com/opinion/endrick-no-es-romario-f202612-n/','AS','Endrick no es Romario','opinion',1,2,2,1,1,2,'PUBLISH','opinion notée 9/10','garde',9,'caso endrick','21222');
 INSERT INTO "decisions" VALUES(2554,'2026-12-19T01:20:48','WEEK_MODE','https://www.managingmadrid.com/coach/116876/two-cup-finals-and-a-membership-card-mourinhos-history-with-ce-europa','Managing Madrid','Two cup finals and a membership card: Mourinho’s history with CE Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2555,'2026-12-19T04:10:45','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/bastidores-declaracao-de-endrick-foi-espontanea-e-surpreendeu-o-real-madrid-que-segue-irredutivel.ghtml','ge.globo','Bastidores: declaração de Endrick foi espontânea e surpreendeu o Real Madrid, que segue irredutível','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : désir de départ d''Endrick, offre du Milan à 80 M€ avec rachat, refus du club et reprise des discussions en','garde',4,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54757,6 +54759,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T00:10:59',0.09,1797644400,0.84,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T00:11:08',0.1,1797644400,0.84,1797688800,0.0977878);
 INSERT INTO "quota_claude" VALUES('2026-12-19T00:50:44',0.1,1797644400,0.84,1797688800,0.0401629);
 INSERT INTO "quota_claude" VALUES('2026-12-19T01:20:48',0.11,1797644400,0.84,1797688800,0.0406549);
+INSERT INTO "quota_claude" VALUES('2026-12-19T04:10:45',0.0,1797671400,0.84,1797688800,0.0623638);
+INSERT INTO "quota_claude" VALUES('2026-12-19T04:10:53',0.01,1797671400,0.84,1797688800,0.0980418);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59649,4 +59653,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/ignacio-ruizqu
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','Villares, capitán del Dépor: «La diferencia entre Segunda RFEF y Primera División es la velocidad a la que pasa todo»','2026-12-19T00:11:08');
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-no-es-romario-f202612-n/','Endrick no es Romario','2026-12-19T00:50:44');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/116876/two-cup-finals-and-a-membership-card-mourinhos-history-with-ce-europa','Two cup finals and a membership card: Mourinho’s history with CE Europa','2026-12-19T01:20:48');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/19/bastidores-declaracao-de-endrick-foi-espontanea-e-surpreendeu-o-real-madrid-que-segue-irredutivel.ghtml','Bastidores: declaração de Endrick foi espontânea e surpreendeu o Real Madrid, que segue irredutível','2026-12-19T04:10:53');
 COMMIT;
