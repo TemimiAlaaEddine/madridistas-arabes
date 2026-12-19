@@ -21675,6 +21675,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T14:45:48');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T15:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T16:11:22');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T17:02:18');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T17:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54787,7 +54788,7 @@ INSERT INTO "posts" VALUES(1845,'🧠 قراءة | بورخا دياث - ديف�
 
 الفريق يصنع 4.1 فرصة محققة في المباراة لكنه يهدر 2.6 منها. ويسدد 7.3 كرة على المرمى و6.5 خارجه.
 
-يرى دياث أن فريقًا فيه مبابي وفينيسيوس وديوماندي وبيلينغهام وغولر يحتاج دقة أكبر، لأن الإمكانات الهجومية موجودة والفرص تأتي.',NULL,'a_envoyer','2026-12-19T17:02:18',NULL,NULL);
+يرى دياث أن فريقًا فيه مبابي وفينيسيوس وديوماندي وبيلينغهام وغولر يحتاج دقة أكبر، لأن الإمكانات الهجومية موجودة والفرص تأتي.',NULL,'file','2026-12-19T17:02:18','12809664','2026-12-19T17:45:50');
 INSERT INTO "posts" VALUES(1846,'🧠 قراءة | بورخا دياث - ديفينسا سنترال | إبراهيم دياز يتفوق على غولر في معدل التمريرات الحاسمة
 
 غولر الأكثر صناعة للأهداف في ريال مدريد بـ11 تمريرة، لكن إبراهيم يصنع هدفًا كل 83 دقيقة، بينما يحتاج غولر إلى 125.
