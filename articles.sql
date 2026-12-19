@@ -436,7 +436,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
 INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',21,208799,13452);
 INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',7,66988,687);
-INSERT INTO "appels_claude" VALUES('2026-12-19T14','sonnet',3,63989,25203);
+INSERT INTO "appels_claude" VALUES('2026-12-19T14','sonnet',5,106068,25639);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -491,8 +491,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',44,88,246974,477805,13079,2.0668834);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',23,46,233996,346945,123562,2.64689159999999956e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',45,90,252823,489531,13271,2.1162963);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',24,48,246813,358628,123806,2.6973492999999995e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',28,56,36892,69753,252,2.85333199999999953e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21175,6 +21175,7 @@ INSERT INTO "decisions" VALUES(2614,'2026-12-19T13:20:50','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2615,'2026-12-19T14:01:01','WEEK_MODE','https://defensacentral.com/actualidad/dumfries-gana-mas-duelos-en-suelo-fede-valverde-pero-uruguayo-es-mas-eficaz-holandes-en-todo-demas_348213_102.html','Defensa Central','Dumfries gana más duelos en el suelo que Fede Valverde, pero el uruguayo es más eficaz que el holandés en todo lo demás','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'latéral droit valverde dumfries','12121');
 INSERT INTO "decisions" VALUES(2616,'2026-12-19T14:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/courtois-mbappe-superaran-2000-minutos-esta-temporada-en-riazor-otros-diez-madridistas-suman-mas-1000_348210_102.html','Defensa Central','Courtois y Mbappé superarán los 2.000 minutos esta temporada en Riazor, otros diez madridistas suman más de 1.000','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'minutes de jeu effectif','02110');
 INSERT INTO "decisions" VALUES(2617,'2026-12-19T14:10:45','WEEK_MODE','https://trivela.com.br/espanha/caso-endrick-real-madrid-mourinho-perde-paciencia-milan/','Trivela','‘Achei antiético’: Caso Endrick faz Mourinho perder paciência com Milan no Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2618,'2026-12-19T14:30:54','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Carlo-ancelotti-se-poserait-des-questions-sur-son-avenir-avec-la-selection-bresilienne/1752057#at_medium=RSS_feeds','L''Equipe','Carlo Ancelotti se poserait des questions sur son avenir avec la sélection brésilienne','info',0,2,1,0,0,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : avenir d''Ancelotti avec la sélection du Brésil, sans lien avec le Real Madrid actuel','garde',2,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55567,6 +55568,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T13:20:50',0.25,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T14:01:01',0.25,1797689400,0.0,1798293600,0.0522909);
 INSERT INTO "quota_claude" VALUES('2026-12-19T14:03:44',0.26,1797689400,0.0,1798293600,0.3575098);
 INSERT INTO "quota_claude" VALUES('2026-12-19T14:10:45',0.0,1797707400,0.0,1798293600,0.0499849);
+INSERT INTO "quota_claude" VALUES('2026-12-19T14:30:54',0.01,1797707400,0.0,1798293600,0.0494129);
+INSERT INTO "quota_claude" VALUES('2026-12-19T14:31:02',0.01,1797707400,0.0,1798293600,0.0504577);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -55606,6 +55609,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/reportajes/objetivo-sec
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/endrick-de-circunstancias-f202612-n/','2026-12-19T11:01:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/va-a-llamar-la-atencion-al-madridismo-espi-consolando-a-endrick-f202612-v/','2026-12-19T11:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/adama-y-el-encontronazo-con-cucurella-no-hay-ningun-mal-rollo-es-muy-buen-tio-f202612-n/','2026-12-19T12:06:19',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Carlo-ancelotti-se-poserait-des-questions-sur-son-avenir-avec-la-selection-bresilienne/1752057#at_medium=RSS_feeds','2026-12-19T14:30:55',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -60532,4 +60536,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/dumfries-gana-mas-duelos-en-suelo-fede-valverde-pero-uruguayo-es-mas-eficaz-holandes-en-todo-demas_348213_102.html','Dumfries gana más duelos en el suelo que Fede Valverde, pero el uruguayo es más eficaz que el holandés en todo lo demás','2026-12-19T14:01:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-mbappe-superaran-2000-minutos-esta-temporada-en-riazor-otros-diez-madridistas-suman-mas-1000_348210_102.html','Courtois y Mbappé superarán los 2.000 minutos esta temporada en Riazor, otros diez madridistas suman más de 1.000','2026-12-19T14:01:01');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/caso-endrick-real-madrid-mourinho-perde-paciencia-milan/','‘Achei antiético’: Caso Endrick faz Mourinho perder paciência com Milan no Real Madrid','2026-12-19T14:10:45');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Carlo-ancelotti-se-poserait-des-questions-sur-son-avenir-avec-la-selection-bresilienne/1752057#at_medium=RSS_feeds','Carlo Ancelotti se poserait des questions sur son avenir avec la sélection brésilienne','2026-12-19T14:31:02');
 COMMIT;
