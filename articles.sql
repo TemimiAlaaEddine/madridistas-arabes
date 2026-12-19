@@ -431,7 +431,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T05','sonnet',2,39139,5427);
 INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
 INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',5,94806,4838);
 INSERT INTO "appels_claude" VALUES('2026-12-19T08','sonnet',4,76801,14603);
-INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',11,214401,26550);
+INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',12,230886,26554);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -486,7 +486,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',21,42,112447,222697,6496,9.670766999999999e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',22,44,118296,233331,6500,1.01024159999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',12,24,105168,192052,53040,1.3091727999999998e+00);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21034,6 +21034,7 @@ INSERT INTO "decisions" VALUES(2577,'2026-12-19T09:31:05','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2578,'2026-12-19T09:36:00','WEEK_MODE','https://as.com/futbol/primera/mourinho-si-la-puerta-estaba-cerrada-para-endrick-ahora-mas-f202612-n/','AS','Mourinho: “Si la puerta estaba cerrada para Endrick, ahora más”','info',NULL,NULL,NULL,NULL,1,2,'REVIEW','notes du tri absentes ou invalides · écarté à la rédaction : conférence de Mourinho déjà publiée via le direct (Endrick, «RM Nation», 48 conférences, Dumfries)','garde',NULL,NULL,NULL);
 INSERT INTO "decisions" VALUES(2579,'2026-12-19T09:36:00','WEEK_MODE','https://as.com/futbol/primera/dumfries-no-se-rinde-f202612-n/','AS','Dumfries no se rinde','opinion',1,0,1,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'latéral droit valverde dumfries','11011');
 INSERT INTO "decisions" VALUES(2580,'2026-12-19T09:40:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/19/mourinho-responde-a-la-peticion-de-endrick-de-salir-del-real-madrid-si-la-puerta-estaba-cerrada-ahora-esta-mas-cerrada-todavia-cadena-ser/','Cadena SER','Mourinho responde a la petición de Endrick de salir del Real Madrid: "Si la puerta estaba cerrada, ahora está más cerrada todavía"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2581,'2026-12-19T09:50:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-17a-jornada-de-liga-18-12-2026','Real Madrid CF (site officiel)','Horarios de la 17ª jornada de Liga',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55088,6 +55089,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T09:32:36',0.06,1797689400,0.87,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:00',0.08,1797689400,0.87,1797688800,0.0495349);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:08',0.08,1797689400,0.87,1797688800,0.0569357);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:40:41',0.09,1797689400,0.87,1797688800,0.0466409);
+INSERT INTO "quota_claude" VALUES('2026-12-19T09:50:48',0.09,1797689400,0.87,1797688800,0.0431649);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60007,4 +60009,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mouri
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/dumfries-no-se-rinde-f202612-n/','Dumfries no se rinde','2026-12-19T09:36:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-si-la-puerta-estaba-cerrada-para-endrick-ahora-mas-f202612-n/','Mourinho: “Si la puerta estaba cerrada para Endrick, ahora más”','2026-12-19T09:36:00');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/19/mourinho-responde-a-la-peticion-de-endrick-de-salir-del-real-madrid-si-la-puerta-estaba-cerrada-ahora-esta-mas-cerrada-todavia-cadena-ser/','Mourinho responde a la petición de Endrick de salir del Real Madrid: "Si la puerta estaba cerrada, ahora está más cerrada todavía"','2026-12-19T09:40:41');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-17a-jornada-de-liga-18-12-2026','Horarios de la 17ª jornada de Liga','2026-12-19T09:50:48');
 COMMIT;
