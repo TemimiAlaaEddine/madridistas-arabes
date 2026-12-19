@@ -428,7 +428,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T00','sonnet',3,55404,1061);
 INSERT INTO "appels_claude" VALUES('2026-12-19T01','sonnet',1,15605,105);
 INSERT INTO "appels_claude" VALUES('2026-12-19T04','sonnet',2,39549,735);
 INSERT INTO "appels_claude" VALUES('2026-12-19T05','sonnet',2,39139,5427);
-INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',1,15740,682);
+INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',3,55404,1397);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -483,8 +483,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',6,12,24712,69139,1987,0.2989212);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',3,6,14133,57435,6023,0.2913953);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',7,14,30561,78908,2270,0.3414161);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',4,8,14791,80819,6455,3.89321100000000031e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20917,6 +20917,7 @@ INSERT INTO "decisions" VALUES(2555,'2026-12-19T04:10:45','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2556,'2026-12-19T05:20:44','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-dispara-su-media-goleadora-en-diciembre-lleva-34-tantos-por-partido_348182_102.html','Defensa Central','El Madrid dispara su media goleadora en diciembre: lleva 3,4 tantos por partido','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'rendement offensif décembre','12110');
 INSERT INTO "decisions" VALUES(2557,'2026-12-19T06:01:15','WEEK_MODE','https://defensacentral.com/actualidad/madrid-tiene-3-5-futbolistas-con-mas-regates-en-liga-diomande-mbappe-bellingham-suman-128_348183_102.html','Defensa Central','El Madrid tiene a 3 de los 5 futbolistas con más regates en Liga: Diomandé, Mbappé y Bellingham suman 128','opinion',0,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'dribbles diomande mbappé','12111');
 INSERT INTO "decisions" VALUES(2558,'2026-12-19T06:01:15','WEEK_MODE','https://defensacentral.com/actualidad/florentino-no-quiere-repetir-con-endrick-error-etoo-madrid-ingreso-12-millones-delantero-marco-131-goles-con-barcelona_348194_102.html','Defensa Central','Florentino no quiere repetir con Endrick el error de Eto''o: el Madrid ingresó 12 millones y el delantero marcó 131 goles con el Barcelona','opinion',2,2,2,1,1,3,'PUBLISH','opinion notée 7/10','garde',7,'caso endrick','11221');
+INSERT INTO "decisions" VALUES(2559,'2026-12-19T06:20:55','WEEK_MODE','https://as.com/futbol/las-aristas-del-caso-endrick-f202612-n/','AS','Las aristas del ‘caso Endrick’','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : offre du Milan avec option de rachat, refus du Real et de Mourinho, « erreur de jeunesse »','garde',5,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54798,13 +54799,14 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T04:10:53',0.01,1797671400,0.84,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T05:01:37',0.01,1797671400,0.84,1797688800,0.0955657);
 INSERT INTO "quota_claude" VALUES('2026-12-19T05:20:44',0.02,1797671400,0.85,1797688800,0.0626998);
 INSERT INTO "quota_claude" VALUES('2026-12-19T06:01:15',0.03,1797671400,0.85,1797688800,4.69649000000000038e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-19T06:20:55',0.04,1797671400,0.85,1797688800,0.0424949);
+INSERT INTO "quota_claude" VALUES('2026-12-19T06:21:01',0.04,1797671400,0.85,1797688800,0.0979258);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
 INSERT INTO "relais_buffer" VALUES('2026-12-15T17:06:55','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/ignacio-ruizquintano-rana-viajera-20261212012310-nt.html','2026-12-12T05:01:09',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-es-uno-de-los-tres-mejores-entrenadores-de-la-historia-f202612-n/','2026-12-12T06:31:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/champions/mourinho-pasa-al-ataque-f202612-n/','2026-12-12T08:01:22',1);
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-12/el-real-madrid-contra-su-mito.html','2026-12-12T08:01:22',1);
@@ -54829,6 +54831,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/mbappe-es-un-ani
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-18/el-ordago-de-endrick-compromete-al-real-madrid.html','2026-12-18T19:01:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/el-milan-no-ira-a-la-guerra-con-el-madrid-por-endrick-f202612-n/','2026-12-18T22:10:58',1);
 INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','2026-12-19T00:11:01',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/las-aristas-del-caso-endrick-f202612-n/','2026-12-19T06:20:56',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -59694,4 +59697,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-dispara-su-media-goleadora-en-diciembre-lleva-34-tantos-por-partido_348182_102.html','El Madrid dispara su media goleadora en diciembre: lleva 3,4 tantos por partido','2026-12-19T05:20:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-tiene-3-5-futbolistas-con-mas-regates-en-liga-diomande-mbappe-bellingham-suman-128_348183_102.html','El Madrid tiene a 3 de los 5 futbolistas con más regates en Liga: Diomandé, Mbappé y Bellingham suman 128','2026-12-19T06:01:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/florentino-no-quiere-repetir-con-endrick-error-etoo-madrid-ingreso-12-millones-delantero-marco-131-goles-con-barcelona_348194_102.html','Florentino no quiere repetir con Endrick el error de Eto''o: el Madrid ingresó 12 millones y el delantero marcó 131 goles con el Barcelona','2026-12-19T06:01:15');
+INSERT INTO "vus" VALUES('https://as.com/futbol/las-aristas-del-caso-endrick-f202612-n/','Las aristas del ‘caso Endrick’','2026-12-19T06:20:55');
 COMMIT;
