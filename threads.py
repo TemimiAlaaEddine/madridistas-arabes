@@ -29,11 +29,15 @@ LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque 
 SECRETS = BASE / "secrets.json"  # token et chat sur le PC, hors git ; sur GitHub : variables d'environnement
 URL = re.compile(r"https?://\S+")
 
+# partagée par les tweets et les deux résumés du jour
+NATIONALITE = ("Un média qui n'est pas espagnol est suivi de sa nationalité, accordée au féminin, partout où il est la source : "
+               "غلوبو إسبورتي البرازيلية، ليكيب الفرنسية ; un média espagnol reste seul : ماركا.")
+
 # règles communes : tweet écrit avec l'article (generer_site) ou après coup (decouper)
 REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais comme une suite de tweets collés.
 
 1. Début du tweet (ce qu'on lit avant « Afficher plus »), sur plusieurs lignes courtes, comme les comptes foot arabes les plus suivis :
-- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision ; certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🔥 نقاش | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
+- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision. NATIONALITE Certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🔥 نقاش | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
 - Ligne vide, puis une ou deux phrases courtes : le détail qui donne envie de lire la suite (qui, quand, combien, pourquoi c'est important).
 
 2. Suite du tweet : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, dans l'ordre logique du texte.
@@ -81,7 +85,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 
 8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
 
-9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF)
+9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
 
 PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 
@@ -519,7 +523,7 @@ autre journal que les sujets déjà retenus, pour que le résumé ne cite pas tr
 Un seul tweet long en arabe (X Premium) :
 - Début : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les 3 sujets.
 - Puis un paragraphe par sujet, séparés par une ligne vide : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, et la
-  source entre parenthèses en fin de paragraphe : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée.
+  source entre parenthèses en fin de paragraphe : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée. {nationalite}
 - Dernière ligne : « #ريال_مدريد ».
 Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent des articles.
 Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]
@@ -553,7 +557,7 @@ nos propres tweets, liste plus bas.
 Un seul tweet long en arabe (X Premium) :
 - Début : « 📎 على هامش اليوم | » suivi de la date en arabe (ex. 17 نوفمبر), puis une ligne vide.
 - Puis une ligne par nouvelle, séparées par une ligne vide : « ▪️ » puis le fait en une phrase courte, et la source entre parenthèses
-  en fin de ligne : (ماركا). Toutes les nouvelles de la liste, un même fait une seule fois.
+  en fin de ligne : (ماركا). {nationalite} Toutes les nouvelles de la liste, un même fait une seule fois.
 - Sans source, même si le tweet de la liste en donne une : une déclaration, et un fait public que tout supporter peut vérifier sans ce
   média (score, classement, calendrier, buteurs, cartons et suspensions qui en découlent, minutes, remplacements, compositions).
   La source reste pour ce qu'un média a révélé, calculé ou jugé (blessure, rumeur, coulisse, statistique avancée, avis) et en cas de doute.
@@ -602,7 +606,7 @@ def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
         con.commit()
         return 0
     try:
-        r = extraire_json(appeler_claude(prompt.format(jour=jour, articles="\n".join(lignes)), CONFIG.get("modele_redaction", "sonnet")))
+        r = extraire_json(appeler_claude(prompt.format(nationalite=NATIONALITE, jour=jour, articles="\n".join(lignes)), CONFIG.get("modele_redaction", "sonnet")))
         tweet = tags_a_la_fin(r[0].strip())
         if not sujets[0] <= tweet.count("▪️") <= sujets[1] or longueur(tweet) > LIMITE_LONG:
             raise ValueError(f"{sante} inutilisable ({tweet.count('▪️')} sujets)")

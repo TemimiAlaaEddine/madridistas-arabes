@@ -205,7 +205,7 @@ Chaque article de la liste porte une ligne « Type » (opinion, info ou conferen
 - Auteur indiqué : recopie exactement ce nom et translittère ce nom-là, jamais celui d'un autre article de la liste. Auteur « inconnu » : cherche la signature dans le texte ; sinon, laisse "auteur" vide.
 - L'auteur est toujours une personne : un article signé seulement par le journal, une agence (EFE, Europa Press, AFP, Reuters) ou une mention comme « Redacción » laisse "auteur" et "auteur_ar" vides (le site citera seulement le journal).
 - Si l'article rapporte surtout l'avis d'un commentateur (radio, télévision, podcast, entretien) plutôt que celui de son auteur, mets ce commentateur dans "auteur"/"auteur_ar", présente l'avis comme le sien, et indique en "via" le média où il s'est exprimé, en arabe (ex. : راديو ماركا). Sinon laisse "via" vide.
-- Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet.
+- Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet (dans le tweet, suivi de la nationalité du média quand la règle des tweets la demande).
 
 6. "personnes" : les personnes dont parle l'article, la principale en premier, uniquement parmi ces clés : {personnes}
 

@@ -1535,6 +1535,8 @@ print("OK intertitres")
 pr = g.CONSIGNE
 assert g.STYLE in pr and "{style}" not in pr and g.threads.REGLES in pr and "{" + "match}" not in pr and "jamais par « يرى الكاتب" in pr and "(يرى الكاتب...)" not in pr
 assert "Ne commence jamais l'accroche par « يرى الصحفي" in g.threads.REGLES
+assert "غلوبو إسبورتي البرازيلية" in g.threads.REGLES and "NATIONALITE" not in g.threads.REGLES
+assert all("{nationalite}" in p for p in (g.threads.PROMPT_RESUME, g.threads.PROMPT_DIVERS))
 # rédaction (8 déc.) : pas de résumé final, liaisons seulement quand le texte relie les idées, voix neutre hors citations
 assert "supprime tout paragraphe dont l'idée est déjà dite plus haut" in g.threads.REGLES and "jamais « والأهم »" in g.threads.REGLES
 assert "« 🎙️ مؤتمر [nom] | أبرز التصريحات: » puis la phrase la plus forte" in g.threads.REGLES  # récap de conférence reconnaissable (8 déc.)
