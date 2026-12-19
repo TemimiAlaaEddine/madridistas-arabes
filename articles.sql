@@ -445,7 +445,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T19','sonnet',5,85039,3264);
 INSERT INTO "appels_claude" VALUES('2026-12-19T20','sonnet',5,101334,6851);
 INSERT INTO "appels_claude" VALUES('2026-12-19T21','sonnet',1,27195,8741);
 INSERT INTO "appels_claude" VALUES('2026-12-19T22','sonnet',5,109595,1059);
-INSERT INTO "appels_claude" VALUES('2026-12-19T23','sonnet',6,83197,7108);
+INSERT INTO "appels_claude" VALUES('2026-12-19T23','sonnet',7,102118,7112);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -500,7 +500,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',65,130,350519,756336,18326,3.24391589999999929e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',66,132,356738,769036,18330,3.29538179999999947e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',35,70,314782,580711,164645,4.0009122);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,37550,73119,261,0.298957);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
@@ -21279,6 +21279,7 @@ INSERT INTO "decisions" VALUES(2646,'2026-12-19T22:30:46','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2647,'2026-12-19T22:30:46','PRE_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-ecrase-la-real-sociedad-et-creuse-l-ecart-en-tete-de-la-liga/1752185#at_medium=RSS_feeds','L''Equipe','Le FC Barcelone écrase la Real Sociedad et creuse l''écart en tête de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2648,'2026-12-19T22:50:52','PRE_MATCH_24H','https://as.com/us/videos/asi-celebraron-los-jugadores-del-ce-europa-cuando-supieron-que-enfrentarian-al-real-madrid-f202612-v/','AS','Así celebraron los jugadores del CE Europa cuando supieron que enfrentarían al Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : déjà publié : le tirage contre Europa et la réaction de ses joueurs ; seulement une vidéo de joie, sans fait nouveau','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2649,'2026-12-19T23:21:03','PRE_MATCH_24H','https://as.com/futbol/fotorrelato/jugadores-que-han-jugado-en-el-deportivo-y-en-el-real-madrid-f202612-f/','AS','Jugadores que han jugado en el Deportivo y en el Real Madrid','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : galerie photos d''archives sans actualité, joueur jamais nommé dans le texte','garde',2,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2650,'2026-12-19T23:50:48','PRE_MATCH_24H','https://as.com/futbol/primera/alineacion-posible-del-deportivo-ante-el-real-madrid-en-laliga-ea-sports-f202612-n/','AS','Alineación posible del Deportivo ante el Real Madrid en LaLiga EA Sports',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55911,6 +55912,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T23:02:12',0.91,1797725400,0.13,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T23:21:03',0.92,1797725400,0.13,1798293600,5.32299000000000036e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T23:21:07',0.92,1797725400,0.13,1798293600,5.44445000000000067e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T23:21:19',0.92,1797725400,0.13,1798293600,0.0198044);
+INSERT INTO "quota_claude" VALUES('2026-12-19T23:50:48',0.92,1797725400,0.13,1798293600,5.14658999999999949e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60914,4 +60916,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/barca-real-
 INSERT INTO "vus" VALUES('https://as.com/us/videos/asi-celebraron-los-jugadores-del-ce-europa-cuando-supieron-que-enfrentarian-al-real-madrid-f202612-v/','Así celebraron los jugadores del CE Europa cuando supieron que enfrentarían al Real Madrid','2026-12-19T22:50:56');
 INSERT INTO "vus" VALUES('https://as.com/futbol/alineacion-posible-del-real-madrid-contra-el-deportivo-f202612-n/','Alineación posible del Real Madrid contra el Deportivo','2026-12-19T23:21:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/jugadores-que-han-jugado-en-el-deportivo-y-en-el-real-madrid-f202612-f/','Jugadores que han jugado en el Deportivo y en el Real Madrid','2026-12-19T23:21:07');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alineacion-posible-del-deportivo-ante-el-real-madrid-en-laliga-ea-sports-f202612-n/','Alineación posible del Deportivo ante el Real Madrid en LaLiga EA Sports','2026-12-19T23:50:48');
 COMMIT;
