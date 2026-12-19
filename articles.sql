@@ -435,7 +435,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T09','sonnet',14,270864,26991);
 INSERT INTO "appels_claude" VALUES('2026-12-19T10','sonnet',10,191558,10000);
 INSERT INTO "appels_claude" VALUES('2026-12-19T11','sonnet',19,195509,27637);
 INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',21,208799,13452);
-INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',5,46032,431);
+INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',6,49842,440);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -492,7 +492,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',41,82,229427,443353,11985,1.9163687);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',22,44,233338,318475,99206,2.28938179999999968e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',27,54,35550,67287,243,2.75240999999999957e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',28,56,36892,69753,252,2.85333199999999953e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21597,6 +21597,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T10:15:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T11:03:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T11:47:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T12:30:53');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T13:15:36');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54471,7 +54472,7 @@ INSERT INTO "posts" VALUES(1829,'🧠 قراءة | كارلوس فورخانيس
 
 وهو متطلب مع نفسه أيضًا: غادر مباراة ألافيس غاضبًا بعد هدف ضائع كان سيجعل النتيجة 2-2، ثم تجاوز ذلك بهدفيه أمام أوساسونا وأفيلا.
 
-وأمام ديبورتيفو قد يختم 2026 بـ20 هدفًا إن سجل: سبعة مع ريال مدريد و13 مع ليفانتي الموسم الماضي.',NULL,'a_envoyer','2026-12-19T11:03:43',NULL,NULL);
+وأمام ديبورتيفو قد يختم 2026 بـ20 هدفًا إن سجل: سبعة مع ريال مدريد و13 مع ليفانتي الموسم الماضي.',NULL,'file','2026-12-19T11:03:43','12804483','2026-12-19T13:15:41');
 INSERT INTO "posts" VALUES(1830,'📰 خبر | آس | أغسطس 1963: اختطاف دي ستيفانو في كاراكاس
 
 خلال جولة ريال مدريد في فنزويلا، ظهر رجلان بزي شرطيين مزيفين عند غرفة النجم الإسباني الأرجنتيني في فندق بوتوماك، وأدخلاه سيارة وقالا له: «هذا خطف».
@@ -55436,6 +55437,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T13:01:09',0.25,1797689400,0.88,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:05:57',0.25,1797689400,0.88,1797688800,0.0100882);
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:10:46',0.25,1797689400,0.88,1797688800,0.0469889);
 INSERT INTO "quota_claude" VALUES('2026-12-19T13:10:48',0.25,1797689400,0.88,1797688800,0.0101002);
+INSERT INTO "quota_claude" VALUES('2026-12-19T13:15:36',0.25,1797689400,0.88,1797688800,1.0092199999999999e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
