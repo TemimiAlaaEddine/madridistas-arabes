@@ -21726,6 +21726,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T17:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T18:25:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T20:01:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-19T20:46:01');
+INSERT INTO "heures_opinions" VALUES('2026-12-19T21:30:54');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -54923,7 +54924,7 @@ INSERT INTO "posts" VALUES(1850,'🧠 قراءة | نانو أنطون - ديف�
 
 يلفت أنطون إلى أن مورينيو ينوي تدوير التشكيلة طوال الموسم: المباريات كثيرة، ولا يصح أن يلعب بعضهم كل شيء ويغيب آخرون، لأن الفريق سيحتاج إلى بدلاء في أتم جاهزيتهم، ومن دون إيقاع تنافسي مرتفع سيكون أداؤهم أسوأ.
 
-ويتوقع أن يلعب الثلاثة معظم دقائق مباراة الكأس المقبلة، وأن يدخلوا الليغا عاجلًا أم آجلًا.',NULL,'a_envoyer','2026-12-19T21:01:52',NULL,NULL);
+ويتوقع أن يلعب الثلاثة معظم دقائق مباراة الكأس المقبلة، وأن يدخلوا الليغا عاجلًا أم آجلًا.',NULL,'file','2026-12-19T21:01:52','12815095','2026-12-19T21:30:59');
 INSERT INTO "posts" VALUES(1851,'🧠 قراءة | نانو أنطون - ديفينسا سنترال | بيلينغهام أكثر من أهداف وتمريرات حاسمة
 
 9 أهداف و13 تمريرة حاسمة مع ريال مدريد وإنجلترا هذا الموسم، لكن أنطون يرى أن أرقامه الأخرى تقول أكثر.
