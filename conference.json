@@ -2015,5 +2015,17 @@
   "annonce": true,
   "relais": [],
   "fin": "2026-12-17T22:37:25"
+ },
+ {
+  "conference": "avant-2026-12-20-Deportivo de A Coruña vs Real Madrid",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-19T08:03:20",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
