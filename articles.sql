@@ -438,7 +438,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T12','sonnet',21,208799,13452);
 INSERT INTO "appels_claude" VALUES('2026-12-19T13','sonnet',7,66988,687);
 INSERT INTO "appels_claude" VALUES('2026-12-19T14','sonnet',5,106068,25639);
 INSERT INTO "appels_claude" VALUES('2026-12-19T15','sonnet',3,52870,881);
-INSERT INTO "appels_claude" VALUES('2026-12-19T16','sonnet',6,130130,11855);
+INSERT INTO "appels_claude" VALUES('2026-12-19T16','sonnet',7,147945,11997);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -493,7 +493,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',51,102,287917,560416,15176,2.4224197);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',52,104,293766,572380,15318,2.4722846);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',27,54,273105,409339,134637,3.01114449999999944e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',28,56,36892,69753,252,2.85333199999999953e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
@@ -21209,6 +21209,7 @@ INSERT INTO "decisions" VALUES(2626,'2026-12-19T16:01:33','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2627,'2026-12-19T16:01:33','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/brahim-mejora-arda-guler-en-asistencias-regala-gol-cada-83-minutos-tarda-42-menos-turco_348229_102.html','Defensa Central','Brahim mejora a Arda Güler en asistencias: regala un gol cada 83 minutos y tarda 42 menos que el turco','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'brahim ou güler','12111');
 INSERT INTO "decisions" VALUES(2628,'2026-12-19T16:11:02','WEEK_MODE','https://cadenaser.com/nacional/2026/12/19/el-temporal-provoca-danos-en-la-cubierta-de-riazor-antes-del-partido-contra-el-real-madrid-cadena-ser/','Cadena SER','El temporal provoca daños en la cubierta de Riazor antes del partido contra el Real Madrid','info',1,2,1,2,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL);
 INSERT INTO "decisions" VALUES(2629,'2026-12-19T16:15:57','WEEK_MODE','https://trivela.com.br/espanha/milan-insiste-endrick-plano-b-ainda-nao-marcou-premier-league/','Trivela','Milan insiste em Endrick, mas tem plano B que ainda não marcou na Premier League','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL);
+INSERT INTO "decisions" VALUES(2630,'2026-12-19T16:40:51','WEEK_MODE','https://www.footmercato.net/a5183244394385363804-real-madrid-endrick-sest-mis-daccord-avec-lac-milan','Foot Mercato','Real Madrid : Endrick s’est mis d’accord avec l’AC Milan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55659,6 +55660,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T16:11:02',0.04,1797707400,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T16:11:22',0.04,1797707400,0.01,1798293600,0.0781637);
 INSERT INTO "quota_claude" VALUES('2026-12-19T16:15:57',0.04,1797707400,0.01,1798293600,0.0506449);
 INSERT INTO "quota_claude" VALUES('2026-12-19T16:16:30',0.05,1797707400,0.01,1798293600,1.00067699999999981e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-19T16:40:51',0.06,1797707400,0.01,1798293600,4.98649000000000036e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60638,4 +60640,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-respuesta-de-casado-so
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/19/endrick-da-palabra-milan-acuerdo-verbal-estan-dispuestos-pagar-80-millones.html','Endrick da su palabra al Milan: “Tienen un acuerdo verbal y están dispuestos a pagar 80 millones”','2026-12-19T16:02:02');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/19/el-temporal-provoca-danos-en-la-cubierta-de-riazor-antes-del-partido-contra-el-real-madrid-cadena-ser/','El temporal provoca daños en la cubierta de Riazor antes del partido contra el Real Madrid','2026-12-19T16:11:22');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/milan-insiste-endrick-plano-b-ainda-nao-marcou-premier-league/','Milan insiste em Endrick, mas tem plano B que ainda não marcou na Premier League','2026-12-19T16:16:30');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5183244394385363804-real-madrid-endrick-sest-mis-daccord-avec-lac-milan','Real Madrid : Endrick s’est mis d’accord avec l’AC Milan','2026-12-19T16:40:51');
 COMMIT;
