@@ -429,7 +429,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T01','sonnet',1,15605,105);
 INSERT INTO "appels_claude" VALUES('2026-12-19T04','sonnet',2,39549,735);
 INSERT INTO "appels_claude" VALUES('2026-12-19T05','sonnet',2,39139,5427);
 INSERT INTO "appels_claude" VALUES('2026-12-19T06','sonnet',5,96725,6217);
-INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',2,39392,4236);
+INSERT INTO "appels_claude" VALUES('2026-12-19T07','sonnet',4,78987,4536);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -484,8 +484,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-18','notes',1,2,658,9093,1080,0.047
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.meme_nouvelle',17,34,22130,44135,153,1.80350999999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.noms_match',1,2,1342,1811,89,0.0082722);
 INSERT INTO "appels_prompts" VALUES('2026-12-18','threads.regroupement',2,4,2000,17952,5621,1.28225999999999978e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',9,18,42259,98835,2913,0.4287319);
-INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',6,12,40425,104265,14868,0.5698065);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','tri',10,20,48108,108836,2987,0.4700648);
+INSERT INTO "appels_prompts" VALUES('2026-12-19','redaction',7,14,53242,115189,15094,6.17048199999999935e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20935,6 +20935,7 @@ INSERT INTO "decisions" VALUES(2560,'2026-12-19T06:30:53','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2561,'2026-12-19T06:30:53','WEEK_MODE','https://as.com/futbol/a-la-tercera-que-nos-dijeron-esto-es-el-real-madrid-dimos-las-gracias-y-nos-fuimos-f202612-n/','AS','“A la tercera que nos dijeron ‘esto es el Real Madrid’ dimos las gracias y nos fuimos”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL);
 INSERT INTO "decisions" VALUES(2562,'2026-12-19T07:01:08','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-regresa-riazor-13-anos-despues-solo-gano-en-sus-dos-visitas-con-real-madrid_348195_102.html','Defensa Central','Mourinho regresa a Riazor 13 años después: sólo ganó en una de sus dos visitas con el Real Madrid','info',0,1,1,1,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL);
 INSERT INTO "decisions" VALUES(2563,'2026-12-19T07:01:08','WEEK_MODE','https://defensacentral.com/baloncesto/andres-feliz-suma-35-minutos-mas-en-pista-tavares-en-euroliga-son-dos-mas-utiliza-pedro-martinez_348186_102.html','Defensa Central','Andrés Feliz suma 35 minutos más en pista que Tavares en Euroliga: son los dos que más utiliza Pedro Martínez',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL);
+INSERT INTO "decisions" VALUES(2564,'2026-12-19T07:45:44','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/19/diego-ribas-desvela-rechazo-real-madrid-sonaba-me-estuvieran-haciendo-favor.html','Marca','Diego Ribas desvela por qué rechazó al Real Madrid: “Sonaba como si me estuvieran haciendo un favor”','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : déjà publié (propos de Diego Ribas sur la réunion avec le Real Madrid chez Mijatovic), aucun fait nouveau','garde',3,NULL,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -54846,6 +54847,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-19T06:30:53',0.07,1797671400,0.85,179
 INSERT INTO "quota_claude" VALUES('2026-12-19T06:31:29',0.07,1797671400,0.85,1797688800,0.0966837);
 INSERT INTO "quota_claude" VALUES('2026-12-19T07:01:08',0.08,1797671400,0.85,1797688800,0.0433209);
 INSERT INTO "quota_claude" VALUES('2026-12-19T07:01:38',0.08,1797671400,0.85,1797688800,0.0838017);
+INSERT INTO "quota_claude" VALUES('2026-12-19T07:45:44',0.13,1797671400,0.86,1797688800,0.0413329);
+INSERT INTO "quota_claude" VALUES('2026-12-19T07:45:48',0.13,1797671400,0.86,1797688800,0.0472417);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59748,4 +59751,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/a-la-tercera-que-nos-dijeron-est
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/quizas-habia-algo-de-psicologico-en-la-maldicion-del-madrid-en-riazor-f202612-n/','“Quizás había algo de psicológico en la maldición del Madrid en Riazor”','2026-12-19T06:30:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/andres-feliz-suma-35-minutos-mas-en-pista-tavares-en-euroliga-son-dos-mas-utiliza-pedro-martinez_348186_102.html','Andrés Feliz suma 35 minutos más en pista que Tavares en Euroliga: son los dos que más utiliza Pedro Martínez','2026-12-19T07:01:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-regresa-riazor-13-anos-despues-solo-gano-en-sus-dos-visitas-con-real-madrid_348195_102.html','Mourinho regresa a Riazor 13 años después: sólo ganó en una de sus dos visitas con el Real Madrid','2026-12-19T07:01:38');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/19/diego-ribas-desvela-rechazo-real-madrid-sonaba-me-estuvieran-haciendo-favor.html','Diego Ribas desvela por qué rechazó al Real Madrid: “Sonaba como si me estuvieran haciendo un favor”','2026-12-19T07:45:48');
 COMMIT;
