@@ -2259,10 +2259,12 @@
    "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-19743~b274ff75f4",
    "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-3271~78a3056968",
    "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-29908~8e53ccd703",
-   "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-32210~855bb72e33"
+   "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-32210~855bb72e33",
+   "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-12563~0c690e2507"
   ],
   "tweets": [
-   "🎙️ مؤتمر مورينيو | عن فينيسيوس\n\n«لا أعرف شيئًا، ما أعرفه أنه قرار صعب للغاية بالنسبة لي أن أترك أحد أفضل لاعبي العالم على مقاعد البدلاء، قلبي يتألم عندما أفعل ذلك، لاعب رائع. سنحصل عليه عندما تشتد الأمور فعلًا، عندما تأتي أدوار خروج المغلوب في دوري الأبطال سنكون معه. فقط نادٍ مثل ريال مدريد يمكنه أن يضم في التشكيلة نفسها فينيسيوس وديوماندي وأردا وإبراهيم دياز، الذي لا يلعب تقريبًا، ورودريغو، وهو لاعب رائع... قرارات صعبة بالنسبة لي، لكنه إمكانات مذهلة نملكها في هذه المراكز الهجومية.»\n\n#مورينيو #ريال_مدريد"
+   "🎙️ مؤتمر مورينيو | عن فينيسيوس\n\n«لا أعرف شيئًا، ما أعرفه أنه قرار صعب للغاية بالنسبة لي أن أترك أحد أفضل لاعبي العالم على مقاعد البدلاء، قلبي يتألم عندما أفعل ذلك، لاعب رائع. سنحصل عليه عندما تشتد الأمور فعلًا، عندما تأتي أدوار خروج المغلوب في دوري الأبطال سنكون معه. فقط نادٍ مثل ريال مدريد يمكنه أن يضم في التشكيلة نفسها فينيسيوس وديوماندي وأردا وإبراهيم دياز، الذي لا يلعب تقريبًا، ورودريغو، وهو لاعب رائع... قرارات صعبة بالنسبة لي، لكنه إمكانات مذهلة نملكها في هذه المراكز الهجومية.»\n\n#مورينيو #ريال_مدريد",
+   "🎙️ مؤتمر مورينيو | عن مباراتي بيتيس وأتلتيكو\n\n«في مباراتي بيتيس وأتلتيكو كانت هناك أيادٍ خفية»\n\n#مورينيو #ريال_مدريد"
   ],
   "reponses": [
    {
@@ -2277,9 +2279,23 @@
     "parue": "2026-12-20T22:11:35",
     "publiee": "2026-12-20T22:14:05",
     "post": "buffer:6b28532cf2c012c1b785ee49"
+   },
+   {
+    "cle": "enlospartidoscontraelbetisyelatléticohubomanonegra",
+    "orateur": "Mourinho",
+    "question": "Sobre los partidos contra el Betis y el Atlético",
+    "reponse": "En los partidos contra el Betis y el Atlético hubo mano negra",
+    "tweet": "🎙️ مؤتمر مورينيو | عن مباراتي بيتيس وأتلتيكو\n\n«في مباراتي بيتيس وأتلتيكو كانت هناك أيادٍ خفية»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct du match (Marca)",
+    "journal": "Marca",
+    "url": "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html",
+    "parue": "2026-12-20T22:17:40",
+    "publiee": "2026-12-20T22:20:03",
+    "post": "buffer:6b285491f2c012c1b7865610"
    }
   ],
   "origines": [
+   "direct du match (Marca)",
    "direct du match (Marca)"
   ],
   "fini": false,
