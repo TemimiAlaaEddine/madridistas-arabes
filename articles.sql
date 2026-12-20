@@ -466,7 +466,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T18','sonnet',5,74431,3042);
 INSERT INTO "appels_claude" VALUES('2026-12-20T19','sonnet',4,71962,1066);
 INSERT INTO "appels_claude" VALUES('2026-12-20T20','sonnet',3,50301,142);
 INSERT INTO "appels_claude" VALUES('2026-12-20T21','sonnet',4,74434,4412);
-INSERT INTO "appels_claude" VALUES('2026-12-20T22','sonnet',11,231131,34272);
+INSERT INTO "appels_claude" VALUES('2026-12-20T22','sonnet',13,272866,49387);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -527,8 +527,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',65,130,740856,278483,19440,1.38267760000000028e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',30,60,298661,416801,139075,3.08794009999999952e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',66,132,753384,282981,19927,1.40679640000000039e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',31,62,311446,428721,153703,3.2831825999999995e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -18702,6 +18702,33 @@ INSERT INTO "articles" VALUES(1885,'2026-12-20T21:39:00','actus','تشوامين
 أما الانتصارات الـ150 فجاءت هكذا: 98 في الدوري، و31 في دوري الأبطال، و8 في كأس الملك، و7 في كأس العالم للأندية، و4 في كأس السوبر الإسباني، و2 في كأس السوبر الأوروبي.
 
 وكان موسم 2025/26 الأغزر في عدد الانتصارات لتشواميني، إذ حقق فيه 40 فوزًا. وسيلتا وإشبيلية أكثر فريقين انتصر عليهما اللاعب، بثمانية انتصارات على كل منهما.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/tchouameni-150-victorias-con-el-real-madrid-20-12-2026','Tchouameni, 150 victorias con el Real Madrid','info','["tchouameni"]','','','','بلغ تشواميني فوزه رقم 150 مع ريال مدريد أمام ديبورتيفو في ريازور، في موسمه الخامس مع النادي.','[{"valeur": "150", "libelle": "فوز مع ريال مدريد"}, {"valeur": "212", "libelle": "مباراة بقميص الملكي"}, {"valeur": "8", "libelle": "ألقاب مع النادي"}]','{"fr": "Tchouameni atteint 150 victoires avec le Real Madrid à Riazor", "en": "Tchouameni reaches 150 wins with Real Madrid at Riazor", "resume_fr": "Contre le Deportivo à Riazor, Aurélien Tchouameni a signé sa 150e victoire avec le Real Madrid, en 212 matchs et 5 saisons. Il compte 8 titres, dont 1 Ligue des champions. 98 victoires en Liga, 31 en C1 ; 40 victoires en 2025/26, sa meilleure saison.", "resume_en": "Against Deportivo at Riazor, Aurélien Tchouameni earned his 150th win with Real Madrid, in 212 games over five seasons. He has won 8 trophies, including 1 Champions League. 98 wins in LaLiga, 31 in the Champions League; 40 wins in 2025/26, his best season."}','https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J17-DEPOR-RM-TCHOUAMENI_AV17287?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(1886,'2026-12-20T22:24:24','actus','«يؤلمني قلبي»: مورينيو يشرح قرار إبقاء فينيسيوس على الدكة','تحدث مورينيو عن ألم قراره بإبقاء أحد أفضل لاعبي العالم احتياطيًا، وعن «اليد السوداء» وحصيلة ستة أشهر من العمل. وأكد أن الأمر لا يمسّ نزاهة الحكام، بل يتعلق بأخطاء مهمة جدًا.','تحدث مورينيو، مدرب ريال مدريد، في المؤتمر الصحفي بعد الفوز 3-0 على ديبورتيفو لا كورونيا في ريازور، وهذه تصريحاته.
+
+عن فينيسيوس:
+«لا أعرف شيئًا، كل ما أعرفه أن قرار إبقاء أحد أفضل لاعبي العالم على الدكة صعب جدًا عليّ، يؤلمني قلبي حين أفعل ذلك، لاعب رائع. سنحتاجه عندما تشتد الأمور فعلًا، وعندما تأتي أدوار الإقصاء في دوري الأبطال سيكون معنا. نادٍ مثل ريال مدريد وحده يستطيع أن يضم في التشكيلة نفسها فينيسيوس وديوماندي وأردا غولر وإبراهيم دياز، الذي لا يلعب عمليًا، ورودريغو، وهو لاعب رائع... قرارات صعبة عليّ، لكن لدينا إمكانات هائلة في المراكز الهجومية.»
+
+عن مباراتي بيتيس وأتلتيكو:
+«في المباراتين أمام بيتيس وأتلتيكو كانت هناك يد سوداء.»
+
+عن تقييم المباراة والنتيجة (0-3 في ريازور):
+«النتيجة لا تعكس صعوبة المباراة، فقد كانت مفتوحة حتى الهدف الثاني. تصدى كورتوا لهدفين محققين. لم يكن ذلك مفاجأة، فالمنافس يلعب جيدًا وبتنظيم. بعد التقدم 0-2 كان يمكن تسجيل أربعة أو خمسة أهداف، لكن ذلك ليس مرآة لصعوبة المباراة. تهانينا لديبورتيفو على تطوره في هذه الفترة الأخيرة. عادوا فريق سوبر ديبور، فريقًا حقيقيًا، وجمهورًا من الدرجة الأولى، وملعبًا من الطراز الرفيع، أتمنى لهم كل التوفيق في 2027.»
+
+عن التبديلات، والمشكلة الهيكلية في الشوط الأول، ودخول فينيسيوس:
+«هذا أسهل من إبقاء أحد أفضل لاعبي العالم على الدكة. في الشوط الأول واجهنا مشكلة هيكلية، وهذه مسؤولية المدرب. غيّرنا عند الاستراحة، ولا أقصد تبديل كامافينغا مكان برناردو سيلفا، أقصد أنهم كانوا يسببون لنا مشاكل من الجهة اليسرى ومشاكل في الضغط. أعدنا الهيكلة وانتهت المشاكل. توازنّا. لم أشعر بالحاجة إلى إجراء تبديلات. حين دخل فيني كان ذلك لأن المساحات مفتوحة. ثم حدث ما يحدث دائمًا، يضربونه بطريقة غير طبيعية. كان الحكم جيدًا ببطاقاته الصفراء لتهدئة الأجواء، لكن أن تكون فينيسيوس أمر صعب.»
+
+عن قرارات المدرب الصعبة (ديوماندي وأردا غولر):
+«هذا هو السبب الذي يجعلني أفعل ذلك. يجب أن تكون جادًا وأن تكون مدربًا، فهم يدفعون لك لتتخذ القرارات. بعضها صحيح وبعضها لا، لكن ثقلها على كتفيك. ديوماندي يقدم عملًا كبيرًا، وأردا غولر كذلك.»
+
+عن حصيلة الجزء الأول من الموسم:
+«سعيد، بصورة عامة. ليس بالنتائج فقط، بل أتحدث عن العمل الذي لا يُرى، الذي يُنجز كل يوم. كمدير للمجموعة أرى أن العمل جيد. أما اللعب فأرى أنه جيد جدًا لفريق عمره ستة أشهر. تدريب الأمس كان التدريب رقم مئة، وفي ثلاثين منها على الأقل لم يكن نصف التشكيلة حاضرًا. في النتائج، دوري الأبطال ممتاز إلى أبعد حد، وفي الليغا كانت هناك مباراة سيئة جدًا مني ومن اللاعبين ومن الفار، تلك النقاط الثلاث أمام ألافيس. ثم خسرنا نقاطًا أخرى، لكن جاءت اليد السوداء، في مباراتي أتلتيكو وبيتيس. يد سوداء. أنا سعيد بهذه التشكيلة.»
+
+عن سؤال: هل تعني «اليد السوداء» عدم نزاهة الحكام؟
+«لا، لا، لا. أخطاء. لا أتدخل في نزاهة الناس. لكنها أخطاء مهمة جدًا.»','','','Marca','es','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','conference','["mourinho", "vinicius", "diomande", "guler", "brahim", "rodrygo", "camavinga", "bernardo", "courtois"]','','','','مورينيو: قرار إبقاء أحد أفضل لاعبي العالم على الدكة صعب جدًا عليّ، ويؤلمني قلبي حين أفعل ذلك','[]','{"fr": "Mourinho : « Ça me fait mal au cœur » de laisser Vinicius sur le banc", "en": "Mourinho: “It hurts my heart” to leave Vinicius on the bench", "conf_fr": "▪️ Vinicius : « Je ne sais rien. Ce que je sais, c''est que laisser sur le banc l''un des meilleurs joueurs du monde est une décision extraordinairement difficile pour moi, j''ai mal au cœur quand je le fais. On l''aura quand les choses se corseront, en élimination directe de Ligue des champions. »\n▪️ Le match : « Le résultat ne reflète pas la difficulté du match, il est ouvert jusqu''au deuxième but. Courtois a fait deux arrêts de but. Félicitations au Depor pour son évolution, je leur souhaite le meilleur en 2027. »\n▪️ Les changements : « En première période, nous avons eu un problème structurel, c''est la faute de l''entraîneur. À la mi-temps, nous avons restructuré et les problèmes ont disparu. »\n▪️ Entrée de Vinicius : « Quand Vini entre, c''est parce qu''il y a de l''espace. Puis il se passe ce qui arrive toujours : on le frappe de façon non naturelle. »\n▪️ Bilan : « Content, de manière générale. Pas seulement des résultats : du travail qu''on ne voit pas. Pour les points perdus contre l''Atlético et le Betis, il y a eu une main noire. »\n▪️ Arbitres : « Non, non, non. Des erreurs. Je ne touche pas à l''honnêteté des gens. Mais des erreurs très importantes. »", "conf_en": "▪️ Vinicius: “I don''t know anything. What I know is that leaving one of the best players in the world on the bench is an extraordinarily difficult decision for me, it hurts my heart when I do it. We''ll have him when things get serious, in the Champions League knockouts.”\n▪️ The match: “The result doesn''t reflect how hard the game was, it was open until the second goal. Courtois made two goal-saving stops. Congratulations to Depor on their progress, I wish them the best in 2027.”\n▪️ Changes: “In the first half we had a structural problem, that''s the coach''s fault. At half-time we restructured and the problems disappeared.”\n▪️ Vinicius coming on: “When Vini comes on it''s because there is space. Then what always happens happens: they hit him in an unnatural way.”\n▪️ Assessment: “Happy, generally speaking. Not only with results: with the work you don''t see. For the points lost against Atlético and Betis, there was a black hand.”\n▪️ Referees: “No, no, no. Mistakes. I don''t question people''s honesty. But very important mistakes.”", "resume_fr": "Après la victoire 3-0 à Riazor contre le Deportivo, Mourinho a expliqué la décision de laisser Vinicius sur le banc, assuré que le Brésilien serait là quand les choses se corseront, fait le bilan de six mois de travail et précisé que la « main noire » ne remet pas en cause l''honnêteté des arbitres.", "resume_en": "After the 3-0 win at Riazor against Deportivo, Mourinho explained leaving Vinicius on the bench, said he will be needed when things get serious, reviewed six months of work and clarified that the “black hand” does not question referees'' honesty."}','','[]');
+INSERT INTO "articles" VALUES(1887,'2026-12-20T22:46:50','actus','«صنعنا فرصًا قليلة لكننا سجّلنا»: فالفيردي بعد الفوز في ريازور','قال لاعب الوسط الأوروغواياني إن الفريق دخل المباراة بتركيز كامل منذ الدقيقة الأولى. ورأى أن الحفاظ على نظافة الشباك يمنح كورتوا والفريق الثقة مهما كان الفارق كبيرًا.','أكد فالفيردي، في تصريحات لقناة ريال مدريد التلفزيونية نقلتها «ماركا» بعد الفوز على ديبورتيفو لا كورونيا 3-0، أن ريال مدريد لم يصنع فرصًا كثيرة في ريازور، لكنه عرف كيف يحوّل ما أتيح له إلى أهداف.
+
+وأوضح لاعب الوسط أن الفريق كان جيدًا في الدفاع وأجاد العمل في الهجوم، وأن اللاعبين كانوا يدركون قبل المباراة أنها ستكون معقدة، وأن المطلوب منهم تسجيل الهدف ثم الحفاظ على الفارق.
+
+وعن الشباك النظيفة، قال فالفيردي إن الفريق كان متركزًا منذ الدقيقة الأولى وخرج إلى أرض الملعب في كامل جاهزيته. وأضاف أنه مهما كان التقدم كبيرًا، فإن الحفاظ على نظافة الشباك أمر جيد لكورتوا وللفريق كله، لأنه يمنحهم الثقة في المباريات المقبلة.','','','Marca','es','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html?joueur#link-21193','Fede Valverde: "Hemos tenido pocas oportunidades pero hemos convertido, hemos estado bien en defensa, trabajamos bien en ataque, sabíamos que iba a ser complicado, s','info','["valverde", "courtois"]','','','','فالفيردي: صنعنا فرصًا قليلة لكننا سجّلنا، وكنا جيدين في الدفاع، والحفاظ على نظافة الشباك يمنح الثقة','[]','{"fr": "Valverde : « Peu d''occasions, mais nous avons marqué »", "en": "Valverde: “We had few chances, but we scored”", "resume_fr": "Après la victoire du Real Madrid à Riazor contre le Deportivo, Valverde a dit sur Real Madrid TV que l''équipe avait eu peu d''occasions mais les avait converties, qu''elle savait le match compliqué et qu''un clean sheet donne confiance à Courtois et au groupe.", "resume_en": "After Real Madrid''s win at Riazor against Deportivo, Valverde told Real Madrid TV the team had few chances but converted them, knew the game would be complicated, and that a clean sheet gives confidence to Courtois and the group."}','https://media.elobservador.com.uy/p/61beb1578536f2f858cb3fb7e6fbb604/adjuntos/362/imagenes/100/796/0100796090/1200x675/1009x169:1029x189/20261220-federico-valverde-capitan-real-madrid-laliga-espana-2026-2027-partido-deportivo-la-coruna-foto-realmadrid.jpg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -21637,6 +21664,8 @@ INSERT INTO "decisions" VALUES(2760,'2026-12-20T22:30:59','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2761,'2026-12-20T22:40:49','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/tchouameni-150-victorias-con-el-real-madrid-20-12-2026','Real Madrid CF (site officiel)','Tchouameni, 150 victorias con el Real Madrid','info',1,1,1,0,1,1,'PUBLISH','site du club','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2762,'2026-12-20T22:40:49','POST_MATCH_24H','https://as.com/futbol/videos/roncero-se-rinde-a-mbappe-con-un-discurso-que-tienen-que-escuchar-lo-tiene-muy-claro-f202612-v/','AS','Roncero se rinde a Mbappé con un discurso que tienen que escuchar: lo tiene muy claro','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'doublé mbappé riazor','21121',0);
 INSERT INTO "decisions" VALUES(2763,'2026-12-20T22:40:49','POST_MATCH_24H','https://as.com/futbol/fotorrelato/el-doblete-de-mbappe-en-el-dia-de-su-cumpleanos-en-imagenes-f202612-f/','AS','El doblete de Mbappé en el día de su cumpleaños en imágenes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2764,'2026-12-20T22:51:14','POST_MATCH_24H','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#rueda-de-prensa','Marca','Rueda de prensa de Mourinho, tras el partido','conference',2,1,3,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2765,'2026-12-20T22:51:14','POST_MATCH_24H','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html?joueur#link-21193','Marca','Fede Valverde: "Hemos tenido pocas oportunidades pero hemos convertido, hemos estado bien en defensa, trabajamos bien en ataque, sabíamos que iba a ser complicado, s','info',1,1,1,1,1,2,'PUBLISH','déclaration d''un joueur après le match','garde',4,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22117,6 +22146,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-20T15:02:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T17:02:16');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T17:45:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T21:56:23');
+INSERT INTO "heures_opinions" VALUES('2026-12-20T22:53:13');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -23504,6 +23534,8 @@ INSERT INTO "liens_x" VALUES('12834074','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12834886','https://x.com/ElMadridistAlaa/status/2134707910131527836','2026-12-20T17:50:01.756Z');
 INSERT INTO "liens_x" VALUES('buffer:6b282399d041768ecbcf195c','https://twitter.com/ElMadridistAlaa/status/2134723279361368351','2026-12-20T18:51:06');
 INSERT INTO "liens_x" VALUES('12839957','https://x.com/ElMadridistAlaa/status/2134771084759277859','2026-12-20T22:01:03.842Z');
+INSERT INTO "liens_x" VALUES('buffer:6b285c42e5e3a1422b31d00f','https://twitter.com/ElMadridistAlaa/status/2134784116696514986','2026-12-20T22:52:51');
+INSERT INTO "liens_x" VALUES('12841081','https://x.com/ElMadridistAlaa/status/2134784215162208578','2026-12-20T22:53:14.213Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -24753,6 +24785,8 @@ INSERT INTO "page_facebook" VALUES(1881,'2026-12-20T22:02:40','1443899325477551_
 INSERT INTO "page_facebook" VALUES(1882,'2026-12-20T22:02:53','1443899325477551_122125083789544862');
 INSERT INTO "page_facebook" VALUES(1884,'2026-12-20T22:24:21','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(1885,'2026-12-20T22:41:14','1443899325477551_122125097385544862');
+INSERT INTO "page_facebook" VALUES(1886,'2026-12-20T22:53:18','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(1887,'2026-12-20T22:53:22','1443899325477551_122125098519544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -55790,7 +55824,7 @@ INSERT INTO "posts" VALUES(1880,'🔥 نقاش | غيليرمي كالفانو -
 
 وفي الشوط الثاني أخطأ سوريانو في الخروج بالكرة، فوصلت إلى غولر الذي مرّرها من لمسة واحدة إلى مبابي، فلمسها عند خروج رومان وسجّل الثاني. وأغلق بيلينغهام الحساب بعدها بقليل بلعبة فردية جميلة وتسديدة قوية في الزاوية.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-20T22:02:34',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-20T22:02:34','12841082','2026-12-20T22:53:18');
 INSERT INTO "posts" VALUES(1881,'📰 خبر | كادينا سير | فينيسيوس يشير إلى لوحة النتيجة لمشجع في ريازور
 
 حدث ذلك وهو يسخّن في الشوط الثاني استعدادًا للدخول أمام ديبورتيفو.
@@ -55801,7 +55835,7 @@ INSERT INTO "posts" VALUES(1881,'📰 خبر | كادينا سير | فينيس�
 
 دخل فينيسيوس في الدقيقة 81 بدل غولر دون أن يسجل، بعد أن حُسمت المباراة 3-0.
 
-#فينيسيوس #ريال_مدريد',NULL,'a_envoyer','2026-12-20T22:02:34',NULL,NULL);
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-20T22:02:34','regroupé','2026-12-20T22:52:49');
 INSERT INTO "posts" VALUES(1882,'📰 خبر | ديفينسا سنترال | ريال مدريد ثانيًا بـ43 نقطة بعد الجولة 17
 
 فوز ريازور أبقى الفارق عن برشلونة المتصدر عند ثماني نقاط.
@@ -55814,7 +55848,7 @@ INSERT INTO "posts" VALUES(1882,'📰 خبر | ديفينسا سنترال | ر�
 
 يواجه بيتيس زيارة صعبة إلى سان ماميس أمام أتلتيك بلباو يوم الاثنين الساعة 21:00.
 
-#ريال_مدريد',NULL,'a_envoyer','2026-12-20T22:02:34',NULL,NULL);
+#ريال_مدريد',NULL,'regroupé','2026-12-20T22:02:34','regroupé','2026-12-20T22:52:49');
 INSERT INTO "posts" VALUES(1883,'🧠 قراءة | لويس نييتو - آس | ريال مدريد خرج من ريازور بأكثر مما لعب
 
 فاز الملكي 3-0 على ديبورتيفو، لكن نييتو يرى أن النتيجة أكبر من الأداء، وأن مبابي سجّل أهدافًا تفوق ما قدّمه.
@@ -55867,6 +55901,36 @@ INSERT INTO "posts" VALUES(1885,'📊 رقم | ريال مدريد | تشوام�
 وكان موسم 2025/26 الأغزر انتصارات له بـ40 فوزًا. وسيلتا وإشبيلية أكثر فريقين انتصر عليهما، بثمانية انتصارات على كل منهما.
 
 #تشواميني #ريال_مدريد',NULL,'regroupé','2026-12-20T22:41:09','regroupé','2026-12-20T22:41:10');
+INSERT INTO "posts" VALUES(1886,'🎙️ مؤتمر مورينيو | أبرز التصريحات: «قرار إبقاء أحد أفضل لاعبي العالم على الدكة صعب جدًا عليّ، يؤلمني قلبي حين أفعل ذلك»
+
+بعد فوز ريال مدريد 3-0 على ديبورتيفو في ريازور، تحدث مورينيو عن فينيسيوس وقراءته للمباراة والتبديلات وحصيلة الأشهر الستة الأولى، ونفى أن تكون «اليد السوداء» طعنًا في نزاهة الحكام.
+
+عن فينيسيوس:
+«لا أعرف شيئًا، كل ما أعرفه أن قرار إبقاء أحد أفضل لاعبي العالم على الدكة صعب جدًا عليّ، يؤلمني قلبي حين أفعل ذلك، لاعب رائع. سنحتاجه عندما تشتد الأمور فعلًا، وعندما تأتي أدوار الإقصاء في دوري الأبطال سيكون معنا. نادٍ مثل ريال مدريد وحده يستطيع أن يضم في التشكيلة نفسها فينيسيوس وديوماندي وأردا غولر وإبراهيم دياز، الذي لا يلعب عمليًا، ورودريغو، وهو لاعب رائع... قرارات صعبة عليّ، لكن لدينا إمكانات هائلة في المراكز الهجومية.»
+
+عن تقييم المباراة والنتيجة:
+«النتيجة لا تعكس صعوبة المباراة، فقد كانت مفتوحة حتى الهدف الثاني. تصدى كورتوا لهدفين محققين. لم يكن ذلك مفاجأة، فالمنافس يلعب جيدًا وبتنظيم. بعد التقدم 0-2 كان يمكن تسجيل أربعة أو خمسة أهداف، لكن ذلك ليس مرآة لصعوبة المباراة. تهانينا لديبورتيفو على تطوره في هذه الفترة الأخيرة. أتمنى لهم كل التوفيق في 2027.»
+
+عن التبديلات والمشكلة الهيكلية في الشوط الأول:
+«في الشوط الأول واجهنا مشكلة هيكلية، وهذه مسؤولية المدرب. غيّرنا عند الاستراحة، وكانوا يسببون لنا مشاكل من الجهة اليسرى ومشاكل في الضغط. أعدنا الهيكلة وانتهت المشاكل. توازنّا. حين دخل فيني كان ذلك لأن المساحات مفتوحة. ثم حدث ما يحدث دائمًا، يضربونه بطريقة غير طبيعية. كان الحكم جيدًا ببطاقاته الصفراء لتهدئة الأجواء، لكن أن تكون فينيسيوس أمر صعب.»
+
+عن حصيلة الجزء الأول من الموسم:
+«سعيد، بصورة عامة. ليس بالنتائج فقط، بل أتحدث عن العمل الذي لا يُرى، الذي يُنجز كل يوم. تدريب الأمس كان التدريب رقم مئة، وفي ثلاثين منها على الأقل لم يكن نصف التشكيلة حاضرًا. في الليغا كانت هناك مباراة سيئة جدًا مني ومن اللاعبين ومن الفار، تلك النقاط الثلاث أمام ألافيس. ثم خسرنا نقاطًا أخرى، لكن جاءت اليد السوداء، في مباراتي أتلتيكو وبيتيس. أنا سعيد بهذه التشكيلة.»
+
+عن سؤال: هل تعني «اليد السوداء» عدم نزاهة الحكام؟
+«لا، لا، لا. أخطاء. لا أتدخل في نزاهة الناس. لكنها أخطاء مهمة جدًا.»
+
+#ديبورتيفو_ريال_مدريد #الليغا',NULL,'immédiat','2026-12-20T22:52:49','buffer:6b285c42e5e3a1422b31d00f','2026-12-20T22:52:51');
+INSERT INTO "posts" VALUES(1887,'💬 بعد المباراة | فالفيردي: «صنعنا فرصًا قليلة لكننا سجّلنا»
+
+بعد فوز ريال مدريد على ديبورتيفو في ريازور، تحدث لاعب الوسط لقناة ريال مدريد التلفزيونية عن مباراة كان الفريق يدرك أنها ستكون معقدة.
+
+«كنا جيدين في الدفاع، وعملنا جيدًا في الهجوم. كنا نعرف أن المباراة ستكون معقدة، وأن علينا تسجيل الهدف والحفاظ على الفارق».
+
+وعن الشباك النظيفة، قال فالفيردي:
+«الفريق متركز منذ الدقيقة الأولى، ودخلنا المباراة بكامل جاهزيتنا. مهما كان تقدمنا كبيرًا، فإن الحفاظ على نظافة الشباك أمر جيد لكورتوا ولنا، لمنح الثقة».
+
+#فالفيردي #ريال_مدريد',NULL,'immédiat','2026-12-20T22:52:49','12841081','2026-12-20T22:53:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -56921,12 +56985,15 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T22:30:59',0.14,1797817200,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:31:05',0.14,1797817200,0.18,1798293600,5.3558499999999995e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:40:49',0.21,1797817200,0.19,1798293600,0.0230408);
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:41:09',0.21,1797817200,0.19,1798293600,0.0719565);
+INSERT INTO "quota_claude" VALUES('2026-12-20T22:51:14',0.25,1797817200,0.2,1798293600,2.41188000000000027e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-20T22:52:49',0.26,1797817200,0.2,1798293600,1.95242499999999985e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
 INSERT INTO "relais_buffer" VALUES('2026-12-15T17:06:55','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-19T11:46:28','nouvelle','Invalid post: Image could not be read from its URL.');
+INSERT INTO "relais_buffer" VALUES('2026-12-20T22:53:13','declaration','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/sin-florentino-tres-anos-despues-f202612-n/','2026-12-13T20:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/porteria-a-cero-la-mision-casi-imposible-del-depor-ante-el-real-madrid-f202612-n/','2026-12-18T09:55:48',1);
@@ -62043,4 +62110,6 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/pegada-madr
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/roncero-se-rinde-a-mbappe-con-un-discurso-que-tienen-que-escuchar-lo-tiene-muy-claro-f202612-v/','Roncero se rinde a Mbappé con un discurso que tienen que escuchar: lo tiene muy claro','2026-12-20T22:40:49');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/el-doblete-de-mbappe-en-el-dia-de-su-cumpleanos-en-imagenes-f202612-f/','El doblete de Mbappé en el día de su cumpleaños en imágenes','2026-12-20T22:40:49');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/tchouameni-150-victorias-con-el-real-madrid-20-12-2026','Tchouameni, 150 victorias con el Real Madrid','2026-12-20T22:41:09');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','2026-12-20T22:52:49');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html?joueur#link-21193','Fede Valverde: "Hemos tenido pocas oportunidades pero hemos convertido, hemos estado bien en defensa, trabajamos bien en ataque, sabíamos que iba a ser complicado, s','2026-12-20T22:52:49');
 COMMIT;
