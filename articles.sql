@@ -464,6 +464,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',5,79672,1056);
 INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',6,117361,12691);
 INSERT INTO "appels_claude" VALUES('2026-12-20T18','sonnet',5,74431,3042);
 INSERT INTO "appels_claude" VALUES('2026-12-20T19','sonnet',4,71962,1066);
+INSERT INTO "appels_claude" VALUES('2026-12-20T20','sonnet',1,16781,4);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -524,7 +525,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',53,106,590520,225445,13503,1.09607400000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',54,108,603048,229696,13507,1.11437480000000022e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',24,48,234078,328928,106186,2.40107579999999964e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
@@ -21519,6 +21520,7 @@ INSERT INTO "decisions" VALUES(2718,'2026-12-20T19:10:42','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2719,'2026-12-20T19:10:42','PRE_MATCH_24H','https://www.footmercato.net/a5565440006975286314-deportivo-la-corogne-real-madrid-les-compositions-officielles','Foot Mercato','Deportivo la Corogne-Real Madrid : les compositions officielles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2720,'2026-12-20T19:10:42','PRE_MATCH_24H','https://www.vi.nl/nieuws/vi-live-man-utd-op-bezoek-bij-arsenal-nec-tegen-ado-en-groningen-naar-cambuur','Voetbal International','VI Live: Lang mag het laten zien bij Napoli, Dumfries weer op Real-bank',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2721,'2026-12-20T19:50:45','PRE_MATCH_24H','https://www.abc.es/deportes/real-madrid/estadisticas-deportivo-real-madrid-jornada-liga-20261220203451-di.html','ABC','Estadísticas del Deportivo - Real Madrid de la jornada 17 de la Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2722,'2026-12-20T20:00:55','LIVE_MATCH','https://defensacentral.com/baloncesto/real-madrid-suda-sacar-victoria-contra-casademont-zaragoza-84-90-permite-seguir-siendo-lider-liga_348287_102.html','Defensa Central','El Real Madrid suda para sacar una victoria contra el Casademont Zaragoza (84-90) que le permite seguir siendo líder de la Liga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56665,6 +56667,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T19:01:00',0.05,1797798000,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T19:01:06',0.06,1797798000,0.17,1798293600,4.38164999999999943e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T19:10:42',0.06,1797798000,0.17,1798293600,0.0216088);
 INSERT INTO "quota_claude" VALUES('2026-12-20T19:50:45',0.06,1797798000,0.17,1798293600,0.0173828);
+INSERT INTO "quota_claude" VALUES('2026-12-20T20:00:55',0.06,1797798000,0.17,1798293600,0.0183008);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61743,4 +61746,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116916/deportivo-vs-rea
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5565440006975286314-deportivo-la-corogne-real-madrid-les-compositions-officielles','Deportivo la Corogne-Real Madrid : les compositions officielles','2026-12-20T19:10:42');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vi-live-man-utd-op-bezoek-bij-arsenal-nec-tegen-ado-en-groningen-naar-cambuur','VI Live: Lang mag het laten zien bij Napoli, Dumfries weer op Real-bank','2026-12-20T19:10:42');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/estadisticas-deportivo-real-madrid-jornada-liga-20261220203451-di.html','Estadísticas del Deportivo - Real Madrid de la jornada 17 de la Liga','2026-12-20T19:50:45');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-suda-sacar-victoria-contra-casademont-zaragoza-84-90-permite-seguir-siendo-lider-liga_348287_102.html','El Real Madrid suda para sacar una victoria contra el Casademont Zaragoza (84-90) que le permite seguir siendo líder de la Liga','2026-12-20T20:00:55');
 COMMIT;
