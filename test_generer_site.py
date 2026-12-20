@@ -857,12 +857,14 @@ with tempfile.TemporaryDirectory() as tmp:
         assert not t.quota_typefully_bas()
     finally:
         t.CONFIG["typefully_reserve"], t.typefully_api = 0, avant
+    import calendrier as _cal_l
+    _vrais_matchs, _cal_l.lire_matchs = _cal_l.lire_matchs, lambda: [{"match": "Arsenal vs Real Madrid", "debut": "2099-01-01T20:00:00"}]
     # liste des convoqués sans carte maison : le texte part seul, tout de suite
     noms = "▪️ الحراس: " + "، ".join(f"لاعب{i}" for i in range(23))
     con.commit()
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن",
                     "tweet": f"📝 القائمة | قائمة المباراة\n\n{noms}\n\n#ريال_مدريد_بي_إس_في #دوري_أبطال_أوروبا"}],
-                  [{"lien": "https://as.com/11", "titre": "T11", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
+                  [{"lien": "https://as.com/11", "titre": "Convocados ante el Arsenal", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/11'").fetchone()[0]
     appels[:] = []
     assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1 and len(appels) == 1
@@ -991,7 +993,7 @@ with tempfile.TemporaryDirectory() as tmp:
     g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن",
                     "tweet": "📝 القائمة | قائمة ريال مدريد أمام أرسنال\n\n" + noms + "\n\n▪️ الغائبون: كوناتي، أسينسيو\n\n#ريال_مدريد"}],
                   [{"lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-x",
-                    "titre": "T15", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
+                    "titre": "Convocatoria frente al Arsenal", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
     carte_l = Path(tmp) / "liste-x.png"
     carte_l.write_bytes(b"png")
     vus_l, _prochain_match = [], _cartes.prochain_match
@@ -1009,6 +1011,29 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         _cartes.liste_du_club = _cartes.image_liste = _onze.raisons_absences = lambda *a, **k: None
         _cartes.prochain_match = _prochain_match
+    # liste d'un autre match (AEK, 19 déc.) : brouillon sur X, rien sur Facebook, et la vraie liste n'est pas son doublon
+    con.execute("UPDATE posts SET envoye = '2026-01-01T00:00:00' WHERE tweet LIKE '📝%'")
+    con.commit()
+    _jeton, _graph, t.reglage = t.reglage, t.graph_publier, lambda cle: "x"
+    _fb, t.graph_publier = [], lambda page, envoi, champs, jeton: _fb.append(champs) or {"id": "1_1"}
+    t.connexion_page(con)  # créée avant les articles : les suivants sont à publier
+    try:
+        for n_l, rival in ((21, "AEK de Atenas"), (22, "Arsenal")):
+            g.enregistrer([{"id": 1, "section": "actus", "titre": "القائمة", "texte": "ن", "titres_fb": {"fr": f"Liste {rival}"},
+                            "tweet": f"📝 القائمة | قائمة ريال مدريد {n_l}\n\n{noms}\n\n#ريال_مدريد"}],
+                          [{"lien": f"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/c-{n_l}", "titre": f"Convocatoria contra el {rival}", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
+            appels[:] = []
+            t.vers_typefully(con, {}, Path(tmp))
+            t.vers_page(con)
+            aid, statut_l = con.execute("SELECT article_id, statut FROM posts p JOIN articles a ON a.id = article_id WHERE lien = ?", (f"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/c-{n_l}",)).fetchone()
+            fb_l = (con.execute("SELECT post FROM page_facebook WHERE article_id = ?", (aid,)).fetchone() or [None])[0]
+            if n_l == 21:
+                assert statut_l == "bloqué : liste d'un autre match" and "publish_at" not in appels[0], (statut_l, appels)
+                assert fb_l == "bloqué : liste d'un autre match" and not any("AEK" in str(c) for c in _fb), (fb_l, _fb)
+            else:
+                assert statut_l in ("immédiat", "file") and fb_l == "1_1", (statut_l, fb_l)
+    finally:
+        t.reglage, t.graph_publier, _cal_l.lire_matchs = _jeton, _graph, _vrais_matchs
     con.close()
 print("OK Typefully")
 
@@ -1419,6 +1444,20 @@ with tempfile.TemporaryDirectory() as d:
     [e] = commun.lire_sitemap(f.as_uri())
     assert e["title"] == "El Madrid golea" and e["link"].endswith("/cronicas/x")
     assert e["published_parsed"][:5] == (2026, 11, 8, 8, 13), "date en UTC"
+# page du 3 nov. retouchée le 19 déc. : le sitemap la redonne comme neuve, la date de la page fait foi ; page illisible : on attend
+from datetime import datetime, timedelta, timezone
+_iso = lambda j: (datetime.now(timezone.utc) - timedelta(days=j)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+_pages_club = {"https://c/neuve": f'{{"datePublished":"{_iso(0)}"}}', "https://c/retouchee": f'{{"datePublished":"{_iso(46)}"}}'}
+_vrais = commun.CONFIG["flux"], commun.lire_flux, commun.lire_page
+try:
+    commun.CONFIG["flux"] = [{"nom": "Club", "sitemap": True, "que_le_real": True}]
+    commun.lire_flux = lambda flux: [{"title": l, "link": l, "published_parsed": datetime.now(timezone.utc).utctimetuple()}
+                                     for l in (*_pages_club, "https://c/illisible")]
+    commun.lire_page = _pages_club.__getitem__
+    with tempfile.TemporaryDirectory() as d:
+        assert [a["lien"] for a in commun.collecter(Path(d) / "a.db")] == ["https://c/neuve"]
+finally:
+    commun.CONFIG["flux"], commun.lire_flux, commun.lire_page = _vrais
 print("OK sitemap")
 # pages de rubriques du club (sitemap en retard) : liens récents des rubriques voulues, puis titre, date et image de l'article
 from datetime import timedelta, timezone

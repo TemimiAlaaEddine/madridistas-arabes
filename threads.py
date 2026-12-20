@@ -173,6 +173,15 @@ def est_liste(tweet):
     return tweet.lstrip().startswith("📝")
 
 
+def liste_autre_match(a):
+    """La liste de l'article a ne nomme pas, dans son titre d'origine ou son lien, l'adversaire du prochain match de matchs.json
+    (19 déc. : la liste de l'AEK publiée avant le Deportivo, et la vraie bloquée en doublon). Sans calendrier : False."""
+    from calendrier import GENERIQUES, adversaire_de, lire_matchs
+    m = next((m for m in lire_matchs() if datetime.fromisoformat(m["debut"]) > maintenant()), None)
+    mots = lambda x: set(re.findall(r"[a-z0-9]{2,}", plat(x)))  # noqa: E731
+    return bool(m) and not (mots(adversaire_de(m["match"])) - GENERIQUES - {"madrid"}) & mots(f"{a['titre_original'] or ''} {a['lien'] or ''}")
+
+
 def est_tirage(t, tweet):
     """Résultat d'un tirage au sort (« 🚨 », choix du 5 déc.) : texte seul tout de suite, puis la carte maison du tirage en
     2e post (carte_tirage, choix du 8 déc.)."""
@@ -428,6 +437,7 @@ def vers_page(con, heures=24):
     if not jeton or not page:
         return 0  # pas encore configuré
     connexion_page(con)
+    connexion_posts(con)
     n = 0
     # la Page ne reçoit que les nouvelles : communiqués, actualités, compositions officielles et tout le mercato, chroniques
     # comprises (ni les autres opinions, ni les compositions probables)
@@ -438,6 +448,12 @@ def vers_page(con, heures=24):
         if PROBABLE.search(a["titre_original"] or ""):  # noté : il n'occupe plus une place de la file à chaque passage
             con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
                                                                        "sans : composition probable"))
+            con.commit()
+            continue
+        ecrit = con.execute("SELECT tweet FROM posts WHERE article_id = ?", (a["id"],)).fetchone()
+        if ("/convocatorias/" in (a["lien"] or "") or ecrit and est_liste(ecrit[0] or "")) and liste_autre_match(a):
+            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
+                                                                       "bloqué : liste d'un autre match"))
             con.commit()
             continue
         fb_titres = json.loads(a["titres_fb"])
@@ -1165,6 +1181,8 @@ def vers_typefully(con, couvertures, dossier_couv):
         if not (est_officiel(t) or recap):  # « officiel » réservé au site du club : la presse passe en خبر au lieu d'être bloquée
             tweet = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweet)  # (arbitre désigné, Defensa Central, 1er déc.)
         motifs = controler_post(con, t["article_id"], tweet, est_officiel(t) or recap, deja_direct if conf else ())
+        if est_liste(tweet) and liste_autre_match(t):  # brouillon signalé par la régie ; ne compte pas comme doublon (ENVOYES)
+            motifs.append("liste d'un autre match")
         if est_compo(tweet) and not t["image"] and "\n" not in tweet.strip():  # ni graphique ni onze écrit : rien qu'un titre, écarté (5 déc.)
             print(f"  Typefully : article {t['article_id']} écarté (image de la composition introuvable)")
             ecarter(con, t["article_id"], "image de la composition introuvable")

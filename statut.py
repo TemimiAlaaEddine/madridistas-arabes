@@ -186,6 +186,7 @@ SERIES = {  # nom : (table, colonne de date, condition)
 REGLES = [("conférence", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
           ("en direct", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
           ("doublon", "même nouvelle qu'un tweet déjà envoyé dans les 48 h"),
+          ("autre match", "la liste ne nomme pas l'adversaire du prochain match : à publier à la main si c'est une erreur"),
           ("trop long", "le tweet dépasse la longueur permise"),
           ("source absente", "le tweet ne cite pas sa source"),
           ("engagement", "formule d'appel à l'engagement (« likez », « partagez »…)"),

@@ -337,6 +337,14 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
             cle = lien
             if deja_vu(con, cle):
                 continue
+            if flux.get("sitemap"):  # sa date est celle de la dernière retouche : liste de l'AEK (3 nov.) publiée le 19 déc. ; la page a la vraie
+                try:
+                    parue = meta_article(lien, lire_page(lien))["published_parsed"]
+                except Exception as err:  # noqa: BLE001 - date invérifiable : repris au passage suivant
+                    print(f"  ! {flux['nom']} : date de {lien} illisible ({err})")
+                    continue
+                if parue and time.time() - calendar.timegm(parue) > age_max:
+                    continue
             source = (e.get("source") or {}).get("title") or flux["nom"]
             auteur = nettoyer(e.get("author", ""), 80)
             contenu = (e.get("content") or [{}])[0].get("value", "")
