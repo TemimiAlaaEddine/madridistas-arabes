@@ -467,6 +467,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T19','sonnet',4,71962,1066);
 INSERT INTO "appels_claude" VALUES('2026-12-20T20','sonnet',3,50301,142);
 INSERT INTO "appels_claude" VALUES('2026-12-20T21','sonnet',4,74434,4412);
 INSERT INTO "appels_claude" VALUES('2026-12-20T22','sonnet',13,272866,49387);
+INSERT INTO "appels_claude" VALUES('2026-12-20T23','sonnet',4,57596,6532);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -527,10 +528,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',66,132,753384,282981,19927,1.40679640000000039e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',31,62,311446,428721,153703,3.2831825999999995e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',67,134,765912,287483,20438,1.43117120000000031e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',32,64,324231,439352,153890,3.3288590999999994e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21666,6 +21668,8 @@ INSERT INTO "decisions" VALUES(2762,'2026-12-20T22:40:49','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2763,'2026-12-20T22:40:49','POST_MATCH_24H','https://as.com/futbol/fotorrelato/el-doblete-de-mbappe-en-el-dia-de-su-cumpleanos-en-imagenes-f202612-f/','AS','El doblete de Mbappé en el día de su cumpleaños en imágenes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2764,'2026-12-20T22:51:14','POST_MATCH_24H','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#rueda-de-prensa','Marca','Rueda de prensa de Mourinho, tras el partido','conference',2,1,3,2,1,2,'PUBLISH','conférence','garde',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2765,'2026-12-20T22:51:14','POST_MATCH_24H','https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html?joueur#link-21193','Marca','Fede Valverde: "Hemos tenido pocas oportunidades pero hemos convertido, hemos estado bien en defensa, trabajamos bien en ataque, sabíamos que iba a ser complicado, s','info',1,1,1,1,1,2,'PUBLISH','déclaration d''un joueur après le match','garde',4,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2766,'2026-12-20T23:01:30','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/rueda-de-prensa-de-mourinho-post-deportivo-real-madrid-j17-liga-20-12-2026','Real Madrid CF (site officiel)','Noticias del Real Madrid | Web Oficial','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2767,'2026-12-20T23:01:30','POST_MATCH_24H','https://as.com/futbol/videos/le-salio-del-alma-la-tajante-respuesta-de-mourinho-sobre-vinicius-f202612-v/','AS','Le salió del alma: la tajante respuesta de Mourinho sobre Vinicius','conference',1,0,2,1,1,2,'PUBLISH','conférence · écarté à la rédaction : texte sans aucune déclaration de Mourinho (simple accroche), et conférence déjà publiée','garde',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -21682,6 +21686,7 @@ INSERT INTO "divers" VALUES('2026-12-16','buffer:6b2318469cdc00899a5f2455');
 INSERT INTO "divers" VALUES('2026-12-17','buffer:6b246a0ffe56bf747cd0f0df');
 INSERT INTO "divers" VALUES('2026-12-18','buffer:6b25bb5a3479764fc8b0c86a');
 INSERT INTO "divers" VALUES('2026-12-19','buffer:6b270ce8544619e160c9acd8');
+INSERT INTO "divers" VALUES('2026-12-20','buffer:6b285e7d1ade8fa540cd10bb');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -23536,6 +23541,9 @@ INSERT INTO "liens_x" VALUES('buffer:6b282399d041768ecbcf195c','https://twitter.
 INSERT INTO "liens_x" VALUES('12839957','https://x.com/ElMadridistAlaa/status/2134771084759277859','2026-12-20T22:01:03.842Z');
 INSERT INTO "liens_x" VALUES('buffer:6b285c42e5e3a1422b31d00f','https://twitter.com/ElMadridistAlaa/status/2134784116696514986','2026-12-20T22:52:51');
 INSERT INTO "liens_x" VALUES('12841081','https://x.com/ElMadridistAlaa/status/2134784215162208578','2026-12-20T22:53:14.213Z');
+INSERT INTO "liens_x" VALUES('buffer:6b285e5c1ade8fa540ccfcc8','https://twitter.com/ElMadridistAlaa/status/2134786374385439011','2026-12-20T23:01:49');
+INSERT INTO "liens_x" VALUES('buffer:6b285e7d1ade8fa540cd10bb','https://twitter.com/ElMadridistAlaa/status/2134786514731053340','2026-12-20T23:02:23');
+INSERT INTO "liens_x" VALUES('12841082','https://x.com/ElMadridistAlaa/status/2134784665739506126','2026-12-20T22:55:01.661Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -56987,6 +56995,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T22:40:49',0.21,1797817200,0.19,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:41:09',0.21,1797817200,0.19,1798293600,0.0719565);
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:51:14',0.25,1797817200,0.2,1798293600,2.41188000000000027e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T22:52:49',0.26,1797817200,0.2,1798293600,1.95242499999999985e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-20T23:01:30',0.28,1797817200,0.2,1798293600,0.0243748);
+INSERT INTO "quota_claude" VALUES('2026-12-20T23:01:36',0.28,1797817200,0.2,1798293600,0.0456765);
+INSERT INTO "quota_claude" VALUES('2026-12-20T23:01:48',0.29,1797817200,0.2,1798293600,0.0440242);
+INSERT INTO "quota_claude" VALUES('2026-12-20T23:02:21',0.29,1797817200,0.2,1798293600,0.0724242);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57065,6 +57077,7 @@ INSERT INTO "resumes" VALUES('2026-12-16','buffer:6b231831b6be098f593c70eb');
 INSERT INTO "resumes" VALUES('2026-12-17','buffer:6b2469df9ad967ec1ed6a0bf');
 INSERT INTO "resumes" VALUES('2026-12-18','buffer:6b25bb39df824b962d1627da');
 INSERT INTO "resumes" VALUES('2026-12-19','buffer:6b270cc8cdca2b4c2a44813a');
+INSERT INTO "resumes" VALUES('2026-12-20','buffer:6b285e5c1ade8fa540ccfcc8');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
@@ -62112,4 +62125,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/el-doblete-de-mbappe
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/tchouameni-150-victorias-con-el-real-madrid-20-12-2026','Tchouameni, 150 victorias con el Real Madrid','2026-12-20T22:41:09');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#rueda-de-prensa','Rueda de prensa de Mourinho, tras el partido','2026-12-20T22:52:49');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html?joueur#link-21193','Fede Valverde: "Hemos tenido pocas oportunidades pero hemos convertido, hemos estado bien en defensa, trabajamos bien en ataque, sabíamos que iba a ser complicado, s','2026-12-20T22:52:49');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/le-salio-del-alma-la-tajante-respuesta-de-mourinho-sobre-vinicius-f202612-v/','Le salió del alma: la tajante respuesta de Mourinho sobre Vinicius','2026-12-20T23:01:31');
 COMMIT;
