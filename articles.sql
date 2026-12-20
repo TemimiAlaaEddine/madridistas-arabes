@@ -457,7 +457,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',6,101035,11697);
 INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',6,106013,1654);
 INSERT INTO "appels_claude" VALUES('2026-12-20T11','sonnet',3,55894,7635);
 INSERT INTO "appels_claude" VALUES('2026-12-20T12','sonnet',7,128797,6141);
-INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',2,40529,13120);
+INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',3,56253,13124);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -518,7 +518,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',30,60,302376,145331,7497,6.86651600000000139e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',31,62,314904,148525,7501,7.00724400000000136e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',17,34,180964,212323,76500,1.63245639999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21438,6 +21438,7 @@ INSERT INTO "decisions" VALUES(2687,'2026-12-20T12:20:44','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2688,'2026-12-20T12:45:40','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/20/sergio-scariolo-encuentra-un-nuevo-destino-tras-su-salida-del-real-madrid-ficha-por-el-hapoel-tel-aviv-hasta-2030-cadena-ser/','Cadena SER','Sergio Scariolo encuentra un nuevo destino tras su salida del Real Madrid: ficha por el Hapoel Tel Aviv hasta 2030',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2689,'2026-12-20T13:01:23','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-ha-ganado-su-ultimo-partido-ano-2021-mourinho-busca-sexta-victoria-consecutiva-deportivo_348264_102.html','Defensa Central','El Real Madrid ha ganado su último partido del año desde 2021: Mourinho busca la sexta victoria consecutiva ante el Deportivo','info',1,1,1,1,1,3,'PUBLISH','information (importance 1, intérêt 1)','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2690,'2026-12-20T13:01:23','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/lisandro-martinez-van-dijk-seis-centrales-acaban-contrato-en-2027-podrian-sustituir-rudiger-en-madrid_348258_102.html','Defensa Central','De Lisandro Martínez a Van Dijk: seis centrales que acaban contrato en 2027 y podrían sustituir a Rudiger en el Madrid','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2691,'2026-12-20T13:06:08','PRE_MATCH_24H','https://www.elespanol.com/quincemil/deporte/deportivo/20261220/real-madrid-coruna-jugadores-recibidos-entrada-hotel/1003744501404_0.html','El Español','El Real Madrid ya está en A Coruña: los jugadores son recibidos a la entrada del hotel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23288,6 +23289,7 @@ INSERT INTO "liens_x" VALUES('12824620','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12825229','https://x.com/ElMadridistAlaa/status/2134587114184659249','2026-12-20T09:50:01.705Z');
 INSERT INTO "liens_x" VALUES('12826333','https://x.com/ElMadridistAlaa/status/2134605991308345620','2026-12-20T11:05:02.386Z');
 INSERT INTO "liens_x" VALUES('12827265','https://x.com/ElMadridistAlaa/status/2134617313429409911','2026-12-20T11:50:01.825Z');
+INSERT INTO "liens_x" VALUES('12829127','https://x.com/ElMadridistAlaa/status/2134636188334227834','2026-12-20T13:05:01.941Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -56439,6 +56441,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T12:21:02',0.04,1797779400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T12:45:40',0.04,1797779400,0.16,1798293600,0.0127728);
 INSERT INTO "quota_claude" VALUES('2026-12-20T13:01:23',0.04,1797779400,0.16,1798293600,0.0145968);
 INSERT INTO "quota_claude" VALUES('2026-12-20T13:02:50',0.05,1797779400,0.16,1798293600,1.79990499999999969e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-20T13:06:08',0.06,1797779400,0.16,1798293600,0.0140728);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61487,4 +61490,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/es-un-detalle-para-quitar
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/sergio-scariolo-encuentra-un-nuevo-destino-tras-su-salida-del-real-madrid-ficha-por-el-hapoel-tel-aviv-hasta-2030-cadena-ser/','Sergio Scariolo encuentra un nuevo destino tras su salida del Real Madrid: ficha por el Hapoel Tel Aviv hasta 2030','2026-12-20T12:45:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-ha-ganado-su-ultimo-partido-ano-2021-mourinho-busca-sexta-victoria-consecutiva-deportivo_348264_102.html','El Real Madrid ha ganado su último partido del año desde 2021: Mourinho busca la sexta victoria consecutiva ante el Deportivo','2026-12-20T13:02:50');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lisandro-martinez-van-dijk-seis-centrales-acaban-contrato-en-2027-podrian-sustituir-rudiger-en-madrid_348258_102.html','De Lisandro Martínez a Van Dijk: seis centrales que acaban contrato en 2027 y podrían sustituir a Rudiger en el Madrid','2026-12-20T13:02:50');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261220/real-madrid-coruna-jugadores-recibidos-entrada-hotel/1003744501404_0.html','El Real Madrid ya está en A Coruña: los jugadores son recibidos a la entrada del hotel','2026-12-20T13:06:08');
 COMMIT;
