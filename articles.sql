@@ -461,7 +461,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',4,72235,13343);
 INSERT INTO "appels_claude" VALUES('2026-12-20T14','sonnet',1,15649,347);
 INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',8,150438,17339);
 INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',5,79672,1056);
-INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',5,101238,12548);
+INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',6,117361,12691);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -522,7 +522,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',46,92,502824,199595,11521,9.64056400000000146e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',47,94,515352,203188,11664,9.81115200000000187e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',22,44,220635,296601,103989,2.24844549999999943e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21498,6 +21498,7 @@ INSERT INTO "decisions" VALUES(2707,'2026-12-20T16:40:50','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2708,'2026-12-20T17:00:59','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/valverde-regresa-riazor-marcando-con-frecuencia-ocho-veces-mayor-en-champions-en-liga_348268_102.html','Defensa Central','Valverde regresa a Riazor marcando con una frecuencia ocho veces mayor en Champions que en Liga','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'latéral droit valverde dumfries','12111',0);
 INSERT INTO "decisions" VALUES(2709,'2026-12-20T17:10:54','PRE_MATCH_24H','https://trivela.com.br/italia/goncalo-ramos-situacao-dramatica-milan-endrick-real-madrid/','Trivela','Desejo por Endrick não é por acaso: Gonçalo Ramos vive fase dramática que obriga Milan a agir','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : centré sur la crise de Gonçalo Ramos au Milan ; l''intérêt du Milan pour Endrick et les 80 M€ sont déjà publiés','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2710,'2026-12-20T17:25:43','PRE_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/milan-segue-interessado-em-endrick-mas-evita-nova-proposta-por-respeito-ao-real-madrid.ghtml','ge.globo','Milan segue interessado em Endrick, mas evita nova proposta por respeito ao Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2711,'2026-12-20T17:40:49','PRE_MATCH_24H','https://cadenaser.com/aragon/2026/12/20/la-sd-huesca-sigue-siendo-un-caos-y-cierra-el-ano-con-una-nueva-decepcion-ante-el-real-madrid-castilla-radio-huesca/','Cadena SER','La SD Huesca sigue siendo un caos y cierra el año con una nueva decepción ante el Real Madrid Castilla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56622,6 +56623,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T17:02:15',0.02,1797798000,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T17:10:54',0.03,1797798000,0.17,1798293600,0.0212788);
 INSERT INTO "quota_claude" VALUES('2026-12-20T17:10:58',0.04,1797798000,0.17,1798293600,5.04065000000000068e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T17:25:43',0.04,1797798000,0.17,1798293600,0.0184448);
+INSERT INTO "quota_claude" VALUES('2026-12-20T17:40:49',0.04,1797798000,0.17,1798293600,0.0170588);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61690,4 +61692,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-mbappe-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/valverde-regresa-riazor-marcando-con-frecuencia-ocho-veces-mayor-en-champions-en-liga_348268_102.html','Valverde regresa a Riazor marcando con una frecuencia ocho veces mayor en Champions que en Liga','2026-12-20T17:00:59');
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/goncalo-ramos-situacao-dramatica-milan-endrick-real-madrid/','Desejo por Endrick não é por acaso: Gonçalo Ramos vive fase dramática que obriga Milan a agir','2026-12-20T17:10:58');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/milan-segue-interessado-em-endrick-mas-evita-nova-proposta-por-respeito-ao-real-madrid.ghtml','Milan segue interessado em Endrick, mas evita nova proposta por respeito ao Real Madrid','2026-12-20T17:25:43');
+INSERT INTO "vus" VALUES('https://cadenaser.com/aragon/2026/12/20/la-sd-huesca-sigue-siendo-un-caos-y-cierra-el-ano-con-una-nueva-decepcion-ante-el-real-madrid-castilla-radio-huesca/','La SD Huesca sigue siendo un caos y cierra el año con una nueva decepción ante el Real Madrid Castilla','2026-12-20T17:40:49');
 COMMIT;
