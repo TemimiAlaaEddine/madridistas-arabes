@@ -1145,6 +1145,8 @@ def vers_typefully(con, couvertures, dossier_couv):
     session = conference.session_recente()
     direct = conference.en_direct() or bool(session and not session.get("fini"))
     retenir = opinions_retenues()
+    from calendrier import dernier_coup_envoi
+    coup = dernier_coup_envoi()
     quota_bas = quota_typefully_bas()
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
@@ -1177,6 +1179,12 @@ def vers_typefully(con, couvertures, dossier_couv):
         if quota_bas and not nouvelle:  # la réserve du mois va aux nouvelles, au direct et aux conférences
             if maintenant() - datetime.fromisoformat(t["cree"]) > timedelta(hours=24):  # pas de vieilles opinions au retour du quota
                 ecarter(con, t["article_id"], "quota Typefully")
+            continue
+        # rédigée avant le coup d'envoi, retenue pendant le match : périmée, comme dans le plan (20 déc. : « 50 % de buts en plus
+        # hors du Bernabéu » sorti après le 0-3 de Riazor)
+        if not nouvelle and coup and datetime.fromisoformat(t["cree"]) < coup:
+            print(f"  Typefully : article {t['article_id']} écarté (opinion d'avant le match)")
+            ecarter(con, t["article_id"], "opinion d'avant le match")
             continue
         if not (est_officiel(t) or recap):  # « officiel » réservé au site du club : la presse passe en خبر au lieu d'être bloquée
             tweet = re.sub(r"^\s*✅\s*رسميًا\s*\|", "📰 خبر |", tweet)  # (arbitre désigné, Defensa Central, 1er déc.)

@@ -763,6 +763,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert corps["publish_at"] == "next-free-slot"  # file d'attente : publié seul au prochain créneau
     assert chemin == "drafts" and corps["draft_title"] == "جديد" and posts[0]["media_ids"] == ["article-2-0.jpg"] and len(posts) == 1
     assert dict(con.execute("SELECT article_id, typefully FROM posts").fetchall()) == {1: "avant", 2: "77"}
+    # opinion rédigée avant un coup d'envoi passé, encore en attente : écartée, jamais déposée (20 déc.)
+    con.execute("UPDATE posts SET typefully = NULL, date = '2026-12-20T17:02:15' WHERE article_id = 2")
+    _vrai_coup2, _cal_div.dernier_coup_envoi = _cal_div.dernier_coup_envoi, lambda utc=None: datetime(2026, 12, 20, 20)
+    try:
+        assert t.vers_typefully(con, {}, Path(tmp)) == 0 and len(appels) == 1
+    finally:
+        _cal_div.dernier_coup_envoi = _vrai_coup2
+    assert tuple(con.execute("SELECT typefully, statut FROM posts WHERE article_id = 2").fetchone()) == ("sans", "bloqué : opinion d'avant le match")
+    con.execute("UPDATE posts SET typefully = '77', statut = NULL, date = strftime('%Y-%m-%dT%H:%M:%S', 'now') WHERE article_id = 2")
     # photo de l'article refusée (pas une image, trop lourde, 403) : la couverture à la place
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def refuse(url, i):
