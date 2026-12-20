@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 182
+Dernier fait relu : 187
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -64,6 +64,8 @@ Dernier fait relu : 182
 - 2026-12-16 : Max Shulga est prêté par le Real Madrid à La Laguna Tenerife jusqu'à la fin de la saison 2026-2027 (communiqué officiel du 16 décembre 2026). Source : Real Madrid CF (site officiel).
 - 2026-12-16 : Huijsen souffre d'une entorse du ligament latéral externe du genou droit : absent à Ávila et à La Corogne, retour attendu contre Getafe en janvier (16 décembre 2026). Source : Cadena SER.
 - 2026-12-17 : Carlos Espí affiche le meilleur ratio de buts par minute de l'histoire du football espagnol : 6 buts en 182 minutes, selon Foot Mercato ; AS (Carlos Forjanes, 2026-12-19) confirme qu'il détient le meilleur ratio de buts de l'histoire du football espagnol (6 buts en 182 minutes, décembre 2026). Sources : Foot Mercato (Josué Cassé), AS (Carlos Forjanes).
+- 2026-12-20 : Mbappé a signé un doublé à Riazor contre le Deportivo le jour de ses 28 ans. Source : AS (Carlos Forjanes).
+- 2026-12-20 : Aurélien Tchouaméni a atteint 150 victoires avec le Real Madrid à Riazor contre le Deportivo (décembre 2026), en 212 matchs et 8 titres. Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -120,9 +122,10 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 | 9 déc. | LDC | Arsenal (ext.) | 4-2 | Mbappé (2), Diomande, Bellingham |
 | 13 déc. | Liga | Osasuna | 5-0 | Mbappé 21' (pén.), B. Silva, Güler, Vinícius 78', Espí |
 | 17 déc. | Coupe du Roi | Real Ávila (ext.) | 3-1 | Dumfries 5', Espí, Vinícius |
+| 20 déc. | Liga | Deportivo (ext.) | 3-0 | Mbappé (pén.), Mbappé 66', Bellingham |
 
 - Points douteux : les minutes varient de 1 à 2 min selon les sources (Real Sociedad : LaLiga suivi, un autre site donne 40', 60', 68', 80'). Elche 25' : crédité à Güler, mais le compte rendu officiel du Real le donne en c.s.c. du gardien Dituro. Málaga 26' : c.s.c. de Herrero provoqué par Bellingham, parfois attribué à Bellingham. Leipzig 52' : majorité pour Güler, une source dit Mbappé.
-- Buteurs toutes compétitions au 17 décembre (but d'Elche compté pour Güler) : Mbappé 23 (dont 15 en Liga), Bellingham 8, Güler 7, Espí 6, Diomande 5, Vinícius 5, Valverde 4, Rüdiger 3, B. Silva 2, Camavinga, Carreras, Dumfries, Endrick et Huijsen 1 chacun, plus 1 c.s.c. (Herrero).
+- Buteurs toutes compétitions au 20 décembre (but d'Elche compté pour Güler) : Mbappé 25 (dont 17 en Liga), Bellingham 9, Güler 7, Espí 6, Diomande 5, Vinícius 5, Valverde 4, Rüdiger 3, B. Silva 2, Camavinga, Carreras, Dumfries, Endrick et Huijsen 1 chacun, plus 1 c.s.c. (Herrero).
 - 2026-11-07, J12 : Valence 0-3 Real Madrid à Mestalla. Valverde (28e), Güler (36e), Mbappé (75e, 13e but en Liga) ; Gayà expulsé (79e). Source : Foot Mercato (Jordan Pardon).
 - 2026-11-07, J12 : Güler meilleure note du match (9,2 : 1 but, 1 passe décisive, 3 passes clés) ; tirs 19 contre 4 (11 cadrés contre 2). Source : WhoScored.
 - 2026-11-24 : avec le 5-1 contre le PSV, le Real a gagné ses 10 derniers matchs toutes compétitions (Villarreal, Roma, Séville, Leipzig, Barcelone, Racing, AEK, Valence, Celta, PSV), depuis la défaite contre l'Atlético le 20 septembre. Sources : résultats de cette page, confirmés par le calendrier FotMob (vérifié le 2026-11-22 pour les 9 premiers) ; Cadena SER (Jon Barco, Pedja Mijatovic) pour la dixième victoire.
@@ -140,6 +143,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-12-09 : Le Real Madrid a marqué 22 buts en six matches de phase de ligue de Ligue des champions, meilleur total de l'ère moderne de la compétition après six rencontres (décembre 2026). Source : AS (Mario de la Riva).
 - 2026-12-13 : Liga (16e journée), Real Madrid 5-0 Osasuna au Bernabéu. Mbappé ouvre le score sur penalty (21e), puis Bernardo Silva, Güler, Vinicius (4-0 à la 78e selon AS ; 77e selon La Galerna) et Espí marquent. Sources : El Español ; Defensa Central (Carlos Higueras Carrasco) pour la 16e journée ; Relevo (Joel Sierra) ; AS (Uxue M. de Zúñiga) pour l'ouverture du score de Mbappé sur penalty ; AS (Tomás Roncero) pour le 4-0 de Vinicius à la 78e ; La Galerna pour la 77e ; AS (Mario de la Riva) pour le score.
 - 2026-12-17 : Coupe du Roi, Real Ávila 1-3 Real Madrid à l'extérieur. Dumfries ouvre le score à la 5e minute, Espí et Vinícius marquent aussi (Vinícius signe le troisième but) ; le Real Madrid se qualifie pour les huitièmes de finale. Sources : El Español (victoire à l'extérieur, qualification, but de Dumfries à la 5e) ; Marca (JUAN IGNACIO GARCÍA-OCHOA) pour les buteurs Dumfries, Espí et Vinícius ; AS (Mario de la Riva) ; ge.globo pour le troisième but de Vinícius.
+- 2026-12-20 : Liga (17e journée), Deportivo La Corogne 0-3 Real Madrid à Riazor. Mbappé (2, dont un penalty, puis un but à la 66e) et Bellingham marquent ; le Real reste à 8 points du Barça. Sources : El Español ; AS (Luis Nieto) pour la 17e journée, le penalty et le but de Mbappé à la 66e ; Cadena SER pour les 8 points d'avance du Barça.
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
