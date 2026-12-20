@@ -454,7 +454,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T06','sonnet',7,125707,13064);
 INSERT INTO "appels_claude" VALUES('2026-12-20T07','sonnet',2,37883,8893);
 INSERT INTO "appels_claude" VALUES('2026-12-20T08','sonnet',3,52189,4028);
 INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',6,101035,11697);
-INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',3,52546,941);
+INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',5,90878,1650);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -515,8 +515,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',21,42,189624,120388,6209,5.62688400000000088e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',11,22,104254,148071,50179,1.10454339999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',22,44,202152,123057,6439,5.76921200000000133e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',12,24,117039,158417,50658,1.15199989999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21386,6 +21386,7 @@ INSERT INTO "decisions" VALUES(2674,'2026-12-20T09:30:51','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2675,'2026-12-20T09:41:00','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/20/deportivo-real-madrid-incomoda-nueva-realidad-vinicius.html','Marca','Deportivo - Real Madrid: La incómoda nueva realidad de Vinicius','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'rendement de vinicius','11022',0);
 INSERT INTO "decisions" VALUES(2676,'2026-12-20T10:10:49','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/grave-lesion-mario-gila-puede-condicionar-operacion-endrick-entre-real-madrid-milan_348262_102.html','Defensa Central','La grave lesión de Mario Gila puede condicionar la operación de Endrick entre el Real Madrid y el Milan','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : offre du Milan pour Endrick déjà publiée ; seul fait nouveau : la blessure de Gila, joueur d''un autre club, dont l''effet','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2677,'2026-12-20T10:46:03','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/20/cafu-se-pronuncia-sobre-el-futuro-de-endrick-en-el-real-madrid-si-yo-tuviera-una-opcion-tan-buena-como-el-milan-cadena-ser/','Cadena SER','Cafú se pronuncia sobre el futuro de Endrick en el Real Madrid: "Si yo tuviera una opción tan buena como el Milan..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2678,'2026-12-20T10:50:58','PRE_MATCH_24H','https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','AS','Recreativo de Huelva: 20 años de una tragedia y una hazaña inolvidables','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : anniversaire historique centré sur le Recreativo de Huelva (autre club), match de 2006 sans actualité pour le Real Madri','garde',2,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56265,6 +56266,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T09:41:00',0.19,1797761400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:10:49',0.0,1797779400,0.16,1798293600,0.0146668);
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:10:56',0.0,1797779400,0.16,1798293600,0.0921058);
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:46:03',0.01,1797779400,0.16,1798293600,1.25247999999999991e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-20T10:50:58',0.01,1797779400,0.16,1798293600,0.0142328);
+INSERT INTO "quota_claude" VALUES('2026-12-20T10:51:07',0.01,1797779400,0.16,1798293600,0.0474565);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56272,9 +56275,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-15T17:06:55','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-19T11:46:28','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/arrasate-vamos-con-ilusion-y-queremos-trasladarlo-f202612-n/','2026-12-13T07:25:36',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-acecha-el-record-de-guardiola-f202612-n/','2026-12-13T09:25:42',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-nuevo-reto-de-mbappe-es-raphinha-f202612-n/','2026-12-13T10:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/que-nunca-falte-la-ilusion-f202612-n/','2026-12-13T11:01:27',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T15:01:12',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','2026-12-13T15:10:47',1);
@@ -56310,6 +56310,7 @@ INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-20
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/endrick-no-podra-con-el-madrid-f202612-n/','2026-12-20T05:00:55',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/amatucci-bellingham-lo-tiene-todo-es-de-los-jugadores-mas-completos-del-mundo-f202612-n/','2026-12-20T06:30:52',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/cafu-a-endrick-si-hubiera-un-club-como-el-milan-f202612-n/','2026-12-20T06:40:41',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','2026-12-20T10:50:59',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -61300,4 +61301,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/lonnie-walker-me
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/deportivo-real-madrid-incomoda-nueva-realidad-vinicius.html','Deportivo - Real Madrid: La incómoda nueva realidad de Vinicius','2026-12-20T09:41:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/grave-lesion-mario-gila-puede-condicionar-operacion-endrick-entre-real-madrid-milan_348262_102.html','La grave lesión de Mario Gila puede condicionar la operación de Endrick entre el Real Madrid y el Milan','2026-12-20T10:10:56');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/cafu-se-pronuncia-sobre-el-futuro-de-endrick-en-el-real-madrid-si-yo-tuviera-una-opcion-tan-buena-como-el-milan-cadena-ser/','Cafú se pronuncia sobre el futuro de Endrick en el Real Madrid: "Si yo tuviera una opción tan buena como el Milan..."','2026-12-20T10:46:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','Recreativo de Huelva: 20 años de una tragedia y una hazaña inolvidables','2026-12-20T10:51:07');
 COMMIT;
