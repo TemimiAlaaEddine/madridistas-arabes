@@ -23243,6 +23243,7 @@ INSERT INTO "liens_x" VALUES('12822732','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12823395','https://x.com/ElMadridistAlaa/status/2134556915409822076','2026-12-20T07:50:01.887Z');
 INSERT INTO "liens_x" VALUES('12824620','https://x.com/ElMadridistAlaa/status/2134575790268518759','2026-12-20T09:05:01.946Z');
 INSERT INTO "liens_x" VALUES('12825229','https://x.com/ElMadridistAlaa/status/2134587114184659249','2026-12-20T09:50:01.705Z');
+INSERT INTO "liens_x" VALUES('12826333','https://x.com/ElMadridistAlaa/status/2134605991308345620','2026-12-20T11:05:02.386Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 CREATE TABLE page_facebook (article_id INTEGER PRIMARY KEY, date TEXT, post TEXT);
@@ -56482,7 +56483,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:10:41');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-20T08:05:39');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-20T11:05:39');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
