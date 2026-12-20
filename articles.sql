@@ -454,7 +454,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T06','sonnet',7,125707,13064);
 INSERT INTO "appels_claude" VALUES('2026-12-20T07','sonnet',2,37883,8893);
 INSERT INTO "appels_claude" VALUES('2026-12-20T08','sonnet',3,52189,4028);
 INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',6,101035,11697);
-INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',2,37384,867);
+INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',3,52546,941);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -515,7 +515,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',20,40,177096,117756,6135,5.50163600000000085e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',21,42,189624,120388,6209,5.62688400000000088e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',11,22,104254,148071,50179,1.10454339999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21385,6 +21385,7 @@ INSERT INTO "decisions" VALUES(2673,'2026-12-20T09:25:45','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2674,'2026-12-20T09:30:51','PRE_MATCH_24H','https://defensacentral.com/baloncesto/lonnie-walker-mejora-nick-smith-esta-temporada-161-valoracion-frente-49_348260_102.html','Defensa Central','Lonnie Walker mejora a Nick Smith esta temporada: 16,1 de valoración frente a 4,9',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2675,'2026-12-20T09:41:00','PRE_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/20/deportivo-real-madrid-incomoda-nueva-realidad-vinicius.html','Marca','Deportivo - Real Madrid: La incómoda nueva realidad de Vinicius','opinion',1,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'rendement de vinicius','11022',0);
 INSERT INTO "decisions" VALUES(2676,'2026-12-20T10:10:49','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/grave-lesion-mario-gila-puede-condicionar-operacion-endrick-entre-real-madrid-milan_348262_102.html','Defensa Central','La grave lesión de Mario Gila puede condicionar la operación de Endrick entre el Real Madrid y el Milan','info',1,1,1,0,0,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : offre du Milan pour Endrick déjà publiée ; seul fait nouveau : la blessure de Gila, joueur d''un autre club, dont l''effet','garde',3,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2677,'2026-12-20T10:46:03','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/20/cafu-se-pronuncia-sobre-el-futuro-de-endrick-en-el-real-madrid-si-yo-tuviera-una-opcion-tan-buena-como-el-milan-cadena-ser/','Cadena SER','Cafú se pronuncia sobre el futuro de Endrick en el Real Madrid: "Si yo tuviera una opción tan buena como el Milan..."',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56263,6 +56264,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T09:30:51',0.19,1797761400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T09:41:00',0.19,1797761400,0.16,1798293600,1.65407999999999978e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:10:49',0.0,1797779400,0.16,1798293600,0.0146668);
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:10:56',0.0,1797779400,0.16,1798293600,0.0921058);
+INSERT INTO "quota_claude" VALUES('2026-12-20T10:46:03',0.01,1797779400,0.16,1798293600,1.25247999999999991e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61297,4 +61299,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/tiene-el-barca-encarrila
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/lonnie-walker-mejora-nick-smith-esta-temporada-161-valoracion-frente-49_348260_102.html','Lonnie Walker mejora a Nick Smith esta temporada: 16,1 de valoración frente a 4,9','2026-12-20T09:30:51');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/deportivo-real-madrid-incomoda-nueva-realidad-vinicius.html','Deportivo - Real Madrid: La incómoda nueva realidad de Vinicius','2026-12-20T09:41:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/grave-lesion-mario-gila-puede-condicionar-operacion-endrick-entre-real-madrid-milan_348262_102.html','La grave lesión de Mario Gila puede condicionar la operación de Endrick entre el Real Madrid y el Milan','2026-12-20T10:10:56');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/cafu-se-pronuncia-sobre-el-futuro-de-endrick-en-el-real-madrid-si-yo-tuviera-una-opcion-tan-buena-como-el-milan-cadena-ser/','Cafú se pronuncia sobre el futuro de Endrick en el Real Madrid: "Si yo tuviera una opción tan buena como el Milan..."','2026-12-20T10:46:03');
 COMMIT;
