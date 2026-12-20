@@ -463,6 +463,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',8,150438,17339);
 INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',5,79672,1056);
 INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',6,117361,12691);
 INSERT INTO "appels_claude" VALUES('2026-12-20T18','sonnet',5,74431,3042);
+INSERT INTO "appels_claude" VALUES('2026-12-20T19','sonnet',2,39150,519);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -523,8 +524,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',50,100,552936,214036,12620,1.0378376);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',23,46,221293,318752,106003,2.3572592999999995e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',51,102,565464,217693,12956,1.0570824);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',24,48,234078,328928,106186,2.40107579999999964e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21511,6 +21512,7 @@ INSERT INTO "decisions" VALUES(2712,'2026-12-20T18:01:27','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2713,'2026-12-20T18:10:49','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/konate-domina-por-arriba-ofrece-seguridad-con-balon-gana-70-sus-duelos-aereos-completa-85-sus-pases_348285_102.html','Defensa Central','Konaté domina por arriba y ofrece seguridad con balón: gana el 70% de sus duelos aéreos y completa el 85% de sus pases','opinion',1,1,1,1,1,3,'PUBLISH','opinion notée 4/10','garde',4,'absence huijsen riazor','12010',0);
 INSERT INTO "decisions" VALUES(2714,'2026-12-20T18:50:49','PRE_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-ante-el-deportivo-20-12-2026','Real Madrid CF (site officiel)','Once inicial del Real Madrid ante el Deportivo','info',2,1,3,3,1,1,'PUBLISH','site du club','garde',6,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2715,'2026-12-20T18:50:49','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/oficial-mourinho-sale-con-camavinga-diomande-rudiger-inicio-en-riazor_348286_102.html','Defensa Central','Oficial: Mourinho sale con Camavinga, Diomande y Rüdiger de inicio en Riazor',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2716,'2026-12-20T19:01:00','PRE_MATCH_24H','https://as.com/futbol/polemica-analisis-y-reacciones-del-deportivo-real-madrid-de-laliga-ea-sports-f202612-d/','AS','Polémica, análisis y reacciones del Deportivo - Real Madrid de LaLiga EA Sports','info',1,1,2,2,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : direct de match (réactions et polémiques pendant la rencontre) ; la composition est déjà publiée','garde',5,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56653,6 +56655,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T18:10:49',0.04,1797798000,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T18:50:49',0.04,1797798000,0.17,1798293600,0.0185448);
 INSERT INTO "quota_claude" VALUES('2026-12-20T18:51:04',0.05,1797798000,0.17,1798293600,0.1088138);
 INSERT INTO "quota_claude" VALUES('2026-12-20T18:51:25',0.05,1797798000,0.17,1798293600,0.0108778);
+INSERT INTO "quota_claude" VALUES('2026-12-20T19:01:00',0.05,1797798000,0.17,1798293600,0.0192448);
+INSERT INTO "quota_claude" VALUES('2026-12-20T19:01:06',0.06,1797798000,0.17,1798293600,4.38164999999999943e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56660,9 +56664,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-15T17:06:55','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-19T11:46:28','nouvelle','Invalid post: Image could not be read from its URL.');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/opinion/mbappe-tan-tecnico-como-rapido-f202612-n/','2026-12-13T15:01:12',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/videos/top-de-astv/sale-a-la-luz-esto-de-cucurella-ante-el-arsenal-el-madridismo-loco-con-su-gesto-f202612-v/','2026-12-13T15:10:47',1);
-INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Article/Devenu-moins-indispensable-au-real-madrid-et-pousse-au-depart-par-ses-proches-vinicius-pourrait-il-bientot-etre-transfere/1750681#at_medium=RSS_feeds','2026-12-13T17:20:51',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/sin-florentino-tres-anos-despues-f202612-n/','2026-12-13T20:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/porteria-a-cero-la-mision-casi-imposible-del-depor-ante-el-real-madrid-f202612-n/','2026-12-18T09:55:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/copa_del_rey/las-razones-de-mou-para-cerrar-la-puerta-a-endrick-f202612-n/','2026-12-18T10:05:51',1);
@@ -56698,6 +56699,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/recreativo-de-huelva-20
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/tiene-el-barca-encarrilada-ya-laliga-f202612-n/','2026-12-20T11:01:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-vuelve-al-plan-a-f202612-n/','2026-12-20T12:01:04',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/es-un-detalle-para-quitarse-el-sombrero-con-el-lo-que-hizo-vinicius-nada-mas-aterrizar-en-a-coruna-f202612-v/','2026-12-20T12:20:45',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/polemica-analisis-y-reacciones-del-deportivo-real-madrid-de-laliga-ea-sports-f202612-d/','2026-12-20T19:01:02',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -61727,4 +61729,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/leo-ro
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/konate-domina-por-arriba-ofrece-seguridad-con-balon-gana-70-sus-duelos-aereos-completa-85-sus-pases_348285_102.html','Konaté domina por arriba y ofrece seguridad con balón: gana el 70% de sus duelos aéreos y completa el 85% de sus pases','2026-12-20T18:10:49');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-mourinho-sale-con-camavinga-diomande-rudiger-inicio-en-riazor_348286_102.html','Oficial: Mourinho sale con Camavinga, Diomande y Rüdiger de inicio en Riazor','2026-12-20T18:50:49');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/once-inicial-del-real-madrid-ante-el-deportivo-20-12-2026','Once inicial del Real Madrid ante el Deportivo','2026-12-20T18:51:04');
+INSERT INTO "vus" VALUES('https://as.com/futbol/polemica-analisis-y-reacciones-del-deportivo-real-madrid-de-laliga-ea-sports-f202612-d/','Polémica, análisis y reacciones del Deportivo - Real Madrid de LaLiga EA Sports','2026-12-20T19:01:06');
 COMMIT;
