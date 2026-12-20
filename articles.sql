@@ -21867,6 +21867,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-20T07:46:06');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T09:02:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T09:45:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T11:02:02');
+INSERT INTO "heures_opinions" VALUES('2026-12-20T11:45:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -55325,7 +55326,7 @@ INSERT INTO "posts" VALUES(1866,'🧠 قراءة | لا غالرنا | هل يص
 
 لكن في مركزه الأصلي، الظهير الأيمن، يتقدم عليه فالفيردي ودمفريز، وهذا الأخير ثانٍ في الترتيب حاليًا. ولغته الجسدية توحي بنوع من اللامبالاة، ليس تجاه الوسط وحده بل تجاه أشياء كثيرة.
 
-وينتهي المقال بدعوته إلى النظر إلى هذا الدور بروح أكثر إيجابية، وبأنه «إن لم ينجح مورينيو، فلن ينجح أحد».',NULL,'a_envoyer','2026-12-20T11:02:02',NULL,NULL);
+وينتهي المقال بدعوته إلى النظر إلى هذا الدور بروح أكثر إيجابية، وبأنه «إن لم ينجح مورينيو، فلن ينجح أحد».',NULL,'file','2026-12-20T11:02:02','12827265','2026-12-20T11:45:49');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
