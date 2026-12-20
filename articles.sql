@@ -460,7 +460,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T12','sonnet',7,128797,6141);
 INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',4,72235,13343);
 INSERT INTO "appels_claude" VALUES('2026-12-20T14','sonnet',1,15649,347);
 INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',8,150438,17339);
-INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',3,47763,826);
+INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',4,63726,942);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -521,7 +521,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',41,82,440184,182052,10060,8.72990400000000166e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',42,84,452712,185485,10176,8.89139200000000129e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',20,40,207192,257094,92672,1.97589519999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21479,6 +21479,7 @@ INSERT INTO "decisions" VALUES(2702,'2026-12-20T15:50:49','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2703,'2026-12-20T16:01:06','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/madrid-gana-100-sus-partidos-con-mbappe-diomande-bellingham-en-once-714-sin-tridente-titular_348279_102.html','Defensa Central','El Madrid gana el 100% de sus partidos con Mbappé, Diomande y Bellingham en el once y el 71,4% sin el tridente titular','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rendement de vinicius','12111',0);
 INSERT INTO "decisions" VALUES(2704,'2026-12-20T16:10:44','PRE_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-encaja-368-menos-goles-por-partido-con-carreras-titular-con-cucurella_348280_102.html','Defensa Central','El Real Madrid encaja un 36,8% menos de goles por partido con Carreras de titular que con Cucurella','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'latéral gauche carreras cucurella','12211',0);
 INSERT INTO "decisions" VALUES(2705,'2026-12-20T16:20:52','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/real-madrid-encaja-368-menos-goles-por-partido-con-carreras-titular-con-cucurella_348281_102.html','Defensa Central','El Real Madrid encaja un 36,8% menos de goles por partido con Carreras de titular que con Cucurella','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'latéral gauche carreras cucurella','12111',0);
+INSERT INTO "decisions" VALUES(2706,'2026-12-20T16:30:55','PRE_MATCH_24H','https://www.footmercato.net/a38643482362080329-gonzalo-garcia-le-flop-a-40-millions-que-fulham-navait-pas-vu-venir','Foot Mercato','Gonzalo García, le flop à 40 millions que Fulham n’avait pas vu venir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56538,6 +56539,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T15:50:49',0.01,1797798000,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T16:01:06',0.01,1797798000,0.17,1798293600,0.0187708);
 INSERT INTO "quota_claude" VALUES('2026-12-20T16:10:44',0.01,1797798000,0.17,1798293600,1.58507999999999982e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T16:20:52',0.01,1797798000,0.17,1798293600,0.0181008);
+INSERT INTO "quota_claude" VALUES('2026-12-20T16:30:55',0.01,1797798000,0.17,1798293600,1.61487999999999978e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61601,4 +61603,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-ha-marcad
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-gana-100-sus-partidos-con-mbappe-diomande-bellingham-en-once-714-sin-tridente-titular_348279_102.html','El Madrid gana el 100% de sus partidos con Mbappé, Diomande y Bellingham en el once y el 71,4% sin el tridente titular','2026-12-20T16:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-encaja-368-menos-goles-por-partido-con-carreras-titular-con-cucurella_348280_102.html','El Real Madrid encaja un 36,8% menos de goles por partido con Carreras de titular que con Cucurella','2026-12-20T16:10:44');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-encaja-368-menos-goles-por-partido-con-carreras-titular-con-cucurella_348281_102.html','El Real Madrid encaja un 36,8% menos de goles por partido con Carreras de titular que con Cucurella','2026-12-20T16:20:52');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a38643482362080329-gonzalo-garcia-le-flop-a-40-millions-que-fulham-navait-pas-vu-venir','Gonzalo García, le flop à 40 millions que Fulham n’avait pas vu venir','2026-12-20T16:30:55');
 COMMIT;
