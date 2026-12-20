@@ -467,7 +467,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T19','sonnet',4,71962,1066);
 INSERT INTO "appels_claude" VALUES('2026-12-20T20','sonnet',3,50301,142);
 INSERT INTO "appels_claude" VALUES('2026-12-20T21','sonnet',4,74434,4412);
 INSERT INTO "appels_claude" VALUES('2026-12-20T22','sonnet',13,272866,49387);
-INSERT INTO "appels_claude" VALUES('2026-12-20T23','sonnet',12,207582,28266);
+INSERT INTO "appels_claude" VALUES('2026-12-20T23','sonnet',13,225008,28426);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -528,7 +528,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',70,140,803496,302002,22307,1.51170760000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',71,142,816024,306898,22467,1.5341484000000003e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',35,70,362586,475759,172411,3.66354459999999937e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
@@ -21715,6 +21715,7 @@ INSERT INTO "decisions" VALUES(2774,'2026-12-20T23:31:03','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2775,'2026-12-20T23:31:03','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugador-1-post-deportivo-real-madrid-j17-liga-20-12-2026','Real Madrid CF (site officiel)','Courtois: “Defendimos bien y hemos hecho un buen partido"','info',1,1,1,1,1,1,'PUBLISH','site du club','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2776,'2026-12-20T23:31:03','POST_MATCH_24H','https://www.lequipe.fr/Football/Article/-la-tu-as-vu-l-amour-du-foot-pas-le-cote-business-endoume-la-folie-pure/1752408#at_medium=RSS_feeds','L''Equipe','« Là, tu as vu l''amour du foot, pas le côté business » : Endoume, la folie pure',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2777,'2026-12-20T23:31:03','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/20/mourinho-denuncia-una-mano-negra-en-las-derrotas-del-real-madrid-ante-betis-y-atletico-son-errores-decisivos-en-esos-partidos-cadena-ser/','Cadena SER','Mourinho denuncia "una mano negra" en las derrotas del Real Madrid ante Betis y Atlético: "Son errores decisivos en esos partidos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2778,'2026-12-20T23:40:45','POST_MATCH_24H','https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club','The Guardian','European football: Kylian Mbappé scores twice, loanee scores penalty at parent club',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57110,6 +57111,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T23:22:03',0.31,1797817200,0.2,1798
 INSERT INTO "quota_claude" VALUES('2026-12-20T23:31:03',0.32,1797817200,0.2,1798293600,0.0251228);
 INSERT INTO "quota_claude" VALUES('2026-12-20T23:31:47',0.32,1797817200,0.2,1798293600,1.1032249999999999e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-20T23:32:27',0.33,1797817200,0.2,1798293600,0.0272619);
+INSERT INTO "quota_claude" VALUES('2026-12-20T23:40:45',0.33,1797817200,0.2,1798293600,0.0224408);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62248,4 +62250,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/-la-tu-as-vu-l
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/mourinho-denuncia-una-mano-negra-en-las-derrotas-del-real-madrid-ante-betis-y-atletico-son-errores-decisivos-en-esos-partidos-cadena-ser/','Mourinho denuncia "una mano negra" en las derrotas del Real Madrid ante Betis y Atlético: "Son errores decisivos en esos partidos"','2026-12-20T23:31:03');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-valverde-post-deportivo-real-madrid-j17-liga-20-12-2026','Valverde: “Lo importante era marcar el primer gol para mantener la ventaja”','2026-12-20T23:31:47');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugador-1-post-deportivo-real-madrid-j17-liga-20-12-2026','Courtois: “Defendimos bien y hemos hecho un buen partido"','2026-12-20T23:31:47');
+INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club','European football: Kylian Mbappé scores twice, loanee scores penalty at parent club','2026-12-20T23:40:45');
 COMMIT;
