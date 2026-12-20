@@ -453,7 +453,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T05','sonnet',9,72117,7437);
 INSERT INTO "appels_claude" VALUES('2026-12-20T06','sonnet',7,125707,13064);
 INSERT INTO "appels_claude" VALUES('2026-12-20T07','sonnet',2,37883,8893);
 INSERT INTO "appels_claude" VALUES('2026-12-20T08','sonnet',3,52189,4028);
-INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',4,70756,11105);
+INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',5,85899,11211);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -514,7 +514,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',17,34,139512,109927,5246,5.06187200000000059e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',18,36,152040,112540,5352,5.18956000000000083e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',10,20,103596,126487,49609,1.0124376);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21380,6 +21380,7 @@ INSERT INTO "decisions" VALUES(2670,'2026-12-20T08:56:00','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2671,'2026-12-20T09:00:59','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/tomas-araujo-se-anticipa-menos-pero-mete-mas-pie-huijsen-supera-konate-rudiger-militao_348250_102.html','Defensa Central','Tomás Araujo se anticipa menos pero mete más el pie que Huijsen y supera a Konaté, Rüdiger y Militao','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'absence huijsen riazor','12110',0);
 INSERT INTO "decisions" VALUES(2672,'2026-12-20T09:15:41','PRE_MATCH_24H','https://www.lagalerna.com/trent-centrocampista/','La Galerna','¿Trent, centrocampista?','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'latéral droit valverde dumfries','11211',0);
 INSERT INTO "decisions" VALUES(2673,'2026-12-20T09:25:45','PRE_MATCH_24H','https://as.com/futbol/primera/tiene-el-barca-encarrilada-ya-laliga-f202612-n/','AS','¿Tiene el Barça encarrilada ya LaLiga?','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'course au titre','11121',0);
+INSERT INTO "decisions" VALUES(2674,'2026-12-20T09:30:51','PRE_MATCH_24H','https://defensacentral.com/baloncesto/lonnie-walker-mejora-nick-smith-esta-temporada-161-valoracion-frente-49_348260_102.html','Defensa Central','Lonnie Walker mejora a Nick Smith esta temporada: 16,1 de valoración frente a 4,9',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56252,6 +56253,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T09:00:59',0.18,1797761400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T09:02:10',0.18,1797761400,0.16,1798293600,1.52046500000000028e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-20T09:15:41',0.19,1797761400,0.16,1798293600,0.0151548);
 INSERT INTO "quota_claude" VALUES('2026-12-20T09:25:45',0.19,1797761400,0.16,1798293600,0.0150908);
+INSERT INTO "quota_claude" VALUES('2026-12-20T09:30:51',0.19,1797761400,0.16,1798293600,0.0127688);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61283,4 +61285,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/superalberola/','Superalbero
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/tomas-araujo-se-anticipa-menos-pero-mete-mas-pie-huijsen-supera-konate-rudiger-militao_348250_102.html','Tomás Araujo se anticipa menos pero mete más el pie que Huijsen y supera a Konaté, Rüdiger y Militao','2026-12-20T09:00:59');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/trent-centrocampista/','¿Trent, centrocampista?','2026-12-20T09:15:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/tiene-el-barca-encarrilada-ya-laliga-f202612-n/','¿Tiene el Barça encarrilada ya LaLiga?','2026-12-20T09:25:45');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/lonnie-walker-mejora-nick-smith-esta-temporada-161-valoracion-frente-49_348260_102.html','Lonnie Walker mejora a Nick Smith esta temporada: 16,1 de valoración frente a 4,9','2026-12-20T09:30:51');
 COMMIT;
