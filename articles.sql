@@ -455,7 +455,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T07','sonnet',2,37883,8893);
 INSERT INTO "appels_claude" VALUES('2026-12-20T08','sonnet',3,52189,4028);
 INSERT INTO "appels_claude" VALUES('2026-12-20T09','sonnet',6,101035,11697);
 INSERT INTO "appels_claude" VALUES('2026-12-20T10','sonnet',6,106013,1654);
-INSERT INTO "appels_claude" VALUES('2026-12-20T11','sonnet',2,40513,7631);
+INSERT INTO "appels_claude" VALUES('2026-12-20T11','sonnet',3,55894,7635);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -516,7 +516,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',24,48,227208,128262,6811,6.03974800000000144e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',25,50,239736,131113,6815,6.16675600000000101e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',13,26,129824,171013,57921,1.27629639999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
@@ -21397,6 +21397,8 @@ INSERT INTO "decisions" VALUES(2677,'2026-12-20T10:46:03','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2678,'2026-12-20T10:50:58','PRE_MATCH_24H','https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','AS','Recreativo de Huelva: 20 años de una tragedia y una hazaña inolvidables','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : anniversaire historique centré sur le Recreativo de Huelva (autre club), match de 2006 sans actualité pour le Real Madri','garde',2,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2679,'2026-12-20T10:55:45','PRE_MATCH_24H','https://cadenaser.com/andalucia/2026/12/20/el-unicaja-destroza-al-joventut-con-un-festival-de-triples-115-98-ser-malaga/','Cadena SER','El Unicaja destroza al Joventut con un festival de triples (115-98)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2680,'2026-12-20T11:01:04','PRE_MATCH_24H','https://defensacentral.com/actualidad/szoboszlai-crea-cuatro-veces-mas-ocasiones-camavinga-pero-frances-domina-duelos-recuperaciones_348256_102.html','Defensa Central','Szoboszlai crea cuatro veces más ocasiones que Camavinga, pero el francés domina los duelos y las recuperaciones','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'camavinga ou tchouaméni','12111',0);
+INSERT INTO "decisions" VALUES(2681,'2026-12-20T11:10:36','PRE_MATCH_24H','https://www.managingmadrid.com/116911/deportivo-la-coruna-vs-real-madrid-2026-la-liga-lineups','Managing Madrid','Deportivo La Coruña vs Real Madrid, 2026 La Liga: Predicted lineups',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2682,'2026-12-20T11:10:36','PRE_MATCH_24H','https://elpais.com/deportes/baloncesto/2026-12-20/scariolo-regresa-a-la-elite-europea-con-el-hapoel-tel-aviv.html','El País','Scariolo regresa a la élite europea con el Hapoel Tel Aviv',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56319,6 +56321,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T10:51:07',0.01,1797779400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T10:55:45',0.01,1797779400,0.16,1798293600,1.17168000000000011e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T11:01:04',0.01,1797779400,0.16,1798293600,0.0153368);
 INSERT INTO "quota_claude" VALUES('2026-12-20T11:02:02',0.02,1797779400,0.16,1798293600,0.1242965);
+INSERT INTO "quota_claude" VALUES('2026-12-20T11:10:36',0.03,1797779400,0.16,1798293600,0.0127008);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61356,4 +61359,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/cafu-se-pron
 INSERT INTO "vus" VALUES('https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','Recreativo de Huelva: 20 años de una tragedia y una hazaña inolvidables','2026-12-20T10:51:07');
 INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/20/el-unicaja-destroza-al-joventut-con-un-festival-de-triples-115-98-ser-malaga/','El Unicaja destroza al Joventut con un festival de triples (115-98)','2026-12-20T10:55:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/szoboszlai-crea-cuatro-veces-mas-ocasiones-camavinga-pero-frances-domina-duelos-recuperaciones_348256_102.html','Szoboszlai crea cuatro veces más ocasiones que Camavinga, pero el francés domina los duelos y las recuperaciones','2026-12-20T11:01:04');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116911/deportivo-la-coruna-vs-real-madrid-2026-la-liga-lineups','Deportivo La Coruña vs Real Madrid, 2026 La Liga: Predicted lineups','2026-12-20T11:10:36');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/baloncesto/2026-12-20/scariolo-regresa-a-la-elite-europea-con-el-hapoel-tel-aviv.html','Scariolo regresa a la élite europea con el Hapoel Tel Aviv','2026-12-20T11:10:36');
 COMMIT;
