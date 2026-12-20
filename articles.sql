@@ -447,6 +447,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-19T21','sonnet',1,27195,8741);
 INSERT INTO "appels_claude" VALUES('2026-12-19T22','sonnet',5,109595,1059);
 INSERT INTO "appels_claude" VALUES('2026-12-19T23','sonnet',7,102118,7112);
 INSERT INTO "appels_claude" VALUES('2026-12-20T00','sonnet',6,102113,9367);
+INSERT INTO "appels_claude" VALUES('2026-12-20T01','sonnet',2,36718,681);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -507,8 +508,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',4,8,24876,32444,1127,0.1435496);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',2,4,25570,19211,8240,0.161809);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',5,10,31095,40644,1421,0.1799155);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',3,6,38355,28721,8627,0.2050015);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21304,6 +21305,7 @@ INSERT INTO "decisions" VALUES(2653,'2026-12-20T00:11:06','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2654,'2026-12-20T00:30:51','PRE_MATCH_24H','https://as.com/opinion/mourinho-impone-su-criterio-f202612-n/','AS','Mourinho impone su criterio','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 6/10','garde',6,'caso endrick','20121',0);
 INSERT INTO "decisions" VALUES(2655,'2026-12-20T00:30:51','PRE_MATCH_24H','https://as.com/opinion/endrick-no-podra-con-el-madrid-f202612-n/','AS','Endrick no podrá con el Madrid','opinion',2,1,3,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'caso endrick','21122',0);
 INSERT INTO "decisions" VALUES(2656,'2026-12-20T00:40:48','PRE_MATCH_24H','https://cadenaser.com/nacional/2026/12/20/la-resignacion-de-roncero-con-el-paso-de-las-jornadas-el-madrid-no-puede-ganar-la-liga-la-puede-perder-el-barca-cadena-ser/','Cadena SER','La resignación de Roncero con el paso de las jornadas: "El Madrid no puede ganar la Liga, la puede perder el Barça"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','21122',0);
+INSERT INTO "decisions" VALUES(2657,'2026-12-20T01:10:48','PRE_MATCH_24H','https://www.elespanol.com/deportes/futbol/20261220/pena-agente-pulso-endrick-madrid-brasileno-mueve-hilos-lleva-vinicius-diomande/1003744501111_0.html','El Español','Pena, el agente tras el pulso de Endrick al Madrid: el brasileño que mueve los hilos y también lleva a Vinicius y Diomande','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : déjà publié : portrait de Fred Pena et récit du conflit Endrick-Mourinho, sans fait nouveau','garde',3,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -55973,6 +55975,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T00:11:06',0.0,1797743400,0.13,1798
 INSERT INTO "quota_claude" VALUES('2026-12-20T00:11:28',0.0,1797743400,0.13,1798293600,0.0640145);
 INSERT INTO "quota_claude" VALUES('2026-12-20T00:30:51',0.01,1797743400,0.13,1798293600,3.74039000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-20T00:40:48',0.01,1797743400,0.13,1798293600,0.0341419);
+INSERT INTO "quota_claude" VALUES('2026-12-20T01:10:48',0.01,1797743400,0.13,1798293600,0.0363659);
+INSERT INTO "quota_claude" VALUES('2026-12-20T01:10:52',0.02,1797743400,0.13,1798293600,4.31924999999999947e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60982,4 +60986,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://as.com/opinion/mourinho-impone-su-criterio-f202612-n/','Mourinho impone su criterio','2026-12-20T00:30:51');
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-no-podra-con-el-madrid-f202612-n/','Endrick no podrá con el Madrid','2026-12-20T00:30:51');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/20/la-resignacion-de-roncero-con-el-paso-de-las-jornadas-el-madrid-no-puede-ganar-la-liga-la-puede-perder-el-barca-cadena-ser/','La resignación de Roncero con el paso de las jornadas: "El Madrid no puede ganar la Liga, la puede perder el Barça"','2026-12-20T00:40:48');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261220/pena-agente-pulso-endrick-madrid-brasileno-mueve-hilos-lleva-vinicius-diomande/1003744501111_0.html','Pena, el agente tras el pulso de Endrick al Madrid: el brasileño que mueve los hilos y también lleva a Vinicius y Diomande','2026-12-20T01:10:52');
 COMMIT;
