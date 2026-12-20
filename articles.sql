@@ -21972,6 +21972,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-20T11:45:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T13:02:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T15:02:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T17:02:16');
+INSERT INTO "heures_opinions" VALUES('2026-12-20T17:45:56');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -55585,7 +55586,7 @@ INSERT INTO "posts" VALUES(1876,'🔥 نقاش | لا غالرنا | هل ريا
 
 أما في برنابيو فقد عانق خصومًا وشرب معهم قهوةً بعد إقصاء من أبطال أوروبا.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-20T17:02:15',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-20T17:02:15','12834886','2026-12-20T17:46:13');
 INSERT INTO "posts" VALUES(1877,'🧠 قراءة | نانو أنطون - ديفينسا سنترال | ريال مدريد يستقبل أهدافًا خارج برنابيو أكثر بنحو 50%
 
 عشرة انتصارات في 11 مباراة على أرضه، وعشرة في 13 مباراة خارجها.
