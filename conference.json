@@ -2241,5 +2241,17 @@
   "relais": [],
   "tweet_fin": true,
   "fin": "2026-12-19T09:29:27"
+ },
+ {
+  "conference": "apres-2026-12-20-Deportivo de A Coruña vs Real Madrid",
+  "phase": "apres",
+  "journal": null,
+  "debut": "2026-12-20T21:57:18",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
