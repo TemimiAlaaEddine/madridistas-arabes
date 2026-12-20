@@ -2275,7 +2275,9 @@
    "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#95f9dece52",
    "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#01770584cc",
    "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#ae1602067d",
-   "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#9725253430"
+   "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#9725253430",
+   "https://as.com/futbol/mourinho-perdimos-puntos-por-la-mano-negra-f202612-n/#5323be8acc",
+   "https://www.marca.com/futbol/laliga-ea-sports/deportivo-r-madrid/2026/12/20/01_0101_20261220_180_186-directo.html#link-16450~47f96b3cd6"
   ],
   "tweets": [
    "🎙️ مؤتمر مورينيو | عن فينيسيوس\n\n«لا أعرف شيئًا، ما أعرفه أنه قرار صعب للغاية بالنسبة لي أن أترك أحد أفضل لاعبي العالم على مقاعد البدلاء، قلبي يتألم عندما أفعل ذلك، لاعب رائع. سنحصل عليه عندما تشتد الأمور فعلًا، عندما تأتي أدوار خروج المغلوب في دوري الأبطال سنكون معه. فقط نادٍ مثل ريال مدريد يمكنه أن يضم في التشكيلة نفسها فينيسيوس وديوماندي وأردا وإبراهيم دياز، الذي لا يلعب تقريبًا، ورودريغو، وهو لاعب رائع... قرارات صعبة بالنسبة لي، لكنه إمكانات مذهلة نملكها في هذه المراكز الهجومية.»\n\n#مورينيو #ريال_مدريد",
@@ -2388,8 +2390,10 @@
    "article (AS)",
    "article (AS)"
   ],
-  "fini": false,
+  "fini": true,
   "annonce": true,
-  "relais": []
+  "relais": [],
+  "tweet_fin": true,
+  "fin": "2026-12-20T22:44:41"
  }
 ]
