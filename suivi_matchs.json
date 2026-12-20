@@ -389,5 +389,21 @@
         8
       ]
     ]
+  },
+  "Deportivo de A Coruña vs Real Madrid | 2026-12-20": {
+    "fait": false,
+    "essais": 0,
+    "joueurs": {
+      "fait": true,
+      "essais": 1,
+      "dernier": "2026-12-20T22:31",
+      "resultat": "5 tweets joueurs en brouillon",
+      "claude": {
+        "lus": 76699,
+        "ecrits": 30931,
+        "tours": 5,
+        "cout_usd": 0.74
+      }
+    }
   }
 }
