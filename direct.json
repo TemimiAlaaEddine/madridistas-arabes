@@ -209,9 +209,10 @@
    "changement:127634442",
    "changement:127634482",
    "changement:127634487",
-   "changement:127634488"
+   "changement:127634488",
+   "fin"
   ],
-  "fini": false,
+  "fini": true,
   "relais": [],
   "reperes": [
    [
@@ -268,7 +269,13 @@
     "2026-12-20T21:47:52",
     "changement:127634488",
     "0-3"
+   ],
+   [
+    "2026-12-20T21:52:23",
+    "fin",
+    "0-3"
    ]
-  ]
+  ],
+  "fin_a": "2026-12-20T21:52:23"
  }
 }
