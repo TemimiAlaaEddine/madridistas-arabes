@@ -461,7 +461,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',4,72235,13343);
 INSERT INTO "appels_claude" VALUES('2026-12-20T14','sonnet',1,15649,347);
 INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',8,150438,17339);
 INSERT INTO "appels_claude" VALUES('2026-12-20T16','sonnet',5,79672,1056);
-INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',2,44635,11417);
+INSERT INTO "appels_claude" VALUES('2026-12-20T17','sonnet',4,85066,12286);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -522,8 +522,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',44,88,477768,192300,10718,9.24332800000000065e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',21,42,207850,285140,103661,2.19803899999999963e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',45,90,490296,195953,11259,9.45611600000000107e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',22,44,220635,296601,103989,2.24844549999999943e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21496,6 +21496,7 @@ INSERT INTO "decisions" VALUES(2705,'2026-12-20T16:20:52','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2706,'2026-12-20T16:30:55','PRE_MATCH_24H','https://www.footmercato.net/a38643482362080329-gonzalo-garcia-le-flop-a-40-millions-que-fulham-navait-pas-vu-venir','Foot Mercato','Gonzalo García, le flop à 40 millions que Fulham n’avait pas vu venir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2707,'2026-12-20T16:40:50','PRE_MATCH_24H','https://defensacentral.com/actualidad/courtois-mbappe-pueden-ser-unicos-jugadores-madrid-en-alcanzar-2000-minutos-esta-temporada-antes-ano-2027_348282_102.html','Defensa Central','Courtois y Mbappé pueden ser los únicos jugadores del Madrid en alcanzar los 2.000 minutos esta temporada antes del año 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2708,'2026-12-20T17:00:59','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/valverde-regresa-riazor-marcando-con-frecuencia-ocho-veces-mayor-en-champions-en-liga_348268_102.html','Defensa Central','Valverde regresa a Riazor marcando con una frecuencia ocho veces mayor en Champions que en Liga','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'latéral droit valverde dumfries','12111',0);
+INSERT INTO "decisions" VALUES(2709,'2026-12-20T17:10:54','PRE_MATCH_24H','https://trivela.com.br/italia/goncalo-ramos-situacao-dramatica-milan-endrick-real-madrid/','Trivela','Desejo por Endrick não é por acaso: Gonçalo Ramos vive fase dramática que obriga Milan a agir','info',1,1,1,0,1,3,'PUBLISH','information (importance 1, intérêt 1) · écarté à la rédaction : centré sur la crise de Gonçalo Ramos au Milan ; l''intérêt du Milan pour Endrick et les 80 M€ sont déjà publiés','garde',3,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56617,6 +56618,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T16:30:55',0.01,1797798000,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T16:40:50',0.01,1797798000,0.17,1798293600,0.0160608);
 INSERT INTO "quota_claude" VALUES('2026-12-20T17:00:59',0.01,1797798000,0.17,1798293600,0.0191328);
 INSERT INTO "quota_claude" VALUES('2026-12-20T17:02:15',0.02,1797798000,0.17,1798293600,0.2221438);
+INSERT INTO "quota_claude" VALUES('2026-12-20T17:10:54',0.03,1797798000,0.17,1798293600,0.0212788);
+INSERT INTO "quota_claude" VALUES('2026-12-20T17:10:58',0.04,1797798000,0.17,1798293600,5.04065000000000068e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -56782,7 +56785,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-17T19:10:41');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-20T14:05:56');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-20T17:10:58');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -61683,4 +61686,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-m
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a38643482362080329-gonzalo-garcia-le-flop-a-40-millions-que-fulham-navait-pas-vu-venir','Gonzalo García, le flop à 40 millions que Fulham n’avait pas vu venir','2026-12-20T16:30:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-mbappe-pueden-ser-unicos-jugadores-madrid-en-alcanzar-2000-minutos-esta-temporada-antes-ano-2027_348282_102.html','Courtois y Mbappé pueden ser los únicos jugadores del Madrid en alcanzar los 2.000 minutos esta temporada antes del año 2027','2026-12-20T16:40:50');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/valverde-regresa-riazor-marcando-con-frecuencia-ocho-veces-mayor-en-champions-en-liga_348268_102.html','Valverde regresa a Riazor marcando con una frecuencia ocho veces mayor en Champions que en Liga','2026-12-20T17:00:59');
+INSERT INTO "vus" VALUES('https://trivela.com.br/italia/goncalo-ramos-situacao-dramatica-milan-endrick-real-madrid/','Desejo por Endrick não é por acaso: Gonçalo Ramos vive fase dramática que obriga Milan a agir','2026-12-20T17:10:58');
 COMMIT;
