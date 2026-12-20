@@ -21817,6 +21817,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-19T22:20:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T05:01:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T05:50:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T07:01:52');
+INSERT INTO "heures_opinions" VALUES('2026-12-20T07:46:06');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -55183,7 +55184,7 @@ INSERT INTO "posts" VALUES(1861,'🧠 قراءة | أليكسيس رودريغي
 
 كما كسب 100 من 172 التحامًا، بنسبة 58,1%. وفي نظر رودريغيز، يستطيع النزول لمساعدة ظهيره أو قطع تمريرة حين يضغط الفريق عاليًا، ثم قيادة الهجمة التالية. وإذا استلم الكرة بمساحة، فعنده الانطلاقة ليحمل ريال مدريد إلى ملعب الخصم دون المرور بالوسط.
 
-عاد فينيسيوس أساسيًا أمام أوساسونا وسجّل في الفوز 5-0، لكن مورينيو جرّب صيغة أخرى في ليلة كبيرة، وأجابه ديوماندي بهدف في لندن.',NULL,'a_envoyer','2026-12-20T07:01:51',NULL,NULL);
+عاد فينيسيوس أساسيًا أمام أوساسونا وسجّل في الفوز 5-0، لكن مورينيو جرّب صيغة أخرى في ليلة كبيرة، وأجابه ديوماندي بهدف في لندن.',NULL,'file','2026-12-20T07:01:51','12823395','2026-12-20T07:46:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
