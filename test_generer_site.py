@@ -88,6 +88,14 @@ with tempfile.TemporaryDirectory() as tmp:
     assert deja == ["Courtois lesionado (إصابة كورتوا)"]  # le titre arabe dit la nouvelle (« ¡Rodrygo por sorpresa! », 11 déc.)
     assert "- Courtois lesionado" in g.construire_prompt([], deja)
     assert "(aucune)" in g.construire_prompt([])
+    # jours précédents en fin de consigne (cache de Claude), titres du jour dans le message : rien de perdu, rien en double
+    g.enregistrer([{"id": 1, "section": "actus", "titre": "أمس", "texte": "ن"}],
+                  [{"lien": "https://ex.com/h", "titre": "Ayer", "auteur": "", "source": "Marca", "pays": "es"}], db)
+    con = g.connexion(db)
+    con.execute("UPDATE articles SET date = datetime('now', '-1 day') WHERE lien = 'https://ex.com/h'")
+    con.commit(); con.close()
+    assert g.deja_publies(db, veille=True) == ["Ayer (أمس)"] and g.deja_publies(db, veille=False) == deja
+    assert sorted(g.deja_publies(db)) == sorted(["Ayer (أمس)", *deja])
 print("OK anti-doublon")
 
 # deux séances du club consécutives avant le même adversaire : pas un doublon (1er déc. écartée à 81 % comme celle de la veille)
@@ -544,8 +552,10 @@ assert g.est_pratique({"titre": "Valencia vs Real Madrid: a qué hora juega y d�
 assert g.est_pratique({"titre": "Match", "lien": "https://www.abc.es/deportes/real-madrid/ver-television-online-real-madrid"})
 assert not g.est_pratique({"titre": "Alineación probable del Real Madrid ante el Valencia", "lien": "https://www.marca.com/a.html"})
 lot = [{"titre": f"T{i}", "resume": "r", "source": "Marca", "lien": f"https://m/{i}"} for i in range(3)]
-g.appeler_claude = lambda prompt, *a: '[{"id": 1, "type": "opinion"}, {"id": 3, "type": "info"}, {"id": 9, "type": "info"}]'
-gardes, ecartes = g.trier(lot)
+_recus = []
+g.appeler_claude = lambda prompt, *a: _recus.append((prompt, a[3])) or '[{"id": 1, "type": "opinion"}, {"id": 3, "type": "info"}, {"id": 9, "type": "info"}]'
+gardes, ecartes = g.trier(lot, ["DU JOUR"], veille="LISTE D'HIER")
+assert _recus[0][1].endswith("LISTE D'HIER") and "- DU JOUR" in _recus[0][0] and "LISTE D'HIER" not in _recus[0][0]
 assert [it["titre"] for it in gardes] == ["T0", "T2"] and gardes[0]["type"] == "opinion" and ecartes == [lot[1]]
 g.appeler_claude = lambda prompt, *a: "désolé"
 assert g.trier(lot) is None
