@@ -21849,6 +21849,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-20T05:50:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T07:01:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T07:46:06');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T09:02:10');
+INSERT INTO "heures_opinions" VALUES('2026-12-20T09:45:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -55269,7 +55270,7 @@ INSERT INTO "posts" VALUES(1864,'🔥 نقاش | لا غالرنا | هل تحو
 
 وتختم بأن المنافسين يسلّمون مبارياتهم أمام برشلونة قبل الدقيقة الأولى، وأن ما يهمها هو فريقها فقط.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-20T09:02:10',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-20T09:02:10','12825229','2026-12-20T09:45:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
