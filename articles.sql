@@ -459,7 +459,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T11','sonnet',3,55894,7635);
 INSERT INTO "appels_claude" VALUES('2026-12-20T12','sonnet',7,128797,6141);
 INSERT INTO "appels_claude" VALUES('2026-12-20T13','sonnet',4,72235,13343);
 INSERT INTO "appels_claude" VALUES('2026-12-20T14','sonnet',1,15649,347);
-INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',5,95407,16577);
+INSERT INTO "appels_claude" VALUES('2026-12-20T15','sonnet',7,134337,16871);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -520,8 +520,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.meme_nouvelle',29,58,3
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.noms_match',1,2,1342,1837,63,0.0081162);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.regroupement',2,4,2000,14307,5545,0.112886);
 INSERT INTO "appels_prompts" VALUES('2026-12-19','threads.unes_du_jour',2,8,13719,8792,1130,0.0478559);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',36,72,377544,164951,8692,0.7846224);
-INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',19,38,194407,246838,92452,1.93138869999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','tri',37,74,390072,168308,8766,8.00047200000000069e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-20','redaction',20,40,207192,257094,92672,1.97589519999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,7368,21694,54,8.80768000000000106e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',1,2,1342,1838,72,0.0082102);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21467,6 +21467,7 @@ INSERT INTO "decisions" VALUES(2695,'2026-12-20T14:01:22','PRE_MATCH_24H','https
 INSERT INTO "decisions" VALUES(2696,'2026-12-20T15:01:08','PRE_MATCH_24H','https://defensacentral.com/real-madrid-noticias/florentino-perez-solo-contempla-fichar-haaland-olise-si-sale-vinicius_348267_102.html','Defensa Central','Florentino Pérez solo contempla fichar a Haaland u Olise si sale Vinicius','info',2,2,3,0,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2697,'2026-12-20T15:05:51','PRE_MATCH_24H','https://www.footmercato.net/a5171929950003220968-fiorentina-ca-vire-deja-au-cauchemar-pour-franco-mastantuono','Foot Mercato','Fiorentina : ça vire déjà au cauchemar pour Franco Mastantuono !','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2698,'2026-12-20T15:20:42','PRE_MATCH_24H','https://www.lagalerna.com/es-de-derechas-el-real-madrid/','La Galerna','¿Es de derechas el Real Madrid?','opinion',1,3,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'real madrid et politique','21202',0);
+INSERT INTO "decisions" VALUES(2699,'2026-12-20T15:40:53','PRE_MATCH_24H','https://www.marca.com/tiramillas/sociedad/2026/12/20/felicitacion-especial-mbappe-28-cumpleanos.html','Marca','La felicitación más especial para Mbappé en su 28º cumpleaños','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : anniversaire de Mbappé déjà publié ; simple message d''une actrice, sans fait nouveau','garde',2,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -56520,6 +56521,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T15:02:29',0.07,1797779400,0.16,179
 INSERT INTO "quota_claude" VALUES('2026-12-20T15:05:51',0.08,1797779400,0.16,1798293600,0.0165268);
 INSERT INTO "quota_claude" VALUES('2026-12-20T15:06:18',0.09,1797779400,0.16,1798293600,0.0825605);
 INSERT INTO "quota_claude" VALUES('2026-12-20T15:20:42',0.0,1797798000,0.16,1798293600,0.0184648);
+INSERT INTO "quota_claude" VALUES('2026-12-20T15:40:53',0.0,1797798000,0.16,1798293600,0.0154248);
+INSERT INTO "quota_claude" VALUES('2026-12-20T15:40:56',0.0,1797798000,0.16,1798293600,0.0445065);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61576,4 +61579,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endric
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-perez-solo-contempla-fichar-haaland-olise-si-sale-vinicius_348267_102.html','Florentino Pérez solo contempla fichar a Haaland u Olise si sale Vinicius','2026-12-20T15:02:29');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5171929950003220968-fiorentina-ca-vire-deja-au-cauchemar-pour-franco-mastantuono','Fiorentina : ça vire déjà au cauchemar pour Franco Mastantuono !','2026-12-20T15:06:18');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/es-de-derechas-el-real-madrid/','¿Es de derechas el Real Madrid?','2026-12-20T15:20:42');
+INSERT INTO "vus" VALUES('https://www.marca.com/tiramillas/sociedad/2026/12/20/felicitacion-especial-mbappe-28-cumpleanos.html','La felicitación más especial para Mbappé en su 28º cumpleaños','2026-12-20T15:40:56');
 COMMIT;
