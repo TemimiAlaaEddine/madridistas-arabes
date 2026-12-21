@@ -22557,6 +22557,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T16:31:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T17:15:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T17:55:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T19:03:36');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T19:45:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -57037,7 +57038,7 @@ INSERT INTO "posts" VALUES(1930,'🔄 ميركاتو | كارلوس إيغيرا
 
 ولا امتيازات عند مورينيو: «لا أحد فوق المساس، الوحيد هو الشعار»، قالها قبل أشهر، وفينيسيوس مثال حي. فقد تراجع وزنه تدريجيًا وواصل الفريق العمل دونه. ويرى كاراسكو أن الوقائع والتاريخ في صف المدرب.
 
-#نيكو_باس #ريال_مدريد',NULL,'a_envoyer','2026-12-21T19:03:35',NULL,NULL);
+#نيكو_باس #ريال_مدريد',NULL,'file','2026-12-21T19:03:35','12868945','2026-12-21T19:45:56');
 INSERT INTO "posts" VALUES(1931,'🔥 نقاش | لا غالرنا | هل وُلدت قضية نيغريرا بعد نهائي 1986؟
 
 يربط مقال «لا غالرنا» بين خسارة برشلونة نهائي كأس أوروبا أمام ستيوا بوخارست بركلات الترجيح في إشبيلية وبداية المدفوعات التي صارت قضية نيغريرا.
