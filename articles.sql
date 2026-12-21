@@ -22060,6 +22060,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-19T16:55:50',0,21,509,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-20T05:01:50',0,6,501,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-20T17:02:15',0,9,497,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-21T05:03:36',0,9,462,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-21T17:05:34',0,15,455,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
