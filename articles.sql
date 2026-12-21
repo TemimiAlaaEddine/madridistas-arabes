@@ -484,7 +484,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T14','sonnet',7,129728,12104);
 INSERT INTO "appels_claude" VALUES('2026-12-21T15','sonnet',3,60792,20674);
 INSERT INTO "appels_claude" VALUES('2026-12-21T16','sonnet',3,57588,4296);
 INSERT INTO "appels_claude" VALUES('2026-12-21T17','sonnet',2,49947,19630);
-INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',2,33948,813);
+INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',4,75121,1563);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -551,9 +551,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',51,102,577295,215717,14189,1.06269149999999967e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',52,104,590100,219883,14416,1.08290999999999959e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',21,42,232104,292914,174831,2.9432604);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',22,44,232762,316454,175354,3.0427202);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22009,6 +22009,7 @@ INSERT INTO "decisions" VALUES(2854,'2026-12-21T17:01:05','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2855,'2026-12-21T18:01:03','POST_MATCH_24H','https://defensacentral.com/actualidad/nico-paz-duplica-bellingham-en-participaciones-gol-en-champions-seis-meses-poder-ser-companeros_348360_102.html','Defensa Central','Nico Paz duplica a Bellingham en participaciones de gol en Champions a seis meses de poder ser compañeros','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'mercato 2027','12112',0);
 INSERT INTO "decisions" VALUES(2856,'2026-12-21T18:01:03','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/mbappe-iguala-111-goles-cristiano-ronaldo-dos-temporadas-media-en-madrid_348346_102.html','Defensa Central','Mbappé iguala los 111 goles de Cristiano Ronaldo tras dos temporadas y media en el Madrid','opinion',1,2,3,1,1,3,'PUBLISH','opinion notée 8/10','garde',8,'doublé mbappé riazor','12221',0);
 INSERT INTO "decisions" VALUES(2857,'2026-12-21T18:06:14','POST_MATCH_24H','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-ante-el-deportivo-21-12-2026','Real Madrid CF (site officiel)','Así se vivió el triunfo ante el Deportivo',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2858,'2026-12-21T18:10:53','POST_MATCH_24H','https://www.footmercato.net/a5542879053646006174-le-classement-des-top-buteurs-europeens','Foot Mercato','Le classement des top buteurs européens','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : classement des buteurs européens, surtout d''autres clubs ; Mbappé et son doublé déjà couverts','garde',4,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58118,6 +58119,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T17:01:05',0.18,1797874800,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T17:03:21',0.18,1797874800,0.35,1798293600,0.2785185);
 INSERT INTO "quota_claude" VALUES('2026-12-21T18:01:03',0.0,1797894000,0.35,1798293600,2.53965000000000024e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-21T18:06:14',0.01,1797894000,0.35,1798293600,1.86385000000000022e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T18:10:53',0.01,1797894000,0.35,1798293600,0.0202185);
+INSERT INTO "quota_claude" VALUES('2026-12-21T18:10:59',0.01,1797894000,0.35,1798293600,9.94597999999999871e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63337,4 +63340,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/sucesi
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/nico-paz-duplica-bellingham-en-participaciones-gol-en-champions-seis-meses-poder-ser-companeros_348360_102.html','Nico Paz duplica a Bellingham en participaciones de gol en Champions a seis meses de poder ser compañeros','2026-12-21T18:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-iguala-111-goles-cristiano-ronaldo-dos-temporadas-media-en-madrid_348346_102.html','Mbappé iguala los 111 goles de Cristiano Ronaldo tras dos temporadas y media en el Madrid','2026-12-21T18:01:03');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/asi-se-vivio-el-triunfo-ante-el-deportivo-21-12-2026','Así se vivió el triunfo ante el Deportivo','2026-12-21T18:06:14');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5542879053646006174-le-classement-des-top-buteurs-europeens','Le classement des top buteurs européens','2026-12-21T18:10:59');
 COMMIT;
