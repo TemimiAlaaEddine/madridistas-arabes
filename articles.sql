@@ -474,7 +474,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T03','sonnet',1,14313,199);
 INSERT INTO "appels_claude" VALUES('2026-12-21T05','sonnet',8,130300,23541);
 INSERT INTO "appels_claude" VALUES('2026-12-21T06','sonnet',5,69904,4017);
 INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',5,90524,25963);
-INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',8,149545,12392);
+INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',9,164910,12669);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -541,7 +541,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',18,36,167138,97706,4944,0.4570498);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',19,38,179856,100351,5221,4.71675600000000028e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',9,18,90811,124874,61964,1.1282531);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -21831,6 +21831,8 @@ INSERT INTO "decisions" VALUES(2807,'2026-12-21T08:21:08','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2808,'2026-12-21T08:30:56','POST_MATCH_24H','https://as.com/videos/minuto-116/la-joya-mexicana-que-suena-con-el-real-madrid-f202612-v/','AS','La joya mexicana que ‘sueña’ con el Real Madrid','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : simple présentation d''un podcast d''AS, sans fait ni chiffre précis sur Mora (pas de montant, pas de contact établi avec ','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2809,'2026-12-21T08:35:50','POST_MATCH_24H','https://www.footmercato.net/a4319481577380687402-liga-le-qatar-reve-dorganiser-un-clasico-entre-le-real-madrid-et-le-barca','Foot Mercato','Liga : le Qatar rêve d’organiser un Clásico entre le Real Madrid et le Barça','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2810,'2026-12-21T08:35:50','POST_MATCH_24H','https://palco23.mundodeportivo.com/competiciones/la-nba-castiga-a-los-bucks-con-15-millones-y-les-retira-dos-elecciones-del-draft','Palco23','La NBA castiga a los Bucks con 15 millones y les retira dos elecciones del draft',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2811,'2026-12-21T08:40:54','POST_MATCH_24H','https://www.lequipe.fr/Football/Actualites/Jose-mourinho-evoque-une-main-noire-qui-expliquerait-le-retard-du-real-madrid-au-classement-de-la-liga/1752446#at_medium=RSS_feeds','L''Equipe','José Mourinho évoque une « main noire » qui expliquerait le retard du Real Madrid au classement de La Liga',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2812,'2026-12-21T08:40:54','POST_MATCH_24H','https://cadenaser.com/galicia/2026/12/21/hidalgo-y-mourinho-coinciden-tras-el-deportivo-real-madrid-el-resultado-no-refleja-la-dificultad-del-partido-radio-coruna/','Cadena SER','Hidalgo y Mourinho coinciden tras el Deportivo-Real Madrid: "El resultado no refleja la dificultad del partido"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57468,6 +57470,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T08:30:56',0.14,1797855000,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:31:01',0.14,1797855000,0.33,1798293600,4.07764999999999933e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:35:50',0.14,1797855000,0.33,1798293600,0.0133998);
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:36:13',0.14,1797855000,0.33,1798293600,0.0731185);
+INSERT INTO "quota_claude" VALUES('2026-12-21T08:40:54',0.15,1797855000,0.33,1798293600,1.46258000000000012e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62640,4 +62643,6 @@ INSERT INTO "vus" VALUES('https://as.com/audio/podcast/minuto-116/la-joya-mexica
 INSERT INTO "vus" VALUES('https://as.com/videos/minuto-116/la-joya-mexicana-que-suena-con-el-real-madrid-f202612-v/','La joya mexicana que ‘sueña’ con el Real Madrid','2026-12-21T08:31:01');
 INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/competiciones/la-nba-castiga-a-los-bucks-con-15-millones-y-les-retira-dos-elecciones-del-draft','La NBA castiga a los Bucks con 15 millones y les retira dos elecciones del draft','2026-12-21T08:35:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4319481577380687402-liga-le-qatar-reve-dorganiser-un-clasico-entre-le-real-madrid-et-le-barca','Liga : le Qatar rêve d’organiser un Clásico entre le Real Madrid et le Barça','2026-12-21T08:36:13');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Jose-mourinho-evoque-une-main-noire-qui-expliquerait-le-retard-du-real-madrid-au-classement-de-la-liga/1752446#at_medium=RSS_feeds','José Mourinho évoque une « main noire » qui expliquerait le retard du Real Madrid au classement de La Liga','2026-12-21T08:40:54');
+INSERT INTO "vus" VALUES('https://cadenaser.com/galicia/2026/12/21/hidalgo-y-mourinho-coinciden-tras-el-deportivo-real-madrid-el-resultado-no-refleja-la-dificultad-del-partido-radio-coruna/','Hidalgo y Mourinho coinciden tras el Deportivo-Real Madrid: "El resultado no refleja la dificultad del partido"','2026-12-21T08:40:54');
 COMMIT;
