@@ -34,8 +34,9 @@ ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal 
 APRES_FIN = timedelta(minutes=35)  # tweets joueurs : du 24 nov. au 13 déc., stats toujours complètes ~40 min après la fin
 ESSAIS_JOUEURS, ESPACEMENT_JOUEURS = 5, timedelta(minutes=15)  # tant que les stats manquent, un essai ne coûte aucun appel à Claude
 REDACTEUR = "opus"  # essai du 18 déc. (Ávila, même consigne) : 0,8 tournure traduite pour 1 000 caractères contre 2,1 avec Sonnet ; ~1,75 $ par match au lieu de ~1,05 $
-CONNAISSANCES = ("Préférences pour les scripts", "Système de jeu et tendances", "Matchs de la saison (score, buteurs, faits marquants)",
-                 "Journalistes et médias (qui pense quoi)")  # sections de connaissance.md jointes à l'analyse
+# sections de connaissance.md jointes à l'analyse ; sans « Journalistes et médias » : avec elle, l'analyse débattait avec des
+# chroniqueurs nommés (essai Osasuna et Deportivo, 0 dans les 5 analyses d'avant), contre « aucune source dans le texte »
+CONNAISSANCES = ("Préférences pour les scripts", "Système de jeu et tendances", "Matchs de la saison (score, buteurs, faits marquants)")
 CONSIGNE = """Tu es l'analyste du compte « المدريديستا علاء », un supporter du Real Madrid. Tu écris l'analyse d'après-match, un seul
 tweet long X en arabe, selon les règles ci-dessous, tirées des commandes du projet. Tu n'as aucun outil : tout ce qu'elles te demandent de
 lire ou de lancer est déjà dans le message (sortie de match.py, presse, fil du match, connaissance.md). Personne ne répond : ne
