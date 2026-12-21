@@ -486,7 +486,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T16','sonnet',3,57588,4296);
 INSERT INTO "appels_claude" VALUES('2026-12-21T17','sonnet',2,49947,19630);
 INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',6,115511,3551);
 INSERT INTO "appels_claude" VALUES('2026-12-21T19','sonnet',6,124153,21366);
-INSERT INTO "appels_claude" VALUES('2026-12-21T20','sonnet',2,43293,2434);
+INSERT INTO "appels_claude" VALUES('2026-12-21T20','sonnet',3,61398,2541);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -553,7 +553,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',58,116,655410,259410,15851,1.26192299999999968e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',59,118,668842,264081,15958,1.28302419999999961e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',26,52,272402,379793,199707,3.5435862);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -22052,6 +22052,7 @@ INSERT INTO "decisions" VALUES(2864,'2026-12-21T19:40:51','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2865,'2026-12-21T19:40:51','POST_MATCH_24H','https://as.com/futbol/copa_del_rey/fechas-y-horarios-de-los-octavos-de-final-de-la-copa-del-rey-f202612-n/','AS','Fechas y horarios de los octavos de final de la Copa del Rey',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2866,'2026-12-21T20:01:36','POST_MATCH_24H','https://www.marca.com/tiramillas/sociedad/2026/12/21/cucurella-sorprende-trent-nombre-famoso-le-gustaria-cenar-navidad-hablar-negocios.html','Marca','Cucurella sorprende a Trent con el nombre del famoso con el que le gustaría cenar esta Navidad: "Voy a hablar con él de negocios"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2867,'2026-12-21T20:01:36','POST_MATCH_24H','https://defensacentral.com/actualidad/madrid-ha-ganado-8-partidos-en-vinicius-no-ha-sido-titular-esta-temporada-22-goles-favor-5-en-contra_348357_102.html','Defensa Central','El Madrid ha ganado los 8 partidos en los que Vinicius no ha sido titular esta temporada: 22 goles a favor y 5 en contra',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2868,'2026-12-21T20:10:52','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/21/el-europa-real-madrid-se-jugara-el-dia-de-reyes-un-dia-antes-el-atletico-de-madrid-y-un-dia-despues-el-barca-en-gijon-cadena-ser/','Cadena SER','El Europa-Real Madrid se jugará el Día de Reyes; un día antes, el Atlético de Madrid y un día después, el Barça en Gijón',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58256,6 +58257,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T19:40:51',0.05,1797894000,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T19:41:05',0.05,1797894000,0.35,1798293600,1.19163800000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-21T20:01:36',0.06,1797894000,0.35,1798293600,0.0233872);
 INSERT INTO "quota_claude" VALUES('2026-12-21T20:01:51',0.06,1797894000,0.35,1798293600,6.94251999999999924e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T20:10:52',0.06,1797894000,0.35,1798293600,0.0211012);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63485,4 +63487,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/fechas-y-horarios-d
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/confirmado-europa-real-madrid-copa-se-jugara-6-enero-2100-horas_348367_102.html','Confirmado: el Europa-Real Madrid de Copa se jugará el 6 de enero a las 21.00 horas','2026-12-21T19:41:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-ha-ganado-8-partidos-en-vinicius-no-ha-sido-titular-esta-temporada-22-goles-favor-5-en-contra_348357_102.html','El Madrid ha ganado los 8 partidos en los que Vinicius no ha sido titular esta temporada: 22 goles a favor y 5 en contra','2026-12-21T20:01:36');
 INSERT INTO "vus" VALUES('https://www.marca.com/tiramillas/sociedad/2026/12/21/cucurella-sorprende-trent-nombre-famoso-le-gustaria-cenar-navidad-hablar-negocios.html','Cucurella sorprende a Trent con el nombre del famoso con el que le gustaría cenar esta Navidad: "Voy a hablar con él de negocios"','2026-12-21T20:01:51');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/21/el-europa-real-madrid-se-jugara-el-dia-de-reyes-un-dia-antes-el-atletico-de-madrid-y-un-dia-despues-el-barca-en-gijon-cadena-ser/','El Europa-Real Madrid se jugará el Día de Reyes; un día antes, el Atlético de Madrid y un día después, el Barça en Gijón','2026-12-21T20:10:52');
 COMMIT;
