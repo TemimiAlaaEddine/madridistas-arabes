@@ -471,7 +471,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T23','sonnet',15,267565,35455);
 INSERT INTO "appels_claude" VALUES('2026-12-21T00','sonnet',2,28844,1235);
 INSERT INTO "appels_claude" VALUES('2026-12-21T01','sonnet',1,14265,265);
 INSERT INTO "appels_claude" VALUES('2026-12-21T03','sonnet',1,14313,199);
-INSERT INTO "appels_claude" VALUES('2026-12-21T05','sonnet',7,127116,23469);
+INSERT INTO "appels_claude" VALUES('2026-12-21T05','sonnet',8,130300,23541);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -541,6 +541,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,1440
 INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',7,14,39940,60978,2299,0.270924);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',3,6,26228,47381,22246,0.4146188);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22259,6 +22260,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-20T17:45:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T21:56:23');
 INSERT INTO "heures_opinions" VALUES('2026-12-20T22:53:13');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T05:03:37');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T05:51:05');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -56139,25 +56141,7 @@ INSERT INTO "posts" VALUES(1895,'📊 تقييمات اللاعبين | ديبو
 
 مبابي الأعلى تقييمًا في الصحافة
 
-▪️ كورتوا: 7.3
-
-▪️ فالفيردي: 5.5
-▪️ كوناتي: 6.3
-▪️ روديغر: 6.3
-▪️ كوكوريا: 6.3
-
-▪️ كامافينغا: 4.5
-▪️ تشواميني: 5.5
-▪️ أردا غولر: 6.5
-▪️ بيلينغهام: 6.5
-▪️ ديوماندي: 7.3
-▪️ برناردو سيلفا: 6.5
-
-▪️ مبابي: 7.8
-
-المتوسط من 10: ماركا، ديفينسا سنترال
-
-#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا',NULL,'a_envoyer','2026-12-21T05:01:23',NULL,NULL);
+#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا',NULL,'file','2026-12-21T05:01:23','12848337','2026-12-21T05:51:27');
 INSERT INTO "posts" VALUES(1896,'🗞️ آراء الصحافة | هل يعود فينيسيوس مؤثرًا في أبريل ومايو؟
 
 جلس البرازيلي على الدكة في ريازور، وسخر منه الجمهور فردّ عليه. قراءتان مختلفتان لحاله.
@@ -57285,6 +57269,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T05:03:36',0.4,1797837000,0.29,1798
 INSERT INTO "quota_claude" VALUES('2026-12-21T05:11:02',0.47,1797837000,0.29,1798293600,0.0589418);
 INSERT INTO "quota_claude" VALUES('2026-12-21T05:11:33',0.47,1797837000,0.29,1798293600,0.0793445);
 INSERT INTO "quota_claude" VALUES('2026-12-21T05:20:49',0.48,1797837000,0.29,1798293600,1.16038000000000009e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T05:51:09',0.48,1797837000,0.3,1798293600,0.0082182);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
