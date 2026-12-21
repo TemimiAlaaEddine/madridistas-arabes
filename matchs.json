@@ -1,28 +1,5 @@
 [
  {
-  "match": "Real Madrid vs Osasuna",
-  "debut": "2026-12-13T20:00:00",
-  "heure_fixee": true,
-  "competition": "La Liga",
-  "journee": "16",
-  "tour": null,
-  "stade": "Estadio Santiago Bernabéu",
-  "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/osasuna_a/",
-   "Marca": "https://e00-marca.uecdn.es/rss/futbol/osasuna.xml"
-  }
- },
- {
-  "match": "Real Ávila vs Real Madrid",
-  "debut": "2026-12-17T20:00:00",
-  "heure_fixee": true,
-  "competition": "Copa del Rey",
-  "journee": null,
-  "tour": "Dieciseisavos de final",
-  "stade": "Estadio Municipal Adolfo Suárez",
-  "flux": {}
- },
- {
   "match": "Deportivo de A Coruña vs Real Madrid",
   "debut": "2026-12-20T20:00:00",
   "heure_fixee": true,
@@ -49,9 +26,21 @@
   }
  },
  {
-  "match": "Real Madrid vs Levante",
-  "debut": "2027-01-10T00:00:00",
+  "match": "Europa vs Real Madrid",
+  "debut": "2027-01-06T00:00:00",
   "heure_fixee": false,
+  "competition": "Copa del Rey",
+  "journee": null,
+  "tour": "Octavos de final ",
+  "stade": "Estadio Nou Sardenya (Barcelona)",
+  "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/europa_a/"
+  }
+ },
+ {
+  "match": "Real Madrid vs Levante",
+  "debut": "2027-01-09T20:00:00",
+  "heure_fixee": true,
   "competition": "La Liga",
   "journee": "19",
   "tour": null,
@@ -72,5 +61,15 @@
    "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/malaga_cf_a/",
    "Marca": "https://e00-marca.uecdn.es/rss/futbol/malaga.xml"
   }
+ },
+ {
+  "match": "Real Madrid vs LASK",
+  "debut": "2027-01-19T20:00:00",
+  "heure_fixee": true,
+  "competition": "Champions League",
+  "journee": "7",
+  "tour": null,
+  "stade": "Estadio Santiago Bernabéu",
+  "flux": {}
  }
 ]
