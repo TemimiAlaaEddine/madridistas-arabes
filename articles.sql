@@ -479,7 +479,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T09','sonnet',14,200694,26806);
 INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',16,128592,1256);
 INSERT INTO "appels_claude" VALUES('2026-12-21T11','sonnet',3,62959,18631);
 INSERT INTO "appels_claude" VALUES('2026-12-21T12','sonnet',3,47713,1343);
-INSERT INTO "appels_claude" VALUES('2026-12-21T13','sonnet',5,97959,16174);
+INSERT INTO "appels_claude" VALUES('2026-12-21T13','sonnet',6,114127,16312);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -546,7 +546,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',38,76,410830,166667,10953,8.17432999999999743e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',39,78,423635,170028,11091,8.33541499999999713e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',16,32,168179,224219,120412,2.1178779);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -21937,6 +21937,7 @@ INSERT INTO "decisions" VALUES(2836,'2026-12-21T13:01:08','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2837,'2026-12-21T13:01:08','POST_MATCH_24H','https://defensacentral.com/actualidad/madrid-ha-metido-10-goles-recien-ascendidos-no-ha-encajado-ninguno-malaga-racing-deportivo_348330_102.html','Defensa Central','El Madrid le ha metido 10 goles a los recién ascendidos y no ha encajado ninguno ante Málaga, Racing y Deportivo','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'bilan face aux promus','02110',0);
 INSERT INTO "decisions" VALUES(2838,'2026-12-21T13:21:21','POST_MATCH_24H','https://as.com/futbol/videos/los-8-de-diomande-que-lo-explican-todo-la-mejor-accion-defensiva-en-anos-de-un-atacante-del-madrid-f202612-v/','AS','Los 8″ de Diomande que lo explican todo: la mejor acción defensiva en años de un atacante del Madrid','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : texte fourni réduit à une phrase d''accroche : aucun détail sur l''action (match, adversaire, contexte), impossible de réd','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2839,'2026-12-21T13:30:56','POST_MATCH_24H','https://defensacentral.com/actualidad/vinicius-ha-jugado-mas-tchouameni-bernardo-silva-esta-entre-mas-utilizados-por-mourinho_348327_102.html','Defensa Central','Vinicius ha jugado más que Tchouameni y Bernardo Silva y está entre los más utilizados por Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'rendement de vinicius','12121',0);
+INSERT INTO "decisions" VALUES(2840,'2026-12-21T13:41:07','POST_MATCH_24H','https://as.com/futbol/primera/el-desolador-dato-del-depor-ante-los-tres-grandes-11-puntos-de-los-ultimos-141-f202612-n/','AS','El desolador dato del Depor ante los tres grandes: 11 puntos de los últimos 141',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57838,6 +57839,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T13:02:53',0.01,1797874800,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T13:21:21',0.04,1797874800,0.34,1798293600,0.0173225);
 INSERT INTO "quota_claude" VALUES('2026-12-21T13:21:26',0.04,1797874800,0.34,1798293600,0.0440225);
 INSERT INTO "quota_claude" VALUES('2026-12-21T13:30:56',0.04,1797874800,0.34,1798293600,0.0177685);
+INSERT INTO "quota_claude" VALUES('2026-12-21T13:41:07',0.04,1797874800,0.34,1798293600,1.61084999999999978e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63039,4 +63041,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/75-lectores-defensa-central-venderia-endrick-fichar-nico-paz_348331_102.html','El 75% de los lectores de Defensa Central vendería a Endrick para fichar a Nico Paz','2026-12-21T13:02:53');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/los-8-de-diomande-que-lo-explican-todo-la-mejor-accion-defensiva-en-anos-de-un-atacante-del-madrid-f202612-v/','Los 8″ de Diomande que lo explican todo: la mejor acción defensiva en años de un atacante del Madrid','2026-12-21T13:21:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-ha-jugado-mas-tchouameni-bernardo-silva-esta-entre-mas-utilizados-por-mourinho_348327_102.html','Vinicius ha jugado más que Tchouameni y Bernardo Silva y está entre los más utilizados por Mourinho','2026-12-21T13:30:56');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-desolador-dato-del-depor-ante-los-tres-grandes-11-puntos-de-los-ultimos-141-f202612-n/','El desolador dato del Depor ante los tres grandes: 11 puntos de los últimos 141','2026-12-21T13:41:07');
 COMMIT;
