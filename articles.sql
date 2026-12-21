@@ -22497,6 +22497,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T13:45:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T14:26:13');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T15:10:48');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T15:50:49');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T16:31:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -56856,7 +56857,7 @@ INSERT INTO "posts" VALUES(1923,'🔥 نقاش | إيلوي ليسينا - كا�
 
 تغيّرت نظرته إلى نفسه قبل موسم، حين صوّت له زملاؤه قائدًا. ثم منحه فليك الشارة هذا الصيف. يقول سيكي رودريغيز: «هنا تحدث نقلة، لأنه صار يرى نفسه صاحب سلطة داخل غرفة الملابس».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-21T15:03:28',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-21T15:03:28','12864021','2026-12-21T16:31:05');
 INSERT INTO "posts" VALUES(1924,'📰 خبر | آس | 120 مشجعًا من رابطة في ألباسيتي يزورون برنابيو
 
 حافلتان حملتا رابطة «ريالس دي إيين» إلى مدريد يوم السبت 19 ديسمبر، في رحلة سمّتها «عيد ميلاد أبيض»، وكان بين المشاركين أطفال كثيرون مع آبائهم.
