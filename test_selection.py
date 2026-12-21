@@ -135,11 +135,37 @@ import threads as _t
 _b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type": "info", "_tri": {**n(imp=2), **k}}
 _con = sqlite3.connect(":memory:")
 s.noter(_con, [_b("oui", bascule=True), _b("rumeur", bascule=True, confirme=False), _b("non", bascule=False), _b("tirage", tirage=True)], [], cal.SEMAINE)
-assert [s.est_bascule(_con, x) for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
-_e = lambda lien, tweet: _t.etiquette_urgente(_con, {"lien": lien}, tweet)
+assert [s.jugement(_con, x)[0] for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
+_e = lambda lien, tweet: _t.etiquette_du_tri(_con, {"lien": lien}, tweet)
 assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
 assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
 assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
+# 21 déc. : « 📸 خارج الملعب », un par jour, le soir, loin des matchs
+s.noter(_con, [_b("jet", leger=True, interet=3), _b("les deux", leger=True, bascule=True), _b("fade", leger=True, interet=1)], [], cal.SEMAINE)
+assert _e("jet", "📰 خبر | بوبليك | مبابي وحكيمي") == "📸 خارج الملعب | بوبليك | مبابي وحكيمي"
+assert _e("les deux", "📰 خبر | آس | x").startswith("🚨") and _e("non", "📰 خبر | آس | x").startswith("📰")
+_con.execute("CREATE TABLE articles (id INTEGER, lien TEXT)")
+_con.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
+_con.executemany("INSERT INTO articles VALUES (?, ?)", [(1, "jet"), (2, "fade"), (3, "vieux")])
+_con.executemany("INSERT INTO posts VALUES (?, '📸 خارج الملعب | x | y', 'a_envoyer', ?, NULL, NULL)",
+                 [(1, "2026-12-22T10:00:00"), (2, "2026-12-22T11:00:00"), (3, "2026-12-20T10:00:00")])
+_vrais = s.prochain_coup_envoi, cal.dernier_coup_envoi
+_dt = s.datetime.fromisoformat
+_prochain, _dernier = _dt("2027-01-03T15:15:00"), _dt("2026-12-20T20:00:00")
+s.prochain_coup_envoi, cal.dernier_coup_envoi = lambda utc: _prochain, lambda utc: _dernier
+_l = lambda quand: s.leger_du_moment(_con, _dt(quand))
+assert _l("2026-12-22T15:59:00") is None and _l("2026-12-22T21:00:00") is None  # 16 h 59 et 22 h à Madrid
+assert _l("2026-12-22T16:00:00") == 1, "le mieux noté"
+assert _con.execute("SELECT typefully FROM posts WHERE article_id = 3").fetchone()[0] == "sans", "périmé après 36 h"
+_prochain = _dt("2026-12-23T20:00:00")
+assert _l("2026-12-22T16:00:00") is None, "veille de match"
+_prochain, _dernier = None, _dt("2026-12-22T13:00:00")
+assert _l("2026-12-22T19:00:00") is None, "soir d'un match"
+_dernier = None
+_con.execute("UPDATE posts SET statut = 'immédiat', typefully = 'b', envoye = '2026-12-22T16:05:00' WHERE article_id = 1")
+assert _l("2026-12-22T18:00:00") is None and _l("2026-12-23T16:00:00") == 2, "un par jour"
+s.prochain_coup_envoi, cal.dernier_coup_envoi = _vrais
+print("OK hors du terrain")
 assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
 g.appeler_claude = lambda p, *a: "désolé"
 assert g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}]) is None

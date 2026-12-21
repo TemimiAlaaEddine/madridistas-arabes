@@ -80,8 +80,10 @@ def connexion_decisions(con):
         con.execute("ALTER TABLE decisions ADD COLUMN sujet TEXT")
     if "grille" not in colonnes:  # détail de la grille d'une opinion (7 déc.) : départager les égalités au bilan du classement
         con.execute("ALTER TABLE decisions ADD COLUMN grille TEXT")
-    if "bascule" not in colonnes:  # 19 déc. : info qui change un dossier majeur, seule source de « 🚨 عاجل » (threads.etiquette_urgente)
+    if "bascule" not in colonnes:  # 19 déc. : info qui change un dossier majeur, seule source de « 🚨 عاجل » (threads.etiquette_du_tri)
         con.execute("ALTER TABLE decisions ADD COLUMN bascule INTEGER")
+    if "leger" not in colonnes:  # 21 déc. : vie hors du terrain, seule source de « 📸 خارج الملعب » (threads.etiquette_du_tri)
+        con.execute("ALTER TABLE decisions ADD COLUMN leger INTEGER")
 
 
 GRILLE = ("these", "matiere", "angle", "actualite", "debat")  # barème des opinions (5 déc.) : 5 critères notés 0-2
@@ -120,11 +122,41 @@ def deja_gardes(con, liens, heures=6):
     return {lien: t for lien, (t, d) in derniere.items() if t and not (t == "opinion" and d == "IGNORE")}
 
 
-def est_bascule(con, lien):
-    """Le tri a-t-il jugé que cette info change un dossier majeur ? Lu en base : vaut aussi pour un article repris sans tri."""
+def jugement(con, lien):
+    """(bascule, leger) : le tri a-t-il jugé que cette info change un dossier majeur, ou qu'elle porte sur la vie hors du terrain ?
+    Lu en base : vaut aussi pour un article repris sans tri."""
     connexion_decisions(con)
-    r = con.execute("SELECT bascule FROM decisions WHERE lien = ? ORDER BY id DESC LIMIT 1", (lien,)).fetchone()
-    return bool(r and r[0])
+    r = con.execute("SELECT bascule, leger FROM decisions WHERE lien = ? ORDER BY id DESC LIMIT 1", (lien,)).fetchone()
+    return (bool(r[0]), bool(r[1])) if r else (False, False)
+
+
+# « 📸 خارج الملعب » (21 déc.) : un post par jour, le soir, jamais près d'un match. Pas de blocage après un nul ou une défaite (choix
+# de l'utilisateur). Le créneau est une hypothèse (19 h-minuit à Riyad) : à revoir avec l'export X.
+LEGER_HEURES = range(17, 22)  # heure de Madrid
+LEGER_ATTENTE = timedelta(hours=36)  # périmé ensuite
+LEGER_AVANT_MATCH = timedelta(hours=36)  # toute la veille, même pour un match du soir
+
+
+def leger_du_moment(con, utc=None):
+    """Article « 📸 خارج الملعب » à publier maintenant (le mieux noté en intérêt parmi ceux qui attendent), ou None. Écarte les périmés."""
+    from calendrier import dernier_coup_envoi
+    from threads import LEGER, heure_madrid
+    utc = utc or maintenant()
+    iso = lambda d: d.isoformat(timespec="seconds")
+    con.execute("UPDATE posts SET typefully = 'sans', statut = 'bloqué : hors du terrain, périmé', envoye = ?"
+                " WHERE typefully IS NULL AND tweet LIKE ? AND date < ?", (iso(utc), LEGER + "%", iso(utc - LEGER_ATTENTE)))
+    con.commit()
+    local, prochain, dernier = heure_madrid(utc), prochain_coup_envoi(utc), dernier_coup_envoi(utc)
+    if (local.hour not in LEGER_HEURES or prochain and prochain - utc <= LEGER_AVANT_MATCH
+            or dernier and heure_madrid(dernier).date() == local.date()):  # match du jour : la soirée est à lui
+        return None
+    minuit = utc - (local - local.replace(hour=0, minute=0, second=0, microsecond=0))
+    if con.execute("SELECT 1 FROM posts WHERE statut = 'immédiat' AND tweet LIKE ? AND envoye >= ?", (LEGER + "%", iso(minuit))).fetchone():
+        return None
+    connexion_decisions(con)
+    r = con.execute("SELECT p.article_id FROM posts p JOIN articles a ON a.id = p.article_id LEFT JOIN decisions d ON d.lien = a.lien"
+                    " WHERE p.typefully IS NULL AND p.tweet LIKE ? ORDER BY d.interet DESC, p.article_id DESC LIMIT 1", (LEGER + "%",)).fetchone()
+    return r[0] if r else None
 
 
 def noter(con, gardes, ecartes, phase):
@@ -148,17 +180,20 @@ def noter(con, gardes, ecartes, phase):
             decision, motif = "PUBLISH", "toujours publiée"
         elif it.get("type") == "info" and r.get("blessure") is True:  # Konaté noté importance 1 et écarté (1er déc.) : choix du 3 déc.
             decision, motif = "PUBLISH", "blessure, absence ou retour d'un joueur du Real"
+        elif it.get("type") == "info" and r.get("leger") is True:
+            decision, motif = "PUBLISH", "hors du terrain, un par jour (leger_du_moment)"
         else:
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme, score_valide(r) if it.get("type") == "opinion" else None)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule, leger) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
                      *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
                      str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r),
-                     int(it.get("type") == "info" and confirme and (r.get("bascule") is True or r.get("tirage") is True))))
+                     int(it.get("type") == "info" and confirme and (r.get("bascule") is True or r.get("tirage") is True)),
+                     int(it.get("type") == "info" and r.get("leger") is True)))
         sortie[it["lien"]] = decision
     con.commit()
     return sortie

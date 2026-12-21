@@ -205,6 +205,35 @@
       "url": "https://www.ondacero.es/rss/8145.xml",
       "pays": "es",
       "opinion": true
+    },
+    {
+      "nom": "Mundo Deportivo - Gente",
+      "depuis": "2026-12-21",
+      "url": "https://www.mundodeportivo.com/rss/vaya-mundo.xml",
+      "pays": "es",
+      "veille": true,
+      "exclure_titre": "portadas"
+    },
+    {
+      "nom": "El Mundo - LOC",
+      "depuis": "2026-12-21",
+      "url": "https://e00-elmundo.uecdn.es/rss/loc.xml",
+      "pays": "es",
+      "veille": true
+    },
+    {
+      "nom": "Diez Minutos",
+      "depuis": "2026-12-21",
+      "url": "https://www.diezminutos.es/rss/all.xml/",
+      "pays": "es",
+      "veille": true
+    },
+    {
+      "nom": "Public",
+      "depuis": "2026-12-21",
+      "url": "https://www.public.fr/feed",
+      "pays": "fr",
+      "veille": true
     }
   ],
   "mots_cles": [
@@ -442,6 +471,8 @@
     "Hespress": "هسبريس",
     "Relevo": "ريليفو",
     "Defensa Central": "ديفينسا سنترال",
+    "Diez Minutos": "دييث مينوتوس",
+    "Public": "بوبليك",
     "Onda Cero - Deportes": "أوندا ثيرو",
     "BBC Sport - Football": "بي بي سي سبورت"
   },

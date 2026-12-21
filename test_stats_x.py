@@ -33,6 +33,11 @@ with tempfile.TemporaryDirectory() as tmp:
     f = Path(tmp) / "x.csv"
     f.write_text(export, encoding="utf-8")
     ps = {p["id"]: p for p in s.posts(f, con)}
+with tempfile.TemporaryDirectory() as tmp:  # interface de X en français (export du 11 déc.)
+    f = Path(tmp) / "fr.csv"
+    f.write_text("Identifiant du post,Date,Texte du post,Lien du post,Impressions,J'aime,Engagements,Signets,Nouveaux abonnés,Réponses,Reposts\n"
+                 '111,"Sat, Nov 21, 2026",خبر,https://x.com/a/status/111,12,3,9,2,1,4,5\n', encoding="utf-8")
+    assert [s.lire_csv(f)[0][c] for c in s.COLONNES] == ["111", "https://x.com/a/status/111", "خبر", "Sat, Nov 21, 2026", "12", "9", "3", "5", "4", "2", "1"]
 assert ps["111"]["vues"] == 1200 and ps["111"]["interactions"] == 90 and ps["111"]["type"] == "Nouvelle"
 assert ps["111"]["journal"] == "Marca" and ps["111"]["etiquette"] == "🚨 عاجل" and ps["111"]["format"] == "Thread"
 assert ps["111"]["tranche"] == "soir (18-24 h)", "heure de Typefully (19 h UTC = 20 h à Madrid)"

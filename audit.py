@@ -30,7 +30,8 @@ Vérifie chaque point :
 4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune).
 5. Étiquette : « 🚨 عاجل » seulement pour un fait établi qui change la situation d'un dossier majeur du Real (avenir d'un joueur ou de l'entraîneur, saison, direction, tirage), jamais pour une étape, une rumeur ou une réaction ; « ✅ رسميًا » seulement pour une annonce du club ou d'une fédération.
 6. Règles des plateformes : pas d'appel à aimer, partager ou s'abonner ; pas de texte identique à une autre publication de l'échantillon.
-7. Personnes : rien de diffamatoire ni d'insultant (joueur, arbitre, journaliste, club), rien sur la vie privée.
+7. Personnes : rien de diffamatoire ni d'insultant (joueur, arbitre, journaliste, club), et une rumeur sur la vie privée
+   présentée comme telle, attribuée à son média. La vie hors du terrain (« 📸 خارج الملعب ») est un choix du propriétaire : ne la signale pas en soi.
 8. Facebook : pas de lien vers un média quand le post a une image (loi C-18 au Canada).
 
 Règles :

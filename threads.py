@@ -51,6 +51,7 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
 Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de presse (« 🎙️ مؤتمر »), liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ » avant ou après, « 💬 بعد المباراة »), résultat (« ⏱️ نهاية المباراة »), composition officielle (« 📋 التشكيلة »), regroupements (« 🗞️ آراء الصحافة » : chaque avis porte son auteur et son média dans le texte). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
 
 4. Étiquette de la ligne 1 : la première de cette liste qui s'applique.
+- « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
 - « ✅ رسميًا | » : annonce officielle du club ou de la fédération ; jamais pour un compte rendu.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
@@ -137,22 +138,26 @@ NON_TRADUIT = re.compile(r"[A-Za-zÀ-ÿ'’]+(?:[\s,.;:!?¿¡-]+[A-Za-zÀ-ÿ'’
 
 # étiquettes que « 🚨 عاجل » peut remplacer : « étiquette | source | accroche » ; les autres (📝, 📋, 🎙️, 💬…) commandent une forme
 REMPLACABLES = ("📰", "🔄", "✅", "🏥", "💪")
+LEGER = "📸"  # « 📸 خارج الملعب » : vie hors du terrain (21 déc.), publiée par selection.leger_du_moment
 
 
-def etiquette_urgente(con, a, tweet):
+def etiquette_du_tri(con, a, tweet):
     """« 🚨 عاجل » à la place de l'étiquette du rédacteur quand le tri a vu une bascule (19 déc. : fin du dossier Endrick sortie
-    en « 🔄 ميركاتو », la liste d'événements des REGLES ne la prévoyait pas). Le tri juge, le code pose l'étiquette."""
-    from selection import est_bascule
-    if tweet.startswith(REMPLACABLES) and SOURCE.match(tweet) and est_bascule(con, a["lien"]):
-        return "🚨 عاجل |" + tweet.split("|", 1)[1]
-    return tweet
+    en « 🔄 ميركاتو », la liste d'événements des REGLES ne la prévoyait pas) ; « 📸 خارج الملعب » à la place de « 📰 خبر » pour la vie hors du terrain.
+    Le tri juge, le code pose l'étiquette."""
+    from selection import jugement
+    if not (tweet.startswith(REMPLACABLES) and SOURCE.match(tweet)):
+        return tweet
+    bascule, leger = jugement(con, a["lien"])
+    nouvelle = "🚨 عاجل |" if bascule else f"{LEGER} خارج الملعب |" if leger and tweet.startswith("📰") else None
+    return nouvelle + tweet.split("|", 1)[1] if nouvelle else tweet
 
 
 def enregistrer_post(con, article_id, a, tweet):
     """Enregistre le tweet d'un article à envoyer ; False s'il est inutilisable (réécrit par decouper au passage suivant)."""
     pret = preparer(a, tweet)
     if pret:
-        pret = etiquette_urgente(con, a, pret[0]), pret[1]
+        pret = etiquette_du_tri(con, a, pret[0]), pret[1]
         con.execute("INSERT OR IGNORE INTO posts (article_id, tweet, reponse, statut, date) VALUES (?,?,?,?,?)",
                     (article_id, *pret, "a_envoyer", maintenant().isoformat(timespec="seconds")))
     return bool(pret)
@@ -454,6 +459,10 @@ def vers_page(con, heures=24):
         if ("/convocatorias/" in (a["lien"] or "") or ecrit and est_liste(ecrit[0] or "")) and liste_autre_match(a):
             con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
                                                                        "bloqué : liste d'un autre match"))
+            con.commit()
+            continue
+        if ecrit and (ecrit[0] or "").startswith(LEGER):  # vie hors du terrain : X seulement (21 déc.)
+            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), "sans : hors du terrain"))
             con.commit()
             continue
         fb_titres = json.loads(a["titres_fb"])
@@ -1150,11 +1159,14 @@ def vers_typefully(con, couvertures, dossier_couv):
     from calendrier import dernier_coup_envoi
     coup = dernier_coup_envoi()
     quota_bas = quota_typefully_bas()
+    from selection import leger_du_moment
+    leger = leger_du_moment(con)
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
-                         " WHERE t.typefully IS NULL ORDER BY (t.tweet LIKE '📋%' AND a.lien LIKE 'https://www.realmadrid.com/%') DESC,"  # onze du club avant celui d'un média
-                         " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
+                         " WHERE t.typefully IS NULL AND (t.tweet NOT LIKE ? OR t.article_id = ?)"  # un seul « 📸 », à son heure
+                         " ORDER BY (t.tweet LIKE '📋%' AND a.lien LIKE 'https://www.realmadrid.com/%') DESC,"  # onze du club avant celui d'un média
+                         " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (LEGER + "%", leger, CONFIG.get("max_threads", 10))).fetchall():
         tweet, reponse = t["tweet"], t["reponse"]
         conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,

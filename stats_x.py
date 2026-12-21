@@ -19,17 +19,17 @@ DEBUT_LONG = datetime(2026, 11, 22, 22)  # UTC : premier passage après le passa
 STATUS = re.compile(r"/status/(\d+)")
 # noms de colonnes connus (ancien export « tweet activity » et export actuel), en minuscules sans accents
 COLONNES = {
-    "id": ("post id", "tweet id", "id"),
-    "lien": ("post link", "tweet permalink", "permalink", "link"),
-    "texte": ("post text", "tweet text", "text"),
+    "id": ("post id", "tweet id", "id", "identifiant du post"),
+    "lien": ("post link", "tweet permalink", "permalink", "link", "lien du post"),
+    "texte": ("post text", "tweet text", "text", "texte du post"),
     "date": ("date", "time", "created at"),
     "vues": ("impressions",),
     "interactions": ("engagements",),
-    "likes": ("likes",),
+    "likes": ("likes", "j'aime"),
     "reposts": ("reposts", "retweets"),
-    "reponses": ("replies",),
-    "signets": ("bookmarks",),
-    "abonnements": ("new follows", "follows"),
+    "reponses": ("replies", "reponses"),
+    "signets": ("bookmarks", "signets"),
+    "abonnements": ("new follows", "follows", "nouveaux abonnes"),
 }
 
 
