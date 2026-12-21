@@ -474,7 +474,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T03','sonnet',1,14313,199);
 INSERT INTO "appels_claude" VALUES('2026-12-21T05','sonnet',8,130300,23541);
 INSERT INTO "appels_claude" VALUES('2026-12-21T06','sonnet',5,69904,4017);
 INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',5,90524,25963);
-INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',4,75256,8232);
+INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',6,112258,8708);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -541,9 +541,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',16,32,141702,92801,4569,0.4311282);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',17,34,154420,95185,4740,0.44365);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',7,14,65241,106504,58179,1.0143581);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',8,16,78026,115615,58484,1.0551346);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',1,2,1342,2593,9,1.06001999999999988e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21823,6 +21823,7 @@ INSERT INTO "decisions" VALUES(2804,'2026-12-21T08:00:54','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2805,'2026-12-21T08:00:54','POST_MATCH_24H','https://www.elespanol.com/quincemil/deporte/20261221/mourinho-rinde-deportivo-equipo-primera-aficion/1003744501785_0.html','El Español','Mourinho se rinde al Deportivo: "Un equipo de Primera y una afición de Primera"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2806,'2026-12-21T08:21:08','POST_MATCH_24H','https://as.com/futbol/primera/es-dificil-ser-vinicius-f202612-n/','AS','Es difícil ser Vinicius','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 8/10','garde',8,'rendement de vinicius','21122',0);
 INSERT INTO "decisions" VALUES(2807,'2026-12-21T08:21:08','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/adam-wharton-chema-andres-siete-centrocampistas-menores-23-anos-podrian-reforzar-centro-campo-real-madrid_348317_102.html','Defensa Central','De Adam Wharton a Chema Andrés: siete centrocampistas menores de 23 años que podrían reforzar el centro del campo del Real Madrid','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2808,'2026-12-21T08:30:56','POST_MATCH_24H','https://as.com/videos/minuto-116/la-joya-mexicana-que-suena-con-el-real-madrid-f202612-v/','AS','La joya mexicana que ‘sueña’ con el Real Madrid','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : simple présentation d''un podcast d''AS, sans fait ni chiffre précis sur Mora (pas de montant, pas de contact établi avec ','garde',3,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57446,6 +57447,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T08:00:54',0.12,1797855000,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:01:18',0.12,1797855000,0.32,1798293600,0.0723825);
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:21:08',0.13,1797855000,0.32,1798293600,0.0123958);
 INSERT INTO "quota_claude" VALUES('2026-12-21T08:21:39',0.13,1797855000,0.33,1798293600,0.0859385);
+INSERT INTO "quota_claude" VALUES('2026-12-21T08:30:56',0.14,1797855000,0.33,1798293600,0.0125218);
+INSERT INTO "quota_claude" VALUES('2026-12-21T08:31:01',0.14,1797855000,0.33,1798293600,4.07764999999999933e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -57613,7 +57616,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-20T18:51:06');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-21T05:30:55');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-21T08:31:02');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
@@ -62614,4 +62617,6 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/20261221/m
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-da-mas-vacaciones-jugadores-victoria-en-riazor-volveran-valdebebas-30-diciembre_348316_102.html','Mourinho le da más vacaciones a los jugadores tras la victoria en Riazor: volverán a Valdebebas el 30 de diciembre','2026-12-21T08:01:18');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/es-dificil-ser-vinicius-f202612-n/','Es difícil ser Vinicius','2026-12-21T08:21:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/adam-wharton-chema-andres-siete-centrocampistas-menores-23-anos-podrian-reforzar-centro-campo-real-madrid_348317_102.html','De Adam Wharton a Chema Andrés: siete centrocampistas menores de 23 años que podrían reforzar el centro del campo del Real Madrid','2026-12-21T08:21:39');
+INSERT INTO "vus" VALUES('https://as.com/audio/podcast/minuto-116/la-joya-mexicana-que-suena-con-el-real-madrid-minuto-116-f202612-n/','La joya mexicana que ‘sueña’ con el Real Madrid | Minuto 116','2026-12-21T08:30:56');
+INSERT INTO "vus" VALUES('https://as.com/videos/minuto-116/la-joya-mexicana-que-suena-con-el-real-madrid-f202612-v/','La joya mexicana que ‘sueña’ con el Real Madrid','2026-12-21T08:31:01');
 COMMIT;
