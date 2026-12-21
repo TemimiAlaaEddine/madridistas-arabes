@@ -22569,6 +22569,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T17:15:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T17:55:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T19:03:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T19:45:51');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T20:30:59');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -57066,7 +57067,7 @@ INSERT INTO "posts" VALUES(1931,'🔥 نقاش | لا غالرنا | هل وُل
 
 إن تغلّبت كرة القدم على ما يدور حولها فسيطمح الفريق إلى كل شيء، لكنه لا يتوقع ذلك في إسبانيا.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-21T19:03:35',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-21T19:03:35','12869835','2026-12-21T20:31:17');
 INSERT INTO "posts" VALUES(1932,'✅ رسميًا | ديفينسا سنترال | ريال مدريد يواجه يوروبا يوم 6 يناير
 
 الاتحاد الإسباني يؤكد إقامة مباراة ثمن نهائي كأس الملك في التاسعة مساءً بتوقيت إسبانيا، على ملعب «نو ساردينيا» في برشلونة.
