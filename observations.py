@@ -169,13 +169,23 @@ def lire(m):
 
 
 def poster_joueurs(m, chemin):
-    """Les tweets joueurs dans le fil, un commentaire par texte, copiables sur téléphone ; le fil reste ouvert pour l'analyse. Jamais bloquant."""
+    """Les tweets joueurs dans le fil, un commentaire par texte, copiables sur téléphone ; le fil reste ouvert pour l'analyse.
+    Seule destination des tweets joueurs (choix du 20 déc.) ; un chiffre absent des données est signalé dans un commentaire à
+    part, juste avant le tweet, pour ne pas être copié avec lui. Jamais bloquant : le texte reste dans scripts/."""
     try:
         fil = trouver(m)
-        for t, _ in apres_match.tweets_du_fichier(chemin.read_text(encoding="utf-8")) if fil else []:
+        if not fil:
+            return "pas de fil du match : tweets joueurs seulement dans scripts/"
+        tweets = [t for t, _ in apres_match.tweets_du_fichier(chemin.read_text(encoding="utf-8"))]
+        ref = apres_match.reference_chiffres(m, tweets)
+        for t in tweets:
+            alerte = apres_match.alerte_chiffres(t, ref).removesuffix(" | ")
+            if alerte:
+                gh("issue", "comment", str(fil["number"]), "--body", alerte)
             gh("issue", "comment", str(fil["number"]), "--body", t)
+        return f"{len(tweets)} tweets joueurs dans le fil"
     except (subprocess.CalledProcessError, OSError, ValueError) as err:
-        print(f"! tweets joueurs pas postés dans le fil ({err})")
+        return f"! tweets joueurs pas postés dans le fil ({err})"
 
 
 def fermer(m):

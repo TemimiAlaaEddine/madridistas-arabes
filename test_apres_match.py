@@ -61,24 +61,6 @@ print("OK relecture")
 a.appeler_json = lambda *_, **__: ([], "")  # la suite ne teste que le dépôt
 
 
-# tweets joueurs : un brouillon par tweet, sans numérotation ; absent ou illisible : jamais bloquant
-import tempfile
-from pathlib import Path
-_envois, _vrai = [], a.typefully_api
-a.typefully_api = lambda chemin, corps: _envois.append(corps) or {"id": len(_envois)}
-with tempfile.TemporaryDirectory(dir=a.BASE / "scripts") as _d:
-    _f = Path(_d) / "j.md"
-    _f.write_text("# لاعبون\nسياق\n---\n⭐ أداء | غولر\n---\n⭐ أداء | فينيسيوس\n---\n⭐ أداء | كورتوا\n", encoding="utf-8")
-    assert a.deposer_joueurs(celta, _f) == "3 tweets joueurs en brouillon"
-    assert [c["platforms"]["x"]["posts"][0]["text"] for c in _envois] == ["⭐ أداء | غولر", "⭐ أداء | فينيسيوس", "⭐ أداء | كورتوا"]
-    assert _envois[0]["draft_title"].endswith("أداء 1/3 - Real Madrid vs Celta de Vigo (2026-11-21)")
-
-    def _refus(*_):
-        raise OSError("500")
-    a.typefully_api = _refus
-    assert a.deposer_joueurs(celta, _f).startswith("0 tweets joueurs en brouillon ; tweet 1 non déposé"), "jamais bloquant"
-a.typefully_api, a.appeler_json = _vrai, _json
-print("OK tweets joueurs")
 
 assert a.tweets_du_fichier("# لاعبون\n---\n⭐ أداء | غولر\n[photo: matchs/x/photos/07.jpg]\n---\nب") == \
     [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("ب", [])], "ligne de photo lue comme une image et retirée du texte"
@@ -141,18 +123,7 @@ _s[_k]["joueurs"]["fait"] = True
 assert a.a_tweeter(matchs, _s, datetime(2026, 11, 22, 2)) == [] and a.a_analyser(matchs, _s, datetime(2026, 11, 22, 2)) == [celta]
 a.fin_match = _fin
 
-# rédaction : photo sûre seulement, jamais une planche ni deux fois la même
 _claude, _recu = a.appeler_claude, []
-with tempfile.TemporaryDirectory(dir=a.BASE / "matchs" if (a.BASE / "matchs").exists() else a.BASE) as _d:
-    _base, _photos = a.BASE, Path(_d) / "matchs" / "x" / "photos"
-    _photos.mkdir(parents=True)
-    (_photos / "07.jpg").touch()
-    (_photos / "planche-1.jpg").touch()
-    a.appeler_claude = lambda *_, **__: ('[{"n": 1, "photo": "matchs/x/photos/07.jpg"}, {"n": 2, "photo": "matchs/x/photos/07.jpg"},'
-                                         ' {"n": 3, "photo": "matchs/x/photos/planche-1.jpg"}, {"n": 4, "photo": null}, "x"]')
-    a.BASE = Path(_d)
-    assert a.choisir_photos(["A", "B", "C", "D"], "") == {1: "matchs/x/photos/07.jpg"}
-    a.BASE = _base
 
 
 def _redige(prompt, *_, consigne="", **__):
@@ -162,10 +133,10 @@ def _redige(prompt, *_, consigne="", **__):
     return [], ""  # relecture
 
 
-a.appeler_json, a.choisir_photos = _redige, lambda joueurs, photos: {1: "matchs/x/photos/07.jpg"} if "07.jpg" in photos else {}
-_texte = a.rediger_joueurs(celta, "STATS", "######## Photos du match : 07.jpg", "J'ai aimé Güler")
-assert a.tweets_du_fichier(_texte) == [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("⭐ أداء | x", [])], _texte
-assert "STATS" in _recu[0][0] and "07.jpg" not in _recu[0][0] and "J'ai aimé Güler" in _recu[0][0]
+a.appeler_json = _redige
+_texte = a.rediger_joueurs(celta, "STATS", "J'ai aimé Güler")
+assert a.tweets_du_fichier(_texte) == [("⭐ أداء | غولر", []), ("⭐ أداء | x", [])], _texte
+assert "STATS" in _recu[0][0] and "J'ai aimé Güler" in _recu[0][0]
 assert "Module fanatique" in _recu[0][1] and "rédaction arabe" in _recu[0][1], "règles lues à leur source"
 a.appeler_json, a.appeler_claude = _json, _claude
 print("OK étape des tweets joueurs")

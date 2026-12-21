@@ -89,4 +89,4 @@ Deux exemples validés pour le ton (ne pas en reprendre les phrases) :
 
 ## Contrôle
 
-Avant le brouillon : `python fanatique.py <fichier> matchs/<dossier>` liste, pour chaque tweet, les chiffres introuvables dans les données. Sur GitHub, `apres_match.py` le fait seul et met « ⛔ chiffres à vérifier : … » dans le titre du brouillon Typefully. Limite : un petit entier (0 à 100) se trouve presque toujours quelque part dans les stats ; le contrôle attrape surtout les décimales et les grands nombres inventés, le reste se relit.
+Avant le brouillon : `python fanatique.py <fichier> matchs/<dossier>` liste, pour chaque tweet, les chiffres introuvables dans les données. Sur GitHub, `apres_match.py` le fait seul et poste « ⛔ chiffres à vérifier : … » dans le fil du match, en commentaire à part juste avant le tweet. Limite : un petit entier (0 à 100) se trouve presque toujours quelque part dans les stats ; le contrôle attrape surtout les décimales et les grands nombres inventés, le reste se relit.

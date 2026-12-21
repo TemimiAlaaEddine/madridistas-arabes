@@ -74,8 +74,16 @@ try:
     suivi[apres_match.cle(M)] = {"essais": 1}
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == [], "analyse partie"
     n = len(appels)
-    o.poster_joueurs(M, o.BASE / "scripts" / "2026-12-17-joueurs-avila.md")  # un commentaire par texte, fil laissé ouvert
-    assert all(a[1] != "close" for a in appels[n:])
+    vrais_ref = apres_match.reference_chiffres, apres_match.alerte_chiffres
+    apres_match.reference_chiffres = lambda m, t: {"1"}
+    apres_match.alerte_chiffres = lambda t, ref: "⛔ chiffres à vérifier : 99 | " if t == premier else ""
+    premier = apres_match.tweets_du_fichier((o.BASE / "scripts" / "2026-12-17-joueurs-avila.md").read_text(encoding="utf-8"))[0][0]
+    r = o.poster_joueurs(M, o.BASE / "scripts" / "2026-12-17-joueurs-avila.md")  # un commentaire par texte, fil laissé ouvert
+    apres_match.reference_chiffres, apres_match.alerte_chiffres = vrais_ref
+    assert r.endswith("tweets joueurs dans le fil") and all(a[1] != "close" for a in appels[n:]), r
+    commentaires = [a for a in appels[n:] if a[1] == "comment"]
+    assert [a[-1] for a in commentaires[:2]] == ["⛔ chiffres à vérifier : 99", premier], "alerte à part, juste avant son tweet"
+    appels.remove(commentaires[0])
     o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md, puis fermeture
     postes = [a[-1] for a in appels[n:] if a[1] == "comment"]
     assert "close" in appels[-1] and len(postes) > 1 and postes[-1].startswith("🧠"), appels[n:]
