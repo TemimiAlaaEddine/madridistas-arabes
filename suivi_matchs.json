@@ -391,8 +391,8 @@
     ]
   },
   "Deportivo de A Coruña vs Real Madrid | 2026-12-20": {
-    "fait": false,
-    "essais": 0,
+    "fait": true,
+    "essais": 1,
     "joueurs": {
       "fait": true,
       "essais": 1,
@@ -404,6 +404,81 @@
         "tours": 5,
         "cout_usd": 0.74
       }
-    }
+    },
+    "dernier": "2026-12-21T01:01",
+    "resultat": "https://typefully.com/?d=12843417&a=360421",
+    "claude": {
+      "lus": 108024,
+      "ecrits": 47170,
+      "tours": 5,
+      "cout_usd": 1.14
+    },
+    "notes": [
+      [
+        "Arda Güler",
+        9.4,
+        81
+      ],
+      [
+        "Yan Diomande",
+        8.6,
+        89
+      ],
+      [
+        "Jude Bellingham",
+        8.4,
+        88
+      ],
+      [
+        "Kylian Mbappé",
+        8.2,
+        88
+      ],
+      [
+        "Thibaut Courtois",
+        8.1,
+        90
+      ],
+      [
+        "Ibrahima Konaté",
+        7.9,
+        90
+      ],
+      [
+        "Marc Cucurella",
+        7.7,
+        90
+      ],
+      [
+        "Antonio Rüdiger",
+        7.3,
+        90
+      ],
+      [
+        "Federico Valverde",
+        7.1,
+        90
+      ],
+      [
+        "Eduardo Camavinga",
+        6.8,
+        45
+      ],
+      [
+        "Vinícius Júnior",
+        6.8,
+        9
+      ],
+      [
+        "Aurélien Tchouaméni",
+        6.7,
+        90
+      ],
+      [
+        "Bernardo Silva",
+        6.6,
+        45
+      ]
+    ]
   }
 }
