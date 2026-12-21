@@ -22441,6 +22441,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T10:56:12');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T11:40:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T12:20:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T13:02:57');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T13:45:49');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -56661,7 +56662,7 @@ INSERT INTO "posts" VALUES(1914,'🔥 نقاش | لا غالرنا | هل يُح
 
 وتقول الصحيفة إن ما سيحدث مع البرازيلي سيحدث، أما إرثه في ريال مدريد، بدوري أبطال بدور البطولة وألقاب كثيرة، فمحسوم. وتتوقع أن تنظر إسبانيا إلى الوراء يومًا وتندم على هذا التنكيل، أو لا.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-21T13:02:53',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-21T13:02:53','12859791','2026-12-21T13:45:55');
 INSERT INTO "posts" VALUES(1915,'🔄 ميركاتو | إيلوي ليسينا - كادينا سير | لماذا يرفض مورينيو بيع إندريك بـ80 مليونًا؟
 
 ليسينا يرى أن المدرب يفكر في احتمال إصابة مبابي: عندها يصبح إندريك المهاجم الأساسي، لأنه يريد إسبي ورقة رابحة من الدكة.
