@@ -22515,6 +22515,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T14:26:13');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T15:10:48');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T15:50:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T16:31:00');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T17:15:49');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -56915,7 +56916,7 @@ INSERT INTO "posts" VALUES(1925,'🗞️ آراء الصحافة | ستة أسم
 
 كيس سميت (إيه زد): رهان طويل المدى يلعب بالقدمين، لكن مواصفاته قد تتشابه مع أردا غولر فيحتاج دورًا محددًا من مورينيو.
 
-ويرى أن الفريق يحتاج قطعًا تحل مشكلات بعينها أكثر من نجوم إضافيين.',NULL,'a_envoyer','2026-12-21T17:03:21',NULL,NULL);
+ويرى أن الفريق يحتاج قطعًا تحل مشكلات بعينها أكثر من نجوم إضافيين.',NULL,'file','2026-12-21T17:03:21','12865230','2026-12-21T17:15:55');
 INSERT INTO "posts" VALUES(1926,'🗞️ آراء الصحافة | ثنائية ريازور: مبابي بين الأرقام القياسية وانتظار الألقاب
 
 25 هدفًا في 24 مباراة، 17 منها في الليغا وثمانية في دوري الأبطال، بمعدل يتجاوز هدفًا في المباراة.
