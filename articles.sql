@@ -476,7 +476,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T06','sonnet',5,69904,4017);
 INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',5,90524,25963);
 INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',10,180084,12783);
 INSERT INTO "appels_claude" VALUES('2026-12-21T09','sonnet',14,200694,26806);
-INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',4,30464,223);
+INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',5,35403,232);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -547,7 +547,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',28,56,282780,135992,7046,
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',12,24,129166,159684,87219,1.52389059999999987e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',8,16,10052,28447,72,1.15545199999999986e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',9,18,11394,32042,81,1.30153399999999974e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22378,6 +22378,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T07:20:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T08:01:23');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T08:45:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T09:31:28');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T10:15:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -56454,7 +56455,7 @@ INSERT INTO "posts" VALUES(1906,'🗞️ آراء الصحافة | ثنائية 
 
 أما «آس» فترى أن مبابي لم يقدّم مباراة كبيرة: مراوغة واحدة ناجحة و15 كرة ضائعة، ولم يسجّل إلا من هدايا دفاع الخصم. وتذكّر الصحافة بالموسم الماضي: 27 هدفًا قبل الشتاء، ثم 15 فقط بين يناير ويونيو بسبب إصابة وتراجع في المستوى. ويرى بلقاسم أن الرسالة لعام 2027 واضحة: في الـ28 ينتظرون منه أكثر، ولا يحق له أن يخفض إيقاعه إن أراد ألقابًا كبرى مع ريال مدريد، بدءًا من السوبر الإسباني في فبراير. والكرة الذهبية التي فاته أمام كين بفارق 28 نقطة ما زال يلاحقها. ولهذا عنونت «آس»: «بحثًا عن أفضل مبابي». لم تعد المباريات المتوسطة مع الأهداف تكفي، ويريدون الأفضل منه من البداية إلى النهاية.
 
-#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا',NULL,'a_envoyer','2026-12-21T09:02:53',NULL,NULL);
+#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا',NULL,'file','2026-12-21T09:02:53','12854167','2026-12-21T10:15:55');
 INSERT INTO "posts" VALUES(1907,'🔄 ميركاتو | ديفينسا سنترال | ريال مدريد لا يخطط لأي صفقة في يناير
 
 أمام النادي حتى 4 فبراير (23:59) ليسجّل ما يصل إلى ثلاثة لاعبين في قائمة دوري الأبطال للأدوار الإقصائية، لكن لا أحد يفكر في صفقة شتوية، ومورينيو لا يريد دخولًا ولا خروجًا.
@@ -57636,6 +57637,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T10:01:31',0.2,1797855000,0.33,1798
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:01:33',0.2,1797855000,0.33,1798293600,0.0146162);
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:05:51',0.2,1797855000,0.33,1798293600,1.46121999999999988e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:10:40',0.2,1797855000,0.33,1798293600,1.46121999999999988e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T10:15:57',0.2,1797855000,0.33,1798293600,0.0146082);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
