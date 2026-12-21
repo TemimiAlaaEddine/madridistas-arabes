@@ -473,7 +473,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T01','sonnet',1,14265,265);
 INSERT INTO "appels_claude" VALUES('2026-12-21T03','sonnet',1,14313,199);
 INSERT INTO "appels_claude" VALUES('2026-12-21T05','sonnet',8,130300,23541);
 INSERT INTO "appels_claude" VALUES('2026-12-21T06','sonnet',5,69904,4017);
-INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',2,45653,25196);
+INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',3,60640,25470);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -540,7 +540,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',11,22,90172,69357,3318,3.19669200000000042e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',12,24,90830,83684,3592,3.79787000000000041e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',5,10,39671,86935,50431,0.8560371);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -21799,6 +21799,7 @@ INSERT INTO "decisions" VALUES(2796,'2026-12-21T06:20:47','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2797,'2026-12-21T06:40:48','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/21/mourinho-consigue-lo-que-parecia-imposible-con-vinicius-para-mi-ese-es-su-gran-merito-cadena-ser/','Cadena SER','Mourinho consigue lo que parecía imposible con Vinicius: "Para mí ese es su gran mérito"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'rendement de vinicius','11121',0);
 INSERT INTO "decisions" VALUES(2798,'2026-12-21T07:01:24','POST_MATCH_24H','https://defensacentral.com/actualidad/real-madrid-mourinho-gana-100-sus-partidos-cuando-marca-2-mas-goles_348314_102.html','Defensa Central','El Real Madrid de Mourinho gana el 100% de sus partidos cuando marca 2 o más goles','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'attaque de mourinho','12110',0);
 INSERT INTO "decisions" VALUES(2799,'2026-12-21T07:01:24','POST_MATCH_24H','https://as.com/futbol/primera/crees-que-ha-habido-una-mano-negra-contra-el-madrid-f202612-n/','AS','¿Crees que ha habido una mano negra contra el Madrid?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2800,'2026-12-21T07:25:42','POST_MATCH_24H','https://www.hln.be/primera-division/eerst-de-supporters-jennen-om-dan-te-mokken-op-de-bank-vinicius-junior-steelt-opnieuw-de-show-bij-eenvoudige-zege-van-real-madrid~ad7f9cfd/','HLN','Eerst de supporters jennen om dan te mokken op de bank: Vinicius Junior steelt opnieuw de show bij eenvoudige zege van Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23693,6 +23694,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b286a11f2c012c1b78db873','https://twitter.
 INSERT INTO "liens_x" VALUES('12847547','https://x.com/ElMadridistAlaa/status/2134877779410014231','2026-12-21T05:05:01.721Z');
 INSERT INTO "liens_x" VALUES('12848337','https://x.com/ElMadridistAlaa/status/2134890367409647915','2026-12-21T05:55:02.979Z');
 INSERT INTO "liens_x" VALUES('12849328','https://x.com/ElMadridistAlaa/status/2134902945477284254','2026-12-21T06:45:01.777Z');
+INSERT INTO "liens_x" VALUES('12850188','https://x.com/ElMadridistAlaa/status/2134913012410761359','2026-12-21T07:25:01.913Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -57391,6 +57393,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T06:20:47',0.49,1797837000,0.3,1798
 INSERT INTO "quota_claude" VALUES('2026-12-21T06:40:48',0.5,1797837000,0.3,1798293600,1.27117999999999987e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-21T07:01:24',0.51,1797837000,0.3,1798293600,0.0132958);
 INSERT INTO "quota_claude" VALUES('2026-12-21T07:04:22',0.51,1797837000,0.3,1798293600,0.3697258);
+INSERT INTO "quota_claude" VALUES('2026-12-21T07:25:42',0.09,1797855000,0.32,1798293600,0.0601178);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62551,4 +62554,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/en-busca-del-mejor-mbapp
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/21/mourinho-consigue-lo-que-parecia-imposible-con-vinicius-para-mi-ese-es-su-gran-merito-cadena-ser/','Mourinho consigue lo que parecía imposible con Vinicius: "Para mí ese es su gran mérito"','2026-12-21T06:40:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-mourinho-gana-100-sus-partidos-cuando-marca-2-mas-goles_348314_102.html','El Real Madrid de Mourinho gana el 100% de sus partidos cuando marca 2 o más goles','2026-12-21T07:01:24');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/crees-que-ha-habido-una-mano-negra-contra-el-madrid-f202612-n/','¿Crees que ha habido una mano negra contra el Madrid?','2026-12-21T07:01:24');
+INSERT INTO "vus" VALUES('https://www.hln.be/primera-division/eerst-de-supporters-jennen-om-dan-te-mokken-op-de-bank-vinicius-junior-steelt-opnieuw-de-show-bij-eenvoudige-zege-van-real-madrid~ad7f9cfd/','Eerst de supporters jennen om dan te mokken op de bank: Vinicius Junior steelt opnieuw de show bij eenvoudige zege van Real Madrid','2026-12-21T07:25:42');
 COMMIT;
