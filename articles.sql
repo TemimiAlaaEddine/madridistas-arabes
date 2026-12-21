@@ -487,7 +487,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T17','sonnet',2,49947,19630);
 INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',6,115511,3551);
 INSERT INTO "appels_claude" VALUES('2026-12-21T19','sonnet',6,124153,21366);
 INSERT INTO "appels_claude" VALUES('2026-12-21T20','sonnet',5,83387,2988);
-INSERT INTO "appels_claude" VALUES('2026-12-21T21','sonnet',2,49196,11087);
+INSERT INTO "appels_claude" VALUES('2026-12-21T21','sonnet',3,67540,11263);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -554,7 +554,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',61,122,695706,273554,16512,1.32915059999999973e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',62,124,709138,278464,16688,1.3518977999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',27,54,285814,397397,210597,3.7242474);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',2,4,2000,5006,162,0.021852);
@@ -22065,6 +22065,7 @@ INSERT INTO "decisions" VALUES(2867,'2026-12-21T20:01:36','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2868,'2026-12-21T20:10:52','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/21/el-europa-real-madrid-se-jugara-el-dia-de-reyes-un-dia-antes-el-atletico-de-madrid-y-un-dia-despues-el-barca-en-gijon-cadena-ser/','Cadena SER','El Europa-Real Madrid se jugará el Día de Reyes; un día antes, el Atlético de Madrid y un día después, el Barça en Gijón',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2869,'2026-12-21T20:50:53','POST_MATCH_24H','https://www.managingmadrid.com/managing-madrid-editorials/116949/mourinhos-first-half-approach-against-deportivo-la-coruna-could-have-cost-the-team-the-game','Managing Madrid','Mourinho’s First-Half Approach Against Deportivo La Coruña Could Have Cost The Team The Game','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'attaque de mourinho','21121',0);
 INSERT INTO "decisions" VALUES(2870,'2026-12-21T21:00:57','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-news/116973/manolo-sanchis-on-jose-mourinho-the-second-season-will-be-more-his-responsibility','Managing Madrid','Manolo Sanchís on José Mourinho: “The second season will be more his responsibility”','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2871,'2026-12-21T21:05:44','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/21/no-te-equivoques-no-vas-a-ganar-nada-asi-se-vivio-sobre-el-cesped-el-pique-entre-mbappe-y-casado-cadena-ser/','Cadena SER','"No te equivoques, no vas a ganar nada": así se vivió sobre el césped el pique entre Mbappé y Casadó',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58366,6 +58367,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T20:35:50',0.06,1797894000,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T20:50:53',0.06,1797894000,0.35,1798293600,0.0238332);
 INSERT INTO "quota_claude" VALUES('2026-12-21T21:00:57',0.08,1797894000,0.35,1798293600,0.0222932);
 INSERT INTO "quota_claude" VALUES('2026-12-21T21:02:00',0.08,1797894000,0.35,1798293600,1.80661200000000021e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-21T21:05:44',0.09,1797894000,0.35,1798293600,2.27472000000000021e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63598,4 +63600,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/tiramillas/sociedad/2026/12/21/c
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/21/el-europa-real-madrid-se-jugara-el-dia-de-reyes-un-dia-antes-el-atletico-de-madrid-y-un-dia-despues-el-barca-en-gijon-cadena-ser/','El Europa-Real Madrid se jugará el Día de Reyes; un día antes, el Atlético de Madrid y un día después, el Barça en Gijón','2026-12-21T20:10:52');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/managing-madrid-editorials/116949/mourinhos-first-half-approach-against-deportivo-la-coruna-could-have-cost-the-team-the-game','Mourinho’s First-Half Approach Against Deportivo La Coruña Could Have Cost The Team The Game','2026-12-21T20:50:53');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/116973/manolo-sanchis-on-jose-mourinho-the-second-season-will-be-more-his-responsibility','Manolo Sanchís on José Mourinho: “The second season will be more his responsibility”','2026-12-21T21:02:00');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/21/no-te-equivoques-no-vas-a-ganar-nada-asi-se-vivio-sobre-el-cesped-el-pique-entre-mbappe-y-casado-cadena-ser/','"No te equivoques, no vas a ganar nada": así se vivió sobre el césped el pique entre Mbappé y Casadó','2026-12-21T21:05:44');
 COMMIT;
