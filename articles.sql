@@ -480,7 +480,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',16,128592,1256);
 INSERT INTO "appels_claude" VALUES('2026-12-21T11','sonnet',3,62959,18631);
 INSERT INTO "appels_claude" VALUES('2026-12-21T12','sonnet',3,47713,1343);
 INSERT INTO "appels_claude" VALUES('2026-12-21T13','sonnet',6,114127,16312);
-INSERT INTO "appels_claude" VALUES('2026-12-21T14','sonnet',6,113223,12100);
+INSERT INTO "appels_claude" VALUES('2026-12-21T14','sonnet',7,129728,12104);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -547,7 +547,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',43,86,474855,184122,11924,9.0338549999999973e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',44,88,487660,187820,11928,9.19501999999999708e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',18,36,193749,246546,131679,2.3224209);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -21966,6 +21966,7 @@ INSERT INTO "decisions" VALUES(2843,'2026-12-21T14:06:14','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2844,'2026-12-21T14:25:42','POST_MATCH_24H','https://www.marca.com/radio/2026/12/21/diomande-jugador-vini-asumirlo-revertirlo.html','Marca','"Diomande es más jugador ahora mismo que Vini, y él tiene que asumirlo y revertirlo"','opinion',1,2,3,1,1,2,'PUBLISH','opinion notée 7/10','garde',7,'rendement de vinicius','20122',0);
 INSERT INTO "decisions" VALUES(2845,'2026-12-21T14:25:42','POST_MATCH_24H','https://cadenaser.com/nacional/2026/12/21/el-real-madrid-prepara-una-oferta-de-renovacion-a-rodrygo-goes-coincidiendo-con-su-vuelta-tras-lesion-cadena-ser/','Cadena SER','El Real Madrid prepara una oferta de renovación a Rodrygo Goes que coincidirá con su vuelta tras lesión','info',2,2,3,1,0,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2846,'2026-12-21T14:45:49','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/21/madrid-muro-martillo.html','Marca','Un Madrid de muro y martillo','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'doublé mbappé riazor','11020',0);
+INSERT INTO "decisions" VALUES(2847,'2026-12-21T14:55:42','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/campeao-pelo-al-jazira-willyan-rocha-celebra-conquista-e-revela-desejo-de-disputar-brasileirao.ghtml','ge.globo','Campeão pelo Al-Jazira, Willyan Rocha celebra conquista e revela desejo de disputar Brasileirão',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57930,6 +57931,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T14:06:14',0.06,1797874800,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T14:25:42',0.12,1797874800,0.34,1798293600,0.0172805);
 INSERT INTO "quota_claude" VALUES('2026-12-21T14:26:10',0.12,1797874800,0.34,1798293600,0.0828845);
 INSERT INTO "quota_claude" VALUES('2026-12-21T14:45:49',0.13,1797874800,0.34,1798293600,0.0184385);
+INSERT INTO "quota_claude" VALUES('2026-12-21T14:55:42',0.13,1797874800,0.34,1798293600,0.0161165);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63138,4 +63140,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116953/valverde-real-ma
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/21/diomande-jugador-vini-asumirlo-revertirlo.html','"Diomande es más jugador ahora mismo que Vini, y él tiene que asumirlo y revertirlo"','2026-12-21T14:25:42');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/21/el-real-madrid-prepara-una-oferta-de-renovacion-a-rodrygo-goes-coincidiendo-con-su-vuelta-tras-lesion-cadena-ser/','El Real Madrid prepara una oferta de renovación a Rodrygo Goes que coincidirá con su vuelta tras lesión','2026-12-21T14:26:10');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/21/madrid-muro-martillo.html','Un Madrid de muro y martillo','2026-12-21T14:45:50');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/campeao-pelo-al-jazira-willyan-rocha-celebra-conquista-e-revela-desejo-de-disputar-brasileirao.ghtml','Campeão pelo Al-Jazira, Willyan Rocha celebra conquista e revela desejo de disputar Brasileirão','2026-12-21T14:55:42');
 COMMIT;
