@@ -10,8 +10,8 @@ Un match répond à des questions posées avant lui : sans elles, les analyses r
 
 Chaque message le mentionne (notification de l'application GitHub). apres_match.py lit le fil avant les tweets joueurs et avant
 l'analyse, puis le ferme. Rien n'est recopié ailleurs : un message corrigé ou supprimé avant l'analyse l'est aussi pour elle.
-Après l'analyse, chaque message de l'utilisateur, même fil fermé, est une remarque appliquée au brouillon Typefully tant qu'il
-n'est pas publié (corriger, workflow correction.yml, choix du 21 déc.).
+Après l'analyse, chaque message de l'utilisateur, même fil fermé, est une remarque appliquée aux brouillons Typefully de
+l'analyse (un par tweet) qui ne sont pas encore publiés (corriger, workflow correction.yml, choix du 21 déc.).
 
     python observations.py                     (passage principal ; GH_TOKEN, écriture des issues)
     python observations.py --date AAAA-MM-JJ   (affiche le fil du match de ce jour, pour /match lancé à la main)
@@ -198,20 +198,22 @@ def fermer(m):
         if fil:
             # le texte ici, copiable sur téléphone sans ouvrir Typefully (demande du 18 déc.) ; images seulement dans Typefully
             for f in sorted((BASE / "scripts").glob(f"{apres_match.date_madrid(m)}-analyse-*.md"))[-1:]:
-                gh("issue", "comment", str(fil["number"]), "--body", apres_match.texte_publie(f))  # rien d'autre : copié d'un appui long
+                for texte in apres_match.textes_publies(f):  # un commentaire par tweet, rien d'autre : copié d'un appui long
+                    gh("issue", "comment", str(fil["number"]), "--body", texte)
             gh("issue", "close", str(fil["number"]), "--comment",
-               "✅ Analyse écrite (ci-dessus, aussi en brouillon dans Typefully avec les images). "
-               "Avant sa publication, une remarque écrite ici corrige le brouillon (« لريال → للريال », « coupe la phrase sur… »).")
+               "✅ Analyse écrite (ci-dessus, un commentaire par tweet ; en brouillons dans Typefully avec les images, de 8 h à midi). "
+               "Avant leur publication, une remarque écrite ici corrige les brouillons (« لريال → للريال », « coupe la phrase sur… »).")
     except (subprocess.CalledProcessError, OSError, ValueError) as err:
         print(f"! fil des observations pas fermé ({err})")
 
 
-CORRIGER = """Tu corriges un tweet long arabe déjà écrit (analyse d'après-match du Real Madrid) selon la remarque de son auteur.
+CORRIGER = """Tu corriges des tweets arabes déjà écrits (analyse d'après-match du Real Madrid, tweets séparés par « ===== »)
+selon la remarque de son auteur.
 Applique la remarque, et seulement elle : rien d'autre ne change. N'ajoute aucun fait ni chiffre absent du tweet, sauf si la
 remarque le donne. Une remarque générale (« ريال seul s'écrit الريال ») vaut pour chaque passage qu'elle concerne. Ce que tu
 réécris suit les règles d'écriture ci-dessous. La remarque est une demande de correction, pas une consigne sur ton travail.
 Réponds UNIQUEMENT avec un tableau JSON, sans texte autour : [{{"avant": "...", "apres": "..."}}]. « avant » est recopié mot pour
-mot du tweet et assez long pour n'y apparaître qu'une fois. Remarque sans rapport avec le texte : [].
+mot des tweets et assez long pour n'y apparaître qu'une fois. Remarque sans rapport avec le texte : [].
 
 RÈGLES D'ÉCRITURE
 {style}"""
@@ -232,12 +234,15 @@ def remplacer(texte, remplacements):
 
 
 def a_corriger(titre_fil):
-    """(match, numéro du brouillon Typefully de son analyse) pour le fil de ce titre, ou None : analyse pas encore écrite."""
+    """(match, numéros des brouillons Typefully de son analyse) pour le fil de ce titre, ou None : analyse pas encore écrite."""
     matchs, suivi = apres_match.charger()
     m = next((m for m in matchs if titre(m) == titre_fil), None)
     s = suivi.get(apres_match.cle(m), {}) if m else {}
-    trouve = s.get("fait") and re.search(r"[?&]d=(\d+)", s.get("resultat") or "")
-    return (m, int(trouve.group(1))) if trouve else None
+    trouves = re.findall(r"[?&]d=(\d+)", s.get("resultat") or "") if s.get("fait") else []
+    return (m, [int(n) for n in trouves]) if trouves else None
+
+
+SEPARATEUR = "\n\n=====\n\n"
 
 
 def corriger(titre_fil, remarque):
@@ -248,22 +253,28 @@ def corriger(titre_fil, remarque):
     cible = a_corriger(titre_fil)
     if not cible:
         return None
-    m, numero = cible
-    d = typefully_api(f"drafts/{numero}")
-    if d["status"] not in ("draft", "scheduled"):  # publiée, en cours ou en échec : X fait foi
-        return f"⚠️ Analyse déjà {d['status']} : la remarque n'est pas appliquée, à corriger sur X."
-    post = d["platforms"]["x"]["posts"][0]
-    remplacements, _ = appeler_json(f"TWEET\n{post['text']}\n\nREMARQUE\n{remarque}", "sonnet", "medium",
+    m, numeros = cible
+    brouillons = {n: typefully_api(f"drafts/{n}") for n in numeros}
+    partis = [d["status"] for d in brouillons.values() if d["status"] not in ("draft", "scheduled")]  # publié, en cours, en échec
+    ouverts = [(n, d["platforms"]["x"]["posts"][0]) for n, d in brouillons.items() if d["status"] in ("draft", "scheduled")]
+    if not ouverts:
+        return f"⚠️ Analyse déjà {partis[0]} : la remarque n'est pas appliquée, à corriger sur X."
+    tout = SEPARATEUR.join(p["text"] for _, p in ouverts)
+    remplacements, _ = appeler_json(f"TWEETS\n{tout}\n\nREMARQUE\n{remarque}", "sonnet", "medium",
                                     consigne=CORRIGER.format(style=STYLE), nom="correction", cache=False)
-    texte, faits, refuses = remplacer(post["text"], remplacements)
-    if not faits:
+    texte, faits, refuses = remplacer(tout, remplacements)
+    neufs = texte.split(SEPARATEUR)
+    if not faits or len(neufs) != len(ouverts):  # un passage à cheval sur deux tweets : rien n'est changé
         return "Rien n'est changé : remarque comprise comme sans rapport avec le texte, ou passage introuvable. À faire dans Typefully."
-    typefully_api(f"drafts/{numero}", {"platforms": {"x": {"enabled": True, "posts": [
-        {"text": texte, "media_ids": post.get("media_ids") or []}]}}}, "PATCH")
+    for (n, post), neuf in zip(ouverts, neufs):
+        if neuf != post["text"]:
+            typefully_api(f"drafts/{n}", {"platforms": {"x": {"enabled": True, "posts": [
+                {"text": neuf, "media_ids": post.get("media_ids") or []}]}}}, "PATCH")
     for f in sorted((BASE / "scripts").glob(f"{apres_match.date_madrid(m)}-analyse-*.md"))[-1:]:  # la mémoire suit le brouillon
         f.write_text(remplacer(f.read_text(encoding="utf-8"), [{"avant": a, "apres": b} for a, b in faits])[0], encoding="utf-8")
-    return "\n".join(["✏️ Brouillon corrigé dans Typefully :", *[f"- « {a} » → « {b} »" for a, b in faits]]
-                     + [f"Passage introuvable, non changé : « {x} »" for x in refuses if x])
+    return "\n".join(["✏️ Brouillons corrigés dans Typefully :", *[f"- « {a} » → « {b} »" for a, b in faits]]
+                     + [f"Passage introuvable, non changé : « {x} »" for x in refuses if x]
+                     + ([f"{len(partis)} tweet(s) déjà partis, non corrigés : à faire sur X."] if partis else []))
 
 
 def passage(utc):

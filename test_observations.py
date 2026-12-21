@@ -86,8 +86,11 @@ try:
     appels.remove(commentaires[0])
     o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md, puis fermeture
     postes = [a[-1] for a in appels[n:] if a[1] == "comment"]
-    assert "close" in appels[-1] and len(postes) > 1 and postes[-1].startswith("🧠"), appels[n:]
-    assert all(p.startswith("⭐") for p in postes[:-1]) and not any("[photo" in p or "[graphique" in p for p in postes), postes
+    analyse = [p for p in postes if not p.startswith("⭐")]
+    assert "close" in appels[-1] and analyse[0].startswith("🧠") and len(analyse) > 1, appels[n:]
+    assert postes[-len(analyse):] == analyse == apres_match.textes_publies(o.BASE / "scripts" / "2026-12-17-analyse-real-avila-1-3.md"), \
+        "un commentaire par tweet de l'analyse, après les tweets joueurs"
+    assert not any("[photo" in p or "[graphique" in p for p in postes), postes
 
     # fil illisible : l'analyse attend l'essai suivant, sauf au dernier
     def panne(*_):
@@ -136,6 +139,20 @@ try:
         assert "déjà published" in o.corriger(o.titre(M), "x"), "publiée : X fait foi"
         suivi[apres_match.cle(M)]["fait"] = False
         assert o.corriger(o.titre(M), "observation") is None, "avant l'analyse : une observation"
+        # analyse en plusieurs tweets : chaque brouillon encore ouvert suit la remarque, les publiés sont signalés
+        suivi[apres_match.cle(M)] = {"fait": True, "resultat": "https://typefully.com/?d=12&a=3 https://typefully.com/?d=13&a=3 https://typefully.com/?d=14&a=3"}
+        textes = {12: "مقابل 4 لريال.", 13: "هدف لريال الثاني.", 14: "لريال قديم."}
+        statuts = {12: "scheduled", 13: "draft", 14: "published"}
+        envois.clear()
+        threads.typefully_api = lambda chemin, corps=None, methode=None: envois.append((chemin, corps, methode)) or {
+            "status": statuts[int(chemin.split("/")[1])], "platforms": {"x": {"posts": [{"text": textes[int(chemin.split("/")[1])]}]}}}
+        o.appeler_json = lambda *a, **k: ([{"avant": "4 لريال", "apres": "4 للريال"}, {"avant": "هدف لريال", "apres": "هدف للريال"}], "")
+        reponse = o.corriger(o.titre(M), "لريال → للريال")
+        patchs = [(c, x["platforms"]["x"]["posts"][0]["text"]) for c, x, m in envois if m == "PATCH"]
+        assert patchs == [("drafts/12", "مقابل 4 للريال."), ("drafts/13", "هدف للريال الثاني.")], patchs
+        assert "1 tweet(s) déjà partis" in reponse, reponse
+        o.appeler_json = lambda *a, **k: ([{"avant": "لريال.\n\n=====\n\nهدف", "apres": "x"}], "")
+        assert "Rien n'est changé" in o.corriger(o.titre(M), "x"), "passage à cheval sur deux tweets : refusé"
 finally:
     apres_match.charger, o.appeler_json, threads.typefully_api, o.BASE = vrais2
 print("OK correction depuis le fil")

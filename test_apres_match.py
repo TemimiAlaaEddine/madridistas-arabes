@@ -26,6 +26,9 @@ assert a.publication({**celta, "debut": "2026-10-03T19:00:00"}, _soir.replace(mo
 assert a.publication(celta, datetime(2026, 11, 22, 7, 5, tzinfo=timezone.utc)) is None, "8 h passée : brouillon sans date"
 assert a.publication({**celta, "debut": "2026-11-21T23:30:00"}, _soir) == "2026-11-23T08:00:00+01:00", "match fini après minuit à Madrid"
 assert a.date_madrid(celta) == "2026-11-21" and a.date_madrid({**celta, "debut": "2026-11-21T23:30:00"}) == "2026-11-22", "date de Madrid"
+assert a.horaires(celta, 5, _soir) == [f"2026-11-22T{h}:00+01:00" for h in ("08:00", "09:00", "10:00", "11:00", "12:00")], "de 8 h à midi"
+assert a.horaires(celta, 4, _soir)[1:3] == ["2026-11-22T09:20:00+01:00", "2026-11-22T10:40:00+01:00"], "espacés également"
+assert a.horaires(celta, 3, datetime(2026, 11, 22, 7, 5, tzinfo=timezone.utc)) == [None] * 3, "8 h passée : brouillons sans date"
 
 
 fichier = "# ثريد\nسياق\n---\nتغريدة 1\n[graphique: matchs/x/graphiques/xg.png]\n---\nتغريدة 2\n\n---\n\n## المصادر\n- x"
@@ -33,7 +36,7 @@ assert a.tweets_du_fichier(fichier) == [("تغريدة 1", ["matchs/x/graphiques
     "en-tête et sections « ## » écartés, ligne de graphique retirée du texte"
 long_avec_image = "# ثريد\n---\n" + "ا" * 270 + "\n[graphique: matchs/x/graphiques/tirs.png]\n---\nب"
 assert a.tweets_du_fichier(long_avec_image)[0][1] == ["matchs/x/graphiques/tirs.png"], "la ligne de graphique ne compte pas dans la longueur"
-for mauvais in ("# ثريد\n---\nوحيدة\n## x", "# ثريد\n---\n" + "ا" * 25_000 + "\n---\nب"):
+for mauvais in ("# ثريد\n---\nوحيدة\n## x", "# ثريد\n---\n" + "ا" * (a.LIMITE_LONG + 1) + "\n---\nب"):
     try:
         a.tweets_du_fichier(mauvais)
         raise AssertionError("aurait dû refuser")
@@ -140,3 +143,42 @@ assert "STATS" in _recu[0][0] and "J'ai aimé Güler" in _recu[0][0]
 assert "Module fanatique" in _recu[0][1] and "rédaction arabe" in _recu[0][1], "règles lues à leur source"
 a.appeler_json, a.appeler_claude = _json, _claude
 print("OK étape des tweets joueurs")
+
+# analyse déposée en un brouillon par tweet, programmés de 8 h à midi ; un envoi raté supprime les brouillons déjà faits (21 déc.)
+import tempfile
+from pathlib import Path
+_vrais = (a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires)
+_envois = []
+try:
+    with tempfile.TemporaryDirectory() as _tmp:
+        a.BASE = Path(_tmp)
+        (a.BASE / "scripts").mkdir()
+        _photos = []
+        a.lancer_match = lambda m: ("x", "STATS", "######## Photos du match\nJoueurs mis en avant")
+        a.rediger_analyse = lambda m, d, o=None, p="": _photos.append(p) or ("# ع\n---\n🧠 قراءة | أ\n[graphique: matchs/x/xg.png]\n---\n"
+                                                                            "🧠 قراءة | ب\n[photo: matchs/x/photos/club-1.jpg]\n---\n🧠 قراءة | ج\n")
+        a.reference_chiffres = lambda m, t: set()
+        a.joindre = lambda post, chemins: {**post, "media_ids": chemins}
+        a.horaires = lambda m, n, t: ["8h", "10h", "12h"][:n]
+        a.typefully_api = lambda chemin, corps=None, methode=None: _envois.append((chemin, corps, methode)) or {"id": len(_envois)}
+        _liens = a.analyser(celta)
+        assert _liens.count("typefully.com/?d=") == 3 and _photos == ["######## Photos du match\nJoueurs mis en avant"], _liens
+        assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]["media_ids"]) for _, c, _m in _envois] == [
+            ("8h", ["matchs/x/xg.png"]), ("10h", ["matchs/x/photos/club-1.jpg"]), ("12h", [])], _envois
+        assert all(c["draft_title"].endswith("(2026-11-21)") for _, c, _m in _envois), "titres sans numéro"
+        _envois.clear()
+        def _panne_au_troisieme(chemin, corps=None, methode=None):
+            _envois.append((chemin, methode))
+            if methode is None and len(_envois) == 3:
+                raise OSError("Typefully")
+            return {"id": len(_envois)}
+        a.typefully_api = _panne_au_troisieme
+        try:
+            a.analyser(celta)
+            raise AssertionError("aurait dû échouer")
+        except OSError:
+            pass
+        assert [x for x in _envois if x[1] == "DELETE"] == [("drafts/1", "DELETE"), ("drafts/2", "DELETE")], _envois
+finally:
+    a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires = _vrais
+print("OK analyse en plusieurs brouillons")
