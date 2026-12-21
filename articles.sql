@@ -22584,6 +22584,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-21T17:55:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T19:03:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T19:45:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-21T20:30:59');
+INSERT INTO "heures_opinions" VALUES('2026-12-21T21:10:59');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -57143,7 +57144,7 @@ INSERT INTO "posts" VALUES(1934,'🗞️ آراء الصحافة | هجوم كا
 ▪️ برناردو سيلفا: 2
 ▪️ دمفريز وكاريراس وكامافينغا وهاوسن وإندريك: هدف لكل منهم
 
-#ديبورتيفو_ريال_مدريد #الليغا',NULL,'a_envoyer','2026-12-21T21:02:00',NULL,NULL);
+#ديبورتيفو_ريال_مدريد #الليغا',NULL,'file','2026-12-21T21:02:00','12870667','2026-12-21T21:11:05');
 INSERT INTO "posts" VALUES(1935,'🗞️ آراء الصحافة | برناردو وكامافينغا يتفوقان على تشواميني بالأرقام
 
 فارق الأهداف مع أي منهما أفضل بكثير، وبرناردو يتصدر زملاءه في الجري بدوري الأبطال.
