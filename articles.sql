@@ -470,6 +470,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-20T22','sonnet',13,272866,49387);
 INSERT INTO "appels_claude" VALUES('2026-12-20T23','sonnet',15,267565,35455);
 INSERT INTO "appels_claude" VALUES('2026-12-21T00','sonnet',2,28844,1235);
 INSERT INTO "appels_claude" VALUES('2026-12-21T01','sonnet',1,14265,265);
+INSERT INTO "appels_claude" VALUES('2026-12-21T03','sonnet',1,14313,199);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -536,7 +537,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',3,6,25408,17695,1500,8.83327999999999891e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',4,8,26066,31348,1699,1.45004599999999983e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21744,6 +21745,7 @@ INSERT INTO "decisions" VALUES(2785,'2026-12-21T00:10:58','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2786,'2026-12-21T00:10:58','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116930/jose-mourinho-the-scoreline-doesnt-reflect-the-difficulty-of-the-match','Managing Madrid','Jose Mourinho: “The scoreline doesn’t reflect the difficulty of the match”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2787,'2026-12-21T00:10:58','POST_MATCH_24H','https://www.footmercato.net/a4836138600558309435-on-a-perdu-des-points-a-cause-de-la-mano-negra-jose-mourinho-crie-encore-au-complot-contre-le-real-madrid','Foot Mercato','« On a perdu des points à cause de la mano negra » : José Mourinho crie encore au complot contre le Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2788,'2026-12-21T01:10:49','POST_MATCH_24H','https://www.managingmadrid.com/real-madrid-cf-la-liga/116927/real-madrid-3-0-deportivo-la-coruna-la-liga-2026-mbappe','Managing Madrid','Real Madrid Beat Deportivo 3-0 to Close Out 2026 La Liga Season',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
+INSERT INTO "decisions" VALUES(2789,'2026-12-21T03:11:08','POST_MATCH_24H','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/mourinho-sobre-deixar-vini-jr-na-reserva-deixar-um-dos-melhores-do-mundo-no-banco-doi-o-coracao.ghtml','ge.globo','Mourinho, sobre deixar Vini Jr. na reserva: "Deixar um dos melhores do mundo no banco dói o coração"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57170,6 +57172,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-20T23:51:41',0.34,1797817200,0.2,1798
 INSERT INTO "quota_claude" VALUES('2026-12-21T00:01:09',0.35,1797817200,0.2,1798293600,0.0587858);
 INSERT INTO "quota_claude" VALUES('2026-12-21T00:10:58',0.35,1797817200,0.2,1798293600,0.0181035);
 INSERT INTO "quota_claude" VALUES('2026-12-21T01:10:49',0.62,1797817200,0.23,1798293600,1.14434999999999988e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T03:11:08',0.16,1797837000,0.26,1798293600,0.0566718);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62319,4 +62322,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116930/jose-mourinho-the-scoreline-doesnt-reflect-the-difficulty-of-the-match','Jose Mourinho: “The scoreline doesn’t reflect the difficulty of the match”','2026-12-21T00:10:58');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4836138600558309435-on-a-perdu-des-points-a-cause-de-la-mano-negra-jose-mourinho-crie-encore-au-complot-contre-le-real-madrid','« On a perdu des points à cause de la mano negra » : José Mourinho crie encore au complot contre le Real Madrid','2026-12-21T00:10:58');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-la-liga/116927/real-madrid-3-0-deportivo-la-coruna-la-liga-2026-mbappe','Real Madrid Beat Deportivo 3-0 to Close Out 2026 La Liga Season','2026-12-21T01:10:49');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/21/mourinho-sobre-deixar-vini-jr-na-reserva-deixar-um-dos-melhores-do-mundo-no-banco-doi-o-coracao.ghtml','Mourinho, sobre deixar Vini Jr. na reserva: "Deixar um dos melhores do mundo no banco dói o coração"','2026-12-21T03:11:08');
 COMMIT;
