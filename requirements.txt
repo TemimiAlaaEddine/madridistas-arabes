@@ -1,0 +1,5 @@
+# Paquets des workflows GitHub, versions fixées : une version piégée publiée plus tard n'entre pas d'elle-même dans un job qui
+# a les secrets. Dependabot signale les failles connues de ces versions. feedparser : commun.py ; pillow : images et match.py.
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
+pillow==13.0.0

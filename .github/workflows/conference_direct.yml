@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install feedparser pillow
+      - run: pip install -r requirements.txt
       # sans cache npm (6 déc.) : il pesait 2,8 Go, restauré en 25 s et réenregistré à chaque passage ; installation seule : 6 s
       - run: npm install -g @anthropic-ai/claude-code
       - name: Une lecture par minute (15 s dès la première réponse), jusqu'à 20 min sans réponse
