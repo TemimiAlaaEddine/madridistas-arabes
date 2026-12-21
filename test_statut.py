@@ -135,6 +135,7 @@ assert "903" in _ag(rendre([run(5)], (300, 1000, 400, False), dict(_q, date="202
 # 6. aucun jeton sur la page, même dans un message d'erreur
 assert s.masquer("HTTP 400 https://graph.facebook.com/me?access_token=EAABsecret123&fields=id") == "HTTP 400 https://graph.facebook.com/me?access_token=…&fields=id"
 assert "EAAB" not in s.masquer("jeton EAABwzLixnjYBO" + "x" * 40)
+assert "1234567890ab" not in s.masquer("'-H', 'Authorization: Bearer 12345678-aaaa-bbbb-cccc-1234567890ab', '-d'")  # clé de 36 caractères
 assert not re.search(r"Bearer|access_token=[^…]", html)
 
 # 7. section santé de l'issue du lundi lue

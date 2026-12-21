@@ -41,7 +41,7 @@ def hm(utc):
     return f"{m:%d/%m} à {m:%H} h {m:%M}"
 
 
-MASQUE = re.compile(r"(access_token|token|key|secret|password)=[^&\s\"'<>]+|\b[A-Za-z0-9_\-]{40,}\b", re.I)
+MASQUE = re.compile(r"(access_token|token|key|secret|password)=[^&\s\"'<>]+|\b[A-Za-z0-9_\-]{40,}\b|(?<=Bearer )[^\s\"',]+", re.I)
 
 
 def masquer(texte):

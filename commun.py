@@ -156,10 +156,15 @@ def ouvrir(url, timeout=30):
     """Réponse HTTP d'une page lue avec un User-Agent de navigateur (à utiliser dans un « with »). marca.com : avec le compte
     de l'utilisateur (secret MARCA_COOKIE, « REGMARCA=… » suffit), les chroniques réservées aux inscrits sont lues en entier
     (choix du 9 déc. : Relaño coupé après 2 paragraphes, noté sur son début)."""
-    entetes = {"User-Agent": "Mozilla/5.0"}
-    if os.environ.get("MARCA_COOKIE") and (urllib.parse.urlsplit(url).hostname or "").endswith("marca.com"):
-        entetes["Cookie"] = os.environ["MARCA_COOKIE"].strip()
-    return urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=timeout)
+    morceaux = urllib.parse.urlsplit(url)
+    if morceaux.scheme not in ("http", "https"):  # un lien de flux « file:// » lirait un fichier de la machine
+        raise urllib.error.URLError(f"adresse refusée : {url[:60]}")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    hote = morceaux.hostname or ""
+    if os.environ.get("MARCA_COOKIE") and morceaux.scheme == "https" and (hote == "marca.com" or hote.endswith(".marca.com")):
+        # non redirigé : le cookie ne suit pas une redirection vers un autre site (les articles Marca ne redirigent pas, 20 déc.)
+        req.add_unredirected_header("Cookie", os.environ["MARCA_COOKIE"].strip())
+    return urllib.request.urlopen(req, timeout=timeout)
 
 
 MUR_MARCA = "Quieres seguir leyendo"  # chronique Marca coupée par le mur d'inscription : sans compte, ou cookie expiré
@@ -167,9 +172,13 @@ MUR_MARCA = "Quieres seguir leyendo"  # chronique Marca coupée par le mur d'ins
 
 def curl(url, *options, delai=60):
     """Octets d'une adresse lue par curl (sur ce PC, Python refuse certains certificats, dont celui d'api.brightdata.com),
-    sans console ouverte ; subprocess.CalledProcessError si curl échoue (-f : statut HTTP d'erreur compris)."""
-    return subprocess.run(["curl", "-s", "-f", "-m", str(delai), *options, url], capture_output=True, check=True,
-                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    sans console ouverte ; subprocess.CalledProcessError si curl échoue (-f : statut HTTP d'erreur compris), sans la commande :
+    elle porte la clé Bright Data, et l'erreur finit sur le tableau de bord public ou dans le dépôt."""
+    try:
+        return subprocess.run(["curl", "-s", "-f", "--proto", "=http,https", "-m", str(delai), *options, url], capture_output=True,
+                              check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    except subprocess.CalledProcessError as err:
+        raise subprocess.CalledProcessError(err.returncode, f"curl {urllib.parse.urlsplit(url).hostname}") from None
 
 
 def lire_sitemap(url):
@@ -326,7 +335,7 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
         for e in entrees:
             titre = nettoyer(e.get("title", ""), 300)
             lien = e.get("link", "")
-            if not titre or not lien:
+            if not titre or not lien.startswith(("http://", "https://")):  # ni « javascript: » ni « file: » venus d'un flux
                 continue
             pub = e.get("published_parsed") or e.get("updated_parsed")
             if pub and time.time() - calendar.timegm(pub) > age_max:  # pub est en UTC

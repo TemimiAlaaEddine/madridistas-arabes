@@ -51,7 +51,7 @@ assert fotmob.page("/matches/a") == {"x": 1}
 assert galerie.lire("https://www.realmadrid.com/x").startswith(b"<html>")
 subprocess.run = _vrai_run
 for (cmd, k), url in zip(_appels, (fotmob.SITE + "/matches/a", "https://www.realmadrid.com/x")):
-    assert cmd == ["curl", "-s", "-f", "-m", "60", "-A", galerie.NAVIGATEUR, url], cmd
+    assert cmd == ["curl", "-s", "-f", "--proto", "=http,https", "-m", "60", "-A", galerie.NAVIGATEUR, url], cmd
     assert k == {"capture_output": True, "check": True, "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}, k
 subprocess.run = lambda cmd, **k: subprocess.CompletedProcess(cmd, 0, b"<html></html>", b"")
 try:
@@ -60,6 +60,16 @@ try:
 except ValueError as err:
     assert "pas de données dans /vide" in str(err)
 subprocess.run = _vrai_run
+
+# curl en échec : l'erreur ne porte pas la commande (clé Bright Data dans l'en-tête), elle finit sur une page publique
+import commun  # noqa: E402
+try:
+    commun.curl("http://127.0.0.1:9/x", "-H", "Authorization: Bearer cle-secrete-123", delai=3)
+    raise AssertionError("curl sans erreur")
+except subprocess.CalledProcessError as err:
+    assert "cle-secrete" not in str(err) and "cle-secrete" not in repr(err), err
+    assert err.__suppress_context__  # la commande d'origine n'apparaît pas non plus dans la trace
+print("OK curl sans clé dans ses erreurs")
 print("OK curl")
 
 # déclarations des flux d'un journal : après `depuis`, sans doublon de lien, de la plus ancienne à la plus récente

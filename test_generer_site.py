@@ -1443,6 +1443,7 @@ with tempfile.TemporaryDirectory() as tmp:
 print("OK recherche /script")
 
 # sitemap Google News (site officiel du Real, sans flux RSS)
+from unittest import mock
 import commun
 with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "s.xml"
@@ -1450,7 +1451,8 @@ with tempfile.TemporaryDirectory() as d:
                  '<url><loc>https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/x</loc><news:news>'
                  '<news:publication_date>2026-11-08T08:13:01.631Z</news:publication_date><news:title>El Madrid golea</news:title>'
                  '</news:news></url></urlset>', encoding="utf-8")
-    [e] = commun.lire_sitemap(f.as_uri())
+    with mock.patch("urllib.request.urlopen", lambda req, timeout=30: open(f, "rb")):  # ouvrir refuse file://
+        [e] = commun.lire_sitemap("https://www.realmadrid.com/s.xml")
     assert e["title"] == "El Madrid golea" and e["link"].endswith("/cronicas/x")
     assert e["published_parsed"][:5] == (2026, 11, 8, 8, 13), "date en UTC"
 # page du 3 nov. retouchée le 19 déc. : le sitemap la redonne comme neuve, la date de la page fait foi ; page illisible : on attend
@@ -1524,7 +1526,8 @@ with tempfile.TemporaryDirectory() as d:
     f.write_text(json.dumps([{"title": {"rendered": "Bloody Hell JJ Gabriel"}, "link": "https://www.lagalerna.com/jj/",
                               "date_gmt": "2026-11-07T12:05:00", "excerpt": {"rendered": "<p>Resumen</p>"},
                               "content": {"rendered": "<p>Texto completo</p>"}}]), encoding="utf-8")
-    [e] = commun.lire_wordpress(f.as_uri())
+    with mock.patch("urllib.request.urlopen", lambda req, timeout=30: open(f, "rb")):
+        [e] = commun.lire_wordpress("https://www.lagalerna.com/wp-json/wp/v2/posts")
     assert e["title"] == "Bloody Hell JJ Gabriel" and e["link"].endswith("/jj/") and e["content"][0]["value"] == "<p>Texto completo</p>"
     assert e["published_parsed"][:5] == (2026, 11, 7, 12, 5), "date en UTC"
 print("OK WordPress")
@@ -2437,8 +2440,21 @@ _vu, _vrai_open = {}, _ur.urlopen
 _ur.urlopen = lambda req, timeout=30: _vu.update({req.full_url: req.get_header("Cookie")})
 os.environ["MARCA_COOKIE"] = "REGMARCA=x"
 try:
-    commun.ouvrir("https://www.marca.com/a.html"), commun.ouvrir("https://as.com/b")
-    assert _vu == {"https://www.marca.com/a.html": "REGMARCA=x", "https://as.com/b": None}, _vu
+    for _u in ("https://www.marca.com/a.html", "https://as.com/b", "https://evilmarca.com/c", "http://www.marca.com/d"):
+        commun.ouvrir(_u)
+    # ni un faux domaine en « …marca.com » ni une adresse en clair ne reçoivent le cookie
+    assert _vu == {"https://www.marca.com/a.html": "REGMARCA=x", "https://as.com/b": None, "https://evilmarca.com/c": None,
+                   "http://www.marca.com/d": None}, _vu
+    _ur.urlopen = lambda req, timeout=30: _vu.update(r=req)
+    commun.ouvrir("https://www.marca.com/a.html")
+    _suite = _ur.HTTPRedirectHandler().redirect_request(_vu["r"], None, 302, "", {}, "https://ailleurs.com/")
+    assert _suite.get_header("Cookie") is None  # le cookie ne suit pas une redirection
+    for _u in ("file:///etc/passwd", "javascript:alert(1)"):
+        try:
+            commun.ouvrir(_u)
+            raise AssertionError(f"adresse acceptée : {_u}")
+        except urllib.error.URLError:
+            pass
 finally:
     _ur.urlopen = _vrai_open
     del os.environ["MARCA_COOKIE"]
