@@ -104,3 +104,38 @@ finally:
     o.gh, o.fin_match, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere = vrais
     apres_match.fin_match = o.fin_match
 print("OK observations")
+
+# remarque après l'analyse : seuls les passages qui apparaissent une fois changent, le brouillon et le fichier suivent (21 déc.)
+assert o.remplacer("أ لريال ب ريال", [{"avant": "لريال", "apres": "للريال"}, {"avant": "ريال", "apres": "x"}, "bruit"]) == (
+    "أ للريال ب ريال", [("لريال", "للريال")], ["ريال", ""]), "ambigu ou mal formé : refusé"
+import tempfile
+import threads
+from pathlib import Path
+vrais2 = (apres_match.charger, o.appeler_json, threads.typefully_api, o.BASE)
+envois = []
+try:
+    with tempfile.TemporaryDirectory() as tmp:
+        o.BASE = Path(tmp)
+        (o.BASE / "scripts").mkdir()
+        f = o.BASE / "scripts" / "2026-12-17-analyse-avila.md"
+        f.write_text("# x\n\nمقابل 4 لريال.", encoding="utf-8")
+        suivi = {apres_match.cle(M): {"fait": True, "resultat": "https://typefully.com/?d=12&a=3"}}
+        apres_match.charger = lambda: ([M], suivi)
+        etat = ["scheduled"]
+        threads.typefully_api = lambda chemin, corps=None, methode=None: envois.append((chemin, corps, methode)) or {
+            "status": etat[0], "platforms": {"x": {"posts": [{"text": "مقابل 4 لريال.", "media_ids": ["g"]}]}}}
+        o.appeler_json = lambda *a, **k: ([{"avant": "لريال", "apres": "للريال"}], "")
+        assert o.a_corriger("Observations : autre | 2026-12-01") is None
+        reponse = o.corriger(o.titre(M), "لريال au lieu de للريال")
+        assert "« لريال » → « للريال »" in reponse and envois[-1] == ("drafts/12", {"platforms": {"x": {"enabled": True, "posts": [
+            {"text": "مقابل 4 للريال.", "media_ids": ["g"]}]}}}, "PATCH")
+        assert f.read_text(encoding="utf-8").endswith("للريال."), "le fichier de scripts/ suit"
+        o.appeler_json = lambda *a, **k: ([], "")
+        assert reponse != o.corriger(o.titre(M), "merci") and envois[-1][2] is None, "rien compris : rien envoyé"
+        etat[0] = "published"
+        assert "déjà published" in o.corriger(o.titre(M), "x"), "publiée : X fait foi"
+        suivi[apres_match.cle(M)]["fait"] = False
+        assert o.corriger(o.titre(M), "observation") is None, "avant l'analyse : une observation"
+finally:
+    apres_match.charger, o.appeler_json, threads.typefully_api, o.BASE = vrais2
+print("OK correction depuis le fil")

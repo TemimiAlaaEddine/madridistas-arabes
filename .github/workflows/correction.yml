@@ -1,0 +1,55 @@
+name: Correction de l'analyse
+
+on:
+  issue_comment:
+    types: [created] # remarque de l'utilisateur dans le fil du match, après l'analyse (observations.corriger)
+
+concurrency: correction # deux remarques rapprochées : l'une après l'autre, la 2e part du brouillon déjà corrigé
+
+permissions:
+  contents: write # le fichier de l'analyse (scripts/) suit le brouillon
+  issues: write # réponse dans le fil
+
+jobs:
+  corriger:
+    if: >-
+      ${{ !github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'Observations : ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - name: Analyse déjà écrite ? (sinon le message est une observation, lue par l'analyse)
+        id: cible
+        env:
+          TITRE: ${{ github.event.issue.title }} # par l'environnement, jamais dans le script : pas d'injection de commande
+          PYTHONIOENCODING: utf-8
+        run: echo "brouillon=$(python observations.py --a-corriger)" >> "$GITHUB_OUTPUT"
+      - name: Installation de Claude Code
+        if: steps.cible.outputs.brouillon != ''
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Remarque appliquée au brouillon Typefully
+        if: steps.cible.outputs.brouillon != ''
+        env:
+          TITRE: ${{ github.event.issue.title }}
+          REMARQUE: ${{ github.event.comment.body }}
+          NUMERO: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: python observations.py --corriger
+      - name: Sauvegarde dans le dépôt
+        if: steps.cible.outputs.brouillon != ''
+        run: |
+          git config user.name "apres-match"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts
+          git diff --cached --quiet || (git commit -m "Analyse corrigée depuis le fil du match" && git pull --rebase && git push)

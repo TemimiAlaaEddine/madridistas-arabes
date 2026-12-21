@@ -856,11 +856,13 @@ def liens_x(con, max_appels=30):
     return n
 
 
-def typefully_api(chemin, corps=None):
-    """Appelle l'API Typefully v2 (clé : TYPEFULLY_API_KEY, compte : "typefully_social_set" dans config.json)."""
+def typefully_api(chemin, corps=None, methode=None):
+    """Appelle l'API Typefully v2 (clé : TYPEFULLY_API_KEY, compte : "typefully_social_set" dans config.json) ; methode : "PATCH"
+    pour modifier un brouillon (GET sans corps, POST avec)."""
     req = urllib.request.Request((TYPEFULLY.format(CONFIG["typefully_social_set"]) + chemin).rstrip("/"),
                                  json.dumps(corps).encode() if corps is not None else None,
-                                 {"Authorization": f"Bearer {reglage('typefully_api_key')}", "Content-Type": "application/json"})
+                                 {"Authorization": f"Bearer {reglage('typefully_api_key')}", "Content-Type": "application/json"},
+                                 method=methode)
     with urllib.request.urlopen(req, timeout=60) as rep:
         return json.load(rep)
 
