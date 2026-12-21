@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 187
+Dernier fait relu : 192
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -66,6 +66,8 @@ Dernier fait relu : 187
 - 2026-12-17 : Carlos Espí affiche le meilleur ratio de buts par minute de l'histoire du football espagnol : 6 buts en 182 minutes, selon Foot Mercato ; AS (Carlos Forjanes, 2026-12-19) confirme qu'il détient le meilleur ratio de buts de l'histoire du football espagnol (6 buts en 182 minutes, décembre 2026). Sources : Foot Mercato (Josué Cassé), AS (Carlos Forjanes).
 - 2026-12-20 : Mbappé a signé un doublé à Riazor contre le Deportivo le jour de ses 28 ans. Source : AS (Carlos Forjanes).
 - 2026-12-20 : Aurélien Tchouaméni a atteint 150 victoires avec le Real Madrid à Riazor contre le Deportivo (décembre 2026), en 212 matchs et 8 titres. Source : Real Madrid CF (site officiel).
+- 2026-12-21 : Mbappé a marqué contre les 25 adversaires de Liga qu'il a affrontés avec le Real Madrid, après son doublé à La Corogne (20/12/2026). Source : ge.globo.
+- 2026-12-21 : Mbappé totalise 73 buts en 83 matchs de Liga avec le Real Madrid (au 20/12/2026). Source : ge.globo.
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -143,7 +145,7 @@ Bilan au 8 novembre 2026 : 16 matchs, 14 victoires, 2 défaites. Liga : 10V 2D, 
 - 2026-12-09 : Le Real Madrid a marqué 22 buts en six matches de phase de ligue de Ligue des champions, meilleur total de l'ère moderne de la compétition après six rencontres (décembre 2026). Source : AS (Mario de la Riva).
 - 2026-12-13 : Liga (16e journée), Real Madrid 5-0 Osasuna au Bernabéu. Mbappé ouvre le score sur penalty (21e), puis Bernardo Silva, Güler, Vinicius (4-0 à la 78e selon AS ; 77e selon La Galerna) et Espí marquent. Sources : El Español ; Defensa Central (Carlos Higueras Carrasco) pour la 16e journée ; Relevo (Joel Sierra) ; AS (Uxue M. de Zúñiga) pour l'ouverture du score de Mbappé sur penalty ; AS (Tomás Roncero) pour le 4-0 de Vinicius à la 78e ; La Galerna pour la 77e ; AS (Mario de la Riva) pour le score.
 - 2026-12-17 : Coupe du Roi, Real Ávila 1-3 Real Madrid à l'extérieur. Dumfries ouvre le score à la 5e minute, Espí et Vinícius marquent aussi (Vinícius signe le troisième but) ; le Real Madrid se qualifie pour les huitièmes de finale. Sources : El Español (victoire à l'extérieur, qualification, but de Dumfries à la 5e) ; Marca (JUAN IGNACIO GARCÍA-OCHOA) pour les buteurs Dumfries, Espí et Vinícius ; AS (Mario de la Riva) ; ge.globo pour le troisième but de Vinícius.
-- 2026-12-20 : Liga (17e journée), Deportivo La Corogne 0-3 Real Madrid à Riazor. Mbappé (2, dont un penalty, puis un but à la 66e) et Bellingham marquent ; le Real reste à 8 points du Barça. Sources : El Español ; AS (Luis Nieto) pour la 17e journée, le penalty et le but de Mbappé à la 66e ; Cadena SER pour les 8 points d'avance du Barça.
+- 2026-12-20 : Liga (17e journée), Deportivo La Corogne 0-3 Real Madrid à Riazor. Mbappé (2, dont un penalty, puis un but à la 66e) et Bellingham marquent ; Courtois garde sa cage inviolée, deuxième clean sheet de suite en Liga ; le Real reste à 8 points du Barça. Sources : El Español ; AS (Luis Nieto) pour la 17e journée, le penalty et le but de Mbappé à la 66e ; Real Madrid CF (site officiel) pour la cage inviolée de Courtois ; Defensa Central (Borja Díaz) pour la deuxième clean sheet de suite en Liga ; Cadena SER pour le score et les 8 points d'avance du Barça.
 
 ## Journalistes et médias (qui pense quoi)
 Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après les titres et chapeaux de la base (n° = article) ; validé par l'utilisateur le 2026-11-20. Sert à relativiser une opinion selon la ligne habituelle de son auteur, pas à la disqualifier.
