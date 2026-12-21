@@ -488,7 +488,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',6,115511,3551);
 INSERT INTO "appels_claude" VALUES('2026-12-21T19','sonnet',6,124153,21366);
 INSERT INTO "appels_claude" VALUES('2026-12-21T20','sonnet',5,83387,2988);
 INSERT INTO "appels_claude" VALUES('2026-12-21T21','sonnet',3,67540,11263);
-INSERT INTO "appels_claude" VALUES('2026-12-21T22','sonnet',1,18305,198);
+INSERT INTO "appels_claude" VALUES('2026-12-21T22','sonnet',2,31644,493);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -560,6 +560,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.3623
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',27,54,285814,397397,210597,3.7242474);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',2,4,2000,5006,162,0.021852);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',1,4,7144,6191,295,0.0284364);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24021,6 +24022,7 @@ INSERT INTO "liens_x" VALUES('12869835','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2993c9de49ca2bc5f4cccc','https://twitter.com/ElMadridistAlaa/status/2135118621718331833','2026-12-21T21:02:04');
 INSERT INTO "liens_x" VALUES('12870667','https://x.com/ElMadridistAlaa/status/2135121890838741044','2026-12-21T21:15:02.394Z');
 INSERT INTO "liens_x" VALUES('12871636','https://x.com/ElMadridistAlaa/status/2135133486944235719','2026-12-21T22:01:07.243Z');
+INSERT INTO "liens_x" VALUES('buffer:6b29ad4dcb590a9c24eb39e3','https://twitter.com/ElMadridistAlaa/status/2135146021059477926','2026-12-21T22:50:56');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -58377,6 +58379,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T21:00:57',0.08,1797894000,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T21:02:00',0.08,1797894000,0.35,1798293600,1.80661200000000021e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-21T21:05:44',0.09,1797894000,0.35,1798293600,2.27472000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-21T22:30:59',0.03,1797909600,0.0,1798293600,7.26298000000000082e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-21T22:50:53',0.03,1797909600,0.0,1798293600,0.0284364);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58538,7 +58541,7 @@ INSERT INTO "unes" VALUES('2026-12-20','marca','[{"es": "De gala sin Vinicius", 
 INSERT INTO "unes" VALUES('2026-12-20','as','[{"es": "SUPERPARTIDO — Mourinho recupera su equipo de gala para la visita al Deportivo en un duelo con aroma a historia", "ar": "مباراة كبرى — مورينيو يستعيد تشكيلته الأقوى لزيارة ديبورتيفو في مواجهة تفوح منها رائحة التاريخ", "fr": "SUPERMATCH — Mourinho retrouve son équipe de gala pour la visite au Deportivo, dans un duel qui a un parfum d''histoire", "en": "SUPERMATCH — Mourinho recovers his gala side for the visit to Deportivo in a duel with a whiff of history"}, {"es": "El Madrid vuelve a jugar un encuentro oficial en Riazor 3.409 días después", "ar": "ريال مدريد يعود للعب مباراة رسمية في ريازور بعد 3409 أيام", "fr": "Le Real Madrid rejoue un match officiel à Riazor 3 409 jours plus tard", "en": "Madrid play an official match at Riazor again 3,409 days later"}]','buffer:6b270cf5ba690c34a105a84c','122124828435544862');
 INSERT INTO "unes" VALUES('2026-12-21','marca','[{"es": "FELIZ EN SU DÍA. Mbappé cumple años y se regala un doblete en Riazor", "ar": "عيد ميلاد سعيد: مبابي يحتفل بعيد ميلاده ويهدي نفسه ثنائية في الريازور", "fr": "JOYEUX ANNIVERSAIRE. Mbappé fête son anniversaire et s''offre un doublé à Riazor", "en": "HAPPY BIRTHDAY. Mbappé celebrates his birthday and gifts himself a brace at Riazor"}, {"es": "Vinicius es suplente, se encara con la grada y tiene un encontronazo con Chendo", "ar": "فينيسيوس على مقاعد البدلاء، يواجه الجمهور ويدخل في مشادة مع تشيندو", "fr": "Vinicius est remplaçant, s''en prend aux tribunes et a un accrochage avec Chendo", "en": "Vinicius is a substitute, confronts the stands and has a run-in with Chendo"}]','buffer:6b2860ad1ade8fa540cde494','122125101015544862');
 INSERT INTO "unes" VALUES('2026-12-21','as','[{"es": "EL MADRID QUIERE PELEA", "ar": "ريال مدريد يريد القتال", "fr": "Le Real Madrid veut se battre", "en": "Real Madrid wants a fight"}, {"es": "Mbappé, con un doblete, y Bellingham mantienen al equipo de Mourinho en la persecución. El técnico: \"En los puntos perdidos ante Atleti y Betis hubo mano negra\"", "ar": "مبابي بثنائية وبيلينغهام يُبقيان فريق مورينيو في المطاردة. المدرب: \"في النقاط التي فقدناها أمام أتلتيكو وبيتيس كانت هناك يد خفية\"", "fr": "Mbappé, auteur d''un doublé, et Bellingham maintiennent l''équipe de Mourinho dans la poursuite. L''entraîneur : « Dans les points perdus face à l''Atlético et au Betis, il y a eu une main noire »", "en": "Mbappé, with a brace, and Bellingham keep Mourinho''s team in the chase. The coach: \"There was a dark hand in the points lost against Atleti and Betis\""}, {"es": "Deportivo-R. Madrid 0-3", "ar": "ديبورتيفو - ريال مدريد 0-3", "fr": "Deportivo-Real Madrid 0-3", "en": "Deportivo-Real Madrid 0-3"}]','buffer:6b28658cf2c012c1b78c81dd','122125103409544862');
-INSERT INTO "unes" VALUES('2026-12-22','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-22','marca','[{"es": "EL REGRESO DE BELLINGHAM", "ar": "عودة بيلينغهام", "fr": "Le retour de Bellingham", "en": "The return of Bellingham"}]','buffer:6b29ad4dcb590a9c24eb39e3','122125426119544862');
 INSERT INTO "unes" VALUES('2026-12-22','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
