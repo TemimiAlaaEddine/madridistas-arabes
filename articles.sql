@@ -485,7 +485,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T15','sonnet',3,60792,20674);
 INSERT INTO "appels_claude" VALUES('2026-12-21T16','sonnet',3,57588,4296);
 INSERT INTO "appels_claude" VALUES('2026-12-21T17','sonnet',2,49947,19630);
 INSERT INTO "appels_claude" VALUES('2026-12-21T18','sonnet',6,115511,3551);
-INSERT INTO "appels_claude" VALUES('2026-12-21T19','sonnet',2,46428,18462);
+INSERT INTO "appels_claude" VALUES('2026-12-21T19','sonnet',3,63701,18593);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -552,7 +552,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',54,108,615710,228290,14784,1.12278699999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',55,110,628515,232756,14915,1.14324549999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',24,48,258332,343677,195436,3.3549972);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
@@ -22027,6 +22027,7 @@ INSERT INTO "decisions" VALUES(2857,'2026-12-21T18:06:14','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2858,'2026-12-21T18:10:53','POST_MATCH_24H','https://www.footmercato.net/a5542879053646006174-le-classement-des-top-buteurs-europeens','Foot Mercato','Le classement des top buteurs européens','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : classement des buteurs européens, surtout d''autres clubs ; Mbappé et son doublé déjà couverts','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2859,'2026-12-21T18:15:52','POST_MATCH_24H','https://as.com/futbol/videos/la-defensa-de-mbappe-a-vinicius-que-termino-en-trifulca-con-casado-al-descubierto-se-dijeron-de-todo-f202612-v/','AS','La defensa de Mbappé a Vinicius que terminó en trifulca con Casadó, al descubierto: se dijeron de todo','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2860,'2026-12-21T19:01:30','POST_MATCH_24H','https://defensacentral.com/real-madrid-noticias/camavinga-26-bernardo-silva-27-mejoran-diferencia-goles-madrid-con-tchouameni-16_348347_102.html','Defensa Central','Camavinga (+26) y Bernardo Silva (+27) mejoran la diferencia de goles del Madrid con Tchouameni (+16)','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'bernardo ou camavinga','12111',0);
+INSERT INTO "decisions" VALUES(2861,'2026-12-21T19:20:40','POST_MATCH_24H','https://as.com/futbol/irune-la-pionera-de-la-fabrica-f202612-n/','AS','Irune, la pionera de La Fábrica',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58204,6 +58205,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T18:15:52',0.02,1797894000,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T18:16:08',0.02,1797894000,0.35,1798293600,0.0629985);
 INSERT INTO "quota_claude" VALUES('2026-12-21T19:01:30',0.03,1797894000,0.35,1798293600,0.0212445);
 INSERT INTO "quota_claude" VALUES('2026-12-21T19:03:35',0.03,1797894000,0.35,1798293600,2.49278500000000013e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-21T19:20:40',0.05,1797894000,0.35,1798293600,0.0204585);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63426,4 +63428,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5542879053646006174-le-classement-des-top-buteurs-europeens','Le classement des top buteurs européens','2026-12-21T18:10:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-defensa-de-mbappe-a-vinicius-que-termino-en-trifulca-con-casado-al-descubierto-se-dijeron-de-todo-f202612-v/','La defensa de Mbappé a Vinicius que terminó en trifulca con Casadó, al descubierto: se dijeron de todo','2026-12-21T18:16:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavinga-26-bernardo-silva-27-mejoran-diferencia-goles-madrid-con-tchouameni-16_348347_102.html','Camavinga (+26) y Bernardo Silva (+27) mejoran la diferencia de goles del Madrid con Tchouameni (+16)','2026-12-21T19:01:30');
+INSERT INTO "vus" VALUES('https://as.com/futbol/irune-la-pionera-de-la-fabrica-f202612-n/','Irune, la pionera de La Fábrica','2026-12-21T19:20:40');
 COMMIT;
