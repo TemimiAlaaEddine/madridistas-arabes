@@ -476,7 +476,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T06','sonnet',5,69904,4017);
 INSERT INTO "appels_claude" VALUES('2026-12-21T07','sonnet',5,90524,25963);
 INSERT INTO "appels_claude" VALUES('2026-12-21T08','sonnet',10,180084,12783);
 INSERT INTO "appels_claude" VALUES('2026-12-21T09','sonnet',14,200694,26806);
-INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',7,45281,250);
+INSERT INTO "appels_claude" VALUES('2026-12-21T10','sonnet',10,88212,687);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -543,11 +543,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.meme_nouvelle',6,12,73
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.noms_match',2,4,2000,4360,144,0.019088);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.regroupement',2,4,2684,14458,5834,0.1164484);
 INSERT INTO "appels_prompts" VALUES('2026-12-20','threads.unes_du_jour',2,8,14402,8699,1344,0.0496922);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',28,56,282780,135992,7046,0.642818);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','tri',29,58,295585,138758,7303,0.6577365);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','notes',1,2,658,9331,623,4.36238000000000042e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',12,24,129166,159684,87219,1.52389059999999987e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','redaction',13,26,141951,169314,87390,1.5654031);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',1,2,1342,1840,72,0.0082182);
-INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',11,22,14078,39232,99,1.5936979999999995e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',12,24,15420,42829,108,1.73985999999999946e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21881,6 +21881,7 @@ INSERT INTO "decisions" VALUES(2822,'2026-12-21T09:30:55','POST_MATCH_24H','http
 INSERT INTO "decisions" VALUES(2823,'2026-12-21T09:40:49','POST_MATCH_24H','https://www.marca.com/futbol/real-madrid/2026/12/21/vini-marcha-brasil-huyendo-polemica-semana-paz.html','Marca','Vini se marcha a Brasil huyendo de la polémica: "Una semana en paz"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0);
 INSERT INTO "decisions" VALUES(2824,'2026-12-21T10:01:31','POST_MATCH_24H','https://www.marca.com/radio/2026/12/21/explicacion-metodo-mourinho-funciona-toca.html','Marca','La explicación del metodo Mourinho: "Cuando funciona, no lo toca"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'attaque de mourinho','11111',0);
 INSERT INTO "decisions" VALUES(2825,'2026-12-21T10:01:31','POST_MATCH_24H','https://defensacentral.com/actualidad/madrid-actual-mourinho-solo-suma-3-puntos-menos-conquisto-liga-100-puntos_348321_102.html','Defensa Central','El Madrid actual de Mourinho solo suma 3 puntos menos que el que conquistó la Liga de los 100 puntos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','12211',0);
+INSERT INTO "decisions" VALUES(2826,'2026-12-21T10:31:00','POST_MATCH_24H','https://www.footmercato.net/a6906023975465187587-real-madrid-la-petite-pique-de-vinicius-jr-en-story','Foot Mercato','Real Madrid : la petite pique de Vinicius Jr en story','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié : voyage de Vinicius au Brésil et sa story « Une semaine en paix », sans fait nouveau','garde',4,NULL,NULL,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -57641,6 +57642,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T10:10:40',0.2,1797855000,0.33,1798
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:15:57',0.2,1797855000,0.33,1798293600,0.0146082);
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:20:45',0.2,1797855000,0.33,1798293600,0.0146082);
 INSERT INTO "quota_claude" VALUES('2026-12-21T10:25:48',0.2,1797855000,0.33,1798293600,0.0146082);
+INSERT INTO "quota_claude" VALUES('2026-12-21T10:31:00',0.2,1797855000,0.33,1798293600,0.0149185);
+INSERT INTO "quota_claude" VALUES('2026-12-21T10:31:03',0.2,1797855000,0.33,1798293600,0.0415125);
+INSERT INTO "quota_claude" VALUES('2026-12-21T10:31:05',0.21,1797855000,0.33,1798293600,0.0146162);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62828,4 +62832,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/21/an
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/21/vini-marcha-brasil-huyendo-polemica-semana-paz.html','Vini se marcha a Brasil huyendo de la polémica: "Una semana en paz"','2026-12-21T09:41:39');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/21/explicacion-metodo-mourinho-funciona-toca.html','La explicación del metodo Mourinho: "Cuando funciona, no lo toca"','2026-12-21T10:01:31');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-actual-mourinho-solo-suma-3-puntos-menos-conquisto-liga-100-puntos_348321_102.html','El Madrid actual de Mourinho solo suma 3 puntos menos que el que conquistó la Liga de los 100 puntos','2026-12-21T10:01:31');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6906023975465187587-real-madrid-la-petite-pique-de-vinicius-jr-en-story','Real Madrid : la petite pique de Vinicius Jr en story','2026-12-21T10:31:03');
 COMMIT;
