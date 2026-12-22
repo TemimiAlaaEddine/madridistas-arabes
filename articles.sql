@@ -496,7 +496,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T02','sonnet',1,3824,90);
 INSERT INTO "appels_claude" VALUES('2026-12-22T04','sonnet',2,31779,223);
 INSERT INTO "appels_claude" VALUES('2026-12-22T05','sonnet',14,188860,18165);
 INSERT INTO "appels_claude" VALUES('2026-12-22T06','sonnet',3,48867,1260);
-INSERT INTO "appels_claude" VALUES('2026-12-22T07','sonnet',1,16341,627);
+INSERT INTO "appels_claude" VALUES('2026-12-22T07','sonnet',3,55981,1229);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -570,9 +570,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',12,24,128626,65004,4062,3.13546600000000064e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',13,26,142712,67204,4287,3.26009200000000054e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',2,4,2627,5016,180,0.0221347);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',3,6,28038,49005,16607,0.3649058);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',4,8,28696,71697,16984,0.4595136);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',6,12,10503,32547,54,0.1318023);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22151,6 +22151,7 @@ INSERT INTO "decisions" VALUES(2891,'2026-12-22T06:10:53','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2892,'2026-12-22T06:30:59','WEEK_MODE','https://cadenaser.com/nacional/2026/12/22/alvaro-benito-analiza-la-mejoria-del-real-madrid-de-jose-mourinho-y-senala-su-gran-asignatura-pendiente-de-cara-a-2027-cadena-ser/','Cadena SER','Álvaro Benito analiza la mejoría del Real Madrid de José Mourinho y señala su gran asignatura pendiente de cara a 2027','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'course au titre','11111',0,0);
 INSERT INTO "decisions" VALUES(2893,'2026-12-22T07:01:15','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-tiene-trabajo-madrid-encaja-714-sus-goles-en-liga-despues-descanso_348372_102.html','Defensa Central','Mourinho tiene trabajo: el Madrid encaja el 71,4% de sus goles en Liga después del descanso','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'défense après la pause','12211',0,0);
 INSERT INTO "decisions" VALUES(2894,'2026-12-22T07:01:15','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-ha-jugado-310-minutos-mas-endrick-espi-juntos-en-champions-pero-suma-mitad-sus-goles_348371_102.html','Defensa Central','Vinicius ha jugado 310 minutos más que Endrick y Espí juntos en Champions, pero suma la mitad de sus goles','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'rendement de vinicius','12122',0,0);
+INSERT INTO "decisions" VALUES(2895,'2026-12-22T07:45:47','WEEK_MODE','https://www.footmercato.net/a2016099662052523838-real-madrid-les-nouvelles-revelations-explosives-sur-lembrouille-entre-mbappe-et-casado','Foot Mercato','Real Madrid : les nouvelles révélations explosives sur l’embrouille entre Mbappé et Casadó','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : déjà publié : altercation Mbappé-Casadó et réaction de Vinícius à Riazor, sans fait vraiment nouveau','garde',4,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58655,6 +58656,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T06:01:17',0.04,1797932400,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T06:10:53',0.05,1797932400,0.01,1798293600,0.0134846);
 INSERT INTO "quota_claude" VALUES('2026-12-22T06:30:59',0.06,1797932400,0.02,1798293600,0.0134126);
 INSERT INTO "quota_claude" VALUES('2026-12-22T07:01:15',0.07,1797932400,0.02,1798293600,1.66945999999999969e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T07:45:47',0.07,1797932400,0.02,1798293600,0.0124626);
+INSERT INTO "quota_claude" VALUES('2026-12-22T07:45:51',0.07,1797932400,0.02,1798293600,0.0946078);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63914,4 +63917,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/superman-diomande-f20261
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/22/alvaro-benito-analiza-la-mejoria-del-real-madrid-de-jose-mourinho-y-senala-su-gran-asignatura-pendiente-de-cara-a-2027-cadena-ser/','Álvaro Benito analiza la mejoría del Real Madrid de José Mourinho y señala su gran asignatura pendiente de cara a 2027','2026-12-22T06:30:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-tiene-trabajo-madrid-encaja-714-sus-goles-en-liga-despues-descanso_348372_102.html','Mourinho tiene trabajo: el Madrid encaja el 71,4% de sus goles en Liga después del descanso','2026-12-22T07:01:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-ha-jugado-310-minutos-mas-endrick-espi-juntos-en-champions-pero-suma-mitad-sus-goles_348371_102.html','Vinicius ha jugado 310 minutos más que Endrick y Espí juntos en Champions, pero suma la mitad de sus goles','2026-12-22T07:01:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2016099662052523838-real-madrid-les-nouvelles-revelations-explosives-sur-lembrouille-entre-mbappe-et-casado','Real Madrid : les nouvelles révélations explosives sur l’embrouille entre Mbappé et Casadó','2026-12-22T07:45:51');
 COMMIT;
