@@ -503,7 +503,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T10','sonnet',2,33748,220);
 INSERT INTO "appels_claude" VALUES('2026-12-22T11','sonnet',10,201853,15530);
 INSERT INTO "appels_claude" VALUES('2026-12-22T12','sonnet',6,110978,4382);
 INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',9,185847,10174);
-INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',4,92923,14450);
+INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',5,110786,14582);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -577,7 +577,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',34,68,438518,133137,11981,6.96345800000000125e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',35,70,452604,136912,12113,7.14178400000000102e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',18,36,207324,259205,77720,1.8348243999999998e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22308,6 +22308,7 @@ INSERT INTO "decisions" VALUES(2928,'2026-12-22T13:30:56','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2929,'2026-12-22T13:55:45','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/22/bernardo-sale-defensa-vinicius-escucho-gente-compro.html','Marca','Bernardo sale en defensa de Vinicius: "Cuando escucho eso de la gente... yo no lo compro"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2930,'2026-12-22T14:10:59','WEEK_MODE','https://www.cope.es/programas/el-partidazo-de-cope/noticias/roberto-morales-defiende-gestion-mourinho-reconstruido-equipo-deteriorado-20261222_3498218.html','COPE','Roberto Morales defiende la gestión de Mourinho: "Ha reconstruido un equipo que estaba deteriorado"','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'gestion de mourinho','21111',0,0);
 INSERT INTO "decisions" VALUES(2931,'2026-12-22T14:36:02','WEEK_MODE','https://www.footmercato.net/a8917275848579184785-erling-haaland-aurait-aime-feter-noel-avec-vinicius-jr','Foot Mercato','Erling Haaland aurait aimé fêter Noël avec Vinícius Jr','info',0,2,1,0,1,3,'PUBLISH','hors du terrain, un par jour (leger_du_moment)','garde',3,NULL,NULL,0,1);
+INSERT INTO "decisions" VALUES(2932,'2026-12-22T14:45:44','WEEK_MODE','https://cadenaser.com/cataluna/2026/12/22/els-arbitres-perden-la-paciencia-amb-mourinho-allo-que-era-una-anecdota-ja-sha-convertit-en-un-costum-sercat/','Cadena SER','Els àrbitres perden la paciència amb Mourinho: "Allò que era una anècdota ja s''ha convertit en un costum"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -22840,6 +22841,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T09:30:55');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T11:02:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T11:45:55');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T14:02:07');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T14:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -58035,7 +58037,7 @@ INSERT INTO "posts" VALUES(1963,'🗞️ آراء الصحافة | ديومان�
 
 أما دقة التمرير فتميل لألفاريز بفارق 1.2%: 87.7% من 220 تمريرة، مقابل 86.5% من 441 للإيفواري.
 
-ويضيف أن ألفاريز كان سيشكل معضلة لمورينيو، لأنه لا يعرف اللعب على الطرف، وفي العمق مبابي الذي يلتهم كل الأضواء.',NULL,'a_envoyer','2026-12-22T14:02:06',NULL,NULL);
+ويضيف أن ألفاريز كان سيشكل معضلة لمورينيو، لأنه لا يعرف اللعب على الطرف، وفي العمق مبابي الذي يلتهم كل الأضواء.',NULL,'file','2026-12-22T14:02:06','12892300','2026-12-22T14:45:51');
 INSERT INTO "posts" VALUES(1964,'🔥 نقاش | نانو أنطون - ديفينسا سنترال | لماذا يشرس المنافسون أمام ريال مدريد؟
 
 أتلتيك بلباو ضغط على الملكي أكثر مما ضغط على برشلونة بـ238.1%، وفالنسيا بـ204.5%.
@@ -59330,6 +59332,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T14:02:06',0.05,1797950400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T14:10:59',0.06,1797950400,0.02,1798293600,0.0213046);
 INSERT INTO "quota_claude" VALUES('2026-12-22T14:36:02',0.06,1797950400,0.02,1798293600,0.0199366);
 INSERT INTO "quota_claude" VALUES('2026-12-22T14:36:12',0.06,1797950400,0.02,1798293600,0.059003);
+INSERT INTO "quota_claude" VALUES('2026-12-22T14:45:44',0.0,1797968400,0.02,1798293600,0.0178326);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64631,4 +64634,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/rudiger-konate-d
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/22/bernardo-sale-defensa-vinicius-escucho-gente-compro.html','Bernardo sale en defensa de Vinicius: "Cuando escucho eso de la gente... yo no lo compro"','2026-12-22T13:56:01');
 INSERT INTO "vus" VALUES('https://www.cope.es/programas/el-partidazo-de-cope/noticias/roberto-morales-defiende-gestion-mourinho-reconstruido-equipo-deteriorado-20261222_3498218.html','Roberto Morales defiende la gestión de Mourinho: "Ha reconstruido un equipo que estaba deteriorado"','2026-12-22T14:10:59');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8917275848579184785-erling-haaland-aurait-aime-feter-noel-avec-vinicius-jr','Erling Haaland aurait aimé fêter Noël avec Vinícius Jr','2026-12-22T14:36:12');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/22/els-arbitres-perden-la-paciencia-amb-mourinho-allo-que-era-una-anecdota-ja-sha-convertit-en-un-costum-sercat/','Els àrbitres perden la paciència amb Mourinho: "Allò que era una anècdota ja s''ha convertit en un costum"','2026-12-22T14:45:44');
 COMMIT;
