@@ -497,7 +497,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T04','sonnet',2,31779,223);
 INSERT INTO "appels_claude" VALUES('2026-12-22T05','sonnet',14,188860,18165);
 INSERT INTO "appels_claude" VALUES('2026-12-22T06','sonnet',3,48867,1260);
 INSERT INTO "appels_claude" VALUES('2026-12-22T07','sonnet',3,55981,1229);
-INSERT INTO "appels_claude" VALUES('2026-12-22T08','sonnet',3,54883,16478);
+INSERT INTO "appels_claude" VALUES('2026-12-22T08','sonnet',4,58706,16568);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -572,7 +572,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,2
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',14,28,156798,69548,5167,3.45597800000000066e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',2,4,2627,5016,180,0.0221347);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',5,10,42386,90478,32574,0.6919106);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',7,14,11161,37865,62,0.1532241);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22195,7 +22195,6 @@ INSERT INTO "divers" VALUES('2026-12-19','buffer:6b270ce8544619e160c9acd8');
 INSERT INTO "divers" VALUES('2026-12-20','buffer:6b285e7d1ade8fa540cd10bb');
 INSERT INTO "divers" VALUES('2026-12-21','buffer:6b29afdc0c4260396de156d7');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Suite du tirage',4,'2026-12-21T20:35:50','HTTP Error 403: Forbidden ',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -22702,6 +22701,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T05:02:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T05:50:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T06:31:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T08:02:40');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T08:46:02');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -24143,6 +24143,7 @@ INSERT INTO "liens_x" VALUES('12879310','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12880103','https://x.com/ElMadridistAlaa/status/2135262817284726917','2026-12-22T06:35:01.950Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2a2e9eb3b57be55d2d1908','https://twitter.com/ElMadridistAlaa/status/2135284871400419428','2026-12-22T08:02:40');
 INSERT INTO "liens_x" VALUES('12882139','https://x.com/ElMadridistAlaa/status/2135285466509480423','2026-12-22T08:05:01.945Z');
+INSERT INTO "liens_x" VALUES('buffer:6b2a38d1ab866dbb53eb17e4','https://twitter.com/ElMadridistAlaa/status/2135295818437439940','2026-12-22T08:46:10');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -57565,7 +57566,7 @@ INSERT INTO "posts" VALUES(1945,'🗞️ آراء الصحافة | ديومان�
 
 سجل غوردون ثلاثة أهداف مقابل هدفين دون ركلات جزاء، لكن ديوماندي صنع ثلاثة أهداف ولم يصنع الإنجليزي أي هدف. والنتيجة مشاركة في هدف كل 69.4 دقيقة مقابل 137.7.
 
-وحين يفقد الفريق الكرة استعاد ديوماندي 16 كرة، بفارق سبع عن غوردون، وبلغت دقة تمريره 91.5% مقابل 90%.',NULL,'a_envoyer','2026-12-22T08:02:37',NULL,NULL);
+وحين يفقد الفريق الكرة استعاد ديوماندي 16 كرة، بفارق سبع عن غوردون، وبلغت دقة تمريره 91.5% مقابل 90%.',NULL,'file','2026-12-22T08:02:37','12883125','2026-12-22T08:46:07');
 INSERT INTO "posts" VALUES(1946,'🧠 قراءة | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | 71.4% من أهداف الخصوم بعد الاستراحة
 
 الفوز 3-0 في ريازور وشباك كورتوا النظيفة للمرة السادسة لا يخفيان مشكلة في دفاع الملكي بالليغا.
@@ -58833,6 +58834,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T07:45:51',0.07,1797932400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T08:01:05',0.07,1797932400,0.02,1798293600,0.0195886);
 INSERT INTO "quota_claude" VALUES('2026-12-22T08:02:37',0.07,1797932400,0.02,1798293600,0.232397);
 INSERT INTO "quota_claude" VALUES('2026-12-22T08:02:46',0.08,1797932400,0.02,1798293600,2.14217999999999977e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T08:46:09',0.08,1797932400,0.02,1798293600,0.0085089);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58914,6 +58916,8 @@ INSERT INTO "resumes" VALUES('2026-12-19','buffer:6b270cc8cdca2b4c2a44813a');
 INSERT INTO "resumes" VALUES('2026-12-20','buffer:6b285e5c1ade8fa540ccfcc8');
 INSERT INTO "resumes" VALUES('2026-12-21','buffer:6b29afcc14f5e292b14fa44b');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
+INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
+INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
 CREATE TABLE suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT);
 INSERT INTO "suivi_match" VALUES('2026-11-21T20:00:00','2026-11-21T20:01:32','live','0-0',NULL);
 INSERT INTO "suivi_match" VALUES('2026-11-24T20:00:00','2026-11-24T21:57:41','Ended','5-1',NULL);
@@ -59003,7 +59007,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-20T18:51:06');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-22T05:41:18');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-22T08:46:07');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
