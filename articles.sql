@@ -504,7 +504,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T11','sonnet',10,201853,15530);
 INSERT INTO "appels_claude" VALUES('2026-12-22T12','sonnet',6,110978,4382);
 INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',9,185847,10174);
 INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',7,152830,16041);
-INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',5,104326,5982);
+INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',6,122447,6070);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -578,7 +578,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',39,78,508948,152540,13381,7.95020800000000194e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',40,80,523034,156573,13469,8.13445400000000207e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',21,42,248394,292519,83893,2.0339294);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22338,6 +22338,7 @@ INSERT INTO "decisions" VALUES(2936,'2026-12-22T15:06:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2937,'2026-12-22T15:06:02','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-21-dobletes-en-el-real-madrid-22-12-2026','Real Madrid CF (site officiel)','Mbappé 21 dobletes en el Real Madrid','info',1,2,2,0,1,1,'PUBLISH','site du club','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2938,'2026-12-22T15:06:02','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/la-emocion-de-la-navidad-real-madrid-22-12-2026','Real Madrid CF (site officiel)','La emoción de la Navidad',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2939,'2026-12-22T15:15:55','WEEK_MODE','https://www.vi.nl/video/bellingham-heeft-zijn-x-factor-terug-hij-is-de-meest-complete-middenvelder','Voetbal International','Bellingham heeft zijn X-factor terug: ''Hij is de meest complete middenvelder''','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'niveau de bellingham','11110',0,0);
+INSERT INTO "decisions" VALUES(2940,'2026-12-22T15:25:41','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/22/bellingham-rompe-llorar-regreso-casa-persona-fuerte-he-conocido-mi-vida.html','Marca','Bellingham rompe a llorar en su regreso a casa: "Es la persona más fuerte que he conocido en mi vida"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59405,6 +59406,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T15:01:33',0.01,1797968400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T15:06:02',0.01,1797968400,0.02,1798293600,0.0207146);
 INSERT INTO "quota_claude" VALUES('2026-12-22T15:06:11',0.01,1797968400,0.02,1798293600,0.056651);
 INSERT INTO "quota_claude" VALUES('2026-12-22T15:15:55',0.02,1797968400,0.02,1798293600,2.07325999999999968e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T15:25:41',0.02,1797968400,0.02,1798293600,0.0184246);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64715,4 +64717,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-datos-de-la-temporada-22-12-2026','Los datos de la temporada','2026-12-22T15:06:11');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-21-dobletes-en-el-real-madrid-22-12-2026','Mbappé 21 dobletes en el Real Madrid','2026-12-22T15:06:11');
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/bellingham-heeft-zijn-x-factor-terug-hij-is-de-meest-complete-middenvelder','Bellingham heeft zijn X-factor terug: ''Hij is de meest complete middenvelder''','2026-12-22T15:15:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/22/bellingham-rompe-llorar-regreso-casa-persona-fuerte-he-conocido-mi-vida.html','Bellingham rompe a llorar en su regreso a casa: "Es la persona más fuerte que he conocido en mi vida"','2026-12-22T15:25:41');
 COMMIT;
