@@ -502,7 +502,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T09','sonnet',3,59434,7212);
 INSERT INTO "appels_claude" VALUES('2026-12-22T10','sonnet',2,33748,220);
 INSERT INTO "appels_claude" VALUES('2026-12-22T11','sonnet',10,201853,15530);
 INSERT INTO "appels_claude" VALUES('2026-12-22T12','sonnet',6,110978,4382);
-INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',2,43223,5305);
+INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',4,84427,5663);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -576,9 +576,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',28,56,354002,112404,10202,5.8714820000000012e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',29,58,368088,115661,10343,6.02998800000000168e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',13,26,138874,197379,60180,1.4052554);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',14,28,152564,207546,60397,1.4494664);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22277,6 +22277,7 @@ INSERT INTO "decisions" VALUES(2922,'2026-12-22T13:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2923,'2026-12-22T13:01:07','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-venderias-vinicius-psg-por-80-millones_348387_102.html','Defensa Central','Vota en la encuesta, ¿venderías a Vinicius al PSG por 80 millones?','info',0,1,1,0,0,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2924,'2026-12-22T13:01:07','WEEK_MODE','https://www.vi.nl/pro/rondje-buitenland-lamine-yamal-is-zo-goed-die-hoort-niet-eens-in-mijn-topvijf','Voetbal International','Rondje Buitenland: ''Lamine Yamal is zó goed, die hoort niet eens in mijn topvijf''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2925,'2026-12-22T13:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-busca-anotador-en-eurocup-hay-opcion-podria-valorar-judah-mintz-promedia-483-en-triples_348401_102.html','Defensa Central','El Madrid busca anotador y en la Eurocup hay una opción que podría valorar: Judah Mintz promedia un 48,3% en triples',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2926,'2026-12-22T13:05:38','WEEK_MODE','https://as.com/futbol/videos/la-confesion-de-bernardo-silva-sobre-vinicius-que-no-va-a-dejar-indiferente-a-nadie-f202612-v/','AS','La confesión de Bernardo Silva sobre Vinicius que no va a dejar indiferente a nadie','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : texte vide : les propos de Bernardo Silva sur Vinicius ne sont pas rapportés','garde',5,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59135,6 +59136,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T12:40:49',0.02,1797950400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T12:41:07',0.03,1797950400,0.02,1798293600,7.19009999999999926e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T13:01:07',0.03,1797950400,0.02,1798293600,0.0230106);
 INSERT INTO "quota_claude" VALUES('2026-12-22T13:01:35',0.03,1797950400,0.02,1798293600,9.45969999999999866e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T13:05:38',0.04,1797950400,0.02,1798293600,0.0158506);
+INSERT INTO "quota_claude" VALUES('2026-12-22T13:05:44',0.04,1797950400,0.02,1798293600,0.044211);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59181,6 +59184,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/polemica-analisis-y-rea
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','2026-12-22T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sorteos/titulos-para-real-madrid-y-atletico-lo-que-pasa-cuando-el-gordo-de-la-loteria-de-navidad-acaba-en-6-f202612-n/','2026-12-22T11:45:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/un-muro-llamado-courtois-f202612-n/','2026-12-22T12:40:50',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-confesion-de-bernardo-silva-sobre-vinicius-que-no-va-a-dejar-indiferente-a-nadie-f202612-v/','2026-12-22T13:05:40',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -64429,4 +64433,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/pro/rondje-buitenland-lamine-yamal-i
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-busca-anotador-en-eurocup-hay-opcion-podria-valorar-judah-mintz-promedia-483-en-triples_348401_102.html','El Madrid busca anotador y en la Eurocup hay una opción que podría valorar: Judah Mintz promedia un 48,3% en triples','2026-12-22T13:01:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-diomande-bellingham-espi-disparan-su-valor-mercado-turco-ha-subido-105-millones-ficho-por-madrid_348399_102.html','Arda Güler, Diomande, Bellingham y Espí disparan su valor de mercado: el turco ha subido 105 millones desde que fichó por el Madrid','2026-12-22T13:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-venderias-vinicius-psg-por-80-millones_348387_102.html','Vota en la encuesta, ¿venderías a Vinicius al PSG por 80 millones?','2026-12-22T13:01:35');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-confesion-de-bernardo-silva-sobre-vinicius-que-no-va-a-dejar-indiferente-a-nadie-f202612-v/','La confesión de Bernardo Silva sobre Vinicius que no va a dejar indiferente a nadie','2026-12-22T13:05:44');
 COMMIT;
