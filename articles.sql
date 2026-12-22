@@ -510,6 +510,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T17','sonnet',7,157693,14309);
 INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
 INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',5,111852,5819);
 INSERT INTO "appels_claude" VALUES('2026-12-22T20','sonnet',4,87766,8141);
+INSERT INTO "appels_claude" VALUES('2026-12-22T21','sonnet',1,19494,68);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -583,7 +584,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',60,120,792238,266676,19508,1.3412478);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',61,122,806381,272025,19576,1.36474210000000018e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',36,72,453744,487077,125062,3.24444640000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22474,6 +22475,7 @@ INSERT INTO "decisions" VALUES(2970,'2026-12-22T19:51:06','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(2971,'2026-12-22T20:11:12','WEEK_MODE','https://www.footmercato.net/a8996456932309220950-real-madrid-je-traverse-une-periode-difficile-les-revelations-poignantes-de-vinicius-junior','Foot Mercato','Real Madrid : « je traverse une période difficile », les révélations poignantes de Vinicius Junior',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2972,'2026-12-22T20:35:43','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/no-queria-llegar-este-punto-el-emotivo-mensaje-navideno-federico-valverde-que-lo-hizo-quebrar-llanto-mira-el-video-n6068025','El Observador','"No quería llegar a este punto"; el emotivo mensaje navideño de Federico Valverde que lo hizo quebrar en llanto; mirá el video',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2973,'2026-12-22T20:45:41','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/capitao-de-endrick-e-estevao-na-base-ex-palmeiras-tera-missao-de-frear-cr7-na-busca-pelo-gol-mil.ghtml','ge.globo','Capitão de Endrick e Estêvão na base, ex-Palmeiras terá missão de frear CR7 na busca pelo gol mil',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2974,'2026-12-22T21:05:54','WEEK_MODE','https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Foot Mercato','Real Madrid : Bernardo Silva vole au secours de Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59856,6 +59858,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T20:01:38',0.0,1797987000,0.03,1798
 INSERT INTO "quota_claude" VALUES('2026-12-22T20:11:12',0.01,1797987000,0.03,1798293600,0.0238143);
 INSERT INTO "quota_claude" VALUES('2026-12-22T20:35:43',0.01,1797987000,0.03,1798293600,0.0238443);
 INSERT INTO "quota_claude" VALUES('2026-12-22T20:45:41',0.01,1797987000,0.03,1798293600,0.0239623);
+INSERT INTO "quota_claude" VALUES('2026-12-22T21:05:54',0.01,1797987000,0.03,1798293600,0.0234943);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65204,4 +65207,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/22/vinicius-se-
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8996456932309220950-real-madrid-je-traverse-une-periode-difficile-les-revelations-poignantes-de-vinicius-junior','Real Madrid : « je traverse une période difficile », les révélations poignantes de Vinicius Junior','2026-12-22T20:11:12');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/no-queria-llegar-este-punto-el-emotivo-mensaje-navideno-federico-valverde-que-lo-hizo-quebrar-llanto-mira-el-video-n6068025','"No quería llegar a este punto"; el emotivo mensaje navideño de Federico Valverde que lo hizo quebrar en llanto; mirá el video','2026-12-22T20:35:43');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/capitao-de-endrick-e-estevao-na-base-ex-palmeiras-tera-missao-de-frear-cr7-na-busca-pelo-gol-mil.ghtml','Capitão de Endrick e Estêvão na base, ex-Palmeiras terá missão de frear CR7 na busca pelo gol mil','2026-12-22T20:45:41');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Real Madrid : Bernardo Silva vole au secours de Vinicius','2026-12-22T21:05:54');
 COMMIT;
