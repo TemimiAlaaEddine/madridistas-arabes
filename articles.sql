@@ -493,7 +493,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T23','sonnet',9,145514,8170);
 INSERT INTO "appels_claude" VALUES('2026-12-22T00','sonnet',1,15872,284);
 INSERT INTO "appels_claude" VALUES('2026-12-22T01','sonnet',1,15869,254);
 INSERT INTO "appels_claude" VALUES('2026-12-22T02','sonnet',1,3824,90);
-INSERT INTO "appels_claude" VALUES('2026-12-22T04','sonnet',1,15848,190);
+INSERT INTO "appels_claude" VALUES('2026-12-22T04','sonnet',2,31779,223);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -567,7 +567,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',3,6,15341,32242,728,0.1377941);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',4,8,29366,34146,761,1.47146600000000016e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',1,2,658,3164,90,0.0136258);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22100,6 +22100,7 @@ INSERT INTO "decisions" VALUES(2876,'2026-12-21T23:31:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2877,'2026-12-22T00:30:56','WEEK_MODE','https://cadenaser.com/nacional/2026/12/22/preguntale-a-cucurella-que-tal-vive-ahora-el-gesto-de-diomande-que-ha-convertido-a-vinicius-en-suplente-habitual-cadena-ser/','Cadena SER','"Pregúntale a Cucurella qué tal vive ahora...": el gesto de Diomandé que ha convertido a Vinícius en suplente habitual','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'diomande en forme','11121',0,0);
 INSERT INTO "decisions" VALUES(2878,'2026-12-22T01:20:53','WEEK_MODE','https://cadenaser.com/nacional/2026/12/22/alkorta-senala-la-gran-diferencia-entre-barca-y-madrid-esta-temporada-eso-no-se-lo-veo-cadena-ser/','Cadena SER','Alkorta señala la gran diferencia entre Barça y Madrid esta temporada: "Eso no se lo veo"','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'course au titre','10121',0,0);
 INSERT INTO "decisions" VALUES(2879,'2026-12-22T04:41:13','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-22/el-gran-problema-de-mourinho-es-el-barcelona.html','El País','El gran problema de Mourinho es el Barcelona','opinion',2,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','21121',0,0);
+INSERT INTO "decisions" VALUES(2880,'2026-12-22T04:50:52','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Une-demi-saison-au-mans-propice-a-susciter-des-interets-lucas-calodat-sur-le-marche-au-mercato-hivernal/1752335#at_medium=RSS_feeds','L''Equipe','Une demi-saison au Mans propice à susciter des intérêts : Lucas Calodat sur le marché au mercato hivernal ?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58445,6 +58446,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T00:30:56',0.07,1797909600,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T01:20:53',0.07,1797909600,0.01,1798293600,1.13145000000000016e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T02:40:53',0.07,1797909600,0.01,1798293600,0.0136258);
 INSERT INTO "quota_claude" VALUES('2026-12-22T04:41:13',0.0,1797932400,0.01,1798293600,0.0627218);
+INSERT INTO "quota_claude" VALUES('2026-12-22T04:50:52',0.0,1797932400,0.01,1798293600,0.0093525);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63689,4 +63691,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/22/pe
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/22/preguntale-a-cucurella-que-tal-vive-ahora-el-gesto-de-diomande-que-ha-convertido-a-vinicius-en-suplente-habitual-cadena-ser/','"Pregúntale a Cucurella qué tal vive ahora...": el gesto de Diomandé que ha convertido a Vinícius en suplente habitual','2026-12-22T00:30:56');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/22/alkorta-senala-la-gran-diferencia-entre-barca-y-madrid-esta-temporada-eso-no-se-lo-veo-cadena-ser/','Alkorta señala la gran diferencia entre Barça y Madrid esta temporada: "Eso no se lo veo"','2026-12-22T01:20:53');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-22/el-gran-problema-de-mourinho-es-el-barcelona.html','El gran problema de Mourinho es el Barcelona','2026-12-22T04:41:13');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Une-demi-saison-au-mans-propice-a-susciter-des-interets-lucas-calodat-sur-le-marche-au-mercato-hivernal/1752335#at_medium=RSS_feeds','Une demi-saison au Mans propice à susciter des intérêts : Lucas Calodat sur le marché au mercato hivernal ?','2026-12-22T04:50:52');
 COMMIT;
