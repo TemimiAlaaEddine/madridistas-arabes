@@ -317,5 +317,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-18",
+  "ordre": [
+   {
+    "lien": "https://as.com/futbol/por-que-ha-pedido-endrick-salir-f202612-n/",
+    "journal": "AS",
+    "titre": "¿Por qué ha pedido Endrick salir?",
+    "score": 7,
+    "grille": "11122",
+    "publiee": false
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/endrick-sigue-pasos-odegaard-morata-pidieron-salir-real-madrid-sus-traspasos-dejaron-120-millones_348149_102.html",
+    "journal": "Defensa Central",
+    "titre": "Endrick sigue los pasos de Odegaard y Morata: pidieron salir del Real Madrid y sus traspasos dejaron 120 millones",
+    "score": 7,
+    "grille": "12121",
+    "publiee": true
+   },
+   {
+    "lien": "https://www.cope.es/programas/el-partidazo-de-cope/noticias/juanma-castano-dinero-vender-real-madrid-endrick-le-saca-demostrado-revaloriza-escudo-20261218_3496138.html",
+    "journal": "COPE",
+    "titre": "Juanma Castaño y el dinero por el que podría vender el Real Madrid a Endrick: \"Si le saca más, está demostrado que lo que revaloriza es el escudo\"",
+    "score": 7,
+    "grille": "21121",
+    "publiee": false
+   }
+  ]
  }
 ]
