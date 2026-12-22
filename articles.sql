@@ -505,7 +505,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T12','sonnet',6,110978,4382);
 INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',9,185847,10174);
 INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',7,152830,16041);
 INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',10,209094,9845);
-INSERT INTO "appels_claude" VALUES('2026-12-22T16','sonnet',2,45746,5645);
+INSERT INTO "appels_claude" VALUES('2026-12-22T16','sonnet',3,64232,5799);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -579,7 +579,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',43,86,565292,169556,15031,8.85235200000000222e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',44,88,565950,187382,15185,9.5814900000000025e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',24,48,289464,328589,91751,2.2609084);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22373,6 +22373,7 @@ INSERT INTO "decisions" VALUES(2947,'2026-12-22T16:01:07','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2948,'2026-12-22T16:01:07','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/galatasaray-entra-en-carrera-por-fichar-endrick-en-enero-apuesta-por-cesion_348413_102.html','Defensa Central','El Galatasaray entra en la carrera por fichar a Endrick en enero y apuesta por una cesión','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2949,'2026-12-22T16:01:07','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/konate-corrige-en-real-madrid-errores-defensivos-cometia-en-liverpool-3-en-premier-0-en-liga_348396_102.html','Defensa Central','Konaté corrige en el Real Madrid los errores defensivos que cometía en el Liverpool: de 3 en la Premier a 0 en Liga','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'rendement de konaté','12110',0,0);
 INSERT INTO "decisions" VALUES(2950,'2026-12-22T16:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/sergio-llull-esta-2-puntos-convertirse-en-sexto-maximo-anotador-historia-en-euroliga-superando-vesely_348412_102.html','Defensa Central','Sergio Llull está a 2 puntos de convertirse en el sexto máximo anotador de la historia en la Euroliga superando a Vesely',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2951,'2026-12-22T16:21:16','WEEK_MODE','https://www.managingmadrid.com/116988/bellingham-honored-by-his-hometown-dudley','Managing Madrid','Bellingham honored by his hometown Dudley',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59496,6 +59497,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T15:50:56',0.02,1797968400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T15:51:09',0.02,1797968400,0.02,1798293600,0.068261);
 INSERT INTO "quota_claude" VALUES('2026-12-22T16:01:07',0.03,1797968400,0.02,1798293600,0.0267986);
 INSERT INTO "quota_claude" VALUES('2026-12-22T16:01:40',0.03,1797968400,0.02,1798293600,0.104301);
+INSERT INTO "quota_claude" VALUES('2026-12-22T16:21:16',0.03,1797968400,0.02,1798293600,0.0729138);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64819,4 +64821,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/sergio-llull-est
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/22/tote-barcelona-juega-deporte-encima-resto.html','Tote: "El Barcelona juega a otro deporte ahora mismo, está por encima del resto"','2026-12-22T16:01:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/el-once-ideal-de-la-jornada-diecisiete-de-laliga-ea-sports-f202612-f/','El once ideal de la jornada diecisiete de LaLiga EA Sports','2026-12-22T16:01:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/galatasaray-entra-en-carrera-por-fichar-endrick-en-enero-apuesta-por-cesion_348413_102.html','El Galatasaray entra en la carrera por fichar a Endrick en enero y apuesta por una cesión','2026-12-22T16:01:40');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116988/bellingham-honored-by-his-hometown-dudley','Bellingham honored by his hometown Dudley','2026-12-22T16:21:16');
 COMMIT;
