@@ -41,6 +41,7 @@ jobs:
       - name: Audit de conformité (20 publications de la semaine relues par Claude)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # articles refusés aux serveurs de GitHub
           PYTHONIOENCODING: utf-8
         run: python audit.py >> rapport.md
       - name: Calendrier (5 prochains matchs, page du site officiel, sans Claude)
