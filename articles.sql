@@ -511,6 +511,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
 INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',5,111852,5819);
 INSERT INTO "appels_claude" VALUES('2026-12-22T20','sonnet',4,87766,8141);
 INSERT INTO "appels_claude" VALUES('2026-12-22T21','sonnet',1,19494,68);
+INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',1,19601,20);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -584,7 +585,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',61,122,806381,272025,19576,1.36474210000000018e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',62,124,807039,290966,19596,1.44077590000000022e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',36,72,453744,487077,125062,3.24444640000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22476,6 +22477,7 @@ INSERT INTO "decisions" VALUES(2971,'2026-12-22T20:11:12','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2972,'2026-12-22T20:35:43','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/no-queria-llegar-este-punto-el-emotivo-mensaje-navideno-federico-valverde-que-lo-hizo-quebrar-llanto-mira-el-video-n6068025','El Observador','"No quería llegar a este punto"; el emotivo mensaje navideño de Federico Valverde que lo hizo quebrar en llanto; mirá el video',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2973,'2026-12-22T20:45:41','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/capitao-de-endrick-e-estevao-na-base-ex-palmeiras-tera-missao-de-frear-cr7-na-busca-pelo-gol-mil.ghtml','ge.globo','Capitão de Endrick e Estêvão na base, ex-Palmeiras terá missão de frear CR7 na busca pelo gol mil',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2974,'2026-12-22T21:05:54','WEEK_MODE','https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Foot Mercato','Real Madrid : Bernardo Silva vole au secours de Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2975,'2026-12-22T22:01:03','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-pierde-en-euroliga-virtus-bolonia-pesar-partidazo-procida_348425_102.html','Defensa Central','El Real Madrid pierde en Euroliga ante la Virtus Bolonia a pesar del partidazo de Procida',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59861,6 +59863,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T20:11:12',0.01,1797987000,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T20:35:43',0.01,1797987000,0.03,1798293600,0.0238443);
 INSERT INTO "quota_claude" VALUES('2026-12-22T20:45:41',0.01,1797987000,0.03,1798293600,0.0239623);
 INSERT INTO "quota_claude" VALUES('2026-12-22T21:05:54',0.01,1797987000,0.03,1798293600,0.0234943);
+INSERT INTO "quota_claude" VALUES('2026-12-22T22:01:03',0.09,1797987000,0.04,1798293600,0.0760338);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60035,6 +60038,8 @@ INSERT INTO "unes" VALUES('2026-12-21','marca','[{"es": "FELIZ EN SU DÍA. Mbapp
 INSERT INTO "unes" VALUES('2026-12-21','as','[{"es": "EL MADRID QUIERE PELEA", "ar": "ريال مدريد يريد القتال", "fr": "Le Real Madrid veut se battre", "en": "Real Madrid wants a fight"}, {"es": "Mbappé, con un doblete, y Bellingham mantienen al equipo de Mourinho en la persecución. El técnico: \"En los puntos perdidos ante Atleti y Betis hubo mano negra\"", "ar": "مبابي بثنائية وبيلينغهام يُبقيان فريق مورينيو في المطاردة. المدرب: \"في النقاط التي فقدناها أمام أتلتيكو وبيتيس كانت هناك يد خفية\"", "fr": "Mbappé, auteur d''un doublé, et Bellingham maintiennent l''équipe de Mourinho dans la poursuite. L''entraîneur : « Dans les points perdus face à l''Atlético et au Betis, il y a eu une main noire »", "en": "Mbappé, with a brace, and Bellingham keep Mourinho''s team in the chase. The coach: \"There was a dark hand in the points lost against Atleti and Betis\""}, {"es": "Deportivo-R. Madrid 0-3", "ar": "ديبورتيفو - ريال مدريد 0-3", "fr": "Deportivo-Real Madrid 0-3", "en": "Deportivo-Real Madrid 0-3"}]','buffer:6b28658cf2c012c1b78c81dd','122125103409544862');
 INSERT INTO "unes" VALUES('2026-12-22','marca','[{"es": "EL REGRESO DE BELLINGHAM", "ar": "عودة بيلينغهام", "fr": "Le retour de Bellingham", "en": "The return of Bellingham"}]','buffer:6b29ad4dcb590a9c24eb39e3','122125426119544862');
 INSERT INTO "unes" VALUES('2026-12-22','as','[{"es": "EL FUTBOLISTA TOTAL. Diomande reafirma en Riazor su condición de jugador completo en ataque y defensa", "ar": "اللاعب الشامل. يان ديوماندي يؤكد في ملعب ريازور أنه لاعب متكامل في الهجوم والدفاع", "fr": "LE FOOTBALLEUR TOTAL. Diomande confirme au Riazor son statut de joueur complet en attaque comme en défense", "en": "THE TOTAL FOOTBALLER. Diomande reaffirms at Riazor that he is a complete player in attack and defence"}]','buffer:6b29afe414f5e292b14fae38','122125428117544862');
+INSERT INTO "unes" VALUES('2026-12-23','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-23','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
@@ -65210,4 +65215,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8996456932309220950-real-
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/no-queria-llegar-este-punto-el-emotivo-mensaje-navideno-federico-valverde-que-lo-hizo-quebrar-llanto-mira-el-video-n6068025','"No quería llegar a este punto"; el emotivo mensaje navideño de Federico Valverde que lo hizo quebrar en llanto; mirá el video','2026-12-22T20:35:43');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/capitao-de-endrick-e-estevao-na-base-ex-palmeiras-tera-missao-de-frear-cr7-na-busca-pelo-gol-mil.ghtml','Capitão de Endrick e Estêvão na base, ex-Palmeiras terá missão de frear CR7 na busca pelo gol mil','2026-12-22T20:45:41');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Real Madrid : Bernardo Silva vole au secours de Vinicius','2026-12-22T21:05:54');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pierde-en-euroliga-virtus-bolonia-pesar-partidazo-procida_348425_102.html','El Real Madrid pierde en Euroliga ante la Virtus Bolonia a pesar del partidazo de Procida','2026-12-22T22:01:03');
 COMMIT;
