@@ -492,6 +492,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-21T22','sonnet',2,31644,493);
 INSERT INTO "appels_claude" VALUES('2026-12-21T23','sonnet',9,145514,8170);
 INSERT INTO "appels_claude" VALUES('2026-12-22T00','sonnet',1,15872,284);
 INSERT INTO "appels_claude" VALUES('2026-12-22T01','sonnet',1,15869,254);
+INSERT INTO "appels_claude" VALUES('2026-12-22T02','sonnet',1,3824,90);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -566,6 +567,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,2
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',2,4,14683,17054,538,7.50723000000000084e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',1,2,658,3164,90,0.0136258);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22114,7 +22116,7 @@ INSERT INTO "divers" VALUES('2026-12-19','buffer:6b270ce8544619e160c9acd8');
 INSERT INTO "divers" VALUES('2026-12-20','buffer:6b285e7d1ade8fa540cd10bb');
 INSERT INTO "divers" VALUES('2026-12-21','buffer:6b29afdc0c4260396de156d7');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Suite du tirage',2,'2026-12-21T20:35:50','HTTP Error 403: Forbidden ',0);
+INSERT INTO "echecs" VALUES('Suite du tirage',3,'2026-12-21T20:35:50','HTTP Error 403: Forbidden ',1);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -58438,6 +58440,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-21T23:31:10',0.07,1797909600,0.01,179
 INSERT INTO "quota_claude" VALUES('2026-12-21T23:40:42',0.07,1797909600,0.01,1798293600,0.0085089);
 INSERT INTO "quota_claude" VALUES('2026-12-22T00:30:56',0.07,1797909600,0.01,1798293600,0.0637578);
 INSERT INTO "quota_claude" VALUES('2026-12-22T01:20:53',0.07,1797909600,0.01,1798293600,1.13145000000000016e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T02:40:53',0.07,1797909600,0.01,1798293600,0.0136258);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -58608,7 +58611,7 @@ INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
 INSERT INTO "verif_convocation" VALUES('visuel','2026-12-08T08:35:37');
 INSERT INTO "verif_convocation" VALUES('carte_tirage','2026-12-18T19:08:54');
 INSERT INTO "verif_convocation" VALUES('onze_tirage','2026-12-20T18:51:06');
-INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-21T23:40:39');
+INSERT INTO "verif_convocation" VALUES('suite_tirage','2026-12-22T02:40:50');
 CREATE TABLE visuels_convocation (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT);
 INSERT INTO "visuels_convocation" VALUES('2124869841651954089','avant','2026-11-23T14:17:03');
 INSERT INTO "visuels_convocation" VALUES('2126294620300579067','12234284','2026-11-27T12:51:44');
