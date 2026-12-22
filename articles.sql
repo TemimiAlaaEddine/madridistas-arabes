@@ -499,6 +499,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T06','sonnet',3,48867,1260);
 INSERT INTO "appels_claude" VALUES('2026-12-22T07','sonnet',3,55981,1229);
 INSERT INTO "appels_claude" VALUES('2026-12-22T08','sonnet',4,58706,16568);
 INSERT INTO "appels_claude" VALUES('2026-12-22T09','sonnet',3,59434,7212);
+INSERT INTO "appels_claude" VALUES('2026-12-22T10','sonnet',1,16892,34);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -572,7 +573,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',16,32,184970,75416,6543,3.85655000000000081e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',17,34,199056,78220,6577,3.98623600000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',6,12,56076,102176,38410,0.7984356);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',7,14,11161,37865,62,0.1532241);
@@ -22203,6 +22204,7 @@ INSERT INTO "decisions" VALUES(2903,'2026-12-22T09:01:10','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2904,'2026-12-22T09:01:10','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-tiene-mejor-diferencia-puntos-en-acb-barcelona-valencia-basket-juntos_348377_102.html','Defensa Central','El Madrid tiene mejor diferencia de puntos en la ACB que el Barcelona y el Valencia Basket juntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2905,'2026-12-22T09:40:50','WEEK_MODE','https://as.com/opinion/el-dolor-de-mourinho-f202612-n/','AS','El dolor de Mourinho','opinion',2,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'rendement de vinicius','21121',0,0);
 INSERT INTO "decisions" VALUES(2906,'2026-12-22T09:40:50','WEEK_MODE','https://www.lagalerna.com/el-pater/','La Galerna','El páter','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'course au titre','11211',0,0);
+INSERT INTO "decisions" VALUES(2907,'2026-12-22T10:05:46','WEEK_MODE','https://trivela.com.br/brasil/vasco-3-zagueiros-perfil-pedro-emanuel/','Trivela','Vasco: 3 zagueiros no perfil que Pedro Emanuel quer além de Nino',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -58902,6 +58904,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T08:46:09',0.08,1797932400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T09:01:10',0.08,1797932400,0.02,1798293600,2.21406000000000033e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T09:01:44',0.08,1797932400,0.02,1798293600,1.06525000000000008e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-22T09:40:50',0.0,1797950400,0.02,1798293600,1.79165999999999978e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T10:05:46',0.0,1797950400,0.02,1798293600,0.0129686);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64175,4 +64178,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-esta-aper
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/christos-mandas-relacionado-con-madrid-en-italia-25-anos-60-paradas-en-serie-valoracion-superior-35-millones_348376_102.html','Christos Mandas, relacionado con el Madrid en Italia: 25 años, 60 paradas en Serie A y una valoración superior a 35 millones','2026-12-22T09:01:44');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-dolor-de-mourinho-f202612-n/','El dolor de Mourinho','2026-12-22T09:40:50');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-pater/','El páter','2026-12-22T09:40:50');
+INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/vasco-3-zagueiros-perfil-pedro-emanuel/','Vasco: 3 zagueiros no perfil que Pedro Emanuel quer além de Nino','2026-12-22T10:05:46');
 COMMIT;
