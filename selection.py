@@ -86,7 +86,7 @@ def connexion_decisions(con):
         con.execute("ALTER TABLE decisions ADD COLUMN leger INTEGER")
 
 
-GRILLE = ("these", "matiere", "angle", "actualite", "debat")  # barème des opinions (5 déc.) : 5 critères notés 0-2
+GRILLE = ("these", "matiere", "angle", "actualite", "apport")  # barème des opinions (generer_site.PROMPT_OPINIONS), 0-2 chacun ; 5e critère « débat » avant le 22 déc.
 
 
 def score_valide(r):

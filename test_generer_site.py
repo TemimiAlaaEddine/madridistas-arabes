@@ -561,6 +561,30 @@ assert _recus[0][1].endswith("LISTE D'HIER") and "- DU JOUR" in _recus[0][0] and
 assert [it["titre"] for it in gardes] == ["T0", "T2"] and gardes[0]["type"] == "opinion" and ecartes == [lot[1]]
 g.appeler_claude = lambda prompt, *a: "désolé"
 assert g.trier(lot) is None
+# note des opinions sur le texte lu (22 déc.) : grille par article, texte gardé pour la rédaction sauf page refusée
+_vrai_lire, _lues = g.lire_page_secours, []
+def _lire_op(url, une_fois=False):
+    _lues.append(url)
+    if url.endswith("refusee"):
+        raise OSError("403")
+    return "<p>" + "Une thèse défendue avec des faits et des chiffres sur le Real. " * 3 + "</p>"
+g.lire_page_secours = _lire_op
+_ops = [{"titre": x, "resume": "CHAPEAU", "source": "AS", "lien": f"https://as/{x}", "type": "opinion", "_tri": {}} for x in ("lue", "refusee")]
+_recus.clear()
+g.appeler_claude = lambda prompt, *a: _recus.append(prompt) or '[{"id": 1, "these": 2, "matiere": 2, "angle": 1, "actualite": 1, "apport": 2}, {"id": 7}]'
+g.noter_opinions(_ops, ["DU JOUR"])
+assert "Une thèse défendue" in _recus[0] and "CHAPEAU" in _recus[0] and "- DU JOUR" in _recus[0]
+import selection as _sel
+assert _sel.score_valide(_ops[0]["_tri"]) == 8 and "grille" not in _ops[1]["_tri"]
+assert "texte_lu" not in _ops[1] and "illisible" not in _ops[1], "page refusée : redemandée à la rédaction"
+_lues.clear()
+assert g.texte_complet(_ops[0]).startswith("Une thèse") and not _lues, "page lue une seule fois"
+g.appeler_claude = lambda prompt, *a: "désolé"
+_ops[0]["_tri"] = {}
+g.noter_opinions(_ops[:1])
+assert _ops[0]["_tri"] == {}, "note illisible : les notes du tri décident"
+g.noter_opinions([])
+g.lire_page_secours = _vrai_lire
 long = {"lien": "http://localhost:1/x", "texte_flux": "د" * 6500 + "و" * 4000 + "ف" * 1500}
 assert len(g.texte_complet({**long, "type": "info"})) == 4000
 t_op = g.texte_complet({**long, "type": "opinion"})

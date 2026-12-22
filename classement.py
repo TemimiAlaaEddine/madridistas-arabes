@@ -1,5 +1,5 @@
 """Exercice de classement des opinions (7 déc.) : chaque jour, 3 opinions de même note de la veille que l'utilisateur classe de 1 à 3 (/classement),
-pendant 14 jours. Les classements (classements.json) sont donnés au tri comme exemples de ses préférences (generer_site.trier).
+pendant 14 jours. Les classements (classements.json) ont servi à régler le barème des opinions (generer_site.PROMPT_OPINIONS).
 
 python classement.py               : trios des jours pas encore classés (veille comprise)
 python classement.py 2026-12-07 B A C : enregistre le classement du jour, du préféré au moins aimé
@@ -60,13 +60,6 @@ def enregistrer(con, jour, ordre):
         raise SystemExit("classement attendu : un jour qui a son trio, puis les trois lettres A, B, C, du préféré au moins aimé")
     tous = [c for c in lire() if c["jour"] != jour.isoformat()] + [{"jour": jour.isoformat(), "ordre": [t["ABC".index(x)] for x in ordre]}]
     FICHIER.write_text(json.dumps(sorted(tous, key=lambda c: c["jour"]), ensure_ascii=False, indent=1), encoding="utf-8")
-
-
-def exemples(n=14):
-    """Texte des derniers classements pour le prompt du tri ; vide s'il n'y en a pas."""
-    lignes = [" > ".join(f"{o['journal']}, « {o['titre']} »" for o in c["ordre"]) for c in lire()[-n:]]
-    return ("Classements de l'utilisateur (du préféré au moins aimé ; note la grille pour respecter cet ordre) :\n"
-            + "\n".join(f"- {l}" for l in lignes) + "\n") if lignes else ""
 
 
 if __name__ == "__main__":

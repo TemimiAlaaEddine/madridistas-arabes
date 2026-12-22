@@ -1,4 +1,4 @@
-"""Exercice de classement des opinions (7 déc.) : trio du jour, enregistrement, exemples donnés au tri."""
+"""Exercice de classement des opinions (7 déc.) : trio du jour, enregistrement."""
 import sqlite3
 import sys
 import tempfile
@@ -36,10 +36,8 @@ assert c.trio(con, date(2026, 12, 8)) == [], "pas trois opinions : pas de trio"
 
 with tempfile.TemporaryDirectory() as tmp:
     c.FICHIER = Path(tmp) / "classements.json"
-    assert c.exemples() == ""
     c.enregistrer(con, date(2026, 12, 7), ["B", "A", "C"])
     assert [o["lien"] for o in c.lire()[0]["ordre"]] == ["b", "a", "d"]
-    assert "AS, « Inédite » > Marca, « Thèse forte » > ABC, « Faible »" in c.exemples()
     assert c.a_classer(con, date(2026, 12, 8)) == [], "jour déjà classé"
     try:
         c.enregistrer(con, date(2026, 12, 7), ["A", "A", "C"])
