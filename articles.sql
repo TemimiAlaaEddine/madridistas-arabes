@@ -22962,6 +22962,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T14:02:07');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T14:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T15:31:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T17:02:02');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T17:45:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -58351,7 +58352,7 @@ INSERT INTO "posts" VALUES(1978,'🔥 نقاش | روبرتو موراليس - �
 
 كما أن كأس السوبر وكأس الملك اكتسبتا قيمة لم تكن لهما في السنوات الأخيرة، لذلك لا يجد سببًا للتشاؤم.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-22T17:02:02',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-22T17:02:02','12896838','2026-12-22T17:45:47');
 INSERT INTO "posts" VALUES(1979,'🧠 قراءة | خويل ديل ريو - ماركا | مورينيو ينجح في جعل ثلاثي الهجوم يدافع
 
 كان ذلك من أكبر الشكوك قبل انطلاق مشروعه، واليوم بدأ يتحول إلى أحد أوضح إنجازاته.
