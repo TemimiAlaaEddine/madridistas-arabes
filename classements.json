@@ -375,5 +375,34 @@
     "publiee": true
    }
   ]
+ },
+ {
+  "jour": "2026-12-20",
+  "ordre": [
+   {
+    "lien": "https://www.lagalerna.com/es-de-derechas-el-real-madrid/",
+    "journal": "La Galerna",
+    "titre": "¿Es de derechas el Real Madrid?",
+    "score": 7,
+    "grille": "21202",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/endrick-jugo-426-minutos-mas-en-media-temporada-en-lyon-en-dos-anos-en-real-madrid_348244_102.html",
+    "journal": "Defensa Central",
+    "titre": "Endrick jugó 426 minutos más en media temporada en Lyon que en dos años en el Real Madrid",
+    "score": 7,
+    "grille": "22111",
+    "publiee": false
+   },
+   {
+    "lien": "https://as.com/opinion/diomande-no-baja-el-piston-f202612-n/",
+    "journal": "AS",
+    "titre": "Diomande no baja el pistón",
+    "score": 7,
+    "grille": "21121",
+    "publiee": true
+   }
+  ]
  }
 ]
