@@ -23021,6 +23021,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T17:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T18:25:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T20:01:39');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T20:45:42');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T21:25:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -58559,7 +58560,7 @@ INSERT INTO "posts" VALUES(1987,'🧠 قراءة | أليكسيس رودريغي
 
 أمام ديبورتيفو صنع أربع فرص. اعترض تمريرة خاطئة في ملعب المنافس ووضع مبابي أمام الحارس ليو رومان ليسجل الهدف الثاني.
 
-مورينيو أشركه أساسيًا في 16 من 18 مباراة. وفي ريازور بدأ من اليمين، لكن تمريرته إلى مبابي جاءت من العمق، حيث استغل خطأ ديبورتيفو.',NULL,'a_envoyer','2026-12-22T20:01:38',NULL,NULL);
+مورينيو أشركه أساسيًا في 16 من 18 مباراة. وفي ريازور بدأ من اليمين، لكن تمريرته إلى مبابي جاءت من العمق، حيث استغل خطأ ديبورتيفو.',NULL,'file','2026-12-22T20:01:38','12900600','2026-12-22T21:25:49');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
