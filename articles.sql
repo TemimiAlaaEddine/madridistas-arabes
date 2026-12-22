@@ -511,7 +511,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
 INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',5,111852,5819);
 INSERT INTO "appels_claude" VALUES('2026-12-22T20','sonnet',4,87766,8141);
 INSERT INTO "appels_claude" VALUES('2026-12-22T21','sonnet',1,19494,68);
-INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',3,52851,1179);
+INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',5,96301,1695);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -585,9 +585,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',63,126,807697,310032,19845,1.5195997);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',64,128,808355,326675,20169,1.58948150000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',36,72,453744,487077,125062,3.24444640000000061e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',37,74,454402,512564,125254,3.34838420000000081e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',1,4,7172,6348,910,0.0352172);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22481,6 +22481,7 @@ INSERT INTO "decisions" VALUES(2973,'2026-12-22T20:45:41','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(2974,'2026-12-22T21:05:54','WEEK_MODE','https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Foot Mercato','Real Madrid : Bernardo Silva vole au secours de Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2975,'2026-12-22T22:01:03','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-pierde-en-euroliga-virtus-bolonia-pesar-partidazo-procida_348425_102.html','Defensa Central','El Real Madrid pierde en Euroliga ante la Virtus Bolonia a pesar del partidazo de Procida',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2976,'2026-12-22T22:10:52','WEEK_MODE','https://as.com/opinion/los-gatos-no-son-el-problema-de-mourinho-f202612-n/','AS','Los gatos no son el problema de Mourinho','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'gestion de mourinho','10111',0,0);
+INSERT INTO "decisions" VALUES(2977,'2026-12-22T22:40:46','WEEK_MODE','https://www.footmercato.net/a5523189437009016880-manchester-united-a-tente-de-recruter-cet-hiver-un-remplacant-du-real-madrid','Foot Mercato','Manchester United a tenté de recruter cet hiver un remplaçant du Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : سبق نشره : Manchester United et Militao, refus du Real Madrid déjà publiés, sans fait nouveau','garde',4,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59870,6 +59871,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T21:05:54',0.01,1797987000,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:01:03',0.09,1797987000,0.04,1798293600,0.0760338);
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:10:52',0.1,1797987000,0.04,1798293600,0.0788238);
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:30:59',0.21,1797987000,0.05,1798293600,0.0352172);
+INSERT INTO "quota_claude" VALUES('2026-12-22T22:40:46',0.22,1797987000,0.06,1798293600,6.98818000000000078e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T22:40:49',0.22,1797987000,0.06,1798293600,0.1039378);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65223,4 +65226,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a332975044700514555-real-madrid-bernardo-silva-vole-au-secours-de-vinicius','Real Madrid : Bernardo Silva vole au secours de Vinicius','2026-12-22T21:05:54');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pierde-en-euroliga-virtus-bolonia-pesar-partidazo-procida_348425_102.html','El Real Madrid pierde en Euroliga ante la Virtus Bolonia a pesar del partidazo de Procida','2026-12-22T22:01:03');
 INSERT INTO "vus" VALUES('https://as.com/opinion/los-gatos-no-son-el-problema-de-mourinho-f202612-n/','Los gatos no son el problema de Mourinho','2026-12-22T22:10:52');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5523189437009016880-manchester-united-a-tente-de-recruter-cet-hiver-un-remplacant-du-real-madrid','Manchester United a tenté de recruter cet hiver un remplaçant du Real Madrid','2026-12-22T22:40:49');
 COMMIT;
