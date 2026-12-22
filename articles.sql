@@ -511,7 +511,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
 INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',5,111852,5819);
 INSERT INTO "appels_claude" VALUES('2026-12-22T20','sonnet',4,87766,8141);
 INSERT INTO "appels_claude" VALUES('2026-12-22T21','sonnet',1,19494,68);
-INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',5,96301,1695);
+INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',6,110027,2392);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -589,7 +589,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',64,128,808355,326675,2016
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',37,74,454402,512564,125254,3.34838420000000081e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',1,4,7172,6348,910,0.0352172);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24498,6 +24498,7 @@ INSERT INTO "liens_x" VALUES('12899263','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12899859','https://x.com/ElMadridistAlaa/status/2135477984551424454','2026-12-22T20:50:01.848Z');
 INSERT INTO "liens_x" VALUES('12900600','https://x.com/ElMadridistAlaa/status/2135488080098550096','2026-12-22T21:30:08.759Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2afa24a7f3c1758598ef7b','https://twitter.com/ElMadridistAlaa/status/2135503402570293676','2026-12-22T22:31:02');
+INSERT INTO "liens_x" VALUES('buffer:6b2afecbe4cc67a486c78799','https://twitter.com/ElMadridistAlaa/status/2135508400427470953','2026-12-22T22:50:54');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -57745,7 +57746,7 @@ INSERT INTO "posts" VALUES(1937,'📸 خارج الملعب | إل موندو | 
 
 الاحتفال سبق سفر مبابي إلى غاليسيا لمواجهة ديبورتيفو.
 
-#مبابي #ريال_مدريد',NULL,'a_envoyer','2026-12-21T23:11:10',NULL,NULL);
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-21T23:11:10','regroupé','2026-12-22T22:50:43');
 INSERT INTO "posts" VALUES(1938,'📰 خبر | كادينا سير | حكام إسبانيا يريدون وضع حد لاتهامات مورينيو
 
 نقابة الأغلبية بين الحكام تسعى إلى اجتماع عاجل مع اللجنة الفنية للحكام والاتحاد الإسباني، بعدما رأت أن حديث المدرب عن «اليد السوداء» ضد ريال مدريد تحول إلى عادة.
@@ -58174,7 +58175,7 @@ INSERT INTO "posts" VALUES(1960,'📸 خارج الملعب | تو بلاي بو
 
 وأول ظهور في المرحلة الجديدة سيكون في مدريد نفسها، من 21 إلى 24 يناير.
 
-#كورتوا #ريال_مدريد',NULL,'a_envoyer','2026-12-22T13:10:55',NULL,NULL);
+#كورتوا #ريال_مدريد',NULL,'regroupé','2026-12-22T13:10:55','regroupé','2026-12-22T22:50:43');
 INSERT INTO "posts" VALUES(1961,'🎤 مقابلة | بانيني ستوديوز الإيطالية | برناردو سيلفا: «فيني لاعب مباريات كبرى»
 
 البرتغالي يدافع عن فينيسيوس في وقت تراجع فيه دور البرازيلي وكثر الجدل حول مستقبله.
@@ -58307,7 +58308,7 @@ INSERT INTO "posts" VALUES(1965,'📸 خارج الملعب | فوت ميركا�
 
 وكان النجمان قد تبادلا القميصين الصيف الماضي، عند خروج البرازيل أمام النرويج.
 
-#فينيسيوس #ريال_مدريد',NULL,'a_envoyer','2026-12-22T14:36:12',NULL,NULL);
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-22T14:36:12','regroupé','2026-12-22T22:50:43');
 INSERT INTO "posts" VALUES(1966,'📸 خارج الملعب | آس | بيلينغهام على حافة الدموع في دياره
 
 نجم ريال مدريد تأثر وهو يلقي كلمته خلال تسلّمه لقب «حرية بلدية دادلي» الفخري.
@@ -58339,7 +58340,7 @@ INSERT INTO "posts" VALUES(1970,'📸 خارج الملعب | آس | كوكور�
 
 الحديث عن العائلة أثّر بوضوح في الظهير الإسباني، خلال فيديو عيد الميلاد الذي نشره ريال مدريد على شبكات التواصل.
 
-#كوكوريا #ريال_مدريد',NULL,'a_envoyer','2026-12-22T15:31:14',NULL,NULL);
+#كوكوريا #ريال_مدريد',NULL,'regroupé','2026-12-22T15:31:14','regroupé','2026-12-22T22:50:43');
 INSERT INTO "posts" VALUES(1971,'📰 خبر | ديفينسا سنترال | أربعة مراكز تنتظر رودريغو عند عودته
 
 مورينيو يراه خيارًا على الجناحين، وخلف المهاجم، وفي رأس الحربة، والعودة متوقعة قرابة منتصف يناير.
@@ -58377,7 +58378,7 @@ INSERT INTO "posts" VALUES(1975,'📸 خارج الملعب | ماركا | دم�
 
 في فيديو الميلاد الذي نشره ريال مدريد، استعاد الأوروغوياني كفاح والده ووالدته كي لا ينقص مائدة العيد شيء، وقال وهو يمسح دموعه: «لم أكن أريد الوصول إلى هذه النقطة».
 
-#فالفيردي #ريال_مدريد',NULL,'a_envoyer','2026-12-22T16:41:03',NULL,NULL);
+#فالفيردي #ريال_مدريد',NULL,'regroupé','2026-12-22T16:41:03','regroupé','2026-12-22T22:50:43');
 INSERT INTO "posts" VALUES(1976,'🎤 مقابلة | بانيني إسبانيا | برناردو سيلفا: «عندما يأتي ريال مدريد يستحيل الرفض»
 
 البرتغالي يؤكد أنه كان يملك خيار الذهاب إلى بلدان أخرى، لكنه أراد البقاء قريبًا من بلاده، ويشعر في إسبانيا كأنه في بيته.
@@ -59873,6 +59874,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T22:10:52',0.1,1797987000,0.04,1798
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:30:59',0.21,1797987000,0.05,1798293600,0.0352172);
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:40:46',0.22,1797987000,0.06,1798293600,6.98818000000000078e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T22:40:49',0.22,1797987000,0.06,1798293600,0.1039378);
+INSERT INTO "quota_claude" VALUES('2026-12-22T22:50:51',0.23,1797987000,0.06,1798293600,2.86379999999999967e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60048,7 +60050,7 @@ INSERT INTO "unes" VALUES('2026-12-21','as','[{"es": "EL MADRID QUIERE PELEA", "
 INSERT INTO "unes" VALUES('2026-12-22','marca','[{"es": "EL REGRESO DE BELLINGHAM", "ar": "عودة بيلينغهام", "fr": "Le retour de Bellingham", "en": "The return of Bellingham"}]','buffer:6b29ad4dcb590a9c24eb39e3','122125426119544862');
 INSERT INTO "unes" VALUES('2026-12-22','as','[{"es": "EL FUTBOLISTA TOTAL. Diomande reafirma en Riazor su condición de jugador completo en ataque y defensa", "ar": "اللاعب الشامل. يان ديوماندي يؤكد في ملعب ريازور أنه لاعب متكامل في الهجوم والدفاع", "fr": "LE FOOTBALLEUR TOTAL. Diomande confirme au Riazor son statut de joueur complet en attaque comme en défense", "en": "THE TOTAL FOOTBALLER. Diomande reaffirms at Riazor that he is a complete player in attack and defence"}]','buffer:6b29afe414f5e292b14fae38','122125428117544862');
 INSERT INTO "unes" VALUES('2026-12-23','marca','[{"es": "Fernando Hierro: “Mou intentará priorizar siempre el colectivo”", "ar": "فرناندو هييرو: «مورينيو سيحاول دائمًا إعطاء الأولوية للمجموعة»", "fr": "Fernando Hierro : « Mourinho essaiera toujours de donner la priorité au collectif »", "en": "Fernando Hierro: “Mourinho will always try to put the team first”"}, {"es": "Jacobo Ortega: “Salí al Vélodrome y me pensé que estaba en el FIFA”. El canterano más caro sin debutar con el Real Madrid cuenta su salto al Estrasburgo", "ar": "خاكوبو أورتيغا: «خرجت إلى ملعب فيلودروم وظننت أنني داخل لعبة فيفا». أغلى خريج من أكاديمية ريال مدريد لم يسبق له الظهور مع الفريق الأول يروي انتقاله إلى ستراسبورغ", "fr": "Jacobo Ortega : « Je suis entré au Vélodrome et je me suis cru dans FIFA ». Le joueur formé au Real Madrid le plus cher à n''avoir jamais débuté avec le club raconte son passage à Strasbourg", "en": "Jacobo Ortega: “I walked out at the Vélodrome and thought I was in FIFA”. The most expensive Real Madrid academy product never to have debuted for the club talks about his move to Strasbourg"}]','buffer:6b2afa24a7f3c1758598ef7b','122125748943544862');
-INSERT INTO "unes" VALUES('2026-12-23','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-23','as','[{"es": "“NO LOGRARÁN HUNDIRME”. Vinicius: “Los que se reían de mí me han dado fuerzas para llegar hasta aquí”", "ar": "«لن يتمكنوا من إغراقي». فينيسيوس: «الذين كانوا يسخرون مني منحوني القوة للوصول إلى هنا»", "fr": "« Ils ne réussiront pas à me faire couler ». Vinicius : « Ceux qui se moquaient de moi m''ont donné la force d''arriver jusqu''ici »", "en": "“They won''t manage to sink me”. Vinicius: “Those who laughed at me have given me the strength to get this far”"}, {"es": "OTRO VIAJE EN BALDE. El Madrid llega al ecuador con siete derrotas en diez duelos a domicilio", "ar": "رحلة أخرى بلا جدوى. ريال مدريد لكرة السلة يبلغ منتصف مشوار الدوري الأوروبي بسبع هزائم في عشر مباريات خارج أرضه", "fr": "Encore un voyage pour rien. Le Real Madrid de basket arrive à mi-parcours de l''Euroligue avec sept défaites en dix matchs à l''extérieur", "en": "Another wasted trip. Real Madrid''s basketball team reaches the EuroLeague halfway point with seven defeats in ten away games"}]','buffer:6b2afecbe4cc67a486c78799','122125751319544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
