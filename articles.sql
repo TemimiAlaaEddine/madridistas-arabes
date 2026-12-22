@@ -22725,6 +22725,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T05:50:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T06:31:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T08:02:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T08:46:02');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T09:30:55');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -57612,7 +57613,7 @@ INSERT INTO "posts" VALUES(1946,'🧠 قراءة | كارلوس إيغيراس �
 
 التحسن ممكن، ومورينيو سيرتاح خلال العطلة لكن مع التفكير في علاج أهداف الشوط الثاني، إلى جانب استعادة أفضل نسخة من فينيسيوس وتوضيح مستقبل إندريك.
 
-ويعود اللاعبون للتدريبات في 30 ديسمبر، على أن تكون حصة 31 مفتوحة أمام الجماهير.',NULL,'a_envoyer','2026-12-22T08:02:37',NULL,NULL);
+ويعود اللاعبون للتدريبات في 30 ديسمبر، على أن تكون حصة 31 مفتوحة أمام الجماهير.',NULL,'file','2026-12-22T08:02:37','12884324','2026-12-22T09:31:00');
 INSERT INTO "posts" VALUES(1947,'🔄 ميركاتو | ألفريدو ريلانيو - ماركا | إندريك يريد الرحيل ومورينيو له أسبابه
 
 البرازيلي طلب صراحة الانتقال إلى فريق يلعب فيه، والمدرب يعلن أن يناير سيمر دون أي تحرك.
