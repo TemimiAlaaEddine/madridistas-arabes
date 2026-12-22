@@ -508,7 +508,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',10,209094,9845);
 INSERT INTO "appels_claude" VALUES('2026-12-22T16','sonnet',7,153493,10149);
 INSERT INTO "appels_claude" VALUES('2026-12-22T17','sonnet',7,157693,14309);
 INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
-INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',4,92610,5626);
+INSERT INTO "appels_claude" VALUES('2026-12-22T19','sonnet',5,111852,5819);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -582,7 +582,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',56,112,735666,245405,19048,1.24589060000000029e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',57,114,749809,250502,19241,1.26962690000000022e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',35,70,440054,471612,117188,3.10247340000000049e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22456,6 +22456,7 @@ INSERT INTO "decisions" VALUES(2966,'2026-12-22T18:56:14','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(2967,'2026-12-22T19:01:04','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/22/vinicius-paso-momento-dificil.html','Marca','Vinicius: "Paso por un momento difícil"','info',2,3,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',7,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2968,'2026-12-22T19:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/haaland-marca-gol-cada-92-minutos-pero-olise-genera-39-ocasiones-por-partido_348410_102.html','Defensa Central','Haaland marca un gol cada 92 minutos, pero Olise genera 3,9 ocasiones por partido','opinion',1,1,2,0,0,3,'PUBLISH','opinion notée 5/10','garde',5,'mercato 2027','02111',0,0);
 INSERT INTO "decisions" VALUES(2969,'2026-12-22T19:30:54','WEEK_MODE','https://as.com/futbol/primera/vinicius-no-van-a-conseguir-hundirme-voy-a-seguir-jugando-y-bailando-f202612-n/','AS','Vinicius: “No van a conseguir hundirme, voy a seguir jugando y bailando”','info',2,1,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2970,'2026-12-22T19:51:06','WEEK_MODE','https://cadenaser.com/nacional/2026/12/22/vinicius-se-sincera-en-el-campo-tengo-que-pelear-con-los-rivales-y-mandar-callar-a-la-grada-pero-fuera-soy-muy-distinto-cadena-ser/','Cadena SER','Vinícius se sincera: "En el campo tengo que pelear con los rivales y mandar callar a la grada, pero fuera soy muy distinto"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59754,6 +59755,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T19:01:04',0.09,1797968400,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T19:01:18',0.09,1797968400,0.03,1798293600,7.69489999999999896e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T19:30:54',0.09,1797968400,0.03,1798293600,0.0238003);
 INSERT INTO "quota_claude" VALUES('2026-12-22T19:31:10',0.09,1797968400,0.03,1798293600,0.082081);
+INSERT INTO "quota_claude" VALUES('2026-12-22T19:51:06',0.0,1797987000,0.03,1798293600,2.37363000000000018e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65098,4 +65100,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-mensaje-de-vinicus-a-l
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/haaland-marca-gol-cada-92-minutos-pero-olise-genera-39-ocasiones-por-partido_348410_102.html','Haaland marca un gol cada 92 minutos, pero Olise genera 3,9 ocasiones por partido','2026-12-22T19:01:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/22/vinicius-paso-momento-dificil.html','Vinicius: "Paso por un momento difícil"','2026-12-22T19:01:18');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vinicius-no-van-a-conseguir-hundirme-voy-a-seguir-jugando-y-bailando-f202612-n/','Vinicius: “No van a conseguir hundirme, voy a seguir jugando y bailando”','2026-12-22T19:31:11');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/22/vinicius-se-sincera-en-el-campo-tengo-que-pelear-con-los-rivales-y-mandar-callar-a-la-grada-pero-fuera-soy-muy-distinto-cadena-ser/','Vinícius se sincera: "En el campo tengo que pelear con los rivales y mandar callar a la grada, pero fuera soy muy distinto"','2026-12-22T19:51:06');
 COMMIT;
