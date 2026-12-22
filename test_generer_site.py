@@ -417,7 +417,7 @@ with tempfile.TemporaryDirectory() as _d:
     con.close()
 print("OK يوم المباراة")
 
-# suite du tirage (6 déc.) : « 📅 تحدد الموعد » en réponse au tweet « 🚨 » du tirage, dès que l'heure du match tiré est fixée
+# suite du tirage (6 déc.) : « 📅 تحدد الموعد » après le tweet « 🚨 » du tirage, dès que l'heure du match tiré est fixée
 def _page_club(*evenements):
     """Page du calendrier du club : ses données dans le bloc JSON « ng-state » (lu par calendrier.evenements)."""
     return '<html><script id="ng-state" type="application/json">' + json.dumps({"1": {"b": {"items": list(evenements)}}}) + "</script></html>"
@@ -434,16 +434,13 @@ _page_avila_sans_heure = _page_club(_ev("La Liga", "Real Madrid vs Osasuna", "20
 
 
 def _base_tirage(lien="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/sorteo-16avos-de-final-copa-del-rey-04-12-2026",
-                 envoye="2026-12-04T12:35:00", url=True):
+                 envoye="2026-12-04T12:35:00"):
     c = sqlite3.connect(":memory:")
     c.row_factory = sqlite3.Row
     c.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, titre_original TEXT, chapeau TEXT, lien TEXT)")
     c.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, envoye TEXT, typefully TEXT)")
-    c.execute("CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
     c.execute("INSERT INTO articles VALUES (1, 'Noticias del Real Madrid | Web Oficial', 'ن', ?)", (lien,))
     c.execute("INSERT INTO posts VALUES (1, '🚨 عاجل | ريال مدريد | ريال أبيلا منافس ريال مدريد في كأس الملك', 'immédiat', ?, 'buffer:42')", (envoye,))
-    if url:
-        c.execute("INSERT INTO liens_x VALUES ('buffer:42', 'https://x.com/ElMadridistAlaa/status/42', '')")
     return c
 
 
@@ -459,7 +456,7 @@ try:
     con = _base_tirage()
     assert t.suite_tirage(con, _u) == 1 and len(_lus) == 1
     _x = envois[0]["platforms"]["x"]
-    assert _x["settings"]["reply_to_url"] == "https://x.com/ElMadridistAlaa/status/42" and envois[0]["publish_at"] == "now"
+    assert "settings" not in _x and envois[0]["publish_at"] == "now"
     _txt = _x["posts"][0]["text"]
     assert _txt.startswith("📅 تحدد الموعد | كأس ملك إسبانيا - دور الـ32\n\nريال أبيلا 🆚 ريال مدريد\n🏟️ ملعب أدولفو سواريث\n🗓️ الخميس 17 ديسمبر\n"), _txt
     assert "▪️ مدريد 21:00\n" in _txt and "▪️ دبي 00:00 (الجمعة)" in _txt and "▪️ القاهرة 22:00\n" in _txt  # après minuit : le jour précisé
@@ -471,9 +468,14 @@ try:
     assert t.suite_tirage(con, _u + t.timedelta(hours=1)) == 0 and len(_lus) == 2  # moins de 3 h : pas relu
     t.lire_page = lambda u, *a, **k: (_lus.append(u), _page_avila)[1]
     assert t.suite_tirage(con, _u + t.timedelta(hours=3, minutes=1)) == 1 and len(_lus) == 3  # heure fixée entre-temps
-    # adresse X du tweet du tirage pas encore relevée : attend ; phase de ligue et tirage de plus de 3 semaines : rien
-    envois[:] = []
-    assert t.suite_tirage(_base_tirage(url=False), _u) == 0 and not envois
+    # refus de l'API : l'alerte garde l'explication jointe au refus (issue 73 : « 403: Forbidden » sans la raison)
+    def _refus(chemin, corps=None):
+        raise t.urllib.error.HTTPError("u", 403, "Forbidden", {}, io.BytesIO(b"blocked by X policy"))
+    _ok, t.typefully_api = t.typefully_api, _refus
+    con = _base_tirage()
+    assert t.suite_tirage(con, _u) == 0 and "blocked by X policy" in con.execute("SELECT message FROM echecs").fetchone()[0]
+    t.typefully_api = _ok
+    # phase de ligue et tirage de plus de 3 semaines : rien
     _lus[:] = []
     assert t.suite_tirage(_base_tirage(lien="https://x.es/sorteo-fase-liga-champions"), _u) == 0 and not _lus
     assert t.suite_tirage(_base_tirage(), datetime(2026, 12, 26)) == 0 and not _lus

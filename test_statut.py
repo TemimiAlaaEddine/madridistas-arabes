@@ -89,14 +89,13 @@ with _tmp.TemporaryDirectory() as _d:
     finally:
         _cal.FICHIER = _fichier
 
-# 3 quater. suite du tirage : adresse X pas relevée 7 h après le tirage, tirage abandonné il y a 2 jours -> deux alertes
+# 3 quater. suite du tirage : tirage abandonné il y a 2 jours -> une alerte
 import threads as _t
 _depuis, _t.SUITE_DEPUIS = _t.SUITE_DEPUIS, ""
 try:
     _b = base()  # sans row_factory, comme le vrai tableau de bord
     _b.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, titre_original TEXT, chapeau TEXT, lien TEXT)")
     _b.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, envoye TEXT, typefully TEXT, date TEXT)")
-    _b.execute("CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
     _b.executemany("INSERT INTO articles VALUES (?, '', '', ?)", [(1, "https://www.realmadrid.com/x/sorteo-16avos-copa-del-rey"),
                                                                  (2, "https://www.realmadrid.com/x/sorteo-octavos-champions")])
     _b.executemany("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, ?, ?)", [
@@ -104,11 +103,9 @@ try:
         (2, "🚨 عاجل | ريال مدريد | بنفيكا في ثمن النهائي", "2026-10-31T10:00:00", "buffer:2", "2026-10-31T10:00:00")])
     d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
     _q = [a["quoi"] for a in d["alertes"]]
-    assert "Suite du tirage bloquée : adresse X du tweet du tirage pas relevée (ريال أبيلا منافس ريال مدريد)." in _q, _q
     assert "Suite du tirage abandonnée après 3 semaines (بنفيكا في ثمن النهائي)." in _q, _q
     _st = next(a for a in d["agents"] if a["id"] == "suite_tirage")
-    assert dict(_st["rangs"]) == {"En attente": "ريال أبيلا منافس ريال مدريد (Copa del Rey)", "Au total": "0 réponse publiée"}, _st["rangs"]
-    _b.execute("INSERT INTO liens_x VALUES ('buffer:1', 'https://x.com/a/status/1', '')")
+    assert dict(_st["rangs"]) == {"En attente": "ريال أبيلا منافس ريال مدريد (Copa del Rey)", "Au total": "0 tweet publié"}, _st["rangs"]
     _b.execute("INSERT INTO suites_tirage VALUES (2, 'fini', NULL)")
     d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
     assert not [a for a in d["alertes"] if "Suite du tirage" in a["quoi"]], d["alertes"]

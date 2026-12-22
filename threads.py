@@ -1455,8 +1455,9 @@ def jour_de_match(con, utc=None):
         ident = publier_x("nouvelle", tweet, con=con, typefully=lambda: typefully_api("drafts", {
             "draft_title": f"يوم المباراة {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
     except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, jusqu'à midi
-        print(f"  ! jour de match : envoi impossible ({err}) {detail(err)}, repris au prochain passage")
-        noter(con, "Jour de match", f"{err} {detail(err)}")
+        motif = f"{err} {detail(err)}"  # le corps de la réponse ne se lit qu'une fois
+        print(f"  ! jour de match : envoi impossible ({motif}), repris au prochain passage")
+        noter(con, "Jour de match", motif)
         return 0
     con.execute("INSERT INTO jours_match VALUES (?, ?)", (m["debut"], ident))
     con.commit()
@@ -1501,10 +1502,10 @@ def tirages_en_attente(con, utc, fenetre=ATTENTE_SUITE):
 
 
 def suite_tirage(con, utc=None, page=None):
-    """« 📅 تحدد الموعد » en réponse au tweet « 🚨 » d'un tirage, dès que l'heure du match tiré est fixée sur la page calendrier
+    """« 📅 تحدد الموعد » après le tweet « 🚨 » d'un tirage, dès que l'heure du match tiré est fixée sur la page calendrier
     du club (lue en entier, pas les 5 matchs de matchs.json), un post par match (aller et retour : deux), abandon au bout de
     3 semaines ; phase de ligue de la Ligue des champions exclue (choix de l'utilisateur du 6 déc.). Page lue au plus toutes les
-    3 h, et seulement si un tirage attend sa suite. Réponse par Typefully (Buffer ne sait pas répondre). Retourne le nombre publié."""
+    3 h, et seulement si un tirage attend sa suite. Tweet autonome : X interdit de publier des réponses par l'API (22 déc.). Retourne le nombre publié."""
     import calendrier
     utc = utc or maintenant()
     tirages = tirages_en_attente(con, utc)
@@ -1533,18 +1534,15 @@ def suite_tirage(con, utc=None, page=None):
             continue  # match pas encore au calendrier du club
         groupe = [m for m in matchs if (m.get("journee"), m.get("tour")) == (matchs[0].get("journee"), matchs[0].get("tour"))][:2]  # aller, retour
         faits = {d for (d,) in con.execute("SELECT debut FROM suites_tirage WHERE article_id = ?", (r["id"],))}
-        url = con.execute("SELECT url FROM liens_x WHERE typefully = ?", (r["ident"],)).fetchone()
         for m in [m for m in groupe if m["heure_fixee"] and m["debut"] not in faits and datetime.fromisoformat(m["debut"]) > utc]:
-            if not url:
-                print(f"  suite du tirage : adresse X du tweet du tirage (article {r['id']}) pas encore relevée, repris plus tard")
-                break
             try:
                 tweet = texte_jour_de_match(m, noms_match(m), "📅 تحدد الموعد", date=True)
-                ident = str(typefully_api("drafts", {"draft_title": f"تحدد الموعد {m['match']}", "publish_at": "now", "platforms": {"x": {
-                    "enabled": True, "posts": [{"text": tweet}], "settings": {"reply_to_url": url[0]}}}})["id"])
+                ident = publier_x("nouvelle", tweet, con=con, typefully=lambda: typefully_api("drafts", {
+                    "draft_title": f"تحدد الموعد {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
             except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris à la lecture suivante
-                print(f"  ! suite du tirage : envoi impossible ({err}) {detail(err)}")
-                noter(con, "Suite du tirage", f"{err} {detail(err)}")
+                motif = f"{err} {detail(err)}"
+                print(f"  ! suite du tirage : envoi impossible ({motif})")
+                noter(con, "Suite du tirage", motif)
                 break
             con.execute("INSERT INTO suites_tirage VALUES (?, ?, ?)", (r["id"], m["debut"], ident))
             faits.add(m["debut"])
