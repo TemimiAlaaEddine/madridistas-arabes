@@ -500,7 +500,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T07','sonnet',3,55981,1229);
 INSERT INTO "appels_claude" VALUES('2026-12-22T08','sonnet',4,58706,16568);
 INSERT INTO "appels_claude" VALUES('2026-12-22T09','sonnet',3,59434,7212);
 INSERT INTO "appels_claude" VALUES('2026-12-22T10','sonnet',2,33748,220);
-INSERT INTO "appels_claude" VALUES('2026-12-22T11','sonnet',6,118193,14570);
+INSERT INTO "appels_claude" VALUES('2026-12-22T11','sonnet',8,159570,15060);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -574,9 +574,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',20,40,241314,87020,7249,4.44781400000000104e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',21,42,255400,90074,7512,4.61040000000000116e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',9,18,84114,152374,52486,1.1428034);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',10,20,97804,162917,52713,1.1886184);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22235,6 +22235,7 @@ INSERT INTO "decisions" VALUES(2907,'2026-12-22T10:05:46','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(2908,'2026-12-22T10:41:02','WEEK_MODE','https://www.managingmadrid.com/116985/real-madrid-to-hold-open-door-training-session-at-valdebebas-on-december-31st','Managing Madrid','Real Madrid to hold open-door training session at Valdebebas on December 31st','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2909,'2026-12-22T11:10:46','WEEK_MODE','https://www.lagalerna.com/la-querella-contra-el-barca-se-cuela-por-la-raja-de-tu-falda/','La Galerna','La querella contra el Barça se cuela por la raja de tu falda','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'corruption arbitrale barça','11111',0,0);
 INSERT INTO "decisions" VALUES(2910,'2026-12-22T11:31:02','WEEK_MODE','https://www.marca.com/radio/2026/12/22/bernd-schuster-ilusion-volver-entrenar-sigue-ahi.html','Marca','Bernd Schuster: "La ilusión de volver a entrenar sigue ahí"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2911,'2026-12-22T11:40:40','WEEK_MODE','https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','AS','Evra: “Que se vaya Bruno, que se marche en enero al Barcelona o al Real Madrid”','info',0,1,1,0,0,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : شأن مانشستر يونايتد، وذكر ريال مدريد عابر في انتقاد إيفرا لبرونو فرنانديز','garde',2,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59047,6 +59048,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T11:05:54',0.01,1797950400,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T11:10:46',0.01,1797950400,0.02,1798293600,1.6706600000000002e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-22T11:31:02',0.02,1797950400,0.02,1798293600,0.0151066);
 INSERT INTO "quota_claude" VALUES('2026-12-22T11:31:14',0.02,1797950400,0.02,1798293600,0.064389);
+INSERT INTO "quota_claude" VALUES('2026-12-22T11:40:40',0.02,1797950400,0.02,1798293600,1.6258599999999998e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-22T11:40:47',0.02,1797950400,0.02,1798293600,0.045815);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -59055,7 +59058,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-17T22:42:01','nouvelle','Invalid pos
 INSERT INTO "relais_buffer" VALUES('2026-12-19T11:46:28','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-20T22:53:13','declaration','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/sin-florentino-tres-anos-despues-f202612-n/','2026-12-13T20:20:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/porteria-a-cero-la-mision-casi-imposible-del-depor-ante-el-real-madrid-f202612-n/','2026-12-18T09:55:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/copa_del_rey/las-razones-de-mou-para-cerrar-la-puerta-a-endrick-f202612-n/','2026-12-18T10:05:51',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/quagliata-mbappe-ya-es-imparable-en-la-play-pero-en-la-realidad-tambien-f202612-n/','2026-12-18T12:20:55',1);
@@ -59091,6 +59093,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/tiene-el-barca-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-vuelve-al-plan-a-f202612-n/','2026-12-20T12:01:04',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/es-un-detalle-para-quitarse-el-sombrero-con-el-lo-que-hizo-vinicius-nada-mas-aterrizar-en-a-coruna-f202612-v/','2026-12-20T12:20:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/polemica-analisis-y-reacciones-del-deportivo-real-madrid-de-laliga-ea-sports-f202612-d/','2026-12-20T19:01:02',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','2026-12-22T11:40:41',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -64324,4 +64327,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/vasco-3-zagueiros-perfil
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116985/real-madrid-to-hold-open-door-training-session-at-valdebebas-on-december-31st','Real Madrid to hold open-door training session at Valdebebas on December 31st','2026-12-22T11:05:54');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-querella-contra-el-barca-se-cuela-por-la-raja-de-tu-falda/','La querella contra el Barça se cuela por la raja de tu falda','2026-12-22T11:10:46');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/22/bernd-schuster-ilusion-volver-entrenar-sigue-ahi.html','Bernd Schuster: "La ilusión de volver a entrenar sigue ahí"','2026-12-22T11:31:14');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','Evra: “Que se vaya Bruno, que se marche en enero al Barcelona o al Real Madrid”','2026-12-22T11:40:47');
 COMMIT;
