@@ -506,7 +506,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T13','sonnet',9,185847,10174);
 INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',7,152830,16041);
 INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',10,209094,9845);
 INSERT INTO "appels_claude" VALUES('2026-12-22T16','sonnet',7,153493,10149);
-INSERT INTO "appels_claude" VALUES('2026-12-22T17','sonnet',6,138657,14237);
+INSERT INTO "appels_claude" VALUES('2026-12-22T17','sonnet',7,157693,14309);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -580,7 +580,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',49,98,636665,210391,16580,1.0712265);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',50,100,650808,215282,16652,1.09292880000000014e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',29,58,357914,394313,108943,2.70258940000000036e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
@@ -22421,6 +22421,7 @@ INSERT INTO "decisions" VALUES(2955,'2026-12-22T17:10:55','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2956,'2026-12-22T17:10:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/22/real-madrid-ingresa-nadie-gana-justo.html','Marca','El Real Madrid ingresa más que nadie... pero gana lo justo','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 9/10','garde',9,'économie du club','22221',0,0);
 INSERT INTO "decisions" VALUES(2957,'2026-12-22T17:10:55','WEEK_MODE','https://trivela.com.br/espanha/vinicius-junior-bernardo-silva-discorda-avaliacao-real-madrid/','Trivela','‘Não compro essa ideia sobre Vini Jr’: Bernardo Silva discorda de avaliação de craque do Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2958,'2026-12-22T17:21:16','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/manchester-united-faz-consulta-por-militao-mas-real-madrid-descarta-saida.ghtml','ge.globo','Manchester United faz consulta por Éder Militão, mas Real Madrid descarta saída','info',2,3,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2959,'2026-12-22T17:25:48','WEEK_MODE','https://www.vi.nl/nieuws/bellingham-benoemd-tot-ereburger-van-geboortegemeente-dudley','Voetbal International','Bellingham benoemd tot ereburger van geboortegemeente Dudley',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59669,6 +59670,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T17:10:55',0.06,1797968400,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T17:11:07',0.06,1797968400,0.03,1798293600,0.067407);
 INSERT INTO "quota_claude" VALUES('2026-12-22T17:21:16',0.06,1797968400,0.03,1798293600,0.0235123);
 INSERT INTO "quota_claude" VALUES('2026-12-22T17:21:32',0.06,1797968400,0.03,1798293600,0.073311);
+INSERT INTO "quota_claude" VALUES('2026-12-22T17:25:48',0.07,1797968400,0.03,1798293600,0.0217023);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65002,4 +65004,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/22/re
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-bernardo-silva-discorda-avaliacao-real-madrid/','‘Não compro essa ideia sobre Vini Jr’: Bernardo Silva discorda de avaliação de craque do Real','2026-12-22T17:10:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/copa-rey/2026/12/22/junts-per-barcelona-pide-pantalla-gigante-gracia-ver-europa-real-madrid-historico-excepcional.html','Junts per Barcelona pide una pantalla gigante en Gràcia para ver el Europa-Real Madrid: "Es histórico y excepcional"','2026-12-22T17:11:07');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/manchester-united-faz-consulta-por-militao-mas-real-madrid-descarta-saida.ghtml','Manchester United faz consulta por Éder Militão, mas Real Madrid descarta saída','2026-12-22T17:21:32');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/bellingham-benoemd-tot-ereburger-van-geboortegemeente-dudley','Bellingham benoemd tot ereburger van geboortegemeente Dudley','2026-12-22T17:25:48');
 COMMIT;
