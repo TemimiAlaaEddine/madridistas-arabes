@@ -130,33 +130,24 @@ def jugement(con, lien):
     return (bool(r[0]), bool(r[1])) if r else (False, False)
 
 
-# « 📸 خارج الملعب » (21 déc.) : un post par jour, le soir, jamais près d'un match. Pas de blocage après un nul ou une défaite (choix
-# de l'utilisateur). Le créneau est une hypothèse (19 h-minuit à Riyad) : à revoir avec l'export X.
-LEGER_HEURES = range(17, 22)  # heure de Madrid
-LEGER_ATTENTE = timedelta(hours=36)  # périmé ensuite
-LEGER_AVANT_MATCH = timedelta(hours=36)  # toute la veille, même pour un match du soir
+# « 📸 خارج الملعب » (règles du 22 déc.) : part seule dès son arrivée si l'intérêt est de 2 ou plus, jamais le jour d'un match ; sinon,
+# ou encore sans photo après 6 h, elle va dans « على هامش اليوم ». Pas de blocage après un nul ou une défaite (choix de l'utilisateur).
+LEGER_ATTENTE = timedelta(hours=6)
 
 
-def leger_du_moment(con, utc=None):
-    """Article « 📸 خارج الملعب » à publier maintenant (le mieux noté en intérêt parmi ceux qui attendent), ou None. Écarte les périmés."""
-    from calendrier import dernier_coup_envoi
-    from threads import LEGER, heure_madrid
-    utc = utc or maintenant()
-    iso = lambda d: d.isoformat(timespec="seconds")
-    con.execute("UPDATE posts SET typefully = 'sans', statut = 'bloqué : hors du terrain, périmé', envoye = ?"
-                " WHERE typefully IS NULL AND tweet LIKE ? AND date < ?", (iso(utc), LEGER + "%", iso(utc - LEGER_ATTENTE)))
-    con.commit()
-    local, prochain, dernier = heure_madrid(utc), prochain_coup_envoi(utc), dernier_coup_envoi(utc)
-    if (local.hour not in LEGER_HEURES or prochain and prochain - utc <= LEGER_AVANT_MATCH
-            or dernier and heure_madrid(dernier).date() == local.date()):  # match du jour : la soirée est à lui
-        return None
-    minuit = utc - (local - local.replace(hour=0, minute=0, second=0, microsecond=0))
-    if con.execute("SELECT 1 FROM posts WHERE statut = 'immédiat' AND tweet LIKE ? AND envoye >= ?", (LEGER + "%", iso(minuit))).fetchone():
-        return None
+def leger_seul(con, lien, cree, utc=None):
+    """L'info « 📸 » mérite-t-elle encore un post seul ? Non : « على هامش اليوم » (threads.a_regrouper)."""
     connexion_decisions(con)
-    r = con.execute("SELECT p.article_id FROM posts p JOIN articles a ON a.id = p.article_id LEFT JOIN decisions d ON d.lien = a.lien"
-                    " WHERE p.typefully IS NULL AND p.tweet LIKE ? ORDER BY d.interet DESC, p.article_id DESC LIMIT 1", (LEGER + "%",)).fetchone()
-    return r[0] if r else None
+    r = con.execute("SELECT interet FROM decisions WHERE lien = ? ORDER BY id DESC LIMIT 1", (lien,)).fetchone()
+    return bool(r) and (r[0] or 0) >= 2 and (utc or maintenant()) - datetime.fromisoformat(cree) <= LEGER_ATTENTE
+
+
+def jour_de_match(utc=None):
+    """Un match du Real a-t-il lieu aujourd'hui, de minuit à minuit à Madrid ?"""
+    from calendrier import dernier_coup_envoi
+    from threads import heure_madrid
+    utc = utc or maintenant()
+    return any(m and heure_madrid(m).date() == heure_madrid(utc).date() for m in (prochain_coup_envoi(utc), dernier_coup_envoi(utc)))
 
 
 def noter(con, gardes, ecartes, phase):
@@ -181,7 +172,7 @@ def noter(con, gardes, ecartes, phase):
         elif it.get("type") == "info" and r.get("blessure") is True:  # Konaté noté importance 1 et écarté (1er déc.) : choix du 3 déc.
             decision, motif = "PUBLISH", "blessure, absence ou retour d'un joueur du Real"
         elif it.get("type") == "info" and r.get("leger") is True:
-            decision, motif = "PUBLISH", "hors du terrain, un par jour (leger_du_moment)"
+            decision, motif = "PUBLISH", "hors du terrain (leger_seul)"
         else:
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme, score_valide(r) if it.get("type") == "opinion" else None)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club

@@ -138,7 +138,7 @@ NON_TRADUIT = re.compile(r"[A-Za-zÀ-ÿ'’]+(?:[\s,.;:!?¿¡-]+[A-Za-zÀ-ÿ'’
 
 # étiquettes que « 🚨 عاجل » peut remplacer : « étiquette | source | accroche » ; les autres (📝, 📋, 🎙️, 💬…) commandent une forme
 REMPLACABLES = ("📰", "🔄", "✅", "🏥", "💪")
-LEGER = "📸"  # « 📸 خارج الملعب » : vie hors du terrain (21 déc.), publiée par selection.leger_du_moment
+LEGER = "📸"  # « 📸 خارج الملعب » : vie hors du terrain (21 déc.), seule ou dans « على هامش اليوم » (selection.leger_seul)
 
 
 def etiquette_du_tri(con, a, tweet):
@@ -615,7 +615,11 @@ REGROUPABLES = ("📰", "📊", "🎤", "🔄", "🏟")  # étiquettes des petit
 
 
 def a_regrouper(con, t, tweet, nouvelle, motifs):
-    """Petite nouvelle (note du tri <= "seuil_divers", 4 par défaut) : pas de post seul, elle attend « على هامش اليوم »."""
+    """Petite nouvelle (note du tri <= "seuil_divers", 4 par défaut) : pas de post seul, elle attend « على هامش اليوم ».
+    Une « 📸 » est jugée sur l'intérêt et la durée d'attente (selection.leger_seul), pas sur la note."""
+    if tweet.startswith(LEGER):
+        from selection import leger_seul
+        return not motifs and not leger_seul(con, t["lien"], t["cree"])
     if not nouvelle or motifs or (est_officiel(t) and ACTUALIDAD not in t["lien"]) or not tweet.lstrip().startswith(REGROUPABLES):
         return False
     try:
@@ -1105,8 +1109,8 @@ def medias_thread(t, couvertures, dossier_couv):
         except (OSError, ValueError) as err:
             print(f"  ! Typefully : image de l'article refusée ({err})")
     medias = [m for m in medias if m]
-    if not medias and ((t["tweet"] if "tweet" in t.keys() else "") or "").startswith(LEGER):
-        raise ValueError("« 📸 » sans photo")  # jamais la couverture : repris au passage suivant
+    if ((t["tweet"] if "tweet" in t.keys() else "") or "").startswith(LEGER):  # jamais la couverture (22 déc.)
+        return medias
     if "?joueur#" in ((t["lien"] if "lien" in t.keys() else "") or ""):  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
         return medias
     if est_compo((t["tweet"] if "tweet" in t.keys() else "") or ""):  # composition probable : son image, sinon le onze en texte seul (12 déc.)
@@ -1120,23 +1124,30 @@ def medias_thread(t, couvertures, dossier_couv):
     return medias
 
 
-def photo_trouvee(con, article_id):
-    """Un post « 📸 » ne part jamais sans photo (choix du 22 déc.) : celle de la base si elle se télécharge, sinon celle de la page,
-    relue juste avant l'envoi (vidéo d'AS lue 4 min après sa mise en ligne, sans image ; elle y était le soir)."""
+def photo_trouvee(con, t):
+    """Adresse de la photo d'un post « 📸 », ou None : il ne part jamais sans (choix du 22 déc.). Celle de la base si elle se
+    télécharge, sinon celle de la page, relue (vidéo d'AS lue 4 min après sa mise en ligne, sans image ; elle y était le soir).
+    Un essai par heure : AS refuse la lecture simple, chaque relecture coûte une requête Bright Data."""
     from commun import lire_page_secours, meta_article
-    a = dict(zip(("lien", "journal", "image"), con.execute("SELECT lien, journal, image FROM articles WHERE id = ?", (article_id,)).fetchone()))
+    con.execute("CREATE TABLE IF NOT EXISTS essais_photo (article_id INTEGER PRIMARY KEY, date TEXT)")
+    der = con.execute("SELECT date FROM essais_photo WHERE article_id = ?", (t["article_id"],)).fetchone()
+    if der and maintenant() - datetime.fromisoformat(der[0]) < timedelta(hours=1):
+        return None
+    a = {"journal": t["journal"], "image": t["image"]}
     for relire in (False, True):
         try:
             if relire:
-                a["image"] = meta_article(a["lien"], lire_page_secours(a["lien"], si_quota=True))["media_content"][0]["url"]
-            telecharger_image(images_thread(a)[0], article_id)
+                a["image"] = meta_article(t["lien"], lire_page_secours(t["lien"], si_quota=True))["media_content"][0]["url"]
+            telecharger_image(images_thread(a)[0], t["article_id"])
         except Exception as err:  # noqa: BLE001 - pas d'image, image inutilisable ou page illisible
-            print(f"  ! photo de l'article {article_id} introuvable ({err})")
+            print(f"  ! photo de l'article {t['article_id']} introuvable ({err})")
             continue
-        con.execute("UPDATE articles SET image = ? WHERE id = ?", (a["image"], article_id))
+        con.execute("UPDATE articles SET image = ? WHERE id = ?", (a["image"], t["article_id"]))
         con.commit()
-        return True
-    return False
+        return a["image"]
+    con.execute("INSERT OR REPLACE INTO essais_photo VALUES (?, ?)", (t["article_id"], maintenant().isoformat(timespec="seconds")))
+    con.commit()
+    return None
 
 
 def ecarter(con, article_id, motif):
@@ -1180,15 +1191,13 @@ def vers_typefully(con, couvertures, dossier_couv):
     from calendrier import dernier_coup_envoi
     coup = dernier_coup_envoi()
     quota_bas = quota_typefully_bas()
-    from selection import leger_du_moment
-    while (leger := leger_du_moment(con)) and not photo_trouvee(con, leger):  # sans photo : écarté, au suivant
-        ecarter(con, leger, "hors du terrain, sans photo")
+    from selection import jour_de_match, leger_seul
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
-                         " WHERE t.typefully IS NULL AND (t.tweet NOT LIKE ? OR t.article_id = ?)"  # un seul « 📸 », à son heure
+                         " WHERE t.typefully IS NULL"
                          " ORDER BY (t.tweet LIKE '📋%' AND a.lien LIKE 'https://www.realmadrid.com/%') DESC,"  # onze du club avant celui d'un média
-                         " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (LEGER + "%", leger, CONFIG.get("max_threads", 10))).fetchall():
+                         " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
         tweet, reponse = t["tweet"], t["reponse"]
         conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
         # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
@@ -1216,6 +1225,11 @@ def vers_typefully(con, couvertures, dossier_couv):
             if maintenant() - datetime.fromisoformat(t["cree"]) > timedelta(hours=24):  # pas de vieilles opinions au retour du quota
                 ecarter(con, t["article_id"], "quota Typefully")
             continue
+        if tweet.startswith(LEGER) and leger_seul(con, t["lien"], t["cree"]):  # sinon : a_regrouper
+            photo = None if jour_de_match() else photo_trouvee(con, t)
+            if not photo:
+                continue  # attend la fin du jour de match ou une photo, 6 h au plus
+            t = {**dict(t), "image": photo}
         # rédigée avant le coup d'envoi, retenue pendant le match : périmée, comme dans le plan (20 déc. : « 50 % de buts en plus
         # hors du Bernabéu » sorti après le 0-3 de Riazor)
         if not nouvelle and coup and datetime.fromisoformat(t["cree"]) < coup:
@@ -1290,6 +1304,8 @@ def vers_typefully(con, couvertures, dossier_couv):
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
                     medias = medias_thread(t, couvertures, dossier_couv)
+                    if tweet.startswith(LEGER) and not medias and not motifs:
+                        raise ValueError("« 📸 » sans photo")  # repris au passage suivant
                     if image := tableau and typefully_image(tableau[0].name, tableau[0].read_bytes()):
                         medias, textes[0] = [image, *medias], tableau[1]  # tableau puis photo de l'article ; sinon la liste en texte
                 posts = [{"text": x} for x in textes]

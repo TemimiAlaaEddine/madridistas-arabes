@@ -140,56 +140,43 @@ _e = lambda lien, tweet: _t.etiquette_du_tri(_con, {"lien": lien}, tweet)
 assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
 assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
 assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
-# 21 déc. : « 📸 خارج الملعب », un par jour, le soir, loin des matchs
+# « 📸 خارج الملعب » (22 déc.) : seule dès son arrivée si l'intérêt est de 2 ou plus, avec photo, jamais le jour d'un match
 s.noter(_con, [_b("jet", leger=True, interet=3), _b("les deux", leger=True, bascule=True), _b("fade", leger=True, interet=1)], [], cal.SEMAINE)
 assert _e("jet", "📰 خبر | بوبليك | مبابي وحكيمي") == "📸 خارج الملعب | بوبليك | مبابي وحكيمي"
 assert _e("les deux", "📰 خبر | آس | x").startswith("🚨") and _e("non", "📰 خبر | آس | x").startswith("📰")
-_con.execute("CREATE TABLE articles (id INTEGER, lien TEXT)")
-_con.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
-_con.executemany("INSERT INTO articles VALUES (?, ?)", [(1, "jet"), (2, "fade"), (3, "vieux")])
-_con.executemany("INSERT INTO posts VALUES (?, '📸 خارج الملعب | x | y', 'a_envoyer', ?, NULL, NULL)",
-                 [(1, "2026-12-22T10:00:00"), (2, "2026-12-22T11:00:00"), (3, "2026-12-20T10:00:00")])
-_vrais = s.prochain_coup_envoi, cal.dernier_coup_envoi
-_dt = s.datetime.fromisoformat
-_prochain, _dernier = _dt("2027-01-03T15:15:00"), _dt("2026-12-20T20:00:00")
-s.prochain_coup_envoi, cal.dernier_coup_envoi = lambda utc: _prochain, lambda utc: _dernier
-_l = lambda quand: s.leger_du_moment(_con, _dt(quand))
-assert _l("2026-12-22T15:59:00") is None and _l("2026-12-22T21:00:00") is None  # 16 h 59 et 22 h à Madrid
-assert _l("2026-12-22T16:00:00") == 1, "le mieux noté"
-assert _con.execute("SELECT typefully FROM posts WHERE article_id = 3").fetchone()[0] == "sans", "périmé après 36 h"
-_prochain = _dt("2026-12-23T20:00:00")
-assert _l("2026-12-22T16:00:00") is None, "veille de match"
-_prochain, _dernier = None, _dt("2026-12-22T13:00:00")
-assert _l("2026-12-22T19:00:00") is None, "soir d'un match"
-_dernier = None
-_con.execute("UPDATE posts SET statut = 'immédiat', typefully = 'b', envoye = '2026-12-22T16:05:00' WHERE article_id = 1")
-assert _l("2026-12-22T18:00:00") is None and _l("2026-12-23T16:00:00") == 2, "un par jour"
-s.prochain_coup_envoi, cal.dernier_coup_envoi = _vrais
-# 22 déc. : jamais de « 📸 » sans photo ; page relue avant l'envoi, sinon écarté ; jamais la couverture
 import threads as _th
-_con.execute("ALTER TABLE articles ADD COLUMN image TEXT")
-_con.execute("ALTER TABLE articles ADD COLUMN journal TEXT")
+_dt, _cree = s.datetime.fromisoformat, "2026-12-22T10:00:00"
+assert s.leger_seul(_con, "jet", _cree, _dt("2026-12-22T16:00:00")) and not s.leger_seul(_con, "jet", _cree, _dt("2026-12-22T16:01:00")), "6 h"
+assert not s.leger_seul(_con, "fade", _cree, _dt("2026-12-22T10:01:00")), "intérêt 1"
+_vrais = s.prochain_coup_envoi, cal.dernier_coup_envoi
+s.prochain_coup_envoi, cal.dernier_coup_envoi = lambda utc: _dt("2026-12-23T20:00:00"), lambda utc: _dt("2026-12-20T20:00:00")
+assert not s.jour_de_match(_dt("2026-12-22T22:59:00")) and s.jour_de_match(_dt("2026-12-22T23:01:00")), "minuit à Madrid"
+assert s.jour_de_match(_dt("2026-12-20T22:30:00")) and not s.jour_de_match(_dt("2026-12-20T23:01:00")), "soir du match"
+s.prochain_coup_envoi, cal.dernier_coup_envoi = _vrais
+_maintenant = s.maintenant().isoformat(timespec="seconds")
+_r = lambda lien, cree, motifs=(): _th.a_regrouper(_con, {"lien": lien, "cree": cree}, "📸 خارج الملعب | x | y", True, list(motifs))
+assert not _r("jet", _maintenant) and _r("jet", "2026-12-01T10:00:00") and _r("fade", _maintenant), "sinon « على هامش اليوم »"
+assert not _r("fade", _maintenant, ["source absente"])
+# jamais sans photo : page relue si elle manque, un essai par heure ; jamais la couverture
+_con.execute("CREATE TABLE articles (id INTEGER, image TEXT)")
+_con.executemany("INSERT INTO articles VALUES (?, NULL)", [(1,), (2,), (3,)])
 _vrais_ph = commun.lire_page_secours, _th.telecharger_image
-_lues, _bonnes = [], {"https://img.as/b.png?a=1&width=1472"}
+_lues, _bonne = [], "https://img.as/b.png?a=1&width=1472"
 def _telecharge(url, i):
-    if url not in _bonnes:
+    if url != _bonne:
         raise ValueError("image inutilisable")
     return "a.png", b""
 commun.lire_page_secours, _th.telecharger_image = (lambda url, **k: _lues.append(url) or _page), _telecharge
+_ph = lambda i, image="", journal="AS": _th.photo_trouvee(_con, {"article_id": i, "lien": "https://as/x", "journal": journal, "image": image})
 _page = "<p>sans image</p>"
-assert not _th.photo_trouvee(_con, 1), "ni en base ni sur la page"
+assert _ph(1) is None and _ph(1) is None and len(_lues) == 1, "un essai par heure"
 _page = '<meta property="og:image" content="https://img.as/b.png?a=1&amp;width=1472"/>'
-assert _th.photo_trouvee(_con, 1) and _con.execute("SELECT image FROM articles WHERE id = 1").fetchone()[0] in _bonnes
-assert _th.photo_trouvee(_con, 1) and len(_lues) == 2, "photo en base : page pas relue"
-_con.execute("UPDATE articles SET image = 'https://ge/None' WHERE id = 2")
-assert _th.photo_trouvee(_con, 2), "image cassée en base : celle de la page"
-_con.execute("UPDATE articles SET journal = 'La Galerna' WHERE id = 2")
-assert not _th.photo_trouvee(_con, 2), "journal sans photo utilisable (sources_couverture)"
-try:
-    _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "image": "https://ge/None", "galerie": "[]"}, {1: "couv.png"}, None)
-    raise SystemExit("« 📸 » parti avec la couverture")
-except ValueError:
-    pass
+_con.execute("UPDATE essais_photo SET date = '2026-12-01T10:00:00'")
+assert _ph(1) == _bonne == _con.execute("SELECT image FROM articles WHERE id = 1").fetchone()[0] and len(_lues) == 2
+assert _ph(2, _bonne) == _bonne and len(_lues) == 2, "photo en base : page pas relue"
+assert _ph(2, "https://ge/None") == _bonne, "image cassée en base : celle de la page"
+assert _ph(3, _bonne, "La Galerna") is None, "journal sans photo utilisable (sources_couverture)"
+assert _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "image": "https://ge/None", "galerie": "[]"}, {1: "couv.png"}, None) == []
 commun.lire_page_secours, _th.telecharger_image = _vrais_ph
 print("OK hors du terrain")
 assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
