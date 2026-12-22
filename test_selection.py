@@ -165,6 +165,32 @@ _dernier = None
 _con.execute("UPDATE posts SET statut = 'immédiat', typefully = 'b', envoye = '2026-12-22T16:05:00' WHERE article_id = 1")
 assert _l("2026-12-22T18:00:00") is None and _l("2026-12-23T16:00:00") == 2, "un par jour"
 s.prochain_coup_envoi, cal.dernier_coup_envoi = _vrais
+# 22 déc. : jamais de « 📸 » sans photo ; page relue avant l'envoi, sinon écarté ; jamais la couverture
+import threads as _th
+_con.execute("ALTER TABLE articles ADD COLUMN image TEXT")
+_con.execute("ALTER TABLE articles ADD COLUMN journal TEXT")
+_vrais_ph = commun.lire_page_secours, _th.telecharger_image
+_lues, _bonnes = [], {"https://img.as/b.png?a=1&width=1472"}
+def _telecharge(url, i):
+    if url not in _bonnes:
+        raise ValueError("image inutilisable")
+    return "a.png", b""
+commun.lire_page_secours, _th.telecharger_image = (lambda url, **k: _lues.append(url) or _page), _telecharge
+_page = "<p>sans image</p>"
+assert not _th.photo_trouvee(_con, 1), "ni en base ni sur la page"
+_page = '<meta property="og:image" content="https://img.as/b.png?a=1&amp;width=1472"/>'
+assert _th.photo_trouvee(_con, 1) and _con.execute("SELECT image FROM articles WHERE id = 1").fetchone()[0] in _bonnes
+assert _th.photo_trouvee(_con, 1) and len(_lues) == 2, "photo en base : page pas relue"
+_con.execute("UPDATE articles SET image = 'https://ge/None' WHERE id = 2")
+assert _th.photo_trouvee(_con, 2), "image cassée en base : celle de la page"
+_con.execute("UPDATE articles SET journal = 'La Galerna' WHERE id = 2")
+assert not _th.photo_trouvee(_con, 2), "journal sans photo utilisable (sources_couverture)"
+try:
+    _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "image": "https://ge/None", "galerie": "[]"}, {1: "couv.png"}, None)
+    raise SystemExit("« 📸 » parti avec la couverture")
+except ValueError:
+    pass
+commun.lire_page_secours, _th.telecharger_image = _vrais_ph
 print("OK hors du terrain")
 assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
 g.appeler_claude = lambda p, *a: "désolé"

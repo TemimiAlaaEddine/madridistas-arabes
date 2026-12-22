@@ -1105,6 +1105,8 @@ def medias_thread(t, couvertures, dossier_couv):
         except (OSError, ValueError) as err:
             print(f"  ! Typefully : image de l'article refusée ({err})")
     medias = [m for m in medias if m]
+    if not medias and ((t["tweet"] if "tweet" in t.keys() else "") or "").startswith(LEGER):
+        raise ValueError("« 📸 » sans photo")  # jamais la couverture : repris au passage suivant
     if "?joueur#" in ((t["lien"] if "lien" in t.keys() else "") or ""):  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
         return medias
     if est_compo((t["tweet"] if "tweet" in t.keys() else "") or ""):  # composition probable : son image, sinon le onze en texte seul (12 déc.)
@@ -1116,6 +1118,25 @@ def medias_thread(t, couvertures, dossier_couv):
     if not medias and couv:
         medias = [m for m in [typefully_image(couv, (dossier_couv / couv).read_bytes())] if m]
     return medias
+
+
+def photo_trouvee(con, article_id):
+    """Un post « 📸 » ne part jamais sans photo (choix du 22 déc.) : celle de la base si elle se télécharge, sinon celle de la page,
+    relue juste avant l'envoi (vidéo d'AS lue 4 min après sa mise en ligne, sans image ; elle y était le soir)."""
+    from commun import lire_page_secours, meta_article
+    a = dict(zip(("lien", "journal", "image"), con.execute("SELECT lien, journal, image FROM articles WHERE id = ?", (article_id,)).fetchone()))
+    for relire in (False, True):
+        try:
+            if relire:
+                a["image"] = meta_article(a["lien"], lire_page_secours(a["lien"], si_quota=True))["media_content"][0]["url"]
+            telecharger_image(images_thread(a)[0], article_id)
+        except Exception as err:  # noqa: BLE001 - pas d'image, image inutilisable ou page illisible
+            print(f"  ! photo de l'article {article_id} introuvable ({err})")
+            continue
+        con.execute("UPDATE articles SET image = ? WHERE id = ?", (a["image"], article_id))
+        con.commit()
+        return True
+    return False
 
 
 def ecarter(con, article_id, motif):
@@ -1160,7 +1181,8 @@ def vers_typefully(con, couvertures, dossier_couv):
     coup = dernier_coup_envoi()
     quota_bas = quota_typefully_bas()
     from selection import leger_du_moment
-    leger = leger_du_moment(con)
+    while (leger := leger_du_moment(con)) and not photo_trouvee(con, leger):  # sans photo : écarté, au suivant
+        ecarter(con, leger, "hors du terrain, sans photo")
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
     for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
