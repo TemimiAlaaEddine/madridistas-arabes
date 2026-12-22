@@ -346,5 +346,34 @@
     "publiee": false
    }
   ]
+ },
+ {
+  "jour": "2026-12-19",
+  "ordre": [
+   {
+    "lien": "https://www.lagalerna.com/nada-perdido/",
+    "journal": "La Galerna",
+    "titre": "Nada perdido",
+    "score": 6,
+    "grille": "21111",
+    "publiee": true
+   },
+   {
+    "lien": "https://defensacentral.com/real-madrid-noticias/mbappe-esta-entre-delanteros-mas-lineas-rompe-en-conduccion-546-por-cada-90-minutos_348225_102.html",
+    "journal": "Defensa Central",
+    "titre": "Mbappé está entre los delanteros que más líneas rompe en conducción: 5,46 por cada 90 minutos",
+    "score": 5,
+    "grille": "12110",
+    "publiee": false
+   },
+   {
+    "lien": "https://as.com/futbol/primera/endrick-de-circunstancias-f202612-n/",
+    "journal": "AS",
+    "titre": "Endrick, de circunstancias",
+    "score": 5,
+    "grille": "11021",
+    "publiee": true
+   }
+  ]
  }
 ]
