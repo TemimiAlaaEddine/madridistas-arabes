@@ -22977,6 +22977,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-22T14:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T15:31:14');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T17:02:02');
 INSERT INTO "heures_opinions" VALUES('2026-12-22T17:45:41');
+INSERT INTO "heures_opinions" VALUES('2026-12-22T18:25:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -58392,7 +58393,7 @@ INSERT INTO "posts" VALUES(1979,'🧠 قراءة | خويل ديل ريو - ما
 
 هدفه فريق يبدأ التزامه الدفاعي من أكثر لاعبيه تقدمًا، ويكون لكل جهد فيه معنى داخل الخطة.
 
-وبعدما تمنى للاعبيه أعيادًا سعيدة، غادر مع مساعديه في إجازة وقد أعدّوا جزءًا كبيرًا من تحليل خيتافي، تمهيدًا لعام يخوض فيه الفريق ثلاث بطولات.',NULL,'a_envoyer','2026-12-22T17:02:02',NULL,NULL);
+وبعدما تمنى للاعبيه أعيادًا سعيدة، غادر مع مساعديه في إجازة وقد أعدّوا جزءًا كبيرًا من تحليل خيتافي، تمهيدًا لعام يخوض فيه الفريق ثلاث بطولات.',NULL,'file','2026-12-22T17:02:02','12897577','2026-12-22T18:25:50');
 INSERT INTO "posts" VALUES(1980,'📰 خبر | ماركا | مطالب بشاشة عملاقة لمباراة يوروبا وريال مدريد
 
 حزب «خونتس بير برشلونة» يريدها في حي غراسيا، لأن ملعب يوروبا لن يتسع لكل الراغبين في حضور مواجهة 6 يناير.
