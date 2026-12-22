@@ -507,7 +507,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T14','sonnet',7,152830,16041);
 INSERT INTO "appels_claude" VALUES('2026-12-22T15','sonnet',10,209094,9845);
 INSERT INTO "appels_claude" VALUES('2026-12-22T16','sonnet',7,153493,10149);
 INSERT INTO "appels_claude" VALUES('2026-12-22T17','sonnet',7,157693,14309);
-INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',6,137154,4606);
+INSERT INTO "appels_claude" VALUES('2026-12-22T18','sonnet',8,181834,5015);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -581,9 +581,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.noms_match',3,6,3969,6
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.meme_nouvelle',17,34,22130,60809,153,2.47046999999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.unes_du_jour',2,8,15596,11368,723,0.0542776);
 INSERT INTO "appels_prompts" VALUES('2026-12-21','threads.regroupement',2,4,2627,16882,3383,0.1016287);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',53,106,693237,230443,18108,1.17238770000000025e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','tri',54,108,707380,235400,18278,1.19533400000000034e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.noms_match',3,6,4596,6868,270,0.0306436);
-INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',32,64,398984,432795,112093,2.89213640000000049e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-22','redaction',33,66,412674,444681,112332,2.94344340000000048e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11819,42948,70,0.1737059);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22436,6 +22436,7 @@ INSERT INTO "decisions" VALUES(2962,'2026-12-22T18:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2963,'2026-12-22T18:01:07','WEEK_MODE','https://as.com/futbol/primera/el-madrid-tambien-cierra-la-puerta-a-militao-f202612-n/','AS','El Madrid también cierra la puerta a Militao',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2964,'2026-12-22T18:11:08','WEEK_MODE','https://trivela.com.br/europa/milan-endrick-roberto-fernandez-alternativa-sensacao-laliga-radar/','Trivela','Milan já pensa em alternativa a Endrick e coloca atacante sensação de LaLiga no radar','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : بحث ميلان عن مهاجم من نادٍ آخر، وما يخص إندريك سبق نشره','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2965,'2026-12-22T18:15:54','WEEK_MODE','https://www.managingmadrid.com/116992/bernardo-silva-learning-from-mourinho-after-spending-nine-years-with-guardiola-is-different-but-rewarding','Managing Madrid','Bernardo Silva: “Learning from Mourinho after spending nine years with Guardiola is different but rewarding”','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : مقابلة برناردو سيلفا نفسها سبق نشرها (Déjà publié) ولا جديد فعلي فيها','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2966,'2026-12-22T18:56:14','WEEK_MODE','https://as.com/futbol/videos/el-mensaje-de-vinicus-a-los-aficionados-del-barca-y-el-atleti-para-reflexionar-f202612-v/','AS','El mensaje de Vinicus a los aficionados del Barça y el Atleti: para reflexionar...','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : النص لا يتضمن أي تصريح لفينيسيوس (texte vide : aucune citation de l''entretien, seulement son annonce)','garde',5,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59706,6 +59707,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T18:11:08',0.07,1797968400,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T18:11:14',0.08,1797968400,0.03,1798293600,0.060389);
 INSERT INTO "quota_claude" VALUES('2026-12-22T18:15:54',0.08,1797968400,0.03,1798293600,0.0254023);
 INSERT INTO "quota_claude" VALUES('2026-12-22T18:16:00',0.08,1797968400,0.03,1798293600,0.054527);
+INSERT INTO "quota_claude" VALUES('2026-12-22T18:56:14',0.08,1797968400,0.03,1798293600,0.0229463);
+INSERT INTO "quota_claude" VALUES('2026-12-22T18:56:18',0.08,1797968400,0.03,1798293600,5.13070000000000053e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65046,4 +65049,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-madrid-tambien-cierra
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-madrid-estan-acuerdo-jugador-no-fichara-por-bayern-munich-en-enero_348417_102.html','Alexander Arnold y el Madrid están de acuerdo: el jugador no fichará por el Bayern de Múnich en enero','2026-12-22T18:01:22');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/milan-endrick-roberto-fernandez-alternativa-sensacao-laliga-radar/','Milan já pensa em alternativa a Endrick e coloca atacante sensação de LaLiga no radar','2026-12-22T18:11:14');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/116992/bernardo-silva-learning-from-mourinho-after-spending-nine-years-with-guardiola-is-different-but-rewarding','Bernardo Silva: “Learning from Mourinho after spending nine years with Guardiola is different but rewarding”','2026-12-22T18:16:00');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-mensaje-de-vinicus-a-los-aficionados-del-barca-y-el-atleti-para-reflexionar-f202612-v/','El mensaje de Vinicus a los aficionados del Barça y el Atleti: para reflexionar...','2026-12-22T18:56:18');
 COMMIT;
