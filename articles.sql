@@ -531,7 +531,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',10,177335,10821);
 INSERT INTO "appels_claude" VALUES('2026-12-23T11','haiku',3,35218,2031);
 INSERT INTO "appels_claude" VALUES('2026-12-23T12','sonnet',8,156348,10815);
 INSERT INTO "appels_claude" VALUES('2026-12-23T12','haiku',2,23298,1032);
-INSERT INTO "appels_claude" VALUES('2026-12-23T13','sonnet',2,41535,2677);
+INSERT INTO "appels_claude" VALUES('2026-12-23T13','sonnet',3,57594,2824);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -612,7 +612,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',40,80,417335,181389,8611,8.53559499999999915e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',41,82,429574,185207,8758,8.71529399999999898e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',9,18,18462,35891,596,0.1514062);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',23,46,305072,274167,74105,1.86831719999999967e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',14,56,121482,42609,8556,0.01402022);
@@ -22743,6 +22743,7 @@ INSERT INTO "decisions" VALUES(3029,'2026-12-23T12:30:54','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3030,'2026-12-23T12:35:35','WEEK_MODE','https://turkish-football.com/arda-guler-breaks-cristiano-ronaldos-single-season-big-chances-record-at-real-madrid/','Turkish Football','Arda Güler Breaks Cristiano Ronaldo’s Single-Season Big Chances Record at Real Madrid','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3031,'2026-12-23T13:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/miguel-gutierrez-supera-en-aportacion-goleadora-cucurella-carreras-mendy-juntos-madrid-ya-no-tiene-opcion-recompra_348450_102.html','Defensa Central','Miguel Gutiérrez supera en aportación goleadora a Cucurella, Carreras y Mendy juntos: el Madrid ya no tiene opción de recompra','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3032,'2026-12-23T13:01:22','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-llega-clasico-anotando-ocho-puntos-mas-por-partido-barcelona-en-liga-acb_348449_102.html','Defensa Central','El Madrid llega al Clásico anotando ocho puntos más por partido que el Barcelona en la Liga ACB',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3033,'2026-12-23T13:05:43','WEEK_MODE','https://www.footmercato.net/a4393570950901888565-strasbourg-jacobo-ortega-pense-deja-a-chelsea','Foot Mercato','Strasbourg : Jacobo Ortega pense déjà à Chelsea',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60690,6 +60691,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T12:35:50',0.03,1798041600,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T12:35:56',0.03,1798041600,0.1,1798293600,0.00099168);
 INSERT INTO "quota_claude" VALUES('2026-12-23T13:01:22',0.03,1798041600,0.1,1798293600,1.81759000000000017e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T13:01:41',0.03,1798041600,0.1,1798293600,0.0730297);
+INSERT INTO "quota_claude" VALUES('2026-12-23T13:05:43',0.03,1798041600,0.1,1798293600,0.0179699);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66102,4 +66104,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/bellingham-completamente-
 INSERT INTO "vus" VALUES('https://turkish-football.com/arda-guler-breaks-cristiano-ronaldos-single-season-big-chances-record-at-real-madrid/','Arda Güler Breaks Cristiano Ronaldo’s Single-Season Big Chances Record at Real Madrid','2026-12-23T12:35:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-llega-clasico-anotando-ocho-puntos-mas-por-partido-barcelona-en-liga-acb_348449_102.html','El Madrid llega al Clásico anotando ocho puntos más por partido que el Barcelona en la Liga ACB','2026-12-23T13:01:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/miguel-gutierrez-supera-en-aportacion-goleadora-cucurella-carreras-mendy-juntos-madrid-ya-no-tiene-opcion-recompra_348450_102.html','Miguel Gutiérrez supera en aportación goleadora a Cucurella, Carreras y Mendy juntos: el Madrid ya no tiene opción de recompra','2026-12-23T13:01:41');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4393570950901888565-strasbourg-jacobo-ortega-pense-deja-a-chelsea','Strasbourg : Jacobo Ortega pense déjà à Chelsea','2026-12-23T13:05:43');
 COMMIT;
