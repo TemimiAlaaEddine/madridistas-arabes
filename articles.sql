@@ -515,6 +515,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',6,110027,2392);
 INSERT INTO "appels_claude" VALUES('2026-12-22T23','sonnet',4,44825,3843);
 INSERT INTO "appels_claude" VALUES('2026-12-23T00','sonnet',2,19493,167);
 INSERT INTO "appels_claude" VALUES('2026-12-23T03','sonnet',1,13885,195);
+INSERT INTO "appels_claude" VALUES('2026-12-23T04','sonnet',1,13770,211);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -595,7 +596,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',2,4,1316,26279,315,0.1084056);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',3,6,1974,39389,526,1.63025400000000014e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',1,2,2748,3029,47,0.0128648);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22493,6 +22494,7 @@ INSERT INTO "decisions" VALUES(2977,'2026-12-22T22:40:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2978,'2026-12-22T23:50:48','WEEK_MODE','https://as.com/opinion/endrick-mejor-morata-que-etoo-f202612-n/','AS','Endrick, mejor Morata que Eto’o','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'caso endrick','21221',0,0);
 INSERT INTO "decisions" VALUES(2979,'2026-12-23T00:50:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/23/los-unicos-problemas-que-tiene-vinicius-son-futbolisticos-uno-se-llama-mbappe-y-el-otro-diomande-cadena-ser/','Cadena SER','"Los únicos problemas que tiene Vinícius son futbolísticos... Uno se llama Mbappé, y el otro, Diomande"','opinion',1,1,2,0,1,2,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'rendement de vinicius','01110',0,0);
 INSERT INTO "decisions" VALUES(2980,'2026-12-23T03:11:09','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/real-madrid-barra-investidas-por-endrick-e-militao-e-fecha-as-portas-para-saidas-de-brasileiros.ghtml','ge.globo','Real Madrid barra investidas por Endrick e Militão e fecha as portas para saídas de brasileiros',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2981,'2026-12-23T04:30:45','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-news/117000/real-madrid-announce-results-of-open-training-ticket-draw','Managing Madrid','Real Madrid announce results of open training ticket draw',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59896,6 +59898,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T23:50:48',0.23,1797987000,0.06,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T00:50:37',0.0,1798005000,0.06,1798293600,0.0534858);
 INSERT INTO "quota_claude" VALUES('2026-12-23T00:50:39',0.0,1798005000,0.06,1798293600,0.0128648);
 INSERT INTO "quota_claude" VALUES('2026-12-23T03:11:09',0.09,1798005000,0.07,1798293600,5.49198000000000047e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T04:30:45',0.28,1798005000,0.09,1798293600,0.0546198);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65254,4 +65257,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5523189437009016880-manch
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-mejor-morata-que-etoo-f202612-n/','Endrick, mejor Morata que Eto’o','2026-12-22T23:50:48');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/23/los-unicos-problemas-que-tiene-vinicius-son-futbolisticos-uno-se-llama-mbappe-y-el-otro-diomande-cadena-ser/','"Los únicos problemas que tiene Vinícius son futbolísticos... Uno se llama Mbappé, y el otro, Diomande"','2026-12-23T00:50:39');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/real-madrid-barra-investidas-por-endrick-e-militao-e-fecha-as-portas-para-saidas-de-brasileiros.ghtml','Real Madrid barra investidas por Endrick e Militão e fecha as portas para saídas de brasileiros','2026-12-23T03:11:09');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/117000/real-madrid-announce-results-of-open-training-ticket-draw','Real Madrid announce results of open training ticket draw','2026-12-23T04:30:45');
 COMMIT;
