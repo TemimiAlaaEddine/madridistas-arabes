@@ -520,7 +520,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T05','sonnet',7,102092,12059);
 INSERT INTO "appels_claude" VALUES('2026-12-23T05','haiku',2,23381,1242);
 INSERT INTO "appels_claude" VALUES('2026-12-23T06','sonnet',4,75288,5311);
 INSERT INTO "appels_claude" VALUES('2026-12-23T06','haiku',1,11794,631);
-INSERT INTO "appels_claude" VALUES('2026-12-23T07','sonnet',5,83810,5612);
+INSERT INTO "appels_claude" VALUES('2026-12-23T07','sonnet',6,98186,5817);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -601,7 +601,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',11,22,86700,67435,2480,0.303254);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',12,24,98732,69777,2685,0.3158792);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',5,10,9560,18966,279,7.96299999999999924e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',6,12,69843,75173,21039,0.5180903);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',3,12,25194,9969,1873,0.00318344);
@@ -22564,6 +22564,7 @@ INSERT INTO "decisions" VALUES(2991,'2026-12-23T07:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2992,'2026-12-23T07:01:07','WEEK_MODE','https://defensacentral.com/actualidad/hermanos-bellingham-muestran-sus-diferencias-en-champions-jobe-recupera-mas-balones-jude-marca-mas-goles_348428_102.html','Defensa Central','Los hermanos Bellingham muestran sus diferencias en Champions: Jobe recupera más balones y Jude marca más goles','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2993,'2026-12-23T07:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-ha-ganado-sus-6-salidas-en-acb-barcelona-sus-6-partidos-en-palau-clasico-rompera-dos-rachas_348419_102.html','Defensa Central','El Madrid ha ganado sus 6 salidas en la ACB y el Barcelona sus 6 partidos en el Palau: el Clásico romperá una de las dos rachas',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2994,'2026-12-23T07:15:42','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261223/liga-desangra-emocion-grande-europa-vende-pelea-titulo/1003744504680_0.html','El Español','La Liga también se desangra en emoción y ya es la grande de Europa que menos ''vende'' en su pelea por el título','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2995,'2026-12-23T07:25:32','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/endrick-milan-real-madrid-mourinho.html','Relevo','Endrick busca una salida a su falta de oportunidades',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60144,6 +60145,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T07:01:07',0.01,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T07:01:22',0.01,1798023000,0.1,1798293600,0.0655097);
 INSERT INTO "quota_claude" VALUES('2026-12-23T07:15:42',0.01,1798023000,0.1,1798293600,0.0134412);
 INSERT INTO "quota_claude" VALUES('2026-12-23T07:15:55',0.01,1798023000,0.1,1798293600,6.5181700000000009e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T07:25:32',0.01,1798023000,0.1,1798293600,0.0126252);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65516,4 +65518,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-ha-ganado-sus-6-salidas-en-acb-barcelona-sus-6-partidos-en-palau-clasico-rompera-dos-rachas_348419_102.html','El Madrid ha ganado sus 6 salidas en la ACB y el Barcelona sus 6 partidos en el Palau: el Clásico romperá una de las dos rachas','2026-12-23T07:01:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/hermanos-bellingham-muestran-sus-diferencias-en-champions-jobe-recupera-mas-balones-jude-marca-mas-goles_348428_102.html','Los hermanos Bellingham muestran sus diferencias en Champions: Jobe recupera más balones y Jude marca más goles','2026-12-23T07:01:22');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261223/liga-desangra-emocion-grande-europa-vende-pelea-titulo/1003744504680_0.html','La Liga también se desangra en emoción y ya es la grande de Europa que menos ''vende'' en su pelea por el título','2026-12-23T07:15:55');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/endrick-milan-real-madrid-mourinho.html','Endrick busca una salida a su falta de oportunidades','2026-12-23T07:25:32');
 COMMIT;
