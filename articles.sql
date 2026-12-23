@@ -522,7 +522,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T06','sonnet',4,75288,5311);
 INSERT INTO "appels_claude" VALUES('2026-12-23T06','haiku',1,11794,631);
 INSERT INTO "appels_claude" VALUES('2026-12-23T07','sonnet',6,98186,5817);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',11,209918,25578);
-INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',1,11888,821);
+INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',2,23660,1279);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -606,7 +606,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0
 INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',17,34,147995,94541,4125,4.34281500000000042e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',6,12,12308,21838,326,0.0918668);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',11,22,139028,136237,45130,1.01019479999999983e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',4,16,32679,14368,2694,0.00454899);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',5,20,41593,17222,3152,0.00543833);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23180,6 +23180,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T05:01:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T05:50:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T06:31:15');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T08:02:24');
+INSERT INTO "heures_opinions" VALUES('2026-12-23T08:45:42');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -58942,7 +58943,7 @@ INSERT INTO "posts" VALUES(1997,'🗞️ آراء الصحافة | فينيسي�
 
 ويقول: «ديوماندي جيد جدًا، لكنه بعيد كل البعد عن فينيسيوس في ذروته، فقد رأيناه يفوز بلقبين في دوري الأبطال وحده تقريبًا» وهو بطل في النسختين.
 
-ولا يشكك سانشيث في موهبة الإيفواري، ويتوقع أنه قد يقترب يومًا مما كان عليه فينيسيوس، لكنه يرى أن الإشادة به حاليًا مبالغ فيها للهجوم على البرازيلي بشكل مباشر أو غير مباشر.',NULL,'a_envoyer','2026-12-23T08:02:23',NULL,NULL);
+ولا يشكك سانشيث في موهبة الإيفواري، ويتوقع أنه قد يقترب يومًا مما كان عليه فينيسيوس، لكنه يرى أن الإشادة به حاليًا مبالغ فيها للهجوم على البرازيلي بشكل مباشر أو غير مباشر.',NULL,'file','2026-12-23T08:02:23','12911502','2026-12-23T08:45:51');
 INSERT INTO "posts" VALUES(1998,'🧠 قراءة | نانو أنطون - ديفينسا سنترال | كوناتي: من 3 أخطاء إلى صفر
 
 مدافع ريال مدريد لم يرتكب في الليغا أي خطأ أدى إلى تسديدة، ويرى أنطون أن مورينيو يقوده إلى قمة مستواه.
@@ -60376,6 +60377,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T08:30:47',0.03,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:31:03',0.03,1798023000,0.1,1798293600,7.07976999999999911e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:35:37',0.03,1798023000,0.1,1798293600,1.69450999999999976e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:36:03',0.04,1798023000,0.1,1798293600,0.0951197);
+INSERT INTO "quota_claude" VALUES('2026-12-23T08:45:45',0.04,1798023000,0.1,1798293600,0.00088934);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
