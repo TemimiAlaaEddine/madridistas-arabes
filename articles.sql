@@ -529,7 +529,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',7,116945,3089);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','haiku',1,11706,539);
 INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',10,177335,10821);
 INSERT INTO "appels_claude" VALUES('2026-12-23T11','haiku',3,35218,2031);
-INSERT INTO "appels_claude" VALUES('2026-12-23T12','sonnet',4,83653,8348);
+INSERT INTO "appels_claude" VALUES('2026-12-23T12','sonnet',5,99544,8423);
 INSERT INTO "appels_claude" VALUES('2026-12-23T12','haiku',1,11718,329);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -611,7 +611,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',36,72,368379,166718,8125,7.85103899999999854e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',37,74,380618,170368,8200,8.01681799999999888e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',9,18,18462,35891,596,0.1514062);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',21,42,277398,251250,69447,1.72729379999999976e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',13,52,112664,39851,7853,0.01302854);
@@ -22723,6 +22723,7 @@ INSERT INTO "decisions" VALUES(3024,'2026-12-23T12:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3025,'2026-12-23T12:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-suma-78-goles-en-104-partidos-champions-cristiano-ronaldo-necesito-116-llegar-80_348442_102.html','Defensa Central','Mbappé suma 78 goles en 104 partidos de Champions: Cristiano Ronaldo necesitó 116 para llegar a los 80','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3026,'2026-12-23T12:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/sindicato-arbitros-no-va-denunciar-mourinho-con-temporada-en-marcha-con-florentino-real-madrid-tv-si-hicieron_348445_102.html','Defensa Central','El sindicato de árbitros no va a denunciar a Mourinho con la temporada en marcha: con Florentino y Real Madrid TV sí lo hicieron',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3027,'2026-12-23T12:05:38','WEEK_MODE','https://cadenaser.com/nacional/2026/12/23/queiroz-destapa-el-por-que-de-la-insistencia-de-ferguson-para-fichar-a-cristiano-tenia-miedo-de-que-me-lo-llevase-al-real-madrid-cadena-ser/','Cadena SER','Queiroz destapa el por qué de la insistencia de Ferguson para fichar a Cristiano: "Tenía miedo de que me lo llevase al Real Madrid"','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3028,'2026-12-23T12:25:44','WEEK_MODE','https://www.elespanol.com/quincemil/deporte/deportivo/20261223/canticos-real-madrid-depor-podria-multado/1003744505507_0.html','El Español','Estos son los cánticos contra el Real Madrid por los que el Dépor podría ser multado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60640,6 +60641,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T12:01:29',0.02,1798041600,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T12:01:32',0.02,1798041600,0.1,1798293600,8.19169999999999924e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-23T12:05:38',0.02,1798041600,0.1,1798293600,0.0176179);
 INSERT INTO "quota_claude" VALUES('2026-12-23T12:05:58',0.02,1798041600,0.1,1798293600,0.0820797);
+INSERT INTO "quota_claude" VALUES('2026-12-23T12:25:44',0.02,1798041600,0.1,1798293600,0.0165779);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66047,4 +66049,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/sindic
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-es-equipo-mas-corners-saca-liga-batio-su-record-alaves_348441_102.html','El Real Madrid es el equipo que más córners saca de la Liga y batió su récord ante el Alavés','2026-12-23T12:01:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-suma-78-goles-en-104-partidos-champions-cristiano-ronaldo-necesito-116-llegar-80_348442_102.html','Mbappé suma 78 goles en 104 partidos de Champions: Cristiano Ronaldo necesitó 116 para llegar a los 80','2026-12-23T12:01:29');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/23/queiroz-destapa-el-por-que-de-la-insistencia-de-ferguson-para-fichar-a-cristiano-tenia-miedo-de-que-me-lo-llevase-al-real-madrid-cadena-ser/','Queiroz destapa el por qué de la insistencia de Ferguson para fichar a Cristiano: "Tenía miedo de que me lo llevase al Real Madrid"','2026-12-23T12:05:58');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261223/canticos-real-madrid-depor-podria-multado/1003744505507_0.html','Estos son los cánticos contra el Real Madrid por los que el Dépor podría ser multado','2026-12-23T12:25:44');
 COMMIT;
