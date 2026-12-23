@@ -182,3 +182,37 @@ try:
 finally:
     a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires = _vrais
 print("OK analyse en plusieurs brouillons")
+
+# chaque tweet de l'analyse a son visuel : photo relue en grand, sinon photo principale, sinon graphique ; jamais deux fois la même (22 déc.)
+_vrais = (a.BASE, a.appeler_claude)
+try:
+    with tempfile.TemporaryDirectory() as _tmp:
+        a.BASE = Path(_tmp)
+        _d = a.BASE / "matchs" / "x"
+        for _n in ("photos/01", "photos/13", "photos/36", "photos/planche-1", "photos/club-1"):
+            (_d / _n).parent.mkdir(parents=True, exist_ok=True)
+            (_d / f"{_n}.jpg").write_bytes(_n.encode())
+        (_d / "graphiques").mkdir()
+        (_d / "graphiques/comparaison.png").write_bytes(b"png")
+        _entete = "######## Photos du match : planches ; numéros du Real : Arda Güler 15, Yan Diomande 25\nJoueurs mis en avant"
+        _fichier = "# ع\n---\nأ\n[photo: matchs/x/photos/club-1.jpg]\n---\nب\n---\nج\n---\nد\n---\nه\n\n## المصادر\n- x\n"
+        _lus = []
+        def _yeux(prompt, *_, **__):
+            if "planches" in prompt:
+                return "36 | Arda Güler\n13 | Yan Diomande\n99 | Yan Diomande\n"
+            _lus.append(prompt)
+            return "OUI | 25" if "13.jpg" in prompt and "numéro 25" in prompt else "NON | 5"
+        a.appeler_claude = _yeux
+        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete))]
+        assert _v == [["matchs/x/photos/club-1.jpg"], ["matchs/x/photos/13.jpg"], ["matchs/x/photos/01.jpg"],
+                      ["matchs/x/graphiques/comparaison.png"], []], _v
+        assert "36.jpg" in _lus[0] and "numéro 15" in _lus[0], "maillot refusé en grand : photo suivante"
+        (_d / "photos/club-1.jpg").write_bytes(b"photos/01")  # la photo principale est déjà prise sous un autre nom
+        def _panne(*_, **__):
+            raise a.ErreurClaude("quota")
+        a.appeler_claude = _panne
+        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete))]
+        assert _v[1:3] == [["matchs/x/graphiques/comparaison.png"], []], _v
+finally:
+    a.BASE, a.appeler_claude = _vrais
+print("OK visuel pour chaque tweet")

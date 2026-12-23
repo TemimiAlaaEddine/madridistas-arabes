@@ -42,12 +42,12 @@ def a_verifier(tweet, reference):
 
 UNITE = r"(?:واحد|اثن|ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|عشر)\w*"
 RAPPORT = re.compile(rf"{UNITE}(?: عشر\w*)? من {UNITE}")  # « تسعة من اثني عشر » : deux nombres en lettres
-REPERE = re.compile(r"\d+-\d+|الدقيق\w+ (?:ال)?\d+(?: و\d+)?")  # score, minute : ils situent, ils ne prouvent rien
+REPERE = re.compile(r"\d+-\d+|الدقيق\w+ (?:ال)?\d+(?: و\d+)?|\d+ (?:دقيقة|دقائق)|الدقائق (?:الـ?)?\d+")  # score, minute, durée : ils situent, ils ne prouvent rien
 
 
 def trop_de_chiffres(texte, maxi=2):
     """[(nombre de chiffres, paragraphe)] des paragraphes d'une analyse qui en montrent plus de deux (une comparaison) ; listes
-    « ▪️ », scores et minutes exclus. Constat du 14 déc. : jusqu'à neuf dans un paragraphe malgré la règle."""
+    « ▪️ », scores, minutes et durées exclus. Constat du 14 déc. : jusqu'à neuf dans un paragraphe malgré la règle."""
     trop = []
     for t in tweets_du_fichier(texte):
         for p in re.split(r"\n\s*\n", t):

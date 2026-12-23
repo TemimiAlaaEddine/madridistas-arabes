@@ -6,7 +6,7 @@ Un match répond à des questions posées avant lui : sans elles, les analyses r
                    l'utilisateur les corrige ou ajoute les siennes
   coup d'envoi     un message rappelle les questions ; il écrit ses notes, la minute et le score sont ajoutés à la lecture
   fin du match     un message lui demande qui il salue et critique (tweets joueurs, écrits 35 min après la fin puis postés ici), et la
-                   réponse du match en une phrase : c'est la thèse de l'analyse
+                   réponse du match en une phrase : c'est la thèse du premier tweet de l'analyse
 
 Chaque message le mentionne (notification de l'application GitHub). apres_match.py lit le fil avant les tweets joueurs et avant
 l'analyse, puis le ferme. Rien n'est recopié ailleurs : un message corrigé ou supprimé avant l'analyse l'est aussi pour elle.
@@ -45,7 +45,7 @@ COUP_ENVOI = DEBUT + "\n@{proprietaire} Le match commence. " + NOTER + "{rappel}
 TARD = "@{proprietaire} {match} a commencé. " + NOTER + "\n\n" + REGLE  # fil pas ouvert la veille
 FINAL = (FIN + "\n@{proprietaire} C'est fini.\n\n1. Pour les tweets joueurs, avant {heure} (heure de Madrid) : qui salues-tu, qui critiques-tu, et "
          "pourquoi ? Pense aussi au joueur dont le travail ne se voit pas dans les chiffres.\n2. Pour l'analyse, plus tard : quelle réponse "
-         "le match a-t-il donnée, en une phrase ? C'est la thèse. Un fait imprévu peut compter plus que les questions d'avant-match.")
+         "le match a-t-il donnée, en une phrase ? C'est la thèse du premier tweet de l'analyse. Un fait imprévu peut compter plus que les questions d'avant-match.")
 QUESTION = re.compile(r"^\d+\. .+", re.M)
 
 PROMPT = """Tu prépares, avec un supporter du Real Madrid qui écrit des analyses, le match {match} ({competition}, {debut} UTC).

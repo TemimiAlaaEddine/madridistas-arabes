@@ -26,6 +26,8 @@ assert f.joueurs_cites(["⭐ أداء | غولر\n\n#غولر #ريال_مدري
 analyse = ("# ت\n---\n🧠 قراءة | فوز 5-0\n\nسجل في الدقيقة 51 بعد 8 تسديدات من 10 هجمات\n---\n🔹 رأي\n\nفاز بتسعة صراعات من أربعة عشر\n\n"
            "مرر 195 بعد 127 وسدد 3 مرات\n\n▪️ 1\n▪️ 2\n▪️ 3\n\n## x\n1 2 3")
 assert [n for n, _ in f.trop_de_chiffres(analyse)] == [3], "score, minute, comparaison et liste admis"
+durees = "# ت\n---\nعبر 4 مرات في 19 دقيقة، بعدما عبر 15 مرة في الدقائق الـ38 السابقة\n\nسدد 4 مرات في 9 دقائق ومرر 12 كرة من 20"
+assert [n for n, _ in f.trop_de_chiffres(durees)] == [3], "une comparaison garde ses durées"
 print("OK référence et fichiers")
 
 # séparation : le ton fanatique (« ⭐ ») n'entre jamais dans le passage journalistique
