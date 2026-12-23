@@ -542,7 +542,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T17','haiku',2,23442,1290);
 INSERT INTO "appels_claude" VALUES('2026-12-23T18','sonnet',8,165158,7908);
 INSERT INTO "appels_claude" VALUES('2026-12-23T18','haiku',1,11612,394);
 INSERT INTO "appels_claude" VALUES('2026-12-23T19','sonnet',5,109495,5386);
-INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',1,11688,1095);
+INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',2,23308,1464);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -626,7 +626,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0
 INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',68,136,760027,318714,15906,1.51019070000000033e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',17,34,34176,107038,1872,0.4503576);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',42,84,567975,540684,131683,3.53653149999999971e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',22,88,190724,66366,14160,2.22692399999999957e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',23,92,199562,69144,14529,2.30981199999999962e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',10,20,18379,34383,90,1.40309900000000015e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23554,6 +23554,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T17:02:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T17:46:07');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T18:30:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T19:10:59');
+INSERT INTO "heures_opinions" VALUES('2026-12-23T19:55:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -59821,7 +59822,7 @@ INSERT INTO "posts" VALUES(2035,'🔥 نقاش | لا غالرنا | ماذا أ
 
 وضع الابنان الوشاح على ظهر كرسيها الفارغ، والصورة أمام طبقها، وأخيرًا كسر البيت صمته.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-23T17:02:27',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-23T17:02:27','12926096','2026-12-23T19:55:52');
 INSERT INTO "posts" VALUES(2036,'🔥 نقاش | لا غالرنا | هل تنتهي المدريدية بانتهاء العضوية؟
 
 قصة ميلادية عن مشجع وُلد عام 1949، واشترك في عضوية ريال مدريد وهو في الخامسة عشرة.
@@ -61374,6 +61375,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T19:10:59',0.09,1798059600,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T19:11:08',0.09,1798059600,0.11,1798293600,0.00120263);
 INSERT INTO "quota_claude" VALUES('2026-12-23T19:30:56',0.09,1798059600,0.11,1798293600,0.0254639);
 INSERT INTO "quota_claude" VALUES('2026-12-23T19:31:11',0.1,1798059600,0.11,1798293600,0.0809497);
+INSERT INTO "quota_claude" VALUES('2026-12-23T19:55:46',0.1,1798059600,0.11,1798293600,0.00082888);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
