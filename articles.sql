@@ -527,7 +527,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',9,148445,4030);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','haiku',2,23424,1393);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',7,116945,3089);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','haiku',1,11706,539);
-INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',6,105557,7865);
+INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',7,121064,8112);
 INSERT INTO "appels_claude" VALUES('2026-12-23T11','haiku',2,23402,968);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -609,7 +609,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',31,62,307184,149827,6987,0.7000204);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',32,64,319423,153093,7234,0.7167823);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',9,18,18462,35891,596,0.1514062);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',18,36,235887,215432,59281,1.47819869999999964e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',11,44,94841,34148,6461,0.01101291);
@@ -22688,6 +22688,7 @@ INSERT INTO "decisions" VALUES(3017,'2026-12-23T11:00:59','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3018,'2026-12-23T11:20:47','WEEK_MODE','https://www.lagalerna.com/en-un-mundo-perfecto-no-habria-muerto-clint-eastwood/','La Galerna','En un mundo perfecto no habría muerto Clint Eastwood','opinion',0,1,0,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'figures du madridisme','11100',0,0);
 INSERT INTO "decisions" VALUES(3019,'2026-12-23T11:20:47','WEEK_MODE','https://www.managingmadrid.com/117011/vinicius-racism-quotes-2026-news','Managing Madrid','Vinicius: “I’m going through a rough stretch now but things change”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3020,'2026-12-23T11:40:40','WEEK_MODE','https://as.com/futbol/primera/la-renovacion-de-rodrygo-no-corre-prisa-f202612-n/','AS','La renovación de Rodrygo no corre prisa','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3021,'2026-12-23T11:45:40','WEEK_MODE','https://as.com/futbol/internacional/queiroz-lo-ocurrido-con-cristiano-es-una-mancha-en-su-carrera-f202612-n/','AS','Queiroz: “Lo ocurrido con Cristiano es una mancha en su carrera”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60551,6 +60552,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T11:20:47',0.01,1798041600,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:40:40',0.01,1798041600,0.1,1798293600,0.0161779);
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:40:55',0.01,1798041600,0.1,1798293600,0.0694437);
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:40:59',0.01,1798041600,0.1,1798293600,8.7488000000000008e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-23T11:45:40',0.01,1798041600,0.1,1798293600,0.0167619);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65951,4 +65953,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/en-un-mundo-perfecto-no-habria-muerto-clint-eastwood/','En un mundo perfecto no habría muerto Clint Eastwood','2026-12-23T11:20:47');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117011/vinicius-racism-quotes-2026-news','Vinicius: “I’m going through a rough stretch now but things change”','2026-12-23T11:20:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-renovacion-de-rodrygo-no-corre-prisa-f202612-n/','La renovación de Rodrygo no corre prisa','2026-12-23T11:40:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/queiroz-lo-ocurrido-con-cristiano-es-una-mancha-en-su-carrera-f202612-n/','Queiroz: “Lo ocurrido con Cristiano es una mancha en su carrera”','2026-12-23T11:45:40');
 COMMIT;
