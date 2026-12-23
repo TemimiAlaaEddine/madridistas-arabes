@@ -546,7 +546,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',2,23308,1464);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','sonnet',5,99795,13114);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','haiku',2,23824,1358);
 INSERT INTO "appels_claude" VALUES('2026-12-23T21','sonnet',4,92876,920);
-INSERT INTO "appels_claude" VALUES('2026-12-23T22','sonnet',2,28879,564);
+INSERT INTO "appels_claude" VALUES('2026-12-23T22','sonnet',3,47264,568);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -627,7 +627,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',73,146,821222,349528,17147,1.65199620000000035e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',74,148,833461,355672,17151,1.67784010000000027e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',18,36,34834,116694,2095,4.91281400000000034e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',46,92,623323,600275,144808,3.9116963);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',25,100,217511,75011,15887,2.51308099999999964e-02);
@@ -23023,6 +23023,7 @@ INSERT INTO "decisions" VALUES(3082,'2026-12-23T21:00:54','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3083,'2026-12-23T21:20:44','WEEK_MODE','https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/','AS','“¡Vamos a luchar por todo!"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : رسالة عيد الميلاد للنادي سبق نشرها، وعبارات مورينيو والقادة لا تضيف واقعة جديدة (déjà publié : message de Noël du club)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3084,'2026-12-23T22:00:59','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/23/yan-diomande-fallo-mourinho.html','Marca','Y Yan Diomande no falló a Mourinho','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 9/10','garde',9,'rendement de vinicius','22122',0,0);
 INSERT INTO "decisions" VALUES(3085,'2026-12-23T22:00:59','WEEK_MODE','https://www.vi.nl/nieuws/real-madrid-is-ronaldo-niet-vergeten-na-38ste-prijs-uit-zijn-carriere','Voetbal International','Real Madrid is Ronaldo niet vergeten na 38ste prijs uit zijn carrière',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3086,'2026-12-23T22:20:39','WEEK_MODE','https://cadenaser.com/andalucia/2026/12/23/el-unicaja-se-confia-sufre-y-lo-arregla-kendrick-perry-ante-un-buen-juventus-utena-89-88-ser-malaga/','Cadena SER','El Unicaja se confía, sufre y lo arregla Kendrick Perry ante un buen Juventus Utena (89-88)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61495,6 +61496,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T21:20:44',0.02,1798077600,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T21:20:50',0.03,1798077600,0.12,1798293600,0.0658877);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:56',0.03,1798077600,0.12,1798293600,2.99259000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:59',0.03,1798077600,0.12,1798293600,4.09237999999999962e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T22:20:39',0.03,1798077600,0.12,1798293600,0.0258439);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66969,4 +66971,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/bellingham-no-duda-ni-un-
 INSERT INTO "vus" VALUES('https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/','“¡Vamos a luchar por todo!"','2026-12-23T21:20:50');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/23/yan-diomande-fallo-mourinho.html','Y Yan Diomande no falló a Mourinho','2026-12-23T22:00:59');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-is-ronaldo-niet-vergeten-na-38ste-prijs-uit-zijn-carriere','Real Madrid is Ronaldo niet vergeten na 38ste prijs uit zijn carrière','2026-12-23T22:00:59');
+INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/23/el-unicaja-se-confia-sufre-y-lo-arregla-kendrick-perry-ante-un-buen-juventus-utena-89-88-ser-malaga/','El Unicaja se confía, sufre y lo arregla Kendrick Perry ante un buen Juventus Utena (89-88)','2026-12-23T22:20:39');
 COMMIT;
