@@ -24691,6 +24691,7 @@ INSERT INTO "liens_x" VALUES('12911502','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2b8c9ed2c51bc382508aed','https://twitter.com/ElMadridistAlaa/status/2135660679369486810','2026-12-23T08:56:00');
 INSERT INTO "liens_x" VALUES('buffer:6b2b928af246ed45ed0a606e','https://twitter.com/ElMadridistAlaa/status/2135667040115372288','2026-12-23T09:21:17');
 INSERT INTO "liens_x" VALUES('12912423','https://x.com/ElMadridistAlaa/status/2135670503025283212','2026-12-23T09:35:01.772Z');
+INSERT INTO "liens_x" VALUES('12913130','https://x.com/ElMadridistAlaa/status/2135680571787628841','2026-12-23T10:15:02.356Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
