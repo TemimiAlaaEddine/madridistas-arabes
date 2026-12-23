@@ -537,8 +537,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T14','sonnet',5,93075,4579);
 INSERT INTO "appels_claude" VALUES('2026-12-23T15','sonnet',7,148177,7427);
 INSERT INTO "appels_claude" VALUES('2026-12-23T16','sonnet',18,320159,13875);
 INSERT INTO "appels_claude" VALUES('2026-12-23T16','haiku',3,35159,1935);
-INSERT INTO "appels_claude" VALUES('2026-12-23T17','sonnet',14,165363,18561);
-INSERT INTO "appels_claude" VALUES('2026-12-23T17','haiku',1,11722,625);
+INSERT INTO "appels_claude" VALUES('2026-12-23T17','sonnet',15,170643,18570);
+INSERT INTO "appels_claude" VALUES('2026-12-23T17','haiku',2,23442,1290);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -622,8 +622,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0
 INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',61,122,674354,278967,14302,1.32656740000000028e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',16,32,33518,96136,1650,4.04459800000000035e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',37,74,498790,472222,120215,3.14106499999999977e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',19,76,164112,57970,12006,1.92457199999999974e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',9,18,16410,31074,81,0.126783);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',20,80,173000,60798,12671,2.02330999999999969e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',10,20,18379,34383,90,1.40309900000000015e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23504,6 +23504,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T09:30:58');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T10:11:02');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T11:01:30');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T17:02:49');
+INSERT INTO "heures_opinions" VALUES('2026-12-23T17:46:07');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -59694,7 +59695,7 @@ INSERT INTO "posts" VALUES(2032,'🔥 نقاش | لا غالرنا | هل يمح
 
 لهذا يتمنى إميليانو أن يعيش كل هدف وكل أمسية مع أبنائه وأحفاده بكامل وعيه. وحين يتخيل أباه يحتفل على طريقته بالريمونتادا الأخيرة أمام روما أو الفوز على أرسنال، يتحول الاشتياق إلى ابتسامة.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-23T17:02:27',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-23T17:02:27','12923243','2026-12-23T17:46:20');
 INSERT INTO "posts" VALUES(2033,'🔥 نقاش | لا غالرنا | كيف يودّع مشجعٌ ناديه للمرة الأخيرة؟
 
 قصة ميلادية عن طبيب متقاعد أنهكه المرض، وحدد موعد ما يسميه «العلاج الأخير».
@@ -61252,6 +61253,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T17:25:37',0.07,1798059600,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T17:30:50',0.07,1798059600,0.11,1798293600,0.0135189);
 INSERT INTO "quota_claude" VALUES('2026-12-23T17:35:52',0.07,1798059600,0.11,1798293600,0.0135149);
 INSERT INTO "quota_claude" VALUES('2026-12-23T17:40:44',0.07,1798059600,0.11,1798293600,0.0135189);
+INSERT INTO "quota_claude" VALUES('2026-12-23T17:46:07',0.07,1798059600,0.11,1798293600,0.0135269);
+INSERT INTO "quota_claude" VALUES('2026-12-23T17:46:14',0.07,1798059600,0.11,1798293600,9.87380000000000158e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
