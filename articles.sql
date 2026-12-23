@@ -545,6 +545,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T19','sonnet',5,109495,5386);
 INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',2,23308,1464);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','sonnet',5,99795,13114);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','haiku',2,23824,1358);
+INSERT INTO "appels_claude" VALUES('2026-12-23T21','sonnet',2,45687,306);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -625,9 +626,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',70,140,784505,330915,16511,1.5675005000000004e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',71,142,796744,337077,16650,1.59476640000000036e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',17,34,34176,107038,1872,0.4503576);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',44,88,595649,571850,144183,3.7889709);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',45,90,609486,585295,144350,3.8458086);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',25,100,217511,75011,15887,2.51308099999999964e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,19037,37991,99,0.1549017);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23016,6 +23017,7 @@ INSERT INTO "decisions" VALUES(3078,'2026-12-23T20:00:59','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3079,'2026-12-23T20:00:59','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/victor-munoz-ex-madrid-supera-vinicius-en-velocidad-punta-promedia-52-mas-regates-en-champions_348469_102.html','Defensa Central','Víctor Muñoz, ex del Madrid, supera a Vinicius en velocidad punta y promedia un 52% más de regates en Champions','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3080,'2026-12-23T20:10:42','WEEK_MODE','https://www.managingmadrid.com/latest-news/117018/real-madrid-congratulates-cristiano-ronaldo-on-super-cup-triumph-in-saudi-arabia','Managing Madrid','Real Madrid congratulates Cristiano Ronaldo on Super Cup triumph in Saudi Arabia','info',0,1,2,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 2)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3081,'2026-12-23T20:10:42','WEEK_MODE','https://www.footmercato.net/a2621379034972160812-le-bel-hommage-du-real-madrid-a-cristiano-ronaldo','Foot Mercato','Le bel hommage du Real Madrid à Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3082,'2026-12-23T21:00:54','WEEK_MODE','https://as.com/futbol/videos/bellingham-no-duda-ni-un-segundo-al-elegir-al-mejor-jugador-con-el-que-ha-jugado-f202612-v/','AS','Bellingham no duda ni un segundo al elegir al mejor jugador con el que ha jugado','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · écarté à la rédaction : le texte ne donne pas le nom du joueur choisi par Bellingham','garde',4,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61482,6 +61484,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T20:02:07',0.11,1798059600,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T20:10:42',0.11,1798059600,0.11,1798293600,2.87358999999999982e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T20:10:56',0.11,1798059600,0.11,1798293600,0.0792937);
 INSERT INTO "quota_claude" VALUES('2026-12-23T20:40:46',0.14,1798059600,0.12,1798293600,0.00104971);
+INSERT INTO "quota_claude" VALUES('2026-12-23T21:00:54',0.0,1798077600,0.12,1798293600,0.0272659);
+INSERT INTO "quota_claude" VALUES('2026-12-23T21:01:00',0.0,1798077600,0.12,1798293600,5.68377000000000048e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61542,6 +61546,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-detalle-de-di
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-aparicion-de-mourinho-en-el-mensaje-de-navidad-del-real-madrid-con-una-promesa-que-encantara-al-madridismo-f202612-v/','2026-12-23T17:01:07',1);
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-23/vinicius-cinco-goles-tres-asistencias-y-cero-puntos-desde-agosto.html','2026-12-23T17:05:47',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds','2026-12-23T18:05:46',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/bellingham-no-duda-ni-un-segundo-al-elegir-al-mejor-jugador-con-el-que-ha-jugado-f202612-v/','2026-12-23T21:00:56',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -66949,4 +66954,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/victor-munoz-ex-madrid-supera-vinicius-en-velocidad-punta-promedia-52-mas-regates-en-champions_348469_102.html','Víctor Muñoz, ex del Madrid, supera a Vinicius en velocidad punta y promedia un 52% más de regates en Champions','2026-12-23T20:01:58');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2621379034972160812-le-bel-hommage-du-real-madrid-a-cristiano-ronaldo','Le bel hommage du Real Madrid à Cristiano Ronaldo','2026-12-23T20:10:42');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/117018/real-madrid-congratulates-cristiano-ronaldo-on-super-cup-triumph-in-saudi-arabia','Real Madrid congratulates Cristiano Ronaldo on Super Cup triumph in Saudi Arabia','2026-12-23T20:10:56');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/bellingham-no-duda-ni-un-segundo-al-elegir-al-mejor-jugador-con-el-que-ha-jugado-f202612-v/','Bellingham no duda ni un segundo al elegir al mejor jugador con el que ha jugado','2026-12-23T21:01:00');
 COMMIT;
