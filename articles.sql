@@ -527,7 +527,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',9,148445,4030);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','haiku',2,23424,1393);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',7,116945,3089);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','haiku',1,11706,539);
-INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',2,41579,4934);
+INSERT INTO "appels_claude" VALUES('2026-12-23T11','sonnet',4,64853,5414);
 INSERT INTO "appels_claude" VALUES('2026-12-23T11','haiku',1,11782,507);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -609,8 +609,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',29,58,294287,131645,6333,0.6194547);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',8,16,17804,28934,549,1.23038399999999992e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',30,60,294945,146642,6766,0.6838425);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',9,18,18462,35891,596,0.1514062);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',17,34,222050,203993,57051,1.40875499999999975e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',10,40,86003,31370,6000,1.01380300000000009e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22678,6 +22678,8 @@ INSERT INTO "decisions" VALUES(3014,'2026-12-23T10:25:39','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3015,'2026-12-23T10:35:34','WEEK_MODE','https://palco23.mundodeportivo.com/entorno/courtois-entra-en-el-accionariado-de-kru-padel-junto-al-kun-aguero-para-impulsar-su-expansion-internacional','Palco23','Courtois entra en el accionariado de KRÜ Padel junto al Kun Agüero para impulsar su expansión',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3016,'2026-12-23T10:40:39','WEEK_MODE','https://www.footmercato.net/a7843930819224272277-real-madrid-jude-bellingham-nomme-citoyen-dhonneur-du-district-de-dudley','Foot Mercato','Real Madrid : Jude Bellingham nommé citoyen d’honneur du district de Dudley',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3017,'2026-12-23T11:00:59','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-tira-528-entre-tres-palos-supera-raphinha-pero-ha-fallado-7-ocasiones-claras-mas_348436_102.html','Defensa Central','Mbappé tira un 52,8% entre los tres palos: supera a Raphinha pero ha fallado 7 ocasiones claras más','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3018,'2026-12-23T11:20:47','WEEK_MODE','https://www.lagalerna.com/en-un-mundo-perfecto-no-habria-muerto-clint-eastwood/','La Galerna','En un mundo perfecto no habría muerto Clint Eastwood','opinion',0,1,0,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'figures du madridisme','11100',0,0);
+INSERT INTO "decisions" VALUES(3019,'2026-12-23T11:20:47','WEEK_MODE','https://www.managingmadrid.com/117011/vinicius-racism-quotes-2026-news','Managing Madrid','Vinicius: “I’m going through a rough stretch now but things change”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60527,6 +60529,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T10:40:39',0.06,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:00:59',0.0,1798041600,0.1,1798293600,0.0146211);
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:01:30',0.0,1798041600,0.1,1798293600,0.0995177);
 INSERT INTO "quota_claude" VALUES('2026-12-23T11:01:35',0.01,1798041600,0.1,1798293600,0.00091489);
+INSERT INTO "quota_claude" VALUES('2026-12-23T11:20:45',0.01,1798041600,0.1,1798293600,0.0643878);
+INSERT INTO "quota_claude" VALUES('2026-12-23T11:20:47',0.01,1798041600,0.1,1798293600,0.0283678);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65923,4 +65927,6 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/vasco-3-zagueiros
 INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/entorno/courtois-entra-en-el-accionariado-de-kru-padel-junto-al-kun-aguero-para-impulsar-su-expansion-internacional','Courtois entra en el accionariado de KRÜ Padel junto al Kun Agüero para impulsar su expansión','2026-12-23T10:35:34');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7843930819224272277-real-madrid-jude-bellingham-nomme-citoyen-dhonneur-du-district-de-dudley','Real Madrid : Jude Bellingham nommé citoyen d’honneur du district de Dudley','2026-12-23T10:40:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-tira-528-entre-tres-palos-supera-raphinha-pero-ha-fallado-7-ocasiones-claras-mas_348436_102.html','Mbappé tira un 52,8% entre los tres palos: supera a Raphinha pero ha fallado 7 ocasiones claras más','2026-12-23T11:01:30');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/en-un-mundo-perfecto-no-habria-muerto-clint-eastwood/','En un mundo perfecto no habría muerto Clint Eastwood','2026-12-23T11:20:47');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117011/vinicius-racism-quotes-2026-news','Vinicius: “I’m going through a rough stretch now but things change”','2026-12-23T11:20:47');
 COMMIT;
