@@ -1189,6 +1189,7 @@ con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, mode TEXT, lien TEXT
 t.connexion_posts(con)
 assert "✅ رسميًا hors site du club" in t.controler_post(con, 1, "✅ رسميًا | فوت ميركاتو | قائمة ريال مدريد")
 assert t.controler_post(con, 1, "✅ رسميًا | ريال مدريد | تجديد عقد كورتوا", officiel=True) == []
+assert t.controler_post(con, 1, "📄 بيان رسمي | ريال مدريد | النادي يهنئ غالياني", officiel=True) == []
 con.close()
 print("OK conférences : une déclaration par tweet, et ✅")
 # conférence de l'entraîneur au tri : Marca/AS gardés d'office, les autres journaux écartés
@@ -1632,7 +1633,7 @@ assert all("{nationalite}" in p for p in (g.threads.PROMPT_RESUME, g.threads.PRO
 assert "supprime tout paragraphe dont l'idée est déjà dite plus haut" in g.threads.REGLES and "jamais « والأهم »" in g.threads.REGLES
 assert "« 🎙️ مؤتمر [nom] | أبرز التصريحات: » puis la phrase la plus forte" in g.threads.REGLES  # récap de conférence reconnaissable (8 déc.)
 assert "jamais « نحن »" in g.threads.REGLES and "Le dernier paragraphe porte la conclusion" not in g.threads.REGLES
-assert all(code in g.threads.REGLES for code in ("✅ رسميًا |", "🔄 ميركاتو |", "🧠 قراءة |", "🔥 نقاش |"))
+assert all(code in g.threads.REGLES for code in ("✅ رسميًا |", "📄 بيان رسمي |", "🔄 ميركاتو |", "🧠 قراءة |", "🔥 نقاش |"))
 assert "| غيّيرمو راي - ماركا |" in g.threads.REGLES and "ne garde que le média d'origine" in g.threads.REGLES  # source en ligne 1, sans chaîne
 assert "🚨" not in g.threads.REGLES and '"bascule"' in g.PROMPT_TRI  # 19 déc. : jugée par le tri, étiquette posée par le code
 print("OK style")

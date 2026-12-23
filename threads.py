@@ -53,7 +53,9 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 4. Étiquette de la ligne 1 : la première de cette liste qui s'applique.
 - « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
-- « ✅ رسميًا | ريال مدريد | » : décision ou annonce lue sur le site officiel du club ; jamais pour un compte rendu. La même annonce lue dans un média prend l'étiquette de son sujet et cite ce média.
+- « ✅ رسميًا | ريال مدريد | » : décision du club lue sur son site officiel (contrat, nomination, organisation) ; jamais pour un compte rendu.
+- « 📄 بيان رسمي | ريال مدريد | » : communiqué lu sur le site officiel du club où il prend la parole sans rien décider (félicitations, condoléances, santé d'un dirigeant, réaction, mise au point).
+- Décision ou communiqué du club lu dans un média : l'étiquette de son sujet, et ce média en source.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
 - « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » : tout article qui donne le onze de départ choisi par le Real pour un match, annoncé par le club ou par un média, même s'il commente les choix (forme en 5).
 - « ⏱️ نهاية المباراة | » : résultat.
@@ -137,7 +139,7 @@ NON_TRADUIT = re.compile(r"[A-Za-zÀ-ÿ'’]+(?:[\s,.;:!?¿¡-]+[A-Za-zÀ-ÿ'’
 
 
 # étiquettes que « 🚨 عاجل » peut remplacer : « étiquette | source | accroche » ; les autres (📝, 📋, 🎙️, 💬…) commandent une forme
-REMPLACABLES = ("📰", "🔄", "✅", "🏥", "💪")
+REMPLACABLES = ("📰", "🔄", "✅", "📄", "🏥", "💪")
 LEGER = "📸"  # « 📸 خارج الملعب » : vie hors du terrain (21 déc.), seule ou dans « على هامش اليوم » (selection.leger_seul)
 
 
