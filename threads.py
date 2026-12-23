@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -922,10 +922,7 @@ def telecharger_image(url, article_id):
 
 def images_thread(t):
     """Photo principale puis galerie (séances d'entraînement du club), sans doublon, au plus "max_images_tweet" (20 sur X
-    depuis le 12 nov. 2026, essai via Typefully réussi le 18 nov.). Journaux de "sources_couverture" : aucune (La Galerna,
-    souvent la photo de l'auteur, 5 déc.) : la couverture générée les remplace."""
-    if ("journal" in t.keys() and t["journal"]) in CONFIG.get("sources_couverture", []):
-        return []
+    depuis le 12 nov. 2026, essai via Typefully réussi le 18 nov.)."""
     galerie = json.loads((t["galerie"] if "galerie" in t.keys() else "") or "[]")
     urls, vues = [], set()
     for u in [t["image"], *galerie]:
@@ -934,6 +931,62 @@ def images_thread(t):
             vues.add(cle)
             urls.append(u)
     return urls[:CONFIG.get("max_images_tweet", 4)]
+
+
+PROMPT_PHOTO = """Lis l'image {fichier}. Elle doit illustrer un tweet sur cet article de presse, qui parle du Real Madrid.
+Journal : {journal}. Auteur : {auteur}. Titre : {titre}
+Nom du fichier d'origine : {nom}
+Article : {texte}
+
+Elle convient si elle montre le football, une personne ou un lieu dont parle l'article, ou son sujet. Elle ne convient pas si c'est
+un logo de journal, le bandeau d'une de ses rubriques (photo où sont incrustés son logo ou un jour de la semaine), une capture de texte, le portrait de l'auteur de l'article, ou une image sans rapport visible avec
+l'article. Tu ne reconnais pas la personne : fie-toi au nom du fichier ; s'il ne dit rien non plus, elle convient.
+Réponds UNIQUEMENT en JSON : {{"montre": "5 mots", "convient": true ou false}}"""
+
+
+def photo_convient(t, url):
+    """Claude regarde la photo (22 déc. : logo de L'Équipe, bandeau de la revue de presse de La Galerna). Réponse illisible : gardée."""
+    from PIL import Image
+    fichier = BASE / f"photo-{t['article_id']}.jpg"
+    try:
+        with Image.open(io.BytesIO(telecharger_image(url, t["article_id"])[1])) as im:
+            im = im.convert("RGB")
+            im.thumbnail((512, 512))
+            im.save(fichier, "JPEG")
+        r = appeler_claude(PROMPT_PHOTO.format(
+            fichier=fichier, journal=t["journal"], auteur=t["auteur"] or "inconnu", titre=t["titre_original"] or t["titre"],
+            nom=urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1]), texte=(t["texte"] or "")[:1500]),
+            CONFIG.get("modele_photo", "haiku"), outils="Read")
+    finally:
+        fichier.unlink(missing_ok=True)
+    return not re.search(r'"convient"\s*:\s*false', r)
+
+
+def photos_article(t):
+    """Photos du corps de l'article, 3 au plus : journaux lus par l'API WordPress seulement ; [] pour les autres."""
+    flux = next((f for f in CONFIG["flux"] if f.get("wordpress") and f["nom"] == t["journal"]), None)
+    if not flux:
+        return []
+    slug = urllib.parse.urlsplit(t["lien"]).path.strip("/").rsplit("/", 1)[-1]
+    return [m["url"] for p in lire_wordpress(f"{flux['url'].split('?')[0]}?slug={slug}") for m in p["media_content"]][:3]
+
+
+def photo_choisie(t):
+    """La photo principale si elle convient, sinon la première du corps qui convient, sinon "" (couverture générée).
+    Claude ou l'image ne répond pas : la photo principale est gardée, le tweet n'attend pas."""
+    try:
+        if t["image"] and photo_convient(t, t["image"]):
+            return t["image"]
+    except ValueError:  # image inutilisable (format, poids)
+        pass
+    except (ErreurClaude, OSError) as err:
+        print(f"  ! photo de l'article {t['article_id']} pas vérifiée ({err})")
+        return t["image"]
+    try:
+        return next((u for u in photos_article(t) if u != t["image"] and photo_convient(t, u)), "")
+    except (ErreurClaude, OSError, ValueError) as err:
+        print(f"  ! photos du corps de l'article {t['article_id']} pas vérifiées ({err})")
+        return ""
 
 
 # --- Buffer (gratuit, relié au compte X le 3 déc.) : publications immédiates des catégories de "buffer_categories" (direct,
@@ -1289,6 +1342,15 @@ def vers_typefully(con, couvertures, dossier_couv):
         ).fetchone()[0] >= CONFIG.get("max_publications_heure", 8):
             plafond = True  # reporté au passage suivant, sans être bloqué
             continue
+        # photo vérifiée juste avant l'envoi ; pas celles du club, ni les graphiques et cartes, ni les photos déjà choisies (direct, 📸)
+        if not (est_officiel(t) or est_liste(tweet) or est_onze(tweet) or est_compo(tweet) or tirage or tweet.startswith(LEGER)
+                or "?joueur#" in (t["lien"] or "")):
+            photo = photo_choisie(t)
+            if photo != (t["image"] or ""):
+                print(f"  photo de l'article {t['article_id']} remplacée : {photo or 'couverture'}")
+                t = {**dict(t), "image": photo}
+                con.execute("UPDATE articles SET image = ? WHERE id = ?", (photo, t["article_id"]))
+                con.commit()
         try:
             if quand == "now" and not motifs:
                 textes, quand = publication_immediate(tweet, reponse)

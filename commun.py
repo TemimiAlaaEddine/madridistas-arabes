@@ -194,6 +194,17 @@ def lire_sitemap(url):
     return entrees
 
 
+def photos_wordpress(contenu):
+    """Photos en largeur du corps d'un article (unes de journaux, en hauteur, et écussons carrés écartés)."""
+    photos = []
+    for img in re.findall(r"<img[^>]*>", contenu):
+        a = dict(re.findall(r'\s(src|width|height)="([^"]*)"', img))
+        if (re.search(r"\.(jpe?g|png|webp)$", a.get("src", ""), re.I) and a.get("width", "").isdigit() and a.get("height", "").isdigit()
+                and int(a["width"]) >= 600 and int(a["width"]) > int(a["height"])):
+            photos.append(html.unescape(a["src"]))
+    return photos
+
+
 def lire_wordpress(url):
     """API REST WordPress (site au flux RSS coupé, ex. La Galerna) -> entrées au format de feedparser."""
     with ouvrir(url) as r:
@@ -201,6 +212,7 @@ def lire_wordpress(url):
     return [{"title": p["title"]["rendered"], "link": p["link"],
              "published_parsed": time.strptime(p["date_gmt"], "%Y-%m-%dT%H:%M:%S"),  # date_gmt : en UTC, comme feedparser
              "summary": p.get("excerpt", {}).get("rendered", ""),
+             "media_content": [{"url": u} for u in photos_wordpress(p.get("content", {}).get("rendered", ""))],
              "content": [{"value": p.get("content", {}).get("rendered", "")}]} for p in posts]
 
 

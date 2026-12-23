@@ -17,6 +17,8 @@ _t.CONFIG["typefully_reserve"] = 0  # pas de lecture du quota Typefully dans les
 _t.opinions_retenues = lambda utc=None: False  # retenue de nuit et du soir de match (3 déc.) : testée à part, pas selon l'heure du test
 _t.CONFIG["buffer_categories"] = []  # jamais de vraie publication par Buffer dans les tests (vraie clé dans secrets.json)
 
+_t.photo_convient = lambda t, url: True  # pas de vrai appel à Claude (testé dans test_selection)
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 
@@ -1551,11 +1553,13 @@ with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "posts.json"
     f.write_text(json.dumps([{"title": {"rendered": "Bloody Hell JJ Gabriel"}, "link": "https://www.lagalerna.com/jj/",
                               "date_gmt": "2026-11-07T12:05:00", "excerpt": {"rendered": "<p>Resumen</p>"},
-                              "content": {"rendered": "<p>Texto completo</p>"}}]), encoding="utf-8")
+                              "content": {"rendered": '<img src="https://g/as.jpg" width="750" height="1063"><img src="https://g/vini.avif" width="2000" height="1336">'
+                                          '<img width="1200" height="742" src="https://g/mou.jpg"><p>Texto completo</p>'}}]), encoding="utf-8")
     with mock.patch("urllib.request.urlopen", lambda req, timeout=30: open(f, "rb")):
         [e] = commun.lire_wordpress("https://www.lagalerna.com/wp-json/wp/v2/posts")
-    assert e["title"] == "Bloody Hell JJ Gabriel" and e["link"].endswith("/jj/") and e["content"][0]["value"] == "<p>Texto completo</p>"
+    assert e["title"] == "Bloody Hell JJ Gabriel" and e["link"].endswith("/jj/") and e["content"][0]["value"].endswith("<p>Texto completo</p>")
     assert e["published_parsed"][:5] == (2026, 11, 7, 12, 5), "date en UTC"
+    assert e["media_content"] == [{"url": "https://g/mou.jpg"}] and commun.photos_wordpress("<p>x</p>") == [], "photo en largeur, format accepté par X"
 print("OK WordPress")
 
 # auteur : toujours une personne ; sinon le site cite seulement le journal (page, carte, couverture, thread)

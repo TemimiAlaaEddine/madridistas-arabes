@@ -175,7 +175,6 @@ _con.execute("UPDATE essais_photo SET date = '2026-12-01T10:00:00'")
 assert _ph(1) == _bonne == _con.execute("SELECT image FROM articles WHERE id = 1").fetchone()[0] and len(_lues) == 2
 assert _ph(2, _bonne) == _bonne and len(_lues) == 2, "photo en base : page pas relue"
 assert _ph(2, "https://ge/None") == _bonne, "image cassée en base : celle de la page"
-assert _ph(3, _bonne, "La Galerna") is None, "journal sans photo utilisable (sources_couverture)"
 assert _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "image": "https://ge/None", "galerie": "[]"}, {1: "couv.png"}, None) == []
 commun.lire_page_secours, _th.telecharger_image = _vrais_ph
 print("OK hors du terrain")
@@ -342,7 +341,29 @@ assert s.sujets_publies(_cd, datetime(2026, 12, 5, 12)) == {"mourinho et le gato
 assert s.sujets_en_cours(_cd, datetime(2026, 12, 5, 12)) == ["mourinho et le gato"]
 print("OK barème des opinions")
 import threads as _thi
-_thi.CONFIG["sources_couverture"] = ["La Galerna"]
-assert _thi.images_thread({"journal": "La Galerna", "image": "a.jpg", "galerie": "[]"}) == [], "La Galerna : la couverture générée"
-assert _thi.images_thread({"journal": "AS", "image": "a.jpg", "galerie": "[]"}) == ["a.jpg"]
-print("OK images de La Galerna")
+_vrais_p = (_thi.photo_convient, _thi.photos_article, _thi.telecharger_image, _thi.appeler_claude)
+_a = {"article_id": 1, "journal": "La Galerna", "auteur": "", "titre": "ت", "titre_original": "T", "texte": "ن", "lien": "https://g/x/", "image": "logo"}
+_corps = ["logo", "texte", "vini"]
+_thi.photos_article = lambda t: _corps
+_thi.photo_convient = lambda t, u: u in ("une", "vini")
+assert _thi.photo_choisie({**_a, "image": "une"}) == "une"
+assert _thi.photo_choisie(_a) == "vini" == _thi.photo_choisie({**_a, "image": None}), "sinon la première du corps qui convient"
+_corps = []
+assert _thi.photo_choisie(_a) == "", "sinon la couverture"
+def _panne(t, u):
+    raise commun.ErreurClaude("quota")
+_thi.photo_convient = _panne
+assert _thi.photo_choisie(_a) == "logo", "Claude en panne : photo principale gardée, tweet pas bloqué"
+_thi.photo_convient, _thi.photos_article = _vrais_p[:2]
+assert _thi.photos_article({**_a, "journal": "AS"}) == [], "corps lu seulement par l'API WordPress"
+from io import BytesIO as _BytesIO
+from PIL import Image as _Image
+_tampon = _BytesIO()
+_Image.new("RGB", (900, 600)).save(_tampon, "PNG")
+_thi.telecharger_image = lambda url, i: ("a.png", _tampon.getvalue())
+for _rep, _attendu in (('```json {"montre": "logo", "convient": false}```', False), ('{"convient": true}', True), ("désolé", True)):
+    _thi.appeler_claude = lambda p, *a, **k: _rep
+    assert _thi.photo_convient(_a, "https://g/a.png") is _attendu
+assert not (commun.BASE / "photo-1.jpg").exists()
+_thi.photo_convient, _thi.photos_article, _thi.telecharger_image, _thi.appeler_claude = _vrais_p
+print("OK photo vérifiée par Claude")

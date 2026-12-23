@@ -487,7 +487,6 @@
   "plafond_jour_match": {"apres": 8},
   "fenetre_avant_match_heures": 2,
   "seuil_opinion": 4,
-  "sources_couverture": ["La Galerna"],
   "niveaux_sources": {
     "_": "fiabilité par journal : 1 = site du club (automatique), 2 = grande presse, 3 = par défaut, 4 = relais de seconde main",
     "2": [
@@ -508,6 +507,7 @@
   "seuil_doublon": 0.6,
   "facebook_lien_en_commentaire": true,
   "modele_tri": "sonnet",
+  "modele_photo": "haiku",
   "modele_redaction": "sonnet",
   "brightdata_quota_mois": 5000,
   "brightdata_seuil_relecture": 0.95,
