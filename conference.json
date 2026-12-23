@@ -2395,5 +2395,17 @@
   "relais": [],
   "tweet_fin": true,
   "fin": "2026-12-20T22:44:41"
+ },
+ {
+  "conference": "avant-2027-01-03-Real Madrid vs Getafe",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2026-12-23T21:21:18",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
