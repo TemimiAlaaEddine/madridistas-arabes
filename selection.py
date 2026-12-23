@@ -198,7 +198,7 @@ def noter(con, gardes, ecartes, phase):
 # publications prévues pour chaque jour restant selon son type (match, veille, lendemain, semaine ; moyennes mesurées sur
 # l'historique) ; le reste est la part des opinions, répartie sur les jours restants. Un jour de match chargé se paie donc
 # sur les jours de semaine. Conférence et direct restent tels quels (refus des paquets, 3 déc.).
-EXPIRATION = timedelta(hours=16)  # une opinion d'un match de 14 h (fin ~16 h 30) attend le lendemain 6 h
+EXPIRATION = timedelta(hours=24)  # 16 h avant le 23 déc. : la nuit sans publication faisait expirer des opinions alors que des places restaient libres le midi
 DEBUT_JOUR = 6  # aucune opinion de minuit à 6 h, heure de Madrid (3 déc.)
 HISTORIQUE = 21  # jours de mesure des autres publications par type de jour
 

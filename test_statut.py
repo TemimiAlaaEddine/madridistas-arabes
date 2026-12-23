@@ -399,7 +399,7 @@ con = sqlite3.connect(":memory:")
 con.execute("CREATE TABLE creneaux (cle TEXT PRIMARY KEY, date TEXT, phase TEXT, cible INTEGER, autres INTEGER, budget INTEGER, attente INTEGER, choisis INTEGER)")
 con.executemany("INSERT INTO creneaux (cle, choisis) VALUES (?, ?)", [("2026-11-23 06h (3 h)", 1), ("2026-11-23 09h (3 h)", 2), ("2026-11-22 18h (3 h)", 1)])
 con.execute("CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
-con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=20)))])
+con.executemany("INSERT INTO attente_opinions VALUES (?, ?, '{}')", [("a", s.iso(UTC - timedelta(hours=1))), ("b", s.iso(UTC - timedelta(hours=30)))])
 plan = s.plan_opinions(con, UTC, s.heure_madrid(UTC))
 assert plan["id"] == "plan" and "3 opinions choisies" in str(plan) and "1 opinion choisie" in str(plan) and "1 en attente" in str(plan), plan
 _pl = s.CONFIG["plafond_opinions"]  # plafonds de config.json (relevés le 7 déc.)
