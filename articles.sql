@@ -513,6 +513,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-22T20','sonnet',4,87766,8141);
 INSERT INTO "appels_claude" VALUES('2026-12-22T21','sonnet',1,19494,68);
 INSERT INTO "appels_claude" VALUES('2026-12-22T22','sonnet',6,110027,2392);
 INSERT INTO "appels_claude" VALUES('2026-12-22T23','sonnet',4,44825,3843);
+INSERT INTO "appels_claude" VALUES('2026-12-23T00','sonnet',2,19493,167);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -593,6 +594,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',1,2,658,13054,120,0.0534858);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',1,2,2748,3029,47,0.0128648);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22487,6 +22490,7 @@ INSERT INTO "decisions" VALUES(2975,'2026-12-22T22:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(2976,'2026-12-22T22:10:52','WEEK_MODE','https://as.com/opinion/los-gatos-no-son-el-problema-de-mourinho-f202612-n/','AS','Los gatos no son el problema de Mourinho','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'gestion de mourinho','10111',0,0);
 INSERT INTO "decisions" VALUES(2977,'2026-12-22T22:40:46','WEEK_MODE','https://www.footmercato.net/a5523189437009016880-manchester-united-a-tente-de-recruter-cet-hiver-un-remplacant-du-real-madrid','Foot Mercato','Manchester United a tenté de recruter cet hiver un remplaçant du Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : سبق نشره : Manchester United et Militao, refus du Real Madrid déjà publiés, sans fait nouveau','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2978,'2026-12-22T23:50:48','WEEK_MODE','https://as.com/opinion/endrick-mejor-morata-que-etoo-f202612-n/','AS','Endrick, mejor Morata que Eto’o','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'caso endrick','21221',0,0);
+INSERT INTO "decisions" VALUES(2979,'2026-12-23T00:50:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/23/los-unicos-problemas-que-tiene-vinicius-son-futbolisticos-uno-se-llama-mbappe-y-el-otro-diomande-cadena-ser/','Cadena SER','"Los únicos problemas que tiene Vinícius son futbolísticos... Uno se llama Mbappé, y el otro, Diomande"','opinion',1,1,2,0,1,2,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'rendement de vinicius','01110',0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -59887,6 +59891,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-22T23:01:05',0.23,1797987000,0.06,179
 INSERT INTO "quota_claude" VALUES('2026-12-22T23:01:27',0.23,1797987000,0.06,1798293600,0.0473249);
 INSERT INTO "quota_claude" VALUES('2026-12-22T23:50:44',0.23,1797987000,0.06,1798293600,0.0675838);
 INSERT INTO "quota_claude" VALUES('2026-12-22T23:50:48',0.23,1797987000,0.06,1798293600,0.0353478);
+INSERT INTO "quota_claude" VALUES('2026-12-23T00:50:37',0.0,1798005000,0.06,1798293600,0.0534858);
+INSERT INTO "quota_claude" VALUES('2026-12-23T00:50:39',0.0,1798005000,0.06,1798293600,0.0128648);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65243,4 +65249,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pier
 INSERT INTO "vus" VALUES('https://as.com/opinion/los-gatos-no-son-el-problema-de-mourinho-f202612-n/','Los gatos no son el problema de Mourinho','2026-12-22T22:10:52');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5523189437009016880-manchester-united-a-tente-de-recruter-cet-hiver-un-remplacant-du-real-madrid','Manchester United a tenté de recruter cet hiver un remplaçant du Real Madrid','2026-12-22T22:40:49');
 INSERT INTO "vus" VALUES('https://as.com/opinion/endrick-mejor-morata-que-etoo-f202612-n/','Endrick, mejor Morata que Eto’o','2026-12-22T23:50:48');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/23/los-unicos-problemas-que-tiene-vinicius-son-futbolisticos-uno-se-llama-mbappe-y-el-otro-diomande-cadena-ser/','"Los únicos problemas que tiene Vinícius son futbolísticos... Uno se llama Mbappé, y el otro, Diomande"','2026-12-23T00:50:39');
 COMMIT;
