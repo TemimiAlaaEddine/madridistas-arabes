@@ -521,7 +521,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T05','haiku',2,23381,1242);
 INSERT INTO "appels_claude" VALUES('2026-12-23T06','sonnet',4,75288,5311);
 INSERT INTO "appels_claude" VALUES('2026-12-23T06','haiku',1,11794,631);
 INSERT INTO "appels_claude" VALUES('2026-12-23T07','sonnet',6,98186,5817);
-INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',5,89730,17060);
+INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',7,128976,18097);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',1,11888,821);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -603,9 +603,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',14,28,111422,86283,3265,3.88980200000000053e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',15,30,123613,88956,3641,4.04655300000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',6,12,12308,21838,326,0.0918668);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',8,16,97517,102403,37472,0.7941157);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',9,18,111354,112944,38133,0.8442774);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',4,16,32679,14368,2694,0.00454899);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22601,6 +22601,7 @@ INSERT INTO "decisions" VALUES(2995,'2026-12-23T07:25:32','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(2996,'2026-12-23T08:01:03','WEEK_MODE','https://www.marca.com/radio/2026/12/23/david-sanchez-elogia-exageradamente-diomande-atizar-vinicius.html','Marca','David Sánchez: "Se elogia exageradamente a Diomande para atizar a Vinicius"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 4/10 · écarté à la rédaction : fusionné avec 3','garde',4,'rendement de vinicius','11110',0,0);
 INSERT INTO "decisions" VALUES(2997,'2026-12-23T08:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/courtois-ha-completado-mas-pases-en-liga-alexander-arnold-dumfries-juntos-407-frente-396_348431_102.html','Defensa Central','Courtois ha completado más pases en Liga que Alexander Arnold y Dumfries juntos: 407 frente a 396','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(2998,'2026-12-23T08:20:45','WEEK_MODE','https://defensacentral.com/actualidad/carvajal-iguala-en-titularidades-trent-dumfries-en-liga-pese-fichar-por-getafe-en-octubre-ha-jugado-minuto-mas-ingles_348434_102.html','Defensa Central','Carvajal iguala en titularidades a Trent y Dumfries en Liga pese a fichar por el Getafe en octubre: ha jugado un minuto más que el inglés','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(2999,'2026-12-23T08:25:40','WEEK_MODE','https://www.footmercato.net/a8943088424709168019-real-madrid-les-confidences-de-vinicius-jr-sur-le-racisme','Foot Mercato','Real Madrid : les confidences de Vinicius Jr sur le racisme','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : تصريحات سبق نشرها من المقابلة نفسها: Vinicius sur ses moments difficiles et sa lutte contre le racisme, sans fait vraime','garde',5,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60319,6 +60320,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T08:02:23',0.02,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:02:29',0.02,1798023000,0.1,1798293600,0.00136555);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:20:45',0.02,1798023000,0.1,1798293600,5.80898000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:21:01',0.03,1798023000,0.1,1798293600,0.0687437);
+INSERT INTO "quota_claude" VALUES('2026-12-23T08:25:40',0.03,1798023000,0.1,1798293600,0.0156751);
+INSERT INTO "quota_claude" VALUES('2026-12-23T08:25:52',0.03,1798023000,0.1,1798293600,5.01617000000000035e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -60371,6 +60374,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/bellingham-profe
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/cucurella-se-emociona-hablando-de-su-familia-me-estoy-aguantando-f202612-v/','2026-12-22T15:31:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/el-once-ideal-de-la-jornada-diecisiete-de-laliga-ea-sports-f202612-f/','2026-12-22T16:01:09',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/bernardo-silva-tenia-la-opcion-de-irme-a-otros-paises-pero-al-madrid-no-le-puedes-decir-que-no-f202612-n/','2026-12-22T16:55:50',1);
+INSERT INTO "relus_bright" VALUES('https://www.footmercato.net/a8943088424709168019-real-madrid-les-confidences-de-vinicius-jr-sur-le-racisme','2026-12-23T08:25:46',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -65695,4 +65699,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/endrick-mil
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/23/david-sanchez-elogia-exageradamente-diomande-atizar-vinicius.html','David Sánchez: "Se elogia exageradamente a Diomande para atizar a Vinicius"','2026-12-23T08:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courtois-ha-completado-mas-pases-en-liga-alexander-arnold-dumfries-juntos-407-frente-396_348431_102.html','Courtois ha completado más pases en Liga que Alexander Arnold y Dumfries juntos: 407 frente a 396','2026-12-23T08:02:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carvajal-iguala-en-titularidades-trent-dumfries-en-liga-pese-fichar-por-getafe-en-octubre-ha-jugado-minuto-mas-ingles_348434_102.html','Carvajal iguala en titularidades a Trent y Dumfries en Liga pese a fichar por el Getafe en octubre: ha jugado un minuto más que el inglés','2026-12-23T08:21:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8943088424709168019-real-madrid-les-confidences-de-vinicius-jr-sur-le-racisme','Real Madrid : les confidences de Vinicius Jr sur le racisme','2026-12-23T08:25:52');
 COMMIT;
