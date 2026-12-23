@@ -525,7 +525,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',13,249755,27877);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',3,35326,1688);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',9,148445,4030);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','haiku',2,23424,1393);
-INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',1,15267,78);
+INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',2,30571,158);
+INSERT INTO "appels_claude" VALUES('2026-12-23T10','haiku',1,11706,539);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -606,10 +607,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',23,46,221141,112638,5618,5.28938100000000077e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',24,48,233332,115749,5698,0.5434052);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',8,16,17804,28934,549,1.23038399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',15,30,194376,180579,49821,1.24002359999999978e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',8,32,68203,25690,4954,0.00830023);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',9,36,77084,28511,5493,9.22314000000000119e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22649,6 +22650,7 @@ INSERT INTO "decisions" VALUES(3007,'2026-12-23T09:20:55','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3008,'2026-12-23T09:30:54','WEEK_MODE','https://www.marca.com/radio/2026/12/23/aviso-sobre-papel-vinicius-real-madrid-considerado-mourinho-futbolista-rotacion.html','Marca','El aviso sobre el papel de Vinicius en el Real Madrid: "No puede ser considerado por Mourinho un futbolista de rotación"','opinion',2,1,2,0,1,2,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'rendement de vinicius','00020',0,0);
 INSERT INTO "decisions" VALUES(3009,'2026-12-23T09:30:54','WEEK_MODE','https://www.footmercato.net/a5092728422135973024-la-grande-decision-du-real-madrid-avec-rodrygo-manchester-city-va-boucler-une-signature-surprise','Foot Mercato','La grande décision du Real Madrid avec Rodrygo, Manchester City va boucler une signature surprise','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : سبق نشره: تجديد رودريغو مرتبط بعودته من الإصابة، وباقي المقال عن أندية أخرى','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3010,'2026-12-23T10:05:39','WEEK_MODE','https://www.footmercato.net/a481987783029247129-bayer-ibrahim-maza-reagit-a-linteret-du-psg','Foot Mercato','Bayer : Ibrahim Maza réagit à l’intérêt du PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3011,'2026-12-23T10:11:02','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/idolo-do-manchester-united-pede-saida-de-bruno-fernandes-para-real-madrid-ou-barcelona-nao-e-um-lider.ghtml','ge.globo','Ídolo do United pede saída de Bruno Fernandes para Real Madrid ou Barcelona: "Não é um líder"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23207,6 +23209,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T06:31:15');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T08:02:24');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T08:45:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T09:30:58');
+INSERT INTO "heures_opinions" VALUES('2026-12-23T10:11:02');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -59021,7 +59024,7 @@ INSERT INTO "posts" VALUES(1999,'🔄 ميركاتو | دييغو بارغاس -
 
 ماليًا، لا صفقة سهلة: هالاند مرتبط بمانشستر سيتي حتى 2034، وأوليسيه ببايرن حتى 2029.
 
-وأي منهما سيفرض على النادي أن يلقي بكل ثقله ويحطم رقم ديوماندي، الذي دفع فيه فلورنتينو 125 مليون يورو ثابتة وقد يدفع 15 أخرى متغيرة.',NULL,'a_envoyer','2026-12-23T08:02:23',NULL,NULL);
+وأي منهما سيفرض على النادي أن يلقي بكل ثقله ويحطم رقم ديوماندي، الذي دفع فيه فلورنتينو 125 مليون يورو ثابتة وقد يدفع 15 أخرى متغيرة.',NULL,'file','2026-12-23T08:02:23','12913130','2026-12-23T10:11:11');
 INSERT INTO "posts" VALUES(2000,'📊 رقم | ديفينسا سنترال | كورتوا يمرر أكثر من ظهيرين مجتمعين
 
 أكمل الحارس 407 تمريرات في الليغا، مقابل 396 لأرنولد ودمفريز معًا، ويتقدم على فينيسيوس (285) وكاريراس (273).
@@ -60443,6 +60446,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T09:30:54',0.05,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T09:30:58',0.05,1798023000,0.1,1798293600,4.83717000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T09:31:03',0.05,1798023000,0.1,1798293600,0.00106359);
 INSERT INTO "quota_claude" VALUES('2026-12-23T10:05:39',0.05,1798023000,0.1,1798293600,1.42990999999999986e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T10:11:02',0.05,1798023000,0.1,1798293600,0.0144671);
+INSERT INTO "quota_claude" VALUES('2026-12-23T10:11:06',0.05,1798023000,0.1,1798293600,9.22910000000000093e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65832,4 +65837,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/23/mourinho-dec
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/23/aviso-sobre-papel-vinicius-real-madrid-considerado-mourinho-futbolista-rotacion.html','El aviso sobre el papel de Vinicius en el Real Madrid: "No puede ser considerado por Mourinho un futbolista de rotación"','2026-12-23T09:30:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5092728422135973024-la-grande-decision-du-real-madrid-avec-rodrygo-manchester-city-va-boucler-une-signature-surprise','La grande décision du Real Madrid avec Rodrygo, Manchester City va boucler une signature surprise','2026-12-23T09:30:58');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a481987783029247129-bayer-ibrahim-maza-reagit-a-linteret-du-psg','Bayer : Ibrahim Maza réagit à l’intérêt du PSG','2026-12-23T10:05:39');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/idolo-do-manchester-united-pede-saida-de-bruno-fernandes-para-real-madrid-ou-barcelona-nao-e-um-lider.ghtml','Ídolo do United pede saída de Bruno Fernandes para Real Madrid ou Barcelona: "Não é um líder"','2026-12-23T10:11:02');
 COMMIT;
