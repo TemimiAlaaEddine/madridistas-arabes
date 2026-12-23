@@ -34,7 +34,7 @@ def main(date):
     reels = sorted((a.BASE / "scripts").glob(f"{date}-analyse-*.md"))
     if not m or not reels:
         sys.exit("match ou analyse réelle introuvable : attendre le passage, puis git pull")
-    _, donnees, photos = a.lancer_match(m)
+    _, donnees, _photos = a.lancer_match(m)
     fil = observations.lire(m)
     dossier = next((a.BASE / "matchs").glob(f"{date}-*")) / "essai"
     dossier.mkdir(exist_ok=True)
@@ -44,7 +44,7 @@ def main(date):
         if not f.exists():  # relancé après un échec : une rédaction réussie n'est pas repayée
             a.REDACTEUR, a.consigne = modele, lambda c=consigne: c
             try:
-                f.write_text(a.rediger_analyse(m, donnees, fil, photos), encoding="utf-8")
+                f.write_text(a.rediger_analyse(m, donnees, fil), encoding="utf-8")
             except (ErreurClaude, ValueError) as err:
                 sys.exit(f"{nom} : {err}")
         fichiers[nom] = f

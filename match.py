@@ -319,7 +319,7 @@ def partie_sofascore(dossier, date):
     except Exception as err:  # un graphique raté ne doit pas faire échouer l'analyse
         print(f"\n! Graphiques impossibles ({err!r}) : thread sans graphiques")
         return tirs, compos
-    print("\n######## Graphiques (à joindre au thread : ligne « [graphique: <chemin>] » dans le tweet qui en parle)")
+    print("\n######## Graphiques du match (visuels des tweets : apres_match.choisir_visuels)")
     for nom, quoi in faits:
         print(f"   {(dossier / 'graphiques' / nom).relative_to(Path(__file__).parent).as_posix()} : {quoi}")
     return tirs, compos

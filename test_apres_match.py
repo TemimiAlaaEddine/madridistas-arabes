@@ -147,22 +147,22 @@ print("OK étape des tweets joueurs")
 # analyse déposée en un brouillon par tweet, programmés de 8 h à midi ; un envoi raté supprime les brouillons déjà faits (21 déc.)
 import tempfile
 from pathlib import Path
-_vrais = (a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires)
+_vrais = (a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires, a.choisir_visuels)
 _envois = []
 try:
     with tempfile.TemporaryDirectory() as _tmp:
         a.BASE = Path(_tmp)
         (a.BASE / "scripts").mkdir()
-        _photos = []
         a.lancer_match = lambda m: ("x", "STATS", "######## Photos du match\nJoueurs mis en avant")
-        a.rediger_analyse = lambda m, d, o=None, p="": _photos.append(p) or ("# ع\n---\n🧠 قراءة | أ\n[graphique: matchs/x/xg.png]\n---\n"
+        a.choisir_visuels = lambda texte, *_: texte
+        a.rediger_analyse = lambda m, d, o=None: ("# ع\n---\n🧠 قراءة | أ\n[graphique: matchs/x/xg.png]\n---\n"
                                                                             "🧠 قراءة | ب\n[photo: matchs/x/photos/club-1.jpg]\n---\n🧠 قراءة | ج\n")
         a.reference_chiffres = lambda m, t: set()
         a.joindre = lambda post, chemins: {**post, "media_ids": chemins}
         a.horaires = lambda m, n, t: ["8h", "10h", "12h"][:n]
         a.typefully_api = lambda chemin, corps=None, methode=None: _envois.append((chemin, corps, methode)) or {"id": len(_envois)}
         _liens = a.analyser(celta)
-        assert _liens.count("typefully.com/?d=") == 3 and _photos == ["######## Photos du match\nJoueurs mis en avant"], _liens
+        assert _liens.count("typefully.com/?d=") == 3, _liens
         assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]["media_ids"]) for _, c, _m in _envois] == [
             ("8h", ["matchs/x/xg.png"]), ("10h", ["matchs/x/photos/club-1.jpg"]), ("12h", [])], _envois
         assert all(c["draft_title"].endswith("(2026-11-21)") for _, c, _m in _envois), "titres sans numéro"
@@ -180,50 +180,42 @@ try:
             pass
         assert [x for x in _envois if x[1] == "DELETE"] == [("drafts/1", "DELETE"), ("drafts/2", "DELETE")], _envois
 finally:
-    a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires = _vrais
+    a.BASE, a.lancer_match, a.rediger_analyse, a.typefully_api, a.joindre, a.reference_chiffres, a.horaires, a.choisir_visuels = _vrais
 print("OK analyse en plusieurs brouillons")
 
-# chaque tweet de l'analyse a son visuel : photo relue en grand, sinon photo principale, sinon graphique ; jamais deux fois la même (22 déc.)
+# visuels de l'analyse : toutes les sources comparées en un appel, photos vérifiées en grand, jamais deux fois la même image (22 déc.)
 _vrais = (a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image)
 try:
     with tempfile.TemporaryDirectory() as _tmp:
         a.BASE = Path(_tmp)
         _d = a.BASE / "matchs" / "x"
-        for _n in ("photos/01", "photos/13", "photos/36", "photos/planche-1", "photos/club-1"):
+        for _n in ("photos/01.jpg", "photos/13.jpg", "photos/36.jpg", "photos/planche-1.jpg", "photos/club-1.jpg", "graphiques/comparaison.png", "graphiques/xg.png"):
             (_d / _n).parent.mkdir(parents=True, exist_ok=True)
-            (_d / f"{_n}.jpg").write_bytes(_n.encode())
-        (_d / "graphiques").mkdir()
-        (_d / "graphiques/comparaison.png").write_bytes(b"png")
-        _entete = "######## Photos du match : planches ; numéros du Real : Arda Güler 15, Yan Diomande 25\nJoueurs mis en avant"
-        _fichier = "# ع\n---\nأ\n[photo: matchs/x/photos/club-1.jpg]\n---\nب\n---\nج\n---\nد\n---\nه\n\n## المصادر\n- x\n"
-        _lus, _lectures = [], []
-        a.legendes_de_presse = lambda m: _lectures.append(m) or []
-        def _yeux(prompt, *_, **__):
-            if "planches" in prompt:
-                return "36 | Arda Güler\n13 | Yan Diomande\n99 | Yan Diomande\n"
-            _lus.append(prompt)
-            return "OUI | 25" if "13.jpg" in prompt and "numéro 25" in prompt else "NON | 5"
-        a.appeler_claude = _yeux
-        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
-        assert _v == [["matchs/x/photos/club-1.jpg"], ["matchs/x/photos/13.jpg"], ["matchs/x/photos/01.jpg"],
-                      ["matchs/x/graphiques/comparaison.png"], []], _v
-        assert "36.jpg" in _lus[0] and "numéro 15" in _lus[0], "maillot refusé en grand : photo suivante"
-        assert _lectures == [celta], "presse lue une seule fois"
-        # aucun numéro lisible : photo de presse légendée, refusée si l'image ne convient pas ou ne se télécharge pas
+            (_d / _n).write_bytes(_n.encode())
+        (_d / "photos/club-1.jpg").write_bytes(b"photos/01.jpg")  # la photo principale sous un autre nom
+        _entete = ("######## Photos du match : planches ; numéros du Real : Arda Güler 15, Yan Diomande 25\nJoueurs mis en avant par le club :\n"
+                   "   Kylian Mbappé : matchs/x/photos/club-1.jpg\n   Jude Bellingham : matchs/x/photos/club-1.jpg")
+        _fichier = "# ع\n---\nأ\n[graphique: matchs/x/graphiques/xg.png]\n---\nب\n---\nج\n---\nد\n---\nه\n\n## المصادر\n- x\n"
         a.legendes_de_presse = lambda m: [("Vinicius en Riazor", "https://x/1.jpg"), ("Montage", "https://x/2.jpg"), ("Perdue", "https://x/3.jpg")]
         a.galerie.telecharger_image = lambda url, f: "3.jpg" not in url and bool(f.write_bytes(url.encode()))
-        _choix = iter(["P2\nP1", "P3\nP99", "0", "P1"])
-        a.appeler_claude = lambda prompt, *_, **__: (next(_choix) if "planches" in prompt
-                                                     else "OUI | joueur" if "Vinicius en Riazor" in prompt else "NON | montage")
-        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
-        assert _v == [["matchs/x/photos/club-1.jpg"], ["matchs/x/photos/presse-01.jpg"], ["matchs/x/photos/01.jpg"],
-                      ["matchs/x/graphiques/comparaison.png"], []], _v
-        (_d / "photos/club-1.jpg").write_bytes(b"photos/01")  # la photo principale est déjà prise sous un autre nom
+        _demandes = []
+        def _yeux(prompt, *_, **__):
+            _demandes.append(prompt)
+            if "### T1" in prompt:
+                return ("T1 | C1\nT2 | 36 | Arda Güler\nT2 | 13 | Yan Diomande\nT3 | P2\nT3 | P3\nT3 | P1\n"
+                        "T4 | C1\nT4 | G9\nT4 | 99 | Yan Diomande\nT5 | G2\n")
+            return "OUI" if "13.jpg" in prompt and "numéro 25" in prompt or "Vinicius en Riazor" in prompt else "NON"
+        a.appeler_claude = _yeux
+        _t = a.choisir_visuels(_fichier, _d, _entete, celta)
+        assert [i for _, i in a.tweets_du_fichier(_t)] == [[f"matchs/x/{x}"] for x in (
+            "photos/club-1.jpg", "photos/13.jpg", "photos/presse-01.jpg", "graphiques/comparaison.png", "graphiques/xg.png")], _t
+        assert "C1 = Kylian Mbappé et Jude Bellingham" in _demandes[0] and "[graphique" not in _demandes[0] and _t.endswith("## المصادر\n- x\n")
+        assert sum("### T1" in x for x in _demandes) == 1, "un seul appel de choix pour tous les tweets"
         def _panne(*_, **__):
             raise a.ErreurClaude("quota")
         a.appeler_claude = _panne
-        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
-        assert _v[1:3] == [["matchs/x/graphiques/comparaison.png"], []], _v
+        _v = [i for _, i in a.tweets_du_fichier(a.choisir_visuels(_fichier, _d, _entete, celta))]
+        assert _v == [["matchs/x/photos/01.jpg"], ["matchs/x/graphiques/comparaison.png"], ["matchs/x/graphiques/xg.png"], [], []], _v
 finally:
     a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image = _vrais
 print("OK visuel pour chaque tweet")
