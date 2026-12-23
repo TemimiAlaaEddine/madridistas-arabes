@@ -1,4 +1,4 @@
-"""Couvertures 1200×630 des articles (aussi l'image de partage sur X, Facebook, WhatsApp) : gabarit HTML par rubrique,
+"""Couvertures 1200×630 des articles sans photo utilisable, faites à la demande (threads.medias_thread) : gabarit HTML par rubrique,
 rendu en PNG par Edge sans fenêtre. Gabarit CSS dans gabarits/couverture.css."""
 import hashlib
 import json
@@ -12,7 +12,7 @@ from PIL import Image
 
 from commun import BASE, GABARITS, NOM_SITE, PAYS, SECTIONS, e
 
-# ---------- couvertures (image 1200×630 de chaque article, aussi utilisée pour le partage) ----------
+# ---------- couvertures ----------
 # identité inspirée du Real Madrid (maquettes Figma validées) : couleurs de l'écusson et des maillots, or,
 # sans écusson ni marque (compte de fan non officiel) ; chaque rubrique a son motif doré et sa signature (.deco)
 SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' fill='none' stroke='#FEBE10'>{}</svg>"
