@@ -155,9 +155,8 @@ def capture(html, png, largeur, hauteur, travail):
     return png.exists()
 
 
-def generer_couvertures(arts, dossier, menage=True):
-    """Rend chaque couverture en PNG avec Edge sans fenêtre ; refaite seulement si son contenu change.
-    menage : supprime les couvertures des articles absents de `arts` (False pour en ajouter une seule, ex. Typefully)."""
+def generer_couvertures(arts, dossier):
+    """Rend chaque couverture en PNG avec Edge sans fenêtre ; refaite seulement si son contenu change."""
     if not EDGE:
         return {}
     sortie, sources = dossier / "couvertures", BASE / "sortie" / "couvertures"
@@ -174,9 +173,5 @@ def generer_couvertures(arts, dossier, menage=True):
                 print(f"  ! couverture de l'article {a['id']} : Edge trop lent, réessayé au prochain passage")
         if (sortie / nom).exists():
             noms[a["id"]] = nom
-    gardes = set(noms.values())
-    for ancienne in (sortie.glob("a-*") if menage else []):  # couvertures d'articles supprimés ou modifiés
-        if ancienne.name not in gardes:
-            ancienne.unlink()
     shutil.rmtree(sources / "profil", ignore_errors=True)  # profil Edge jetable (~18 Mo)
     return noms

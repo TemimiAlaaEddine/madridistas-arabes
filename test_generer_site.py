@@ -805,14 +805,14 @@ with tempfile.TemporaryDirectory() as tmp:
     def refuse(url, i):
         raise ValueError("pas une image")
     t.telecharger_image, appels[:] = refuse, []
-    faites = []  # article avec image : pas de couverture d'avance, elle est faite à la demande, sans ménage
+    faites = []  # article avec image : pas de couverture d'avance, elle est faite à la demande
     vrai_gen, couvertures.generer_couvertures = couvertures.generer_couvertures, (
-        lambda arts, dossier, menage=True: faites.append(menage) or {arts[0]["id"]: "c.png"})
+        lambda arts, dossier: faites.append(arts[0]["id"]) or {arts[0]["id"]: "c.png"})
     try:
         assert t.vers_typefully(con, {}, Path(tmp)) == 1 and appels[0][1]["platforms"]["x"]["posts"][0]["media_ids"] == ["c.png"]
     finally:
         couvertures.generer_couvertures = vrai_gen
-    assert faites == [False]
+    assert faites == [2]
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def coupe(*a, **k):
         raise OSError("réseau coupé")
@@ -1593,7 +1593,7 @@ with tempfile.TemporaryDirectory() as d:
     con.close()
 print("OK nom arabe de l'auteur du flux")
 
-# couverture déjà rendue gardée, sans vignette ; anciennes couvertures supprimées
+# couverture déjà rendue : gardée, Edge pas relancé, aucun autre fichier
 import hashlib
 from PIL import Image
 with tempfile.TemporaryDirectory() as d:
@@ -1604,15 +1604,13 @@ with tempfile.TemporaryDirectory() as d:
     nom = f"a-1-{hashlib.sha1(couvertures.couverture_html(a).encode()).hexdigest()[:8]}.png"
     (site / "couvertures").mkdir(parents=True)
     Image.new("RGB", (1200, 630), "navy").save(site / "couvertures" / nom)  # comme si Edge l'avait rendue
-    for vieux in ("a-9-old.png", "a-9-old-v.webp"):
-        (site / "couvertures" / vieux).write_bytes(b"x")
     couvertures.EDGE = "edge-factice"  # PNG déjà là : Edge n'est pas lancé
     try:
         assert couvertures.generer_couvertures([a], site) == {1: nom}
     finally:
         couvertures.EDGE = None
     assert [f.name for f in (site / "couvertures").iterdir()] == [nom]
-print("OK ménage des couvertures")
+print("OK couverture déjà rendue")
 
 # intertitres de la page source : gardés seulement devant un paragraphe (ils nomment souvent le joueur dont on parle)
 long_p = "Llegó del FC Tokyo con 18 años y encadenó cesiones cada verano hasta su venta a la Real Sociedad."

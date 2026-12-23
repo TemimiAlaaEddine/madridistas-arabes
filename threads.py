@@ -1173,7 +1173,7 @@ def medias_thread(t, couvertures, dossier_couv):
     couv = couvertures.get(t["article_id"])
     if not medias and not couv:  # pas de couverture d'avance pour un article avec image : faite à la demande
         from couvertures import generer_couvertures
-        couv = generer_couvertures([t], dossier_couv.parent, menage=False).get(t["article_id"])
+        couv = generer_couvertures([t], dossier_couv.parent).get(t["article_id"])
     if not medias and couv:
         medias = [m for m in [typefully_image(couv, (dossier_couv / couv).read_bytes())] if m]
     return medias
