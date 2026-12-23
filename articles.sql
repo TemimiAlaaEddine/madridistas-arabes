@@ -546,7 +546,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',2,23308,1464);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','sonnet',5,99795,13114);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','haiku',2,23824,1358);
 INSERT INTO "appels_claude" VALUES('2026-12-23T21','sonnet',4,92876,920);
-INSERT INTO "appels_claude" VALUES('2026-12-23T22','sonnet',3,47264,568);
+INSERT INTO "appels_claude" VALUES('2026-12-23T22','sonnet',4,60854,1057);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -632,6 +632,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',18,36,34834,116694,2
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',46,92,623323,600275,144808,3.9116963);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',25,100,217511,75011,15887,2.51308099999999964e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,19037,37991,99,0.1549017);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',1,4,7141,6445,489,0.0313921);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25097,6 +25098,7 @@ INSERT INTO "liens_x" VALUES('12925174','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2c28bb0af4bcbb625cafcb','https://twitter.com/ElMadridistAlaa/status/2135828305987150269','2026-12-23T20:02:06');
 INSERT INTO "liens_x" VALUES('12926096','https://x.com/ElMadridistAlaa/status/2135828052387172863','2026-12-23T20:01:04.441Z');
 INSERT INTO "liens_x" VALUES('12926979','https://x.com/ElMadridistAlaa/status/2135839116336230866','2026-12-23T20:45:02.287Z');
+INSERT INTO "liens_x" VALUES('buffer:6b2c50482880381f191bb9bf','https://twitter.com/ElMadridistAlaa/status/2135870771259961394','2026-12-23T22:50:50');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -61497,6 +61499,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T21:20:50',0.03,1798077600,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:56',0.03,1798077600,0.12,1798293600,2.99259000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:59',0.03,1798077600,0.12,1798293600,4.09237999999999962e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:20:39',0.03,1798077600,0.12,1798293600,0.0258439);
+INSERT INTO "quota_claude" VALUES('2026-12-23T22:50:47',0.03,1798077600,0.12,1798293600,0.0313921);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61684,7 +61687,7 @@ INSERT INTO "unes" VALUES('2026-12-22','as','[{"es": "EL FUTBOLISTA TOTAL. Dioma
 INSERT INTO "unes" VALUES('2026-12-23','marca','[{"es": "Fernando Hierro: “Mou intentará priorizar siempre el colectivo”", "ar": "فرناندو هييرو: «مورينيو سيحاول دائمًا إعطاء الأولوية للمجموعة»", "fr": "Fernando Hierro : « Mourinho essaiera toujours de donner la priorité au collectif »", "en": "Fernando Hierro: “Mourinho will always try to put the team first”"}, {"es": "Jacobo Ortega: “Salí al Vélodrome y me pensé que estaba en el FIFA”. El canterano más caro sin debutar con el Real Madrid cuenta su salto al Estrasburgo", "ar": "خاكوبو أورتيغا: «خرجت إلى ملعب فيلودروم وظننت أنني داخل لعبة فيفا». أغلى خريج من أكاديمية ريال مدريد لم يسبق له الظهور مع الفريق الأول يروي انتقاله إلى ستراسبورغ", "fr": "Jacobo Ortega : « Je suis entré au Vélodrome et je me suis cru dans FIFA ». Le joueur formé au Real Madrid le plus cher à n''avoir jamais débuté avec le club raconte son passage à Strasbourg", "en": "Jacobo Ortega: “I walked out at the Vélodrome and thought I was in FIFA”. The most expensive Real Madrid academy product never to have debuted for the club talks about his move to Strasbourg"}]','buffer:6b2afa24a7f3c1758598ef7b','122125748943544862');
 INSERT INTO "unes" VALUES('2026-12-23','as','[{"es": "“NO LOGRARÁN HUNDIRME”. Vinicius: “Los que se reían de mí me han dado fuerzas para llegar hasta aquí”", "ar": "«لن يتمكنوا من إغراقي». فينيسيوس: «الذين كانوا يسخرون مني منحوني القوة للوصول إلى هنا»", "fr": "« Ils ne réussiront pas à me faire couler ». Vinicius : « Ceux qui se moquaient de moi m''ont donné la force d''arriver jusqu''ici »", "en": "“They won''t manage to sink me”. Vinicius: “Those who laughed at me have given me the strength to get this far”"}, {"es": "OTRO VIAJE EN BALDE. El Madrid llega al ecuador con siete derrotas en diez duelos a domicilio", "ar": "رحلة أخرى بلا جدوى. ريال مدريد لكرة السلة يبلغ منتصف مشوار الدوري الأوروبي بسبع هزائم في عشر مباريات خارج أرضه", "fr": "Encore un voyage pour rien. Le Real Madrid de basket arrive à mi-parcours de l''Euroligue avec sept défaites en dix matchs à l''extérieur", "en": "Another wasted trip. Real Madrid''s basketball team reaches the EuroLeague halfway point with seven defeats in ten away games"}]','buffer:6b2afecbe4cc67a486c78799','122125751319544862');
 INSERT INTO "unes" VALUES('2026-12-24','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-24','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-24','as','[{"es": "''Vamos a luchar por todo''. Florentino Pérez, capitanes y técnicos felicitan la Navidad a los madridistas", "ar": "«سنقاتل من أجل كل شيء». فلورنتينو بيريز وقادة الفرق والمدربون يهنئون جماهير ريال مدريد بعيد الميلاد", "fr": "« Nous allons nous battre pour tout ». Florentino Pérez, les capitaines et les entraîneurs souhaitent un joyeux Noël aux madridistes", "en": "''We''re going to fight for everything''. Florentino Pérez, captains and coaches wish Madridistas a Merry Christmas"}]','buffer:6b2c50482880381f191bb9bf','122126101953544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
