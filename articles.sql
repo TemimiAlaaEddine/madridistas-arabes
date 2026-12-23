@@ -525,6 +525,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',13,249755,27877);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',3,35326,1688);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',9,148445,4030);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','haiku',2,23424,1393);
+INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',1,15267,78);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -605,7 +606,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',22,44,208950,109564,5540,5.14639000000000068e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',23,46,221141,112638,5618,5.28938100000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',8,16,17804,28934,549,1.23038399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',15,30,194376,180579,49821,1.24002359999999978e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',8,32,68203,25690,4954,0.00830023);
@@ -22647,6 +22648,7 @@ INSERT INTO "decisions" VALUES(3006,'2026-12-23T09:10:42','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3007,'2026-12-23T09:20:55','WEEK_MODE','https://cadenaser.com/nacional/2026/12/23/mourinho-declara-la-guerra-a-los-arbitros-y-el-cta-no-entra-en-batalla-esta-buscando-una-excusa-preventiva-por-si-el-barca-gana-laliga-cadena-ser/','Cadena SER','Mourinho declara la guerra a los árbitros y el CTA no entra en batalla: "Está buscando una excusa preventiva por si el Barça gana LaLiga"','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3008,'2026-12-23T09:30:54','WEEK_MODE','https://www.marca.com/radio/2026/12/23/aviso-sobre-papel-vinicius-real-madrid-considerado-mourinho-futbolista-rotacion.html','Marca','El aviso sobre el papel de Vinicius en el Real Madrid: "No puede ser considerado por Mourinho un futbolista de rotación"','opinion',2,1,2,0,1,2,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'rendement de vinicius','00020',0,0);
 INSERT INTO "decisions" VALUES(3009,'2026-12-23T09:30:54','WEEK_MODE','https://www.footmercato.net/a5092728422135973024-la-grande-decision-du-real-madrid-avec-rodrygo-manchester-city-va-boucler-une-signature-surprise','Foot Mercato','La grande décision du Real Madrid avec Rodrygo, Manchester City va boucler une signature surprise','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : سبق نشره: تجديد رودريغو مرتبط بعودته من الإصابة، وباقي المقال عن أندية أخرى','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3010,'2026-12-23T10:05:39','WEEK_MODE','https://www.footmercato.net/a481987783029247129-bayer-ibrahim-maza-reagit-a-linteret-du-psg','Foot Mercato','Bayer : Ibrahim Maza réagit à l’intérêt du PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60440,6 +60442,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T09:30:51',0.05,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T09:30:54',0.05,1798023000,0.1,1798293600,0.0166308);
 INSERT INTO "quota_claude" VALUES('2026-12-23T09:30:58',0.05,1798023000,0.1,1798293600,4.83717000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T09:31:03',0.05,1798023000,0.1,1798293600,0.00106359);
+INSERT INTO "quota_claude" VALUES('2026-12-23T10:05:39',0.05,1798023000,0.1,1798293600,1.42990999999999986e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65828,4 +65831,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/23/mourinho-declara-la-guerra-a-los-arbitros-y-el-cta-no-entra-en-batalla-esta-buscando-una-excusa-preventiva-por-si-el-barca-gana-laliga-cadena-ser/','Mourinho declara la guerra a los árbitros y el CTA no entra en batalla: "Está buscando una excusa preventiva por si el Barça gana LaLiga"','2026-12-23T09:21:09');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/23/aviso-sobre-papel-vinicius-real-madrid-considerado-mourinho-futbolista-rotacion.html','El aviso sobre el papel de Vinicius en el Real Madrid: "No puede ser considerado por Mourinho un futbolista de rotación"','2026-12-23T09:30:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5092728422135973024-la-grande-decision-du-real-madrid-avec-rodrygo-manchester-city-va-boucler-une-signature-surprise','La grande décision du Real Madrid avec Rodrygo, Manchester City va boucler une signature surprise','2026-12-23T09:30:58');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a481987783029247129-bayer-ibrahim-maza-reagit-a-linteret-du-psg','Bayer : Ibrahim Maza réagit à l’intérêt du PSG','2026-12-23T10:05:39');
 COMMIT;
