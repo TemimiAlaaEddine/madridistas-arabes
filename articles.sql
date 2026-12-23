@@ -523,6 +523,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T06','haiku',1,11794,631);
 INSERT INTO "appels_claude" VALUES('2026-12-23T07','sonnet',6,98186,5817);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',13,249755,27877);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',3,35326,1688);
+INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',2,21444,413);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -603,8 +604,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',18,36,160186,97457,4296,0.4488786);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',6,12,12308,21838,326,0.0918668);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',19,38,172377,100510,4662,4.65973700000000046e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',7,14,15056,25286,373,1.06407599999999991e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',12,24,152865,147126,47258,1.0764185);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',6,24,50435,20042,3561,0.00629565);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22632,6 +22633,8 @@ INSERT INTO "decisions" VALUES(3000,'2026-12-23T08:30:47','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3001,'2026-12-23T08:35:37','WEEK_MODE','https://www.elespanol.com/quincemil/deporte/deportivo/20261223/laliga-recoge-canticos-real-madrid-riazor-partido-depor/1003744504990_0.html','El Español','LaLiga recoge seis cánticos contra el Real Madrid en Riazor durante el partido ante el Dépor','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3002,'2026-12-23T08:35:37','WEEK_MODE','https://www.relevo.com/futbol/la-economia-de-laliga-el-fair-play-financiero-y-sus-efectos-deportivos.html','Relevo','La economía de LaLiga: cómo el límite salarial decide quién ficha y quién vende','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3003,'2026-12-23T08:55:36','WEEK_MODE','https://www.vi.nl/nieuws/vinicius-vertelt-over-allergrootste-droom-na-periode-bij-real-madrid','Voetbal International','Vinícius vertelt over ''allergrootste droom'' na periode bij Real Madrid','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3004,'2026-12-23T09:01:09','WEEK_MODE','https://www.marca.com/radio/2026/12/23/roberto-gomez-senala-bernabeu-viviendo-vinicius-cosa-parece-impresentable.html','Marca','Roberto Gómez señala al Bernabéu por lo que está viviendo Vinicius: "Es una cosa que parece impresentable"','opinion',1,1,2,0,1,2,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'rendement de vinicius','10010',0,0);
+INSERT INTO "decisions" VALUES(3005,'2026-12-23T09:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ni-militao-ni-rudiger-ni-endrick-madrid-ha-dejado-claro-no-va-dejar-salir-nadie-en-enero_348432_102.html','Defensa Central','Ni Militao, ni Rudiger, ni Endrick: el Madrid ha dejado claro que no va a dejar salir a nadie en enero',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60401,6 +60404,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T08:45:45',0.04,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:55:36',0.04,1798023000,0.1,1798293600,1.45971000000000017e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:55:51',0.04,1798023000,0.1,1798293600,0.0662237);
 INSERT INTO "quota_claude" VALUES('2026-12-23T08:55:56',0.04,1798023000,0.1,1798293600,8.57320000000000065e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-23T09:01:07',0.04,1798023000,0.1,1798293600,1.70951000000000019e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T09:01:09',0.04,1798023000,0.1,1798293600,0.0145408);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65783,4 +65788,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/angelo
 INSERT INTO "vus" VALUES('https://www.elespanol.com/quincemil/deporte/deportivo/20261223/laliga-recoge-canticos-real-madrid-riazor-partido-depor/1003744504990_0.html','LaLiga recoge seis cánticos contra el Real Madrid en Riazor durante el partido ante el Dépor','2026-12-23T08:36:03');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/la-economia-de-laliga-el-fair-play-financiero-y-sus-efectos-deportivos.html','La economía de LaLiga: cómo el límite salarial decide quién ficha y quién vende','2026-12-23T08:36:03');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/vinicius-vertelt-over-allergrootste-droom-na-periode-bij-real-madrid','Vinícius vertelt over ''allergrootste droom'' na periode bij Real Madrid','2026-12-23T08:55:51');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/23/roberto-gomez-senala-bernabeu-viviendo-vinicius-cosa-parece-impresentable.html','Roberto Gómez señala al Bernabéu por lo que está viviendo Vinicius: "Es una cosa que parece impresentable"','2026-12-23T09:01:09');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-militao-ni-rudiger-ni-endrick-madrid-ha-dejado-claro-no-va-dejar-salir-nadie-en-enero_348432_102.html','Ni Militao, ni Rudiger, ni Endrick: el Madrid ha dejado claro que no va a dejar salir a nadie en enero','2026-12-23T09:01:09');
 COMMIT;
