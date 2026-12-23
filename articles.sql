@@ -534,7 +534,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T12','haiku',2,23298,1032);
 INSERT INTO "appels_claude" VALUES('2026-12-23T13','sonnet',9,184018,11171);
 INSERT INTO "appels_claude" VALUES('2026-12-23T13','haiku',1,11130,890);
 INSERT INTO "appels_claude" VALUES('2026-12-23T14','sonnet',5,93075,4579);
-INSERT INTO "appels_claude" VALUES('2026-12-23T15','sonnet',2,44401,4074);
+INSERT INTO "appels_claude" VALUES('2026-12-23T15','sonnet',4,88234,4746);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -615,9 +615,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',47,94,503008,210113,10271,0.9936508);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',48,96,515247,214609,10507,1.0152227);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',10,20,19120,43340,643,0.181742);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',29,58,388094,348572,89545,2.32866339999999949e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',30,60,401931,361829,89981,2.38743909999999948e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',15,60,130056,45161,9446,0.01506176);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22812,6 +22812,7 @@ INSERT INTO "decisions" VALUES(3040,'2026-12-23T14:31:05','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3041,'2026-12-23T15:01:00','WEEK_MODE','https://defensacentral.com/actualidad/hermano-mbappe-da-mismas-asistencias-kylian-en-champions-con-404-minutos-menos-esta-temporada_348455_102.html','Defensa Central','El hermano de Mbappé da las mismas asistencias que Kylian en Champions con 404 minutos menos esta temporada','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3042,'2026-12-23T15:01:00','WEEK_MODE','https://defensacentral.com/actualidad/fede-valverde-se-impone-en-batalla-defensiva-gana-671-sus-duelos-achraf-hakimi-solo-44_348448_102.html','Defensa Central','Fede Valverde se impone en la batalla defensiva: gana el 67,1% de sus duelos y Achraf Hakimi solo el 44%','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3043,'2026-12-23T15:01:00','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-ha-anotado-311-puntos-en-sus-tres-ultimos-partidos-euroliga-pero-ha-perdido-dos-ellos_348458_102.html','Defensa Central','El Madrid ha anotado 311 puntos en sus tres últimos partidos de Euroliga, pero ha perdido dos de ellos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3044,'2026-12-23T15:05:43','WEEK_MODE','https://trivela.com.br/italia/christos-mandas-real-madrid-atletico-alvo-melhor-goleiro-serie-a/','Trivela','Real Madrid e Atlético disputam a contratação do melhor goleiro da temporada europeia','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : اهتمام ريال مدريد بمانداس منشور سابقًا، ودخول أتلتيكو في المتابعة مع إحصاءاته لا يضيف جديدًا جوهريًا (déjà publié)','garde',4,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60846,6 +60847,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T14:31:05',0.06,1798041600,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T14:31:18',0.06,1798041600,0.1,1798293600,0.0705617);
 INSERT INTO "quota_claude" VALUES('2026-12-23T15:01:00',0.06,1798041600,0.1,1798293600,0.0222459);
 INSERT INTO "quota_claude" VALUES('2026-12-23T15:01:23',0.06,1798041600,0.1,1798293600,0.0943937);
+INSERT INTO "quota_claude" VALUES('2026-12-23T15:05:43',0.07,1798041600,0.1,1798293600,0.0215719);
+INSERT INTO "quota_claude" VALUES('2026-12-23T15:05:48',0.07,1798041600,0.1,1798293600,0.0587757);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66271,4 +66274,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/23/re
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-ha-anotado-311-puntos-en-sus-tres-ultimos-partidos-euroliga-pero-ha-perdido-dos-ellos_348458_102.html','El Madrid ha anotado 311 puntos en sus tres últimos partidos de Euroliga, pero ha perdido dos de ellos','2026-12-23T15:01:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/hermano-mbappe-da-mismas-asistencias-kylian-en-champions-con-404-minutos-menos-esta-temporada_348455_102.html','El hermano de Mbappé da las mismas asistencias que Kylian en Champions con 404 minutos menos esta temporada','2026-12-23T15:01:23');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fede-valverde-se-impone-en-batalla-defensiva-gana-671-sus-duelos-achraf-hakimi-solo-44_348448_102.html','Fede Valverde se impone en la batalla defensiva: gana el 67,1% de sus duelos y Achraf Hakimi solo el 44%','2026-12-23T15:01:23');
+INSERT INTO "vus" VALUES('https://trivela.com.br/italia/christos-mandas-real-madrid-atletico-alvo-melhor-goleiro-serie-a/','Real Madrid e Atlético disputam a contratação do melhor goleiro da temporada europeia','2026-12-23T15:05:48');
 COMMIT;
