@@ -541,7 +541,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T17','sonnet',15,170643,18570);
 INSERT INTO "appels_claude" VALUES('2026-12-23T17','haiku',2,23442,1290);
 INSERT INTO "appels_claude" VALUES('2026-12-23T18','sonnet',8,165158,7908);
 INSERT INTO "appels_claude" VALUES('2026-12-23T18','haiku',1,11612,394);
-INSERT INTO "appels_claude" VALUES('2026-12-23T19','sonnet',2,45534,2870);
+INSERT INTO "appels_claude" VALUES('2026-12-23T19','sonnet',3,63573,2943);
+INSERT INTO "appels_claude" VALUES('2026-12-23T19','haiku',1,11688,1095);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -622,10 +623,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',66,132,735549,307172,15707,1.45957690000000028e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',67,134,747788,312970,15780,1.48472680000000023e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',17,34,34176,107038,1872,0.4503576);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',41,82,554138,526586,129366,3.45558179999999959e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',21,84,181871,63535,13065,2.1066609999999996e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',22,88,190724,66366,14160,2.22692399999999957e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',10,20,18379,34383,90,1.40309900000000015e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22974,6 +22975,7 @@ INSERT INTO "decisions" VALUES(3072,'2026-12-23T18:10:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3073,'2026-12-23T18:51:10','WEEK_MODE','https://defensacentral.com/actualidad/brahim-ha-participado-en-mismos-goles-olise-en-champions-jugando-233-minutos-menos_348478_102.html','Defensa Central','Brahim ha participado en los mismos goles que Olise en Champions jugando 233 minutos menos','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3074,'2026-12-23T19:01:27','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/49-lectores-defensa-central-venderia-vinicius-psg-por-80-millones-euros_348477_102.html','Defensa Central','El 49% de los lectores de Defensa Central vendería a Vinicius al PSG por 80 millones de euros','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3075,'2026-12-23T19:01:27','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ramon-mon-anuncia-interes-manchester-united-en-fichaje-militao_348463_102.html','Defensa Central','Ramón de Mon anuncia el interés del Manchester United en el fichaje de Militao',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3076,'2026-12-23T19:10:59','WEEK_MODE','https://www.footmercato.net/a4887786176347903764-psg-fernando-hierro-devoile-la-recette-gagnante-de-luis-enrique','Foot Mercato','PSG : Fernando Hierro dévoile la recette gagnante de Luis Enrique',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23543,6 +23545,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T11:01:30');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T17:02:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T17:46:07');
 INSERT INTO "heures_opinions" VALUES('2026-12-23T18:30:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-23T19:10:59');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -59785,7 +59788,7 @@ INSERT INTO "posts" VALUES(2034,'🔥 نقاش | لا غالرنا | هل تصن
 
 ويذكّر ابنه بأن بوشكاش اضطر إلى الفرار من بلده، وأن دي ستيفانو ترك أرضه، مثل أسرتهم تمامًا، ويوصيه: «مهما حدث لا تيأس أبدًا يا بني».
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-23T17:02:27',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-23T17:02:27','12925174','2026-12-23T19:11:15');
 INSERT INTO "posts" VALUES(2035,'🔥 نقاش | لا غالرنا | ماذا أخفت أم مدريدية داخل وشاحها القديم؟
 
 رسالة وصورة بتاريخ 24 ديسمبر 1995 تقلبان أول ليلة ميلاد لابنين بعد رحيل أمهما.
@@ -61348,6 +61351,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T18:51:10',0.08,1798059600,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T18:51:24',0.09,1798059600,0.11,1798293600,7.60436999999999918e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T19:01:27',0.09,1798059600,0.11,1798293600,0.0287919);
 INSERT INTO "quota_claude" VALUES('2026-12-23T19:01:42',0.09,1798059600,0.11,1798293600,0.0803397);
+INSERT INTO "quota_claude" VALUES('2026-12-23T19:10:59',0.09,1798059600,0.11,1798293600,0.0251499);
+INSERT INTO "quota_claude" VALUES('2026-12-23T19:11:08',0.09,1798059600,0.11,1798293600,0.00120263);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66809,4 +66814,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/blanca-navidad-4/','Blanca N
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/brahim-ha-participado-en-mismos-goles-olise-en-champions-jugando-233-minutos-menos_348478_102.html','Brahim ha participado en los mismos goles que Olise en Champions jugando 233 minutos menos','2026-12-23T18:51:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ramon-mon-anuncia-interes-manchester-united-en-fichaje-militao_348463_102.html','Ramón de Mon anuncia el interés del Manchester United en el fichaje de Militao','2026-12-23T19:01:27');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/49-lectores-defensa-central-venderia-vinicius-psg-por-80-millones-euros_348477_102.html','El 49% de los lectores de Defensa Central vendería a Vinicius al PSG por 80 millones de euros','2026-12-23T19:01:42');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4887786176347903764-psg-fernando-hierro-devoile-la-recette-gagnante-de-luis-enrique','PSG : Fernando Hierro dévoile la recette gagnante de Luis Enrique','2026-12-23T19:10:59');
 COMMIT;
