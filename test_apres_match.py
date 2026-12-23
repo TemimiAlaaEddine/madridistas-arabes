@@ -184,7 +184,7 @@ finally:
 print("OK analyse en plusieurs brouillons")
 
 # chaque tweet de l'analyse a son visuel : photo relue en grand, sinon photo principale, sinon graphique ; jamais deux fois la même (22 déc.)
-_vrais = (a.BASE, a.appeler_claude)
+_vrais = (a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image)
 try:
     with tempfile.TemporaryDirectory() as _tmp:
         a.BASE = Path(_tmp)
@@ -196,23 +196,34 @@ try:
         (_d / "graphiques/comparaison.png").write_bytes(b"png")
         _entete = "######## Photos du match : planches ; numéros du Real : Arda Güler 15, Yan Diomande 25\nJoueurs mis en avant"
         _fichier = "# ع\n---\nأ\n[photo: matchs/x/photos/club-1.jpg]\n---\nب\n---\nج\n---\nد\n---\nه\n\n## المصادر\n- x\n"
-        _lus = []
+        _lus, _lectures = [], []
+        a.legendes_de_presse = lambda m: _lectures.append(m) or []
         def _yeux(prompt, *_, **__):
             if "planches" in prompt:
                 return "36 | Arda Güler\n13 | Yan Diomande\n99 | Yan Diomande\n"
             _lus.append(prompt)
             return "OUI | 25" if "13.jpg" in prompt and "numéro 25" in prompt else "NON | 5"
         a.appeler_claude = _yeux
-        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete))]
+        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
         assert _v == [["matchs/x/photos/club-1.jpg"], ["matchs/x/photos/13.jpg"], ["matchs/x/photos/01.jpg"],
                       ["matchs/x/graphiques/comparaison.png"], []], _v
         assert "36.jpg" in _lus[0] and "numéro 15" in _lus[0], "maillot refusé en grand : photo suivante"
+        assert _lectures == [celta], "presse lue une seule fois"
+        # aucun numéro lisible : photo de presse légendée, refusée si l'image ne convient pas ou ne se télécharge pas
+        a.legendes_de_presse = lambda m: [("Vinicius en Riazor", "https://x/1.jpg"), ("Montage", "https://x/2.jpg"), ("Perdue", "https://x/3.jpg")]
+        a.galerie.telecharger_image = lambda url, f: "3.jpg" not in url and bool(f.write_bytes(url.encode()))
+        _choix = iter(["P2\nP1", "P3\nP99", "0", "P1"])
+        a.appeler_claude = lambda prompt, *_, **__: (next(_choix) if "planches" in prompt
+                                                     else "OUI | joueur" if "Vinicius en Riazor" in prompt else "NON | montage")
+        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
+        assert _v == [["matchs/x/photos/club-1.jpg"], ["matchs/x/photos/presse-01.jpg"], ["matchs/x/photos/01.jpg"],
+                      ["matchs/x/graphiques/comparaison.png"], []], _v
         (_d / "photos/club-1.jpg").write_bytes(b"photos/01")  # la photo principale est déjà prise sous un autre nom
         def _panne(*_, **__):
             raise a.ErreurClaude("quota")
         a.appeler_claude = _panne
-        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete))]
+        _v = [i for _, i in a.tweets_du_fichier(a.completer_visuels(_fichier, _d, _entete, celta))]
         assert _v[1:3] == [["matchs/x/graphiques/comparaison.png"], []], _v
 finally:
-    a.BASE, a.appeler_claude = _vrais
+    a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image = _vrais
 print("OK visuel pour chaque tweet")

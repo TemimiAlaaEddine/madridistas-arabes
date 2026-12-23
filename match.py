@@ -216,7 +216,7 @@ def presse(con, debut):
     """(conférences d'avant-match, articles d'après-match) de la base, hors mercato, les plus longs d'abord : les conférences des
     48 h avant le coup d'envoi, des deux entraîneurs ; tout ce qui est paru de 1 h 45 à 24 h après."""
     def lire(de, a, filtre):
-        return con.execute("SELECT date, journal, auteur, titre_original, texte FROM articles WHERE date >= ? AND date < ? "
+        return con.execute("SELECT date, journal, auteur, titre_original, texte, lien FROM articles WHERE date >= ? AND date < ? "
                            f"AND section != 'mercato' AND {filtre} ORDER BY length(texte) DESC",
                            [(debut + timedelta(hours=h)).isoformat() for h in (de, a)]).fetchall()
     return lire(-48, 0, "mode = 'conference'"), lire(1.75, 24, "1")
@@ -241,7 +241,7 @@ def partie_presse(date):
                             ("Presse d'après-match : ce que l'entraîneur et les joueurs disent de leur match explique ou contredit "
                              "les chiffres, à confronter à la lecture du match, dans l'analyse comme dans les tweets joueurs", apres)):
         print(f"\n######## {titre} ({len(articles)} articles de la base)")
-        for quand, journal, auteur, titre_original, texte in articles:
+        for quand, journal, auteur, titre_original, texte, _ in articles:
             print(f"\n[{quand[:16]} UTC, {journal}{', ' + auteur if auteur else ''}] {titre_original}\n{texte}")
 
 

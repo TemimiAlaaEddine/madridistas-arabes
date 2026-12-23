@@ -8,15 +8,17 @@ Le robots.txt de realmadrid.com autorise les pages et les images. Les photos n'o
 numéro de maillot (numéros affichés par match.py), jamais à son visage. Les photos des matchs de plus de 7 jours sont effacées
 à chaque passage de match.py (nettoyer).
 """
+import html
 import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date as Date
 from io import BytesIO
 from pathlib import Path
 
-from commun import curl
+from commun import curl, lire_page
 
 SITE = "https://www.realmadrid.com"
 CRONICAS = SITE + "/es-ES/noticias/futbol/primer-equipo/cronicas"
@@ -148,6 +150,31 @@ def google_images(nom, dossier, periode="w", n=24):
             ImageDraw.Draw(planche).text((x + 6, y + 4), str(k + 1), fill="yellow", font=police, stroke_width=3, stroke_fill="black")
         planche.save(sortie / "planche-google.jpg", "JPEG", quality=85)
     return trouves
+
+
+def legendes(page):
+    """[(légende, adresse de l'image la plus large)] des photos légendées d'une page d'article."""
+    out = []
+    for fig in re.findall(r"<figure\b.*?</figure>", page, re.S):
+        cap = re.search(r"<figcaption\b.*?</figcaption>", fig, re.S)
+        texte = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", cap[0])).split()) if cap else ""
+        tailles = [(int(l), u) for u, l in re.findall(r"(https://[^\s\"']+)\s+(\d+)w", fig)]
+        src = re.search(r"<img\b[^>]*?\ssrc=[\"'](https://[^\"']+)", fig, re.S)
+        url = max(tailles)[1] if tailles else src and src[1]
+        if texte and url:
+            out.append((texte[:300], html.unescape(url)))
+    return out
+
+
+def photos_de_presse(liens):
+    """Photos légendées de ces articles, sans légende en double ; une page illisible est passée."""
+    def une(lien):
+        try:
+            return legendes(lire_page(lien))
+        except (OSError, ValueError, LookupError):
+            return []
+    with ThreadPoolExecutor(5) as ex:
+        return list({texte: (texte, url) for page in ex.map(une, liens) for texte, url in page}.values())
 
 
 def telecharger_image(url, fichier):

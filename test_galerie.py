@@ -55,3 +55,10 @@ with tempfile.TemporaryDirectory() as _d:
     assert (Path(_d) / "planche-google.jpg").exists()
 _match.bright_data = _vrai_bd
 print("OK google")
+
+# photos de presse : légende et plus grande image ; figure sans légende écartée
+assert galerie.legendes('<figure><img src="https://x/s.jpg?a=1&amp;w=375" srcSet="https://x/s.jpg?a=1&amp;w=375 375w,https://x/s.jpg?a=1&amp;w=1200 1200w"/>'
+                        '<figcaption><span>Vinicius,</span> en Riazor. <b>EFE</b></figcaption></figure><figure><img src="https://x/pub.jpg"></figure>'
+                        '<figure><img alt="" src="https://x/c.jpg"><figcaption>Courtois</figcaption></figure>') == [
+    ("Vinicius, en Riazor. EFE", "https://x/s.jpg?a=1&w=1200"), ("Courtois", "https://x/c.jpg")]
+print("OK légendes de presse")

@@ -164,8 +164,8 @@ print("OK quota Bright Data")
 import sqlite3
 from datetime import datetime as _dt
 _con = sqlite3.connect(":memory:")
-_con.execute("CREATE TABLE articles (date, journal, auteur, titre_original, texte, section, mode)")
-_con.executemany("INSERT INTO articles VALUES (?, 'AS', '', ?, 'x', ?, ?)", [
+_con.execute("CREATE TABLE articles (date, journal, auteur, titre_original, texte, section, mode, lien)")
+_con.executemany("INSERT INTO articles VALUES (?, 'AS', '', ?, 'x', ?, ?, 'https://x')", [
     ("2026-12-11T19:00:00", "trop vieille", "actus", "conference"), ("2026-12-12T09:18:59", "avant", "actus", "conference"),
     ("2026-12-12T10:00:00", "avant, pas une conférence", "actus", "info"), ("2026-12-13T21:00:00", "pendant", "actus", "info"),
     ("2026-12-13T22:42:46", "après", "actus", "conference"), ("2026-12-13T23:00:00", "rumeur", "mercato", "info"),
