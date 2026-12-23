@@ -547,6 +547,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T20','sonnet',5,99795,13114);
 INSERT INTO "appels_claude" VALUES('2026-12-23T20','haiku',2,23824,1358);
 INSERT INTO "appels_claude" VALUES('2026-12-23T21','sonnet',4,92876,920);
 INSERT INTO "appels_claude" VALUES('2026-12-23T22','sonnet',4,60854,1057);
+INSERT INTO "appels_claude" VALUES('2026-12-23T23','sonnet',3,37034,6248);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -632,7 +633,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',18,36,34834,116694,2
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',46,92,623323,600275,144808,3.9116963);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',25,100,217511,75011,15887,2.51308099999999964e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,19037,37991,99,0.1549017);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',1,4,7141,6445,489,0.0313921);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',2,4,2627,22453,5906,1.49142700000000016e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23045,6 +23047,7 @@ INSERT INTO "divers" VALUES('2026-12-20','buffer:6b285e7d1ade8fa540cd10bb');
 INSERT INTO "divers" VALUES('2026-12-21','buffer:6b29afdc0c4260396de156d7');
 INSERT INTO "divers" VALUES('2026-12-22','buffer:6b2b0147e4cc67a486c8b63b');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
+INSERT INTO "echecs" VALUES('Divers du jour',1,'2026-12-23T23:01:38','Divers du jour inutilisable (34 sujets) ',0);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
@@ -25099,6 +25102,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b2c28bb0af4bcbb625cafcb','https://twitter.
 INSERT INTO "liens_x" VALUES('12926096','https://x.com/ElMadridistAlaa/status/2135828052387172863','2026-12-23T20:01:04.441Z');
 INSERT INTO "liens_x" VALUES('12926979','https://x.com/ElMadridistAlaa/status/2135839116336230866','2026-12-23T20:45:02.287Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2c50482880381f191bb9bf','https://twitter.com/ElMadridistAlaa/status/2135870771259961394','2026-12-23T22:50:50');
+INSERT INTO "liens_x" VALUES('buffer:6b2c52b4a67e7d5caa575698','https://twitter.com/ElMadridistAlaa/status/2135873371925569767','2026-12-23T23:01:10');
+INSERT INTO "liens_x" VALUES('buffer:6b2c52d92880381f191cc18f','https://twitter.com/ElMadridistAlaa/status/2135873528524050733','2026-12-23T23:01:47');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -61500,6 +61505,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:56',0.03,1798077600,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:00:59',0.03,1798077600,0.12,1798293600,4.09237999999999962e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:20:39',0.03,1798077600,0.12,1798293600,0.0258439);
 INSERT INTO "quota_claude" VALUES('2026-12-23T22:50:47',0.03,1798077600,0.12,1798293600,0.0313921);
+INSERT INTO "quota_claude" VALUES('2026-12-23T23:01:08',0.03,1798077600,0.12,1798293600,0.0563718);
+INSERT INTO "quota_claude" VALUES('2026-12-23T23:01:38',0.03,1798077600,0.12,1798293600,0.0927709);
+INSERT INTO "quota_claude" VALUES('2026-12-23T23:01:44',0.04,1798077600,0.12,1798293600,1.82453000000000024e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61598,6 +61606,7 @@ INSERT INTO "resumes" VALUES('2026-12-19','buffer:6b270cc8cdca2b4c2a44813a');
 INSERT INTO "resumes" VALUES('2026-12-20','buffer:6b285e5c1ade8fa540ccfcc8');
 INSERT INTO "resumes" VALUES('2026-12-21','buffer:6b29afcc14f5e292b14fa44b');
 INSERT INTO "resumes" VALUES('2026-12-22','buffer:6b2b01330e2d6912ecb33642');
+INSERT INTO "resumes" VALUES('2026-12-23','buffer:6b2c52b4a67e7d5caa575698');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
 INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
@@ -61686,7 +61695,7 @@ INSERT INTO "unes" VALUES('2026-12-22','marca','[{"es": "EL REGRESO DE BELLINGHA
 INSERT INTO "unes" VALUES('2026-12-22','as','[{"es": "EL FUTBOLISTA TOTAL. Diomande reafirma en Riazor su condición de jugador completo en ataque y defensa", "ar": "اللاعب الشامل. يان ديوماندي يؤكد في ملعب ريازور أنه لاعب متكامل في الهجوم والدفاع", "fr": "LE FOOTBALLEUR TOTAL. Diomande confirme au Riazor son statut de joueur complet en attaque comme en défense", "en": "THE TOTAL FOOTBALLER. Diomande reaffirms at Riazor that he is a complete player in attack and defence"}]','buffer:6b29afe414f5e292b14fae38','122125428117544862');
 INSERT INTO "unes" VALUES('2026-12-23','marca','[{"es": "Fernando Hierro: “Mou intentará priorizar siempre el colectivo”", "ar": "فرناندو هييرو: «مورينيو سيحاول دائمًا إعطاء الأولوية للمجموعة»", "fr": "Fernando Hierro : « Mourinho essaiera toujours de donner la priorité au collectif »", "en": "Fernando Hierro: “Mourinho will always try to put the team first”"}, {"es": "Jacobo Ortega: “Salí al Vélodrome y me pensé que estaba en el FIFA”. El canterano más caro sin debutar con el Real Madrid cuenta su salto al Estrasburgo", "ar": "خاكوبو أورتيغا: «خرجت إلى ملعب فيلودروم وظننت أنني داخل لعبة فيفا». أغلى خريج من أكاديمية ريال مدريد لم يسبق له الظهور مع الفريق الأول يروي انتقاله إلى ستراسبورغ", "fr": "Jacobo Ortega : « Je suis entré au Vélodrome et je me suis cru dans FIFA ». Le joueur formé au Real Madrid le plus cher à n''avoir jamais débuté avec le club raconte son passage à Strasbourg", "en": "Jacobo Ortega: “I walked out at the Vélodrome and thought I was in FIFA”. The most expensive Real Madrid academy product never to have debuted for the club talks about his move to Strasbourg"}]','buffer:6b2afa24a7f3c1758598ef7b','122125748943544862');
 INSERT INTO "unes" VALUES('2026-12-23','as','[{"es": "“NO LOGRARÁN HUNDIRME”. Vinicius: “Los que se reían de mí me han dado fuerzas para llegar hasta aquí”", "ar": "«لن يتمكنوا من إغراقي». فينيسيوس: «الذين كانوا يسخرون مني منحوني القوة للوصول إلى هنا»", "fr": "« Ils ne réussiront pas à me faire couler ». Vinicius : « Ceux qui se moquaient de moi m''ont donné la force d''arriver jusqu''ici »", "en": "“They won''t manage to sink me”. Vinicius: “Those who laughed at me have given me the strength to get this far”"}, {"es": "OTRO VIAJE EN BALDE. El Madrid llega al ecuador con siete derrotas en diez duelos a domicilio", "ar": "رحلة أخرى بلا جدوى. ريال مدريد لكرة السلة يبلغ منتصف مشوار الدوري الأوروبي بسبع هزائم في عشر مباريات خارج أرضه", "fr": "Encore un voyage pour rien. Le Real Madrid de basket arrive à mi-parcours de l''Euroligue avec sept défaites en dix matchs à l''extérieur", "en": "Another wasted trip. Real Madrid''s basketball team reaches the EuroLeague halfway point with seven defeats in ten away games"}]','buffer:6b2afecbe4cc67a486c78799','122125751319544862');
-INSERT INTO "unes" VALUES('2026-12-24','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-24','marca','[{"es": "Los guardaespaldas de Mourinho. El luso se inventa un muro defensivo", "ar": "حرّاس مورينيو الشخصيون. البرتغالي يبتكر جدارًا دفاعيًا", "fr": "Les gardes du corps de Mourinho. Le Portugais invente un mur défensif", "en": "Mourinho''s bodyguards. The Portuguese coach devises a defensive wall"}]','buffer:6b2c52d92880381f191cc18f','122126103477544862');
 INSERT INTO "unes" VALUES('2026-12-24','as','[{"es": "''Vamos a luchar por todo''. Florentino Pérez, capitanes y técnicos felicitan la Navidad a los madridistas", "ar": "«سنقاتل من أجل كل شيء». فلورنتينو بيريز وقادة الفرق والمدربون يهنئون جماهير ريال مدريد بعيد الميلاد", "fr": "« Nous allons nous battre pour tout ». Florentino Pérez, les capitaines et les entraîneurs souhaitent un joyeux Noël aux madridistes", "en": "''We''re going to fight for everything''. Florentino Pérez, captains and coaches wish Madridistas a Merry Christmas"}]','buffer:6b2c50482880381f191bb9bf','122126101953544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
