@@ -2402,10 +2402,22 @@
   "journal": null,
   "debut": "2026-12-23T21:21:18",
   "directs": [],
-  "vus": [],
+  "vus": [
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#3a8ce23330",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#f61fa32914",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#e753bcbb8d",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#2642bcc847",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#17e3ea21fc",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#ba08a450da",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#a8de6f079b",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#6d4084f8f5",
+   "https://as.com/futbol/vamos-a-luchar-por-todo-f202612-n/#9620ec8bf2"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2026-12-23T22:51:27"
  }
 ]
