@@ -8,7 +8,7 @@
 | Fichier | Rôle |
 |---|---|
 | `generer_site.py` | Passage complet : collecte, tri et rédaction par Claude, base, photos, pages HTML |
-| `couvertures.py` | Couvertures 1200×630 de chaque article (rendues par Edge) |
+| `couvertures.py` | Couverture 1200×630 (rendue par Edge) d'un article sans photo utilisable, faite à la demande au moment de l'envoi |
 | `threads.py` | Threads X (Typefully ; Buffer pour les tweets seuls publiés tout de suite) et publications sur la Page Facebook |
 | `commun.py` | Fonctions partagées : flux RSS, appel à Claude, base, nom du site, rubriques, pays |
 | `connaissance.py`, `whoscored.py` | Outils de la commande /script |
