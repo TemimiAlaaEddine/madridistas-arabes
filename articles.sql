@@ -539,7 +539,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T16','sonnet',18,320159,13875);
 INSERT INTO "appels_claude" VALUES('2026-12-23T16','haiku',3,35159,1935);
 INSERT INTO "appels_claude" VALUES('2026-12-23T17','sonnet',15,170643,18570);
 INSERT INTO "appels_claude" VALUES('2026-12-23T17','haiku',2,23442,1290);
-INSERT INTO "appels_claude" VALUES('2026-12-23T18','sonnet',4,90627,5182);
+INSERT INTO "appels_claude" VALUES('2026-12-23T18','sonnet',6,120088,5658);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -620,8 +620,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',63,126,698832,290167,14855,1.37935320000000016e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',16,32,33518,96136,1650,4.04459800000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',64,128,711071,295825,15109,1.4057531);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',17,34,34176,107038,1872,0.4503576);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',39,78,526464,499489,124844,3.29919839999999942e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',20,80,173000,60798,12671,2.02330999999999969e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',10,20,18379,34383,90,1.40309900000000015e-01);
@@ -22954,6 +22954,7 @@ INSERT INTO "decisions" VALUES(3068,'2026-12-23T17:05:53','WEEK_MODE','https://e
 INSERT INTO "decisions" VALUES(3069,'2026-12-23T18:01:24','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-recibe-217-faltas-hacen-madrid-en-champions-tantas-como-vinicius-diomande-juntos_348457_102.html','Defensa Central','Bellingham recibe el 21,7% de las faltas que le hacen al Madrid en Champions: tantas como Vinicius y Diomandé juntos','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3070,'2026-12-23T18:01:24','WEEK_MODE','https://defensacentral.com/actualidad/nico-paz-jacobo-ramon-se-revalorizan-ya-valen-125-millones-estan-entre-seis-mas-valiosos-italia-transfermarkt_348454_102.html','Defensa Central','Nico Paz y Jacobo Ramón se revalorizan y ya valen 125 millones: están entre los seis más valiosos de Italia para Transfermarkt','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3071,'2026-12-23T18:05:45','WEEK_MODE','https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds','L''Equipe','Série « Les esthètes oubliés » (3/5) : Bernd Schuster, « l''Ange blond » qui avait un caractère noir','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : بورتريه تاريخي عن شوستر، ليس خبرًا عن ريال مدريد، والنادي مذكور فيه عرضًا','garde',2,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3072,'2026-12-23T18:10:51','WEEK_MODE','https://www.lagalerna.com/blanca-navidad-4/','La Galerna','Blanca Navidad','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 1/10 (seuil 4)','garde',1,'nostalgie madridiste','00100',0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61298,6 +61299,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T18:01:24',0.07,1798059600,0.11,179
 INSERT INTO "quota_claude" VALUES('2026-12-23T18:01:50',0.07,1798059600,0.11,1798293600,0.1018657);
 INSERT INTO "quota_claude" VALUES('2026-12-23T18:05:45',0.08,1798059600,0.11,1798293600,2.77199000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-23T18:05:50',0.08,1798059600,0.11,1798293600,5.62677000000000038e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-23T18:10:48',0.08,1798059600,0.11,1798293600,0.0263999);
+INSERT INTO "quota_claude" VALUES('2026-12-23T18:10:51',0.08,1798059600,0.11,1798293600,0.0458978);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66755,4 +66758,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-23/vinicius
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-recibe-217-faltas-hacen-madrid-en-champions-tantas-como-vinicius-diomande-juntos_348457_102.html','Bellingham recibe el 21,7% de las faltas que le hacen al Madrid en Champions: tantas como Vinicius y Diomandé juntos','2026-12-23T18:01:50');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/nico-paz-jacobo-ramon-se-revalorizan-ya-valen-125-millones-estan-entre-seis-mas-valiosos-italia-transfermarkt_348454_102.html','Nico Paz y Jacobo Ramón se revalorizan y ya valen 125 millones: están entre los seis más valiosos de Italia para Transfermarkt','2026-12-23T18:01:50');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds','Série « Les esthètes oubliés » (3/5) : Bernd Schuster, « l''Ange blond » qui avait un caractère noir','2026-12-23T18:05:50');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/blanca-navidad-4/','Blanca Navidad','2026-12-23T18:10:51');
 COMMIT;
