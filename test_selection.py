@@ -319,6 +319,7 @@ _n = {"importance": 1, "originalite": 1, "interet": 2, "urgence": 0}
 s.CONFIG["seuil_opinion"] = 4
 assert s.decider("opinion", _n, 3, cal.SEMAINE, score=7)[0] == "PUBLISH", "un 7/10 passe même avec originalité 1"
 assert s.decider("opinion", _n, 3, cal.SEMAINE, score=3)[0] == "IGNORE"
+assert [s.decider("opinion", None, 3, cal.SEMAINE, score=x)[0] for x in (1, 5, None)] == ["IGNORE", "PUBLISH", "REVIEW"], "notes du tri absentes : la note sur le texte décide (La Galerna, 23 déc.)"
 assert s.decider("opinion", _n, 3, cal.SEMAINE)[0] == "PUBLISH", "sans grille : l'ancienne règle"
 assert s.decider("opinion", _n, 3, cal.LIVE, score=9)[0] == "IGNORE", "jamais pendant le match"
 _cd = sqlite3.connect(":memory:")

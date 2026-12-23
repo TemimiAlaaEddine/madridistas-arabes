@@ -41,19 +41,20 @@ def decider(type_, notes, fiab, phase, confirme=True, score=None):
         return "PUBLISH", "site du club"
     if type_ == "conference":  # chaque déclaration part (choix du 28 nov.), l'anti-doublon écarte les répétitions
         return "PUBLISH", "conférence"
-    if notes is None:
-        return "REVIEW", "notes du tri absentes ou invalides"
-    imp, ori, inte, urg = (notes[k] for k in NOTES)
     if type_ == "opinion" and phase == LIVE:  # aucune opinion pendant le match (3 déc.) : souvent sur la 1re mi-temps, écartée
         return "IGNORE", "opinion pendant le match"
-    if phase == LIVE:  # pendant le match : seulement ce qui ne peut pas attendre
-        return ("PUBLISH", "urgent pendant le match") if urg >= 2 or imp == 3 else ("IGNORE", "attend la fin du match")
     if type_ == "opinion":
         if fiab == 4:
             return "IGNORE", "opinion de seconde main"
         seuil = CONFIG.get("seuil_opinion")
         if score is not None and seuil is not None:  # 5 déc. : la note de la grille décide (l'ancienne règle écartait des 7/10)
             return ("PUBLISH", f"opinion notée {score}/10") if score >= seuil else ("IGNORE", f"opinion notée {score}/10 (seuil {seuil})")
+    if notes is None:
+        return "REVIEW", "notes du tri absentes ou invalides"
+    imp, ori, inte, urg = (notes[k] for k in NOTES)
+    if phase == LIVE:  # pendant le match : seulement ce qui ne peut pas attendre
+        return ("PUBLISH", "urgent pendant le match") if urg >= 2 or imp == 3 else ("IGNORE", "attend la fin du match")
+    if type_ == "opinion":
         # 3 déc. : plus d'opinions en semaine et après le match (le plafond du mode limite), moins avant le match
         if (ori >= 2 and inte >= 2) or (phase != PRE and min(ori, inte) >= 1 and ori + inte >= 3):
             return "PUBLISH", f"opinion originale (originalité {ori}, intérêt {inte})"
