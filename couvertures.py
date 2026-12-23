@@ -8,8 +8,6 @@ import subprocess
 import time
 import urllib.parse
 
-from PIL import Image
-
 from commun import BASE, GABARITS, NOM_SITE, PAYS, SECTIONS, e
 
 # ---------- couvertures ----------
@@ -138,11 +136,6 @@ def trouver_edge():
 EDGE = trouver_edge()
 
 
-def vignette(nom):
-    """Version légère d'une couverture pour les cartes : WebP 720 px, ~17 Ko au lieu de ~85 Ko pour le PNG."""
-    return nom.removesuffix(".png") + "-v.webp"
-
-
 def capture(html, png, largeur, hauteur, travail):
     """Page HTML -> PNG par Edge sans fenêtre (couvertures, graphiques d'après-match) ; True si l'image est faite.
     Le fichier HTML et le profil Edge vont dans `travail`. TimeoutExpired si Edge ne rend pas la main en 90 s."""
@@ -163,7 +156,7 @@ def capture(html, png, largeur, hauteur, travail):
 
 
 def generer_couvertures(arts, dossier, menage=True):
-    """Rend chaque couverture en PNG avec Edge sans fenêtre (+ sa vignette) ; refaite seulement si son contenu change.
+    """Rend chaque couverture en PNG avec Edge sans fenêtre ; refaite seulement si son contenu change.
     menage : supprime les couvertures des articles absents de `arts` (False pour en ajouter une seule, ex. Typefully)."""
     if not EDGE:
         return {}
@@ -181,11 +174,8 @@ def generer_couvertures(arts, dossier, menage=True):
                 print(f"  ! couverture de l'article {a['id']} : Edge trop lent, réessayé au prochain passage")
         if (sortie / nom).exists():
             noms[a["id"]] = nom
-            if not (sortie / vignette(nom)).exists():
-                with Image.open(sortie / nom) as im:
-                    im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS).save(sortie / vignette(nom), "WEBP", quality=80, method=6)
-    gardes = set(noms.values()) | {vignette(n) for n in noms.values()}
-    for ancienne in (sortie.glob("a-*") if menage else []):  # couvertures et vignettes d'articles supprimés ou modifiés
+    gardes = set(noms.values())
+    for ancienne in (sortie.glob("a-*") if menage else []):  # couvertures d'articles supprimés ou modifiés
         if ancienne.name not in gardes:
             ancienne.unlink()
     shutil.rmtree(sources / "profil", ignore_errors=True)  # profil Edge jetable (~18 Mo)

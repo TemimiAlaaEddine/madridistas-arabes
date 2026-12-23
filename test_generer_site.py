@@ -1593,7 +1593,7 @@ with tempfile.TemporaryDirectory() as d:
     con.close()
 print("OK nom arabe de l'auteur du flux")
 
-# vignettes des cartes : WebP 720 px créé à côté du PNG, anciennes couvertures et vignettes supprimées
+# couverture déjà rendue gardée, sans vignette ; anciennes couvertures supprimées
 import hashlib
 from PIL import Image
 with tempfile.TemporaryDirectory() as d:
@@ -1611,10 +1611,8 @@ with tempfile.TemporaryDirectory() as d:
         assert couvertures.generer_couvertures([a], site) == {1: nom}
     finally:
         couvertures.EDGE = None
-    with Image.open(site / "couvertures" / couvertures.vignette(nom)) as v:
-        assert v.format == "WEBP" and v.size == (720, 378)
-    assert sorted(f.name for f in (site / "couvertures").iterdir()) == sorted([nom, couvertures.vignette(nom)])
-print("OK vignettes")
+    assert [f.name for f in (site / "couvertures").iterdir()] == [nom]
+print("OK ménage des couvertures")
 
 # intertitres de la page source : gardés seulement devant un paragraphe (ils nomment souvent le joueur dont on parle)
 long_p = "Llegó del FC Tokyo con 18 años y encadenó cesiones cada verano hasta su venta a la Real Sociedad."
