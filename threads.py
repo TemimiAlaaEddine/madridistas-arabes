@@ -597,7 +597,8 @@ nos propres tweets, liste plus bas.
 Un seul tweet long en arabe (X Premium) :
 - Début : « 📎 على هامش اليوم | » suivi de la date en arabe (ex. 17 نوفمبر), puis une ligne vide.
 - Puis une ligne par nouvelle, séparées par une ligne vide : « ▪️ » puis le fait en une phrase courte, et la source entre parenthèses
-  en fin de ligne : (ماركا). {nationalite} Toutes les nouvelles de la liste, un même fait une seule fois.
+  en fin de ligne : (ماركا). {nationalite} Un même fait une seule fois. Toutes les nouvelles de la liste jusqu'à 20 lignes ; au-delà, garde les 20
+  qui intéressent le plus un supporter, en variant les sujets et les médias.
 - Sans source, même si le tweet de la liste en donne une : une déclaration, et un fait public que tout supporter peut vérifier sans ce
   média (score, classement, calendrier, buteurs, cartons et suspensions qui en découlent, minutes, remplacements, compositions).
   La source reste pour ce qu'un média a révélé, calculé ou jugé (blessure, rumeur, coulisse, statistique avancée, avis) et en cas de doute.
@@ -687,7 +688,7 @@ def divers_du_jour(con, utc=None):
     def blocs(de, a):
         return [f"- {'[avant le match] ' if quand < coup else ''}{tw}" for tw, quand in con.execute(
             "SELECT tweet, envoye FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ? ORDER BY envoye", (de, a)).fetchall()]
-    return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 20), blocs)
+    return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 25), blocs)  # 20 demandées, marge si Claude compte mal
 
 
 UNES = (("marca", "Marca", "ماركا"), ("as", "AS", "آس"))  # code kiosko.net, nom, nom arabe
