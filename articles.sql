@@ -525,7 +525,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-23T08','sonnet',13,249755,27877);
 INSERT INTO "appels_claude" VALUES('2026-12-23T08','haiku',3,35326,1688);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','sonnet',9,148445,4030);
 INSERT INTO "appels_claude" VALUES('2026-12-23T09','haiku',2,23424,1393);
-INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',4,70834,2877);
+INSERT INTO "appels_claude" VALUES('2026-12-23T10','sonnet',5,86233,2907);
 INSERT INTO "appels_claude" VALUES('2026-12-23T10','haiku',1,11706,539);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -607,7 +607,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.meme_nouvelle',8,16,11
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.unes_du_jour',2,8,15692,11550,1607,0.0638552);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','threads.regroupement',2,4,2627,16141,3457,9.94047000000000124e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-22','opinions',1,2,658,8137,273,0.0353478);
-INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',25,50,245523,118981,6034,0.5609163);
+INSERT INTO "appels_prompts" VALUES('2026-12-23','tri',26,52,257714,122187,6064,0.5752634);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','opinions',8,16,17804,28934,549,1.23038399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','redaction',16,32,208213,191578,52204,1.30923729999999971e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.photo_convient',9,36,77084,28511,5493,9.22314000000000119e-03);
@@ -22660,6 +22660,7 @@ INSERT INTO "decisions" VALUES(3010,'2026-12-23T10:05:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3011,'2026-12-23T10:11:02','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/idolo-do-manchester-united-pede-saida-de-bruno-fernandes-para-real-madrid-ou-barcelona-nao-e-um-lider.ghtml','ge.globo','Ídolo do United pede saída de Bruno Fernandes para Real Madrid ou Barcelona: "Não é um líder"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3012,'2026-12-23T10:20:49','WEEK_MODE','https://fr.hespress.com/501580-forbes-middle-east-trois-footballeurs-marocains-dans-le-classement-des-30-personnalites-les-plus-remarquables.html','Hespress','Forbes Middle East : trois footballeurs marocains dans le classement des 30 personnalités les plus remarquables','info',0,2,2,0,1,3,'PUBLISH','information (importance 0, intérêt 2)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3013,'2026-12-23T10:20:49','WEEK_MODE','https://www.relevo.com/futbol/real-madrid-cf/endrick-madrid-mercado-enero.html','Relevo','Endrick busca una salida a su falta de oportunidades',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3014,'2026-12-23T10:25:39','WEEK_MODE','https://trivela.com.br/sem-categoria/vasco-3-zagueiros-perfil-pedro-emanuel/','Trivela','Vasco: 3 zagueiros para 2027 no perfil que Pedro Emanuel quer além de Nino',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -60469,6 +60470,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-23T10:11:02',0.05,1798023000,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-23T10:11:06',0.05,1798023000,0.1,1798293600,9.22910000000000093e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-23T10:20:49',0.05,1798023000,0.1,1798293600,0.0175111);
 INSERT INTO "quota_claude" VALUES('2026-12-23T10:21:04',0.05,1798023000,0.1,1798293600,0.0692137);
+INSERT INTO "quota_claude" VALUES('2026-12-23T10:25:39',0.06,1798023000,0.1,1798293600,0.0143471);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65861,4 +65863,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a481987783029247129-bayer-
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/23/idolo-do-manchester-united-pede-saida-de-bruno-fernandes-para-real-madrid-ou-barcelona-nao-e-um-lider.ghtml','Ídolo do United pede saída de Bruno Fernandes para Real Madrid ou Barcelona: "Não é um líder"','2026-12-23T10:11:02');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/real-madrid-cf/endrick-madrid-mercado-enero.html','Endrick busca una salida a su falta de oportunidades','2026-12-23T10:20:49');
 INSERT INTO "vus" VALUES('https://fr.hespress.com/501580-forbes-middle-east-trois-footballeurs-marocains-dans-le-classement-des-30-personnalites-les-plus-remarquables.html','Forbes Middle East : trois footballeurs marocains dans le classement des 30 personnalités les plus remarquables','2026-12-23T10:21:04');
+INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/vasco-3-zagueiros-perfil-pedro-emanuel/','Vasco: 3 zagueiros para 2027 no perfil que Pedro Emanuel quer além de Nino','2026-12-23T10:25:39');
 COMMIT;
