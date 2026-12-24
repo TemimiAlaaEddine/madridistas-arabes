@@ -1,6 +1,6 @@
 ---
 name: joueur
-description: Tweet sur un joueur du Real Madrid, à la demande, sur sa saison (par défaut), sur un match précis ou sur ses derniers matchs, au format des tweets joueurs de /match (« ⭐ أداء | », ton de supporter fanatique), posté dans le fil du match sur GitHub. À utiliser pour « /joueur Güler », « /joueur Bellingham Barça », « un tweet sur Vinícius contre le Celta », « tweet sur la forme de Mbappé ».
+description: Tweet sur un joueur du Real Madrid, à la demande, sur sa saison (par défaut), sur un match précis ou sur ses derniers matchs, au format des tweets joueurs de /match (« ⭐ [nom]: … », ton de supporter fanatique), posté dans le fil du match sur GitHub. À utiliser pour « /joueur Güler », « /joueur Bellingham Barça », « un tweet sur Vinícius contre le Celta », « tweet sur la forme de Mbappé ».
 ---
 
 # Tweet joueur à la demande

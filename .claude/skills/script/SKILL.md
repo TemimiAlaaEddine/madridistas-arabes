@@ -51,6 +51,7 @@ Règles communes :
 - Images : seulement des visuels libres de droits (schémas tactiques dessinés soi-même, photos de Wikimedia Commons). Jamais d'images de match ni de photos d'agence.
 
 **Tweet long X** (X Premium, choix de l'utilisateur, 2026-11-22)
+- Ligne 1 : notre avis en accroche, sans étiquette ni source.
 - Un seul texte suivi, jamais une suite de tweets collés : des paragraphes courts séparés par une ligne vide, qui s'enchaînent comme un raisonnement, chacun prolongeant le précédent ; un mot de liaison (لكن، في المقابل، لهذا) seulement quand les deux idées s'opposent ou s'enchaînent vraiment, jamais « والأهم » (règle de `REGLES`, 8 déc.), et pas de paragraphe final qui résume. Relis le texte avant de le montrer avec les points « rédaction arabe » de l'étape 3 de `/match` (2026-12-09). Noms des joueurs du Real : graphie de `JOUEURS_AR` dans onze.py (« ديوماندي »). Pas de numérotation, pas de 🧵.
 - Le début (environ 270 caractères, ce qu'on lit avant « Afficher plus ») se suffit : l'accroche et le fait ou le chiffre qui donne envie de lire. Pas de hashtag : article d'opinion (choix de l'utilisateur, 2026-11-22). Vérifie avec `threads.longueur` de threads.py.
 - Pas de bloc de sources à la fin (choix de l'utilisateur, 2026-11-12) : les sources restent en bas du fichier, et le texte cite la sienne là où elle est utile (voir plus haut : rien pour les faits évidents). La dernière ligne est la question aux lecteurs.

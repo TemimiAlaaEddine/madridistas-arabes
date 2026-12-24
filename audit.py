@@ -35,7 +35,7 @@ Vérifie chaque point :
 8. Facebook : pas de lien vers un média quand le post a une image (loi C-18 au Canada).
 
 Règles :
-- Une revue de presse (« 🗞️ », une puce par auteur ou journal) fusionne plusieurs articles, tu n'en reçois qu'un : juge seulement ce
+- Une revue de presse (« 🗞️ آراء مترجمة », une puce par auteur ou journal) fusionne plusieurs articles, tu n'en reçois qu'un : juge seulement ce
   qui vient de celui-là. Ce qui est attribué à un autre auteur ou journal est invérifiable ici, pas inventé : « incertain », gravité faible.
 - Les images de presse jointes aux posts sont une décision assumée par le propriétaire : ne les signale pas.
 - Si une règle de X ou de Meta a pu changer ou si tu n'es pas sûr, écris « incertain » et recommande l'option la plus prudente.

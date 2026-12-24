@@ -60,13 +60,10 @@ def date_csv(v):
 def etiquette(texte):
     """« 🚨 عاجل | ... » -> « 🚨 عاجل » ; les étiquettes à nom (🗣️ مورينيو, 🎙️ مؤتمر ...) sont regroupées."""
     tete = (texte or "").strip().split("\n")[0]
-    if "|" not in tete[:40]:
-        return "(sans étiquette)"
-    tete = tete.split("|")[0].strip()
     for emoji, nom in (("🗣", "🗣️ تصريح"), ("🎙", "🎙️ مؤتمر"), ("⭐", "⭐ أداء")):
         if tete.startswith(emoji):
             return nom
-    return tete
+    return tete.split("|")[0].strip() if "|" in tete[:40] else "(sans étiquette)"
 
 
 def hashtags(texte):

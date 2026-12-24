@@ -11,7 +11,7 @@ Jamais ailleurs : ni dans les articles et threads du passage automatique (`STYLE
 
 ## Distinction visuelle
 
-- Tweet joueur : « ⭐ أداء | » + nom du joueur et accroche.
+- Tweet joueur : « ⭐ [nom du joueur]: [accroche] ».
 - Autre publication fanatique demandée par l'utilisateur : « ⭐ مدريديستا | ».
 - « ⭐ » est réservé à ce module : aucune étiquette journalistique ne l'utilise. Aucun autre émoji que « ⭐ » et les « ▪️ » de liste (l'utilisateur trouve les émojis enfantins, 2026-11-22).
 
@@ -34,13 +34,13 @@ L'enjeu déplace l'humeur d'un cran : un nul au Clásico ou une élimination se 
 
 **4. La voix d'un supporter qui comprend le jeu, pas d'un rapport.** L'émotion et un avis net, qu'on peut contester, d'abord ; puis le moment qui l'a provoqué et les chiffres. Après la liste, une seule idée menée jusqu'au bout : pourquoi le joueur a réussi ou échoué (ce qu'il a compris du match, ce dont il a besoin pour être bon, le rôle que l'entraîneur lui a donné), jamais une deuxième série d'actions. Le dernier mot, souvent adressé au joueur, découle de cette idée. Des mots simples, aucune théorie. Une explication que personne n'a confirmée se dit comme une lecture (« أظن »). « نحن », « أنا », « يا جود ». Chaque tweet commence et finit à sa manière.
 
-**Forme** : 500 à 1 000 caractères (vérifier avec `threads.longueur`), les ~280 premiers se suffisent ; la longueur vient de l'explication (le moment, le rôle, l'adversaire direct, le choix de l'entraîneur), pas de chiffres en plus. « ⭐ أداء | » + nom du joueur et accroche de 10 mots au plus, ligne vide entre les blocs, puis le nom du joueur en hashtag arabe et #ريال_مدريد.
+**Forme** : 500 à 1 000 caractères (vérifier avec `threads.longueur`), les ~280 premiers se suffisent ; la longueur vient de l'explication (le moment, le rôle, l'adversaire direct, le choix de l'entraîneur), pas de chiffres en plus. « ⭐ [nom du joueur]: [accroche] » de 10 mots au plus, ligne vide entre les blocs, puis le nom du joueur en hashtag arabe et #ريال_مدريد.
 
 **Sans résultat** (/joueur en mode saison ou forme) : la tendance du joueur donne l'humeur.
 
 Deux exemples validés pour le ton (ne pas en reprendre les phrases) :
 
-> ⭐ أداء | إندريك: وجد مكانه بعيدًا عن مركزه
+> ⭐ إندريك: وجد مكانه بعيدًا عن مركزه
 >
 > يتحدث الجميع عن رغبته في الرحيل، وأنا ما زلت أفكر في ما فعله بأفيلا من الجناح. هذا اللاعب أكبر من أن يكون مجرد بديل لمبابي.
 >
@@ -57,7 +57,7 @@ Deux exemples validés pour le ton (ne pas en reprendre les phrases) :
 >
 > #إندريك #ريال_مدريد
 
-> ⭐ أداء | بيلينغهام: أردت أن تفعل كل شيء يا جود
+> ⭐ بيلينغهام: أردت أن تفعل كل شيء يا جود
 >
 > صنع هدفنا الوحيد، ثم تركنا بعشرة لاعبين ونحن نبحث عن التعادل. أنا غاضب، لأن أكثر من حاول الليلة هو نفسه من خذلنا.
 >

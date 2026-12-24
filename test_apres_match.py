@@ -65,8 +65,8 @@ a.appeler_json = lambda *_, **__: ([], "")  # la suite ne teste que le dépôt
 
 
 
-assert a.tweets_du_fichier("# لاعبون\n---\n⭐ أداء | غولر\n[photo: matchs/x/photos/07.jpg]\n---\nب") == \
-    [("⭐ أداء | غولر", ["matchs/x/photos/07.jpg"]), ("ب", [])], "ligne de photo lue comme une image et retirée du texte"
+assert a.tweets_du_fichier("# لاعبون\n---\n⭐ غولر\n[photo: matchs/x/photos/07.jpg]\n---\nب") == \
+    [("⭐ غولر", ["matchs/x/photos/07.jpg"]), ("ب", [])], "ligne de photo lue comme une image et retirée du texte"
 assert a.tweets_du_fichier("# ت\n---\nأطروحة\n---\n🔹 رأي\n\nفقرة 1\n\nفقرة 2\n[graphique: matchs/x/xg.png]\n---\n🔹 رأي 2\n\nب")[1] == \
     ("🔹 رأي\n\nفقرة 1\n\nفقرة 2", ["matchs/x/xg.png"]), "une partie garde son titre et ses lignes vides"
 print("OK photo")
@@ -132,13 +132,13 @@ _claude, _recu = a.appeler_claude, []
 def _redige(prompt, *_, consigne="", **__):
     if consigne:
         _recu.append((prompt, consigne))
-        return [{"joueur": "Arda Güler", "tweet": "⭐ أداء | غولر"}, {"tweet": "hors forme"}, {"joueur": "X", "tweet": "⭐ أداء | x"}], ""
+        return [{"joueur": "Arda Güler", "tweet": "⭐ غولر"}, {"tweet": "hors forme"}, {"joueur": "X", "tweet": "⭐ x"}], ""
     return [], ""  # relecture
 
 
 a.appeler_json = _redige
 _texte = a.rediger_joueurs(celta, "STATS", "J'ai aimé Güler")
-assert a.tweets_du_fichier(_texte) == [("⭐ أداء | غولر", []), ("⭐ أداء | x", [])], _texte
+assert a.tweets_du_fichier(_texte) == [("⭐ غولر", []), ("⭐ x", [])], _texte
 assert "STATS" in _recu[0][0] and "J'ai aimé Güler" in _recu[0][0]
 assert "Module fanatique" in _recu[0][1] and "rédaction arabe" in _recu[0][1], "règles lues à leur source"
 a.appeler_json, a.appeler_claude = _json, _claude
@@ -155,8 +155,8 @@ try:
         (a.BASE / "scripts").mkdir()
         a.lancer_match = lambda m: ("x", "STATS", "######## Photos du match\nJoueurs mis en avant")
         a.choisir_visuels = lambda texte, *_: texte
-        a.rediger_analyse = lambda m, d, o=None: ("# ع\n---\n🧠 قراءة | أ\n[graphique: matchs/x/xg.png]\n---\n"
-                                                                            "🧠 قراءة | ب\n[photo: matchs/x/photos/club-1.jpg]\n---\n🧠 قراءة | ج\n")
+        a.rediger_analyse = lambda m, d, o=None: ("# ع\n---\nأ\n[graphique: matchs/x/xg.png]\n---\n"
+                                                                            "ب\n[photo: matchs/x/photos/club-1.jpg]\n---\nج\n")
         a.reference_chiffres = lambda m, t: set()
         a.joindre = lambda post, chemins: {**post, "media_ids": chemins}
         a.horaires = lambda m, n, t: ["8h", "10h", "12h"][:n]

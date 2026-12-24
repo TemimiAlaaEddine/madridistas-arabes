@@ -1056,14 +1056,15 @@ def plan_opinions(con, utc, madrid, perdues=()):
 
 
 # --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
-TYPES = {"🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
+TYPES = {"🗞️ رأي مترجم": "Opinion traduite", "🗞️ آراء مترجمة": "Revue de presse (opinions)",
+         "🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
          "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "📄 بيان رسمي": "Communiqué du club", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",
          "💬 بعد المباراة": "Après-match (joueurs)", "🗣️": "Déclaration", "🎤 مقابلة": "Interview", "📋 التشكيلة": "Composition officielle",
          "🏥 إصابة": "Blessure", "💪 عودة": "Retour de blessure", "📝 القائمة": "Liste des convoqués", "🚨 عاجل": "Urgent",
          "التشكيلة المتوقعة": "Composition probable", "🗞️ الصحافة": "Revue de presse (opinions)", "🗞️ آراء الصحافة": "Revue de presse (opinions)", "🗞️ ماذا تقول الصحافة؟": "Revue de presse (opinions)", "📊 تقييمات اللاعبين": "Notes des joueurs"}
 ICONES = {v: k.split()[0] for k, v in TYPES.items()}  # « Lecture (opinion) » -> 🧠
-OPINIONS = {"Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
+OPINIONS = {"Opinion traduite", "Lecture (opinion)", "Débat (opinion)", "Revue de presse (opinions)", "Notes des joueurs"}
 
 
 def type_tweet(tweet):

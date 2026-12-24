@@ -37,7 +37,7 @@ NATIONALITE = ("Un média qui n'est pas espagnol est suivi de sa nationalité, a
 REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais comme une suite de tweets collés.
 
 1. Début du tweet (ce qu'on lit avant « Afficher plus »), sur plusieurs lignes courtes, comme les comptes foot arabes les plus suivis :
-- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision. NATIONALITE Certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🔥 نقاش | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
+- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision. NATIONALITE Certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🗞️ رأي مترجم | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
 - Ligne vide, puis une ou deux phrases courtes : le détail qui donne envie de lire la suite (qui, quand, combien, pourquoi c'est important).
 
 2. Suite du tweet : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, dans l'ordre logique du texte.
@@ -48,9 +48,11 @@ REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais 
 - Voix : hors des «», tout est rapporté à la troisième personne, sur un ton neutre (ريال مدريد، الملكي، الفريق، مورينيو) : jamais « نحن »، « فريقنا » ni un verbe à la première personne du pluriel (نخرج), même pour un résultat, et jamais un avis du compte. Un avis reste celui de son auteur, désigné par son nom de famille ou une tournure (في نظره، يذهب أبعد من ذلك) : jamais « الكاتب » ni « الصحفي ».
 
 3. Source : une seule, celle qui a révélé l'information ou porté l'avis. Si le texte dit qu'un média en cite un autre (« نقلت إي إس بي إن عن ليكيب »), ne garde que le média d'origine : ليكيب. Jamais de chaîne « نقلًا عن... عن... » ni deux médias pour la même information. Elle est donnée une seule fois, en ligne 1 : la suite ne la redit pas (pas de « بحسب ماركا » plus bas), sauf pour un élément venu d'un autre média.
-Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de presse (« 🎙️ مؤتمر »), liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ » avant ou après, « 💬 بعد المباراة »), résultat (« ⏱️ نهاية المباراة »), composition officielle (« 📋 التشكيلة »), regroupements (« 🗞️ آراء الصحافة » : chaque avis porte son auteur et son média dans le texte). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
+Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de presse (« 🎙️ مؤتمر »), liste des convoqués (« 📝 القائمة »), toute déclaration autour d'un match (« 🗣️ » avant ou après, « 💬 بعد المباراة »), résultat (« ⏱️ نهاية المباراة »), composition officielle (« 📋 التشكيلة »), regroupements (« 🗞️ آراء مترجمة » : chaque avis porte son auteur et son média dans le texte). Une interview hors match (« 🎤 مقابلة ») garde sa source : le média qui l'a obtenue.
 
 4. Étiquette de la ligne 1 : la première de cette liste qui s'applique.
+- « 🗞️ آراء مترجمة | » puis l'accroche du sujet : article de « Type : opinion » qui regroupe les avis de plusieurs auteurs sur un même sujet ; chaque auteur garde, comme une opinion seule (voir 6), tous ses arguments, chiffres, exemples et citations clés, en autant de paragraphes qu'il faut ; son premier paragraphe commence par « ▪️ [nom] - [média]: », les suivants sans « ▪️ » (12 déc. : un paragraphe par auteur coupait trop).
+- « 🗞️ رأي مترجم | [auteur] - [média] | » : tout autre article de « Type : opinion », quel que soit son sujet (jeu, mercato, stade, finances), et seulement ceux-là. Section debats : une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
 - « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « ✅ رسميًا | ريال مدريد | » : décision du club lue sur son site officiel (prolongation, transfert, nomination, organisation) ; jamais pour un compte rendu.
 - « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
@@ -65,9 +67,8 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🗣️ [nom] | » : toute autre déclaration «» publique autour d'un match (avant ou après, télévision, zone mixte).
 - « 🎤 مقابلة | [média] | [nom]: «phrase forte» », puis le contexte : interview accordée à un média en dehors d'un match (entretien, podcast, émission ; ex. « 🎤 مقابلة | إل باييس | ... »).
 - « 🏥 إصابة | » blessure ; « 💪 عودة | » retour de blessure ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé).
-- « 🗞️ آراء الصحافة | » puis l'accroche du sujet : article qui regroupe les avis de plusieurs auteurs sur un même sujet ; chaque auteur garde, comme une opinion seule (voir 6), tous ses arguments, chiffres, exemples et citations clés, en autant de paragraphes qu'il faut ; son premier paragraphe commence par « ▪️ [nom] - [média]: », les suivants sans « ▪️ » (12 déc. : un paragraphe par auteur coupait trop).
 - « 📊 رقم | » : information bâtie sur une statistique.
-- Opinions : section tactique « 🧠 قراءة | » ; section club « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent) ; section debats et autres opinions « 🔥 نقاش | » avec une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
+- Information sur le club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent).
 - Sinon « 📰 خبر | ».
 
 5. Formes particulières
@@ -82,7 +83,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 7. Hashtags : sur la dernière ligne du tweet, 2 au plus, séparés par une espace, choisis d'après le sujet :
 - match précis (composition, résultat, avant-match, analyse) : celui du match, les deux équipes en arabe, l'équipe qui reçoit d'abord, mots reliés par « _ » (#ريال_مدريد_سيلتا_فيغو), puis la compétition (#الليغا, #دوري_أبطال_أوروبا, #كأس_الملك, #السوبر_الإسباني), ou #الكلاسيكو contre le Barça ;
 - un joueur au centre (blessure, retour, déclaration, prolongation, transfert) : son nom usuel en arabe (#مبابي, #فينيسيوس, #بيلينغهام) puis #ريال_مدريد ;
-- opinion et débat (« 🔥 نقاش », chroniques, « 🧠 قراءة » hors match précis) : aucun hashtag, la ligne n'existe pas ;
+- opinion (« 🗞️ »), sauf l'analyse d'un match précis : aucun hashtag, la ligne n'existe pas ;
 - sinon : #ريال_مدريد seul.
 
 8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
@@ -326,7 +327,7 @@ def controler_post(con, article_id, tweet, officiel=False, direct=()):
     if longueur(tweet) > LIMITE_LONG:
         motifs.append("tweet trop long")
     # propos publics autour d'un match, score et composition officielle : rien à sourcer (choix du 2 déc.)
-    sans_source = est_conference(tweet) or tweet.lstrip().startswith(("🗣️", "💬", "⏱️", "📋", "🗞️", "📊"))  # regroupements : chaque avis porte son média (6 déc.)
+    sans_source = est_conference(tweet) or tweet.lstrip().startswith(("🗣️", "💬", "⏱️", "📋", "🗞️ آراء", "📊"))  # regroupements : chaque avis porte son média (6 déc.)
     if not SOURCE.match(tweet.strip()) and not sans_source and not est_liste(tweet) and not est_compo(tweet):
         motifs.append("source absente")
     if tweet.lstrip().startswith("✅") and not officiel:  # 23 nov. : deux listes de la presse publiées « ✅ رسميًا »
@@ -372,7 +373,7 @@ def decouper(con, heures=24):
                        (f"-{heures} hours", CONFIG.get("max_threads", 10))).fetchall()
     if not arts:
         return 0
-    blocs = [f"[id {a['id']}] Section : {a['section']}\nAuteur : {a['auteur_ar'] or a['auteur'] or 'inconnu'}\n"
+    blocs = [f"[id {a['id']}] Section : {a['section']}\nType : {'info' if est_nouvelle(a) else 'conference' if a['mode'] == 'conference' else 'opinion'}\nAuteur : {a['auteur_ar'] or a['auteur'] or 'inconnu'}\n"
              f"Média : {a['journal']}\nTitre : {a['titre']}\nTexte :\n{a['texte']}" for a in arts]
     try:
         reponses, _ = appeler_json("ARTICLES\n" + "\n\n".join(blocs), CONFIG.get("modele_redaction", "sonnet"),
