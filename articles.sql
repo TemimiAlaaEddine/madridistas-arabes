@@ -576,7 +576,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T17','haiku',2,23202,1239);
 INSERT INTO "appels_claude" VALUES('2026-12-24T18','sonnet',8,143047,4580);
 INSERT INTO "appels_claude" VALUES('2026-12-24T18','haiku',1,11674,353);
 INSERT INTO "appels_claude" VALUES('2026-12-24T20','sonnet',3,55876,8011);
-INSERT INTO "appels_claude" VALUES('2026-12-24T20','haiku',1,11654,413);
+INSERT INTO "appels_claude" VALUES('2026-12-24T20','haiku',2,23242,1107);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -667,7 +667,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,124
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',57,114,721308,227111,12112,1.10192279999999986e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023,86858,2.95605560000000044e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',20,80,169925,63595,10389,1.96207499999999958e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',21,84,178747,66357,11083,2.0608769999999995e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23944,6 +23944,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-24T14:45:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T17:01:27');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T17:45:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T20:01:42');
+INSERT INTO "heures_opinions" VALUES('2026-12-24T20:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -60899,7 +60900,7 @@ INSERT INTO "posts" VALUES(2083,'🗞️ رأي مترجم | بورخا دياث
 
 أما في دوري الأبطال، حيث أنهى الموسم الماضي هدافًا بـ15 هدفًا، فيتصدر الآن بثمانية، بفارق هدفين عن هالاند المتساوي مع دوفيكاس ولويس سواريز وتريسولدي.
 
-#مبابي #ريال_مدريد',NULL,'a_envoyer','2026-12-24T20:01:40',NULL,NULL);
+#مبابي #ريال_مدريد',NULL,'file','2026-12-24T20:01:40','12955967','2026-12-24T20:45:54');
 INSERT INTO "posts" VALUES(2084,'🗞️ رأي مترجم | دييغو مينغوال - ديفينسا سنترال الإسبانية | مورينيو يفوز بـ84% من مبارياته
 
 قبل استقبال خيتافي في البرنابيو يوم 3 يناير، حان وقت التقييم: 21 فوزًا في 25 مباراة منذ عودة البرتغالي.
@@ -62540,6 +62541,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T20:00:52',0.0,1798160400,0.18,1798
 INSERT INTO "quota_claude" VALUES('2026-12-24T20:00:54',0.0,1798160400,0.18,1798293600,0.0292078);
 INSERT INTO "quota_claude" VALUES('2026-12-24T20:01:40',0.0,1798160400,0.18,1798293600,1.96495800000000026e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-24T20:01:45',0.01,1798160400,0.19,1798293600,1.1369800000000001e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-24T20:45:50',0.02,1798160400,0.19,1798293600,0.00098802);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
