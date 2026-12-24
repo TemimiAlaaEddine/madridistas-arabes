@@ -567,7 +567,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T11','haiku',2,23280,765);
 INSERT INTO "appels_claude" VALUES('2026-12-24T12','sonnet',4,57396,569);
 INSERT INTO "appels_claude" VALUES('2026-12-24T13','sonnet',8,143116,3876);
 INSERT INTO "appels_claude" VALUES('2026-12-24T13','haiku',1,11631,480);
-INSERT INTO "appels_claude" VALUES('2026-12-24T14','sonnet',6,137065,12378);
+INSERT INTO "appels_claude" VALUES('2026-12-24T14','sonnet',7,154295,12382);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','haiku',2,23569,1381);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -657,7 +657,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',42,84,534156,152476,8970,0.7531876);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',43,86,547477,156383,8974,7.70191699999999923e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',27,54,321780,387048,64529,2.225768);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',16,64,137522,49484,8384,1.54704199999999986e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',9,18,20552,47278,1237,2.03573199999999981e-01);
@@ -23271,6 +23271,7 @@ INSERT INTO "decisions" VALUES(3140,'2026-12-24T14:15:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3141,'2026-12-24T14:20:46','WEEK_MODE','https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/','AS','El regalo navideño que recibió cada jugador del Madrid: lo de Mbappé es tremendo','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1);
 INSERT INTO "decisions" VALUES(3142,'2026-12-24T14:20:46','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/federico-valverde-saco-otra-vez-la-cara-el-futbol-uruguayo-el-regreso-lionel-messi-al-top-10-y-cristiano-ronaldo-se-hundio-el-ranking-the-guardian-n6068227','El Observador','Federico Valverde sacó otra vez la cara por el fútbol uruguayo, el regreso de Lionel Messi al top 10 y Cristiano Ronaldo se hunde en el ranking anual de The Guardian','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3143,'2026-12-24T14:40:40','WEEK_MODE','https://www.vi.nl/video/waarom-malen-bij-roma-eindelijk-alles-uit-zijn-talent-haalt','Voetbal International','Waarom Malen bij Roma eindelijk alles uit zijn talent haalt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3144,'2026-12-24T14:55:40','WEEK_MODE','https://www.footmercato.net/a2791700153433933812-le-barca-fonce-sur-une-pepite-senegalaise-de-17-ans','Foot Mercato','Le Barça fonce sur une pépite sénégalaise de 17 ans',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62276,6 +62277,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T14:20:46',0.0,1798139400,0.18,1798
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:21:13',0.01,1798139400,0.18,1798293600,0.0896876);
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:40:40',0.01,1798139400,0.18,1798293600,0.0176061);
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:45:51',0.01,1798139400,0.18,1798293600,0.00091983);
+INSERT INTO "quota_claude" VALUES('2026-12-24T14:55:40',0.01,1798139400,0.18,1798293600,0.0170041);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67818,4 +67820,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/cuales-fueron-los-fi
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/','El regalo navideño que recibió cada jugador del Madrid: lo de Mbappé es tremendo','2026-12-24T14:21:13');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/federico-valverde-saco-otra-vez-la-cara-el-futbol-uruguayo-el-regreso-lionel-messi-al-top-10-y-cristiano-ronaldo-se-hundio-el-ranking-the-guardian-n6068227','Federico Valverde sacó otra vez la cara por el fútbol uruguayo, el regreso de Lionel Messi al top 10 y Cristiano Ronaldo se hunde en el ranking anual de The Guardian','2026-12-24T14:21:13');
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/waarom-malen-bij-roma-eindelijk-alles-uit-zijn-talent-haalt','Waarom Malen bij Roma eindelijk alles uit zijn talent haalt','2026-12-24T14:40:40');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2791700153433933812-le-barca-fonce-sur-une-pepite-senegalaise-de-17-ans','Le Barça fonce sur une pépite sénégalaise de 17 ans','2026-12-24T14:55:40');
 COMMIT;
