@@ -560,7 +560,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',7,111395,15221);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',2,23426,1112);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
-INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',5,101642,4843);
+INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',7,143682,5204);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',3,34879,1433);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -650,8 +650,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',22,44,267736,82479,4928,0.4060576);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',16,32,182362,231124,42480,1.36759620000000015e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',23,46,281057,85734,5150,0.4226337);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',17,34,196238,242708,42619,1.41671380000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',10,40,85752,31138,5079,0.00962862);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23181,6 +23181,7 @@ INSERT INTO "decisions" VALUES(3114,'2026-12-24T10:10:45','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3115,'2026-12-24T10:10:45','WEEK_MODE','https://www.footmercato.net/a7026151578967658732-barca-la-reponse-cinglante-de-gavi-a-un-fan-du-real','Foot Mercato','Barça : la réponse cinglante de Gavi à un fan du Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3116,'2026-12-24T10:21:05','WEEK_MODE','https://www.managingmadrid.com/117028/arsenal-vinicius-2026-real-madrid-news-rumors','Managing Madrid','Arsenal considering move for Vinicius this winter -report','info',2,2,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3117,'2026-12-24T10:25:37','WEEK_MODE','https://palco23.mundodeportivo.com/clubes/nueve-clubs-de-laliga-ganan-dinero-y-nueve-los-pierden-en-2025-2026','Palco23','Nueve clubes de LaLiga ganan dinero y nueve los pierden en 2025-2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3118,'2026-12-24T10:40:43','WEEK_MODE','https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','AS','La CBS dicta sentencia sobre lo que necesita el Madrid para ganar la ’16′: de escucha obligada para el madridista','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte tronqué : le joueur dont il est question n''est pas nommé','garde',3,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62010,6 +62011,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T10:21:05',0.02,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:21:18',0.02,1798121400,0.18,1798293600,0.0686876);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:21:23',0.02,1798121400,0.18,1798293600,8.62030000000000066e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:25:37',0.02,1798121400,0.18,1798293600,0.0172721);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:40:43',0.02,1798121400,0.18,1798293600,0.0165761);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:40:48',0.02,1798121400,0.18,1798293600,4.91176000000000043e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62076,6 +62079,7 @@ INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-re
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/al-nassr-se-rinde-al-madrid-la-grandeza-no-conoce-colores-f202612-n/','2026-12-24T09:15:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/asi-se-disfruta-de-la-navidad-el-baile-viral-de-diomande-en-sus-vacaciones-f202612-v/','2026-12-24T09:35:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','2026-12-24T10:10:46',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','2026-12-24T10:40:44',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -67522,4 +67526,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7026151578967658732-barca
 INSERT INTO "vus" VALUES('https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira','2026-12-24T10:11:00');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117028/arsenal-vinicius-2026-real-madrid-news-rumors','Arsenal considering move for Vinicius this winter -report','2026-12-24T10:21:18');
 INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/clubes/nueve-clubs-de-laliga-ganan-dinero-y-nueve-los-pierden-en-2025-2026','Nueve clubes de LaLiga ganan dinero y nueve los pierden en 2025-2026','2026-12-24T10:25:37');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','La CBS dicta sentencia sobre lo que necesita el Madrid para ganar la ’16′: de escucha obligada para el madridista','2026-12-24T10:40:43');
 COMMIT;
