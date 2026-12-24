@@ -554,7 +554,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T04','haiku',1,11809,554);
 INSERT INTO "appels_claude" VALUES('2026-12-24T05','sonnet',3,46190,3670);
 INSERT INTO "appels_claude" VALUES('2026-12-24T05','haiku',1,11708,517);
 INSERT INTO "appels_claude" VALUES('2026-12-24T06','sonnet',5,89925,4606);
-INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',7,131774,6565);
+INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',9,171539,7527);
 INSERT INTO "appels_claude" VALUES('2026-12-24T07','haiku',1,11816,474);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -644,8 +644,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',7,14,67921,40171,1809,0.1855941);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',7,14,70696,104344,14629,0.5707636);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',8,16,81242,42337,2114,1.9864420000000002e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',8,16,84572,114742,15286,0.6203172);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',3,12,23748,11573,1545,3.3257800000000004e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',3,6,6154,18223,653,8.00493999999999927e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23096,6 +23096,7 @@ INSERT INTO "decisions" VALUES(3097,'2026-12-24T07:00:57','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3098,'2026-12-24T07:00:57','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-pedro-martinez-anota-77-puntos-mas-por-partido-scariolo-en-euroliga-pero-pone-44-menos-tapones_348483_102.html','Defensa Central','El Madrid de Pedro Martínez anota 7,7 puntos más por partido que el de Scariolo en Euroliga, pero pone un 44% menos de tapones',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3099,'2026-12-24T07:15:53','WEEK_MODE','https://cadenaser.com/nacional/2026/12/24/el-dardo-de-yago-de-vega-al-real-madrid-tras-su-felicitacion-navidena-es-de-agradecer-que-no-se-hayan-acordado-de-los-arbitros-cadena-ser/','Cadena SER','El dardo de Yago de Vega al Real Madrid tras su felicitación navideña: "Es de agradecer que no se hayan acordado de los árbitros"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : rien de nouveau : vœux déjà publiés, simple pique ironique d''un animateur radio','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3100,'2026-12-24T07:20:47','WEEK_MODE','https://www.vi.nl/nieuws/mede-door-wk-voor-clubs-stijgen-blessurekosten-fors-real-madrid-spant-de-kroon','Voetbal International','Mede door WK voor clubs stijgen blessurekosten fors: Real Madrid spant de kroon','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3101,'2026-12-24T07:25:43','WEEK_MODE','https://www.lequipe.fr/Football/Video/Liga-real-madrid-perez-mourinho-valverde-et-vinicius-jr-souhaitent-de-joyeuses-fetes-aux-fans/20248220#at_medium=RSS_feeds','L''Equipe','Pérez, Mourinho, Valverde et Vinicius Jr souhaitent de joyeuses fêtes aux fans !','info',0,1,1,1,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : déjà publié : vœux de fin d''année du club (message de Pérez, vidéo de Noël), sans fait nouveau, texte vide','garde',2,NULL,NULL,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61685,6 +61686,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T07:15:58',0.03,1798103400,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:20:47',0.03,1798103400,0.17,1798293600,0.0118441);
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:21:04',0.03,1798103400,0.17,1798293600,7.05136000000000096e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:21:09',0.03,1798103400,0.17,1798293600,1.18809999999999987e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-24T07:25:43',0.03,1798103400,0.17,1798293600,0.0130501);
+INSERT INTO "quota_claude" VALUES('2026-12-24T07:25:52',0.03,1798103400,0.17,1798293600,4.95535999999999962e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -61747,6 +61750,7 @@ INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-23
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds','2026-12-23T18:05:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/bellingham-no-duda-ni-un-segundo-al-elegir-al-mejor-jugador-con-el-que-ha-jugado-f202612-v/','2026-12-23T21:00:56',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/voetbal/exclusief-thibaut-courtois-over-zijn-tweede-carriere-als-ondernemer-heel-veel-gebeurt-tussendoor-soms-tot-frustratie-van-mijn-vrouw~afbc4d2f/','2026-12-24T06:10:41',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-perez-mourinho-valverde-et-vinicius-jr-souhaitent-de-joyeuses-fetes-aux-fans/20248220#at_medium=RSS_feeds','2026-12-24T07:25:45',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -67176,4 +67180,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-pedro-mar
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-volvera-en-enero-estadio-en-estuvo-77-partidos-liga-sin-perder-pero-no-jugara-contra-chelsea_348487_102.html','Mourinho volverá en enero al estadio en el que estuvo 77 partidos de Liga sin perder, pero no jugará contra el Chelsea','2026-12-24T07:01:15');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/24/el-dardo-de-yago-de-vega-al-real-madrid-tras-su-felicitacion-navidena-es-de-agradecer-que-no-se-hayan-acordado-de-los-arbitros-cadena-ser/','El dardo de Yago de Vega al Real Madrid tras su felicitación navideña: "Es de agradecer que no se hayan acordado de los árbitros"','2026-12-24T07:15:58');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mede-door-wk-voor-clubs-stijgen-blessurekosten-fors-real-madrid-spant-de-kroon','Mede door WK voor clubs stijgen blessurekosten fors: Real Madrid spant de kroon','2026-12-24T07:21:04');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-perez-mourinho-valverde-et-vinicius-jr-souhaitent-de-joyeuses-fetes-aux-fans/20248220#at_medium=RSS_feeds','Pérez, Mourinho, Valverde et Vinicius Jr souhaitent de joyeuses fêtes aux fans !','2026-12-24T07:25:52');
 COMMIT;
