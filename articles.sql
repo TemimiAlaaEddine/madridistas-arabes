@@ -562,7 +562,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',11,229976,8381);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',4,46539,2112);
-INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',2,43771,778);
+INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',3,60466,904);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -651,7 +651,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',26,52,321020,96037,6232,0.478674);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',27,54,334341,99409,6358,0.4947581);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',20,40,237866,280867,45492,1.60225460000000019e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',11,44,94610,33936,5758,0.0106167);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
@@ -23195,6 +23195,7 @@ INSERT INTO "decisions" VALUES(3121,'2026-12-24T11:01:00','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3122,'2026-12-24T11:01:00','WEEK_MODE','https://www.footmercato.net/a4257127950773341737-real-madrid-lincroyable-coup-de-fil-a-5h-du-matin-de-jose-mourinho-pour-detourner-yan-diomande-du-psg','Foot Mercato','Real Madrid : l’incroyable coup de fil à 5h du matin de José Mourinho pour détourner Yan Diomande du PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3123,'2026-12-24T11:01:00','WEEK_MODE','https://www.hln.be/voetbal/arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-maar-houdt-ook-situatie-van-vinicius-in-de-gaten~a42e00ca/','HLN','Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge), maar houdt ook situatie van Vinicius in de gaten',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3124,'2026-12-24T11:01:00','WEEK_MODE','https://defensacentral.com/baloncesto/nick-smith-lleva-tres-partidos-consecutivos-fuera-convocatoria-madrid-solo-suma-49-puntos-valoracion-en-euroliga_348493_102.html','Defensa Central','Nick Smith lleva tres partidos consecutivos fuera de la convocatoria del Madrid y solo suma 49 puntos de valoración en Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3125,'2026-12-24T11:05:48','WEEK_MODE','https://www.hln.be/voetbal/mike-penders-verlengt-contract-bij-chelsea-tot-2033-arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-en-vinicius~a42e00ca/','HLN','Mike Penders verlengt contract bij Chelsea tot 2033 - Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge) en Vinicius',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25294,6 +25295,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b2cec302880381f194abdcd','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b2cefb9f3f624c49fd3c547','https://twitter.com/ElMadridistAlaa/status/2136041972208898110','2026-12-24T10:11:07');
 INSERT INTO "liens_x" VALUES('12941353','https://x.com/ElMadridistAlaa/status/2136042962316582982','2026-12-24T10:15:02.981Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2cf224f4651c6202ee63cc','https://twitter.com/ElMadridistAlaa/status/2136044567199645857','2026-12-24T10:21:25');
+INSERT INTO "liens_x" VALUES('12942176','https://x.com/ElMadridistAlaa/status/2136054566366183767','2026-12-24T11:01:09.659Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -62044,6 +62046,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T10:51:00',0.02,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:55:48',0.03,1798121400,0.18,1798293600,9.88080000000000121e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:01:00',0.03,1798121400,0.18,1798293600,0.0205881);
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:01:05',0.03,1798121400,0.18,1798293600,0.0561996);
+INSERT INTO "quota_claude" VALUES('2026-12-24T11:05:48',0.03,1798121400,0.18,1798293600,0.0160841);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67565,4 +67568,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4257127950773341737-real-
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-maar-houdt-ook-situatie-van-vinicius-in-de-gaten~a42e00ca/','Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge), maar houdt ook situatie van Vinicius in de gaten','2026-12-24T11:01:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-lleva-tres-partidos-consecutivos-fuera-convocatoria-madrid-solo-suma-49-puntos-valoracion-en-euroliga_348493_102.html','Nick Smith lleva tres partidos consecutivos fuera de la convocatoria del Madrid y solo suma 49 puntos de valoración en Euroliga','2026-12-24T11:01:00');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261224/jude-bellingham-anos-abuela-persona-fuerte-conozco-vino-jamaica-sola-cuidar-familia-dt/1003744506564_0.html','Jude Bellingham, 23 años: "Mi abuela es la persona más fuerte que conozco; vino de Jamaica sola para cuidar de su familia"','2026-12-24T11:01:05');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/mike-penders-verlengt-contract-bij-chelsea-tot-2033-arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-en-vinicius~a42e00ca/','Mike Penders verlengt contract bij Chelsea tot 2033 - Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge) en Vinicius','2026-12-24T11:05:48');
 COMMIT;
