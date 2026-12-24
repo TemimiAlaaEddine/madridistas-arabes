@@ -564,7 +564,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',11,229976,8381);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',4,46539,2112);
 INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',10,190768,6173);
 INSERT INTO "appels_claude" VALUES('2026-12-24T11','haiku',2,23280,765);
-INSERT INTO "appels_claude" VALUES('2026-12-24T12','sonnet',2,23677,268);
+INSERT INTO "appels_claude" VALUES('2026-12-24T12','sonnet',3,40553,414);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -653,7 +653,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',32,64,400946,116428,7487,0.5808046);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',33,66,414267,119981,7633,0.5978127);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',22,44,265618,305564,49605,1.7449558);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',13,52,112306,39512,6523,1.22921599999999981e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',8,16,17804,43062,1089,0.1849504);
@@ -23223,6 +23223,8 @@ INSERT INTO "decisions" VALUES(3128,'2026-12-24T11:45:55','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(3129,'2026-12-24T11:50:38','WEEK_MODE','https://www.footmercato.net/a3708712236811060851-le-real-madrid-a-tranche-pour-lavenir-deder-militao','Foot Mercato','Le Real Madrid a tranché pour l’avenir d’Éder Militão',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3130,'2026-12-24T11:55:44','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261224/mastantuono-aire-fiorentina-club-italiano-real-madrid-hablan-cesion-quejas/1003744506758_0.html','El Español','Mastantuono, en el aire en la Fiorentina: el club italiano y el Real Madrid hablan de su cesión tras sus quejas','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3131,'2026-12-24T12:01:07','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-quien-debe-ser-titular-entre-bernardo-silva-camavinga_348497_102.html','Defensa Central','Vota en la encuesta, ¿quién debe ser titular entre Bernardo Silva y Camavinga?','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'bernardo ou camavinga','01121',0,0);
+INSERT INTO "decisions" VALUES(3132,'2026-12-24T12:05:40','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-mejores-goles-de-la-temporada-29-12-2026','Real Madrid CF (site officiel)','Los mejores goles de la temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3133,'2026-12-24T12:05:40','WEEK_MODE','https://trivela.com.br/brasil/alysson-natan-carlos-augusto-brasileiros-destacaram-europa-2026/','Trivela','De alvo do Barça até joia da Seleção: 5 brasileiros destaques na Europa em 2026 e você não percebeu',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62111,6 +62113,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T11:55:58',0.04,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:56:02',0.04,1798121400,0.18,1798293600,8.26199999999999916e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-24T12:01:02',0.04,1798121400,0.18,1798293600,0.0171981);
 INSERT INTO "quota_claude" VALUES('2026-12-24T12:01:07',0.04,1798121400,0.18,1798293600,1.75128000000000019e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-24T12:05:40',0.04,1798121400,0.18,1798293600,0.0170081);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67639,4 +67642,6 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3708712236811060851-le-real-madrid-a-tranche-pour-lavenir-deder-militao','Le Real Madrid a tranché pour l’avenir d’Éder Militão','2026-12-24T11:50:38');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261224/mastantuono-aire-fiorentina-club-italiano-real-madrid-hablan-cesion-quejas/1003744506758_0.html','Mastantuono, en el aire en la Fiorentina: el club italiano y el Real Madrid hablan de su cesión tras sus quejas','2026-12-24T11:55:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-quien-debe-ser-titular-entre-bernardo-silva-camavinga_348497_102.html','Vota en la encuesta, ¿quién debe ser titular entre Bernardo Silva y Camavinga?','2026-12-24T12:01:07');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-mejores-goles-de-la-temporada-29-12-2026','Los mejores goles de la temporada','2026-12-24T12:05:40');
+INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/alysson-natan-carlos-augusto-brasileiros-destacaram-europa-2026/','De alvo do Barça até joia da Seleção: 5 brasileiros destaques na Europa em 2026 e você não percebeu','2026-12-24T12:05:40');
 COMMIT;
