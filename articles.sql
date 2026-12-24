@@ -556,7 +556,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T05','haiku',1,11708,517);
 INSERT INTO "appels_claude" VALUES('2026-12-24T06','sonnet',5,89925,4606);
 INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',13,252959,12170);
 INSERT INTO "appels_claude" VALUES('2026-12-24T07','haiku',1,11816,474);
-INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',4,72833,14846);
+INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',5,89065,14964);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',1,11784,577);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -646,7 +646,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',12,24,134526,52314,2777,2.50526600000000043e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',13,26,147847,55223,2895,2.64678700000000044e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',11,22,126200,158186,34065,0.986058);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',4,16,32668,14433,2122,0.00427588);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',4,8,8902,21379,700,0.0934222);
@@ -23139,6 +23139,7 @@ INSERT INTO "decisions" VALUES(3103,'2026-12-24T07:46:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3104,'2026-12-24T07:46:10','WEEK_MODE','https://www.hln.be/voetbal/exclusief-thibaut-courtois-over-zijn-tweede-carriere-als-ondernemer-ik-zou-mijn-geld-ook-op-de-bank-kunnen-laten-staan-maar-dit-is-leuker~afbc4d2f/','HLN','EXCLUSIEF. Thibaut Courtois over zijn tweede carrière als ondernemer: “Ik zou mijn geld ook op de bank kunnen laten staan, maar dit is leuker”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3105,'2026-12-24T08:00:58','WEEK_MODE','https://defensacentral.com/actualidad/courtois-recorre-482-km-por-partido-en-champions-raya-joan-garcia-lammens-superan-6-kilometros-media_348490_102.html','Defensa Central','Courtois recorre 4,82 km por partido en la Champions: Raya, Joan García y Lammens superan los 6 kilómetros de media','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'statistiques de courtois','11111',0,0);
 INSERT INTO "decisions" VALUES(3106,'2026-12-24T08:12:33','WEEK_MODE','https://www.relevo.com/futbol/serie-a/mastantuono-fiorentina-cesion-real-madrid.html','Relevo','La cesión de Mastantuono en la Fiorentina puede romperse antes de tiempo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3107,'2026-12-24T08:40:46','WEEK_MODE','https://www.footmercato.net/a8208253270315048030-real-madrid-enorme-rebondissement-dans-lavenir-de-franco-mastantuono','Foot Mercato','Real Madrid : énorme rebondissement dans l’avenir de Franco Mastantuono',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61894,6 +61895,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T08:00:58',0.04,1798103400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T08:02:18',0.04,1798103400,0.18,1798293600,2.30555599999999971e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-24T08:02:23',0.05,1798103400,0.18,1798293600,9.50100000000000054e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-24T08:12:33',0.05,1798103400,0.18,1798293600,0.0150601);
+INSERT INTO "quota_claude" VALUES('2026-12-24T08:40:46',0.05,1798103400,0.18,1798293600,0.0141521);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67392,4 +67394,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/exclusief-thibaut-courtois-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/24/alemania-ponen-fecha-fichaje-olise-real-madrid.html','En Alemania ponen fecha al fichaje de Olise por el Real Madrid','2026-12-24T07:46:24');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-recorre-482-km-por-partido-en-champions-raya-joan-garcia-lammens-superan-6-kilometros-media_348490_102.html','Courtois recorre 4,82 km por partido en la Champions: Raya, Joan García y Lammens superan los 6 kilómetros de media','2026-12-24T08:00:58');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/serie-a/mastantuono-fiorentina-cesion-real-madrid.html','La cesión de Mastantuono en la Fiorentina puede romperse antes de tiempo','2026-12-24T08:12:33');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8208253270315048030-real-madrid-enorme-rebondissement-dans-lavenir-de-franco-mastantuono','Real Madrid : énorme rebondissement dans l’avenir de Franco Mastantuono','2026-12-24T08:40:46');
 COMMIT;
