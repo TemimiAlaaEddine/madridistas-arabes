@@ -559,6 +559,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T07','haiku',1,11816,474);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',7,111395,15221);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',2,23426,1112);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',5,81145,2216);
+INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',1,11638,435);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -649,7 +650,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,124
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',17,34,201131,66862,3850,3.2612910000000006e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',12,24,126858,183369,35489,1.1010998);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',5,20,41517,17222,2657,0.00519007);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',6,24,50364,20009,3092,0.00605384);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23729,6 +23730,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-23T20:40:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T05:01:15');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T08:02:19');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T08:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-24T09:31:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -60325,7 +60327,7 @@ INSERT INTO "posts" VALUES(2058,'🗞️ رأي مترجم | إل إسبانيو
 
 وأكد: «ريال مدريد ليس للبيع. لم يُطرح بيعه قط ولن يُباع أبدًا».
 
-وتشمل الخطة تجديد فرق الإدارة بكفاءات في العالم الرقمي والابتكار والترفيه، مع بقاء المدير العام خوسيه أنخيل سانشيز.',NULL,'a_envoyer','2026-12-24T08:02:18',NULL,NULL);
+وتشمل الخطة تجديد فرق الإدارة بكفاءات في العالم الرقمي والابتكار والترفيه، مع بقاء المدير العام خوسيه أنخيل سانشيز.',NULL,'file','2026-12-24T08:02:18','12940709','2026-12-24T09:31:08');
 INSERT INTO "posts" VALUES(2059,'🗞️ رأي مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | إسبي يضاعف أهدافه ثلاث مرات
 
 6 أهداف في ما يزيد قليلًا على 200 دقيقة، مقابل هدفين مع ليفانتي في دقائق مقاربة قبل عام.
@@ -61920,6 +61922,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T09:15:46',0.0,1798121400,0.18,1798
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:15:58',0.0,1798121400,0.18,1798293600,0.1150418);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:25:36',0.01,1798121400,0.18,1798293600,0.0164381);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:25:38',0.01,1798121400,0.18,1798293600,0.0161448);
+INSERT INTO "quota_claude" VALUES('2026-12-24T09:31:04',0.01,1798121400,0.18,1798293600,0.00086377);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
