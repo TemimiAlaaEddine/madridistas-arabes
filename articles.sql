@@ -578,6 +578,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T18','haiku',1,11674,353);
 INSERT INTO "appels_claude" VALUES('2026-12-24T20','sonnet',3,55876,8011);
 INSERT INTO "appels_claude" VALUES('2026-12-24T20','haiku',2,23242,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-24T21','haiku',1,11746,522);
+INSERT INTO "appels_claude" VALUES('2026-12-24T22','sonnet',1,11978,389);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -670,6 +671,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',57,114,721308,227111,1211
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023,86858,2.95605560000000044e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25475,6 +25477,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b2d5df817c09749fe0f52af','https://twitter.
 INSERT INTO "liens_x" VALUES('12955447','https://x.com/ElMadridistAlaa/status/2136191438300037152','2026-12-24T20:05:02.461Z');
 INSERT INTO "liens_x" VALUES('12955967','https://x.com/ElMadridistAlaa/status/2136202760861417636','2026-12-24T20:50:01.921Z');
 INSERT INTO "liens_x" VALUES('12956622','https://x.com/ElMadridistAlaa/status/2136214086031646887','2026-12-24T21:35:02.057Z');
+INSERT INTO "liens_x" VALUES('buffer:6b2d962261e424a9f8bf1434','https://twitter.com/ElMadridistAlaa/status/2136220653254549795','2026-12-24T22:01:08');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -62547,6 +62550,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T20:01:40',0.0,1798160400,0.18,1798
 INSERT INTO "quota_claude" VALUES('2026-12-24T20:01:45',0.01,1798160400,0.19,1798293600,1.1369800000000001e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-24T20:45:50',0.02,1798160400,0.19,1798293600,0.00098802);
 INSERT INTO "quota_claude" VALUES('2026-12-24T21:30:54',0.06,1798160400,0.19,1798293600,0.00091861);
+INSERT INTO "quota_claude" VALUES('2026-12-24T22:01:04',0.12,1798160400,0.2,1798293600,2.39402000000000017e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62747,6 +62751,8 @@ INSERT INTO "unes" VALUES('2026-12-23','marca','[{"es": "Fernando Hierro: “Mou
 INSERT INTO "unes" VALUES('2026-12-23','as','[{"es": "“NO LOGRARÁN HUNDIRME”. Vinicius: “Los que se reían de mí me han dado fuerzas para llegar hasta aquí”", "ar": "«لن يتمكنوا من إغراقي». فينيسيوس: «الذين كانوا يسخرون مني منحوني القوة للوصول إلى هنا»", "fr": "« Ils ne réussiront pas à me faire couler ». Vinicius : « Ceux qui se moquaient de moi m''ont donné la force d''arriver jusqu''ici »", "en": "“They won''t manage to sink me”. Vinicius: “Those who laughed at me have given me the strength to get this far”"}, {"es": "OTRO VIAJE EN BALDE. El Madrid llega al ecuador con siete derrotas en diez duelos a domicilio", "ar": "رحلة أخرى بلا جدوى. ريال مدريد لكرة السلة يبلغ منتصف مشوار الدوري الأوروبي بسبع هزائم في عشر مباريات خارج أرضه", "fr": "Encore un voyage pour rien. Le Real Madrid de basket arrive à mi-parcours de l''Euroligue avec sept défaites en dix matchs à l''extérieur", "en": "Another wasted trip. Real Madrid''s basketball team reaches the EuroLeague halfway point with seven defeats in ten away games"}]','buffer:6b2afecbe4cc67a486c78799','122125751319544862');
 INSERT INTO "unes" VALUES('2026-12-24','marca','[{"es": "Los guardaespaldas de Mourinho. El luso se inventa un muro defensivo", "ar": "حرّاس مورينيو الشخصيون. البرتغالي يبتكر جدارًا دفاعيًا", "fr": "Les gardes du corps de Mourinho. Le Portugais invente un mur défensif", "en": "Mourinho''s bodyguards. The Portuguese coach devises a defensive wall"}]','buffer:6b2c52d92880381f191cc18f','122126103477544862');
 INSERT INTO "unes" VALUES('2026-12-24','as','[{"es": "''Vamos a luchar por todo''. Florentino Pérez, capitanes y técnicos felicitan la Navidad a los madridistas", "ar": "«سنقاتل من أجل كل شيء». فلورنتينو بيريز وقادة الفرق والمدربون يهنئون جماهير ريال مدريد بعيد الميلاد", "fr": "« Nous allons nous battre pour tout ». Florentino Pérez, les capitaines et les entraîneurs souhaitent un joyeux Noël aux madridistes", "en": "''We''re going to fight for everything''. Florentino Pérez, captains and coaches wish Madridistas a Merry Christmas"}]','buffer:6b2c50482880381f191bb9bf','122126101953544862');
+INSERT INTO "unes" VALUES('2026-12-25','marca','[{"es": "Courtois desafía a Iker: Acumula méritos para discutir a Casillas la condición de mejor portero de la historia del Madrid", "ar": "كورتوا يتحدى إيكر: يراكم الإنجازات لينازع كاسياس على لقب أفضل حارس مرمى في تاريخ ريال مدريد", "fr": "Courtois défie Iker : il accumule les mérites pour disputer à Casillas le statut de meilleur gardien de l''histoire du Real Madrid", "en": "Courtois challenges Iker: he is building his case to rival Casillas as the best goalkeeper in Real Madrid''s history"}]','buffer:6b2d962261e424a9f8bf1434','122126431953544862');
+INSERT INTO "unes" VALUES('2026-12-25','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
