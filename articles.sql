@@ -561,7 +561,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',2,23426,1112);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',11,229976,8381);
-INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',3,34879,1433);
+INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',4,46539,2112);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -652,7 +652,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,124
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',25,50,307699,92239,5826,0.4580859);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',19,38,223990,268095,45120,1.54605500000000017e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',10,40,85752,31138,5079,0.00962862);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',11,44,94610,33936,5758,0.0106167);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23772,6 +23772,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-24T08:02:19');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T08:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T09:31:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T10:11:08');
+INSERT INTO "heures_opinions" VALUES('2026-12-24T10:55:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -60419,7 +60420,7 @@ INSERT INTO "posts" VALUES(2060,'🗞️ رأي مترجم | نانو أنطون
 
 لكنه قدم عروضًا مذهلة في أكبر البطولات وكان أساسيًا في النجاحات الأخيرة، ولذلك يستحق أن يُعد من الأعظم.
 
-جدد عقده حتى 30 يونيو 2028 عن استحقاق. ولا يستعجل النادي البحث عن بديله، وقد يأتي تجديد آخر بحسب أدائه وحالته البدنية، مع احتمال أن تصله عروض كبيرة من خارج إسبانيا.',NULL,'a_envoyer','2026-12-24T08:02:18',NULL,NULL);
+جدد عقده حتى 30 يونيو 2028 عن استحقاق. ولا يستعجل النادي البحث عن بديله، وقد يأتي تجديد آخر بحسب أدائه وحالته البدنية، مع احتمال أن تصله عروض كبيرة من خارج إسبانيا.',NULL,'file','2026-12-24T08:02:18','12942176','2026-12-24T10:55:52');
 INSERT INTO "posts" VALUES(2061,'🗞️ رأي مترجم | دييغو مينغوال - ديفينسا سنترال | تشواميني يسبق رفيقيه إلى 150 انتصارًا
 
 بلغ الرقم في 212 مباراة بعد الفوز على ديبورتيفو في ريازور.
@@ -62034,6 +62035,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T10:45:44',0.02,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:45:48',0.02,1798121400,0.18,1798293600,0.0547036);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:50:42',0.02,1798121400,0.18,1798293600,0.0159961);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:51:00',0.02,1798121400,0.18,1798293600,0.0746376);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:55:48',0.03,1798121400,0.18,1798293600,9.88080000000000121e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
