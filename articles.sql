@@ -569,7 +569,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T13','sonnet',8,143116,3876);
 INSERT INTO "appels_claude" VALUES('2026-12-24T13','haiku',1,11631,480);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','sonnet',7,154295,12382);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','haiku',2,23569,1381);
-INSERT INTO "appels_claude" VALUES('2026-12-24T15','sonnet',2,44062,2516);
+INSERT INTO "appels_claude" VALUES('2026-12-24T15','sonnet',3,61348,2754);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -658,7 +658,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',44,88,560798,160256,9200,0.7892798);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',45,90,574119,164219,9438,0.8088479);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',28,56,335656,400036,66819,2.3020116);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',16,64,137522,49484,8384,1.54704199999999986e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',9,18,20552,47278,1237,2.03573199999999981e-01);
@@ -23281,6 +23281,7 @@ INSERT INTO "decisions" VALUES(3142,'2026-12-24T14:20:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3143,'2026-12-24T14:40:40','WEEK_MODE','https://www.vi.nl/video/waarom-malen-bij-roma-eindelijk-alles-uit-zijn-talent-haalt','Voetbal International','Waarom Malen bij Roma eindelijk alles uit zijn talent haalt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3144,'2026-12-24T14:55:40','WEEK_MODE','https://www.footmercato.net/a2791700153433933812-le-barca-fonce-sur-une-pepite-senegalaise-de-17-ans','Foot Mercato','Le Barça fonce sur une pépite sénégalaise de 17 ans',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3145,'2026-12-24T15:01:03','WEEK_MODE','https://defensacentral.com/actualidad/75-encuestados-por-defensa-central-dejaria-marchar-vinicius-en-enero-solo-9-endrick_348504_102.html','Defensa Central','El 75% de los encuestados por Defensa Central dejaría marchar a Vinicius en enero y solo el 9% a Endrick','info',0,1,2,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 2)','garde',2,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3146,'2026-12-24T15:10:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/24/de-diomande-a-mastantuono-pasando-por-el-mundial-o-la-sociedad-vicente-zabiri-estos-son-los-ganadores-de-los-premios-bruno-2026-cadena-ser/','Cadena SER','De Diomande a Mastantuono pasando por el Mundial o la sociedad Vicente-Zabiri: estos son los ganadores de los premios ''Bruno'' 2026',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62299,6 +62300,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T14:45:51',0.01,1798139400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:55:40',0.01,1798139400,0.18,1798293600,0.0170041);
 INSERT INTO "quota_claude" VALUES('2026-12-24T15:01:03',0.01,1798139400,0.18,1798293600,0.0190881);
 INSERT INTO "quota_claude" VALUES('2026-12-24T15:01:19',0.01,1798139400,0.18,1798293600,0.0762436);
+INSERT INTO "quota_claude" VALUES('2026-12-24T15:10:44',0.02,1798139400,0.18,1798293600,0.0195681);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67843,4 +67845,5 @@ INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/f
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/waarom-malen-bij-roma-eindelijk-alles-uit-zijn-talent-haalt','Waarom Malen bij Roma eindelijk alles uit zijn talent haalt','2026-12-24T14:40:40');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2791700153433933812-le-barca-fonce-sur-une-pepite-senegalaise-de-17-ans','Le Barça fonce sur une pépite sénégalaise de 17 ans','2026-12-24T14:55:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/75-encuestados-por-defensa-central-dejaria-marchar-vinicius-en-enero-solo-9-endrick_348504_102.html','El 75% de los encuestados por Defensa Central dejaría marchar a Vinicius en enero y solo el 9% a Endrick','2026-12-24T15:01:19');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/24/de-diomande-a-mastantuono-pasando-por-el-mundial-o-la-sociedad-vicente-zabiri-estos-son-los-ganadores-de-los-premios-bruno-2026-cadena-ser/','De Diomande a Mastantuono pasando por el Mundial o la sociedad Vicente-Zabiri: estos son los ganadores de los premios ''Bruno'' 2026','2026-12-24T15:10:44');
 COMMIT;
