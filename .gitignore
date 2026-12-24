@@ -9,10 +9,8 @@ alerte.md
 
 statut/
 
-# vidéos : fichiers générés (données et photos du match, planche, MP4)
-videos/*/donnees.js
-videos/*/planche.jpg
-videos/*/*.mp4
+# vidéos : gardées sur le PC, rien sur GitHub ne s'en sert
+videos/
 
 # voix clonée de l'utilisateur (un échantillon par langue) : reste sur ce PC
 ma_voix*.wav

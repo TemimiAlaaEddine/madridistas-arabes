@@ -165,7 +165,7 @@ Dans Claude Code, ouvert dans ce dossier. Elles proposent, tu décides : rien n'
 - Style, format et durée sont libres, choisis pour chaque idée ; tu peux en demander un. Noms en latin dans les schémas, phrases en arabe, photos du match en transition.
 - `python video.py matchs/<dossier> videos/<dossier> <photos>` prépare les données ; `node video.mjs videos/<dossier>` filme (environ 25 s), et `node video.mjs videos/<dossier> 1,4,8` montre ces instants sur `planche.jpg`.
 - Le trajet du ballon vient d'Opta ; les joueurs sans ballon sont placés approximativement, et la vidéo le dit.
-- Il faut Chrome, Node 22 ou plus et FFmpeg (`winget install Gyan.FFmpeg`). Seule `page.html` est versionnée.
+- Il faut Chrome, Node 22 ou plus et FFmpeg (`winget install Gyan.FFmpeg`). Les vidéos restent sur le PC (`videos/` n'est pas sur GitHub).
 
 ## Articles d'analyse (/script)
 
