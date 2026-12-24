@@ -178,12 +178,13 @@ try:
     assert c.signaux(T0, page=vide, lire=lecteur(pages4, h)) == []
     # déclaration dans les flux pas encore vue
     c.declarations = lambda j, depuis: [(T0, 'Mourinho: "x"', "https://as.com/art1", "")] if j == "AS" else []
-    assert c.signaux(T0, page=vide, lire=lecteur(listes((), ()), h)) == ["déclaration de l'entraîneur dans les flux"]
-    # 12 déc. : conférence d'avant-match déjà donnée par un direct écrit : un article sur elle ne relance plus rien
+    assert c.signaux(T0, page=vide, lire=lecteur(listes((), ()), h)) == [], "avant le match : une citation n'annonce pas une conférence (23 déc.)"
+    c.ETAT.write_text(json.dumps([{"conference": "apres-2026-12-06-Athletic vs Real Madrid", "debut": "2026-12-06T17:16:00", "fini": True}]), encoding="utf-8")
+    assert c.signaux(datetime(2026, 12, 6, 19), page=vide, lire=lecteur(listes((), ()), h)) == ["déclaration de l'entraîneur dans les flux"]
+    # en_direct : jusqu'à la fin de la session
     ident = c.conference_du_jour(T0)[0]
     c.ETAT.write_text(json.dumps([{"conference": ident, "debut": "2026-12-08T15:00:00", "fini": True, "vus": [],
                                    "reponses": [{"origine": "direct écrit (AS)", "publiee": "2026-12-08T15:10:00"}]}]), encoding="utf-8")
-    assert c.signaux(T0, page=vide, lire=lecteur(listes((), ()), h)) == []
     assert not c.en_direct(T0), "session finie, dernière réponse il y a plus de 20 min"
     c.ETAT.write_text(json.dumps([{"conference": ident, "debut": "2026-12-08T15:00:00", "fini": False, "vus": [],
                                    "reponses": [{"origine": "direct écrit (AS)", "publiee": "2026-12-08T15:10:00"}]}]), encoding="utf-8")

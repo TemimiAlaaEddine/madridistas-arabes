@@ -102,7 +102,7 @@ qu'aucun direct ne tourne (gh illisible : on ne lance pas, on réessaie au passa
 | Signal | Comment il est observé | Coût |
 |---|---|---|
 | Direct de conférence de Marca ou d'AS ouvert, avec une entrée pas encore vue | listes marca.com/futbol/real-madrid.html et as.com/noticias/real-madrid/, puis la page du direct (lecture simple, Bright Data si refus) | 2 à 4 lectures par passage |
-| Déclaration de l'entraîneur pas encore vue dans les flux de Marca ou d'AS | flux RSS (gratuit) | 0 |
+| Après un match, déclaration de l'entraîneur pas encore vue dans les flux de Marca ou d'AS | flux RSS (gratuit) | 0 |
 | Fin réelle d'un match du Real depuis moins de 2 h | direct.json (fin vue par le suivi du match), sinon coup d'envoi + 2 h | 0 |
 | Entraînement annoncé avec conférence dans moins de 1 h 30 | calendrier du club (indice en plus, plus jamais seul) | 1 lecture |
 

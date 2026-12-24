@@ -301,8 +301,8 @@ def flux_en_repli(phase, registre):
 
 def signaux(utc=None, page=None, lire=None):
     """Raisons observées de lancer le direct (principe 1 : observer, ne pas deviner) : un direct écrit de conférence avec une
-    entrée pas encore vue (ou jamais suivi, si sa page refuse la lecture simple) ; une déclaration de l'entraîneur pas encore
-    vue dans les flux ; la fin du match depuis moins de 2 h, pour une conférence sans aucune session ; un entraînement avec
+    entrée pas encore vue (ou jamais suivi, si sa page refuse la lecture simple) ; après le match, une déclaration de l'entraîneur
+    pas encore vue dans les flux ; la fin du match depuis moins de 2 h, pour une conférence sans aucune session ; un entraînement avec
     conférence dans moins de 1 h 30 (calendrier du club), pour une conférence sans aucune réponse. Lectures simples seulement (gratuites)."""
     from calendrier import URL, conferences
     from commun import lire_page
@@ -328,8 +328,8 @@ def signaux(utc=None, page=None, lire=None):
             continue
         if any(entree(i) not in vus and p >= depuis for i, p, _ in morceaux):
             raisons.append(f"direct écrit de conférence ({journal}) : entrée nouvelle")
-    try:  # 12 déc. : relancé deux fois après la conférence par des articles qu'un direct n'aurait pas lus
-        if flux_en_repli(phase, registre_de(etat, ident)) and any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
+    try:  # après le match seulement : avant, ces articles ont lancé 7 directs du 8 au 23 déc., tous sans une réponse
+        if phase == "apres" and any(d[2] not in vus for j in FLUX for d in declarations(j, utc - FRAIS)):
             raisons.append("déclaration de l'entraîneur dans les flux")
     except (OSError, ValueError) as err:
         print(f"  ! flux illisibles ({err!r})")
