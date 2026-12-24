@@ -562,7 +562,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',11,229976,8381);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',4,46539,2112);
-INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',7,130805,3748);
+INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',8,147484,3830);
 INSERT INTO "appels_claude" VALUES('2026-12-24T11','haiku',1,11676,398);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -652,7 +652,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',29,58,360983,106268,6901,0.5302963);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',30,60,374304,109624,6983,0.5458764);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',21,42,251742,292872,47545,1.67219620000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',12,48,103476,36742,6156,1.1465959999999999e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',7,14,15056,38871,1042,0.1674376);
@@ -23211,6 +23211,7 @@ INSERT INTO "decisions" VALUES(3125,'2026-12-24T11:05:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3126,'2026-12-24T11:10:45','WEEK_MODE','https://www.lagalerna.com/alfil-de-nochebuena/','La Galerna','Alfil de Nochebuena','opinion',0,1,1,1,1,3,'PUBLISH','opinion notée 4/10','garde',4,'nostalgie madridiste','01201',0,0);
 INSERT INTO "decisions" VALUES(3127,'2026-12-24T11:10:45','WEEK_MODE','https://www.lagalerna.com/un-milagro-bajo-la-bandera-blanca/','La Galerna','Un milagro bajo la bandera blanca','opinion',0,2,1,1,1,3,'PUBLISH','opinion notée 4/10','garde',4,'nostalgie madridiste','01201',0,0);
 INSERT INTO "decisions" VALUES(3128,'2026-12-24T11:45:55','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/24/jornal-ingles-elege-kane-como-melhor-jogador-do-mundo-em-2026-raphinha-termina-em-12o.ghtml','ge.globo','Jornal elege Kane como melhor jogador do mundo em 2026; Raphinha é o melhor brasileiro da lista','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3129,'2026-12-24T11:50:38','WEEK_MODE','https://www.footmercato.net/a3708712236811060851-le-real-madrid-a-tranche-pour-lavenir-deder-militao','Foot Mercato','Le Real Madrid a tranché pour l’avenir d’Éder Militão',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62083,6 +62084,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T11:10:45',0.03,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:40:58',0.03,1798121400,0.18,1798293600,0.00084926);
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:45:55',0.03,1798121400,0.18,1798293600,0.0172001);
 INSERT INTO "quota_claude" VALUES('2026-12-24T11:46:10',0.03,1798121400,0.18,1798293600,6.99415999999999926e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-24T11:50:38',0.04,1798121400,0.18,1798293600,0.0155801);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67608,4 +67610,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/mike-penders-verlengt-contr
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/alfil-de-nochebuena/','Alfil de Nochebuena','2026-12-24T11:10:45');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/un-milagro-bajo-la-bandera-blanca/','Un milagro bajo la bandera blanca','2026-12-24T11:10:45');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/24/jornal-ingles-elege-kane-como-melhor-jogador-do-mundo-em-2026-raphinha-termina-em-12o.ghtml','Jornal elege Kane como melhor jogador do mundo em 2026; Raphinha é o melhor brasileiro da lista','2026-12-24T11:46:10');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3708712236811060851-le-real-madrid-a-tranche-pour-lavenir-deder-militao','Le Real Madrid a tranché pour l’avenir d’Éder Militão','2026-12-24T11:50:38');
 COMMIT;
