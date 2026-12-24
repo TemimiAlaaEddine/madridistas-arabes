@@ -206,6 +206,11 @@ try:
         "title": "Entrenamiento", "dateTime": "2026-12-08T19:00:00.000Z", "dateTxt": "Martes, 8 dic, 11:00 h", "eventLocation": "x",
         "tv": {"html": "<p>Rueda de prensa:&nbsp;sí, Mourinho y un jugador comparecerán a las 19:00 h</p>\n"}}]}}) + "</script>")
     assert c.signaux(T0, page=CAL, lire=lecteur(listes((), ()), h)) == ["entraînement avec conférence (calendrier du club)"]
+    # 23 déc. : une session vide (message de Noël pris pour une conférence) ne bloque plus le calendrier ; une réponse, si
+    for reponses, attendu in (([], ["entraînement avec conférence (calendrier du club)"]), ([{"origine": "article (AS)"}], [])):
+        c.ETAT.write_text(json.dumps([{"conference": ident, "debut": "2026-12-07T21:21:00", "fini": True, "vus": [], "reponses": reponses}]), encoding="utf-8")
+        assert c.signaux(T0, page=CAL, lire=lecteur(listes((), ()), h)) == attendu
+    c.ETAT.write_text("[]", encoding="utf-8")
     assert c.signaux(T0, page="<html>structure changée</html>", lire=lecteur(listes((), ()), h)) == [], "page illisible : signalée, pas d'erreur"
     # a_lancer : rien tant qu'un direct tourne, ou si gh ne répond pas (un 2e direct republierait)
     vrai_signaux = c.signaux
