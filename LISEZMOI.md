@@ -158,18 +158,14 @@ Dans Claude Code, ouvert dans ce dossier. Elles proposent, tu décides : rien n'
 - `/joueur <nom> [match | forme N]` : un tweet sur un joueur du Real, au format des tweets joueurs d'après-match (« ⭐ أداء | », ton de supporter) : sur sa saison (par défaut), sur un match précis (`python postes.py matchs/<dossier> --joueur <nom>`) ou sur ses N derniers matchs (`python postes.py --joueur <nom> N`). Pour un match, il est posté dans le fil du match ; sinon il reste dans `scripts/` et dans la réponse, prêt à copier.
 - `/angles [sujet]` (analyste tactique) : 3 angles d'analyse (thèse, faits sourcés tirés de `connaissance.md`, argument contraire, ce qui manque) à développer ensuite avec `/script`.
 
-## Vidéos verticales (/video)
+## Vidéos d'analyse (/video)
 
-`/video <sujet>` (réalisateur vidéo) : une vidéo 1080×1920 de 15 à 60 secondes pour TikTok, YouTube Shorts, Facebook Reels et X, en scènes rythmées (un changement visuel toutes les 1 à 3 secondes, accroche dans les 2 premières, boucle possible). Claude écrit le storyboard, le montre pour accord, génère la vidéo avec `video.py`, puis écrit la légende de chaque plateforme. Tu publies toi-même.
+`/video <idée>` : une analyse tactique animée en 2D, à partir des données et des photos d'un match. Claude écrit l'animation, la contrôle sur une planche d'images, la filme et propose le tweet. Tu publies toi-même.
 
-- Styles de scène : typographie cinétique (mot par mot, mots en or), compteur animé, barres comparées, duel joueur contre joueur, tableau tactique animé (joueurs, zones, courses et passes, et action rejouée étape par étape avec ballon, ▶ et arrêt sur image ⏸), gros titres de presse en cartes « une », « ce que dit la presse », et en dessin 2D sans photo : portrait de joueur sur fond en rayons (illustration dans `assets/joueurs/<nom>.png`, sinon silhouette), grille de trophées qui se remplit, tableau blanc écrit au feutre par une main dessinée. Voir l'en-tête de `video.py`.
-- Voix off (`"voix": true` dans le storyboard, edge-tts : `pip install edge-tts`) : qatarie en arabe, Rémy en français, Guy en anglais, Álvaro en espagnol. Les noms propres sont lus d'après `prononciation.json`, un dictionnaire par langue (nom → écriture que la voix prononce bien) : un nom mal prononcé se corrige là, une fois pour toutes les vidéos.
-- Langue choisie à chaque vidéo (arabe, français, anglais ou espagnol), fond uni ou photo de l'article (assombrie) ; jamais d'images de match. Les diacritiques arabes (tanwin, shadda) ne sont pas affichés (Pillow sans mise en forme arabe complète).
-- Tout le contenu reste dans la zone sûre, hors des parties masquées par TikTok et Shorts (positions estimées : à vérifier sur téléphone).
-- Une seule question tient la vidéo (question → contexte → repère → déroulé → réponse), sur le modèle des vidéos de Tifo Football.
-- Bruitages synthétisés calés sur les animations (souffles, chocs, tics du compteur), sans droits ; ajoute la musique à la publication, depuis la bibliothèque de TikTok ou de YouTube (sons sous licence). Ou `--musique <fichier>` avec une musique libre de droits (mélangée aux bruitages) ; `--muet` pour une vidéo sans bruitages.
-- `python video.py videos/<dossier>/storyboard.json --apercu 2 --zones` : image de la scène 2, zones masquées en rouge ; sans `--apercu`, la vidéo (environ 3 s de rendu par seconde) et `couverture.png`.
-- Il faut FFmpeg (`winget install Gyan.FFmpeg`) et `pip install arabic-reshaper python-bidi`. Le fichier vidéo n'est pas versionné ; `storyboard.json` et `legende.md` le sont.
+- Style, format et durée sont libres, choisis pour chaque idée ; tu peux en demander un. Noms en latin dans les schémas, phrases en arabe, photos du match en transition.
+- `python video.py matchs/<dossier> videos/<dossier> <photos>` prépare les données ; `node video.mjs videos/<dossier>` filme (environ 25 s), et `node video.mjs videos/<dossier> 1,4,8` montre ces instants sur `planche.jpg`.
+- Le trajet du ballon vient d'Opta ; les joueurs sans ballon sont placés approximativement, et la vidéo le dit.
+- Il faut Chrome, Node 22 ou plus et FFmpeg (`winget install Gyan.FFmpeg`). Seule `page.html` est versionnée.
 
 ## Articles d'analyse (/script)
 

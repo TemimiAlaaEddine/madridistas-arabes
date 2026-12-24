@@ -448,8 +448,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         ("angles", "♟️", "Analyste tactique", "3 angles d'analyse sourcés à développer", sans_trace, "/angles <sujet>"),
         ("script", "📝", "Plume d'analyse", "Threads et articles d'opinion, avec leurs sources",
          f"{textes[-1].stem} ({pluriel(len(textes), 'texte')} au total)" if textes else "aucun texte", "/script thread sur <sujet>"),
-        ("video", "🎬", "Réalisateur vidéo", "Vidéos verticales en scènes rythmées",
-         f"{', '.join(films)} ({pluriel(len(films), 'vidéo')})" if films else "aucune vidéo", "/video <sujet>"),
+        ("video", "🎬", "Réalisateur vidéo", "Analyses tactiques animées, avec les données et les photos du match",
+         f"{', '.join(films)} ({pluriel(len(films), 'vidéo')})" if films else "aucune vidéo", "/video <idée>"),
     ]:
         agents.append(agent(id_, emoji, nom, role, "demande", [("Dernière production", derniere), ("Pour l'appeler", appel)]))
 
@@ -979,7 +979,7 @@ GLOSSAIRE = [
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
     ("g-angles", "/angles", "Dans Claude Code : 3 angles d'analyse tactique sourcés sur un sujet, à développer ensuite."),
     ("g-script", "/script", "Dans Claude Code : rédige un thread X ou une publication Facebook d'analyse ou d'opinion, à partir de la base d'articles."),
-    ("g-video", "/video", "Dans Claude Code : prépare une vidéo verticale en scènes rythmées."),
+    ("g-video", "/video", "Dans Claude Code : anime une analyse tactique en vidéo, à partir des données et des photos d'un match."),
     ("g-appliquer", "/appliquer", "Commentaire à écrire sous l'issue « Revue des sources » sur GitHub (pas dans Claude Code) : applique à config.json les flux et graphies cochés, liste les corrections de publications à faire à la main, et ferme l'issue. Seul ton compte peut le faire."),
 ]
 

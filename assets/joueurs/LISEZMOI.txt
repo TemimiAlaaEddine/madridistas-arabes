@@ -1,1 +1,1 @@
-Portraits 2D des joueurs pour la scène « portrait » de video.py : un PNG par joueur, nommé comme dans le storyboard (ex. فالفيردي.png ou Valverde.png), détouré de préférence (fond transparent).
+Portraits 2D des joueurs pour les cartes (cartes.py) : un PNG par joueur, à son nom (ex. Valverde.png), sur fond vert ou transparent.

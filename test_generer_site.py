@@ -1437,28 +1437,20 @@ assert dict(con.execute("SELECT typefully, url FROM liens_x")) == {"11": "https:
 con.close()
 print("OK adresses X")
 
-# vidéos verticales : durées par style, lignes dans la zone sûre, mise en valeur *en or* (groupe de mots), arabe, chaque style dessiné
+# vidéos d'analyse : périodes, temps additionnel, remplacés, récupération comptée une fois, action rejouée
 import video
-assert video.duree({"style": "cinetique", "texte": "un deux"}) == 1.8 and video.duree({"style": "cinetique", "texte": " ".join(["m"] * 30)}) == 4.0
-assert video.duree({"style": "presse", "citations": [{}, {}]}) == 4.8 and video.duree({"style": "compteur", "duree": 2}) == 2.0
-lignes, _ = video.lignes_mots("فينيسيوس يعود السبت *لكن هل ما زال* مكانه محفوظا على الجهة اليسرى", 104, "ar")
-assert all(sum(w for _, _, w in l) <= video.DROITE - video.GAUCHE for l in lignes)
-forts = [m for l in lignes for m, fort, _ in l if fort]
-assert forts == ["لكن", "هل", "ما", "زال"] and not any("*" in m for l in lignes for m, _, _ in l)
-assert "4-2-3-1" in video.visuel("خطة 4-2-3-1 🔥", "ar") and video.visuel("Vinícius revient 🚨", "fr") == "Vinícius revient"
-assert video.nombre("1,06") == (1.06, 2, ",") and video.ecrire_nombre(0.5, 2, ",") == "0,50"
-sb = {"langue": "ar", "source": "ماركا", "compte": "@ElMadridistAlaa", "scenes": [
-    {"style": "cinetique", "etiquette": "نقاش", "texte": "سؤال *مهم*"}, {"style": "compteur", "valeur": "141", "unite": "دقيقة", "max": 630, "texte": "ل"},
-    {"style": "barres", "titre": "ت", "elements": [{"label": "أ", "valeur": "0,75"}, {"label": "ب", "valeur": "1,06"}]},
-    {"style": "duel", "joueurs": ["أ", "ب"], "criteres": [{"label": "أهداف", "a": "1", "b": "4"}]},
-    {"style": "tactique", "texte": "ن", "joueurs": [{"nom": "أ", "x": .5, "y": .5}], "fleches": [{"de": [.5, .5], "a": [.8, .7]}],
-     "zones": [{"x": .6, "y": .6, "l": .2, "h": .2}]},
-    {"style": "titres", "cartes": [{"journal": "Marca", "titre": "عنوان"}]}, {"style": "presse", "citations": [{"journal": "AS", "texte": "قول"}]}]}
-fonds, durees = {"uni": video.fond_uni()}, [video.duree(sc) for sc in sb["scenes"]]
-for i in range(len(sb["scenes"])):
-    for tl in (0.05, durees[i] * 0.8):  # pendant la transition et une fois l'animation posée
-        assert video.image(sb, fonds, i, tl, durees, zones=True).size == (video.W, video.H)
-print("OK vidéos verticales")
+def _opta(mt, minute, joueur, genre, x=50, equipe=52, s=0, **kw):
+    return {"period": {"value": mt}, "minute": minute, "second": s, "playerId": joueur, "teamId": equipe, "type": {"displayName": genre},
+            "outcomeType": {"value": 1, "displayName": "Successful"}, "isTouch": genre != "SubstitutionOff", "qualifiers": [], "x": x, "y": 50, **kw}
+_match_opta = {"home": {"players": [{"playerId": 1, "shirtNo": 10}, {"playerId": 2, "shirtNo": 6}]}, "away": {"players": [{"playerId": 3, "shirtNo": 21}]},
+          "playerIdNameDictionary": {"1": "A", "2": "B", "3": "C"}, "events": [
+    _opta(1, 10, 1, "Pass", 40, endX=60, endY=50), _opta(1, 47, 1, "Pass", 60), _opta(1, 20, 2, "Tackle", 30), _opta(1, 20, 2, "BallRecovery", 30, s=2),
+    _opta(1, 21, 1, "Pass", 99, qualifiers=[{"type": {"displayName": "CornerTaken"}}]), _opta(2, 45, 2, "SubstitutionOff"),
+    _opta(2, 46, 1, "Interception", 70), _opta(2, 50, 3, "Pass", 20, equipe=59), _opta(2, 70, 1, "Pass", 10)]}
+assert video.periode(_match_opta, 0, 45) == {"real": {10: [50.0, 50.0], 6: [30.0, 50.0]}, "adverse": {}, "recuperations": [[30, 50]]}
+assert video.periode(_match_opta, 45, 65) == {"real": {10: [70.0, 50.0]}, "adverse": {21: [20.0, 50.0]}, "recuperations": [[70, 50]]}
+assert list(video.action(_match_opta, 600, 610)) == ["10:00 Real A Pass/Successful (40, 50) -> (60, 50)"]
+print("OK vidéos d'analyse")
 # recherche pour /script : accents ignorés, titre prioritaire sur le texte, mots absents écartés
 import connaissance
 with tempfile.TemporaryDirectory() as tmp:

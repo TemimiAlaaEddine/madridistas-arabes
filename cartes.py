@@ -87,7 +87,7 @@ def portrait(nom):
     return next((p for p in sorted(PORTRAITS.glob("*.png")) if meme_joueur(p.stem, nom)), None)
 
 
-def sans_fond_vert(img, rogner=True):
+def sans_fond_vert(img):
     """Détourage chromatique : si les coins du haut sont verts (illustrations générées sur fond vert), tout ce qui est proche
     de ce vert devient transparent, en fondu sur les bords, et le reflet vert des contours est neutralisé. La couleur du fond
     est mesurée dans l'image : vert vif ou vert plus terne. Une image sans fond vert est rendue telle quelle."""
@@ -102,7 +102,7 @@ def sans_fond_vert(img, rogner=True):
     alpha = ImageChops.multiply(a, distance.point(lambda v: 0 if v < 45 else min(255, (v - 45) * 4)))
     g = ImageChops.darker(g, ImageChops.lighter(r, b))  # bords : plus de reflet vert
     img = Image.merge("RGBA", (r, g, b, alpha))
-    return img.crop(alpha.getbbox()) if rogner else img
+    return img.crop(alpha.getbbox())
 
 
 def portrait_detoure(chemin):
