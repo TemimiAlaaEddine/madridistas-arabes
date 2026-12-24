@@ -573,7 +573,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T15','sonnet',9,156811,7039);
 INSERT INTO "appels_claude" VALUES('2026-12-24T16','sonnet',5,84917,1083);
 INSERT INTO "appels_claude" VALUES('2026-12-24T17','sonnet',2,46047,5036);
 INSERT INTO "appels_claude" VALUES('2026-12-24T17','haiku',2,23202,1239);
-INSERT INTO "appels_claude" VALUES('2026-12-24T18','sonnet',3,54899,2988);
+INSERT INTO "appels_claude" VALUES('2026-12-24T18','sonnet',4,72479,3153);
 INSERT INTO "appels_claude" VALUES('2026-12-24T18','haiku',1,11674,353);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -663,7 +663,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',53,106,680687,197255,11417,0.9714707);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',54,108,694008,201512,11582,0.9914848);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',32,64,377942,469430,78044,2.6960822);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',19,76,162557,59313,9976,1.84837699999999965e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',13,26,27364,70476,1425,2.98942400000000052e-01);
@@ -23327,6 +23327,7 @@ INSERT INTO "decisions" VALUES(3155,'2026-12-24T17:25:40','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3156,'2026-12-24T18:01:04','WEEK_MODE','https://as.com/futbol/endrick-no-tira-la-toalla-f202612-n/','AS','Endrick no tira la toalla','info',2,1,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3157,'2026-12-24T18:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/icardi-jadon-sancho-8-futbolistas-sin-equipo-real-madrid-podria-fichar-coste-cero-si-mourinho-quisiera_348535_102.html','Defensa Central','De Icardi a Jadon Sancho: los 8 futbolistas sin equipo que el Real Madrid podría fichar a coste cero si Mourinho quisiera','info',0,1,1,0,0,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : liste hypothétique de joueurs libres, sans information réelle','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3158,'2026-12-24T18:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-necesita-20-goles-firmar-mejor-temporada-goleadora-su-carrera_348533_102.html','Defensa Central','Mbappé necesita 20 goles para firmar la mejor temporada goleadora de su carrera','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'records de mbappé','11111',0,0);
+INSERT INTO "decisions" VALUES(3159,'2026-12-24T18:15:41','WEEK_MODE','https://as.com/futbol/primera/zabiri-y-aubameyang-los-arquitectos-del-gol-f202612-n/','AS','Zabiri y Aubameyang, los arquitectos del gol',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62433,6 +62434,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T18:01:02',0.04,1798139400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T18:01:04',0.05,1798139400,0.18,1798293600,0.0295638);
 INSERT INTO "quota_claude" VALUES('2026-12-24T18:01:21',0.05,1798139400,0.18,1798293600,8.73655999999999877e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-24T18:01:26',0.05,1798139400,0.18,1798293600,8.26550000000000114e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-24T18:15:41',0.05,1798139400,0.18,1798293600,0.0200141);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67991,4 +67993,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/24/6b2c
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-necesita-20-goles-firmar-mejor-temporada-goleadora-su-carrera_348533_102.html','Mbappé necesita 20 goles para firmar la mejor temporada goleadora de su carrera','2026-12-24T18:01:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/endrick-no-tira-la-toalla-f202612-n/','Endrick no tira la toalla','2026-12-24T18:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/icardi-jadon-sancho-8-futbolistas-sin-equipo-real-madrid-podria-fichar-coste-cero-si-mourinho-quisiera_348535_102.html','De Icardi a Jadon Sancho: los 8 futbolistas sin equipo que el Real Madrid podría fichar a coste cero si Mourinho quisiera','2026-12-24T18:01:21');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/zabiri-y-aubameyang-los-arquitectos-del-gol-f202612-n/','Zabiri y Aubameyang, los arquitectos del gol','2026-12-24T18:15:41');
 COMMIT;
