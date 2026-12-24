@@ -18,7 +18,7 @@ from datetime import date as Date
 from io import BytesIO
 from pathlib import Path
 
-from commun import curl, lire_page
+from commun import DUMP, curl, lire_page
 
 SITE = "https://www.realmadrid.com"
 CRONICAS = SITE + "/es-ES/noticias/futbol/primer-equipo/cronicas"
@@ -33,18 +33,19 @@ def lire(url):
 
 
 def chronique(jour):
-    """Adresse de la chronique du club pour ce match (son adresse finit par la date JJ-MM-AAAA), ou None."""
-    page = lire(CRONICAS).decode("utf-8", "replace").replace("\\u002F", "/")
-    m = re.search(r"cronica-[a-z0-9-]*-" + Date.fromisoformat(jour).strftime("%d-%m-%Y"), page)
-    return f"{CRONICAS}/{m.group(0)}" if m else None
+    """Adresse de la chronique du club pour ce match (son adresse finit par la date JJ-MM-AAAA), ou None.
+    La page du club ne liste que la dernière ; les précédentes sont dans la base d'articles."""
+    motif = re.compile(CRONICAS.removeprefix(SITE) + "/cronica-[a-z0-9-]*-" + Date.fromisoformat(jour).strftime("%d-%m-%Y"))
+    m = motif.search(lire(CRONICAS).decode("utf-8", "replace").replace("\\u002F", "/")) or motif.search(DUMP.read_text(encoding="utf-8"))
+    return SITE + m[0] if m else None
 
 
 def photos(page):
-    """Identifiants des photos de la galerie, dans l'ordre (01_JT30825…), plus la photo principale (nom descriptif)."""
+    """Identifiants des photos de la galerie, dans l'ordre (01_JT30825 ou 001_HE19197…), plus la photo principale (nom descriptif)."""
     ids = re.findall(r"assets\.realmadrid\.com/is/image/realmadrid/([A-Za-z0-9_-]+)", page)
     vus = []
     for i in ids:
-        if i not in vus and (re.match(r"\d\d_", i) or i.startswith("ND-")):
+        if i not in vus and (re.match(r"\d{2,3}_", i) or i.startswith("ND-")):
             vus.append(i)
     return vus
 

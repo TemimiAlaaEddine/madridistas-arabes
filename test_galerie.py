@@ -1,11 +1,17 @@
 """Tests hors ligne de galerie.py : chronique trouvée par la date, photos de la galerie dans l'ordre."""
+from unittest import mock
+
 import galerie
 
 _liste = 'x":"\u002Fes-ES\u002Fnoticias\u002Ffutbol\u002Fprimer-equipo\u002Fcronicas\u002Fcronica-real-madrid-celta-j13-liga-21-11-2026"'
 _vrai = galerie.lire
 galerie.lire = lambda url: _liste.encode()
 assert galerie.chronique("2026-11-21") == galerie.CRONICAS + "/cronica-real-madrid-celta-j13-liga-21-11-2026"
-assert galerie.chronique("2026-11-24") is None
+with mock.patch.object(galerie, "DUMP") as _base:  # chronique plus ancienne : lue dans la base d'articles
+    _base.read_text.return_value = f"VALUES('{galerie.CRONICAS}/cronica-real-madrid-osasuna-j16-liga-13-12-2026','')"
+    assert galerie.chronique("2026-12-13") == galerie.CRONICAS + "/cronica-real-madrid-osasuna-j16-liga-13-12-2026"
+    assert galerie.chronique("2026-11-24") is None
+assert galerie.photos("assets.realmadrid.com/is/image/realmadrid/001_HE19197") == ["001_HE19197"]
 galerie.lire = _vrai
 _page = ("assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J13-RM-CELTA-ALEGRIA-VINICIUS-ESPI-01_AV19029?wid=1 "
          "assets.realmadrid.com/is/image/realmadrid/01_JT30825 assets.realmadrid.com/is/image/realmadrid/3kq9cckrnlogidldtdie2fkbl "
