@@ -554,7 +554,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T04','haiku',1,11809,554);
 INSERT INTO "appels_claude" VALUES('2026-12-24T05','sonnet',3,46190,3670);
 INSERT INTO "appels_claude" VALUES('2026-12-24T05','haiku',1,11708,517);
 INSERT INTO "appels_claude" VALUES('2026-12-24T06','sonnet',5,89925,4606);
-INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',3,49964,3370);
+INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',5,91128,3980);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -643,8 +643,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',5,10,41279,35828,1437,1.61829900000000026e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',5,10,42944,81279,11806,4.47490400000000065e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',6,12,54600,37959,1643,1.73750000000000015e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',6,12,56820,93111,12210,5.00250000000000083e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',2,8,16318,7191,1071,2.1376800000000003e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',3,6,6154,18223,653,8.00493999999999927e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23084,6 +23084,7 @@ INSERT INTO "decisions" VALUES(3095,'2026-12-24T07:00:57','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3096,'2026-12-24T07:00:57','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/carlos-espi-triplica-sus-goles-en-real-madrid-respecto-levante-habiendo-jugado-solo-9-minutos-mas_348488_102.html','Defensa Central','Carlos Espí triplica sus goles en el Real Madrid respecto al Levante habiendo jugado sólo 9 minutos más','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rendement de espí','11121',0,0);
 INSERT INTO "decisions" VALUES(3097,'2026-12-24T07:00:57','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-volvera-en-enero-estadio-en-estuvo-77-partidos-liga-sin-perder-pero-no-jugara-contra-chelsea_348487_102.html','Defensa Central','Mourinho volverá en enero al estadio en el que estuvo 77 partidos de Liga sin perder, pero no jugará contra el Chelsea','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3098,'2026-12-24T07:00:57','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-pedro-martinez-anota-77-puntos-mas-por-partido-scariolo-en-euroliga-pero-pone-44-menos-tapones_348483_102.html','Defensa Central','El Madrid de Pedro Martínez anota 7,7 puntos más por partido que el de Scariolo en Euroliga, pero pone un 44% menos de tapones',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3099,'2026-12-24T07:15:53','WEEK_MODE','https://cadenaser.com/nacional/2026/12/24/el-dardo-de-yago-de-vega-al-real-madrid-tras-su-felicitacion-navidena-es-de-agradecer-que-no-se-hayan-acordado-de-los-arbitros-cadena-ser/','Cadena SER','El dardo de Yago de Vega al Real Madrid tras su felicitación navideña: "Es de agradecer que no se hayan acordado de los árbitros"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : rien de nouveau : vœux déjà publiés, simple pique ironique d''un animateur radio','garde',3,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61659,6 +61660,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T06:10:52',0.02,1798103400,0.17,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:00:54',0.02,1798103400,0.17,1798293600,0.0157741);
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:00:57',0.02,1798103400,0.17,1798293600,0.0261328);
 INSERT INTO "quota_claude" VALUES('2026-12-24T07:01:15',0.02,1798103400,0.17,1798293600,0.0748516);
+INSERT INTO "quota_claude" VALUES('2026-12-24T07:15:53',0.03,1798103400,0.17,1798293600,0.0119201);
+INSERT INTO "quota_claude" VALUES('2026-12-24T07:15:58',0.03,1798103400,0.17,1798293600,5.27596000000000037e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67148,4 +67151,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261224/flo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/carlos-espi-triplica-sus-goles-en-real-madrid-respecto-levante-habiendo-jugado-solo-9-minutos-mas_348488_102.html','Carlos Espí triplica sus goles en el Real Madrid respecto al Levante habiendo jugado sólo 9 minutos más','2026-12-24T07:00:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-pedro-martinez-anota-77-puntos-mas-por-partido-scariolo-en-euroliga-pero-pone-44-menos-tapones_348483_102.html','El Madrid de Pedro Martínez anota 7,7 puntos más por partido que el de Scariolo en Euroliga, pero pone un 44% menos de tapones','2026-12-24T07:00:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-volvera-en-enero-estadio-en-estuvo-77-partidos-liga-sin-perder-pero-no-jugara-contra-chelsea_348487_102.html','Mourinho volverá en enero al estadio en el que estuvo 77 partidos de Liga sin perder, pero no jugará contra el Chelsea','2026-12-24T07:01:15');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/24/el-dardo-de-yago-de-vega-al-real-madrid-tras-su-felicitacion-navidena-es-de-agradecer-que-no-se-hayan-acordado-de-los-arbitros-cadena-ser/','El dardo de Yago de Vega al Real Madrid tras su felicitación navideña: "Es de agradecer que no se hayan acordado de los árbitros"','2026-12-24T07:15:58');
 COMMIT;
