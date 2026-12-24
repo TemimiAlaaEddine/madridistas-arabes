@@ -560,6 +560,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',7,111395,15221);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',2,23426,1112);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
+INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',2,43023,2311);
+INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',2,23388,967);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -648,9 +650,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',19,38,227773,72801,4191,3.55967300000000042e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',14,28,154610,206885,38374,1.22679700000000013e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',7,28,59219,22804,3646,6.97878999999999947e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',20,40,241094,76003,4478,0.3729814);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',15,30,168486,219505,40398,1.2989086);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',9,36,76969,28434,4613,0.00876659);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -19863,6 +19865,13 @@ INSERT INTO "articles" VALUES(2064,'2026-12-24T09:51:19','actus','فيورنتي
 وقدّم الأرجنتيني مباريات لافتة، منها تسجيله ثلاثية أمام فينيزيا، لكنّ حضوره تراجع مع توالي الجولات، ولم يلعب مباراة كاملة منذ مواجهة يوفنتوس في 8 نوفمبر.
 
 ومع ذلك، لم يتضح بعد هل سيقطع الطرفان الإعارة أو حتى يدرسان ذلك. وإذا حدث، فسيكون على ريال مدريد إيجاد وجهة أخرى للاعب، وهو ملف يصفه موريتو بالمعقد حاليًا.','Matteo Moretto','ماتيو موريتو','Marca','es','https://www.marca.com/radio/2026/12/24/matteo-moretto-fiorentina-contactara-real-madrid-aclarar-situacion-mastantuono.html','Matteo Moretto: "La Fiorentina contactará con el Real Madrid para aclarar la situación de Mastantuono"','info','[]','راديو ماركا','AINHOA SÁNCHEZ','','فيورنتينا سيتواصل مع ريال مدريد لمناقشة أداء ماستانتونو وتوضيح وضعه','[]','{"fr": "La Fiorentina veut clarifier la situation de Mastantuono avec le Real Madrid", "en": "Fiorentina want to clarify Mastantuono''s situation with Real Madrid", "resume_fr": "Selon Matteo Moretto sur Radio Marca, la Fiorentina va contacter le Real Madrid pour parler du rendement de Franco Mastantuono, prêté par le club espagnol et de moins en moins en vue. L''interruption du prêt n''est pas décidée à ce stade.", "resume_en": "According to Matteo Moretto on Radio Marca, Fiorentina will contact Real Madrid to discuss the performances of loanee Franco Mastantuono, whose role has been shrinking. Cutting the loan short has not been decided at this stage."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/i2lxg1hBEc3q_3fyB.jpeg','[]');
+INSERT INTO "articles" VALUES(2065,'2026-12-24T10:00:16','actus','ملف نيغريرا في يويفا: هل يواجه برشلونة عقوبة رياضية؟','ريال مدريد يضغط على الاتحاد الأوروبي كي لا يُركن الملف. ومساره هناك لا يحتاج إلى انتظار حكم القضاء الجنائي.','يدرس الاتحاد الأوروبي لكرة القدم «يويفا» تداعيات قضية نيغريرا وإمكانية فرض عقوبة رياضية، بحسب «آس». والملف مفتوح لديه منذ 2023، وشهد تطورًا في أكتوبر الماضي بعدما قدّم ريال مدريد وثائق كثيرة قُدّرت في البداية بنحو 50 ألف صفحة.
+
+ويتمسك النادي الملكي بوجود منظومة هدفت إلى التأثير في التحكيم الإسباني ومسّت نزاهة المسابقات، ويطالب بإتمام التحقيق «بأقصى سرعة» واتخاذ القرارات المناسبة.
+
+ويدور النقاش حول استبعاد برشلونة من البطولات الأوروبية، استنادًا إلى المادة الرابعة من لائحة مسابقات يويفا، التي تمنع مشاركة أي نادٍ يثبت تورطه في نشاط يهدف إلى ترتيب نتيجة مباراة أو التأثير فيها.
+
+ومسار يويفا مستقل عن القضاء، إذ يمكنه التحرك دون انتظار حكم جنائي، وإن رجّحت مصادر أن يكون للدعوى المنظورة في برشلونة وزن كبير. أما «فيفا» فيبدو مراقبًا، ولا مؤشرات حتى الآن على أنه سيفتح ملفًا.','Juanma Leiva','خوانما ليفا','AS','es','https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira','info','[]','','','','يويفا يستطيع التحرك في قضية نيغريرا دون انتظار حكم جنائي','[{"valeur": "50 ألف", "libelle": "صفحة قُدّرت بها وثائق ريال مدريد"}, {"valeur": "2023", "libelle": "عام فتح ملف القضية في يويفا"}]','{"fr": "Affaire Negreira : l''UEFA étudie une possible sanction sportive", "en": "Negreira case: UEFA weighs a possible sporting sanction", "resume_fr": "Selon AS, l''UEFA étudie les implications de l''affaire Negreira, après que le Real Madrid lui a remis une vaste documentation en octobre. L''instance peut agir sans attendre un jugement pénal, et la question d''une exclusion du Barça des compétitions européennes est débattue.", "resume_en": "According to AS, UEFA is studying the implications of the Negreira case after Real Madrid submitted extensive documentation in October. It can act without waiting for a criminal ruling, and a possible ban of Barcelona from European competitions is being debated."}','https://img.asmedia.epimg.net/resizer/v2/OVQQWCBRV5G6HBN3QQGH5MPPJA.jpg?auth=bd5105952a34168a73fe1ed7b5781cf3b7032517a6aa22431ba6733d2ce63491&width=1472&height=828&focal=2159%2C906','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -23161,6 +23170,8 @@ INSERT INTO "decisions" VALUES(3110,'2026-12-24T09:15:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3111,'2026-12-24T09:25:38','WEEK_MODE','https://www.lagalerna.com/a-good-nights-day/','La Galerna','A Good Night’s Day','opinion',0,1,0,2,1,3,'IGNORE','opinion notée 0/10 (seuil 4)','garde',0,'vœux de noël','00000',0,0);
 INSERT INTO "decisions" VALUES(3112,'2026-12-24T09:35:52','WEEK_MODE','https://as.com/futbol/videos/asi-se-disfruta-de-la-navidad-el-baile-viral-de-diomande-en-sus-vacaciones-f202612-v/','AS','Así se disfruta de la Navidad: el baile viral de Diomande en sus vacaciones','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1);
 INSERT INTO "decisions" VALUES(3113,'2026-12-24T09:55:40','WEEK_MODE','https://www.marca.com/radio/2026/12/24/matteo-moretto-fiorentina-contactara-real-madrid-aclarar-situacion-mastantuono.html','Marca','Matteo Moretto: "La Fiorentina contactará con el Real Madrid para aclarar la situación de Mastantuono"','info',1,2,2,1,0,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3114,'2026-12-24T10:10:45','WEEK_MODE','https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','AS','UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3115,'2026-12-24T10:10:45','WEEK_MODE','https://www.footmercato.net/a7026151578967658732-barca-la-reponse-cinglante-de-gavi-a-un-fan-du-real','Foot Mercato','Barça : la réponse cinglante de Gavi à un fan du Real',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23743,6 +23754,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-24T05:01:15');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T08:02:19');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T08:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T09:31:00');
+INSERT INTO "heures_opinions" VALUES('2026-12-24T10:11:08');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -25255,6 +25267,7 @@ INSERT INTO "liens_x" VALUES('12939862','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2ce783a67e7d5caa83477e','https://twitter.com/ElMadridistAlaa/status/2136033154670436434','2026-12-24T09:36:05');
 INSERT INTO "liens_x" VALUES('12940709','https://x.com/ElMadridistAlaa/status/2136032890828054829','2026-12-24T09:35:01.725Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2cec302880381f194abdcd','https://twitter.com/ElMadridistAlaa/status/2136038176233791862','2026-12-24T09:56:01');
+INSERT INTO "liens_x" VALUES('buffer:6b2cefb9f3f624c49fd3c547','https://twitter.com/ElMadridistAlaa/status/2136041972208898110','2026-12-24T10:11:07');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -26626,6 +26639,7 @@ INSERT INTO "page_facebook" VALUES(2056,'2026-12-24T08:02:33','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2062,'2026-12-24T09:15:58','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2063,'2026-12-24T09:36:05','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2064,'2026-12-24T09:56:06','1443899325477551_122126242803544862');
+INSERT INTO "page_facebook" VALUES(2065,'2026-12-24T10:11:21','1443899325477551_122126246889544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -60361,7 +60375,7 @@ INSERT INTO "posts" VALUES(2059,'🗞️ رأي مترجم | كارلوس إيغ
 
 المدرب وافق على ضمه، ويقر بأنه يحتاج إلى دقائق أكثر، لكن ذلك صعب في وجود مبابي أمامه.
 
-وقد تجاوز إسبي أرقام سلفه غونزالو: 6 أهداف مقابل هدفين. والنادي يثق بإمكاناته، وقد تقبّل دوره الثانوي بنضج، وقد يصبح قطعة أساسية لدى مورينيو.',NULL,'a_envoyer','2026-12-24T08:02:18',NULL,NULL);
+وقد تجاوز إسبي أرقام سلفه غونزالو: 6 أهداف مقابل هدفين. والنادي يثق بإمكاناته، وقد تقبّل دوره الثانوي بنضج، وقد يصبح قطعة أساسية لدى مورينيو.',NULL,'file','2026-12-24T08:02:18','12941353','2026-12-24T10:11:17');
 INSERT INTO "posts" VALUES(2060,'🗞️ رأي مترجم | نانو أنطون - ديفينسا سنترال | لماذا يركض كورتوا أقل من غيره؟
 
 معدله 4.82 كيلومتر في المباراة خلال 540 دقيقة بدوري الأبطال، وبعض الحراس يتجاوزون 6 كيلومترات.
@@ -60420,6 +60434,13 @@ INSERT INTO "posts" VALUES(2064,'🔄 ميركاتو | ماتيو موريتو -
 قطع الإعارة لم يتقرر بعد، وإذا حدث فسيكون على الملكي إيجاد وجهة أخرى للاعب.
 
 #ماستانتونو #ريال_مدريد',NULL,'immédiat','2026-12-24T09:55:55','buffer:6b2cec302880381f194abdcd','2026-12-24T09:56:01');
+INSERT INTO "posts" VALUES(2065,'📰 خبر | آس | قضية نيغريرا: يويفا يدرس إمكانية العقوبة الرياضية
+
+الملف مفتوح منذ 2023، وريال مدريد عزّزه في أكتوبر الماضي بوثائق قُدّرت في البداية بنحو 50 ألف صفحة، ويطالب بحسمه سريعًا.
+
+والنقاش يدور حول المادة الرابعة من لائحة مسابقات يويفا، التي قد تُبعد برشلونة عن البطولات الأوروبية إذا ثبت أنه سعى للتأثير في نتائج المباريات. ويستطيع الاتحاد الأوروبي التحرك دون انتظار حكم جنائي.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-24T10:11:00','buffer:6b2cefb9f3f624c49fd3c547','2026-12-24T10:11:07');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -61959,6 +61980,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T09:36:00',0.01,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:55:40',0.01,1798121400,0.18,1798293600,0.0159321);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:55:55',0.01,1798121400,0.18,1798293600,7.30656000000000083e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:56:00',0.01,1798121400,0.18,1798293600,0.00092495);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:10:45',0.01,1798121400,0.18,1798293600,0.0170141);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:11:00',0.01,1798121400,0.18,1798293600,0.0721116);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:11:04',0.02,1798121400,0.18,1798293600,0.00086619);
+INSERT INTO "quota_claude" VALUES('2026-12-24T10:11:12',0.02,1798121400,0.18,1798293600,0.00092161);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62024,6 +62049,7 @@ INSERT INTO "relus_bright" VALUES('https://www.hln.be/voetbal/exclusief-thibaut-
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-perez-mourinho-valverde-et-vinicius-jr-souhaitent-de-joyeuses-fetes-aux-fans/20248220#at_medium=RSS_feeds','2026-12-24T07:25:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/al-nassr-se-rinde-al-madrid-la-grandeza-no-conoce-colores-f202612-n/','2026-12-24T09:15:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/asi-se-disfruta-de-la-navidad-el-baile-viral-de-diomande-en-sus-vacaciones-f202612-v/','2026-12-24T09:35:53',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','2026-12-24T10:10:46',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -67466,4 +67492,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/al-nassr-se-rinde-
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/a-good-nights-day/','A Good Night’s Day','2026-12-24T09:25:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/asi-se-disfruta-de-la-navidad-el-baile-viral-de-diomande-en-sus-vacaciones-f202612-v/','Así se disfruta de la Navidad: el baile viral de Diomande en sus vacaciones','2026-12-24T09:36:00');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/24/matteo-moretto-fiorentina-contactara-real-madrid-aclarar-situacion-mastantuono.html','Matteo Moretto: "La Fiorentina contactará con el Real Madrid para aclarar la situación de Mastantuono"','2026-12-24T09:55:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7026151578967658732-barca-la-reponse-cinglante-de-gavi-a-un-fan-du-real','Barça : la réponse cinglante de Gavi à un fan du Real','2026-12-24T10:10:45');
+INSERT INTO "vus" VALUES('https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira','2026-12-24T10:11:00');
 COMMIT;
