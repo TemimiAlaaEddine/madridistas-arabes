@@ -570,7 +570,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T13','haiku',1,11631,480);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','sonnet',7,154295,12382);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','haiku',2,23569,1381);
 INSERT INTO "appels_claude" VALUES('2026-12-24T15','sonnet',9,156811,7039);
-INSERT INTO "appels_claude" VALUES('2026-12-24T16','sonnet',1,17388,21);
+INSERT INTO "appels_claude" VALUES('2026-12-24T16','sonnet',3,41302,366);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -659,10 +659,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',49,98,627403,180585,10131,0.8865863);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',50,100,640724,184574,10429,9.06858400000000064e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',29,58,349532,413851,70338,2.3938532);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',16,64,137522,49484,8384,1.54704199999999986e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',11,22,23958,59368,1331,0.2532218);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',12,24,26706,63220,1378,0.2693786);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23300,6 +23300,7 @@ INSERT INTO "decisions" VALUES(3149,'2026-12-24T15:40:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3150,'2026-12-24T15:50:45','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/tres-posiciones-en-mourinho-podria-utilizar-mastantuono-si-regresa-madrid-en-enero-extremo-derecho-mediapunta-doble-pivote_348523_102.html','Defensa Central','Las tres posiciones en las que Mourinho podría utilizar a Mastantuono si regresa al Madrid en enero: extremo derecho, mediapunta y doble pivote','opinion',1,1,1,0,0,3,'PUBLISH','opinion notée 5/10','garde',5,'retour de mastantuono','11111',0,0);
 INSERT INTO "decisions" VALUES(3151,'2026-12-24T15:50:45','WEEK_MODE','https://defensacentral.com/baloncesto/sergio-llull-esta-dos-partidos-ser-primer-jugador-alcanza-700-encuentros-liga-acb-con-mismo-club_348538_102.html','Defensa Central','Sergio Llull está a dos partidos de ser el primer jugador que alcanza los 700 encuentros de Liga ACB con un mismo club',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3152,'2026-12-24T16:00:58','WEEK_MODE','https://defensacentral.com/baloncesto/luwawu-cabarrot-feliz-maledon-han-metido-mas-puntos-en-acb-maximo-anotador-barcelona-robinson_348542_102.html','Defensa Central','Luwawu-Cabarrot, Feliz y Maledon han metido más puntos en la ACB que el máximo anotador del Barcelona, Robinson',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3153,'2026-12-24T16:30:59','WEEK_MODE','https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','L''Equipe','Le profil en chiffres d''Endrick','opinion',1,2,2,0,1,2,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'mercato 2027','00110',0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62336,6 +62337,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T15:40:46',0.03,1798139400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T15:50:43',0.03,1798139400,0.18,1798293600,2.0018099999999997e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-24T15:50:45',0.03,1798139400,0.18,1798293600,2.06248000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-24T16:00:58',0.03,1798139400,0.18,1798293600,1.78061000000000017e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-24T16:30:55',0.03,1798139400,0.18,1798293600,0.0202721);
+INSERT INTO "quota_claude" VALUES('2026-12-24T16:30:59',0.03,1798139400,0.18,1798293600,0.0161568);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -62406,6 +62409,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-cbs-dicta-sen
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sociedad/fantasia-en-el-bernabeu-f202612-n/','2026-12-24T10:50:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/cuales-fueron-los-fichajes-de-invierno-mas-destacados-del-real-madrid-f202612-f/','2026-12-24T14:15:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/','2026-12-24T14:20:48',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','2026-12-24T16:30:56',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -67887,4 +67891,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mbappe-va-a-por-cristian
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/tres-posiciones-en-mourinho-podria-utilizar-mastantuono-si-regresa-madrid-en-enero-extremo-derecho-mediapunta-doble-pivote_348523_102.html','Las tres posiciones en las que Mourinho podría utilizar a Mastantuono si regresa al Madrid en enero: extremo derecho, mediapunta y doble pivote','2026-12-24T15:50:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/sergio-llull-esta-dos-partidos-ser-primer-jugador-alcanza-700-encuentros-liga-acb-con-mismo-club_348538_102.html','Sergio Llull está a dos partidos de ser el primer jugador que alcanza los 700 encuentros de Liga ACB con un mismo club','2026-12-24T15:50:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/luwawu-cabarrot-feliz-maledon-han-metido-mas-puntos-en-acb-maximo-anotador-barcelona-robinson_348542_102.html','Luwawu-Cabarrot, Feliz y Maledon han metido más puntos en la ACB que el máximo anotador del Barcelona, Robinson','2026-12-24T16:00:58');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','Le profil en chiffres d''Endrick','2026-12-24T16:30:59');
 COMMIT;
