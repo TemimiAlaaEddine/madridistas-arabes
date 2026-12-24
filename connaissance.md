@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est vérifié ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 214
+Dernier fait relu : 219
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, dont le numéro dépasse celui-ci sont en attente de validation. `/script` les présente et met ce numéro à jour.)
 
 ## Effectif et staff
@@ -65,13 +65,15 @@ Dernier fait relu : 214
 - 2026-12-16 : Huijsen souffre d'une entorse du ligament latéral externe du genou droit : absent à Ávila et à La Corogne, retour attendu contre Getafe en janvier (16 décembre 2026). Source : Cadena SER.
 - 2026-12-17 : Carlos Espí affiche le meilleur ratio de buts par minute de l'histoire du football espagnol : 6 buts en 182 minutes, selon Foot Mercato ; AS (Carlos Forjanes, 2026-12-19) confirme qu'il détient le meilleur ratio de buts de l'histoire du football espagnol (6 buts en 182 minutes, décembre 2026). Sources : Foot Mercato (Josué Cassé), AS (Carlos Forjanes).
 - 2026-12-20 : Mbappé a signé un doublé à Riazor contre le Deportivo le jour de ses 28 ans ; c'est son 21e doublé depuis son arrivée au Real Madrid (total de 21 au 22 décembre 2026), plus que tout attaquant des grands championnats (Kane et Raphinha : 20). Sources : AS (Carlos Forjanes) ; AS (Manu de Juan) pour le 21e doublé et la comparaison ; Real Madrid CF (site officiel) pour le total au 22 décembre.
-- 2026-12-20 : Aurélien Tchouaméni a atteint 150 victoires avec le Real Madrid à Riazor contre le Deportivo (décembre 2026), en 212 matchs et 8 titres. Source : Real Madrid CF (site officiel).
+- 2026-12-20 : Aurélien Tchouaméni a atteint sa 150e victoire avec le Real Madrid à Riazor contre le Deportivo (décembre 2026), en 212 matchs et avec 8 titres. Source : Real Madrid CF (site officiel).
 - 2026-12-21 : Mbappé a marqué contre les 25 adversaires de Liga qu'il a affrontés avec le Real Madrid, après son doublé à La Corogne (20/12/2026). Source : ge.globo.
 - 2026-12-21 : Mbappé totalise 73 buts en 83 matchs de Liga avec le Real Madrid (au 20/12/2026). Source : ge.globo.
 - 2026-12-21 : Mbappé termine 2026 avec 50 buts (38 avec le Real Madrid, 12 avec la France) et compte 25 buts en 24 matchs cette saison, sa meilleure moyenne au Real (au 20/12/2026). Source : Marca (PABLO POLO).
 - 2026-12-22 : Jude Bellingham a reçu le titre Freedom of the Borough de Dudley (décembre 2026). Source : AS.
 - 2026-12-23 : En 2026, Brahim Díaz est classé 16e de la catégorie sport du « 30 Under 30 » de Forbes Middle East. Source : Hespress (Zoubida Senoussi).
 - 2026-12-23 : En décembre 2026, Arda Güler atteint 21 grosses occasions créées, record du Real Madrid au XXIe siècle sur une saison (ancien record : Cristiano Ronaldo, 20 en 2010-11). Source : Turkish Football (Emre Sarigul).
+- 2026-12-24 : Federico Valverde est classé 39e du top 100 mondial 2026 du Guardian (décembre 2026). Source : El Observador.
+- 2026-12-24 : Kylian Mbappé est classé 3e du top 100 mondial 2026 du Guardian, derrière Harry Kane et Lamine Yamal (décembre 2026). Source : El Observador.
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -176,8 +178,8 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 
 ## Sujets récurrents (débats, mercato, club)
 - Le milieu de terrain, question ouverte depuis l'échec du dossier Rodri (été 2026). Source : The Hard Tackle.
-- Juin 2026, élections : Florentino Pérez réélu avec 65 % des voix face à Enrique Riquelme (37 ans, 620 M€ de fortune selon Forbes, groupe Cox), dont la campagne visait la « vente du club ». Sources : Marca (Sergio Rodríguez C., Enrique Corbella).
-- 2026-11-04 : Rafa Nadal proposé au conseil d'administration (socio d'honneur n° 67778) ; ratification à l'assemblée extraordinaire du 21 novembre, seul point de son ordre du jour. Rôle de conseiller, non exécutif, au départ. Il a été ratifié membre de la direction du Real Madrid par l'Assemblée des compromisaires avec plus de 99 % des voix (novembre 2026). Sources : ABC, Managing Madrid (Lucas Navarrete), Foot Mercato (d'après DAZN), Defensa Central (Alexis Rodríguez).
+- 7 juin 2026, élections : Florentino Pérez réélu président avec 65 % des voix, pour un mandat jusqu'en 2030, face à Enrique Riquelme (37 ans, 620 M€ de fortune selon Forbes, groupe Cox), dont la campagne visait la « vente du club ». Sources : Marca (Sergio Rodríguez C., Enrique Corbella), El Español.
+- 2026-11-04 : Rafa Nadal proposé au conseil d'administration (socio d'honneur n° 67778) ; ratification à l'assemblée extraordinaire du 21 novembre, seul point de son ordre du jour. Rôle de conseiller, non exécutif, au départ. Il est entré au comité directeur du Real Madrid après le vote de l'Assemblée des compromisaires le 21 novembre 2026, avec plus de 99 % des voix. Sources : ABC, Managing Madrid (Lucas Navarrete), Foot Mercato (d'après DAZN), Defensa Central (Alexis Rodríguez), El Español.
 - Statuts, article 40 : 20 ans d'ancienneté de socio pour se présenter à la présidence (15 pour vice-président, 10 pour le conseil), et une garantie bancaire d'au moins 15 % du budget de dépenses. Nadal est socio d'honneur depuis 2011, donc éligible en 2031 si l'ancienneté compte depuis cette date. Si la présidence devient vacante, le conseil choisit l'un de ses membres et l'assemblée le ratifie. Source : Marca (Juan Ignacio García-Ochoa).
 - 2026-11-14 : Ballon d'Or 2026 : Harry Kane gagne avec 1 055 points, Kylian Mbappé termine deuxième avec 1 027 points, soit 28 points d'écart. Sources : Foot Mercato (Jordan Pardon) ; Trivela (Guilherme Ramos) pour les totaux de points.
 - 2026-11-24 : En 1988, le Real Madrid a été éliminé par le PSV en demi-finale de la Coupe d'Europe (1-1 à Madrid, 0-0 à Eindhoven) à cause de la règle des buts à l'extérieur. Source : ABC (Rubén Cañizares).
