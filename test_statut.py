@@ -328,7 +328,7 @@ assert html.count('<details class="replie"') == 5 and "details.replie" in s.JS
 assert "matchMedia('(max-width:640px)')" in s.JS
 
 # 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
-assert s.type_tweet("🗞️ رأي مترجم | x") in s.OPINIONS and s.type_tweet("🗞️ آراء مترجمة | x") in s.OPINIONS
+assert s.type_tweet("🗞️ مقال مترجم | x") in s.OPINIONS and s.type_tweet("🗞️ مقالات مترجمة | x") in s.OPINIONS
 assert s.type_tweet("🧠 قراءة | x") == "Lecture (opinion)" and s.type_tweet("🗣️ بيلينغهام | «...»") == "Déclaration"
 assert s.type_tweet("💬 بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
 assert s.type_tweet("📋 التشكيلة الرسمية أمام ريال سوسيداد\n\nن") == "Composition officielle"

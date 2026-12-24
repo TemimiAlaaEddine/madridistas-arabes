@@ -1052,7 +1052,8 @@ def plan_opinions(con, utc, madrid, perdues=()):
 
 
 # --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
-TYPES = {"🗞️ رأي مترجم": "Opinion traduite", "🗞️ آراء مترجمة": "Revue de presse (opinions)",
+TYPES = {"🗞️ مقال مترجم": "Opinion traduite", "🗞️ مقالات مترجمة": "Revue de presse (opinions)",
+         "🗞️ رأي مترجم": "Opinion traduite", "🗞️ آراء مترجمة": "Revue de presse (opinions)",
          "🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
          "📊 رقم": "Statistique", "🎙️ مؤتمر": "Conférence", "🏟️ برنابيو": "Bernabéu", "🏛️ الإدارة": "Direction du club",
          "🏋️ تدريبات": "Entraînement", "✅ رسميًا": "Officiel", "📄 بيان رسمي": "Communiqué du club", "💶 مالية النادي": "Finances", "⏱️ نهاية المباراة": "Fin de match (presse)",

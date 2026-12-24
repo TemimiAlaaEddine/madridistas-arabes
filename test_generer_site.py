@@ -1091,9 +1091,9 @@ assert t.controler_post(con, 1, "🎤 مقابلة | كورتوا: «أريد ا
 assert t.controler_post(con, 1, "🎤 مقابلة | إل باييس | كورتوا: «أريد البقاء»") == []
 assert t.controler_post(con, 1, "📋 التشكيلة | كورتوا، كارفاخال، روديغر") == []  # composition officielle : rien à sourcer
 # regroupements : chaque avis porte son média, rien à sourcer en ligne 1 (bloqués « source absente » le 6 déc.)
-assert t.controler_post(con, 1, "🗞️ آراء مترجمة | هل أخطأ مورينيو؟") == []
-assert t.controler_post(con, 1, "🗞️ رأي مترجم | هل أخطأ مورينيو؟") == ["source absente"]
-assert t.controler_post(con, 1, "🗞️ رأي مترجم | غيّيرمو راي - ماركا | هل أخطأ مورينيو؟") == []
+assert t.controler_post(con, 1, "🗞️ مقالات مترجمة | هل أخطأ مورينيو؟") == []
+assert t.controler_post(con, 1, "🗞️ مقال مترجم | هل أخطأ مورينيو؟") == ["source absente"]
+assert t.controler_post(con, 1, "🗞️ مقال مترجم | غيّيرمو راي - ماركا | هل أخطأ مورينيو؟") == []
 assert t.controler_post(con, 1, "📊 تقييمات اللاعبين | أتلتيك - ريال مدريد") == []
 import calendrier as _cal_fin
 _vrai_direct, _cal_fin.lire_direct = _cal_fin.lire_direct, dict  # sans direct du jour : le vrai direct.json bloquait en doublon
@@ -1623,7 +1623,7 @@ assert all("{nationalite}" in p for p in (g.threads.PROMPT_RESUME, g.threads.PRO
 assert "supprime tout paragraphe dont l'idée est déjà dite plus haut" in g.threads.REGLES and "jamais « والأهم »" in g.threads.REGLES
 assert "« 🎙️ مؤتمر [nom] | أبرز التصريحات: » puis la phrase la plus forte" in g.threads.REGLES  # récap de conférence reconnaissable (8 déc.)
 assert "jamais « نحن »" in g.threads.REGLES and "Le dernier paragraphe porte la conclusion" not in g.threads.REGLES
-assert all(code in g.threads.REGLES for code in ("✅ رسميًا |", "📄 بيان رسمي |", "🔄 ميركاتو |", "🗞️ رأي مترجم |", "🗞️ آراء مترجمة |"))
+assert all(code in g.threads.REGLES for code in ("✅ رسميًا |", "📄 بيان رسمي |", "🔄 ميركاتو |", "🗞️ مقال مترجم |", "🗞️ مقالات مترجمة |"))
 assert "| غيّيرمو راي - ماركا |" in g.threads.REGLES and "ne garde que le média d'origine" in g.threads.REGLES  # source en ligne 1, sans chaîne
 assert "🚨" not in g.threads.REGLES and '"bascule"' in g.PROMPT_TRI  # 19 déc. : jugée par le tri, étiquette posée par le code
 print("OK style")
