@@ -581,7 +581,7 @@ def connexion(chemin=DB):
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT,
         citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT)""")
-    # faits durables notés par Claude à la rédaction, relus et validés par /script vers connaissance.md
+    # faits durables notés par Claude à la rédaction, validés depuis le tableau de bord (faits.py) vers connaissance.md
     con.execute("CREATE TABLE IF NOT EXISTS faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT)")
     for colonne in ("via", "rapporteur", "sujet", "citation", "chiffres", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
         try:

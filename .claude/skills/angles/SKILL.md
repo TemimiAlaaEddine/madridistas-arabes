@@ -13,7 +13,7 @@ Tu prépares, l'utilisateur choisit, `/script` rédige. Un sujet peut suivre la 
    `python -c "import sqlite3,sys,commun; commun.restaurer_base(commun.BASE/'articles.db'); sys.stdout.reconfigure(encoding='utf-8'); [print(*r, sep=' | ') for r in sqlite3.connect('articles.db').execute(\"SELECT id, date(date), journal, coalesce(nullif(auteur_ar,''), auteur), titre, chapeau FROM articles WHERE section = 'tactique' AND date >= date('now','-14 days') ORDER BY date DESC\")]"`
    Pour un sujet précis : `python connaissance.py <mots> --jours 30`.
 3. La liste des fichiers de `scripts/` : ne repropose pas un angle déjà traité.
-4. Les faits notés automatiquement et pas encore validés (table `faits`) peuvent servir, présentés comme non confirmés ; `/script` les fera valider.
+4. Les faits notés automatiquement et pas encore validés (table `faits`) peuvent servir, présentés comme non confirmés.
 5. **Recherche web, à chaque fois** (choix de l'utilisateur, 2026-11-19) : plusieurs recherches sur le sujet dans le même tour (WebSearch, en espagnol et en anglais au moins). Cherche les statistiques, antécédents et avis qui renforcent ou contredisent chaque thèse. Vérifie sur la page elle-même les seuls chiffres gardés dans les angles, avec un seul agent `web-fetch` pour toutes les pages (toutes les adresses dans la même demande, jamais un agent par chiffre ; choix de l'utilisateur, 2026-12-02), et Bright Data seulement si le site bloque, et sépare le **vérifié** du **non vérifié**, comme dans `/script`, étape 2.5.
 
 ## 2. Proposer 3 angles, en français, en moins de 400 mots

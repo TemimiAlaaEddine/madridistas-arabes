@@ -1,5 +1,5 @@
 """Validation des faits depuis le tableau de bord : l'issue « Valider des faits » (bouton du tableau) donne les numéros
-gardés ; Claude les range dans connaissance.md comme /script (bonne section, fusion, tableau des matchs), puis
+gardés ; Claude les range dans connaissance.md (bonne section, fusion, tableau des matchs), puis
 « Dernier fait relu » avance. Claude ne peut qu'ajouter une ligne ou en remplacer une : jamais en supprimer. Ce qu'il
 ne sait pas placer va dans « À classer ». Lancé par le workflow « Validation des faits » (corps de l'issue dans CORPS).
 
@@ -129,7 +129,7 @@ def main():
                     CONFIG.get("modele_redaction", "sonnet"))
             operations = extraire_json(reponse)
         except (ValueError, ErreurClaude) as err:
-            note = f"\n\nClaude n'a pas répondu ({err}) : les faits sont dans « {A_CLASSER} », à ranger avec /script."
+            note = f"\n\nClaude n'a pas répondu ({err}) : les faits sont dans « {A_CLASSER} », à ranger avec Claude dans une séance."
     nouveau, resume = integrer(texte, operations, secours, dernier)
     CONNAISSANCE.write_text(nouveau, encoding="utf-8")
     ecartes = max(0, dernier - relu - len(faits))
