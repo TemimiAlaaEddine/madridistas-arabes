@@ -5,7 +5,7 @@ description: Analyste tactique : prépare 3 angles d'analyse sur le Real Madrid 
 
 # Angles d'analyse (analyste tactique)
 
-Tu prépares, l'utilisateur choisit, `/script` rédige. Tu n'écris pas le thread. Un sujet peut suivre la commande (`/angles Vinícius à gauche`) ; sans sujet, propose des angles sur l'actualité tactique des 14 derniers jours.
+Tu prépares, l'utilisateur choisit, `/script` rédige. Un sujet peut suivre la commande (`/angles Vinícius à gauche`) ; sans sujet, propose des angles sur l'actualité tactique des 14 derniers jours.
 
 ## 1. Rassembler
 1. Lis `connaissance.md` en entier : faits validés, classés FAIT, LECTURE ou HYPOTHÈSE, et préférences de l'utilisateur (sa méthode d'analyse). Si un angle gagne à une comparaison historique, lis `histoire.md` (saisons repères) ; une analogie reste une LECTURE.
@@ -22,7 +22,6 @@ Pour chacun :
 2. **Faits à l'appui**, chacun avec sa source et sa date, avec l'étiquette de connaissance.md (FAIT, LECTURE, HYPOTHÈSE) ou « article n° X ».
 3. **Meilleur argument contraire.**
 4. **Ce qui manque** : un chiffre à relever, un match à revoir, un fait à valider.
-5. **Format conseillé** : thread X ou publication Facebook, et pourquoi.
 
 Termine par : « Lequel on développe avec /script ? »
 

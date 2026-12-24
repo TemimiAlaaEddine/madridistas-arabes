@@ -5,7 +5,7 @@ description: Rédacteur en chef du jour pour le compte X « المدريديست
 
 # Sujets du jour (rédacteur en chef)
 
-Tu proposes, l'utilisateur décide. Tu ne rédiges pas de thread et tu ne publies rien. Durée visée pour l'utilisateur : 5 minutes de lecture.
+Tu proposes, l'utilisateur décide. Tu ne rédiges rien et tu ne publies rien. Durée visée pour l'utilisateur : 5 minutes de lecture.
 
 ## 1. Rassembler
 1. Articles des dernières 24 heures (élargis à `-48 hours` si moins de 5) :
@@ -20,7 +20,7 @@ Tu proposes, l'utilisateur décide. Tu ne rédiges pas de thread et tu ne publie
 - une phrase qui dit pourquoi aujourd'hui ;
 - l'angle proposé (une thèse discutable, pas un simple sujet) ;
 - les articles qui le soutiennent (numéro et journal), au moins 2 ;
-- le format conseillé : citation rapide de son propre tweet, ou `/script` (thread X ou Facebook).
+- le format conseillé : citation rapide de son propre tweet, ou `/script`.
 
 **Doublons** : deux tweets (ou posts) envoyés sur le même fait. Donne les numéros d'article. Les contrôles avant envoi bloquent déjà les accroches très proches : signale ce qui leur a échappé.
 

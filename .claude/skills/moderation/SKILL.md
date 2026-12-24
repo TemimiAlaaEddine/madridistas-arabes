@@ -87,4 +87,4 @@ Un tableau, les cas « transmettre au propriétaire » en premier :
 - ES : Gracias por escribirnos. Hemos retirado el contenido en cuestión.
 
 ## 3. Après validation
-Pour un post à corriger ou à retirer : `python threads.py --retirer <numéro d'article>` supprime le post Facebook et donne l'adresse du thread X à supprimer à la main. Seulement sur un « oui » explicite de l'utilisateur.
+Pour un post à corriger ou à retirer : `python threads.py --retirer <numéro d'article>` supprime le post Facebook et donne l'adresse du tweet X à supprimer à la main. Seulement sur un « oui » explicite de l'utilisateur.
