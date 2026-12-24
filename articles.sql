@@ -558,7 +558,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T07','sonnet',13,252959,12170);
 INSERT INTO "appels_claude" VALUES('2026-12-24T07','haiku',1,11816,474);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','sonnet',7,111395,15221);
 INSERT INTO "appels_claude" VALUES('2026-12-24T08','haiku',2,23426,1112);
-INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',3,58220,1860);
+INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',5,81145,2216);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -647,10 +647,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',16,32,187810,63859,3541,3.09691000000000049e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',17,34,201131,66862,3850,3.2612910000000006e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',12,24,126858,183369,35489,1.1010998);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',5,20,41517,17222,2657,0.00519007);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',5,10,11650,24731,747,0.107579);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23147,6 +23147,7 @@ INSERT INTO "decisions" VALUES(3107,'2026-12-24T08:40:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3108,'2026-12-24T08:55:35','WEEK_MODE','https://www.ondacero.es/deportes/motor/carlos-sainz-todo-que-sea-echar-mano-real-madrid-encantaria_202612246b2c6286e379b114e4e37b01.html','Onda Cero','Carlos Sainz: "Todo lo que sea echar una mano al Real Madrid me encantaría"','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,NULL,'01100',0,0);
 INSERT INTO "decisions" VALUES(3109,'2026-12-24T09:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cristiano-ronaldo-marca-mas-goles-messi-con-su-club-en-2026-se-queda-seis-mbappe_348494_102.html','Defensa Central','Cristiano Ronaldo marca más goles que Messi con su club en 2026 y se queda a seis de Mbappé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3110,'2026-12-24T09:15:46','WEEK_MODE','https://as.com/futbol/internacional/al-nassr-se-rinde-al-madrid-la-grandeza-no-conoce-colores-f202612-n/','AS','Al Nassr se rinde al Madrid: “La grandeza no conoce colores”','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1);
+INSERT INTO "decisions" VALUES(3111,'2026-12-24T09:25:38','WEEK_MODE','https://www.lagalerna.com/a-good-nights-day/','La Galerna','A Good Night’s Day','opinion',0,1,0,2,1,3,'IGNORE','opinion notée 0/10 (seuil 4)','garde',0,'vœux de noël','00000',0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -61917,6 +61918,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T08:55:35',0.05,1798103400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:01:00',0.05,1798103400,0.18,1798293600,0.0145881);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:15:46',0.0,1798121400,0.18,1798293600,0.0153681);
 INSERT INTO "quota_claude" VALUES('2026-12-24T09:15:58',0.0,1798121400,0.18,1798293600,0.1150418);
+INSERT INTO "quota_claude" VALUES('2026-12-24T09:25:36',0.01,1798121400,0.18,1798293600,0.0164381);
+INSERT INTO "quota_claude" VALUES('2026-12-24T09:25:38',0.01,1798121400,0.18,1798293600,0.0161448);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67420,4 +67423,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8208253270315048030-real-
 INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/motor/carlos-sainz-todo-que-sea-echar-mano-real-madrid-encantaria_202612246b2c6286e379b114e4e37b01.html','Carlos Sainz: "Todo lo que sea echar una mano al Real Madrid me encantaría"','2026-12-24T08:55:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cristiano-ronaldo-marca-mas-goles-messi-con-su-club-en-2026-se-queda-seis-mbappe_348494_102.html','Cristiano Ronaldo marca más goles que Messi con su club en 2026 y se queda a seis de Mbappé','2026-12-24T09:01:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/al-nassr-se-rinde-al-madrid-la-grandeza-no-conoce-colores-f202612-n/','Al Nassr se rinde al Madrid: “La grandeza no conoce colores”','2026-12-24T09:15:58');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/a-good-nights-day/','A Good Night’s Day','2026-12-24T09:25:38');
 COMMIT;
