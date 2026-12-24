@@ -568,7 +568,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T12','sonnet',4,57396,569);
 INSERT INTO "appels_claude" VALUES('2026-12-24T13','sonnet',8,143116,3876);
 INSERT INTO "appels_claude" VALUES('2026-12-24T13','haiku',1,11631,480);
 INSERT INTO "appels_claude" VALUES('2026-12-24T14','sonnet',6,137065,12378);
-INSERT INTO "appels_claude" VALUES('2026-12-24T14','haiku',1,11759,870);
+INSERT INTO "appels_claude" VALUES('2026-12-24T14','haiku',2,23569,1381);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -659,7 +659,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,124
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',42,84,534156,152476,8970,0.7531876);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',27,54,321780,387048,64529,2.225768);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',15,60,128589,46611,7873,1.45505899999999986e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',16,64,137522,49484,8384,1.54704199999999986e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',9,18,20552,47278,1237,2.03573199999999981e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23859,6 +23859,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-24T10:11:08');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T10:55:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T11:40:54');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T14:01:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-24T14:45:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -60674,7 +60675,7 @@ INSERT INTO "posts" VALUES(2073,'🗞️ رأي مترجم | نانو أنطون
 
 أما برناردو، الذي كان يتألق على الجناح الأيمن أو خلف المهاجم بصناعة الفرص والتسجيل، فمطلوب منه اليوم دور أكبر في بناء اللعب من الخلف.
 
-ويخرج أنطون من المقارنة بأن سميت أقرب بمزاياه إلى وسط هجومي منه إلى محور، ويتساءل إن كان قادرًا على التراجع وصناعة اللعب مثل الثنائي. برناردو يتأقلم جيدًا، لكنه يملك خبرة أكبر ورؤية أوسع.',NULL,'a_envoyer','2026-12-24T14:01:45',NULL,NULL);
+ويخرج أنطون من المقارنة بأن سميت أقرب بمزاياه إلى وسط هجومي منه إلى محور، ويتساءل إن كان قادرًا على التراجع وصناعة اللعب مثل الثنائي. برناردو يتأقلم جيدًا، لكنه يملك خبرة أكبر ورؤية أوسع.',NULL,'file','2026-12-24T14:01:45','12949342','2026-12-24T14:45:56');
 INSERT INTO "posts" VALUES(2074,'📸 خارج الملعب | آس | مبابي يفرح بهدية الميلاد كطفل صغير
 
 مسؤول حسابات ريال مدريد على مواقع التواصل فاجأ كل لاعب بهدية صغيرة أمام الكاميرا، وردّة فعل النجم الفرنسي خطفت الأنظار.
@@ -62273,6 +62274,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T14:15:54',0.0,1798139400,0.18,1798
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:20:46',0.0,1798139400,0.18,1798293600,0.0206121);
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:21:13',0.01,1798139400,0.18,1798293600,0.0896876);
 INSERT INTO "quota_claude" VALUES('2026-12-24T14:40:40',0.01,1798139400,0.18,1798293600,0.0176061);
+INSERT INTO "quota_claude" VALUES('2026-12-24T14:45:51',0.01,1798139400,0.18,1798293600,0.00091983);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
