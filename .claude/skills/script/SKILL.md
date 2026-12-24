@@ -39,7 +39,7 @@ Règles communes :
 - Applique les règles de style du site, les mêmes que pour les articles automatiques : `STYLE` dans `generer_site.py` (écriture, titres, attributions, mots à éviter) et, pour X, `REGLES` dans `threads.py` (un seul tweet en texte suivi, paragraphes reliés, attribution de chaque avis à son auteur). Relis le texte contre ces règles avant de le montrer.
 - Seulement des faits présents dans la base, dans connaissance.md ou dans une recherche web validée. Attribue les opinions (« selon Marca », « pour Sid Lowe ») et présente l'avis de l'utilisateur comme le sien (« قراءتي », « رأيي », « à mon avis »). Pas de source pour ce que tout spectateur des matchs sait (remplacements, minutes jouées, calendrier, compositions, scores, classement, cartons) : la citer sonne absurde (choix de l'utilisateur, 2026-12-01). La source reste pour les opinions, les citations et les statistiques qu'on ne voit pas en regardant le match (xG, duels, Opta).
 - Structure : une accroche qui donne envie de lire, le contexte, les points d'analyse (un fait ou un chiffre, puis ce qu'il veut dire), un avis tranché, et une question aux lecteurs pour lancer les commentaires.
-- Images : seulement des visuels libres de droits (schémas tactiques dessinés soi-même, photos de Wikimedia Commons). Jamais d'images de match ni de photos d'agence.
+- Images : une photo récente du sujet, de presse, d'agence ou de match comprises (choix de l'utilisateur, 2026-12-24), ou un graphique maison ; regardée en grand avant d'être jointe.
 
 **Tweet long X** (X Premium, choix de l'utilisateur, 2026-11-22)
 - Ligne 1 : notre avis en accroche, sans étiquette ni source.
