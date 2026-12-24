@@ -34,7 +34,7 @@ def base():
 
 
 def rendre(passages, quota, sante=None, **kw):
-    d = s.donnees(base(), UTC, passages, scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=quota, brouillons=set(), sante=sante, **kw)
+    d = s.donnees(base(), UTC, passages, scripts=RIEN, connaissance=RIEN, quota=quota, brouillons=set(), sante=sante, **kw)
     return d, s.page(d)
 
 
@@ -61,7 +61,7 @@ assert "un passage toutes les ~10 min" in html  # rythme mesuré, pas écrit à 
 # 3 bis. « 📎 على هامش اليوم » pas parti cette nuit : alerte et agent au repos
 _b = base()
 _b.execute("DELETE FROM divers")
-d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
 assert [a["quoi"] for a in d["alertes"]] == ["Le post « 📎 على هامش اليوم » n'est pas parti cette nuit."], d["alertes"]
 _ag = next(a for g in [d["agents"]] for a in (g if isinstance(g, list) else [x for v in g.values() for x in v]) if a["id"] == "divers")
 assert dict(_ag["rangs"])["Aujourd'hui"] == "pas publié cette nuit"
@@ -75,12 +75,12 @@ with _tmp.TemporaryDirectory() as _d:
     _cal.FICHIER.write_text(_json.dumps([{"match": "Real Madrid vs Girona", "debut": "2026-11-23T20:00:00", "heure_fixee": True}]), encoding="utf-8")
     try:
         _b = base()
-        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
         assert [a["quoi"] for a in d["alertes"]] == ["Le post « 🗓️ يوم المباراة » n'est pas parti ce matin (Real Madrid vs Girona)."], d["alertes"]
         assert d["alertes"][0]["pourquoi"] == "Il n'est plus tenté après midi."
         _b.execute("CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT)")
         _b.execute("INSERT INTO jours_match VALUES ('2026-11-23T20:00:00', 'buffer:1')")
-        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+        d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
         assert d["alertes"] == [], d["alertes"]
         _jm = next(a for a in d["agents"] if a["id"] == "jour_match")
         assert dict(_jm["rangs"]) == {"Dernier": "publié le 23/11 (Real Madrid vs Girona)", "Aujourd'hui": "publié sur X (Real Madrid vs Girona)"}
@@ -101,13 +101,13 @@ try:
     _b.executemany("INSERT INTO posts VALUES (?, ?, 'immédiat', ?, ?, ?)", [
         (1, "🚨 عاجل | ريال مدريد | ريال أبيلا منافس ريال مدريد", "2026-11-23T10:00:00", "buffer:1", "2026-11-23T10:00:00"),
         (2, "🚨 عاجل | ريال مدريد | بنفيكا في ثمن النهائي", "2026-10-31T10:00:00", "buffer:2", "2026-10-31T10:00:00")])
-    d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+    d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
     _q = [a["quoi"] for a in d["alertes"]]
     assert "Suite du tirage abandonnée après 3 semaines (بنفيكا في ثمن النهائي)." in _q, _q
     _st = next(a for a in d["agents"] if a["id"] == "suite_tirage")
     assert dict(_st["rangs"]) == {"En attente": "ريال أبيلا منافس ريال مدريد (Copa del Rey)", "Au total": "0 tweet publié"}, _st["rangs"]
     _b.execute("INSERT INTO suites_tirage VALUES (2, 'fini', NULL)")
-    d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, videos=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+    d = s.donnees(_b, UTC, [run(15), run(5)], scripts=RIEN, connaissance=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
     assert not [a for a in d["alertes"] if "Suite du tirage" in a["quoi"]], d["alertes"]
 finally:
     _t.SUITE_DEPUIS = _depuis

@@ -273,7 +273,7 @@ def repere(val, mediane):
     return "surveiller" if mediane >= 4 and val < mediane / 2 else "normal"
 
 
-def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=BASE / "videos", connaissance=BASE / "connaissance.md",
+def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connaissance=BASE / "connaissance.md",
             alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None,
             bright=None):
     dec = heure_madrid(utc) - utc
@@ -440,7 +440,6 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
 
     # --- équipe à la demande (Claude Code)
     textes = sorted(scripts.glob("*.md")) if scripts.exists() else []
-    films = sorted(d.name for d in videos.iterdir() if d.is_dir()) if videos.exists() else []
     sans_trace = "pas d'historique (cet agent ne garde pas de trace)"
     for id_, emoji, nom, role, derniere, appel in [
         ("sujets", "🎯", "Rédacteur en chef", "Les 3 sujets du jour qui méritent ton avis", sans_trace, "/sujets"),
@@ -448,8 +447,6 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", videos=
         ("angles", "♟️", "Analyste tactique", "3 angles d'analyse sourcés à développer", sans_trace, "/angles <sujet>"),
         ("script", "📝", "Plume d'analyse", "Threads et articles d'opinion, avec leurs sources",
          f"{textes[-1].stem} ({pluriel(len(textes), 'texte')} au total)" if textes else "aucun texte", "/script thread sur <sujet>"),
-        ("video", "🎬", "Réalisateur vidéo", "Analyses tactiques animées, avec les données et les photos du match",
-         f"{', '.join(films)} ({pluriel(len(films), 'vidéo')})" if films else "aucune vidéo", "/video <idée>"),
     ]:
         agents.append(agent(id_, emoji, nom, role, "demande", [("Dernière production", derniere), ("Pour l'appeler", appel)]))
 
@@ -979,7 +976,6 @@ GLOSSAIRE = [
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
     ("g-angles", "/angles", "Dans Claude Code : 3 angles d'analyse tactique sourcés sur un sujet, à développer ensuite."),
     ("g-script", "/script", "Dans Claude Code : rédige un thread X ou une publication Facebook d'analyse ou d'opinion, à partir de la base d'articles."),
-    ("g-video", "/video", "Dans Claude Code : anime une analyse tactique en vidéo, à partir des données et des photos d'un match."),
     ("g-appliquer", "/appliquer", "Commentaire à écrire sous l'issue « Revue des sources » sur GitHub (pas dans Claude Code) : applique à config.json les flux et graphies cochés, liste les corrections de publications à faire à la main, et ferme l'issue. Seul ton compte peut le faire."),
 ]
 
@@ -1458,7 +1454,7 @@ def page(d):
                     for k, (t, s) in eq.items())
     liens_wf = ", ".join(f'<a href="{GH}/actions/workflows/{f}" target="_blank" rel="noopener">{e(n)}</a>' for f, n in PUBLIENT)
     glossaire = "".join(f'<div id="{i}"><dt>{e(t)}</dt><dd>{e(x)}</dd></div>' for i, t, x in GLOSSAIRE)
-    commandes = " · ".join(f'<a href="#g-{c}">/{c}</a>' for c in ("sujets", "moderation", "angles", "script", "video"))
+    commandes = " · ".join(f'<a href="#g-{c}">/{c}</a>' for c in ("sujets", "moderation", "angles", "script"))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="300"><meta name="robots" content="noindex"><title>Régie</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">

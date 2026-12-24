@@ -2054,21 +2054,21 @@ con.executemany("INSERT INTO posts (article_id, tweet, statut, date, typefully) 
                 [(1, "immédiat", "2026-11-17T10:05:00", "11"), (2, "bloqué : test", "2026-11-17T10:06:00", "12"),
                  (3, "bloqué : doublon", "2026-11-17T10:07:00", "sans")])  # sans brouillon : rien à relire
 t.noter(con, "Typefully", "erreur 500")
-d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"))
+d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"))
 ag = {a["id"]: a for a in d["agents"]}
 assert ag["redacteur"]["rangs"] == [("Hier", "2 articles rédigés"), ("Aujourd'hui", "1 article rédigé (1 actus)")], ag["redacteur"]["rangs"]
 assert ag["editeur_x"]["etat"] == "bloque" and "erreur 500" in ag["editeur_x"]["blocages"][0]
 assert ag["controleur"]["etat"] == "attente" and ag["sujets"]["etat"] == "demande"
 assert ag["controleur"]["blocages"] == ["1 tweet mis en brouillon à relire dans Typefully (48 h)"], ag["controleur"]["blocages"]
-_d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"), brouillons=set())
+_d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), brouillons=set())
 assert {a["id"]: a for a in _d["agents"]}["controleur"]["etat"] == "ok"  # brouillon déjà publié ou supprimé dans Typefully : plus rien à relire
-_d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"), brouillons={12})
+_d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), brouillons={12})
 assert {a["id"]: a for a in _d["agents"]}["controleur"]["etat"] == "attente"
 assert d["graphes"]["par_heure"]["Articles collectés"][11] == 1 and d["graphes"]["par_heure"]["Articles collectés"][14] is None  # 11 h à Madrid ; futur vide
 html_statut = statut.page(d)
 assert 'id="editeur_x"' in html_statut and "Panne en cours" in html_statut  # panne Typefully en tête des alertes
 assert next(k for k in d["kpi"] if k["nom"] == "Quota Typefully")["valeur"] == "donnée indisponible"  # quota illisible : dit, pas de zéro
-_q = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"), quota=(450, 1000, 900, True))
+_q = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), quota=(450, 1000, 900, True))
 assert "450/1000" in statut.page(_q) and "Quota Typefully projeté à 90 %" in statut.page(_q)
 print("OK tableau de bord")
 
@@ -2112,7 +2112,7 @@ run = lambda ev, c: {"event": ev, "status": "completed", "conclusion": c, "creat
 assert statut.alertes_workflows(wfs, {2: [run("push", "failure")]}) == ["fichier de workflow invalide : .github/workflows/x.yml (voir le courriel de GitHub)"]
 assert "« Validation des faits » en échec (2026-11-17 20:53 UTC)" in statut.alertes_workflows(wfs[1:], {2: [run("issues", "failure"), run("issues", "success")]})[0]
 assert statut.alertes_workflows(wfs[1:], {2: [run("issues", "success"), run("issues", "failure")]}) == []  # réparé depuis
-d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), Path("nulle-part"), alertes_gh=["fichier invalide"])
+d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), alertes_gh=["fichier invalide"])
 assert "fichier invalide" in {a["id"]: a for a in d["agents"]}["veilleur"]["blocages"]
 print("OK Veilleur des workflows")
 
