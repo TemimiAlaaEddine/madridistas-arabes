@@ -562,6 +562,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T09','sonnet',9,165002,5442);
 INSERT INTO "appels_claude" VALUES('2026-12-24T09','haiku',2,23292,989);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','sonnet',11,229976,8381);
 INSERT INTO "appels_claude" VALUES('2026-12-24T10','haiku',4,46539,2112);
+INSERT INTO "appels_claude" VALUES('2026-12-24T11','sonnet',2,43771,778);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -650,8 +651,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.meme_nouvelle',11,22,1
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.unes_du_jour',2,8,15594,9938,831,0.0496374);
 INSERT INTO "appels_prompts" VALUES('2026-12-23','threads.regroupement',7,14,12472,77535,29123,0.6026452);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.regroupement',1,2,1969,11159,3133,0.0761669);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',25,50,307699,92239,5826,0.4580859);
-INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',19,38,223990,268095,45120,1.54605500000000017e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','tri',26,52,321020,96037,6232,0.478674);
+INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',20,40,237866,280867,45492,1.60225460000000019e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',11,44,94610,33936,5758,0.0106167);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',6,12,14398,28580,794,0.1237238);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20066,6 +20067,7 @@ INSERT INTO "creneaux" VALUES('2026-12-23 18h (3 h)','2026-12-23T17:01:06','WEEK
 INSERT INTO "creneaux" VALUES('2026-12-23 21h (3 h)','2026-12-23T20:00:59','WEEK_MODE',445,0,7,1,1);
 INSERT INTO "creneaux" VALUES('2026-12-24 06h (3 h)','2026-12-24T05:00:53','WEEK_MODE',443,0,43,1,1);
 INSERT INTO "creneaux" VALUES('2026-12-24 09h (3 h)','2026-12-24T08:00:58','WEEK_MODE',442,0,36,7,6);
+INSERT INTO "creneaux" VALUES('2026-12-24 12h (3 h)','2026-12-24T11:01:00','WEEK_MODE',438,0,29,0,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT, bascule INTEGER, leger INTEGER);
@@ -23189,6 +23191,10 @@ INSERT INTO "decisions" VALUES(3117,'2026-12-24T10:25:37','WEEK_MODE','https://p
 INSERT INTO "decisions" VALUES(3118,'2026-12-24T10:40:43','WEEK_MODE','https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','AS','La CBS dicta sentencia sobre lo que necesita el Madrid para ganar la ’16′: de escucha obligada para el madridista','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : texte tronqué : le joueur dont il est question n''est pas nommé','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3119,'2026-12-24T10:45:44','WEEK_MODE','https://www.footmercato.net/a6207928227426041649-le-real-madrid-ouvre-la-porte-a-un-pret-de-vinicius-jr-arsenal-revient-a-la-charge','Foot Mercato','Le Real Madrid ouvre la porte à un prêt de Vinicius Jr, Arsenal revient à la charge !','info',2,1,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre · écarté à la rédaction : déjà publié : intérêt d''Arsenal pour Vinicius et ouverture du Real, même information','garde',6,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3120,'2026-12-24T10:50:42','WEEK_MODE','https://as.com/actualidad/sociedad/fantasia-en-el-bernabeu-f202612-n/','AS','Fantasía en el Bernabéu','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3121,'2026-12-24T11:01:00','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261224/jude-bellingham-anos-abuela-persona-fuerte-conozco-vino-jamaica-sola-cuidar-familia-dt/1003744506564_0.html','El Español','Jude Bellingham, 23 años: "Mi abuela es la persona más fuerte que conozco; vino de Jamaica sola para cuidar de su familia"','info',0,1,2,0,1,3,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : سبق نشره : تكريم بيلينغهام في دادلي وتأثره، دون حدث جديد','garde',3,NULL,NULL,0,1);
+INSERT INTO "decisions" VALUES(3122,'2026-12-24T11:01:00','WEEK_MODE','https://www.footmercato.net/a4257127950773341737-real-madrid-lincroyable-coup-de-fil-a-5h-du-matin-de-jose-mourinho-pour-detourner-yan-diomande-du-psg','Foot Mercato','Real Madrid : l’incroyable coup de fil à 5h du matin de José Mourinho pour détourner Yan Diomande du PSG',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3123,'2026-12-24T11:01:00','WEEK_MODE','https://www.hln.be/voetbal/arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-maar-houdt-ook-situatie-van-vinicius-in-de-gaten~a42e00ca/','HLN','Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge), maar houdt ook situatie van Vinicius in de gaten',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3124,'2026-12-24T11:01:00','WEEK_MODE','https://defensacentral.com/baloncesto/nick-smith-lleva-tres-partidos-consecutivos-fuera-convocatoria-madrid-solo-suma-49-puntos-valoracion-en-euroliga_348493_102.html','Defensa Central','Nick Smith lleva tres partidos consecutivos fuera de la convocatoria del Madrid y solo suma 49 puntos de valoración en Euroliga',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62036,6 +62042,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-24T10:45:48',0.02,1798121400,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:50:42',0.02,1798121400,0.18,1798293600,0.0159961);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:51:00',0.02,1798121400,0.18,1798293600,0.0746376);
 INSERT INTO "quota_claude" VALUES('2026-12-24T10:55:48',0.03,1798121400,0.18,1798293600,9.88080000000000121e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-24T11:01:00',0.03,1798121400,0.18,1798293600,0.0205881);
+INSERT INTO "quota_claude" VALUES('2026-12-24T11:01:05',0.03,1798121400,0.18,1798293600,0.0561996);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67553,4 +67561,8 @@ INSERT INTO "vus" VALUES('https://palco23.mundodeportivo.com/clubes/nueve-clubs-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','La CBS dicta sentencia sobre lo que necesita el Madrid para ganar la ’16′: de escucha obligada para el madridista','2026-12-24T10:40:43');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6207928227426041649-le-real-madrid-ouvre-la-porte-a-un-pret-de-vinicius-jr-arsenal-revient-a-la-charge','Le Real Madrid ouvre la porte à un prêt de Vinicius Jr, Arsenal revient à la charge !','2026-12-24T10:45:48');
 INSERT INTO "vus" VALUES('https://as.com/actualidad/sociedad/fantasia-en-el-bernabeu-f202612-n/','Fantasía en el Bernabéu','2026-12-24T10:51:00');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4257127950773341737-real-madrid-lincroyable-coup-de-fil-a-5h-du-matin-de-jose-mourinho-pour-detourner-yan-diomande-du-psg','Real Madrid : l’incroyable coup de fil à 5h du matin de José Mourinho pour détourner Yan Diomande du PSG','2026-12-24T11:01:00');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/arsenal-richt-zn-pijlen-nog-steeds-op-antonio-nusa-ex-club-brugge-maar-houdt-ook-situatie-van-vinicius-in-de-gaten~a42e00ca/','Arsenal richt z’n pijlen nog steeds op Antonio Nusa (ex-Club Brugge), maar houdt ook situatie van Vinicius in de gaten','2026-12-24T11:01:00');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-lleva-tres-partidos-consecutivos-fuera-convocatoria-madrid-solo-suma-49-puntos-valoracion-en-euroliga_348493_102.html','Nick Smith lleva tres partidos consecutivos fuera de la convocatoria del Madrid y solo suma 49 puntos de valoración en Euroliga','2026-12-24T11:01:00');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261224/jude-bellingham-anos-abuela-persona-fuerte-conozco-vino-jamaica-sola-cuidar-familia-dt/1003744506564_0.html','Jude Bellingham, 23 años: "Mi abuela es la persona más fuerte que conozco; vino de Jamaica sola para cuidar de su familia"','2026-12-24T11:01:05');
 COMMIT;
