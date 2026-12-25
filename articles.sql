@@ -583,6 +583,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-24T23','sonnet',2,16497,2480);
 INSERT INTO "appels_claude" VALUES('2026-12-25T04','sonnet',1,14109,112);
 INSERT INTO "appels_claude" VALUES('2026-12-25T05','sonnet',2,18396,302);
 INSERT INTO "appels_claude" VALUES('2026-12-25T06','sonnet',1,14028,26);
+INSERT INTO "appels_claude" VALUES('2026-12-25T07','sonnet',1,14083,53);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -676,7 +677,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',3,6,25072,17059,393,0.0746852);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',4,8,37279,18933,446,0.0839359);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',1,2,658,3736,47,0.0154838);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23364,6 +23365,7 @@ INSERT INTO "decisions" VALUES(3162,'2026-12-24T20:00:54','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3163,'2026-12-25T04:40:36','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-transfer-talk/117037/mastantuonos-fiorentina-loan-spell-likely-to-continue-report','Managing Madrid','Mastantuono’s Fiorentina loan spell likely to continue–report',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3164,'2026-12-25T05:20:53','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cesar-palacios-juega-485-mas-brahim-dejo-madrid-por-fulham-arbeloa_348547_102.html','Defensa Central','César Palacios juega un 48,5% más que Brahim desde que dejó el Madrid por el Fulham de Arbeloa','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'anciens canteranos','01100',0,0);
 INSERT INTO "decisions" VALUES(3165,'2026-12-25T06:00:55','WEEK_MODE','https://defensacentral.com/baloncesto/lester-quinones-cormac-ryan-ochai-agbaji-malaki-branham-4-perfiles-pueden-encajarle-madrid_348544_102.html','Defensa Central','Lester Quiñones, Cormac Ryan, Ochai Agbaji y Malaki Branham: 4 perfiles que pueden encajarle al Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3166,'2026-12-25T07:00:53','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261225/florentino-gano-elecciones-ficho-nadal-claves-madrid-disena-proxima-decada-exitos/1003744496151_0.html','El Español','Florentino ganó las elecciones y fichó a Nadal: las dos claves con las que el Madrid diseña su próxima década de éxitos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62571,6 +62573,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T04:40:36',0.08,1798183200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T05:20:51',0.09,1798183200,0.25,1798293600,0.0109387);
 INSERT INTO "quota_claude" VALUES('2026-12-25T05:20:53',0.09,1798183200,0.25,1798293600,0.0154838);
 INSERT INTO "quota_claude" VALUES('2026-12-25T06:00:55',0.09,1798183200,0.25,1798293600,0.0087607);
+INSERT INTO "quota_claude" VALUES('2026-12-25T07:00:53',0.09,1798183200,0.25,1798293600,0.0092507);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68140,4 +68143,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-ha-gana
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-transfer-talk/117037/mastantuonos-fiorentina-loan-spell-likely-to-continue-report','Mastantuono’s Fiorentina loan spell likely to continue–report','2026-12-25T04:40:36');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cesar-palacios-juega-485-mas-brahim-dejo-madrid-por-fulham-arbeloa_348547_102.html','César Palacios juega un 48,5% más que Brahim desde que dejó el Madrid por el Fulham de Arbeloa','2026-12-25T05:20:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/lester-quinones-cormac-ryan-ochai-agbaji-malaki-branham-4-perfiles-pueden-encajarle-madrid_348544_102.html','Lester Quiñones, Cormac Ryan, Ochai Agbaji y Malaki Branham: 4 perfiles que pueden encajarle al Madrid','2026-12-25T06:00:55');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261225/florentino-gano-elecciones-ficho-nadal-claves-madrid-disena-proxima-decada-exitos/1003744496151_0.html','Florentino ganó las elecciones y fichó a Nadal: las dos claves con las que el Madrid diseña su próxima década de éxitos','2026-12-25T07:00:53');
 COMMIT;
