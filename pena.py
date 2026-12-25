@@ -1,7 +1,7 @@
 """Recrutement pour la Peña Madridista de Montréal, dans les publications Facebook de match.
 
-Une signature par jour au plus, ajoutée à la première publication de la Page quand le prochain
-match est à moins de 72 h : heure de Montréal (et de Madrid), invitation au groupe, compteur
+Une signature par jour au plus, ajoutée à la liste des convoqués ou à la composition officielle
+(threads.est_avant_match) quand le prochain match est à moins de 72 h : heure de Montréal (et de Madrid), invitation au groupe, compteur
 « Objectif 2027 ». Trois cas, décidés par evenements_pena.json, tenu à la main :
 - événement confirmé (lieu validé) : on dit où se retrouver ;
 - rendez-vous en ligne seulement : on invite à suivre dans le groupe, sans lieu ;
@@ -11,16 +11,12 @@ Un événement prévu mais non confirmé reste absent du fichier, donc invisible
 Le compteur vient d'une seule source : « pena_compteur » dans config.json.
 """
 import json
-import sqlite3
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta
 
-from commun import BASE, CONFIG, plat
+from commun import BASE, CONFIG, maintenant, plat
 
 FICHIER_EVENEMENTS = BASE / "evenements_pena.json"
 GROUPE = "https://www.facebook.com/groups/976198346957995/"
-MONTREAL = ZoneInfo("America/Toronto")
-MADRID = ZoneInfo("Europe/Madrid")
 FENETRE = timedelta(hours=72)  # la signature paraît dans les 3 jours avant le match
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
@@ -35,13 +31,13 @@ def lire_evenements():
 
 
 def prochain_match(matchs, utc):
-    """Prochain match à heure fixée, commencé depuis moins de 3 h ou à moins de FENETRE ; None sinon."""
+    """Prochain match à heure fixée, pas encore commencé et à moins de FENETRE ; None sinon."""
     for m in matchs:
         try:
-            debut = datetime.fromisoformat(m["debut"]).replace(tzinfo=timezone.utc)
+            debut = datetime.fromisoformat(m["debut"])
         except (KeyError, TypeError, ValueError):
             continue
-        if m.get("heure_fixee") and utc - timedelta(hours=3) <= debut <= utc + FENETRE:
+        if m.get("heure_fixee") and utc < debut <= utc + FENETRE:
             return m, debut
     return None
 
@@ -55,15 +51,15 @@ def evenement_pour(match, evenements):
     return None
 
 
-def _heure(debut_utc, fuseau):
-    locale = debut_utc.astimezone(fuseau)
+def _heure(locale):
     return f"{JOURS[locale.weekday()]} {locale.day} à {locale.hour} h {locale.minute:02d}"
 
 
 def texte_signature(match, debut_utc, evenement, compteur=None):
     """Signature de recrutement du jour, selon le cas d'événement. Jamais « peña officielle » avant la reconnaissance."""
+    from threads import heure_madrid, heure_montreal  # sans tzdata, absent de Python sous Windows
     compteur = compteur if compteur is not None else CONFIG.get("pena_compteur", {})
-    heures = f"Coup d'envoi {_heure(debut_utc, MONTREAL)} à Montréal ({_heure(debut_utc, MADRID)} à Madrid)."
+    heures = f"Coup d'envoi {_heure(heure_montreal(debut_utc))} à Montréal ({_heure(heure_madrid(debut_utc))} à Madrid)."
     cas = (evenement or {}).get("type")
     if cas == "confirme" and evenement.get("lieu"):
         ouverture = f"📍 {match['match']} : on se retrouve au {evenement['lieu']}. {heures}"
@@ -84,12 +80,13 @@ def texte_signature(match, debut_utc, evenement, compteur=None):
 def signature_du_jour(con, matchs, utc=None, evenements=None):
     """Signature à ajouter à la prochaine publication Facebook, ou "" si déjà partie aujourd'hui (heure de
     Montréal) ou si aucun match n'est dans la fenêtre. N'écrit rien : noter_signature après publication réussie."""
-    utc = utc or datetime.now(timezone.utc)
+    from threads import heure_montreal
+    utc = utc or maintenant()
     trouve = prochain_match(matchs, utc)
     if not trouve:
         return ""
     con.execute("CREATE TABLE IF NOT EXISTS pena_signature (jour TEXT PRIMARY KEY, post TEXT)")
-    jour = utc.astimezone(MONTREAL).date().isoformat()
+    jour = heure_montreal(utc).date().isoformat()
     if con.execute("SELECT 1 FROM pena_signature WHERE jour = ?", (jour,)).fetchone():
         return ""
     match, debut = trouve
@@ -98,8 +95,9 @@ def signature_du_jour(con, matchs, utc=None, evenements=None):
 
 def noter_signature(con, post, utc=None):
     """Note la signature du jour comme publiée (plafond : une par jour, heure de Montréal)."""
-    utc = utc or datetime.now(timezone.utc)
+    from threads import heure_montreal
+    utc = utc or maintenant()
     con.execute("CREATE TABLE IF NOT EXISTS pena_signature (jour TEXT PRIMARY KEY, post TEXT)")
     con.execute("INSERT OR IGNORE INTO pena_signature VALUES (?, ?)",
-                (utc.astimezone(MONTREAL).date().isoformat(), str(post or "")))
+                (heure_montreal(utc).date().isoformat(), str(post or "")))
     con.commit()

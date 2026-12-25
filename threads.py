@@ -204,6 +204,12 @@ def est_onze(tweet):
     return tweet.lstrip().startswith("📋")  # à l'émoji, réservé à la composition officielle : Claude peut mal écrire le texte
 
 
+def est_avant_match(a, tweet):
+    """Liste des convoqués ou composition officielle : seules publications de la Page qui portent la signature de la peña
+    (pena.py), jamais une blessure ou un décès."""
+    return "/convocatorias/" in (a["lien"] or "") or est_liste(tweet) or est_onze(tweet)
+
+
 def est_apres_match(tweet):
     """Déclaration d'un joueur ou de l'entraîneur du Real après le match, hors conférence (« 💬 بعد المباراة | », choix du
     28 nov.) : jamais retenue par le direct de conférence."""
@@ -490,7 +496,8 @@ def vers_page(con, heures=24):
             continue
         # conférence du site du club : tout d'un coup, en français, l'anglais en commentaire
         texte = f"🎙️ {fb_titres.get('fr', '')}\n\n{fb_titres['conf_fr']}" if fb_titres.get("conf_fr") else titres_facebook(a)
-        if signature:  # première publication du jour dans la fenêtre d'avant-match : elle porte la signature
+        signe = signature and est_avant_match(a, ecrit[0] or "" if ecrit else "")
+        if signe:
             texte = f"{texte}\n\n{signature}"
         if a["image"]:  # liens des médias bloqués au Canada (loi C-18) : photo de l'article + titres, retouchée à la main sur Facebook
             envoi, champs = "photos", {"url": a["image"], "caption": f"{texte}\n\nSource : {a['journal']}"}
@@ -517,7 +524,7 @@ def vers_page(con, heures=24):
         post = str(fb.get("post_id") or fb.get("id") or "")
         con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
         con.commit()
-        if signature:  # publiée : le plafond du jour est atteint, les publications suivantes n'en portent pas
+        if signe:  # publiée : le plafond du jour est atteint, les publications suivantes n'en portent pas
             pena.noter_signature(con, post)
             signature = ""
         noter(con, "Page Facebook")
