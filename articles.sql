@@ -600,7 +600,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T17','sonnet',3,48539,8373);
 INSERT INTO "appels_claude" VALUES('2026-12-25T17','haiku',2,23574,864);
 INSERT INTO "appels_claude" VALUES('2026-12-25T18','sonnet',1,15063,4);
 INSERT INTO "appels_claude" VALUES('2026-12-25T18','haiku',1,11756,647);
-INSERT INTO "appels_claude" VALUES('2026-12-25T19','sonnet',2,21390,226);
+INSERT INTO "appels_claude" VALUES('2026-12-25T19','sonnet',3,36461,230);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -694,7 +694,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',24,48,246772,101754,3980,4.71589200000000041e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',25,50,258979,104616,3984,4.84301900000000062e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',10,20,14940,43202,821,0.182552);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',10,20,72755,174443,30118,1.0062675);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',8,32,65296,28712,4112,0.00845456);
@@ -23482,6 +23482,7 @@ INSERT INTO "decisions" VALUES(3188,'2026-12-25T16:40:50','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3189,'2026-12-25T17:10:54','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/25/bernardo-silva-problema-bateria.html','Marca','El otro Bernardo Silva: no es un problema de batería','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 10/10','garde',10,'renfort au milieu','22222',0,0);
 INSERT INTO "decisions" VALUES(3190,'2026-12-25T18:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/procida-lidera-real-madrid-con-13-robos-en-acb-113-por-partido-seguido-jaime-pradilla-sergio-llull_348525_102.html','Defensa Central','Procida lidera al Real Madrid con 13 robos en ACB, 1,13 por partido, seguido de Jaime Pradilla y Sergio Llull',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3191,'2026-12-25T19:21:03','WEEK_MODE','https://as.com/futbol/primera/vinicius-entre-los-elegidos-de-mourinho-f202612-n/','AS','Vinicius, entre los elegidos de Mourinho','opinion',1,1,1,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'vinicius ou diomande','11111',0,0);
+INSERT INTO "decisions" VALUES(3192,'2026-12-25T19:30:50','WEEK_MODE','https://defensacentral.com/baloncesto/damian-jones-ha-anotado-38-sus-48-tiros-campo-en-acb-lidera-ranking-con-792-acierto_348527_102.html','Defensa Central','Damian Jones ha anotado 38 de sus 48 tiros de campo en ACB y lidera el ranking con un 79,2% de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62966,6 +62967,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T18:00:54',0.0,1798239600,0.25,1798
 INSERT INTO "quota_claude" VALUES('2026-12-25T18:30:57',0.0,1798239600,0.25,1798293600,0.00098216);
 INSERT INTO "quota_claude" VALUES('2026-12-25T19:21:01',0.0,1798239600,0.25,1798293600,0.0592918);
 INSERT INTO "quota_claude" VALUES('2026-12-25T19:21:03',0.0,1798239600,0.25,1798293600,0.0233878);
+INSERT INTO "quota_claude" VALUES('2026-12-25T19:30:50',0.0,1798239600,0.25,1798293600,0.0127127);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68561,4 +68563,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4719932686440875743-jt-fo
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/25/bernardo-silva-problema-bateria.html','El otro Bernardo Silva: no es un problema de batería','2026-12-25T17:10:54');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/procida-lidera-real-madrid-con-13-robos-en-acb-113-por-partido-seguido-jaime-pradilla-sergio-llull_348525_102.html','Procida lidera al Real Madrid con 13 robos en ACB, 1,13 por partido, seguido de Jaime Pradilla y Sergio Llull','2026-12-25T18:00:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vinicius-entre-los-elegidos-de-mourinho-f202612-n/','Vinicius, entre los elegidos de Mourinho','2026-12-25T19:21:03');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-ha-anotado-38-sus-48-tiros-campo-en-acb-lidera-ranking-con-792-acierto_348527_102.html','Damian Jones ha anotado 38 de sus 48 tiros de campo en ACB y lidera el ranking con un 79,2% de acierto','2026-12-25T19:30:50');
 COMMIT;
