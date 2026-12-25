@@ -599,6 +599,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T16','sonnet',5,75343,1189);
 INSERT INTO "appels_claude" VALUES('2026-12-25T17','sonnet',3,48539,8373);
 INSERT INTO "appels_claude" VALUES('2026-12-25T17','haiku',2,23574,864);
 INSERT INTO "appels_claude" VALUES('2026-12-25T18','sonnet',1,15063,4);
+INSERT INTO "appels_claude" VALUES('2026-12-25T18','haiku',1,11756,647);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -695,7 +696,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142
 INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',23,46,246114,87396,3801,4.12297400000000036e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',9,18,14282,37490,774,0.1591642);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',10,20,72755,174443,30118,1.0062675);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',7,28,56390,25866,3465,0.0074724);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',8,32,65296,28712,4112,0.00845456);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24083,6 +24084,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-25T11:45:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T14:01:25');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T17:01:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T17:45:40');
+INSERT INTO "heures_opinions" VALUES('2026-12-25T18:30:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61282,7 +61284,7 @@ INSERT INTO "posts" VALUES(2097,'🗞️ مقال مترجم | أليكسيس ر
 
 ويشير رودريغيز إلى أن الحساب يساوي بين كل المشاركات، سواء بدأ اللاعب أساسيًا أو دخل من الدكة، وأن مقارنة الإنتاج بالوقت نفسه تحتاج إلى معدل كل 90 دقيقة.
 
-ومع ذلك، يرى أن لدى إبراهيم حجة للمطالبة بدور أكبر مع مورينيو، وأن المدرب البرتغالي يستطيع الاستفادة منه حين يحتاج الفريق إلى من يجد التمريرة الأخيرة قرب منطقة الجزاء.',NULL,'a_envoyer','2026-12-25T17:01:35',NULL,NULL);
+ومع ذلك، يرى أن لدى إبراهيم حجة للمطالبة بدور أكبر مع مورينيو، وأن المدرب البرتغالي يستطيع الاستفادة منه حين يحتاج الفريق إلى من يجد التمريرة الأخيرة قرب منطقة الجزاء.',NULL,'file','2026-12-25T17:01:35','12978119','2026-12-25T18:31:01');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -62957,6 +62959,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T17:10:52',0.05,1798221600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T17:10:54',0.05,1798221600,0.25,1798293600,0.0242878);
 INSERT INTO "quota_claude" VALUES('2026-12-25T17:45:44',0.05,1798221600,0.25,1798293600,0.00088378);
 INSERT INTO "quota_claude" VALUES('2026-12-25T18:00:54',0.0,1798239600,0.25,1798293600,1.26807000000000013e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-25T18:30:57',0.0,1798239600,0.25,1798293600,0.00098216);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
