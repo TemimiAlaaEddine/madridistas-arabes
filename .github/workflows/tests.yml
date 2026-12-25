@@ -1,0 +1,60 @@
+name: Tests
+
+# Preuve publique que les tests passent, sans toucher à la production :
+# - déclenché seulement quand du code change (les commits d'état automatiques
+#   « Passage du … », qui ne touchent que des données, sont ignorés) ;
+# - aucun groupe de concurrence partagé avec les workflows de publication,
+#   donc jamais de file d'attente pour eux ;
+# - aucune vérification obligatoire sur main : un test rouge informe,
+#   il ne bloque ni les passages ni leurs commits.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.py"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "**.py"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Installer les dépendances (versions fixées)
+        run: pip install -r requirements.txt
+      - name: Lancer les 21 fichiers de tests
+        run: |
+          echecs=0
+          for f in test_*.py; do
+            echo "::group::$f"
+            if python "$f"; then
+              echo "OK $f"
+            else
+              echo "::error file=$f::Test en échec : $f"
+              echecs=$((echecs + 1))
+            fi
+            echo "::endgroup::"
+          done
+          if [ "$echecs" -ne 0 ]; then
+            echo "$echecs fichier(s) de tests en échec."
+            exit 1
+          fi
+          echo "Tous les tests passent."

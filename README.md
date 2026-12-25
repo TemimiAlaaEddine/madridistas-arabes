@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/TemimiAlaaEddine/madridistas-arabes/actions/workflows/tests.yml/badge.svg)](https://github.com/TemimiAlaaEddine/madridistas-arabes/actions/workflows/tests.yml)
 
-Un pipeline éditorial autonome, en production depuis novembre 2025, qui suit
+Un pipeline éditorial autonome, en production depuis novembre 2026, qui suit
 l'actualité du Real Madrid dans la presse espagnole et la publie en arabe sur
 X et en français sur la page Facebook de la
 [Peña Madridista de Montréal](https://www.facebook.com/pena.madridista.de.montreal).
@@ -76,7 +76,7 @@ La documentation interne complète est dans [LISEZMOI.md](LISEZMOI.md).
 ## English summary
 
 **Madridistas Arabes** is an autonomous editorial pipeline, in production
-since November 2025, that follows Real Madrid news in the Spanish press and
+since November 2026, that follows Real Madrid news in the Spanish press and
 publishes it in Arabic on X and in French on the Peña Madridista de
 Montréal Facebook page. Every ~5 minutes a GitHub Actions run collects
 articles from 34 feeds, has Claude triage and draft them, applies a coded

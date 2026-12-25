@@ -2407,21 +2407,21 @@ assert _tw["var:108876"].startswith("📺 الفار\n\nإلغاء ركلة جز
 assert "إلغاء هدف لـألافيس" in _tw["var:5"] and "💪" in _tw["var:5"], "but adverse refusé : bon pour le Real"
 assert _tw["penalty:6"].startswith("❌ ركلة جزاء ضائعة\n\nToni Martínez (ألافيس) 30'\n\nريال مدريد ينجو")
 # chiffres : statistiques et notes Sofascore réelles (Real-Celta, 21 nov.), 2 requêtes seulement à la mi-temps et à la fin
-# matchs/ est local (gitignoré) : sans la fixture, ce bloc est sauté (CI, clone frais) au lieu d'échouer.
-_fixture_celta = commun.BASE / "matchs" / "2026-11-21-celta-vigo" / "sofascore.json"
-if _fixture_celta.exists():
-    _celta = json.loads(_fixture_celta.read_text(encoding="utf-8"))
-    _vrai_sofa = _mt.sofascore
-    try:
-        _mt.sofascore = lambda chemin: _celta["statistics"] if chemin.endswith("/statistics") else _celta["lineups"]
-        _ch = calendrier.chiffres_match(1, True)
-        assert _ch.startswith("الاستحواذ: 64% - 36%\nالتسديدات: 24 - 8\nعلى المرمى: 7 - 4\n⭐ الأفضل في ريال مدريد: "), _ch
-        _mt.sofascore = lambda chemin: (_ for _ in ()).throw(OSError("refus"))
-        assert calendrier.chiffres_match(1, True) == "", "Sofascore muet : le tweet part sans chiffres"
-    finally:
-        _mt.sofascore = _vrai_sofa
-else:
-    print("! chiffres Sofascore : fixture locale absente, bloc sauté")
+# extrait des vraies réponses : matchs/ reste sur le PC, le test doit aussi tourner en CI
+_stats = {"statistics": [
+    {"period": "ALL", "groups": [{"statisticsItems": [{"key": "ballPossession", "home": "64%", "away": "36%"}, {"key": "totalShotsOnGoal", "home": "24", "away": "8"}, {"key": "shotsOnGoal", "home": "7", "away": "4"}]}]},
+    {"period": "1ST", "groups": [{"statisticsItems": [{"key": "ballPossession", "home": "61%", "away": "39%"}, {"key": "totalShotsOnGoal", "home": "12", "away": "6"}, {"key": "shotsOnGoal", "home": "2", "away": "3"}]}]}]}
+_compos = {"home": {"players": [{"player": {"name": "Jude Bellingham", "shortName": "J. Bellingham", "id": 991011, "fieldTranslations": {"nameTranslation": {"ar": "جود بيلينغهام"}}}, "statistics": {"rating": 8}}, {"player": {"name": "Arda Güler", "shortName": "A. Güler", "id": 1091116, "fieldTranslations": {"nameTranslation": {"ar": "أردا غولر"}}}, "statistics": {"rating": 7.9}}]},
+           "away": {"players": [{"player": {"name": "Williot Swedberg", "shortName": "W. Swedberg", "id": 1126779}, "statistics": {"rating": 7.4}}, {"player": {"name": "Pablo Durán", "shortName": "P. Durán", "id": 1398524}, "statistics": {"rating": 7.2}}]}}
+_vrai_sofa = _mt.sofascore
+try:
+    _mt.sofascore = lambda chemin: _stats if chemin.endswith("/statistics") else _compos
+    _ch = calendrier.chiffres_match(1, True)
+    assert _ch == "الاستحواذ: 64% - 36%\nالتسديدات: 24 - 8\nعلى المرمى: 7 - 4\n⭐ الأفضل في ريال مدريد: جود بيلينغهام (8.0)", _ch
+    _mt.sofascore = lambda chemin: (_ for _ in ()).throw(OSError("refus"))
+    assert calendrier.chiffres_match(1, True) == "", "Sofascore muet : le tweet part sans chiffres"
+finally:
+    _mt.sofascore = _vrai_sofa
 _fin = dict(calendrier.tweets_du_match({**_e, "status": {"type": "finished", "code": 100}}, [], deja=["début"], chiffres="X: 1 - 2"))["fin"]
 assert "\n\nX: 1 - 2\n\n#ريال_مدريد_ألافيس" in _fin
 assert calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, []) and not calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, ["mi-temps"])
