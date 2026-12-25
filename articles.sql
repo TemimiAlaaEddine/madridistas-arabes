@@ -588,7 +588,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T08','sonnet',3,43301,3091);
 INSERT INTO "appels_claude" VALUES('2026-12-25T08','haiku',1,11744,327);
 INSERT INTO "appels_claude" VALUES('2026-12-25T09','sonnet',5,71129,1792);
 INSERT INTO "appels_claude" VALUES('2026-12-25T11','sonnet',4,51081,6401);
-INSERT INTO "appels_claude" VALUES('2026-12-25T11','haiku',1,11754,548);
+INSERT INTO "appels_claude" VALUES('2026-12-25T11','haiku',2,23426,1053);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -685,7 +685,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142
 INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',9,18,75216,51612,1237,0.2263756);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',4,8,4722,16019,313,0.0676942);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',3,6,1974,71713,10218,3.89241399999999959e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',2,8,14831,8659,875,0.00231841);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',3,12,23695,11463,1380,3.22074999999999965e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24005,6 +24005,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-24T20:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-24T21:30:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T08:01:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T11:01:38');
+INSERT INTO "heures_opinions" VALUES('2026-12-25T11:45:37');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61060,7 +61061,7 @@ INSERT INTO "posts" VALUES(2088,'🗞️ مقال مترجم | أليكسيس ر
 
 أوليسيه مرتبط ببايرن حتى يونيو 2029، والنادي الألماني أعلن رغبته في الاحتفاظ به.
 
-وإذا طُرحت الصفقة، فسيكسب مورينيو جناحًا هدافًا، وقرارًا عليه اتخاذه من اليوم الأول: أين يضع غولر كي تصله الكرات التي يصنع بها كل هذه الفرص.',NULL,'a_envoyer','2026-12-25T11:01:37',NULL,NULL);
+وإذا طُرحت الصفقة، فسيكسب مورينيو جناحًا هدافًا، وقرارًا عليه اتخاذه من اليوم الأول: أين يضع غولر كي تصله الكرات التي يصنع بها كل هذه الفرص.',NULL,'file','2026-12-25T11:01:37','12970448','2026-12-25T11:45:47');
 INSERT INTO "posts" VALUES(2089,'📸 خارج الملعب | إل إسبانيول | كورتوا وأغويرو في فريق واحد.. بالبادل
 
 حارس ريال مدريد أصبح مستثمرًا وشريكًا في ملكية «كرو بادل» الذي يقوده المهاجم الأرجنتيني السابق.
@@ -62711,6 +62712,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T11:01:02',0.01,1798203600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T11:01:37',0.02,1798203600,0.25,1798293600,0.1624878);
 INSERT INTO "quota_claude" VALUES('2026-12-25T11:01:38',0.02,1798203600,0.25,1798293600,1.68758000000000032e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-25T11:01:43',0.02,1798203600,0.25,1798293600,0.00121498);
+INSERT INTO "quota_claude" VALUES('2026-12-25T11:45:41',0.02,1798203600,0.25,1798293600,0.00090234);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
