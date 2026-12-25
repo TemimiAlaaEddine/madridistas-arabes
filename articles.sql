@@ -606,7 +606,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T20','haiku',2,23416,901);
 INSERT INTO "appels_claude" VALUES('2026-12-25T21','sonnet',2,39668,1779);
 INSERT INTO "appels_claude" VALUES('2026-12-25T21','haiku',1,11738,442);
 INSERT INTO "appels_claude" VALUES('2026-12-25T22','sonnet',1,13594,1090);
-INSERT INTO "appels_claude" VALUES('2026-12-25T23','sonnet',2,11933,1919);
+INSERT INTO "appels_claude" VALUES('2026-12-25T23','sonnet',3,25315,2412);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -705,7 +705,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',12,24,20436,50544,91
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',12,24,74071,224601,40276,1.3086191);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',11,44,90470,38680,5455,0.0113726);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',1,4,7143,6447,1090,3.74103000000000074e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25675,6 +25675,7 @@ INSERT INTO "liens_x" VALUES('12980953','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b2eec4b3b7750b7eaba8b19','https://twitter.com/ElMadridistAlaa/status/2136588045696516397','2026-12-25T22:21:01');
 INSERT INTO "liens_x" VALUES('buffer:6b2ef5b11190b2fe84c766ff','https://twitter.com/ElMadridistAlaa/status/2136598133777785289','2026-12-25T23:01:06');
 INSERT INTO "liens_x" VALUES('buffer:6b2ef5b82b0a87107402386b','https://twitter.com/ElMadridistAlaa/status/2136598164241051922','2026-12-25T23:01:14');
+INSERT INTO "liens_x" VALUES('buffer:6b2ef8001190b2fe84c83fb0','https://twitter.com/ElMadridistAlaa/status/2136600614247309738','2026-12-25T23:10:58');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -63106,6 +63107,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T21:31:08',0.02,1798239600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T22:20:58',0.04,1798239600,0.26,1798293600,3.74103000000000074e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-25T23:01:04',0.0,1798257600,0.26,1798293600,0.0339258);
 INSERT INTO "quota_claude" VALUES('2026-12-25T23:01:12',0.0,1798257600,0.26,1798293600,0.0227429);
+INSERT INTO "quota_claude" VALUES('2026-12-25T23:10:54',0.01,1798257600,0.26,1798293600,2.54754999999999981e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63310,7 +63312,7 @@ INSERT INTO "unes" VALUES('2026-12-24','marca','[{"es": "Los guardaespaldas de M
 INSERT INTO "unes" VALUES('2026-12-24','as','[{"es": "''Vamos a luchar por todo''. Florentino Pérez, capitanes y técnicos felicitan la Navidad a los madridistas", "ar": "«سنقاتل من أجل كل شيء». فلورنتينو بيريز وقادة الفرق والمدربون يهنئون جماهير ريال مدريد بعيد الميلاد", "fr": "« Nous allons nous battre pour tout ». Florentino Pérez, les capitaines et les entraîneurs souhaitent un joyeux Noël aux madridistes", "en": "''We''re going to fight for everything''. Florentino Pérez, captains and coaches wish Madridistas a Merry Christmas"}]','buffer:6b2c50482880381f191bb9bf','122126101953544862');
 INSERT INTO "unes" VALUES('2026-12-25','marca','[{"es": "Courtois desafía a Iker: Acumula méritos para discutir a Casillas la condición de mejor portero de la historia del Madrid", "ar": "كورتوا يتحدى إيكر: يراكم الإنجازات لينازع كاسياس على لقب أفضل حارس مرمى في تاريخ ريال مدريد", "fr": "Courtois défie Iker : il accumule les mérites pour disputer à Casillas le statut de meilleur gardien de l''histoire du Real Madrid", "en": "Courtois challenges Iker: he is building his case to rival Casillas as the best goalkeeper in Real Madrid''s history"}]','buffer:6b2d962261e424a9f8bf1434','122126431953544862');
 INSERT INTO "unes" VALUES('2026-12-25','as',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-26','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-26','marca','[{"es": "UN TIPO DE PALABRA: Diomande prometió a Mourinho este verano la versión que ahora ofrece", "ar": "رجل يفي بكلمته: يان ديوماندي وعد مورينيو هذا الصيف بالمستوى الذي يقدمه الآن", "fr": "UN HOMME DE PAROLE : Diomande avait promis cet été à Mourinho le niveau qu''il affiche aujourd''hui", "en": "A MAN OF HIS WORD: Diomande promised Mourinho this summer the form he is now showing"}]','buffer:6b2ef8001190b2fe84c83fb0','122126735073544862');
 INSERT INTO "unes" VALUES('2026-12-26','as','[{"es": "VINICIUS EN ALERTA. La situación del brasileño no pasa inadvertida para los grandes clubes de Europa", "ar": "فينيسيوس في حالة تأهب. وضع البرازيلي لا يمر دون أن تلاحظه أندية أوروبا الكبرى", "fr": "Vinicius en alerte. La situation du Brésilien ne passe pas inaperçue auprès des grands clubs d''Europe", "en": "Vinicius on alert. The Brazilian''s situation has not gone unnoticed by Europe''s big clubs"}, {"es": "CAMPAZZO SE PIERDE EL CLÁSICO. Pedro Martínez no podrá contar con él mañana por la fractura de una costilla", "ar": "كامباتسو يغيب عن الكلاسيكو (كرة السلة). بيدرو مارتينيز لن يتمكن من الاعتماد عليه غداً بسبب كسر في أحد أضلاعه", "fr": "Campazzo manquera le Clásico (basket). Pedro Martínez ne pourra pas compter sur lui demain en raison d''une côte fracturée", "en": "Campazzo to miss the Clásico (basketball). Pedro Martínez will be without him tomorrow due to a fractured rib"}]','buffer:6b2eec4b3b7750b7eaba8b19','122126728863544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
