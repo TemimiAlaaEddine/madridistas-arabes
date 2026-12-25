@@ -597,7 +597,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T14','haiku',1,11782,430);
 INSERT INTO "appels_claude" VALUES('2026-12-25T15','sonnet',6,81384,3503);
 INSERT INTO "appels_claude" VALUES('2026-12-25T16','sonnet',5,75343,1189);
 INSERT INTO "appels_claude" VALUES('2026-12-25T17','sonnet',3,48539,8373);
-INSERT INTO "appels_claude" VALUES('2026-12-25T17','haiku',1,11774,423);
+INSERT INTO "appels_claude" VALUES('2026-12-25T17','haiku',2,23574,864);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -694,7 +694,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142
 INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',22,44,233907,84542,3797,3.99616700000000046e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',9,18,14282,37490,774,0.1591642);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',10,20,72755,174443,30118,1.0062675);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',6,24,47462,22998,3024,0.00658862);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',7,28,56390,25866,3465,0.0074724);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23546,6 +23546,7 @@ INSERT INTO "etat_buffer" VALUES('2026-12-23T17:25:35',0,13,412,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-24T05:30:49',0,4,405,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-24T17:35:48',0,12,396,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-25T05:40:44',0,2,391,1000,NULL);
+INSERT INTO "etat_buffer" VALUES('2026-12-25T17:45:38',0,4,388,1000,NULL);
 CREATE TABLE faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT);
 INSERT INTO "faits" VALUES(1,350,'2026-11-13T05:41:10','Rodrygo, blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars.');
 INSERT INTO "faits" VALUES(2,350,'2026-11-13T05:41:10','Asencio, atteint d''une fracture de stress au tibia droit, a été opéré le 1er octobre.');
@@ -24079,6 +24080,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-25T11:01:38');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T11:45:37');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T14:01:25');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T17:01:36');
+INSERT INTO "heures_opinions" VALUES('2026-12-25T17:45:40');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61251,7 +61253,7 @@ INSERT INTO "posts" VALUES(2096,'🗞️ مقال مترجم | كارلوس إي
 
 ويمكن للأرجنتيني أن يمنح الفريق لعبًا أكثر مباشرة نحو الأمام، فيتحرر بيلينغهام ويزداد حضوره في منطقة المنافس.
 
-ويذهب إيغيراس أبعد، فيرى أنه قد يكون أفضل شريك لتشواميني، صاحب المكان المضمون في الارتكاز الدفاعي. فتوليه توزيع اللعب من عمق الوسط يعفي أردا غولر من التراجع كثيرًا، ليلمع قرب المرمى حيث تصنع تمريرته الأخيرة الفارق.',NULL,'a_envoyer','2026-12-25T17:01:35',NULL,NULL);
+ويذهب إيغيراس أبعد، فيرى أنه قد يكون أفضل شريك لتشواميني، صاحب المكان المضمون في الارتكاز الدفاعي. فتوليه توزيع اللعب من عمق الوسط يعفي أردا غولر من التراجع كثيرًا، ليلمع قرب المرمى حيث تصنع تمريرته الأخيرة الفارق.',NULL,'file','2026-12-25T17:01:35','12977275','2026-12-25T17:45:48');
 INSERT INTO "posts" VALUES(2097,'🗞️ مقال مترجم | أليكسيس رودريغيز - ديفينسا سنترال | إبراهيم دياز يطالب بمكانه بلغة الأرقام
 
 صنع في 5 من أصل 13 مباراة خاضها، ولا يتفوق عليه في هذه النسبة سوى أردا غولر.
@@ -62950,6 +62952,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T17:01:35',0.04,1798221600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T17:01:39',0.04,1798221600,0.25,1798293600,0.00115458);
 INSERT INTO "quota_claude" VALUES('2026-12-25T17:10:52',0.05,1798221600,0.25,1798293600,1.31866999999999991e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-25T17:10:54',0.05,1798221600,0.25,1798293600,0.0242878);
+INSERT INTO "quota_claude" VALUES('2026-12-25T17:45:44',0.05,1798221600,0.25,1798293600,0.00088378);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
