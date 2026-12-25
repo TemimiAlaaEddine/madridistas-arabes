@@ -592,7 +592,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T11','haiku',2,23426,1053);
 INSERT INTO "appels_claude" VALUES('2026-12-25T12','sonnet',2,20340,224);
 INSERT INTO "appels_claude" VALUES('2026-12-25T13','sonnet',4,77984,4575);
 INSERT INTO "appels_claude" VALUES('2026-12-25T13','haiku',1,11758,791);
-INSERT INTO "appels_claude" VALUES('2026-12-25T14','sonnet',4,77850,4983);
+INSERT INTO "appels_claude" VALUES('2026-12-25T14','sonnet',5,92623,5057);
 INSERT INTO "appels_claude" VALUES('2026-12-25T14','haiku',1,11782,430);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -687,7 +687,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',14,28,136251,63214,2142,2.87957100000000076e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',15,30,148458,65778,2216,3.0017780000000005e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',5,10,7470,19204,462,0.082203);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',7,14,44311,126960,18946,0.7017591);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',5,20,40034,18656,2601,0.00543404);
@@ -23437,6 +23437,7 @@ INSERT INTO "decisions" VALUES(3175,'2026-12-25T13:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3176,'2026-12-25T13:45:43','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/mercado-invierno-laliga-necesidades-equipos.html','Relevo','La carta a los Reyes Magos de LaLiga: lo que pide cada equipo para 2027','info',1,1,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3177,'2026-12-25T14:01:04','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/-s-il-faut-en-choisir-un-la-ligue-des-champions-plutot-que-la-liga-hansi-flick-a-fait-son-choix-pour-le-barca/1753162#at_medium=RSS_feeds','L''Equipe','« S''il faut en choisir un... » : la Ligue des champions plutôt que la Liga, Hansi Flick a fait son choix pour le Barça',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3178,'2026-12-25T14:15:46','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-particular-reto-que-real-madrid-le-puso-federico-valverde-navidad-mira-el-video-n6068285','El Observador','El particular reto que Real Madrid le puso a Federico Valverde en Navidad; mirá el video','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1);
+INSERT INTO "decisions" VALUES(3179,'2026-12-25T14:31:10','WEEK_MODE','https://trivela.com.br/brasil/palmeiras-barcelona-ibrahima-dione-faz-proposta-promessa-cobicada-mercado/','Trivela','Palmeiras desafia Barcelona e faz proposta por promessa africana cobiçada no mercado internacional',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62810,6 +62811,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T14:01:25',0.01,1798221600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T14:01:29',0.02,1798221600,0.25,1798293600,0.00087639);
 INSERT INTO "quota_claude" VALUES('2026-12-25T14:15:46',0.02,1798221600,0.25,1798293600,0.0123607);
 INSERT INTO "quota_claude" VALUES('2026-12-25T14:15:56',0.02,1798221600,0.25,1798293600,0.0569513);
+INSERT INTO "quota_claude" VALUES('2026-12-25T14:31:10',0.02,1798221600,0.25,1798293600,0.0122207);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68392,4 +68394,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-carlos-espi-n
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/mercado-invierno-laliga-necesidades-equipos.html','La carta a los Reyes Magos de LaLiga: lo que pide cada equipo para 2027','2026-12-25T13:45:57');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-s-il-faut-en-choisir-un-la-ligue-des-champions-plutot-que-la-liga-hansi-flick-a-fait-son-choix-pour-le-barca/1753162#at_medium=RSS_feeds','« S''il faut en choisir un... » : la Ligue des champions plutôt que la Liga, Hansi Flick a fait son choix pour le Barça','2026-12-25T14:01:04');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-particular-reto-que-real-madrid-le-puso-federico-valverde-navidad-mira-el-video-n6068285','El particular reto que Real Madrid le puso a Federico Valverde en Navidad; mirá el video','2026-12-25T14:15:56');
+INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/palmeiras-barcelona-ibrahima-dione-faz-proposta-promessa-cobicada-mercado/','Palmeiras desafia Barcelona e faz proposta por promessa africana cobiçada no mercado internacional','2026-12-25T14:31:10');
 COMMIT;
