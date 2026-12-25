@@ -21,6 +21,8 @@ from datetime import datetime, timedelta, timezone
 
 from difflib import SequenceMatcher
 
+import calendrier
+import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
 from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
@@ -446,6 +448,7 @@ def vers_page(con, heures=24):
         return 0  # pas encore configuré
     connexion_page(con)
     connexion_posts(con)
+    signature = pena.signature_du_jour(con, calendrier.lire_matchs())  # recrutement peña : une par jour, avant un match
     n = 0
     # la Page ne reçoit que les nouvelles : communiqués, actualités, compositions officielles et tout le mercato, chroniques
     # comprises (ni les autres opinions, ni les compositions probables)
@@ -487,6 +490,8 @@ def vers_page(con, heures=24):
             continue
         # conférence du site du club : tout d'un coup, en français, l'anglais en commentaire
         texte = f"🎙️ {fb_titres.get('fr', '')}\n\n{fb_titres['conf_fr']}" if fb_titres.get("conf_fr") else titres_facebook(a)
+        if signature:  # première publication du jour dans la fenêtre d'avant-match : elle porte la signature
+            texte = f"{texte}\n\n{signature}"
         if a["image"]:  # liens des médias bloqués au Canada (loi C-18) : photo de l'article + titres, retouchée à la main sur Facebook
             envoi, champs = "photos", {"url": a["image"], "caption": f"{texte}\n\nSource : {a['journal']}"}
         else:
@@ -512,6 +517,9 @@ def vers_page(con, heures=24):
         post = str(fb.get("post_id") or fb.get("id") or "")
         con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
         con.commit()
+        if signature:  # publiée : le plafond du jour est atteint, les publications suivantes n'en portent pas
+            pena.noter_signature(con, post)
+            signature = ""
         noter(con, "Page Facebook")
         anglais = f"🇬🇧 {fb_titres.get('en', '')}\n\n{fb_titres['conf_en']}" if fb_titres.get("conf_en") else anglais_facebook(fb_titres)
         if post and anglais:
