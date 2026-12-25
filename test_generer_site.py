@@ -2407,16 +2407,21 @@ assert _tw["var:108876"].startswith("📺 الفار\n\nإلغاء ركلة جز
 assert "إلغاء هدف لـألافيس" in _tw["var:5"] and "💪" in _tw["var:5"], "but adverse refusé : bon pour le Real"
 assert _tw["penalty:6"].startswith("❌ ركلة جزاء ضائعة\n\nToni Martínez (ألافيس) 30'\n\nريال مدريد ينجو")
 # chiffres : statistiques et notes Sofascore réelles (Real-Celta, 21 nov.), 2 requêtes seulement à la mi-temps et à la fin
-_celta = json.loads((commun.BASE / "matchs" / "2026-11-21-celta-vigo" / "sofascore.json").read_text(encoding="utf-8"))
-_vrai_sofa = _mt.sofascore
-try:
-    _mt.sofascore = lambda chemin: _celta["statistics"] if chemin.endswith("/statistics") else _celta["lineups"]
-    _ch = calendrier.chiffres_match(1, True)
-    assert _ch.startswith("الاستحواذ: 64% - 36%\nالتسديدات: 24 - 8\nعلى المرمى: 7 - 4\n⭐ الأفضل في ريال مدريد: "), _ch
-    _mt.sofascore = lambda chemin: (_ for _ in ()).throw(OSError("refus"))
-    assert calendrier.chiffres_match(1, True) == "", "Sofascore muet : le tweet part sans chiffres"
-finally:
-    _mt.sofascore = _vrai_sofa
+# matchs/ est local (gitignoré) : sans la fixture, ce bloc est sauté (CI, clone frais) au lieu d'échouer.
+_fixture_celta = commun.BASE / "matchs" / "2026-11-21-celta-vigo" / "sofascore.json"
+if _fixture_celta.exists():
+    _celta = json.loads(_fixture_celta.read_text(encoding="utf-8"))
+    _vrai_sofa = _mt.sofascore
+    try:
+        _mt.sofascore = lambda chemin: _celta["statistics"] if chemin.endswith("/statistics") else _celta["lineups"]
+        _ch = calendrier.chiffres_match(1, True)
+        assert _ch.startswith("الاستحواذ: 64% - 36%\nالتسديدات: 24 - 8\nعلى المرمى: 7 - 4\n⭐ الأفضل في ريال مدريد: "), _ch
+        _mt.sofascore = lambda chemin: (_ for _ in ()).throw(OSError("refus"))
+        assert calendrier.chiffres_match(1, True) == "", "Sofascore muet : le tweet part sans chiffres"
+    finally:
+        _mt.sofascore = _vrai_sofa
+else:
+    print("! chiffres Sofascore : fixture locale absente, bloc sauté")
 _fin = dict(calendrier.tweets_du_match({**_e, "status": {"type": "finished", "code": 100}}, [], deja=["début"], chiffres="X: 1 - 2"))["fin"]
 assert "\n\nX: 1 - 2\n\n#ريال_مدريد_ألافيس" in _fin
 assert calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, []) and not calendrier.chiffres_attendus({"status": {"code": calendrier.MI_TEMPS}}, ["mi-temps"])
