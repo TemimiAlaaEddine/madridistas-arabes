@@ -12,7 +12,7 @@ volumes, quotas, état de chaque agent et alertes, régénérée à chaque passa
 
 ## Ce que fait le système
 
-Toutes les cinq minutes environ, un passage complet tourne sur GitHub Actions :
+Toutes les 5 minutes le jour et 10 la nuit, un passage complet tourne sur GitHub Actions :
 
 1. **Collecte** — 34 flux et sites de presse (Marca, AS, ABC, L'Équipe,
    The Guardian, site officiel du club, et d'autres), lus par RSS, sitemaps
@@ -55,7 +55,7 @@ Toutes les cinq minutes environ, un passage complet tourne sur GitHub Actions :
 ## Chiffres
 
 - ~18 500 lignes de Python, 9 workflows GitHub Actions
-- Un passage complet toutes les ~5 minutes, jour et nuit
+- Un passage complet toutes les 5 minutes le jour, toutes les 10 minutes la nuit
 - Plusieurs dizaines de publications par jour sur X et Facebook
 - Une régie publique régénérée après chaque passage
 
@@ -78,7 +78,7 @@ La documentation interne complète est dans [LISEZMOI.md](LISEZMOI.md).
 **Madridistas Arabes** is an autonomous editorial pipeline, in production
 since November 2026, that follows Real Madrid news in the Spanish press and
 publishes it in Arabic on X and in French on the Peña Madridista de
-Montréal Facebook page. Every ~5 minutes a GitHub Actions run collects
+Montréal Facebook page. Every 5 minutes by day (10 at night) a GitHub Actions run collects
 articles from 34 feeds, has Claude triage and draft them, applies a coded
 editorial policy, quality-checks every post, and publishes through
 Typefully and Buffer — including live match coverage, live press
