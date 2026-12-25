@@ -586,7 +586,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T06','sonnet',1,14028,26);
 INSERT INTO "appels_claude" VALUES('2026-12-25T07','sonnet',1,14083,53);
 INSERT INTO "appels_claude" VALUES('2026-12-25T08','sonnet',3,43301,3091);
 INSERT INTO "appels_claude" VALUES('2026-12-25T08','haiku',1,11744,327);
-INSERT INTO "appels_claude" VALUES('2026-12-25T09','sonnet',4,56990,1697);
+INSERT INTO "appels_claude" VALUES('2026-12-25T09','sonnet',5,71129,1792);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -680,7 +680,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',7,14,62351,36045,843,0.1588731);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',8,16,74558,37975,938,0.1687678);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',3,6,4064,11196,141,0.0466124);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',2,4,1316,45911,4297,0.2267536);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',1,4,7413,4327,327,1.10342999999999986e-03);
@@ -23385,6 +23385,7 @@ INSERT INTO "decisions" VALUES(3167,'2026-12-25T08:01:21','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3168,'2026-12-25T09:01:21','WEEK_MODE','https://defensacentral.com/actualidad/posible-fichaje-michael-olise-plantea-reto-tactico-mourinho-arda-guler-supera-en-pases-clave-asistencias-ocasiones-creadas_348499_102.html','Defensa Central','El posible fichaje de Michael Olise plantea un reto táctico a Mourinho: Arda Güler le supera en pases clave, asistencias y ocasiones creadas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'güler ou olise','12212',0,0);
 INSERT INTO "decisions" VALUES(3169,'2026-12-25T09:01:21','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-anota-mas-triples-nadie-pero-su-porcentaje-es-mejorable-cinco-equipos-superan-en-acb_348507_102.html','Defensa Central','El Real Madrid de Pedro Martínez anota más triples que nadie, pero su porcentaje es mejorable: cinco equipos le superan en la ACB',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3170,'2026-12-25T09:31:17','WEEK_MODE','https://www.footmercato.net/a4918339338423819950-lamine-yamal-et-yan-diomande-ensemble-a-dubai','Foot Mercato','Lamine Yamal et Yan Diomande ensemble à Dubaï','info',0,2,2,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1);
+INSERT INTO "decisions" VALUES(3171,'2026-12-25T09:36:22','WEEK_MODE','https://www.footmercato.net/a2413519021658403324-real-madrid-endrick-ne-compte-pas-ceder-face-a-jose-mourinho','Foot Mercato','Real Madrid : Endrick ne compte pas céder face à José Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62628,6 +62629,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T09:01:19',0.01,1798203600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T09:01:21',0.01,1798203600,0.25,1798293600,0.0113808);
 INSERT INTO "quota_claude" VALUES('2026-12-25T09:31:17',0.01,1798203600,0.25,1798293600,9.51470000000000093e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-25T09:31:27',0.01,1798203600,0.25,1798293600,0.1047318);
+INSERT INTO "quota_claude" VALUES('2026-12-25T09:36:22',0.01,1798203600,0.25,1798293600,9.89470000000000106e-03);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68202,4 +68204,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/diomande-marca-a
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/posible-fichaje-michael-olise-plantea-reto-tactico-mourinho-arda-guler-supera-en-pases-clave-asistencias-ocasiones-creadas_348499_102.html','El posible fichaje de Michael Olise plantea un reto táctico a Mourinho: Arda Güler le supera en pases clave, asistencias y ocasiones creadas','2026-12-25T09:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-pedro-martinez-anota-mas-triples-nadie-pero-su-porcentaje-es-mejorable-cinco-equipos-superan-en-acb_348507_102.html','El Real Madrid de Pedro Martínez anota más triples que nadie, pero su porcentaje es mejorable: cinco equipos le superan en la ACB','2026-12-25T09:01:21');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4918339338423819950-lamine-yamal-et-yan-diomande-ensemble-a-dubai','Lamine Yamal et Yan Diomande ensemble à Dubaï','2026-12-25T09:31:27');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2413519021658403324-real-madrid-endrick-ne-compte-pas-ceder-face-a-jose-mourinho','Real Madrid : Endrick ne compte pas céder face à José Mourinho','2026-12-25T09:36:22');
 COMMIT;
