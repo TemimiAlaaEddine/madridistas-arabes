@@ -74,6 +74,7 @@ Dernier fait relu : 219
 - 2026-12-23 : En décembre 2026, Arda Güler atteint 21 grosses occasions créées, record du Real Madrid au XXIe siècle sur une saison (ancien record : Cristiano Ronaldo, 20 en 2010-11). Source : Turkish Football (Emre Sarigul).
 - 2026-12-24 : Federico Valverde est classé 39e du top 100 mondial 2026 du Guardian (décembre 2026). Source : El Observador.
 - 2026-12-24 : Kylian Mbappé est classé 3e du top 100 mondial 2026 du Guardian, derrière Harry Kane et Lamine Yamal (décembre 2026). Source : El Observador.
+- 2026-12-12 : à la Coupe du monde 2026, Michael Olise (Bayern) a donné 5 passes décisives à Mbappé, autant que Kopa à Fontaine en 1958. Source : Defensa Central (Borja Díaz) ; validé par l'utilisateur le 2026-12-24.
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -206,3 +207,4 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
   - Un seul match : ne traiter que les phases qui ont vraiment pesé sur le résultat, sans passer les 8 en revue par réflexe. Dans un script « par phases », chaque point d'analyse correspond à une phase décisive ou à un point d'inflexion.
   - Groupe de matchs : analyse en profondeur des 8 phases, avec tendances, évolutions et comparaisons.
 - 2026-11-08 : l'utilisateur aime aussi le format « par joueurs », celui du script Valence 0-3 (scripts/2026-11-08-valence-0-3-v2.md). Il propose 3 joueurs clés, chacun avec son poste dans le système, un chiffre WhoScored et une opinion attribuée à la presse ; le meilleur vient en dernier, et la chute ouvre un débat sur la compo (« Vinícius ou Diomande ? »). Les deux formats sont valables : si la demande ne précise rien, proposer l'un ou l'autre en une ligne.
+- 2026-12-24, avis de l'utilisateur sur le mercato de l'été 2027 : pour l'arrivée d'Olise, un transfert qui l'enthousiasme ; pour le départ de Vinícius, avec tout le respect dû à ce qu'il a fait pour le club, car Mbappé et lui ne tiennent pas dans le même onze.
