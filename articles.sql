@@ -595,7 +595,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T13','haiku',1,11758,791);
 INSERT INTO "appels_claude" VALUES('2026-12-25T14','sonnet',5,92623,5057);
 INSERT INTO "appels_claude" VALUES('2026-12-25T14','haiku',1,11782,430);
 INSERT INTO "appels_claude" VALUES('2026-12-25T15','sonnet',6,81384,3503);
-INSERT INTO "appels_claude" VALUES('2026-12-25T16','sonnet',4,60503,1035);
+INSERT INTO "appels_claude" VALUES('2026-12-25T16','sonnet',5,75343,1189);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -689,7 +689,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','redaction',34,68,392476,512023
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.photo_convient',22,88,187648,69198,11605,2.15273799999999952e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','opinions',15,30,30770,83474,1519,3.52223000000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142,4832,389,2.39402000000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',20,40,209493,79098,3572,3.73141300000000064e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',21,42,221700,81729,3726,3.86430000000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',8,16,13624,31553,727,0.1348764);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',9,18,58862,161418,21863,0.8702242);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',5,20,40034,18656,2601,0.00543404);
@@ -23458,6 +23458,7 @@ INSERT INTO "decisions" VALUES(3184,'2026-12-25T15:50:43','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3185,'2026-12-25T16:01:18','WEEK_MODE','https://www.footmercato.net/a5099005743788076409-le-real-madrid-enrage-contre-la-fiorentina-pour-franco-mastantuono','Foot Mercato','Le Real Madrid enrage contre la Fiorentina pour Franco Mastantuono !','info',1,1,2,1,0,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : وضع ماستانتونو في فيورنتينا واتصال الناديين سبق نشرهما، ولا واقعة جديدة فعلًا (déjà publié)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3186,'2026-12-25T16:01:18','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mac-allister-mejora-42-sus-recuperaciones-55-sus-pases-rompen-lineas-encajaria-en-madrid-mourinho_348541_102.html','Defensa Central','Mac Allister mejora un 42% sus recuperaciones y un 55% sus pases que rompen líneas: así encajaría en el Madrid de Mourinho','opinion',1,2,2,0,0,3,'PUBLISH','opinion notée 6/10','garde',6,'renfort au milieu','12111',0,0);
 INSERT INTO "decisions" VALUES(3187,'2026-12-25T16:20:45','WEEK_MODE','https://www.footmercato.net/a6037721058590731132-je-navais-rien-a-lui-envier-la-comparaison-osee-deden-hazard-avec-cristiano-ronaldo','Foot Mercato','« Je n’avais rien à lui envier » : la comparaison osée d’Eden Hazard avec Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3188,'2026-12-25T16:40:50','WEEK_MODE','https://www.footmercato.net/a4719932686440875743-jt-foot-mercato-le-plan-de-mauricio-pochettino-pour-sauver-man-united','Foot Mercato','JT Foot Mercato : le plan de Mauricio Pochettino pour sauver Man United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62850,6 +62851,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T16:01:16',0.03,1798221600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T16:01:18',0.03,1798221600,0.25,1798293600,1.45847999999999984e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-25T16:01:23',0.03,1798221600,0.25,1798293600,0.0479733);
 INSERT INTO "quota_claude" VALUES('2026-12-25T16:20:45',0.04,1798221600,0.25,1798293600,0.0127107);
+INSERT INTO "quota_claude" VALUES('2026-12-25T16:40:50',0.04,1798221600,0.25,1798293600,0.0132887);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68441,4 +68443,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/huijse
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mac-allister-mejora-42-sus-recuperaciones-55-sus-pases-rompen-lineas-encajaria-en-madrid-mourinho_348541_102.html','Mac Allister mejora un 42% sus recuperaciones y un 55% sus pases que rompen líneas: así encajaría en el Madrid de Mourinho','2026-12-25T16:01:18');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5099005743788076409-le-real-madrid-enrage-contre-la-fiorentina-pour-franco-mastantuono','Le Real Madrid enrage contre la Fiorentina pour Franco Mastantuono !','2026-12-25T16:01:23');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6037721058590731132-je-navais-rien-a-lui-envier-la-comparaison-osee-deden-hazard-avec-cristiano-ronaldo','« Je n’avais rien à lui envier » : la comparaison osée d’Eden Hazard avec Cristiano Ronaldo','2026-12-25T16:20:45');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4719932686440875743-jt-foot-mercato-le-plan-de-mauricio-pochettino-pour-sauver-man-united','JT Foot Mercato : le plan de Mauricio Pochettino pour sauver Man United','2026-12-25T16:40:50');
 COMMIT;
