@@ -506,6 +506,7 @@
   },
   "seuil_doublon": 0.6,
   "facebook_lien_en_commentaire": true,
+  "pena_compteur": {"fondateurs": 8, "premium": "8/10", "objectif": 50},
   "modele_tri": "sonnet",
   "modele_photo": "haiku",
   "modele_redaction": "sonnet",
