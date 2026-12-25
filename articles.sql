@@ -63298,6 +63298,8 @@ INSERT INTO "unes" VALUES('2026-12-24','marca','[{"es": "Los guardaespaldas de M
 INSERT INTO "unes" VALUES('2026-12-24','as','[{"es": "''Vamos a luchar por todo''. Florentino Pérez, capitanes y técnicos felicitan la Navidad a los madridistas", "ar": "«سنقاتل من أجل كل شيء». فلورنتينو بيريز وقادة الفرق والمدربون يهنئون جماهير ريال مدريد بعيد الميلاد", "fr": "« Nous allons nous battre pour tout ». Florentino Pérez, les capitaines et les entraîneurs souhaitent un joyeux Noël aux madridistes", "en": "''We''re going to fight for everything''. Florentino Pérez, captains and coaches wish Madridistas a Merry Christmas"}]','buffer:6b2c50482880381f191bb9bf','122126101953544862');
 INSERT INTO "unes" VALUES('2026-12-25','marca','[{"es": "Courtois desafía a Iker: Acumula méritos para discutir a Casillas la condición de mejor portero de la historia del Madrid", "ar": "كورتوا يتحدى إيكر: يراكم الإنجازات لينازع كاسياس على لقب أفضل حارس مرمى في تاريخ ريال مدريد", "fr": "Courtois défie Iker : il accumule les mérites pour disputer à Casillas le statut de meilleur gardien de l''histoire du Real Madrid", "en": "Courtois challenges Iker: he is building his case to rival Casillas as the best goalkeeper in Real Madrid''s history"}]','buffer:6b2d962261e424a9f8bf1434','122126431953544862');
 INSERT INTO "unes" VALUES('2026-12-25','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-26','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-26','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
