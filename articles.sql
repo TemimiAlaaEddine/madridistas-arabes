@@ -602,7 +602,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T18','sonnet',1,15063,4);
 INSERT INTO "appels_claude" VALUES('2026-12-25T18','haiku',1,11756,647);
 INSERT INTO "appels_claude" VALUES('2026-12-25T19','sonnet',3,36461,230);
 INSERT INTO "appels_claude" VALUES('2026-12-25T20','sonnet',7,100834,9479);
-INSERT INTO "appels_claude" VALUES('2026-12-25T20','haiku',1,11702,645);
+INSERT INTO "appels_claude" VALUES('2026-12-25T20','haiku',2,23416,901);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -699,7 +699,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-24','threads.unes_du_jour',1,4,7142
 INSERT INTO "appels_prompts" VALUES('2026-12-25','tri',29,58,307807,116702,4832,5.4602470000000014e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','opinions',12,24,20436,50544,915,2.13417599999999985e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','redaction',11,22,73413,200853,38655,1.19734730000000011e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',9,36,72688,33018,4757,0.00971258);
+INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',10,40,81573,35843,5013,0.01049483);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24114,6 +24114,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-25T17:01:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T17:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T18:30:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T20:01:43');
+INSERT INTO "heures_opinions" VALUES('2026-12-25T20:45:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61365,7 +61366,7 @@ INSERT INTO "posts" VALUES(2099,'🗞️ مقال مترجم | أليكسيس ر
 
 أمام أوساسونا مثلًا قدّم من هذا المركز 7 تمريرات انتهت بتسديدات، وكانت المرة الثالثة التي يبلغ فيها هذا العدد في مباراة بالليغا منطلقًا من تلك المنطقة.
 
-في نظر رودريغيز، هذا ما يكسبه ريال مدريد حين يضعه مورينيو هناك: ينطلق التركي من اليمين ويجد في العمق التمريرة التي تترك زميله جاهزًا للتسديد، ومن هذا المركز بنى جزءًا كبيرًا من صدارته.',NULL,'a_envoyer','2026-12-25T20:01:42',NULL,NULL);
+في نظر رودريغيز، هذا ما يكسبه ريال مدريد حين يضعه مورينيو هناك: ينطلق التركي من اليمين ويجد في العمق التمريرة التي تترك زميله جاهزًا للتسديد، ومن هذا المركز بنى جزءًا كبيرًا من صدارته.',NULL,'file','2026-12-25T20:01:42','12980274','2026-12-25T20:45:49');
 INSERT INTO "posts" VALUES(2100,'🗞️ مقال مترجم | دانييل لوبيز - آس | فينيسيوس خارج الأساسيين، لكنه من مختاري مورينيو
 
 البرازيلي لم يعد أساسيًا لا يُمس، ومع ذلك يحتل المركز العاشر في دقائق اللعب بين لاعبي ريال مدريد هذا الموسم.
@@ -63071,6 +63072,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-25T20:10:46',0.01,1798239600,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-25T20:10:47',0.01,1798239600,0.25,1798293600,0.0157888);
 INSERT INTO "quota_claude" VALUES('2026-12-25T20:25:42',0.01,1798239600,0.25,1798293600,1.57327000000000022e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-25T20:35:44',0.02,1798239600,0.25,1798293600,0.0155747);
+INSERT INTO "quota_claude" VALUES('2026-12-25T20:45:44',0.02,1798239600,0.25,1798293600,7.82250000000000067e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
