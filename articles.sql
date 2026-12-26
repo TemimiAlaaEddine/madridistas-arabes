@@ -631,7 +631,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',11,141189,11750);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',2,23414,906);
 INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',20,194558,7592);
 INSERT INTO "appels_claude" VALUES('2026-12-26T18','haiku',3,34935,2651);
-INSERT INTO "appels_claude" VALUES('2026-12-26T19','sonnet',5,34495,306);
+INSERT INTO "appels_claude" VALUES('2026-12-26T19','sonnet',6,48058,376);
 INSERT INTO "appels_claude" VALUES('2026-12-26T19','haiku',1,11672,485);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -735,7 +735,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',24,48,267257,277291,77812,1.91410570000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',21,84,180848,65446,12608,0.02121008);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',45,90,404490,151972,8617,0.734687);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',46,92,413668,156355,8687,0.7538408);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',18,36,43194,88004,1803,3.74437400000000031e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23815,6 +23815,7 @@ INSERT INTO "decisions" VALUES(3256,'2026-12-26T18:30:52','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3257,'2026-12-26T18:30:52','WEEK_MODE','https://as.com/futbol/primera/camavinga-agita-con-olise-f202612-n/','AS','Camavinga agita con Olise',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3258,'2026-12-26T18:50:57','WEEK_MODE','https://cadenaser.com/nacional/2026/12/26/lula-manda-un-recado-a-vinicius-y-se-olvida-de-raphinha-el-ultimo-crack-de-brasil-fue-neymar-cadena-ser/','Cadena SER','Lula manda un recado a Vinícius y se olvida de Raphinha: "El último ''crack'' de Brasil fue Neymar"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3259,'2026-12-26T19:10:43','WEEK_MODE','https://cadenaser.com/nacional/2026/12/26/asencio-califica-a-mourinho-como-un-padre-para-el-vestuario-del-real-madrid-si-te-pide-que-te-quedes-no-puedes-hacer-oidos-sordos-cadena-ser/','Cadena SER','Asencio califica a Mourinho como "un padre" para el vestuario del Real Madrid: "Si te pide que te quedes, no puedes hacer oídos sordos"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3260,'2026-12-26T19:20:43','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/lula-dijo-que-neymar-fue-el-ultimo-crack-nacido-brasil-y-aseguro-que-vinicius-aun-se-debe-formar-n6068348','El Observador','Lula dijo que Neymar fue "el último crack nacido en Brasil", y aseguró que Vinicius aún se debe "formar"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26016,6 +26017,7 @@ INSERT INTO "liens_x" VALUES('12999744','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3001026a8dfd2bf7538355','https://twitter.com/ElMadridistAlaa/status/2136885165272047721','2026-12-26T18:01:40');
 INSERT INTO "liens_x" VALUES('buffer:6b3007f42b0a871074625abd','https://twitter.com/ElMadridistAlaa/status/2136892624099316055','2026-12-26T18:31:18');
 INSERT INTO "liens_x" VALUES('13000491','https://x.com/ElMadridistAlaa/status/2136893563049001169','2026-12-26T18:35:02.003Z');
+INSERT INTO "liens_x" VALUES('13001095','https://x.com/ElMadridistAlaa/status/2136904887703405042','2026-12-26T19:20:02.008Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -64075,6 +64077,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T19:10:43',0.05,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T19:10:45',0.05,1798315200,0.01,1798898400,0.0133549);
 INSERT INTO "quota_claude" VALUES('2026-12-26T19:15:44',0.05,1798315200,0.01,1798898400,0.0133589);
 INSERT INTO "quota_claude" VALUES('2026-12-26T19:15:48',0.05,1798315200,0.01,1798898400,8.9233999999999993e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-26T19:20:43',0.05,1798315200,0.01,1798898400,0.0191538);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69722,4 +69725,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/camavinga-agita-con-olis
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','2026-12-26T18:31:07');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/26/lula-manda-un-recado-a-vinicius-y-se-olvida-de-raphinha-el-ultimo-crack-de-brasil-fue-neymar-cadena-ser/','Lula manda un recado a Vinícius y se olvida de Raphinha: "El último ''crack'' de Brasil fue Neymar"','2026-12-26T18:50:57');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/26/asencio-califica-a-mourinho-como-un-padre-para-el-vestuario-del-real-madrid-si-te-pide-que-te-quedes-no-puedes-hacer-oidos-sordos-cadena-ser/','Asencio califica a Mourinho como "un padre" para el vestuario del Real Madrid: "Si te pide que te quedes, no puedes hacer oídos sordos"','2026-12-26T19:10:43');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/lula-dijo-que-neymar-fue-el-ultimo-crack-nacido-brasil-y-aseguro-que-vinicius-aun-se-debe-formar-n6068348','Lula dijo que Neymar fue "el último crack nacido en Brasil", y aseguró que Vinicius aún se debe "formar"','2026-12-26T19:20:43');
 COMMIT;
