@@ -1456,7 +1456,7 @@ def pena_regie(con, utc, matchs=None, evenements=None, compteur=None):
         if date_ev >= utc.date() and (ev.get("type") == "en_ligne" or (ev.get("type") == "confirme" and ev.get("lieu"))):
             futurs.append((date_ev, ev))
     if futurs:
-        date_ev, ev = min(futurs)
+        date_ev, ev = min(futurs, key=lambda f: f[0])
         jours = (date_ev - jour).days
         quand = "aujourd'hui" if jours <= 0 else "demain" if jours == 1 else f"dans {jours} jours"
         cas = f"au {ev['lieu']}" if ev.get("type") == "confirme" else "en ligne, dans le groupe"

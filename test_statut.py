@@ -472,4 +472,7 @@ _ev_confirme = [{"adversaire": "Betis", "date": "2026-12-20", "type": "confirme"
                 {"adversaire": "Betis", "date": "2027-01-24", "type": "confirme", "lieu": "Café Conca d'Oro"}]
 _pena = s.pena_regie(_cp, _utc_pena, [], _ev_confirme, _compteur)
 assert "Betis, le 24/01/2027 (dans 30 jours) : au Café Conca d'Oro." == _pena["rendez_vous"], _pena
+_ev_meme_jour = [dict(_ev_lask[0]), {**_ev_lask[0], "adversaire": "Betis"}]  # même date : le premier du fichier, sans planter
+_pena = s.pena_regie(_cp, _utc_pena, [], _ev_meme_jour, _compteur)
+assert _pena["rendez_vous"].startswith("LASK, le 19/01/2027"), _pena
 print("test_statut peña : OK")
