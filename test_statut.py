@@ -476,3 +476,54 @@ _ev_meme_jour = [dict(_ev_lask[0]), {**_ev_lask[0], "adversaire": "Betis"}]  # m
 _pena = s.pena_regie(_cp, _utc_pena, [], _ev_meme_jour, _compteur)
 assert _pena["rendez_vous"].startswith("LASK, le 19/01/2027"), _pena
 print("test_statut peña : OK")
+
+# carte Bilan : relue dans l'issue du lundi (formats réels de performance.py et stats_api.py), tendance 4 bilans
+_corps_bilan = """## Tableau de bord Facebook
+
+Semaine du 14/12 au 21/12 (heure UTC), comparée à la semaine d'avant.
+
+| Indicateur | Semaine | Semaine d'avant | Évolution |
+|---|---|---|---|
+| Abonnés | 1 234 | | |
+| Publications | 90 | 80 | +12% |
+| Vues de la Page | 12 345 | 10 000 | +23% |
+| Interactions des lecteurs | 456 | 500 | -9% |
+
+Vues médianes par post : 87. Interactions médianes par post : 3.
+
+**Les 3 posts les plus vus**
+- 999 vues, 40 interactions : [Le post Facebook](https://www.facebook.com/123)
+
+## Bilan X (API, sans export manuel)
+
+300 posts lus dans Buffer (métriques rafraîchies une fois par jour).
+
+| Indicateur | Semaine | Semaine d'avant | Évolution |
+|---|---|---|---|
+| Publications | 210 | 200 | +5% |
+| Vues | 98 765 | 90 000 | +10% |
+| Interactions | 1 111 | 1 000 | +11% |
+
+Vues médianes par post (semaine) : 210. Interactions médianes : 2.
+
+**Les 5 posts les plus vus (28 jours)**
+- 5 000 vues, 90 interactions (Nouvelle) : [Le tweet](https://x.com/i/status/42)
+"""
+_rapport = lambda n, date, corps: {"number": n, "html_url": f"https://github.com/x/y/issues/{n}",  # noqa: E731
+                                   "created_at": date, "body": corps}
+_bilan = s.bilan_regie([_rapport(12, "2026-12-28T06:00:00Z", _corps_bilan),
+                        _rapport(11, "2026-12-21T06:00:00Z", _corps_bilan.replace("98 765", "80 000").replace("12 345", "9 000"))])
+assert _bilan["x"]["lignes"][1] == ("Vues", "98 765", "90 000", "+10%"), _bilan
+assert _bilan["facebook"]["lignes"][0] == ("Abonnés", "1 234", "", ""), _bilan  # cellules vides du tableau
+assert _bilan["facebook"]["medianes"] == ("87", "3") and _bilan["x"]["top"][1] == "https://x.com/i/status/42", _bilan
+assert _bilan["tendance"] == [("21/12", 80000, 9000), ("28/12", 98765, 12345)], _bilan["tendance"]
+_html_bilan = s.bilan_html(_bilan)
+assert "Bilan de la semaine" in _html_bilan and "98 765" in _html_bilan and "Vues X, 4 derniers bilans" in _html_bilan, _html_bilan
+assert "Le post Facebook" in _html_bilan and "issue n° 12" in _html_bilan, _html_bilan
+# bilan d'avant l'API Buffer : pas de section X, la carte le dit sans planter ; corps vide ou absent non plus
+_sans_x = s.bilan_regie([_rapport(10, "2026-12-21T06:00:00Z", _corps_bilan.split("## Bilan X")[0])])
+assert _sans_x["x"]["lignes"] == [] and "premier essai" in s.bilan_html(_sans_x), _sans_x
+assert s.bilan_regie([]) is None and s.bilan_html(None) == ""
+_vide = s.bilan_regie([_rapport(9, "2026-12-14T06:00:00Z", None)])
+assert "Donnée indisponible" in s.bilan_html(_vide), _vide
+print("test_statut bilan : OK")
