@@ -1667,12 +1667,13 @@ PAGES = [("index.html", "Régie", "M4 19a8 8 0 1 1 16 0M12 19l4-6"), ("projet.ht
 
 def page_publique(fichier):
     """« Le projet » ou « Architecture » : gabarit du dépôt, avec quotas, plafonds et compteurs relus dans config.json."""
-    pena, plafonds = CONFIG.get("pena_compteur", {}), CONFIG["plafond_opinions"]
+    from pena import GROUPE
+    compteur, plafonds = CONFIG.get("pena_compteur", {}), CONFIG["plafond_opinions"]
     contenu = Template((GABARITS / fichier).read_text(encoding="utf-8")).substitute(
-        etat=ETAT_PAGES, gh=GH, flux=len(CONFIG["flux"]), reserve=CONFIG["typefully_reserve"], buffer_reserve=CONFIG["buffer_reserve"],
+        etat=ETAT_PAGES, gh=GH, groupe=GROUPE, flux=len(CONFIG["flux"]), reserve=CONFIG["typefully_reserve"], buffer_reserve=CONFIG["buffer_reserve"],
         bright=milliers(CONFIG["brightdata_quota_mois"]), ecart=CONFIG["ecart_opinions_minutes"], pause=CONFIG["fenetre_avant_match_heures"],
         plafond_semaine=plafonds["WEEK_MODE"], plafond_avant=plafonds["PRE_MATCH_24H"], plafond_apres=plafonds["POST_MATCH_24H"],
-        **{k: e(str(pena.get(k, "?"))) for k in ("fondateurs", "premium", "objectif")})
+        **{k: e(str(compteur.get(k, "?"))) for k in ("fondateurs", "premium", "objectif")})
     nav = "".join(onglet(f, nom, trace, ' aria-current="page"' if f == fichier else "") for f, nom, trace in PAGES)
     titre = next(nom for f, nom, _ in PAGES if f == fichier)
     autre = next((f, nom) for f, nom, _ in PAGES[1:] if f != fichier)

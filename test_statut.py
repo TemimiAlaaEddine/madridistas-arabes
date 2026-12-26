@@ -80,6 +80,8 @@ for _nom in ("projet.html", "architecture.html"):
     assert "État au 25 décembre 2026" in _h and 'href="index.html"' in _h and 'id="theme"' in _h, _nom
     assert {"projet.html": "architecture.html", "architecture.html": "projet.html"}[_nom] in _h
     assert "peña officielle" not in _h.lower() and "/50" not in _h and "150 publications" not in _h, _nom
+import pena  # noqa: E402
+assert f'href="{pena.GROUPE}"' in _pages["projet.html"]  # même lien que la signature de recrutement
 # réglages relus dans config.json au moment de générer
 _reserve = s.CONFIG["typefully_reserve"]
 s.CONFIG["typefully_reserve"] = 77
