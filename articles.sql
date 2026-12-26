@@ -612,7 +612,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T05','haiku',1,11837,726);
 INSERT INTO "appels_claude" VALUES('2026-12-26T06','sonnet',4,48043,3209);
 INSERT INTO "appels_claude" VALUES('2026-12-26T07','sonnet',7,87024,4059);
 INSERT INTO "appels_claude" VALUES('2026-12-26T07','haiku',1,11764,673);
-INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',6,84893,16417);
+INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',7,96532,16659);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',2,23624,1610);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -716,7 +716,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',6,12,43653,87200,25090,0.6040893);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',4,16,32760,14449,3009,0.0047235);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',8,16,64904,24327,1537,1.19200400000000011e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',9,18,74082,26786,1779,0.1323782);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',6,12,14398,22443,498,0.0962158);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23604,6 +23604,7 @@ INSERT INTO "decisions" VALUES(3206,'2026-12-26T08:00:58','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3207,'2026-12-26T08:00:58','WEEK_MODE','https://defensacentral.com/actualidad/vestuario-madrid-firma-final-champions-contra-barcelona-en-metropolitano_348559_102.html','Defensa Central','El vestuario del Madrid ''firma'' una final de Champions contra el Barcelona en el Metropolitano','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3208,'2026-12-26T08:05:46','WEEK_MODE','https://www.lagalerna.com/los-recuerdos-de-alicia/','La Galerna','Los recuerdos de Alicia','opinion',0,1,0,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'conte de noël','00201',0,0);
 INSERT INTO "decisions" VALUES(3209,'2026-12-26T08:05:46','WEEK_MODE','https://www.footmercato.net/a4498260279383671009-real-madrid-vinicius-jr-ouvre-aussi-la-porte-a-un-depart-des-cet-hiver-le-psg-cite','Foot Mercato','Real Madrid : Vinicius Jr ouvre aussi la porte à un départ dès cet hiver, le PSG cité !','info',2,1,2,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3210,'2026-12-26T08:16:00','WEEK_MODE','https://as.com/futbol/videos/agente-camavinga-vean-con-quien-aparecio-en-un-partido-de-la-nba-f202612-v/','AS','Agente Camavinga: vean con quién apareció en un partido de la NBA',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63400,6 +63401,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T08:05:43',0.17,1798278000,0.31,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:05:46',0.17,1798278000,0.31,1798293600,0.0229408);
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:06:01',0.17,1798278000,0.31,1798293600,5.58272999999999963e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:06:06',0.17,1798278000,0.31,1798293600,1.06775000000000012e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-26T08:16:00',0.18,1798278000,0.31,1798293600,0.0131778);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69005,4 +69007,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-vinicius-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vestuario-madrid-firma-final-champions-contra-barcelona-en-metropolitano_348559_102.html','El vestuario del Madrid ''firma'' una final de Champions contra el Barcelona en el Metropolitano','2026-12-26T08:02:10');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/los-recuerdos-de-alicia/','Los recuerdos de Alicia','2026-12-26T08:05:46');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4498260279383671009-real-madrid-vinicius-jr-ouvre-aussi-la-porte-a-un-depart-des-cet-hiver-le-psg-cite','Real Madrid : Vinicius Jr ouvre aussi la porte à un départ dès cet hiver, le PSG cité !','2026-12-26T08:06:01');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/agente-camavinga-vean-con-quien-aparecio-en-un-partido-de-la-nba-f202612-v/','Agente Camavinga: vean con quién apareció en un partido de la NBA','2026-12-26T08:16:00');
 COMMIT;
