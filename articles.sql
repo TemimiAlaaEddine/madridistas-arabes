@@ -614,7 +614,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T07','sonnet',7,87024,4059);
 INSERT INTO "appels_claude" VALUES('2026-12-26T07','haiku',1,11764,673);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',7,96532,16659);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',3,35468,2016);
-INSERT INTO "appels_claude" VALUES('2026-12-26T09','sonnet',4,66057,4484);
+INSERT INTO "appels_claude" VALUES('2026-12-26T09','sonnet',5,77897,4651);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',2,23612,969);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -718,7 +718,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',8,16,71439,102026,29312,7.08399900000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',7,28,59572,23081,4384,0.00740672);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',11,22,92438,31867,2041,0.1571658);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',12,24,101616,34527,2208,1.70397599999999982e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',6,12,14398,22443,498,0.0962158);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23623,6 +23623,7 @@ INSERT INTO "decisions" VALUES(3209,'2026-12-26T08:05:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3210,'2026-12-26T08:16:00','WEEK_MODE','https://as.com/futbol/videos/agente-camavinga-vean-con-quien-aparecio-en-un-partido-de-la-nba-f202612-v/','AS','Agente Camavinga: vean con quién apareció en un partido de la NBA',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3211,'2026-12-26T09:00:52','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-dispuesto-dejar-salir-5-jugadores-madrid-pero-solo-partir-julio_348561_102.html','Defensa Central','Mourinho, dispuesto a dejar salir a 5 jugadores del Madrid, pero solo a partir de julio','info',2,2,2,0,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3212,'2026-12-26T09:15:45','WEEK_MODE','https://www.footmercato.net/a9089955336396098222-le-real-madrid-face-a-un-epineux-probleme-avec-mbappe-et-bellingham','Foot Mercato','Le Real Madrid face à un épineux problème avec Mbappé et Bellingham','info',2,2,2,0,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3213,'2026-12-26T09:25:37','WEEK_MODE','https://as.com/futbol/primera/si-el-madrid-decide-vender-a-vinicius-por-que-cantidad-le-deberia-dejar-salir-f202612-n/','AS','Si el Madrid decide vender a Vinicius, ¿por qué cantidad le debería dejar salir?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63452,6 +63453,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T09:01:09',0.37,1798278000,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:15:45',0.37,1798278000,0.34,1798293600,0.0130758);
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:15:59',0.37,1798278000,0.34,1798293600,0.0530833);
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:16:02',0.37,1798278000,0.34,1798293600,8.90340000000000098e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-26T09:25:37',0.37,1798278000,0.34,1798293600,0.0132318);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69060,4 +69062,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4498260279383671009-real-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/agente-camavinga-vean-con-quien-aparecio-en-un-partido-de-la-nba-f202612-v/','Agente Camavinga: vean con quién apareció en un partido de la NBA','2026-12-26T08:16:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-dispuesto-dejar-salir-5-jugadores-madrid-pero-solo-partir-julio_348561_102.html','Mourinho, dispuesto a dejar salir a 5 jugadores del Madrid, pero solo a partir de julio','2026-12-26T09:01:05');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9089955336396098222-le-real-madrid-face-a-un-epineux-probleme-avec-mbappe-et-bellingham','Le Real Madrid face à un épineux problème avec Mbappé et Bellingham','2026-12-26T09:15:59');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/si-el-madrid-decide-vender-a-vinicius-por-que-cantidad-le-deberia-dejar-salir-f202612-n/','Si el Madrid decide vender a Vinicius, ¿por qué cantidad le debería dejar salir?','2026-12-26T09:25:37');
 COMMIT;
