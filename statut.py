@@ -611,8 +611,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
         val = compter(con, table, col, j0, utc, cond)
         prec = [compter(con, table, col, j0 - timedelta(days=k), utc - timedelta(days=k), cond) for k in range(1, 8)]
         med = sorted(prec)[3]
-        kpi.append({"nom": nom, "valeur": str(val), "comparaison": f"hier à la même heure : {prec[0]} ({val - prec[0]:+d}) · habituel : {med}",
-                    "repere": repere(val, med), "aide": None, "cle": cle})
+        kpi.append({"nom": nom, "valeur": str(val), "comparaison": f"hier à la même heure : {prec[0]} · habituel : {med}",
+                    "evolution": val - prec[0], "repere": repere(val, med), "aide": None, "cle": cle})
     if github_ok:
         okh = sum(p.get("conclusion") == "success" for p in p_hier_meme)
         kpi.append({"nom": "Passages réussis", "valeur": f"{len(p_auj) - len(rates)}/{len(p_auj)}" if p_auj else "0",
@@ -626,7 +626,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
         pct = round(projection / total * 100) if total else 0
         kpi.append({"nom": "Quota Typefully", "valeur": f"{utilise}/{total}",
                     "comparaison": f"~{projection} en fin de mois ({pct} %) · comparaison avec hier indisponible : Typefully ne donne que le total du mois",
-                    "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-quota", "cle": "quota"})
+                    "jauges": [("mois", round(utilise / total * 100) if total else 0, pct)], "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-quota", "cle": "quota"})
     else:
         kpi.append({"nom": "Quota Typefully", "valeur": "donnée indisponible", "comparaison": "l'API Typefully n'a pas répondu",
                     "repere": None, "aide": "g-quota", "cle": "quota"})
@@ -672,7 +672,7 @@ def tuile_bright_data(bright, madrid):
     pct = round(projection / quota * 100) if quota else 0
     return {"nom": "Quota Bright Data", "valeur": f"{mois}/{quota}",
             "comparaison": f"aujourd'hui : {jour} · ~{projection} en fin de mois ({pct} %) · gratuit, requêtes refusées au-delà",
-            "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-bright", "cle": "bright"}
+            "jauges": [("mois", round(mois / quota * 100) if quota else 0, pct)], "repere": "surveiller" if pct >= 80 else "normal", "aide": "g-bright", "cle": "bright"}
 
 
 def relais_buffer(con, depuis, direct=None, sessions=None):
@@ -724,6 +724,8 @@ def buffer_regie(con, utc, direct=None, sessions=None):
     return {"nom": "Buffer", "valeur": f"{envoyes}/100 aujourd'hui",
             "comparaison": f"requêtes restantes : {reste if reste is not None else '?'}/{total or 1000} sur 30 jours · "
                            f"{len(relais)} relais par Typefully en 48 h · {lu}",
+            "jauges": [("posts du jour", round(envoyes or 0), None)]
+            + ([("requêtes, 30 jours", round((1 - reste / total) * 100), None)] if total and reste is not None else []),
             "repere": "surveiller" if deconnecte or bas or relais else "normal", "aide": "g-buffer", "cle": "buffer"}, alertes
 
 
@@ -778,7 +780,7 @@ def tuile_quota_claude(con, utc):
     return {"nom": "Quota Claude", "valeur": f"{c} % sur 5 h",
             "comparaison": f"compte entier, remis à zéro le {hm(fc)} · dont le projet : {est(pc)} · semaine : {s} %, dont le projet : "
                            f"{est(ps)} · le reste est pour tes séances à la main",
-            "repere": "surveiller" if max(c, s) >= 80 else "normal", "aide": "g-quota-claude", "cle": "quota_claude"}
+            "jauges": [("5 h", c, None), ("semaine", s, None)], "repere": "surveiller" if max(c, s) >= 80 else "normal", "aide": "g-quota-claude", "cle": "quota_claude"}
 
 
 def conference_du_moment(utc):
@@ -1209,7 +1211,8 @@ def contenu_html(c):
 
 
 # --- carte « Match » et agenda (demande du 29 nov. : le 28 nov., l'utilisateur a dû demander où était la conférence)
-ETAPES = {"ok": ("e-ok", "fait"), "avenir": ("e-demande", "à venir"), "rate": ("e-bloque", "raté"), "sans": ("e-repos", "rien")}
+ETAPES = {"ok": ("e-ok", "fait", "✓"), "avenir": ("e-demande", "à venir", ""), "rate": ("e-bloque", "raté", "!"), "sans": ("e-repos", "rien", "–")}
+TEMPS = (("Avant", "avant"), ("Pendant", "pendant"), ("Après", "apres"))
 
 
 def etape(etat, nom, detail="", action=None, lien=None, bouton=None):
@@ -1391,7 +1394,11 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                            bouton=("Ouvrir le fil du match", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))))
     else:
         apres.append(etape("avenir", "Analyse", f"écrite vers {hmm(analyse)}, en brouillon Typefully"))
+    mtl = heure_montreal(k)
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
+            "debut": iso(k) + "Z" if m.get("heure_fixee") else None,  # heure provisoire : pas de compte à rebours
+            "montreal": (f"{mtl:%d/%m} à " if mtl.date() != heure_madrid(k).date() else "") + f"{mtl:%H:%M}",
+            "temps": "avant" if avenir else "apres" if fin_a or "fin" in cles or utc >= k + timedelta(hours=3) else "pendant",
             "avant": avant, "pendant": pendant, "apres": apres}
 
 
@@ -1469,18 +1476,37 @@ def match_html(c, evts):
                   if x.get("bouton") else "")
         return (f'<small class="action">Ton action : {e(x["action"])}{lien}</small>' if x.get("action") else "") + bouton
 
-    def liste(etapes):
-        return "".join(f'<li class="{ETAPES[x["etat"]][0]}"><i class="point" title="{ETAPES[x["etat"]][1]}"></i><span><b>{e(x["nom"])}</b>'
-                       f'<small>{e(x["detail"])}</small>{suite(x)}</span></li>' for x in etapes)
-    carte = (f'<section class="carte" id="match"><h2>Match <small>{e(c["match"])} · {e(c["quand"])} (Madrid)</small></h2>'
-             f'<div class="etapes">' + "".join(f'<div><h3>{t}</h3><ul>{liste(c[k])}</ul></div>'
-                                                for t, k in (("Avant", "avant"), ("Pendant", "pendant"), ("Après", "apres")))
-             + '</div><p class="legende">' + "".join(f'<span class="{v[0]}"><i class="point"></i>{v[1]}</span>' for v in ETAPES.values())
-             + '</p></section>') if c else ""
+    puce = lambda etat: f'<i class="puce" role="img" aria-label="{ETAPES[etat][1]}">{ETAPES[etat][2]}</i>'  # noqa: E731
+
+    def frise(rang, titre, k):
+        """Un temps de la frise : passé, en cours (or) ou à venir, avec ce qui est fait ; mène à ses étapes."""
+        faits, rates = (sum(x["etat"] == etat for x in c[k]) for etat in ("ok", "rate"))
+        ici = [cle for _, cle in TEMPS].index(c["temps"])
+        alerte_rates = f" · {pluriel(rates, 'raté')}" if rates else ""
+        return (f'<li class="{"passe" if rang < ici else "ici" if rang == ici else ""}"><a href="#t-{k}"{" aria-current=step" if rang == ici else ""}><i></i><b>{titre}</b>'
+                f'<small>{faits}/{len(c[k])} faits{alerte_rates}</small></a></li>')
+
+    def temps(titre, k):
+        garder = " data-garder" if k == c["temps"] or any(x["etat"] == "rate" for x in c[k]) else ""  # reste ouvert sur téléphone
+        etapes = "".join(f'<li class="{ETAPES[x["etat"]][0]}">{puce(x["etat"])}<span><b>{e(x["nom"])}</b>'
+                         f'<small>{e(x["detail"])}</small>{suite(x)}</span></li>' for x in c[k])
+        return f'<details class="temps replie" id="t-{k}" open{garder}><summary>{titre}</summary><ul>{etapes}</ul></details>'
+    carte = ""
+    if c:
+        equipes_m = " <i>vs</i> ".join(f"<bdi>{e(x)}</bdi>" for x in c["match"].split(" vs "))
+        heures = f'<b>{e(c["quand"])}</b> à Madrid · <b>{e(c["montreal"])}</b> à Montréal' if c["debut"] else f'{e(c["quand"].split(" à ")[0])} · heure pas encore fixée'
+        rebours = (f'<div class="rebours js-seul" data-debut="{c["debut"]}" role="timer" aria-label="Temps restant avant le coup d\'envoi" hidden>'
+                   + "".join(f"<span><b></b><small>{u}</small></span>" for u in ("jours", "heures", "min", "sec")) + "</div>") if c["debut"] and c["temps"] == "avant" else ""
+        carte = (f'<section class="heros" id="match"><div class="affiche"><div><p class="sur" id="sur-match">'
+                 f'{ {"avant": "Prochain match", "pendant": "Match en cours", "apres": "Dernier match"}[c["temps"]] }</p>'
+                 f'<h2>{equipes_m}</h2><p class="heures">{heures}</p></div>{rebours}</div>'
+                 f'<ol class="frise">{"".join(frise(r, *x) for r, x in enumerate(TEMPS))}</ol>'
+                 f'<div class="temps-liste">{"".join(temps(*x) for x in TEMPS)}</div>'
+                 '<p class="legende">' + "".join(f'<span class="{v[0]}">{puce(k)}{v[1]}</span>' for k, v in ETAPES.items()) + "</p></section>")
     jours = lambda h: f"{JOURS[heure_madrid(h).weekday()]} {heure_madrid(h):%d/%m %H:%M}"  # noqa: E731
     ag = (f'<section class="carte" id="agenda"><h2>Agenda <small>48 prochaines heures · heure de Madrid</small></h2><ul class="agenda">'
           + "".join(f"<li><time>{e(jours(h))}</time> {e(quoi)}</li>" for h, quoi in evts) + "</ul></section>") if evts else ""
-    return f'<div class="match-agenda">{carte}{ag}</div>'
+    return f'<div class="{"match-agenda" if carte and ag else "seul"}">{carte}{ag}</div>'
 
 
 def pena_regie(con, utc, matchs=None, evenements=None, compteur=None):
@@ -1511,7 +1537,7 @@ def pena_regie(con, utc, matchs=None, evenements=None, compteur=None):
         etat, detail = "aucune", "Aucune signature prévue : pas de match à moins de 72 h."
     # prochain rendez-vous du fichier (confirmé ou en ligne) ; absent du fichier = aucun événement, rien à montrer
     rendez_vous = "Aucun événement dans evenements_pena.json : heure de Montréal et invitation seulement."
-    futurs = []
+    futurs, jours = [], None
     for ev in evenements:
         try:
             date_ev = datetime.fromisoformat(str(ev.get("date"))).date()
@@ -1527,25 +1553,50 @@ def pena_regie(con, utc, matchs=None, evenements=None, compteur=None):
         rendez_vous = f"{ev.get('adversaire', '?')}, le {date_ev:%d/%m/%Y} ({quand}) : {cas}."
     return {"compteur": (f"{compteur.get('fondateurs', '?')} fondateurs engagés, {compteur.get('premium', '?')} Premium, "
                          f"objectif {compteur.get('objectif', '?')} membres") if compteur else "compteur absent de config.json",
-            "etat": etat, "detail": detail, "lien": f"https://www.facebook.com/{partie}" if partie else "",
+            "chiffres": compteur, "jours": jours, "etat": etat, "detail": detail, "lien": f"https://www.facebook.com/{partie}" if partie else "",
             "historique": historique, "rendez_vous": rendez_vous, "apercu": apercu, "groupe": pena.GROUPE}
 
 
 def pena_html(p):
     if not p:
         return ""
-    historique = ", ".join(f"{j[8:10]}/{j[5:7]}" for j, _ in p["historique"]) or "aucune ces 7 derniers jours"
+    historique = "".join(f'<span class="jeton">{j[8:10]}/{j[5:7]}</span>' for j, _ in p["historique"]) or "aucune"
     lien = (f' <a href="{e(p["lien"])}" target="_blank" rel="noopener">Voir la publication →</a>' if p["lien"] else "")
     apercu = (f'<details class="apercu-pena" id="d-apercu"><summary>Aperçu de la prochaine signature</summary>'
               f'<p class="apercu">{e(p["apercu"])}</p></details>') if p["apercu"] else ""
-    return (f'<section class="carte" id="pena"><h2>Peña {q("g-pena", "peña")} '
-            f'<small>Objectif 2027 · recrutement sur la Page</small></h2><dl>'
-            f'<div class="rang"><dt>Compteur</dt><dd>{e(p["compteur"])} · '
-            f'<a href="{e(p["groupe"])}" target="_blank" rel="noopener">le groupe →</a></dd></div>'
+    c = p["chiffres"]
+    premium = re.fullmatch(r"(\d+)\s*/\s*([1-9]\d*)", str(c.get("premium")))
+    anneau = (f'<svg class="anneau" viewBox="0 0 100 100" role="img" aria-label="{premium[1]} Premium sur {premium[2]}"><circle cx="50" cy="50" r="42"/>'
+              f'<circle class="part" cx="50" cy="50" r="42" pathLength="{premium[2]}" stroke-dasharray="{premium[1]} {premium[2]}"/>'
+              f'<text x="50" y="54">{premium[1]}/{premium[2]}</text><text class="mini" x="50" y="69">Premium</text></svg>') if premium else ""
+    chiffres = (f'<div class="pena-chiffres">{anneau}<p><b>{e(str(c.get("fondateurs", "?")))}</b>fondateurs engagés</p>'
+                f'<p><b>{e(str(c.get("objectif", "?")))}</b>membres, l\'objectif 2027</p></div>') if c else f'<p class="vide">{e(p["compteur"])}</p>'
+    jours = p["jours"]
+    j_moins = "" if jours is None else f'<b class="j-moins">{"Aujourd’hui" if jours <= 0 else "Demain" if jours == 1 else f"J−{jours}"}</b> '
+    return (f'<section class="carte pena" id="pena"><h2>Peña {q("g-pena", "peña")} '
+            f'<small>Objectif 2027 · recrutement sur la Page · <a href="{e(p["groupe"])}" target="_blank" rel="noopener">le groupe →</a></small></h2>'
+            f'<div class="pena-corps">{chiffres}<dl>'
+            f'<div class="rang"><dt>Prochain rendez-vous</dt><dd>{j_moins}{e(p["rendez_vous"])}</dd></div>'
             f'<div class="rang"><dt>Signature</dt><dd>{e(p["detail"])}{lien}</dd></div>'
-            f'<div class="rang"><dt>7 derniers jours</dt><dd>{e(historique)}</dd></div>'
-            f'<div class="rang"><dt>Prochain rendez-vous</dt><dd>{e(p["rendez_vous"])}</dd></div>'
-            f'</dl>{apercu}</section>')
+            f'<div class="rang"><dt>7 derniers jours</dt><dd>{historique}</dd></div>'
+            f'</dl></div>{apercu}</section>')
+
+
+def courbe(valeurs):
+    """Mini-courbe des 14 derniers jours d'une tuile ; le jour en cours, incomplet, est en pointillé."""
+    m = max(valeurs) or 1
+    points = [f"{k * 100 / (len(valeurs) - 1):.1f},{38 - v / m * 34:.1f}" for k, v in enumerate(valeurs)]
+    return (f'<svg class="courbe" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="14 derniers jours : {", ".join(map(str, valeurs))}">'
+            f'<polygon points="0,40 {" ".join(points[:-1])} {points[-2].split(",")[0]},40"/><polyline points="{" ".join(points[:-1])}"/>'
+            f'<polyline class="jour" points="{" ".join(points[-2:])}"/></svg>')
+
+
+def jauge(nom, pct, projection):
+    """Barre d'un quota : plein = consommé, hachuré = projection de fin de mois ; orange dès 80 %, comme les alertes."""
+    suite = f" · fin de mois ~{projection} %" if projection is not None else ""
+    chaud = " chaud" if max(pct, projection or 0) >= 80 else ""
+    return (f'<div class="jauge{chaud}"><p><span>{e(nom)}</span><span><b>{pct} %</b>{suite}</span></p>'
+            f'<div style="--p:{min(pct, 100)}%;--q:{min(max(projection or 0, pct), 100)}%"></div></div>')
 
 
 def bilan_html(b):
@@ -1595,9 +1646,13 @@ def page(d):
     def tuile(k):
         aide = q(k["aide"], k["nom"]) if k["aide"] else ""
         rep = f'<span class="repere r-{k["repere"]}">{"normal" if k["repere"] == "normal" else "à surveiller"}</span>' if k["repere"] else ""
-        muet = ' class="muet"' if k["valeur"].startswith("donnée") else ""
-        return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span><strong{muet}>{e(k["valeur"])}</strong>{rep}'
-                f'<span class="delta">{e(k["comparaison"])}</span></div>')
+        gros = re.match(r"\d+", k["valeur"])  # le chiffre en grand, le reste (« /1000 », « % sur 5 h ») en petit
+        valeur = f'<strong>{gros[0]}<small>{e(k["valeur"][gros.end():])}</small></strong>' if gros else f'<strong class="muet">{e(k["valeur"])}</strong>'
+        ev = k.get("evolution")
+        evolution = "" if ev is None else f'<span class="repere r-evolution">{"▲" if ev > 0 else "▼" if ev < 0 else "="} {ev:+d} sur hier</span>'
+        serie = d["graphes"]["par_jour"].get(k["nom"])
+        return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span>{valeur}<span class="reperes">{evolution}{rep}</span>'
+                f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}<span class="delta">{e(k["comparaison"])}</span></div>')
 
     def tuiles(*cles):
         return f'<div class="kpis">{"".join(tuile(k) for k in kpi if k["cle"] in cles)}</div>'
@@ -1746,15 +1801,33 @@ summary,.alerte a,.lire{min-height:40px}
 .n-panne{--c:var(--rouge)}.n-important{--c:var(--ambre)}.n-surveiller{--c:var(--jaune)}.n-decision{--c:var(--bleu)}
 .calme{margin:10px 0 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--vert) 12%,transparent);font-size:15px}
 .indispo{margin-top:12px;font-size:14px;color:var(--doux)}.indispo summary{cursor:pointer;padding:9px 0}.indispo ul{margin:6px 0 0;padding-inline-start:20px}
-.match-agenda{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px}
-.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.etapes h3{margin:4px 0 8px;font-size:14px;color:var(--doux)}
-.etapes ul,.agenda{list-style:none;margin:0;padding:0}.etapes li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--bord)}
-.etapes li .point{margin-top:5px;animation:none!important;box-shadow:none!important}.etapes li span{display:flex;flex-direction:column;min-width:0}
-.etapes li small{color:var(--doux);overflow-wrap:anywhere}.agenda li{padding:6px 0;border-top:1px solid var(--bord);font-size:14px}
+.match-agenda{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:22px}
+.heros{background:radial-gradient(120% 90% at 100% 0,#1d3a80,transparent 60%),var(--nuit);color:#fff;border-radius:22px;padding:28px;min-width:0;box-shadow:var(--ombre)}
+.heros :focus-visible{outline-color:var(--dore)}.heros a{color:var(--dore)}
+.affiche{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}.affiche p{margin:0}
+.sur{color:var(--dore);font-size:13px;font-weight:700}.heros h2{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:4px 0 6px;text-wrap:balance}.heros h2 i{font-style:normal;font-size:.55em;font-weight:600;color:var(--dore);letter-spacing:0}
+.heures{color:#c9d2ea}.heures b{color:#fff}
+.rebours{display:flex;gap:8px}.rebours[hidden]{display:none}.rebours span{display:grid;justify-items:center;width:70px;padding:10px 0 8px;border-radius:14px;background:rgba(255,255,255,.09)}
+.rebours b{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rebours small{font-size:12px;color:#c9d2ea}
+.frise{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.frise a{position:relative;display:grid;padding-top:24px;min-height:40px;color:#c9d2ea;text-decoration:none}.frise i{position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;border:2px solid #6277b3;background:var(--nuit)}
+.frise a::before{content:"";position:absolute;top:9px;left:0;right:-18px;height:2px;background:#33457e}.frise li:last-child a::before{right:0}
+.frise .passe a::before{background:var(--dore)}.frise .passe i{border-color:var(--dore)}.frise .ici i{background:var(--dore);border-color:var(--dore);box-shadow:0 0 0 5px rgba(227,192,98,.25)}
+.frise b{font-size:16px;color:#fff}.frise .ici b{color:var(--dore)}.frise small{font-size:13px}
+.temps-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px;align-items:start}
+.temps ul{list-style:none;margin:0!important;padding:0;display:grid;gap:8px}.temps li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07)}
+.temps li.e-bloque{background:rgba(249,128,128,.16)}.temps li span{display:grid;min-width:0;font-size:14px;line-height:1.35}.temps li small{color:#c9d2ea;font-size:13px;overflow-wrap:anywhere}.temps small.action{color:#fff;margin-top:4px}
+.puce{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid var(--c);background:var(--c);color:var(--nuit);font:800 12px/1 system-ui,sans-serif}
+.heros .e-ok{--c:#4ade80}.heros .e-demande{--c:#8db0ff}.heros .e-demande .puce{background:none}.heros .e-bloque{--c:#f98080}.heros .e-repos{--c:#8593b3}.heros .legende{color:#c9d2ea;justify-content:flex-start}
+.heros .bouton{justify-self:start;background:var(--dore);color:var(--nuit)}
+.agenda{list-style:none;margin:0;padding:0}.agenda li{padding:10px 0;border-top:1px solid var(--bord);font-size:14px}.agenda li:first-child{border:0}
 .agenda time{display:block;font-weight:600;font-size:13px;color:var(--doux)}
-.etapes small.action{color:var(--texte);margin-top:2px}.etapes a.bouton{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:8px;
-background:var(--bleu);color:#fff;font-size:13px;font-weight:600;text-decoration:none}.etapes a.bouton:hover{filter:brightness(1.1)}
-@media (max-width:900px){.match-agenda,.etapes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.match-agenda{grid-template-columns:minmax(0,1fr)}}
+.pena-corps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 44px;align-items:center;margin-top:14px}.pena-corps dl{margin:0;gap:12px}
+.pena-chiffres{display:flex;align-items:center;gap:26px}.pena-chiffres p{margin:0;max-width:110px;color:var(--doux);font-size:13px;line-height:1.35}.pena-chiffres p b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--texte)}
+.anneau{width:128px;height:128px;flex:none}.anneau circle{fill:none;stroke:var(--bord);stroke-width:10}.anneau .part{stroke:light-dark(#c9a227,#e3c062);transform:rotate(-90deg);transform-origin:center}
+.anneau text{text-anchor:middle;font-size:23px;font-weight:800;fill:var(--texte)}.anneau .mini{font-size:10.5px;font-weight:600;fill:var(--doux)}
+.jeton,.j-moins{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700}.jeton{background:var(--fond);margin-inline-end:6px}.j-moins{background:var(--nuit);color:var(--dore)}
 details.replie{margin:0;min-width:0}details.replie>:not(summary){margin:0 0 22px}details.replie>:not(summary):last-child{margin-bottom:0}
 details.replie>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:12px 4px}
 details.replie>summary::-webkit-details-marker{display:none}details.replie>summary::before{content:"▸ ";color:var(--doux)}
@@ -1762,10 +1835,14 @@ details.replie[open]>summary::before{content:"▾ "}details.replie>summary small
 @media (min-width:641px){details.replie>summary{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px}
 .kpi{padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}.kpi-nom{color:var(--doux);font-size:14px;font-weight:600}
-.kpi strong{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi strong.muet{font-size:18px;letter-spacing:0;color:var(--doux)}.delta{font-size:12px;color:var(--doux)}
+.kpi strong{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi strong small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--doux)}.kpi strong.muet{font-size:18px;letter-spacing:0;color:var(--doux)}.delta{font-size:12px;color:var(--doux)}
 .repere{align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
 .r-normal{color:var(--vert);background:color-mix(in srgb,var(--vert) 14%,transparent)}
 .r-surveiller{color:var(--ambre);background:color-mix(in srgb,var(--ambre) 16%,transparent)}
+.reperes{display:flex;flex-wrap:wrap;gap:6px}.r-evolution{color:var(--texte);background:var(--fond)}
+.courbe{width:100%;height:44px;margin-top:4px;overflow:visible}.courbe polyline{fill:none;stroke:#c9a227;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}.courbe .jour{stroke-dasharray:3 4}.courbe polygon{fill:#c9a227;opacity:.13}
+.jauge{--c:var(--bleu);margin-top:4px}.jauge.chaud{--c:light-dark(#d9680c,#fb923c)}.jauge p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin:0 0 4px;font-size:12px;color:var(--doux)}.jauge p b{color:var(--texte)}
+.jauge>div{height:12px;border-radius:999px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat,repeating-linear-gradient(-45deg,var(--c) 0 2px,transparent 2px 6px) 0/var(--q) 100% no-repeat,var(--fond);box-shadow:inset 0 0 0 1px var(--bord)}
 .note-kpi{margin:-10px 0 0;color:var(--doux);font-size:13px}
 .point{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--gris));flex:none}
 .e-ok{--c:var(--vert)}.e-attente{--c:var(--ambre)}.e-bloque{--c:var(--rouge)}.e-repos{--c:var(--gris)}.e-demande{--c:var(--ciel)}
@@ -1847,7 +1924,10 @@ html{scroll-padding-top:16px}.haut{position:static}.haut-in{padding:8px 16px}mai
 .nav a[aria-current],.nav a[aria-current]:hover{color:var(--dore);background:rgba(255,255,255,.08)}.nav .badge{position:absolute;top:3px;left:calc(50% + 8px)}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.humeur{font-size:22px}.note-kpi{font-size:12px}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:14px}.kpi strong{font-size:30px}.kpi .delta{font-size:12px}
-details.replie{border-top:1px solid var(--bord)}}
+details.replie{border-top:1px solid var(--bord)}
+.heros{padding:20px 16px;border-radius:18px}.heros h2{font-size:27px}.rebours{width:100%}.rebours span{flex:1;width:auto}.rebours b{font-size:27px}.frise{gap:0 10px;margin-top:22px}.frise a::before{right:-10px}
+.temps-liste{grid-template-columns:minmax(0,1fr);gap:0}details.temps{border-color:#33457e}details.temps>summary{font-size:16px;padding:10px 2px}details.temps>summary::before{color:var(--dore)}details.temps[open]{padding-bottom:12px}
+.pena-corps{grid-template-columns:minmax(0,1fr)}.pena-chiffres{gap:18px}.anneau{width:112px;height:112px}}
 """
 
 # avant l'affichage : thème choisi et zone ouverte, pour qu'aucune autre n'apparaisse un instant ; sans script, data-zone manque et tout reste visible
@@ -1861,7 +1941,7 @@ H.dataset.zone=avant?avant.zone:({'#chiffres':'chiffres','#systeme':'systeme'})[
 
 JS = """
 const petit=matchMedia('(max-width:640px)').matches,tous=(s,r=document)=>[...r.querySelectorAll(s)];
-if(petit)tous('details.replie').forEach(d=>d.removeAttribute('open'));
+if(petit)tous('details.replie:not([data-garder])').forEach(d=>d.removeAttribute('open'));
 function zone(z){H.dataset.zone=z;tous('.nav a').forEach(a=>a.hash==='#'+z?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));}
 function ouvrir(){const c=location.hash&&document.getElementById(location.hash.slice(1)),z=c&&c.closest('.zone');if(!z)return;
 zone(z.id);if(c===z)return scrollTo({top:0,behavior:'instant'});
@@ -1875,6 +1955,11 @@ ouverts:tous('details[id][open]').map(d=>d.id),faux:tous('input[name=fait]:not(:
 setInterval(()=>{if(!document.hidden&&navigator.onLine)location.reload();},300000);
 document.getElementById('theme').onclick=()=>{const t=H.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 H.dataset.theme=t==='dark'?'light':'dark';memo('localStorage','regie-theme',H.dataset.theme);};
+const R=document.querySelector('[data-debut]');
+function rebours(){const s=Math.floor((new Date(R.dataset.debut)-Date.now())/1000);R.hidden=s<0;
+if(s<0){document.getElementById('sur-match').textContent="C'est l'heure du coup d'envoi";return;}
+[s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>R.children[i].firstChild.textContent=String(Math.floor(v)).padStart(2,'0'));}
+if(R){rebours();setInterval(rebours,1000);}
 function age(){const now=Date.now();
 document.querySelectorAll('[data-age]').forEach(s=>{const v=s.dataset.age;if(!v)return;
 const m=Math.round((now-new Date(v.endsWith('Z')?v:v+'Z'))/60000);

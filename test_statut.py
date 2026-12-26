@@ -556,3 +556,19 @@ finally:
     s.api = _api_vraie
 assert _erreur_gh is None and _sante_gh["numero"] == _bilan_gh["numero"] == 12 and len(_bilan_gh["tendance"]) == 2, (_erreur_gh, _bilan_gh)
 print("test_statut bilan : OK")
+
+# carte Match : compte à rebours seulement avant un match à heure fixée, temps en cours, raté gardé ouvert sur téléphone
+_m_h = [{"match": "Real Madrid vs Getafe", "debut": "2027-01-03T15:15:00", "heure_fixee": True}]
+_vide_bd = sqlite3.connect(":memory:")
+_carte_a = lambda utc, m=_m_h: s.carte_match(_vide_bd, utc, [], {}, {}, m)  # noqa: E731
+_c = _carte_a(datetime(2027, 1, 2, 12, 0))
+assert _c["temps"] == "avant" and _c["montreal"] == "10:15" and 'data-debut="2027-01-03T15:15:00Z"' in s.match_html(_c, []), _c
+assert "data-debut" not in (_h := s.match_html(_carte_a(datetime(2027, 1, 2, 12, 0), [{**_m_h[0], "heure_fixee": False}]), [])) and "heure pas encore fixée" in _h
+_c = _carte_a(datetime(2027, 1, 3, 16, 0))
+assert _c["temps"] == "pendant" and "data-debut" not in (_h := s.match_html(_c, [])) and re.search('id="t-pendant" open data-garder', _h), _h
+assert _carte_a(datetime(2027, 1, 3, 19, 0))["temps"] == "apres"
+# jauge : orange dès 80 % (même seuil que l'alerte), barre bornée à 100 % ; anneau de la Peña sur le Premium, jamais sur l'objectif
+assert "chaud" in s.jauge("mois", 60, 80) and "chaud" not in s.jauge("mois", 60, 79) and "--q:100%" in s.jauge("mois", 91, 113)
+assert 'aria-label="9 Premium sur 10"' in _html_pena and "/50" not in _html_pena and "J−25" in _html_pena, _html_pena
+assert s.pena_html(s.pena_regie(sqlite3.connect(":memory:"), _utc_pena, [], [], {}))  # compteur absent : la carte sort quand même
+print("test_statut héros, jauges : OK")
