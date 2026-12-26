@@ -132,3 +132,5 @@ def tableau(maintenant_utc=None):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     print(tableau())
+    import stats_api  # bilan X par API (idée 3), même issue du lundi, zéro export manuel
+    print(stats_api.bilan())
