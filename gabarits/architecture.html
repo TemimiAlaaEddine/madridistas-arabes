@@ -1,0 +1,102 @@
+<section class="heros">
+<p class="sur">État au $etat</p>
+<h2>La machine publie seule. Voici quand elle a besoin de toi.</h2>
+<p class="heures">Toutes les 5 minutes le jour et toutes les 10 minutes la nuit, un passage sur GitHub lit la presse, fait rédiger les tweets par Claude et les publie sur X. Les jours de match, il lance aussi le direct, les conférences et l'analyse. Les chiffres du jour sont sur la <a href="index.html">régie</a>.</p>
+</section>
+
+<section class="carte">
+<h2>Ce qui t'attend</h2>
+<ol class="journal">
+<li><b>Veille de match</b><p>Corriger ou compléter les questions du fil du match. <small>Issue GitHub ouverte 24 h avant le coup d'envoi.</small></p></li>
+<li><b>Pendant le match</b><p>Tes notes dans le fil, une idée par message.</p></li>
+<li><b>À la fin du match</b><p>Dire dans le fil qui tu salues, qui tu critiques, et la réponse du match en une phrase. <small>Elle devient la thèse du premier tweet de l'analyse.</small></p></li>
+<li><b>35 min après la fin</b><p>Publier à la main les tweets joueurs. <small>Un commentaire par joueur dans le fil, dans l'ordre conseillé.</small></p></li>
+<li><b>5 h après le coup d'envoi</b><p>Relire l'analyse avant sa publication. <small>4 à 6 tweets programmés dans Typefully, le lendemain de 8 h à midi. Une remarque dans le fil les corrige.</small></p></li>
+<li><b>Le lundi</b><p>Cocher les décisions de la revue des sources, puis commenter <code>/appliquer</code>.</p></li>
+<li><b>Quand la régie en propose</b><p>Valider les faits relevés dans les articles.</p></li>
+<li><b>Sur alerte</b><p>Relancer un raté depuis la carte « Match » ; renouveler le cookie Marca si la régie le demande.</p></li>
+<li class="fini"><b>Classement des opinions</b><p>Terminé le 20 décembre, plus rien à faire. <small>La commande <code>/classement</code> est retirée. Le barème tiré de ces 14 jours note les opinions depuis le 22 décembre.</small></p></li>
+</ol>
+</section>
+
+<section>
+<h2>À chaque passage, la presse devient des tweets</h2>
+<p class="intro">cron-job.org déclenche le passage sur GitHub Actions, jour et nuit. Les étapes au titre doré font appel à Claude. Un passage dure environ deux minutes.</p>
+<ol class="flux">
+<li class="carte"><h3>Collecte</h3><p>$flux flux RSS, sitemaps et site du club ; mots-clés, doublons écartés</p></li>
+<li class="carte claude"><h3>Claude · tri</h3><p>Ce qui mérite d'être publié, et sous quelle forme</p></li>
+<li class="carte claude"><h3>Texte complet · note</h3><p>Lu sur le site source ; Claude note chaque opinion sur 10, d'après son texte</p></li>
+<li class="carte claude"><h3>Claude · rédaction</h3><p>Tweet long en arabe ; faits durables notés pour connaissance.md</p></li>
+<li class="carte"><h3>Contrôles</h3><p>Source, ton, doublons des 2 derniers jours ; un échec part en brouillon</p></li>
+</ol>
+<h3 class="vers">Puis le texte part vers</h3>
+<ul class="cartes">
+<li class="carte"><h3>Buffer → X</h3><p>Tout sauf les opinions : nouvelles, liste, compositions, unes, résumé du jour, déclarations, direct, conférences. Typefully prend le relais en cas d'échec.</p></li>
+<li class="carte"><h3>Typefully → X</h3><p>Les opinions : au plus $plafond_semaine par jour en semaine, $plafond_avant avant un match et $plafond_apres après, à $ecart min d'écart au minimum. En pause de $pause h avant le coup d'envoi jusqu'à la fin du match. L'analyse d'après-match y attend aussi ta relecture.</p></li>
+<li class="carte"><h3>Page Facebook</h3><p>Le canal de recrutement de la Peña Madridista de Montréal, Objectif 2027. Nouvelles et mercato en français, l'anglais en commentaire. Signature de recrutement une fois par jour au plus, sous la liste des convoqués ou la composition officielle.</p>
+<p>Compteur : $fondateurs fondateurs engagés, $premium Premium, objectif $objectif membres. La Page avait 4 abonnés au bilan du 21 décembre.</p></li>
+<li class="carte"><h3>Régie</h3><p>Le tableau de bord sur GitHub Pages, refait à chaque passage, en trois zones : <a href="index.html#maintenant">Maintenant</a>, <a href="index.html#chiffres">Chiffres</a> et <a href="index.html#systeme">Système</a>. Il a une carte Peña et une carte Bilan de la semaine. Une issue s'ouvre au 3e échec d'envoi de suite.</p></li>
+</ul>
+<ul class="cartes">
+<li class="carte"><h3>Après minuit</h3><p>Le résumé du jour reprend les sujets forts de la veille ; les petites nouvelles sont regroupées dans « <bdi lang="ar">على هامش اليوم</bdi> ».</p></li>
+<li class="carte"><h3>De 23 h à midi</h3><p>Les unes de Marca et d'AS, traduites dès leur parution.</p></li>
+<li class="carte"><h3>Toujours</h3><p>La base articles.sql est enregistrée dans le dépôt.</p></li>
+</ul>
+</section>
+
+<section class="carte">
+<h2>Un jour de match, de la veille au lendemain</h2>
+<p class="intro">Tout est lancé par le passage. Chaque raté rattrapable (direct, conférence, analyse) ouvre une issue et se relance d'un bouton sur la carte « Match » de la régie. Heures de Madrid.</p>
+<ol class="journal temps-match">
+<li><b>24 h avant</b><div><p>Le fil du match s'ouvre : une issue GitHub avec 3 ou 4 questions proposées par Claude, tirées des conférences, de la presse et de la fin de la dernière analyse.</p><p class="toi"><b>Toi</b> : corrige les questions ou ajoute les tiennes.</p></div></li>
+<li><b>Avant-match</b><div><p>Conférences de presse en direct, une déclaration par tweet, traduite fidèlement. Liste des convoqués avec les absents par raison, compositions probables de Marca et d'AS, déclarations de l'adversaire.</p><p><small>Directs écrits d'AS et de Marca ; Bright Data en secours si AS refuse la lecture.</small></p></div></li>
+<li><b>$pause h avant</b><div><p>Les opinions se mettent en pause jusqu'à la fin du match. Dès sa parution, la composition officielle part en 2 posts : les 11 noms tout de suite, puis la carte.</p></div></li>
+<li><b>15 min avant</b><div><p>Le suivi en direct démarre : Sofascore est lu toutes les 30 s. Un tweet part pour le coup d'envoi, les buts, les penaltys manqués, la VAR, les cartons rouges, les changements du Real, la mi-temps et la fin.</p><p><small>Lecture par Bright Data.</small></p></div></li>
+<li><b>Coup d'envoi</b><div><p>Le fil rappelle les questions.</p><p class="toi"><b>Toi</b> : tes notes dans le fil ; la minute et le score sont ajoutés seuls.</p></div></li>
+<li><b>Fin du match</b><div><p>Conférences d'après-match en direct.</p><p class="toi"><b>Toi</b> : qui tu salues, qui tu critiques, et la réponse du match en une phrase.</p></div></li>
+<li><b>35 min après la fin</b><div><p>Les tweets joueurs arrivent dans le fil, un commentaire par joueur.</p><p class="toi"><b>Toi</b> : publie-les à la main, avec la photo de ton choix.</p></div></li>
+<li><b>5 h après le coup d'envoi</b><div><p>L'analyse est écrite par Claude en 4 à 6 tweets, avec leurs visuels : stats WhoScored, Sofascore et FotMob, conférences et presse de la base, ton fil, qui est ensuite fermé.</p><p class="toi"><b>Toi</b> : relis avant la publication. Un message dans le fil, même fermé, corrige les tweets.</p></div></li>
+<li><b>Lendemain, dès 6 h</b><div><p>Les notes des joueurs : un tableau en image avec les notes de Managing Madrid, Marca, Defensa Central et Foot Mercato quand elles paraissent, et la moyenne.</p></div></li>
+<li><b>Lendemain, 8 h à midi</b><div><p>Les tweets de l'analyse paraissent un par un.</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2>Chaque lundi, 7 h</h2>
+<p class="intro">Une revue automatique, publiée en une seule issue GitHub.</p>
+<ul class="cartes">
+<li class="carte"><h3>Sources</h3><p>Santé de chaque flux et avis de Claude : à garder, à retirer, à ajouter.</p></li>
+<li class="carte"><h3>Santé technique</h3><p>Jeton Facebook, quota Typefully, compte X dans Buffer, pannes en cours.</p></li>
+<li class="carte"><h3>Bilan X et Facebook</h3><p>La semaine comparée à la précédente : X par l'API Buffer, sans export manuel ; Facebook par les statistiques de la Page. La <a href="index.html#chiffres">régie</a> le relit dans l'issue. Premier bilan X attendu le 28 décembre.</p></li>
+<li class="carte"><h3>Audit</h3><p>20 publications de la semaine relues par Claude face à leur article.</p></li>
+<li class="carte"><h3>Calendrier</h3><p>Les 5 prochains matchs, lus sur le site du club.</p></li>
+<li class="carte"><h3>Ta part</h3><p class="toi"><b>Toi</b> : coche les décisions sur les sources, puis commente <code>/appliquer</code>. Elles vont seules dans config.json.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Sur ton PC, à la demande</h2>
+<p class="intro">Claude Code lit la base (après un <code>git pull</code>), connaissance.md et les stats de match. Rien ne part sans ton accord.</p>
+<ul class="cartes commandes">
+<li class="carte"><h3><code>/sujets</code></h3><p>Les 3 sujets du jour qui méritent ton avis</p><small>→ dans la conversation</small></li>
+<li class="carte"><h3><code>/script</code></h3><p>Ton analyse ou ton opinion, rédigée selon ta méthode</p><small>→ brouillon Typefully ou Page Facebook</small></li>
+<li class="carte"><h3><code>/angles</code></h3><p>3 angles d'analyse tactique à développer</p><small>→ dans la conversation</small></li>
+<li class="carte"><h3><code>/match</code></h3><p>L'analyse d'après-match refaite à la main</p><small>→ brouillons Typefully</small></li>
+<li class="carte"><h3><code>/joueur</code></h3><p>Un tweet sur un joueur, sa saison ou un match</p><small>→ fil du match, sinon dans la conversation</small></li>
+<li class="carte"><h3><code>/video</code></h3><p>Une analyse tactique animée en 2D</p><small>→ fichier sur le PC</small></li>
+<li class="carte"><h3><code>/moderation</code></h3><p>Réponses proposées aux commentaires Facebook et aux mentions X</p><small>→ tu réponds toi-même</small></li>
+</ul>
+</section>
+
+<section id="limites">
+<h2>Les limites qui peuvent bloquer une publication</h2>
+<p class="intro">Le compteur de chacune est dans les <a href="index.html#quotas">quotas de la régie</a>. Ici, ce qui se passe quand on s'en approche. Offres relevées le $etat.</p>
+<ul class="cartes limites">
+<li class="carte"><h3>Claude</h3><strong>Forfait</strong><p>Limite sur 5 h et sur la semaine, partagée entre le passage et tes séances sur le PC.</p></li>
+<li class="carte"><h3>Typefully · Creator</h3><strong>1 000 / mois</strong><p>Consommé surtout par les opinions. Sous la réserve de $reserve publications, elles attendent le mois suivant.</p></li>
+<li class="carte"><h3>Buffer · gratuit</h3><strong>1 000 requêtes / 30 j</strong><p>Et 100 posts par jour. À $buffer_reserve requêtes restantes, les nouvelles passent par Typefully ; le direct et les conférences gardent Buffer.</p></li>
+<li class="carte"><h3>Bright Data · clé gratuite</h3><strong>$bright / mois</strong><p>Une issue à 80 %, arrêt à 90 % : le suivi en direct et les analyses s'arrêtent. Un essai à blanc consomme aussi ce quota.</p></li>
+<li class="carte"><h3>X Premium</h3><strong>Payant</strong><p>Permet les tweets longs : un tweet par article, le média cité en première ligne.</p></li>
+<li class="carte"><h3>GitHub</h3><strong>Gratuit</strong><p>Dépôt public, minutes illimitées. Code et base lisibles par tous ; les jetons restent dans les secrets.</p></li>
+</ul>
+</section>

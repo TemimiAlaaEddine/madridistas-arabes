@@ -2,7 +2,7 @@
 chaque agent et aide. Lit la base, l'historique GitHub Actions, l'issue du lundi, l'API Typefully et l'état de Buffer noté par le passage principal, sans appel à Claude.
 Publié sur GitHub Pages après chaque passage.
 
-    python statut.py        → statut/index.html
+    python statut.py        → statut/index.html, projet.html et architecture.html
 """
 import json
 import os
@@ -13,16 +13,15 @@ import sys
 import urllib.request
 from collections import Counter
 from datetime import datetime, time, timedelta, timezone
+from string import Template
 
 from calendrier import LIVE, POST, PRE, phase_et_match
-from commun import BASE, CONFIG, DB_PATH, e, maintenant, plat, restaurer_base
+from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, plat, restaurer_base
 from threads import ENVOYES, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
 GH = f"https://github.com/{DEPOT}"
-ARCHITECTURE = "https://claude.ai/artifact/KDwticb78QjLtewstW3N5e"
-PROJET = "https://claude.ai/artifact/6ybnoakPkPmHAc9zTioJhv"
 RUBRIQUES = {"actus": "Actus", "tactique": "Tactique", "mercato": "Mercato", "club": "Club", "debats": "Débats"}
 JOURNAUX = {"marca": "Marca", "as": "AS"}
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -1646,6 +1645,46 @@ def bilan_html(b):
             + '<p class="vide">Décisions sur 4 semaines, pas une ; le détail et les classements sont dans l\'issue.</p></section>')
 
 
+def onglet(lien, nom, trace, attributs="", badge=""):
+    return f'<a href="{lien}"{attributs}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{trace}"/></svg><span>{nom}</span>{badge}</a>'
+
+
+def tete(titre, nav, aide_nav, css="", meta=""):
+    """Début commun à la régie et aux pages publiques : <head>, bandeau, onglets et bouton clair / sombre."""
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{meta}<meta name="robots" content="noindex"><title>{titre}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<style>{CSS}{css}</style><script>{JS_TETE}</script></head><body>
+<header class="haut"><div class="haut-in"><h1>{titre} <bdi>المدريديستا علاء</bdi></h1>
+<nav class="nav" aria-label="{aide_nav}">{nav}</nav>
+<button type="button" id="theme" class="js-seul" aria-label="Changer de thème : clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="plein" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button></div></header>"""
+
+
+ETAT_PAGES = "25 décembre 2026"  # à changer en relisant gabarits/projet.html et gabarits/architecture.html
+PAGES = [("index.html", "Régie", "M4 19a8 8 0 1 1 16 0M12 19l4-6"), ("projet.html", "Le projet", "M5 4h10l4 4v12H5zM9 12h6M9 16h6"),
+         ("architecture.html", "Architecture", "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4")]
+
+
+def page_publique(fichier):
+    """« Le projet » ou « Architecture » : gabarit du dépôt, avec quotas, plafonds et compteurs relus dans config.json."""
+    from pena import GROUPE
+    compteur, plafonds = CONFIG.get("pena_compteur", {}), CONFIG["plafond_opinions"]
+    contenu = Template((GABARITS / fichier).read_text(encoding="utf-8")).substitute(
+        etat=ETAT_PAGES, gh=GH, groupe=GROUPE, flux=len(CONFIG["flux"]), reserve=CONFIG["typefully_reserve"], buffer_reserve=CONFIG["buffer_reserve"],
+        bright=milliers(CONFIG["brightdata_quota_mois"]), ecart=CONFIG["ecart_opinions_minutes"], pause=CONFIG["fenetre_avant_match_heures"],
+        plafond_semaine=plafonds["WEEK_MODE"], plafond_avant=plafonds["PRE_MATCH_24H"], plafond_apres=plafonds["POST_MATCH_24H"],
+        **{k: e(str(compteur.get(k, "?"))) for k in ("fondateurs", "premium", "objectif")})
+    nav = "".join(onglet(f, nom, trace, ' aria-current="page"' if f == fichier else "") for f, nom, trace in PAGES)
+    titre = next(nom for f, nom, _ in PAGES if f == fichier)
+    autre = next((f, nom) for f, nom, _ in PAGES[1:] if f != fichier)
+    return f"""{tete(titre, nav, "Pages du projet", (GABARITS / "pages.css").read_text(encoding="utf-8"))}
+<main>
+{contenu}</main>
+<footer><p class="raccourcis"><a href="index.html">← Retour à la régie</a><a href="{autre[0]}">{autre[1]} →</a></p>
+État au {ETAT_PAGES} · quotas, plafonds et compteurs relus dans <code>config.json</code> à chaque passage</footer>
+<script>{JS_THEME}</script></body></html>"""
+
+
 def page(d):
     agents = d["agents"]
     eq = equipes(d.get("rythme"))
@@ -1703,15 +1742,9 @@ def page(d):
     n = len(niveaux)
     badge = (f'<b class="badge{" b-panne" if "panne" in niveaux else ""}" id="badge" data-n="{n}"{"" if n else " hidden"}>{n}'
              f'<span class="lu"> alerte{"s" if n > 1 else ""} en cours</span></b>')
-    nav = "".join(f'<a href="#{z}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{trace}"/></svg><span>{nom}</span>{badge if z == "maintenant" else ""}</a>'
-                  for z, nom, trace in ZONES)
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<noscript><meta http-equiv="refresh" content="300"></noscript><meta name="robots" content="noindex"><title>Régie</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
-<style>{CSS}</style><script>{JS_TETE}</script></head><body>
-<header class="haut"><div class="haut-in"><h1>Régie <bdi>المدريديستا علاء</bdi></h1>
-<nav class="nav" aria-label="Zones de la régie">{nav}</nav>
-<button type="button" id="theme" class="js-seul" aria-label="Changer de thème : clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="plein" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button></div></header>
+    nav = "".join(onglet(f"#{z}", nom, trace, badge=badge if z == "maintenant" else "") for z, nom, trace in ZONES)
+    actualiser = '<noscript><meta http-equiv="refresh" content="300"></noscript>'
+    return f"""{tete("Régie", nav, "Zones de la régie", meta=actualiser)}
 <main>
 <section class="zone" id="maintenant"><h2 class="zone-titre">Maintenant</h2>
 <div class="etat-global e-{humeur[0]}" id="bandeau" data-genere="{d['genere']}" role="status">
@@ -1740,7 +1773,7 @@ page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 </details>
 </section>
 <section class="zone" id="systeme"><h2 class="zone-titre">Système</h2>
-<p class="raccourcis"><a href="#probleme">En cas de problème</a><a href="#glossaire">Aide et glossaire</a><a href="{PROJET}" target="_blank" rel="noopener">Le projet →</a><a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture →</a></p>
+<p class="raccourcis"><a href="#probleme">En cas de problème</a><a href="#glossaire">Aide et glossaire</a><a href="projet.html">Le projet →</a><a href="architecture.html">Architecture →</a></p>
 <h2 id="etat-sante">Santé <small>passages du jour, contrôles du lundi</small></h2>
 {tuiles("passages", "controles")}
 <h2 id="quotas">Quotas <small>à surveiller dès que la projection atteint 80 %</small></h2>
@@ -1962,7 +1995,12 @@ const avant=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'?
 H.dataset.zone=avant?avant.zone:({'#chiffres':'chiffres','#systeme':'systeme'})[location.hash]||'maintenant';
 """
 
-JS = """
+JS_THEME = """
+document.getElementById('theme').onclick=()=>{const t=H.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+H.dataset.theme=t==='dark'?'light':'dark';memo('localStorage','regie-theme',H.dataset.theme);};
+"""
+
+JS = JS_THEME + """
 const petit=matchMedia('(max-width:640px)').matches,tous=(s,r=document)=>[...r.querySelectorAll(s)];
 if(petit)tous('details.replie:not([data-garder])').forEach(d=>d.removeAttribute('open'));
 function zone(z){H.dataset.zone=z;tous('.nav a').forEach(a=>a.hash==='#'+z?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));}
@@ -1976,8 +2014,6 @@ scrollTo({top:avant.y,behavior:'instant'});}else ouvrir();
 addEventListener('pagehide',()=>memo('sessionStorage','regie',JSON.stringify({zone:H.dataset.zone,y:scrollY,
 ouverts:tous('details[id][open]').map(d=>d.id),faux:tous('input[name=fait]:not(:checked)').map(c=>c.value),series:[...masquees]})));
 setInterval(()=>{if(!document.hidden&&navigator.onLine)location.reload();},300000);
-document.getElementById('theme').onclick=()=>{const t=H.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-H.dataset.theme=t==='dark'?'light':'dark';memo('localStorage','regie-theme',H.dataset.theme);};
 // graphiques : valeurs au survol, au toucher et aux flèches ; légende en boutons de série, échelle recalculée
 const masquees=new Set(avant&&avant.series||[]),dessins=[];
 tous('.graphe').forEach(g=>{const z=g.querySelector('.colonnes'),cols=tous('.col',z),leg=g.querySelector('.legende-g'),noms={};
@@ -2034,6 +2070,13 @@ window.open(`https://github.com/${F.dataset.depot}/issues/new?title=${encodeURIC
 """
 
 
+def ecrire(d):
+    SORTIE.mkdir(exist_ok=True)
+    (SORTIE / "index.html").write_text(page(d), encoding="utf-8")
+    for fichier, *_ in PAGES[1:]:
+        (SORTIE / fichier).write_text(page_publique(fichier), encoding="utf-8")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     restaurer_base(DB_PATH)
@@ -2077,8 +2120,7 @@ def main():
                 sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club, bright=bright,
                 bilan_semaine=bilan)
     con.close()
-    SORTIE.mkdir(exist_ok=True)
-    (SORTIE / "index.html").write_text(page(d), encoding="utf-8")
+    ecrire(d)
     print(f"Tableau de bord : {SORTIE / 'index.html'}")
 
 

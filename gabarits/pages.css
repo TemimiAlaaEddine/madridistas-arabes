@@ -1,0 +1,23 @@
+/* pages « Le projet » et « Architecture » : seulement ce que le CSS de la régie (statut.py) n'a pas */
+main>section{min-width:0}main h2{text-wrap:balance}
+main>section:not(.carte):not(.heros)>h2{font-size:22px}
+.heros .heures{max-width:70ch;margin:10px 0 0}.sur{margin:0}
+.texte p{max-width:75ch}.intro{max-width:75ch;margin:6px 0 0;color:var(--doux)}
+.cartes,.flux{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.cartes h3,.flux h3{margin:0}.cartes p,.flux p{margin:8px 0 0}.cartes small{display:block;margin-top:8px;color:var(--doux);font-size:13px}
+.carte .canal{color:var(--doux);font-size:13px;margin-top:4px}
+.principes{counter-reset:n}.principes h3::before{counter-increment:n;content:counter(n) ". ";color:var(--or)}
+.compteur{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 40px;color:var(--doux);font-size:13px}
+.compteur b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--texte)}
+.flux{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.flux li{position:relative;padding:18px 16px}.flux p{font-size:14px}
+.flux li+li::before{content:"→";position:absolute;right:100%;top:50%;width:22px;text-align:center;transform:translateY(-50%);font-weight:700;color:var(--doux)}
+.flux .claude{background:var(--nuit);color:#c9d2ea}.flux .claude h3{color:var(--dore)}
+.vers{margin:24px 0 0;font-size:16px}
+.journal{list-style:none;margin:14px 0 0;padding:0}.journal li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:2px 20px;padding:12px 0;border-top:1px solid var(--bord)}
+.journal p{margin:0}.journal time{color:var(--doux);font-size:14px}.journal small{color:var(--doux);font-size:13px}.journal .fini>b{color:var(--doux)}
+.toi{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--or) 9%,var(--carte))}.journal .toi{margin-top:8px}.toi b{color:var(--or)}
+.commandes{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.limites strong{display:block;margin-top:4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+footer .raccourcis{justify-content:center;margin-bottom:16px}
+@media (max-width:1000px){.flux{grid-template-columns:minmax(0,1fr)}.flux li+li::before{content:"↓";right:auto;left:0;top:-22px;width:100%;transform:none}}
+@media (max-width:640px){.journal li{grid-template-columns:minmax(0,1fr)}main{gap:28px}}
