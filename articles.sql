@@ -613,7 +613,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T06','sonnet',4,48043,3209);
 INSERT INTO "appels_claude" VALUES('2026-12-26T07','sonnet',7,87024,4059);
 INSERT INTO "appels_claude" VALUES('2026-12-26T07','haiku',1,11764,673);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',7,96532,16659);
-INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',2,23624,1610);
+INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',3,35468,2016);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -715,7 +715,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',6,12,43653,87200,25090,0.6040893);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',4,16,32760,14449,3009,0.0047235);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',5,20,41710,17339,3415,0.0055944);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',9,18,74082,26786,1779,0.1323782);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',6,12,14398,22443,498,0.0962158);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24220,6 +24220,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-25T20:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-25T21:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T05:01:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T08:02:11');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T08:45:45');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61615,7 +61616,7 @@ INSERT INTO "posts" VALUES(2107,'🗞️ مقال مترجم | أليكسيس ر
 
 كما يكمل مبابي 28 تمريرة كل 90 دقيقة في الليغا، بينما يسجل هالاند 10.3 في الدوري الإنجليزي.
 
-في نظر رودريغيز، يصل الملكي إلى مبابي أكثر خلال اللعب، فينهي الهجمة بتسديدة أو بتمريرة تضع زميلًا في موقع التسديد. أما هالاند فيظهر أقل في هذا الجزء من الهجوم، لكنه يسجل أكثر مما توقعته جودة محاولاته.',NULL,'a_envoyer','2026-12-26T08:02:10',NULL,NULL);
+في نظر رودريغيز، يصل الملكي إلى مبابي أكثر خلال اللعب، فينهي الهجمة بتسديدة أو بتمريرة تضع زميلًا في موقع التسديد. أما هالاند فيظهر أقل في هذا الجزء من الهجوم، لكنه يسجل أكثر مما توقعته جودة محاولاته.',NULL,'file','2026-12-26T08:02:10','12989622','2026-12-26T08:45:53');
 INSERT INTO "posts" VALUES(2108,'🗞️ مقال مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | تشواميني الذي لا بديل له
 
 الفرنسي سابع 575 لاعب وسط في الدوريات الخمسة الكبرى في اعتراض الكرات، بمعدل 2.32 في المباراة.
@@ -63402,6 +63403,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T08:05:46',0.17,1798278000,0.31,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:06:01',0.17,1798278000,0.31,1798293600,5.58272999999999963e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:06:06',0.17,1798278000,0.31,1798293600,1.06775000000000012e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-26T08:16:00',0.18,1798278000,0.31,1798293600,0.0131778);
+INSERT INTO "quota_claude" VALUES('2026-12-26T08:45:48',0.28,1798278000,0.33,1798293600,8.70900000000000081e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
