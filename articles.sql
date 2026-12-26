@@ -615,7 +615,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T07','haiku',1,11764,673);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',7,96532,16659);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',3,35468,2016);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','sonnet',5,77897,4651);
-INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',2,23612,969);
+INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',3,35348,1649);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -717,7 +717,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',8,16,71439,102026,29312,7.08399900000000082e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',7,28,59572,23081,4384,0.00740672);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',8,32,68468,25917,5064,0.00840328);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',12,24,101616,34527,2208,1.70397599999999982e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',6,12,14398,22443,498,0.0962158);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24240,6 +24240,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-25T21:31:05');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T05:01:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T08:02:11');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T08:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T09:30:46');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61668,7 +61669,7 @@ INSERT INTO "posts" VALUES(2108,'🗞️ مقال مترجم | كارلوس إي
 
 إمكاناته البدنية تمنحه حضورًا هجوميًا مهمًا، لكنه لم يسجل أي هدف هذا الموسم.
 
-ومع ذلك يُعدّ من العمود الفقري للفريق، ولهذا جرى تحصينه كما حدث مع فينيسيوس في أغسطس. ثم جاء دور أردا غولر وكورتوا وإبراهيم دياز وفالفيردي، ويُنتظر التوصل إلى اتفاق مع بيلينغهام ومبابي في 2027.',NULL,'a_envoyer','2026-12-26T08:02:10',NULL,NULL);
+ومع ذلك يُعدّ من العمود الفقري للفريق، ولهذا جرى تحصينه كما حدث مع فينيسيوس في أغسطس. ثم جاء دور أردا غولر وكورتوا وإبراهيم دياز وفالفيردي، ويُنتظر التوصل إلى اتفاق مع بيلينغهام ومبابي في 2027.',NULL,'file','2026-12-26T08:02:10','12990412','2026-12-26T09:30:56');
 INSERT INTO "posts" VALUES(2109,'🗞️ مقال مترجم | دييغو مينغوال - ديفينسا سنترال | أكثر من نصف أهداف 2026 من ثلاثة لاعبين
 
 سجل ريال مدريد 139 هدفًا خلال العام في كل المسابقات، 73 منها لمبابي وفينيسيوس وفالفيردي، أي 52.52%.
@@ -63454,6 +63455,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T09:15:45',0.37,1798278000,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:15:59',0.37,1798278000,0.34,1798293600,0.0530833);
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:16:02',0.37,1798278000,0.34,1798293600,8.90340000000000098e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-26T09:25:37',0.37,1798278000,0.34,1798293600,0.0132318);
+INSERT INTO "quota_claude" VALUES('2026-12-26T09:30:51',0.37,1798278000,0.34,1798293600,0.00099656);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
