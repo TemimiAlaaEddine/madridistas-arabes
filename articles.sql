@@ -619,7 +619,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',3,35348,1649);
 INSERT INTO "appels_claude" VALUES('2026-12-26T10','sonnet',5,63379,2768);
 INSERT INTO "appels_claude" VALUES('2026-12-26T10','haiku',1,11704,507);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','sonnet',5,75249,7281);
-INSERT INTO "appels_claude" VALUES('2026-12-26T11','haiku',2,23414,1085);
+INSERT INTO "appels_claude" VALUES('2026-12-26T11','haiku',3,35106,1463);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -721,7 +721,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',11,22,113118,126771,38692,9.05359800000000158e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',11,44,95111,34380,6656,1.11595100000000009e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',12,48,103985,37194,7034,1.2000450000000001e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',17,34,147506,48271,2783,0.2357326);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',8,16,17804,31587,592,1.34080400000000016e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24279,6 +24279,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-26T08:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T09:30:46');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T10:15:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T11:01:29');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T11:45:33');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61822,7 +61823,7 @@ INSERT INTO "posts" VALUES(2116,'🗞️ مقال مترجم | دييغو مين
 
 في نظر مينغوال، على بيلينغهام أن يكون أكثر حذرًا بكثير في 2027، فهو يعلم أنه الهدف الأكبر للمدافعين.
 
-وحالته البدنية أساسية لمورينيو وللفريق، كي يواصل صنع الفارق الفني في المنافسة على جميع الألقاب حتى نهاية الموسم.',NULL,'a_envoyer','2026-12-26T11:01:28',NULL,NULL);
+وحالته البدنية أساسية لمورينيو وللفريق، كي يواصل صنع الفارق الفني في المنافسة على جميع الألقاب حتى نهاية الموسم.',NULL,'file','2026-12-26T11:01:28','12992769','2026-12-26T11:45:41');
 INSERT INTO "posts" VALUES(2117,'🎤 مقابلة | فوتبال إنترناشيونال الهولندية | دمفريز: «ألعب أقل مما أريد»
 
 الظهير الهولندي يتحدث عن وضعه بعدما خسر مكانه الأساسي مع مورينيو لمصلحة فالفيردي.
@@ -63573,6 +63574,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T11:01:33',0.01,1798297200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T11:30:49',0.01,1798297200,0.34,1798293600,1.40478000000000009e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T11:31:04',0.01,1798297200,0.34,1798293600,5.51833000000000045e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T11:31:08',0.01,1798297200,0.34,1798293600,0.00095554);
+INSERT INTO "quota_claude" VALUES('2026-12-26T11:45:36',0.01,1798297200,0.34,1798293600,8.4094000000000009e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
