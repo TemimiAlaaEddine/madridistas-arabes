@@ -620,7 +620,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T10','sonnet',5,63379,2768);
 INSERT INTO "appels_claude" VALUES('2026-12-26T10','haiku',1,11704,507);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','sonnet',5,75249,7281);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','haiku',3,35106,1463);
-INSERT INTO "appels_claude" VALUES('2026-12-26T12','sonnet',2,18687,117);
+INSERT INTO "appels_claude" VALUES('2026-12-26T12','sonnet',3,30790,251);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -723,7 +723,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',11,22,113118,126771,38692,9.05359800000000158e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',12,48,103985,37194,7034,1.2000450000000001e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',18,36,156684,51268,2853,0.2493424);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',19,38,165862,54191,2987,0.2632962);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',9,18,20552,35347,639,0.1498692);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23661,6 +23661,7 @@ INSERT INTO "decisions" VALUES(3216,'2026-12-26T10:10:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3217,'2026-12-26T11:00:59','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-mourinho-suma-dos-victorias-17-goles-mas-ancelotti-en-sus-primeros-25-partidos-volver-bernabeu_348570_102.html','Defensa Central','El Madrid de Mourinho suma dos victorias y 17 goles más que el de Ancelotti en sus primeros 25 partidos tras volver al Bernabéu','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'bilan de mourinho','22212',0,0);
 INSERT INTO "decisions" VALUES(3218,'2026-12-26T11:30:49','WEEK_MODE','https://as.com/futbol/primera/dumfries-juego-menos-de-lo-que-me-gustaria-f202612-n/','AS','Dumfries: “Juego menos de lo que me gustaría”','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3219,'2026-12-26T12:00:55','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/richards-bassey-dos-centrales-terminan-contrato-en-2027-superan-rudiger-en-juego-aereo-pases-rompen-lineas_348566_102.html','Defensa Central','Richards y Bassey, los dos centrales que terminan contrato en 2027 y superan a Rüdiger en juego aéreo y pases que rompen líneas','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'rotation en défense','12221',0,0);
+INSERT INTO "decisions" VALUES(3220,'2026-12-26T12:05:38','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-goles-y-asistencias-de-bellingham-26-12-2026','Real Madrid CF (site officiel)','Los goles y asistencias de Bellingham',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63581,6 +63582,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T11:31:08',0.01,1798297200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T11:45:36',0.01,1798297200,0.34,1798293600,8.4094000000000009e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-26T12:00:53',0.01,1798297200,0.34,1798293600,0.0136098);
 INSERT INTO "quota_claude" VALUES('2026-12-26T12:00:55',0.01,1798297200,0.34,1798293600,0.0157888);
+INSERT INTO "quota_claude" VALUES('2026-12-26T12:05:38',0.01,1798297200,0.34,1798293600,1.39537999999999988e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69189,4 +69191,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117056/vinicius-real-ma
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-mourinho-suma-dos-victorias-17-goles-mas-ancelotti-en-sus-primeros-25-partidos-volver-bernabeu_348570_102.html','El Madrid de Mourinho suma dos victorias y 17 goles más que el de Ancelotti en sus primeros 25 partidos tras volver al Bernabéu','2026-12-26T11:00:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/dumfries-juego-menos-de-lo-que-me-gustaria-f202612-n/','Dumfries: “Juego menos de lo que me gustaría”','2026-12-26T11:31:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/richards-bassey-dos-centrales-terminan-contrato-en-2027-superan-rudiger-en-juego-aereo-pases-rompen-lineas_348566_102.html','Richards y Bassey, los dos centrales que terminan contrato en 2027 y superan a Rüdiger en juego aéreo y pases que rompen líneas','2026-12-26T12:00:55');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-goles-y-asistencias-de-bellingham-26-12-2026','Los goles y asistencias de Bellingham','2026-12-26T12:05:38');
 COMMIT;
