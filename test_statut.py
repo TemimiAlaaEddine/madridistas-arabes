@@ -448,3 +448,31 @@ c.execute("DELETE FROM plan_opinions WHERE etat = 'rejetée'")
 c.execute("INSERT INTO attente_opinions VALUES ('p3', '2026-12-05T11:00:00', '{}')")
 assert s.opinions_perdues(c, _U) == [], s.opinions_perdues(c, _U)
 print("test_statut page refusée : OK")
+
+# carte Peña : compteur, signature, prochain rendez-vous, aperçu (lecture seule, événement non confirmé invisible)
+_cp = sqlite3.connect(":memory:")
+_cp.execute("CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT)")
+_cp.execute("INSERT INTO pena_signature VALUES ('2026-12-24', '111_222')")
+_utc_pena = datetime(2026, 12, 25, 20, 0)  # 15 h à Montréal
+_match_pena = [{"match": "Real Madrid vs Séville", "debut": "2026-12-27T20:00:00", "heure_fixee": True}]
+_compteur = {"fondateurs": 9, "premium": "9/10", "objectif": 50}
+_ev_lask = [{"adversaire": "LASK", "date": "2027-01-19", "type": "en_ligne"}]
+_pena = s.pena_regie(_cp, _utc_pena, _match_pena, _ev_lask, _compteur)
+assert _pena["etat"] == "attente" and "9 fondateurs engagés, 9/10 Premium, objectif 50 membres" == _pena["compteur"], _pena
+assert "LASK, le 19/01/2027 (dans 25 jours) : en ligne, dans le groupe." == _pena["rendez_vous"], _pena
+assert "9 fondateurs engagés" in _pena["apercu"] and "Conca" not in _pena["apercu"], _pena["apercu"]
+_html_pena = s.pena_html(_pena)
+assert "Objectif 2027" in _html_pena and "24/12" in _html_pena and "Aperçu de la prochaine signature" in _html_pena, _html_pena
+_cp.execute("INSERT INTO pena_signature VALUES ('2026-12-25', '333_444')")
+_pena = s.pena_regie(_cp, _utc_pena, _match_pena, _ev_lask, _compteur)
+assert _pena["etat"] == "partie" and _pena["lien"] == "https://www.facebook.com/333_444" and not _pena["apercu"], _pena
+_pena = s.pena_regie(sqlite3.connect(":memory:"), _utc_pena, [], [], _compteur)  # table absente, aucun événement
+assert _pena["etat"] == "aucune" and _pena["historique"] == [] and "Aucun événement" in _pena["rendez_vous"], _pena
+_ev_confirme = [{"adversaire": "Betis", "date": "2026-12-20", "type": "confirme", "lieu": "Passé"},
+                {"adversaire": "Betis", "date": "2027-01-24", "type": "confirme", "lieu": "Café Conca d'Oro"}]
+_pena = s.pena_regie(_cp, _utc_pena, [], _ev_confirme, _compteur)
+assert "Betis, le 24/01/2027 (dans 30 jours) : au Café Conca d'Oro." == _pena["rendez_vous"], _pena
+_ev_meme_jour = [dict(_ev_lask[0]), {**_ev_lask[0], "adversaire": "Betis"}]  # même date : le premier du fichier, sans planter
+_pena = s.pena_regie(_cp, _utc_pena, [], _ev_meme_jour, _compteur)
+assert _pena["rendez_vous"].startswith("LASK, le 19/01/2027"), _pena
+print("test_statut peña : OK")

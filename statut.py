@@ -592,7 +592,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
             "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "plafond": plan.get("plafond"), "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
-            "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "contenu": contenu(con, utc)}
+            "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "pena": pena_regie(con, utc),
+            "contenu": contenu(con, utc)}
 
 
 def tuile_bright_data(bright, madrid):
@@ -971,6 +972,7 @@ GLOSSAIRE = [
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),
     ("g-issue", "Issue", "Une fiche de discussion sur GitHub. Le système en ouvre une chaque lundi (revue des sources) et en cas de panne qui dure (3 échecs de suite)."),
     ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois validés par toi, ils vont dans connaissance.md, que les agents relisent pour ne pas se tromper."),
+    ("g-pena", "Peña", "Le recrutement pour la Peña Madridista de Montréal (Objectif 2027) : une signature par jour au plus, ajoutée à la liste des convoqués ou à la composition officielle sur la Page Facebook quand un match est à moins de 72 h. Le compteur vient de « pena_compteur » dans config.json, mis à jour à la main ; le cas d'événement (confirmé avec lieu, en ligne seulement, ou aucun) vient d'evenements_pena.json. Un événement non confirmé reste absent de ce fichier, donc invisible ici comme sur la Page."),
     ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque tweet : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un tweet des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
     ("g-sujets", "/sujets", "Dans Claude Code (ouvert dans le dossier du projet) : les 3 sujets du jour qui méritent ta prise de position, plus les doublons et écarts de ton repérés."),
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
@@ -1417,6 +1419,71 @@ def match_html(c, evts):
     return f'<div class="match-agenda">{carte}{ag}</div>'
 
 
+def pena_regie(con, utc, matchs=None, evenements=None, compteur=None):
+    """Carte « Peña » : compteur, signature du jour et des 7 derniers jours, prochain cas d'événement, aperçu.
+    Lecture seule, données déjà là (config.json, evenements_pena.json, table pena_signature) : aucun appel.
+    La régie est publique : seuls les événements du fichier sont montrés, un événement non confirmé reste invisible."""
+    import pena
+    if matchs is None:
+        from calendrier import lire_matchs
+        matchs = lire_matchs()
+    evenements = pena.lire_evenements() if evenements is None else evenements
+    compteur = CONFIG.get("pena_compteur", {}) if compteur is None else compteur
+    jour = heure_montreal(utc).date()
+    historique = lignes(con, "SELECT jour, post FROM pena_signature WHERE jour >= ? ORDER BY jour DESC",
+                        (jour - timedelta(days=6)).isoformat())
+    partie = next((post for j, post in historique if j == jour.isoformat()), None)
+    trouve = pena.prochain_match(matchs, utc)
+    apercu = ""
+    if partie is not None:
+        etat, detail = "partie", "Signature partie aujourd'hui sur la Page (plafond du jour atteint)."
+    elif trouve:
+        match, debut = trouve
+        etat = "attente"
+        detail = (f"Signature en attente pour {match['match']} : elle paraîtra sur la liste des convoqués "
+                  "ou la composition officielle.")
+        apercu = pena.texte_signature(match, debut, pena.evenement_pour(match, evenements), compteur)
+    else:
+        etat, detail = "aucune", "Aucune signature prévue : pas de match à moins de 72 h."
+    # prochain rendez-vous du fichier (confirmé ou en ligne) ; absent du fichier = aucun événement, rien à montrer
+    rendez_vous = "Aucun événement dans evenements_pena.json : heure de Montréal et invitation seulement."
+    futurs = []
+    for ev in evenements:
+        try:
+            date_ev = datetime.fromisoformat(str(ev.get("date"))).date()
+        except ValueError:
+            continue
+        if date_ev >= utc.date() and (ev.get("type") == "en_ligne" or (ev.get("type") == "confirme" and ev.get("lieu"))):
+            futurs.append((date_ev, ev))
+    if futurs:
+        date_ev, ev = min(futurs, key=lambda f: f[0])
+        jours = (date_ev - jour).days
+        quand = "aujourd'hui" if jours <= 0 else "demain" if jours == 1 else f"dans {jours} jours"
+        cas = f"au {ev['lieu']}" if ev.get("type") == "confirme" else "en ligne, dans le groupe"
+        rendez_vous = f"{ev.get('adversaire', '?')}, le {date_ev:%d/%m/%Y} ({quand}) : {cas}."
+    return {"compteur": (f"{compteur.get('fondateurs', '?')} fondateurs engagés, {compteur.get('premium', '?')} Premium, "
+                         f"objectif {compteur.get('objectif', '?')} membres") if compteur else "compteur absent de config.json",
+            "etat": etat, "detail": detail, "lien": f"https://www.facebook.com/{partie}" if partie else "",
+            "historique": historique, "rendez_vous": rendez_vous, "apercu": apercu, "groupe": pena.GROUPE}
+
+
+def pena_html(p):
+    if not p:
+        return ""
+    historique = ", ".join(f"{j[8:10]}/{j[5:7]}" for j, _ in p["historique"]) or "aucune ces 7 derniers jours"
+    lien = (f' <a href="{e(p["lien"])}" target="_blank" rel="noopener">Voir la publication →</a>' if p["lien"] else "")
+    apercu = (f'<details class="apercu-pena"><summary>Aperçu de la prochaine signature</summary>'
+              f'<p class="apercu">{e(p["apercu"])}</p></details>') if p["apercu"] else ""
+    return (f'<section class="carte" id="pena"><h2>Peña {q("g-pena", "peña")} '
+            f'<small>Objectif 2027 · recrutement sur la Page</small></h2><dl>'
+            f'<div class="rang"><dt>Compteur</dt><dd>{e(p["compteur"])} · '
+            f'<a href="{e(p["groupe"])}" target="_blank" rel="noopener">le groupe →</a></dd></div>'
+            f'<div class="rang"><dt>Signature</dt><dd>{e(p["detail"])}{lien}</dd></div>'
+            f'<div class="rang"><dt>7 derniers jours</dt><dd>{e(historique)}</dd></div>'
+            f'<div class="rang"><dt>Prochain rendez-vous</dt><dd>{e(p["rendez_vous"])}</dd></div>'
+            f'</dl>{apercu}</section>')
+
+
 def page(d):
     agents = d["agents"]
     eq = equipes(d.get("rythme"))
@@ -1471,6 +1538,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <main>
 {zone_alertes(d["alertes"], d.get("indispo", []))}
 {match_html(d.get("match"), d.get("agenda", []))}
+{pena_html(d.get("pena"))}
 <div class="kpis">{"".join(tuile(k) for k in d["kpi"])}</div>
 <p class="note-kpi">Chiffres d'aujourd'hui depuis minuit (heure de Madrid), comparés à hier à la même heure et à l'habituel (médiane des 7 jours précédents à la même heure).
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
@@ -1628,6 +1696,8 @@ dl{margin:12px 0 0;display:grid;gap:8px}.rang{display:grid;grid-template-columns
 .boutons button{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer}
 .boutons .principal{background:#15803d;border-color:#15803d;color:#fff;font-weight:600;margin-inline-start:auto}
 .glossaire{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}
+.apercu-pena{margin-top:12px}.apercu-pena summary{cursor:pointer;font-weight:600;font-size:14px}
+.apercu{white-space:pre-line;margin:8px 0 0;padding:10px 12px;border-radius:9px;background:var(--fond);font-size:14px;overflow-wrap:anywhere}
 .glossaire div{padding:10px 12px;border-radius:9px;background:var(--fond);scroll-margin-top:16px}.glossaire div:target{outline:2px solid var(--or)}
 .glossaire dt{color:var(--texte);font-weight:700;font-size:14px}.glossaire dd{font-size:14px;color:var(--doux)}
 footer{text-align:center;color:var(--doux);font-size:13px;padding:0 16px 30px}
