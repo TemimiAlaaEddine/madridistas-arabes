@@ -190,7 +190,7 @@ Tendances relevées sur un mois d'articles (25 oct. - 20 nov. 2026), d'après le
 - 2026-12-09 : Le Juvenil A du Real Madrid a fait 2-2 à Arsenal en UEFA Youth League (buts de Lezcano et Mateo Garrido) et s'est qualifié pour les seizièmes de finale, invaincu (5 victoires, 2 nuls), dans les quatre premiers. Source : Real Madrid CF (site officiel) ; AS (EFE).
 - 2026-12-09 : Yáñez est devenu le joueur le plus utilisé de l'histoire de la UEFA Youth League avec 29 matchs, devant Pedro Álvaro (Benfica). Source : Real Madrid CF (site officiel).
 - 2026-12-13 : Florentino Pérez a été opéré le 5 décembre 2026 d'une rupture du tendon d'Achille droit, avec deux à trois semaines de convalescence à domicile. Source : AS (Fernando S. Tavero).
-- 2026-12-22 : Le Real Madrid a déclaré 1 221 M€ de revenus en 2025-26, un record, pour 26,3 M€ de bénéfice. Source : Marca (MIGUEL ÁNGEL GARCÍA).
+- Finances du club (comptes 2025-26, budget 2026-27, dette, stade) : lire `finances.md` avant tout texte sur l'argent du club.
 
 ## Préférences pour les scripts
 - 2026-12-02 : thread d'analyse Real Sociedad 0-4 jugé « académique, sérieux, pas moi ». Ton choisi parmi 3 essais : « supporter qui analyse » (je, avis assumé, un chiffre par idée, fierté sans exagération, pas de précautions de chercheur). Écartés : « direct et sec », « fier et provocateur ». Depuis le 2026-12-14, les tweets joueurs (/match, /joueur) suivent `fanatique.md` et non ce ton.
