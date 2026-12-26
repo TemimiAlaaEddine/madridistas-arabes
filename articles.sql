@@ -622,7 +622,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T11','sonnet',5,75249,7281);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','haiku',3,35106,1463);
 INSERT INTO "appels_claude" VALUES('2026-12-26T12','sonnet',4,42984,359);
 INSERT INTO "appels_claude" VALUES('2026-12-26T13','sonnet',7,115162,7621);
-INSERT INTO "appels_claude" VALUES('2026-12-26T14','sonnet',3,44550,8001);
+INSERT INTO "appels_claude" VALUES('2026-12-26T14','sonnet',4,57261,8082);
 INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',1,11756,437);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -726,7 +726,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',15,30,155455,175223,53016,1.24665750000000041e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',13,52,111404,41527,7471,0.01316014);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',25,50,220930,73270,4346,3.58732999999999968e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',26,52,230108,76801,4427,3.74588799999999944e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',10,20,21210,41637,686,0.175569);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23711,6 +23711,7 @@ INSERT INTO "decisions" VALUES(3227,'2026-12-26T13:35:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3228,'2026-12-26T13:45:38','WEEK_MODE','https://turkish-football.com/hamit-altintop-urges-arda-guler-to-focus-on-daily-growth-at-real-madrid/','Turkish Football','Hamit Altıntop Urges Arda Güler to Focus on Daily Growth at Real Madrid','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3229,'2026-12-26T14:01:00','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-maiores-vendas-historia/','Trivela','As maiores vendas de jogadores da história do Real Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3230,'2026-12-26T14:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-iguala-promedio-goleador-cristiano-ronaldo-con-mourinho-supera-ibrahimovic-en-63_348579_102.html','Defensa Central','Mbappé iguala el promedio goleador de Cristiano Ronaldo con Mourinho y supera el de Ibrahimovic en un 63%','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'bilan offensif 2026','22211',0,0);
+INSERT INTO "decisions" VALUES(3231,'2026-12-26T14:35:38','WEEK_MODE','https://trivela.com.br/espanha/dumfries-real-madrid-jogo-menos-gostaria-abre-o-jogo-situacao/','Trivela','Reserva do Real Madrid desabafa sobre poucas oportunidades: ‘Jogo menos do que gostaria, mas aceito o desafio’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63738,6 +63739,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T14:00:58',0.02,1798297200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T14:01:00',0.03,1798297200,0.0,1798898400,0.0256998);
 INSERT INTO "quota_claude" VALUES('2026-12-26T14:01:45',0.03,1798297200,0.0,1798898400,1.21495299999999986e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-26T14:01:49',0.03,1798297200,0.0,1798898400,1.15969000000000011e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-26T14:35:38',0.03,1798297200,0.0,1798898400,0.0158558);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69357,4 +69359,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/du
 INSERT INTO "vus" VALUES('https://turkish-football.com/hamit-altintop-urges-arda-guler-to-focus-on-daily-growth-at-real-madrid/','Hamit Altıntop Urges Arda Güler to Focus on Daily Growth at Real Madrid','2026-12-26T13:45:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-iguala-promedio-goleador-cristiano-ronaldo-con-mourinho-supera-ibrahimovic-en-63_348579_102.html','Mbappé iguala el promedio goleador de Cristiano Ronaldo con Mourinho y supera el de Ibrahimovic en un 63%','2026-12-26T14:01:00');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-maiores-vendas-historia/','As maiores vendas de jogadores da história do Real Madrid','2026-12-26T14:01:45');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/dumfries-real-madrid-jogo-menos-gostaria-abre-o-jogo-situacao/','Reserva do Real Madrid desabafa sobre poucas oportunidades: ‘Jogo menos do que gostaria, mas aceito o desafio’','2026-12-26T14:35:38');
 COMMIT;
