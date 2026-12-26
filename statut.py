@@ -97,10 +97,68 @@ def sante_issue(corps):
     return sortie
 
 
+def _section_issue(corps, titre):
+    m = re.search(rf"^## {re.escape(titre)}[^\n]*\n(.*?)(?=^## |\Z)", corps or "", re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def _bilan_section(texte):
+    """Tableau « Indicateur | Semaine | Semaine d'avant | Évolution » d'une section du bilan du lundi, médianes et
+    post le plus vu. Parseur défensif : section absente ou format changé -> lignes vides et note, jamais d'exception
+    (la régie ne doit pas planter pour un bilan illisible)."""
+    lignes = []
+    for nom, semaine, avant, evolution in re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|$", texte, re.M):
+        # seuls les indicateurs du premier tableau : les classements qui suivent ont la même forme
+        if nom in ("Abonnés", "Publications", "Vues", "Vues de la Page", "Interactions", "Interactions des lecteurs"):
+            lignes.append((nom, semaine, avant, evolution))
+    medianes = re.search(r"Vues médianes par post(?: \(semaine\))? : ([\d .,]+)\. Interactions médianes(?: par post)? : ([\d .,]+)\.", texte)
+    top = re.search(r"^- (.+?) : \[(.*)\]\((https?://[^)]*)\)$", texte, re.M)
+    note = next((masquer(l.strip()) for l in texte.splitlines()
+                 if l.strip().startswith(("⚠️", "❌", "Jeton ou Page absent", "Aucun post lu"))), "")
+    return {"lignes": lignes, "medianes": (medianes.group(1), medianes.group(2)) if medianes else None,
+            "top": (top.group(2), top.group(3), top.group(1)) if top else None, "note": note}
+
+
+def bilan_issue(corps):
+    """Volets Facebook (performance.py) et X (stats_api.py) du bilan du lundi, relus dans l'issue : la régie est
+    régénérée à chaque passage, elle ne peut pas appeler Buffer à chaque fois (quota de requêtes)."""
+    return {"facebook": _bilan_section(_section_issue(corps, "Tableau de bord Facebook")),
+            "x": _bilan_section(_section_issue(corps, "Bilan X"))}
+
+
+def _vues_semaine(volet):
+    for nom, semaine, _, _ in volet["lignes"]:
+        if nom.startswith("Vues"):
+            try:
+                return int(float(semaine.replace(" ", "").replace(",", ".")))
+            except ValueError:
+                return None
+    return None
+
+
+def bilan_regie(rapports):
+    """Carte « Bilan de la semaine » : dernier bilan du lundi (X et Facebook) et tendance des vues sur les
+    4 derniers bilans — les décisions se prennent sur 4 semaines, pas une. rapports : issues, de la plus récente
+    à la plus ancienne, comme l'API GitHub les donne."""
+    if not rapports:
+        return None
+    dernier = rapports[0]
+    par_jour = {}
+    for r in rapports:  # revue relancée le même jour (7 déc.) : seule la plus récente compte
+        par_jour.setdefault(r["created_at"][:10], r)
+    tendance = []
+    for r in reversed(list(par_jour.values())[:4]):
+        b = bilan_issue(r.get("body"))
+        tendance.append((r["created_at"][8:10] + "/" + r["created_at"][5:7],
+                         _vues_semaine(b["x"]), _vues_semaine(b["facebook"])))
+    return {"numero": dernier["number"], "url": dernier["html_url"], "date": dernier["created_at"],
+            **bilan_issue(dernier.get("body")), "tendance": tendance}
+
+
 def lire_github(depuis):
     """Passages du workflow depuis `depuis` (UTC), dernière revue du lundi, alertes des autres workflows, revues ouvertes et
     dernier rapport du lundi (santé) ; vides si l'API ne répond pas, avec la raison dans `erreur`."""
-    passages, revue, alertes, revues, sante, erreur = [], None, [], [], None, None
+    passages, revue, alertes, revues, sante, bilan, erreur = [], None, [], [], None, None, None
     try:
         # sans le filtre « created » de l'API : il passe par un index en retard (~1 h 30 le 2 déc.), d'où une fausse « panne »
         borne = f"{depuis:%Y-%m-%dT%H:%M:%SZ}"
@@ -115,13 +173,17 @@ def lire_github(depuis):
                     if not wf["path"].endswith(("mise_a_jour.yml", "revue_sources.yml"))}
         alertes = alertes_workflows(workflows, derniers)
         revues = revues_ouvertes(api("issues?state=open&per_page=50"))
-        rapport = next((i for i in api("issues?state=all&per_page=30") if i["title"].startswith("Revue des sources") and "pull_request" not in i), None)
-        if rapport:
+        # dépôt public : seules les issues du workflow, jamais celle d'un inconnu au même titre ; 100 pour couvrir 4 lundis
+        rapports = [i for i in api("issues?state=all&creator=github-actions%5Bbot%5D&per_page=100")
+                    if i["title"].startswith("Revue des sources") and "pull_request" not in i]
+        if rapports:
+            rapport = rapports[0]
             sante = {"numero": rapport["number"], "url": rapport["html_url"], "date": rapport["created_at"], "ouverte": rapport["state"] == "open", "lignes": sante_issue(rapport.get("body"))}
+            bilan = bilan_regie(rapports)
     except (OSError, ValueError, KeyError) as err:
         erreur = masquer(str(err))
         print(f"  ! statut : API GitHub injoignable ({erreur}), tableau sans les passages")
-    return passages, revue, alertes, revues, sante, erreur
+    return passages, revue, alertes, revues, sante, bilan, erreur
 
 
 def compter(con, table, col, a, b, cond="1"):
@@ -275,7 +337,7 @@ def repere(val, mediane):
 
 def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connaissance=BASE / "connaissance.md",
             alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None,
-            bright=None):
+            bright=None, bilan_semaine=None):  # pas « bilan » : donnees a déjà une fonction locale de ce nom
     dec = heure_madrid(utc) - utc
     madrid = utc + dec
     j0 = datetime.combine(madrid.date(), time()) - dec  # minuit à Madrid, en UTC
@@ -593,6 +655,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
             "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
             "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "plafond": plan.get("plafond"), "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "pena": pena_regie(con, utc),
+            "bilan": bilan_semaine,
             "contenu": contenu(con, utc)}
 
 
@@ -973,6 +1036,7 @@ GLOSSAIRE = [
     ("g-issue", "Issue", "Une fiche de discussion sur GitHub. Le système en ouvre une chaque lundi (revue des sources) et en cas de panne qui dure (3 échecs de suite)."),
     ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois validés par toi, ils vont dans connaissance.md, que les agents relisent pour ne pas se tromper."),
     ("g-pena", "Peña", "Le recrutement pour la Peña Madridista de Montréal (Objectif 2027) : une signature par jour au plus, ajoutée à la liste des convoqués ou à la composition officielle sur la Page Facebook quand un match est à moins de 72 h. Le compteur vient de « pena_compteur » dans config.json, mis à jour à la main ; le cas d'événement (confirmé avec lieu, en ligne seulement, ou aucun) vient d'evenements_pena.json. Un événement non confirmé reste absent de ce fichier, donc invisible ici comme sur la Page."),
+    ("g-bilan", "Bilan de la semaine", "Le bilan d'audience du lundi, relu dans l'issue « Revue des sources » (la régie ne peut pas appeler Buffer à chaque passage : son quota de requêtes sert à publier) : X par l'API Buffer, qui voit tous les posts du compte, Facebook par les statistiques de la Page. Semaine contre semaine d'avant, médianes par post, post le plus vu, et tendance des vues sur les 4 derniers bilans — les décisions se prennent sur 4 semaines, pas une. Le détail et les classements restent dans l'issue."),
     ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque tweet : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un tweet des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
     ("g-sujets", "/sujets", "Dans Claude Code (ouvert dans le dossier du projet) : les 3 sujets du jour qui méritent ta prise de position, plus les doublons et écarts de ton repérés."),
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
@@ -1484,6 +1548,38 @@ def pena_html(p):
             f'</dl>{apercu}</section>')
 
 
+def bilan_html(b):
+    if not b:
+        return ""
+    def volet(titre, v, absent):
+        if not v["lignes"]:
+            return (f'<div class="rang"><dt>{titre}</dt><dd>{e(v["note"] or absent)}</dd></div>')
+        rangs = "".join(
+            f'<div class="rang"><dt>{e(nom)}</dt><dd>{e(semaine)}'
+            + (f' <small>semaine d\'avant {e(avant)} ({e(evolution)})</small>' if avant else "")
+            + "</dd></div>"
+            for nom, semaine, avant, evolution in v["lignes"])
+        medianes = (f'<div class="rang"><dt>Médianes par post</dt><dd>{e(v["medianes"][0])} vues, '
+                    f'{e(v["medianes"][1])} interactions</dd></div>') if v["medianes"] else ""
+        top = (f'<div class="rang"><dt>Post le plus vu</dt><dd>{e(v["top"][2])} : '
+               f'<a href="{e(v["top"][1])}" target="_blank" rel="noopener">{e(v["top"][0])}</a></dd></div>') if v["top"] else ""
+        return f"<h3>{titre}</h3><dl>{rangs}{medianes}{top}</dl>"
+    tendance = ""
+    for nom, idx in (("Vues X, 4 derniers bilans", 1), ("Vues Facebook, 4 derniers bilans", 2)):
+        points = [(t[0], t[idx]) for t in b["tendance"] if t[idx] is not None]
+        if len(points) >= 2:
+            tendance += f"<h3>{nom}</h3>" + barres(points, "")
+    if not tendance:
+        tendance = '<p class="vide">Tendance sur 4 bilans : elle se remplira lundi après lundi.</p>'
+    date = b["date"][8:10] + "/" + b["date"][5:7] + "/" + b["date"][:4]
+    return (f'<section class="carte" id="bilan"><h2>Bilan de la semaine {q("g-bilan", "bilan")} '
+            f'<small>du {date} · <a href="{e(b["url"])}" target="_blank" rel="noopener">issue n° {b["numero"]} →</a></small></h2>'
+            + volet("X", b["x"], "Pas encore de bilan X dans l'issue du lundi : premier essai au prochain bilan.")
+            + volet("Facebook", b["facebook"], "Donnée indisponible dans l'issue du lundi, voir l'issue.")
+            + tendance
+            + '<p class="vide">Décisions sur 4 semaines, pas une ; le détail et les classements sont dans l\'issue.</p></section>')
+
+
 def page(d):
     agents = d["agents"]
     eq = equipes(d.get("rythme"))
@@ -1543,6 +1639,7 @@ Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <p class="note-kpi">Chiffres d'aujourd'hui depuis minuit (heure de Madrid), comparés à hier à la même heure et à l'habituel (médiane des 7 jours précédents à la même heure).
 « À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
+{bilan_html(d.get("bilan"))}
 {bloques_html(d.get("bloques", []))}
 {ecartees_html(d.get("ecartees", []), d.get("publiees", []), d.get("plafond"))}
 <details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
@@ -1741,7 +1838,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     restaurer_base(DB_PATH)
     utc = maintenant()
-    passages, revue, alertes, revues, sante, erreur_gh = lire_github(utc - timedelta(days=2))
+    passages, revue, alertes, revues, sante, bilan, erreur_gh = lire_github(utc - timedelta(days=2))
     indispo = []
     try:
         import sante as sante_mod
@@ -1777,7 +1874,8 @@ def main():
     con = sqlite3.connect(DB_PATH)
     connexion_posts(con)  # base pas encore convertie par le passage principal : table posts
     d = donnees(con, utc, passages, revue, alertes_gh=alertes, revues=revues, quota=quota, brouillons=brouillons,
-                sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club, bright=bright)
+                sante=sante, indispo=indispo, github_ok=erreur_gh is None, calendrier_club=calendrier_club, bright=bright,
+                bilan_semaine=bilan)
     con.close()
     SORTIE.mkdir(exist_ok=True)
     (SORTIE / "index.html").write_text(page(d), encoding="utf-8")

@@ -476,3 +476,75 @@ _ev_meme_jour = [dict(_ev_lask[0]), {**_ev_lask[0], "adversaire": "Betis"}]  # m
 _pena = s.pena_regie(_cp, _utc_pena, [], _ev_meme_jour, _compteur)
 assert _pena["rendez_vous"].startswith("LASK, le 19/01/2027"), _pena
 print("test_statut peña : OK")
+
+# carte Bilan : relue dans l'issue du lundi (formats réels de performance.py et stats_api.py), tendance 4 bilans
+_corps_bilan = """## Tableau de bord Facebook
+
+Semaine du 14/12 au 21/12 (heure UTC), comparée à la semaine d'avant.
+
+| Indicateur | Semaine | Semaine d'avant | Évolution |
+|---|---|---|---|
+| Abonnés | 1 234 | | |
+| Publications | 90 | 80 | +12% |
+| Vues de la Page | 12 345 | 10 000 | +23% |
+| Interactions des lecteurs | 456 | 500 | -9% |
+
+Vues médianes par post : 87. Interactions médianes par post : 3.
+
+**Les 3 posts les plus vus**
+- 999 vues, 40 interactions : [Le post Facebook](https://www.facebook.com/123)
+
+## Bilan X (API, sans export manuel)
+
+300 posts lus dans Buffer (métriques rafraîchies une fois par jour).
+
+| Indicateur | Semaine | Semaine d'avant | Évolution |
+|---|---|---|---|
+| Publications | 210 | 200 | +5% |
+| Vues | 98 765 | 90 000 | +10% |
+| Interactions | 1 111 | 1 000 | +11% |
+
+Vues médianes par post (semaine) : 210. Interactions médianes : 2.
+
+**Les 5 posts les plus vus (28 jours)**
+- 5 000 vues, 90 interactions (Nouvelle) : [Le tweet](https://x.com/i/status/42)
+"""
+_rapport = lambda n, date, corps: {"number": n, "html_url": f"https://github.com/x/y/issues/{n}",  # noqa: E731
+                                   "created_at": date, "body": corps}
+_bilan = s.bilan_regie([_rapport(12, "2026-12-28T06:00:00Z", _corps_bilan),
+                        _rapport(11, "2026-12-21T06:00:00Z", _corps_bilan.replace("98 765", "80 000").replace("12 345", "9 000"))])
+assert _bilan["x"]["lignes"][1] == ("Vues", "98 765", "90 000", "+10%"), _bilan
+assert _bilan["facebook"]["lignes"][0] == ("Abonnés", "1 234", "", ""), _bilan  # cellules vides du tableau
+assert _bilan["facebook"]["medianes"] == ("87", "3") and _bilan["x"]["top"][1] == "https://x.com/i/status/42", _bilan
+assert _bilan["tendance"] == [("21/12", 80000, 9000), ("28/12", 98765, 12345)], _bilan["tendance"]
+_html_bilan = s.bilan_html(_bilan)
+assert "Bilan de la semaine" in _html_bilan and "98 765" in _html_bilan and "Vues X, 4 derniers bilans" in _html_bilan, _html_bilan
+assert "Le post Facebook" in _html_bilan and "issue n° 12" in _html_bilan, _html_bilan
+# bilan d'avant l'API Buffer : pas de section X, la carte le dit sans planter ; corps vide ou absent non plus
+_sans_x = s.bilan_regie([_rapport(10, "2026-12-21T06:00:00Z", _corps_bilan.split("## Bilan X")[0])])
+assert _sans_x["x"]["lignes"] == [] and "premier essai" in s.bilan_html(_sans_x), _sans_x
+assert s.bilan_regie([]) is None and s.bilan_html(None) == ""
+_vide = s.bilan_regie([_rapport(9, "2026-12-14T06:00:00Z", None)])
+assert "Donnée indisponible" in s.bilan_html(_vide), _vide
+# revue relancée le même jour : un seul point, le plus récent, et toujours 4 jours distincts
+_relance = s.bilan_regie([_rapport(n, f"2026-12-{j}T{h}:00:00Z", _corps_bilan.replace("12 345", str(n)))
+                          for n, j, h in ((6, 28, "06"), (5, 21, "06"), (4, 15, "06"), (3, "07", "22"), (2, "07", "18"), (1, "01", "06"))])
+assert [(t[0], t[2]) for t in _relance["tendance"]] == [("07/12", 3), ("15/12", 4), ("21/12", 5), ("28/12", 6)], _relance["tendance"]
+
+
+# lire_github ne demande que les issues du workflow : celle d'un inconnu au même titre n'atteint jamais la régie
+def _api_issues(chemin):
+    if not chemin.startswith("issues?state=all"):
+        return [] if chemin.startswith("issues") else {"workflow_runs": [], "workflows": []}
+    lot = [("inconnu", 99)] + [("github-actions%5Bbot%5D", n) for n in (12, 11)]
+    return [{**_rapport(n, f"2026-12-{n + 10}T06:00:00Z", _corps_bilan), "title": "Revue des sources du jour", "state": "open"}
+            for auteur, n in lot if "creator=" not in chemin or f"creator={auteur}&" in chemin]
+
+
+_api_vraie, s.api = s.api, _api_issues
+try:
+    *_, _sante_gh, _bilan_gh, _erreur_gh = s.lire_github(UTC)
+finally:
+    s.api = _api_vraie
+assert _erreur_gh is None and _sante_gh["numero"] == _bilan_gh["numero"] == 12 and len(_bilan_gh["tendance"]) == 2, (_erreur_gh, _bilan_gh)
+print("test_statut bilan : OK")
