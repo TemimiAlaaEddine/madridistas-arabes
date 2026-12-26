@@ -629,7 +629,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',11,161369,6569);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',11,141189,11750);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',2,23414,906);
-INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',17,170540,7489);
+INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',19,189320,7583);
 INSERT INTO "appels_claude" VALUES('2026-12-26T18','haiku',3,34935,2651);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -733,9 +733,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',24,48,267257,277291,77812,1.91410570000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',20,80,171984,62642,12123,0.02031774);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',43,86,386134,143245,8262,6.9438539999999993e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',44,88,395312,147606,8347,7.13601199999999935e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',18,36,43194,88004,1803,3.74437400000000031e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',13,26,24286,43792,117,1.78818600000000049e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',14,28,26255,47060,126,1.9218150000000006e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23811,6 +23811,7 @@ INSERT INTO "decisions" VALUES(3254,'2026-12-26T18:01:15','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3255,'2026-12-26T18:05:30','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/lula-veremos-vinicius-crack-verdad.html','Marca','Lula: "Veremos si Vinicius es un crack de verdad"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3256,'2026-12-26T18:30:52','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','Defensa Central','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','info',1,2,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3257,'2026-12-26T18:30:52','WEEK_MODE','https://as.com/futbol/primera/camavinga-agita-con-olise-f202612-n/','AS','Camavinga agita con Olise',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3258,'2026-12-26T18:50:57','WEEK_MODE','https://cadenaser.com/nacional/2026/12/26/lula-manda-un-recado-a-vinicius-y-se-olvida-de-raphinha-el-ultimo-crack-de-brasil-fue-neymar-cadena-ser/','Cadena SER','Lula manda un recado a Vinícius y se olvida de Raphinha: "El último ''crack'' de Brasil fue Neymar"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62252,7 +62253,6 @@ INSERT INTO "posts" VALUES(2134,'🔄 ميركاتو | ديفينسا سنترا
 
 #ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-26T18:31:07','buffer:6b3007f42b0a871074625abd','2026-12-26T18:31:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:31:07',0.44,1797105600,0.06,1797688800,0.0519972);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:50:53',0.44,1797105600,0.06,1797688800,4.90991999999999956e-02);
@@ -64063,6 +64063,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T18:31:27',0.05,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:35:57',0.05,1798315200,0.0,1798898400,0.0133589);
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:40:42',0.05,1798315200,0.0,1798898400,0.0133629);
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:45:46',0.05,1798315200,0.0,1798898400,0.0133589);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:50:57',0.05,1798315200,0.0,1798898400,0.0192158);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:50:58',0.05,1798315200,0.0,1798898400,0.0133629);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69708,4 +69710,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117061/alexander-arnold
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/lula-veremos-vinicius-crack-verdad.html','Lula: "Veremos si Vinicius es un crack de verdad"','2026-12-26T18:05:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/camavinga-agita-con-olise-f202612-n/','Camavinga agita con Olise','2026-12-26T18:30:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','2026-12-26T18:31:07');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/26/lula-manda-un-recado-a-vinicius-y-se-olvida-de-raphinha-el-ultimo-crack-de-brasil-fue-neymar-cadena-ser/','Lula manda un recado a Vinícius y se olvida de Raphinha: "El último ''crack'' de Brasil fue Neymar"','2026-12-26T18:50:57');
 COMMIT;
