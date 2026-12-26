@@ -317,11 +317,16 @@ def lire_flux(flux):
     return entrees
 
 
+JOURNALISTES = {nom: int(n) for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom in noms}  # {nom: niveau}
+# shortcut: reconnus au nom de famille (« Di Marzio, periodista… ») ; un homonyme passe aussi, le tri le juge
+CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom in JOURNALISTES) or r"(?!)")
+
+
 def garde(flux, titre, resume, lien, mots):
     """Article qui parle du Real : rubriques voulues d'un site (filtre_lien), tout pour un site consacré au Real
     (que_le_real), sinon un mot-clé dans le titre ou le chapeau ; jamais un titre visé par "exclure_titre" (expression
-    régulière du flux). Sert à la collecte et à la revue des sources."""
-    if flux.get("exclure_titre") and re.search(flux["exclure_titre"], titre, re.I):
+    régulière du flux), sauf s'il nomme un journaliste fiable : ce qu'il révèle n'est pas un propos de plateau. Sert à la collecte et à la revue des sources."""
+    if flux.get("exclure_titre") and re.search(flux["exclure_titre"], titre, re.I) and not CITE_JOURNALISTE.search(titre):
         return False
     if flux.get("filtre_lien"):  # site du club : tout parle du Real, on ne garde que les rubriques voulues
         return any(f in lien for f in flux["filtre_lien"])

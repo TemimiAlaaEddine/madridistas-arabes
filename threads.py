@@ -39,7 +39,7 @@ NATIONALITE = ("Un média qui n'est pas espagnol est suivi de sa nationalité, a
 REGLES = """Un seul tweet long (X Premium), écrit comme un texte suivi, jamais comme une suite de tweets collés.
 
 1. Début du tweet (ce qu'on lit avant « Afficher plus »), sur plusieurs lignes courtes, comme les comptes foot arabes les plus suivis :
-- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision. NATIONALITE Certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🗞️ مقال مترجم | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
+- Ligne 1 : l'étiquette (un seul émoji, voir 4) et « | », puis la source suivie de « | », puis l'accroche. Source sans parenthèses, guillemets ni « بحسب » : ماركا pour une information, اسم الصحفي - ماركا si l'article porte « Journaliste : » (c'est lui qui l'a révélée), اسم الكاتب - ماركا pour une opinion, اسم المعلّق - راديو ماركا pour un avis donné à la radio ou à la télévision. NATIONALITE Certaines étiquettes n'en ont pas (voir 3). Accroche : 12 mots au plus, qui se lit comme un titre : le fait lui-même, un chiffre, une courte citation «» ou une vraie question. Ne commence jamais l'accroche par « يرى الصحفي... » ni « وفقًا لـ... ». Ex. : « 📰 خبر | ماركا | مبابي يعود إلى التدريبات الجماعية », « 🗞️ مقال مترجم | غيّيرمو راي - ماركا | هل أخطأ مورينيو مع غولر؟ ».
 - Ligne vide, puis une ou deux phrases courtes : le détail qui donne envie de lire la suite (qui, quand, combien, pourquoi c'est important).
 
 2. Suite du tweet : des paragraphes courts (deux ou trois lignes), séparés par une ligne vide, dans l'ordre logique du texte.
@@ -57,7 +57,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🗞️ مقال مترجم | [auteur] - [média] | » : tout autre article de « Type : opinion », quel que soit son sujet (jeu, mercato, stade, finances), et seulement ceux-là. Section debats : une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
 - « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « ✅ رسميًا | ريال مدريد | » : décision du club lue sur son site officiel (prolongation, transfert, nomination, organisation) ; jamais pour un compte rendu.
-- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » contacts ou intérêt, « 🔴 شائعة » simple rumeur.
+- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » offre ou négociations, « ⚪ اهتمام » intérêt ou simple contact, « 🔴 شائعة » rumeur ou pronostic.
 - « 📄 بيان رسمي | ريال مدريد | » : communiqué lu sur le site officiel du club où il prend la parole sans rien décider (félicitations, condoléances, santé d'un dirigeant, réaction, mise au point).
 - Décision ou communiqué du club lu dans un média : l'étiquette de son sujet, et ce média en source.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
@@ -635,16 +635,18 @@ REGROUPABLES = ("📰", "📊", "🎤", "🔄", "🏟")  # étiquettes des petit
 
 def a_regrouper(con, t, tweet, nouvelle, motifs):
     """Petite nouvelle (note du tri <= "seuil_divers", 4 par défaut) : pas de post seul, elle attend « على هامش اليوم ».
+    Le journaliste et l'étape passent avant la note (selection.part_seule).
     Une « 📸 » est jugée sur l'intérêt et la durée d'attente (selection.leger_seul), pas sur la note."""
     if tweet.startswith(LEGER):
         from selection import leger_seul
         return not motifs and not leger_seul(con, t["lien"], t["cree"])
     if not nouvelle or motifs or (est_officiel(t) and ACTUALIDAD not in t["lien"]) or not tweet.lstrip().startswith(REGROUPABLES):
         return False
-    try:
-        note = con.execute("SELECT score FROM decisions WHERE lien = ? ORDER BY date DESC LIMIT 1", (t["lien"],)).fetchone()
-    except sqlite3.OperationalError:  # base sans décisions du tri (neuve) : la nouvelle part seule
-        return False
+    from selection import connexion_decisions
+    connexion_decisions(con)
+    note = con.execute("SELECT score, seule FROM decisions WHERE lien = ? ORDER BY date DESC LIMIT 1", (t["lien"],)).fetchone()
+    if note and note[1] is not None:
+        return not note[1]
     return bool(note and note[0] is not None and note[0] <= CONFIG.get("seuil_divers", 4))
 
 

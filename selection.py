@@ -14,14 +14,49 @@ import math
 from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
-from commun import CONFIG, NOUVELLE_SQL, maintenant
+from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, maintenant
 
 NOTES = ("importance", "originalite", "interet", "urgence")
+
+
+PEU_FIABLES = CONFIG.get("journalistes", {}).get("peu_fiables", [])
+ETAPES = ("pronostic", "intérêt", "négociation", "accord", "fait")  # de la moins à la plus solide ; le tri donne le numéro (en mots, il écrivait parfois « negociacion »)
+
+
+def niveau_journaliste(r):
+    """Niveau (1 ou 2) du journaliste qui a révélé l'info, quel que soit le média qui le cite ; None s'il n'est pas dans la
+    liste ou s'il parle hors de son domaine. Le tri donne le nom, le code donne le niveau."""
+    return JOURNALISTES.get(r.get("journaliste")) if r.get("domaine") is True else None
+
+
+def rang(r):
+    """Place de l'info dans ETAPES ; absente ou illisible : un fait, jugé comme avant par le tri."""
+    return r["etape"] if r.get("etape") in range(len(ETAPES)) else ETAPES.index("fait")
+
+
+def solide(r):
+    """L'info est-elle assez solide pour « 🚨 عاجل » ? Un journaliste de niveau 1 suffit dès les négociations, de niveau 2 dès
+    l'accord ; sans eux, il faut un accord ou un fait que le tri juge confirmé. L'enjeu, lui, est jugé par le tri (« bascule »)."""
+    if r.get("journaliste") in PEU_FIABLES:
+        return False
+    niveau = niveau_journaliste(r)
+    return bool(niveau and rang(r) > niveau) or (rang(r) >= ETAPES.index("accord") and r.get("confirme") is not False)
+
+
+def part_seule(r):
+    """1 : l'info mérite son propre tweet (une étape avant « solide ») ; 0 : elle va dans « على هامش اليوم » ; None : sa note
+    décide (threads.a_regrouper), comme pour une anecdote."""
+    niveau = niveau_journaliste(r)
+    if rang(r) == 0:
+        return 0
+    return int(rang(r) >= niveau) if niveau and (score_valide(r) or 0) > 2 else None
 
 
 def fiabilite(it):
     if it.get("officiel"):
         return 1
+    if niveau_journaliste(it.get("_tri") or {}):
+        return 2
     journal = it["source"].split(" - ")[0]
     niveaux = CONFIG.get("niveaux_sources", {})
     return next((int(n) for n, journaux in niveaux.items() if n.isdigit() and journal in journaux), 3)
@@ -85,6 +120,8 @@ def connexion_decisions(con):
         con.execute("ALTER TABLE decisions ADD COLUMN bascule INTEGER")
     if "leger" not in colonnes:  # 21 déc. : vie hors du terrain, seule source de « 📸 خارج الملعب » (threads.etiquette_du_tri)
         con.execute("ALTER TABLE decisions ADD COLUMN leger INTEGER")
+    if "seule" not in colonnes:  # 26 déc. : tweet seul ou résumé selon le journaliste et l'étape (part_seule)
+        con.execute("ALTER TABLE decisions ADD COLUMN seule INTEGER")
 
 
 GRILLE = ("these", "matiere", "angle", "actualite", "apport")  # barème des opinions (generer_site.PROMPT_OPINIONS), 0-2 chacun ; 5e critère « débat » avant le 22 déc.
@@ -178,14 +215,17 @@ def noter(con, gardes, ecartes, phase):
             decision, motif = decider(it.get("type"), notes, fiab, phase, confirme, score_valide(r) if it.get("type") == "opinion" else None)
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
+        if it.get("type") == "info" and r.get("journaliste") in (*JOURNALISTES, *PEU_FIABLES):  # trace, pour juger la liste
+            motif += f" · {r['journaliste']} ({ETAPES[rang(r)]}{'' if r.get('domaine') is True else ', hors domaine'})"
         n = notes or {}
         con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule, leger) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule, leger, seule) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
                      *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
                      str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r),
-                     int(it.get("type") == "info" and confirme and (r.get("bascule") is True or r.get("tirage") is True)),
-                     int(it.get("type") == "info" and r.get("leger") is True)))
+                     int(it.get("type") == "info" and solide(r) and (r.get("bascule") is True or r.get("tirage") is True)),
+                     int(it.get("type") == "info" and r.get("leger") is True),
+                     part_seule(r) if it.get("type") == "info" else None))
         sortie[it["lien"]] = decision
     con.commit()
     return sortie

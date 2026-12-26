@@ -140,6 +140,31 @@ _e = lambda lien, tweet: _t.etiquette_du_tri(_con, {"lien": lien}, tweet)
 assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
 assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
 assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
+# 26 déc. : fiabilité par journaliste, dans son domaine et selon l'étape ; 🚨 = dossier majeur qui bouge (tri) et info solide (code)
+_j = lambda nom, etape, domaine=True, **k: {"journaliste": nom, "etape": s.ETAPES.index(etape), "domaine": domaine, "score": 4, **k}
+assert [s.part_seule(_j("Matteo Moretto", e)) for e in ("intérêt", "accord", "pronostic")] == [1, 1, 0]
+assert [s.part_seule(_j("Florian Plettenberg", e)) for e in ("intérêt", "négociation", "pronostic")] == [0, 1, 0]
+assert s.part_seule(_j("Matteo Moretto", "fait", score=2)) is None, "anecdote : règle ordinaire"
+assert s.part_seule(_j("Florian Plettenberg", "accord", domaine=False)) is None and s.part_seule(_j(None, "intérêt")) is None and s.part_seule({}) is None
+assert s.fiabilite({"source": "Defensa Central", "_tri": _j("Matteo Moretto", "intérêt")}) == 2
+s.noter(_con, [_b("accord", bascule=True, confirme=False, **_j("Matteo Moretto", "accord")), _b("intérêt", bascule=True, **_j("Matteo Moretto", "intérêt")),
+               _b("offre", bascule=True, confirme=False, **_j("Matteo Moretto", "négociation")), _b("offre niveau 2", bascule=True, **_j("Florian Plettenberg", "négociation")),
+               _b("accord niveau 2", bascule=True, confirme=False, **_j("Florian Plettenberg", "accord")), _b("offre presse", bascule=True, **_j(None, "négociation")),
+               _b("accord presse", bascule=True, **_j(None, "accord")),
+               _b("konur", bascule=True, confirme=True, **_j("Ekrem Konur", "accord", False)), _b("pari", bascule=True, confirme=True, **_j(None, "pronostic"))], [], cal.SEMAINE)
+assert [s.jugement(_con, x)[0] for x in ("accord", "offre", "accord niveau 2", "accord presse")] == [True] * 4
+assert not any(s.jugement(_con, x)[0] for x in ("intérêt", "offre niveau 2", "offre presse", "konur", "pari"))
+assert _con.execute("SELECT motif FROM decisions WHERE lien = 'accord'").fetchone()[0].endswith("· Matteo Moretto (accord)")
+assert "- Matteo Moretto : clubs espagnols" in g.PROMPT_TRI.format() and "LISTE_JOURNALISTES" not in g.PROMPT_TRI
+_p = g.construire_prompt([{"source": "Marca - Radio", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _j("Matteo Moretto", "intérêt")}])
+assert "Journaliste : Matteo Moretto\n" in _p
+_radio = next(f for f in commun.CONFIG["flux"] if f["nom"] == "Marca - Radio")
+assert commun.garde(_radio, "Matteo Moretto: Olise", "Real Madrid", "", ["real madrid"]) and not commun.garde(_radio, "Debate Vinicius", "Real Madrid", "", ["real madrid"])
+_dc = next(f for f in commun.CONFIG["flux"] if f["nom"] == "Defensa Central")
+assert commun.garde(_dc, "Di Marzio, periodista italiano, anuncia una reunión", "Real Madrid", "", ["real madrid"])
+assert not commun.garde(_dc, "Fulano, periodista: \"Vinicius debe salir\"", "Real Madrid", "", ["real madrid"])
+assert s.rang({"etape": 0}) == 0 and s.rang({"etape": "negociacion"}) == s.rang({"etape": 9}) == s.rang({}) == 4
+print("OK journalistes")
 # « 📸 خارج الملعب » (22 déc.) : seule dès son arrivée si l'intérêt est de 2 ou plus, avec photo, jamais le jour d'un match
 s.noter(_con, [_b("jet", leger=True, interet=3), _b("les deux", leger=True, bascule=True), _b("fade", leger=True, interet=1)], [], cal.SEMAINE)
 assert _e("jet", "📰 خبر | بوبليك | مبابي وحكيمي") == "📸 خارج الملعب | بوبليك | مبابي وحكيمي"

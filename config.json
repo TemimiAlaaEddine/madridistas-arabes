@@ -33,6 +33,13 @@
       "pays": "es"
     },
     {
+      "nom": "Marca - Radio",
+      "depuis": "2026-12-26",
+      "url": "https://e00-marca.uecdn.es/rss/radio.xml",
+      "pays": "es",
+      "exclure_titre": "."
+    },
+    {
       "nom": "AS - Futbol",
       "depuis": "2026-11-07",
       "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/",
@@ -503,6 +510,24 @@
       "COPE",
       "Relevo"
     ]
+  },
+  "journalistes": {
+    "_": "fiabilité par journaliste (26 déc., bilans xScout et The False 9) : 1 = tweet seul dès l'intérêt, 🚨 dès les négociations ; 2 = tweet seul dès les négociations, 🚨 dès l'accord ; seulement dans son domaine",
+    "1": {
+      "Matteo Moretto": "clubs espagnols, dont tout dossier du Real Madrid, et clubs italiens",
+      "David Ornstein": "dossier qui implique un club anglais",
+      "Fabrizio Romano": "transferts et contrats, tous les clubs",
+      "Gianluca Di Marzio": "dossier qui implique un club italien",
+      "Fabrice Hawkins": "dossier qui implique un club français",
+      "Mario Cortegana": "tout ce qui touche au Real Madrid"
+    },
+    "2": {
+      "Florian Plettenberg": "dossier qui implique un club allemand",
+      "José Félix Díaz": "vie interne et direction du Real Madrid",
+      "Arancha Rodríguez": "vie interne du Real Madrid",
+      "Miguel Ángel Díaz": "vie interne et équipe du Real Madrid"
+    },
+    "peu_fiables": ["Ekrem Konur", "Rudy Galetti", "Nicolò Schira", "Fichajes"]
   },
   "seuil_doublon": 0.6,
   "facebook_lien_en_commentaire": true,

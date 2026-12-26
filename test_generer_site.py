@@ -360,11 +360,14 @@ assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🏥 إصابة | �
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "🗣️ ريال أبيلا | ...", True, [])  # déclaration autour d'un match
 assert not t.a_regrouper(con, {"lien": "https://www.realmadrid.com/x"}, "📰 خبر | ريال مدريد | ...", True, [])  # site du club
 _ac = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/courtois-13-12-2026"
-con.execute("INSERT INTO decisions VALUES ('2026-12-13T10:00:00', ?, 3)", (_ac,))
+con.execute("INSERT INTO decisions (date, lien, score) VALUES ('2026-12-13T10:00:00', ?, 3)", (_ac,))
 assert t.a_regrouper(con, {"lien": _ac}, "📰 خبر | ريال مدريد | ...", True, [])  # « actualidad » du club : petite nouvelle comme la presse
 assert not any(t.a_regrouper(con, {"lien": _ac}, x, True, []) for x in ("💬 بعد المباراة | ...", "📋 التشكيلة | ...", "🚨 عاجل | ..."))
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", False, [])  # opinion
 assert not t.a_regrouper(con, {"lien": "https://a/petite"}, "📰 خبر | ماركا | ...", True, ["doublon"])
+con.executemany("INSERT INTO decisions (date, lien, score, seule) VALUES ('2026-12-26T10:00:00', ?, ?, ?)", [("https://a/moretto", 3, 1), ("https://a/pronostic", 7, 0)])
+assert not t.a_regrouper(con, {"lien": "https://a/moretto"}, "🔄 ميركاتو | ماتيو موريتو - راديو ماركا | ...", True, [])  # 26 déc. : le journaliste passe avant la note
+assert t.a_regrouper(con, {"lien": "https://a/pronostic"}, "🔄 ميركاتو | ماركا | ...", True, [])
 assert not t.a_regrouper(con, {"lien": "https://a/inconnue"}, "📰 خبر | ماركا | ...", True, [])  # pas de note : part seule
 con.execute("CREATE TABLE posts (tweet TEXT, statut TEXT, envoye TEXT)")
 con.executemany("INSERT INTO posts VALUES (?, ?, ?)", [("📰 ماغو بوب", "regroupé", "2026-12-04T19:00:00"), ("📊 735 ألف", "regroupé", "2026-12-04T15:00:00"),
