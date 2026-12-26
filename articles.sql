@@ -624,7 +624,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T12','sonnet',4,42984,359);
 INSERT INTO "appels_claude" VALUES('2026-12-26T13','sonnet',7,115162,7621);
 INSERT INTO "appels_claude" VALUES('2026-12-26T14','sonnet',4,57261,8082);
 INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',2,23426,1050);
-INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',6,79521,3860);
+INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',8,99765,4057);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -728,8 +728,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',16,32,156113,197423,55339,1.35875730000000038e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',15,60,129147,47150,8566,0.01501047);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',29,58,257642,87616,5423,4.30574199999999907e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',12,24,26706,54443,1227,0.2327606);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',30,60,266820,91219,5573,4.47407999999999916e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',13,26,29454,59154,1274,0.2523534);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -23731,6 +23731,7 @@ INSERT INTO "decisions" VALUES(3234,'2026-12-26T15:10:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3235,'2026-12-26T15:50:47','WEEK_MODE','https://www.lagalerna.com/alla-donde-fue-feliz/','La Galerna','Allá donde fue feliz','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'nostalgie madridista','10201',0,0);
 INSERT INTO "decisions" VALUES(3236,'2026-12-26T15:50:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-se-revalorizo-60-millones-en-sus-primeros-meses-en-madrid-doble-diomande_348571_102.html','Defensa Central','Bellingham se revalorizó 60 millones en sus primeros meses en el Madrid, el doble que Diomandé','opinion',0,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de bellingham','11121',0,0);
 INSERT INTO "decisions" VALUES(3237,'2026-12-26T15:50:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-debe-seguir-mourinho-en-madrid-proxima-temporada-si-no-gana-liga-champions_348583_102.html','Defensa Central','Vota en la encuesta, ¿debe seguir Mourinho en el Madrid la próxima temporada si no gana Liga o Champions?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3238,'2026-12-26T15:56:01','WEEK_MODE','https://www.lagalerna.com/la-camiseta/','La Galerna','La camiseta','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'nostalgie madridista','10100',0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63781,6 +63782,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T15:11:02',0.0,1798315200,0.0,17988
 INSERT INTO "quota_claude" VALUES('2026-12-26T15:11:07',0.01,1798315200,0.0,1798898400,0.0008942);
 INSERT INTO "quota_claude" VALUES('2026-12-26T15:50:45',0.01,1798315200,0.0,1798898400,0.0205338);
 INSERT INTO "quota_claude" VALUES('2026-12-26T15:50:47',0.01,1798315200,0.0,1798898400,0.0305928);
+INSERT INTO "quota_claude" VALUES('2026-12-26T15:55:58',0.01,1798315200,0.0,1798898400,0.0168338);
+INSERT INTO "quota_claude" VALUES('2026-12-26T15:56:01',0.01,1798315200,0.0,1798898400,0.0195928);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69406,4 +69409,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asencio-endrick-si-mouri
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/alla-donde-fue-feliz/','Allá donde fue feliz','2026-12-26T15:50:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-se-revalorizo-60-millones-en-sus-primeros-meses-en-madrid-doble-diomande_348571_102.html','Bellingham se revalorizó 60 millones en sus primeros meses en el Madrid, el doble que Diomandé','2026-12-26T15:50:47');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-en-encuesta-debe-seguir-mourinho-en-madrid-proxima-temporada-si-no-gana-liga-champions_348583_102.html','Vota en la encuesta, ¿debe seguir Mourinho en el Madrid la próxima temporada si no gana Liga o Champions?','2026-12-26T15:50:47');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-camiseta/','La camiseta','2026-12-26T15:56:01');
 COMMIT;
