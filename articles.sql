@@ -617,6 +617,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',3,35468,2016);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','sonnet',5,77897,4651);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',3,35348,1649);
 INSERT INTO "appels_claude" VALUES('2026-12-26T10','sonnet',5,63379,2768);
+INSERT INTO "appels_claude" VALUES('2026-12-26T10','haiku',1,11704,507);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -718,7 +719,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',9,18,85332,109753,31683,7.64411200000000068e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',8,32,68468,25917,5064,0.00840328);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',9,36,77348,28737,5571,0.00930998);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',15,30,129150,42621,2558,2.09038999999999974e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',7,14,15056,27906,545,1.18607600000000007e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24253,6 +24254,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-26T05:01:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T08:02:11');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T08:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T09:30:46');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T10:15:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -61704,7 +61706,7 @@ INSERT INTO "posts" VALUES(2109,'🗞️ مقال مترجم | دييغو مين
 
 لذلك يرى مينغوال أن على بيلينغهام وأردا غولر وديوماندي وإسبي وإندريك أن يكون لهم وزن أكبر في التسجيل.
 
-والخبر الجيد أن رودريغو قريب من العودة، ليكون سلاحًا إضافيًا في الهجوم. ومورينيو ينتظر منه الكثير، مع إدراكه أنه سيحتاج إلى وقت ليبلغ أفضل مستوياته بعد الإصابة الخطيرة في الركبة التي كاد يتعافى منها تمامًا.',NULL,'a_envoyer','2026-12-26T08:02:10',NULL,NULL);
+والخبر الجيد أن رودريغو قريب من العودة، ليكون سلاحًا إضافيًا في الهجوم. ومورينيو ينتظر منه الكثير، مع إدراكه أنه سيحتاج إلى وقت ليبلغ أفضل مستوياته بعد الإصابة الخطيرة في الركبة التي كاد يتعافى منها تمامًا.',NULL,'file','2026-12-26T08:02:10','12991229','2026-12-26T10:15:50');
 INSERT INTO "posts" VALUES(2110,'📰 خبر | ديفينسا سنترال | لاعبو الملكي لا يمانعون نهائيًا أمام برشلونة
 
 ثقة كبيرة في غرفة الملابس بالتتويج بدوري الأبطال هذا الموسم، وفي النادي من يرحب بمواجهة الغريم في متروبوليتانو: «سبق أن هزمناهم هذا الموسم، ونعرف كيف نفعلها».
@@ -63484,6 +63486,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T10:00:55',0.0,1798297200,0.34,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:05:39',0.0,1798297200,0.34,1798293600,0.0138698);
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:05:55',0.0,1798297200,0.34,1798293600,0.0560113);
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:10:38',0.0,1798297200,0.34,1798293600,0.0126318);
+INSERT INTO "quota_claude" VALUES('2026-12-26T10:15:44',0.01,1798297200,0.34,1798293600,9.06700000000000084e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
