@@ -610,7 +610,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-25T23','sonnet',3,25315,2412);
 INSERT INTO "appels_claude" VALUES('2026-12-26T05','sonnet',3,37005,3440);
 INSERT INTO "appels_claude" VALUES('2026-12-26T05','haiku',1,11837,726);
 INSERT INTO "appels_claude" VALUES('2026-12-26T06','sonnet',4,48043,3209);
-INSERT INTO "appels_claude" VALUES('2026-12-26T07','sonnet',2,17544,234);
+INSERT INTO "appels_claude" VALUES('2026-12-26T07','sonnet',4,49952,2942);
+INSERT INTO "appels_claude" VALUES('2026-12-26T07','haiku',1,11764,673);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -711,9 +712,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',11,44,
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',2,4,1316,40125,6012,0.2207596);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',1,4,7469,4364,726,1.31088999999999988e-03);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',4,8,28192,15769,514,7.10512000000000087e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',3,6,1974,60856,8633,0.3299634);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',2,8,14892,8701,1399,0.00258942);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',5,10,37370,17606,601,8.01910000000000122e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',3,6,6154,11018,357,4.82694000000000039e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20149,6 +20150,13 @@ INSERT INTO "articles" VALUES(2103,'2026-12-26T05:58:42','actus','هاتريك �
 وثلاثيته هي الأسرع في تاريخ بلد الوليد، إذ تجاوزت رقم مانولو بينيا الذي احتاج إلى 18 دقيقة في «كامب نو» عام 1987. كما أنها الأسرع في تاريخ الدرجة الثانية، محطّمةً رقم ماريانين الذي سجّل ثلاثة أهداف في 11 دقيقة مع ريال أوفييدو عام 1975.
 
 وبدأ تألق أرنو حين قرر المدرب فران إسكريبا اللعب بمهاجمين في الجولة السادسة، ومنح ابن أكاديمية النادي فرصته.','JESÚS P. BARAJA','خيسوس بي. باراخا','Marca','es','https://www.marca.com/futbol/valladolid/2026/12/26/real-madrid-aposto-pucela-encuentra-killer.html','El Real Madrid no apostó por él y el Pucela encuentra por fin a su ''killer''','info','[]','','','','لم يراهن عليه ريال مدريد، فصار هدّاف بلد الوليد ومتصدر هدافي الدرجة الثانية','[{"valeur": "10", "libelle": "دقائق لتسجيل ثلاثة أهداف"}, {"valeur": "10", "libelle": "أهداف في الدرجة الثانية"}, {"valeur": "15 م€", "libelle": "الشرط الجزائي تقريبًا بعد التجديد"}]','{"fr": "Triplé en 10 minutes pour un attaquant sur lequel le Real Madrid n''a pas misé", "en": "10-minute hat-trick for a striker Real Madrid did not bet on", "resume_fr": "Arnu, 19 ans, a inscrit un triplé en 10 minutes avec Valladolid à Almería et partage la tête des buteurs de deuxième division avec 10 buts. Selon Marca, le Real Madrid, qui l''avait eu en prêt chez les jeunes, aurait pu le recruter pour environ un million d''euros. Sa clause approche désormais 15 millions.", "resume_en": "Arnu, 19, scored a 10-minute hat-trick for Valladolid at Almería and shares the second division scoring lead on 10 goals. According to Marca, Real Madrid, who had him on loan in their youth ranks, could have signed him for about €1m. His release clause is now close to €15m."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2cdbf3eafd8.jpeg','[]');
+INSERT INTO "articles" VALUES(2104,'2026-12-26T07:08:25','mercato','فينيسيوس يترقب عروض الشتاء بعد خسارة مكانه الأساسي','أشهر قليلة بعد تجديد عقده حتى 2032، عاد كبار أوروبا إلى جسّ النبض. لا عرض رسميًا حتى الآن، لكن الباب لم يُغلق.','يترقب فينيسيوس أي عرض قد يصل إلى وكلائه ويستحق الدراسة، حتى في سوق الشتاء، بحسب «آس». فالبرازيلي خسر مكانه الأساسي لصالح ديوماندي، وتراجعت على ما يبدو حظوته لدى مورينيو.
+
+وتقتصر تحركات كبار أوروبا، ومنهم أرسنال وباريس سان جيرمان، على جسّ النبض، دون اتصالات رسمية. وذكرت «سكاي سبورت» أن النادي اللندني يدرس طلب إعارته مع خيار الشراء في نهاية الموسم، وإن كانت جهوده منصبّة على التعاقد مع النرويجي أنطونيو نوسا، جناح لايبزيغ.
+
+وكان أرسنال قد توصل إلى اتفاق كامل مع اللاعب الصيف الماضي، لكن رغبة فينيسيوس في البقاء انتصرت، فقبل التنازل قليلًا في مفاوضات الراتب ومدّد عقده ستة أعوام حتى 2032. ولم يُعلن راتبه الجديد بدقة، لكنه يقترب من 25 مليون يورو صافية في الموسم.
+
+أما ريال مدريد فيعوّل على لاعبه وينتظر تطور الأحداث، ولا يتوقع تحركات كبيرة قبل الصيف المقبل، وسيدرس معه أي عرض يصل.','José Félix Díaz,Marco Ruiz','خوسيه فيليكس دياز، ماركو رويز','AS','es','https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','Vinicius está en alerta por si le llegan ofertas en invierno','info','["vinicius", "diomande", "mourinho"]','','','','فينيسيوس يترقب العروض حتى في الشتاء، وريال مدريد ما زال يعوّل عليه','[]','{"fr": "Vinicius attentif aux offres cet hiver après avoir perdu sa place de titulaire", "en": "Vinicius alert to winter offers after losing his starting spot", "resume_fr": "Selon AS, Vinicius reste attentif à d''éventuelles offres, même cet hiver, après avoir perdu sa place au profit de Diomande. Arsenal et le PSG tâtent le terrain, sans approche officielle. Le Real Madrid compte sur lui et n''attend pas de grands mouvements avant l''été.", "resume_en": "According to AS, Vinicius is watching for possible offers, even this winter, after losing his place to Diomande. Arsenal and PSG are sounding things out, with no formal approach. Real Madrid count on him and expect no major moves before summer."}','https://img.asmedia.epimg.net/resizer/v2/TH3KPQ3W2BHDPBS2SLYDS7ON7I.jpg?auth=bb364e31b0f53d23699f435925692d119b9223d222b89717fabf51485501037e&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -23551,6 +23559,7 @@ INSERT INTO "decisions" VALUES(3199,'2026-12-26T06:01:12','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3200,'2026-12-26T06:05:38','WEEK_MODE','https://www.marca.com/futbol/valladolid/2026/12/26/real-madrid-aposto-pucela-encuentra-killer.html','Marca','El Real Madrid no apostó por él y el Pucela encuentra por fin a su ''killer''','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3201,'2026-12-26T07:01:10','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/yan-diomande-es-mejor-regateador-liga-con-440-regates-completados-por-cada-90-minutos_348558_102.html','Defensa Central','Yan Diomande es el mejor regateador de la Liga con 4,40 regates completados por cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'vinicius ou diomande','22112',0,0);
 INSERT INTO "decisions" VALUES(3202,'2026-12-26T07:01:10','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-es-futbolista-con-mas-progresiones-cinco-grandes-ligas-865-cada-90-minutos_348553_102.html','Defensa Central','Vinicius es el futbolista con más progresiones de las cinco grandes Ligas: 8,65 cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'vinicius ou diomande','12121',0,0);
+INSERT INTO "decisions" VALUES(3203,'2026-12-26T07:10:45','WEEK_MODE','https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','AS','Vinicius está en alerta por si le llegan ofertas en invierno','info',2,1,2,1,0,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -23846,6 +23855,7 @@ INSERT INTO "faits" VALUES(218,2075,'2026-12-24T14:21:13','Décembre 2026 : Fede
 INSERT INTO "faits" VALUES(219,2075,'2026-12-24T14:21:13','Décembre 2026 : Kylian Mbappé est classé 3e du top 100 mondial 2026 du Guardian, derrière Harry Kane et Lamine Yamal.');
 INSERT INTO "faits" VALUES(220,2092,'2026-12-25T14:01:25','Saison 2026-27 : sous Mourinho, Valverde a été reconverti au poste de latéral droit.');
 INSERT INTO "faits" VALUES(221,2099,'2026-12-25T20:01:42','Fin 2026, Arda Güler mène les cinq grands championnats en passes clés (67) en championnat cette saison.');
+INSERT INTO "faits" VALUES(222,2104,'2026-12-26T07:11:05','Vinicius a prolongé son contrat avec le Real Madrid jusqu''en 2032 (2026).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -25712,6 +25722,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b2ef5b11190b2fe84c766ff','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b2ef5b82b0a87107402386b','https://twitter.com/ElMadridistAlaa/status/2136598164241051922','2026-12-25T23:01:14');
 INSERT INTO "liens_x" VALUES('buffer:6b2ef8001190b2fe84c83fb0','https://twitter.com/ElMadridistAlaa/status/2136600614247309738','2026-12-25T23:10:58');
 INSERT INTO "liens_x" VALUES('12987760','https://x.com/ElMadridistAlaa/status/2136713692855316970','2026-12-26T06:40:17.556Z');
+INSERT INTO "liens_x" VALUES('buffer:6b2f688f20526577bbad2b94','https://twitter.com/ElMadridistAlaa/status/2136721473679073693','2026-12-26T07:11:13');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -27105,6 +27116,7 @@ INSERT INTO "page_facebook" VALUES(2094,'2026-12-25T15:21:16','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2096,'2026-12-25T17:01:47','1443899325477551_122126670213544862');
 INSERT INTO "page_facebook" VALUES(2101,'2026-12-25T21:31:13','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2103,'2026-12-26T06:06:01','1443899325477551_122126826135544862');
+INSERT INTO "page_facebook" VALUES(2104,'2026-12-26T07:11:17','1443899325477551_122126843961544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -61478,6 +61490,17 @@ INSERT INTO "posts" VALUES(2103,'📊 رقم | ماركا | هاتريك في 10
 وثلاثيته هي الأسرع في تاريخ بلد الوليد وفي تاريخ الدرجة الثانية الإسبانية.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-26T06:05:55','regroupé','2026-12-26T06:05:56');
+INSERT INTO "posts" VALUES(2104,'🔄 ميركاتو | آس | فينيسيوس يترقب العروض حتى في الشتاء
+
+خسارة مكانه الأساسي لصالح ديوماندي أعادت كبار أوروبا إلى طرق بابه، ووكلاؤه يعملون على فتح الخيارات أمامه.
+
+🟡 مفاوضات
+
+أرسنال وباريس سان جيرمان من بين المهتمين، لكن الأمر لم يتجاوز جسّ النبض ولا اتصالات رسمية حتى الآن. وبحسب سكاي سبورت الإنجليزية، يدرس أرسنال طلب إعارته مع خيار الشراء.
+
+ريال مدريد يعوّل على اللاعب الذي جدد عقده حتى 2032، ولا يتوقع تحركات كبيرة قبل الصيف المقبل.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-26T07:11:05','buffer:6b2f688f20526577bbad2b94','2026-12-26T07:11:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -63182,6 +63205,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T06:05:38',0.03,1798278000,0.3,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T06:05:55',0.03,1798278000,0.3,1798293600,1.07865800000000011e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-26T07:01:08',0.07,1798278000,0.3,1798293600,0.0101358);
 INSERT INTO "quota_claude" VALUES('2026-12-26T07:01:10',0.07,1798278000,0.3,1798293600,1.58607999999999978e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T07:10:45',0.07,1798278000,0.3,1798293600,0.0091398);
+INSERT INTO "quota_claude" VALUES('2026-12-26T07:11:05',0.07,1798278000,0.3,1798293600,0.1092038);
+INSERT INTO "quota_claude" VALUES('2026-12-26T07:11:10',0.08,1798278000,0.3,1798293600,0.00127853);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -63192,19 +63218,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-20T22:53:13','declaration','Buffer :
 INSERT INTO "relais_buffer" VALUES('2026-12-22T17:21:35','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/porteria-a-cero-la-mision-casi-imposible-del-depor-ante-el-real-madrid-f202612-n/','2026-12-18T09:55:48',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/copa_del_rey/las-razones-de-mou-para-cerrar-la-puerta-a-endrick-f202612-n/','2026-12-18T10:05:51',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/quagliata-mbappe-ya-es-imparable-en-la-play-pero-en-la-realidad-tambien-f202612-n/','2026-12-18T12:20:55',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/abrazo-bajo-la-tormenta-f202612-n/','2026-12-18T15:41:01',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/la-comida-de-navidad-del-real-madrid-f202612-f/','2026-12-18T16:01:26',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-grandioso-detalle-de-vinicius-con-la-gente-de-avila-f202612-v/','2026-12-18T16:15:53',1);
-INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/madrid-molesto-endrick-20261218171936-nt.html','2026-12-18T17:01:11',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/mbappe-es-un-animal-vean-la-ultima-salvajada-rompiendo-a-sus-companeros-en-el-entrenamiento-f202612-v/','2026-12-18T18:05:47',1);
-INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-18/el-ordago-de-endrick-compromete-al-real-madrid.html','2026-12-18T19:01:08',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/el-milan-no-ira-a-la-guerra-con-el-madrid-por-endrick-f202612-n/','2026-12-18T22:10:58',1);
-INSERT INTO "relus_bright" VALUES('https://www.abc.es/deportes/real-madrid/villares-capitan-depor-diferencia-segunda-rfef-primera-20261220010031-nt.html','2026-12-19T00:11:01',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/las-aristas-del-caso-endrick-f202612-n/','2026-12-19T06:20:56',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/a-la-tercera-que-nos-dijeron-esto-es-el-real-madrid-dimos-las-gracias-y-nos-fuimos-f202612-n/','2026-12-19T06:30:54',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/een-project-van-300-a-400-miljoen-euro-thibaut-courtois-zet-nieuwe-stap-als-zakenman-met-oprichting-miljoenenfonds~a67f9435/','2026-12-19T09:21:06',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-si-la-puerta-estaba-cerrada-para-endrick-ahora-mas-f202612-n/','2026-12-19T09:36:00',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-respuesta-de-mourinho-sobre-jugar-en-el-campo-del-europa-mucho-honor-f202612-v/','2026-12-19T10:31:12',1);
@@ -63254,6 +63267,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/cuales-fuer
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/','2026-12-24T14:20:48',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','2026-12-24T16:30:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/la-navidad-llego-al-real-madrid-los-futbolistas-sorprenden-con-inesperadas-actividades-en-pleno-entrenamiento-f202612-v/','2026-12-24T18:35:37',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','2026-12-26T07:10:46',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -68791,4 +68805,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/haaland-marca-45
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/valladolid/2026/12/26/real-madrid-aposto-pucela-encuentra-killer.html','El Real Madrid no apostó por él y el Pucela encuentra por fin a su ''killer''','2026-12-26T06:05:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/yan-diomande-es-mejor-regateador-liga-con-440-regates-completados-por-cada-90-minutos_348558_102.html','Yan Diomande es el mejor regateador de la Liga con 4,40 regates completados por cada 90 minutos','2026-12-26T07:01:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-es-futbolista-con-mas-progresiones-cinco-grandes-ligas-865-cada-90-minutos_348553_102.html','Vinicius es el futbolista con más progresiones de las cinco grandes Ligas: 8,65 cada 90 minutos','2026-12-26T07:01:10');
+INSERT INTO "vus" VALUES('https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','Vinicius está en alerta por si le llegan ofertas en invierno','2026-12-26T07:11:05');
 COMMIT;
