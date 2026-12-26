@@ -616,7 +616,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T08','sonnet',7,96532,16659);
 INSERT INTO "appels_claude" VALUES('2026-12-26T08','haiku',3,35468,2016);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','sonnet',5,77897,4651);
 INSERT INTO "appels_claude" VALUES('2026-12-26T09','haiku',3,35348,1649);
-INSERT INTO "appels_claude" VALUES('2026-12-26T10','sonnet',4,51434,2703);
+INSERT INTO "appels_claude" VALUES('2026-12-26T10','sonnet',5,63379,2768);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -719,7 +719,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',9,18,85332,109753,31683,7.64411200000000068e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',8,32,68468,25917,5064,0.00840328);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',14,28,119972,39856,2493,1.96407199999999976e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',15,30,129150,42621,2558,2.09038999999999974e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',7,14,15056,27906,545,1.18607600000000007e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23635,6 +23635,7 @@ INSERT INTO "decisions" VALUES(3212,'2026-12-26T09:15:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3213,'2026-12-26T09:25:37','WEEK_MODE','https://as.com/futbol/primera/si-el-madrid-decide-vender-a-vinicius-por-que-cantidad-le-deberia-dejar-salir-f202612-n/','AS','Si el Madrid decide vender a Vinicius, ¿por qué cantidad le debería dejar salir?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3214,'2026-12-26T10:00:55','WEEK_MODE','https://defensacentral.com/actualidad/bellingham-ha-recibido-62-faltas-esta-temporada-15-mas-vinicius-doble-diomande_348562_102.html','Defensa Central','Bellingham ha recibido 62 faltas esta temporada: 15 más que Vinicius y el doble que Diomandé','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de bellingham','11111',0,0);
 INSERT INTO "decisions" VALUES(3215,'2026-12-26T10:05:39','WEEK_MODE','https://www.footmercato.net/a8184854067932214021-la-grande-promesse-de-jose-mourinho-a-yan-diomande-les-coulisses-du-debut-de-saison-mitige-de-bradley-barcola','Foot Mercato','La grande promesse de José Mourinho à Yan Diomandé, les coulisses du début de saison mitigé de Bradley Barcola','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3216,'2026-12-26T10:10:38','WEEK_MODE','https://www.managingmadrid.com/117056/vinicius-real-madrid-2026-news-rumors','Managing Madrid','Vinicius alert to offers to leave Real Madrid this winter -report',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63482,6 +63483,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T10:00:53',0.0,1798297200,0.34,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:00:55',0.0,1798297200,0.34,1798293600,0.0223918);
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:05:39',0.0,1798297200,0.34,1798293600,0.0138698);
 INSERT INTO "quota_claude" VALUES('2026-12-26T10:05:55',0.0,1798297200,0.34,1798293600,0.0560113);
+INSERT INTO "quota_claude" VALUES('2026-12-26T10:10:38',0.0,1798297200,0.34,1798293600,0.0126318);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69093,4 +69095,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9089955336396098222-le-re
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/si-el-madrid-decide-vender-a-vinicius-por-que-cantidad-le-deberia-dejar-salir-f202612-n/','Si el Madrid decide vender a Vinicius, ¿por qué cantidad le debería dejar salir?','2026-12-26T09:25:37');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/bellingham-ha-recibido-62-faltas-esta-temporada-15-mas-vinicius-doble-diomande_348562_102.html','Bellingham ha recibido 62 faltas esta temporada: 15 más que Vinicius y el doble que Diomandé','2026-12-26T10:00:55');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8184854067932214021-la-grande-promesse-de-jose-mourinho-a-yan-diomande-les-coulisses-du-debut-de-saison-mitige-de-bradley-barcola','La grande promesse de José Mourinho à Yan Diomandé, les coulisses du début de saison mitigé de Bradley Barcola','2026-12-26T10:05:55');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117056/vinicius-real-madrid-2026-news-rumors','Vinicius alert to offers to leave Real Madrid this winter -report','2026-12-26T10:10:38');
 COMMIT;
