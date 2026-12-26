@@ -1,6 +1,9 @@
 """Vérification rapide, sans réseau : python test_match.py"""
 import match as m
 import json
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 calendrier = ("fixtureMatches: [[1994027,1,'07-11-26','20:00',55,'Valencia',0,52,'Real Madrid',0,'0 : 3','0 : 2',1,1,'FT'],"
               "[1994044,1,'22-11-26','21:00',52,'Real Madrid',0,839,'Villarreal',0,'vs','',0,0,'']]")
@@ -171,3 +174,17 @@ _con.executemany("INSERT INTO articles VALUES (?, 'AS', '', ?, 'x', ?, ?, 'https
     ("2026-12-13T22:42:46", "après", "actus", "conference"), ("2026-12-13T23:00:00", "rumeur", "mercato", "info"),
     ("2026-12-14T21:00:00", "trop tard", "actus", "info")])
 assert [[x[3] for x in p] for p in m.presse(_con, _dt(2026, 12, 13, 20))] == [["avant"], ["après"]]
+
+# temps continu : la 2e mi-temps commence après les arrêts de jeu de la 1re ; score juste avant une minute, but contre son camp compris
+_t, _extra = bascules.horloge({"events": [_ev(46, 52), _ev(90, 52, periode=2)]})
+assert _extra == 2 and _t(1, 46) == 46 and _t(2, 45) == 47, "2 min d'arrêts de jeu : la 45e de la 2e période est à 47"
+_buts = [dict(_ev(10, 52, "Goal"), t=10), dict(_ev(20, 52, "Goal", qualifiers=_q("OwnGoal")), t=20)]
+assert [bascules.score(_match, _buts, t) for t in (10, 11, 21)] == ["0-0", "1-0", "1-1"]
+
+# sorties de sa moitié : seulement les passes de l'équipe, parties de sa moitié, dans la tranche ; réussies et ratées pas confondues
+_sorties = [dict(e, t=e["minute"]) for e in (
+    _ev(1, 52, x=30, endx=60), _ev(2, 52, x=40, endx=50), _ev(3, 52, x=20, endx=30),  # réussies : deux sorties, une passe courte
+    _ev(4, 52, x=30, endx=80, ok=0, qualifiers=_q("Longball")),  # ratée
+    _ev(5, 52, x=50, endx=70), _ev(6, 62, x=30, endx=60), _ev(7, 52, "Tackle", x=30), _ev(15, 52, x=30, endx=60))]  # hors compte
+assert bascules.franchissement(_sorties, 52, 0, 15) == (2, 75, 1), bascules.franchissement(_sorties, 52, 0, 15)
+print("OK horloge, score, sorties de sa moitié")

@@ -1,7 +1,10 @@
 """Vérification rapide : python test_whoscored.py"""
 import json
+import sys
 
 import whoscored as w
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 donnees = {"score": "0 : 3", "home": {"name": "Valencia", "formations": [{"formationName": "532", "startMinuteExpanded": 0}, {"formationName": "4411", "startMinuteExpanded": 49}, {"formationName": "4411", "startMinuteExpanded": 62}], "players": []},
            "away": {"name": "Real Madrid", "formations": [{"formationName": "4231", "startMinuteExpanded": 0}], "players": [

@@ -1,7 +1,10 @@
 """Tests hors ligne de galerie.py : chronique trouvée par la date, photos de la galerie dans l'ordre."""
+import sys
 from unittest import mock
 
 import galerie
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 _liste = 'x":"\u002Fes-ES\u002Fnoticias\u002Ffutbol\u002Fprimer-equipo\u002Fcronicas\u002Fcronica-real-madrid-celta-j13-liga-21-11-2026"'
 _vrai = galerie.lire

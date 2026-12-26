@@ -1,7 +1,10 @@
 """Tests de cartes.py : liste lue sur la page du club, noms courts du club, numéros, joueur en vedette, classement Sofascore."""
+import sys
 from datetime import datetime
 
 import cartes
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 # page de convocation du club (5 déc.) : la liste lue dans « articleBody », jamais dans le reste de la page (Florentino sur la
 # carte le 8 déc.) ; « Á. Carreras » et « Vini Jr. » ont un point au milieu de la liste
