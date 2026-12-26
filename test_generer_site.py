@@ -589,6 +589,10 @@ _ops[0]["_tri"] = {}
 g.noter_opinions(_ops[:1])
 assert _ops[0]["_tri"] == {}, "note illisible : les notes du tri décident"
 g.noter_opinions([])
+_lues.clear()
+_abo = {"lien": "https://www.nytimes.com/athletic/1/2026/12/26/x/", "texte_flux": "Chapeau.", "type": "info", "publie": g.maintenant().isoformat()}
+_abo["texte"] = g.texte_complet(_abo)
+assert _abo["texte"] == "Chapeau." and not _lues and not g.a_reessayer(_abo), "réservé aux abonnés : ni page lue, ni attente"
 g.lire_page_secours = _vrai_lire
 long = {"lien": "http://localhost:1/x", "texte_flux": "د" * 6500 + "و" * 4000 + "ف" * 1500}
 assert len(g.texte_complet({**long, "type": "info"})) == 4000

@@ -146,6 +146,9 @@ def texte_complet(it, une_fois=None, brut=None):
     # conférence lié depuis le direct de Marca, 6 déc.), la page est lue comme un article
     if (it.get("recap") or it.get("extrait")) and it.get("texte_flux"):
         return it["texte_flux"][:12000]
+    # réservé aux abonnés : même Bright Data n'en rapporte que le chapeau (The Athletic, 26 déc.) ; rédigé du flux, sans attendre
+    if any(site in it["lien"] for site in CONFIG.get("sites_abonnes", [])):
+        return it.get("texte_flux", "")
     if it.get("texte_lu"):  # opinion déjà lue pour sa note (noter_opinions)
         return it["texte_lu"]
     page = ""
