@@ -45,6 +45,7 @@ d, html = rendre([run(120)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"][0]["niveau"] == "panne" and "Aucun passage depuis 120 min" in d["alertes"][0]["quoi"], d["alertes"]
 assert 'class="etat-global e-bloque"' in html and "Panne en cours" in html
 assert "Rien à traiter" not in html
+assert f'class="badge b-panne" id="badge" data-n="{len(d["alertes"])}">' in html
 
 # 2. quota projeté à 90 %
 d, html = rendre([run(5)], (810, 1000, 900, True), SANTE_OK)
@@ -56,6 +57,7 @@ assert "Ça tourne · 1 point à regarder" in html and "r-surveiller" in html
 d, html = rendre([run(15), run(5)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"] == [], d["alertes"]
 assert "Rien à traiter" in html and 'class="etat-global e-ok"' in html and ">Tout tourne<" in html
+assert 'id="badge" data-n="0" hidden>' in html
 assert "un passage toutes les ~10 min" in html  # rythme mesuré, pas écrit à la main
 
 # 3 bis. « 📎 على هامش اليوم » pas parti cette nuit : alerte et agent au repos
@@ -326,6 +328,12 @@ assert s.tuile_quota_claude(sqlite3.connect(":memory:"), datetime(2026, 12, 12))
 # téléphone : sections secondaires repliables (dépliées sur ordinateur), lien d'aide qui déplie sa section
 assert html.count('<details class="replie"') == 5 and "details.replie" in s.JS
 assert "matchMedia('(max-width:640px)')" in s.JS
+# trois zones, badge des alertes ; toute ancre mène quelque part ; rechargement par script (position gardée), meta refresh sans script seulement
+assert re.findall('<section class="zone" id="([^"]+)">', html) == [z for z, *_ in s.ZONES] == ["maintenant", "chiffres", "systeme"]
+_ids = re.findall(r' id="([^"]+)"', html)
+assert len(_ids) == len(set(_ids)), [i for i in _ids if _ids.count(i) > 1]
+assert not (_perdues := set(re.findall(r'href="#([^"]+)"', html)) - set(_ids)), _perdues
+assert html.count("http-equiv") == 1 and '<noscript><meta http-equiv="refresh"' in html
 
 # 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
 assert s.type_tweet("🗞️ مقال مترجم | x") in s.OPINIONS and s.type_tweet("🗞️ مقالات مترجمة | x") in s.OPINIONS

@@ -862,7 +862,7 @@ def a_faire(faits, revues=()):
             f'<p class="aide">Décoche ce qui est faux ou sans intérêt, puis « Valider sur GitHub » et « Submit new issue ». Claude range les faits '
             f'cochés dans <code>connaissance.md</code> (bonne section, fusion, tableau des matchs) ; les décochés ne reviennent pas. '
             f'La liste disparaît au passage suivant (10 min environ).</p>'
-            f'<form id="form-faits" data-depot="{e(DEPOT)}" data-dernier="{faits[-1][0]}"><ul class="faits">{"".join(ligne(*f) for f in faits)}</ul>'
+            f'<form id="form-faits" autocomplete="off" data-depot="{e(DEPOT)}" data-dernier="{faits[-1][0]}"><ul class="faits">{"".join(ligne(*f) for f in faits)}</ul>'
             f'<div class="boutons"><button type="button" data-tout="1">Tout cocher</button><button type="button" data-tout="0">Tout décocher</button>'
             f'<button type="submit" class="principal">Valider sur GitHub →</button></div></form></section>')
 
@@ -883,7 +883,7 @@ def zone_alertes(alertes, indispo):
     calme = ('<p class="calme" id="calme">✅ <b>Rien à traiter.</b> Tout ce que la page peut vérifier est normal. '
              'Elle se met à jour après chaque passage.</p>') if not alertes else ""
     titre = f"À traiter maintenant <small>{pluriel(len(alertes), 'point')}, du plus grave au moins grave</small>" if alertes else "À traiter maintenant"
-    manque = ("<details class=\"indispo\"><summary>Données indisponibles ({})</summary><ul>{}</ul></details>".format(
+    manque = ("<details class=\"indispo\" id=\"d-indispo\"><summary>Données indisponibles ({})</summary><ul>{}</ul></details>".format(
         len(indispo), "".join(f"<li>{e(i)}</li>" for i in indispo))) if indispo else ""
     return f'<section class="carte traiter" id="traiter"><h2>{titre}</h2><ul class="alertes">{perimee}{"".join(li(a) for a in alertes)}</ul>{calme}{manque}</section>'
 
@@ -950,7 +950,7 @@ def ecartees_html(ecartees, publiees=(), plafond=None):
             f'<tr><td class="nowrap">{e(o["quand"])}<br><small>{e(o["journal"])}</small></td><td><bdi>'
             + (f'<a href="{e(o["lien"])}" target="_blank" rel="noopener">{e(o["titre"])}</a>' if o["lien"] else e(o["titre"]))
             + f'</bdi></td><td>{derniere(o)}</td></tr>' for o in rangs)
-        return (f'<details><summary>Voir {pluriel(len(rangs), "opinion", quoi)}</summary><div class="defile"><table><tbody>{corps}</tbody></table></div></details>')
+        return (f'<details id="d-{plat(quoi)}"><summary>Voir {pluriel(len(rangs), "opinion", quoi)}</summary><div class="defile"><table><tbody>{corps}</tbody></table></div></details>')
 
     icone = lambda o: f'<span title="{e(o["type"])}" aria-label="{e(o["type"])}">{ICONES.get(o["type"], "•")}</span>'
     return (f'<section class="carte" id="ecartees"><h2>{titre}</h2>{chiffres}{resume}'
@@ -1536,7 +1536,7 @@ def pena_html(p):
         return ""
     historique = ", ".join(f"{j[8:10]}/{j[5:7]}" for j, _ in p["historique"]) or "aucune ces 7 derniers jours"
     lien = (f' <a href="{e(p["lien"])}" target="_blank" rel="noopener">Voir la publication →</a>' if p["lien"] else "")
-    apercu = (f'<details class="apercu-pena"><summary>Aperçu de la prochaine signature</summary>'
+    apercu = (f'<details class="apercu-pena" id="d-apercu"><summary>Aperçu de la prochaine signature</summary>'
               f'<p class="apercu">{e(p["apercu"])}</p></details>') if p["apercu"] else ""
     return (f'<section class="carte" id="pena"><h2>Peña {q("g-pena", "peña")} '
             f'<small>Objectif 2027 · recrutement sur la Page</small></h2><dl>'
@@ -1595,8 +1595,19 @@ def page(d):
     def tuile(k):
         aide = q(k["aide"], k["nom"]) if k["aide"] else ""
         rep = f'<span class="repere r-{k["repere"]}">{"normal" if k["repere"] == "normal" else "à surveiller"}</span>' if k["repere"] else ""
-        return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span><strong>{e(k["valeur"])}</strong>{rep}'
+        muet = ' class="muet"' if k["valeur"].startswith("donnée") else ""
+        return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span><strong{muet}>{e(k["valeur"])}</strong>{rep}'
                 f'<span class="delta">{e(k["comparaison"])}</span></div>')
+
+    def tuiles(*cles):
+        return f'<div class="kpis">{"".join(tuile(k) for k in kpi if k["cle"] in cles)}</div>'
+
+    fiche_sante = next(a for a in agents if a["id"] == "sante")
+    rangs_sante = dict(fiche_sante["rangs"])
+    lu = not rangs_sante["Contrôles"].startswith("donnée")
+    kpi = d["kpi"] + [{"nom": "Contrôles du lundi", "valeur": rangs_sante["Contrôles"] if lu else "donnée indisponible",
+                       "comparaison": f"dernier rapport : {rangs_sante['Dernier rapport']} · prochain : {rangs_sante['Prochain']}",
+                       "repere": ("surveiller" if fiche_sante["blocages"] else "normal") if lu else None, "aide": None, "cle": "controles"}]
 
     noeud = lambda a: (f'<a class="noeud e-{a["etat"]}" href="#{a["id"]}" title="{e(a["role"])}"><span class="em">{a["emoji"]}</span>'  # noqa: E731
                        f'<span>{e(a["nom"])}</span><i class="point" aria-label="{ETATS[a["etat"]]}"></i></a>')
@@ -1619,89 +1630,122 @@ def page(d):
     liens_wf = ", ".join(f'<a href="{GH}/actions/workflows/{f}" target="_blank" rel="noopener">{e(n)}</a>' for f, n in PUBLIENT)
     glossaire = "".join(f'<div id="{i}"><dt>{e(t)}</dt><dd>{e(x)}</dd></div>' for i, t, x in GLOSSAIRE)
     commandes = " · ".join(f'<a href="#g-{c}">/{c}</a>' for c in ("sujets", "moderation", "angles", "script"))
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="300"><meta name="robots" content="noindex"><title>Régie</title>
+    n = len(niveaux)
+    badge = (f'<b class="badge{" b-panne" if "panne" in niveaux else ""}" id="badge" data-n="{n}"{"" if n else " hidden"}>{n}'
+             f'<span class="lu"> alerte{"s" if n > 1 else ""} en cours</span></b>')
+    nav = "".join(f'<a href="#{z}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{trace}"/></svg><span>{nom}</span>{badge if z == "maintenant" else ""}</a>'
+                  for z, nom, trace in ZONES)
+    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<noscript><meta http-equiv="refresh" content="300"></noscript><meta name="robots" content="noindex"><title>Régie</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
-<style>{CSS}</style></head><body>
-<header class="haut"><div><h1>Régie</h1><p><bdi>المدريديستا علاء</bdi> · agents de X et de la Page Facebook</p>
-<p class="liens-haut"><a href="{PROJET}" target="_blank" rel="noopener">Le projet →</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture du système →</a> · <a href="#glossaire">Aide</a> · <a href="#probleme">En cas de problème</a></p></div>
+<style>{CSS}</style><script>{JS_TETE}</script></head><body>
+<header class="haut"><div class="haut-in"><h1>Régie <bdi>المدريديستا علاء</bdi></h1>
+<nav class="nav" aria-label="Zones de la régie">{nav}</nav>
+<button type="button" id="theme" class="js-seul" aria-label="Changer de thème : clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="plein" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button></div></header>
+<main>
+<section class="zone" id="maintenant"><h2 class="zone-titre">Maintenant</h2>
 <div class="etat-global e-{humeur[0]}" id="bandeau" data-genere="{d['genere']}" role="status">
 <p class="humeur"><i class="point"></i><a href="#traiter" id="humeur">{e(humeur[1])}</a></p>
 {phase_html(d.get("phase"), d.get("conference"))}
-<p class="horaires">Dernier passage {q('g-passage', 'passage')} : <b>{e(d['dernier_txt'])}</b> <span data-age="{d['dernier_passage'] or ''}"></span><br>
-Page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"></span> <small>heure de Madrid</small></p>
-<noscript><p class="horaires">Sans JavaScript, la page ne calcule pas son ancienneté : si la mise à jour a plus de 30 min, le pipeline s'est peut-être arrêté.</p></noscript></div></header>
-<main>
+<p class="horaires">Dernier passage {q('g-passage', 'passage')} : <b>{e(d['dernier_txt'])}</b> <span data-age="{d['dernier_passage'] or ''}"></span> ·
+page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"></span> <small>heure de Madrid</small></p>
+<noscript><p class="horaires">Sans JavaScript, la page ne calcule pas son ancienneté : si la mise à jour a plus de 30 min, le pipeline s'est peut-être arrêté.</p></noscript></div>
 {zone_alertes(d["alertes"], d.get("indispo", []))}
 {match_html(d.get("match"), d.get("agenda", []))}
-{pena_html(d.get("pena"))}
-<div class="kpis">{"".join(tuile(k) for k in d["kpi"])}</div>
-<p class="note-kpi">Chiffres d'aujourd'hui depuis minuit (heure de Madrid), comparés à hier à la même heure et à l'habituel (médiane des 7 jours précédents à la même heure).
-« À surveiller » : moins de la moitié de l'habituel, échec de passage, ou quota projeté au-delà de 80 %.</p>
 {a_faire(d["faits"], d.get("revues", []))}
+{pena_html(d.get("pena"))}
+</section>
+<section class="zone" id="chiffres"><h2 class="zone-titre">Chiffres</h2>
+{tuiles("articles", "posts", "facebook")}
+<p class="note-kpi">Chiffres d'aujourd'hui depuis minuit (heure de Madrid), comparés à hier à la même heure et à l'habituel (médiane des 7 jours précédents à la même heure).
+« À surveiller » : moins de la moitié de l'habituel.</p>
 {bilan_html(d.get("bilan"))}
-{bloques_html(d.get("bloques", []))}
-{ecartees_html(d.get("ecartees", []), d.get("publiees", []), d.get("plafond"))}
-<details class="replie" open><summary>Graphiques <small>heure par heure, 14 jours, rubriques, sources</small></summary>
 {graphiques(d["graphes"])}
-</details>
-<details class="replie" open><summary>Contenu publié <small>par type, écarté, sélection</small></summary>
+<details class="replie" id="d-contenu" open><summary>Contenu publié <small>par type, écarté, sélection</small></summary>
 {contenu_html(d.get("contenu"))}
 </details>
-<details class="replie" open><summary>Organigramme et daily de l'équipe</summary>
+<details class="replie" id="d-opinions" open><summary>Opinions et tweets bloqués <small>48 h</small></summary>
+{ecartees_html(d.get("ecartees", []), d.get("publiees", []), d.get("plafond"))}
+{bloques_html(d.get("bloques", []))}
+</details>
+</section>
+<section class="zone" id="systeme"><h2 class="zone-titre">Système</h2>
+<p class="raccourcis"><a href="#probleme">En cas de problème</a><a href="#glossaire">Aide et glossaire</a><a href="{PROJET}" target="_blank" rel="noopener">Le projet →</a><a href="{ARCHITECTURE}" target="_blank" rel="noopener">Architecture →</a></p>
+<h2 id="etat-sante">Santé <small>passages du jour, contrôles du lundi</small></h2>
+{tuiles("passages", "controles")}
+<h2 id="quotas">Quotas <small>à surveiller dès que la projection atteint 80 %</small></h2>
+{tuiles("quota", "bright", "buffer", "quota_claude", "claude")}
+<details class="replie" id="d-equipe" open><summary>Organigramme et daily de l'équipe</summary>
 <section class="carte"><h2>Organigramme</h2><div class="organi"><div class="chef">👤 <b>Toi</b><small>rédacteur en chef · tu décides et tu publies</small></div>
 <div class="branches">{organi}</div></div>
 <p class="legende">{"".join(f'<span class="e-{k}"><i class="point"></i>{v}</span>' for k, v in ETATS.items())}</p></section>
 <h2 class="titre-daily">Daily de l'équipe <small>hier · aujourd'hui · blocages</small></h2>
 {daily}
 </details>
-<details class="replie" open><summary>En cas de problème</summary>
+<details class="replie" id="d-probleme" open><summary>En cas de problème</summary>
 {PROBLEME.format(liens=liens_wf, gh=GH, qa=q('g-actions', 'GitHub Actions'))}
 </details>
 <details class="replie" id="aide-replie" open><summary>Aide et glossaire</summary>
 <section class="carte" id="glossaire"><h2>Aide</h2><p class="aide">Commandes : {commandes} · <a href="#g-appliquer">/appliquer</a></p><dl class="glossaire">{glossaire}</dl></section>
 </details>
+</section>
 </main>
-<footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully (Buffer lu par le passage principal) · sans appel à Claude
-· <a href="{PROJET}" target="_blank" rel="noopener">projet</a> · <a href="{ARCHITECTURE}" target="_blank" rel="noopener">architecture</a></footer>
+<footer>Généré par <code>statut.py</code> après chaque passage · données : base <code>articles.sql</code>, GitHub Actions, issue du lundi et API Typefully (Buffer lu par le passage principal) · sans appel à Claude</footer>
 <script>{JS}</script></body></html>"""
 
 
+# zones de la page : (ancre, nom, tracé de l'icône)
+ZONES = [("maintenant", "Maintenant", "M13 2 4 14h7l-1 8 9-12h-7z"), ("chiffres", "Chiffres", "M5 20v-7M12 20V4M19 20v-11"),
+         ("systeme", "Système", "M4 7h9M19 7h1M4 17h1M11 17h9M16 4v6M8 14v6")]
+
 CSS = """
-:root{--fond:#f4f6fb;--carte:#fff;--texte:#14213d;--doux:#5b6785;--bord:#e3e7f0;--or:#b8901a;--bleu:#2f62c9;--violet:#7c4ddb;--vert:#15803d;
---ambre:#b45309;--jaune:#a16207;--rouge:#dc2626;--gris:#94a3b8;--ciel:#0284c7;--s1:var(--or);--s2:var(--bleu);--s3:var(--violet);
---ombre:0 1px 2px rgba(20,33,61,.06),0 4px 16px rgba(20,33,61,.06)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#0b1020;--carte:#141a2e;--texte:#e8ecf6;--doux:#a3aeca;--bord:#2a3452;
---or:#d6b13f;--bleu:#6b9bff;--violet:#a78bfa;--vert:#4ade80;--ambre:#fbbf24;--jaune:#facc15;--rouge:#f87171;--ciel:#38bdf8;
---ombre:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}}
-:root[data-theme="dark"]{--fond:#0b1020;--carte:#141a2e;--texte:#e8ecf6;--doux:#a3aeca;--bord:#2a3452;
---or:#d6b13f;--bleu:#6b9bff;--violet:#a78bfa;--vert:#4ade80;--ambre:#fbbf24;--jaune:#facc15;--rouge:#f87171;--ciel:#38bdf8}
-*{box-sizing:border-box}html,body{overflow-x:hidden}html{scroll-behavior:smooth}
-body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--bleu)}
-h1,h2,h3{margin:0;line-height:1.25}h2{font-size:17px}h2 small,.equipe-titre small{color:var(--doux);font-weight:400;font-size:13px;margin-inline-start:6px}
-.haut{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px max(16px,calc(50% - 600px));
-background:linear-gradient(135deg,#14213d,#1f3a7a);color:#fff}.haut h1{font-size:26px}.haut p{margin:4px 0 0;opacity:.85}
-.liens-haut a{color:#fff}
-.etat-global{background:rgba(255,255,255,.1);padding:12px 16px;border-radius:12px;border-inline-start:5px solid var(--c);max-width:100%}
-.etat-global p{margin:0}.humeur{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
-.humeur a{color:#fff;text-decoration:underline;text-underline-offset:3px}.horaires{font-size:13px;opacity:.9;margin-top:6px!important}
-.phase{display:inline-block;font-size:13px;margin-top:8px!important;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);opacity:1!important}
-.phase b{letter-spacing:.02em}.ph-live_match{background:#c0392b}.ph-pre_match_24h{background:#8a5a12}.ph-post_match_24h{background:#2f6f4f}.ph-conf{padding:0 6px;border-radius:999px;background:#5b3a8c}
-.etat-global .q{color:#fff}
-main{max-width:1200px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px}
-.carte,.fiche,.kpi{background:var(--carte);border:1px solid var(--bord);border-radius:14px;box-shadow:var(--ombre)}.carte{padding:18px;min-width:0}
-.carte h3{font-size:15px;margin:16px 0 6px}
-.q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:12px;font-weight:700;
-text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}
+:root{color-scheme:light dark;--fond:light-dark(#f4f6fa,#0a0f1e);--carte:light-dark(#fff,#121a31);--texte:light-dark(#0f1b3d,#eef1f9);
+--doux:light-dark(#56617f,#a7b2cf);--bord:light-dark(#e4e8f1,#27325a);--or:light-dark(#86660c,#e3c062);--bleu:light-dark(#2456c4,#8db0ff);
+--vert:light-dark(#15803d,#4ade80);--ambre:light-dark(#b45309,#fbbf24);--jaune:light-dark(#946000,#facc15);--rouge:light-dark(#c81e1e,#f98080);
+--gris:light-dark(#7d8aa5,#8593b3);--ciel:light-dark(#0369a1,#38bdf8);--s1:light-dark(#b58200,#c0922a);--s2:light-dark(#2456c4,#4f83ea);--s3:light-dark(#c2477f,#d0608f);
+--nuit:#0b1738;--dore:#e3c062;--ombre:0 1px 2px light-dark(rgba(15,27,61,.05),transparent),0 10px 30px light-dark(rgba(15,27,61,.06),transparent)}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--fond);color:var(--texte);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--bleu)}:focus-visible{outline:3px solid var(--bleu);outline-offset:2px;border-radius:6px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{margin:0;line-height:1.25}h2{font-size:18px;letter-spacing:-.01em}h2 small,.equipe-titre small{color:var(--doux);font-weight:400;font-size:13px;letter-spacing:0;margin-inline-start:6px}
+.haut{position:sticky;top:0;z-index:20;background:var(--nuit);color:#fff;border-bottom:3px solid #c9a227}
+.haut :focus-visible{outline-color:var(--dore)}
+.haut-in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:20px}
+.haut h1{font-size:24px;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0}.haut h1 bdi{font-size:15px;font-weight:500;letter-spacing:0;color:var(--dore);margin-inline-start:8px}
+.nav{display:flex;gap:4px}.nav a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;color:#c9d2ea;font-weight:600;text-decoration:none}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}.nav a[aria-current]{color:var(--nuit);background:#fff}
+.haut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.haut svg .plein{fill:currentColor}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--dore);color:var(--nuit);font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.badge.b-panne{background:#c81e1e;color:#fff}.badge[hidden]{display:none}
+#theme{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:#fff;cursor:pointer}#theme:hover{background:rgba(255,255,255,.08)}
+html:not([data-zone]) .js-seul{display:none!important}
+html[data-zone] .zone-titre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.zone-titre{font-size:26px;font-weight:800}
+html[data-zone=maintenant] .zone:not(#maintenant),html[data-zone=chiffres] .zone:not(#chiffres),html[data-zone=systeme] .zone:not(#systeme){display:none}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.zone{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;min-width:0}
+.etat-global{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.etat-global p{margin:0}
+.humeur{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;letter-spacing:-.02em}.humeur .point{width:14px;height:14px}
+.humeur a{color:inherit;text-decoration:none}.humeur a:hover{text-decoration:underline}.horaires{font-size:13px;color:var(--doux);flex-basis:100%}
+.phase{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre)}
+.ph-live_match,.ph-pre_match_24h,.ph-post_match_24h{color:#fff}.ph-live_match{background:#b32d20}.ph-pre_match_24h{background:#7d5110}.ph-post_match_24h{background:#28643f}
+.phase .q{color:inherit}.ph-conf{padding:1px 8px;border-radius:999px;background:#5b3a8c;color:#fff}
+.carte,.fiche,.kpi{background:var(--carte);border-radius:18px;box-shadow:var(--ombre)}.carte{padding:22px;min-width:0}
+.carte h3{font-size:15px;margin:18px 0 6px}
+.raccourcis{display:flex;flex-wrap:wrap;gap:8px;margin:0}.raccourcis a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre);font-size:14px;font-weight:600;text-decoration:none}
+.q{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:0;
+text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}.q::after{content:"";position:absolute;inset:-11px}
+summary,.alerte a,.lire{min-height:40px}
 .alertes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.alerte{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 14px;border-radius:10px;background:var(--fond);border-inline-start:5px solid var(--c)}
+.alerte{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,var(--fond))}
 .alerte[hidden]{display:none}.alerte p{margin:3px 0 0;color:var(--doux);font-size:14px}.alerte .action{color:var(--texte)}
-.alerte a{display:inline-block;margin-top:4px;font-weight:600;font-size:14px}
+.alerte a{display:inline-flex;align-items:center;font-weight:600;font-size:14px}
 .niveau{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--c)}
 .n-panne{--c:var(--rouge)}.n-important{--c:var(--ambre)}.n-surveiller{--c:var(--jaune)}.n-decision{--c:var(--bleu)}
 .calme{margin:10px 0 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--vert) 12%,transparent);font-size:15px}
-.indispo{margin-top:12px;font-size:14px;color:var(--doux)}.indispo summary{cursor:pointer}.indispo ul{margin:6px 0 0;padding-inline-start:20px}
+.indispo{margin-top:12px;font-size:14px;color:var(--doux)}.indispo summary{cursor:pointer;padding:9px 0}.indispo ul{margin:6px 0 0;padding-inline-start:20px}
 .match-agenda{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px}
 .etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.etapes h3{margin:4px 0 8px;font-size:14px;color:var(--doux)}
 .etapes ul,.agenda{list-style:none;margin:0;padding:0}.etapes li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--bord)}
@@ -1711,25 +1755,20 @@ text-decoration:none;color:var(--bleu);vertical-align:middle;line-height:1}
 .etapes small.action{color:var(--texte);margin-top:2px}.etapes a.bouton{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:8px;
 background:var(--bleu);color:#fff;font-size:13px;font-weight:600;text-decoration:none}.etapes a.bouton:hover{filter:brightness(1.1)}
 @media (max-width:900px){.match-agenda,.etapes{grid-template-columns:minmax(0,1fr)}}
-details.replie{margin:0;min-width:0}details.replie>:not(summary){margin:0 0 20px}details.replie>:not(summary):last-child{margin-bottom:0}
-details.replie>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:10px 4px}
+details.replie{margin:0;min-width:0}details.replie>:not(summary){margin:0 0 22px}details.replie>:not(summary):last-child{margin-bottom:0}
+details.replie>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:12px 4px}
 details.replie>summary::-webkit-details-marker{display:none}details.replie>summary::before{content:"▸ ";color:var(--doux)}
 details.replie[open]>summary::before{content:"▾ "}details.replie>summary small{font-weight:400;color:var(--doux);font-size:13px}
 @media (min-width:641px){details.replie>summary{display:none}}
-@media (max-width:640px){main{padding-left:12px!important;padding-right:12px!important}.carte{padding:12px}
-.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px!important}.kpi strong{font-size:20px!important}
-.kpi .delta{font-size:11px}.note-kpi{display:none}.haut h1{font-size:20px}.liens-haut{font-size:13px}
-.etapes li{padding:4px 0}.etapes li small{font-size:12px}details.replie{border-top:1px solid var(--bord)}main{gap:12px}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
-.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}.kpi-nom{color:var(--doux);font-size:13px}
-.kpi strong{font-size:26px;line-height:1.2;overflow-wrap:anywhere}.delta{font-size:12px;color:var(--doux)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px}
+.kpi{padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}.kpi-nom{color:var(--doux);font-size:14px;font-weight:600}
+.kpi strong{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi strong.muet{font-size:18px;letter-spacing:0;color:var(--doux)}.delta{font-size:12px;color:var(--doux)}
 .repere{align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
 .r-normal{color:var(--vert);background:color-mix(in srgb,var(--vert) 14%,transparent)}
 .r-surveiller{color:var(--ambre);background:color-mix(in srgb,var(--ambre) 16%,transparent)}
-.note-kpi{margin:-8px 0 0;color:var(--doux);font-size:13px}
+.note-kpi{margin:-10px 0 0;color:var(--doux);font-size:13px}
 .point{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--gris));flex:none}
 .e-ok{--c:var(--vert)}.e-attente{--c:var(--ambre)}.e-bloque{--c:var(--rouge)}.e-repos{--c:var(--gris)}.e-demande{--c:var(--ciel)}
-.etat-global.e-ok{--c:#4ade80}.etat-global.e-attente{--c:#fbbf24}.etat-global.e-bloque{--c:#f87171}
 .e-ok .point,.e-bloque .point{box-shadow:0 0 0 0 var(--c);animation:pouls 2s infinite}
 @keyframes pouls{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.point{animation:none!important}html{scroll-behavior:auto}}
@@ -1739,11 +1778,11 @@ details.replie[open]>summary::before{content:"▾ "}details.replie>summary small
 .branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;margin-top:28px;position:relative}
 .branches::before{content:"";position:absolute;top:-14px;left:16.66%;right:16.66%;border-top:2px solid var(--bord)}
 .organi>.chef{position:relative}.organi>.chef::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:2px solid var(--bord)}
-.branche{position:relative;border:1px dashed var(--bord);border-radius:12px;padding:12px}
+.branche{position:relative;border:1px solid var(--bord);border-radius:14px;padding:12px}
 .branche::before{content:"";position:absolute;left:50%;top:-15px;height:14px;border-left:2px solid var(--bord)}
 .equipe-titre{text-align:center;margin-bottom:10px}.equipe-titre small{display:block;margin:0}
 .noeuds{display:grid;gap:6px}
-.noeud{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:var(--fond);color:inherit;text-decoration:none;
+.noeud{display:flex;align-items:center;gap:8px;min-height:40px;padding:7px 10px;border-radius:10px;background:var(--fond);color:inherit;text-decoration:none;
 border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.noeud:focus-visible{transform:translateX(3px)}
 .noeud span:nth-child(2){flex:1}.em{font-size:18px;width:24px;text-align:center}
 .legende{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--doux);font-size:13px;margin:14px 0 0}
@@ -1760,7 +1799,7 @@ border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.n
 .pile{flex:1;display:flex;align-items:flex-end;gap:1px}.pile i{flex:1;min-height:0;border-radius:2px 2px 0 0}
 .pile i.futur{height:100%;background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--bord) 3px 4px);opacity:.5}
 .col small{height:16px;margin-bottom:-18px;font-size:10px;color:var(--doux);white-space:nowrap;overflow:visible}
-.graphes details{margin-top:26px;font-size:13px}.graphes summary{cursor:pointer;color:var(--bleu)}
+.graphes details{margin-top:26px;font-size:13px}.graphes summary,.carte>details>summary{cursor:pointer;color:var(--bleu);padding:9px 0}
 .defile{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:13px;margin-top:8px;width:100%}
 th,td{padding:5px 8px;border-bottom:1px solid var(--bord);text-align:start;vertical-align:top}thead th{color:var(--doux);font-weight:600}
 td.a-relire{color:var(--ambre);font-weight:600}
@@ -1770,7 +1809,7 @@ td.a-relire{color:var(--ambre);font-weight:600}
 .barres i{height:14px;width:var(--p);min-width:2px;background:var(--bleu);border-radius:4px}.barres b{text-align:end}
 .titre-daily{font-size:20px;margin-top:8px}
 .equipe h2{margin-bottom:10px}.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
-.fiche{padding:14px 16px;border-top:4px solid var(--c);scroll-margin-top:16px}.fiche:target{outline:2px solid var(--or)}
+.fiche{padding:18px 20px}.fiche:target{outline:2px solid var(--or)}
 .fiche header{display:flex;gap:10px;align-items:flex-start}.fiche header div{flex:1}.fiche h3{font-size:16px}
 .fiche header p{margin:2px 0 0;color:var(--doux);font-size:13px}
 .pastille{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
@@ -1778,37 +1817,64 @@ dl{margin:12px 0 0;display:grid;gap:8px}.rang{display:grid;grid-template-columns
 .blocages{margin-top:10px;padding-top:10px;border-top:1px solid var(--bord);display:grid;grid-template-columns:120px 1fr;gap:8px}
 .blocages span{color:var(--doux);font-size:13px}.blocages ul{margin:0;padding:0;list-style:none}.blocages li{color:var(--c)}
 .blocages li.rien{color:var(--doux)}.marche{margin:10px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--fond)}
-.lire{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
-.a-faire{border:2px solid var(--ambre)}.a-faire h3 small{color:var(--doux);font-weight:400}
+.lire{display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+.a-faire h3 small{color:var(--doux);font-weight:400}
 .revues{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
-.revue{padding:12px 14px;border-radius:9px;background:var(--fond);border-inline-start:3px solid var(--ambre)}.revue>span{color:var(--doux)}
+.revue{padding:12px 14px;border-radius:9px;background:var(--fond);}.revue>span{color:var(--doux)}
 .etapes{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px;font-size:14px}
-.bouton{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:9px;background:#2f62c9;color:#fff;text-decoration:none;font-weight:600}
+.bouton{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:8px 16px;border-radius:10px;background:#2456c4;color:#fff;text-decoration:none;font-weight:600}
 .aide{color:var(--doux);font-size:14px;margin:6px 0 12px}
 .faits{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow-y:auto}
 .faits label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;background:var(--fond);cursor:pointer}
 .faits input{margin-top:4px;width:18px;height:18px;accent-color:var(--vert);flex:none}
 .faits label:has(input:not(:checked)) span{opacity:.5;text-decoration:line-through}
 .boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.boutons button{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer}
+.boutons button{font:inherit;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer}
 .boutons .principal{background:#15803d;border-color:#15803d;color:#fff;font-weight:600;margin-inline-start:auto}
 .glossaire{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}
-.apercu-pena{margin-top:12px}.apercu-pena summary{cursor:pointer;font-weight:600;font-size:14px}
+.apercu-pena{margin-top:12px}.apercu-pena summary{font-weight:600;font-size:14px}
 .apercu{white-space:pre-line;margin:8px 0 0;padding:10px 12px;border-radius:9px;background:var(--fond);font-size:14px;overflow-wrap:anywhere}
 .glossaire div{padding:10px 12px;border-radius:9px;background:var(--fond);scroll-margin-top:16px}.glossaire div:target{outline:2px solid var(--or)}
 .glossaire dt{color:var(--texte);font-weight:700;font-size:14px}.glossaire dd{font-size:14px;color:var(--doux)}
-footer{text-align:center;color:var(--doux);font-size:13px;padding:0 16px 30px}
+footer{text-align:center;color:var(--doux);font-size:13px;padding:0 16px 30px;max-width:1200px;margin:0 auto}
 @media (max-width:800px){.branches,.graphes{grid-template-columns:minmax(0,1fr)}.branches::before,.branche::before{display:none}
-.rang,.blocages,.alerte{grid-template-columns:1fr;gap:2px}.haut h1{font-size:22px}}
+.rang,.blocages,.alerte{grid-template-columns:1fr;gap:2px}}
 @media (max-width:640px){#bloques table,#bloques tbody,#bloques tr,#bloques td{display:block}#bloques thead{display:none}
-#bloques tr{padding:8px 0;border-bottom:1px solid var(--bord)}#bloques td{border:0;padding:2px 0}}
+#bloques tr{padding:8px 0;border-bottom:1px solid var(--bord)}#bloques td{border:0;padding:2px 0}
+html{scroll-padding-top:16px}.haut{position:static}.haut-in{padding:8px 16px}main{padding:16px 12px 24px}.zone{gap:16px}.carte{padding:18px 16px}
+.nav{position:fixed;z-index:20;inset:auto 0 0;gap:0;background:var(--nuit);border-top:1px solid #2a3a6b;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+.nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:12px}
+.nav a[aria-current],.nav a[aria-current]:hover{color:var(--dore);background:rgba(255,255,255,.08)}.nav .badge{position:absolute;top:3px;left:calc(50% + 8px)}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.humeur{font-size:22px}.note-kpi{font-size:12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:14px}.kpi strong{font-size:30px}.kpi .delta{font-size:12px}
+details.replie{border-top:1px solid var(--bord)}}
+"""
+
+# avant l'affichage : thème choisi et zone ouverte, pour qu'aucune autre n'apparaisse un instant ; sans script, data-zone manque et tout reste visible
+JS_TETE = """
+function memo(ou,cle,v){try{return v===undefined?window[ou].getItem(cle):window[ou].setItem(cle,v)}catch{return null}}
+const H=document.documentElement,theme=memo('localStorage','regie-theme');if(theme)H.dataset.theme=theme;
+// page rechargée (toute seule ou à la main) : on rend la zone, la position, les volets et les cases comme ils étaient
+const avant=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'?JSON.parse(memo('sessionStorage','regie')||'null'):null;
+H.dataset.zone=avant?avant.zone:({'#chiffres':'chiffres','#systeme':'systeme'})[location.hash]||'maintenant';
 """
 
 JS = """
-if(matchMedia('(max-width:640px)').matches){document.querySelectorAll('details.replie').forEach(d=>d.removeAttribute('open'));}
-function deplier(){const c=location.hash&&document.getElementById(location.hash.slice(1));
-if(c){const d=c.closest('details.replie');if(d&&!d.open){d.open=true;c.scrollIntoView();}}}
-addEventListener('hashchange',deplier);deplier();
+const petit=matchMedia('(max-width:640px)').matches,tous=(s,r=document)=>[...r.querySelectorAll(s)];
+if(petit)tous('details.replie').forEach(d=>d.removeAttribute('open'));
+function zone(z){H.dataset.zone=z;tous('.nav a').forEach(a=>a.hash==='#'+z?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));}
+function ouvrir(){const c=location.hash&&document.getElementById(location.hash.slice(1)),z=c&&c.closest('.zone');if(!z)return;
+zone(z.id);if(c===z)return scrollTo({top:0,behavior:'instant'});
+for(let d=c.closest('details');d;d=d.parentElement.closest('details'))d.open=true;c.scrollIntoView();}
+addEventListener('hashchange',ouvrir);zone(H.dataset.zone);
+if(avant){tous('details[id]').forEach(d=>d.open=avant.ouverts.includes(d.id)||(!petit&&d.matches('.replie')));
+tous('input[name=fait]').forEach(c=>c.checked=!avant.faux.includes(c.value));
+scrollTo({top:avant.y,behavior:'instant'});}else ouvrir();
+addEventListener('pagehide',()=>memo('sessionStorage','regie',JSON.stringify({zone:H.dataset.zone,y:scrollY,
+ouverts:tous('details[id][open]').map(d=>d.id),faux:tous('input[name=fait]:not(:checked)').map(c=>c.value)})));
+setInterval(()=>{if(!document.hidden&&navigator.onLine)location.reload();},300000);
+document.getElementById('theme').onclick=()=>{const t=H.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+H.dataset.theme=t==='dark'?'light':'dark';memo('localStorage','regie-theme',H.dataset.theme);};
 function age(){const now=Date.now();
 document.querySelectorAll('[data-age]').forEach(s=>{const v=s.dataset.age;if(!v)return;
 const m=Math.round((now-new Date(v.endsWith('Z')?v:v+'Z'))/60000);
@@ -1816,7 +1882,8 @@ s.textContent=m<1?"(à l'instant)":m<60?`(il y a ${m} min)`:`(il y a ${Math.floo
 const b=document.getElementById('bandeau');
 if((now-new Date(b.dataset.genere))/60000>30){b.className='etat-global e-bloque';
 document.getElementById('humeur').textContent="Données périmées : le pipeline s'est peut-être arrêté";
-document.getElementById('alerte-perimee').hidden=false;const c=document.getElementById('calme');if(c)c.hidden=true;}}
+document.getElementById('alerte-perimee').hidden=false;const c=document.getElementById('calme');if(c)c.hidden=true;
+const p=document.getElementById('badge');p.hidden=false;p.classList.add('b-panne');p.firstChild.textContent=+p.dataset.n+1;}}
 age();setInterval(age,30000);
 // retour sur un onglet resté ouvert (mobile surtout) : page de plus de 10 min rechargée plutôt qu'affichée « périmée »
 addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-new Date(document.getElementById('bandeau').dataset.genere))/60000>10)location.reload();});
