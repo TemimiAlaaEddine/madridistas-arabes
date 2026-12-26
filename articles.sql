@@ -626,7 +626,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T14','sonnet',4,57261,8082);
 INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',2,23426,1050);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',8,99765,4057);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
-INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',3,42231,2620);
+INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',4,55138,2743);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -729,7 +729,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',17,34,170006,206093,57630,1.41774060000000035e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',15,60,129147,47150,8566,0.01501047);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',31,62,275998,94870,5728,4.64483799999999891e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',32,64,285176,98597,5851,4.81543599999999905e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',14,28,32202,63239,1448,0.2707122);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23743,6 +23743,7 @@ INSERT INTO "decisions" VALUES(3237,'2026-12-26T15:50:47','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3238,'2026-12-26T15:56:01','WEEK_MODE','https://www.lagalerna.com/la-camiseta/','La Galerna','La camiseta','opinion',0,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'nostalgie madridista','10100',0,0);
 INSERT INTO "decisions" VALUES(3239,'2026-12-26T16:00:53','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-ha-provocado-57-mas-penaltis-vinicius-dos-coinciden-en-madrid_348591_102.html','Defensa Central','Mbappé ha provocado un 57% más de penaltis que Vinicius desde que los dos coinciden en el Madrid','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de mbappé','11111',0,0);
 INSERT INTO "decisions" VALUES(3240,'2026-12-26T16:00:53','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-pretende-incluir-clausula-2-millones-por-balon-oro-en-nuevo-contrato-nico-paz-si-termina-volviendo_348586_102.html','Defensa Central','El Madrid pretende incluir una cláusula de 2 millones por el Balón de Oro en el nuevo contrato de Nico Paz si termina volviendo','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3241,'2026-12-26T16:10:46','WEEK_MODE','https://trivela.com.br/inglaterra/arsenal-outros-alvos-janela-vinicius-junior-nusa/','Trivela','Além de Vinícius Junior e Nusa: Arsenal tem outro alvo na janela de transferências',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63810,6 +63811,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T15:56:01',0.01,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T16:00:50',0.01,1798315200,0.0,1798898400,1.7075800000000002e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T16:00:53',0.01,1798315200,0.0,1798898400,0.0183588);
 INSERT INTO "quota_claude" VALUES('2026-12-26T16:01:09',0.01,1798315200,0.0,1798898400,0.0589833);
+INSERT INTO "quota_claude" VALUES('2026-12-26T16:10:46',0.01,1798315200,0.0,1798898400,0.0170598);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69438,4 +69440,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vota-e
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/la-camiseta/','La camiseta','2026-12-26T15:56:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-ha-provocado-57-mas-penaltis-vinicius-dos-coinciden-en-madrid_348591_102.html','Mbappé ha provocado un 57% más de penaltis que Vinicius desde que los dos coinciden en el Madrid','2026-12-26T16:00:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-pretende-incluir-clausula-2-millones-por-balon-oro-en-nuevo-contrato-nico-paz-si-termina-volviendo_348586_102.html','El Madrid pretende incluir una cláusula de 2 millones por el Balón de Oro en el nuevo contrato de Nico Paz si termina volviendo','2026-12-26T16:01:09');
+INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/arsenal-outros-alvos-janela-vinicius-junior-nusa/','Além de Vinícius Junior e Nusa: Arsenal tem outro alvo na janela de transferências','2026-12-26T16:10:46');
 COMMIT;
