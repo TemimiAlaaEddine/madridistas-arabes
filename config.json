@@ -33,11 +33,38 @@
       "pays": "es"
     },
     {
+      "nom": "Fabrizio Romano",
+      "depuis": "2026-12-26",
+      "url": "https://t.me/s/fabrizioromanotg",
+      "pays": "it",
+      "auteur": "Fabrizio Romano",
+      "telegram": true,
+      "exclure_titre": "New YouTube Video|:\\s*[\"“«]",
+      "veille": true
+    },
+    {
+      "nom": "The Athletic - Mario Cortegana",
+      "depuis": "2026-12-26",
+      "url": "https://www.nytimes.com/athletic/rss/author/mario-cortegana/",
+      "pays": "us",
+      "auteur": "Mario Cortegana",
+      "veille": true
+    },
+    {
+      "nom": "The Athletic - David Ornstein",
+      "depuis": "2026-12-26",
+      "url": "https://www.nytimes.com/athletic/rss/author/david-ornstein/",
+      "pays": "us",
+      "auteur": "David Ornstein",
+      "veille": true
+    },
+    {
       "nom": "Marca - Radio",
       "depuis": "2026-12-26",
       "url": "https://e00-marca.uecdn.es/rss/radio.xml",
       "pays": "es",
-      "exclure_titre": "."
+      "exclure_titre": ".",
+      "veille": true
     },
     {
       "nom": "AS - Futbol",

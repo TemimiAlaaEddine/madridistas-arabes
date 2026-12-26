@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import notes
 import threads
 from calendrier import LIVE, match_en_cours, phase, suivre_match
-from commun import (BASE, CONFIG, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
+from commun import (BASE, CONFIG, JOURNALISTES, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
                     lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
@@ -299,7 +299,7 @@ def construire_prompt(items, deja=(), noms=None):
         ar = lambda n: f" (en arabe : {noms[slug(n)]})" if n and noms and slug(n) in noms else ""  # noqa: E731
         blocs.append(f"[{i}] Journal : {journal(it)}{ar(journal(it))}\nAuteur : {it['auteur'] or 'inconnu'}{ar(it['auteur'])}\n"
                      + (f"Type : {it['type']}{' légère' if it['type'] == 'info' and (it.get('_tri') or {}).get('leger') is True else ''}\n" if it.get("type") else "") + f"Mode : {mode}\n"
-                     + (f"Journaliste : {it['_tri']['journaliste']}\n" if it.get("type") == "info" and niveau_journaliste(it.get("_tri") or {}) else "")
+                     + (f"Journaliste : {it['_tri']['journaliste']}\n" if it.get("type") == "info" and niveau_journaliste(it.get("_tri") or {}) and it["_tri"]["journaliste"] != journal(it) else "")
                      + (f"Groupe : {it['groupe']}\n" if it.get("groupe") else "")
                      + (f"Adversaire : {it['adversaire']}\n" if it.get("adversaire") else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
@@ -358,7 +358,7 @@ Pour une info, ajoute "score" de 0 à 10, en te servant de toute l'échelle : sa
 Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
 Pour une info, ajoute "tirage" : true si elle donne le résultat d'un tirage au sort qui désigne l'adversaire du Real Madrid, même sans le mot « sorteo » (ex. « El Europa, rival del Real Madrid en octavos »), sinon false.
 Pour une info, ajoute "etape", un numéro : 0 pronostic (quelqu'un prédit ou parie, sans rien révéler), 1 intérêt (un club suit un joueur, se renseigne ou prend un simple contact, un joueur connaît cet intérêt), 2 négociation (offre faite, discussions engagées sur un transfert ou un contrat), 3 accord (accord trouvé entre les parties, décision prise) ou 4 fait (tout le reste).
-Pour une info, ajoute "journaliste" : le nom, copié de cette liste, de celui qui a révélé l'information, même si un autre média le cite ou ne donne que son nom de famille ; null s'il n'est pas nommé, n'est pas dans la liste ou ne fait que commenter. Et "domaine" : true si l'information entre dans le domaine indiqué.
+Pour une info, ajoute "journaliste" : le nom, copié de cette liste, de celui qui a révélé l'information, même si un autre média le cite ou ne donne que son nom de famille (« article de » l'un d'eux : c'est lui, sauf s'il relaie les propos publics d'un autre) ; null s'il n'est pas nommé, n'est pas dans la liste ou ne fait que commenter. Et "domaine" : true si l'information entre dans le domaine indiqué.
 LISTE_JOURNALISTES
 Pour une info, ajoute "bascule" : true si elle fait bouger un dossier majeur du Real Madrid (avenir d'un joueur de l'équipe première ou de l'entraîneur, arrivée d'un joueur majeur, saison d'un joueur ou de l'équipe, direction du club) : après l'avoir lue, un supporter ne voit plus ce dossier comme ce matin. Une porte qui se ferme compte autant qu'une porte qui s'ouvre (départ annoncé ou abandonné, prolongation signée, blessure qui écarte un joueur plusieurs semaines, adversaire tiré au sort), une offre ou une négociation qui s'ouvre, avance ou échoue compte autant qu'un accord, et la décision que l'intéressé annonce lui-même en public compte aussi. False si le dossier n'a pas bougé : intérêt ou simple contact, position déjà connue, commentaire, réaction d'un tiers, coulisses, ce qui était attendu (composition, liste, résultat, retour prévu) et ce que « DÉJÀ PUBLIÉ » donne déjà. Juge l'enjeu, pas la fiabilité de la source ni le conditionnel : ils sont jugés à part. En cas de doute, false.
 Pour une info, ajoute "leger" : true si son sujet est la vie hors du terrain d'un joueur ou d'un membre du staff actuel du Real Madrid (couple, famille, amis, vacances, voyage, sortie, photo de paparazzi, mode, voiture, publicité, réseaux sociaux) ou une scène drôle ou touchante autour de l'équipe, même si c'est un proche ou un magazine qui la publie. False si l'article parle surtout de jeu, de contrat, de blessure ou d'une polémique sportive (ex. un joueur contesté qui part « huyendo de la polémica »), ou d'une affaire de justice.
@@ -515,7 +515,7 @@ ENTRAINEUR = CONFIG.get("entraineur", "mourinho")
 def trier(items, deja=(), sujets=(), veille=""):
     """Tri sur titre + chapeau par un modèle léger : seuls les gardés seront lus en entier et rédigés.
     veille : fin de la consigne (consigne_veille). Retourne (gardés, avec it["type"] = opinion|conference|info ; écartés), ou None si la réponse est illisible."""
-    blocs = [f"[{i}] {journal(it)}{' (rubrique opinion)' if it.get('opinion') else ''} : {it['titre']}\n{it['resume'][:300]}"
+    blocs = [f"[{i}] {journal(it)}{' (rubrique opinion)' if it.get('opinion') else ''}{f", article de {it['auteur']}" if it.get('auteur') in JOURNALISTES else ''} : {it['titre']}\n{it['resume'][:300]}"
              for i, it in enumerate(items, 1)]
     try:
         reponse, _ = appeler_json(DONNEES_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",

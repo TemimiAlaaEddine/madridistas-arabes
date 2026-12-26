@@ -164,6 +164,34 @@ _dc = next(f for f in commun.CONFIG["flux"] if f["nom"] == "Defensa Central")
 assert commun.garde(_dc, "Di Marzio, periodista italiano, anuncia una reunión", "Real Madrid", "", ["real madrid"])
 assert not commun.garde(_dc, "Fulano, periodista: \"Vinicius debe salir\"", "Real Madrid", "", ["real madrid"])
 assert s.rang({"etape": 0}) == 0 and s.rang({"etape": "negociacion"}) == s.rang({"etape": 9}) == s.rang({}) == 4
+# collecte par journaliste : recherche Bing News à tour de rôle, canal Telegram de Romano, auteur du flux dit au tri
+from types import SimpleNamespace
+_v = commun.feedparser.parse, commun.lire_page, commun.time.time
+try:
+    _noms = []
+    for _k in range(5):
+        commun.time.time = lambda: _k * 300 + 7
+        _noms += [f["nom"].removeprefix("Recherche - ") for f in commun.flux_journalistes()]
+    assert sorted(_noms) == sorted(commun.JOURNALISTES), "chacun une fois en cinq passages"
+    commun.feedparser.parse = lambda u: SimpleNamespace(entries=[
+        {"title": "Matteo Moretto: Olise", "link": "http://www.bing.com/news/apiclick.aspx?url=https%3a%2f%2fwww.dazn.com%2fa&c=1", "news_source": "DAZN", "published_parsed": (2026, 12, 26, 13, 5, 0, 5, 360, 0)},
+        {"title": "Romano: x", "link": "http://www.bing.com/news/apiclick.aspx?url=https%3a%2f%2fwww.fichajes.net%2fb", "published_parsed": None}])
+    _r = commun.lire_recherche("u")
+    assert [(e["link"], e["source"]["title"], e["published_parsed"][:5]) for e in _r] == [("https://www.dazn.com/a", "DAZN", (2026, 12, 26, 21, 5))], _r
+    commun.lire_page = lambda u: ('<div data-post="Romano/7"><div class="tgme_widget_message_text js" dir="auto">🚨 <b>Real Madrid</b> bid <a>https://t.co/x</a><br/>— Fabrizio Romano (<a>@FabrizioRomano</a>) Dec 25, 2026</div>'
+                                  '<time datetime="2026-12-26T08:03:00+00:00" class="time">08:03</time></div><div data-post="Romano/8">photo seule</div>')
+    _tg = commun.lire_telegram("u")
+    assert [(e["link"], commun.nettoyer(e["title"])) for e in _tg] == [("https://t.me/Romano/7", "🚨 Real Madrid bid")]
+    _ft = next(f for f in commun.CONFIG["flux"] if f.get("telegram"))
+    assert commun.garde(_ft, "Real Madrid bid", "", "", ["real madrid"]) and not commun.garde(_ft, "Dumfries: “Real Madrid called”", "", "", ["real madrid"])
+finally:
+    commun.feedparser.parse, commun.lire_page, commun.time.time = _v
+_vus = []
+_vc, g.appeler_claude = g.appeler_claude, lambda p, *a: (_vus.append(p), "[]")[1]
+g.trier([{"titre": "T", "resume": "", "source": "The Athletic - Mario Cortegana", "auteur": "Mario Cortegana", "lien": "x"}])
+g.appeler_claude = _vc
+assert "The Athletic, article de Mario Cortegana :" in _vus[0]
+assert "Journaliste :" not in g.construire_prompt([{"source": "Fabrizio Romano", "auteur": "Fabrizio Romano", "titre": "T", "texte": "x", "type": "info", "_tri": _j("Fabrizio Romano", "accord")}])
 print("OK journalistes")
 # « 📸 خارج الملعب » (22 déc.) : seule dès son arrivée si l'intérêt est de 2 ou plus, avec photo, jamais le jour d'un match
 s.noter(_con, [_b("jet", leger=True, interet=3), _b("les deux", leger=True, bascule=True), _b("fade", leger=True, interet=1)], [], cal.SEMAINE)

@@ -300,10 +300,52 @@ def lire_page_secours(url, une_fois=False, si_quota=False):
             con.close()
 
 
+JOURNALISTES = {nom: int(n) for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom in noms}  # {nom: niveau}
+# shortcut: reconnus au nom de famille (« Di Marzio, periodista… ») ; un homonyme passe aussi, le tri le juge
+CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom in JOURNALISTES) or r"(?!)")
+
+
+def flux_journalistes():
+    """Une recherche Bing News par journaliste de config.json : l'inscrire dans la liste suffit à le suivre, où qu'il s'exprime
+    (Moretto chez DAZN, sans flux, 26 déc.). Seuls les titres qui le nomment entrent (garde) ; les flux directs passent avant.
+    Un cinquième de la liste par tranche de 5 min, un passage : dix recherches à la fois revenaient en partie vides."""
+    tour = int(time.time() // 300) % 5
+    return [{"nom": f"Recherche - {nom}", "recherche": True, "exclure_titre": ".", "url": "https://www.bing.com/news/search?" + urllib.parse.urlencode(
+        {"q": f'"{nom}" "Real Madrid"', "format": "rss", "qft": 'sortbydate="1"', "mkt": "es-ES", "setlang": "es"})} for nom in list(JOURNALISTES)[tour::5]]
+
+
+def lire_recherche(url):
+    """Résultats de Bing News -> entrées au format de feedparser, avec l'adresse et le nom du média, sans les sites peu fiables."""
+    entrees = []
+    for e in feedparser.parse(url).entries:
+        lien = urllib.parse.parse_qs(urllib.parse.urlsplit(e.get("link", "")).query).get("url", [e.get("link", "")])[0]
+        hote = (urllib.parse.urlsplit(lien).hostname or "").removeprefix("www.")
+        if not any(hote.startswith(nom.lower()) for nom in CONFIG.get("journalistes", {}).get("peu_fiables", [])):
+            date = e.get("published_parsed")
+            # shortcut: dite GMT, en fait heure de Seattle (8 h d'écart mesurées sur DAZN, 26 déc.) ; 1 h de trop l'été, à revoir si l'heure compte
+            entrees.append({**e, "link": lien, "source": {"title": e.get("news_source") or hote}, "published_parsed": date and (datetime(*date[:6]) + timedelta(hours=8)).utctimetuple()})
+    return entrees
+
+
+def lire_telegram(url):
+    """Page publique d'un canal Telegram -> entrées au format de feedparser : le message est tout le texte,
+    sans les liens t.co ni la signature d'un tweet recopié (« — Fabrizio Romano (@…) Dec 25, 2026 »)."""
+    entrees = []
+    for bloc in lire_page(url).split('data-post="')[1:]:
+        texte = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', bloc, re.S)
+        date = re.search(r'<time[^>]*datetime="([^"]+)"[^>]*class="time"', bloc)
+        if texte and date:
+            message = re.sub(r"\s*— [^—]*\(\s*@.*$|https://t\.co/\S+", "", nettoyer(texte[1], 20000)).strip()
+            entrees.append({"title": message, "summary": message, "link": "https://t.me/" + bloc.split('"', 1)[0],
+                            "published_parsed": datetime.fromisoformat(date[1]).utctimetuple()})
+    return entrees
+
+
 def lire_flux(flux):
     """Entrées d'un flux (RSS, sitemap ou API WordPress), ou l'erreur rencontrée."""
     try:
         entrees = (lire_sitemap(flux["url"]) if flux.get("sitemap") else lire_wordpress(flux["url"]) if flux.get("wordpress")
+                   else lire_recherche(flux["url"]) if flux.get("recherche") else lire_telegram(flux["url"]) if flux.get("telegram")
                    else feedparser.parse(flux["url"]).entries)
     except Exception as err:  # noqa: BLE001 - un flux en panne ne bloque pas les autres
         entrees = err
@@ -315,11 +357,6 @@ def lire_flux(flux):
         except Exception as err:  # noqa: BLE001
             print(f"  ! {flux['nom']} : pages illisibles ({err}), sitemap seul")
     return entrees
-
-
-JOURNALISTES = {nom: int(n) for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom in noms}  # {nom: niveau}
-# shortcut: reconnus au nom de famille (« Di Marzio, periodista… ») ; un homonyme passe aussi, le tri le juge
-CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom in JOURNALISTES) or r"(?!)")
 
 
 def garde(flux, titre, resume, lien, mots):
@@ -337,11 +374,11 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
     mots = [m.lower() for m in CONFIG["mots_cles"]]
     age_max = age_max_heures * 3600
     con = db(chemin)
-    trouves = []
+    trouves, tous = [], CONFIG["flux"] + flux_journalistes()
     socket.setdefaulttimeout(30)  # feedparser n'a pas de délai : un flux muet bloquait tout le passage
     with ThreadPoolExecutor(8) as ex:  # flux lus en même temps, traités ensuite dans l'ordre de config.json
-        lus = list(ex.map(lire_flux, CONFIG["flux"]))
-    for flux, entrees in zip(CONFIG["flux"], lus):
+        lus = list(ex.map(lire_flux, tous))
+    for flux, entrees in zip(tous, lus):
         if isinstance(entrees, Exception):
             print(f"  ! {flux['nom']} : erreur ({entrees})")
             continue
@@ -372,7 +409,7 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
                 if parue and time.time() - calendar.timegm(parue) > age_max:
                     continue
             source = (e.get("source") or {}).get("title") or flux["nom"]
-            auteur = nettoyer(e.get("author", ""), 80)
+            auteur = nettoyer(e.get("author", ""), 80) or flux.get("auteur", "")
             contenu = (e.get("content") or [{}])[0].get("value", "")
             texte_flux = nettoyer(max(e.get("summary", ""), contenu, key=len), 20000)
             # image du flux : repli quand la page de l'article refuse d'être lue (AS, HLN...)
@@ -380,7 +417,7 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
                      or next((l.get("href") for l in e.get("links", []) if str(l.get("type", "")).startswith("image")), "") or "")
             trouves.append({"cle": cle, "titre": titre, "resume": resume, "source": source, "lien": lien, "auteur": auteur,
                             "texte_flux": texte_flux, "rubriques": [t.get("term") or "" for t in e.get("tags", [])], "image": image if image.startswith(("http://", "https://")) else "",
-                            "pays": flux.get("pays"), "autorise": flux.get("autorisation", False),
+                            "extrait": flux.get("telegram", False), "pays": flux.get("pays"), "autorise": flux.get("autorisation", False),
                             "opinion": flux.get("opinion", False), "officiel": flux.get("officiel", False),
                             "publie": datetime.fromtimestamp(calendar.timegm(pub), timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") if pub else None})
             n += 1
