@@ -45,6 +45,7 @@ d, html = rendre([run(120)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"][0]["niveau"] == "panne" and "Aucun passage depuis 120 min" in d["alertes"][0]["quoi"], d["alertes"]
 assert 'class="etat-global e-bloque"' in html and "Panne en cours" in html
 assert "Rien à traiter" not in html
+assert f'class="badge b-panne" id="badge" data-n="{len(d["alertes"])}">' in html
 
 # 2. quota projeté à 90 %
 d, html = rendre([run(5)], (810, 1000, 900, True), SANTE_OK)
@@ -56,6 +57,7 @@ assert "Ça tourne · 1 point à regarder" in html and "r-surveiller" in html
 d, html = rendre([run(15), run(5)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"] == [], d["alertes"]
 assert "Rien à traiter" in html and 'class="etat-global e-ok"' in html and ">Tout tourne<" in html
+assert 'id="badge" data-n="0" hidden>' in html
 assert "un passage toutes les ~10 min" in html  # rythme mesuré, pas écrit à la main
 
 # 3 bis. « 📎 على هامش اليوم » pas parti cette nuit : alerte et agent au repos
@@ -326,6 +328,12 @@ assert s.tuile_quota_claude(sqlite3.connect(":memory:"), datetime(2026, 12, 12))
 # téléphone : sections secondaires repliables (dépliées sur ordinateur), lien d'aide qui déplie sa section
 assert html.count('<details class="replie"') == 5 and "details.replie" in s.JS
 assert "matchMedia('(max-width:640px)')" in s.JS
+# trois zones, badge des alertes ; toute ancre mène quelque part ; rechargement par script (position gardée), meta refresh sans script seulement
+assert re.findall('<section class="zone" id="([^"]+)">', html) == [z for z, *_ in s.ZONES] == ["maintenant", "chiffres", "systeme"]
+_ids = re.findall(r' id="([^"]+)"', html)
+assert len(_ids) == len(set(_ids)), [i for i in _ids if _ids.count(i) > 1]
+assert not (_perdues := set(re.findall(r'href="#([^"]+)"', html)) - set(_ids)), _perdues
+assert html.count("http-equiv") == 1 and '<noscript><meta http-equiv="refresh"' in html
 
 # 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
 assert s.type_tweet("🗞️ مقال مترجم | x") in s.OPINIONS and s.type_tweet("🗞️ مقالات مترجمة | x") in s.OPINIONS
@@ -548,3 +556,25 @@ finally:
     s.api = _api_vraie
 assert _erreur_gh is None and _sante_gh["numero"] == _bilan_gh["numero"] == 12 and len(_bilan_gh["tendance"]) == 2, (_erreur_gh, _bilan_gh)
 print("test_statut bilan : OK")
+
+# carte Match : compte à rebours seulement avant un match à heure fixée, temps en cours, raté gardé ouvert sur téléphone
+_m_h = [{"match": "Real Madrid vs Getafe", "debut": "2027-01-03T15:15:00", "heure_fixee": True}]
+_vide_bd = sqlite3.connect(":memory:")
+_carte_a = lambda utc, m=_m_h: s.carte_match(_vide_bd, utc, [], {}, {}, m)  # noqa: E731
+_c = _carte_a(datetime(2027, 1, 2, 12, 0))
+assert _c["temps"] == "avant" and _c["montreal"] == "10:15" and 'data-debut="2027-01-03T15:15:00Z"' in s.match_html(_c, []), _c
+assert "data-debut" not in (_h := s.match_html(_carte_a(datetime(2027, 1, 2, 12, 0), [{**_m_h[0], "heure_fixee": False}]), [])) and "heure pas encore fixée" in _h
+_c = _carte_a(datetime(2027, 1, 3, 16, 0))
+assert _c["temps"] == "pendant" and "data-debut" not in (_h := s.match_html(_c, [])) and re.search('id="t-pendant" open data-garder', _h), _h
+assert _carte_a(datetime(2027, 1, 3, 19, 0))["temps"] == "apres"
+# jauge : orange dès 80 % (même seuil que l'alerte), barre bornée à 100 % ; anneau de la Peña sur le Premium, jamais sur l'objectif
+assert "chaud" in s.jauge("mois", 60, 80) and "chaud" not in s.jauge("mois", 60, 79) and "--q:100%" in s.jauge("mois", 91, 113)
+assert 'aria-label="9 Premium sur 10"' in _html_pena and "/50" not in _html_pena and "J−25" in _html_pena, _html_pena
+assert s.pena_html(s.pena_regie(sqlite3.connect(":memory:"), _utc_pena, [], [], {}))  # compteur absent : la carte sort quand même
+print("test_statut héros, jauges : OK")
+# graphiques tactiles : valeur portée par chaque barre, donnée absente sans valeur ; écarts du bilan verts, rouges ou neutres
+_h = s.colonnes(["21/12", "28/12"], {"Vues": [None, 12345]}, 1, "r", "v", 2)
+assert 'class="s2" data-v="12345"' in _h and _h.count("data-v") == 1 and "futur" in _h and "12\u202f345" in _h, _h
+assert "r-hausse" in s.ecart("+12%") and "r-baisse" in s.ecart("-9%") and "r-evolution" in s.ecart("0%") and "r-evolution" in s.ecart("+0%") and s.ecart("") == ""
+assert "r-hausse" in _html_bilan and "r-baisse" in _html_bilan
+print("test_statut graphiques : OK")
