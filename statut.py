@@ -143,8 +143,11 @@ def bilan_regie(rapports):
     if not rapports:
         return None
     dernier = rapports[0]
+    par_jour = {}
+    for r in rapports:  # revue relancée le même jour (7 déc.) : seule la plus récente compte
+        par_jour.setdefault(r["created_at"][:10], r)
     tendance = []
-    for r in reversed(rapports[:4]):
+    for r in reversed(list(par_jour.values())[:4]):
         b = bilan_issue(r.get("body"))
         tendance.append((r["created_at"][8:10] + "/" + r["created_at"][5:7],
                          _vues_semaine(b["x"]), _vues_semaine(b["facebook"])))
@@ -170,7 +173,8 @@ def lire_github(depuis):
                     if not wf["path"].endswith(("mise_a_jour.yml", "revue_sources.yml"))}
         alertes = alertes_workflows(workflows, derniers)
         revues = revues_ouvertes(api("issues?state=open&per_page=50"))
-        rapports = [i for i in api("issues?state=all&per_page=30")
+        # dépôt public : seules les issues du workflow, jamais celle d'un inconnu au même titre ; 100 pour couvrir 4 lundis
+        rapports = [i for i in api("issues?state=all&creator=github-actions%5Bbot%5D&per_page=100")
                     if i["title"].startswith("Revue des sources") and "pull_request" not in i]
         if rapports:
             rapport = rapports[0]

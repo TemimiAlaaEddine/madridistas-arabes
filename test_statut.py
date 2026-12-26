@@ -526,4 +526,25 @@ assert _sans_x["x"]["lignes"] == [] and "premier essai" in s.bilan_html(_sans_x)
 assert s.bilan_regie([]) is None and s.bilan_html(None) == ""
 _vide = s.bilan_regie([_rapport(9, "2026-12-14T06:00:00Z", None)])
 assert "Donnée indisponible" in s.bilan_html(_vide), _vide
+# revue relancée le même jour : un seul point, le plus récent, et toujours 4 jours distincts
+_relance = s.bilan_regie([_rapport(n, f"2026-12-{j}T{h}:00:00Z", _corps_bilan.replace("12 345", str(n)))
+                          for n, j, h in ((6, 28, "06"), (5, 21, "06"), (4, 15, "06"), (3, "07", "22"), (2, "07", "18"), (1, "01", "06"))])
+assert [(t[0], t[2]) for t in _relance["tendance"]] == [("07/12", 3), ("15/12", 4), ("21/12", 5), ("28/12", 6)], _relance["tendance"]
+
+
+# lire_github ne demande que les issues du workflow : celle d'un inconnu au même titre n'atteint jamais la régie
+def _api_issues(chemin):
+    if not chemin.startswith("issues?state=all"):
+        return [] if chemin.startswith("issues") else {"workflow_runs": [], "workflows": []}
+    lot = [("inconnu", 99)] + [("github-actions%5Bbot%5D", n) for n in (12, 11)]
+    return [{**_rapport(n, f"2026-12-{n + 10}T06:00:00Z", _corps_bilan), "title": "Revue des sources du jour", "state": "open"}
+            for auteur, n in lot if "creator=" not in chemin or f"creator={auteur}&" in chemin]
+
+
+_api_vraie, s.api = s.api, _api_issues
+try:
+    *_, _sante_gh, _bilan_gh, _erreur_gh = s.lire_github(UTC)
+finally:
+    s.api = _api_vraie
+assert _erreur_gh is None and _sante_gh["numero"] == _bilan_gh["numero"] == 12 and len(_bilan_gh["tendance"]) == 2, (_erreur_gh, _bilan_gh)
 print("test_statut bilan : OK")
