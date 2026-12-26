@@ -627,8 +627,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',2,23426,1050);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',8,99765,4057);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',11,161369,6569);
-INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',8,125474,11723);
-INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',1,11732,346);
+INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',9,130712,11732);
+INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',2,23414,906);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -730,9 +730,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',21,42,225578,250310,71473,1.73861180000000015e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',16,64,136554,51471,8912,0.01612214);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',17,68,145423,54280,9472,0.01705303);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',40,80,358600,130171,7293,0.629634);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',17,34,40446,81883,1712,3.48764600000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',1,2,658,4578,9,0.0184718);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24410,6 +24411,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-26T11:45:33');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T14:01:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T14:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T17:01:56');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T17:45:46');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -62147,7 +62149,7 @@ INSERT INTO "posts" VALUES(2129,'🗞️ مقال مترجم | بورخا ديا
 
 في المقابل، فقد الفرنسي الكرة 21 مرة، مقابل 9 لفينيسيوس الذي بات يختار محاولاته بشكل أفضل بكثير.
 
-لكن المباريات تُكسب بالأهداف: 3 لفينيسيوس في الليغا مقابل 7 لأوليسيه في البوندسليغا. ومن هنا، في نظر دياث، يجب أن يبدأ تحسن البرازيلي إذا أراد ألا يخسر مكانه في مدريد نهائيًا.',NULL,'a_envoyer','2026-12-26T17:01:55',NULL,NULL);
+لكن المباريات تُكسب بالأهداف: 3 لفينيسيوس في الليغا مقابل 7 لأوليسيه في البوندسليغا. ومن هنا، في نظر دياث، يجب أن يبدأ تحسن البرازيلي إذا أراد ألا يخسر مكانه في مدريد نهائيًا.',NULL,'file','2026-12-26T17:01:55','12999744','2026-12-26T17:45:55');
 INSERT INTO "posts" VALUES(2130,'🗞️ مقال مترجم | نانو أنطون - ديفينسا سنترال | بيلينغهام ربح 60 مليونًا من قيمته
 
 ضعف ما أضافه ديوماندي إلى قيمته، وتجديد جديد ينتظر الإنجليزي قريبًا بحسب أنطون.
@@ -63975,6 +63977,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T17:15:41',0.03,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:15:43',0.03,1798315200,0.0,1798898400,3.02448000000000022e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:40:43',0.03,1798315200,0.0,1798898400,0.0203138);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:40:48',0.03,1798315200,0.0,1798898400,0.0381273);
+INSERT INTO "quota_claude" VALUES('2026-12-26T17:45:50',0.03,1798315200,0.0,1798898400,9.30890000000000189e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-26T17:45:57',0.03,1798315200,0.0,1798898400,0.0184718);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
