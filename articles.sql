@@ -629,8 +629,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',11,161369,6569);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',11,141189,11750);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',2,23414,906);
-INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',11,112586,4788);
-INSERT INTO "appels_claude" VALUES('2026-12-26T18','haiku',1,11507,743);
+INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',14,154825,7462);
+INSERT INTO "appels_claude" VALUES('2026-12-26T18','haiku',3,34935,2651);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -731,11 +731,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',11,44,
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',23,46,253364,267763,75489,1.85137040000000019e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',18,72,154214,56992,10215,0.01805524);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',42,84,376956,138849,7920,6.72459599999999935e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',24,48,267257,277291,77812,1.91410570000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',20,80,171984,62642,12123,0.02031774);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',43,86,386134,143245,8262,6.9438539999999993e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',18,36,43194,88004,1803,3.74437400000000031e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',9,18,16410,30721,81,0.125371);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',10,20,18379,33990,90,1.38737900000000025e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20346,6 +20346,11 @@ INSERT INTO "articles" VALUES(2133,'2026-12-26T17:57:37','actus','لولا يش�
 وتلفت تصريحاته الانتباه بالنظر إلى علاقته الأخيرة بنيمار، لاعب سانتوس الحالي. فقد وصفه ساخرًا خلال المونديال الماضي، بعد إصابته، بأنه أول لاعب يُستدعى «للعمل من المنزل». كما أعلن نيمار دعمه لفلافيو بولسونارو في انتخابات الرئاسة 2026.
 
 واستعاد لولا العصر الذهبي الممتد حتى السبعينيات، حين كانت أندية مثل كورينثيانز وبالميراس وبوتافوغو وسانتوس بيليه تعج بالنجوم. وأرجع ندرة المواهب اليوم إلى «الطفولة الرقمية»، إذ حلت الشاشات محل كرة الشارع، وإلى نقص الملاعب العامة في ضواحي المدن، مشيرًا إلى أن الجريمة المنظمة تسيطر على المساحات المتاحة في كثير من الأحياء الفقيرة.','','','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/26/lula-veremos-vinicius-crack-verdad.html','Lula: "Veremos si Vinicius es un crack de verdad"','info','["vinicius"]','','','','الرئيس البرازيلي: لنرَ إن كان فينيسيوس سيصبح نجمًا حقيقيًا','[]','{"fr": "Lula doute du statut de Vinicius : « On verra s''il devient un vrai crack »", "en": "Lula questions Vinicius''s status: \"We''ll see if he becomes a real star\"", "resume_fr": "Lors d''une diffusion en direct, le président brésilien Lula a estimé que Neymar était le dernier « crack » né au Brésil et qu''il reste à voir si Vinicius en deviendra un. Il attribue la rareté des talents à l''enfance numérique et au manque de terrains publics.", "resume_en": "In a live broadcast, Brazilian President Lula said Neymar was the last true star born in Brazil and that it remains to be seen whether Vinicius will become one. He blames the shortage of talent on digital childhoods and a lack of public pitches."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/26/6b2ffff4b8a15.jpeg','[]');
+INSERT INTO "articles" VALUES(2134,'2026-12-26T18:30:00','actus','ريال مدريد يغلق الباب أمام ميلان في ملف ميليتاو','إصابة خطيرة في دفاع الروسونيري دفعته إلى طرق باب الملكي، لكن الرد جاء حاسمًا حتى على صيغة الإعارة.','رفض ريال مدريد محاولة ميلان ضم ميليتاو في سوق الانتقالات الشتوية، بحسب ما كشفت «ديفينسا سنترال». ويبحث النادي الإيطالي عن بديل لماريو خيلا، خريج أكاديمية الملكي الذي تعرض لقطع في وتر الرضفة وقد يغيب عامًا كاملًا.
+
+وذكرت الصحيفة أن ميلان كان مستعدًا لاستعارة المدافع البرازيلي حتى يونيو مع دفع نصف راتبه، غير أن ريال مدريد استبعد حتى هذا الخيار رغم العلاقة الوثيقة بين الناديين. ويتفق النادي في ذلك مع مورينيو، الذي أعلن أكثر من مرة أنه لا يريد رحيل أي لاعب.
+
+ويعوّل الملكي كثيرًا على ميليتاو، الذي خضع لجراحة في أبريل إثر قطع في وتر العضلة الخلفية للفخذ الأيسر، وعاد في 18 أكتوبر أمام إشبيلية. كما يعاني الدفاع من انتكاسة أسينسيو في كسر قصبة الساق، ومن التواء أبعد هاوسن عن آخر مباراتين في 2026، فيما ينتهي عقد روديغر بنهاية الموسم.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','info','["militao", "mourinho", "asencio", "huijsen", "rudiger"]','','','','ريال مدريد يرفض رحيل ميليتاو إلى ميلان حتى على سبيل الإعارة','[]','{"fr": "Le Real Madrid ferme la porte à l''AC Milan pour Militão", "en": "Real Madrid shut the door on AC Milan over Militão", "resume_fr": "Selon Defensa Central, le Real Madrid a refusé l''approche de l''AC Milan, qui voulait remplacer Mario Gila, gravement blessé. Le club italien était prêt à un prêt de Militão jusqu''en juin en payant la moitié de son salaire.", "resume_en": "According to Defensa Central, Real Madrid rejected an approach from AC Milan, who are looking to replace the seriously injured Mario Gila. The Italian club was ready to take Militão on loan until June and pay half his salary."}','https://defensacentral.com/uploads/s1/52/29/90/9/eder-militao-real-madrid.jpeg','[]');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -23804,6 +23809,8 @@ INSERT INTO "decisions" VALUES(3252,'2026-12-26T18:01:15','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3253,'2026-12-26T18:01:15','WEEK_MODE','https://defensacentral.com/actualidad/guler-pierde-25-mas-balones-con-mourinho-pero-iguala-sus-goles-asistencias-curso-pasado-en-822-minutos-menos_348589_102.html','Defensa Central','Güler pierde un 25% más de balones con Mourinho, pero iguala sus goles y asistencias del curso pasado en 822 minutos menos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de güler','22212',0,0);
 INSERT INTO "decisions" VALUES(3254,'2026-12-26T18:01:15','WEEK_MODE','https://defensacentral.com/baloncesto/luwawu-cabarrot-anoto-5-triples-en-ultimo-clasico-real-madrid-pierde-17-puntos-en-palau_348588_102.html','Defensa Central','Luwawu-Cabarrot anotó 5 triples en el último Clásico y el Real Madrid pierde 17 puntos en el Palau',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3255,'2026-12-26T18:05:30','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/lula-veremos-vinicius-crack-verdad.html','Marca','Lula: "Veremos si Vinicius es un crack de verdad"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3256,'2026-12-26T18:30:52','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','Defensa Central','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','info',1,2,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3257,'2026-12-26T18:30:52','WEEK_MODE','https://as.com/futbol/primera/camavinga-agita-con-olise-f202612-n/','AS','Camavinga agita con Olise',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24106,6 +24113,8 @@ INSERT INTO "faits" VALUES(224,2117,'2026-12-26T11:31:04','En décembre 2026, Va
 INSERT INTO "faits" VALUES(225,2119,'2026-12-26T13:11:08','Raul Asencio, victime d''une fracture du tibia et opéré à l''automne 2026, a rechuté à l''entraînement en décembre 2026 et a été réopéré ; retour repoussé à février 2027.');
 INSERT INTO "faits" VALUES(226,2123,'2026-12-26T14:01:45','L''été 2026 a été le plus lucratif de l''histoire du Real Madrid en ventes (environ 189 M€, tous issus de joueurs formés au club).');
 INSERT INTO "faits" VALUES(227,2124,'2026-12-26T15:11:02','Décembre 2026 : rechute d''une fracture du tibia pour Raúl Asencio, opéré à nouveau et absent jusqu''en février 2027.');
+INSERT INTO "faits" VALUES(228,2134,'2026-12-26T18:31:07','Militão, opéré en avril 2026 du tendon proximal du biceps fémoral gauche, a fait son retour le 18 octobre 2026 contre Séville (4-1).');
+INSERT INTO "faits" VALUES(229,2134,'2026-12-26T18:31:07','Raúl Asencio a rechuté de sa fracture du tibia, opérée en septembre 2026.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -24434,6 +24443,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-26T14:01:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T14:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T17:01:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T17:45:46');
+INSERT INTO "heures_opinions" VALUES('2026-12-26T18:31:18');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -25999,6 +26009,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b2fd90cb240e18b87fd4c81','https://twitter.
 INSERT INTO "liens_x" VALUES('12998790','https://x.com/ElMadridistAlaa/status/2136870914759467060','2026-12-26T17:05:02.252Z');
 INSERT INTO "liens_x" VALUES('12999744','https://x.com/ElMadridistAlaa/status/2136882239527149711','2026-12-26T17:50:02.288Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3001026a8dfd2bf7538355','https://twitter.com/ElMadridistAlaa/status/2136885165272047721','2026-12-26T18:01:40');
+INSERT INTO "liens_x" VALUES('buffer:6b3007f42b0a871074625abd','https://twitter.com/ElMadridistAlaa/status/2136892624099316055','2026-12-26T18:31:18');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -27413,6 +27424,7 @@ INSERT INTO "page_facebook" VALUES(2129,'2026-12-26T17:02:08','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2130,'2026-12-26T17:02:20','1443899325477551_122126971089544862');
 INSERT INTO "page_facebook" VALUES(2132,'2026-12-26T18:01:47','1443899325477551_122126980815544862');
 INSERT INTO "page_facebook" VALUES(2133,'2026-12-26T18:05:48','1443899325477551_122126981589544862');
+INSERT INTO "page_facebook" VALUES(2134,'2026-12-26T18:31:30','1443899325477551_122126985369544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -62196,7 +62208,7 @@ INSERT INTO "posts" VALUES(2130,'🗞️ مقال مترجم | نانو أنطو
 
 كما يقتنع النادي بأنه سيصبح من المرشحين للكرة الذهبية.
 
-والأمر نفسه منتظر قريبًا من ديوماندي، الذي وصل موهبة شابة رغم ارتفاع سعر انتقاله، ويثبت أنه قادر على أن يكون لاعبًا مهمًا جدًا منذ هذا الموسم.',NULL,'a_envoyer','2026-12-26T17:01:55',NULL,NULL);
+والأمر نفسه منتظر قريبًا من ديوماندي، الذي وصل موهبة شابة رغم ارتفاع سعر انتقاله، ويثبت أنه قادر على أن يكون لاعبًا مهمًا جدًا منذ هذا الموسم.',NULL,'file','2026-12-26T17:01:55','13000491','2026-12-26T18:31:25');
 INSERT INTO "posts" VALUES(2131,'🗞️ مقال مترجم | دييغو مينغوال - ديفينسا سنترال | مبابي ينتزع ركلات جزاء أكثر من فينيسيوس بـ57%
 
 11 مقابل 7 منذ موسم 2024-2025، رغم أن الفرنسي لعب دقائق أقل بكثير.
@@ -62229,6 +62241,15 @@ INSERT INTO "posts" VALUES(2133,'📰 خبر | ماركا | لولا: «لنرَ
 واستعاد لولا زمن بيليه وغارينشا، وأرجع ندرة المواهب اليوم إلى «الطفولة الرقمية» التي أحلت الشاشات محل كرة الشارع، وإلى نقص الملاعب في الأحياء الفقيرة.
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-26T18:05:43','regroupé','2026-12-26T18:05:43');
+INSERT INTO "posts" VALUES(2134,'🔄 ميركاتو | ديفينسا سنترال | ريال مدريد يرفض إعارة ميليتاو إلى ميلان
+
+النادي الإيطالي أراده حتى يونيو مع دفع نصف راتبه، لتعويض ماريو خيلا المصاب بقطع في وتر الرضفة.
+
+موقف الإدارة يتفق مع رغبة مورينيو، الذي أكد علنًا أكثر من مرة أنه لا يريد رحيل أي لاعب.
+
+ويحتاج الملكي إلى البرازيلي مع انتكاسة أسينسيو وإصابة هاوسن بالتواء، بينما ينتهي عقد روديغر بنهاية الموسم.
+
+#ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-26T18:31:07','buffer:6b3007f42b0a871074625abd','2026-12-26T18:31:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-12T18:45:51',0.22,1797105600,0.03,1797688800,9.04180000000000087e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-12T19:05:53',0.28,1797105600,0.04,1797688800,6.19037999999999949e-02);
@@ -64033,6 +64054,11 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T18:10:41',0.04,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:15:44',0.04,1798315200,0.0,1798898400,0.0133629);
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:20:45',0.04,1798315200,0.0,1798898400,1.3366900000000001e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T18:25:37',0.05,1798315200,0.0,1798898400,1.3366900000000001e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:30:52',0.05,1798315200,0.0,1798898400,0.0219258);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:31:07',0.05,1798315200,0.0,1798898400,0.0627353);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:31:16',0.05,1798315200,0.0,1798898400,1.43747000000000015e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:31:21',0.05,1798315200,0.0,1798898400,0.00082503);
+INSERT INTO "quota_claude" VALUES('2026-12-26T18:31:27',0.05,1798315200,0.0,1798898400,1.3366900000000001e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69676,4 +69702,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/guler-pierde-25-
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/luwawu-cabarrot-anoto-5-triples-en-ultimo-clasico-real-madrid-pierde-17-puntos-en-palau_348588_102.html','Luwawu-Cabarrot anotó 5 triples en el último Clásico y el Real Madrid pierde 17 puntos en el Palau','2026-12-26T18:01:15');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117061/alexander-arnold-real-madrid-2026-transfer-rumors','Alexander-Arnold not considering Real Madrid departure this winter','2026-12-26T18:01:28');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/lula-veremos-vinicius-crack-verdad.html','Lula: "Veremos si Vinicius es un crack de verdad"','2026-12-26T18:05:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/camavinga-agita-con-olise-f202612-n/','Camavinga agita con Olise','2026-12-26T18:30:52');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-rechaza-propuesta-milan-fichar-militao-en-mercado-invierno_348593_102.html','El Real Madrid rechaza una propuesta del Milan para fichar a Militao en el mercado de invierno','2026-12-26T18:31:07');
 COMMIT;
