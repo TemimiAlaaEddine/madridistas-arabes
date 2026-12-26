@@ -210,7 +210,7 @@ MARCHES = {
     "collecteur": "Le système réessaie à chaque passage. Si rien n'est repéré pendant des heures, la revue du lundi dira quels flux ne répondent plus.",
     "redacteur": "Le système réessaie à chaque passage. Au 3e échec de suite, une issue « Alerte : envoi en échec » s'ouvre avec l'erreur : lis-la dans l'onglet Actions.",
     "memoire": "Va dans « À faire » : décoche les faits faux, puis « Valider sur GitHub » et « Submit new issue ».",
-    "controleur": "Ouvre la liste « Tweets bloqués » plus bas : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
+    "controleur": "Ouvre la liste « Tweets bloqués » (zone Chiffres) : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
     "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde les tuiles « Quota Typefully » (quota épuisé ?) et « Buffer » (compte X déconnecté ?), puis l'erreur dans l'onglet Actions.",
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
     "plan": "Ouvre la liste « Opinions écartées » : lance /script sur le lien d'une opinion qui méritait d'être publiée. Si ça se répète, lis le journal du passage de l'heure fixe (onglet Actions) : Claude indisponible ou réponse illisible.",
@@ -960,22 +960,27 @@ def ecartees_html(ecartees, publiees=(), plafond=None):
             + '<p class="aide">Rien à faire, sauf si une opinion écartée méritait d’être publiée : lance /script sur son lien.</p></section>')
 
 
-def colonnes(etiquettes, series, pas, resume, vide):
-    """Graphique en colonnes groupées, en HTML (sans script) ; le tableau des chiffres sert de version accessible."""
+def milliers(n):
+    return f"{n:,}".replace(",", "\u202f")
+
+
+def colonnes(etiquettes, series, pas, resume, vide, premier=1):
+    """Graphique en colonnes groupées, en HTML ; le script ajoute les valeurs au survol, au toucher et aux flèches, et change la
+    légende en boutons de série. Le tableau des chiffres sert de version accessible. premier : couleur de la première série."""
     valeurs = [x for v in series.values() for x in v if x is not None]
     if not any(valeurs):
         return f'<p class="vide">{e(vide)}</p>'
     m = max(valeurs)
     cols = "".join(
-        '<div class="col"><div class="pile">' + "".join(
-            f'<i class="s{i + 1}" style="height:{(v[k] or 0) / m * 100:.1f}%" title="{e(lab)} · {e(nom)} : {v[k]}"></i>' if v[k] is not None
-            else '<i class="futur"></i>' for i, (nom, v) in enumerate(series.items()))
+        f'<div class="col" data-nom="{e(lab)}"><div class="pile">' + "".join(
+            f'<i class="s{i}" data-v="{v[k]}" style="height:{v[k] / m * 100:.1f}%">{f"<b>{milliers(v[k])}</b>" if len(etiquettes) <= 4 else ""}</i>' if v[k] is not None
+            else '<i class="futur"></i>' for i, (nom, v) in enumerate(series.items(), premier))
         + f'</div><small>{e(lab) if k % pas == 0 else ""}</small></div>' for k, lab in enumerate(etiquettes))
-    legende = "".join(f'<span><i class="s{i + 1}"></i>{e(nom)}</span>' for i, nom in enumerate(series))
+    legende = "".join(f'<span data-serie="s{i}"><i class="s{i}"></i>{e(nom)}</span>' for i, nom in enumerate(series, premier))
     tete = "".join(f"<th>{e(lab)}</th>" for lab in etiquettes)
     corps = "".join(f"<tr><th>{e(nom)}</th>" + "".join(f"<td>{'' if x is None else x}</td>" for x in v) + "</tr>" for nom, v in series.items())
-    return (f'<p class="resume">{e(resume)}</p><div class="legende-g">{legende}</div>'
-            f'<div class="colonnes" aria-hidden="true"><span class="max">{m}</span>{cols}</div>'
+    return (f'<p class="resume">{e(resume)}</p><div class="graphe"><div class="legende-g"{" hidden" if len(series) == 1 else ""}>{legende}</div>'
+            f'<div class="colonnes{" peu" if len(etiquettes) <= 4 else ""}" role="img" aria-label="{e(resume)}"><span class="max">{m}</span>{cols}</div></div>'
             f'<details><summary>Voir les chiffres</summary><div class="defile"><table><thead><tr><th></th>{tete}</tr></thead>'
             f'<tbody>{corps}</tbody></table></div></details>')
 
@@ -992,10 +997,10 @@ def graphiques(g):
     h = g["heure"]
     tot = {nom: sum(x or 0 for x in v) for nom, v in g["par_heure"].items()}
     pointe = max(range(24), key=lambda k: sum(v[k] or 0 for v in g["par_heure"].values()))
-    resume_h = (f"Aujourd'hui jusqu'à {h} h : " + ", ".join(f"{n} {nom.lower()}" for nom, n in tot.items())
+    resume_h = (f"Aujourd'hui jusqu'à {h} h : " + ", ".join(f"{n} {nom[0].lower() + nom[1:]}" for nom, n in tot.items())
                 + (f". Heure la plus chargée : {pointe} h." if any(tot.values()) else "."))
     tot14 = {nom: sum(v) for nom, v in g["par_jour"].items()}
-    resume_j = "Sur 14 jours : " + ", ".join(f"{n} {nom.lower()}" for nom, n in tot14.items()) + "."
+    resume_j = "Sur 14 jours : " + ", ".join(f"{n} {nom[0].lower() + nom[1:]}" for nom, n in tot14.items()) + "."
     return ('<div class="graphes">'
             '<section class="carte"><h2>Aujourd\'hui, heure par heure <small>heure de Madrid</small></h2>'
             + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).")
@@ -1016,7 +1021,7 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <h3>Relancer</h3>
 <ol class="etapes"><li>Sur les mêmes pages : <b>Enable workflow</b>.</li>
 <li>Sur « Mise à jour du site et threads » : <b>Run workflow</b> pour un passage tout de suite.</li>
-<li>Vérifie que la tâche est toujours active sur cron-job.org, puis que « Dernier passage », en haut de cette page, indique moins de 10 min.</li></ol>
+<li>Vérifie que la tâche est toujours active sur cron-job.org, puis que « Dernier passage », en haut de la zone Maintenant, indique moins de 10 min.</li></ol>
 <h3>À quoi se fier</h3>
 <ol class="etapes"><li><a href="{gh}/actions" target="_blank" rel="noopener">L'onglet Actions</a> {qa} : la référence. Chaque passage y est vert (réussi) ou rouge (échec, avec l'erreur).</li>
 <li><a href="{gh}/issues" target="_blank" rel="noopener">Les issues</a> : « Alerte : envoi en échec » s'ouvre au 3e échec de suite d'un canal ; l'issue du lundi contient la santé technique.</li>
@@ -1599,27 +1604,37 @@ def jauge(nom, pct, projection):
             f'<div style="--p:{min(pct, 100)}%;--q:{min(max(projection or 0, pct), 100)}%"></div></div>')
 
 
+def ecart(evolution):
+    """Pastille d'une évolution (« +12% ») : verte en hausse, rouge en baisse, neutre sinon."""
+    sens = 0 if not re.search("[1-9]", evolution) else -1 if evolution[0] in "-−" else 1 if evolution[0] == "+" else 0
+    return f'<span class="repere {("r-evolution", "r-hausse", "r-baisse")[sens]}">{("", "▲ ", "▼ ")[sens]}{e(evolution)}</span>' if evolution else ""
+
+
 def bilan_html(b):
     if not b:
         return ""
     def volet(titre, v, absent):
         if not v["lignes"]:
-            return (f'<div class="rang"><dt>{titre}</dt><dd>{e(v["note"] or absent)}</dd></div>')
-        rangs = "".join(
-            f'<div class="rang"><dt>{e(nom)}</dt><dd>{e(semaine)}'
-            + (f' <small>semaine d\'avant {e(avant)} ({e(evolution)})</small>' if avant else "")
-            + "</dd></div>"
-            for nom, semaine, avant, evolution in v["lignes"])
+            return f'<h3>{titre}</h3><p class="vide">{e(v["note"] or absent)}</p>'
+        rangs = "".join(f'<div class="mesure"><dt>{e(nom)}</dt><dd><b>{e(semaine)}</b>'
+                        + (f'{ecart(evolution)}<small>semaine d\'avant : {e(avant)}</small>' if avant else "") + "</dd></div>"
+                        for nom, semaine, avant, evolution in v["lignes"])
         medianes = (f'<div class="rang"><dt>Médianes par post</dt><dd>{e(v["medianes"][0])} vues, '
                     f'{e(v["medianes"][1])} interactions</dd></div>') if v["medianes"] else ""
         top = (f'<div class="rang"><dt>Post le plus vu</dt><dd>{e(v["top"][2])} : '
                f'<a href="{e(v["top"][1])}" target="_blank" rel="noopener">{e(v["top"][0])}</a></dd></div>') if v["top"] else ""
-        return f"<h3>{titre}</h3><dl>{rangs}{medianes}{top}</dl>"
+        return f'<h3>{titre}</h3><dl class="mesures">{rangs}</dl><dl>{medianes}{top}</dl>'
     tendance = ""
     for nom, idx in (("Vues X, 4 derniers bilans", 1), ("Vues Facebook, 4 derniers bilans", 2)):
         points = [(t[0], t[idx]) for t in b["tendance"] if t[idx] is not None]
         if len(points) >= 2:
-            tendance += f"<h3>{nom}</h3>" + barres(points, "")
+            (j0, avant), (j1, dernier) = points[-2:]
+            pastille = ecart(f"{(dernier - avant) / avant * 100:+.0f} %") if avant else ""
+            tendance += (f"<div><h3>{nom} {pastille}</h3>"
+                         + colonnes([t[0] for t in b["tendance"]], {"Vues": [t[idx] for t in b["tendance"]]}, 1,
+                                    f"{milliers(dernier)} vues au bilan du {j1}, {milliers(avant)} à celui du {j0}.", "Aucune vue relevée.", idx + 1) + "</div>")
+    if tendance:
+        tendance = f'<div class="tendances">{tendance}</div>'
     if not tendance:
         tendance = '<p class="vide">Tendance sur 4 bilans : elle se remplira lundi après lundi.</p>'
     date = b["date"][8:10] + "/" + b["date"][5:7] + "/" + b["date"][:4]
@@ -1649,7 +1664,7 @@ def page(d):
         gros = re.match(r"\d+", k["valeur"])  # le chiffre en grand, le reste (« /1000 », « % sur 5 h ») en petit
         valeur = f'<strong>{gros[0]}<small>{e(k["valeur"][gros.end():])}</small></strong>' if gros else f'<strong class="muet">{e(k["valeur"])}</strong>'
         ev = k.get("evolution")
-        evolution = "" if ev is None else f'<span class="repere r-evolution">{"▲" if ev > 0 else "▼" if ev < 0 else "="} {ev:+d} sur hier</span>'
+        evolution = "" if ev is None else f'<span class="repere r-evolution">{f"{'▲' if ev > 0 else '▼'} {ev:+d} sur hier" if ev else "= comme hier"}</span>'
         serie = d["graphes"]["par_jour"].get(k["nom"])
         return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span>{valeur}<span class="reperes">{evolution}{rep}</span>'
                 f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}<span class="delta">{e(k["comparaison"])}</span></div>')
@@ -1756,8 +1771,8 @@ ZONES = [("maintenant", "Maintenant", "M13 2 4 14h7l-1 8 9-12h-7z"), ("chiffres"
 CSS = """
 :root{color-scheme:light dark;--fond:light-dark(#f4f6fa,#0a0f1e);--carte:light-dark(#fff,#121a31);--texte:light-dark(#0f1b3d,#eef1f9);
 --doux:light-dark(#56617f,#a7b2cf);--bord:light-dark(#e4e8f1,#27325a);--or:light-dark(#86660c,#e3c062);--bleu:light-dark(#2456c4,#8db0ff);
---vert:light-dark(#15803d,#4ade80);--ambre:light-dark(#b45309,#fbbf24);--jaune:light-dark(#946000,#facc15);--rouge:light-dark(#c81e1e,#f98080);
---gris:light-dark(#7d8aa5,#8593b3);--ciel:light-dark(#0369a1,#38bdf8);--s1:light-dark(#b58200,#c0922a);--s2:light-dark(#2456c4,#4f83ea);--s3:light-dark(#c2477f,#d0608f);
+--vert:light-dark(#116631,#4ade80);--ambre:light-dark(#974405,#fbbf24);--jaune:light-dark(#7f5200,#facc15);--rouge:light-dark(#c81e1e,#f98080);
+--gris:light-dark(#5b6782,#8593b3);--ciel:light-dark(#0369a1,#38bdf8);--s1:light-dark(#b58200,#c0922a);--s2:light-dark(#2456c4,#4f83ea);--s3:light-dark(#c2477f,#d0608f);
 --nuit:#0b1738;--dore:#e3c062;--ombre:0 1px 2px light-dark(rgba(15,27,61,.05),transparent),0 10px 30px light-dark(rgba(15,27,61,.06),transparent)}
 :root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -1848,7 +1863,7 @@ details.replie[open]>summary::before{content:"▾ "}details.replie>summary small
 .e-ok{--c:var(--vert)}.e-attente{--c:var(--ambre)}.e-bloque{--c:var(--rouge)}.e-repos{--c:var(--gris)}.e-demande{--c:var(--ciel)}
 .e-ok .point,.e-bloque .point{box-shadow:0 0 0 0 var(--c);animation:pouls 2s infinite}
 @keyframes pouls{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion:reduce){.point{animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.point{animation:none!important}.pile i,.noeud{transition:none}html{scroll-behavior:auto}}
 .organi{display:flex;flex-direction:column;align-items:center;margin-top:14px}
 .chef{background:linear-gradient(135deg,#c9a227,#e6c35c);color:#14213d;padding:10px 20px;border-radius:12px;text-align:center;font-size:16px}
 .chef small{display:block;font-size:12px;opacity:.8}
@@ -1867,14 +1882,22 @@ border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.n
 .graphes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .chiffres-op{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 4px;font-size:15px}.chiffres-op b{font-size:22px;margin-right:4px}.nowrap{white-space:nowrap}
 .resume{margin:6px 0 8px;color:var(--doux);font-size:14px}.vide{color:var(--doux);font-size:14px;margin:10px 0 0}
-.legende-g{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--doux)}.legende-g span{display:flex;align-items:center;gap:5px}
+.legende-g{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--doux)}.legende-g[hidden]{display:none}.legende-g span{display:flex;align-items:center;gap:5px;padding-right:6px}
+.legende-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--bord);border-radius:999px;background:var(--fond);color:var(--texte);font:inherit;font-weight:600;cursor:pointer}
+.legende-g button[aria-pressed=false]{background:none;color:var(--doux);text-decoration:line-through}.legende-g button[aria-pressed=false] i{opacity:.3}
 .legende-g i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}
-.colonnes{position:relative;display:flex;gap:2px;height:190px;margin-top:10px;padding-top:16px;border-bottom:1px solid var(--bord)}
-.colonnes .max{position:absolute;top:0;left:0;font-size:11px;color:var(--doux)}
+.graphe{position:relative}.colonnes{position:relative;display:flex;gap:2px;height:210px;touch-action:pan-y;margin-top:10px;padding-top:16px;border-bottom:1px solid var(--bord)}
+.colonnes .max{position:absolute;top:-4px;left:0;font-size:11px;color:var(--doux)}
 .col{flex:1;display:flex;flex-direction:column;min-width:0}
-.pile{flex:1;display:flex;align-items:flex-end;gap:1px}.pile i{flex:1;min-height:0;border-radius:2px 2px 0 0}
+.pile{flex:1;display:flex;align-items:flex-end;gap:1px}.pile i{flex:1;min-height:0;border-radius:3px 3px 0 0;transition:height .25s}.pile i[hidden]{display:none}.col.vise{background:color-mix(in srgb,var(--texte) 9%,transparent);border-radius:6px 6px 0 0}
 .pile i.futur{height:100%;background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--bord) 3px 4px);opacity:.5}
+.colonnes.peu{gap:14px;height:150px;padding-top:22px}.peu .max{display:none}.peu .pile{justify-content:center}.peu .pile i{position:relative;max-width:56px}.peu .pile b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 12px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.peu .col small{text-align:center}
+.bulle{position:absolute;z-index:5;top:0;pointer-events:none;padding:8px 12px;border-radius:12px;background:#0b1738;color:#fff;font-size:13px;line-height:1.6;white-space:nowrap;box-shadow:0 0 0 1px #33457e,0 8px 24px rgba(0,0,0,.3)}
+.bulle b{display:block}.bulle i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.bulle:empty{display:none}
+.tendances{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px 32px}.tendances details{margin-top:26px;font-size:13px}.tendances summary{cursor:pointer;color:var(--bleu);padding:9px 0}
+.mesures{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.mesure dd{display:grid;justify-items:start;gap:4px}.mesure dd b{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.mesure small{color:var(--doux)}
+.r-hausse{color:var(--vert);background:color-mix(in srgb,var(--vert) 14%,transparent)}.r-baisse{color:var(--rouge);background:color-mix(in srgb,var(--rouge) 14%,transparent)}
 .col small{height:16px;margin-bottom:-18px;font-size:10px;color:var(--doux);white-space:nowrap;overflow:visible}
 .graphes details{margin-top:26px;font-size:13px}.graphes summary,.carte>details>summary{cursor:pointer;color:var(--bleu);padding:9px 0}
 .defile{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:13px;margin-top:8px;width:100%}
@@ -1923,7 +1946,7 @@ html{scroll-padding-top:16px}.haut{position:static}.haut-in{padding:8px 16px}mai
 .nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:12px}
 .nav a[aria-current],.nav a[aria-current]:hover{color:var(--dore);background:rgba(255,255,255,.08)}.nav .badge{position:absolute;top:3px;left:calc(50% + 8px)}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.humeur{font-size:22px}.note-kpi{font-size:12px}
-.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:14px}.kpi strong{font-size:30px}.kpi .delta{font-size:12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpis>:last-child:nth-child(odd){grid-column:1/-1}.kpi{padding:14px}.kpi strong{font-size:30px}.kpi .delta{font-size:12px}
 details.replie{border-top:1px solid var(--bord)}
 .heros{padding:20px 16px;border-radius:18px}.heros h2{font-size:27px}.rebours{width:100%}.rebours span{flex:1;width:auto}.rebours b{font-size:27px}.frise{gap:0 10px;margin-top:22px}.frise a::before{right:-10px}
 .temps-liste{grid-template-columns:minmax(0,1fr);gap:0}details.temps{border-color:#33457e}details.temps>summary{font-size:16px;padding:10px 2px}details.temps>summary::before{color:var(--dore)}details.temps[open]{padding-bottom:12px}
@@ -1951,10 +1974,35 @@ if(avant){tous('details[id]').forEach(d=>d.open=avant.ouverts.includes(d.id)||(!
 tous('input[name=fait]').forEach(c=>c.checked=!avant.faux.includes(c.value));
 scrollTo({top:avant.y,behavior:'instant'});}else ouvrir();
 addEventListener('pagehide',()=>memo('sessionStorage','regie',JSON.stringify({zone:H.dataset.zone,y:scrollY,
-ouverts:tous('details[id][open]').map(d=>d.id),faux:tous('input[name=fait]:not(:checked)').map(c=>c.value)})));
+ouverts:tous('details[id][open]').map(d=>d.id),faux:tous('input[name=fait]:not(:checked)').map(c=>c.value),series:[...masquees]})));
 setInterval(()=>{if(!document.hidden&&navigator.onLine)location.reload();},300000);
 document.getElementById('theme').onclick=()=>{const t=H.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 H.dataset.theme=t==='dark'?'light':'dark';memo('localStorage','regie-theme',H.dataset.theme);};
+// graphiques : valeurs au survol, au toucher et aux flèches ; légende en boutons de série, échelle recalculée
+const masquees=new Set(avant&&avant.series||[]),dessins=[];
+tous('.graphe').forEach(g=>{const z=g.querySelector('.colonnes'),cols=tous('.col',z),leg=g.querySelector('.legende-g'),noms={};
+const bulle=g.appendChild(document.createElement('div'));bulle.className='bulle';bulle.setAttribute('aria-live','polite');let ici=-1;
+const cacher=()=>{ici=-1;bulle.textContent='';cols.forEach(c=>c.classList.remove('vise'));};
+function viser(k){if(k===ici)return;cacher();ici=k;const c=cols[k];c.classList.add('vise');
+bulle.append(Object.assign(document.createElement('b'),{textContent:c.dataset.nom}));
+tous('.pile i:not([hidden])',c).forEach((b,i)=>{const s=b.classList[0],l=document.createElement('div'),p=document.createElement('i');
+if(s==='futur'){if(!i)bulle.append('pas de donnée');return;}p.className=s;l.append(p,noms[s]+' : '+(+b.dataset.v).toLocaleString('fr'));bulle.append(l);});
+const x=c.offsetLeft+c.offsetWidth/2,w=bulle.offsetWidth;bulle.style.top=z.offsetTop+'px';
+bulle.style.left=Math.max(0,x+12+w>g.offsetWidth?x-12-w:x+12)+'px';}
+const sous=ev=>{const r=z.getBoundingClientRect();viser(Math.min(cols.length-1,Math.max(0,Math.floor((ev.clientX-r.left)/r.width*cols.length))));};
+z.addEventListener('pointermove',sous);z.addEventListener('pointerdown',sous);
+z.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')cacher();});
+document.addEventListener('pointerdown',ev=>{if(!z.contains(ev.target))cacher();});
+z.tabIndex=0;z.addEventListener('blur',cacher);z.addEventListener('keydown',ev=>{const d={ArrowLeft:-1,ArrowRight:1}[ev.key];
+if(d){ev.preventDefault();viser(Math.min(cols.length-1,Math.max(0,ici<0?(d>0?0:cols.length-1):ici+d)));}else if(ev.key==='Escape')cacher();});
+const boutons=tous('[data-serie]',leg).map(s=>{noms[s.dataset.serie]=s.textContent;if(leg.hidden)return null;
+const b=document.createElement('button');b.type='button';b.dataset.serie=s.dataset.serie;b.append(...s.childNodes);s.replaceWith(b);
+b.onclick=()=>{const c=b.dataset.serie;masquees.has(c)?masquees.delete(c):masquees.add(c);
+if(boutons.every(x=>masquees.has(x.dataset.serie)))masquees.clear();dessins.forEach(f=>f());};return b;}).filter(Boolean);
+if(boutons.length){const dessiner=()=>{cacher();boutons.forEach(b=>b.setAttribute('aria-pressed',!masquees.has(b.dataset.serie)));
+const m=Math.max(1,...tous('[data-v]',z).filter(i=>!masquees.has(i.classList[0])).map(i=>+i.dataset.v));z.querySelector('.max').textContent=m;
+cols.forEach(c=>tous('.pile i',c).forEach((i,n)=>{i.hidden=masquees.has(boutons[n].dataset.serie);if(i.dataset.v)i.style.height=i.dataset.v/m*100+'%';}));};
+dessins.push(dessiner);dessiner();}});
 const R=document.querySelector('[data-debut]');
 function rebours(){const s=Math.floor((new Date(R.dataset.debut)-Date.now())/1000);R.hidden=s<0;
 if(s<0){document.getElementById('sur-match').textContent="C'est l'heure du coup d'envoi";return;}

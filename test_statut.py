@@ -572,3 +572,9 @@ assert "chaud" in s.jauge("mois", 60, 80) and "chaud" not in s.jauge("mois", 60,
 assert 'aria-label="9 Premium sur 10"' in _html_pena and "/50" not in _html_pena and "J−25" in _html_pena, _html_pena
 assert s.pena_html(s.pena_regie(sqlite3.connect(":memory:"), _utc_pena, [], [], {}))  # compteur absent : la carte sort quand même
 print("test_statut héros, jauges : OK")
+# graphiques tactiles : valeur portée par chaque barre, donnée absente sans valeur ; écarts du bilan verts, rouges ou neutres
+_h = s.colonnes(["21/12", "28/12"], {"Vues": [None, 12345]}, 1, "r", "v", 2)
+assert 'class="s2" data-v="12345"' in _h and _h.count("data-v") == 1 and "futur" in _h and "12\u202f345" in _h, _h
+assert "r-hausse" in s.ecart("+12%") and "r-baisse" in s.ecart("-9%") and "r-evolution" in s.ecart("0%") and "r-evolution" in s.ecart("+0%") and s.ecart("") == ""
+assert "r-hausse" in _html_bilan and "r-baisse" in _html_bilan
+print("test_statut graphiques : OK")
