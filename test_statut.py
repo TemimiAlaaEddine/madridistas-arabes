@@ -346,7 +346,9 @@ with tempfile.TemporaryDirectory() as tmp:
     commun.QUOTA[:] = [("2026-12-12T06:00:00", 0.02, nuit5, 0.10, fin7, 0.4), ("2026-12-12T07:00:00", 0.04, nuit5, 0.10, fin7, 0.4),
                        ("2026-12-12T08:00:00", 0.08, nuit5, 0.10, fin7, 0.4), ("2026-12-12T09:00:00", 0.08, nuit5, 0.11, fin7, 0),
                        ("2026-12-12T13:00:00", 0.30, fin5, 0.15, fin7, 1.5), ("2026-12-12T14:00:00", 0.40, fin5, 0.18, fin7, 0.5)]
+    _maintenant, commun.maintenant = commun.maintenant, lambda: datetime(2026, 12, 12, 14, 30)  # la purge à 14 jours suit l'horloge
     commun.enregistrer_appels(base)
+    commun.maintenant = _maintenant
     assert not commun.QUOTA
     c12 = sqlite3.connect(base)
     _t = s.tuile_quota_claude(c12, datetime(2026, 12, 12, 14, 30))
