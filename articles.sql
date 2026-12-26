@@ -627,7 +627,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',2,23426,1050);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',8,99765,4057);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',11,161369,6569);
-INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',3,53049,10782);
+INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',4,66409,10907);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',1,11732,346);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -731,7 +731,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',20,40,211685,242039,71108,1.70048450000000017e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',16,64,136554,51471,8912,0.01612214);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',37,74,331066,117576,6764,0.5711986);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',38,76,340244,121756,6889,0.5900904);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',16,32,37698,74509,1665,0.3185198);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23779,6 +23779,7 @@ INSERT INTO "decisions" VALUES(3244,'2026-12-26T16:35:48','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3245,'2026-12-26T16:40:49','WEEK_MODE','https://www.elobservador.com.uy/seleccion/los-saludos-la-seleccion-uruguaya-navidad-una-broma-jose-maria-gimenez-federico-valverde-incluida-n6068339','El Observador','Los saludos de la selección uruguaya por Navidad, con una broma de José María Giménez a Federico Valverde incluida','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1);
 INSERT INTO "decisions" VALUES(3246,'2026-12-26T16:55:44','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/raul-asencio-suma-inauguracion-palco-sensorial-estadio-gran-canaria.html','Marca','Raúl Asencio se suma a la inauguración del Palco Sensorial del Estadio de Gran Canaria','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1);
 INSERT INTO "decisions" VALUES(3247,'2026-12-26T17:05:48','WEEK_MODE','https://as.com/opinion/ya-no-creo-en-vinicius-f202612-n/','AS','Ya no creo en Vinicius','opinion',2,1,3,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'vinicius ou diomande','21111',0,0);
+INSERT INTO "decisions" VALUES(3248,'2026-12-26T17:10:41','WEEK_MODE','https://www.managingmadrid.com/117058/dumfries-im-playing-less-than-id-like','Managing Madrid','Dumfries: “I’m playing less than I’d like”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63967,6 +63968,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T17:01:55',0.02,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:01:59',0.03,1798315200,0.0,1798898400,0.00111167);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:05:43',0.03,1798315200,0.0,1798898400,0.0207618);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:05:48',0.03,1798315200,0.0,1798898400,1.93208000000000025e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T17:10:41',0.03,1798315200,0.0,1798898400,0.0188918);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69602,4 +69604,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/26/dumfries-rom
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/seleccion/los-saludos-la-seleccion-uruguaya-navidad-una-broma-jose-maria-gimenez-federico-valverde-incluida-n6068339','Los saludos de la selección uruguaya por Navidad, con una broma de José María Giménez a Federico Valverde incluida','2026-12-26T16:40:58');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/raul-asencio-suma-inauguracion-palco-sensorial-estadio-gran-canaria.html','Raúl Asencio se suma a la inauguración del Palco Sensorial del Estadio de Gran Canaria','2026-12-26T16:55:56');
 INSERT INTO "vus" VALUES('https://as.com/opinion/ya-no-creo-en-vinicius-f202612-n/','Ya no creo en Vinicius','2026-12-26T17:05:48');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117058/dumfries-im-playing-less-than-id-like','Dumfries: “I’m playing less than I’d like”','2026-12-26T17:10:41');
 COMMIT;
