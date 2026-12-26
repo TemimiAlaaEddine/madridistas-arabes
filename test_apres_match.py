@@ -1,7 +1,10 @@
 """Vérification rapide, sans réseau : python test_apres_match.py"""
+import sys
 from datetime import datetime, timedelta
 
 import apres_match as a
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 celta = {"match": "Real Madrid vs Celta de Vigo", "debut": "2026-11-21T20:00:00", "heure_fixee": True}
 psv = {"match": "Real Madrid vs PSV", "debut": "2026-11-24T20:00:00", "heure_fixee": True}
@@ -219,3 +222,93 @@ try:
 finally:
     a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image = _vrais
 print("OK visuel pour chaque tweet")
+
+# enchaînement complet du soir de match (passage) : seuls match.py, Claude, GitHub et Typefully sont simulés. Match en 2099 : les
+# brouillons restent programmés quel que soit le jour du test
+import json
+import shutil
+import subprocess
+from unittest import mock
+
+import calendrier
+import commun
+import match
+import observations
+
+_m = {"match": "Real Madrid vs Celta de Vigo", "debut": "2099-11-21T20:00:00", "heure_fixee": True}
+_gh, _depots, _prompts, _panne_stats = [], [], [], [True]
+_fil = {"number": 7, "author": {"login": "moi"}, "body": "", "createdAt": "2099-11-21T10:00:00Z",
+        "comments": [{"author": {"login": "moi"}, "body": "J'ai aimé Güler", "createdAt": "2099-11-21T20:30:00Z"},
+                     {"author": {"login": "inconnu"}, "body": "INTRUS", "createdAt": "2099-11-21T20:31:00Z"}]}
+
+
+def _faux_gh(*args):
+    _gh.append(args)
+    if args[:2] == ("issue", "list"):
+        return json.dumps([{"number": 7, "title": observations.titre(_m), "author": {"login": "moi"}}])
+    return json.dumps(_fil) if args[:2] == ("issue", "view") else ""
+
+
+def _faux_run(cmd, **_):
+    if cmd[1] != "match.py":  # bascules.py et postes.py, relus par le contrôle des chiffres
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    assert cmd[2:] == ["--date", "2099-11-21"], cmd
+    if _panne_stats[0]:
+        return subprocess.CompletedProcess(cmd, 1, "", "stats pas encore publiées")
+    d = a.BASE / "matchs/2099-11-21-celta"
+    for n in ("photos/01.jpg", "photos/club-1.jpg", "graphiques/xg.png"):
+        (d / n).parent.mkdir(parents=True, exist_ok=True)
+        (d / n).write_bytes(n.encode())
+    (d / "sofascore.json").write_text(json.dumps({"event": {"homeTeam": {"id": match.SOFA_EQUIPE}}, "lineups": {"home": {"players": [
+        {"player": {"name": "Arda Güler"}, "statistics": {"rating": 8.4, "minutesPlayed": 90}}]}}}), encoding="utf-8")
+    return subprocess.CompletedProcess(cmd, 0, "STATS\n######## Photos du match\n   Arda Güler : matchs/2099-11-21-celta/photos/club-1.jpg", "")
+
+
+def _faux_claude(prompt, modele=None, effort=None, outils="", consigne="", *_, **__):
+    _prompts.append((prompt, consigne))
+    if "tes tweets joueurs" in consigne:
+        return json.dumps([{"joueur": "Arda Güler", "tweet": "⭐ غولر: تقييمه 8.4"}, {"joueur": "X", "tweet": "⭐ x: سدد 98765 مرة"}])
+    if consigne:
+        return "# تحليل\nسياق\n---\nأ\n---\nب\n---\nج\n"
+    return "T1 | G1\nT2 | C1" if "### T1" in prompt else "[]"  # choix des visuels ; relecture sans faute
+
+
+with tempfile.TemporaryDirectory() as _tmp:
+    _base = Path(_tmp)
+    for _f in ("fanatique.md", "connaissance.md", ".claude/skills/match/SKILL.md", ".claude/skills/script/SKILL.md"):
+        (_base / _f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(a.__file__).parent / _f, _base / _f)
+    (_base / "scripts").mkdir()
+    with (mock.patch.multiple(a, BASE=_base, SUIVI=_base / "suivi.json", lire_matchs=lambda: [_m], appeler_claude=_faux_claude,
+                              typefully_image=lambda nom, octets: nom,
+                              typefully_api=lambda chemin, corps=None, methode=None: _depots.append((chemin, corps)) or {"id": len(_depots)}),
+          mock.patch.multiple(observations, BASE=_base, gh=_faux_gh, proprietaire=lambda: "moi", lire_direct=lambda: {}),
+          mock.patch.object(calendrier, "lire_direct", lambda: {}), mock.patch.object(commun, "appeler_claude", _faux_claude),
+          mock.patch.multiple(match, DOSSIER=_base / "matchs", DB_PATH=_base / "vide.db"), mock.patch.object(subprocess, "run", _faux_run)):
+        _suivi = lambda: json.loads(a.SUIVI.read_text(encoding="utf-8"))[a.cle(_m)]
+        _postes = lambda: [x[4] for x in _gh if x[:2] == ("issue", "comment")]
+
+        a.passage(datetime(2099, 11, 21, 23, 10))  # stats en retard : essai compté, aucun appel à Claude, rien de posté
+        assert not _suivi()["joueurs"]["fait"] and "stats pas encore publiées" in _suivi()["joueurs"]["resultat"]
+        assert not _prompts and not _postes() and not _depots
+
+        _panne_stats[0] = False
+        a.passage(datetime(2099, 11, 21, 23, 25))  # tweets joueurs dans le fil, l'analyse attend son heure
+        assert _suivi()["joueurs"]["fait"] and _suivi()["joueurs"]["essais"] == 2 and not _suivi()["fait"] and not _depots, _suivi()
+        assert _postes() == ["⭐ غولر: تقييمه 8.4", "⛔ chiffres à vérifier : 98765", "⭐ x: سدد 98765 مرة"], _postes()
+        assert "J'ai aimé Güler" in _prompts[0][0] and "INTRUS" not in _prompts[0][0], "seul l'auteur du fil est lu"
+
+        _gh.clear(), _prompts.clear()
+        a.passage(datetime(2099, 11, 22, 1, 0))  # analyse : un brouillon programmé par tweet, notes gardées, fil fermé
+        assert "⭐ غولر" in _prompts[0][0] and "J'ai aimé Güler" in _prompts[0][0], "l'analyse lit les tweets joueurs et le fil"
+        assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]) for _, c in _depots] == [
+            ("2099-11-22T08:00:00+01:00", {"text": "أ", "media_ids": ["xg.png"]}),
+            ("2099-11-22T10:00:00+01:00", {"text": "ب", "media_ids": ["club-1.jpg"]}),
+            ("2099-11-22T12:00:00+01:00", {"text": "ج", "media_ids": ["01.jpg"]})], _depots
+        assert _suivi()["fait"] and _suivi()["resultat"].count("typefully.com/?d=") == 3 and _suivi()["notes"] == [["Arda Güler", 8.4, 90]], _suivi()
+        assert _postes() == ["أ", "ب", "ج"] and _gh[-1][:3] == ("issue", "close", "7"), _gh
+
+        _gh.clear(), _prompts.clear()
+        a.passage(datetime(2099, 11, 22, 2, 0))  # tout est fait : rien ne repart
+        assert not _gh and not _prompts and len(_depots) == 3
+print("OK enchaînement d'après-match")

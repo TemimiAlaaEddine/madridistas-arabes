@@ -1,5 +1,9 @@
 """Tests hors ligne de postes.py : rôles, comptes, score, raisons."""
+import sys
+
 import postes
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 # rôles des places du système WhoScored
 assert postes.role_place(0, 5) == "gardien"

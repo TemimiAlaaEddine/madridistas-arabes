@@ -1,5 +1,9 @@
 """Vérification rapide, sans navigateur ni réseau : python test_graphiques.py (le rendu PNG se vérifie avec graphiques.py)."""
+import sys
+
 import graphiques as g
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 stats = {"statistics": [{"period": "ALL", "groups": [{"statisticsItems": [
     {"key": "ballPossession", "homeValue": 32, "awayValue": 68}, {"key": "expectedGoals", "homeValue": 0.18, "awayValue": 2.34}]}]}]}

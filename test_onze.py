@@ -1,5 +1,6 @@
 """Tests de onze.py (image de la composition officielle) : fenêtre, composition « predicted » refusée, places sur le terrain."""
 import json
+import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -8,6 +9,8 @@ import calendrier
 import fotmob
 import onze
 import threads
+
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows : l'arabe fait échouer print
 
 with tempfile.TemporaryDirectory() as tmp:
     fichier, calendrier.FICHIER = calendrier.FICHIER, Path(tmp) / "matchs.json"

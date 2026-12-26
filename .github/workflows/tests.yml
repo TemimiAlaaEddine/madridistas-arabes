@@ -40,7 +40,7 @@ jobs:
           cache: pip
       - name: Installer les dépendances (versions fixées)
         run: pip install -r requirements.txt
-      - name: Lancer les 21 fichiers de tests
+      - name: Lancer tous les fichiers de tests
         run: |
           echecs=0
           for f in test_*.py; do

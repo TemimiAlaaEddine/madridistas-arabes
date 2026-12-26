@@ -1276,7 +1276,8 @@ t.telecharger_image, t.reglage, t.lire_page = vrai
 assert {r[0]: r[1] for r in con.execute("SELECT envoi, n FROM echecs WHERE envoi LIKE 'Une%'")} == {"Une de Marca": 1, "Une de AS": 1}
 # santé : projection du quota Typefully à la fin du mois
 import sante
-vrai = (t.reglage, t.typefully_api, t.graph_lire, sante.maintenant, sante.commun.lire_page, t.telecharger_image)
+vrai = (t.reglage, t.typefully_api, t.graph_lire, sante.maintenant, sante.commun.lire_page, t.telecharger_image, t.buffer_api)
+t.buffer_api = lambda requete, variables: {"channel": {"isDisconnected": False, "isLocked": False}}
 t.telecharger_image = lambda url, nom: (f"{nom}.webp", b"img")
 t.reglage = lambda cle: "k"
 t.graph_lire = lambda chemin, **p: {"name": "Peña"}
@@ -1289,11 +1290,14 @@ _une = """<img alt="Cover Marca 20/11/2026"><script>atob('L2cvMjAyNi8xMS8xOS9tYX
 sante.commun.lire_page = lambda url: _une if "frontpages" in url else _bonnes["article" if url.endswith(_jour) else "rubrique"]
 try:
     rapport = sante.sante(con)
+    t.buffer_api = lambda requete, variables: {"channel": {"isDisconnected": True, "isLocked": False}}
+    deconnecte = sante.sante(con)
     sante.commun.lire_page = lambda url: "<html>nouveau site</html>"  # structure changée : plus aucun lien d'article
     casse = sante.pages_club()
     casse_unes = sante.unes_frontpages()
 finally:
-    t.reglage, t.typefully_api, t.graph_lire, sante.maintenant, sante.commun.lire_page, t.telecharger_image = vrai
+    t.reglage, t.typefully_api, t.graph_lire, sante.maintenant, sante.commun.lire_page, t.telecharger_image, t.buffer_api = vrai
+assert "✅ Buffer : compte X connecté" in rapport and "❌ Buffer : compte X déconnecté" in deconnecte, rapport
 assert "✅ Jeton Facebook valide" in rapport and "⚠️ Quota Typefully : 450 publications sur 1000" in rapport and "environ 900" in rapport
 assert "**Page Facebook** : 3 passage(s)" in rapport
 assert "✅ Pages de Real Madrid CF (site officiel) lisibles" in rapport, rapport
