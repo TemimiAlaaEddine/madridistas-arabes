@@ -638,7 +638,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T20','haiku',2,23234,1097);
 INSERT INTO "appels_claude" VALUES('2026-12-26T21','haiku',1,11648,421);
 INSERT INTO "appels_claude" VALUES('2026-12-26T22','haiku',1,11678,336);
 INSERT INTO "appels_claude" VALUES('2026-12-26T22','sonnet',2,22612,248);
-INSERT INTO "appels_claude" VALUES('2026-12-26T23','sonnet',4,42061,4662);
+INSERT INTO "appels_claude" VALUES('2026-12-26T23','sonnet',6,79959,5399);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -739,9 +739,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.photo_convient',11,44,
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.meme_nouvelle',1,2,658,4179,9,1.68758000000000032e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,15598,11370,1583,0.0628858);
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',26,52,295043,300256,91782,2.1484523);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',27,54,295701,322622,92288,2.24304610000000037e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',25,100,216240,76598,14462,2.47229999999999949e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',51,102,451038,188323,10141,9.00009800000000081e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',52,104,451696,202535,10372,9.59237600000000134e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1944,0.4598898);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
@@ -23859,6 +23859,8 @@ INSERT INTO "decisions" VALUES(3264,'2026-12-26T20:20:53','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3265,'2026-12-26T20:20:53','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/asencio-muletas-protagonista-ceremonia-inauguracion-laliga-fc-futures.html','Marca','Asencio, con muletas, protagonista de la ceremonia de inauguración de LaLiga FC Futures',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3266,'2026-12-26T20:40:40','WEEK_MODE','https://www.vi.nl/nieuws/dumfries-ziet-in-eigen-situatie-bij-real-ook-les-voor-jongeren-die-hij-helpt','Voetbal International','Dumfries ziet in eigen situatie bij Real ook les voor jongeren die hij helpt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3267,'2026-12-26T22:40:41','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/cucurella-acaba-baile.html','Marca','Cucurella acaba con el baile','opinion',1,2,2,0,1,2,'PUBLISH','opinion notée 9/10','garde',9,'apport de cucurella','22212',0,0,NULL);
+INSERT INTO "decisions" VALUES(3268,'2026-12-26T23:20:42','WEEK_MODE','https://www.nytimes.com/athletic/7875033/2026/12/26/transfer-latest-man-utd-premier-league-arsenal-liverpool-updates-january-window-2027/','The Athletic','The Transfer DealSheet: Latest on January window plans for Man Utd, Arsenal, Liverpool, Real Madrid and more','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Mario Cortegana (fait) · écarté à la rédaction : tour d''horizon multiclubs, texte réduit à une phrase d''annonce sans information sur le Real Madrid','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3269,'2026-12-26T23:20:42','WEEK_MODE','https://www.nytimes.com/athletic/7875151/2026/12/26/real-madrid-transfer-january-window-mourinho/','The Athletic','Real Madrid January Transfer DealSheet: Are the Spanish giants still thinking about Nico Paz?','info',2,2,2,0,0,2,'PUBLISH','information (importance 2, intérêt 2) · Mario Cortegana (intérêt) · écarté à la rédaction : seul le chapeau est fourni : une question sur Nico Paz et le mercato de janvier, sans réponse ni fait nouveau','garde',5,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62421,7 +62423,6 @@ INSERT INTO "posts" VALUES(2140,'📸 خارج الملعب | آس | أسينس�
 
 #أسينسيو #ريال_مدريد',NULL,'regroupé','2026-12-26T20:02:18','regroupé','2026-12-26T20:02:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-12T23:11:07',0.09,1797123600,0.07,1797688800,0.0272258);
 INSERT INTO "quota_claude" VALUES('2026-12-12T23:30:54',0.09,1797123600,0.07,1797688800,4.82931999999999944e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T00:01:23',0.09,1797123600,0.07,1797688800,3.04271999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T00:40:46',0.09,1797123600,0.07,1797688800,0.0090218);
@@ -64239,6 +64240,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:07',0.22,1798333200,0.03,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:27',0.23,1798333200,0.04,1798898400,4.65888999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:36',0.23,1798333200,0.04,1798898400,0.0279864);
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:10:45',0.27,1798333200,0.04,1798898400,2.42130999999999978e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T23:20:42',0.31,1798333200,0.05,1798898400,5.9227800000000004e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T23:20:50',0.31,1798333200,0.05,1798898400,0.0945938);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64293,6 +64296,8 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/dumfries-juego-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-endrick-si-mourinho-te-pide-que-te-quedes-no-puedes-hacer-oidos-sordos-f202612-n/','2026-12-26T15:10:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/ya-no-creo-en-vinicius-f202612-n/','2026-12-26T17:05:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/el-clasico-del-desempate-f202612-n/','2026-12-26T20:20:49',1);
+INSERT INTO "relus_bright" VALUES('https://www.nytimes.com/athletic/7875033/2026/12/26/transfer-latest-man-utd-premier-league-arsenal-liverpool-updates-january-window-2027/','2026-12-26T23:20:43',1);
+INSERT INTO "relus_bright" VALUES('https://www.nytimes.com/athletic/7875151/2026/12/26/real-madrid-transfer-january-window-mourinho/','2026-12-26T23:20:43',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -69898,4 +69903,6 @@ INSERT INTO "vus" VALUES('https://as.com/opinion/el-clasico-del-desempate-f20261
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/asencio-muletas-protagonista-ceremonia-inauguracion-laliga-fc-futures.html','Asencio, con muletas, protagonista de la ceremonia de inauguración de LaLiga FC Futures','2026-12-26T20:20:53');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dumfries-ziet-in-eigen-situatie-bij-real-ook-les-voor-jongeren-die-hij-helpt','Dumfries ziet in eigen situatie bij Real ook les voor jongeren die hij helpt','2026-12-26T20:40:41');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/cucurella-acaba-baile.html','Cucurella acaba con el baile','2026-12-26T22:40:41');
+INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7875033/2026/12/26/transfer-latest-man-utd-premier-league-arsenal-liverpool-updates-january-window-2027/','The Transfer DealSheet: Latest on January window plans for Man Utd, Arsenal, Liverpool, Real Madrid and more','2026-12-26T23:20:42');
+INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7875151/2026/12/26/real-madrid-transfer-january-window-mourinho/','Real Madrid January Transfer DealSheet: Are the Spanish giants still thinking about Nico Paz?','2026-12-26T23:20:50');
 COMMIT;
