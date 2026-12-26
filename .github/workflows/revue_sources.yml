@@ -59,17 +59,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "Revue des sources du $(date -u +%Y-%m-%d)" --body-file rapport.md
-      - name: Rapport économique annuel du club (novembre et décembre, tant que finances.md ne l'a pas)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          an=$(date -u +%Y); mois=$(date -u +%m)
-          if [ "$mois" -lt 11 ] || grep -q "rapport économique $((an - 1))-$an du club" finances.md; then exit 0; fi
-          titre="Rapport économique $an du club : série finances à lancer"
-          if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -qxF "$titre"; then exit 0; fi
-          url=https://www.realmadrid.com/es-ES/el-club/transparencia/cuentas-anuales
-          curl -fsSL --retry 3 -A "Mozilla/5.0" "$url" -o comptes.html
-          if grep -qiE "Informe%20Econ[^\"]*${an}[^\"]*\.pdf" comptes.html; then etat="Le rapport est en ligne"
-          elif [ "$mois" -eq 12 ]; then etat="Rapport introuvable en décembre : PDF renommé ou page changée, à chercher à la main"
-          else exit 0; fi
-          gh issue create --title "$titre" --body "$etat : $url. Marche à suivre : dernière section de finances.md."
