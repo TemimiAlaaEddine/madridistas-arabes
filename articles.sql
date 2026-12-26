@@ -621,7 +621,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T10','haiku',1,11704,507);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','sonnet',5,75249,7281);
 INSERT INTO "appels_claude" VALUES('2026-12-26T11','haiku',3,35106,1463);
 INSERT INTO "appels_claude" VALUES('2026-12-26T12','sonnet',4,42984,359);
-INSERT INTO "appels_claude" VALUES('2026-12-26T13','sonnet',4,68902,5238);
+INSERT INTO "appels_claude" VALUES('2026-12-26T13','sonnet',5,81213,5298);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -724,7 +724,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',13,26,127669,156387,43235,1.0707169000000003e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',12,48,103985,37194,7034,1.2000450000000001e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',22,44,193396,63576,3790,0.3116316);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',23,46,202574,66707,3850,0.3256774);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',9,18,20552,35347,639,0.1498692);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -23681,6 +23681,7 @@ INSERT INTO "decisions" VALUES(3223,'2026-12-26T13:00:59','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3224,'2026-12-26T13:00:59','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-solo-gana-625-partidos-con-campazzo-lesionado-esta-temporada_348578_102.html','Defensa Central','El Madrid solo gana el 62,5% de los partidos con Campazzo lesionado esta temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3225,'2026-12-26T13:00:59','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/elena-duran-rechaza-final-champions-entre-real-madrid-barcelona_348577_102.html','Defensa Central','Elena Durán rechaza una final de Champions entre Real Madrid y Barcelona',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 INSERT INTO "decisions" VALUES(3226,'2026-12-26T13:10:53','WEEK_MODE','https://www.footmercato.net/a7748792227951925911-un-cador-de-ligue-1-a-tente-le-coup-raul-asencio','Foot Mercato','Un cador de Ligue 1 a tenté le coup Raul Asencio !','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3227,'2026-12-26T13:35:37','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/dumfries-juego-me-gustaria.html','Marca','Dumfries: "Juego menos de lo que me gustaría"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63628,6 +63629,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T13:00:59',0.01,1798297200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T13:01:14',0.02,1798297200,0.34,1798293600,0.1093278);
 INSERT INTO "quota_claude" VALUES('2026-12-26T13:10:53',0.02,1798297200,0.34,1798293600,0.0153898);
 INSERT INTO "quota_claude" VALUES('2026-12-26T13:11:08',0.02,1798297200,0.34,1798293600,5.60293000000000041e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T13:35:37',0.02,1798297200,0.34,1798293600,0.0140458);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69243,4 +69245,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-solo-gana
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/elena-duran-rechaza-final-champions-entre-real-madrid-barcelona_348577_102.html','Elena Durán rechaza una final de Champions entre Real Madrid y Barcelona','2026-12-26T13:00:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/jacobo-ramon-deja-agencia-representantes-mourinho-va-firmar-con-otra-muy-influyente-en-mercado-ingles_348574_102.html','Jacobo Ramón deja la agencia de representantes de Mourinho y va a firmar con otra muy influyente en el mercado inglés','2026-12-26T13:01:14');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7748792227951925911-un-cador-de-ligue-1-a-tente-le-coup-raul-asencio','Un cador de Ligue 1 a tenté le coup Raul Asencio !','2026-12-26T13:11:08');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/dumfries-juego-me-gustaria.html','Dumfries: "Juego menos de lo que me gustaría"','2026-12-26T13:35:37');
 COMMIT;
