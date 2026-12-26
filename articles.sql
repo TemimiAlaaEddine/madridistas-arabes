@@ -638,7 +638,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T20','haiku',2,23234,1097);
 INSERT INTO "appels_claude" VALUES('2026-12-26T21','haiku',1,11648,421);
 INSERT INTO "appels_claude" VALUES('2026-12-26T22','haiku',1,11678,336);
 INSERT INTO "appels_claude" VALUES('2026-12-26T22','sonnet',2,22612,248);
-INSERT INTO "appels_claude" VALUES('2026-12-26T23','sonnet',3,29416,4002);
+INSERT INTO "appels_claude" VALUES('2026-12-26T23','sonnet',4,42061,4662);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -745,7 +745,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',51,102,451038,188323,1014
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1944,0.4598898);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',1,4,7164,4818,799,0.0279864);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26076,6 +26076,7 @@ INSERT INTO "liens_x" VALUES('13003726','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b304737eecc05c0d3b5cb1b','https://twitter.com/ElMadridistAlaa/status/2136960545374744864','2026-12-26T23:01:12');
 INSERT INTO "liens_x" VALUES('buffer:6b3047476a8dfd2bf76dc55f','https://twitter.com/ElMadridistAlaa/status/2136960615306477731','2026-12-26T23:01:29');
 INSERT INTO "liens_x" VALUES('buffer:6b3047503b7750b7ea33a924','https://twitter.com/ElMadridistAlaa/status/2136960656737812816','2026-12-26T23:01:39');
+INSERT INTO "liens_x" VALUES('buffer:6b30497608ffecf39eac333b','https://twitter.com/ElMadridistAlaa/status/2136962962761912503','2026-12-26T23:10:49');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -64237,6 +64238,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T22:40:41',0.14,1798333200,0.02,179
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:07',0.22,1798333200,0.03,1798898400,4.49078000000000046e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:27',0.23,1798333200,0.04,1798898400,4.65888999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-26T23:01:36',0.23,1798333200,0.04,1798898400,0.0279864);
+INSERT INTO "quota_claude" VALUES('2026-12-26T23:10:45',0.27,1798333200,0.04,1798898400,2.42130999999999978e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -64427,7 +64429,7 @@ INSERT INTO "unes" VALUES('2026-12-25','as',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2026-12-26','marca','[{"es": "UN TIPO DE PALABRA: Diomande prometió a Mourinho este verano la versión que ahora ofrece", "ar": "رجل يفي بكلمته: يان ديوماندي وعد مورينيو هذا الصيف بالمستوى الذي يقدمه الآن", "fr": "UN HOMME DE PAROLE : Diomande avait promis cet été à Mourinho le niveau qu''il affiche aujourd''hui", "en": "A MAN OF HIS WORD: Diomande promised Mourinho this summer the form he is now showing"}]','buffer:6b2ef8001190b2fe84c83fb0','122126735073544862');
 INSERT INTO "unes" VALUES('2026-12-26','as','[{"es": "VINICIUS EN ALERTA. La situación del brasileño no pasa inadvertida para los grandes clubes de Europa", "ar": "فينيسيوس في حالة تأهب. وضع البرازيلي لا يمر دون أن تلاحظه أندية أوروبا الكبرى", "fr": "Vinicius en alerte. La situation du Brésilien ne passe pas inaperçue auprès des grands clubs d''Europe", "en": "Vinicius on alert. The Brazilian''s situation has not gone unnoticed by Europe''s big clubs"}, {"es": "CAMPAZZO SE PIERDE EL CLÁSICO. Pedro Martínez no podrá contar con él mañana por la fractura de una costilla", "ar": "كامباتسو يغيب عن الكلاسيكو (كرة السلة). بيدرو مارتينيز لن يتمكن من الاعتماد عليه غداً بسبب كسر في أحد أضلاعه", "fr": "Campazzo manquera le Clásico (basket). Pedro Martínez ne pourra pas compter sur lui demain en raison d''une côte fracturée", "en": "Campazzo to miss the Clásico (basketball). Pedro Martínez will be without him tomorrow due to a fractured rib"}]','buffer:6b2eec4b3b7750b7eaba8b19','122126728863544862');
 INSERT INTO "unes" VALUES('2026-12-27','marca','[{"es": "CUCURELLA ACABA CON EL BAILE. Indiscutible en el lateral izquierdo tras varios años sin un dueño claro", "ar": "كوكوريا يُنهي دوامة التغيير: أساسي بلا منازع في مركز الظهير الأيسر بعد عدة سنوات بلا صاحب واضح", "fr": "Cucurella met fin à la valse : titulaire indiscutable au poste de latéral gauche après plusieurs années sans propriétaire attitré", "en": "Cucurella ends the merry-go-round: undisputed at left-back after several years without a clear owner"}, {"es": "LIGA ENDESA: Un Clásico de contrastes en el Palau", "ar": "دوري كرة السلة الإسباني: كلاسيكو المتناقضات في قصر بلاوغرانا", "fr": "Liga Endesa (basket) : un Clásico tout en contrastes au Palau", "en": "Liga Endesa (basketball): A Clásico of contrasts at the Palau"}]','buffer:6b3047503b7750b7ea33a924','122127041895544862');
-INSERT INTO "unes" VALUES('2026-12-27','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-27','as','[{"es": "Un plan para remontar. El staff cree que hay Liga y fija llegar a tiro del Barça a las últimas cinco jornadas", "ar": "خطة للعودة في السباق: الجهاز الفني يرى أن الليغا لم تُحسم، ويستهدف دخول الجولات الخمس الأخيرة على مسافة تسمح بملاحقة برشلونة", "fr": "Un plan pour remonter. Le staff croit que la Liga reste jouable et vise à être à portée du Barça au moment d''aborder les cinq dernières journées", "en": "A plan for a comeback. The coaching staff believe the league is still alive and aim to be within striking distance of Barça going into the last five rounds"}, {"es": "Barcelona-R. Madrid, 21:00", "ar": "برشلونة - ريال مدريد، 21:00", "fr": "Barcelone - Real Madrid, 21h00", "en": "Barcelona vs Real Madrid, 21:00"}]','buffer:6b30497608ffecf39eac333b','122127042807544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
