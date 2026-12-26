@@ -47,7 +47,7 @@ Toutes les 5 minutes le jour et 10 la nuit, un passage complet tourne sur GitHub
 - **Mémoire des faits** : les faits durables relevés dans les articles
   (blessures, contrats, records) sont validés par un humain avant d'entrer
   dans la base de connaissance que les agents relisent.
-- **22 fichiers de tests** couvrent la sélection éditoriale, le contrôle
+- **23 fichiers de tests** couvrent la sélection éditoriale, le contrôle
   qualité, le direct du match, les quotas, les cartes visuelles et la régie.
   Ils tournent localement à chaque changement de code et en CI sur chaque
   changement poussé (voir le badge ci-dessus).
@@ -91,5 +91,5 @@ without human approval.
 I am a software QA analyst (5 years, manual/functional/regression
 testing). I design the editorial rules and guardrails, define acceptance
 criteria, validate facts and analysis, and supervise production; the code
-is developed with Claude Code under my tests and reviews. The 22 test
+is developed with Claude Code under my tests and reviews. The 23 test
 files run locally on every code change and in CI on every pushed change.
