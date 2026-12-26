@@ -627,7 +627,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T14','haiku',2,23426,1050);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','sonnet',8,99765,4057);
 INSERT INTO "appels_claude" VALUES('2026-12-26T15','haiku',1,11704,482);
 INSERT INTO "appels_claude" VALUES('2026-12-26T16','sonnet',11,161369,6569);
-INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',9,130712,11732);
+INSERT INTO "appels_claude" VALUES('2026-12-26T17','sonnet',10,135950,11741);
 INSERT INTO "appels_claude" VALUES('2026-12-26T17','haiku',2,23414,906);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -733,7 +733,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',21,42,225578,250310
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',17,68,145423,54280,9472,0.01705303);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',40,80,358600,130171,7293,0.629634);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',17,34,40446,81883,1712,3.48764600000000035e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',1,2,658,4578,9,0.0184718);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',2,4,2627,7845,18,0.0318307);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25975,6 +25975,7 @@ INSERT INTO "liens_x" VALUES('12995553','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('12996346','https://x.com/ElMadridistAlaa/status/2136836939873697976','2026-12-26T14:50:02.047Z');
 INSERT INTO "liens_x" VALUES('buffer:6b2fd90cb240e18b87fd4c81','https://twitter.com/ElMadridistAlaa/status/2136842258963964181','2026-12-26T15:11:10');
 INSERT INTO "liens_x" VALUES('12998790','https://x.com/ElMadridistAlaa/status/2136870914759467060','2026-12-26T17:05:02.252Z');
+INSERT INTO "liens_x" VALUES('12999744','https://x.com/ElMadridistAlaa/status/2136882239527149711','2026-12-26T17:50:02.288Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -63979,6 +63980,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T17:40:43',0.03,1798315200,0.0,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:40:48',0.03,1798315200,0.0,1798898400,0.0381273);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:45:50',0.03,1798315200,0.0,1798898400,9.30890000000000189e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-26T17:45:57',0.03,1798315200,0.0,1798898400,0.0184718);
+INSERT INTO "quota_claude" VALUES('2026-12-26T17:50:44',0.04,1798315200,0.0,1798898400,0.0133589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
