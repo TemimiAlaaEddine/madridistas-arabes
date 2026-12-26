@@ -633,7 +633,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-26T18','sonnet',20,194558,7592);
 INSERT INTO "appels_claude" VALUES('2026-12-26T18','haiku',3,34935,2651);
 INSERT INTO "appels_claude" VALUES('2026-12-26T19','sonnet',8,85033,3204);
 INSERT INTO "appels_claude" VALUES('2026-12-26T19','haiku',1,11672,485);
-INSERT INTO "appels_claude" VALUES('2026-12-26T20','sonnet',5,71439,12282);
+INSERT INTO "appels_claude" VALUES('2026-12-26T20','sonnet',6,85492,12489);
 INSERT INTO "appels_claude" VALUES('2026-12-26T20','haiku',1,11716,634);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -737,7 +737,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-25','threads.regroupement',2,4,2627,9302,1919,0.0566687);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','redaction',26,52,295043,300256,91782,2.1484523);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.photo_convient',22,88,189734,68272,13242,0.02218154);
-INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',49,98,441202,170110,9733,0.8220862);
+INSERT INTO "appels_prompts" VALUES('2026-12-26','tri',50,100,450380,174983,9940,0.84457);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',20,40,46600,100958,1897,4.27542000000000033e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -23850,6 +23850,7 @@ INSERT INTO "decisions" VALUES(3262,'2026-12-26T20:01:12','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3263,'2026-12-26T20:01:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-igualo-49-goles-metio-zidane-en-madrid-jugando-77-partidos-menos_348592_102.html','Defensa Central','Bellingham igualó los 49 goles que metió Zidane en el Madrid jugando 77 partidos menos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de bellingham','11211',0,0);
 INSERT INTO "decisions" VALUES(3264,'2026-12-26T20:20:53','WEEK_MODE','https://as.com/opinion/el-clasico-del-desempate-f202612-n/','AS','El Clásico del desempate','opinion',NULL,NULL,NULL,NULL,1,2,'PUBLISH','opinion notée 5/10','garde',5,NULL,'11111',0,0);
 INSERT INTO "decisions" VALUES(3265,'2026-12-26T20:20:53','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/26/asencio-muletas-protagonista-ceremonia-inauguracion-laliga-fc-futures.html','Marca','Asencio, con muletas, protagonista de la ceremonia de inauguración de LaLiga FC Futures',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
+INSERT INTO "decisions" VALUES(3266,'2026-12-26T20:40:40','WEEK_MODE','https://www.vi.nl/nieuws/dumfries-ziet-in-eigen-situatie-bij-real-ook-les-voor-jongeren-die-hij-helpt','Voetbal International','Dumfries ziet in eigen situatie bij Real ook les voor jongeren die hij helpt',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62401,7 +62402,6 @@ INSERT INTO "posts" VALUES(2140,'📸 خارج الملعب | آس | أسينس�
 
 #أسينسيو #ريال_مدريد',NULL,'regroupé','2026-12-26T20:02:18','regroupé','2026-12-26T20:02:18');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-12T20:25:43',0.02,1797123600,0.06,1797688800,4.78911999999999948e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-12T20:50:47',0.03,1797123600,0.06,1797688800,0.0469452);
 INSERT INTO "quota_claude" VALUES('2026-12-12T21:02:11',0.03,1797123600,0.06,1797688800,1.46286499999999985e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-12T21:15:49',0.04,1797123600,0.06,1797688800,5.09972000000000064e-02);
@@ -64225,6 +64225,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-26T20:02:18',0.0,1798333200,0.01,1798
 INSERT INTO "quota_claude" VALUES('2026-12-26T20:02:22',0.01,1798333200,0.01,1798898400,9.71459999999999945e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-26T20:20:48',0.01,1798333200,0.01,1798898400,0.0251718);
 INSERT INTO "quota_claude" VALUES('2026-12-26T20:20:53',0.01,1798333200,0.01,1798898400,2.27128000000000017e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-26T20:40:40',0.01,1798333200,0.01,1798898400,2.24837999999999982e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69879,4 +69880,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellin
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asencio-copa-los-focos-en-la-inauguracion-de-la-futures-f202612-n/','Asencio copa los focos en la inauguración de LaLiga Futures','2026-12-26T20:02:18');
 INSERT INTO "vus" VALUES('https://as.com/opinion/el-clasico-del-desempate-f202612-n/','El Clásico del desempate','2026-12-26T20:20:53');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/26/asencio-muletas-protagonista-ceremonia-inauguracion-laliga-fc-futures.html','Asencio, con muletas, protagonista de la ceremonia de inauguración de LaLiga FC Futures','2026-12-26T20:20:53');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/dumfries-ziet-in-eigen-situatie-bij-real-ook-les-voor-jongeren-die-hij-helpt','Dumfries ziet in eigen situatie bij Real ook les voor jongeren die hij helpt','2026-12-26T20:40:41');
 COMMIT;
