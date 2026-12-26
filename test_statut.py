@@ -2,6 +2,7 @@
 import re
 import sqlite3
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -58,6 +59,33 @@ d, html = rendre([run(15), run(5)], (300, 1000, 400, False), SANTE_OK)
 assert d["alertes"] == [], d["alertes"]
 assert "Rien à traiter" in html and 'class="etat-global e-ok"' in html and ">Tout tourne<" in html
 assert 'id="badge" data-n="0" hidden>' in html
+
+# pages « Le projet » et « Architecture » : écrites à côté de la régie, liées entre elles, ancres existantes, rien vers claude.ai
+_sortie = s.SORTIE
+with tempfile.TemporaryDirectory() as _tmp:
+    s.SORTIE = Path(_tmp) / "statut"
+    try:
+        s.ecrire(d)
+        _pages = {f.name: f.read_text(encoding="utf-8") for f in s.SORTIE.iterdir()}
+    finally:
+        s.SORTIE = _sortie
+assert set(_pages) == {"index.html", "projet.html", "architecture.html"}, set(_pages)
+assert all(f'href="{f}"' in _pages["index.html"] for f in ("projet.html", "architecture.html"))
+for _nom, _h in _pages.items():
+    assert "claude.ai" not in _h, _nom
+    for _cible, _ancre in re.findall(r'href="([a-z]+\.html)?(?:#([\w-]+))?"', _h):
+        assert (_cible or _nom) in _pages and (not _ancre or f'id="{_ancre}"' in _pages[_cible or _nom]), (_nom, _cible, _ancre)
+for _nom in ("projet.html", "architecture.html"):
+    _h = _pages[_nom]
+    assert "État au 25 décembre 2026" in _h and 'href="index.html"' in _h and 'id="theme"' in _h, _nom
+    assert {"projet.html": "architecture.html", "architecture.html": "projet.html"}[_nom] in _h
+    assert "peña officielle" not in _h.lower() and "/50" not in _h and "150 publications" not in _h, _nom
+# réglages relus dans config.json au moment de générer
+_reserve = s.CONFIG["typefully_reserve"]
+s.CONFIG["typefully_reserve"] = 77
+assert all("77 publications" in s.page_publique(f) for f in ("projet.html", "architecture.html"))
+s.CONFIG["typefully_reserve"] = _reserve
+print("test_statut pages publiques : OK")
 assert "un passage toutes les ~10 min" in html  # rythme mesuré, pas écrit à la main
 
 # 3 bis. « 📎 على هامش اليوم » pas parti cette nuit : alerte et agent au repos

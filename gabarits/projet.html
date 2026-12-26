@@ -1,0 +1,120 @@
+<section class="heros">
+<p class="sur">État au $etat</p>
+<h2>Le projet Madridistas arabes</h2>
+<p class="heures">Un média d'opinion sur le Real Madrid, en arabe, qui met à la portée des supporters arabophones ce que la presse européenne écrit chaque jour sur le club.</p>
+</section>
+
+<section class="carte texte">
+<h2>L'idée en bref</h2>
+<p>Les analyses de fond sur le Real Madrid paraissent surtout en espagnol, en français et en anglais : Marca, AS, El País, L'Équipe, The Guardian. En arabe, le public est immense, mais l'offre se limite le plus souvent aux résultats et aux rumeurs. Les chroniques tactiques, les débats et les avis de journalistes reconnus restent hors de portée de ce public.</p>
+<p>Le projet comble ce manque en trois temps. Il repère, toutes les 5 minutes le jour et toutes les 10 minutes la nuit, les articles qui comptent. Il en rédige en arabe un résumé commenté qui crédite l'auteur et le journal. Puis il publie sur X, et les nouvelles aussi sur la Page Facebook.</p>
+<p>Il suit les matchs et les conférences de presse en direct, et prépare l'analyse de chaque match. À côté de ce flux automatique, l'auteur écrit ses propres analyses avec l'aide de Claude.</p>
+</section>
+
+<section>
+<h2>Pour qui</h2>
+<p class="intro">Trois publics, chacun sur son canal et dans sa langue.</p>
+<ul class="cartes">
+<li class="carte"><h3>Supporters arabophones du Real Madrid</h3><p class="canal">Compte X <a href="https://x.com/ElMadridistAlaa" target="_blank" rel="noopener">@ElMadridistAlaa</a> · arabe standard moderne</p>
+<p>Les avis de la presse européenne résumés et commentés, le direct des matchs et des conférences de presse, l'analyse d'après-match. C'est le canal principal.</p></li>
+<li class="carte"><h3>Supporters de Montréal</h3><p class="canal">Page Facebook <a href="https://www.facebook.com/pena.madridista.de.montreal" target="_blank" rel="noopener">Peña Madridista de Montréal</a> · français, anglais en commentaire</p>
+<p>Les nouvelles et le mercato racontés en 2 ou 3 phrases, et l'invitation à rejoindre la peña.</p></li>
+<li class="carte"><h3>L'auteur</h3><p class="canal">Claude Code sur son PC · langue au choix</p>
+<p>Un atelier d'écriture : sujets proposés, matière rassemblée, texte rédigé selon sa méthode d'analyse.</p></li>
+</ul>
+</section>
+
+<section class="carte texte" id="pena">
+<h2>La Page Facebook recrute pour la peña <small>Objectif 2027</small></h2>
+<p>La Page est le canal de recrutement de la Peña Madridista de Montréal. Une signature invite les supporters à rejoindre le groupe : une fois par jour au plus, et seulement sous la liste des convoqués ou la composition officielle.</p>
+<ul class="compteur"><li><b>$fondateurs</b>fondateurs engagés</li><li><b>$premium</b>Premium</li><li><b>$objectif</b>membres, l'objectif 2027</li></ul>
+</section>
+
+<section>
+<h2>Ce que fait l'application</h2>
+<p class="intro">Un passage sur GitHub Actions lit $flux flux de presse, fait trier puis rédiger les articles retenus par Claude, contrôle chaque texte et le publie. Le détail est sur la page <a href="architecture.html">Architecture</a>, les chiffres du jour sur la <a href="index.html">régie</a>.</p>
+<ul class="cartes">
+<li class="carte"><h3>Les tweets X</h3><p>Chaque article devient un seul tweet long, avec la photo de l'article et le nom du média. Buffer publie aussitôt les nouvelles, le direct, les conférences, les compositions et les unes. Typefully publie les opinions : au plus $plafond_semaine par jour en semaine, espacées de $ecart minutes.</p>
+<p>Les petites nouvelles sont regroupées après minuit dans « <bdi lang="ar">على هامش اليوم</bdi> », à côté du résumé du jour. Les unes de Marca et d'AS sont traduites.</p></li>
+<li class="carte"><h3>La Page Facebook</h3><p>Chaque nouvelle et chaque article mercato y est raconté en français. L'anglais et le lien de la source partent en commentaire, car Facebook bloque les liens des médias au Canada (loi C-18).</p></li>
+<li class="carte"><h3>Les matchs</h3><p>Le direct, les conférences de presse réponse par réponse, la liste des convoqués et les compositions partent seuls. L'auteur prépare le fil du match la veille et y note ses observations.</p>
+<p>Les tweets joueurs arrivent dans ce fil 35 minutes après la fin : l'auteur les publie à la main. L'analyse est écrite 5 heures après le coup d'envoi, en 4 à 6 tweets programmés le lendemain de 8 h à midi, qu'il relit avant. Les notes des joueurs données par la presse paraissent en tableau le lendemain à partir de 6 h.</p></li>
+<li class="carte"><h3>La base d'articles</h3><p>Depuis le 28 novembre 2026, le site n'est plus lu. Ses articles restent en base, pour les analyses de l'auteur et l'audit du lundi.</p></li>
+<li class="carte"><h3>Les commandes de l'auteur</h3><p>Sur son PC, Claude Code répond à /sujets, /script, /angles, /match, /joueur, /video et /moderation. Elles proposent, l'auteur décide : rien ne part sans son accord.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Principes éditoriaux</h2>
+<p class="intro">Le compte résume et commente, il ne republie pas : c'est la règle qui rend le projet possible sans enfreindre le droit d'auteur.</p>
+<ol class="cartes principes">
+<li class="carte"><h3>Résumé commenté, pas de traduction intégrale</h3><p>Une opinion suit l'article dans son ordre et rend chaque étape du raisonnement avec d'autres mots. Une information tient en un ou deux paragraphes. La traduction intégrale est réservée aux sources qui l'ont autorisée.</p></li>
+<li class="carte"><h3>Les conférences de presse sont traduites fidèlement, en direct</h3><p>Ce sont des propos publics, rendus fidèlement au sens de chaque phrase. Chaque déclaration part dans un tweet à part, question et réponse, et jamais deux fois.</p></li>
+<li class="carte"><h3>Toujours créditer</h3><p>Chaque article nomme le journaliste et le journal. L'avis reste celui de l'auteur cité, jamais celui du compte.</p></li>
+<li class="carte"><h3>Rien d'inventé</h3><p>Claude n'ajoute aucun fait ni aucun avis absent des textes sources. Une information non confirmée est présentée avec une formule de prudence.</p></li>
+<li class="carte"><h3>Images</h3><p>Chaque tweet reprend l'image principale de l'article, vérifiée juste avant l'envoi ; à défaut, une couverture dessinée par le projet. L'analyse d'après-match utilise ses propres graphiques et des photos du match.</p></li>
+<li class="carte"><h3>Pas de doublons</h3><p>Quand plusieurs journaux rapportent la même information, un seul article paraît. Un filtre écarte ce qui ressemble trop à une publication des deux derniers jours.</p></li>
+<li class="carte"><h3>Une voix de supporter</h3><p>Le compte parle en madridista : aucune critique du Real pendant un match en cours. L'analyse critique, argumentée par les chiffres, vient après le coup de sifflet final. Les tweets joueurs vont plus loin, avec un ton de supporter fanatique.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Coûts et fonctionnement</h2>
+<ul class="cartes">
+<li class="carte"><h3>Payants</h3><p>Trois abonnements : Claude (forfait mensuel), Typefully Creator et X Premium.</p></li>
+<li class="carte"><h3>Gratuits</h3><p>Buffer, la clé Bright Data, GitHub Actions, GitHub Pages, cron-job.org et l'API Facebook. <a href="architecture.html#limites">Leurs limites</a></p></li>
+<li class="carte"><h3>Ouvert à tous</h3><p>Depuis le 12 novembre 2026, le <a href="$gh" target="_blank" rel="noopener">dépôt GitHub</a> est public, ce qui rend ses minutes de calcul illimitées. Le code et la base d'articles sont lisibles par tous ; les jetons restent dans les secrets de GitHub.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Ce qui a été jugé</h2>
+<p class="intro">Cinq changements étaient en test à la mi-décembre. Les cinq sont restés, deux ont changé de forme.</p>
+<ul class="cartes">
+<li class="carte"><h3>Conférences en direct</h3><p class="canal">En test depuis le 6 déc. · gardées</p><p>Le direct a publié 5 réponses après Real Ávila-Real Madrid (17 déc.), 11 avant le Deportivo (19 déc.) et 7 après (20 déc.). Depuis le 23 décembre, une simple citation de l'entraîneur ne le lance plus avant un match : ces départs ne donnaient aucune réponse.</p></li>
+<li class="carte"><h3>Fil du match</h3><p class="canal">En test depuis le 14 déc. · gardé</p><p>Il a servi pour Ávila et le Deportivo : questions la veille, réponse de l'auteur à la fin. Depuis le 18 décembre, il reçoit aussi les textes d'après-match, faciles à lire sur téléphone.</p></li>
+<li class="carte"><h3>Analyse d'après-match</h3><p class="canal">En test depuis le 14 déc. · gardée, nouvelle forme</p><p>Le délai de 5 heures est resté. Le long texte en parties a été remplacé le 21 décembre par 4 à 6 tweets qui se lisent seuls, car les longues analyses avaient peu de succès. Les tweets joueurs sont sortis de l'analyse et arrivent 35 minutes après la fin.</p></li>
+<li class="carte"><h3>Notes des joueurs</h3><p class="canal">En test depuis le 14 déc. · gardées</p><p>Le tableau en image est paru le lendemain matin d'Ávila (18 déc.) et du Deportivo (21 déc.). Il fait désormais partie du fonctionnement.</p></li>
+<li class="carte"><h3>Sélection des opinions</h3><p class="canal">En test depuis le 7 déc. · gardée, nouveau barème</p><p>L'auteur a classé 3 opinions par jour jusqu'au 20 décembre. Depuis le 22, chaque opinion est notée sur son texte et non plus sur son titre. Sur ces classements, le nouveau barème retrouve l'ordre de l'auteur dans environ 65 % des comparaisons, contre 56 % avec l'ancien.</p></li>
+</ul>
+</section>
+
+<section class="carte">
+<h2>Décisions</h2>
+<p class="intro">Les choix qui ont façonné le projet, le plus récent en haut.</p>
+<ol class="journal">
+<li><time datetime="2026-12-25">25 déc. 2026</time><p>Régie refondue en trois zones, Maintenant, Chiffres et Système, avec le match en tête et des graphiques tactiles (<a href="$gh/pull/85" target="_blank" rel="noopener">PR 85</a>)</p></li>
+<li><time datetime="2026-12-25">25 déc. 2026</time><p>Cartes Peña et Bilan de la semaine dans la régie ; le bilan est relu dans l'issue du lundi, sans appel API à chaque passage (<a href="$gh/pull/82" target="_blank" rel="noopener">PR 82</a> et <a href="$gh/pull/83" target="_blank" rel="noopener">83</a>)</p></li>
+<li><time datetime="2026-12-25">25 déc. 2026</time><p>Bilan X hebdomadaire par l'API Buffer dans l'issue du lundi, zéro export manuel ; tendances analysées depuis des sources publiques, sans compte X d'analyse (<a href="$gh/pull/81" target="_blank" rel="noopener">PR 81</a>)</p></li>
+<li><time datetime="2026-12-25">25 déc. 2026</time><p>Recrutement pour la peña sur la Page Facebook, signature plafonnée à une par jour (<a href="$gh/pull/80" target="_blank" rel="noopener">PR 80</a>)</p></li>
+<li><time datetime="2026-12-25">25 déc. 2026</time><p>Tests automatiques isolés de la publication et README vitrine, portfolio QA (<a href="$gh/pull/79" target="_blank" rel="noopener">PR 79</a>)</p></li>
+<li><time datetime="2026-12-15">15 déc. 2026</time><p>Au bilan du classement, les opinions seront notées sur leur texte lisible, mur payant compris</p></li>
+<li><time datetime="2026-12-14">14 déc. 2026</time><p>L'analyse d'après-match attend 5 h après le coup d'envoi, quand conférences et premières chroniques sont parues</p></li>
+<li><time datetime="2026-12-14">14 déc. 2026</time><p>Fil du match : une issue ouverte 24 h avant avec des questions ; la réponse de l'auteur à la fin donne la thèse de l'analyse</p></li>
+<li><time datetime="2026-12-14">14 déc. 2026</time><p>Notes des joueurs en tableau image, moyenne de quatre médias, le lendemain à 6 h</p></li>
+<li><time datetime="2026-12-14">14 déc. 2026</time><p>Tweets joueurs au ton fanatique : le résultat décide qui est salué ou critiqué</p></li>
+<li><time datetime="2026-12-13">13 déc. 2026</time><p>Opinions en pause 2 h avant le coup d'envoi (au lieu de 3 h), jusqu'à la fin du match</p></li>
+<li><time datetime="2026-12-12">12 déc. 2026</time><p>Page Facebook : une langue par post, le français, l'anglais en commentaire</p></li>
+<li><time datetime="2026-12-09">9 déc. 2026</time><p>Compte Marca : les chroniques réservées aux inscrits sont lues en entier</p></li>
+<li><time datetime="2026-12-09">9 déc. 2026</time><p>Bright Data s'arrête à 90 % du quota du mois</p></li>
+<li><time datetime="2026-12-08">8 déc. 2026</time><p>Visuels du club retirés : la liste et la composition partent avec la carte maison</p></li>
+<li><time datetime="2026-12-07">7 déc. 2026</time><p>Classement quotidien des opinions par l'auteur, du 7 au 20 décembre</p></li>
+<li><time datetime="2026-12-07">7 déc. 2026</time><p>Opinions plafonnées à 20 par jour en semaine et la veille d'un match, 22 le lendemain</p></li>
+<li><time datetime="2026-12-06">6 déc. 2026</time><p>Conférences lancées sur signal observé, directs de Marca et d'AS lus ensemble, registre des réponses</p></li>
+<li><time datetime="2026-12-05">5 déc. 2026</time><p>Petites nouvelles regroupées après minuit dans « <bdi lang="ar">على هامش اليوم</bdi> »</p></li>
+<li><time datetime="2026-12-03">3 déc. 2026</time><p>Buffer gratuit publie tout sauf les opinions ; Typefully leur est réservé</p></li>
+<li><time datetime="2026-11-29">29 nov. 2026</time><p>L'analyse d'après-match et les tweets joueurs restent en brouillon : l'auteur les relit et les publie</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Le site n'est plus lu, seul X compte ; les résumés d'opinion passent de 400-600 à 120-200 mots</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Conférences : chaque déclaration est un tweet à part, jamais deux fois</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Compositions probables : une par média (Marca, AS), sans rédaction par Claude</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Le tri reste sur Sonnet : la qualité prime sur l'économie</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Réserve Typefully, aujourd'hui de $reserve publications : en dessous, les opinions attendent le mois suivant</p></li>
+<li><time datetime="2026-11-28">28 nov. 2026</time><p>Defensa Central : seulement ses analyses et ses chiffres, sans les propos de plateaux télé</p></li>
+<li><time datetime="2026-11-23">23 nov. 2026</time><p>Conférences en direct à partir du direct écrit d'AS, tous les orateurs</p></li>
+<li><time datetime="2026-11-22">22 nov. 2026</time><p>X Premium : un tweet long par article, la source en réponse (réponse supprimée le 6 déc.)</p></li>
+<li><time datetime="2026-11-22">22 nov. 2026</time><p>Offre Typefully Creator payée : 1 000 publications par mois</p></li>
+<li><time datetime="2026-11-21">21 nov. 2026</time><p>Le direct des matchs passe sur Sofascore</p></li>
+<li><time datetime="2026-11-12">12 nov. 2026</time><p>La Page Facebook ne reçoit plus que les nouvelles et le mercato (20 à 25 posts par jour au lieu de 30)</p></li>
+<li><time datetime="2026-11-12">12 nov. 2026</time><p>Dépôt GitHub public : minutes de calcul illimitées</p></li>
+</ol>
+</section>
