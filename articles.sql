@@ -655,7 +655,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',6,98253,3367);
 INSERT INTO "appels_claude" VALUES('2026-12-27T10','haiku',2,23420,1410);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',7,110007,10541);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','haiku',2,23412,845);
-INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',2,37884,4055);
+INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',3,51601,4179);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -763,7 +763,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',25,50,226828,101858,6950,4.9971480000000007e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',26,52,237504,104897,7074,0.5141824);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',14,28,143048,178372,51534,1.2431888);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',10,40,84605,32927,5243,0.01005695);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',7,14,12966,35754,549,1.4983059999999998e-01);
@@ -24057,6 +24057,7 @@ INSERT INTO "decisions" VALUES(3312,'2026-12-27T11:40:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3313,'2026-12-27T12:00:58','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/27/racing-y-real-madrid-ultiman-la-cesion-de-thiago-pitarch-radio-santander/','Cadena SER','Racing y Real Madrid ultiman la cesión de Thiago Pitarch','info',1,1,1,1,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مفاوضات إعارة بيتارش إلى راسينغ منشورة سابقًا، ولا اتفاق نهائي أو جديد جوهري','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3314,'2026-12-27T12:00:58','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/juanma-rodriguez-afirma-real-madrid-recomprara-jacobo-ramon-se-trata-operacion-redonda_348615_102.html','Defensa Central','Juanma Rodríguez afirma que el Real Madrid recomprará a Jacobo Ramón y que se trata de una operación redonda','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,0);
 INSERT INTO "decisions" VALUES(3315,'2026-12-27T12:00:58','WEEK_MODE','https://defensacentral.com/baloncesto/acierto-maledon-triple-cae-en-picado-en-diciembre-59-global-menos-20_348617_102.html','Defensa Central','El acierto de Maledon desde el triple cae en picado en diciembre: del 59% global a menos del 20%',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3316,'2026-12-27T12:05:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-10-asistencias-de-arda-guler-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Las 10 asistencias de Arda Güler esta temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63020,7 +63021,6 @@ INSERT INTO "posts" VALUES(2162,'🔄 ميركاتو | خوانما رودريغ
 
 #خاكوبو_رامون #ريال_مدريد',NULL,'regroupé','2026-12-27T12:01:21','regroupé','2026-12-27T12:01:22');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T12:01:29',0.08,1797172800,0.11,1797688800,0.0407696);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:01:25',0.08,1797172800,0.11,1797688800,0.0369236);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:02:17',0.08,1797172800,0.11,1797688800,0.1702458);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:10:52',0.1,1797172800,0.11,1797688800,0.0402296);
@@ -64853,6 +64853,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T11:40:53',0.01,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T11:45:49',0.01,1798387200,0.09,1798898400,0.00086642);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:00:58',0.01,1798387200,0.09,1798898400,0.0199456);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:01:21',0.01,1798387200,0.09,1798898400,0.0756542);
+INSERT INTO "quota_claude" VALUES('2026-12-27T12:05:48',0.02,1798387200,0.09,1798898400,0.0144676);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70561,4 +70562,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a3592045223618191453-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/acierto-maledon-triple-cae-en-picado-en-diciembre-59-global-menos-20_348617_102.html','El acierto de Maledon desde el triple cae en picado en diciembre: del 59% global a menos del 20%','2026-12-27T12:00:58');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/27/racing-y-real-madrid-ultiman-la-cesion-de-thiago-pitarch-radio-santander/','Racing y Real Madrid ultiman la cesión de Thiago Pitarch','2026-12-27T12:01:21');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/juanma-rodriguez-afirma-real-madrid-recomprara-jacobo-ramon-se-trata-operacion-redonda_348615_102.html','Juanma Rodríguez afirma que el Real Madrid recomprará a Jacobo Ramón y que se trata de una operación redonda','2026-12-27T12:01:21');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-10-asistencias-de-arda-guler-esta-temporada-28-12-2026','Las 10 asistencias de Arda Güler esta temporada','2026-12-27T12:05:48');
 COMMIT;
