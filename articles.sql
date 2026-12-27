@@ -655,7 +655,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',6,98253,3367);
 INSERT INTO "appels_claude" VALUES('2026-12-27T10','haiku',2,23420,1410);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',7,110007,10541);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','haiku',2,23412,845);
-INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',5,88786,6708);
+INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',6,102650,6815);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -764,7 +764,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',27,54,248180,108010,7302,5.29986000000000068e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',28,56,258856,111196,7409,5.44871600000000122e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',15,30,157110,187702,53835,1.304929);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',11,44,93488,35750,5627,0.01090278);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',7,14,12966,35754,549,1.4983059999999998e-01);
@@ -24067,6 +24067,7 @@ INSERT INTO "decisions" VALUES(3314,'2026-12-27T12:00:58','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3315,'2026-12-27T12:00:58','WEEK_MODE','https://defensacentral.com/baloncesto/acierto-maledon-triple-cae-en-picado-en-diciembre-59-global-menos-20_348617_102.html','Defensa Central','El acierto de Maledon desde el triple cae en picado en diciembre: del 59% global a menos del 20%',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3316,'2026-12-27T12:05:48','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-10-asistencias-de-arda-guler-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Las 10 asistencias de Arda Güler esta temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3317,'2026-12-27T12:11:10','WEEK_MODE','https://www.marca.com/futbol/primera-division/2026/12/27/80-futbolistas-primera-seran-libres-1-enero.html','Marca','80 futbolistas de Primera serán libres el 1 de enero','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3318,'2026-12-27T12:55:41','WEEK_MODE','https://www.footmercato.net/a6584525184400430672-real-madrid-un-pret-a-letude-pour-thiago-pitarch','Foot Mercato','Real Madrid : un prêt à l’étude pour Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64876,6 +64877,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T12:05:48',0.02,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:11:10',0.02,1798387200,0.09,1798898400,0.0158036);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:11:25',0.02,1798387200,0.09,1798898400,0.0617402);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:31:05',0.02,1798387200,0.09,1798898400,0.00084583);
+INSERT INTO "quota_claude" VALUES('2026-12-27T12:55:40',0.02,1798387200,0.09,1798898400,0.0148856);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70586,4 +70588,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/27/racing-y-re
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/juanma-rodriguez-afirma-real-madrid-recomprara-jacobo-ramon-se-trata-operacion-redonda_348615_102.html','Juanma Rodríguez afirma que el Real Madrid recomprará a Jacobo Ramón y que se trata de una operación redonda','2026-12-27T12:01:21');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-10-asistencias-de-arda-guler-esta-temporada-28-12-2026','Las 10 asistencias de Arda Güler esta temporada','2026-12-27T12:05:48');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/27/80-futbolistas-primera-seran-libres-1-enero.html','80 futbolistas de Primera serán libres el 1 de enero','2026-12-27T12:11:25');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6584525184400430672-real-madrid-un-pret-a-letude-pour-thiago-pitarch','Real Madrid : un prêt à l’étude pour Thiago Pitarch','2026-12-27T12:55:41');
 COMMIT;
