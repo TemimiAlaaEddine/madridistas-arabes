@@ -648,7 +648,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T05','haiku',1,11856,604);
 INSERT INTO "appels_claude" VALUES('2026-12-27T06','sonnet',6,73896,2413);
 INSERT INTO "appels_claude" VALUES('2026-12-27T07','sonnet',5,66126,1694);
 INSERT INTO "appels_claude" VALUES('2026-12-27T08','sonnet',5,95910,21940);
-INSERT INTO "appels_claude" VALUES('2026-12-27T08','haiku',2,23590,1029);
+INSERT INTO "appels_claude" VALUES('2026-12-27T08','haiku',3,35330,1439);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -758,7 +758,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',13,26,98716,67378,3314,0.3125756);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',9,18,86142,119492,36192,0.8485382);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',4,16,31270,15952,2043,0.0045262);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',5,20,40168,18790,2453,0.00538818);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',4,8,8902,18520,320,0.0781862);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24639,6 +24639,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-26T21:30:51');
 INSERT INTO "heures_opinions" VALUES('2026-12-26T22:15:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T05:01:20');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T08:03:08');
+INSERT INTO "heures_opinions" VALUES('2026-12-27T08:45:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -62751,7 +62752,7 @@ INSERT INTO "posts" VALUES(2151,'🗞️ مقالات مترجمة | ريال م
 
 والأهم عند مينغوال أنها ليست أهدافًا هامشية، فقد منحت الفريق النقاط الثلاث أمام إسبانيول وإلتشي وسيلتا فيغو حين كان التعادل قريبًا جدًا.
 
-وكان المهاجم قد قال بعد هدفه في ريال أفيلا: «أركز على نفسي وعلى العمل كل يوم. أعيش لحظة جيدة، وسعيد باستقبال زملائي والمدرب لي».',NULL,'a_envoyer','2026-12-27T08:02:39',NULL,NULL);
+وكان المهاجم قد قال بعد هدفه في ريال أفيلا: «أركز على نفسي وعلى العمل كل يوم. أعيش لحظة جيدة، وسعيد باستقبال زملائي والمدرب لي».',NULL,'file','2026-12-27T08:02:39','13013115','2026-12-27T08:45:50');
 INSERT INTO "posts" VALUES(2152,'🗞️ مقال مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | وارتون ونيفيز يتفوقان على برناردو في التمرير إلى الثلث الأخير
 
 الاثنان في الـ22، وكانا ضمن اهتمامات ريال مدريد قبل التعاقد مع البرتغالي.
@@ -64688,6 +64689,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T08:03:05',0.03,1798369200,0.08,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T08:03:13',0.03,1798369200,0.08,1798898400,0.00095648);
 INSERT INTO "quota_claude" VALUES('2026-12-27T08:10:42',0.03,1798369200,0.08,1798898400,1.31816000000000016e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T08:40:45',0.03,1798369200,0.08,1798898400,0.0136316);
+INSERT INTO "quota_claude" VALUES('2026-12-27T08:45:46',0.03,1798369200,0.08,1798898400,0.00086198);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
