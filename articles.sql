@@ -659,7 +659,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',6,102650,6815);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',3,34461,282);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','haiku',1,11701,587);
-INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',3,48738,12364);
+INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',5,85769,13224);
 INSERT INTO "appels_claude" VALUES('2026-12-27T14','haiku',1,11670,312);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -768,8 +768,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',31,62,290884,120924,8039,5.93298400000000225e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',16,32,157768,215216,65757,1.5342748);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',32,64,301560,124406,8311,6.11018000000000172e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',17,34,171830,224023,66345,1.576793);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',13,52,111201,41400,6526,0.01266021);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',9,18,16372,45607,643,1.90531199999999983e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24102,6 +24102,7 @@ INSERT INTO "decisions" VALUES(3320,'2026-12-27T13:00:56','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3321,'2026-12-27T13:15:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Yan-diomande-bouscule-didier-drogba-danseur-lors-de-mega-concerts-a-abidjan/1753374#at_medium=RSS_feeds','L''Equipe','Yan Diomande bousculé, Didier Drogba danseur lors de méga-concerts à Abidjan',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3322,'2026-12-27T14:00:58','WEEK_MODE','https://defensacentral.com/actualidad/camavinga-es-centrocampista-mas-duelos-gana-en-champions-4-por-partido-596-total_348629_102.html','Defensa Central','Camavinga es el centrocampista que más duelos gana en la Champions: 4 por partido y el 59,6% del total','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'bernardo ou camavinga','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3323,'2026-12-27T14:00:58','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/konate-mbappe-madrid-ha-firmado-3-8-fichajes-gratuitos-mas-valiosos-historia-segun-transfermarkt_348624_102.html','Defensa Central','De Konaté a Mbappé: el Madrid ha firmado a 3 de los 8 fichajes gratuitos más valiosos de la historia, según Transfermarkt','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3324,'2026-12-27T14:05:41','WEEK_MODE','https://www.marca.com/futbol/2026/12/27/real-madrid-apabulla-primera-jornada-laliga-fc-futures.html','Marca','El Real Madrid apabulla en la primera jornada de LaLiga FC Futures','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : بطولة براعم للفئات السنية، نتيجة يوم أول ليست من المعلومات المهمة عن الفريق الأول','garde',2,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26352,6 +26353,7 @@ INSERT INTO "liens_x" VALUES('13015214','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13016339','https://x.com/ElMadridistAlaa/status/2137154030149538103','2026-12-27T11:50:02.257Z');
 INSERT INTO "liens_x" VALUES('13017654','https://x.com/ElMadridistAlaa/status/2137165353453326434','2026-12-27T12:35:01.876Z');
 INSERT INTO "liens_x" VALUES('13019283','https://x.com/ElMadridistAlaa/status/2137176677843345437','2026-12-27T13:20:01.794Z');
+INSERT INTO "liens_x" VALUES('13020258','https://x.com/ElMadridistAlaa/status/2137188003118481413','2026-12-27T14:05:01.964Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -65003,6 +65005,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T14:00:57',0.02,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:00:58',0.02,1798387200,0.09,1798898400,0.0162448);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:02:07',0.02,1798387200,0.09,1798898400,2.29345800000000016e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:02:14',0.03,1798387200,0.09,1798898400,0.00080563);
+INSERT INTO "quota_claude" VALUES('2026-12-27T14:05:41',0.03,1798387200,0.09,1798898400,0.0177196);
+INSERT INTO "quota_claude" VALUES('2026-12-27T14:05:47',0.03,1798387200,0.09,1798898400,0.0425182);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70719,4 +70723,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nadie-defiende-c
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Yan-diomande-bouscule-didier-drogba-danseur-lors-de-mega-concerts-a-abidjan/1753374#at_medium=RSS_feeds','Yan Diomande bousculé, Didier Drogba danseur lors de méga-concerts à Abidjan','2026-12-27T13:15:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/camavinga-es-centrocampista-mas-duelos-gana-en-champions-4-por-partido-596-total_348629_102.html','Camavinga es el centrocampista que más duelos gana en la Champions: 4 por partido y el 59,6% del total','2026-12-27T14:00:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/konate-mbappe-madrid-ha-firmado-3-8-fichajes-gratuitos-mas-valiosos-historia-segun-transfermarkt_348624_102.html','De Konaté a Mbappé: el Madrid ha firmado a 3 de los 8 fichajes gratuitos más valiosos de la historia, según Transfermarkt','2026-12-27T14:02:07');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/27/real-madrid-apabulla-primera-jornada-laliga-fc-futures.html','El Real Madrid apabulla en la primera jornada de LaLiga FC Futures','2026-12-27T14:05:47');
 COMMIT;
