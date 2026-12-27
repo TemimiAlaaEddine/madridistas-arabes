@@ -659,7 +659,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',6,102650,6815);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',3,34461,282);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','haiku',1,11701,587);
-INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',8,138651,15647);
+INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',10,175900,16385);
 INSERT INTO "appels_claude" VALUES('2026-12-27T14','haiku',2,23270,825);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -768,8 +768,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',34,68,322912,131606,8630,6.45151200000000146e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',18,36,185892,234285,68449,1.64029119999999983e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',35,70,333588,135236,9017,6.64612800000000114e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',19,38,199954,243162,68800,1.68071939999999986e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',14,56,120029,44168,7039,0.01355899);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',9,18,16372,45607,643,1.90531199999999983e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24115,6 +24115,7 @@ INSERT INTO "decisions" VALUES(3324,'2026-12-27T14:05:41','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3325,'2026-12-27T14:10:35','WEEK_MODE','https://www.goal.com/es-mx/noticias/fabrizio-romano-aclara-el-futuro-de-denzel-dumfries-en-el-real-madrid/blt6964678ea4303252','GOAL','Fabrizio Romano aclara el futuro de Denzel Dumfries en el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3326,'2026-12-27T14:10:35','WEEK_MODE','https://www.voetbalzone.nl/nieuws/fabrizio-romano-verschaft-duidelijkheid-over-toekomst-denzel-dumfries-bij-real-madrid/blt6964678ea4303252','Voetbalzone','Fabrizio Romano verschaft duidelijkheid over toekomst Denzel Dumfries bij Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3327,'2026-12-27T14:25:41','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/el-2026-de-laliga-en-cifras-los-99-puntos-del-barca-el-real-madrid-menos-goleado-y-un-valencia-que-gana-mas-a-domicilio-cadena-ser/','Cadena SER','El 2026 de LaLiga, en cifras: los 99 puntos del Barça, el Real Madrid menos goleado y un Valencia que gana más a domicilio','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3328,'2026-12-27T14:50:46','WEEK_MODE','https://www.footmercato.net/a6361991741070915443-le-real-madrid-boucle-le-pret-de-thiago-pitarch','Foot Mercato','Le Real Madrid boucle le prêt de Thiago Pitarch','info',1,1,1,1,0,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مفاوضات إعارة بيتارش إلى راسينغ منشورة سابقًا، ولا جديد مؤكدًا: موافقة مورينيو ما زالت معلقة','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26367,6 +26368,7 @@ INSERT INTO "liens_x" VALUES('13016339','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13017654','https://x.com/ElMadridistAlaa/status/2137165353453326434','2026-12-27T12:35:01.876Z');
 INSERT INTO "liens_x" VALUES('13019283','https://x.com/ElMadridistAlaa/status/2137176677843345437','2026-12-27T13:20:01.794Z');
 INSERT INTO "liens_x" VALUES('13020258','https://x.com/ElMadridistAlaa/status/2137188003118481413','2026-12-27T14:05:01.964Z');
+INSERT INTO "liens_x" VALUES('13020944','https://x.com/ElMadridistAlaa/status/2137199327588323482','2026-12-27T14:50:01.988Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -65034,6 +65036,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T14:10:35',0.03,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:25:41',0.03,1798387200,0.09,1798898400,1.76255999999999982e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:25:55',0.04,1798387200,0.09,1798898400,0.0634982);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:45:51',0.04,1798387200,0.09,1798898400,8.98780000000000064e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-27T14:50:46',0.04,1798387200,0.09,1798898400,0.0194616);
+INSERT INTO "quota_claude" VALUES('2026-12-27T14:50:51',0.04,1798387200,0.09,1798898400,0.0404282);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70756,4 +70760,5 @@ INSERT INTO "vus" VALUES('https://www.voetbalzone.nl/nieuws/fabrizio-romano-vers
 INSERT INTO "vus" VALUES('https://www.goal.com/es-mx/noticias/fabrizio-romano-desvela-el-futuro-de-denzel-dumfries-tras-unos-meses-dificiles/blt6964678ea4303252','Fabrizio Romano desvela el futuro de Denzel Dumfries tras unos meses difíciles','2026-12-27T14:10:35');
 INSERT INTO "vus" VALUES('https://fr.news.yahoo.com/sport/fabrizio-romano-fait-point-l-135252254.html','Fabrizio Romano fait le point sur l’avenir de Denzel Dumfries au Real Madrid','2026-12-27T14:10:35');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-2026-de-laliga-en-cifras-los-99-puntos-del-barca-el-real-madrid-menos-goleado-y-un-valencia-que-gana-mas-a-domicilio-cadena-ser/','El 2026 de LaLiga, en cifras: los 99 puntos del Barça, el Real Madrid menos goleado y un Valencia que gana más a domicilio','2026-12-27T14:25:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6361991741070915443-le-real-madrid-boucle-le-pret-de-thiago-pitarch','Le Real Madrid boucle le prêt de Thiago Pitarch','2026-12-27T14:50:51');
 COMMIT;
