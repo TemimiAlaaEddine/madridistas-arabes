@@ -651,6 +651,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T08','sonnet',5,95910,21940);
 INSERT INTO "appels_claude" VALUES('2026-12-27T08','haiku',3,35330,1439);
 INSERT INTO "appels_claude" VALUES('2026-12-27T09','sonnet',5,53572,1244);
 INSERT INTO "appels_claude" VALUES('2026-12-27T09','haiku',1,11762,535);
+INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',1,13345,233);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -758,7 +759,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',16,32,130744,75672,4420,0.3600264);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',17,34,141420,78339,4653,3.74096000000000039e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',9,18,86142,119492,36192,0.8485382);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',6,24,49077,21639,2988,6.31497000000000047e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',6,12,12308,28354,458,1.1925079999999999e-01);
@@ -24004,6 +24005,7 @@ INSERT INTO "decisions" VALUES(3298,'2026-12-27T09:01:17','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3299,'2026-12-27T09:01:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','Defensa Central','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3300,'2026-12-27T09:20:53','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/tchouameni-intercepta-doble-mac-allister-recupera-mas-balones-es-mas-preciso-en-pase_348613_102.html','Defensa Central','Tchouameni intercepta el doble que Mac Allister, recupera más balones y es más preciso en el pase','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'recrutement au milieu','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3301,'2026-12-27T09:25:38','WEEK_MODE','https://www.defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','Defensa Central','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3302,'2026-12-27T10:00:51','WEEK_MODE','https://defensacentral.com/actualidad/maria-trisac-suena-final-champions-entre-real-madrid-barcelona-en-metropolitano_348620_102.html','Defensa Central','María Trisac sueña una final de Champions entre Real Madrid y Barcelona en el Metropolitano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62870,10 +62872,6 @@ INSERT INTO "posts" VALUES(2156,'🔄 ميركاتو | ديفينسا سنترا
 
 #ريال_مدريد',NULL,'immédiat','2026-12-27T08:03:02','buffer:6b30c63a3b7750b7ea5dc00d','2026-12-27T08:03:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:38',0.32,1797154800,0.11,1797688800,0.0350636);
-INSERT INTO "quota_claude" VALUES('2026-12-13T09:35:41',0.32,1797154800,0.11,1797688800,0.042061);
-INSERT INTO "quota_claude" VALUES('2026-12-13T09:45:46',0.0,1797172800,0.11,1797688800,3.61695999999999962e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-13T09:50:44',0.0,1797172800,0.11,1797688800,0.0331456);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:15',0.01,1797172800,0.11,1797688800,0.0388156);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:01:39',0.01,1797172800,0.11,1797688800,0.068691);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:05:39',0.01,1797172800,0.11,1797688800,0.0335016);
@@ -64704,6 +64702,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T09:20:52',0.03,1798369200,0.08,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:20:53',0.03,1798369200,0.08,1798898400,0.0142088);
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:25:38',0.03,1798369200,0.08,1798898400,0.0146416);
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:30:55',0.03,1798369200,0.08,1798898400,0.00092679);
+INSERT INTO "quota_claude" VALUES('2026-12-27T10:00:51',0.09,1798369200,0.09,1798898400,1.40696000000000015e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70398,4 +70397,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/expertos-en-futb
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"','2026-12-27T09:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/tchouameni-intercepta-doble-mac-allister-recupera-mas-balones-es-mas-preciso-en-pase_348613_102.html','Tchouameni intercepta el doble que Mac Allister, recupera más balones y es más preciso en el pase','2026-12-27T09:20:53');
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"','2026-12-27T09:25:38');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/maria-trisac-suena-final-champions-entre-real-madrid-barcelona-en-metropolitano_348620_102.html','María Trisac sueña una final de Champions entre Real Madrid y Barcelona en el Metropolitano','2026-12-27T10:00:51');
 COMMIT;
