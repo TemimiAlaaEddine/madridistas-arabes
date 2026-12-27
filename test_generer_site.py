@@ -232,6 +232,13 @@ with tempfile.TemporaryDirectory() as tmp:
                       [{"lien": "https://ex.com/nfl2", "titre": "Concierto en el estadio", "auteur": "", "source": "Marca", "pays": "es", "type": "info"}], db)
         assert t.vers_page(con) == 0 and not any("nfl2" in c for _, c in appels)
         assert con.execute("SELECT post FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE a.lien = 'https://ex.com/nfl2'").fetchone()[0].startswith("bloqué : doublon")
+        # gardée par X pour « على هامش اليوم » : rien sur la Page
+        g.enregistrer([{"id": 1, "section": "actus", "titre": "وكيل جديد لخاكوبو رامون", "texte": "ن", "titres_fb": fb("Jacobo Ramón change d'agence")}],
+                      [{"lien": "https://ex.com/petite", "titre": "Jacobo Ramón cambia de agencia", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
+        _id = con.execute("SELECT id FROM articles WHERE lien = 'https://ex.com/petite'").fetchone()[0]
+        con.execute("INSERT OR REPLACE INTO posts (article_id, tweet, statut) VALUES (?, '📰 خبر | آس | x', 'regroupé')", (_id,))
+        con.commit()
+        assert t.vers_page(con) == 0 and con.execute("SELECT post FROM page_facebook WHERE article_id = ?", (_id,)).fetchone()[0] == "sans : petite nouvelle"
     finally:
         t.urllib.request.urlopen = vrai_urlopen
         t.CONFIG.pop("facebook_page_token")

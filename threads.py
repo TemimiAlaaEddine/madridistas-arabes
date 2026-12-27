@@ -455,7 +455,7 @@ def image_refusee(raison):
 
 
 def vers_page(con, heures=24):
-    """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) avec titres traduits : image principale de l'article avec les
+    """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) qui méritent un post seul sur X, avec titres traduits : image principale de l'article avec les
     titres FR/EN/ES et le nom du journal en légende, sinon titres en message et lien de la source en carte. Au plus max_threads par passage. Réglages : FACEBOOK_PAGE_TOKEN (jeton de la Page, permission
     pages_manage_posts) et FACEBOOK_PAGE_ID."""
     jeton, page = reglage("facebook_page_token"), reglage("facebook_page_id")
@@ -476,7 +476,11 @@ def vers_page(con, heures=24):
                                                                        "sans : composition probable"))
             con.commit()
             continue
-        ecrit = con.execute("SELECT tweet FROM posts WHERE article_id = ?", (a["id"],)).fetchone()
+        ecrit = con.execute("SELECT tweet, statut FROM posts WHERE article_id = ?", (a["id"],)).fetchone()
+        if ecrit and ecrit[1] == "regroupé":  # X, servi avant la Page, l'a jugée trop petite pour un post seul (159 posts sur 308, 14-26 déc.)
+            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), "sans : petite nouvelle"))
+            con.commit()
+            continue
         if ("/convocatorias/" in (a["lien"] or "") or ecrit and est_liste(ecrit[0] or "")) and liste_autre_match(a):
             con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
                                                                        "bloqué : liste d'un autre match"))
