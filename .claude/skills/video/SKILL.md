@@ -12,7 +12,7 @@ Le but : une analyse tactique de football crédible, comprise du premier coup su
 Choix de l'utilisateur :
 - 2D, pas de 3D.
 - Noms des joueurs et des équipes en latin dans les schémas ; phrases en arabe.
-- Photos du match en transition entre les scènes.
+- Photos du match en transition entre les scènes, chacune proche de l'idée racontée à ce moment.
 
 ## Faire
 1. **Matière** : l'analyse du match dans `scripts/`, le dossier `matchs/<dossier>/` (sinon `python match.py --date AAAA-MM-JJ`), les planches `photos/planche-N.jpg` (joueur reconnu à son numéro, jamais à son visage).

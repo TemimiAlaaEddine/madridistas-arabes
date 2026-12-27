@@ -34,8 +34,9 @@ def lire(url):
 
 def chronique(jour):
     """Adresse de la chronique du club pour ce match (son adresse finit par la date JJ-MM-AAAA), ou None.
-    La page du club ne liste que la dernière ; les précédentes sont dans la base d'articles."""
-    motif = re.compile(CRONICAS.removeprefix(SITE) + "/cronica-[a-z0-9-]*-" + Date.fromisoformat(jour).strftime("%d-%m-%Y"))
+    La page du club ne liste que la dernière ; les précédentes sont dans la base d'articles.
+    Les équipes de jeunes, publiées dans la même rubrique, peuvent jouer le même jour : écartées."""
+    motif = re.compile(CRONICAS.removeprefix(SITE) + "/cronica-(?![a-z0-9-]*(?:juvenil|castilla))[a-z0-9-]*-" + Date.fromisoformat(jour).strftime("%d-%m-%Y"))
     m = motif.search(lire(CRONICAS).decode("utf-8", "replace").replace("\\u002F", "/")) or motif.search(DUMP.read_text(encoding="utf-8"))
     return SITE + m[0] if m else None
 

@@ -14,6 +14,11 @@ with mock.patch.object(galerie, "DUMP") as _base:  # chronique plus ancienne : l
     _base.read_text.return_value = f"VALUES('{galerie.CRONICAS}/cronica-real-madrid-osasuna-j16-liga-13-12-2026','')"
     assert galerie.chronique("2026-12-13") == galerie.CRONICAS + "/cronica-real-madrid-osasuna-j16-liga-13-12-2026"
     assert galerie.chronique("2026-11-24") is None
+    _jeunes = f"{galerie.CRONICAS}/cronica-arsena-juvenil-a-09-12-2026"
+    _base.read_text.return_value = f"{_jeunes} {galerie.CRONICAS}/cronica-arsenal-real-madrid-j6-champions-09-12-2026"
+    assert galerie.chronique("2026-12-09") == galerie.CRONICAS + "/cronica-arsenal-real-madrid-j6-champions-09-12-2026"
+    _base.read_text.return_value = _jeunes
+    assert galerie.chronique("2026-12-09") is None, "match des jeunes seul : pas de photos plutôt que les mauvaises"
 assert galerie.photos("assets.realmadrid.com/is/image/realmadrid/001_HE19197") == ["001_HE19197"]
 galerie.lire = _vrai
 _page = ("assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J13-RM-CELTA-ALEGRIA-VINICIUS-ESPI-01_AV19029?wid=1 "
