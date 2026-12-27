@@ -673,7 +673,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T19','sonnet',5,68932,1655);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','sonnet',6,104480,11030);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','haiku',2,23292,678);
 INSERT INTO "appels_claude" VALUES('2026-12-27T21','haiku',1,11878,268);
-INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',1,15395,20);
+INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',2,30751,86);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -781,7 +781,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',56,112,547766,230997,13619,1.11517860000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',57,114,558442,235675,13685,1.1356222);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',29,58,340574,345935,103176,2.4496734);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',22,88,189539,68153,11592,0.02133079);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',16,32,33518,81374,972,0.3386318);
@@ -24239,6 +24239,7 @@ INSERT INTO "decisions" VALUES(3352,'2026-12-27T20:05:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3353,'2026-12-27T20:05:36','WEEK_MODE','https://as.com/futbol/videos/las-polemicas-declaraciones-del-presidente-de-brasil-sobre-vinicius-juzguen-ustedes-f202612-v/','AS','Las polémicas declaraciones del presidente de Brasil sobre Vinicius: juzguen ustedes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3354,'2026-12-27T20:35:42','WEEK_MODE','https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Marca','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3355,'2026-12-27T22:15:37','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/el-real-madrid-se-lleva-el-clasico-para-prolongar-su-pleno-y-ahondar-en-los-problemas-del-barca-89-107-cadena-ser/','Cadena SER','El Real Madrid se lleva ''El Clásico'' para prolongar su pleno y ahondar en los problemas del Barça (89-107)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3356,'2026-12-27T22:35:43','WEEK_MODE','https://elpais.com/deportes/baloncesto/2026-12-27/triunfo-del-real-madrid-y-panolada-al-barcelona.html','El País','Triunfo del Real Madrid y pañolada al Barcelona',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63542,10 +63543,6 @@ INSERT INTO "posts" VALUES(2182,'🎤 مقابلة | بودكاست أوبي و�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-27T20:05:55','regroupé','2026-12-27T20:05:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:20:46',0.1,1797210000,0.15,1797688800,0.0526996);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:21:16',0.1,1797210000,0.15,1797688800,0.0885623);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:31:10',0.11,1797210000,0.15,1797688800,0.0542496);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:32:50',0.12,1797210000,0.15,1797688800,2.04274300000000019e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:41:09',0.23,1797210000,0.16,1797688800,0.0549776);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:41:15',0.23,1797210000,0.16,1797688800,0.0476383);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:50:58',0.28,1797210000,0.16,1797688800,0.0465776);
@@ -65401,6 +65398,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T20:35:42',0.08,1798405200,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:46:01',0.08,1798405200,0.1,1798898400,0.00085648);
 INSERT INTO "quota_claude" VALUES('2026-12-27T21:30:52',0.02,1798423200,0.1,1798898400,8.05470000000000079e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-27T22:15:37',0.04,1798423200,0.11,1798898400,0.0592098);
+INSERT INTO "quota_claude" VALUES('2026-12-27T22:35:43',0.1,1798423200,0.11,1798898400,0.0204436);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71153,4 +71151,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/las-polemicas-declaracion
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/roberto-carlos-noemt-opvallende-beste-galactico-uit-jaren-bij-real-madrid','Roberto Carlos noemt opvallende beste ''Galactico'' uit jaren bij Real Madrid','2026-12-27T20:05:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno','2026-12-27T20:35:42');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-real-madrid-se-lleva-el-clasico-para-prolongar-su-pleno-y-ahondar-en-los-problemas-del-barca-89-107-cadena-ser/','El Real Madrid se lleva ''El Clásico'' para prolongar su pleno y ahondar en los problemas del Barça (89-107)','2026-12-27T22:15:37');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/baloncesto/2026-12-27/triunfo-del-real-madrid-y-panolada-al-barcelona.html','Triunfo del Real Madrid y pañolada al Barcelona','2026-12-27T22:35:43');
 COMMIT;
