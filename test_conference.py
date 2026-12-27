@@ -415,7 +415,7 @@ try:
     # retenues 20 min après la dernière réponse (adversaire compris) ; après-match (télé, zone mixte) et récapitulatif partent
     con = sqlite3.connect(":memory:")
     con.row_factory = sqlite3.Row
-    con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, section TEXT, mode TEXT, journal TEXT, lien TEXT, titre TEXT, image TEXT, galerie TEXT)")
+    con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, section TEXT, mode TEXT, journal TEXT, lien TEXT, titre TEXT, image TEXT, galerie TEXT, titre_original TEXT, date TEXT)")
     t.connexion_posts(con)
     for i, mode, journal, lien, tw in (
             (1, "conference", "Marca", "m1", "🎙️ مؤتمر مورينيو | «x»"),
@@ -426,7 +426,7 @@ try:
             # 9 déc. : la même conférence racontée par un autre média (le Guardian, classé « info ») ; l'adversaire part
             (6, "info", "The Guardian", "g1", "🎙️ مؤتمر مورينيو | أبرز التصريحات: «v»"),
             (7, "conference", "Foot Mercato", "f1", "🎙️ مؤتمر أرتيتا | «u»")):
-        con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL)", (i, mode, journal, lien))
+        con.execute("INSERT INTO articles VALUES (?, 'actus', ?, ?, ?, 't', NULL, NULL, NULL, NULL)", (i, mode, journal, lien))
         con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-12-08T18:00:00')", (i, tw))
     envois = []
     vrais_t = (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image)
@@ -439,7 +439,7 @@ try:
         c.maintenant = lambda: datetime(2026, 12, 8, 18, 20)  # réponse publiée à 18:11, tweet de fin pas parti : direct en cours
         _s["reponses"][0]["tweet"] = "🎙️ مؤتمر مورينيو | «r0»"
         c.ETAT.write_text(json.dumps([_s]), encoding="utf-8")
-        t.vers_typefully(con, {}, None)
+        t.vers_typefully(con, None)
         st = {r[0]: (r[1], r[2]) for r in con.execute("SELECT article_id, typefully, statut FROM posts")}
         assert st[1] == st[6] == ("sans", "bloqué : conférence : publiée par le direct"), (st[1], st[6])
         assert st[2][0] is None and st[4] == (None, "a_envoyer"), "nouvelle et adversaire retenus, jamais écartés"
@@ -447,7 +447,7 @@ try:
         c.maintenant = lambda: datetime(2026, 12, 8, 18, 40)  # tweet de fin parti : session finie
         _s["fini"] = True
         c.ETAT.write_text(json.dumps([_s]), encoding="utf-8")
-        t.vers_typefully(con, {}, None)
+        t.vers_typefully(con, None)
         assert {r[0] for r in con.execute("SELECT article_id FROM posts WHERE typefully = '1'")} == {2, 3, 4, 5, 7}, "parties après"
     finally:
         (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image) = vrais_t

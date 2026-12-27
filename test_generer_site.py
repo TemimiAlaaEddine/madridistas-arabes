@@ -22,7 +22,7 @@ PHOTO_CONVIENT, _t.photo_convient = _t.photo_convient, lambda t, url: True  # pa
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-couvertures.EDGE = None  # pas de rendu d'images par Edge dans les tests (lent) ; le gabarit est testé à part
+couvertures.EDGE = None  # pas de rendu d'images par Edge dans les tests (lent)
 
 items = [
     {"lien": "https://ex.com/1", "titre": "Mourinho encuentra el equilibrio", "auteur": "Jesús Gallego",
@@ -134,25 +134,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert lignes == [("2026-10-25T21:30:00",)], lignes
 print("OK date d'origine")
 
-# couvertures : citation, infographie (chiffres) ou titre d'information
+# chiffres clés
 assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}, {"x": 1}]) == \
     [{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}]
 assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}]) == [] and g.chiffres_valides("n'importe quoi") == []
-with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
-    lot = [{"lien": f"https://ex.com/{i}", "titre": "T", "auteur": "A", "source": "Marca", "pays": "es"} for i in range(3)]
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن", "auteur_ar": "أ", "citation": "جملة <قوية>"},
-                   {"id": 2, "section": "tactique", "titre": "أرقام", "texte": "ن",
-                    "chiffres": [{"valeur": "100", "libelle": "هدف"}, {"valeur": "0,67", "libelle": "في المباراة"}]},
-                   {"id": 3, "section": "actus", "titre": "خبر عاجل", "texte": "ن"}], lot, db)
-    con = g.connexion(db)
-    a1, a2, a3 = con.execute("SELECT * FROM articles ORDER BY id").fetchall()
-    con.close()
-    c1, c2, c3 = couvertures.couverture_html(a1), couvertures.couverture_html(a2), couvertures.couverture_html(a3)
-    assert 'class="citation"' in c1 and "جملة &lt;قوية&gt;" in c1 and "<strong>أ</strong>" in c1 and "الصحافة الإسبانية" in c1
-    assert 'class="chiffres"' in c2 and "<b>100</b>" in c2 and "<b>0,67</b>" in c2 and 'class="citation"' not in c2
-    assert 'class="titre-actu"' in c3 and "خبر عاجل" in c3 and "#FEBE10" in c3
-print("OK couvertures")
 assert g.chiffres_valides([{"valeur": "30 مليون دولار سنويًا", "libelle": "x"}, {"valeur": "1", "libelle": "y"}]) == []  # pas de valeur coupée
 print("OK valeurs longues")
 
@@ -783,7 +768,7 @@ with tempfile.TemporaryDirectory() as tmp:
     con.close()
     assert json.loads(a["titres_fb"]) == {"fr": "Mbappé <brille>", "en": "Mbappé shines", "es": "Mbappé brilla"}
 print("OK titres Facebook")
-# Typefully : brouillon X avec couverture sur le 1er tweet, threads d'avant l'ajout ignorés, échec réseau repris
+# Typefully : brouillon X avec photo sur le 1er tweet, threads d'avant l'ajout ignorés, échec réseau repris
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "قديم", "texte": "ن", "tweet": "قديم"}],
@@ -793,7 +778,6 @@ with tempfile.TemporaryDirectory() as tmp:
     con.commit()
     g.enregistrer([{"id": 1, "section": "debats", "titre": "جديد", "texte": "ن", "tweet": "📰 خبر | آس | فكرة"}],
                   [{"lien": "https://as.com/2", "titre": "T", "auteur": "", "source": "AS", "pays": "es"}], db)
-    (Path(tmp) / "c.png").write_bytes(b"png")
     appels = []
     con.execute("UPDATE articles SET image = 'https://as.com/une.jpg' WHERE lien = 'https://as.com/2'")
     t.typefully_image = lambda nom, contenu: nom
@@ -803,7 +787,7 @@ with tempfile.TemporaryDirectory() as tmp:
     t.CONFIG["typefully_social_set"] = 1
     t.CONFIG["typefully_publish_at"] = "next-free-slot"
     t.CONFIG["ecart_opinions_minutes"] = 0  # la même opinion renvoyée plusieurs fois : espacement testé dans test_selection
-    assert t.vers_typefully(con, {2: "c.png"}, Path(tmp)) == 1 and t.vers_typefully(con, {}, Path(tmp)) == 0
+    assert t.vers_typefully(con, Path(tmp)) == 1 and t.vers_typefully(con, Path(tmp)) == 0
     (chemin, corps), = appels
     posts = corps["platforms"]["x"]["posts"]
     assert corps["publish_at"] == "next-free-slot"  # file d'attente : publié seul au prochain créneau
@@ -813,29 +797,22 @@ with tempfile.TemporaryDirectory() as tmp:
     con.execute("UPDATE posts SET typefully = NULL, date = '2026-12-20T17:02:15' WHERE article_id = 2")
     _vrai_coup2, _cal_div.dernier_coup_envoi = _cal_div.dernier_coup_envoi, lambda utc=None: datetime(2026, 12, 20, 20)
     try:
-        assert t.vers_typefully(con, {}, Path(tmp)) == 0 and len(appels) == 1
+        assert t.vers_typefully(con, Path(tmp)) == 0 and len(appels) == 1
     finally:
         _cal_div.dernier_coup_envoi = _vrai_coup2
     assert tuple(con.execute("SELECT typefully, statut FROM posts WHERE article_id = 2").fetchone()) == ("sans", "bloqué : opinion d'avant le match")
     con.execute("UPDATE posts SET typefully = '77', statut = NULL, date = strftime('%Y-%m-%dT%H:%M:%S', 'now') WHERE article_id = 2")
-    # photo de l'article refusée (pas une image, trop lourde, 403) : la couverture à la place
+    # photo de l'article refusée (pas une image, trop lourde, 403), à l'envoi : texte seul
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def refuse(url, i, lien=""):
         raise ValueError("pas une image")
     t.telecharger_image, appels[:] = refuse, []
-    faites = []  # article avec image : pas de couverture d'avance, elle est faite à la demande
-    vrai_gen, couvertures.generer_couvertures = couvertures.generer_couvertures, (
-        lambda arts, dossier: faites.append(arts[0]["id"]) or {arts[0]["id"]: "c.png"})
-    try:
-        assert t.vers_typefully(con, {}, Path(tmp)) == 1 and appels[0][1]["platforms"]["x"]["posts"][0]["media_ids"] == ["c.png"]
-    finally:
-        couvertures.generer_couvertures = vrai_gen
-    assert faites == [2]
+    assert t.vers_typefully(con, Path(tmp)) == 1 and "media_ids" not in appels[0][1]["platforms"]["x"]["posts"][0]
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
     def coupe(*a, **k):
         raise OSError("réseau coupé")
     t.typefully_api = coupe
-    assert t.vers_typefully(con, {}, Path(tmp)) == 0
+    assert t.vers_typefully(con, Path(tmp)) == 0
     assert con.execute("SELECT typefully FROM posts WHERE article_id = 2").fetchone()[0] is None
     # une nouvelle passe avant les opinions en attente et part tout de suite ; l'opinion garde la file
     t.typefully_api, appels[:] = (lambda chemin, corps=None: appels.append(corps) or {"id": len(appels)}), []
@@ -845,7 +822,7 @@ with tempfile.TemporaryDirectory() as tmp:
     g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر عاجل", "texte": "ن", "tweet": "📰 خبر | آس | خبر"}],
                   [{"lien": "https://as.com/3", "titre": "T3", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     try:
-        assert t.vers_typefully(con, {2: "c.png", 3: "c.png"}, Path(tmp)) == 2
+        assert t.vers_typefully(con, Path(tmp)) == 2
     finally:
         t.CONFIG.pop("typefully_publish_at_actus")
     assert [c["draft_title"] for c in appels] == ["خبر عاجل", "جديد"] and appels[1]["publish_at"] == "next-free-slot"
@@ -870,7 +847,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return {"id": 88}
     t.typefully_api, sortie = refuse_le_premier, io.StringIO()
     with contextlib.redirect_stdout(sortie):
-        assert t.vers_typefully(con, {2: "c.png", 4: "c.png"}, Path(tmp)) == 1
+        assert t.vers_typefully(con, Path(tmp)) == 1
     assert "raison du refus" in sortie.getvalue() and "article 2" in sortie.getvalue()
     assert con.execute("SELECT typefully FROM posts WHERE article_id = 2").fetchone()[0] is None
     # plafond de publications immédiates par heure : la nouvelle attend le passage suivant, sans être bloquée
@@ -882,11 +859,11 @@ with tempfile.TemporaryDirectory() as tmp:
     t.typefully_api, appels[:] = (lambda chemin, corps=None: appels.append(corps) or {"id": 99}), []
     t.CONFIG.update(typefully_publish_at_actus="now", max_publications_heure=1)
     try:
-        assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 0 and not appels  # une nouvelle est déjà partie il y a moins d'une heure
+        assert t.vers_typefully(con, Path(tmp)) == 0 and not appels  # une nouvelle est déjà partie il y a moins d'une heure
         # contrôle en échec : simple brouillon, sans date de publication, motif en tête du titre
         t.CONFIG["max_publications_heure"] = 8
         con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", ("📰 خبر | آس | إصابة جديدة في التدريب!\n\nريتويت", aid))
-        assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1
+        assert t.vers_typefully(con, Path(tmp)) == 1
     finally:
         t.CONFIG.pop("typefully_publish_at_actus")
         t.CONFIG.pop("max_publications_heure")
@@ -903,10 +880,10 @@ with tempfile.TemporaryDirectory() as tmp:
     t.typefully_api, appels[:] = (lambda chemin, corps=None: {"publishing_quota": {"remaining": 100}} if chemin == ""
                                   else appels.append(corps) or {"id": 5}), []
     try:
-        t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert not appels and con.execute("SELECT typefully FROM posts WHERE article_id = ?", (aid,)).fetchone()[0] is None
         con.execute("UPDATE posts SET date = '2026-01-01T00:00:00' WHERE article_id = ?", (aid,))
-        t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert not appels and con.execute("SELECT statut FROM posts WHERE article_id = ?", (aid,)).fetchone()[0] == "bloqué : quota Typefully"
         t.typefully_api = lambda chemin, corps=None: {"publishing_quota": {"remaining": 400}}
         assert not t.quota_typefully_bas()
@@ -922,7 +899,7 @@ with tempfile.TemporaryDirectory() as tmp:
                   [{"lien": "https://as.com/11", "titre": "Convocados ante el Arsenal", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
     aid = con.execute("SELECT id FROM articles WHERE lien = 'https://as.com/11'").fetchone()[0]
     appels[:] = []
-    assert t.vers_typefully(con, {aid: "c.png"}, Path(tmp)) == 1 and len(appels) == 1
+    assert t.vers_typefully(con, Path(tmp)) == 1 and len(appels) == 1
     assert "media_ids" not in appels[0]["platforms"]["x"]["posts"][0]
     # composition officielle sans les 11 noms : le titre attend la carte du terrain (positions confirmées) et part avec elle
     con.commit()
@@ -934,12 +911,12 @@ with tempfile.TemporaryDirectory() as tmp:
     appels[:] = []
     try:
         _onze.attendre = lambda *a: True  # match dans moins de 3 h, positions pas confirmées : le texte attend
-        t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert not [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
         terrain = Path(tmp) / "onze-x.png"
         terrain.write_bytes(b"png")
         _onze.image = lambda dossier=None, utc=None: terrain
-        t.vers_typefully(con, {aid: "c.png"}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         texte = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📋 التشكيلة |")]
         assert len(texte) == 1 and texte[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["onze-x.png"]  # avec l'image du terrain
         assert texte[0]["platforms"]["x"]["posts"][0]["text"] == "📋 التشكيلة | ريال مدريد أمام سيلتا"  # titre seul (9 déc.)
@@ -961,11 +938,11 @@ with tempfile.TemporaryDirectory() as tmp:
     vrai_prochain = _onze.prochain
     try:
         _onze.prochain, _onze.attendre = (lambda *a: t.maintenant()), (lambda *a: True)
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert posts_onze() == [{"text": onze_t}], posts_onze()
         _onze.image = lambda dossier=None, utc=None: terrain
-        t.vers_typefully(con, {}, Path(tmp))
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert posts_onze()[1:] == [{"text": "📋 تشكيلة ريال مدريد على أرض الملعب أمام أوساسونا", "media_ids": ["onze-x.png"]}], posts_onze()
         # titulaire inconnu : annoncé par le club, le texte part sans attendre la carte ; par un média, il attend
         _onze.image = lambda *a, **k: None
@@ -976,7 +953,7 @@ with tempfile.TemporaryDirectory() as tmp:
             g.enregistrer([{"id": 1, "section": "actus", "titre": "التشكيلة", "texte": "ن", "tweet": inconnu}],
                           [{"lien": lien, "titre": "Es oficial: el once", "auteur": "", "source": "X", "pays": "es", "type": "info"}], db)
             appels[:] = []
-            t.vers_typefully(con, {}, Path(tmp))
+            t.vers_typefully(con, Path(tmp))
             assert posts_onze() == attendu, (lien, posts_onze())
         # un média hors de la fenêtre d'avant-match : pas de texte sûr, il attend
         con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
@@ -985,7 +962,7 @@ with tempfile.TemporaryDirectory() as tmp:
                       [{"lien": "https://defensacentral.com/once-2", "titre": "Es oficial: el once", "auteur": "", "source": "Defensa Central", "pays": "es", "type": "info"}], db)
         appels[:] = []
         _onze.prochain, _onze.image = (lambda *a: None), (lambda *a, **k: None)
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert not posts_onze()
         con.execute("DELETE FROM posts WHERE tweet LIKE '📋%'")
         con.commit()
@@ -1001,17 +978,17 @@ with tempfile.TemporaryDirectory() as tmp:
     appels[:] = []
     tirages = lambda: [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("🚨")]
     cartes_t = lambda: [c for c in appels if c["platforms"]["x"]["posts"][0].get("media_ids") == ["tirage-x.png"]]
-    t.vers_typefully(con, {}, Path(tmp))
+    t.vers_typefully(con, Path(tmp))
     assert len(tirages()) == 1 and "media_ids" not in tirages()[0]["platforms"]["x"]["posts"][0], appels
     carte_t = Path(tmp) / "tirage-x.png"
     carte_t.write_bytes(b"png")
     try:
         _cartes.image_tirage = lambda tweet, dossier, utc=None: carte_t
         con.execute("DELETE FROM verif_convocation")
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert len(cartes_t()) == 1 and cartes_t()[0]["platforms"]["x"]["posts"][0]["text"] == t.TEXTE_TIRAGE, appels
         con.execute("DELETE FROM verif_convocation")
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         assert len(cartes_t()) == 1 and len(tirages()) == 1  # une fois par tirage
     finally:
         _cartes.image_tirage = lambda *a, **k: None
@@ -1058,7 +1035,7 @@ with tempfile.TemporaryDirectory() as tmp:
         _cartes.image_liste = lambda postes, tweet, dossier: carte_l
         _onze.raisons_absences, _cartes.prochain_match = (lambda debut: {"أسينسيو": "blessé", "تشواميني": "suspendu"}), (lambda: t.maintenant())
         appels[:] = []
-        t.vers_typefully(con, {}, Path(tmp))
+        t.vers_typefully(con, Path(tmp))
         liste_l = [c for c in appels if c["platforms"]["x"]["posts"][0]["text"].startswith("📝 القائمة | قائمة ريال مدريد")]
         assert len(liste_l) == 1 and liste_l[0]["platforms"]["x"]["posts"][0]["media_ids"] == ["liste-x.png"], appels
         assert "\n▪️ المصابون: أسينسيو\n▪️ خارج القائمة: رودريغو\n\n#" in liste_l[0]["platforms"]["x"]["posts"][0]["text"], liste_l
@@ -1078,7 +1055,7 @@ with tempfile.TemporaryDirectory() as tmp:
                             "tweet": f"📝 القائمة | قائمة ريال مدريد {n_l}\n\n{noms}\n\n#ريال_مدريد"}],
                           [{"lien": f"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/c-{n_l}", "titre": f"Convocatoria contra el {rival}", "auteur": "", "source": "Real Madrid CF (site officiel)", "pays": "es", "type": "info"}], db)
             appels[:] = []
-            t.vers_typefully(con, {}, Path(tmp))
+            t.vers_typefully(con, Path(tmp))
             t.vers_page(con)
             aid, statut_l = con.execute("SELECT article_id, statut FROM posts p JOIN articles a ON a.id = article_id WHERE lien = ?", (f"https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/c-{n_l}",)).fetchone()
             fb_l = (con.execute("SELECT post FROM page_facebook WHERE article_id = ?", (aid,)).fetchone() or [None])[0]
@@ -1287,7 +1264,7 @@ t.telecharger_image, t.typefully_image, t.appeler_claude = TELECHARGER, (lambda 
 _tribuna = {"article_id": 1, "lien": "https://tribuna.com/es/news/أ/", "image": "https://pictures.tribuna.com/image/b4", "journal": "Tribuna",
             "auteur": "", "titre": "ت", "titre_original": "T", "texte": "ن"}
 try:
-    assert t.medias_thread(_tribuna, {}, None) == ["article-1-0.jpg"] and PHOTO_CONVIENT(_tribuna, _tribuna["image"])
+    assert t.medias_thread(_tribuna) == ["article-1-0.jpg"] and PHOTO_CONVIENT(_tribuna, _tribuna["image"])
     TELECHARGER(_tribuna["image"], 1)
 finally:
     t.urllib.request.urlopen, t.telecharger_image, t.typefully_image, t.appeler_claude = _vrais_ref
@@ -1623,25 +1600,6 @@ with tempfile.TemporaryDirectory() as d:
     con.close()
 print("OK nom arabe de l'auteur du flux")
 
-# couverture déjà rendue : gardée, Edge pas relancé, aucun autre fichier
-import hashlib
-from PIL import Image
-with tempfile.TemporaryDirectory() as d:
-    db, site = Path(d) / "a.db", Path(d) / "site"
-    g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن"}],
-                  [{"lien": "https://as.com/v", "titre": "T", "auteur": "", "source": "AS", "pays": "es"}], db)
-    con = g.connexion(db); a = con.execute("SELECT * FROM articles").fetchone(); con.close()
-    nom = f"a-1-{hashlib.sha1(couvertures.couverture_html(a).encode()).hexdigest()[:8]}.png"
-    (site / "couvertures").mkdir(parents=True)
-    Image.new("RGB", (1200, 630), "navy").save(site / "couvertures" / nom)  # comme si Edge l'avait rendue
-    couvertures.EDGE = "edge-factice"  # PNG déjà là : Edge n'est pas lancé
-    try:
-        assert couvertures.generer_couvertures([a], site) == {1: nom}
-    finally:
-        couvertures.EDGE = None
-    assert [f.name for f in (site / "couvertures").iterdir()] == [nom]
-print("OK couverture déjà rendue")
-
 # intertitres de la page source : gardés seulement devant un paragraphe (ils nomment souvent le joueur dont on parle)
 long_p = "Llegó del FC Tokyo con 18 años y encadenó cesiones cada verano hasta su venta a la Real Sociedad."
 p = g.Paragraphes()
@@ -1973,12 +1931,12 @@ with tempfile.TemporaryDirectory() as _tmp:
             t.telecharger_image, t.typefully_image = (lambda u, i, lien="": ("a.jpg", b"")), (lambda n, b: "media-" + n)
             try:
                 _ligne = {"article_id": 7, "galerie": "[]", "lien": f"{_as_url}?joueur#b"}
-                assert t.medias_thread({**_ligne, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "ni photo ni couverture"
-                assert t.medias_thread({**_ligne, "image": "https://img.as/p.jpg"}, {}, Path(_tmp)) == ["media-a.jpg"]
+                assert t.medias_thread({**_ligne, "image": ""}) == [], "ni photo ni couverture"
+                assert t.medias_thread({**_ligne, "image": "https://img.as/p.jpg"}) == ["media-a.jpg"]
                 # composition probable sans image (Marca, 12 déc.) : le onze en texte seul, jamais la couverture
                 _compo = {**_ligne, "lien": "https://www.marca.com/x.html", "tweet": "التشكيلة المتوقعة لريال مدريد\n\n🧤 كورتوا"}
-                assert t.medias_thread({**_compo, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "compo : pas de couverture"
-                assert t.medias_thread({**_compo, "image": "https://m.es/xi.png"}, {}, Path(_tmp)) == ["media-a.jpg"]
+                assert t.medias_thread({**_compo, "image": ""}) == [], "compo : pas de couverture"
+                assert t.medias_thread({**_compo, "image": "https://m.es/xi.png"}) == ["media-a.jpg"]
             finally:
                 t.telecharger_image, t.typefully_image = _vrais_img
         finally:

@@ -182,9 +182,12 @@ try:
     _r = commun.lire_recherche("u")
     assert [(e["link"], e["source"]["title"], e["published_parsed"][:5]) for e in _r] == [("https://www.dazn.com/a", "DAZN", (2026, 12, 26, 21, 5))], _r
     commun.lire_page = lambda u: ('<div data-post="Romano/7"><div class="tgme_widget_message_text js" dir="auto">🚨 <b>Real Madrid</b> bid <a>https://t.co/x</a><br/>— Fabrizio Romano (<a>@FabrizioRomano</a>) Dec 25, 2026</div>'
-                                  '<time datetime="2026-12-26T08:03:00+00:00" class="time">08:03</time></div><div data-post="Romano/8">photo seule</div>')
+                                  '<time datetime="2026-12-26T08:03:00+00:00" class="time">08:03</time></div><div data-post="Romano/8">photo seule</div>'
+                                  '<div data-post="Romano/9"><div class="tgme_widget_message_text">Real b</div><i class="link_preview_image" style="background-image:url(\'https://cdn/p.jpg?a=1&amp;b=2\');"></i><time datetime="2026-12-26T08:03:00+00:00" class="time"></time></div>'
+                                  '<div data-post="Romano/10"><div class="tgme_widget_message_text">Real c</div><i class="link_preview_right_image" style="background-image:url(\'https://cdn/yt.jpg\')"></i><time datetime="2026-12-26T08:03:00+00:00" class="time"></time></div>')
     _tg = commun.lire_telegram("u")
-    assert [(e["link"], commun.nettoyer(e["title"])) for e in _tg] == [("https://t.me/Romano/7", "🚨 Real Madrid bid")]
+    assert [(e["link"], commun.nettoyer(e["title"])) for e in _tg] == [("https://t.me/Romano/7", "🚨 Real Madrid bid"), ("https://t.me/Romano/9", "Real b"), ("https://t.me/Romano/10", "Real c")]
+    assert [e["media_content"] for e in _tg] == [[], [{"url": "https://cdn/p.jpg?a=1&b=2"}], []], "photo du tweet cité, pas la vignette YouTube"
     _ft = next(f for f in commun.CONFIG["flux"] if f.get("telegram"))
     assert commun.garde(_ft, "Real Madrid bid", "", "", ["real madrid"]) and not commun.garde(_ft, "Dumfries: “Real Madrid called”", "", "", ["real madrid"])
 finally:
@@ -231,7 +234,7 @@ _con.execute("UPDATE essais_photo SET date = '2026-12-01T10:00:00'")
 assert _ph(1) == _bonne == _con.execute("SELECT image FROM articles WHERE id = 1").fetchone()[0] and len(_lues) == 2
 assert _ph(2, _bonne) == _bonne and len(_lues) == 2, "photo en base : page pas relue"
 assert _ph(2, "https://ge/None") == _bonne, "image cassée en base : celle de la page"
-assert _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "image": "https://ge/None", "galerie": "[]"}, {1: "couv.png"}, None) == []
+assert _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "lien": "https://as/x", "image": "https://ge/None", "galerie": "[]"}) == []
 commun.lire_page_secours, _th.telecharger_image = _vrais_ph
 print("OK hors du terrain")
 assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
@@ -406,11 +409,29 @@ _thi.photo_convient = lambda t, u: u in ("une", "vini")
 assert _thi.photo_choisie({**_a, "image": "une"}) == "une"
 assert _thi.photo_choisie(_a) == "vini" == _thi.photo_choisie({**_a, "image": None}), "sinon la première du corps qui convient"
 _corps = []
-assert _thi.photo_choisie(_a) == "", "sinon la couverture"
+assert _thi.photo_choisie(_a) == "", "sinon photo_joueur"
 def _panne(t, u):
     raise commun.ErreurClaude("quota")
 _thi.photo_convient = _panne
 assert _thi.photo_choisie(_a) == "logo", "Claude en panne : photo principale gardée, tweet pas bloqué"
+def _refusee(t, u):
+    raise OSError("403")
+_thi.photo_convient = _refusee
+assert _thi.photo_choisie(_a) == "", "photo refusée par son site : on cherche ailleurs"
+# photo récente du joueur (27 déc.) : seul du Real nommé dans le titre, titres qui commencent par lui d'abord, 30 jours, jamais deux fois
+_cp = sqlite3.connect(":memory:")
+_cp.execute("CREATE TABLE articles (id INTEGER, date TEXT, lien TEXT, titre_original TEXT, image TEXT)")
+_cp.executemany("INSERT INTO articles VALUES (?, strftime('%Y-%m-%dT%H:%M:%S', 'now', ?), 'https://m.es/a', ?, ?)", [
+    (1, "-0 days", "Dumfries will not leave; same for Güler", ""), (2, "-1 days", "Courtois supera a Dumfries", "duo"),
+    (3, "-2 days", "El Madrid y Dumfries", "milieu"), (4, "-9 days", "Dumfries: “Juego menos”", "debut"),
+    (5, "-40 days", "Dumfries marca", "vieille"), (6, "-3 days", "Dumfries vuelve", "reprise"), (7, "-1 days", "Otra noticia", "reprise"),
+    (8, "-1 days", "Güler brilla", "guler")])
+_vues, _tj = [], {"article_id": 1, "titre_original": "Dumfries will not leave; same for Güler", "lien": "x"}
+_thi.photo_convient = lambda t, u: _vues.append((u, t["lien"])) or u == "guler"
+assert _thi.photo_joueur(_cp, _tj) == "guler" and _vues == [(u, "https://m.es/a") for u in ("debut", "milieu", "guler")], _vues
+assert _thi.photo_joueur(_cp, {**_tj, "titre_original": "El boomerang"}) == ""
+_thi.photo_convient = _panne
+assert _thi.photo_joueur(_cp, _tj) == "", "Claude en panne : texte seul"
 _thi.photo_convient, _thi.photos_article = _vrais_p[:2]
 assert _thi.photos_article({**_a, "journal": "AS"}) == [], "corps lu seulement par l'API WordPress"
 from io import BytesIO as _BytesIO
@@ -421,6 +442,10 @@ _thi.telecharger_image = lambda url, i, lien="": ("a.png", _tampon.getvalue())
 for _rep, _attendu in (('```json {"montre": "logo", "convient": false}```', False), ('{"convient": true}', True), ("désolé", True)):
     _thi.appeler_claude = lambda p, *a, **k: _rep
     assert _thi.photo_convient(_a, "https://g/a.png") is _attendu
+_prompts = []
+_thi.appeler_claude = lambda p, *a, **k: _prompts.append(p) or "{}"
+_thi.photo_convient(_a, "https://g/a.png"), _thi.photo_convient({**_a, "reprise": True}, "https://g/a.png")
+assert [_thi.REPRISE in p for p in _prompts] == [False, True], "photo d'un autre article : contrôle plus strict"
 assert not (commun.BASE / "photo-1.jpg").exists()
 _thi.photo_convient, _thi.photos_article, _thi.telecharger_image, _thi.appeler_claude = _vrais_p
 print("OK photo vérifiée par Claude")

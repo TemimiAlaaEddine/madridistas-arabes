@@ -332,14 +332,17 @@ def lire_recherche(url):
 
 def lire_telegram(url):
     """Page publique d'un canal Telegram -> entrées au format de feedparser : le message est tout le texte,
-    sans les liens t.co ni la signature d'un tweet recopié (« — Fabrizio Romano (@…) Dec 25, 2026 »)."""
+    sans les liens t.co ni la signature d'un tweet recopié (« — Fabrizio Romano (@…) Dec 25, 2026 »). Image : la photo du message,
+    sinon celle du tweet cité ; pas la vignette d'une vidéo YouTube (link_preview_right_image)."""
     entrees = []
     for bloc in lire_page(url).split('data-post="')[1:]:
         texte = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', bloc, re.S)
         date = re.search(r'<time[^>]*datetime="([^"]+)"[^>]*class="time"', bloc)
+        image = re.search(r"(?:message_photo_wrap|link_preview_image)[^>]*background-image:url\('([^']+)'", bloc)
         if texte and date:
             message = re.sub(r"\s*— [^—]*\(\s*@.*$|https://t\.co/\S+", "", nettoyer(texte[1], 20000)).strip()
             entrees.append({"title": message, "summary": message, "link": "https://t.me/" + bloc.split('"', 1)[0],
+                            "media_content": [{"url": html.unescape(image[1])}] if image else [],
                             "published_parsed": datetime.fromisoformat(date[1]).utctimetuple()})
     return entrees
 

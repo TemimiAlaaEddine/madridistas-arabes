@@ -95,7 +95,7 @@ try:
             for edge, refus, images in ((False, False, ["photo"]), (True, True, ["photo"]), (True, False, [f"notes-{a['id']}.png", "photo"])):
                 envois = []
                 con.execute("UPDATE posts SET typefully = NULL, tweet = ?", (p["tweet"],))
-                assert T.vers_typefully(con, {}, Path(d)) == 1
+                assert T.vers_typefully(con, Path(d)) == 1
                 [envoi] = envois[0]["platforms"]["x"]["posts"]
                 garde = con.execute("SELECT tweet FROM posts").fetchone()[0]
                 assert envoi["media_ids"] == images and envoi["text"] == garde and ("▪️" in garde) == (len(images) == 1), envoi

@@ -1221,14 +1221,14 @@ def main():
                 print(f"  {ajoutes} article(s) d'opinion retenu(s) sur {len(lot)}.")
         print(f"{total} article(s) ajouté(s) au site.")
 
-    # site plus lu depuis le 28 nov. : plus de pages HTML ; couverture faite à la demande pour un thread sans photo
+    # site plus lu depuis le 28 nov. : plus de pages HTML ; site/couvertures : cartes maison des tweets
     con = connexion()
     try:  # état de Buffer pour la régie (au plus toutes les 6 h)
         threads.etat_buffer(con)
     except sqlite3.Error as err:
         print(f"  ! état de Buffer non noté ({err})")
     print(f"Tweets X : {threads.decouper(con)} préparé(s), "
-          f"{threads.vers_typefully(con, {}, SITE / 'couvertures')} déposé(s) dans Typefully. "
+          f"{threads.vers_typefully(con, SITE / 'couvertures')} déposé(s) dans Typefully. "
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
           f"Divers du jour : {threads.divers_du_jour(con)}. Jour de match : {threads.jour_de_match(con)}. "
           f"Suite du tirage : {threads.suite_tirage(con)}. "

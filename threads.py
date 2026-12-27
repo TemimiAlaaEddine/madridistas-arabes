@@ -974,9 +974,14 @@ Nom du fichier d'origine : {nom}
 Article : {texte}
 
 Elle convient si elle montre le football, une personne ou un lieu dont parle l'article, ou son sujet. Elle ne convient pas si c'est
-un logo de journal, le bandeau d'une de ses rubriques (photo où sont incrustés son logo ou un jour de la semaine), une capture de texte, le portrait de l'auteur de l'article, ou une image sans rapport visible avec
-l'article. Tu ne reconnais pas la personne : fie-toi au nom du fichier ; s'il ne dit rien non plus, elle convient.
+un logo de journal, le bandeau d'une de ses rubriques (photo où sont incrustés son logo ou un jour de la semaine), une capture de texte, le portrait de l'auteur de l'article, l'image d'une vidéo (bouton de lecture, journaliste qui parle face caméra chez lui ou en studio), ou une image sans rapport visible avec
+l'article. Tu ne reconnais pas la personne : fie-toi au nom du fichier ; s'il ne dit rien non plus, elle convient.{reprise}
 Réponds UNIQUEMENT en JSON : {{"montre": "5 mots", "convient": true ou false}}"""
+
+
+REPRISE = """
+Photo reprise d'un autre article : elle ne convient que si une seule personne est en évidence, dans un cadre de football (match,
+entraînement, banc, conférence de presse), sans montage."""
 
 
 def photo_convient(t, url):
@@ -990,7 +995,8 @@ def photo_convient(t, url):
             im.save(fichier, "JPEG")
         r = appeler_claude(PROMPT_PHOTO.format(
             fichier=fichier, journal=t["journal"], auteur=t["auteur"] or "inconnu", titre=t["titre_original"] or t["titre"],
-            nom=urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1]), texte=(t["texte"] or "")[:1500]),
+            nom=urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1]), texte=(t["texte"] or "")[:1500],
+            reprise=REPRISE if "reprise" in t.keys() else ""),
             CONFIG.get("modele_photo", "haiku"), outils="Read")
     finally:
         fichier.unlink(missing_ok=True)
@@ -1007,14 +1013,14 @@ def photos_article(t):
 
 
 def photo_choisie(t):
-    """La photo principale si elle convient, sinon la première du corps qui convient, sinon "" (couverture générée).
-    Claude ou l'image ne répond pas : la photo principale est gardée, le tweet n'attend pas."""
+    """La photo principale si elle convient, sinon la première du corps qui convient, sinon "" (photo_joueur prend la suite).
+    Claude ne répond pas : la photo principale est gardée, le tweet n'attend pas."""
     try:
         if t["image"] and photo_convient(t, t["image"]):
             return t["image"]
-    except ValueError:  # image inutilisable (format, poids)
-        pass
-    except (ErreurClaude, OSError) as err:
+    except (OSError, ValueError) as err:  # image refusée par son site ou inutilisable (format, poids)
+        print(f"  ! photo de l'article {t['article_id']} illisible ({err})")
+    except ErreurClaude as err:
         print(f"  ! photo de l'article {t['article_id']} pas vérifiée ({err})")
         return t["image"]
     try:
@@ -1022,6 +1028,27 @@ def photo_choisie(t):
     except (ErreurClaude, OSError, ValueError) as err:
         print(f"  ! photos du corps de l'article {t['article_id']} pas vérifiées ({err})")
         return ""
+
+
+def photo_joueur(con, t, essais=3):
+    """Photo d'un article des 30 derniers jours dont le titre nomme une personne du titre de `t`, et aucune autre du Real ; "" sinon
+    (27 déc. : la couverture générée passait pour un tweet sans image). Une photo déjà reprise (deux articles) ne ressert pas."""
+    cites = lambda titre: personnes_citees(re.sub(r"\W", " ", plat(titre)))  # noqa: E731 - « Dumfries: »
+    titre = plat(t["titre_original"])
+    recents = con.execute("SELECT image, titre_original, lien FROM articles WHERE image != '' AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-30 days')"
+                          " AND id != ? GROUP BY image HAVING count(*) = 1 ORDER BY date DESC", (t["article_id"],)).fetchall()
+    # titres qui commencent par la personne d'abord : elle en est le sujet, donc sur la photo
+    choix = [(titre.find(p), plat(a[1]).find(p), a) for p in cites(titre) for a in recents if cites(a[1]) == {p}]
+    for _, _, (image, _, lien) in sorted(choix, key=lambda c: c[:2])[:essais]:
+        try:
+            if photo_convient({**dict(t), "lien": lien, "reprise": True}, image):
+                return image
+        except (OSError, ValueError) as err:
+            print(f"  ! photo reprise pour l'article {t['article_id']} illisible ({err})")
+        except ErreurClaude as err:
+            print(f"  ! photo reprise pour l'article {t['article_id']} pas vérifiée ({err})")
+            break
+    return ""
 
 
 # --- Buffer (gratuit, relié au compte X le 3 déc.) : publications immédiates des catégories de "buffer_categories" (direct,
@@ -1187,30 +1214,16 @@ def orateur(tweet):
     return re.sub(r"[^\w\s]", "", m[0]).replace("مؤتمر", "").strip() if m else ""
 
 
-def medias_thread(t, couvertures, dossier_couv):
-    """Identifiants Typefully des photos de l'article source (à remplacer dans Typefully avant la publication), sinon de sa
-    couverture. Une photo refusée est passée ; les autres erreurs remontent à l'envoi du thread."""
+def medias_thread(t):
+    """Identifiants Typefully des photos de l'article source (à remplacer dans Typefully avant la publication). Une photo refusée
+    est passée ; les autres erreurs remontent à l'envoi du thread."""
     medias = []
-    lien = (t["lien"] if "lien" in t.keys() else "") or ""
     for i, url in enumerate(images_thread(t)):
         try:
-            medias.append(typefully_image(*telecharger_image(url, f"{t['article_id']}-{i}", lien)))
+            medias.append(typefully_image(*telecharger_image(url, f"{t['article_id']}-{i}", t["lien"] or "")))
         except (OSError, ValueError) as err:
             print(f"  ! Typefully : image de l'article refusée ({err})")
-    medias = [m for m in medias if m]
-    if ((t["tweet"] if "tweet" in t.keys() else "") or "").startswith(LEGER):  # jamais la couverture (22 déc.)
-        return medias
-    if "?joueur#" in lien:  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
-        return medias
-    if est_compo((t["tweet"] if "tweet" in t.keys() else "") or ""):  # composition probable : son image, sinon le onze en texte seul (12 déc.)
-        return medias
-    couv = couvertures.get(t["article_id"])
-    if not medias and not couv:  # pas de couverture d'avance pour un article avec image : faite à la demande
-        from couvertures import generer_couvertures
-        couv = generer_couvertures([t], dossier_couv.parent).get(t["article_id"])
-    if not medias and couv:
-        medias = [m for m in [typefully_image(couv, (dossier_couv / couv).read_bytes())] if m]
-    return medias
+    return [m for m in medias if m]
 
 
 def photo_trouvee(con, t):
@@ -1261,8 +1274,8 @@ def heure_opinion(con):
     return suivante if suivante and suivante > maintenant() else maintenant()
 
 
-def vers_typefully(con, couvertures, dossier_couv):
-    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon la couverture), sans réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
+def vers_typefully(con, dossier):
+    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon une photo récente du joueur, sinon sans image), sans réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
     "next-free-slot" dans config.json, sinon en brouillons à publier à la main."""
     connexion_posts(con)
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
@@ -1354,7 +1367,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             sur = onze.onze_complet(tweet, club) and (club or (onze.CONFIRME.search(t["titre_original"] or "") and onze.prochain()))
             if not sur:
                 print(f"  composition : article {t['article_id']} sans 11 noms sûrs, il attend la carte")
-                carte = onze.image(dossier_couv)
+                carte = onze.image(dossier)
                 if not carte and onze.attendre():
                     continue  # positions pas encore confirmées : repris au passage suivant ; au coup d'envoi, il part sans image
             if carte:  # titre seul : la carte dit tout (le texte de Claude dépassait la consigne, 705 caractères le 9 déc.)
@@ -1367,7 +1380,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             tweet = avec_absents(tweet, postes and cartes.presents(postes), debut and onze.raisons_absences(debut))
             con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (tweet, t["article_id"]))
             if postes:
-                carte = cartes.image_liste(postes, tweet, dossier_couv)
+                carte = cartes.image_liste(postes, tweet, dossier)
         tirage = est_tirage(t, tweet)
         quand = CONFIG.get("typefully_publish_at_actus") if nouvelle else None
         sortie = None if nouvelle or motifs else heure_opinion(con)
@@ -1381,9 +1394,9 @@ def vers_typefully(con, couvertures, dossier_couv):
         # photo vérifiée juste avant l'envoi ; pas celles du club, ni les graphiques et cartes, ni les photos déjà choisies (direct, 📸)
         if not (est_officiel(t) or est_liste(tweet) or est_onze(tweet) or est_compo(tweet) or tirage or tweet.startswith(LEGER)
                 or "?joueur#" in (t["lien"] or "")):
-            photo = photo_choisie(t)
+            photo = photo_choisie(t) or photo_joueur(con, t)
             if photo != (t["image"] or ""):
-                print(f"  photo de l'article {t['article_id']} remplacée : {photo or 'couverture'}")
+                print(f"  photo de l'article {t['article_id']} remplacée : {photo or 'aucune, texte seul'}")
                 t = {**dict(t), "image": photo}
                 con.execute("UPDATE articles SET image = ? WHERE id = ?", (photo, t["article_id"]))
                 con.commit()
@@ -1394,14 +1407,14 @@ def vers_typefully(con, couvertures, dossier_couv):
                 textes = [x for x in (tweet, reponse) if x]
 
             import notes
-            tableau = None if motifs else notes.image(con, t["article_id"], dossier_couv)  # notes des joueurs seulement
+            tableau = None if motifs else notes.image(con, t["article_id"], dossier)  # notes des joueurs seulement
 
             def par_typefully():
                 # liste et onze : avec leur carte maison (sans carte : texte seul, celle du onze suit, carte_onze) ; tirage : texte seul, sa carte suit (carte_tirage)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
                 else:
-                    medias = medias_thread(t, couvertures, dossier_couv)
+                    medias = medias_thread(t)
                     if tweet.startswith(LEGER) and not medias and not motifs:
                         raise ValueError("« 📸 » sans photo")  # repris au passage suivant
                     if image := tableau and typefully_image(tableau[0].name, tableau[0].read_bytes()):
@@ -1417,11 +1430,9 @@ def vers_typefully(con, couvertures, dossier_couv):
             categorie = ("liste" if est_liste(tweet) else "compo" if est_compo(tweet) else "conference" if conf
                          else "declaration" if tweet.lstrip().startswith(("🗣", "💬")) else "nouvelle" if nouvelle else None)
             urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
-            # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ;
-            # sans photo, Typefully fait une couverture sur le disque, sans adresse publique : Typefully (liste et onze avec leur carte maison aussi, sur le disque ; sauf tirage et liste ou onze sans carte, interview
-            # tirée d'un direct, composition probable sans image, déclaration 🗣️ et conférence 🎙️, qui partent sans image par Buffer : choix du 3 déc., hors quota Typefully)
-            if categorie and not motifs and quand == "now" and len(textes) == 1 and (
-                    urls or tirage or ((est_liste(tweet) or est_onze(tweet)) and not carte) or categorie in ("compo", "declaration", "conference") or "?joueur#" in (t["lien"] or "")):
+            # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ou sans
+            # image ; une carte maison (liste, onze, notes) est sur le disque, sans adresse publique : Typefully
+            if categorie and not motifs and quand == "now" and len(textes) == 1 and not (carte or tableau):
                 ident = publier_x(categorie, textes[0], urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
@@ -1442,7 +1453,7 @@ def vers_typefully(con, couvertures, dossier_couv):
             con.execute("INSERT INTO heures_opinions VALUES (?)", (sortie.isoformat(timespec="seconds"),))
         con.commit()
         n += 1
-    carte_onze(con, dossier_couv)
+    carte_onze(con, dossier)
     if plafond:
         print(f"  ! Typefully : plafond de {CONFIG.get('max_publications_heure', 8)} publications immédiates par heure atteint,"
               " la suite au prochain passage")
