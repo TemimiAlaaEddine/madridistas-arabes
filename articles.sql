@@ -646,7 +646,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T01','sonnet',2,33892,2743);
 INSERT INTO "appels_claude" VALUES('2026-12-27T05','sonnet',4,62863,6470);
 INSERT INTO "appels_claude" VALUES('2026-12-27T05','haiku',1,11856,604);
 INSERT INTO "appels_claude" VALUES('2026-12-27T06','sonnet',6,73896,2413);
-INSERT INTO "appels_claude" VALUES('2026-12-27T07','sonnet',4,53193,1550);
+INSERT INTO "appels_claude" VALUES('2026-12-27T07','sonnet',5,66126,1694);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -754,7 +754,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',9,18,56012,57163,2263,0.2569192);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',10,20,66688,59418,2407,0.2684508);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',7,14,58018,91704,15159,0.5242358);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',2,8,14906,8734,1014,0.00240366);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',4,8,8902,18520,320,0.0781862);
@@ -23948,6 +23948,8 @@ INSERT INTO "decisions" VALUES(3284,'2026-12-27T06:50:56','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3285,'2026-12-27T07:00:57','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-marca-150-goles-por-partido-en-liga-cuando-no-juega-vinicius-079-cuando-participa-brasileno_348608_102.html','Defensa Central','Mbappé marca 1,50 goles por partido en Liga cuando no juega Vinicius y 0,79 cuando participa el brasileño','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de mbappé','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3286,'2026-12-27T07:00:57','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/goleadores-madrid-mourinho-dentro-fuera-bernabeu-en-2026-rudiger-ha-marcado-todos-como-visitante_348607_102.html','Defensa Central','Los goleadores del Madrid de Mourinho dentro y fuera del Bernabéu en 2026: Rüdiger ha marcado todos como visitante','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'bilan offensif 2026','01111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3287,'2026-12-27T07:20:44','WEEK_MODE','https://as.com/futbol/videos/diomande-evacuado-de-un-concierto-en-una-imagen-terrorifica-y-lamentable-f202612-v/','AS','Diomande, evacuado de un concierto en una imagen terrorífica y lamentable','info',2,3,3,1,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',5,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3288,'2026-12-27T07:45:46','WEEK_MODE','https://tribuna.com/es/news/2026-12-27-real-madrid-negocia-con-el-racing-de-santander-la-cesion-de-thiago-pitarch-informe/','Tribuna','Real Madrid negocia con el Racing de Santander la cesión de Thiago Pitarch – informe',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3289,'2026-12-27T07:45:46','WEEK_MODE','https://tribuna.com/fr/news/2026-12-27-le-real-madrid-en-discussions-avec-le-racing-santander-pour-un-pret-de-thiago-pitarch/','Tribuna.com','Le Real Madrid en discussions avec le Racing Santander pour un prêt de Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62632,9 +62634,6 @@ INSERT INTO "posts" VALUES(2149,'📸 خارج الملعب | آس | الزحا�
 
 #ديوماندي #ريال_مدريد',NULL,'immédiat','2026-12-27T07:20:53','buffer:6b30bc56c0bef71c691b0ef7','2026-12-27T07:20:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T07:25:34',0.2,1797154800,0.09,1797688800,0.0326192);
-INSERT INTO "quota_claude" VALUES('2026-12-13T07:26:06',0.21,1797154800,0.09,1797688800,1.17107799999999984e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-13T07:40:48',0.26,1797154800,0.1,1797688800,0.0522238);
 INSERT INTO "quota_claude" VALUES('2026-12-13T08:01:06',0.26,1797154800,0.1,1797688800,0.0346896);
 INSERT INTO "quota_claude" VALUES('2026-12-13T08:35:42',0.26,1797154800,0.1,1797688800,0.0320356);
 INSERT INTO "quota_claude" VALUES('2026-12-13T08:36:05',0.27,1797154800,0.1,1797688800,0.1095838);
@@ -64462,6 +64461,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T07:00:55',0.01,1798369200,0.07,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T07:00:57',0.01,1798369200,0.07,1798898400,0.0170088);
 INSERT INTO "quota_claude" VALUES('2026-12-27T07:20:44',0.01,1798369200,0.07,1798898400,1.01776000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T07:20:53',0.01,1798369200,0.07,1798898400,3.97422000000000052e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-27T07:45:46',0.01,1798369200,0.07,1798898400,0.0115316);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70142,4 +70142,6 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69757','🚨 ⚪️ Tren
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-marca-150-goles-por-partido-en-liga-cuando-no-juega-vinicius-079-cuando-participa-brasileno_348608_102.html','Mbappé marca 1,50 goles por partido en Liga cuando no juega Vinicius y 0,79 cuando participa el brasileño','2026-12-27T07:00:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/goleadores-madrid-mourinho-dentro-fuera-bernabeu-en-2026-rudiger-ha-marcado-todos-como-visitante_348607_102.html','Los goleadores del Madrid de Mourinho dentro y fuera del Bernabéu en 2026: Rüdiger ha marcado todos como visitante','2026-12-27T07:00:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-evacuado-de-un-concierto-en-una-imagen-terrorifica-y-lamentable-f202612-v/','Diomande, evacuado de un concierto en una imagen terrorífica y lamentable','2026-12-27T07:20:53');
+INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-27-real-madrid-negocia-con-el-racing-de-santander-la-cesion-de-thiago-pitarch-informe/','Real Madrid negocia con el Racing de Santander la cesión de Thiago Pitarch – informe','2026-12-27T07:45:46');
+INSERT INTO "vus" VALUES('https://tribuna.com/fr/news/2026-12-27-le-real-madrid-en-discussions-avec-le-racing-santander-pour-un-pret-de-thiago-pitarch/','Le Real Madrid en discussions avec le Racing Santander pour un prêt de Thiago Pitarch','2026-12-27T07:45:46');
 COMMIT;
