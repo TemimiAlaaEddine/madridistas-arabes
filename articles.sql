@@ -665,7 +665,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T15','sonnet',9,132548,3616);
 INSERT INTO "appels_claude" VALUES('2026-12-27T15','haiku',1,11638,721);
 INSERT INTO "appels_claude" VALUES('2026-12-27T16','sonnet',8,119266,5804);
 INSERT INTO "appels_claude" VALUES('2026-12-27T16','haiku',1,11437,458);
-INSERT INTO "appels_claude" VALUES('2026-12-27T17','sonnet',13,112235,10489);
+INSERT INTO "appels_claude" VALUES('2026-12-27T17','sonnet',14,126977,10617);
 INSERT INTO "appels_claude" VALUES('2026-12-27T17','haiku',2,23540,1843);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -774,7 +774,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',46,92,451024,176475,11258,0.8637664);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',47,94,461700,180539,11386,0.882374);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',24,48,270264,293365,86190,2.0624824);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',18,72,155458,55338,10061,0.01765988);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',13,26,27364,63946,831,2.66882399999999964e-01);
@@ -24172,6 +24172,7 @@ INSERT INTO "decisions" VALUES(3337,'2026-12-27T16:10:49','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3338,'2026-12-27T16:25:38','WEEK_MODE','https://www.managingmadrid.com/117082/thiago-pitarch-real-madrid-racing-loan-deal-2026','Managing Madrid','Thiago Pitarch set to join Racing Santander on loan deal -report','info',1,1,1,1,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3339,'2026-12-27T17:01:02','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/los-grandes-nombres-de-laliga-que-seran-libres-desde-el-1-de-enero-rudiger-szczesny-llorente-cadena-ser/','Cadena SER','Los grandes nombres de LaLiga que serán libres desde el 1 de enero: Rüdiger, Szczesny, Llorente...',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3340,'2026-12-27T17:21:07','WEEK_MODE','https://defensacentral.com/actualidad/rudiger-tiene-5-dias-poder-firmar-con-otro-equipo-gracias-normas-fifa_348645_102.html','Defensa Central','Rudiger tiene 5 días para poder firmar con otro equipo gracias a las normas de la FIFA',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3341,'2026-12-27T17:55:35','WEEK_MODE','https://www.goal.com/es/noticias/fabrizio-romano-desvela-el-futuro-de-denzel-dumfries-tras-unos-meses-dificiles/blt6964678ea4303252','GOAL','Fabrizio Romano desvela el futuro de Denzel Dumfries tras unos meses difíciles',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65227,6 +65228,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T17:35:38',0.02,1798405200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T17:40:44',0.02,1798405200,0.09,1798898400,0.0145989);
 INSERT INTO "quota_claude" VALUES('2026-12-27T17:45:39',0.02,1798405200,0.09,1798898400,0.0146029);
 INSERT INTO "quota_claude" VALUES('2026-12-27T17:45:45',0.02,1798405200,0.09,1798898400,1.24049999999999984e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-27T17:55:35',0.02,1798405200,0.09,1798898400,0.0186076);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70962,4 +70964,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/floren
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117082/thiago-pitarch-real-madrid-racing-loan-deal-2026','Thiago Pitarch set to join Racing Santander on loan deal -report','2026-12-27T16:25:51');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/los-grandes-nombres-de-laliga-que-seran-libres-desde-el-1-de-enero-rudiger-szczesny-llorente-cadena-ser/','Los grandes nombres de LaLiga que serán libres desde el 1 de enero: Rüdiger, Szczesny, Llorente...','2026-12-27T17:01:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/rudiger-tiene-5-dias-poder-firmar-con-otro-equipo-gracias-normas-fifa_348645_102.html','Rudiger tiene 5 días para poder firmar con otro equipo gracias a las normas de la FIFA','2026-12-27T17:21:07');
+INSERT INTO "vus" VALUES('https://www.goal.com/es/noticias/fabrizio-romano-desvela-el-futuro-de-denzel-dumfries-tras-unos-meses-dificiles/blt6964678ea4303252','Fabrizio Romano desvela el futuro de Denzel Dumfries tras unos meses difíciles','2026-12-27T17:55:35');
 COMMIT;
