@@ -667,7 +667,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T16','sonnet',8,119266,5804);
 INSERT INTO "appels_claude" VALUES('2026-12-27T16','haiku',1,11437,458);
 INSERT INTO "appels_claude" VALUES('2026-12-27T17','sonnet',14,126977,10617);
 INSERT INTO "appels_claude" VALUES('2026-12-27T17','haiku',2,23540,1843);
-INSERT INTO "appels_claude" VALUES('2026-12-27T18','sonnet',2,40789,4464);
+INSERT INTO "appels_claude" VALUES('2026-12-27T18','sonnet',3,55690,4546);
+INSERT INTO "appels_claude" VALUES('2026-12-27T18','haiku',1,11742,585);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -775,9 +776,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',48,96,472376,184954,12118,9.08425599999999944e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',49,98,483052,189177,12200,0.9272092);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',25,50,284326,304997,89922,2.1477406);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',18,72,155458,55338,10061,0.01765988);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',19,76,164357,58177,10646,0.01860957);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',13,26,27364,63946,831,2.66882399999999964e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24190,6 +24191,7 @@ INSERT INTO "decisions" VALUES(3342,'2026-12-27T18:00:58','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3343,'2026-12-27T18:00:58','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-no-quiere-ir-mas-rapido-normal-con-jj-gabriel-pretende-evitar-presion-prensa-cuando-jugador-firme_348634_102.html','Defensa Central','Mourinho no quiere ir más rápido de lo normal con JJ Gabriel y pretende evitar la presión de la prensa cuando el jugador firme','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3344,'2026-12-27T18:00:58','WEEK_MODE','https://cadenaser.com/andalucia/2026/12/27/el-unicaja-da-otro-paso-hacia-la-copa-con-una-victoria-muy-trabajada-ante-el-leyma-coruna-78-89-ser-malaga/','Cadena SER','El Unicaja da otro paso hacia la Copa con una victoria muy trabajada ante el Leyma Coruña (78-89)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3345,'2026-12-27T18:00:58','WEEK_MODE','https://defensacentral.com/actualidad/jose-felix-diaz-desvela-plan-real-madrid-con-jj-gabriel-su-inminente-fichaje-se-hace-en-enero_348643_102.html','Defensa Central','José Félix Díaz desvela el plan del Real Madrid con JJ Gabriel tras su inminente fichaje: "Se hace en enero"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3346,'2026-12-27T18:30:50','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/el-descubridor-de-diomande-no-le-pone-limites-si-continua-por-este-camino-puede-ganar-el-balon-de-oro-cadena-ser/','Cadena SER','El descubridor de Diomande no le pone límites: "Si continúa por este camino, puede ganar el Balón de Oro"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24853,6 +24855,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-27T14:45:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T15:25:58');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T17:02:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T17:45:39');
+INSERT INTO "heures_opinions" VALUES('2026-12-27T18:30:50');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -63381,7 +63384,7 @@ INSERT INTO "posts" VALUES(2174,'🗞️ مقال مترجم | نانو أنطو
 
 لذلك سيحتاج الفريق إلى التعود على أسلوب مختلف في اللحظات الكبرى. تغيّر كل شيء مع تراجع فينيسيوس ووصول ديوماندي، وربما يستعيد البرازيلي أفضل مستوياته في فريق آخر.
 
-وفلورنتينو بيريز لا ينسى هالاند، فهو مع أوليسيه أحد خياري صيف 2027. سيحاول النادي ضم أحدهما، ولن ينفق بسخاء على الاثنين إلا إذا رحل نجمان من الهجوم، وهو أمر غير متوقع.',NULL,'a_envoyer','2026-12-27T17:02:00',NULL,NULL);
+وفلورنتينو بيريز لا ينسى هالاند، فهو مع أوليسيه أحد خياري صيف 2027. سيحاول النادي ضم أحدهما، ولن ينفق بسخاء على الاثنين إلا إذا رحل نجمان من الهجوم، وهو أمر غير متوقع.',NULL,'file','2026-12-27T17:02:00','13025538','2026-12-27T18:30:59');
 INSERT INTO "posts" VALUES(2175,'📸 خارج الملعب | بوبليك الفرنسية | حين عاش مبابي وجمال الدبوز تحت سقف واحد
 
 أربعة أشهر من الحجر الصحي عام 2020 جمعت العائلتين في منزل واحد، وابن الدبوز المولع بمبابي وجد نفسه محجورًا مع بطله.
@@ -63398,7 +63401,6 @@ INSERT INTO "posts" VALUES(2176,'🔄 ميركاتو | ديفينسا سنترا
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2026-12-27T18:01:22','regroupé','2026-12-27T18:01:23');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T18:15:44',0.08,1797192000,0.12,1797688800,0.0376016);
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:45:47',0.08,1797192000,0.12,1797688800,3.80355999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:46:03',0.09,1797192000,0.12,1797688800,0.1048558);
 INSERT INTO "quota_claude" VALUES('2026-12-13T18:50:52',0.09,1797192000,0.12,1797688800,0.0429876);
@@ -65264,6 +65266,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T17:45:45',0.02,1798405200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T17:55:35',0.02,1798405200,0.09,1798898400,0.0186076);
 INSERT INTO "quota_claude" VALUES('2026-12-27T18:00:58',0.02,1798405200,0.09,1798898400,2.60515999999999976e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T18:01:22',0.02,1798405200,0.09,1798898400,0.0852582);
+INSERT INTO "quota_claude" VALUES('2026-12-27T18:30:50',0.03,1798405200,0.09,1798898400,0.0187836);
+INSERT INTO "quota_claude" VALUES('2026-12-27T18:30:54',0.03,1798405200,0.09,1798898400,0.00094969);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71004,4 +71008,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/andalucia/2026/12/27/el-unicaja-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/jose-felix-diaz-desvela-plan-real-madrid-con-jj-gabriel-su-inminente-fichaje-se-hace-en-enero_348643_102.html','José Félix Díaz desvela el plan del Real Madrid con JJ Gabriel tras su inminente fichaje: "Se hace en enero"','2026-12-27T18:00:58');
 INSERT INTO "vus" VALUES('https://www.public.fr/jamel-debbouze-colocataire-de-kylian-mbappe-pendant-le-confinement-cest-tout-sauf-normal-ce-quils-vivent','Jamel Debbouze, colocataire de Kylian Mbappé pendant le confinement : "C''est tout sauf normal, ce qu''ils vivent"','2026-12-27T18:01:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-no-quiere-ir-mas-rapido-normal-con-jj-gabriel-pretende-evitar-presion-prensa-cuando-jugador-firme_348634_102.html','Mourinho no quiere ir más rápido de lo normal con JJ Gabriel y pretende evitar la presión de la prensa cuando el jugador firme','2026-12-27T18:01:22');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-descubridor-de-diomande-no-le-pone-limites-si-continua-por-este-camino-puede-ganar-el-balon-de-oro-cadena-ser/','El descubridor de Diomande no le pone límites: "Si continúa por este camino, puede ganar el Balón de Oro"','2026-12-27T18:30:50');
 COMMIT;
