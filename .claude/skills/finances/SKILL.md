@@ -24,7 +24,7 @@ Un lot de 3 ou 4 tweets par séance, pas plus : le site et les séances partagen
 4. Relire chaque chiffre du texte et du graphique contre le document, un par un, avant de montrer le lot.
 
 ## 4. Publier
-1. `python finances.py programmer <fichiers du lot>` montre les dates sans rien envoyer.
+1. `python finances.py programmer <fichiers du lot>` montre les dates sans rien envoyer. Le club n'affiche un tour de Coupe qu'une fois le tour précédent joué : chercher les dates du tour suivant et avancer ou retarder les tweets qui tombent dessus.
 2. Donner à l'utilisateur les textes, les images et ces dates, avec ce qui reste incertain. Attendre son accord.
 3. Après l'accord seulement : la même commande avec `--confirmer`, puis commit des fichiers du lot.
 4. Un match déplacé ne déplace pas les tweets déjà programmés : le vérifier au lot suivant.
