@@ -670,7 +670,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T17','haiku',2,23540,1843);
 INSERT INTO "appels_claude" VALUES('2026-12-27T18','sonnet',5,94213,6655);
 INSERT INTO "appels_claude" VALUES('2026-12-27T18','haiku',1,11742,585);
 INSERT INTO "appels_claude" VALUES('2026-12-27T19','sonnet',5,68932,1655);
-INSERT INTO "appels_claude" VALUES('2026-12-27T20','sonnet',5,89103,10757);
+INSERT INTO "appels_claude" VALUES('2026-12-27T20','sonnet',6,104480,11030);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','haiku',1,11652,258);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -779,7 +779,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',54,108,536432,211563,13326,1.0333712);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',55,110,547108,216262,13599,1.0559688);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',29,58,340574,345935,103176,2.4496734);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',20,80,171724,62458,10904,0.01966884);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',16,32,33518,81374,972,0.3386318);
@@ -24235,6 +24235,7 @@ INSERT INTO "decisions" VALUES(3350,'2026-12-27T19:50:40','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3351,'2026-12-27T20:01:06','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-ya-ha-creado-22-ocasiones-mas-temporada-pasada-18-jornadas-liga_348638_102.html','Defensa Central','Arda Güler ya ha creado 22 ocasiones más que la temporada pasada tras 18 jornadas de Liga','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de güler','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3352,'2026-12-27T20:05:36','WEEK_MODE','https://www.vi.nl/nieuws/roberto-carlos-noemt-opvallende-beste-galactico-uit-jaren-bij-real-madrid','Voetbal International','Roberto Carlos noemt opvallende beste ''Galactico'' uit jaren bij Real Madrid','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3353,'2026-12-27T20:05:36','WEEK_MODE','https://as.com/futbol/videos/las-polemicas-declaraciones-del-presidente-de-brasil-sobre-vinicius-juzguen-ustedes-f202612-v/','AS','Las polémicas declaraciones del presidente de Brasil sobre Vinicius: juzguen ustedes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3354,'2026-12-27T20:35:42','WEEK_MODE','https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Marca','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63534,9 +63535,6 @@ INSERT INTO "posts" VALUES(2182,'🎤 مقابلة | بودكاست أوبي و�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-27T20:05:55','regroupé','2026-12-27T20:05:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T20:20:52',0.01,1797210000,0.14,1797688800,0.0417576);
-INSERT INTO "quota_claude" VALUES('2026-12-13T20:21:22',0.01,1797210000,0.14,1797688800,0.1283238);
-INSERT INTO "quota_claude" VALUES('2026-12-13T20:25:44',0.02,1797210000,0.14,1797688800,0.0402336);
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:36:01',0.02,1797210000,0.14,1797688800,0.0478316);
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:36:07',0.03,1797210000,0.14,1797688800,4.5796300000000005e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T20:41:00',0.03,1797210000,0.14,1797688800,0.0438856);
@@ -65408,6 +65406,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T20:01:49',0.05,1798405200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:01:52',0.05,1798405200,0.1,1798898400,0.00105927);
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:05:36',0.05,1798405200,0.1,1798898400,0.0229716);
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:05:54',0.05,1798405200,0.1,1798898400,0.0695842);
+INSERT INTO "quota_claude" VALUES('2026-12-27T20:35:42',0.08,1798405200,0.1,1798898400,2.25976000000000024e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71156,4 +71155,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-ha-marc
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-ya-ha-creado-22-ocasiones-mas-temporada-pasada-18-jornadas-liga_348638_102.html','Arda Güler ya ha creado 22 ocasiones más que la temporada pasada tras 18 jornadas de Liga','2026-12-27T20:01:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/las-polemicas-declaraciones-del-presidente-de-brasil-sobre-vinicius-juzguen-ustedes-f202612-v/','Las polémicas declaraciones del presidente de Brasil sobre Vinicius: juzguen ustedes','2026-12-27T20:05:36');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/roberto-carlos-noemt-opvallende-beste-galactico-uit-jaren-bij-real-madrid','Roberto Carlos noemt opvallende beste ''Galactico'' uit jaren bij Real Madrid','2026-12-27T20:05:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno','2026-12-27T20:35:42');
 COMMIT;
