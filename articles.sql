@@ -651,7 +651,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T08','sonnet',5,95910,21940);
 INSERT INTO "appels_claude" VALUES('2026-12-27T08','haiku',3,35330,1439);
 INSERT INTO "appels_claude" VALUES('2026-12-27T09','sonnet',5,53572,1244);
 INSERT INTO "appels_claude" VALUES('2026-12-27T09','haiku',1,11762,535);
-INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',2,26952,394);
+INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',4,62841,1034);
 INSERT INTO "appels_claude" VALUES('2026-12-27T10','haiku',1,11766,708);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -760,8 +760,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',18,36,152096,81268,4814,3.8849360000000005e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',9,18,86142,119492,36192,0.8485382);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',19,38,162772,83943,5176,4.03885200000000055e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',10,20,86800,141368,36470,9.38892000000000059e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',7,28,57988,24490,3696,7.32868000000000061e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',6,12,12308,28354,458,1.1925079999999999e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24009,6 +24009,7 @@ INSERT INTO "decisions" VALUES(3301,'2026-12-27T09:25:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3302,'2026-12-27T10:00:51','WEEK_MODE','https://defensacentral.com/actualidad/maria-trisac-suena-final-champions-entre-real-madrid-barcelona-en-metropolitano_348620_102.html','Defensa Central','María Trisac sueña una final de Champions entre Real Madrid y Barcelona en el Metropolitano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3303,'2026-12-27T10:15:47','WEEK_MODE','https://www.hln.be/aa-gent/nu-al-bij-de-duurste-spitsen-van-geboortejaar-2007-een-blik-op-de-pijlsnelle-ontwikkeling-van-aa-gent-groeibriljanten-josue-vergara-en-ibrahima-cisse~a2f502ab/','HLN','Nu al bij de duurste spitsen van geboortejaar 2007: een blik op de pijlsnelle ontwikkeling van AA Gent-groeibriljanten Josué Vergara en Ibrahima Cissé',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3304,'2026-12-27T10:15:47','WEEK_MODE','https://tribuna.com/en/news/2026-12-27-real-madrid-in-talks-with-racing-santander-over-thiago-pitarch-loan-move-report/','Tribuna.com','Real Madrid in talks with Racing Santander over Thiago Pitarch loan move - report',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3305,'2026-12-27T10:20:51','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/yan-diomande-tuvo-ser-evacuado-concierto-con-mas-60000-espectadores-por-su-seguridad_348627_102.html','Defensa Central','Yan Diomande tuvo que ser evacuado de un concierto con más de 60.000 espectadores por su seguridad','info',1,1,2,0,1,3,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : déjà publié : Diomande évacué d''un concert en Côte d''Ivoire, sans fait vraiment nouveau','garde',3,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26244,6 +26245,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b30c63a3b7750b7ea5dc00d','https://twitter.
 INSERT INTO "liens_x" VALUES('13012367','https://x.com/ElMadridistAlaa/status/2137097406823153669','2026-12-27T08:05:02.153Z');
 INSERT INTO "liens_x" VALUES('13013115','https://x.com/ElMadridistAlaa/status/2137108730206617803','2026-12-27T08:50:01.875Z');
 INSERT INTO "liens_x" VALUES('13013853','https://x.com/ElMadridistAlaa/status/2137120056274505881','2026-12-27T09:35:02.242Z');
+INSERT INTO "liens_x" VALUES('13014529','https://x.com/ElMadridistAlaa/status/2137131380094259235','2026-12-27T10:20:02.003Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -62876,8 +62878,6 @@ INSERT INTO "posts" VALUES(2156,'🔄 ميركاتو | ديفينسا سنترا
 
 #ريال_مدريد',NULL,'immédiat','2026-12-27T08:03:02','buffer:6b30c63a3b7750b7ea5dc00d','2026-12-27T08:03:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:48',0.02,1797172800,0.11,1797688800,0.0090098);
-INSERT INTO "quota_claude" VALUES('2026-12-13T10:20:51',0.02,1797172800,0.11,1797688800,0.0358176);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:21:27',0.02,1797172800,0.11,1797688800,0.080851);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:45:45',0.03,1797172800,0.11,1797688800,3.65435999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T10:46:10',0.03,1797172800,0.11,1797688800,0.069449);
@@ -64706,6 +64706,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T09:30:55',0.03,1798369200,0.08,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T10:00:51',0.09,1798369200,0.09,1798898400,1.40696000000000015e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T10:15:47',0.09,1798369200,0.09,1798898400,0.0143976);
 INSERT INTO "quota_claude" VALUES('2026-12-27T10:15:52',0.09,1798369200,0.09,1798898400,1.01371000000000013e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-27T10:20:51',0.09,1798369200,0.09,1798898400,1.53915999999999983e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-27T10:20:54',0.09,1798369200,0.09,1798898400,0.0903538);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70403,4 +70405,5 @@ INSERT INTO "vus" VALUES('https://www.defensacentral.com/real-madrid-noticias/ma
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/maria-trisac-suena-final-champions-entre-real-madrid-barcelona-en-metropolitano_348620_102.html','María Trisac sueña una final de Champions entre Real Madrid y Barcelona en el Metropolitano','2026-12-27T10:00:51');
 INSERT INTO "vus" VALUES('https://www.hln.be/aa-gent/nu-al-bij-de-duurste-spitsen-van-geboortejaar-2007-een-blik-op-de-pijlsnelle-ontwikkeling-van-aa-gent-groeibriljanten-josue-vergara-en-ibrahima-cisse~a2f502ab/','Nu al bij de duurste spitsen van geboortejaar 2007: een blik op de pijlsnelle ontwikkeling van AA Gent-groeibriljanten Josué Vergara en Ibrahima Cissé','2026-12-27T10:15:47');
 INSERT INTO "vus" VALUES('https://tribuna.com/en/news/2026-12-27-real-madrid-in-talks-with-racing-santander-over-thiago-pitarch-loan-move-report/','Real Madrid in talks with Racing Santander over Thiago Pitarch loan move - report','2026-12-27T10:15:47');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/yan-diomande-tuvo-ser-evacuado-concierto-con-mas-60000-espectadores-por-su-seguridad_348627_102.html','Yan Diomande tuvo que ser evacuado de un concierto con más de 60.000 espectadores por su seguridad','2026-12-27T10:20:54');
 COMMIT;
