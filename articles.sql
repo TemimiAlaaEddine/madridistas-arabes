@@ -660,7 +660,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',3,34461,282);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','haiku',1,11701,587);
 INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',8,138651,15647);
-INSERT INTO "appels_claude" VALUES('2026-12-27T14','haiku',1,11670,312);
+INSERT INTO "appels_claude" VALUES('2026-12-27T14','haiku',2,23270,825);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -770,7 +770,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',34,68,322912,131606,8630,6.45151200000000146e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',18,36,185892,234285,68449,1.64029119999999983e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',13,52,111201,41400,6526,0.01266021);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',14,56,120029,44168,7039,0.01355899);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',9,18,16372,45607,643,1.90531199999999983e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24772,6 +24772,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-27T11:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T12:31:01');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T13:15:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T14:02:08');
+INSERT INTO "heures_opinions" VALUES('2026-12-27T14:45:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -63151,7 +63152,7 @@ INSERT INTO "posts" VALUES(2165,'🗞️ مقال مترجم | كارلوس إي
 
 وقال اللاعب لتلفزيون ريال مدريد معلنًا طموحه: «في 2027 سنقاتل على الألقاب، وقبل كل شيء بصحة وافرة».
 
-اندمج سريعًا، ورغم شكوك بداية الموسم انتهى إلى تقديم أفضل نسخة منه. في الـ28 يعيش قمة نضجه، وعقده حتى 2032 يجعله من أكثر لاعبي النادي تحصينًا.',NULL,'a_envoyer','2026-12-27T14:02:07',NULL,NULL);
+اندمج سريعًا، ورغم شكوك بداية الموسم انتهى إلى تقديم أفضل نسخة منه. في الـ28 يعيش قمة نضجه، وعقده حتى 2032 يجعله من أكثر لاعبي النادي تحصينًا.',NULL,'file','2026-12-27T14:02:07','13020944','2026-12-27T14:45:56');
 INSERT INTO "posts" VALUES(2166,'🗞️ مقال مترجم | دييغو مينغوال - ديفينسا سنترال | لا لاعب وسط يكسب التحامات في الأبطال مثل كامافينغا
 
 4.03 التحامات ناجحة كل 90 دقيقة، بعد فترة كان مستواه فيها متواضعًا جدًا.
@@ -65032,6 +65033,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T14:05:47',0.03,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:10:35',0.03,1798387200,0.09,1798898400,0.0165076);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:25:41',0.03,1798387200,0.09,1798898400,1.76255999999999982e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T14:25:55',0.04,1798387200,0.09,1798898400,0.0634982);
+INSERT INTO "quota_claude" VALUES('2026-12-27T14:45:51',0.04,1798387200,0.09,1798898400,8.98780000000000064e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
