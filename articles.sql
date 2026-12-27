@@ -656,6 +656,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T10','haiku',2,23420,1410);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',7,110007,10541);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','haiku',2,23412,845);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',5,88786,6708);
+INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -765,7 +766,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',27,54,248180,108010,7302,5.29986000000000068e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',15,30,157110,187702,53835,1.304929);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',10,40,84605,32927,5243,0.01005695);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',11,44,93488,35750,5627,0.01090278);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',7,14,12966,35754,549,1.4983059999999998e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -24717,6 +24718,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-27T09:30:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T10:15:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T11:01:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T11:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-27T12:31:01');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -62991,7 +62993,7 @@ INSERT INTO "posts" VALUES(2159,'🗞️ مقال مترجم | نانو أنطو
 
 ولو كان الخيار لرودريغو للعب على اليسار، لكنه يدرك استحالة المنافسة هناك حاليًا مع وجود فينيسيوس وديوماندي، خاصة أنه لا يملك نسق المباريات الذي يملكانه.
 
-البرتغالي لا يريد الاستغناء عن أحد، لكنه لن يهدي الدقائق لأي لاعب، فهو شديد المطالب مع الجميع. والمرجح أن يتعامل مع رودريغو كما فعل مع ميليتاو، بمنحه الدقائق تدريجيًا.',NULL,'a_envoyer','2026-12-27T11:01:43',NULL,NULL);
+البرتغالي لا يريد الاستغناء عن أحد، لكنه لن يهدي الدقائق لأي لاعب، فهو شديد المطالب مع الجميع. والمرجح أن يتعامل مع رودريغو كما فعل مع ميليتاو، بمنحه الدقائق تدريجيًا.',NULL,'file','2026-12-27T11:01:43','13017654','2026-12-27T12:31:10');
 INSERT INTO "posts" VALUES(2160,'🗞️ مقال مترجم | لا غالرنا | هل ارتدت حملة إعلام برشلونة على أصحابها؟
 
 غلاف «موندو ديبورتيفو» عن إنقاذ ريال مدريد لرئيس سابق للحكام يفجّر ردًا لاذعًا.
@@ -64872,6 +64874,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T12:01:21',0.01,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:05:48',0.02,1798387200,0.09,1798898400,0.0144676);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:11:10',0.02,1798387200,0.09,1798898400,0.0158036);
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:11:25',0.02,1798387200,0.09,1798898400,0.0617402);
+INSERT INTO "quota_claude" VALUES('2026-12-27T12:31:05',0.02,1798387200,0.09,1798898400,0.00084583);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
