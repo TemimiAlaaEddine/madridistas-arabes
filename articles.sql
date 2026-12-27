@@ -653,7 +653,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T09','sonnet',5,53572,1244);
 INSERT INTO "appels_claude" VALUES('2026-12-27T09','haiku',1,11762,535);
 INSERT INTO "appels_claude" VALUES('2026-12-27T10','sonnet',6,98253,3367);
 INSERT INTO "appels_claude" VALUES('2026-12-27T10','haiku',2,23420,1410);
-INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',3,46681,7715);
+INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',4,60526,7894);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','haiku',1,11644,432);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -762,7 +762,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',21,42,184124,89534,5806,4.34692400000000089e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',22,44,194800,92701,5985,4.50222000000000066e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',12,24,114924,160326,45797,1.1108144);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',9,36,75693,30075,4830,0.00919053);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',7,14,12966,35754,549,1.4983059999999998e-01);
@@ -24037,6 +24037,8 @@ INSERT INTO "decisions" VALUES(3305,'2026-12-27T10:20:51','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3306,'2026-12-27T10:25:36','WEEK_MODE','https://www.footmercato.net/a3704548441966726497-le-real-madrid-va-enfin-boucler-larrivee-de-jj-gabriel','Foot Mercato','Le Real Madrid va enfin boucler l’arrivée de JJ Gabriel','info',1,2,2,1,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3307,'2026-12-27T11:01:00','WEEK_MODE','https://www.lagalerna.com/el-boomerang-corrupto/','La Galerna','El boomerang corrupto del culerío mediático','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'affaire negreira','11101',0,0,NULL);
 INSERT INTO "decisions" VALUES(3308,'2026-12-27T11:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/marc-cucurella-recupera-56-balones-por-partido-supera-97-laterales-liga_348622_102.html','Defensa Central','Marc Cucurella recupera 5,6 balones por partido y supera al 97% de los laterales de la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de cucurella','11111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3309,'2026-12-27T11:10:39','WEEK_MODE','https://www.managingmadrid.com/117079/asencio-quotes-real-madrid-2026-quotes-news','Managing Madrid','Asencio: “Endrick? If Mourinho wants you to stay, I’d listen”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3310,'2026-12-27T11:10:39','WEEK_MODE','https://trivela.com.br/europa/brasileiros-dar-volta-cima-europa-2027/','Trivela','Vinícius Junior, Endrick e mais: 11 brasileiros para dar a volta por cima na Europa em 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -62978,8 +62980,6 @@ INSERT INTO "posts" VALUES(2160,'🗞️ مقال مترجم | لا غالرنا
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-27T11:01:43',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T11:03:11',0.04,1797172800,0.11,1797688800,0.217647);
-INSERT INTO "quota_claude" VALUES('2026-12-13T11:05:49',0.06,1797172800,0.11,1797688800,0.0364356);
 INSERT INTO "quota_claude" VALUES('2026-12-13T11:10:41',0.06,1797172800,0.11,1797688800,0.0376776);
 INSERT INTO "quota_claude" VALUES('2026-12-13T11:11:10',0.06,1797172800,0.11,1797688800,0.079569);
 INSERT INTO "quota_claude" VALUES('2026-12-13T11:35:44',0.07,1797172800,0.11,1797688800,0.0363796);
@@ -64810,6 +64810,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T11:00:56',0.0,1798387200,0.09,1798
 INSERT INTO "quota_claude" VALUES('2026-12-27T11:01:00',0.0,1798387200,0.09,1798898400,0.0305798);
 INSERT INTO "quota_claude" VALUES('2026-12-27T11:01:43',0.0,1798387200,0.09,1798898400,0.1187202);
 INSERT INTO "quota_claude" VALUES('2026-12-27T11:01:47',0.01,1798387200,0.09,1798898400,0.0008629);
+INSERT INTO "quota_claude" VALUES('2026-12-27T11:10:39',0.01,1798387200,0.09,1798898400,1.5529600000000001e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70511,4 +70512,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/yan-di
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3704548441966726497-le-real-madrid-va-enfin-boucler-larrivee-de-jj-gabriel','Le Real Madrid va enfin boucler l’arrivée de JJ Gabriel','2026-12-27T10:25:49');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-boomerang-corrupto/','El boomerang corrupto del culerío mediático','2026-12-27T11:01:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/marc-cucurella-recupera-56-balones-por-partido-supera-97-laterales-liga_348622_102.html','Marc Cucurella recupera 5,6 balones por partido y supera al 97% de los laterales de la Liga','2026-12-27T11:01:00');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117079/asencio-quotes-real-madrid-2026-quotes-news','Asencio: “Endrick? If Mourinho wants you to stay, I’d listen”','2026-12-27T11:10:39');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/brasileiros-dar-volta-cima-europa-2027/','Vinícius Junior, Endrick e mais: 11 brasileiros para dar a volta por cima na Europa em 2027','2026-12-27T11:10:39');
 COMMIT;
