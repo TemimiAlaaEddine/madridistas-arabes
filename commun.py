@@ -152,14 +152,17 @@ def normaliser_titre(t):
     return re.sub(r"[^\w\s]", "", t.lower()).strip()
 
 
-def ouvrir(url, timeout=30):
+def ouvrir(url, timeout=30, origine=""):
     """Réponse HTTP d'une page lue avec un User-Agent de navigateur (à utiliser dans un « with »). marca.com : avec le compte
     de l'utilisateur (secret MARCA_COOKIE, « REGMARCA=… » suffit), les chroniques réservées aux inscrits sont lues en entier
-    (choix du 9 déc. : Relaño coupé après 2 paragraphes, noté sur son début)."""
+    (choix du 9 déc. : Relaño coupé après 2 paragraphes, noté sur son début). `origine` : page d'où vient la demande, envoyée
+    en Referer, réduite à son site (un lien avec des accents ferait échouer la requête)."""
     morceaux = urllib.parse.urlsplit(url)
     if morceaux.scheme not in ("http", "https"):  # un lien de flux « file:// » lirait un fichier de la machine
         raise urllib.error.URLError(f"adresse refusée : {url[:60]}")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    if origine:
+        req.add_header("Referer", urllib.parse.urljoin(origine, "/"))
     hote = morceaux.hostname or ""
     if os.environ.get("MARCA_COOKIE") and morceaux.scheme == "https" and (hote == "marca.com" or hote.endswith(".marca.com")):
         # non redirigé : le cookie ne suit pas une redirection vers un autre site (les articles Marca ne redirigent pas, 20 déc.)

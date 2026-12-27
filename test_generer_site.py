@@ -17,7 +17,7 @@ _t.CONFIG["typefully_reserve"] = 0  # pas de lecture du quota Typefully dans les
 _t.opinions_retenues = lambda utc=None: False  # retenue de nuit et du soir de match (3 déc.) : testée à part, pas selon l'heure du test
 _t.CONFIG["buffer_categories"] = []  # jamais de vraie publication par Buffer dans les tests (vraie clé dans secrets.json)
 
-_t.photo_convient = lambda t, url: True  # pas de vrai appel à Claude (testé dans test_selection)
+PHOTO_CONVIENT, _t.photo_convient = _t.photo_convient, lambda t, url: True  # pas de vrai appel à Claude (testé dans test_selection)
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -797,7 +797,7 @@ with tempfile.TemporaryDirectory() as tmp:
     appels = []
     con.execute("UPDATE articles SET image = 'https://as.com/une.jpg' WHERE lien = 'https://as.com/2'")
     t.typefully_image = lambda nom, contenu: nom
-    t.telecharger_image = lambda url, i: (f"article-{i}.jpg", b"jpg")
+    t.telecharger_image = lambda url, i, lien="": (f"article-{i}.jpg", b"jpg")
     t.typefully_api = lambda chemin, corps=None: appels.append((chemin, corps)) or {"id": 77}
     t.reglage = lambda cle: "cle" if cle == "typefully_api_key" else None
     t.CONFIG["typefully_social_set"] = 1
@@ -820,7 +820,7 @@ with tempfile.TemporaryDirectory() as tmp:
     con.execute("UPDATE posts SET typefully = '77', statut = NULL, date = strftime('%Y-%m-%dT%H:%M:%S', 'now') WHERE article_id = 2")
     # photo de l'article refusée (pas une image, trop lourde, 403) : la couverture à la place
     con.execute("UPDATE posts SET typefully = NULL WHERE article_id = 2")
-    def refuse(url, i):
+    def refuse(url, i, lien=""):
         raise ValueError("pas une image")
     t.telecharger_image, appels[:] = refuse, []
     faites = []  # article avec image : pas de couverture d'avance, elle est faite à la demande
@@ -1279,6 +1279,20 @@ _nom, _octets = TELECHARGER("https://www.cope.es/x.png", 1)
 t.urllib.request.urlopen = _vrai_open
 assert _nom == "article-1.jpg" and len(_octets) <= 5_000_000 and _octets[:2] == b"\xff\xd8"
 print("OK image recompressée")
+# Tribuna refuse ses photos sans son site en origine (403, 27 déc.) : l'article est annoncé jusqu'à la requête, réduit à son site
+_reqs = []
+_vrais_ref = t.urllib.request.urlopen, t.telecharger_image, t.typefully_image, t.appeler_claude
+t.urllib.request.urlopen = lambda req, **k: _reqs.append(req.get_header("Referer")) or _Rep(_tampon.getvalue())
+t.telecharger_image, t.typefully_image, t.appeler_claude = TELECHARGER, (lambda nom, contenu: nom), (lambda *a, **k: '{"convient": true}')
+_tribuna = {"article_id": 1, "lien": "https://tribuna.com/es/news/أ/", "image": "https://pictures.tribuna.com/image/b4", "journal": "Tribuna",
+            "auteur": "", "titre": "ت", "titre_original": "T", "texte": "ن"}
+try:
+    assert t.medias_thread(_tribuna, {}, None) == ["article-1-0.jpg"] and PHOTO_CONVIENT(_tribuna, _tribuna["image"])
+    TELECHARGER(_tribuna["image"], 1)
+finally:
+    t.urllib.request.urlopen, t.telecharger_image, t.typefully_image, t.appeler_claude = _vrais_ref
+assert _reqs == ["https://tribuna.com/", "https://tribuna.com/", None], _reqs
+print("OK origine des photos")
 # une de journal pas encore sortie (404) : pas une panne ; autre erreur : comptée
 import urllib.error
 vrai = (t.telecharger_image, t.reglage, t.lire_page)
@@ -1956,7 +1970,7 @@ with tempfile.TemporaryDirectory() as _tmp:
                 _match.bright_data = _vrai_bd
             # image : la photo choisie si elle existe, sinon rien, jamais la couverture générée
             _vrais_img = (t.telecharger_image, t.typefully_image)
-            t.telecharger_image, t.typefully_image = (lambda u, i: ("a.jpg", b"")), (lambda n, b: "media-" + n)
+            t.telecharger_image, t.typefully_image = (lambda u, i, lien="": ("a.jpg", b"")), (lambda n, b: "media-" + n)
             try:
                 _ligne = {"article_id": 7, "galerie": "[]", "lien": f"{_as_url}?joueur#b"}
                 assert t.medias_thread({**_ligne, "image": ""}, {7: "couv.png"}, Path(_tmp)) == [], "ni photo ni couverture"

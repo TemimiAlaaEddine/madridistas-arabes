@@ -430,7 +430,7 @@ try:
         con.execute("INSERT INTO posts (article_id, tweet, statut, date) VALUES (?, ?, 'a_envoyer', '2026-12-08T18:00:00')", (i, tw))
     envois = []
     vrais_t = (t.typefully_api, t.reglage, t.images_thread, t.telecharger_image, t.typefully_image)
-    t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i: ("a.jpg", b"")), (lambda n, b: "m")
+    t.images_thread, t.telecharger_image, t.typefully_image = (lambda a: ["u"]), (lambda u, i, lien="": ("a.jpg", b"")), (lambda n, b: "m")
     t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 1})[1]
     t.reglage = lambda cle: "k"
     t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1

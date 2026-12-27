@@ -218,7 +218,7 @@ _con.execute("CREATE TABLE articles (id INTEGER, image TEXT)")
 _con.executemany("INSERT INTO articles VALUES (?, NULL)", [(1,), (2,), (3,)])
 _vrais_ph = commun.lire_page_secours, _th.telecharger_image
 _lues, _bonne = [], "https://img.as/b.png?a=1&width=1472"
-def _telecharge(url, i):
+def _telecharge(url, i, lien=""):
     if url != _bonne:
         raise ValueError("image inutilisable")
     return "a.png", b""
@@ -417,7 +417,7 @@ from io import BytesIO as _BytesIO
 from PIL import Image as _Image
 _tampon = _BytesIO()
 _Image.new("RGB", (900, 600)).save(_tampon, "PNG")
-_thi.telecharger_image = lambda url, i: ("a.png", _tampon.getvalue())
+_thi.telecharger_image = lambda url, i, lien="": ("a.png", _tampon.getvalue())
 for _rep, _attendu in (('```json {"montre": "logo", "convient": false}```', False), ('{"convient": true}', True), ("désolé", True)):
     _thi.appeler_claude = lambda p, *a, **k: _rep
     assert _thi.photo_convient(_a, "https://g/a.png") is _attendu

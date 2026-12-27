@@ -936,10 +936,10 @@ def quota_typefully_bas():
 TYPES_IMAGE = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
 
 
-def telecharger_image(url, article_id):
+def telecharger_image(url, article_id, lien=""):
     """Image principale de l'article source -> (nom de fichier, octets) ; ValueError si ce n'est pas une image de 5 Mo au plus
-    (limite de X)."""
-    with ouvrir(url) as r:
+    (limite de X). `lien` : l'article, sans lequel Tribuna refuse ses photos (403, 27 déc.)."""
+    with ouvrir(url, origine=lien) as r:
         ext = TYPES_IMAGE.get(r.headers.get_content_type())
         contenu = r.read(30_000_001)
     if ext and 5_000_000 < len(contenu) <= 30_000_000:  # ex. PNG de 8 Mo chez COPE : recompressé en JPEG
@@ -984,7 +984,7 @@ def photo_convient(t, url):
     from PIL import Image
     fichier = BASE / f"photo-{t['article_id']}.jpg"
     try:
-        with Image.open(io.BytesIO(telecharger_image(url, t["article_id"])[1])) as im:
+        with Image.open(io.BytesIO(telecharger_image(url, t["article_id"], t["lien"])[1])) as im:
             im = im.convert("RGB")
             im.thumbnail((512, 512))
             im.save(fichier, "JPEG")
@@ -1191,15 +1191,16 @@ def medias_thread(t, couvertures, dossier_couv):
     """Identifiants Typefully des photos de l'article source (à remplacer dans Typefully avant la publication), sinon de sa
     couverture. Une photo refusée est passée ; les autres erreurs remontent à l'envoi du thread."""
     medias = []
+    lien = (t["lien"] if "lien" in t.keys() else "") or ""
     for i, url in enumerate(images_thread(t)):
         try:
-            medias.append(typefully_image(*telecharger_image(url, f"{t['article_id']}-{i}")))
+            medias.append(typefully_image(*telecharger_image(url, f"{t['article_id']}-{i}", lien)))
         except (OSError, ValueError) as err:
             print(f"  ! Typefully : image de l'article refusée ({err})")
     medias = [m for m in medias if m]
     if ((t["tweet"] if "tweet" in t.keys() else "") or "").startswith(LEGER):  # jamais la couverture (22 déc.)
         return medias
-    if "?joueur#" in ((t["lien"] if "lien" in t.keys() else "") or ""):  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
+    if "?joueur#" in lien:  # interview tirée d'un direct : sa photo, sinon rien, jamais la couverture (3 déc.)
         return medias
     if est_compo((t["tweet"] if "tweet" in t.keys() else "") or ""):  # composition probable : son image, sinon le onze en texte seul (12 déc.)
         return medias
@@ -1226,7 +1227,7 @@ def photo_trouvee(con, t):
         try:
             if relire:
                 a["image"] = meta_article(t["lien"], lire_page_secours(t["lien"], si_quota=True))["media_content"][0]["url"]
-            telecharger_image(images_thread(a)[0], t["article_id"])
+            telecharger_image(images_thread(a)[0], t["article_id"], t["lien"])
         except Exception as err:  # noqa: BLE001 - pas d'image, image inutilisable ou page illisible
             print(f"  ! photo de l'article {t['article_id']} introuvable ({err})")
             continue
