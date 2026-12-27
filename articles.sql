@@ -661,7 +661,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',3,34461,282);
 INSERT INTO "appels_claude" VALUES('2026-12-27T13','haiku',1,11701,587);
 INSERT INTO "appels_claude" VALUES('2026-12-27T14','sonnet',10,175900,16385);
 INSERT INTO "appels_claude" VALUES('2026-12-27T14','haiku',2,23270,825);
-INSERT INTO "appels_claude" VALUES('2026-12-27T15','sonnet',7,95592,3146);
+INSERT INTO "appels_claude" VALUES('2026-12-27T15','sonnet',9,132548,3616);
 INSERT INTO "appels_claude" VALUES('2026-12-27T15','haiku',1,11638,721);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -770,8 +770,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',39,78,376292,149877,9794,7.35233200000000142e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',20,40,214016,252506,71075,1.74225559999999979e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',40,80,386968,153555,10071,7.5378680000000009e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',21,42,228078,261042,71268,1.77973979999999976e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',15,60,128876,46955,7760,0.01456576);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',11,22,21868,54938,737,2.29352799999999967e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24133,6 +24133,7 @@ INSERT INTO "decisions" VALUES(3329,'2026-12-27T15:00:58','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3330,'2026-12-27T15:20:37','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/al-igual-que-2025-federico-valverde-fue-uno-los-tres-futbolistas-que-mas-valor-mercado-perdieron-2026-n6068382','El Observador','Al igual que en 2025, Federico Valverde fue uno de los tres futbolistas que más valor de mercado perdieron en 2026','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3331,'2026-12-27T15:25:58','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/27/madrid-vinicius-renovacion-consecuencias.html','Marca','El Madrid y Vinicius, renovación con consecuencias','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 9/10','garde',9,'avenir de vinicius','22122',0,0,NULL);
 INSERT INTO "decisions" VALUES(3332,'2026-12-27T15:50:41','WEEK_MODE','https://defensacentral.com/baloncesto/nick-smith-llega-clasico-como-mejor-anotador-real-madrid-en-diciembre-baja-campazzo_348640_102.html','Defensa Central','Nick Smith llega al Clásico como mejor anotador del Real Madrid en diciembre tras la baja de Campazzo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3333,'2026-12-27T15:55:46','WEEK_MODE','https://as.com/futbol/videos/los-dos-galacticos-que-quiere-el-madridismo-para-2027-f202612-v/','AS','Los dos galácticos que quiere el madridismo para 2027','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : texte vide de contenu : aucun nom de joueur ni détail sur les souhaits des supporters','garde',3,NULL,NULL,0,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63220,9 +63221,6 @@ INSERT INTO "posts" VALUES(2169,'📊 رقم | ترانسفير ماركت ال�
 
 #فالفيردي #ريال_مدريد',NULL,'regroupé','2026-12-27T15:20:52','regroupé','2026-12-27T15:20:53');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T15:50:42',0.03,1797192000,0.12,1797688800,4.31355999999999961e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-13T15:51:07',0.03,1797192000,0.12,1797688800,0.071241);
-INSERT INTO "quota_claude" VALUES('2026-12-13T15:51:09',0.04,1797192000,0.12,1797688800,0.0125598);
 INSERT INTO "quota_claude" VALUES('2026-12-13T16:01:11',0.04,1797192000,0.12,1797688800,3.99435999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-13T16:11:00',0.04,1797192000,0.12,1797688800,0.0397976);
 INSERT INTO "quota_claude" VALUES('2026-12-13T16:11:05',0.04,1797192000,0.12,1797688800,0.045469);
@@ -65072,6 +65070,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T15:25:56',0.04,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T15:25:58',0.04,1798387200,0.09,1798898400,0.0205648);
 INSERT INTO "quota_claude" VALUES('2026-12-27T15:26:03',0.05,1798387200,0.09,1798898400,1.00677000000000014e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-27T15:50:41',0.05,1798387200,0.09,1798898400,0.0162576);
+INSERT INTO "quota_claude" VALUES('2026-12-27T15:55:46',0.05,1798387200,0.09,1798898400,0.0185536);
+INSERT INTO "quota_claude" VALUES('2026-12-27T15:55:50',0.05,1798387200,0.09,1798898400,0.0374842);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70799,4 +70799,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/pros-contras-fic
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/al-igual-que-2025-federico-valverde-fue-uno-los-tres-futbolistas-que-mas-valor-mercado-perdieron-2026-n6068382','Al igual que en 2025, Federico Valverde fue uno de los tres futbolistas que más valor de mercado perdieron en 2026','2026-12-27T15:20:52');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/27/madrid-vinicius-renovacion-consecuencias.html','El Madrid y Vinicius, renovación con consecuencias','2026-12-27T15:25:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nick-smith-llega-clasico-como-mejor-anotador-real-madrid-en-diciembre-baja-campazzo_348640_102.html','Nick Smith llega al Clásico como mejor anotador del Real Madrid en diciembre tras la baja de Campazzo','2026-12-27T15:50:41');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/los-dos-galacticos-que-quiere-el-madridismo-para-2027-f202612-v/','Los dos galácticos que quiere el madridismo para 2027','2026-12-27T15:55:50');
 COMMIT;
