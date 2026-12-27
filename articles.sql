@@ -657,7 +657,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T11','sonnet',7,110007,10541);
 INSERT INTO "appels_claude" VALUES('2026-12-27T11','haiku',2,23412,845);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','sonnet',6,102650,6815);
 INSERT INTO "appels_claude" VALUES('2026-12-27T12','haiku',1,11710,384);
-INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',2,20551,205);
+INSERT INTO "appels_claude" VALUES('2026-12-27T13','sonnet',3,34461,282);
+INSERT INTO "appels_claude" VALUES('2026-12-27T13','haiku',1,11701,587);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -765,9 +766,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',29,58,269532,114430,7567,5.60459200000000157e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',30,60,280208,117662,7644,5.75228800000000206e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',15,30,157110,187702,53835,1.304929);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',11,44,93488,35750,5627,0.01090278);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',12,48,102338,38597,6214,0.01185458);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',8,16,13624,41733,596,1.7428639999999998e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20525,7 +20526,7 @@ INSERT INTO "articles" VALUES(2160,'2026-12-27T11:00:45','debats','«لا غال
 
 ويرى الموقع أن إعلام برشلونة متوتر بسبب ملاحقة القضاء للنادي في قضية نيغريرا واحتمال عقوبة من الاتحاد الأوروبي، فيلجأ إلى روايات تاريخية يقول إن دراسات جادة فنّدتها. ويذهب إلى أن العبارة المنسوبة إلى بلازا، بأن برشلونة لن يفوز بشيء في عهده، لم يقلها قط، وأن كاماتشو هو من اختلقها انتقامًا من إبعاده عن التحكيم.
 
-ويضيف أن الصحيفة تخفي سبب ذلك الإبعاد، وهو بحسب روايته أن برشلونة اشترى كاماتشو. ويختصر موقفه بأن محاولات تشتيت الانتباه «ارتداد فاسد يعود على أصحابه».','','','La Galerna','es','https://www.lagalerna.com/el-boomerang-corrupto/','El boomerang corrupto del culerío mediático','resume','[]','','','','محاولات إعلام برشلونة لتشتيت الانتباه عن قضية نيغريرا ترتد على أصحابها','[]','{"fr": "La Galerna : la campagne des médias pro-Barça se retourne contre eux", "en": "La Galerna: the pro-Barça media campaign is backfiring"}','https://www.lagalerna.com/wp-content/uploads/2023/08/portanalisis-sabonis-domingo.jpg','[]');
+ويضيف أن الصحيفة تخفي سبب ذلك الإبعاد، وهو بحسب روايته أن برشلونة اشترى كاماتشو. ويختصر موقفه بأن محاولات تشتيت الانتباه «ارتداد فاسد يعود على أصحابه».','','','La Galerna','es','https://www.lagalerna.com/el-boomerang-corrupto/','El boomerang corrupto del culerío mediático','resume','[]','','','','محاولات إعلام برشلونة لتشتيت الانتباه عن قضية نيغريرا ترتد على أصحابها','[]','{"fr": "La Galerna : la campagne des médias pro-Barça se retourne contre eux", "en": "La Galerna: the pro-Barça media campaign is backfiring"}','','[]');
 INSERT INTO "articles" VALUES(2161,'2026-12-27T11:40:00','actus','قلبان بالأحمر والأسود.. إندريك يلمّح إلى ميلان','قصة على إنستغرام موجهة إلى زوجته حملت تفصيلًا لم يمرّ دون انتباه، في وقت ترفض فيه إدارة الملكي رحيله.','نشر إندريك قصة على إنستغرام موجهة إلى زوجته غابرييلي، أرفقها بقلبين باللونين الأحمر والأسود، في تلميح واضح إلى ميلان بحسب «فوت ميركاتو» الفرنسية. وجاءت القصة في 26 ديسمبر، مع اقتراب فتح سوق الانتقالات الشتوية.
 
 وتقول الصحيفة إن المهاجم البرازيلي يحلم بالانضمام إلى النادي الإيطالي، وإنه طلب الرحيل مؤخرًا بسبب قلة مشاركته. فقد اقتصر حضوره على 11 مباراة بمجموع 263 دقيقة، بينها مباراتان فقط أساسيًا تحت قيادة مورينيو، وسجل هدفًا واحدًا أمام روما.
@@ -24072,6 +24073,7 @@ INSERT INTO "decisions" VALUES(3317,'2026-12-27T12:11:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3318,'2026-12-27T12:55:41','WEEK_MODE','https://www.footmercato.net/a6584525184400430672-real-madrid-un-pret-a-letude-pour-thiago-pitarch','Foot Mercato','Real Madrid : un prêt à l’étude pour Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3319,'2026-12-27T13:00:56','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-va-por-mejor-zil-suma-mitad-sus-goles-asistencias-en-menos-mitad-partidos_348621_102.html','Defensa Central','Arda Güler va a por el mejor Özil: suma la mitad de sus goles y asistencias en menos de la mitad de partidos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de güler','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3320,'2026-12-27T13:00:56','WEEK_MODE','https://defensacentral.com/baloncesto/nadie-defiende-como-tavares-en-real-madrid-equipo-ha-encajado-26-puntos-menos-con-en-pista_348626_102.html','Defensa Central','Nadie defiende como Tavares en el Real Madrid: el equipo ha encajado 26 puntos menos con él en pista',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3321,'2026-12-27T13:15:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Yan-diomande-bouscule-didier-drogba-danseur-lors-de-mega-concerts-a-abidjan/1753374#at_medium=RSS_feeds','L''Equipe','Yan Diomande bousculé, Didier Drogba danseur lors de méga-concerts à Abidjan',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24724,6 +24726,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-27T10:15:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T11:01:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T11:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T12:31:01');
+INSERT INTO "heures_opinions" VALUES('2026-12-27T13:15:41');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -63018,7 +63021,7 @@ INSERT INTO "posts" VALUES(2160,'🗞️ مقال مترجم | لا غالرنا
 
 ويخلص الموقع من ذلك إلى أن محاولات رمي ريال مدريد بما يصم خصومه تعود إليهم، واصفًا إياها بأنها «ارتداد فاسد يعود على أصحابه»، وساخرًا من «عقدة نقص» عولجت بجرعة زائدة من الرشاوى.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-27T11:01:43',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-27T11:01:43','13019283','2026-12-27T13:15:52');
 INSERT INTO "posts" VALUES(2161,'🔄 ميركاتو | فوت ميركاتو الفرنسية | إندريك يلمّح إلى ميلان بقلبين أحمر وأسود
 
 المهاجم البرازيلي أضافهما إلى قصة على إنستغرام موجهة إلى زوجته غابرييلي.
@@ -63045,9 +63048,6 @@ INSERT INTO "posts" VALUES(2163,'🔄 ميركاتو | ماركا | روديغر
 
 #روديغر #ريال_مدريد',NULL,'regroupé','2026-12-27T12:11:25','regroupé','2026-12-27T12:11:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T13:01:25',0.08,1797172800,0.11,1797688800,0.0369236);
-INSERT INTO "quota_claude" VALUES('2026-12-13T13:02:17',0.08,1797172800,0.11,1797688800,0.1702458);
-INSERT INTO "quota_claude" VALUES('2026-12-13T13:10:52',0.1,1797172800,0.11,1797688800,0.0402296);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:45:49',0.1,1797172800,0.11,1797688800,0.0361976);
 INSERT INTO "quota_claude" VALUES('2026-12-13T13:55:36',0.1,1797172800,0.11,1797688800,0.0363136);
 INSERT INTO "quota_claude" VALUES('2026-12-13T14:01:21',0.1,1797172800,0.11,1797688800,3.89295999999999947e-02);
@@ -64884,6 +64884,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T12:31:05',0.02,1798387200,0.09,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T12:55:40',0.02,1798387200,0.09,1798898400,0.0148856);
 INSERT INTO "quota_claude" VALUES('2026-12-27T13:00:55',0.02,1798387200,0.09,1798898400,0.0155876);
 INSERT INTO "quota_claude" VALUES('2026-12-27T13:00:56',0.02,1798387200,0.09,1798898400,0.0244558);
+INSERT INTO "quota_claude" VALUES('2026-12-27T13:15:40',0.02,1798387200,0.09,1798898400,0.0147696);
+INSERT INTO "quota_claude" VALUES('2026-12-27T13:15:45',0.02,1798387200,0.09,1798898400,0.0009518);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70597,4 +70599,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/primera-division/2026/12/
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6584525184400430672-real-madrid-un-pret-a-letude-pour-thiago-pitarch','Real Madrid : un prêt à l’étude pour Thiago Pitarch','2026-12-27T12:55:41');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-va-por-mejor-zil-suma-mitad-sus-goles-asistencias-en-menos-mitad-partidos_348621_102.html','Arda Güler va a por el mejor Özil: suma la mitad de sus goles y asistencias en menos de la mitad de partidos','2026-12-27T13:00:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/nadie-defiende-como-tavares-en-real-madrid-equipo-ha-encajado-26-puntos-menos-con-en-pista_348626_102.html','Nadie defiende como Tavares en el Real Madrid: el equipo ha encajado 26 puntos menos con él en pista','2026-12-27T13:00:56');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Yan-diomande-bouscule-didier-drogba-danseur-lors-de-mega-concerts-a-abidjan/1753374#at_medium=RSS_feeds','Yan Diomande bousculé, Didier Drogba danseur lors de méga-concerts à Abidjan','2026-12-27T13:15:40');
 COMMIT;
