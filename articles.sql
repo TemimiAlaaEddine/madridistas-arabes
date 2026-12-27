@@ -649,7 +649,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T06','sonnet',6,73896,2413);
 INSERT INTO "appels_claude" VALUES('2026-12-27T07','sonnet',5,66126,1694);
 INSERT INTO "appels_claude" VALUES('2026-12-27T08','sonnet',5,95910,21940);
 INSERT INTO "appels_claude" VALUES('2026-12-27T08','haiku',3,35330,1439);
-INSERT INTO "appels_claude" VALUES('2026-12-27T09','sonnet',4,40164,979);
+INSERT INTO "appels_claude" VALUES('2026-12-27T09','sonnet',5,53572,1244);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -757,7 +757,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',15,30,120068,72942,4155,3.45384800000000047e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',16,32,130744,75672,4420,0.3600264);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',9,18,86142,119492,36192,0.8485382);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',5,20,40168,18790,2453,0.00538818);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',6,12,12308,28354,458,1.1925079999999999e-01);
@@ -24002,6 +24002,7 @@ INSERT INTO "decisions" VALUES(3297,'2026-12-27T09:01:17','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3298,'2026-12-27T09:01:17','WEEK_MODE','https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-mourinho-necesita-valverde-lateral-liberar-arda-guler_348616_102.html','Defensa Central','Los expertos en fútbol coinciden: Mourinho necesita a Valverde de lateral para liberar a Arda Güler','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de güler','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3299,'2026-12-27T09:01:17','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','Defensa Central','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3300,'2026-12-27T09:20:53','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/tchouameni-intercepta-doble-mac-allister-recupera-mas-balones-es-mas-preciso-en-pase_348613_102.html','Defensa Central','Tchouameni intercepta el doble que Mac Allister, recupera más balones y es más preciso en el pase','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'recrutement au milieu','22112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3301,'2026-12-27T09:25:38','WEEK_MODE','https://www.defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','Defensa Central','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64700,6 +64701,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T09:01:15',0.03,1798369200,0.08,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:01:17',0.03,1798369200,0.08,1798898400,0.0268558);
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:20:52',0.03,1798369200,0.08,1798898400,0.0131376);
 INSERT INTO "quota_claude" VALUES('2026-12-27T09:20:53',0.03,1798369200,0.08,1798898400,0.0142088);
+INSERT INTO "quota_claude" VALUES('2026-12-27T09:25:38',0.03,1798369200,0.08,1798898400,0.0146416);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70393,4 +70395,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ni-diomande-ni-a
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/expertos-en-futbol-coinciden-mourinho-necesita-valverde-lateral-liberar-arda-guler_348616_102.html','Los expertos en fútbol coinciden: Mourinho necesita a Valverde de lateral para liberar a Arda Güler','2026-12-27T09:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"','2026-12-27T09:01:17');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/tchouameni-intercepta-doble-mac-allister-recupera-mas-balones-es-mas-preciso-en-pase_348613_102.html','Tchouameni intercepta el doble que Mac Allister, recupera más balones y es más preciso en el pase','2026-12-27T09:20:53');
+INSERT INTO "vus" VALUES('https://www.defensacentral.com/real-madrid-noticias/madrid-esta-conversando-sobre-cesion-thiago-pitarch-racing-santander-falta-visto-bueno-mourinho_348614_102.html','El Madrid está conversando sobre la cesión de Thiago Pitarch al Racing de Santander: "Falta el visto bueno de Mourinho"','2026-12-27T09:25:38');
 COMMIT;
