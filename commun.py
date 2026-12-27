@@ -307,7 +307,7 @@ CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom i
 
 def flux_journalistes():
     """Une recherche Bing News par journaliste de config.json : l'inscrire dans la liste suffit à le suivre, où qu'il s'exprime
-    (Moretto chez DAZN, sans flux, 26 déc.). Seuls les titres qui le nomment entrent (garde) ; les flux directs passent avant.
+    (Moretto chez DAZN, sans flux, 26 déc.). Seuls les articles qui nomment un journaliste de la liste entrent (garde) ; les flux directs passent avant.
     Un cinquième de la liste par tranche de 5 min, un passage : dix recherches à la fois revenaient en partie vides."""
     tour = int(time.time() // 300) % 5
     return [{"nom": f"Recherche - {nom}", "recherche": True, "exclure_titre": ".", "url": "https://www.bing.com/news/search?" + urllib.parse.urlencode(
@@ -362,8 +362,11 @@ def lire_flux(flux):
 def garde(flux, titre, resume, lien, mots):
     """Article qui parle du Real : rubriques voulues d'un site (filtre_lien), tout pour un site consacré au Real
     (que_le_real), sinon un mot-clé dans le titre ou le chapeau ; jamais un titre visé par "exclure_titre" (expression
-    régulière du flux), sauf s'il nomme un journaliste fiable : ce qu'il révèle n'est pas un propos de plateau. Sert à la collecte et à la revue des sources."""
-    if flux.get("exclure_titre") and re.search(flux["exclure_titre"], titre, re.I) and not CITE_JOURNALISTE.search(titre):
+    régulière du flux), sauf s'il nomme un journaliste fiable : ce qu'il révèle n'est pas un propos de plateau. Dans la recherche
+    par journaliste, son nom complet dans le chapeau suffit (« Según informa Mario Cortegana », prêt de Pitarch raté le 26 déc.).
+    Sert à la collecte et à la revue des sources."""
+    cite = CITE_JOURNALISTE.search(titre) or flux.get("recherche") and any(nom in resume for nom in JOURNALISTES)
+    if flux.get("exclure_titre") and re.search(flux["exclure_titre"], titre, re.I) and not cite:
         return False
     if flux.get("filtre_lien"):  # site du club : tout parle du Real, on ne garde que les rubriques voulues
         return any(f in lien for f in flux["filtre_lien"])

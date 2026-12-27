@@ -163,6 +163,9 @@ assert commun.garde(_radio, "Matteo Moretto: Olise", "Real Madrid", "", ["real m
 _dc = next(f for f in commun.CONFIG["flux"] if f["nom"] == "Defensa Central")
 assert commun.garde(_dc, "Di Marzio, periodista italiano, anuncia una reunión", "Real Madrid", "", ["real madrid"])
 assert not commun.garde(_dc, "Fulano, periodista: \"Vinicius debe salir\"", "Real Madrid", "", ["real madrid"])
+_rech, _pit = commun.flux_journalistes()[0], ("El Racing negocia la cesión de Pitarch", "El Real Madrid negocia. Según informa Mario Cortegana", "", ["real madrid"])
+assert commun.garde(_rech, *_pit) and not commun.garde(_radio, *_pit), "nommé dans le chapeau : la recherche seulement"
+assert not commun.garde(_rech, "James vuelve", "James Rodríguez, ex del Real Madrid", "", ["real madrid"]), "nom complet exigé"
 assert s.rang({"etape": 0}) == 0 and s.rang({"etape": "negociacion"}) == s.rang({"etape": 9}) == s.rang({}) == 4
 # collecte par journaliste : recherche Bing News à tour de rôle, canal Telegram de Romano, auteur du flux dit au tri
 from types import SimpleNamespace
