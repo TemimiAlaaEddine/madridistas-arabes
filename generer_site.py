@@ -218,7 +218,7 @@ Chaque article de la liste porte une ligne « Type » (opinion, info ou conferen
 
 8. "chiffres" : seulement si l'article repose sur des chiffres marquants (statistiques, montants, records), jusqu'à 3 objets {{"valeur": "100", "libelle": "هدف بقميص ريال مدريد"}} : valeur courte (ex. "61,3%", "180 م€"), libellé arabe de 2 à 6 mots, tirés du texte. Sinon [].
 
-9. "titres_fb" : pour un groupe Facebook de supporters à Montréal, ton titre arabe traduit en une phrase courte et naturelle, en français ("fr") et en anglais ("en"), noms propres dans leur graphie latine usuelle. Sauf pour les sections tactique et debats, ajoute "resume_fr" et "resume_en" : ce que dit l'article en 2 ou 3 phrases fidèles, en français et en anglais (qui, quoi, la suite attendue ; pour une chronique, l'avis attribué à son auteur), rien qui ne soit dans l'article, 400 caractères au plus : au Canada, Facebook bloque le lien de la source, le post doit se suffire à lui-même. Pour une conférence de presse complète (page du site officiel du Real Madrid, ou conférence tirée d'un direct : « en rueda de prensa » du direct du match de Marca, direct écrit de la conférence d'AS), ajoute les clés "conf_fr" et "conf_en" : la conférence pour la Page Facebook, en français et en anglais, ses 5 à 8 déclarations principales dans l'ordre, une par ligne commençant par « ▪️ », chacune avec le thème en quelques mots puis la déclaration entre guillemets, fidèle au texte, 1 500 caractères au plus.
+9. "titres_fb" : pour un groupe Facebook de supporters à Montréal, ton titre arabe traduit en une phrase courte et naturelle, en français ("fr") et en anglais ("en"), noms propres dans leur graphie latine usuelle. Sauf pour les sections tactique et debats, ajoute "resume_fr" et "resume_en" : ce que dit l'article en 2 ou 3 phrases fidèles, en français et en anglais (qui, quoi, la suite attendue ; pour une chronique, l'avis attribué à son auteur), rien qui ne soit dans l'article, 400 caractères au plus : au Canada, Facebook bloque le lien de la source, le post doit se suffire à lui-même. "source" : la source de la ligne 1 de ton tweet, en graphie latine, le journaliste suivi de son média (ex. « Mario Cortegana (The Athletic) ») ou le média seul ; "" si c'est le journal de l'article ou si le tweet n'en porte pas. Pour une conférence de presse complète (page du site officiel du Real Madrid, ou conférence tirée d'un direct : « en rueda de prensa » du direct du match de Marca, direct écrit de la conférence d'AS), ajoute les clés "conf_fr" et "conf_en" : la conférence pour la Page Facebook, en français et en anglais, ses 5 à 8 déclarations principales dans l'ordre, une par ligne commençant par « ▪️ », chacune avec le thème en quelques mots puis la déclaration entre guillemets, fidèle au texte, 1 500 caractères au plus.
 
 10. "faits" : au plus 2 faits durables établis par le texte, utiles à une mémoire de la saison, en français, une phrase courte chacun avec la date quand elle est connue. Seulement : score final et buteurs d'un match du Real Madrid, blessure ou absence de plus de deux semaines (suspension comprise), et retour du joueur, transfert ou prolongation officiels, changement de système ou de poste d'un joueur, record ou distinction. Jamais de rumeur, d'avis ni de déclaration. Sinon [].
 
@@ -232,7 +232,7 @@ RÈGLES DU TWEET
 
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
-[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "..."}}, "faits": []}}]
+[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "...", "source": ""}}, "faits": []}}]
 Chaque article de la liste a une entrée dans ta réponse : rédigé, ou écarté avec sa raison ({{"id": 2, "ecarte": "..."}})."""
 
 DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
@@ -668,7 +668,7 @@ def enregistrer(reponses, items, chemin=DB):
         if auteur:
             auteur_ar = noms.get(slug(auteur), auteur_ar)  # graphie de référence, même si Claude en a écrit une autre
         fb = r.get("titres_fb") if isinstance(r.get("titres_fb"), dict) else {}
-        titres_fb = {k: str(fb[k])[:200] for k in ("fr", "en", "es") if fb.get(k)}
+        titres_fb = {k: str(fb[k])[:200] for k in ("fr", "en", "es", "source") if fb.get(k)}
         titres_fb |= {k: str(fb[k])[:2000] for k in ("conf_fr", "conf_en") if fb.get(k)}
         titres_fb |= {k: str(fb[k])[:600] for k in ("resume_fr", "resume_en") if fb.get(k)}  # la nouvelle racontée (Facebook)  # conférence du club ou de Marca
         cur = con.execute(

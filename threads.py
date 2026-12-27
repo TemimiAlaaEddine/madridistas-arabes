@@ -411,6 +411,15 @@ def anglais_facebook(fb):
     return "\n\n".join(x for x in (f"🇬🇧 {fb['en']}", fb.get("resume_en", "")) if x) if fb.get("en") else ""
 
 
+def source_facebook(a):
+    """Celui qui a révélé l'information, comme sur X, puis le site où elle a été lue (« Source : Sport » sous une information de
+    Mario Cortegana, 27 déc.) ; le journal seul quand l'information est à lui."""
+    origine = json.loads(a["titres_fb"] or "{}").get("source", "")
+    if not origine:
+        return a["journal"]
+    return origine if a["journal"].lower() in origine.lower() else f"{origine}, via {a['journal']}"
+
+
 def post_facebook(a):
     """Publication Facebook à copier-coller (bouton du site) : texte français, puis le lien de la source."""
     titres = titres_facebook(a)
@@ -500,7 +509,7 @@ def vers_page(con, heures=24):
         if signe:
             texte = f"{texte}\n\n{signature}"
         if a["image"]:  # liens des médias bloqués au Canada (loi C-18) : photo de l'article + titres, retouchée à la main sur Facebook
-            envoi, champs = "photos", {"url": a["image"], "caption": f"{texte}\n\nSource : {a['journal']}"}
+            envoi, champs = "photos", {"url": a["image"], "caption": f"{texte}\n\nSource : {source_facebook(a)}"}
         else:
             envoi, champs = "feed", {"message": texte, "link": a["lien"]}
         try:
@@ -548,8 +557,9 @@ def commenter_source(post, a, jeton):
     """Lien de la source en commentaire de la Page sous un post photo (permission pages_manage_engagement). Le post est déjà
     publié : un échec est seulement signalé. Au Canada, Meta bloque aussi ces liens de médias (loi C-18) : ils ne servent
     qu'aux lecteurs hors du Canada ; "facebook_lien_en_commentaire": false dans config.json les arrête."""
-    nom = a["auteur"] if a["auteur"] else ""
-    commenter(post, f"🔗 Source : {a['journal']}" + (f" ({nom})" if nom else "") + f"\n{a['lien']}", jeton)
+    source = source_facebook(a)
+    nom = a["auteur"] if source == a["journal"] else ""  # sinon la source nomme déjà le journaliste
+    commenter(post, f"🔗 Source : {source}" + (f" ({nom})" if nom else "") + f"\n{a['lien']}", jeton)
 
 
 def commenter(post, texte, jeton):

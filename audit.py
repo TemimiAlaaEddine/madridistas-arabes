@@ -68,7 +68,7 @@ def echantillon(con, graine):
         a = con.execute("SELECT * FROM articles WHERE id = ?", (r[0],)).fetchone()
         if a:
             if a["image"]:  # même forme que vers_page : photo + titres + journal, sans lien ; sinon titres + carte du lien
-                texte = f"[photo de l'article jointe, aucun lien]\n{t.titres_facebook(a)}\n\nSource : {a['journal']}"
+                texte = f"[photo de l'article jointe, aucun lien]\n{t.titres_facebook(a)}\n\nSource : {t.source_facebook(a)}"
             else:
                 texte = f"[sans image : titres en message, lien de la source en carte]\n{t.titres_facebook(a)}\n{a['lien']}"
             choix.append(("Facebook", r[0], texte))

@@ -212,7 +212,7 @@ with tempfile.TemporaryDirectory() as tmp:
         con.commit()
         assert t.vers_page(con) == 0
         g.enregistrer([{"id": 1, "section": "actus", "titre": "خ", "texte": "ن",
-                        "titres_fb": {"fr": "Titre", "en": "Title", "resume_fr": "La nouvelle.", "resume_en": "The news."}}],
+                        "titres_fb": {"fr": "Titre", "en": "Title", "resume_fr": "La nouvelle.", "resume_en": "The news.", "source": ""}}],
                       [{"lien": "https://ex.com/fb", "titre": "T2", "auteur": "", "source": "AS", "pays": "es"}], db)
         assert t.vers_page(con) == 1 and t.vers_page(con) == 0
         # la Page ne reçoit que les nouvelles : ni opinion, ni composition probable
@@ -258,6 +258,10 @@ with tempfile.TemporaryDirectory() as tmp:
     commentaire = urllib.parse.parse_qs(appels[2][1])
     assert len(appels) == 3 and appels[2][0].endswith("/42_9/comments")
     assert commentaire["message"] == ["🔗 Source : AS\nhttps://ex.com/fb"]
+    # la source est celle du tweet, puis le site où l'information a été lue
+    _src = lambda journal, source: t.source_facebook({"journal": journal, "titres_fb": json.dumps({"source": source})})  # noqa: E731
+    assert _src("Sport", "Mario Cortegana (The Athletic)") == "Mario Cortegana (The Athletic), via Sport"
+    assert _src("DAZN", "Matteo Moretto (DAZN)") == "Matteo Moretto (DAZN)" and _src("AS", "") == t.source_facebook({"journal": "AS", "titres_fb": ""}) == "AS"
     assert con.execute("SELECT post FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE a.lien = 'https://ex.com/fb'").fetchone()[0] == "42_9"
     # image refusée par Facebook (324, 28 nov. : adresse HLN coupée, Page bloquée 5 h) : l'article part sans photo, la file continue
     import urllib.error
