@@ -673,6 +673,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T19','sonnet',5,68932,1655);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','sonnet',6,104480,11030);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','haiku',2,23292,678);
 INSERT INTO "appels_claude" VALUES('2026-12-27T21','haiku',1,11878,268);
+INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',1,15395,20);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -780,7 +781,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-26','opinions',21,42,47258,108910,1
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.meme_nouvelle',19,38,36100,63392,171,2.58964000000000082e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.regroupement',2,4,2627,14799,3203,0.0914967);
 INSERT INTO "appels_prompts" VALUES('2026-12-26','threads.unes_du_jour',2,8,15615,9008,1459,5.21994999999999959e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',55,110,547108,216262,13599,1.0559688);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','tri',56,112,547766,230997,13619,1.11517860000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','redaction',29,58,340574,345935,103176,2.4496734);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',22,88,189539,68153,11592,0.02133079);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',16,32,33518,81374,972,0.3386318);
@@ -24237,6 +24238,7 @@ INSERT INTO "decisions" VALUES(3351,'2026-12-27T20:01:06','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3352,'2026-12-27T20:05:36','WEEK_MODE','https://www.vi.nl/nieuws/roberto-carlos-noemt-opvallende-beste-galactico-uit-jaren-bij-real-madrid','Voetbal International','Roberto Carlos noemt opvallende beste ''Galactico'' uit jaren bij Real Madrid','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3353,'2026-12-27T20:05:36','WEEK_MODE','https://as.com/futbol/videos/las-polemicas-declaraciones-del-presidente-de-brasil-sobre-vinicius-juzguen-ustedes-f202612-v/','AS','Las polémicas declaraciones del presidente de Brasil sobre Vinicius: juzguen ustedes',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3354,'2026-12-27T20:35:42','WEEK_MODE','https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Marca','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3355,'2026-12-27T22:15:37','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/el-real-madrid-se-lleva-el-clasico-para-prolongar-su-pleno-y-ahondar-en-los-problemas-del-barca-89-107-cadena-ser/','Cadena SER','El Real Madrid se lleva ''El Clásico'' para prolongar su pleno y ahondar en los problemas del Barça (89-107)',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63540,15 +63542,6 @@ INSERT INTO "posts" VALUES(2182,'🎤 مقابلة | بودكاست أوبي و�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-27T20:05:55','regroupé','2026-12-27T20:05:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T21:40:50',0.05,1797210000,0.14,1797688800,4.35235999999999956e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-13T21:50:52',0.05,1797210000,0.14,1797688800,0.0446396);
-INSERT INTO "quota_claude" VALUES('2026-12-13T21:50:57',0.05,1797210000,0.14,1797688800,0.0449823);
-INSERT INTO "quota_claude" VALUES('2026-12-13T21:55:42',0.06,1797210000,0.14,1797688800,0.0434436);
-INSERT INTO "quota_claude" VALUES('2026-12-13T21:56:08',0.06,1797210000,0.14,1797688800,0.0838183);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:01:20',0.07,1797210000,0.14,1797688800,0.0578056);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:02:15',0.07,1797210000,0.14,1797688800,0.1257223);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:10:58',0.08,1797210000,0.14,1797688800,5.67876000000000075e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-13T22:11:38',0.09,1797210000,0.14,1797688800,0.1023543);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:20:46',0.1,1797210000,0.15,1797688800,0.0526996);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:21:16',0.1,1797210000,0.15,1797688800,0.0885623);
 INSERT INTO "quota_claude" VALUES('2026-12-13T22:31:10',0.11,1797210000,0.15,1797688800,0.0542496);
@@ -65407,6 +65400,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T20:05:54',0.05,1798405200,0.1,1798
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:35:42',0.08,1798405200,0.1,1798898400,2.25976000000000024e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T20:46:01',0.08,1798405200,0.1,1798898400,0.00085648);
 INSERT INTO "quota_claude" VALUES('2026-12-27T21:30:52',0.02,1798423200,0.1,1798898400,8.05470000000000079e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-27T22:15:37',0.04,1798423200,0.11,1798898400,0.0592098);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71158,4 +71152,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-ya-ha
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/las-polemicas-declaraciones-del-presidente-de-brasil-sobre-vinicius-juzguen-ustedes-f202612-v/','Las polémicas declaraciones del presidente de Brasil sobre Vinicius: juzguen ustedes','2026-12-27T20:05:36');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/roberto-carlos-noemt-opvallende-beste-galactico-uit-jaren-bij-real-madrid','Roberto Carlos noemt opvallende beste ''Galactico'' uit jaren bij Real Madrid','2026-12-27T20:05:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/27/barcelona-real-madrid-atletico-espanyol-psg-clasificados-derbi-sevillano-pasar.html','Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno','2026-12-27T20:35:42');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-real-madrid-se-lleva-el-clasico-para-prolongar-su-pleno-y-ahondar-en-los-problemas-del-barca-89-107-cadena-ser/','El Real Madrid se lleva ''El Clásico'' para prolongar su pleno y ahondar en los problemas del Barça (89-107)','2026-12-27T22:15:37');
 COMMIT;
