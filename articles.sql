@@ -674,7 +674,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T20','sonnet',6,104480,11030);
 INSERT INTO "appels_claude" VALUES('2026-12-27T20','haiku',2,23292,678);
 INSERT INTO "appels_claude" VALUES('2026-12-27T21','haiku',1,11878,268);
 INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',3,46141,120);
-INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',3,30855,3996);
+INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',4,42879,4678);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -788,7 +788,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.photo_convient',22,88,
 INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',16,32,33518,81374,972,0.3386318);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
-INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',1,4,7141,6488,706,0.0337341);
+INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26521,6 +26521,7 @@ INSERT INTO "liens_x" VALUES('13028450','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3198b3463a1e367899b9fb','https://twitter.com/ElMadridistAlaa/status/2137322919923511635','2026-12-27T23:01:09');
 INSERT INTO "liens_x" VALUES('buffer:6b3198c4da623337d2561782','https://twitter.com/ElMadridistAlaa/status/2137322990383603971','2026-12-27T23:01:26');
 INSERT INTO "liens_x" VALUES('buffer:6b319af4463a1e36789ab18d','https://twitter.com/ElMadridistAlaa/status/2137325343857918203','2026-12-27T23:10:47');
+INSERT INTO "liens_x" VALUES('buffer:6b319fadcd21efd262ca9778','https://twitter.com/ElMadridistAlaa/status/2137330412829524476','2026-12-27T23:30:55');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -63551,10 +63552,6 @@ INSERT INTO "posts" VALUES(2182,'🎤 مقابلة | بودكاست أوبي و�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-27T20:05:55','regroupé','2026-12-27T20:05:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-13T23:11:03',0.47,1797210000,0.19,1797688800,0.0506636);
-INSERT INTO "quota_claude" VALUES('2026-12-13T23:12:21',0.48,1797210000,0.19,1797688800,0.1741843);
-INSERT INTO "quota_claude" VALUES('2026-12-13T23:20:50',0.5,1797210000,0.19,1797688800,0.0424336);
-INSERT INTO "quota_claude" VALUES('2026-12-13T23:31:00',0.51,1797210000,0.19,1797688800,0.0425856);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:41:10',0.55,1797210000,0.2,1797688800,0.0458836);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:41:41',0.55,1797210000,0.2,1797688800,0.0910243);
 INSERT INTO "quota_claude" VALUES('2026-12-13T23:42:12',0.56,1797210000,0.2,1797688800,0.0265582);
@@ -65402,6 +65399,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T22:50:42',0.12,1798423200,0.12,179
 INSERT INTO "quota_claude" VALUES('2026-12-27T23:01:05',0.14,1798423200,0.12,1798898400,0.0463598);
 INSERT INTO "quota_claude" VALUES('2026-12-27T23:01:22',0.14,1798423200,0.12,1798898400,4.51749000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-27T23:10:43',0.16,1798423200,0.12,1798898400,0.0337341);
+INSERT INTO "quota_claude" VALUES('2026-12-27T23:30:52',0.19,1798423200,0.13,1798898400,0.0219335);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65595,7 +65593,7 @@ INSERT INTO "unes" VALUES('2026-12-26','marca','[{"es": "UN TIPO DE PALABRA: Dio
 INSERT INTO "unes" VALUES('2026-12-26','as','[{"es": "VINICIUS EN ALERTA. La situación del brasileño no pasa inadvertida para los grandes clubes de Europa", "ar": "فينيسيوس في حالة تأهب. وضع البرازيلي لا يمر دون أن تلاحظه أندية أوروبا الكبرى", "fr": "Vinicius en alerte. La situation du Brésilien ne passe pas inaperçue auprès des grands clubs d''Europe", "en": "Vinicius on alert. The Brazilian''s situation has not gone unnoticed by Europe''s big clubs"}, {"es": "CAMPAZZO SE PIERDE EL CLÁSICO. Pedro Martínez no podrá contar con él mañana por la fractura de una costilla", "ar": "كامباتسو يغيب عن الكلاسيكو (كرة السلة). بيدرو مارتينيز لن يتمكن من الاعتماد عليه غداً بسبب كسر في أحد أضلاعه", "fr": "Campazzo manquera le Clásico (basket). Pedro Martínez ne pourra pas compter sur lui demain en raison d''une côte fracturée", "en": "Campazzo to miss the Clásico (basketball). Pedro Martínez will be without him tomorrow due to a fractured rib"}]','buffer:6b2eec4b3b7750b7eaba8b19','122126728863544862');
 INSERT INTO "unes" VALUES('2026-12-27','marca','[{"es": "CUCURELLA ACABA CON EL BAILE. Indiscutible en el lateral izquierdo tras varios años sin un dueño claro", "ar": "كوكوريا يُنهي دوامة التغيير: أساسي بلا منازع في مركز الظهير الأيسر بعد عدة سنوات بلا صاحب واضح", "fr": "Cucurella met fin à la valse : titulaire indiscutable au poste de latéral gauche après plusieurs années sans propriétaire attitré", "en": "Cucurella ends the merry-go-round: undisputed at left-back after several years without a clear owner"}, {"es": "LIGA ENDESA: Un Clásico de contrastes en el Palau", "ar": "دوري كرة السلة الإسباني: كلاسيكو المتناقضات في قصر بلاوغرانا", "fr": "Liga Endesa (basket) : un Clásico tout en contrastes au Palau", "en": "Liga Endesa (basketball): A Clásico of contrasts at the Palau"}]','buffer:6b3047503b7750b7ea33a924','122127041895544862');
 INSERT INTO "unes" VALUES('2026-12-27','as','[{"es": "Un plan para remontar. El staff cree que hay Liga y fija llegar a tiro del Barça a las últimas cinco jornadas", "ar": "خطة للعودة في السباق: الجهاز الفني يرى أن الليغا لم تُحسم، ويستهدف دخول الجولات الخمس الأخيرة على مسافة تسمح بملاحقة برشلونة", "fr": "Un plan pour remonter. Le staff croit que la Liga reste jouable et vise à être à portée du Barça au moment d''aborder les cinq dernières journées", "en": "A plan for a comeback. The coaching staff believe the league is still alive and aim to be within striking distance of Barça going into the last five rounds"}, {"es": "Barcelona-R. Madrid, 21:00", "ar": "برشلونة - ريال مدريد، 21:00", "fr": "Barcelone - Real Madrid, 21h00", "en": "Barcelona vs Real Madrid, 21:00"}]','buffer:6b30497608ffecf39eac333b','122127042807544862');
-INSERT INTO "unes" VALUES('2026-12-28','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-28','marca','[{"es": "El Madrid arrasa y el Palau saca los pañuelos", "ar": "ريال مدريد يكتسح وجماهير بالاو تلوّح بالمناديل البيضاء", "fr": "Le Real Madrid écrase tout et le Palau sort les mouchoirs", "en": "Real Madrid run riot and the Palau brings out the white handkerchiefs"}, {"es": "Mejor gol: Linda Caicedo", "ar": "أفضل هدف: ليندا كايسيدو", "fr": "Plus beau but : Linda Caicedo", "en": "Best goal: Linda Caicedo"}]','buffer:6b319fadcd21efd262ca9778','122127366159544862');
 INSERT INTO "unes" VALUES('2026-12-28','as','[{"es": "PAÑOLADA BLANCA. El Madrid arrolla al Barça y se pone por delante en el balance histórico del Clásico: 175-174", "ar": "مناديل الاحتجاج بيضاء: ريال مدريد يكتسح برشلونة ويتقدم في السجل التاريخي للكلاسيكو: 175-174", "fr": "Bronca en blanc : le Real Madrid écrase le Barça et passe devant au bilan historique du Clásico : 175-174", "en": "White hanky protest: Real Madrid crush Barça and move ahead in the all-time Clásico record: 175-174"}, {"es": "EN MANOS DE MOURINHO. Pitarch y el club aprueban una cesión, pero falta el OK del técnico", "ar": "القرار بيد مورينيو: تياغو بيتارش والنادي يوافقان على الإعارة، لكن تنقص موافقة المدرب", "fr": "Entre les mains de Mourinho : Pitarch et le club approuvent un prêt, mais il manque le feu vert de l''entraîneur", "en": "In Mourinho''s hands: Pitarch and the club approve a loan, but the coach''s OK is still needed"}]','buffer:6b319af4463a1e36789ab18d','122127364077544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
