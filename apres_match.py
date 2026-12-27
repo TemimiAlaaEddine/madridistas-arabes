@@ -110,7 +110,8 @@ avec Read tous les graphiques et toutes les planches listés, puis compare toute
 {legendes}
 
 Le bon visuel montre le sujet du tweet. Tweet sur un ou des joueurs : leur photo, ensemble s'il les compare, de préférence en action ; un
-joueur cité en passant n'est pas le sujet. Tweet sur le jeu de l'équipe : le graphique qui fait voir à lui seul le fait qu'il défend, sinon
+joueur cité en passant n'est pas le sujet. Tweet sur un but, les arrêts du gardien ou les passes d'un créateur : la carte de ce fait précis
+s'il y en a une parmi les graphiques, avant la photo. Tweet sur le jeu de l'équipe : le graphique qui fait voir à lui seul le fait qu'il défend, sinon
 la photo du joueur qui l'incarne. Jamais un graphique qui contredit le texte.
 Propose jusqu'à 3 visuels par tweet, le meilleur d'abord, avec un premier choix différent pour chaque tweet. Une ligne par visuel, sans
 autre texte : « T1 | G2 », « T1 | C1 », « T1 | P3 », ou pour la galerie « T1 | 12 | nom du joueur, tel que dans la liste des numéros ».
@@ -380,7 +381,7 @@ def visuel_bon(f, url, verification, prises):
 
 def choisir_visuels(texte, dossier, photos, m):
     """Le fichier de l'analyse avec un visuel par tweet, le seul endroit où ils sont choisis (22 déc.) : le meilleur proposé, sinon la
-    photo principale du club (01.jpg, elle ouvre sa galerie), sinon un graphique pas encore pris. Jamais bloquant."""
+    photo principale du club (01.jpg, elle ouvre sa galerie), sinon un graphique général pas encore pris (une carte-*.png de cartes_opta ne va qu'au tweet sur son fait). Jamais bloquant."""
     blocs = fanatique.blocs(texte)
     tweets = [GRAPHIQUE.sub("", b).strip() for b in blocs]
     try:
@@ -388,7 +389,7 @@ def choisir_visuels(texte, dossier, photos, m):
     except (ErreurClaude, OSError) as err:
         print(f"! visuels non choisis ({err})")
         choix = {}
-    secours = [(f, None, None) for f in (dossier / "photos/01.jpg", *sorted(dossier.glob("graphiques/*.png")))]
+    secours = [(f, None, None) for f in (dossier / "photos/01.jpg", *sorted(dossier.glob("graphiques/*.png"))) if not f.name.startswith("carte-")]
     prises = set()  # contenus : le club publie la même photo sous deux noms
     for n, (bloc, tweet) in enumerate(zip(blocs, tweets), 1):
         for f, url, verification in choix.get(n, [])[:3] + secours:

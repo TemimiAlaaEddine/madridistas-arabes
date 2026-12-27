@@ -185,10 +185,10 @@ def main():
               "pas de lecture du match en 6 étapes (ni phases, ni évaluation par poste). Dis-le dans le résumé.")
     partie_presse(date)
     tirs = compos = None
+    f = partie_fotmob(dossier, date)  # avant Sofascore, dont les graphiques lisent fotmob.json (momentum, xG et xGOT par tir)
     try:
         tirs, compos = partie_sofascore(dossier, date)
     finally:  # même sans Sofascore : la lecture du match repose sur WhoScored et FotMob (Opta)
-        f = partie_fotmob(dossier, date)
         if d:
             try:
                 print("\n######## Lecture du match en 6 étapes (bascules.py ; indices chiffrés à interpréter avec le score et le contexte)")

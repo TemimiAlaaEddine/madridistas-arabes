@@ -1,0 +1,309 @@
+"""Cartes d'après-match tirées des actions Opta (PNG 1080×1080, arabe) : la construction d'un but, les arrêts du gardien, les passes du
+meilleur créateur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
+
+Règle visuelle (choix de l'utilisateur, 27 déc. 2026) : la taille dit combien (danger, difficulté), la couleur dit quoi (or = moment fort,
+gris = le reste) ; un chiffre géant collé à sa phrase ; une carte ne dit qu'une chose.
+Sources : whoscored.html (actions) et fotmob.json (xG et xGOT de chaque tir, même identifiant) ; coordonnées : voir bascules.py.
+"""
+import json
+import math
+from pathlib import Path
+
+import bascules
+import whoscored
+from commun import plat
+from graphiques import ADV, COUV_POLICES, DOUX, FOND, GRILLE, LIGNE, RM, e as echappe, legende
+from onze import JOUEURS_AR
+
+COTE = 1080
+OR, GRIS, ROUGE, VERT = "#e3b92f", "#6f84a6", "#e5383b", "#1fa67a"
+PASSES_BUT = range(3, 10)  # au-delà de 9 passes, le dessin s'emmêle (essai PSV, 12 passes) : sujet de vidéo
+TIRS_CADRES, BUTS_ENCAISSES = 5, 1  # carte du gardien : au moins, au plus
+PASSES_CREATEUR, GRANDE_OCCASION = 3, 0.3  # et la plus grande occasion vaut au moins le double de la suivante
+REMISES = {"FreekickTaken": "ركلة حرة", "ThrowIn": "رمية تماس", "GoalKick": "ركلة مرمى", "CornerTaken": "ركلة ركنية"}
+ENGAGEMENT = "ركلة البداية"
+
+typ = lambda a: a["type"]["displayName"]
+reussi = lambda a: a["outcomeType"]["value"] == 1
+
+
+def valeur(a, nom):
+    return next((float(q["value"]) for q in a.get("qualifiers", []) if q["type"]["displayName"] == nom), None)
+
+
+def nom_arabe(nom):
+    """Graphie de onze.JOUEURS_AR ; à défaut, par le nom de famille s'il est seul à le porter (WhoScored écrit « Andrii Lunin », le club « Andriy »)."""
+    n = plat(nom).strip()
+    famille = [ar for cle, ar in JOUEURS_AR.items() if cle.split()[-1] == n.split()[-1]]
+    return JOUEURS_AR.get(n) or (famille[0] if len(famille) == 1 else nom)
+
+
+# ---------- ce que le match a à montrer ----------
+def construction(actions, i, equipe):
+    """Passes réussies jusqu'au but actions[i], en remontant jusqu'au ballon pris à l'adversaire ou à la remise en jeu."""
+    passes, suivante = [], actions[i]
+    for a in reversed(actions[:i]):
+        if (a["period"]["value"] != actions[i]["period"]["value"] or suivante["t"] - a["t"] > 0.5 or typ(a) == "Foul"
+                or a["teamId"] != equipe and a.get("isTouch")):
+            break
+        if a["teamId"] == equipe and typ(a) == "Pass" and reussi(a):
+            passes.append(a)
+            if bascules.quals(a) & set(REMISES):
+                break
+        suivante = a
+    return passes[::-1]
+
+
+def debut(actions, passe):
+    """(action, remise en jeu ou None) : l'action qui prend le ballon à l'adversaire avant cette première passe (la passe elle-même s'il
+    l'a rendu directement), ou la passe et le nom de la remise en jeu."""
+    if remise := bascules.quals(passe) & set(REMISES):
+        return passe, REMISES[remise.pop()]
+    recup = passe
+    for a in reversed(actions[:actions.index(passe)]):
+        if typ(a) == "Goal" or a["period"]["value"] != passe["period"]["value"]:
+            break
+        if a["teamId"] != passe["teamId"]:
+            if a.get("isTouch"):
+                return recup, None
+        elif typ(a) in bascules.RECUP and reussi(a) and "playerId" in a:
+            recup = a
+    return passe, ENGAGEMENT
+
+
+def buts_construits(actions, equipe):
+    """[(but, passes)] des buts marqués dans le jeu après 3 à 9 passes, la plus longue construction d'abord."""
+    hors_jeu = {"OwnGoal", "Penalty", "DirectFreekick", "FromCorner", "SetPiece"}
+    buts = [(a, construction(actions, i, equipe)) for i, a in enumerate(actions)
+            if typ(a) == "Goal" and a["teamId"] == equipe and not bascules.quals(a) & hors_jeu]
+    return sorted((b for b in buts if len(b[1]) in PASSES_BUT), key=lambda b: -len(b[1]))
+
+
+def arrets(actions, equipe):
+    """(gardien, tirs cadrés adverses), ou None : trop peu de tirs, trop de buts, deux gardiens, ou un compte d'arrêts différent de celui
+    des tirs arrêtés (Inter, 8 sept. 2026 : un arrêt sans tir adverse ; la carte aurait dit 6, tout le monde 7)."""
+    tirs = [a for a in actions if a["teamId"] != equipe and valeur(a, "GoalMouthY") is not None
+            and (typ(a) == "Goal" and "OwnGoal" not in bascules.quals(a) or typ(a) == "SavedShot" and "Blocked" not in bascules.quals(a))]
+    buts = sum(typ(a) == "Goal" for a in tirs)
+    gardiens = [a.get("playerId") for a in actions if a["teamId"] == equipe and typ(a) == "Save" and "OutfielderBlock" not in bascules.quals(a)]
+    if len(tirs) < TIRS_CADRES or buts > BUTS_ENCAISSES or len(set(gardiens)) != 1 or len(gardiens) != len(tirs) - buts:
+        return None
+    return gardiens[0], tirs
+
+
+def createur(actions, equipe, xg):
+    """(joueur, [(passe, tir, xG)] la plus grande occasion d'abord) de celui dont les passes dans le jeu ont créé le plus de danger, si l'une
+    d'elles se détache nettement ; sinon None."""
+    par_id = {int(a["eventId"]): a for a in actions if a["teamId"] == equipe}
+    creations = {}
+    for tir in actions:
+        if tir["teamId"] == equipe and tir.get("isShot") and "Assisted" in bascules.quals(tir) and xg.get(int(tir["id"])):
+            passe = par_id.get(int(tir.get("relatedEventId") or valeur(tir, "RelatedEventId") or -1))
+            if passe and typ(passe) == "Pass" and not bascules.quals(passe) & set(REMISES):
+                creations.setdefault(passe["playerId"], []).append((passe, tir, xg[int(tir["id"])]))
+    if not creations:
+        return None
+    joueur, passes = max(creations.items(), key=lambda c: sum(p[2] for p in c[1]))
+    passes.sort(key=lambda p: -p[2])
+    if len(passes) < PASSES_CREATEUR or passes[0][2] < max(GRANDE_OCCASION, 2 * passes[1][2]):
+        return None
+    return joueur, passes
+
+
+# ---------- dessin ----------
+def cadre(nombre, phrase, nom, sous, dessin, cles, corps=88):
+    """Page carrée : le chiffre et sa phrase d'un seul bloc, le dessin (960 px de large, 520 de haut) et ses clés."""
+    return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">{COUV_POLICES}<style>
+body{{margin:0;width:{COTE}px;height:{COTE}px;overflow:hidden;position:relative;background:{FOND};color:#fff;font-family:Cairo,Tahoma,sans-serif}}
+body>*{{position:absolute;right:56px;left:56px}} svg text{{font-family:Cairo,Tahoma,sans-serif;font-weight:700;text-anchor:middle}}
+.tete{{top:40px;height:290px;display:flex;align-items:center;gap:36px;font-weight:700}} .nombre{{font-size:390px;line-height:290px;color:{OR}}}
+.phrase{{font-size:{corps}px;line-height:1.25}} .nom{{font-size:60px;line-height:1.35;color:{OR}}} .sous{{font-size:32px;font-weight:400;color:{DOUX}}}
+.cles{{bottom:78px;font-size:30px}} .legende{{display:flex;gap:28px;white-space:nowrap}} .legende i{{display:inline-block;width:22px;height:22px;border-radius:50%;margin-left:10px;vertical-align:-2px}}
+.pied{{bottom:24px;display:flex;justify-content:space-between;font-size:26px;color:{DOUX}}} .pied b{{color:{RM};direction:ltr}}
+</style></head><body><div class="tete"><div class="nombre">{nombre}</div><div><div class="phrase">{phrase}</div><div class="nom">{echappe(nom)}</div><div class="sous">{echappe(sous)}</div></div></div>
+<svg style="top:370px;left:0;right:0;overflow:visible" width="{COTE}" height="520" direction="ltr">{dessin}</svg>
+<div class="cles">{cles}</div><div class="pied"><span>المصدر: أوبتا</span><b>@ElMadridistAlaa</b></div></body></html>"""
+
+
+def texte(x, y, corps, contenu, couleur="#fff", sens="rtl"):
+    return (f'<text x="{x:.1f}" y="{y:.1f}" direction="{sens}" font-size="{corps}" fill="{couleur}" stroke="{FOND}" stroke-width="{corps / 5:.0f}" '
+            f'stroke-linejoin="round" paint-order="stroke">{contenu}</text>')
+
+
+def ballon(x, y, r=28):
+    """Dessiné, pas l'emoji : son aspect change avec la machine, et GitHub peut ne pas l'avoir."""
+    pointe = lambda k, d: (x + d * r * math.sin(k * math.tau / 5), y - d * r * math.cos(k * math.tau / 5))
+    coutures = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*pointe(k, 0.38), *pointe(k, 0.92)) for k in range(5))
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{FOND}" stroke-width="3"/><path d="{coutures}" stroke="{FOND}" stroke-width="3"/>'
+            f'<polygon points="{" ".join("{:.1f},{:.1f}".format(*pointe(k, 0.42)) for k in range(5))}" fill="{FOND}"/>')
+
+
+def terrain(points, marge):
+    """La partie utile du terrain, but adverse à droite : (svg du fond, position en pixels d'un point Opta, hauteur). points : coordonnées Opta."""
+    X, Y = [x * 1.05 for x, _ in points], [(100 - y) * 0.68 for _, y in points] + [30, 38]  # mètres ; 30 à 38 : le but
+    k = min(960 / (107 - max(0, min(X) - 5)), 520 / (max(Y) - min(Y) + marge))
+    haut = min(68, 520 / k)
+    x0, y0 = 107 - 960 / k, min(max((min(Y) + max(Y)) / 2, haut / 2), 68 - haut / 2) - haut / 2
+    M = lambda x, y: (60 + (x - x0) * k, (y - y0) * k)
+    def rect(a, b, c, d, style=f'fill="none" stroke="{DOUX}" stroke-opacity=".3" stroke-width="2.5"'):
+        (u, v), (p, q) = M(a, b), M(c, d)
+        return f'<rect x="{u:.1f}" y="{v:.1f}" width="{p - u:.1f}" height="{q - v:.1f}" {style}/>'
+    cx, cy = M(52.5, 34)
+    lignes = (rect(0, 0, 105, 68) + rect(0, 0, 52.5, 68) + rect(88.5, 13.84, 105, 54.16) + rect(99.5, 24.84, 105, 43.16) + rect(0, 13.84, 16.5, 54.16)
+              + f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{9.15 * k:.1f}" fill="none" stroke="{DOUX}" stroke-opacity=".3" stroke-width="2.5"/>'
+              + rect(105, 30.34, 106.8, 37.66, 'fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"'))
+    h = haut * k
+    fond = (f'<defs><clipPath id="t"><rect x="58" y="-2" width="966" height="{h + 4:.1f}"/></clipPath></defs>'
+            f'<rect x="60" width="960" height="{h:.1f}" rx="10" fill="{LIGNE}" fill-opacity=".7"/><g clip-path="url(#t)">{lignes}</g>')
+    return fond, lambda x, y: M(x * 1.05, (100 - y) * 0.68), h
+
+
+def fleche(a, b, retrait_a, retrait_b, couleur, epaisseur, pointe=None, pointille=False):
+    """(svg, points du trait) de a vers b, raccourci aux deux bouts ; pointe : identifiant du marqueur."""
+    d = math.dist(a, b)
+    if d <= retrait_a + retrait_b + 2:
+        return "", []
+    p = lambda s: (a[0] + (b[0] - a[0]) * s / d, a[1] + (b[1] - a[1]) * s / d)
+    (x0, y0), (x1, y1) = p(retrait_a), p(d - retrait_b)
+    svg = (f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="{couleur}" stroke-width="{epaisseur}"'
+           + (f' marker-end="url(#{pointe})"' if pointe else "") + (' stroke-dasharray="3 8"' if pointille else "") + "/>")
+    return svg, [p(retrait_a + (d - retrait_a - retrait_b) * i / 20) for i in range(21)]
+
+
+def place_libre(x, y, r, largeur, hauteur, boites, traits, h):
+    """Coin haut gauche d'un nom autour du point (x, y, rayon r), là où il couvre le moins de ronds, de noms et de traits."""
+    essais = ([(x - largeur / 2 + d, y + v) for d in (0, -largeur / 3, largeur / 3) for v in (r + 6, -r - hauteur - 4)]
+              + [(x + r + 8, y - hauteur / 2), (x - r - largeur - 8, y - hauteur / 2)])
+    def gene(c):
+        couvert = sum(max(0, min(c[0] + largeur, bx + bl) - max(c[0], bx)) * max(0, min(c[1] + hauteur, by + bh) - max(c[1], by)) for bx, by, bl, bh in boites)
+        dessus = sum(c[0] < u < c[0] + largeur and c[1] < v < c[1] + hauteur for u, v in traits)
+        return 3 * couvert + 150 * dessus + 1e6 * (c[0] < 62 or c[0] + largeur > 1018 or c[1] < 0 or c[1] + hauteur > h)
+    return min(essais, key=gene)
+
+
+def carte_but(but, passes, recup, remise, nom, score):
+    """Page de la construction d'un but, ou None si sa dernière passe est trop courte pour se voir. nom : {playerId: nom affiché}."""
+    fond, P, h = terrain([(a["x"], a["y"]) for a in (*passes, but, recup)] + [(p["endX"], p["endY"]) for p in passes], 9)
+    points, depart = [P(a["x"], a["y"]) for a in (*passes, but)], P(recup["x"], recup["y"])
+    if math.dist(points[-2], points[-1]) < 35:
+        return None
+    dessin, traits = [], []
+    def trait(*args, **kw):
+        svg, pts = fleche(*args, **kw)
+        dessin.append(svg)
+        traits.extend(pts)
+    trait(depart, points[0], 24, 9, GRIS, 3, pointille=True)
+    for i, p in enumerate(passes):
+        derniere = i == len(passes) - 1
+        couleur, rayon, fin = OR if derniere else GRIS, 30 if derniere else 9, P(p["endX"], p["endY"])
+        ecart = math.dist(fin, points[i + 1])
+        if ecart > rayon + 12:  # le receveur a avancé avec le ballon
+            trait(fin, points[i + 1], 4, rayon, couleur, 3, pointille=True)
+        trait(points[i], fin, 9, max(0, rayon + 2 - ecart), couleur, 12 if derniere else 4.5, "or" if derniere else "gris")
+    trait(points[-1], P(100.6, valeur(but, "GoalMouthY") or 50), 30, 0, "#fff", 7, "blanc")
+    dessin += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{GRIS}" stroke="{FOND}" stroke-width="2.5"/>' for x, y in points[:-2]]
+    dessin.append('<circle cx="{:.1f}" cy="{:.1f}" r="13" fill="{}" stroke="{}" stroke-width="2.5"/>'.format(*points[-2], OR, FOND))
+    pastille = lambda x, y, r: f'<g transform="translate({x:.1f} {y:.1f}) scale({r / 21:.2f})"><circle r="21" fill="{VERT if remise else ROUGE}" stroke="{FOND}" stroke-width="4"/>' + (
+        '<path d="M-6 -10l17 10l-17 10z" fill="#fff"/></g>' if remise else '<path d="M-8 -8l16 16m0 -16l-16 16" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></g>')
+    dessin += [pastille(*depart, 21), ballon(*points[-1])]
+    boites = [(x - r, y - r, 2 * r, 2 * r) for (x, y), r in zip([depart, *points], [23] + [8] * (len(passes) - 1) + [13, 28])]
+    for (x, y), r, joueur, couleur, corps in ((points[-1], 28, but, "#fff", 38), (points[-2], 13, passes[-1], OR, 38), (depart, 23, recup, "#fff", 33)):
+        n = nom[joueur["playerId"]]
+        largeur, hauteur = len(n) * corps * 0.56 + 16, corps + 12
+        a, b = place_libre(x, y, r, largeur, hauteur, boites, traits, h)
+        boites.append((a, b, largeur, hauteur))
+        dessin.append(texte(a + largeur / 2, b + corps, corps, echappe(n), couleur))
+    pointes = "".join(f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="{t}" markerHeight="{t}" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>'
+                      for i, c, t in (("or", OR, 2.9), ("gris", GRIS, 4), ("blanc", "#fff", 3.4)))
+    cles = legende(("التمريرة الأخيرة", OR), ("بناء الهجمة", GRIS), fin=(
+        f'<span><svg width="32" height="32" style="vertical-align:-7px;margin-left:10px">{pastille(16, 16, 14)}</svg>{remise or "استعادة الكرة"}</span>'))
+    return cadre(len(passes), "تمريرات ثم هدف", nom[but["playerId"]], f"{score} · الدقيقة {but['minute'] + 1}",
+                 f'<defs>{pointes}</defs><g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>', cles)
+
+
+def carte_gardien(tirs, xgot, nom, score):
+    """Page des tirs cadrés dans le but, vus par le tireur : surface du rond = xGOT (difficulté de l'arrêt), le plus dur en or ; ronds égaux
+    si le xGOT d'un tir manque. Même échelle pour tous les matchs."""
+    note = lambda a: xgot.get(int(a["id"])) or 0
+    complet = all(note(a) for a in tirs)
+    tirs = sorted(tirs, key=lambda a: -note(a))  # gros ronds dessous
+    plus_dur = next((a for a in tirs if typ(a) != "Goal"), None) if complet else None
+    g, haut, large, h = 70, 60, 940, 313  # but de 7,32 × 2,44 m : y de 54,8 à 45,2 et z de 0 à 38 en unités Opta
+    dessin = [f'<path d="M{g + large * i / 24:.0f} {haut}v{h}" stroke="{GRILLE}" stroke-width="1.5"/>' for i in range(1, 24)]
+    dessin += [f'<path d="M{g} {haut + h * i / 8:.0f}h{large}" stroke="{GRILLE}" stroke-width="1.5"/>' for i in range(1, 8)]
+    dessin.append(f'<path d="M{g} {haut + h + 6}V{haut}h{large}V{haut + h + 6}" stroke="#fff" stroke-width="13" fill="none" stroke-linejoin="round"/>'
+                  f'<path d="M20 {haut + h + 6}H{COTE - 20}" stroke="{DOUX}" stroke-width="3"/>')
+    ronds = [(g + large * (54.8 - valeur(a, "GoalMouthY")) / 9.6, haut + h * (1 - (valeur(a, "GoalMouthZ") or 0) / 38), 100 * note(a) ** 0.5 if complet else 30, a) for a in tirs]
+    for x, y, r, a in ronds:
+        couleur = ADV if typ(a) == "Goal" else OR if a is plus_dur else RM
+        dessin.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{couleur}" stroke="#fff" stroke-width="{5 if a is plus_dur else 2.5}"/>')
+    minutes = []
+    for i, (x, y, r, a) in enumerate(ronds):  # minute dans le rond s'il est assez grand et dégagé, sinon à côté, au premier endroit libre
+        corps = round(min(38, max(23, r * 0.75)))
+        dedans = r >= 25 and all(math.hypot(x - u, y - v) > s + corps * 0.8 for u, v, s, _ in ronds[i + 1:])
+        if not dedans:
+            corps = 30 if a is plus_dur else 26
+            autour = [(x + (r + corps * 0.95) * math.sin(t), y - (r + corps * 0.75) * math.cos(t)) for t in (k * math.pi / 8 * s for k in range(9) for s in (1, -1))]
+            x, y = min(autour, key=lambda q: sum(math.hypot(q[0] - u, q[1] - v) < s + corps * 0.6 for u, v, s, _ in ronds) + sum(math.dist(q, m) < 45 for m in minutes)
+                       + (min(abs(q[0] - g), abs(q[0] - g - large)) < 28 or not haut + 22 <= q[1] <= haut + h - 12))
+        minutes.append((x, y))
+        contenu = f"{a['minute'] + 1}'"
+        if dedans:
+            dessin.append(f'<text x="{x:.1f}" y="{y + corps * 0.36:.1f}" font-size="{corps}" fill="{FOND if a is plus_dur else "#fff"}">{contenu}</text>')
+        else:
+            dessin.append(texte(x, y + corps * 0.36, corps, contenu, OR if a is plus_dur else "#fff", "ltr"))
+    buts = sum(typ(a) == "Goal" for a in tirs)
+    n = len(tirs) - buts
+    cles = legende(("تصدٍّ", RM), *([("هدف", ADV)] if buts else []), fin=f'<span style="color:{DOUX}">الرقم = الدقيقة</span>')
+    return cadre(n, "تصديات" if n <= 10 else "تصديًا", nom, score, "".join(dessin), cles + ("<b>كلما كبرت الدائرة، كان التصدي أصعب</b>" if complet else ""))
+
+
+def carte_createur(passes, createur_, nom, score):
+    """Page des passes suivies d'un tir : largeur de la flèche = xG de l'occasion, la plus grande en or et seule nommée."""
+    fond, P, h = terrain([(a["x"], a["y"]) for p in passes for a in p[:2]] + [(p["endX"], p["endY"]) for p, _, _ in passes], 12)
+    dessin = []
+    for i, (passe, tir, xg) in reversed(list(enumerate(passes))):  # la plus grande en dernier, au-dessus
+        a, b, s, l = P(passe["x"], passe["y"]), P(passe["endX"], passe["endY"]), P(tir["x"], tir["y"]), max(7, 56 * xg)
+        d = math.dist(a, b) or 1
+        ux, uy = (b[0] - a[0]) / d, (b[1] - a[1]) / d
+        tete = min(d * 0.45, 20 + l * 0.9)
+        col = (b[0] - ux * tete, b[1] - uy * tete)
+        cote = lambda c, o: f"{c[0] - uy * o:.1f},{c[1] + ux * o:.1f}"
+        contour = [cote(a, l * 0.3), cote(col, l / 2), cote(col, l / 2 + 10), cote(b, 0), cote(col, -l / 2 - 10), cote(col, -l / 2), cote(a, -l * 0.3)]
+        dessin.append(f'<polygon points="{" ".join(contour)}" fill="{GRIS if i else OR}" stroke="{FOND}" stroke-width="2"/>')
+        if i == 0:
+            if typ(tir) == "Goal":
+                dessin += [fleche(b, s, 0, 30, OR, 4, pointille=True)[0], ballon(*s, 30)]
+            contenu = f"إلى {echappe(nom[tir['playerId']])} {tir['minute'] + 1}'"
+            demi = len(contenu) * 10
+            sous = b[1] < a[1] and a[1] + 90 < h or a[1] < 80  # le nom du côté opposé à la passe
+            dessin.append(texte(min(max(a[0], 70 + demi), 1010 - demi), a[1] + l * 0.3 + 58 if sous else a[1] - 30, 42, contenu))
+    return cadre(len(passes), "تمريرات صنعت الخطر", nom[createur_], score, f'<g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>',
+                 '<b style="font-size:34px">كلما كان السهم أعرض، كانت الفرصة أخطر</b>', corps=72)
+
+
+# ---------- les cartes d'un match ----------
+def cartes(dossier, score):
+    """[(nom du fichier, page HTML, ce qu'elle montre)] des cartes que ce match mérite ; [] sans actions WhoScored."""
+    page = Path(dossier) / "whoscored.html"
+    if not page.exists():
+        return []
+    d = whoscored.lire(page.read_text(encoding="utf-8"))
+    actions = bascules.preparer(d)[0]
+    reel = next(d[c] for c in ("home", "away") if d[c]["name"] == "Real Madrid")
+    equipe, nom = reel["teamId"], {p["playerId"]: nom_arabe(p["name"]) for p in reel["players"]}
+    fm = Path(dossier) / "fotmob.json"
+    tirs = (json.loads(fm.read_text(encoding="utf-8"))["content"].get("shotmap") or {}).get("shots") or [] if fm.exists() else []
+    par_tir = lambda cle: {int(t["id"]): t.get(cle) for t in tirs}
+    faites = []
+    for but, passes in buts_construits(actions, equipe):
+        if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score):
+            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({but['minute'] + 1}e) : {len(passes)} passes, départ de l'action, dernière passe, tir"))
+            break
+    if gardien := arrets(actions, equipe):
+        faites.append(("carte-gardien", carte_gardien(gardien[1], par_tir("expectedGoalsOnTarget"), nom[gardien[0]], score),
+                       f"arrêts de {nom[gardien[0]]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)"))
+    if meilleur := createur(actions, equipe, par_tir("expectedGoals")):
+        faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score),
+                       f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion"))
+    return faites

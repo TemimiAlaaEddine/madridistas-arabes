@@ -192,7 +192,7 @@ try:
     with tempfile.TemporaryDirectory() as _tmp:
         a.BASE = Path(_tmp)
         _d = a.BASE / "matchs" / "x"
-        for _n in ("photos/01.jpg", "photos/13.jpg", "photos/36.jpg", "photos/planche-1.jpg", "photos/club-1.jpg", "graphiques/comparaison.png", "graphiques/xg.png"):
+        for _n in ("photos/01.jpg", "photos/13.jpg", "photos/36.jpg", "photos/planche-1.jpg", "photos/club-1.jpg", "graphiques/carte-but.png", "graphiques/comparaison.png", "graphiques/xg.png"):
             (_d / _n).parent.mkdir(parents=True, exist_ok=True)
             (_d / _n).write_bytes(_n.encode())
         (_d / "photos/club-1.jpg").write_bytes(b"photos/01.jpg")  # la photo principale sous un autre nom

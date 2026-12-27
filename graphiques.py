@@ -49,8 +49,8 @@ svg text{{font-family:Cairo,Tahoma,sans-serif}}
 <div class="corps">{corps}</div><div class="pied"><span>المصدر: {e(source)}</span><b>@ElMadridistAlaa</b></div></div></body></html>"""
 
 
-def legende(*paires):
-    return '<div class="legende">' + "".join(f'<span><i style="background:{c}"></i>{e(n)}</span>' for n, c in paires) + "</div>"
+def legende(*paires, fin=""):
+    return '<div class="legende">' + "".join(f'<span><i style="background:{c}"></i>{e(n)}</span>' for n, c in paires) + fin + "</div>"
 
 
 def comparaison(stats, rm_dom, noms):
@@ -236,6 +236,13 @@ def generer(dossier):
     for nom, titre, sous, corps, quoi, *source in a_faire:
         if capture(page(titre, sous, corps, *source), sortie / f"{nom}.png", L, H, sortie):
             faits.append((f"{nom}.png", quoi))
+    import cartes_opta  # ici : il reprend les couleurs et la légende de ce module
+    try:
+        for nom, html, quoi in cartes_opta.cartes(dossier, score):
+            if capture(html, sortie / f"{nom}.png", cartes_opta.COTE, cartes_opta.COTE, sortie):
+                faits.append((f"{nom}.png", quoi))
+    except Exception as err:  # une carte ratée ne fait pas perdre les graphiques déjà faits
+        print(f"! Cartes Opta impossibles ({err!r})")
     shutil.rmtree(sortie / "profil", ignore_errors=True)  # profil Edge jetable (~13 Mo)
     return faits
 

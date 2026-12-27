@@ -1,0 +1,75 @@
+"""Vérification rapide, sans navigateur ni réseau : python test_cartes_opta.py (le rendu PNG se vérifie avec graphiques.py)."""
+import sys
+
+import cartes_opta as c
+
+sys.stdout.reconfigure(encoding="utf-8")
+REAL, ADV = 52, 9
+NOMS = {1: "كورتوا", 2: "هاوسن", 3: "غولر", 4: "مبابي"}
+
+
+def action(n, type_, equipe=REAL, joueur=3, x=50, y=50, fin=None, t=None, periode=1, reussi=1, qualifs=(), **plus):
+    valeurs = [q if isinstance(q, tuple) else (q, None) for q in qualifs]
+    a = {"id": 1000 + n, "eventId": n, "teamId": equipe, "playerId": joueur, "type": {"displayName": type_}, "outcomeType": {"value": reussi},
+         "period": {"value": periode}, "x": x, "y": y, "minute": n, "t": n / 20 if t is None else t, "isTouch": type_ != "Foul",
+         "qualifiers": [{"type": {"displayName": q}, "value": v} for q, v in valeurs]}
+    return a | ({"endX": fin[0], "endY": fin[1]} if fin else {}) | plus
+
+
+passe = lambda n, x, y, u, v, joueur=3, **kw: action(n, "Pass", joueur=joueur, x=x, y=y, fin=(u, v), **kw)
+perte = action(1, "Pass", ADV, reussi=0)
+tacle = action(2, "Tackle", joueur=2, x=30, y=70)
+suite = [passe(4, 32, 70, 50, 60, 4), passe(5, 51, 60, 70, 30), passe(6, 72, 30, 88, 50)]
+but = action(7, "Goal", joueur=4, x=89, y=50, isShot=True, qualifs=[("GoalMouthY", 48)])
+match = [perte, tacle, action(3, "BallRecovery", joueur=4, x=31, y=70), *suite, but]
+
+# but : passes depuis la récupération, premier joueur qui prend le ballon (pas le premier passeur)
+(b, passes), = c.buts_construits(match, REAL)
+assert passes == suite and c.debut(match, passes[0]) == (tacle, None)
+assert c.debut([perte, *suite], suite[0]) == (suite[0], None), "ballon rendu directement : le premier passeur"
+html = c.carte_but(b, passes, *c.debut(match, passes[0]), NOMS, "ريال مدريد 1-0 خيتافي")
+assert all(x in html for x in (">3</div>", "هاوسن", "غولر", "مبابي", "استعادة الكرة", "خيتافي", "الدقيقة 8")) and c.VERT not in html
+touche = passe(4, 32, 100, 50, 60, 2, qualifs=["ThrowIn"])
+assert c.debut([perte, touche], touche) == (touche, "رمية تماس")
+html = c.carte_but(but, [touche, *suite[1:]], touche, "رمية تماس", NOMS, "")
+assert "رمية تماس" in html and "استعادة الكرة" not in html and c.ROUGE not in html, "jeu arrêté : pas de fausse récupération"
+assert c.debut([action(1, "Goal", ADV), suite[0]], suite[0])[1] == c.debut([suite[0]], suite[0])[1] == c.ENGAGEMENT
+assert not c.buts_construits([*match[:-1], but | {"qualifiers": [{"type": {"displayName": "Penalty"}}]}], REAL)
+assert not c.buts_construits([perte, *suite[1:], but], REAL), "2 passes : pas de construction à montrer"
+courte = [*suite[:2], passe(6, 88.5, 50, 89, 50)]
+assert c.carte_but(but, courte, tacle, None, NOMS, "") is None, "dernière passe cachée sous le ballon"
+
+# gardien
+tir = lambda n, type_="SavedShot", **kw: action(n, type_, ADV, 90, isShot=True, qualifs=[("GoalMouthY", 46 + n % 8), ("GoalMouthZ", 10), *kw.pop("q", ())], **kw)
+arret = lambda n, joueur=1, **kw: action(n, "Save", joueur=joueur, x=2, **kw)
+cadres = [tir(n) for n in range(10, 15)]
+saves = [arret(n) for n in range(10, 15)]
+bloque = [tir(20, q=["Blocked"]), arret(20, 2, qualifs=["OutfielderBlock"])]
+assert c.arrets(cadres + saves + bloque, REAL) == (1, cadres), "tir contré par un défenseur : ni tir cadré ni arrêt"
+assert c.arrets(cadres + saves + [tir(15, "Goal")], REAL) and not c.arrets(cadres + saves + [tir(15, "Goal"), tir(16, "Goal")], REAL)
+assert not c.arrets(cadres + saves + [arret(30)], REAL), "un arrêt de plus que de tirs : compte faux, pas de carte"
+assert not c.arrets(cadres + saves[:4] + [arret(14, 5)], REAL), "deux gardiens"
+assert not c.arrets(cadres[:4] + saves[:4], REAL)
+xgot = {1010 + i: v for i, v in enumerate((0.04, 0.64, 0.01, 0.09, 0.16))}
+html = c.carte_gardien(cadres, xgot, "كورتوا", "")
+assert 'direction="rtl"' not in html, "minute « 66' », pas « '66 »"
+assert 'r="80.0"' in html and 'r="20.0"' in html and "أصعب" in html, "surface proportionnelle au xGOT"
+html = c.carte_gardien(cadres, {}, "كورتوا", "")
+assert html.count('r="30.0"') == 5 and "أصعب" not in html, "sans xGOT : ronds égaux, sans la phrase"
+
+# créateur
+tirs = [action(41 + 2 * i, "SavedShot", joueur=4, x=88, y=50, isShot=True, qualifs=["Assisted", ("RelatedEventId", 40 + 2 * i)]) for i in range(4)]
+assists = [passe(40 + 2 * i, 60 + i, 30, 85, 50) for i in range(4)]
+xg = {t["id"]: v for t, v in zip(tirs, (0.1, 0.7, 0.2, 0.3))}
+joueur, faites = c.createur(assists + tirs, REAL, xg)
+assert joueur == 3 and [p[2] for p in faites] == [0.7, 0.3, 0.2, 0.1]
+html = c.carte_createur(faites, joueur, NOMS, "")
+assert html.count("<polygon") == 4 and html.count("إلى") == 1 and "مبابي 44'" in html, "seule la plus grande est nommée, aucun ballon sans but"
+assert not c.createur(assists + tirs, REAL, xg | {tirs[3]["id"]: 0.5}), "aucune ne se détache"
+corner = [assists[1] | {"qualifiers": [{"type": {"displayName": "CornerTaken"}}]}]
+assert not c.createur(assists[:1] + corner + assists[2:] + tirs, REAL, xg), "corner écarté"
+assert not c.createur(assists + tirs, REAL, {}), "sans xG"
+
+assert c.nom_arabe("Andrii Lunin") == c.nom_arabe("Andriy Lunin") == "لونين" and c.nom_arabe("Joueur Inconnu") == "Joueur Inconnu"
+assert c.cartes("matchs/inexistant", "") == []
+print("OK cartes Opta")
