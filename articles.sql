@@ -682,7 +682,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',7,113558,6167);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
-INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',33,297498,19507);
+INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -798,11 +798,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',19,38,198134,85306,5599,4.17103399999999957e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',20,40,210394,88624,5649,0.4321054);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',8,16,17804,34004,990,0.1477284);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',12,24,116144,182155,41363,1.1539124);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',7,28,59516,23044,3786,0.00709976);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',22,44,42007,76466,541,3.15562700000000029e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',24,48,45945,83297,559,0.3434685);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24392,6 +24392,7 @@ INSERT INTO "decisions" VALUES(3386,'2026-12-28T08:10:46','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(3387,'2026-12-28T08:25:40','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml','ge.globo','Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3388,'2026-12-28T08:31:04','WEEK_MODE','https://as.com/futbol/primera/los-retos-de-mbappe-para-2027-f202612-n/','AS','Los retos de Mbappé para 2027','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'apport de mbappé','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3389,'2026-12-28T08:31:04','WEEK_MODE','https://www.footmercato.net/a5183322691961212941-le-fc-barcelone-est-en-train-de-degouter-le-real-madrid-pour-erling-halaand','Foot Mercato','Le FC Barcelone est en train de dégoûter le Real Madrid pour Erling Halaand','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3390,'2026-12-28T08:55:39','WEEK_MODE','https://www.footmercato.net/a8089953980959944803-real-madrid-le-bayern-munich-a-tente-le-coup-jude-bellingham','Foot Mercato','Real Madrid : le Bayern Munich a tenté le coup Jude Bellingham',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63961,7 +63962,6 @@ INSERT INTO "posts" VALUES(2199,'🔄 ميركاتو | سبورت | هالاند
 
 #هالاند #ريال_مدريد',NULL,'regroupé','2026-12-28T08:31:22','regroupé','2026-12-28T08:31:23');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T08:55:38',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:01:16',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:01:18',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:05:37',1.0,1797246000,0.38,1797688800,0.0);
@@ -65841,6 +65841,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T08:45:55',0.18,1798459200,0.24,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:45:57',0.18,1798459200,0.24,1798898400,0.0133589);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:50:47',0.19,1798459200,0.24,1798898400,0.0145749);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:50:48',0.19,1798459200,0.24,1798898400,0.0133869);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:55:39',0.19,1798459200,0.25,1798898400,1.50020000000000014e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:55:41',0.19,1798459200,0.25,1798898400,0.0145469);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:55:43',0.2,1798459200,0.25,1798898400,0.0133589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71626,4 +71629,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml','Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid','2026-12-28T08:25:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/los-retos-de-mbappe-para-2027-f202612-n/','Los retos de Mbappé para 2027','2026-12-28T08:31:04');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5183322691961212941-le-fc-barcelone-est-en-train-de-degouter-le-real-madrid-pour-erling-halaand','Le FC Barcelone est en train de dégoûter le Real Madrid pour Erling Halaand','2026-12-28T08:31:22');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8089953980959944803-real-madrid-le-bayern-munich-a-tente-le-coup-jude-bellingham','Real Madrid : le Bayern Munich a tenté le coup Jude Bellingham','2026-12-28T08:55:39');
 COMMIT;
