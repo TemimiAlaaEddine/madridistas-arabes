@@ -704,7 +704,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',6,94154,3475);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
-INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',5,105648,11625);
+INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',6,124282,11706);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',3,35234,1406);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -820,7 +820,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',96,192,1142154,453427,26225,2.19055739999999898e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',97,194,1154414,459799,26306,2.2180853999999992e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',43,86,542472,584978,135362,3.7479511999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',36,144,313640,110388,19047,3.47519000000000161e-02);
@@ -24773,6 +24773,7 @@ INSERT INTO "decisions" VALUES(3498,'2026-12-28T20:01:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3499,'2026-12-28T20:01:05','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/arda-guler-recibe-el-premio-maradona-en-los-globe-soccer-2026-28-12-2026','Real Madrid CF (site officiel)','Arda Güler recibe el Premio Maradona en los Globe Soccer 2026',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3500,'2026-12-28T20:01:05','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-premios-globe-soccer-al-mejor-jugador-y-al-mejor-delantero-de-2026-28-12-2026','Real Madrid CF (site officiel)','Mbappé, Premios Globe Soccer al mejor jugador y al mejor delantero de 2026',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3501,'2026-12-28T20:05:43','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Marca','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3502,'2026-12-28T20:15:43','WEEK_MODE','https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Public','Kylian Mbappé sacré meilleur joueur de l''année 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66979,6 +66980,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T20:02:08',0.08,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:05:43',0.08,1798495200,0.26,1798898400,0.029136);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:05:59',0.08,1798495200,0.26,1798898400,0.0792129);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:06:05',0.08,1798495200,0.26,1798898400,9.46500000000000075e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-28T20:15:43',0.08,1798495200,0.26,1798898400,0.027528);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72878,4 +72880,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-premios-globe-soccer-al-mejor-jugador-y-al-mejor-delantero-de-2026-28-12-2026','Mbappé, Premios Globe Soccer al mejor jugador y al mejor delantero de 2026','2026-12-28T20:01:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/milan-vuelve-por-endrick-partido-contra-getafe-70-millones-variables-opcion-recompra-segun-la-gazzetta_348694_102.html','El Milan vuelve a por Endrick tras el partido contra el Getafe: 70 millones, variables y opción de recompra, según ''La Gazzetta''','2026-12-28T20:01:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','2026-12-28T20:05:59');
+INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Kylian Mbappé sacré meilleur joueur de l''année 2026','2026-12-28T20:15:43');
 COMMIT;
