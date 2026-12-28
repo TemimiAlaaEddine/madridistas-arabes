@@ -706,6 +706,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
+INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',2,46222,771);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -820,9 +821,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',98,196,1166674,466151,26596,2.24762339999999927e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',99,198,1178934,472627,27027,2.27906739999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',44,88,556661,598304,137997,3.82902809999999949e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',45,90,557319,625128,138337,3.93979389999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',37,148,322519,113207,19351,3.55568900000000145e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24782,6 +24783,7 @@ INSERT INTO "decisions" VALUES(3500,'2026-12-28T20:01:05','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3501,'2026-12-28T20:05:43','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Marca','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3502,'2026-12-28T20:15:43','WEEK_MODE','https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Public','Kylian Mbappé sacré meilleur joueur de l''année 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3503,'2026-12-28T20:25:42','WEEK_MODE','https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','AS','“La presión del Milan por Endrick es muy fuerte”','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3504,'2026-12-28T21:01:05','WEEK_MODE','https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','Foot Mercato','L’agent d’Endrick fait le point sur son avenir','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : تصريحات وكيل إندريك نُشرت: déjà publié (pression du Milan, Mourinho refuse le départ), sans fait nouveau','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67004,6 +67006,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T20:15:43',0.08,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:25:42',0.08,1798495200,0.27,1798898400,2.95380000000000017e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:26:02',0.08,1798495200,0.27,1798898400,8.10769000000000073e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:45:53',0.12,1798495200,0.27,1798898400,0.00080499);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:05',0.15,1798495200,0.27,1798898400,0.031444);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:12',0.15,1798495200,0.27,1798898400,0.1107658);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72906,4 +72910,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/milan-vuelve-por
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','2026-12-28T20:05:59');
 INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Kylian Mbappé sacré meilleur joueur de l''année 2026','2026-12-28T20:15:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','“La presión del Milan por Endrick es muy fuerte”','2026-12-28T20:26:02');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','L’agent d’Endrick fait le point sur son avenir','2026-12-28T21:01:12');
 COMMIT;
