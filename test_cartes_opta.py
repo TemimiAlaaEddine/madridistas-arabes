@@ -82,6 +82,24 @@ corner = [assists[1] | {"qualifiers": [{"type": {"displayName": "CornerTaken"}}]
 assert not c.createur(assists[:1] + corner + assists[2:] + tirs, REAL, xg), "corner écarté"
 assert not c.createur(assists + tirs, REAL, {}), "sans xG"
 
+# dribbles
+dribble = lambda n, joueur=4, **kw: action(n, "TakeOn", joueur=joueur, x=60 + n, y=70, **kw)
+frappe = lambda n, type_="SavedShot": action(n, type_, joueur=3, x=88, isShot=True)
+serie = [dribble(1), frappe(2), dribble(4), dribble(5, reussi=0), frappe(6, "Goal"), dribble(10), action(11, "Pass", ADV), frappe(12),
+         dribble(20), passe(21, 90, 0, 95, 50, qualifs=["CornerTaken"]), frappe(22), dribble(30), dribble(31, 2), frappe(35)]
+joueur, faits = c.dribbleur(serie, REAL)
+assert joueur == 4 and [t and t["eventId"] for _, t, _ in faits] == [2, 6, None, None, None, None], "ballon rendu, corner, tir trop tard : dribble sans suite"
+html = c.carte_dribbles(faits, joueur, NOMS, "")
+assert ">5</div>" in html and "من أصل 6" in html and "تسديدة غولر 3" in html and "هدف غولر 7" in html and "غير ناجحة" in html
+assert "غير ناجحة" not in c.carte_dribbles([d for d in faits if c.reussi(d[0])], joueur, NOMS, ""), "aucun raté : pas de croix dans les clés"
+assert c.dribbleur([*serie[:2], *(dribble(40 + n) for n in range(4))], REAL), "un tir suffit"
+assert not c.dribbleur([dribble(40 + n) for n in range(6)], REAL) and not c.dribbleur(serie[:8], REAL), "aucun tir ; moins de 5 réussis"
+assert not c.dribbleur(serie + [dribble(40 + n, reussi=0) for n in range(5)], REAL), "moins de la moitié réussis"
+fin = lambda type_, tireur, passeur: c.carte_dribbles([(dribble(1), frappe(3, type_) | {"playerId": tireur}, passeur and passe(2, 60, 50, 88, 50, passeur))], 4, NOMS, "")
+assert "هدفه 4" in fin("Goal", 4, 3) and "تسديدته 4" in fin("SavedShot", 4, None), "son propre tir"
+assert "تمريرة حاسمة 4" in fin("Goal", 3, 4) and "تمريرة مفتاحية 4" in fin("SavedShot", 3, 4) and "غولر" not in fin("SavedShot", 3, 4), "sa passe clé"
+assert "تسديدة غولر 4" in fin("SavedShot", 3, 2), "la passe clé d'un autre"
+
 # lignes d'Opta posées sur celles du terrain dessiné
 proche = lambda a, b: all(abs(u - v) < 0.01 for u, v in zip(a, b))
 assert proche(c.metres(83, 78.9), (88.5, 13.84)) and proche(c.metres(17, 21.1), (16.5, 54.16)) and proche(c.metres(50, 50), (52.5, 34))

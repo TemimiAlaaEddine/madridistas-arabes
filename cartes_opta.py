@@ -1,5 +1,5 @@
 """Cartes d'après-match tirées des actions Opta (PNG 1080×1080, arabe) : la construction d'un but, le but le moins probable, les arrêts
-du gardien, les passes du meilleur créateur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
+du gardien, les passes du meilleur créateur, les dribbles d'un joueur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
 
 Règle visuelle (choix de l'utilisateur, 27 déc. 2026) : la taille dit combien (danger, difficulté), la couleur dit quoi (or = moment fort,
 gris = le reste) ; un chiffre géant collé à sa phrase ; une carte ne dit qu'une chose.
@@ -24,6 +24,8 @@ PASSES_BUT = range(3, 10)  # au-delà de 9 passes, le dessin s'emmêle (essai PS
 TIRS_CADRES, BUTS_ENCAISSES = 5, 1  # carte du gardien : au moins, au plus
 BUT_RARE = 5  # carte du but presque impossible : chances de marquer, en %, au plus
 PASSES_CREATEUR, GRANDE_OCCASION = 3, 0.3  # et la plus grande occasion vaut au moins le double de la suivante
+DRIBBLES, DANGEREUX = 5, 1  # carte des dribbles : réussis (et la moitié au moins des tentés), suivis d'un tir, au moins
+SUITE = 10 / 60  # minutes entre un dribble et le tir qui le suit
 REMISES = {"FreekickTaken": "ركلة حرة", "ThrowIn": "رمية تماس", "GoalKick": "ركلة مرمى", "CornerTaken": "ركلة ركنية"}
 ENGAGEMENT = "ركلة البداية"
 
@@ -112,15 +114,22 @@ def arrets(actions, equipe):
     return gardiens[0], tirs
 
 
+def passe_du_tir(actions, tir):
+    """La passe qui a donné ce tir (la passe clé), ou None."""
+    if "Assisted" not in bascules.quals(tir):
+        return None
+    n = int(tir.get("relatedEventId") or valeur(tir, "RelatedEventId") or -1)
+    return next((a for a in actions if a["teamId"] == tir["teamId"] and int(a["eventId"]) == n and typ(a) == "Pass"), None)
+
+
 def createur(actions, equipe, xg):
     """(joueur, [(passe, tir, xG)] la plus grande occasion d'abord) de celui dont les passes dans le jeu ont créé le plus de danger, si l'une
     d'elles se détache nettement ; sinon None."""
-    par_id = {int(a["eventId"]): a for a in actions if a["teamId"] == equipe}
     creations = {}
     for tir in actions:
-        if tir["teamId"] == equipe and tir.get("isShot") and "Assisted" in bascules.quals(tir) and xg.get(int(tir["id"])):
-            passe = par_id.get(int(tir.get("relatedEventId") or valeur(tir, "RelatedEventId") or -1))
-            if passe and typ(passe) == "Pass" and not bascules.quals(passe) & set(REMISES):
+        if tir["teamId"] == equipe and tir.get("isShot") and xg.get(int(tir["id"])):
+            passe = passe_du_tir(actions, tir)
+            if passe and not bascules.quals(passe) & set(REMISES):
                 creations.setdefault(passe["playerId"], []).append((passe, tir, xg[int(tir["id"])]))
     if not creations:
         return None
@@ -129,6 +138,31 @@ def createur(actions, equipe, xg):
     if len(passes) < PASSES_CREATEUR or passes[0][2] < max(GRANDE_OCCASION, 2 * passes[1][2]):
         return None
     return joueur, passes
+
+
+def tir_apres(actions, i):
+    """Le tir de l'équipe dans les 10 s après le dribble actions[i], sans que l'adversaire ait eu le ballon ni que le jeu ait repris ; sinon None."""
+    dribble = actions[i]
+    for a in actions[i + 1:]:
+        if a["period"]["value"] != dribble["period"]["value"] or a["t"] - dribble["t"] > SUITE or bascules.quals(a) & set(REMISES):
+            return None
+        if a["teamId"] != dribble["teamId"]:
+            if typ(a) in bascules.POSSESSION and reussi(a):
+                return None
+        elif a.get("isShot"):
+            return a
+    return None
+
+
+def dribbleur(actions, equipe):
+    """(joueur, [(dribble, tir qui suit ou None, passe clé de ce tir ou None)]) de celui dont les dribbles ont amené le plus de tirs, ou None si personne n'atteint les seuils."""
+    par_joueur = {}
+    for i, a in enumerate(actions):
+        if a["teamId"] == equipe and typ(a) == "TakeOn":
+            par_joueur.setdefault(a["playerId"], []).append((a, tir := tir_apres(actions, i) if reussi(a) else None, tir and passe_du_tir(actions, tir)))
+    note = lambda liste: (sum(bool(tir) for _, tir, _ in liste), sum(reussi(a) for a, *_ in liste))
+    retenus = [(j, l) for j, l in par_joueur.items() if note(l)[0] >= DANGEREUX and note(l)[1] >= max(DRIBBLES, len(l) / 2)]
+    return max(retenus, key=lambda c: note(c[1]), default=None)
 
 
 # ---------- dessin ----------
@@ -354,6 +388,36 @@ def carte_createur(passes, createur_, nom, score, photo=None):
                  '<b style="font-size:34px">كلما كان السهم أعرض، كانت الفرصة أخطر</b>', corps=72, photo=photo)
 
 
+def carte_dribbles(dribbles, joueur, nom, score, photo=None):
+    """Page des dribbles d'un joueur à leur place sur le terrain : en or ceux qu'un tir a suivis (le sien, sa passe clé, ou le tir d'un
+    coéquipier, alors nommé), croix pour les ratés."""
+    fond, P, h = terrain([(a["x"], a["y"]) for a, *_ in dribbles], 12)
+    dessin, noms, boites = [], [], [(P(a["x"], a["y"])[0] - 28, P(a["x"], a["y"])[1] - 28, 56, 56) for a, *_ in dribbles]
+    for a, tir, passe in sorted(dribbles, key=lambda d: (bool(d[1]), not reussi(d[0]))):  # les ratés au-dessus des réussis, l'or au-dessus de tout
+        x, y = P(a["x"], a["y"])
+        if not reussi(a):
+            dessin += [f'<path d="M{x - 11:.1f} {y - 11:.1f}l22 22m0 -22l-22 22" stroke="{c}" stroke-width="{l}" stroke-linecap="round"/>' for c, l in ((FOND, 16), (GRIS, 6))]
+            continue
+        dessin.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{32 if tir else 24}" fill="{OR if tir else GRIS}" stroke="{FOND}" stroke-width="3"/>')
+        if tir:
+            but = typ(tir) == "Goal"
+            if tir["playerId"] == joueur:
+                fait = "هدفه" if but else "تسديدته"
+            elif passe and passe["playerId"] == joueur:
+                fait = "تمريرة حاسمة" if but else "تمريرة مفتاحية"
+            else:
+                fait = f"{'هدف' if but else 'تسديدة'} {echappe(nom[tir['playerId']])}"
+            contenu = f"{fait} {minute(tir)}"
+            large = 19 * len(contenu)
+            u, v = place_libre(x, y, 32, large, 44, boites, [], h)
+            boites.append((u, v, large, 44))
+            noms.append(texte(u + large / 2, v + 34, 36, contenu, OR))
+    reussis = sum(reussi(a) for a, *_ in dribbles)
+    cles = legende(("بعدها تسديدة أو هدف", OR), ("مراوغة ناجحة", GRIS), fin=f'<span style="color:{DOUX}">✕ غير ناجحة</span>' if reussis < len(dribbles) else "")
+    return cadre(reussis, f"{'مراوغات' if reussis < 11 else 'مراوغة'} ناجحة<br>من أصل {len(dribbles)}", nom[joueur], score,
+                 f'<g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin + noms)}</g>', cles, corps=76, photo=photo)
+
+
 # ---------- les cartes d'un match ----------
 def cartes(dossier, score, photo=None):
     """[(nom du fichier, page HTML, ce qu'elle montre, (nom, numéro) du joueur)] des cartes que ce match mérite ; [] sans actions WhoScored.
@@ -385,6 +449,9 @@ def cartes(dossier, score, photo=None):
     if meilleur := createur(actions, equipe, xg):
         faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score, photo),
                        f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion", maillot[meilleur[0]]))
+    if meilleur := dribbleur(actions, equipe):
+        faites.append(("carte-dribbles", carte_dribbles(meilleur[1], meilleur[0], nom, score, photo),
+                       f"dribbles de {nom[meilleur[0]]} : {sum(reussi(a) for a, *_ in meilleur[1])} réussis sur {len(meilleur[1])}, en or les {sum(bool(t) for _, t, _ in meilleur[1])} suivis d'un tir ou d'un but", maillot[meilleur[0]]))
     return faites
 
 
