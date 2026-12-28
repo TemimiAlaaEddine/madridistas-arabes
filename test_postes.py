@@ -1,4 +1,5 @@
 """Tests hors ligne de postes.py : rôles, comptes, score, raisons."""
+import json
 import sys
 
 import postes
@@ -76,6 +77,22 @@ _n = lambda v, m: postes.noter("avant-centre", v, _rep, m)[1]
 assert round(_n(_vite, 22.5)["touches_surface"] / _n(_vite, 90)["touches_surface"], 2) == 0.25
 assert _n(_vite, 22.5)["finition"] > _n(_vite, 90)["finition"], "le même résultat en moins de temps vaut au moins autant"
 print("OK entrée courte")
+
+# repères : recalculés seulement quand matchs/ en contient plus (sur GitHub, un seul match est présent : jamais)
+import tempfile
+from pathlib import Path
+_ici, _refaire, _appels = postes.ICI, postes.construire_reperes, []
+postes.construire_reperes = lambda: _appels.append(1)
+_n_rep = json.loads(postes.REPERES.read_text(encoding="utf-8"))["matchs"]
+with tempfile.TemporaryDirectory() as _t:
+    postes.ICI = Path(_t)
+    for _i in range(_n_rep + 1):
+        (Path(_t) / "matchs" / str(_i)).mkdir(parents=True)
+        (Path(_t) / "matchs" / str(_i) / "whoscored.html").touch()
+        assert postes.actualiser_reperes() == (_i + 1 > _n_rep)
+postes.ICI, postes.construire_reperes = _ici, _refaire
+assert len(_appels) == 1
+print("OK repères")
 
 # sélection, par rapport à la moyenne de l'équipe : meilleur de chaque ligne au-dessus, complété jusqu'à 3, puis en difficulté, remplaçant, habitudes
 _ev = lambda s, pid, role: (s, pid, role, 90, {}, {}, {})

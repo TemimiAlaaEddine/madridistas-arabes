@@ -23,6 +23,7 @@ import bascules
 import fotmob
 import galerie
 import onze
+import postes
 from connaissance import sans_accents
 import whoscored
 from couvertures import EDGE
@@ -91,16 +92,27 @@ def ligne_quota():
     return f"Bright Data (mois en cours, offre gratuite) : {n} requêtes sur {quota} ({100 * n / quota:.0f} %){alerte}"
 
 
-def sofascore(chemin):
-    url = f"https://www.sofascore.com/api/v1/{chemin}"
+SOFASCORE = "https://www.sofascore.com/api/v1/"
+
+
+def sofascore_gratuit(chemin):
+    """Réponse de Sofascore lue par le navigateur du PC, ou None (navigateur absent, ou refusé comme sur les serveurs de GitHub)."""
     try:
-        r = subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--virtual-time-budget=10000", "--dump-dom", url],
+        r = subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--virtual-time-budget=10000", "--dump-dom", SOFASCORE + chemin],
                            capture_output=True, timeout=90, check=True, creationflags=SANS_FENETRE)
         d = json.loads(html.unescape(re.search(r"<pre[^>]*>(.*)</pre>", r.stdout.decode("utf-8"), re.S).group(1)))
         if "error" not in d:  # refus du navigateur (serveurs de GitHub) : Sofascore répond {"error": {"code": 403}} en JSON
             return d
     except (subprocess.SubprocessError, OSError, TypeError, AttributeError, ValueError):
-        pass  # navigateur absent ou refusé : repli sur Bright Data, qui échoue parfois au 1er essai
+        pass
+    return None
+
+
+def sofascore(chemin):
+    d = sofascore_gratuit(chemin)
+    if d is not None:
+        return d
+    url = SOFASCORE + chemin  # repli sur Bright Data, qui échoue parfois au 1er essai
     try:
         d = json.loads(bright_data(url))
     except (subprocess.SubprocessError, ValueError):
@@ -113,6 +125,29 @@ def sofascore(chemin):
 def matchs_joues(calendrier):
     """(id, date, domicile, extérieur, score) des matchs terminés de la page calendrier WhoScored."""
     return [m for m in LIGNE.findall(calendrier) if m[4] != "vs"]
+
+
+def course(s):
+    """« 11,9 km, 12 sprints, 32,0 km/h au plus » d'après les stats Sofascore d'un joueur, ou "" (publié quelques heures ou jours après le match)."""
+    if not s.get("kilometersCovered"):
+        return ""
+    return f"{s['kilometersCovered']:.1f} km, {s.get('numberOfSprints', 0)} sprints, {s.get('topSpeed', 0):.1f} km/h au plus".replace(".", ",")
+
+
+def courses(dossier):
+    """{numéro de maillot: course} des joueurs du Real sur un match enregistré ; absentes du fichier, relues sur Sofascore (gratuit) et gardées."""
+    fichier = Path(dossier) / "sofascore.json"
+    if not fichier.exists():
+        return {}
+    d = json.loads(fichier.read_text(encoding="utf-8"))
+    cote = "home" if d["event"]["homeTeam"]["id"] == SOFA_EQUIPE else "away"
+    lire = lambda compos: {int(p["shirtNumber"]): c for p in compos[cote]["players"] if (c := course(p.get("statistics") or {}))}
+    if not lire(d["lineups"]):
+        compos = sofascore_gratuit(f"event/{d['event']['id']}/lineups")
+        if compos and lire(compos):
+            d["lineups"] = compos
+            fichier.write_text(json.dumps(d), encoding="utf-8")
+    return lire(d["lineups"])
 
 
 def resume_sofascore(stats, compos):
@@ -134,6 +169,7 @@ def resume_sofascore(stats, compos):
                       f" | valeur (Sofascore) passes {s.get('passValueNormalized', 0):+.2f}, dribbles {s.get('dribbleValueNormalized', 0):+.2f},"
                       f" défense {s.get('defensiveValueNormalized', 0):+.2f} | fautes subies {s.get('wasFouled', 0)}"
                       f" | aériens {s.get('aerialWon', 0)}/{s.get('aerialWon', 0) + s.get('aerialLost', 0)}"
+                      + (f" | a couru {course(s)}" if course(s) else "")
                       + "".join(f" | {nom} {s[k]:g}" for k, nom in RARES.items() if s.get(k)))
 
 
@@ -205,6 +241,8 @@ def main():
         else:
             sys.exit("Ni WhoScored ni Sofascore n'ont les données de ce match : pas d'analyse possible.")
         partie_photos(numeros, dossier, date)
+    if postes.actualiser_reperes():
+        print(f"\nRepères des notes recalculés avec ce match : {postes.REPERES.name} à envoyer sur GitHub")
 
 
 def noms_arabes(noms):

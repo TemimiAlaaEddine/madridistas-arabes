@@ -30,6 +30,20 @@ try:
 except ValueError:
     pass
 m.subprocess.run, m.bright_data = _vrai
+# courses : absentes 5 h après le match, relues plus tard sur Sofascore et gardées dans le fichier
+import pathlib
+import tempfile
+_j = lambda **s: {"home": {"players": []}, "away": {"players": [{"shirtNumber": 10, "statistics": s}]}}
+with tempfile.TemporaryDirectory() as _t:
+    _f = pathlib.Path(_t) / "sofascore.json"
+    _f.write_text(json.dumps({"event": {"id": 1, "homeTeam": {"id": 42}}, "lineups": _j(minutesPlayed=90)}), encoding="utf-8")
+    _lu, m.sofascore_gratuit = m.sofascore_gratuit, lambda chemin: None
+    assert m.courses(_t) == {}, "Sofascore refuse : rien, sans erreur"
+    m.sofascore_gratuit = lambda chemin: _j(minutesPlayed=90, kilometersCovered=9.48, numberOfSprints=17, topSpeed=33.19)
+    assert m.courses(_t) == {10: "9,5 km, 17 sprints, 33,2 km/h au plus"}
+    m.sofascore_gratuit = None  # déjà gardées : plus de lecture
+    assert m.courses(_t) == {10: "9,5 km, 17 sprints, 33,2 km/h au plus"}
+    m.sofascore_gratuit = _lu
 print("OK test_match")
 
 # Lecture du match : le momentum FotMob s'inverse à la 30e, au moment où Vinícius entre et où le Real double ses passes vers le dernier tiers

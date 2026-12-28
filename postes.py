@@ -256,6 +256,14 @@ def construire_reperes():
     return n, {r: v["n"] for r, v in roles.items()}
 
 
+def actualiser_reperes():
+    """Recalcule les repères si matchs/ contient plus de matchs qu'eux (jamais sur GitHub, où seul le match du jour est présent)."""
+    if len(list(ICI.glob("matchs/*/whoscored.html"))) <= json.loads(REPERES.read_text(encoding="utf-8"))["matchs"]:
+        return False
+    construire_reperes()
+    return True
+
+
 def duree(minutes):
     """Part du match jouée : 20 minutes prouvent moins que 90."""
     return min(1, minutes / 90)
@@ -405,6 +413,7 @@ def evaluer_joueur(dossier, nom, reperes=None, mini=15):
     entre eux : écart à la note de l'équipe, plus un bonus (ou un malus) selon la force de l'adversaire (choix de l'utilisateur, 2026-12-28)."""
     import uefa
     from connaissance import sans_accents
+    from match import courses
     reperes = reperes or json.loads(REPERES.read_text(encoding="utf-8"))
     d, actions, xg, xgot, fin = charger(dossier)
     noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
@@ -414,9 +423,10 @@ def evaluer_joueur(dossier, nom, reperes=None, mini=15):
     force = uefa.points(Path(dossier).name[11:])
     for s, pid, role, m, c, v, contrib in evals:
         if sans_accents(nom) in sans_accents(noms.get(pid, "")):
+            course = courses(dossier).get(next(p["shirtNo"] for p in d[cote]["players"] if p["playerId"] == pid))
             return {"nom": noms[pid], "role": role, "minutes": round(m), "score": s, "equipe": equipe, "uefa": force,
                     "valeur": s - equipe + reperes["adversaire"]["prix"] * (force - reperes["adversaire"]["moyenne"]),
-                    "raisons": (decisif(c) + raisons(role, c, v, contrib)).strip(" ;"),
+                    "raisons": (decisif(c) + raisons(role, c, v, contrib) + (f" ; a couru {course}" if course else "")).strip(" ;"),
                     "habitudes": [t for _, t in habitudes(pid, role, m, v, reperes)[:2]], "contrib": contrib, "comptes": c,
                     "adversaire": d["away" if cote == "home" else "home"]["name"], "score_match": d.get("score")}
     return None
