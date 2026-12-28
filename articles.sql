@@ -698,7 +698,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
-INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',2,25567,615);
+INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',3,42974,829);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -813,7 +813,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',66,132,774354,284745,18442,1.40109939999999966e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',67,134,786614,289890,18656,1.42504939999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',17,34,40446,79743,1717,0.3402546);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',30,60,358015,408386,94632,2.61578550000000031e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',27,108,236674,81976,14532,2.60387400000000046e-02);
@@ -24619,6 +24619,7 @@ INSERT INTO "decisions" VALUES(3455,'2026-12-28T15:50:39','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3456,'2026-12-28T15:56:04','WEEK_MODE','https://t.me/FabrizioRomanoTG/69799','Fabrizio Romano','⭐️ 🇫🇷 Kylian Mbappé receives Top Scorer La Liga at Globe Soccer Awards.','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3457,'2026-12-28T16:01:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-remata-casi-triple-diomande-dentro-area-rival-pero-ambos-suman-tres-goles-en-liga_348678_102.html','Defensa Central','Vinicius remata casi el triple que Diomande dentro del área rival, pero ambos suman tres goles en Liga','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius ou diomande','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3458,'2026-12-28T16:01:05','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/laliga-distingue-dubai-lamine-flick-olvida-real-madrid.html','Marca','LaLiga distingue en Dubái a Lamine y Flick... pero no se olvida del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3459,'2026-12-28T16:05:41','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-jose-mourinho-decidira-sobre-emprestimo-de-joia-esquecida/','Trivela','Real Madrid: José Mourinho aceita emprestar joia esquecida a ‘Diniz espanhol’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64565,8 +64566,6 @@ INSERT INTO "posts" VALUES(2223,'📰 خبر | فابريتسيو رومانو �
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T15:56:16','buffer:6b3286a6fc98c37142353c05','2026-12-28T15:56:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T16:01:31',0.0,1797282000,0.39,1797688800,4.24567999999999959e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-14T16:01:56',0.01,1797282000,0.39,1797688800,7.85792999999999908e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:05:53',0.02,1797282000,0.39,1797688800,0.0371048);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:20:56',0.02,1797282000,0.39,1797688800,0.0377168);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:25:50',0.02,1797282000,0.39,1797688800,0.0412468);
@@ -66506,6 +66505,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T15:56:16',0.11,1798477200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:56:21',0.11,1798477200,0.26,1798898400,0.00095485);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:01:03',0.11,1798477200,0.26,1798898400,0.027494);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:01:05',0.11,1798477200,0.26,1798898400,0.0223848);
+INSERT INTO "quota_claude" VALUES('2026-12-28T16:05:41',0.11,1798477200,0.26,1798898400,2.39500000000000025e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72364,4 +72364,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pradilla-ya-supe
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69799','⭐️ 🇫🇷 Kylian Mbappé receives Top Scorer La Liga at Globe Soccer Awards.','2026-12-28T15:56:16');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-remata-casi-triple-diomande-dentro-area-rival-pero-ambos-suman-tres-goles-en-liga_348678_102.html','Vinicius remata casi el triple que Diomande dentro del área rival, pero ambos suman tres goles en Liga','2026-12-28T16:01:05');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/laliga-distingue-dubai-lamine-flick-olvida-real-madrid.html','LaLiga distingue en Dubái a Lamine y Flick... pero no se olvida del Real Madrid','2026-12-28T16:01:05');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-jose-mourinho-decidira-sobre-emprestimo-de-joia-esquecida/','Real Madrid: José Mourinho aceita emprestar joia esquecida a ‘Diniz espanhol’','2026-12-28T16:05:41');
 COMMIT;
