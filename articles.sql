@@ -698,7 +698,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
-INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',3,42974,829);
+INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',5,86200,3186);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -813,9 +813,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',67,134,786614,289890,18656,1.42504939999999957e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',68,136,798874,294993,18957,1.44970139999999947e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',17,34,40446,79743,1717,0.3402546);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',30,60,358015,408386,94632,2.61578550000000031e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',31,62,372204,420056,96688,2.6844484000000004e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',27,108,236674,81976,14532,2.60387400000000046e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',46,92,87952,157172,757,6.45237200000000066e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20942,6 +20942,13 @@ INSERT INTO "articles" VALUES(2222,'2026-12-28T15:28:32','actus','أرسنال �
 INSERT INTO "articles" VALUES(2223,'2026-12-28T15:53:03','actus','مبابي يتسلم جائزة هداف الليغا في «غلوب سوكر»','تكريم جديد لمهاجم ريال مدريد الفرنسي، وهذه المرة عن أهدافه في الدوري الإسباني.','تسلّم كيليان مبابي، مهاجم ريال مدريد، جائزة هداف الدوري الإسباني ضمن جوائز «غلوب سوكر»، بحسب ما نشره فابريتسيو رومانو.
 
 وتكرّم الجائزة النجم الفرنسي بصفته صاحب الصدارة في قائمة هدافي الليغا.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69799','⭐️ 🇫🇷 Kylian Mbappé receives Top Scorer La Liga at Globe Soccer Awards.','info','["mbappe"]','','','','كيليان مبابي يتسلم جائزة هداف الدوري الإسباني ضمن جوائز غلوب سوكر','[]','{"fr": "Mbappé reçoit le prix du meilleur buteur de la Liga aux Globe Soccer Awards", "en": "Mbappé receives the La Liga top scorer award at the Globe Soccer Awards", "resume_fr": "Kylian Mbappé, attaquant du Real Madrid, a reçu le prix du meilleur buteur de la Liga lors des Globe Soccer Awards.", "resume_en": "Real Madrid forward Kylian Mbappé received the La Liga top scorer award at the Globe Soccer Awards."}','https://cdn4.telesco.pe/file/ELOaTbV-hlgwoCx61i-rZaPREJBzzozA8neo_Yi2u2w_O0_IA1BDx50COwN7Ih_ohr91HJkGwD3_2s-bbLVljeieG9lwynzOVWhnbI2kiA7FYrut-09uA-AroNRLj0YlKHWzbcBl4v0jKNwvmNC7A6OW1AMr7olk4QrNLHEmWtvai6aZcEccHa8iiqquVLh27WvRAMnMjaZADZLKfrtLqwC-phC3VI8P0jdaQ1yZ6_G19Q9yb5yZ0IOGeG8uu9ddmZ7xGlA8I_EQ15atuvUZxGjW6lWQ_08L1BDPtgWYE-CEBQdXiMVKt-ZXpcPvNRTFQpPz2bQZaPGW6nQmVTW_1Q.jpg','[]');
+INSERT INTO "articles" VALUES(2224,'2026-12-28T16:11:10','actus','رونالدو: مبابي كان يستحق الكرة الذهبية وسيفوز بها','نجم الملكي السابق لا يرى في فوز خليفته بالجائزة سوى مسألة وقت، لكنه يضع لذلك شرطًا واحدًا.','أكد كريستيانو رونالدو أن كيليان مبابي سيفوز قريبًا بالكرة الذهبية، خلال حفل جوائز «غلوب سوكر» في دبي، بحسب ما نقلته «فوت ميركاتو» الفرنسية.
+
+وشهد الحفل السنوي، الذي ودّع به عالم كرة القدم عام 2026، حوارًا قصيرًا جمع النجم البرتغالي بالمهاجم الفرنسي. وأشاد رونالدو بما يقدمه خليفته في ريال مدريد، ورأى أنه يتعامل مع الأمر «بشكل ممتاز».
+
+وعدّد البرتغالي ما يميز مبابي، فأشار إلى كثرة الألقاب التي حصدها، ووصفه بأنه «آلة تسجيل أهداف»، كما أثنى على سرعته وحالته البدنية.
+
+ولم يكتفِ رونالدو بتوقّع تتويجه مستقبلًا، إذ يرى أن الفرنسي كان يستحق الجائزة هذا العام. واشترط أمرًا واحدًا ليبلغها: أن يواصل بالمستوى نفسه بعيدًا عن الإصابات.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a962181133359964593-cristiano-ronaldo-kylian-mbappe-remportera-le-ballon-dor','Cristiano Ronaldo : « Kylian Mbappé remportera le Ballon d’Or »','info','["mbappe"]','','','','رونالدو يرى أن مبابي استحق الكرة الذهبية هذا العام وسيفوز بها قريبًا','[]','{"fr": "Cristiano Ronaldo : Mbappé méritait le Ballon d''Or cette année et il le remportera", "en": "Cristiano Ronaldo: Mbappé deserved the Ballon d''Or this year and will win it", "resume_fr": "Aux Globe Soccer Awards à Dubaï, Cristiano Ronaldo a salué Kylian Mbappé, son successeur au Real Madrid, qu''il décrit comme une « machine à marquer ». Selon lui, le Français méritait le Ballon d''Or cette année et le remportera s''il continue ainsi sans blessure.", "resume_en": "At the Globe Soccer Awards in Dubai, Cristiano Ronaldo praised Kylian Mbappé, his successor at Real Madrid, calling him a goal machine. In his view, the Frenchman deserved the Ballon d''Or this year and will win it if he keeps this up without injuries."}','https://assets-fr.imgfoot.com/media/cache/1200x675/kylian-mbappe-2627-6ae04aef1bc60.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24620,6 +24627,7 @@ INSERT INTO "decisions" VALUES(3456,'2026-12-28T15:56:04','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3457,'2026-12-28T16:01:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/vinicius-remata-casi-triple-diomande-dentro-area-rival-pero-ambos-suman-tres-goles-en-liga_348678_102.html','Defensa Central','Vinicius remata casi el triple que Diomande dentro del área rival, pero ambos suman tres goles en Liga','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'vinicius ou diomande','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3458,'2026-12-28T16:01:05','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/laliga-distingue-dubai-lamine-flick-olvida-real-madrid.html','Marca','LaLiga distingue en Dubái a Lamine y Flick... pero no se olvida del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3459,'2026-12-28T16:05:41','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-jose-mourinho-decidira-sobre-emprestimo-de-joia-esquecida/','Trivela','Real Madrid: José Mourinho aceita emprestar joia esquecida a ‘Diniz espanhol’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3460,'2026-12-28T16:15:56','WEEK_MODE','https://www.footmercato.net/a962181133359964593-cristiano-ronaldo-kylian-mbappe-remportera-le-ballon-dor','Foot Mercato','Cristiano Ronaldo : « Kylian Mbappé remportera le Ballon d’Or »','info',1,2,3,1,1,3,'PUBLISH','information (importance 1, intérêt 3)','garde',5,NULL,NULL,0,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28420,6 +28428,7 @@ INSERT INTO "page_facebook" VALUES(2220,'2026-12-28T14:15:55','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2221,'2026-12-28T15:01:33','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2222,'2026-12-28T15:36:02','1443899325477551_122127609783544862');
 INSERT INTO "page_facebook" VALUES(2223,'2026-12-28T15:56:29','1443899325477551_122127616527544862');
+INSERT INTO "page_facebook" VALUES(2224,'2026-12-28T16:16:10','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64565,8 +64574,16 @@ INSERT INTO "posts" VALUES(2223,'📰 خبر | فابريتسيو رومانو �
 مهاجم ريال مدريد الفرنسي ينال التكريم ضمن جوائز «غلوب سوكر».
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T15:56:16','buffer:6b3286a6fc98c37142353c05','2026-12-28T15:56:25');
+INSERT INTO "posts" VALUES(2224,'📰 خبر | فوت ميركاتو الفرنسية | رونالدو: مبابي كان يستحق الكرة الذهبية هذا العام
+
+النجم البرتغالي يتوقع تتويج خليفته في ريال مدريد قريبًا، وقالها خلال حفل «غلوب سوكر» في دبي.
+
+وأشاد رونالدو بالفرنسي: «يتعامل مع الأمر بشكل ممتاز، فاز بألقاب كثيرة، إنه آلة تسجيل أهداف، وفي حالة بدنية جيدة، وسريع».
+
+وأضاف: «إذا استمر على هذا النحو دون إصابات فسيفوز بها».
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T16:16:10','regroupé','2026-12-28T16:16:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T16:05:53',0.02,1797282000,0.39,1797688800,0.0371048);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:20:56',0.02,1797282000,0.39,1797688800,0.0377168);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:25:50',0.02,1797282000,0.39,1797688800,0.0412468);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:40:53',0.03,1797282000,0.39,1797688800,3.72968000000000049e-02);
@@ -66506,6 +66523,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T15:56:21',0.11,1798477200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:01:03',0.11,1798477200,0.26,1798898400,0.027494);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:01:05',0.11,1798477200,0.26,1798898400,0.0223848);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:05:41',0.11,1798477200,0.26,1798898400,2.39500000000000025e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T16:15:56',0.12,1798477200,0.26,1798898400,0.024652);
+INSERT INTO "quota_claude" VALUES('2026-12-28T16:16:10',0.12,1798477200,0.26,1798898400,0.0686629);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72365,4 +72384,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69799','⭐️ 🇫🇷 
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/vinicius-remata-casi-triple-diomande-dentro-area-rival-pero-ambos-suman-tres-goles-en-liga_348678_102.html','Vinicius remata casi el triple que Diomande dentro del área rival, pero ambos suman tres goles en Liga','2026-12-28T16:01:05');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/laliga-distingue-dubai-lamine-flick-olvida-real-madrid.html','LaLiga distingue en Dubái a Lamine y Flick... pero no se olvida del Real Madrid','2026-12-28T16:01:05');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-jose-mourinho-decidira-sobre-emprestimo-de-joia-esquecida/','Real Madrid: José Mourinho aceita emprestar joia esquecida a ‘Diniz espanhol’','2026-12-28T16:05:41');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a962181133359964593-cristiano-ronaldo-kylian-mbappe-remportera-le-ballon-dor','Cristiano Ronaldo : « Kylian Mbappé remportera le Ballon d’Or »','2026-12-28T16:16:10');
 COMMIT;
