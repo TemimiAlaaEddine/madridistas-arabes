@@ -699,7 +699,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
-INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',5,85323,11776);
+INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',7,129234,13753);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',1,12046,677);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -815,9 +815,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',76,152,896954,337066,20624,1.64450339999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',77,154,909214,342525,20934,1.6706693999999993e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',33,66,400582,452188,109941,2.94835220000000042e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',34,68,414771,464187,111608,3.01444110000000042e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',28,112,244238,86454,15209,2.73488800000000059e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',47,94,88610,163761,766,0.671753);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20975,6 +20975,11 @@ INSERT INTO "articles" VALUES(2228,'2026-12-28T16:00:00','tactique','فينيس�
 بحسب الكاتب، لا يزال مورينيو يرى ديوماندي جناحه الأيسر الأساسي في المباريات الكبرى. فرغم تحسن فينيسيوس مقارنة ببداية الموسم، لا يقدم ما يقدمه منافسه دفاعيًا، ولا يتفوق عليه في حصيلة الأهداف والصناعة.
 
 ويرى أنطون أن البرازيلي لن يستسلم، ولن يرحل في يناير، وأمامه الموسم كله ليثبت أنه من أفضل لاعبي العالم. ويتمنى أن ينافس ديوماندي ندًا لند، لأن الملكي يحتاج إلى موهبته كي تكبر فرصه في الألقاب.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/vinicius-remata-casi-triple-diomande-dentro-area-rival-pero-ambos-suman-tres-goles-en-liga_348678_102.html','Vinicius remata casi el triple que Diomande dentro del área rival, pero ambos suman tres goles en Liga','resume','["vinicius", "diomande", "mourinho"]','','','','فينيسيوس يسدد أكثر، لكنه لا يتفوق على ديوماندي في الأهداف والصناعة','[{"valeur": "30-11", "libelle": "تسديدات من داخل المنطقة"}, {"valeur": "4,17", "libelle": "أهداف متوقعة لفينيسيوس"}, {"valeur": "68,4%", "libelle": "نجاح ديوماندي في المراوغة"}]','{"fr": "Vinicius tire bien plus que Diomande, mais leur bilan est identique", "en": "Vinicius shoots far more than Diomande, yet their tallies match"}','https://defensacentral.com/uploads/s1/52/31/47/6/diomande-vinicius-realmadrid-partido.jpeg','[]');
+INSERT INTO "articles" VALUES(2229,'2026-12-28T17:06:16','actus','رونالدو عن مبابي: «لو امتلكت سرعته للعبت 10 سنوات إضافية»','صاحب الكرات الذهبية الخمس وجد في قائد منتخب فرنسا ميزة يتمنى لو يملكها اليوم.','كشف كريستيانو رونالدو أن السرعة هي الميزة التي يتمنى أن يأخذها من كيليان مبابي، في حديث دار بينه وبين مهاجم ريال مدريد خلال حفل جوائز «غلوب سوكر»، بحسب «فوت ميركاتو».
+
+وقال البرتغالي إنه سيختار سرعة الفرنسي بالطبع، ووصفه بأنه «غزال» لشدة سرعته. وأضاف: «لو كانت لدي سرعته الآن، للعبت عشر سنوات إضافية».
+
+ويأتي هذا الإعجاب من لاعب في الحادية والأربعين من عمره، تُوّج بدوري أبطال أوروبا خمس مرات ونال العدد نفسه من الكرات الذهبية.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a2350679751059493804-cristiano-ronaldo-envie-une-qualite-de-kylian-mbappe','Cristiano Ronaldo envie une qualité de Kylian Mbappé','info','["mbappe"]','','','','رونالدو يتمنى سرعة مبابي ويؤكد أنها كانت ستمنحه عشر سنوات إضافية','[]','{"fr": "Ronaldo : « Avec la vitesse de Mbappé, je jouerais dix ans de plus »", "en": "Ronaldo: \"With Mbappé''s speed, I would play ten more years\"", "resume_fr": "Aux Globe Soccer Awards, Cristiano Ronaldo a confié à Kylian Mbappé qu''il lui prendrait sa vitesse. Le Portugais, 41 ans, l''a comparé à une gazelle et estime qu''avec une telle vitesse aujourd''hui, il jouerait encore dix ans de plus.", "resume_en": "At the Globe Soccer Awards, Cristiano Ronaldo told Kylian Mbappé that he would take his speed. The 41-year-old Portuguese compared him to a gazelle and said that with that speed today, he would play for another ten years."}','https://assets-fr.imgfoot.com/media/cache/1200x675/cristiano-ronaldo-2627.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24659,6 +24664,7 @@ INSERT INTO "decisions" VALUES(3466,'2026-12-28T16:50:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3467,'2026-12-28T16:55:38','WEEK_MODE','https://as.com/futbol/internacional/cristiano-si-sigue-asi-mbappe-sera-balon-de-oro-f202612-n/','AS','Cristiano: “Si sigue así, Mbappé será Balón de Oro”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3468,'2026-12-28T17:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/camavinga-supera-mac-allister-en-duelos-conducciones-gana-11-mas-argentino_348684_102.html','Defensa Central','Camavinga supera a Mac Allister en duelos y conducciones: gana un 11% más que el argentino','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bernardo ou camavinga','12112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3469,'2026-12-28T17:06:00','WEEK_MODE','https://as.com/futbol/lamine-yamal-reina-en-dubai-f202612-n/','AS','LaLiga reparte sus premios: Lamine, Mbappé, Espí...',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3470,'2026-12-28T17:10:45','WEEK_MODE','https://www.footmercato.net/a2350679751059493804-cristiano-ronaldo-envie-une-qualite-de-kylian-mbappe','Foot Mercato','Cristiano Ronaldo envie une qualité de Kylian Mbappé','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28466,6 +28472,7 @@ INSERT INTO "page_facebook" VALUES(2222,'2026-12-28T15:36:02','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2223,'2026-12-28T15:56:29','1443899325477551_122127616527544862');
 INSERT INTO "page_facebook" VALUES(2224,'2026-12-28T16:16:10','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2225,'2026-12-28T16:20:55','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2229,'2026-12-28T17:10:58','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64717,8 +64724,14 @@ INSERT INTO "posts" VALUES(2228,'🗞️ مقال مترجم | نانو أنطو
 ويتمنى أنطون أن يكون لفينيسيوس دور مهم هذا الموسم وأن ينافس ديوماندي ندًا لند، فالملكي يحتاج إلى أن يتألق أصحاب هذه الموهبة ويمنحوه الألقاب.
 
 إن تحقق ذلك فستكبر فرص الفريق كثيرًا في التتويج نهاية الموسم. الليغا تبدو صعبة، لكن بقية البطولات مفتوحة، وهذا الفريق ينافس جيدًا جدًا.',NULL,'a_envoyer','2026-12-28T17:02:04',NULL,NULL);
+INSERT INTO "posts" VALUES(2229,'📰 خبر | فوت ميركاتو الفرنسية | رونالدو يكشف ما يتمنى أخذه من مبابي
+
+البرتغالي اختار السرعة خلال حديثه مع قائد منتخب فرنسا في حفل «غلوب سوكر».
+
+ووصف رونالدو مهاجم ريال مدريد بأنه «غزال»، وقال: «لو كانت لدي سرعته الآن، للعبت عشر سنوات إضافية».
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T17:10:57','regroupé','2026-12-28T17:10:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T17:06:09',0.05,1797282000,0.39,1797688800,0.0791473);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:20:52',0.12,1797282000,0.4,1797688800,0.0569993);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:21',0.17,1797282000,0.41,1797688800,0.0444348);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:42',0.17,1797282000,0.41,1797688800,0.0692373);
@@ -66667,6 +66680,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:04',0.0,1798495200,0.26,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:06',0.02,1798495200,0.26,1798898400,2.65158000000000025e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:12',0.02,1798495200,0.26,1798898400,0.00131014);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:06:00',0.02,1798495200,0.26,1798898400,0.02519);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:10:45',0.02,1798495200,0.26,1798898400,2.61660000000000017e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:10:57',0.02,1798495200,0.26,1798898400,0.0660889);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72535,4 +72550,5 @@ INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-roma
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/cristiano-si-sigue-asi-mbappe-sera-balon-de-oro-f202612-n/','Cristiano: “Si sigue así, Mbappé será Balón de Oro”','2026-12-28T16:55:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavinga-supera-mac-allister-en-duelos-conducciones-gana-11-mas-argentino_348684_102.html','Camavinga supera a Mac Allister en duelos y conducciones: gana un 11% más que el argentino','2026-12-28T17:01:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/lamine-yamal-reina-en-dubai-f202612-n/','LaLiga reparte sus premios: Lamine, Mbappé, Espí...','2026-12-28T17:06:00');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2350679751059493804-cristiano-ronaldo-envie-une-qualite-de-kylian-mbappe','Cristiano Ronaldo envie une qualité de Kylian Mbappé','2026-12-28T17:10:57');
 COMMIT;
