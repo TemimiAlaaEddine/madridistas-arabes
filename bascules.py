@@ -1,11 +1,11 @@
-"""Lecture d'un match en 6 étapes : 1. récit, 2. périodes, 3. chaque période, 4. chaque bascule, 5. phases de jeu, 6. joueurs.
+"""Lecture d'un match : les faits marquants (seuils), puis 6 étapes : 1. récit, 2. périodes, 3. chaque période, 4. chaque bascule, 5. phases de jeu, 6. joueurs.
 
 Usage : python bascules.py matchs/AAAA-MM-JJ-adversaire   (lancé aussi par match.py)
 Sources : les actions Opta de WhoScored sont le squelette ; FotMob (Opta aussi) donne le momentum qui découpe le match en
 périodes et l'xG de chaque tir, rattaché par son identifiant (le même dans les deux sites) ; Sofascore sert de secours pour l'xG.
 Sans FotMob, les périodes sont les deux mi-temps.
 Ce sont des indices chiffrés, pas des conclusions : le score, la fatigue et le contexte peuvent les expliquer.
-Coordonnées WhoScored : 0 à 100, chaque équipe attaque vers x = 100. Repères : 16 équipes-matchs du Real (2026-11-22).
+Coordonnées WhoScored : 0 à 100, chaque équipe attaque vers x = 100.
 """
 import json
 import statistics
@@ -28,6 +28,10 @@ TIR_SECONDES = 16  # tir rapide : 16 s et 5 passes au plus (réglé sur 8 matchs
 CPA2_SECONDES = 10  # ballon regagné 10 s au plus après son corner ou coup franc : 2e ballon
 CONTRE_PRESSING_SECONDES = 8  # ballon regagné 8 s au plus après la perte (médiane 23 % sur 8 matchs)
 LISSAGE, PERIODE_MIN, SEUIL_COUPURE = 5, 8, 8000  # momentum lissé sur 5 min, périodes d'au moins 8 min : 2 à 6 périodes par match
+# repères des phases, par mi-temps : 8 valeurs sur 10 des 92 mi-temps de 23 matchs, Real et adversaires (27 déc. 2026)
+REPERES = {"milieu": "26-60 %, médiane 40", "sans_passe": "7-35 %, médiane 20", "rapides": "10-33 %, médiane 22", "hauts": "0-6, médiane 3",
+           "contre_pressing": "12-39 %, médiane 22", "punies": "0-13 %, médiane 6", "bloc": "27-44 m, médiane 37"}
+ROUGE_MINUTE = 75  # rouge jusqu'à cette minute : le match se lit avant et après ; plus tard, il est seulement signalé
 SURFACE = lambda x, y: x >= 83 and 21 <= y <= 79
 # nom affiché, écart minimal pour signaler un changement (par 15 min, ou en points de %)
 MESURES = {
@@ -243,10 +247,23 @@ def sequences(actions, xg=None):
 
 
 # ---------- étape 5 : les 8 phases ----------
-def phases(seqs, actions, equipe, a, b, avec_xg):
-    """Les 8 phases de la méthode de l'utilisateur, mesurées pour une équipe entre a et b."""
+def compter(seqs, actions, equipe, a, b):
+    """Possessions et mesures des 8 phases pour une équipe entre a et b : la même base pour les phases et les faits marquants."""
     mes = [s for s in seqs if s["equipe"] == equipe and a <= s["t0"] < b]
     adv = [s for s in seqs if s["equipe"] != equipe and a <= s["t0"] < b]
+    pertes = [s for s in adv if s["recup"]]  # chaque possession adverse née d'une récupération = une perte de balle
+    pertes_cp, reprises = contre_pressing(actions, equipe, a, b)
+    return {"mes": mes, "adv": adv, "constr": [s for s in mes if s["x0"] < 33.3], "constr_adv": [s for s in adv if s["x0"] < 33.3],
+            "hautes": [s for s in mes if s["haute"]], "pertes": pertes,
+            "punies": [x for s in pertes for x in s["tirs"] if x["phase"] in ("transition", "haute")],
+            "pertes_cp": pertes_cp, "reprises": reprises, "ppda": mesurer(actions, [], equipe, True, a, b)["ppda"]}
+
+
+def phases(seqs, actions, equipe, a, b, avec_xg):
+    """Les 8 phases de la méthode de l'utilisateur, mesurées pour une équipe entre a et b."""
+    c = compter(seqs, actions, equipe, a, b)
+    mes, adv, constr, constr_adv, hautes = c["mes"], c["adv"], c["constr"], c["constr_adv"], c["hautes"]
+    pertes, punies, pertes_cp, reprises, ppda = c["pertes"], c["punies"], c["pertes_cp"], c["reprises"], c["ppda"]
     pct = lambda n, tot: f"{100 * n / tot:.0f} %" if tot else "-"
     par = lambda n, tot: f"{n / tot:.2f}" if tot else "-"
     nb = lambda ss, ph: sum(x["phase"] == ph for s in ss for x in s["tirs"])
@@ -255,46 +272,143 @@ def phases(seqs, actions, equipe, a, b, avec_xg):
         t = [x for s in ss for x in s["tirs"] if x["phase"] in phases_tir]
         return f"{len(t)} tirs" + (f", xG {sum(x['xg'] or 0 for x in t):.2f}" if avec_xg else "")
     jeu = ("transition", "directe", "placee", "haute")
-    constr, constr_adv = [s for s in mes if s["x0"] < 33.3], [s for s in adv if s["x0"] < 33.3]
     adversaire = next((s["equipe"] for s in adv), None)
     (f1, r1, _), (f2, _, _) = franchissement(actions, equipe, a, b), franchissement(actions, adversaire, a, b)
     rapides, rapides_adv = [s for s in mes if s["rapide"]], [s for s in adv if s["rapide"]]
     placees, placees_adv = [s for s in mes if s["placee"]], [s for s in adv if s["placee"]]
-    hautes, directes = [s for s in mes if s["haute"]], [s for s in mes if s["directe"]]
+    directes = [s for s in mes if s["directe"]]
     recups = [s for s in mes if s["recup"] and not s["haute"]]
-    pertes_cp, reprises = contre_pressing(actions, equipe, a, b)
-    ppda = mesurer(actions, [], equipe, True, a, b)["ppda"]
     h = bloc(actions, equipe, a, b)
     niveau = "-" if h is None else "bas" if h < BLOC_BAS else "haut" if h > BLOC_HAUT else "médian"
-    pertes = [s for s in adv if s["recup"]]  # chaque possession adverse née d'une récupération = une perte de balle
-    punies = [x for s in pertes for x in s["tirs"] if x["phase"] in ("transition", "haute")]
     return [
         ("1. construction", f"{len(constr)} possessions parties de son tiers défensif : {pct(sum(s['xmax'] >= 50 for s in constr), len(constr))} passent "
-                            f"le milieu (repère 23-57 %), {pct(sum(s['long0'] for s in constr), len(constr))} commencent par une passe longue, "
-                            f"{pct(sum(s['passes'] == 0 and not s['tirs'] for s in constr), len(constr))} perdues sans une passe (repère 11-41 %) ; "
+                            f"le milieu (repère {REPERES['milieu']}), {pct(sum(s['long0'] for s in constr), len(constr))} commencent par une passe longue, "
+                            f"{pct(sum(s['passes'] == 0 and not s['tirs'] for s in constr), len(constr))} perdues sans une passe (repère {REPERES['sans_passe']}) ; "
                             f"{f1:.1f} sorties de sa moitié par 15 min ({r1:.0f} % de passes réussies dans sa moitié) ; tirs : "
                             + tirs(constr, *jeu) + f" ; {len(directes)} sorties directes (dernier tiers en 15 s après une remise en jeu), tirs rapides : "
                             + tirs(mes, "directe")),
         ("2. transition offensive", f"{len(recups)} ballons gagnés hors du dernier tiers, {pct(len(rapides), len(recups))} mènent au dernier tiers en 15 s "
-                                    f"(repère 10-30 %) ; tirs de transition (16 s, 5 passes au plus) : " + tirs(mes, "transition")),
+                                    f"(repère {REPERES['rapides']}) ; tirs de transition (16 s, 5 passes au plus) : " + tirs(mes, "transition")),
         ("3. attaque placée", f"{len(placees)} attaques placées jusqu'au dernier tiers, {pct(sum(s['surface'] for s in placees), len(placees))} "
                               f"avec une passe dans la surface, {par(nb(mes, 'placee'), len(placees))} tir par attaque ; tirs : " + tirs(mes, "placee")),
         ("4. CPA offensifs", "directs : " + tirs(mes, "cpa") + " ; 2e ballon ou CPA rejoué : " + tirs(mes, "cpa2")
          + (" (+ penalty)" if any(x["phase"] == "penalty" for s in mes for x in s["tirs"]) else "")),
         ("5. pressing haut", f"{pct(sum(s['xmax'] < 50 for s in constr_adv), len(constr_adv))} des {len(constr_adv)} constructions adverses arrêtées "
-                             f"avant le milieu, {len(hautes)} ballons gagnés dans le dernier tiers (repère 3-14 par match), tirs qui suivent : "
+                             f"avant le milieu, {len(hautes)} ballons gagnés dans le dernier tiers (repère {REPERES['hauts']}), tirs qui suivent : "
                              + tirs(mes, "haute") + f" ; PPDA {ppda:.0f} ; l'adversaire sort de sa moitié {f2:.1f} fois par 15 min ; "
                              f"ses tirs après une construction : " + tirs(constr_adv, *jeu)),
         ("6. transition défensive", f"contre-pressing : {pct(reprises, pertes_cp)} des {pertes_cp} ballons perdus dans la moitié adverse regagnés en "
-                                    f"{CONTRE_PRESSING_SECONDES} s (repère 16-40 %, médiane 23) ; {pct(len(punies), len(pertes))} des {len(pertes)} pertes "
-                                    f"punies d'un tir adverse en 16 s (repère 3-12 %, médiane 5)"
+                                    f"{CONTRE_PRESSING_SECONDES} s (repère {REPERES['contre_pressing']}) ; {pct(len(punies), len(pertes))} des {len(pertes)} pertes "
+                                    f"punies d'un tir adverse en 16 s (repère {REPERES['punies']})"
                                     + (f", délai moyen {statistics.mean(x['delai'] for x in punies):.0f} s" if punies else "")
                                     + " ; tirs : " + tirs(adv, "transition", "haute")),
-        ("7. défense basse", (f"bloc à {h:.0f} m de son but en moyenne ({niveau} ; repère 29-45 m)" if h else "bloc : -")
+        ("7. défense basse", (f"bloc à {h:.0f} m de son but en moyenne ({niveau} ; repère {REPERES['bloc']})" if h else "bloc : -")
          + f" ; {len(placees_adv)} attaques placées adverses jusqu'au dernier tiers, {pct(sum(s['surface'] for s in placees_adv), len(placees_adv))} "
           f"avec une passe dans la surface, {par(nb(adv, 'placee'), len(placees_adv))} tir concédé par attaque ; tirs : " + tirs(adv, "placee")),
         ("8. CPA défensifs", "directs : " + tirs(adv, "cpa") + " ; 2e ballon ou CPA rejoué : " + tirs(adv, "cpa2")),
     ]
+
+
+# ---------- faits marquants ----------
+ABSENT = float("nan")  # stat absente : toute comparaison est fausse, donc aucun seuil passé
+
+
+def faits_marquants(d, actions, seqs, coups, avec_xg, fm, equipe):
+    """[(phase ou « tout le match », fait)] des stats du Real qui passent leur seuil. coups : [(tir, penalty ?, xG)].
+    Seuils (27 déc. 2026) : atteints dans 7 à 18 % des matchs de 8 grandes équipes (119 pour les stats de FotMob, 61 pour les phases 1, 2, 5
+    et 6, tirées des actions WhoScored), plus sévères quand le Real y est d'habitude (duels, pressing absent)."""
+    fin = max(e["t"] for e in actions) + 0.1
+    dom = d["home"]["teamId"] == equipe
+    c = compter(seqs, actions, equipe, 0, fin)
+    buts = lambda nous, penalties=True: sum(e["type"]["displayName"] == "Goal" and "OwnGoal" not in quals(e) and (e["teamId"] == equipe) == nous
+                                            and (penalties or not pen) for e, pen, _ in coups)
+    part = lambda ss, test: 100 * sum(map(test, ss)) / len(ss) if ss else ABSENT
+    de_phase = lambda ss, *ph: [x for s in ss for x in s["tirs"] if x["phase"] in ph]
+    total = lambda ts: f"{len(ts)} tirs" + (f", xG {sum(x['xg'] or 0 for x in ts):.2f}" if avec_xg else "")
+    faits = []
+
+    def fait(phase, si, texte):
+        if si:
+            faits.append((phase, texte))
+
+    # Opta (WhoScored) : phases 1, 2, 5 et 6
+    sortie, arretees = part(c["constr"], lambda s: s["xmax"] >= 50), part(c["constr_adv"], lambda s: s["xmax"] < 50)
+    gagnes, fruits, contres = len(c["hautes"]), de_phase(c["mes"], "haute"), de_phase(c["mes"], "transition")
+    fait("1. construction", sortie <= 30, f"relance bloquée : {sortie:.0f} % des {len(c['constr'])} relances passent le milieu")
+    fait("2. transition offensive", len(contres) >= 6, f"contres dangereux : {total(contres)}")
+    pressing = f"PPDA {c['ppda']:.0f}, {gagnes} ballons gagnés dans le dernier tiers, {total(fruits)} derrière"
+    fait("5. pressing haut", (c["ppda"] <= 9 or gagnes >= 10) and len(fruits) >= 3, f"pressing payant : {pressing}")
+    fait("5. pressing haut", c["ppda"] <= 10 and len(fruits) <= 1, f"pressing sans effet : {pressing}")
+    fait("5. pressing haut", c["ppda"] >= 20 and arretees <= 55,
+         f"pressing absent : PPDA {c['ppda']:.0f}, {arretees:.0f} % des constructions adverses arrêtées avant le milieu")
+    fait("6. transition défensive", sum(x["xg"] or 0 for x in c["punies"]) >= 0.6 if avec_xg else len(c["punies"]) >= 5,
+         f"pertes punies : {total(c['punies'])} adverses dans les {TIR_SECONDES} s")
+    fait("6. transition défensive", c["pertes_cp"] and c["reprises"] / c["pertes_cp"] >= 0.35,
+         f"contre-pressing fort : {c['reprises']} des {c['pertes_cp']} ballons perdus dans la moitié adverse regagnés en {CONTRE_PRESSING_SECONDES} s")
+
+    stats = fotmob.stats_equipes(fm).get("All", {}) if fm else {}
+    if "xG non-penalty" in stats:
+        i = 0 if fm["general"]["homeTeam"]["id"] == fotmob.EQUIPE else 1
+        lire = lambda titre: [float(str(v).split()[0]) for v in (stats[titre] if i == 0 else stats[titre][::-1])] if titre in stats else [ABSENT] * 2
+        (x1, x2), (cpa1, cpa2), (_, xgot2) = lire("xG non-penalty"), lire("xG set play"), lire("xG on target (xGOT)")
+        (poss, _), (duels1, duels2), (ratees, _), (_, surface) = map(lire, ("Ball possession", "Duels won", "Big chances missed", "Touches in opposition box"))
+        marques, encaisses = [int(n) for n in score(d, actions, fin).split("-")][::1 if dom else -1]
+        hors_pen, duels = buts(True, False), 100 * duels1 / max(duels1 + duels2, 1)
+        par_tir = x1 / max(sum(e["teamId"] == equipe and not pen for e, pen, _ in coups), 1)
+        npxg = f"npxG {x1:.2f} contre {x2:.2f}"
+        match = "tout le match"
+        fait(match, marques <= encaisses and x1 - x2 >= 0.8, f"dominé sans gagner : {npxg}")
+        fait(match, marques > encaisses and x1 - x2 >= 2.2, f"domination nette : {npxg}")
+        fait(match, x1 - x2 <= -0.5, f"dépassé : {npxg}")
+        fait(match, marques > encaisses and -0.5 < x1 - x2 <= 0, f"gagné sans avoir les meilleures occasions : {npxg}")
+        fait(match, hors_pen - x1 >= 1.8, f"finition au-dessus des occasions : {hors_pen} buts hors penalty pour {x1:.2f} npxG")
+        fait(match, hors_pen - x1 <= -1.2, f"finition en dessous des occasions : {hors_pen} buts hors penalty pour {x1:.2f} npxG")
+        fait(match, ratees >= 5, f"occasions gâchées : {ratees:.0f} grosses occasions manquées")
+        evites = xgot2 - buts(False)
+        fait(match, abs(evites) >= 0.9, f"gardien {'décisif' if evites > 0 else 'battu plus que prévu'} : {buts(False)} buts pour {xgot2:.2f} xGOT subi")
+        fait(match, duels >= 63 or duels <= 45, f"duels {'dominés' if duels > 50 else 'perdus'} : {duels1:.0f} gagnés sur {duels1 + duels2:.0f}")
+        fait("3. attaque placée", poss >= 60 and par_tir <= 0.09, f"possession stérile : {poss:.0f} % de possession, {par_tir:.2f} npxG par tir")
+        fait("4. CPA offensifs", cpa1 >= 0.8, f"danger sur CPA : xG {cpa1:.2f}")
+        fait("7. défense basse", surface >= 32 and x2 >= 1.2, f"surface trop ouverte : {surface:.0f} ballons adverses touchés dans la surface, npxG {x2:.2f}")
+        fait("7. défense basse", surface <= 12 and x2 <= 0.8, f"surface fermée : {surface:.0f} ballons adverses touchés dans la surface, npxG {x2:.2f}")
+        fait("8. CPA défensifs", cpa2 >= 0.6, f"danger concédé sur CPA : xG {cpa2:.2f}")
+    return sorted(faits, key=lambda f: (f[0] != "tout le match", f[0]))  # le match d'abord, puis les phases qui l'expliquent
+
+
+def bloc_faits(d, actions, seqs, xg, fm, equipe):
+    """Les lignes des faits marquants du Real, en tête de la lecture : rouge et penalties à part, puis les seuils passés et l'xG par phase."""
+    noms, fin = {int(k): v for k, v in d["playerIdNameDictionary"].items()}, max(e["t"] for e in actions) + 0.1
+    camp = lambda e: "Real" if e["teamId"] == equipe else "adversaire"
+    lignes = ["FAITS MARQUANTS du Real : ce qui sort de l'ordinaire (seuils), avec la phase de l'étape 5 où en chercher la cause"]
+    coups = [(e, "Penalty" in quals(e), xg.get(int(e["id"])) or 0) for e in actions if e.get("isShot")]
+    rouges = [e for e in actions if e["type"]["displayName"] == "Card" and quals(e) & {"Red", "SecondYellow"}]
+    coupe = next((e for e in rouges if e["minute"] + 1 <= ROUGE_MINUTE), None)
+    for e in rouges:
+        ligne = f"  - carton rouge ({camp(e)}) : {noms.get(e.get('playerId'), '?')}, {e['minute'] + 1}'"
+        if e is coupe:
+            for nom, a, b in (("avant", 0, e["t"]), ("après", e["t"], fin)):
+                deux = [[x for t, pen, x in coups if not pen and a <= t["t"] < b and (t["teamId"] == equipe) == nous] for nous in (True, False)]
+                ligne += f" ; {nom} ({b - a:.0f} min), Real contre adversaire, hors penalty : tirs {len(deux[0])} contre {len(deux[1])}" + (
+                    f", xG {sum(deux[0]):.2f} contre {sum(deux[1]):.2f}" if xg else "")
+        lignes.append(ligne)
+    for e, pen, x in coups:
+        if pen:
+            lignes.append(f"  - penalty ({camp(e)}) : {noms.get(e.get('playerId'), '?')}, {e['minute'] + 1}', "
+                          + ("marqué" if e["type"]["displayName"] == "Goal" else "manqué") + (f", xG {x:.2f} hors du npxG" if xg else ""))
+    faits = faits_marquants(d, actions, seqs, coups, bool(xg), fm, equipe)
+    if coupe and faits:
+        lignes.append("  ! les faits suivants mêlent 11 contre 11 et supériorité numérique : n'en garde un que si les périodes d'avant et d'après le rouge le confirment")
+    lignes += [f"  - [{phase}] {texte}" for phase, texte in faits] or ["  aucun seuil passé : rien d'exceptionnel, pars des étapes 1 à 6"]
+    if not fm or "xG non-penalty" not in fotmob.stats_equipes(fm).get("All", {}):
+        lignes.append("  ! stats FotMob absentes : domination, finition, gardien, duels, possession, surface et CPA non jugés")
+    if xg:
+        noms_phases = {"placee": "attaque placée", "transition": "transition", "directe": "sortie directe", "haute": "pressing haut",
+                       "cpa": "CPA", "cpa2": "2e ballon de CPA", "penalty": "penalty"}
+        for nous, nom in ((True, "Real"), (False, "adversaire")):
+            par = {ph: [x for s in seqs if (s["equipe"] == equipe) == nous for x in s["tirs"] if x["phase"] == ph] for ph in noms_phases}
+            lignes.append(f"  xG par phase, {nom} (somme des tirs, un peu au-dessus de l'xG de FotMob quand plusieurs tirs se suivent) : " + (", ".join(f"{noms_phases[ph]} {sum(x['xg'] or 0 for x in ts):.2f} ({len(ts)} tirs)" for ph, ts in sorted(
+                par.items(), key=lambda p: -sum(x["xg"] or 0 for x in p[1])) if ts) or "aucun tir"))
+    return lignes
 
 
 # ---------- étape 2 : les périodes ----------
@@ -441,7 +555,12 @@ def analyser(d, sofa_tirs=None, fm=None):
     eq = [(d["home"]["teamId"], True, d["home"]["name"]), (d["away"]["teamId"], False, d["away"]["name"])]
     seqs, mo = sequences(actions, xg), moments(d, actions)
     source_xg = "xG Opta (FotMob)" if fm else "xG Sofascore" if tirs else "sans xG"
-    lignes = ["ÉTAPE 1 - Le récit : qui a dominé, et comment ?"]
+    import postes  # ici : postes importe bascules
+    try:
+        lignes = bloc_faits(d, actions, seqs, xg, fm, postes.REAL) + [""]
+    except (ValueError, KeyError, TypeError) as err:  # stat FotMob inattendue : les 6 étapes continuent
+        lignes = [f"! faits marquants impossibles ({err!r})", ""]
+    lignes.append("ÉTAPE 1 - Le récit : qui a dominé, et comment ?")
     if fm:
         lignes += fotmob.resumer(fm)
     else:
@@ -495,7 +614,8 @@ def analyser(d, sofa_tirs=None, fm=None):
             if chg:
                 lignes.append(f"    {nom} : " + " ; ".join(f"{MESURES[k][0]} {fmt(k, v1)} -> {fmt(k, v2)}" for k, v1, v2 in chg))
 
-    lignes.append("\nÉTAPE 5 - Les phases de jeu : lesquelles ont décidé le match ? (1re mi-temps || 2e mi-temps)")
+    lignes.append("\nÉTAPE 5 - Les phases de jeu : lesquelles ont décidé le match ? (1re mi-temps || 2e mi-temps ; repère : 8 mi-temps sur 10 ; "
+                  "les seuils des faits marquants portent, eux, sur tout le match)")
     for equipe, _, nom in eq:
         lignes.append(f"  {nom}")
         for (ph, v1), (_, v2) in zip(phases(seqs, actions, equipe, 0, mi, bool(xg)), phases(seqs, actions, equipe, mi, fin, bool(xg))):
@@ -505,7 +625,6 @@ def analyser(d, sofa_tirs=None, fm=None):
 
     lignes.append("\nÉTAPE 6 - Les joueurs : chacun jugé selon son rôle (postes.py), puis par période les positions moyennes (mètres depuis "
                   "son but, d'après les ballons touchés), les duos (passes réussies du 1er vers le 2e) et les notes WhoScored qui bougent")
-    import postes  # ici : postes importe bascules
     try:
         xgot = {s["id"]: s.get("expectedGoalsOnTarget") or 0 for s in (fm["content"].get("shotmap") or {}).get("shots") or []} if fm else None
         lignes += postes.rapport(d, actions, xg, xgot, fin, mi)

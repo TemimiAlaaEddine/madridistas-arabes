@@ -16,7 +16,7 @@ from threads import heure_madrid
 EQUIPE = 8633  # Real Madrid sur FotMob
 SITE = "https://www.fotmob.com"
 STATS = {  # lignes gardées, dans l'ordre d'affichage
-    "Ball possession": "possession (%)", "Expected goals (xG)": "xG", "xG open play": "xG dans le jeu", "xG set play": "xG sur CPA",
+    "Ball possession": "possession (%)", "Expected goals (xG)": "xG", "xG non-penalty": "xG hors penalties (npxG)", "xG open play": "xG dans le jeu", "xG set play": "xG sur CPA",
     "xG on target (xGOT)": "xG des tirs cadrés", "Total shots": "tirs", "Big chances": "grosses occasions",
     "Touches in opposition box": "touches dans la surface adverse", "Accurate passes": "passes réussies", "Opposition half": "passes réussies dans la moitié adverse",
     "Accurate long balls": "longs ballons réussis", "Accurate crosses": "centres réussis", "Duels won": "duels gagnés", "Ground duels won": "duels au sol gagnés", "Aerial duels won": "duels aériens gagnés",
@@ -72,12 +72,17 @@ def stats_joueur(j):
     return {k: v["stat"] for grp in j.get("stats") or [] for k, v in (grp.get("stats") or {}).items() if v.get("stat")}
 
 
+def stats_equipes(d):
+    """{période (All, FirstHalf, SecondHalf): {titre de la stat: [domicile, extérieur]}}."""
+    return {nom: {x["title"]: x["stats"] for grp in p["stats"] for x in grp["stats"] if x.get("stats") and x["stats"][0] is not None}
+            for nom, p in d["content"]["stats"]["Periods"].items()}
+
+
 def resumer(d):
     c, g = d["content"], d["general"]
     dom, ext = g["homeTeam"], g["awayTeam"]
     lignes = [f"Stats Opta ({dom['name']} | {ext['name']}) : match / 1re mi-temps / 2e mi-temps"]
-    per = {nom: {x["title"]: x["stats"] for grp in p["stats"] for x in grp["stats"] if x.get("stats") and x["stats"][0] is not None}
-           for nom, p in c["stats"]["Periods"].items()}
+    per = stats_equipes(d)
     for cle, nom in STATS.items():
         if cle in per.get("All", {}):
             lignes.append(f"  {nom:<40} " + "  /  ".join(f"{v[0]} | {v[1]}" for v in (per.get(k, {}).get(cle) for k in ("All", "FirstHalf", "SecondHalf")) if v))

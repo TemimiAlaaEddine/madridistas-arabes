@@ -58,7 +58,38 @@ assert "Real Madrid : entrées dans le dernier tiers 0 -> 30" in texte, texte
 assert "mi-temps : pas de bascule" in texte, "momentum identique avant et après la pause"
 sans = "\n".join(bascules.analyser(_match))
 assert "découpage par mi-temps" in sans and "1re mi-temps" in sans and "sans xG" in sans and ", xG " not in sans.split("ÉTAPE 3")[1].split("ÉTAPE 5")[0], sans
+assert texte.startswith("FAITS MARQUANTS du Real") and "impossibles" not in texte + sans, texte[:300]
 print("OK lecture du match")
+
+# Faits marquants : npxG de FotMob, but contre son camp compté au score mais pas à la finition, rouge qui coupe le match, penalty à part
+def _faits(evts, stats, real_dom=True):
+    moi, lui = ({"teamId": 52, "name": "Real Madrid"}, {"teamId": 62, "name": "Celta"})
+    d_ = {"playerIdNameDictionary": {"3": "Huijsen", "9": "Mbappé"}, "home": moi if real_dom else lui, "away": lui if real_dom else moi}
+    a_ = [dict(e, t=float(e["minute"])) for e in evs + evts]
+    fm_ = {"general": {"homeTeam": {"id": 8633 if real_dom else 1}, "awayTeam": {"id": 1 if real_dom else 8633}}, "content": {"stats": {"Periods": {"All": {
+        "stats": [{"stats": [{"title": k, "stats": v if real_dom else v[::-1]} for k, v in stats.items()]}]}}}}}
+    return "\n".join(bascules.bloc_faits(d_, a_, bascules.sequences(a_, {}), {1: 0.79, 2: 0.3}, fm_, 52))
+
+
+_quals = lambda *n: [{"type": {"displayName": x}} for x in n]
+_st_f = {"xG non-penalty": ["2.68", "0.93"], "xG on target (xGOT)": ["1.0", "0.4"], "Ball possession": [55, 45], "Duels won": [30, 30],
+         "Big chances missed": [7, 0], "Touches in opposition box": [30, 20]}
+for dom in (True, False):  # contre son camp du Real (0-1) : pas une victoire, et le gardien n'y est pour rien
+    t_ = _faits([_ev(20, 52, "Goal", isShot=True, qualifiers=_quals("OwnGoal"), id=5)], _st_f, dom)
+    assert "dominé sans gagner : npxG 2.68 contre 0.93" in t_ and "domination nette" not in t_ and "occasions gâchées : 7" in t_ and "gardien" not in t_, t_
+    assert "0 buts hors penalty pour 2.68 npxG" in t_ and "[7. défense basse]" not in t_, t_
+_pen = _ev(53, 62, "Goal", isShot=True, periode=2, qualifiers=_quals("Penalty"), playerId=9, id=1)
+_tir = _ev(60, 62, "SavedShot", isShot=True, periode=2, id=2)
+_carton = lambda mn: _ev(mn, 52, "Card", periode=2, playerId=3, qualifiers=_quals("Red"))
+t_ = _faits([_carton(51), _pen, _tir], _st_f)
+assert "carton rouge (Real) : Huijsen, 52' ; avant (51 min)" in t_ and "tirs 0 contre 1, xG 0.00 contre 0.30" in t_ and "mêlent 11 contre 11" in t_, t_
+assert "penalty (adversaire) : Mbappé, 54', marqué, xG 0.79 hors du npxG" in t_, t_
+t_ = _faits([_carton(85)], _st_f)
+assert "Huijsen, 86'" in t_ and "avant (" not in t_ and "mêlent" not in t_, t_
+t_ = _faits([], {"xG non-penalty": ["1.0", "0.5"]})  # stats absentes de FotMob : aucun fait inventé (« duels perdus : 0 gagnés sur 0 »)
+assert "[tout le match]" not in t_ and "[7." not in t_ and "nan" not in t_, t_
+assert "stats FotMob absentes" in sans and "stats FotMob absentes" not in t_, "un bloc sans FotMob doit dire ce qu'il n'a pas jugé"
+print("OK faits marquants")
 
 # 2e ballon : récupération 5 s après son corner puis tir ; hauteur du bloc
 _q = lambda *n, **v: [{"type": {"displayName": x}} for x in n] + [{"type": {"displayName": k}, "value": w} for k, w in v.items()]
