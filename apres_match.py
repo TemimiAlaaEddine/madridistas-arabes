@@ -136,7 +136,9 @@ Les planches réunissent des photos numérotées. Cherche {nom}, numéro {numero
 Propose jusqu'à 3 photos, la meilleure d'abord : leurs numéros sur une ligne, séparés par des virgules, sans autre texte ; RIEN s'il n'y en a pas."""
 MOMENTS = {"carte-but": "il tire ou fête le but", "carte-rare": "il tire ou fête le but",
            "carte-gardien": "il arrête un tir ou garde son but", "carte-createur": "il passe le ballon ou le conduit",
-           "carte-dribbles": "il conduit le ballon ou élimine un adversaire"}
+           "carte-dribbles": "il conduit le ballon ou élimine un adversaire", "carte-lignes": "il passe le ballon ou le conduit",
+           "carte-pertes": "il est pressé par un adversaire, perd un duel ou paraît déçu ; jamais une célébration ni un sourire"}
+REFUS = {"carte-pertes": "\nNON aussi s'il fête un but, applaudit ou sourit : la carte montre ses ballons perdus."}
 SITUER_JOUEUR = """Lis l'image {fichier}. Vois-tu nettement un joueur du Real Madrid (pas un adversaire) dont le maillot ou le short
 porte le numéro {numero} ou le nom {nom}, en grand, sans personne devant lui ? Juge seulement au numéro ou au nom
 imprimé, jamais au visage. NON aussi si son visage est caché : joueur de dos, tête tournée, mains devant. Réponds par une seule ligne : NON, ou OUI | numéro ou nom lu | gauche, haut, droite, bas du joueur entier (tête, bras et
@@ -446,7 +448,10 @@ def photo_dans_carte(carte, dossier, photos, prises):
     if not planches:
         return carte
     import cartes_opta  # ici : inutile aux tweets joueurs
-    quoi, (nom, numero) = next(c[2:] for c in cartes_opta.cartes(dossier, "") if c[0] == carte.stem)
+    quoi, joueur = next(c[2:] for c in cartes_opta.cartes(dossier, "") if c[0] == carte.stem)
+    if not joueur:  # carte d'équipe (occasions gâchées, pressing)
+        return carte
+    nom, numero = joueur
     modele = CONFIG.get("modele_redaction", "sonnet")
     reponse = appeler_claude(PHOTO_DE_CARTE.format(planches=", ".join(p.resolve().as_posix() for p in planches), nom=nom, numero=numero,
                                                    sujet=quoi, moment=MOMENTS[carte.stem]), modele, "low", outils="Read")
@@ -454,7 +459,7 @@ def photo_dans_carte(carte, dossier, photos, prises):
     for f in galerie_ + [BASE / c for c, noms in photos_du_club(photos).items() if plat(nom) in map(plat, noms)]:  # le gardien est rare dans la galerie
         if not f.exists() or f.read_bytes() in prises:
             continue
-        vu = appeler_claude(SITUER_JOUEUR.format(fichier=f.resolve().as_posix(), numero=numero, nom=nom), modele, "low", outils="Read")
+        vu = appeler_claude(SITUER_JOUEUR.format(fichier=f.resolve().as_posix(), numero=numero, nom=nom) + REFUS.get(carte.stem, ""), modele, "low", outils="Read")
         boite = [float(x) / 100 for x in re.findall(r"\d+(?:\.\d+)?", vu.rpartition("|")[2])]
         if vu.strip().upper().startswith("OUI") and len(boite) == 4 and (faite := cartes_opta.avec_photo(dossier, carte.stem, f, boite)):
             prises.add(f.read_bytes())

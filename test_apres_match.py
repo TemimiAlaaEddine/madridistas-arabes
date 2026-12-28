@@ -230,6 +230,15 @@ try:
                 a.appeler_claude = lambda p, *_, **__: "13, 36" if "Cherche" in p else "OUI | 10 | gauche 20 %, haut 5 %, droite 60 %, bas 95 %" if _oui in p else "NON"
                 _f = a.photo_dans_carte(_d / "graphiques/carte-but.png", _d, _entete, _prises)
                 assert _essais == ([(_attendu, [0.2, 0.05, 0.6, 0.95])] if _attendu else []) and _f.parent.name == ("photos" if _attendu else "graphiques"), (_oui, _f, _essais)
+            cartes_opta.cartes = lambda *_: [("carte-pertes", "", "pertes", ("Kylian Mbappé", 10))]
+            _vus = []
+            a.appeler_claude = lambda p, *_, **__: _vus.append(p) or ("13" if "Cherche" in p else "NON")
+            a.photo_dans_carte(_d / "graphiques/carte-pertes.png", _d, _entete, set())
+            assert "jamais une célébration" in _vus[0] and len(_vus) > 1 and all("fête un but" in p for p in _vus[1:]), "ballons perdus : aucune photo de joie"
+            cartes_opta.cartes = lambda *_: [("carte-pressing", "", "pressing", None)]
+            a.appeler_claude = _panne
+            _f = _d / "graphiques/carte-pressing.png"
+            assert a.photo_dans_carte(_f, _d, _entete, set()) == _f, "carte d'équipe : aucune photo cherchée"
         finally:
             cartes_opta.cartes, cartes_opta.avec_photo = _co
         assert _v == [[]] * 5, "choix en panne : aucune image au hasard"

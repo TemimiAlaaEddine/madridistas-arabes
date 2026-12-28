@@ -101,6 +101,49 @@ assert "هدفه 4" in fin("Goal", 4, 3) and "تسديدته 4" in fin("SavedSho
 assert "تمريرة حاسمة 4" in fin("Goal", 3, 4) and "تمريرة مفتاحية 4" in fin("SavedShot", 3, 4) and "غولر" not in fin("SavedShot", 3, 4), "sa passe clé"
 assert "تسديدة غولر 4" in fin("SavedShot", 3, 2), "la passe clé d'un autre"
 
+# passes qui cassent les lignes
+fiche = lambda *v: {"content": {"playerStats": {i: {"name": n, "shirtNumber": str(i), "teamName": e, "stats": [{"stats": {"Line breaking passes": {"stat": {"value": x}}}}]}
+                                                for i, (n, e, x) in enumerate(v)}}}
+RM_ = "Real Madrid"
+joueurs = c.casseurs(fiche(("Arda Güler", RM_, 9), ("Dean Huijsen", RM_, 17), ("Autre", "Getafe", 30)))
+assert [j[1:] for j in joueurs] == [("1", 17), ("0", 9)], "les joueurs adverses ne comptent pas"
+html = c.carte_lignes(joueurs, "")
+assert ">17</div>" in html and html.count(f'height="74" rx="8" fill="{c.OR}"') == 1
+assert not c.casseurs(fiche(("A", RM_, 16), ("B", RM_, 3))) and not c.casseurs(fiche(("A", RM_, 18), ("B", RM_, 18))) and not c.casseurs({"content": {}})
+
+# occasions gâchées
+rate = lambda n, x, y, type_="MissedShots", **kw: action(n, type_, joueur=4, x=x, y=y, isShot=True, qualifs=["BigChance"], **kw)
+rates = [rate(50, 90, 50), rate(51, 90, 51), rate(52, 88, 30), rate(53, 86, 70), rate(54, 92, 40)]
+xg = {a["id"]: v for a, v in zip(rates, (0.1, 0.5, 0.2, 0.3, 0.4))}
+faites_ = c.gachees([*rates, rate(55, 95, 50, "Goal")], REAL, xg)
+assert [a["eventId"] for a in faites_] == [51, 54, 53, 52, 50], "le but ne compte pas ; la plus grosse d'abord"
+html = c.carte_gachees(faites_, xg, NOMS, "")
+assert ">5</div>" in html and html.count(f'fill="{c.ROUGE}"') == 5 and html.count("مبابي") == 4 and "مبابي 51" not in html, "5 ronds rouges, 4 nommés"
+assert html.count('r="6" fill="#fff"') == 1 and f"line-height:290px;color:{c.ROUGE}" in html, "un trait : seul nommé dont le rond en touche un autre"
+assert not c.gachees(rates[:3], REAL, xg) and not c.gachees(rates, REAL, {}) and not c.gachees(rates, ADV, xg)
+
+# pressing par mi-temps
+gagne = lambda n, x, periode: [action(n, "Pass", ADV, x=40, periode=periode), action(n, "Tackle", x=x, periode=periode), action(n, "BallRecovery", x=x, periode=periode)]
+jeu = [a for n in range(3) for a in gagne(n, 70, 1)] + [a for n in range(8) for a in gagne(50 + n, 60, 2)] + gagne(70, 20, 2)
+mi_temps = c.pressing(jeu, REAL)
+assert [(len(g), h, p) for g, h, p in mi_temps] == [(3, 3, 1), (9, 8, 1)], "tacle puis ballon ramassé : une seule récupération"
+html = c.carte_pressing(mi_temps, "")
+assert ">8</div>" in html and "في الشوط الثاني" in html and html.count(f'r="11" fill="{c.OR}"') == 11
+assert not c.pressing(jeu + [a for n in range(2) for a in gagne(20 + n, 70, 1)], REAL), "5 puis 8 : pas assez de contraste"
+assert not c.pressing(jeu[:-6], REAL), "7 au plus"
+
+# ballons perdus par un joueur
+rates = [action(100 + n, ("Pass", "TakeOn", "BallTouch")[n % 3], joueur=4, x=60, reussi=0) for n in range(19)]
+jeu = [*rates, action(130, "Dispossessed", joueur=4, x=70), action(133, "SavedShot", ADV, 9, isShot=True), action(140, "Pass", joueur=4)]
+joueur, pertes = c.perdant(jeu, REAL, {1}, {4: 20})
+assert joueur == 4 and len(pertes) == 20 and [t and t["eventId"] for _, t in pertes][-1] == 133, "la passe réussie ne compte pas"
+assert not c.perdant(jeu, REAL, {1}, {4: 21}) and not c.perdant(jeu, REAL, {1}, {}), "Sofascore dit autre chose, ou rien : pas de carte"
+assert not c.perdant(jeu, REAL, {4}, {4: 20}) and not c.perdant(jeu[1:], REAL, {1}, {4: 19}), "gardien ; sous le seuil"
+assert c.tir_concede([jeu[19], action(131, "BallRecovery"), jeu[20]], 0) is None, "ballon repris avant le tir"
+html = c.carte_pertes(pertes, "مبابي", "")
+assert ">20</div>" in html and html.count(f'stroke="{c.ROUGE}"') == 20 and "تسديدة للخصم" in html and "نصف ملعبه" not in html
+assert "منها 20 في نصف ملعبه" in c.carte_pertes([(a | {"x": 20}, None) for a, _ in pertes], "مبابي", "")
+
 # lignes d'Opta posées sur celles du terrain dessiné
 proche = lambda a, b: all(abs(u - v) < 0.01 for u, v in zip(a, b))
 assert proche(c.metres(83, 78.9), (88.5, 13.84)) and proche(c.metres(17, 21.1), (16.5, 54.16)) and proche(c.metres(50, 50), (52.5, 34))
