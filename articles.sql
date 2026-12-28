@@ -692,7 +692,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
-INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',9,130284,5633);
+INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -808,7 +808,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',52,104,602714,216509,14513,1.0716454);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',53,106,614974,220953,14829,1.09381139999999987e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',14,28,32202,64387,1576,0.2765842);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',24,48,286412,320854,75816,2.07031320000000063e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',20,80,175620,60349,10950,1.93090000000000032e-02);
@@ -24549,6 +24549,7 @@ INSERT INTO "decisions" VALUES(3436,'2026-12-28T13:10:47','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3437,'2026-12-28T13:15:42','WEEK_MODE','https://www.footmercato.net/a4406717691679027085-real-madrid-les-anciennes-stars-reunies-a-dubai','Foot Mercato','Real Madrid : les anciennes stars réunies à Dubaï',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3438,'2026-12-28T13:25:36','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/-nous-n-avons-pas-de-mbappe-ou-de-dembele-lula-deplore-le-manque-de-stars-au-bresil/1753530#at_medium=RSS_feeds','L''Equipe','« Nous n''avons pas de Mbappé ou de Dembélé » : Lula déplore le manque de stars au Brésil',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3439,'2026-12-28T13:31:15','WEEK_MODE','https://defensacentral.com/actualidad/carlos-espi-marca-gol-cada-34-minutos-en-real-madrid-en-levante-hacia-cada-100_348675_102.html','Defensa Central','Carlos Espí marca un gol cada 34 minutos en el Real Madrid, en el Levante lo hacía cada 100','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de espí','22212',0,0,NULL);
+INSERT INTO "decisions" VALUES(3440,'2026-12-28T13:55:37','WEEK_MODE','https://www.footmercato.net/a1987280980082074720-le-real-madrid-va-avoir-un-nouveau-sacre-probleme-avec-vinicius-junior','Foot Mercato','Le Real Madrid va avoir un nouveau sacré problème avec Vinicius Júnior',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64348,8 +64349,6 @@ INSERT INTO "posts" VALUES(2214,'🔄 ميركاتو | ديفينسا سنترا
 
 #ماستانتونو #ريال_مدريد',NULL,'immédiat','2026-12-28T13:01:29','buffer:6b325db40ccd8b28dfbc71ee','2026-12-28T13:01:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T13:35:53',0.09,1797264000,0.39,1797688800,0.0379588);
-INSERT INTO "quota_claude" VALUES('2026-12-14T13:41:10',0.09,1797264000,0.39,1797688800,3.69228000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:01:24',0.1,1797264000,0.39,1797688800,3.62848000000000059e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:05:57',0.1,1797264000,0.39,1797688800,3.69228000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:06:35',0.1,1797264000,0.39,1797688800,0.1448898);
@@ -66274,6 +66273,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T13:15:42',0.02,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:25:36',0.02,1798477200,0.25,1798898400,0.020686);
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:31:12',0.02,1798477200,0.25,1798898400,2.1136000000000002e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:31:15',0.02,1798477200,0.25,1798898400,0.0207928);
+INSERT INTO "quota_claude" VALUES('2026-12-28T13:55:37',0.03,1798477200,0.25,1798898400,2.21659999999999982e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72111,4 +72111,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/el-barca-son
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4406717691679027085-real-madrid-les-anciennes-stars-reunies-a-dubai','Real Madrid : les anciennes stars réunies à Dubaï','2026-12-28T13:15:42');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-nous-n-avons-pas-de-mbappe-ou-de-dembele-lula-deplore-le-manque-de-stars-au-bresil/1753530#at_medium=RSS_feeds','« Nous n''avons pas de Mbappé ou de Dembélé » : Lula déplore le manque de stars au Brésil','2026-12-28T13:25:36');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-marca-gol-cada-34-minutos-en-real-madrid-en-levante-hacia-cada-100_348675_102.html','Carlos Espí marca un gol cada 34 minutos en el Real Madrid, en el Levante lo hacía cada 100','2026-12-28T13:31:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a1987280980082074720-le-real-madrid-va-avoir-un-nouveau-sacre-probleme-avec-vinicius-junior','Le Real Madrid va avoir un nouveau sacré problème avec Vinicius Júnior','2026-12-28T13:55:37');
 COMMIT;
