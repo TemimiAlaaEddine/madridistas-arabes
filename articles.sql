@@ -694,7 +694,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
-INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',7,140248,15379);
+INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',8,157399,15575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',3,35660,1317);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -810,7 +810,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',56,112,651754,235040,16025,1.16580939999999988e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',57,114,664014,239929,16221,1.18855539999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',15,30,34950,69100,1623,2.96185000000000031e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',27,54,315448,373724,89952,2.4260688000000008e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',23,92,201047,70570,12267,2.22671700000000027e-02);
@@ -24589,6 +24589,7 @@ INSERT INTO "decisions" VALUES(3441,'2026-12-28T14:01:22','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3442,'2026-12-28T14:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Defensa Central','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3) · Miguel Ángel Díaz (négociation)','garde',7,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3443,'2026-12-28T14:10:43','WEEK_MODE','https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','AS','‘Mayday’ de Mastantuono','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3444,'2026-12-28T14:15:43','WEEK_MODE','https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Foot Mercato','Real Madrid : le programme de vacances dingue de Kylian Mbappé','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3445,'2026-12-28T14:20:43','WEEK_MODE','https://inforealbetis.com/fabrizio-romano-confirma-el-futuro-de-un-fichaje-pretendido-por-el-betis-operacion-cerrada/','inforealbetis','Fabrizio Romano confirma el futuro de un fichaje pretendido por el Betis: operación cerrada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66436,6 +66437,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T14:10:43',0.04,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:11:04',0.04,1798477200,0.25,1798898400,0.0789889);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:15:43',0.05,1798477200,0.25,1798898400,2.31380000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:15:55',0.05,1798477200,0.25,1798898400,0.0644109);
+INSERT INTO "quota_claude" VALUES('2026-12-28T14:20:43',0.05,1798477200,0.25,1798898400,2.27460000000000023e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72279,4 +72281,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','2026-12-28T14:02:20');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','‘Mayday’ de Mastantuono','2026-12-28T14:11:04');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Real Madrid : le programme de vacances dingue de Kylian Mbappé','2026-12-28T14:15:55');
+INSERT INTO "vus" VALUES('https://inforealbetis.com/fabrizio-romano-confirma-el-futuro-de-un-fichaje-pretendido-por-el-betis-operacion-cerrada/','Fabrizio Romano confirma el futuro de un fichaje pretendido por el Betis: operación cerrada','2026-12-28T14:20:43');
 COMMIT;
