@@ -70,6 +70,11 @@ corner = [assists[1] | {"qualifiers": [{"type": {"displayName": "CornerTaken"}}]
 assert not c.createur(assists[:1] + corner + assists[2:] + tirs, REAL, xg), "corner écarté"
 assert not c.createur(assists + tirs, REAL, {}), "sans xG"
 
+# lignes d'Opta posées sur celles du terrain dessiné
+proche = lambda a, b: all(abs(u - v) < 0.01 for u, v in zip(a, b))
+assert proche(c.metres(83, 78.9), (88.5, 13.84)) and proche(c.metres(17, 21.1), (16.5, 54.16)) and proche(c.metres(50, 50), (52.5, 34))
+assert c.metres(83.7, 65)[0] > 88.5 and c.metres(100.6, 50)[0] > 105, "but de Leipzig dans la surface ; ballon au fond du but"
+
 # photo du joueur dans la carte
 assert "photo\"" not in html and "height:1080px" in html
 html = c.carte_createur(faites, joueur, NOMS, "", ("file:///p.jpg", (1200, -100, -20)))

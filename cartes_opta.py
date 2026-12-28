@@ -161,9 +161,18 @@ def ballon(x, y, r=28):
             f'<polygon points="{" ".join("{:.1f},{:.1f}".format(*pointe(k, 0.42)) for k in range(5))}" fill="{FOND}"/>')
 
 
+def metres(x, y):
+    """Point Opta -> mètres sur un terrain de 105 × 68, d'une ligne à l'autre : Opta place la surface à x = 83, pas à 88,5 / 1,05 = 84,3."""
+    def entre(v, reperes):
+        (a, b), (p, q) = next((c for c in zip(reperes, reperes[1:]) if v <= c[1][0]), reperes[-2:])
+        return b + (q - b) * (v - a) / (p - a)
+    return (entre(x, [(0, 0), (5.8, 5.5), (17, 16.5), (83, 88.5), (94.2, 99.5), (100, 105)]),
+            entre(100 - y, [(0, 0), (21.1, 13.84), (36.8, 24.84), (45.2, 30.34), (54.8, 37.66), (63.2, 43.16), (78.9, 54.16), (100, 68)]))
+
+
 def terrain(points, marge):
     """La partie utile du terrain, but adverse à droite : (svg du fond, position en pixels d'un point Opta, hauteur). points : coordonnées Opta."""
-    X, Y = [x * 1.05 for x, _ in points], [(100 - y) * 0.68 for _, y in points] + [30, 38]  # mètres ; 30 à 38 : le but
+    X, Y = zip(*(metres(*p) for p in points), (105, 30), (105, 38))  # 30 à 38 : le but
     k = min(960 / (107 - max(0, min(X) - 5)), 520 / (max(Y) - min(Y) + marge))
     haut = min(68, 520 / k)
     x0, y0 = 107 - 960 / k, min(max((min(Y) + max(Y)) / 2, haut / 2), 68 - haut / 2) - haut / 2
@@ -178,7 +187,7 @@ def terrain(points, marge):
     h = haut * k
     fond = (f'<defs><clipPath id="t"><rect x="58" y="-2" width="966" height="{h + 4:.1f}"/></clipPath></defs>'
             f'<rect x="60" width="960" height="{h:.1f}" rx="10" fill="{LIGNE}" fill-opacity=".7"/><g clip-path="url(#t)">{lignes}</g>')
-    return fond, lambda x, y: M(x * 1.05, (100 - y) * 0.68), h
+    return fond, lambda x, y: M(*metres(x, y)), h
 
 
 def fleche(a, b, retrait_a, retrait_b, couleur, epaisseur, pointe=None, pointille=False):
