@@ -692,7 +692,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
-INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',4,55809,4963);
+INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',5,72458,5020);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -808,7 +808,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',48,96,553674,198843,13890,9.89831399999999805e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',49,98,565934,203230,13947,1.00917939999999983e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',13,26,29454,59376,1529,0.2557914);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',24,48,286412,320854,75816,2.07031320000000063e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',20,80,175620,60349,10950,1.93090000000000032e-02);
@@ -24544,6 +24544,7 @@ INSERT INTO "decisions" VALUES(3432,'2026-12-28T13:01:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3433,'2026-12-28T13:01:05','WEEK_MODE','https://defensacentral.com/actualidad/douvikas-companero-nico-paz-marca-cada-61-minutos-en-champions-mejora-efectividad-mbappe_348680_102.html','Defensa Central','Douvikas, el compañero de Nico Paz que marca cada 61 minutos en Champions y mejora la efectividad de Mbappé','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de mbappé','12211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3434,'2026-12-28T13:01:05','WEEK_MODE','https://defensacentral.com/baloncesto/sergio-llull-lleva-12295-puntos-oficiales-con-madrid-esta-185-convertirse-en-maximo-anotador-historico-club_348677_102.html','Defensa Central','Sergio Llull lleva 12.295 puntos oficiales con el Madrid y está a 185 de convertirse en el máximo anotador histórico del club',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3435,'2026-12-28T13:01:05','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-debe-sustituir-madrid-rudiger-por-jacobo-ramon_348679_102.html','Defensa Central','Vota en la encuesta, ¿debe sustituir el Madrid a Rudiger por Jacobo Ramón?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3436,'2026-12-28T13:10:47','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/el-barca-sondea-destituir-a-sekulic-tras-el-clasico-y-ya-sondea-opciones-cadena-ser/','Cadena SER','El Barça sondea destituir a Sekulic tras el Clásico y ya sondea opciones',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64343,7 +64344,6 @@ INSERT INTO "posts" VALUES(2214,'🔄 ميركاتو | ديفينسا سنترا
 
 #ماستانتونو #ريال_مدريد',NULL,'immédiat','2026-12-28T13:01:29','buffer:6b325db40ccd8b28dfbc71ee','2026-12-28T13:01:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T13:02:12',0.08,1797264000,0.39,1797688800,0.1083433);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:35:53',0.09,1797264000,0.39,1797688800,0.0379588);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:41:10',0.09,1797264000,0.39,1797688800,3.69228000000000056e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:01:24',0.1,1797264000,0.39,1797688800,3.62848000000000059e-02);
@@ -66265,6 +66265,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T13:01:05',0.01,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:01:29',0.01,1798477200,0.25,1798898400,9.396489999999999e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:01:30',0.02,1798477200,0.25,1798898400,0.0141758);
 INSERT INTO "quota_claude" VALUES('2026-12-28T13:01:34',0.02,1798477200,0.25,1798898400,9.55579999999999927e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-28T13:10:47',0.02,1798477200,0.25,1798898400,0.019348);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72098,4 +72099,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/sergio-llull-lle
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-debe-sustituir-madrid-rudiger-por-jacobo-ramon_348679_102.html','Vota en la encuesta, ¿debe sustituir el Madrid a Rudiger por Jacobo Ramón?','2026-12-28T13:01:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/aconsejaria-a-endrick-que-espere-hasta-el-verano-para-decidir-su-futuro-f202612-n/','“Aconsejaría a Endrick que espere hasta el verano para decidir su futuro”','2026-12-28T13:01:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-no-quiere-romper-cesion-mastantuono-fiorentina-pero-conoce-interes-besiktas_348676_102.html','El Real Madrid no quiere romper la cesión de Mastantuono a la Fiorentina, pero conoce el interés del Besiktas','2026-12-28T13:01:29');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/el-barca-sondea-destituir-a-sekulic-tras-el-clasico-y-ya-sondea-opciones-cadena-ser/','El Barça sondea destituir a Sekulic tras el Clásico y ya sondea opciones','2026-12-28T13:10:47');
 COMMIT;
