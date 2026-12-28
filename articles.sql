@@ -706,7 +706,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
-INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',4,83620,1188);
+INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',6,130058,3755);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -822,9 +822,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',101,202,1203454,485501,27444,2.33719339999999897e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',102,204,1215714,491946,27797,2.36773339999999876e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',45,90,557319,625128,138337,3.93979389999999929e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',46,92,571531,638645,140551,4.01742709999999902e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',38,152,331429,116057,19624,3.63528900000000126e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21063,6 +21063,13 @@ INSERT INTO "articles" VALUES(2241,'2026-12-28T20:20:16','actus','ضغط ميل�
 وفي تقديره، تسبق وضعية اللاعب مسألة الانتقال نفسها، فهو شاب يجد صعوبة في العثور على مكانه، رغم أن الجميع يحمل عنه رأيًا جيدًا جدًا. وحين تصل الأمور إلى هذه النقطة، يصبح السؤال هو: هل يريد النادي الرهان عليه أم لا؟
 
 وتشير «آس» إلى أن ميلان لا يريد الاستسلام، وأنه مستعد لخطوة مهمة من أجل الحصول على اللاعب نهائيًا، غير أن العقبة الوحيدة حتى الآن هي موقف ريال مدريد، ومورينيو على وجه الخصوص.','Giovanni Branchini','جيوفاني برانكيني','AS','es','https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','“La presión del Milan por Endrick es muy fuerte”','info','["endrick", "mourinho"]','سكاي سبورت الإيطالية','Sabrina Uccello','','ميلان قدّم عروضًا مهمة لشراء إندريك، لكنّ ريال مدريد لا يريد التفاوض','[]','{"fr": "Endrick : la pression de Milan est très forte, mais Mourinho ne veut pas le laisser partir", "en": "Endrick: Milan are pushing hard, but Mourinho has no intention of letting him go", "source": "Giovanni Branchini (Sky Sport)", "resume_fr": "Selon l''intermédiaire Giovanni Branchini, Milan a fait des offres très importantes pour acheter Endrick, et non pour un prêt. Il n''y a toutefois aucune négociation, faute de volonté du Real Madrid, et Mourinho n''entend pas le laisser partir.", "resume_en": "According to intermediary Giovanni Branchini, Milan have made very significant offers to buy Endrick, not to loan him. There are no talks, however, as Real Madrid are unwilling, and Mourinho has no intention of letting him leave."}','https://img.asmedia.epimg.net/resizer/v2/RTQC4UG4EBFPVGUUQZEYR7SI54.jpeg?auth=8a23964ed441540c6a2654017475ebc5589c2284dc46b77c9b5ca22846e4437a&width=1472&height=828&focal=698%2C228','[]');
+INSERT INTO "articles" VALUES(2242,'2026-12-28T21:19:51','actus','بيتارش يسبق الإعلان الرسمي ويتابع راسينغ على إنستغرام','خطوة صغيرة على هاتفه تشير إلى وجهته المقبلة. والتدريب الأول مع فريقه الجديد قد لا يتأخر.','بدأ تياغو بيتارش متابعة حساب راسينغ سانتاندير على إنستغرام، قبل أن يعلن الناديان رسميًا انتقاله المنتظر، بحسب «آس». وسيلعب لاعب وسط ريال مدريد للفريق حتى 30 يونيو 2027.
+
+ولم يكتفِ اللاعب بحساب النادي، إذ يتابع أيضًا اثنين من لاعبيه، هما خورخي ساليناس وبابلو غارسيا، اللذان يعرفهما من منتخب إسبانيا.
+
+وكانت الصحيفة قد كشفت أن الاتفاق اكتمل بين جميع الأطراف منذ صباح الاثنين. وكان ريال مدريد وبيتارش ووكالة أعماله «Gersh» وراسينغ قد جهزوا كل شيء تقريبًا للتوقيع، ولم تكن تنقصهم سوى موافقة مورينيو التي وصلت في النهاية.
+
+ومن المنتظر ألا يتأخر الإعلان الرسمي، وأن يتدرب بيتارش الثلاثاء تحت قيادة مدربه الجديد خوسيه ألبرتو لوبيز، بعد اجتيازه الفحص الطبي. وقد يخوض مباراته الأولى أمام أتلتيك بلباو يوم الأحد 3 يناير.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','El guiño definitivo de Thiago Pitarch al Racing','info','["pitarch", "mourinho"]','','','','بيتارش يتابع راسينغ على إنستغرام قبل الإعلان الرسمي عن انتقاله إليه','[]','{"fr": "Thiago Pitarch suit déjà le Racing sur Instagram avant l''annonce officielle", "en": "Thiago Pitarch follows Racing on Instagram ahead of the official announcement", "resume_fr": "Le milieu du Real Madrid Thiago Pitarch s''est abonné au compte du Racing, où il doit évoluer jusqu''au 30 juin 2027. L''accord est total, l''annonce officielle est attendue, et il pourrait débuter le 3 janvier contre l''Athletic Club.", "resume_en": "Real Madrid midfielder Thiago Pitarch has followed Racing on Instagram, the club he is set to play for until 30 June 2027. A full agreement is in place, an official announcement is awaited, and he could debut on 3 January against Athletic Club."}','https://img.asmedia.epimg.net/resizer/v2/JLXHW3JF3RJHLBJ77CKG6X3KBE.jpg?auth=2946cc612c8df03eea78225e72644d83c994763bb4d2c352437affd65c80ab53&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24787,6 +24794,7 @@ INSERT INTO "decisions" VALUES(3503,'2026-12-28T20:25:42','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3504,'2026-12-28T21:01:05','WEEK_MODE','https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','Foot Mercato','L’agent d’Endrick fait le point sur son avenir','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : تصريحات وكيل إندريك نُشرت: déjà publié (pression du Milan, Mourinho refuse le départ), sans fait nouveau','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3505,'2026-12-28T21:20:43','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/28/thiago-pitarch-ya-sigue-al-racing-en-instagram-radio-santander/','Cadena SER','Thiago Pitarch ya sigue al Racing en Instagram',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3506,'2026-12-28T21:25:41','WEEK_MODE','https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html','Yahoo Sports','Here we go: Racing Santander secure 19-year-old Real Madrid midfielder on loan until end of the season',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3507,'2026-12-28T21:40:47','WEEK_MODE','https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','AS','El guiño definitivo de Thiago Pitarch al Racing','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28622,6 +28630,7 @@ INSERT INTO "page_facebook" VALUES(2235,'2026-12-28T19:55:52','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2239,'2026-12-28T20:02:16','1443899325477551_122127689277544862');
 INSERT INTO "page_facebook" VALUES(2240,'2026-12-28T20:06:15','1443899325477551_122127690303544862');
 INSERT INTO "page_facebook" VALUES(2241,'2026-12-28T20:26:03','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2242,'2026-12-28T21:41:05','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65031,9 +65040,17 @@ INSERT INTO "posts" VALUES(2241,'🔄 ميركاتو | جيوفاني برانك
 وفي رأيه، إندريك شاب يجد صعوبة في العثور على مكانه رغم التقدير الكبير له، والسؤال هو: هل يريد النادي الرهان عليه أم لا؟
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-28T20:26:02','regroupé','2026-12-28T20:26:03');
+INSERT INTO "posts" VALUES(2242,'🔄 ميركاتو | آس | بيتارش يتابع راسينغ على إنستغرام قبل الإعلان الرسمي
+
+لاعب وسط ريال مدريد سينضم إلى راسينغ سانتاندير حتى 30 يونيو 2027.
+🟢 اتفاق
+
+الاتفاق اكتمل بين جميع الأطراف صباح الاثنين، بعدما وصلت موافقة مورينيو التي كانت تنقص لإتمامه.
+
+ومن المنتظر أن يتدرب بيتارش مع فريقه الجديد الثلاثاء بعد الفحص الطبي، وقد يظهر لأول مرة أمام أتلتيك بلباو يوم 3 يناير.
+
+#تياغو_بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-28T21:41:05','regroupé','2026-12-28T21:41:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T21:35:39',0.02,1797300000,0.44,1797688800,0.0413208);
-INSERT INTO "quota_claude" VALUES('2026-12-14T21:36:06',0.02,1797300000,0.44,1797688800,0.0830359);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:01:31',0.03,1797300000,0.45,1797688800,0.0481018);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:02:00',0.03,1797300000,0.45,1797688800,0.0603842);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:10:54',0.04,1797300000,0.45,1797688800,0.0619838);
@@ -67013,6 +67030,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:12',0.15,1798495200,0.27,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:20:43',0.19,1798495200,0.28,1798898400,0.029838);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:25:41',0.29,1798495200,0.29,1798898400,0.028288);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:30:51',0.3,1798495200,0.29,1798898400,0.000796);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:40:47',0.3,1798495200,0.29,1798898400,0.03054);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:41:05',0.3,1798495200,0.29,1798898400,0.0776332);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67071,6 +67090,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/real-madrid/la-rutina-d
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','2026-12-28T14:10:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','2026-12-28T15:01:21',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','2026-12-28T20:25:44',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','2026-12-28T21:40:48',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -72918,4 +72938,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/la-presion-del-mil
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','L’agent d’Endrick fait le point sur son avenir','2026-12-28T21:01:12');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/28/thiago-pitarch-ya-sigue-al-racing-en-instagram-radio-santander/','Thiago Pitarch ya sigue al Racing en Instagram','2026-12-28T21:20:43');
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html','Here we go: Racing Santander secure 19-year-old Real Madrid midfielder on loan until end of the season','2026-12-28T21:25:41');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','El guiño definitivo de Thiago Pitarch al Racing','2026-12-28T21:41:05');
 COMMIT;
