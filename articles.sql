@@ -686,7 +686,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
-INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',13,194409,8838);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -802,9 +802,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',31,62,345254,127468,8480,0.6293214);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',32,64,357514,131315,8885,0.6499894);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',10,20,21210,45744,1084,0.195977);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',17,34,187089,235317,52616,1.48620490000000038e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',18,36,201278,246224,55310,1.55819580000000046e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',14,56,122109,43217,7722,1.37310900000000013e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',45,90,87294,153668,748,6.31061400000000105e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20826,6 +20826,15 @@ INSERT INTO "articles" VALUES(2204,'2026-12-28T10:37:59','actus','كورتوا: 
 وروى البلجيكي أن علاقته بالأعمال بدأت في طفولته، إذ كان والده يشارك في مشاريع مختلفة، وأول ما علّمه إياه ألا يبدد المال وأن يحافظ عليه. ويقول كورتوا إنه يطبّق ذلك كل يوم، ويحب أن يتابع استثماراته بنفسه ليعرف أين يضع ماله وكيف يسير كل مشروع.
 
 وأشار أيضًا إلى أنه يحب دعم الشباب، في حديثه عن مشاركته في مشاريع بعالم المحركات، موضحًا أن حياته موزعة بين التدريب وتحضير المباريات وأبنائه وأعماله. أما البيتكوين، فقد عُرض عليه الدخول فيه قبل سنوات، لكنه لم يقتنع لأنه لم يكن يفهمه جيدًا.','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/primera/courtois-me-quedan-tres-o-cuatro-anos-jugando-f202612-n/','Courtois: “Me quedan tres o cuatro años jugando”','info','["courtois"]','','','','كورتوا لا يفكر في الاعتزال ويرى أمامه ثلاث أو أربع سنوات في الملاعب','[]','{"fr": "Courtois : il me reste trois ou quatre ans à jouer, je ne pense pas à la retraite", "en": "Courtois: I have three or four years left and I''m not thinking about retirement", "resume_fr": "Lors du World Sports Summit, Thibaut Courtois a dit ne pas penser à la retraite et avoir encore trois ou quatre ans de carrière devant lui. Le gardien du Real Madrid a aussi parlé de ses affaires, qu''il aime suivre de près, et du conseil de son père : ne pas gaspiller l''argent.", "resume_en": "Speaking at the World Sports Summit, Thibaut Courtois said he is not thinking about retirement and has three or four more years of playing left. The Real Madrid goalkeeper also discussed his businesses, which he likes to follow closely, and his father''s advice not to waste money."}','https://img.asmedia.epimg.net/resizer/v2/63PDZQFXFBG55IQPZRWWK7NUVI.jpg?auth=9d376eb6b617d3469fa461eecd369535c5839a82e427c4085a1da708f842f345&width=1472&height=828&focal=1566%2C557','[]');
+INSERT INTO "articles" VALUES(2205,'2026-12-28T10:40:18','actus','بشكتاش يدخل على خط إبراهيم دياز.. وعقده عقبة كبيرة','صحفي تركي يرى انتقال النجم المغربي إلى إسطنبول مرجحًا جدًا. لكنّ ارتباطه بالملكي حتى 2031 يعقّد المهمة.','يضع بشكتاش التركي إبراهيم دياز، لاعب ريال مدريد، ضمن اهتماماته، حسب ما قاله الصحفي التركي إرتيم شينير في بودكاست ونقلته «هسبريس».
+
+ويرى شينير أن احتمال انتقال الدولي المغربي إلى نادي إسطنبول «مرتفع جدًا»، ودعا مسؤوليه إلى الإسراع في حسم الصفقة، مؤكدًا أنه كان سيضمه فورًا ليلعب جناحًا أيمن.
+
+من جهته، أكد أوغور فورا، الأمين العام لبشكتاش، أن الإدارة تتابع عدة أسماء منذ فترة، وأن لجنة الانتقالات تواصل عملها استعدادًا لسوق يناير. لكنه لم يذكر اسم دياز، ولم تتأكد أي مفاوضات رسمية بشأنه.
+
+وتبدو الصفقة معقدة، فقد أعلن ريال مدريد في 27 نوفمبر تمديد عقد اللاعب حتى 30 يونيو 2031.
+
+ويملك دياز، البالغ 27 عامًا، مشاركة محدودة هذا الموسم: 13 مباراة في جميع المسابقات بمجموع 406 دقائق، قدم خلالها 4 تمريرات حاسمة دون أن يسجل.','Ertem Şener','إرتيم شينير','Hespress','ma','https://fr.hespress.com/502083-real-madrid-brahim-diaz-proche-dune-arrivee-en-turquie.html','Real Madrid : Brahim Diaz proche d''une arrivée en Turquie?','info','["brahim"]','بودكاست تركي','Zoubida Senoussi','','بشكتاش يهتم بإبراهيم دياز، لكنّ عقده مع ريال مدريد حتى 2031 عقبة كبيرة','[]','{"fr": "Beşiktaş s''intéresserait à Brahim Diaz, mais son contrat avec le Real Madrid complique tout", "en": "Beşiktaş reportedly eyeing Brahim Diaz, but his Real Madrid contract is a major obstacle", "source": "Ertem Şener (podcast turc)", "resume_fr": "Selon le journaliste turc Ertem Şener, Brahim Diaz a de fortes chances de rejoindre Beşiktaş. Le joueur est toutefois sous contrat avec le Real Madrid jusqu''en 2031 et aucune négociation officielle n''est confirmée.", "resume_en": "Turkish journalist Ertem Şener says Brahim Diaz is very likely to join Beşiktaş. However, the player is under contract with Real Madrid until 2031 and no official talks have been confirmed."}','https://f2.hespress.com/wp-content/overlay/2026/11/brahim-diaz-real-madrid.jpg?v2','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24447,6 +24456,8 @@ INSERT INTO "decisions" VALUES(3402,'2026-12-28T10:15:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3403,'2026-12-28T10:15:43','WEEK_MODE','https://www.managingmadrid.com/117087/real-madrid-basketball-el-clasico-2026-win-llull','Managing Madrid','Real Madrid Basketball conquer Barcelona in dominating El Clásico win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3404,'2026-12-28T10:35:43','WEEK_MODE','https://www.marca.com/futbol/liga-italiana/2026/12/28/fiorentina-pronuncia-sobre-mastantuono-claro-debe-contento-quedarse-aqui.html','Marca','La Fiorentina se pronuncia sobre Mastantuono: "Está claro que debe estar contento de quedarse aquí"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3405,'2026-12-28T10:40:43','WEEK_MODE','https://as.com/futbol/primera/courtois-me-quedan-tres-o-cuatro-anos-jugando-f202612-n/','AS','Courtois: “Me quedan tres o cuatro años jugando”','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3406,'2026-12-28T10:55:40','WEEK_MODE','https://fr.hespress.com/502083-real-madrid-brahim-diaz-proche-dune-arrivee-en-turquie.html','Hespress','Real Madrid : Brahim Diaz proche d''une arrivée en Turquie?','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3407,'2026-12-28T10:55:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/thibaut-courtois-espero-seguir-futbol-4-5-anos.html','Marca','Thibaut Courtois: "Espero seguir en el fútbol 4 ó 5 años más"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24769,6 +24780,7 @@ INSERT INTO "faits" VALUES(239,2181,'2026-12-27T20:01:49','Vinicius a marqué le
 INSERT INTO "faits" VALUES(240,2186,'2026-12-28T05:05:56','Rodrygo s''est gravement blessé au genou droit le 2 mars 2026 contre Getafe, ce qui l''a privé du Mondial.');
 INSERT INTO "faits" VALUES(241,2193,'2026-12-28T08:02:22','Mbappé a marqué un doublé lors de la victoire 4-2 du Real Madrid à Arsenal en Ligue des champions 2026-2027.');
 INSERT INTO "faits" VALUES(242,2196,'2026-12-28T08:02:22','Le Real Madrid a battu le Deportivo 3-0 à Riazor lors de son dernier match avant la trêve de Noël 2026.');
+INSERT INTO "faits" VALUES(243,2205,'2026-12-28T10:55:58','Le 27 novembre 2026, le Real Madrid a annoncé la prolongation de Brahim Díaz jusqu''au 30 juin 2031.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28210,6 +28222,7 @@ INSERT INTO "page_facebook" VALUES(2201,'2026-12-28T09:56:05','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2202,'2026-12-28T10:01:44','1443899325477551_122127486183544862');
 INSERT INTO "page_facebook" VALUES(2203,'2026-12-28T10:16:00','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2204,'2026-12-28T10:41:09','1443899325477551_122127497481544862');
+INSERT INTO "page_facebook" VALUES(2205,'2026-12-28T10:55:59','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64076,10 +64089,18 @@ INSERT INTO "posts" VALUES(2204,'📰 خبر | آس | كورتوا: «لا أف�
 أما البيتكوين فعُرض عليه قبل سنوات، لكنه لم يقتنع لأنه لم يكن يفهمه جيدًا.
 
 #كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-28T10:40:58','buffer:6b323cc0f9cc51f51ecf8e3a','2026-12-28T10:41:06');
+INSERT INTO "posts" VALUES(2205,'🔄 ميركاتو | إرتيم شينير - بودكاست تركي | إبراهيم دياز في دائرة اهتمام بشكتاش
+
+الصحفي التركي يرى احتمال انتقاله إلى نادي إسطنبول «مرتفعًا جدًا»، ويطالب إدارته بالإسراع في ضمه.
+
+⚪ اهتمام
+
+لكنّ المهمة معقدة، فالدولي المغربي مدد عقده في 27 نوفمبر حتى 2031، ولم تتأكد أي مفاوضات رسمية.
+
+وشارك دياز هذا الموسم في 13 مباراة بمجموع 406 دقائق، وقدم 4 تمريرات حاسمة دون أن يسجل.
+
+#إبراهيم_دياز #ريال_مدريد',NULL,'regroupé','2026-12-28T10:55:58','regroupé','2026-12-28T10:55:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:46:02',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:50:51',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:55:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:01:48',0.0,1797264000,0.38,1797688800,0.0802138);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:03:59',0.01,1797264000,0.38,1797688800,0.3165578);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:37',0.04,1797264000,0.38,1797688800,0.0908313);
@@ -65983,6 +66004,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T10:35:43',0.22,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:40:43',0.22,1798459200,0.25,1798898400,1.95400000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:40:58',0.22,1798459200,0.25,1798898400,0.0644469);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:41:04',0.23,1798459200,0.25,1798898400,0.00104956);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:55:39',0.23,1798459200,0.25,1798898400,0.020668);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:55:58',0.23,1798459200,0.25,1798898400,0.0719909);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71785,4 +71808,6 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117087/real-madrid-bask
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','2026-12-28T10:16:00');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/liga-italiana/2026/12/28/fiorentina-pronuncia-sobre-mastantuono-claro-debe-contento-quedarse-aqui.html','La Fiorentina se pronuncia sobre Mastantuono: "Está claro que debe estar contento de quedarse aquí"','2026-12-28T10:35:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/courtois-me-quedan-tres-o-cuatro-anos-jugando-f202612-n/','Courtois: “Me quedan tres o cuatro años jugando”','2026-12-28T10:40:58');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/thibaut-courtois-espero-seguir-futbol-4-5-anos.html','Thibaut Courtois: "Espero seguir en el fútbol 4 ó 5 años más"','2026-12-28T10:55:40');
+INSERT INTO "vus" VALUES('https://fr.hespress.com/502083-real-madrid-brahim-diaz-proche-dune-arrivee-en-turquie.html','Real Madrid : Brahim Diaz proche d''une arrivée en Turquie?','2026-12-28T10:55:58');
 COMMIT;
