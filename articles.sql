@@ -677,7 +677,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',3,46141,120);
 INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',6,66812,5229);
 INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
-INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',5,85032,8906);
+INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',7,122665,10487);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',2,23490,842);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -793,9 +793,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',4,8,14234,43808,1456,0.1912314);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',5,10,26494,46216,1766,0.2051934);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',2,4,1316,10483,138,0.0434516);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',4,8,16163,80594,11298,0.4369883);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',5,10,30352,89366,12569,0.4862092);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',2,8,16314,7168,842,0.00201854);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20712,6 +20712,9 @@ INSERT INTO "articles" VALUES(2186,'2026-12-28T04:59:18','actus','رودريغو
 ولم يُخفِ رودريغو يومًا أنه يرتاح على اليسار أكثر من اليمين. وكان قد قال في مارس 2024: «صحيح أنني ألعب أفضل على اليسار». لكنه، على خلاف فينيسيوس وديوماندي بحسب الصحيفة، أثبت قدرته على التألق في الجهة اليمنى أيضًا.
 
 وسجل رودريغو، الذي انضم إلى الملكي صيف 2019 وتُوّج معه بدوري الأبطال مرتين، 33 هدفًا في 191 مباراة.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Rodrygo, otro ''problema'' para Vinicius','info','["rodrygo", "vinicius", "diomande", "mourinho"]','','','','رودريغو يقترب من العودة لينافس فينيسيوس وديوماندي على الجناح الأيسر','[{"valeur": "33", "libelle": "هدفًا لرودريغو مع ريال مدريد"}, {"valeur": "191", "libelle": "مباراة خاضها بقميص الملكي"}]','{"fr": "Rodrygo proche du retour, un nouveau souci pour Vinicius", "en": "Rodrygo nears return, adding to Vinicius''s problems", "resume_fr": "Rodrygo approche du retour après sa grave blessure au genou droit. Vinicius, qui a perdu sa place au profit de Diomande à gauche, pourrait avoir un concurrent de plus sur ce côté, que Rodrygo préfère aussi.", "resume_en": "Rodrygo is nearing his return from a serious right knee injury. Vinicius, who has lost his starting spot to Diomande on the left, could face another rival on that flank, which Rodrygo also prefers."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c1ec5d39e6.jpeg','[]');
+INSERT INTO "articles" VALUES(2187,'2026-12-28T05:00:00','actus','مبابي ينشر أول صورة رومانسية مع صديقته','لقطة من عطلة المالديف حصدت ملايين الإعجابات خلال ساعات قليلة.','شارك كيليان مبابي مساء أمس، وللمرة الأولى، صورة رومانسية تجمعه بصديقته الممثلة الإسبانية إستير إكسبوسيتو، بحسب «إتش إل إن» البلجيكية.
+
+ويقضي الثنائي عطلته حاليًا في جزر المالديف، ولم تحتج الصورة سوى ساعات قليلة لتتجاوز أربعة ملايين إعجاب.','','','HLN','be','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','info','["mbappe"]','','','','مبابي يشارك لأول مرة صورة رومانسية مع صديقته إستير إكسبوسيتو','[]','{"fr": "Mbappé publie sa première photo en amoureux avec sa compagne", "en": "Mbappé shares his first romantic photo with his girlfriend", "resume_fr": "Kylian Mbappé a partagé hier soir, pour la première fois, une photo en amoureux avec l''actrice espagnole Ester Expósito. Le couple est en vacances aux Maldives, et l''image a dépassé quatre millions de « j''aime » en quelques heures.", "resume_en": "Kylian Mbappé shared a romantic photo with Spanish actress Ester Expósito for the first time last night. The couple are on holiday in the Maldives, and the picture passed four million likes within a few hours."}','https://images.hln.be/NmI3NTllYzA0NTgwMzgxZjczZDAvZGlvLzI4MTY2NzE5OS9maXQtd2lkdGgvNDAw/de-franse-topvoetballer-kylian-mbappe-heeft-gisteravond-voor-de-eerste-keer-een-foto-gedeeld-op-sociale-media-waarop-hij-te-zien-is-terwijl-hij-zijn-vriendin-ester-exposito-kust','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24287,6 +24290,7 @@ INSERT INTO "decisions" VALUES(3361,'2026-12-28T02:40:47','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3362,'2026-12-28T05:05:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Marca','Rodrygo, otro ''problema'' para Vinicius','info',1,1,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3363,'2026-12-28T05:20:43','WEEK_MODE','https://defensacentral.com/actualidad/ultimos-cuatro-menores-18-anos-firmo-real-madrid-antes-jj-gabriel-suman-2-champions-3-ligas-233-goles-181-asistencias_348658_102.html','Defensa Central','Los últimos cuatro menores de 18 años que firmó el Real Madrid antes de JJ Gabriel suman 2 Champions, 3 Ligas, 233 goles y 181 asistencias','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'recrutement de jeunes','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3364,'2026-12-28T05:20:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/dean-huijsen-no-ha-sido-regateado-ni-sola-vez-en-champions-esta-temporada_348639_102.html','Defensa Central','Dean Huijsen no ha sido regateado ni una sola vez en Champions esta temporada','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'duo huijsen-konaté','22112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3365,'2026-12-28T05:25:39','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','HLN','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','info',0,2,2,1,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26569,6 +26573,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b319af4463a1e36789ab18d','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b319fadcd21efd262ca9778','https://twitter.com/ElMadridistAlaa/status/2137330412829524476','2026-12-27T23:30:55');
 INSERT INTO "liens_x" VALUES('buffer:6b31ee3ad04507edc8c6c5f2','https://twitter.com/ElMadridistAlaa/status/2137414754335412631','2026-12-28T05:06:03');
 INSERT INTO "liens_x" VALUES('13037254','https://x.com/ElMadridistAlaa/status/2137414495068918265','2026-12-28T05:05:01.859Z');
+INSERT INTO "liens_x" VALUES('buffer:6b31f2e0cd21efd262e83cd6','https://twitter.com/ElMadridistAlaa/status/2137419747964645394','2026-12-28T05:25:55');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28016,6 +28021,7 @@ INSERT INTO "page_facebook" VALUES(2180,'2026-12-27T20:02:03','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2182,'2026-12-27T20:05:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2183,'2026-12-28T01:01:12','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2186,'2026-12-28T05:06:07','1443899325477551_122127420177544862');
+INSERT INTO "page_facebook" VALUES(2187,'2026-12-28T05:25:55','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63667,6 +63673,11 @@ INSERT INTO "posts" VALUES(2186,'📰 خبر | ماركا | رودريغو يق�
 لم يُخفِ رودريغو يومًا تفضيله اليسار، لكنه أثبت أيضًا أنه قادر على التألق في اليمين، خلافًا لمنافسَيه.
 
 #رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-28T05:05:56','buffer:6b31ee3ad04507edc8c6c5f2','2026-12-28T05:06:03');
+INSERT INTO "posts" VALUES(2187,'📸 خارج الملعب | إتش إل إن البلجيكية | مبابي ينشر أول صورة رومانسية مع صديقته
+
+من عطلته في المالديف، ظهر نجم الملكي مع الممثلة الإسبانية إستير إكسبوسيتو، وفي ساعات قليلة تجاوزت الصورة أربعة ملايين إعجاب.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T05:25:51','buffer:6b31f2e0cd21efd262e83cd6','2026-12-28T05:25:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:31:09',0.21,1797228000,0.23,1797688800,0.0339443);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:50:47',0.33,1797228000,0.25,1797688800,0.0320923);
@@ -65515,6 +65526,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T05:05:56',0.23,1798441200,0.2,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:06:01',0.23,1798441200,0.2,1798898400,9.06759999999999944e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:20:41',0.24,1798441200,0.2,1798898400,0.015166);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:20:43',0.24,1798441200,0.2,1798898400,0.0231918);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:25:39',0.25,1798441200,0.2,1798898400,0.013962);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:25:51',0.25,1798441200,0.2,1798898400,0.0492209);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65526,11 +65539,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-22T17:21:35','nouvelle','Invalid pos
 INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/recreativo-de-huelva-20-anos-de-una-tragedia-y-una-hazana-inolvidables-f202612-n/','2026-12-20T10:50:59',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/tiene-el-barca-encarrilada-ya-laliga-f202612-n/','2026-12-20T11:01:05',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/mourinho-vuelve-al-plan-a-f202612-n/','2026-12-20T12:01:04',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/es-un-detalle-para-quitarse-el-sombrero-con-el-lo-que-hizo-vinicius-nada-mas-aterrizar-en-a-coruna-f202612-v/','2026-12-20T12:20:45',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/polemica-analisis-y-reacciones-del-deportivo-real-madrid-de-laliga-ea-sports-f202612-d/','2026-12-20T19:01:02',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','2026-12-22T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sorteos/titulos-para-real-madrid-y-atletico-lo-que-pasa-cuando-el-gordo-de-la-loteria-de-navidad-acaba-en-6-f202612-n/','2026-12-22T11:45:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/un-muro-llamado-courtois-f202612-n/','2026-12-22T12:40:50',1);
@@ -65570,6 +65578,7 @@ INSERT INTO "relus_bright" VALUES('https://www.dazn.com/es-ES/news/futbol/matteo
 INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-26-fiorentina-y-real-madrid-mantendran-nuevas-conversaciones-sobre-el-futuro-de-mastantuono/','2026-12-27T00:30:51',1);
 INSERT INTO "relus_bright" VALUES('https://www.sport.es/es/noticias/real-madrid/racing-negocia-real-madrid-cesion-137848558','2026-12-27T00:40:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/diomande-evacuado-de-un-concierto-en-una-imagen-terrorifica-y-lamentable-f202612-v/','2026-12-27T07:20:45',1);
+INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','2026-12-28T05:25:40',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -71277,4 +71286,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/vinicius-jr-aprovecha-al-maxi
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Rodrygo, otro ''problema'' para Vinicius','2026-12-28T05:05:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ultimos-cuatro-menores-18-anos-firmo-real-madrid-antes-jj-gabriel-suman-2-champions-3-ligas-233-goles-181-asistencias_348658_102.html','Los últimos cuatro menores de 18 años que firmó el Real Madrid antes de JJ Gabriel suman 2 Champions, 3 Ligas, 233 goles y 181 asistencias','2026-12-28T05:20:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/dean-huijsen-no-ha-sido-regateado-ni-sola-vez-en-champions-esta-temporada_348639_102.html','Dean Huijsen no ha sido regateado ni una sola vez en Champions esta temporada','2026-12-28T05:20:43');
+INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','2026-12-28T05:25:51');
 COMMIT;
