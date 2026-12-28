@@ -686,6 +686,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',3,45885,3007);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',2,23910,1520);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -800,11 +802,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',25,50,271694,105777,6893,0.5193074);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',26,52,283954,109226,7265,0.5380534);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',9,18,20552,37839,1037,0.1638172);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',14,28,144522,203019,45439,1.28097420000000017e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',10,40,86285,31633,5004,9.69545000000000128e-03);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',42,84,81387,143871,721,0.5910007);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',15,30,158711,213766,48065,1.35164510000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',12,48,104296,37524,6524,1.18145600000000017e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',43,86,83356,147136,730,6.04351600000000099e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20803,6 +20805,13 @@ INSERT INTO "articles" VALUES(2201,'2026-12-28T09:50:57','actus','ريال مد�
 وتبحث الإدارة الرياضية في النادي الملكي عن حلول لمشكلة التسجيل في فريقها الرديف، وترى في المهاجم الذي يبلغ طوله 1.91 متر لاعبًا ينتظره مستقبل كبير. ولم تتجاوز الخطوة حتى الآن حدود الاستفسار، إذ لم يُعرف عن أي عرض رسمي.
 
 وبدأ بيتي مسيرته مع ناسيونال مونتيفيديو وهو في السابعة عشرة، وسجل هناك 12 هدفًا في 34 مباراة، ثم ضمه بيتيس في صيف 2025. وفي موسمه الأول بإسبانيا لعب لميرانديس وغرناطة، وأحرز معهما 8 أهداف في 37 مباراة. وفي الصيف الماضي أعاره النادي الأندلسي مجددًا، وهذه المرة إلى قادش حتى نهاية الموسم الحالي.','JAVIER AMARO','خافيير أمارو','Marca','es','https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','info','[]','','','','ريال مدريد يستفسر عن الأوروغوياني غونزالو بيتي لتعزيز هجوم الكاستيا','[]','{"fr": "Le Real Madrid se renseigne sur l''attaquant uruguayen Gonzalo Petit pour la Castilla", "en": "Real Madrid enquire about Uruguayan striker Gonzalo Petit for Castilla", "source": "Matteo Moretto (Marca)", "resume_fr": "Selon Matteo Moretto, le Real Madrid s''est renseigné sur Gonzalo Petit, attaquant uruguayen de 20 ans prêté à Cadix par le Betis, pour renforcer la Castilla, en manque de buts. Aucune offre formelle n''est connue à ce stade.", "resume_en": "According to Matteo Moretto, Real Madrid have enquired about Gonzalo Petit, a 20-year-old Uruguayan striker on loan at Cádiz from Betis, to strengthen goal-shy Castilla. No formal offer is known so far."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/10/15/6ad101cf394f9.jpeg','[]');
+INSERT INTO "articles" VALUES(2202,'2026-12-28T10:00:00','mercato','رومانو: لا شيء ملموس بين فينيسيوس وباريس سان جيرمان','النادي لا يخطط لرحيل البرازيلي حاليًا، رغم جلوسه على الدكة في المباريات الكبرى. لكنّ بعض المقربين منه باتوا نادمين على التجديد.','لا يخطط ريال مدريد في الوقت الحالي لرحيل فينيسيوس، ولا يوجد أي شيء جدي أو ملموس مع باريس سان جيرمان، وفق ما أكده الصحفي فابريتسيو رومانو عبر قناته على يوتيوب. وأضاف أن مورينيو كان واضحًا في مؤتمره الصحفي: لا يريد رحيل أي لاعب في يناير، ويرغب في الحفاظ على المجموعة نفسها.
+
+ويأتي ذلك بعدما خسر البرازيلي مكانه في المباريات المهمة لمصلحة ديوماندي، رغم تجديد عقده حتى 2032 الصيف الماضي.
+
+وبحسب «ديفينسا سنترال»، لا يريد صاحب القميص رقم 7 الاستسلام، لكنه قد يفكر جديًا في الرحيل إذا طال هذا الوضع أشهرًا أخرى. ويرى الموقع أن انتقاله في الشتاء صعب للغاية، إذ يتطلب ناديًا مستعدًا لمنحه راتبًا صافيًا بين 20 و25 مليون يورو، ودفع مبلغ يقترب من 100 مليون.
+
+ويشير الموقع أيضًا إلى أن أشخاصًا في محيط اللاعب باتوا نادمين على التجديد، ويعتقدون أن الرحيل الصيف الماضي، أو مجانًا في 2027، كان أفضل له.','Fabrizio Romano','فابريتسيو رومانو','Defensa Central','es','https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','info','["vinicius", "mourinho", "diomande"]','يوتيوب','Nano Antón','','ريال مدريد لا يخطط لرحيل فينيسيوس حاليًا ولا شيء ملموس مع باريس','[]','{"fr": "Romano : rien de concret entre Vinicius et le PSG", "en": "Romano: nothing concrete between Vinicius and PSG", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid ne prépare pas pour l''instant un départ de Vinicius et il n''y a rien de concret avec le PSG. Mourinho ne veut aucun départ en janvier.", "resume_en": "According to Fabrizio Romano, Real Madrid are not currently planning for Vinicius to leave and there is nothing concrete with PSG. Mourinho wants no departures in January."}','https://img.asmedia.epimg.net/resizer/v2/YDO6HUYD6NFZ3FUXHW3CZ36PYM.JPG?auth=9ccfde177e067d69170448ae561e1ab01975d2a4c8815ca5d9433f59798f8068&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24415,6 +24424,7 @@ INSERT INTO "decisions" VALUES(3394,'2026-12-28T09:26:03','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3395,'2026-12-28T09:36:04','WEEK_MODE','https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3396,'2026-12-28T09:36:04','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','El Español','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3397,'2026-12-28T09:55:39','WEEK_MODE','https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Marca','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Matteo Moretto (intérêt)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3398,'2026-12-28T10:01:00','WEEK_MODE','https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Defensa Central','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','info',2,1,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3) · Fabrizio Romano (fait)','garde',6,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26713,6 +26723,7 @@ INSERT INTO "liens_x" VALUES('13041848','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b32256671989f39880a3ae9','https://twitter.com/ElMadridistAlaa/status/2137473993460293880','2026-12-28T09:01:28');
 INSERT INTO "liens_x" VALUES('13042943','https://x.com/ElMadridistAlaa/status/2137481196364001785','2026-12-28T09:30:04.722Z');
 INSERT INTO "liens_x" VALUES('buffer:6b32322d292e10551fcd7388','https://twitter.com/ElMadridistAlaa/status/2137487714110820387','2026-12-28T09:55:58');
+INSERT INTO "liens_x" VALUES('buffer:6b323381292e10551fce2118','https://twitter.com/ElMadridistAlaa/status/2137489139989626900','2026-12-28T10:01:40');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28171,6 +28182,7 @@ INSERT INTO "page_facebook" VALUES(2198,'2026-12-28T08:26:01','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2199,'2026-12-28T08:31:26','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2200,'2026-12-28T09:01:35','1443899325477551_122127464343544862');
 INSERT INTO "page_facebook" VALUES(2201,'2026-12-28T09:56:05','1443899325477551_122127485271544862');
+INSERT INTO "page_facebook" VALUES(2202,'2026-12-28T10:01:44','1443899325477551_122127486183544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64010,8 +64022,16 @@ INSERT INTO "posts" VALUES(2201,'🔄 ميركاتو | ماتيو موريتو -
 سجل بيتي 12 هدفًا في 34 مباراة مع ناسيونال مونتيفيديو، ثم 8 أهداف في 37 مباراة مع ميرانديس وغرناطة في موسمه الأول بإسبانيا.
 
 #غونزالو_بيتي #ريال_مدريد',NULL,'immédiat','2026-12-28T09:55:52','buffer:6b32322d292e10551fcd7388','2026-12-28T09:55:58');
+INSERT INTO "posts" VALUES(2202,'🔄 ميركاتو | فابريتسيو رومانو | لا شيء ملموس بين فينيسيوس وباريس سان جيرمان
+
+ريال مدريد لا يخطط لرحيل البرازيلي حاليًا، ومورينيو لا يريد خروج أي لاعب في يناير.
+
+ويفيد «ديفينسا سنترال» بأن فينيسيوس لا يريد الاستسلام رغم جلوسه على الدكة في المباريات المهمة، لكنه قد يفكر جديًا في الرحيل إذا طال الوضع أشهرًا أخرى.
+
+كما يشير الموقع إلى أن أشخاصًا في محيطه باتوا نادمين على تجديده حتى 2032.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-28T10:01:18','buffer:6b323381292e10551fce2118','2026-12-28T10:01:40');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:01:18',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:05:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:11:01',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:16:09',1.0,1797246000,0.38,1797688800,0.0);
@@ -65909,6 +65929,11 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:39',0.21,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:52',0.21,1798459200,0.25,1798898400,0.0636449);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:57',0.21,1798459200,0.25,1798898400,8.30060000000000085e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:56:00',0.21,1798459200,0.25,1798898400,0.0133549);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:00',0.21,1798459200,0.25,1798898400,0.018746);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:18',0.21,1798459200,0.25,1798898400,0.0706709);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:24',0.22,1798459200,0.25,1798898400,1.05818000000000014e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:29',0.22,1798459200,0.25,1798898400,1.06092999999999985e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:41',0.22,1798459200,0.25,1798898400,0.0133509);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71702,4 +71727,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-d
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken','2026-12-28T09:36:04');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde','2026-12-28T09:36:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','2026-12-28T09:55:52');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','2026-12-28T10:01:18');
 COMMIT;
