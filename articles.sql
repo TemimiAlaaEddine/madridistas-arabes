@@ -690,7 +690,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
-INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',10,174354,4657);
+INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -806,7 +806,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',46,92,529154,189858,12803,9.4056139999999988e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',47,94,541414,194213,13064,9.61821399999999826e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',12,24,26706,54807,1358,2.3552660000000003e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',23,46,272223,307611,71859,1.97634830000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',19,76,166662,57451,10378,1.83534200000000022e-02);
@@ -24518,6 +24518,8 @@ INSERT INTO "decisions" VALUES(3425,'2026-12-28T12:35:36','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3426,'2026-12-28T12:40:45','WEEK_MODE','https://www.abc.es/deportes/real-madrid/thiago-gana-pulso-mourinho-marcha-racing-20261228133457-nt.html','ABC','Thiago le gana el pulso a Mourinho y se marcha al Racing',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3427,'2026-12-28T12:40:45','WEEK_MODE','https://defensacentral.com/actualidad/thiago-pitarch-va-ser-jugador-racing-santander-mourinho-ha-aprobado-operacion_348685_102.html','Defensa Central','Thiago Pitarch va a ser jugador del Racing de Santander: Mourinho ha aprobado la operación',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3428,'2026-12-28T12:50:41','WEEK_MODE','https://www.vi.nl/nieuws/real-madrid-brengt-tiener-pitarch-voorlopig-onder-bij-santander','Voetbal International','''Real Madrid brengt tiener Pitarch voorlopig onder bij Santander''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3429,'2026-12-28T12:55:43','WEEK_MODE','https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-se-encarece-y-el-castellon-mira-a-ouhdadi-del-alcorcon-radio-castellon/','Cadena SER','Valverde se encarece y el Castellón mira a Ouhdadi del Alcorcón',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3430,'2026-12-28T12:55:43','WEEK_MODE','https://www.bernabeudigital.com/portada/fabrizio-romano-cortegana-confirman-pitarch-cedido-racing-temporada-350078','Bernabéu Digital','Fabrizio Romano y Cortegana lo confirman: Pitarch, cedido al Racing hasta final de temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66212,6 +66214,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T12:30:51',0.01,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:35:36',0.01,1798477200,0.25,1798898400,1.95499999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:40:45',0.01,1798477200,0.25,1798898400,0.020902);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:50:41',0.01,1798477200,0.25,1798898400,0.019294);
+INSERT INTO "quota_claude" VALUES('2026-12-28T12:55:43',0.01,1798477200,0.25,1798898400,0.02126);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72038,4 +72041,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Hasan-salih
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/thiago-gana-pulso-mourinho-marcha-racing-20261228133457-nt.html','Thiago le gana el pulso a Mourinho y se marcha al Racing','2026-12-28T12:40:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thiago-pitarch-va-ser-jugador-racing-santander-mourinho-ha-aprobado-operacion_348685_102.html','Thiago Pitarch va a ser jugador del Racing de Santander: Mourinho ha aprobado la operación','2026-12-28T12:40:45');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-brengt-tiener-pitarch-voorlopig-onder-bij-santander','''Real Madrid brengt tiener Pitarch voorlopig onder bij Santander''','2026-12-28T12:50:41');
+INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-se-encarece-y-el-castellon-mira-a-ouhdadi-del-alcorcon-radio-castellon/','Valverde se encarece y el Castellón mira a Ouhdadi del Alcorcón','2026-12-28T12:55:43');
+INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/portada/fabrizio-romano-cortegana-confirman-pitarch-cedido-racing-temporada-350078','Fabrizio Romano y Cortegana lo confirman: Pitarch, cedido al Racing hasta final de temporada','2026-12-28T12:55:43');
 COMMIT;
