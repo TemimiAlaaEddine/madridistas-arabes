@@ -688,7 +688,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
-INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',9,160875,15097);
+INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -804,9 +804,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',38,76,431074,155551,10526,0.7707234);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',39,78,443334,159726,11150,0.7948934);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',11,22,23958,50065,1311,2.15809800000000023e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',20,40,229656,273838,68539,1.8037876000000006e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',21,42,243845,285097,68902,1.85387650000000059e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',18,72,157764,54613,9968,1.74914400000000039e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',45,90,87294,153668,748,6.31061400000000105e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24493,6 +24493,8 @@ INSERT INTO "decisions" VALUES(3411,'2026-12-28T11:10:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3412,'2026-12-28T11:40:44','WEEK_MODE','https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','Portal Cadista','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3413,'2026-12-28T11:45:44','WEEK_MODE','https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/','AS','Hay acuerdo: Pitarch, al Racing','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3414,'2026-12-28T11:50:45','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/28/el-racing-cierra-la-cesion-de-thiago-pitarch-centrocampista-del-real-madrid-hasta-final-de-temporada-radio-santander/','Cadena SER','El Racing cierra la cesión de Thiago Pitarch, centrocampista del Real Madrid, hasta final de temporada',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3415,'2026-12-28T11:55:39','WEEK_MODE','https://www.footmercato.net/a7069040544516599451-real-madrid-jose-mourinho-autorise-un-premier-depart','Foot Mercato','Real Madrid : José Mourinho autorise un premier départ !','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : déjà publié : feu vert de Mourinho et accord pour le prêt de Pitarch au Racing','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3416,'2026-12-28T11:55:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/courtois-habla-sobre-su-retirada-me-quedan-tres-o-cuatro-anos-cadena-ser/','Cadena SER','Courtois habla sobre su retirada: "Me quedan tres o cuatro años"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66160,6 +66162,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T11:45:58',0.24,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:46:03',0.25,1798459200,0.25,1798898400,0.0009395);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:46:09',0.25,1798459200,0.25,1798898400,0.00086923);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:50:45',0.25,1798459200,0.25,1798898400,0.019092);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:55:39',0.25,1798459200,0.25,1798898400,2.4169999999999997e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:55:44',0.25,1798459200,0.25,1798898400,0.0500889);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71971,4 +71975,6 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/na-eigen-raceteam-en-invest
 INSERT INTO "vus" VALUES('https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz','2026-12-28T11:40:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/','Hay acuerdo: Pitarch, al Racing','2026-12-28T11:45:58');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/28/el-racing-cierra-la-cesion-de-thiago-pitarch-centrocampista-del-real-madrid-hasta-final-de-temporada-radio-santander/','El Racing cierra la cesión de Thiago Pitarch, centrocampista del Real Madrid, hasta final de temporada','2026-12-28T11:50:45');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/courtois-habla-sobre-su-retirada-me-quedan-tres-o-cuatro-anos-cadena-ser/','Courtois habla sobre su retirada: "Me quedan tres o cuatro años"','2026-12-28T11:55:39');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7069040544516599451-real-madrid-jose-mourinho-autorise-un-premier-depart','Real Madrid : José Mourinho autorise un premier départ !','2026-12-28T11:55:44');
 COMMIT;
