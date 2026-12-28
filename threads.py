@@ -62,7 +62,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - Décision ou communiqué du club lu dans un média : l'étiquette de son sujet, et ce média en source.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
 - « 📋 التشكيلة الرسمية أمام [adversaire en arabe] » : tout article qui donne le onze de départ choisi par le Real pour un match, annoncé par le club ou par un média, même s'il commente les choix (forme en 5).
-- « ⏱️ نهاية المباراة | » : résultat.
+- « ⏱️ نهاية المباراة | » : résultat d'un match de l'équipe première du Real, et seulement d'elle.
 - « 🎙️ مؤتمر [nom] | » : conférence de presse de l'entraîneur ou d'un joueur du Real, et seulement du Real (forme en 5).
 - « 💬 بعد المباراة | [nom]: «phrase forte» », puis le contexte : déclaration d'un joueur ou de l'entraîneur du Real après un match, hors conférence de presse (zone mixte, télévision : Movistar, DAZN, Real Madrid TV).
 - « 🗣️ [club adverse en arabe] | [nom]: «phrase forte» », puis le contexte : déclaration de l'entraîneur ou d'un joueur de l'adversaire du Real, avant ou après le match, conférence de presse comprise (ex. « 🗣️ ألافيس | ... »).
