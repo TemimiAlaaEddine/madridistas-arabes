@@ -684,7 +684,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
-INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',18,148075,2865);
+INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',20,169194,3108);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',2,23634,871);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -800,11 +800,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',23,46,247174,98766,6351,4.83383399999999963e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',24,48,259434,102387,6585,5.01437399999999922e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',9,18,20552,37839,1037,0.1638172);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',13,26,130333,192656,43362,1.2173293);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',9,36,77389,28797,4657,0.00886539);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',37,74,71542,127544,676,0.5242382);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',38,76,73511,130809,685,0.5375891);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24407,6 +24407,8 @@ INSERT INTO "decisions" VALUES(3391,'2026-12-28T09:01:04','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3392,'2026-12-28T09:01:04','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-mourinho-gana-mas-duelos-llega-mas-area-rival-barca-flick_348664_102.html','Defensa Central','El Real Madrid de Mourinho gana más duelos y llega más al área rival que el Barça de Flick','opinion',2,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3393,'2026-12-28T09:05:44','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-25-goles-de-mbappe-con-el-real-madrid-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Mbappé 25 goles en 24 partidos',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3394,'2026-12-28T09:26:03','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','HLN','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3395,'2026-12-28T09:36:04','WEEK_MODE','https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3396,'2026-12-28T09:36:04','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','El Español','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63991,8 +63993,6 @@ INSERT INTO "posts" VALUES(2200,'🔄 ميركاتو | ديفينسا سنترا
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-28T09:01:17','buffer:6b32256671989f39880a3ae9','2026-12-28T09:01:28');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:31:12',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:35:45',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:40:49',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:45:53',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:50:56',1.0,1797246000,0.38,1797688800,0.0);
@@ -65886,6 +65886,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:04',0.21,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:08',0.21,1798459200,0.25,1798898400,0.00083117);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:14',0.21,1798459200,0.25,1798898400,0.0133509);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:30:49',0.21,1798459200,0.25,1798898400,0.0133509);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:36:04',0.21,1798459200,0.25,1798898400,0.018054);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:36:06',0.21,1798459200,0.25,1798898400,0.0133509);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71676,4 +71678,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-mour
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-ha-recibido-interes-2-equipos-premier-pagarian-mas-madrid_348667_102.html','Bellingham ha recibido el interés de 2 equipos de la Premier que le pagarían más que el Madrid','2026-12-28T09:01:17');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-25-goles-de-mbappe-con-el-real-madrid-esta-temporada-28-12-2026','Mbappé 25 goles en 24 partidos','2026-12-28T09:05:44');
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito','2026-12-28T09:26:03');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken','2026-12-28T09:36:04');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde','2026-12-28T09:36:04');
 COMMIT;
