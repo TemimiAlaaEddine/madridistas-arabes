@@ -698,7 +698,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
-INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',9,164754,5980);
+INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',10,182381,6127);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -813,7 +813,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',71,142,835654,310589,19693,1.52313539999999947e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',72,144,847914,315954,19840,1.54729539999999943e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',17,34,40446,79743,1717,0.3402546);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',32,64,386393,432037,98746,2.75437530000000041e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',27,108,236674,81976,14532,2.60387400000000046e-02);
@@ -24640,6 +24640,8 @@ INSERT INTO "decisions" VALUES(3460,'2026-12-28T16:15:56','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3461,'2026-12-28T16:20:41','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/liga-corona-mbappe-arda-guler-espi-en-gala-globe-soccer-awards_348699_102.html','Defensa Central','La Liga corona a Mbappé, Arda Güler y Espí en la gala de los Globe Soccer Awards','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3462,'2026-12-28T16:25:41','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/encuentro-cristiano-mbappe-kylian-ganara-balon-oro-facilmente.html','Marca','El encuentro de Cristiano y Mbappé: "Kylian ganará el Balón de Oro fácilmente"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3463,'2026-12-28T16:31:12','WEEK_MODE','https://www.areanapoli.it/calciomercato/napoli-su-mastantuono-dipende-da-fiorentina-e-real-madrid-retroscena-de-laurentiis-manna_644812.html','AreaNapoli','Napoli su Mastantuono, dipende da Fiorentina e Real Madrid. Retroscena De Laurentiis-Manna','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Gianluca Di Marzio (intérêt)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3464,'2026-12-28T16:40:42','WEEK_MODE','https://tribuna.com/es/news/2026-12-28-el-real-madrid-aprueba-la-cesion-de-thiago-pitarch/','Tribuna','El Real Madrid aprueba la cesión de Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3465,'2026-12-28T16:40:42','WEEK_MODE','https://tribuna.com/es/news/2026-12-28-real-madrid-pregunta-por-el-delantero-uruguayo-gonzalo-petit/','Tribuna','Real Madrid pregunta por el delantero uruguayo Gonzalo Petit',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66551,6 +66553,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T16:20:41',0.12,1798477200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:20:55',0.12,1798477200,0.26,1798898400,0.0699269);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:25:41',0.13,1798477200,0.26,1798898400,0.023596);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:31:12',0.13,1798477200,0.26,1798898400,0.02532);
+INSERT INTO "quota_claude" VALUES('2026-12-28T16:40:42',0.13,1798477200,0.26,1798898400,0.02416);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72413,4 +72416,6 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-jose-mourin
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a962181133359964593-cristiano-ronaldo-kylian-mbappe-remportera-le-ballon-dor','Cristiano Ronaldo : « Kylian Mbappé remportera le Ballon d’Or »','2026-12-28T16:16:10');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/liga-corona-mbappe-arda-guler-espi-en-gala-globe-soccer-awards_348699_102.html','La Liga corona a Mbappé, Arda Güler y Espí en la gala de los Globe Soccer Awards','2026-12-28T16:20:55');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/encuentro-cristiano-mbappe-kylian-ganara-balon-oro-facilmente.html','El encuentro de Cristiano y Mbappé: "Kylian ganará el Balón de Oro fácilmente"','2026-12-28T16:25:41');
+INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-28-el-real-madrid-aprueba-la-cesion-de-thiago-pitarch/','El Real Madrid aprueba la cesión de Thiago Pitarch','2026-12-28T16:40:42');
+INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-28-real-madrid-pregunta-por-el-delantero-uruguayo-gonzalo-petit/','Real Madrid pregunta por el delantero uruguayo Gonzalo Petit','2026-12-28T16:40:42');
 COMMIT;
