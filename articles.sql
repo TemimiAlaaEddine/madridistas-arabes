@@ -696,7 +696,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
-INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',6,111236,3896);
+INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',7,128443,4007);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',2,23534,1183);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -812,7 +812,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',62,124,725314,264494,17297,1.30372539999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',63,126,737574,269439,17408,1.32584539999999972e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',16,32,37698,74334,1670,3.17869800000000035e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',29,58,343826,397025,92899,2.55158860000000053e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',26,104,227809,79152,13930,2.50838900000000045e-02);
@@ -24608,6 +24608,7 @@ INSERT INTO "decisions" VALUES(3449,'2026-12-28T15:01:20','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3450,'2026-12-28T15:01:20','WEEK_MODE','https://defensacentral.com/actualidad/en-italia-interpretan-mensaje-endrick-su-mujer-como-guino-milan-antes-mercado-enero_348672_102.html','Defensa Central','En Italia interpretan el mensaje de Endrick a su mujer como un guiño al Milán antes del mercado de enero',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3451,'2026-12-28T15:05:44','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Las mejores paradas de Courtois esta temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3452,'2026-12-28T15:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/el-arsenal-dice-no-a-reabrir-la-opcion-de-vinicius-en-enero-cadena-ser/','Cadena SER','El Arsenal dice no a reabrir la opción de Vinicius en enero','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3453,'2026-12-28T15:40:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/vinicius-en-enero-no-el-arsenal-no-quiere-reabrir-el-caso-cadena-ser/','Cadena SER','Vinicius, en enero, no: el Arsenal no quiere reabrir el caso',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66482,6 +66483,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T15:25:47',0.08,1798477200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:39',0.08,1798477200,0.26,1798898400,0.02425);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:50',0.09,1798477200,0.26,1798898400,0.0665989);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:56',0.09,1798477200,0.26,1798898400,1.01320000000000012e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-28T15:40:44',0.11,1798477200,0.26,1798898400,0.02212);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72334,4 +72336,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/en-italia-interp
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','Diomande, el jugador más revalorizado del mundo','2026-12-28T15:01:20');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Las mejores paradas de Courtois esta temporada','2026-12-28T15:05:44');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/el-arsenal-dice-no-a-reabrir-la-opcion-de-vinicius-en-enero-cadena-ser/','El Arsenal dice no a reabrir la opción de Vinicius en enero','2026-12-28T15:35:50');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/vinicius-en-enero-no-el-arsenal-no-quiere-reabrir-el-caso-cadena-ser/','Vinicius, en enero, no: el Arsenal no quiere reabrir el caso','2026-12-28T15:40:44');
 COMMIT;
