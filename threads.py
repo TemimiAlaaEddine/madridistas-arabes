@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, STADES, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -57,7 +57,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🗞️ مقال مترجم | [auteur] - [média] | » : tout autre article de « Type : opinion », quel que soit son sujet (jeu, mercato, stade, finances), et seulement ceux-là. Section debats : une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
 - « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « ✅ رسميًا | ريال مدريد | » : décision du club lue sur son site officiel (prolongation, transfert, nomination, organisation) ; jamais pour un compte rendu.
-- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : « 🟢 اتفاق » accord ou opération avancée, « 🟡 مفاوضات » offre ou négociations, « ⚪ اهتمام » intérêt ou simple contact, « 🔴 شائعة » rumeur ou pronostic.
+- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : LISTE_STADES.
 - « 📄 بيان رسمي | ريال مدريد | » : communiqué lu sur le site officiel du club où il prend la parole sans rien décider (félicitations, condoléances, santé d'un dirigeant, réaction, mise au point).
 - Décision ou communiqué du club lu dans un média : l'étiquette de son sujet, et ce média en source.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
@@ -91,7 +91,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 
 8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
 
-9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
+9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("LISTE_STADES", ", ".join(f"« {mention} » {nom} ({sens})" for nom, (mention, sens) in STADES.items())).replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
 
 PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 

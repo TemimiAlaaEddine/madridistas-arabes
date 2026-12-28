@@ -14,13 +14,13 @@ import math
 from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
-from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, maintenant
+from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, STADES, maintenant
 
 NOTES = ("importance", "originalite", "interet", "urgence")
 
 
 PEU_FIABLES = CONFIG.get("journalistes", {}).get("peu_fiables", [])
-ETAPES = ("pronostic", "intérêt", "négociation", "accord", "fait")  # de la moins à la plus solide ; le tri donne le numéro (en mots, il écrivait parfois « negociacion »)
+ETAPES = (*STADES, "fait")  # de la moins à la plus solide ; le tri donne le numéro (en mots, il écrivait parfois « negociacion »)
 
 
 def niveau_journaliste(r):

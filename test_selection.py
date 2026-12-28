@@ -194,6 +194,8 @@ s.noter(_con, [_b("accord", bascule=True, confirme=False, **_j("Matteo Moretto",
 assert [s.jugement(_con, x)[0] for x in ("accord", "offre", "accord niveau 2", "accord presse", "confirmation")] == [True] * 5
 assert not any(s.jugement(_con, x)[0] for x in ("intérêt", "offre niveau 2", "offre presse", "konur", "pari", "intérêt seul", "prix", "confirmation niveau 2"))
 assert _con.execute("SELECT motif FROM decisions WHERE lien = 'accord'").fetchone()[0].endswith("· Matteo Moretto (accord)")
+# 28 déc. : une seule définition des stades, dans le tri et dans la rédaction
+assert "LISTE_STADES" not in g.PROMPT_TRI + g.CONSIGNE and all(sens in g.PROMPT_TRI and f"« {mention} » {nom} ({sens})" in g.CONSIGNE for nom, (mention, sens) in commun.STADES.items())
 assert "- Matteo Moretto : clubs espagnols" in g.PROMPT_TRI.format() and "LISTE_JOURNALISTES" not in g.PROMPT_TRI
 _p = g.construire_prompt([{"source": "Marca - Radio", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _j("Matteo Moretto", "intérêt")}])
 assert "Journaliste : Matteo Moretto\n" in _p
