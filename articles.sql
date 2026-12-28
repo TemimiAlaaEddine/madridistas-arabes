@@ -690,7 +690,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
-INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',7,124564,4253);
+INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',8,141156,4353);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -806,7 +806,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',43,86,492374,176854,12399,8.80815399999999915e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',44,88,504634,181184,12499,9.00365399999999871e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',12,24,26706,54807,1358,2.3552660000000003e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',23,46,272223,307611,71859,1.97634830000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',19,76,166662,57451,10378,1.83534200000000022e-02);
@@ -24514,6 +24514,7 @@ INSERT INTO "decisions" VALUES(3421,'2026-12-28T12:11:08','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3422,'2026-12-28T12:11:08','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','El Español','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3423,'2026-12-28T12:20:40','WEEK_MODE','https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','AS','La rutina de Bellingham en Madrid que le convierte en un ‘español’ más: “Me tomo un café y voy al centro a comer”','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3424,'2026-12-28T12:20:40','WEEK_MODE','https://t.me/FabrizioRomanoTG/69786','Fabrizio Romano','🚨 🟢 ⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go! Straight loan until June, no buy option clause and back to Real Madrid next season. Green light from the',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3425,'2026-12-28T12:35:36','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Hasan-salihamidzic-revele-que-le-bayern-munich-a-tente-de-signer-jamal-musiala-et-jude-bellingham-en-meme-temps-en-2019/1753523#at_medium=RSS_feeds','L''Equipe','Hasan Salihamidzic révèle que le Bayern Munich a tenté de signer Jamal Musiala et Jude Bellingham en même temps en 2019',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26826,6 +26827,7 @@ INSERT INTO "liens_x" VALUES('13044868','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b324bfc0ccd8b28dfb41e95','https://twitter.com/ElMadridistAlaa/status/2137515426821058597','2026-12-28T11:46:05');
 INSERT INTO "liens_x" VALUES('13046039','https://x.com/ElMadridistAlaa/status/2137516417440493807','2026-12-28T11:50:02.056Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3254292947d604205cc87a','https://twitter.com/ElMadridistAlaa/status/2137524206929670250','2026-12-28T12:21:00');
+INSERT INTO "liens_x" VALUES('13047121','https://x.com/ElMadridistAlaa/status/2137527742296187002','2026-12-28T12:35:02.142Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -66204,6 +66206,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T12:11:08',0.01,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:20:40',0.01,1798477200,0.25,1798898400,0.021356);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:20:55',0.01,1798477200,0.25,1798898400,0.0650989);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:30:51',0.01,1798477200,0.25,1798898400,0.00086198);
+INSERT INTO "quota_claude" VALUES('2026-12-28T12:35:36',0.01,1798477200,0.25,1798898400,1.95499999999999979e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72026,4 +72029,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho','2026-12-28T12:11:08');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69786','🚨 🟢 ⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go! Straight loan until June, no buy option clause and back to Real Madrid next season. Green light from the club and medical next — after @mariocortegana . Deal in place.','2026-12-28T12:20:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','La rutina de Bellingham en Madrid que le convierte en un ‘español’ más: “Me tomo un café y voy al centro a comer”','2026-12-28T12:20:40');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Hasan-salihamidzic-revele-que-le-bayern-munich-a-tente-de-signer-jamal-musiala-et-jude-bellingham-en-meme-temps-en-2019/1753523#at_medium=RSS_feeds','Hasan Salihamidzic révèle que le Bayern Munich a tenté de signer Jamal Musiala et Jude Bellingham en même temps en 2019','2026-12-28T12:35:36');
 COMMIT;
