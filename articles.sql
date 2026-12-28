@@ -686,7 +686,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
-INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',10,137764,6308);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',11,153660,6423);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',3,35688,1932);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -802,7 +802,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',29,58,320734,120189,7992,0.5928654);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',30,60,332994,123823,8107,0.6097814);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',10,20,21210,45744,1084,0.195977);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',16,32,172900,224666,50574,1.42175800000000029e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',13,52,113213,40381,6936,1.26815300000000016e-02);
@@ -24440,6 +24440,7 @@ INSERT INTO "decisions" VALUES(3400,'2026-12-28T10:11:06','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3401,'2026-12-28T10:11:06','WEEK_MODE','https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-el-viejo-deseo-del-castellon-para-enero-radio-castellon/','Cadena SER','Valverde, el viejo deseo del Castellón para enero',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3402,'2026-12-28T10:15:43','WEEK_MODE','https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','AS','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3403,'2026-12-28T10:15:43','WEEK_MODE','https://www.managingmadrid.com/117087/real-madrid-basketball-el-clasico-2026-win-llull','Managing Madrid','Real Madrid Basketball conquer Barcelona in dominating El Clásico win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3404,'2026-12-28T10:35:43','WEEK_MODE','https://www.marca.com/futbol/liga-italiana/2026/12/28/fiorentina-pronuncia-sobre-mastantuono-claro-debe-contento-quedarse-aqui.html','Marca','La Fiorentina se pronuncia sobre Mastantuono: "Está claro que debe estar contento de quedarse aquí"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64059,11 +64060,6 @@ INSERT INTO "posts" VALUES(2203,'🔄 ميركاتو | راديو أنكيو ل�
 
 #ماستانتونو #ريال_مدريد',NULL,'regroupé','2026-12-28T10:16:00','regroupé','2026-12-28T10:16:00');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:16:09',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:20:46',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:25:43',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:31:03',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:35:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:40:58',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:46:02',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:50:51',1.0,1797246000,0.38,1797688800,0.0);
@@ -65967,6 +65963,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:07',0.22,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:11',0.22,1798459200,0.25,1798898400,0.00086697);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:15:43',0.22,1798459200,0.25,1798898400,0.018836);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:16:00',0.22,1798459200,0.25,1798898400,0.0701129);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:35:43',0.22,1798459200,0.25,1798898400,0.016916);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71766,4 +71763,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/rodrygo-selecao-brasile
 INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-el-viejo-deseo-del-castellon-para-enero-radio-castellon/','Valverde, el viejo deseo del Castellón para enero','2026-12-28T10:11:06');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117087/real-madrid-basketball-el-clasico-2026-win-llull','Real Madrid Basketball conquer Barcelona in dominating El Clásico win','2026-12-28T10:15:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','2026-12-28T10:16:00');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/liga-italiana/2026/12/28/fiorentina-pronuncia-sobre-mastantuono-claro-debe-contento-quedarse-aqui.html','La Fiorentina se pronuncia sobre Mastantuono: "Está claro que debe estar contento de quedarse aquí"','2026-12-28T10:35:43');
 COMMIT;
