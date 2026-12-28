@@ -698,7 +698,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
-INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',8,147252,5667);
+INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',9,164754,5980);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -813,7 +813,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',70,140,823394,305349,19380,1.49781539999999946e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',71,142,835654,310589,19693,1.52313539999999947e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',17,34,40446,79743,1717,0.3402546);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',32,64,386393,432037,98746,2.75437530000000041e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',27,108,236674,81976,14532,2.60387400000000046e-02);
@@ -24639,6 +24639,7 @@ INSERT INTO "decisions" VALUES(3459,'2026-12-28T16:05:41','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3460,'2026-12-28T16:15:56','WEEK_MODE','https://www.footmercato.net/a962181133359964593-cristiano-ronaldo-kylian-mbappe-remportera-le-ballon-dor','Foot Mercato','Cristiano Ronaldo : « Kylian Mbappé remportera le Ballon d’Or »','info',1,2,3,1,1,3,'PUBLISH','information (importance 1, intérêt 3)','garde',5,NULL,NULL,0,0,0);
 INSERT INTO "decisions" VALUES(3461,'2026-12-28T16:20:41','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/liga-corona-mbappe-arda-guler-espi-en-gala-globe-soccer-awards_348699_102.html','Defensa Central','La Liga corona a Mbappé, Arda Güler y Espí en la gala de los Globe Soccer Awards','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3462,'2026-12-28T16:25:41','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/encuentro-cristiano-mbappe-kylian-ganara-balon-oro-facilmente.html','Marca','El encuentro de Cristiano y Mbappé: "Kylian ganará el Balón de Oro fácilmente"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3463,'2026-12-28T16:31:12','WEEK_MODE','https://www.areanapoli.it/calciomercato/napoli-su-mastantuono-dipende-da-fiorentina-e-real-madrid-retroscena-de-laurentiis-manna_644812.html','AreaNapoli','Napoli su Mastantuono, dipende da Fiorentina e Real Madrid. Retroscena De Laurentiis-Manna','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Gianluca Di Marzio (intérêt)','garde',4,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64607,7 +64608,6 @@ INSERT INTO "posts" VALUES(2225,'📰 خبر | ديفينسا سنترال | ه�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-28T16:20:55','regroupé','2026-12-28T16:20:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T16:25:50',0.02,1797282000,0.39,1797688800,0.0412468);
 INSERT INTO "quota_claude" VALUES('2026-12-14T16:40:53',0.03,1797282000,0.39,1797688800,3.72968000000000049e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:02:41',0.03,1797282000,0.39,1797688800,0.1437033);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:05:42',0.05,1797282000,0.39,1797688800,0.0384668);
@@ -66550,6 +66550,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T16:16:10',0.12,1798477200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:20:41',0.12,1798477200,0.26,1798898400,2.45179999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:20:55',0.12,1798477200,0.26,1798898400,0.0699269);
 INSERT INTO "quota_claude" VALUES('2026-12-28T16:25:41',0.13,1798477200,0.26,1798898400,0.023596);
+INSERT INTO "quota_claude" VALUES('2026-12-28T16:31:12',0.13,1798477200,0.26,1798898400,0.02532);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
