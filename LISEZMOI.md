@@ -110,7 +110,7 @@ Chaque nouvelle des dernières 24 h (communiqués, actualités, conférences de 
 
 ### Jour des canulars (28 décembre et 1er avril, chaque année)
 
-`CANULARS` de calendrier.py. De minuit à minuit (Madrid), une info assez grosse pour « 🚨 عاجل » et absente du site du club attend le lendemain : sa page est alors relue, avec l'aveu ou le démenti (`generer_site.a_verifier_demain`). Le reste sort normalement ; ce jour-là et le lendemain (`contexte_du_jour`), un canular avoué est publié comme une blague (« 😄 مزحة | »), un canular non avoué est écarté.
+`CANULARS` de calendrier.py. De minuit à minuit (Madrid), une info assez grosse pour « 🚨 عاجل » et absente du site du club attend le lendemain, gardée dans la table `attente_canulars` : elle repasse alors par le tri et sa page est relue, avec l'aveu ou le démenti (`generer_site.a_verifier_demain`, `reprendre_canulars`). Le reste sort normalement ; ce jour-là et le lendemain (`contexte_du_jour`), un canular avoué est publié comme une blague (« 😄 مزحة | »), un canular non avoué est écarté.
 
 ### Plan des opinions (actif depuis le 3 déc.)
 

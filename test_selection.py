@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
     g.connexion = lambda: sqlite3.connect(_db)
     try:
         _i = lambda lien, publie="2026-12-28T10:00:00", bascule=True, **k: {
-            "lien": lien, "source": "Marca", "titre": lien, "type": "info", "publie": publie,
+            "lien": lien, "cle": lien, "source": "Marca", "titre": lien, "type": "info", "publie": publie,
             "_tri": {"importance": 3, "originalite": 3, "interet": 3, "urgence": 1, "confirme": True, "etape": 4, "bascule": bascule}, **k}
         _lot = [_i("bombe"), _i("sans date", None), _i("veille", "2026-12-27T20:00:00"), _i("petite", bascule=False), _i("club", officiel=True)]
         _c = g.connexion()
@@ -67,6 +67,18 @@ with tempfile.TemporaryDirectory() as tmp:
             del _x["_tri"]  # repris sans tri au passage suivant : le jugement vient de la base
         assert [x["lien"] for x in g.a_verifier_demain(_lot, datetime(2026, 12, 28, 12))] == ["bombe", "sans date"]
         assert g.a_verifier_demain(_lot, datetime(2026, 12, 28, 23, 1)) == [], "minuit passé à Madrid : relues et rédigées"
+        _c = g.connexion()
+        _c.execute("CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT)")
+        _c.commit()
+        _liens = lambda items, *d: [x["lien"] for x in g.reprendre_canulars(items, datetime(2026, 12, *d))]
+        assert _liens(_lot, 28, 15) == ["veille", "petite", "club"], "en attente : pas retriées dans la journée"
+        assert _liens([], 28, 23, 1) == ["bombe", "sans date"], "sorties du flux : reprises de la base après minuit"
+        assert _liens(_lot[:1], 28, 23, 1) == ["bombe", "sans date"], "encore dans le flux : une seule fois"
+        _c.execute("INSERT INTO vus VALUES ('bombe', '', '')")
+        _c.commit()
+        assert _liens([], 28, 23, 15) == ["sans date"], "rédigée : ne revient plus"
+        assert _liens([], 31, 12) == []
+        _c.close()
     finally:
         g.connexion = _connexion
 print("OK jour des canulars")

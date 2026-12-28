@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import notes
 import threads
 from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
-from commun import (BASE, CONFIG, JOURNALISTES, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
+from commun import (BASE, CONFIG, JOURNALISTES, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
                     lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
@@ -1049,15 +1049,36 @@ def opinions_du_plan():
 
 
 def a_verifier_demain(items, utc=None):
-    """Jour des canulars : les infos à « 🚨 عاجل » (selection.jugement) parues ce jour-là ailleurs que sur le site du club. Pas marquées
-    comme vues, elles reviennent à chaque passage ; après minuit, leur page est relue, avec l'aveu ou le démenti."""
+    """Jour des canulars : les infos à « 🚨 عاجل » (selection.jugement) parues ce jour-là ailleurs que sur le site du club. Gardées
+    entières en base : Defensa Central, Romano et Foot Mercato sortent de leur flux en 9 à 15 h (28 déc.)."""
     if not jour_des_canulars(utc):
         return []
-    items = [it for it in items if not it.get("publie") or jour_des_canulars(datetime.fromisoformat(it["publie"]))]  # la veille : périmée avant minuit
     import selection
     con = connexion()
     try:
-        return [it for it in items if it.get("type") == "info" and not it.get("officiel") and selection.jugement(con, it["lien"])[0]]
+        suspectes = [it for it in items if it.get("type") == "info" and not it.get("officiel") and selection.jugement(con, it["lien"])[0]
+                     and (not it.get("publie") or jour_des_canulars(datetime.fromisoformat(it["publie"])))]
+        con.execute("CREATE TABLE IF NOT EXISTS attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
+        con.executemany("INSERT OR IGNORE INTO attente_canulars VALUES (?,?,?)", [
+            (it["lien"], (utc or maintenant()).isoformat(timespec="seconds"), json.dumps(it, ensure_ascii=False, default=str)) for it in suspectes])
+        con.commit()
+        return suspectes
+    finally:
+        con.close()
+
+
+def reprendre_canulars(items, utc=None):
+    """Articles collectés, sans ceux qui attendent la fin du jour des canulars ; le lendemain, avec eux : ils repassent par le tri et
+    leur page est relue, avec l'aveu ou le démenti. Pas marqués comme vus avant leur rédaction : une panne de Claude ne les perd pas."""
+    con = connexion()
+    try:
+        con.execute("CREATE TABLE IF NOT EXISTS attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
+        con.execute("DELETE FROM attente_canulars WHERE date < ?", (((utc or maintenant()) - timedelta(days=2)).isoformat(timespec="seconds"),))
+        con.commit()
+        attente = [json.loads(i) for (i,) in con.execute("SELECT item FROM attente_canulars ORDER BY date")]
+        liens = {it["lien"] for it in attente}
+        return [it for it in items if it["lien"] not in liens] + ([] if jour_des_canulars(utc) else [
+            it for it in attente if not deja_vu(con, it["cle"])])
     finally:
         con.close()
 
@@ -1129,6 +1150,7 @@ def main():
         items += recaps_conference(items)
         ajouter_adversaire(items, declarations_adversaire())
         items += declarations_joueurs()
+        items = reprendre_canulars(items)
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
         items, doublons = dedoublonner(items)
