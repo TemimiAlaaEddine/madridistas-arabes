@@ -690,7 +690,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
-INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',5,82003,2316);
+INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',7,124564,4253);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -805,9 +805,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',42,84,480114,172460,12144,8.59459399999999873e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',43,86,492374,176854,12399,8.80815399999999915e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',12,24,26706,54807,1358,2.3552660000000003e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',22,44,258034,295897,70177,1.91124940000000065e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',23,46,272223,307611,71859,1.97634830000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',18,72,157764,54613,9968,1.74914400000000039e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',45,90,87294,153668,748,6.31061400000000105e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20868,6 +20868,11 @@ INSERT INTO "articles" VALUES(2210,'2026-12-28T11:42:09','actus','اتفاق ك�
 INSERT INTO "articles" VALUES(2211,'2026-12-28T11:54:41','actus','حبيب نورمحمدوف يلتقي روديغر وغولر في دبي','صور نشرها البطل السابق تجمعه بثنائي الملكي، وعلاقته بغرفة الملابس تمر عبر المدافع الألماني.','التقى حبيب نورمحمدوف، البطل السابق لـ«UFC» الذي لم يعرف الهزيمة، مجددًا بروديغر وأردا غولر في دبي قبيل حفل جوائز «غلوب سوكر»، ونشر صورًا تجمعه بهما، بحسب «ماركا».
 
 نورمحمدوف مشجع معلن لريال مدريد، وسبق أن زار اللاعبين في فالديبيباس. ويُعدّ روديغر، المعروف بشغفه بالفنون القتالية المختلطة، حلقة وصله بغرفة الملابس.','I. P.','آي. بي.','Marca','es','https://www.marca.com/combates-ufc/2026/12/28/ruediger-gueler-reencuentran-khabib-nurmagomedov.html','Rüdiger y Güler se reencuentran con Khabib Nurmagomedov','info','["rudiger", "guler"]','','','','حبيب نورمحمدوف يلتقي روديغر وأردا غولر مجددًا في دبي','[]','{"fr": "Khabib Nurmagomedov retrouve Rüdiger et Güler à Dubaï", "en": "Khabib Nurmagomedov reunites with Rüdiger and Güler in Dubai", "resume_fr": "À la veille des Globe Soccer Awards à Dubaï, Khabib Nurmagomedov, ancien champion invaincu de l''UFC et supporter déclaré du Real Madrid, a retrouvé Antonio Rüdiger et Arda Güler. Il a partagé des photos avec les deux joueurs.", "resume_en": "Ahead of the Globe Soccer Awards in Dubai, Khabib Nurmagomedov, the unbeaten former UFC champion and an avowed Real Madrid fan, met up again with Antonio Rüdiger and Arda Güler. He shared photos with both players."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b323fe0b3d4e.jpeg','[]');
+INSERT INTO "articles" VALUES(2212,'2026-12-28T12:12:40','actus','بيلينغهام في مدريد: «مجرد جود الذي جاء ليشرب القهوة»','قهوة قرب البيت وغداء في وسط المدينة وجلسة في الحديقة. النجم الإنجليزي يكشف كيف يقضي يومه بعيدًا عن الأضواء.','كشف جود بيلينغهام تفاصيل يومه العادي في مدريد، في تصريحات لموقع النادي الرسمي نقلتها «آس». يستيقظ لاعب الوسط الإنجليزي باكرًا للتدريب في فالديبيباس ثم يعود إلى منزله.
+
+وفي وقت فراغه يشرب القهوة قرب البيت، أو يقصد وسط المدينة لتناول الغداء، وإذا كان الطقس جميلًا استرخى في حديقة منزله. وحين يزوره أصدقاؤه يخرج معهم لتناول العشاء.
+
+أكثر ما يقدّره معاملة الناس له في الأماكن التي يتردد عليها، إذ قال: «لا يرونني جود بيلينغهام لاعب الكرة». فهو عندهم مجرد جود الذي جاء ليشرب القهوة، ويؤكد أنه يشعر كأنه في بيته.','Álvaro de Miguel','ألفارو دي ميغيل','AS','es','https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','La rutina de Bellingham en Madrid que le convierte en un ‘español’ más: “Me tomo un café y voy al centro a comer”','info','["bellingham"]','','','','لا يرونني بيلينغهام لاعب الكرة، بل مجرد جود الذي جاء ليشرب القهوة','[]','{"fr": "Bellingham à Madrid : « Juste Jude qui vient prendre un café »", "en": "Bellingham in Madrid: \"Just Jude coming in for a coffee\"", "source": "Real Madrid (site officiel)", "resume_fr": "Jude Bellingham raconte au site officiel du Real Madrid son quotidien : entraînement le matin, café près de chez lui, repas au centre-ville ou détente au jardin. Il apprécie d''y être vu simplement comme Jude, et non comme le footballeur.", "resume_en": "Jude Bellingham told Real Madrid''s official website about his daily life: morning training, coffee near home, eating out in the city centre or relaxing in the garden. He enjoys being seen simply as Jude, not as the footballer."}','https://img.asmedia.epimg.net/resizer/v2/EG7NMBH2EBBEPEHDODRR2UD57Q.jpg?auth=1242e5fb41388a8aab1ffe92bf542198fa796916490da90fc44120dd379e7496&width=1472&height=828&focal=932%2C629','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24506,6 +24511,8 @@ INSERT INTO "decisions" VALUES(3419,'2026-12-28T12:01:04','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3420,'2026-12-28T12:05:39','WEEK_MODE','https://es.besoccer.com/noticia/thiago-pitarch-racing-santander-cesion-1449972','BeSoccer','Mourinho aprueba la cesión de Pitarch al Racing',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3421,'2026-12-28T12:11:08','WEEK_MODE','https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-petit-para-reforzar-al-castilla-f202612-n/','AS','El Real Madrid quiere a Gonzalo Petit para reforzar al Castilla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3422,'2026-12-28T12:11:08','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','El Español','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3423,'2026-12-28T12:20:40','WEEK_MODE','https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','AS','La rutina de Bellingham en Madrid que le convierte en un ‘español’ más: “Me tomo un café y voy al centro a comer”','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3424,'2026-12-28T12:20:40','WEEK_MODE','https://t.me/FabrizioRomanoTG/69786','Fabrizio Romano','🚨 🟢 ⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go! Straight loan until June, no buy option clause and back to Real Madrid next season. Green light from the',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26816,6 +26823,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3241c7c62895d0de687bb9','https://twitter.
 INSERT INTO "liens_x" VALUES('13044868','https://x.com/ElMadridistAlaa/status/2137505092492501206','2026-12-28T11:05:01.970Z');
 INSERT INTO "liens_x" VALUES('buffer:6b324bfc0ccd8b28dfb41e95','https://twitter.com/ElMadridistAlaa/status/2137515426821058597','2026-12-28T11:46:05');
 INSERT INTO "liens_x" VALUES('13046039','https://x.com/ElMadridistAlaa/status/2137516417440493807','2026-12-28T11:50:02.056Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3254292947d604205cc87a','https://twitter.com/ElMadridistAlaa/status/2137524206929670250','2026-12-28T12:21:00');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28282,6 +28290,7 @@ INSERT INTO "page_facebook" VALUES(2206,'2026-12-28T11:02:47','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2209,'2026-12-28T11:02:57','1443899325477551_122127502761544862');
 INSERT INTO "page_facebook" VALUES(2210,'2026-12-28T11:46:19','1443899325477551_122127526809544862');
 INSERT INTO "page_facebook" VALUES(2211,'2026-12-28T12:01:14','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2212,'2026-12-28T12:21:00','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64271,6 +64280,13 @@ INSERT INTO "posts" VALUES(2211,'📸 خارج الملعب | ماركا | حب�
 وروديغر، عاشق الفنون القتالية، هو حلقة وصله بغرفة ملابس ريال مدريد.
 
 #روديغر #ريال_مدريد',NULL,'regroupé','2026-12-28T12:01:13','regroupé','2026-12-28T12:01:14');
+INSERT INTO "posts" VALUES(2212,'📸 خارج الملعب | موقع ريال مدريد | بيلينغهام: في مدريد أنا مجرد جود
+
+قهوة قرب البيت، غداء في وسط المدينة، وجلسة في الحديقة حين يصفو الجو.
+
+ويقول النجم الإنجليزي إن الناس هناك لا يرونه لاعب كرة، بل «مجرد جود الذي جاء ليشرب القهوة».
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-28T12:20:56','buffer:6b3254292947d604205cc87a','2026-12-28T12:21:00');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:01:26',0.07,1797264000,0.39,1797688800,0.0405108);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:02:12',0.08,1797264000,0.39,1797688800,0.1083433);
@@ -66183,6 +66199,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T12:01:04',0.0,1798477200,0.25,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:01:13',0.0,1798477200,0.25,1798898400,5.73729000000000044e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:05:39',0.0,1798477200,0.25,1798898400,1.91959999999999977e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:11:08',0.01,1798477200,0.25,1798898400,2.03299999999999973e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T12:20:40',0.01,1798477200,0.25,1798898400,0.021356);
+INSERT INTO "quota_claude" VALUES('2026-12-28T12:20:55',0.01,1798477200,0.25,1798898400,0.0650989);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -66237,6 +66255,7 @@ INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/kylian
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/voetbal/hij-krijgt-al-meteen-zn-eigen-burger-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','2026-12-28T07:40:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/los-retos-de-mbappe-para-2027-f202612-n/','2026-12-28T08:31:00',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/courtois-me-quedan-tres-o-cuatro-anos-jugando-f202612-n/','2026-12-28T10:40:44',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','2026-12-28T12:20:41',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -72002,4 +72021,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/combates-ufc/2026/12/28/ruediger
 INSERT INTO "vus" VALUES('https://es.besoccer.com/noticia/thiago-pitarch-racing-santander-cesion-1449972','Mourinho aprueba la cesión de Pitarch al Racing','2026-12-28T12:05:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-petit-para-reforzar-al-castilla-f202612-n/','El Real Madrid quiere a Gonzalo Petit para reforzar al Castilla','2026-12-28T12:11:08');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho','2026-12-28T12:11:08');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69786','🚨 🟢 ⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go! Straight loan until June, no buy option clause and back to Real Madrid next season. Green light from the club and medical next — after @mariocortegana . Deal in place.','2026-12-28T12:20:40');
+INSERT INTO "vus" VALUES('https://as.com/futbol/real-madrid/la-rutina-de-bellingham-en-madrid-que-le-convierte-en-un-espanol-mas-me-tomo-un-cafe-y-voy-al-centro-a-comer-f202612-n/','La rutina de Bellingham en Madrid que le convierte en un ‘español’ más: “Me tomo un café y voy al centro a comer”','2026-12-28T12:20:40');
 COMMIT;
