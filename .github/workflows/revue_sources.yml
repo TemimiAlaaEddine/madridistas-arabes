@@ -45,14 +45,10 @@ jobs:
           BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }} # articles refusés aux serveurs de GitHub
           PYTHONIOENCODING: utf-8
         run: python audit.py >> rapport.md
-      - name: Calendrier (5 prochains matchs, page du site officiel, sans Claude)
+      - name: Calendrier (5 prochains matchs du site officiel, force des adversaires selon l'UEFA, sans Claude)
         env:
           PYTHONIOENCODING: utf-8
         run: python calendrier.py >> rapport.md
-      - name: Classement UEFA (force des adversaires, sans Claude)
-        env:
-          PYTHONIOENCODING: utf-8
-        run: python uefa.py >> rapport.md
       - name: Calendrier enregistré dans le dépôt
         run: |
           git config user.name "mise-a-jour"

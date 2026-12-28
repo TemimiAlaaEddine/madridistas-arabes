@@ -16,6 +16,7 @@ from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, pl
 
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
+ESPAGNE = {"La Liga", "Copa del Rey", "Supercopa de España"}  # compétitions où l'adversaire est forcément espagnol
 DUREE = timedelta(hours=2, minutes=30)  # fin supposée tant que le suivi ne l'a pas vue (fin_match)
 SOFA_EQUIPE = 2829  # Real Madrid sur Sofascore
 MI_TEMPS = 31  # status.code Sofascore de la mi-temps (« Halftime ») ; « 1st half » est 6, « 2nd half » 7
@@ -719,8 +720,11 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["--direct"]:  # --direct <coup
     suivre_en_direct(args[0], int(args[args.index("--equipe") + 1]) if "--equipe" in args else SOFA_EQUIPE,
                      publier="--a-blanc" not in args)
 elif __name__ == "__main__":
+    import uefa
     from threads import heure_madrid
     print("\n## Calendrier (site officiel)\n")
+    if panne := uefa.actualiser():
+        print(panne + "\n")
     try:
         matchs = prochains(lire_page(URL), maintenant())
         probleme = "aucun match à venir sur la page"
@@ -733,6 +737,7 @@ elif __name__ == "__main__":
         FICHIER.write_text(json.dumps(matchs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for m in matchs:
             h = heure_madrid(datetime.fromisoformat(m["debut"]))
-            print(f"- {m['match']} : {h:%d/%m} " + (f"à {h:%H:%M} (heure de Madrid)" if m["heure_fixee"] else "(heure pas encore fixée)"))
+            print(f"- {m['match']} : {h:%d/%m} " + (f"à {h:%H:%M} (heure de Madrid)" if m["heure_fixee"] else "(heure pas encore fixée)")
+                  + f" · {uefa.force(adversaire_de(m['match']), m['competition'] in ESPAGNE)}")
             print(f"  flux de l'adversaire : " + (" · ".join(f"{s} {u}" for s, u in m["flux"].items()) if m["flux"] else
                   "⚠️ aucun trouvé chez AS ni Marca : ses déclarations ne seront pas suivies"))

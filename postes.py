@@ -228,9 +228,15 @@ def preparer(d, fm):
     return actions, xg, xgot
 
 
+def force_adversaire(dossier):
+    """Points UEFA de l'adversaire d'un match enregistré ; FotMob dit si la compétition est espagnole."""
+    import uefa
+    fm = Path(dossier) / "fotmob.json"
+    return uefa.points(Path(dossier).name[11:], fm.exists() and json.loads(fm.read_text(encoding="utf-8"))["general"].get("countryCode") == "ESP")
+
+
 def construire_reperes():
     """Repères par rôle (moyenne, écart) et habitudes de chaque joueur, sur les matchs entiers (45 minutes au moins) de matchs/."""
-    import uefa
     par_role, par_joueur, real, n = {}, {}, [], 0
     for f in sorted(ICI.glob("matchs/*/whoscored.html")):
         d, actions, xg, xgot, fin = charger(f.parent)
@@ -238,7 +244,7 @@ def construire_reperes():
         for cote in ("home", "away"):
             part, evals = evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=45)
             if d[cote]["teamId"] == REAL:
-                real.append((uefa.points(f.parent.name[11:]), part, evals))
+                real.append((force_adversaire(f.parent), part, evals))
             for pid, role, m, _, v in evals:
                 par_role.setdefault(role, []).append((part, v))
                 par_joueur.setdefault(str(pid), []).append((role, part, v))
@@ -411,7 +417,6 @@ def evaluer_joueur(dossier, nom, reperes=None, mini=15):
     """Évaluation d'un joueur du Real sur un match enregistré (nom sans accents, en partie : « guler ») :
     dict (nom, rôle, minutes, score, raisons, habitudes, comptes) ou None s'il n'a pas joué `mini` minutes. `valeur`, pour comparer ses matchs
     entre eux : écart à la note de l'équipe, plus un bonus (ou un malus) selon la force de l'adversaire (choix de l'utilisateur, 2026-12-28)."""
-    import uefa
     from connaissance import sans_accents
     from match import courses
     reperes = reperes or json.loads(REPERES.read_text(encoding="utf-8"))
@@ -420,7 +425,7 @@ def evaluer_joueur(dossier, nom, reperes=None, mini=15):
     cote = "home" if d["home"]["teamId"] == REAL else "away"
     evals = noter_equipe(*evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=mini), reperes)
     equipe = statistics.mean(e[0] for e in evals if e[3] >= 30)
-    force = uefa.points(Path(dossier).name[11:])
+    force = force_adversaire(dossier)
     for s, pid, role, m, c, v, contrib in evals:
         if sans_accents(nom) in sans_accents(noms.get(pid, "")):
             course = courses(dossier).get(next(p["shirtNo"] for p in d[cote]["players"] if p["playerId"] == pid))
