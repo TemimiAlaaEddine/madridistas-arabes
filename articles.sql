@@ -677,8 +677,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',3,46141,120);
 INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',6,66812,5229);
 INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
-INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',7,122665,10487);
-INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',2,23490,842);
+INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',8,137356,10621);
+INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -793,10 +793,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',5,10,26494,46216,1766,0.2051934);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',6,12,38754,48645,1900,0.2174794);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',2,4,1316,10483,138,0.0434516);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',5,10,30352,89366,12569,0.4862092);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',2,8,16314,7168,842,0.00201854);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',3,12,25283,10077,1577,3.05793000000000037e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24291,6 +24291,7 @@ INSERT INTO "decisions" VALUES(3362,'2026-12-28T05:05:40','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3363,'2026-12-28T05:20:43','WEEK_MODE','https://defensacentral.com/actualidad/ultimos-cuatro-menores-18-anos-firmo-real-madrid-antes-jj-gabriel-suman-2-champions-3-ligas-233-goles-181-asistencias_348658_102.html','Defensa Central','Los últimos cuatro menores de 18 años que firmó el Real Madrid antes de JJ Gabriel suman 2 Champions, 3 Ligas, 233 goles y 181 asistencias','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'recrutement de jeunes','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3364,'2026-12-28T05:20:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/dean-huijsen-no-ha-sido-regateado-ni-sola-vez-en-champions-esta-temporada_348639_102.html','Defensa Central','Dean Huijsen no ha sido regateado ni una sola vez en Champions esta temporada','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'duo huijsen-konaté','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3365,'2026-12-28T05:25:39','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','HLN','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','info',0,2,2,1,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3366,'2026-12-28T05:45:39','WEEK_MODE','https://www.public.fr/kylian-mbappe-et-ester-exposito-baiser-enflamme-aux-maldives-les-tourtereaux-ne-se-cachent-plus-et-officialisent-enfin-leur-histoire','Public','Kylian Mbappé et Ester Expósito : baiser enflammé aux Maldives, les tourtereaux ne se cachent plus et officialisent enfin leur histoire',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24963,6 +24964,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-27T20:01:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T20:45:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-27T21:30:49');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T05:01:28');
+INSERT INTO "heures_opinions" VALUES('2026-12-28T05:45:40');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -63665,7 +63667,7 @@ INSERT INTO "posts" VALUES(2185,'🗞️ مقال مترجم | أوليسيس س
 
 لكن أمامه معركة مهمة: البرنابيو. صافرات الجماهير من أكثر ما يؤثر فيه، وهو يدرك في رأي سانشيز-فلور أن كسب تأييدها الكامل يمر عبر التتويج بدوري الأبطال.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-28T05:01:27',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-28T05:01:27','13038186','2026-12-28T05:45:48');
 INSERT INTO "posts" VALUES(2186,'📰 خبر | ماركا | رودريغو يقترب من العودة.. ومتاعب فينيسيوس تزداد
 
 البرازيلي في المرحلة الأخيرة من تعافيه، وعينه على الرواق الأيسر الذي خسره فينيسيوس لصالح ديوماندي.
@@ -63679,7 +63681,6 @@ INSERT INTO "posts" VALUES(2187,'📸 خارج الملعب | إتش إل إن �
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T05:25:51','buffer:6b31f2e0cd21efd262e83cd6','2026-12-28T05:25:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T05:31:09',0.21,1797228000,0.23,1797688800,0.0339443);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:50:47',0.33,1797228000,0.25,1797688800,0.0320923);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:01:41',0.02,1797246000,0.25,1797688800,0.0388423);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:20:56',0.11,1797246000,0.26,1797688800,0.0331143);
@@ -65528,6 +65529,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T05:20:41',0.24,1798441200,0.2,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:20:43',0.24,1798441200,0.2,1798898400,0.0231918);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:25:39',0.25,1798441200,0.2,1798898400,0.013962);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:25:51',0.25,1798441200,0.2,1798898400,0.0492209);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:45:39',0.27,1798441200,0.21,1798898400,1.22860000000000017e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:45:44',0.28,1798441200,0.21,1798898400,0.00103939);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71287,4 +71290,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/ro
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/ultimos-cuatro-menores-18-anos-firmo-real-madrid-antes-jj-gabriel-suman-2-champions-3-ligas-233-goles-181-asistencias_348658_102.html','Los últimos cuatro menores de 18 años que firmó el Real Madrid antes de JJ Gabriel suman 2 Champions, 3 Ligas, 233 goles y 181 asistencias','2026-12-28T05:20:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/dean-huijsen-no-ha-sido-regateado-ni-sola-vez-en-champions-esta-temporada_348639_102.html','Dean Huijsen no ha sido regateado ni una sola vez en Champions esta temporada','2026-12-28T05:20:43');
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','2026-12-28T05:25:51');
+INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-et-ester-exposito-baiser-enflamme-aux-maldives-les-tourtereaux-ne-se-cachent-plus-et-officialisent-enfin-leur-histoire','Kylian Mbappé et Ester Expósito : baiser enflammé aux Maldives, les tourtereaux ne se cachent plus et officialisent enfin leur histoire','2026-12-28T05:45:39');
 COMMIT;
