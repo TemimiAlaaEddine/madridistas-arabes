@@ -59,6 +59,17 @@ assert "mi-temps : pas de bascule" in texte, "momentum identique avant et après
 sans = "\n".join(bascules.analyser(_match))
 assert "découpage par mi-temps" in sans and "1re mi-temps" in sans and "sans xG" in sans and ", xG " not in sans.split("ÉTAPE 3")[1].split("ÉTAPE 5")[0], sans
 assert texte.startswith("FAITS MARQUANTS du Real") and "impossibles" not in texte + sans, texte[:300]
+# écart au score : le but compte dans l'écart qu'il change, celui contre son camp pour l'autre équipe, le penalty pas dans les tirs
+_but = lambda mn, eq, i, *q: _ev(mn, eq, "Goal", isShot=True, id=i, qualifiers=[{"type": {"displayName": x}} for x in q])
+_ec = [dict(e, t=float(e["minute"])) for e in (_but(10, 52, 1), _but(20, 52, 2, "OwnGoal"), _but(40, 62, 3, "Penalty"), _but(50, 62, 4), _but(60, 62, 5), _ev(89, 52))]
+for dom_ in (True, False):
+    d_ = _match if dom_ else {"home": _match["away"], "away": _match["home"]}
+    _l = bascules.par_ecart(d_, _ec, [], {1: 0.5}, 52)
+    assert [x.split(", attaques")[0].strip() for x in _l[1:]] == [
+        "mené de 2 ou plus 39 min : buts 0 - 1, tirs 0 - 1, npxG 0.00 - 0.00", "mené de 1         10 min : buts 0 - 1, tirs 0 - 1, npxG 0.00 - 0.00",
+        "score nul         30 min : buts 1 - 1, tirs 1 - 0, npxG 0.50 - 0.00",
+        "mène de 1         10 min : buts 0 - 1, tirs 0 - 0, npxG 0.00 - 0.00"], _l
+assert "selon l'écart" not in texte, "0-0 : pas de tableau"
 print("OK lecture du match")
 
 # Faits marquants : npxG de FotMob, but contre son camp compté au score mais pas à la finition, rouge qui coupe le match, penalty à part

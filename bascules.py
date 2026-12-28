@@ -28,6 +28,7 @@ TIR_SECONDES = 16  # tir rapide : 16 s et 5 passes au plus (réglé sur 8 matchs
 CONSTRUCTION_PASSES = 2  # ballon gagné : l'équipe construit après 2 passes réussies dans sa moitié (28 déc. 2026 : 1 à 4 passes comparées sur 23 matchs)
 CPA2_SECONDES = 10  # ballon regagné 10 s au plus après son corner ou coup franc : 2e ballon
 CONTRE_PRESSING_SECONDES = 8  # ballon regagné 8 s au plus après la perte (médiane 23 % sur 8 matchs)
+ECART_MIN = 15  # écart au score resté moins de 15 min : chiffres fragiles
 LISSAGE, PERIODE_MIN, SEUIL_COUPURE = 5, 8, 8000  # momentum lissé sur 5 min, périodes d'au moins 8 min : 2 à 6 périodes par match
 # repères des phases, par mi-temps : 8 valeurs sur 10 des 92 mi-temps de 23 matchs, Real et adversaires (27 déc. 2026) ;
 # construction, progression et attaque : seulement les mi-temps avec au moins 5 possessions de ce type (28 déc. 2026)
@@ -256,6 +257,33 @@ def sequences(actions, xg=None):
             s["xmax"] >= 66.7 or s["t1"] - s["t0"] > RAPIDE_SECONDES / 60 or s["passes"] > RAPIDE_PASSES)
         s["placee"] = s["posee"] and s["xmax"] >= 66.7
     return seqs
+
+
+# ---------- étape 2 : le jeu selon le score ----------
+def par_ecart(d, actions, seqs, xg, equipe):
+    """Une ligne par écart au score du Real : durée, et ce que chaque équipe a fait pendant ce temps. Un but compte dans l'écart qu'il change."""
+    signe = 1 if d["home"]["teamId"] == equipe else -1
+
+    def ecart(t):
+        dom, ext = map(int, score(d, actions, t).split("-"))
+        return max(-2, min(2, signe * (dom - ext)))  # 2 buts ou plus ensemble : un seul but ne suffit plus à revenir
+    bornes = [0] + [e["t"] for e in actions if e["type"]["displayName"] == "Goal"] + [max(e["t"] for e in actions) + 0.1]
+    durees, lignes = {}, []
+    for a, b in zip(bornes, bornes[1:]):
+        durees[ecart(b)] = durees.get(ecart(b), 0) + b - a
+    if len(durees) == 1:
+        return []  # 0-0 : rien à comparer
+    for k, duree in sorted(durees.items()):
+        ici = [e for e in actions if e.get("isShot") and ecart(e["t"]) == k]
+        paire = lambda f: " - ".join(str(f(nous)) for nous in (True, False))
+        buts = lambda nous: sum(e["type"]["displayName"] == "Goal" and ((e["teamId"] == equipe) != ("OwnGoal" in quals(e))) == nous for e in ici)
+        tirs = lambda nous: [e for e in ici if (e["teamId"] == equipe) == nous and not quals(e) & {"Penalty", "OwnGoal"}]
+        npxg = lambda nous: f"{sum(xg.get(int(e['id'])) or 0 for e in tirs(nous)):.2f}"
+        placees = lambda nous: sum(s["placee"] and (s["equipe"] == equipe) == nous and ecart(s["t0"]) == k for s in seqs)
+        nom = "score nul" if k == 0 else f"{'mène' if k > 0 else 'mené'} de {'1' if abs(k) == 1 else '2 ou plus'}"
+        lignes.append(f"    {nom:<17} {duree:.0f} min : buts {paire(buts)}, tirs {paire(lambda nous: len(tirs(nous)))}" + (f", npxG {paire(npxg)}" if xg else "")
+                      + f", attaques placées {paire(placees)}" + (" (court : chiffres fragiles)" if duree < ECART_MIN else ""))
+    return ["  selon l'écart au score (Real - adversaire ; tirs hors penalty) :"] + lignes
 
 
 # ---------- étape 5 : les 5 duels de phases ----------
@@ -592,6 +620,7 @@ def analyser(d, sofa_tirs=None, fm=None):
     for p in per:
         sens = "" if p["mom"] is None else f"momentum {p['mom']:+.0f} ({eq[0][2] if p['mom'] > 15 else eq[1][2] if p['mom'] < -15 else 'équilibré'}) ; "
         lignes.append(f"  {p['nom']:<10} {sens}score au début {score(d, actions, p['a'])}")
+    lignes += par_ecart(d, actions, seqs, xg, postes.REAL)
 
     lignes.append(f"\nÉTAPE 3 - Chaque période : qu'est-ce qui explique qui domine ? ({source_xg} ; nombres réels de la période, à citer tels "
                   "quels ; « ressort » compare les rythmes par 15 min, pour l'analyse seulement, jamais dans un tweet)")
