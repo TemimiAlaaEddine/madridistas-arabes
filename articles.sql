@@ -679,7 +679,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',8,137356,10621);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
-INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',2,20990,357);
+INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',3,35683,409);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -794,7 +794,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',7,14,51014,51132,2166,2.31317399999999978e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',8,16,63274,53563,2218,0.2427914);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',3,6,4064,13974,229,0.0586044);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',5,10,30352,89366,12569,0.4862092);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',3,12,25283,10077,1577,3.05793000000000037e-03);
@@ -24297,6 +24297,7 @@ INSERT INTO "decisions" VALUES(3365,'2026-12-28T05:25:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3366,'2026-12-28T05:45:39','WEEK_MODE','https://www.public.fr/kylian-mbappe-et-ester-exposito-baiser-enflamme-aux-maldives-les-tourtereaux-ne-se-cachent-plus-et-officialisent-enfin-leur-histoire','Public','Kylian Mbappé et Ester Expósito : baiser enflammé aux Maldives, les tourtereaux ne se cachent plus et officialisent enfin leur histoire',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3367,'2026-12-28T06:01:01','WEEK_MODE','https://defensacentral.com/actualidad/brahim-diaz-lider-en-asistencias-goles-esperados-pases-clave-champions-league_348650_102.html','Defensa Central','Brahim Díaz, líder en asistencias, goles esperados y pases clave de la Champions League','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de brahim','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3368,'2026-12-28T06:01:01','WEEK_MODE','https://defensacentral.com/actualidad/thibaut-courtois-13-mas-donnarumma-con-casi-3-intervenciones-por-cada-90-minutos_348648_102.html','Defensa Central','Thibaut Courtois para un 13% más que Donnarumma con casi 3 intervenciones por cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de courtois','22112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3369,'2026-12-28T06:20:46','WEEK_MODE','https://www.footmercato.net/a5629642235970842015-le-president-lula-demonte-le-foot-bresilien','Foot Mercato','Le président Lula démonte le foot brésilien',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63688,7 +63689,6 @@ INSERT INTO "posts" VALUES(2187,'📸 خارج الملعب | إتش إل إن �
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T05:25:51','buffer:6b31f2e0cd21efd262e83cd6','2026-12-28T05:25:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T06:01:41',0.02,1797246000,0.25,1797688800,0.0388423);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:20:56',0.11,1797246000,0.26,1797688800,0.0331143);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:31:09',0.11,1797246000,0.26,1797688800,0.0323163);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:40:54',0.19,1797246000,0.27,1797688800,0.0325243);
@@ -65539,6 +65539,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T05:45:39',0.27,1798441200,0.21,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:45:44',0.28,1798441200,0.21,1798898400,0.00103939);
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:00:59',0.29,1798441200,0.21,1798898400,0.013838);
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:01:01',0.29,1798441200,0.21,1798898400,1.51528000000000009e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T06:20:46',0.31,1798441200,0.21,1798898400,0.011474);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71301,4 +71302,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-d
 INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-et-ester-exposito-baiser-enflamme-aux-maldives-les-tourtereaux-ne-se-cachent-plus-et-officialisent-enfin-leur-histoire','Kylian Mbappé et Ester Expósito : baiser enflammé aux Maldives, les tourtereaux ne se cachent plus et officialisent enfin leur histoire','2026-12-28T05:45:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/brahim-diaz-lider-en-asistencias-goles-esperados-pases-clave-champions-league_348650_102.html','Brahim Díaz, líder en asistencias, goles esperados y pases clave de la Champions League','2026-12-28T06:01:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thibaut-courtois-13-mas-donnarumma-con-casi-3-intervenciones-por-cada-90-minutos_348648_102.html','Thibaut Courtois para un 13% más que Donnarumma con casi 3 intervenciones por cada 90 minutos','2026-12-28T06:01:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5629642235970842015-le-president-lula-demonte-le-foot-bresilien','Le président Lula démonte le foot brésilien','2026-12-28T06:20:46');
 COMMIT;
