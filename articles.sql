@@ -699,7 +699,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
-INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',11,209326,16879);
+INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',12,227149,16969);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',2,23654,1281);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -815,7 +815,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',80,160,945994,359488,21943,1.75230139999999923e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',81,162,958254,365049,22033,1.77667539999999912e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',35,70,428960,476339,113725,3.08564200000000043e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',29,116,253070,89226,15813,2.82940000000000066e-02);
@@ -24680,6 +24680,7 @@ INSERT INTO "decisions" VALUES(3473,'2026-12-28T17:21:06','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3474,'2026-12-28T17:21:06','WEEK_MODE','https://www.footmercato.net/a8996913663329639484-real-madrid-vinicius-jr-regale-sur-les-plages-du-bresil','Foot Mercato','Real Madrid : Vinícius Jr régale sur les plages du Brésil',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3475,'2026-12-28T17:21:06','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','ge.globo','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3476,'2026-12-28T17:25:44','WEEK_MODE','https://www.footmercato.net/a1431822645858025351-kylian-mbappe-elu-meilleur-attaquant-de-lannee-aux-globe-soccer-awards','Foot Mercato','Kylian Mbappé élu meilleur attaquant de l’année aux Globe Soccer Awards','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3477,'2026-12-28T17:30:51','WEEK_MODE','https://t.me/FabrizioRomanoTG/69830','Fabrizio Romano','🚨 ✨ OFFICIAL: Kylian Mbappé wins Best Forward at Globe Soccer Awards 2026.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66713,6 +66714,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:21:06',0.02,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:25:44',0.03,1798495200,0.26,1798898400,0.025974);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:25:58',0.03,1798495200,0.26,1798898400,0.0712009);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:26:03',0.03,1798495200,0.26,1798898400,0.00094512);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:30:51',0.03,1798495200,0.26,1798898400,0.024374);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72588,4 +72590,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/cristiano-diria-que-cuali
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8996913663329639484-real-madrid-vinicius-jr-regale-sur-les-plages-du-bresil','Real Madrid : Vinícius Jr régale sur les plages du Brésil','2026-12-28T17:21:06');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo','2026-12-28T17:21:06');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1431822645858025351-kylian-mbappe-elu-meilleur-attaquant-de-lannee-aux-globe-soccer-awards','Kylian Mbappé élu meilleur attaquant de l’année aux Globe Soccer Awards','2026-12-28T17:25:58');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69830','🚨 ✨ OFFICIAL: Kylian Mbappé wins Best Forward at Globe Soccer Awards 2026.','2026-12-28T17:30:51');
 COMMIT;
