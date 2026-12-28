@@ -701,6 +701,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',18,353517,22031);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
+INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',1,18052,117);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -815,7 +816,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',85,170,1007294,388032,23037,1.88356739999999889e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',86,172,1019554,393822,23154,1.90912739999999891e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',37,74,457338,502294,117783,3.23288780000000031e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',31,124,270731,94767,17017,3.0181610000000008e-02);
@@ -24701,6 +24702,7 @@ INSERT INTO "decisions" VALUES(3480,'2026-12-28T17:40:47','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3481,'2026-12-28T17:40:47','WEEK_MODE','https://t.me/FabrizioRomanoTG/69831','Fabrizio Romano','🚨 ✨ OFFICIAL: Kylian Mbappé wins the Best Player of the Year Award at 2026 Globe Soccer Awards.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3482,'2026-12-28T17:50:36','WEEK_MODE','https://as.com/futbol/videos/al-madridista-se-le-va-a-poner-la-piel-de-gallina-el-momentazo-de-cristiano-entregando-el-premio-a-mbappe-f202612-v/','AS','Al madridista se le va a poner la piel de gallina: el momentazo de Cristiano entregando el premio a Mbappé',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3483,'2026-12-28T17:55:36','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/futbol-espanol-psg-acaparan-globe-soccer-awards-dubai-fuente-lamine-luis-enrique-mbappe-alexia.html','Marca','El fútbol español (y el PSG) acaparan los Globe Soccer Awards de Dubái: De la Fuente, Lamine, Luis Enrique, Mbappé, Alexia...',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3484,'2026-12-28T18:00:59','WEEK_MODE','https://www.footmercato.net/a8308423236260173061-cristiano-ronaldo-laissez-moi-dire-la-chose-la-plus-importante-aux-plus-grands-leaders-dans-le-monde-arretez-les-guerres','Foot Mercato','Cristiano Ronaldo : « laissez-moi dire la chose la plus importante aux plus grands leaders dans le monde : arrêtez les guerres »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66765,6 +66767,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:41:04',0.04,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:45:43',0.04,1798495200,0.26,1798898400,0.00099867);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:50:36',0.04,1798495200,0.26,1798898400,2.55180000000000024e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:55:36',0.04,1798495200,0.26,1798898400,2.5633999999999997e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T18:00:59',0.04,1798495200,0.26,1798898400,0.02556);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72647,4 +72650,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69831','🚨 ✨ OFFICIA
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6789170534945469216-kylian-mbappe-elu-joueur-de-lannee-aux-globe-soccer-awards','Kylian Mbappé élu joueur de l’année aux Globe Soccer Awards','2026-12-28T17:41:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/al-madridista-se-le-va-a-poner-la-piel-de-gallina-el-momentazo-de-cristiano-entregando-el-premio-a-mbappe-f202612-v/','Al madridista se le va a poner la piel de gallina: el momentazo de Cristiano entregando el premio a Mbappé','2026-12-28T17:50:36');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/futbol-espanol-psg-acaparan-globe-soccer-awards-dubai-fuente-lamine-luis-enrique-mbappe-alexia.html','El fútbol español (y el PSG) acaparan los Globe Soccer Awards de Dubái: De la Fuente, Lamine, Luis Enrique, Mbappé, Alexia...','2026-12-28T17:55:36');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8308423236260173061-cristiano-ronaldo-laissez-moi-dire-la-chose-la-plus-importante-aux-plus-grands-leaders-dans-le-monde-arretez-les-guerres','Cristiano Ronaldo : « laissez-moi dire la chose la plus importante aux plus grands leaders dans le monde : arrêtez les guerres »','2026-12-28T18:00:59');
 COMMIT;
