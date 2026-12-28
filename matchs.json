@@ -1,18 +1,5 @@
 [
  {
-  "match": "Deportivo de A Coruña vs Real Madrid",
-  "debut": "2026-12-20T20:00:00",
-  "heure_fixee": true,
-  "competition": "La Liga",
-  "journee": "17",
-  "tour": null,
-  "stade": "Estadio Abanca-Riazor",
-  "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/deportivo_a/",
-   "Marca": "https://e00-marca.uecdn.es/rss/futbol/deportivo.xml"
-  }
- },
- {
   "match": "Real Madrid vs Getafe",
   "debut": "2027-01-03T15:15:00",
   "heure_fixee": true,
@@ -27,8 +14,8 @@
  },
  {
   "match": "Europa vs Real Madrid",
-  "debut": "2027-01-06T00:00:00",
-  "heure_fixee": false,
+  "debut": "2027-01-06T20:00:00",
+  "heure_fixee": true,
   "competition": "Copa del Rey",
   "journee": null,
   "tour": "Octavos de final ",
