@@ -703,7 +703,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',18,353517,22031);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',6,94154,3475);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
-INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',3,45530,401);
+INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',5,91408,1171);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -818,9 +818,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',90,180,1068594,417313,24121,2.01768139999999895e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',91,182,1080854,423078,24530,2.0460613999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',20,40,46600,100245,2010,0.42582);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',38,76,471527,514905,120320,3.31012470000000025e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',39,78,485716,528565,120681,3.3697976);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',33,132,288426,100380,17641,3.17939600000000099e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24720,6 +24720,7 @@ INSERT INTO "decisions" VALUES(3487,'2026-12-28T18:50:54','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3488,'2026-12-28T19:01:11','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-es-top-5-real-madrid-ganando-duelos-628-por-partido-pero-diomande-juega-en-otra-liga_348688_102.html','Defensa Central','Vinicius es top 5 del Real Madrid ganando duelos (6,28 por partido), pero Diomande juega en otra liga','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'vinicius ou diomande','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3489,'2026-12-28T19:05:37','WEEK_MODE','https://www.vi.nl/nieuws/seedorf-maakte-plan-met-memphis-dit-is-real-madrid-maar-dan-keer-drie','Voetbal International','Seedorf maakte plan met Memphis: ''Dit is Real Madrid, maar dan keer drie''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3490,'2026-12-28T19:05:37','WEEK_MODE','https://trivela.com.br/europa/cristiano-ronaldo-escolhe-talento-mbappe-velocidade/','Trivela','Cristiano Ronaldo escolhe talento de Mbappé que queria para si: ‘Chegaria a 2 mil gols!’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3491,'2026-12-28T19:20:48','WEEK_MODE','https://www.marca.com/futbol/premier-league/2026/12/28/gonzalo-queda-seco.html','Marca','Gonzalo se queda seco','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : أداء لاعب سابق مع فولهام، دون جديد يخص ريال مدريد','garde',2,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66803,6 +66804,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T18:50:54',0.05,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:01:09',0.06,1798495200,0.26,1798898400,0.026302);
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:01:11',0.06,1798495200,0.26,1798898400,2.64048000000000025e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:05:37',0.06,1798495200,0.26,1798898400,0.027066);
+INSERT INTO "quota_claude" VALUES('2026-12-28T19:20:48',0.06,1798495200,0.26,1798898400,2.83800000000000024e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T19:20:52',0.06,1798495200,0.26,1798898400,0.0596729);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72692,4 +72695,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/van-dijk-supera-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-es-top-5-real-madrid-ganando-duelos-628-por-partido-pero-diomande-juega-en-otra-liga_348688_102.html','Vinicius es top 5 del Real Madrid ganando duelos (6,28 por partido), pero Diomande juega en otra liga','2026-12-28T19:01:11');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/seedorf-maakte-plan-met-memphis-dit-is-real-madrid-maar-dan-keer-drie','Seedorf maakte plan met Memphis: ''Dit is Real Madrid, maar dan keer drie''','2026-12-28T19:05:37');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/cristiano-ronaldo-escolhe-talento-mbappe-velocidade/','Cristiano Ronaldo escolhe talento de Mbappé que queria para si: ‘Chegaria a 2 mil gols!’','2026-12-28T19:05:37');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/premier-league/2026/12/28/gonzalo-queda-seco.html','Gonzalo se queda seco','2026-12-28T19:20:52');
 COMMIT;
