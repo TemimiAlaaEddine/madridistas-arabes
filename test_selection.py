@@ -161,6 +161,8 @@ s.noter(_con, [_b("oui", bascule=True), _b("rumeur", bascule=True, confirme=Fals
 assert [s.jugement(_con, x)[0] for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
 _e = lambda lien, tweet: _t.etiquette_du_tri(_con, {"lien": lien}, tweet)
 assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
+assert _e("oui", "😄 مزحة | ماركا | خبر") == "😄 مزحة | ماركا | خبر", "canular avoué : jamais 🚨"
+assert "😄" not in _t.REGROUPABLES and "😄 مزحة" in _t.REGLES
 assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
 assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
 # 26 déc. : fiabilité par journaliste, dans son domaine et selon l'étape ; 🚨 = dossier majeur qui bouge (tri) et info solide (code)

@@ -248,8 +248,13 @@ def contexte_du_jour(utc=None):
     utc = utc or maintenant()
     canulars = ("\nJOUR DES CANULARS (28 décembre en Espagne, 1er avril ailleurs) : la presse, les clubs et les joueurs publient ce jour-là"
                 " de fausses nouvelles, souvent avouées à la fin du texte (« inocente », « inocentada », « poisson d'avril », « April"
-                " Fools »). Écarte tout canular, avoué ou manifeste, même du site officiel ou hors du terrain, et les articles qui"
-                " recensent ceux du jour. Une nouvelle seulement surprenante n'est pas un canular : traite-la comme d'habitude.\n")
+                " Fools »).\n"
+                "- Canular sur le Real Madrid avoué par le texte, ou article qui recense ceux du jour : garde-le, en info, et présente-le"
+                " comme une blague dès le titre et la première phrase du texte, puis dans les titres_fb et le tweet : qui l'a faite, ce"
+                " qu'elle racontait, et que c'est faux ; aucun fait durable dans faits. Écarte-le si la blague porte sur la santé ou la vie privée.\n"
+                "- Canular manifeste que le texte n'avoue pas : écarte-le. Le titre et le chapeau ne suffisent pas pour en juger : si tu"
+                " n'as pas le texte, garde.\n"
+                "- Une nouvelle seulement surprenante n'est pas un canular : traite-la comme d'habitude.\n")
     return match_en_cours(utc) + (canulars if jour_des_canulars(utc) or jour_des_canulars(utc - timedelta(days=1)) else "")
 
 

@@ -71,6 +71,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🏥 إصابة | » blessure ; « 💪 عودة | » retour de blessure ; « 🏋️ تدريبات | » séance d'entraînement (qui revient, qui manque, ce qui a été travaillé).
 - « 📊 رقم | » : information bâtie sur une statistique.
 - Information sur le club : « 🏟️ برنابيو | » (stade), « 🏛️ الإدارة | » (direction, institutions) ou « 💶 مالية النادي | » (argent).
+- « 😄 مزحة | » : canular avoué (28 décembre, 1er avril), jamais présenté comme une information.
 - Sinon « 📰 خبر | ».
 
 5. Formes particulières
