@@ -137,7 +137,7 @@ Propose jusqu'à 3 photos, la meilleure d'abord : leurs numéros sur une ligne, 
 MOMENTS = {"carte-but": "il tire ou fête le but", "carte-rare": "il tire ou fête le but",
            "carte-gardien": "il arrête un tir ou garde son but", "carte-createur": "il passe le ballon ou le conduit",
            "carte-dribbles": "il conduit le ballon ou élimine un adversaire", "carte-lignes": "il passe le ballon ou le conduit",
-           "carte-pertes": "il est pressé par un adversaire, perd un duel ou paraît déçu ; jamais une célébration ni un sourire"}
+           "carte-pertes": "il est pressé par un adversaire, perd un duel ou paraît déçu"}
 REFUS = {"carte-pertes": "\nNON aussi s'il fête un but, applaudit ou sourit : la carte montre ses ballons perdus."}
 SITUER_JOUEUR = """Lis l'image {fichier}. Vois-tu nettement un joueur du Real Madrid (pas un adversaire) dont le maillot ou le short
 porte le numéro {numero} ou le nom {nom}, en grand, sans personne devant lui ? Juge seulement au numéro ou au nom

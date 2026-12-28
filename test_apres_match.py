@@ -234,7 +234,7 @@ try:
             _vus = []
             a.appeler_claude = lambda p, *_, **__: _vus.append(p) or ("13" if "Cherche" in p else "NON")
             a.photo_dans_carte(_d / "graphiques/carte-pertes.png", _d, _entete, set())
-            assert "jamais une célébration" in _vus[0] and len(_vus) > 1 and all("fête un but" in p for p in _vus[1:]), "ballons perdus : aucune photo de joie"
+            assert "perd un duel" in _vus[0] and len(_vus) > 1 and all("fête un but" in p for p in _vus[1:]), "ballons perdus : aucune photo de joie"
             cartes_opta.cartes = lambda *_: [("carte-pressing", "", "pressing", None)]
             a.appeler_claude = _panne
             _f = _d / "graphiques/carte-pressing.png"

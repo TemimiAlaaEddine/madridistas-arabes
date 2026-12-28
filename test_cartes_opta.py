@@ -1,5 +1,7 @@
 """Vérification rapide, sans navigateur ni réseau : python test_cartes_opta.py (le rendu PNG se vérifie avec graphiques.py)."""
 import sys
+import tempfile
+from pathlib import Path
 
 import cartes_opta as c
 
@@ -139,7 +141,8 @@ joueur, pertes = c.perdant(jeu, REAL, {1}, {4: 20})
 assert joueur == 4 and len(pertes) == 20 and [t and t["eventId"] for _, t in pertes][-1] == 133, "la passe réussie ne compte pas"
 assert not c.perdant(jeu, REAL, {1}, {4: 21}) and not c.perdant(jeu, REAL, {1}, {}), "Sofascore dit autre chose, ou rien : pas de carte"
 assert not c.perdant(jeu, REAL, {4}, {4: 20}) and not c.perdant(jeu[1:], REAL, {1}, {4: 19}), "gardien ; sous le seuil"
-assert c.tir_concede([jeu[19], action(131, "BallRecovery"), jeu[20]], 0) is None, "ballon repris avant le tir"
+assert c.tir_suivant([jeu[19], action(131, "BallRecovery"), jeu[20]], 0, 1, ADV) is None, "ballon repris avant le tir"
+assert c.perdant([*jeu, action(150, "OffsidePass", joueur=4)], REAL, {1}, {4: 21}), "passe à un joueur hors-jeu : perdue aussi"
 html = c.carte_pertes(pertes, "مبابي", "")
 assert ">20</div>" in html and html.count(f'stroke="{c.ROUGE}"') == 20 and "تسديدة للخصم" in html and "نصف ملعبه" not in html
 assert "منها 20 في نصف ملعبه" in c.carte_pertes([(a | {"x": 20}, None) for a, _ in pertes], "مبابي", "")
@@ -160,4 +163,17 @@ assert c.cadrage((1200, 800), (0, 0.1, 1, 0.9)) is None and c.cadrage((1200, 800
 
 assert c.nom_arabe("Andrii Lunin") == c.nom_arabe("Andriy Lunin") == "لونين" and c.nom_arabe("Joueur Inconnu") == "Joueur Inconnu"
 assert c.cartes("matchs/inexistant", "") == []
+
+# une carte qui plante ne fait pas perdre les autres
+with tempfile.TemporaryDirectory() as t:
+    Path(t, "whoscored.html").write_text("", encoding="utf-8")
+    vrais = c.whoscored.lire, c.bascules.preparer, c.but_rare
+    c.whoscored.lire = lambda _: {k: {"name": n, "teamId": e, "players": [{"playerId": i, "name": x, "shirtNo": i} for i, x in enumerate(("Thibaut Courtois", "Dean Huijsen", "Arda Güler", "Kylian Mbappé"), 1)]}
+                                  for k, n, e in (("home", RM_, REAL), ("away", "Getafe", ADV))}
+    c.bascules.preparer = lambda _: (match + serie,)
+    c.but_rare = lambda *_: 1 / 0
+    try:
+        assert [x[0] for x in c.cartes(t, "")] == ["carte-but", "carte-dribbles"]
+    finally:
+        c.whoscored.lire, c.bascules.preparer, c.but_rare = vrais
 print("OK cartes Opta")

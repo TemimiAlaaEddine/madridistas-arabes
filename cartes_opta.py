@@ -3,9 +3,10 @@ du gardien, les passes du meilleur créateur, les dribbles d'un joueur, les pass
 par mi-temps, les ballons perdus par un joueur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
 
 Règle visuelle (choix de l'utilisateur, 27 déc. 2026) : la taille dit combien (danger, difficulté), la couleur dit quoi (or = moment fort,
-gris = le reste, rouge = raté) ; un chiffre géant collé à sa phrase, qui compte les marques de sa couleur ; une carte ne dit qu'une chose.
+gris = le reste, rouge = raté) ; un chiffre géant collé à sa phrase ; une carte ne dit qu'une chose.
 Texte neutre (« ريال مدريد », « الخصم », jamais « nous ») : la voix du supporter est dans le tweet.
-Sources : whoscored.html (actions) et fotmob.json (xG et xGOT de chaque tir, même identifiant) ; coordonnées : voir bascules.py.
+Sources : whoscored.html (actions) et fotmob.json (xG et xGOT de chaque tir, même identifiant ; passes qui
+cassent les lignes), sofascore.json (pertes de balle, pour contrôle) ; coordonnées : voir bascules.py.
 """
 import json
 import math
@@ -147,13 +148,12 @@ def createur(actions, equipe, xg):
     return joueur, passes
 
 
-def tir_apres(actions, i):
-    """Le tir de l'équipe dans les 10 s après le dribble actions[i], sans que l'adversaire ait eu le ballon ni que le jeu ait repris ; sinon None."""
-    dribble = actions[i]
+def tir_suivant(actions, i, duree, camp):
+    """Le tir de l'équipe camp dans la durée (en minutes) après actions[i], sans que l'autre équipe ait eu le ballon ni que le jeu ait repris ; sinon None."""
     for a in actions[i + 1:]:
-        if a["period"]["value"] != dribble["period"]["value"] or a["t"] - dribble["t"] > SUITE or bascules.quals(a) & set(REMISES):
+        if a["period"]["value"] != actions[i]["period"]["value"] or a["t"] - actions[i]["t"] > duree or bascules.quals(a) & set(REMISES):
             return None
-        if a["teamId"] != dribble["teamId"]:
+        if a["teamId"] != camp:
             if typ(a) in bascules.POSSESSION and reussi(a):
                 return None
         elif a.get("isShot"):
@@ -166,7 +166,7 @@ def dribbleur(actions, equipe):
     par_joueur = {}
     for i, a in enumerate(actions):
         if a["teamId"] == equipe and typ(a) == "TakeOn":
-            par_joueur.setdefault(a["playerId"], []).append((a, tir := tir_apres(actions, i) if reussi(a) else None, tir and passe_du_tir(actions, tir)))
+            par_joueur.setdefault(a["playerId"], []).append((a, tir := tir_suivant(actions, i, SUITE, equipe) if reussi(a) else None, tir and passe_du_tir(actions, tir)))
     note = lambda liste: (sum(bool(tir) for _, tir, _ in liste), sum(reussi(a) for a, *_ in liste))
     retenus = [(j, l) for j, l in par_joueur.items() if note(l)[0] >= DANGEREUX and note(l)[1] >= max(DRIBBLES, len(l) / 2)]
     return max(retenus, key=lambda c: note(c[1]), default=None)
@@ -213,30 +213,20 @@ def pressing(actions, equipe):
     return mi_temps if haut >= max(PRESSING, CONTRASTE * bas) else None
 
 
-def tir_concede(actions, i):
-    """Le tir adverse dans les 16 s après la perte actions[i], sans que l'équipe ait repris le ballon ni que le jeu ait repris ; sinon None."""
-    for a in actions[i + 1:]:
-        if a["period"]["value"] != actions[i]["period"]["value"] or a["t"] - actions[i]["t"] > bascules.TIR_SECONDES / 60 or bascules.quals(a) & set(REMISES):
-            return None
-        if a["teamId"] == actions[i]["teamId"]:
-            if typ(a) in bascules.POSSESSION and reussi(a):
-                return None
-        elif a.get("isShot"):
-            return a
-    return None
-
-
 def perdant(actions, equipe, gardiens, officiel):
     """(joueur, [(perte, tir adverse qui suit ou None)]) du joueur de champ qui a perdu le plus de ballons, au sens de Sofascore (passe ou dribble
-    raté, mauvais contrôle, ballon pris dans les pieds). None sous le seuil, ou si le compte diffère d'officiel ({joueur: pertes selon
+    raté, passe à un joueur hors-jeu, mauvais contrôle, ballon pris dans les pieds : 241 comptes identiques sur 251 en 8 matchs). None sous le seuil, ou si le compte diffère d'officiel ({joueur: pertes selon
     Sofascore}) : l'analyse cite ce chiffre, la carte ne doit pas en dire un autre."""
     pertes = {}
     for i, a in enumerate(actions):
         if (a["teamId"] == equipe and a.get("playerId") is not None and a["playerId"] not in gardiens
-                and (typ(a) == "Dispossessed" or typ(a) in ("Pass", "TakeOn", "BallTouch") and not reussi(a))):
-            pertes.setdefault(a["playerId"], []).append((a, tir_concede(actions, i)))
+                and (typ(a) in ("Dispossessed", "OffsidePass") or typ(a) in ("Pass", "TakeOn", "BallTouch") and not reussi(a))):
+            pertes.setdefault(a["playerId"], []).append(i)
     joueur, liste = max(pertes.items(), key=lambda p: len(p[1]), default=(None, []))
-    return (joueur, liste) if len(liste) >= PERTES and officiel.get(joueur) == len(liste) else None
+    if len(liste) < PERTES or officiel.get(joueur) != len(liste):
+        return None
+    adversaire = next(a["teamId"] for a in actions if a["teamId"] != equipe)
+    return joueur, [(actions[i], tir_suivant(actions, i, bascules.TIR_SECONDES / 60, adversaire)) for i in liste]
 
 
 # ---------- dessin ----------
@@ -328,12 +318,13 @@ def fleche(a, b, retrait_a, retrait_b, couleur, epaisseur, pointe=None, pointill
     return svg, [p(retrait_a + (d - retrait_a - retrait_b) * i / 20) for i in range(21)]
 
 
-def place_libre(x, y, r, largeur, hauteur, boites, traits, h, biais=False):
+def place_libre(x, y, r, largeur, hauteur, boites, traits, h, biais=False, loins=(0,)):
     """Coin haut gauche d'un nom autour du point (x, y, rayon r), là où il couvre le moins de ronds, de noms et de traits.
-    biais : aussi un peu plus loin, en biais (sur la carte du but, le nom y couvrirait le point de départ : Valencia)."""
-    essais = ([(x - largeur / 2 + d, y + v) for d in (0, -largeur / 3, largeur / 3) for v in (r + 6, -r - hauteur - 4)]
+    biais : aussi un peu plus loin, en biais (sur la carte du but, le nom y couvrirait le point de départ : Valencia).
+    loins : écarts au point à essayer, le plus court d'abord (nom relié par un trait)."""
+    essais = [c for r in (r + loin for loin in loins) for c in ([(x - largeur / 2 + d, y + v) for d in (0, -largeur / 3, largeur / 3) for v in (r + 6, -r - hauteur - 4)]
               + [(x + r + 8, y - hauteur / 2), (x - r - largeur - 8, y - hauteur / 2)]
-              + [(x + d, y - hauteur / 2 + v) for d in (r + 26, -r - largeur - 26) for v in (16, -16) if biais])
+              + [(x + d, y - hauteur / 2 + v) for d in (r + 26, -r - largeur - 26) for v in (16, -16) if biais])]
     def gene(c):
         couvert = sum(max(0, min(c[0] + largeur, bx + bl) - max(c[0], bx)) * max(0, min(c[1] + hauteur, by + bh) - max(c[1], by)) for bx, by, bl, bh in boites)
         dessus = sum(c[0] < u < c[0] + largeur and c[1] < v < c[1] + hauteur for u, v in traits)
@@ -381,20 +372,24 @@ def carte_but(but, passes, recup, remise, nom, score, photo=None):
                  f'<defs>{pointes}</defs><g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>', cles, photo=photo)
 
 
+def devant_but(k):
+    """Le terrain vu de derrière le tireur, but en haut, k pixels par mètre : (svg du fond, position en pixels d'un point en mètres)."""
+    P = lambda x, y: (540 + (y - 34) * k, 90 + (105 - x) * k)
+    trait = f'fill="none" stroke="{DOUX}" stroke-opacity=".45" stroke-width="3"'
+    surface = lambda demi, profondeur: f'<rect x="{540 - demi * k:.1f}" y="90" width="{2 * demi * k:.1f}" height="{profondeur * k:.1f}" {trait}/>'
+    arc = (9.15 ** 2 - 5.5 ** 2) ** 0.5 * k
+    return (f'<defs><clipPath id="t"><rect x="60" y="0" width="960" height="520"/></clipPath></defs><rect x="60" y="90" width="960" height="430" rx="10" fill="{LIGNE}" fill-opacity=".7"/>'
+            f'<g clip-path="url(#t)">{surface(20.16, 16.5)}{surface(9.16, 5.5)}<path d="M{540 - arc:.1f} {90 + 16.5 * k:.1f}A{9.15 * k:.1f} {9.15 * k:.1f} 0 0 0 {540 + arc:.1f} {90 + 16.5 * k:.1f}" {trait}/></g>'
+            f'<rect x="{540 - 3.66 * k:.1f}" y="62" width="{7.32 * k:.1f}" height="28" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>'), P
+
+
 def carte_rare(but, xg, nom, score, photo=None):
     """Page d'un but presque impossible : ses chances d'entrer, et le tir vu de derrière le tireur ; distance écrite s'il vient de loin."""
     x, y = metres(but["x"], but["y"])
     fond, large = 105 - x, abs(y - 34)
-    haut, k = 90, min(430 / max(20, fond + 4), 480 / (large + 3))
-    P = lambda x, y: (540 + (y - 34) * k, haut + (105 - x) * k)
-    trait = f'fill="none" stroke="{DOUX}" stroke-opacity=".45" stroke-width="3"'
-    surface = lambda demi, profondeur: f'<rect x="{540 - demi * k:.1f}" y="{haut}" width="{2 * demi * k:.1f}" height="{profondeur * k:.1f}" {trait}/>'
-    arc = (9.15 ** 2 - 5.5 ** 2) ** 0.5 * k
-    ici, cible = P(x, y), (P(105, metres(100, valeur(but, "GoalMouthY") or 50)[1])[0], haut - 10)
-    dessin = (f'<defs><clipPath id="t"><rect x="60" y="0" width="960" height="520"/></clipPath><marker id="or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" '
-              f'orient="auto"><path d="M0 0L10 5L0 10z" fill="{OR}"/></marker></defs><rect x="60" y="{haut}" width="960" height="{520 - haut}" rx="10" fill="{LIGNE}" fill-opacity=".7"/>'
-              f'<g clip-path="url(#t)">{surface(20.16, 16.5)}{surface(9.16, 5.5)}<path d="M{540 - arc:.1f} {haut + 16.5 * k:.1f}A{9.15 * k:.1f} {9.15 * k:.1f} 0 0 0 {540 + arc:.1f} {haut + 16.5 * k:.1f}" {trait}/></g>'
-              f'<rect x="{540 - 3.66 * k:.1f}" y="{haut - 28}" width="{7.32 * k:.1f}" height="28" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>'
+    terrain_, P = devant_but(min(430 / max(20, fond + 4), 480 / (large + 3)))
+    ici, cible = P(x, y), (P(105, metres(100, valeur(but, "GoalMouthY") or 50)[1])[0], 80)
+    dessin = (f'<defs><marker id="or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="{OR}"/></marker></defs>{terrain_}'
               + fleche(ici, cible, 30, 0, OR, 12, "or")[0] + ballon(*ici))
     if fond > 16.5 or large > 20.16:  # hors de la surface ; de près, c'est l'angle qui rend le but difficile : la flèche le montre
         cote = 1 if ici[0] < cible[0] else -1
@@ -514,31 +509,23 @@ def carte_gachees(tirs, xg, nom, score):
     """Page des grosses occasions ratées, vues de derrière le tireur : taille = xG, toutes en rouge (le grand chiffre les compte), les plus
     grosses avec tireur et minute, reliés au rond par un trait quand il en touche un autre."""
     k = min(21.5, 420 / max(108 - metres(a["x"], a["y"])[0] for a in tirs))
-    def P(a):
-        x, y = metres(a["x"], a["y"])
-        return 540 + (y - 34) * k, 90 + (105 - x) * k
-    surface = lambda demi, fond: (f'<rect x="{540 - demi * k:.1f}" y="90" width="{2 * demi * k:.1f}" height="{fond * k:.1f}" fill="none" stroke="{DOUX}" '
-                                  'stroke-opacity=".45" stroke-width="3"/>')
-    dessin = [f'<rect x="60" y="90" width="960" height="430" rx="10" fill="{LIGNE}" fill-opacity=".7"/>{surface(20.16, 16.5)}{surface(9.16, 5.5)}'
-              f'<rect x="{540 - 3.66 * k:.1f}" y="62" width="{7.32 * k:.1f}" height="28" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>']
-    ronds = [(*P(a), max(14, 65 * xg[int(a["id"])] ** 0.5)) for a in tirs]
+    fond, P = devant_but(k)
+    dessin = [fond]
+    ronds = [(*P(*metres(a["x"], a["y"])), max(14, 65 * xg[int(a["id"])] ** 0.5)) for a in tirs]
     dessin += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{ROUGE}" fill-opacity=".9" stroke="#fff" stroke-width="3"/>' for x, y, r in ronds]
     boites, noms, traits = [(x - r, y - r, 2 * r, 2 * r) for x, y, r in ronds] + [(540 - 3.66 * k, 62, 7.32 * k, 28)], [], []
-    libre = lambda u, v, l: (not any(u < bx + bl and bx < u + l and v < by + bh and by < v + 38 for bx, by, bl, bh in boites)
-                             and not any(u < p < u + l and v < q < v + 38 for p, q in traits))
     for i, (a, (x, y, r)) in enumerate(list(zip(tirs, ronds))[:NOMMEES]):
         contenu = f"{echappe(nom[a['playerId']])} {minute(a)}"
         large = 18 * len(contenu)
         touche = any(math.hypot(x - p, y - q) < r + s for j, (p, q, s) in enumerate(ronds) if j != i)
-        places = [place_libre(x, y, r + loin, large, 38, boites, traits, 520, biais=True) for loin in ((0, 20, 40, 60, 80, 100) if touche else (0,))]
-        u, v = next((p for p in places if libre(*p, large)), places[0])  # relié par un trait, le nom peut s'éloigner
+        u, v = place_libre(x, y, r, large, 38, boites, traits, 520, biais=True, loins=range(0, 101, 20) if touche else (0,))
         boites.append((u, v, large, 38))
         if touche:
             bout = min(max(x, u), u + large), min(max(y, v), v + 38)
             traits += [(x + (bout[0] - x) * n / 20, y + (bout[1] - y) * n / 20) for n in range(21)]
             dessin.append(f'<path d="M{x:.1f} {y:.1f}L{bout[0]:.1f} {bout[1]:.1f}" stroke="#fff" stroke-width="3"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#fff"/>')
         noms.append(texte(u + large / 2, v + 31, 36, contenu))
-    return cadre(len(tirs), "فرص محققة<br>ضاعت" if len(tirs) < 11 else "فرصة محققة<br>ضاعت", "ريال مدريد", score, "".join(dessin + noms),
+    return cadre(len(tirs), "فرص محققة<br>ضاعت", "ريال مدريد", score, "".join(dessin + noms),
                  '<b style="font-size:34px">كلما كبرت الدائرة، كانت الفرصة أخطر</b>', couleur=ROUGE)
 
 
@@ -600,43 +587,71 @@ def cartes(dossier, score, photo=None):
     fm = json.loads(fm.read_text(encoding="utf-8")) if fm.exists() else {"content": {}}
     tirs = (fm["content"].get("shotmap") or {}).get("shots") or []
     par_tir = lambda cle: {int(t["id"]): t.get(cle) for t in tirs}
-    faites = []
-    for but, passes in buts_construits(actions, equipe):
-        if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score, photo):
-            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({minute(but)}) : {len(passes)} passes, départ de l'action, dernière passe, tir",
-                           maillot[but["playerId"]]))
-            break
     xg = par_tir("expectedGoals")
-    if but := but_rare(actions, equipe, xg):
-        faites.append(("carte-rare", carte_rare(but, xg[int(but["id"])], nom[but["playerId"]], score, photo),
-                       f"but presque impossible de {nom[but['playerId']]} ({minute(but)}) : {chances(xg[int(but['id'])])} % de chances de marquer, trajectoire du tir", maillot[but["playerId"]]))
-    if gardien := arrets(actions, equipe):
-        faites.append(("carte-gardien", carte_gardien(gardien[1], par_tir("expectedGoalsOnTarget"), nom[gardien[0]], score, photo),
-                       f"arrêts de {nom[gardien[0]]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)", maillot[gardien[0]]))
-    if meilleur := createur(actions, equipe, xg):
-        faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score, photo),
-                       f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion", maillot[meilleur[0]]))
-    if meilleur := dribbleur(actions, equipe):
-        faites.append(("carte-dribbles", carte_dribbles(meilleur[1], meilleur[0], nom, score, photo),
-                       f"dribbles de {nom[meilleur[0]]} : {sum(reussi(a) for a, *_ in meilleur[1])} réussis sur {len(meilleur[1])}, en or les {sum(bool(t) for _, t, _ in meilleur[1])} suivis d'un tir ou d'un but", maillot[meilleur[0]]))
-    if joueurs := casseurs(fm):
-        faites.append(("carte-lignes", carte_lignes(joueurs, score, photo),
-                       f"passes qui cassent les lignes : {nom_arabe(joueurs[0][0])} premier avec {joueurs[0][2]}, devant ses quatre suivants", joueurs[0][:2]))
-    if rates := gachees(actions, equipe, xg):
-        faites.append(("carte-gachees", carte_gachees(rates, xg, nom, score),
-                       f"{len(rates)} grosses occasions ratées par le Real Madrid : place, danger (xG), tireur et minute des plus grosses", None))
-    if mi_temps := pressing(actions, equipe):
-        faites.append(("carte-pressing", carte_pressing(mi_temps, score),
-                       f"pressing par mi-temps : ballons gagnés dans la moitié adverse, {mi_temps[0][1]} puis {mi_temps[1][1]}", None))
-    sofa = Path(dossier) / "sofascore.json"
-    if sofa.exists():
+
+    def but():
+        for but, passes in buts_construits(actions, equipe):
+            if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score, photo):
+                return html, f"construction du but de {nom[but['playerId']]} ({minute(but)}) : {len(passes)} passes, départ de l'action, dernière passe, tir", maillot[but["playerId"]]
+
+    def rare():
+        if but := but_rare(actions, equipe, xg):
+            joueur, chance = but["playerId"], xg[int(but["id"])]
+            return (carte_rare(but, chance, nom[joueur], score, photo),
+                    f"but presque impossible de {nom[joueur]} ({minute(but)}) : {chances(chance)} % de chances de marquer, trajectoire du tir", maillot[joueur])
+
+    def gardien():
+        if trouve := arrets(actions, equipe):
+            joueur, cadres = trouve
+            return (carte_gardien(cadres, par_tir("expectedGoalsOnTarget"), nom[joueur], score, photo),
+                    f"arrêts de {nom[joueur]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)", maillot[joueur])
+
+    def createur_():
+        if trouve := createur(actions, equipe, xg):
+            joueur, passes = trouve
+            return carte_createur(passes, joueur, nom, score, photo), f"passes de {nom[joueur]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion", maillot[joueur]
+
+    def dribbles():
+        if trouve := dribbleur(actions, equipe):
+            joueur, faits = trouve
+            return (carte_dribbles(faits, joueur, nom, score, photo),
+                    f"dribbles de {nom[joueur]} : {sum(reussi(a) for a, *_ in faits)} réussis sur {len(faits)}, en or les {sum(bool(t) for _, t, _ in faits)} suivis d'un tir ou d'un but", maillot[joueur])
+
+    def lignes():
+        if joueurs := casseurs(fm):
+            return (carte_lignes(joueurs, score, photo),
+                    f"passes qui cassent les lignes : {nom_arabe(joueurs[0][0])} premier avec {joueurs[0][2]}, devant ses quatre suivants", joueurs[0][:2])
+
+    def occasions():
+        if rates := gachees(actions, equipe, xg):
+            return (carte_gachees(rates, xg, nom, score),
+                    f"{len(rates)} grosses occasions ratées par le Real Madrid : place, danger (xG), tireur et minute des plus grosses", None)
+
+    def mi_temps():
+        if deux := pressing(actions, equipe):
+            return carte_pressing(deux, score), f"pressing par mi-temps : ballons gagnés dans la moitié adverse, {deux[0][1]} puis {deux[1][1]}", None
+
+    def pertes():
+        sofa = Path(dossier) / "sofascore.json"
+        if not sofa.exists():
+            return None
         compos = json.loads(sofa.read_text(encoding="utf-8")).get("lineups") or {}
-        numeros = {str(p.get("shirtNumber") or p.get("jerseyNumber")): (p.get("statistics") or {}).get("possessionLostCtrl")
+        numeros = {p.get("shirtNumber"): (p.get("statistics") or {}).get("possessionLostCtrl")
                    for p in (compos.get("home" if reel is d["home"] else "away") or {}).get("players") or []}
         gardiens = {p["playerId"] for p in reel["players"] if p.get("position") == "GK"}
-        if perdu := perdant(actions, equipe, gardiens, {p["playerId"]: numeros.get(str(p["shirtNo"])) for p in reel["players"]}):
-            faites.append(("carte-pertes", carte_pertes(perdu[1], nom[perdu[0]], score, photo),
-                           f"{len(perdu[1])} ballons perdus par {nom[perdu[0]]} : place de chacun, {sum(bool(t) for _, t in perdu[1])} suivis d'un tir adverse", maillot[perdu[0]]))
+        if trouve := perdant(actions, equipe, gardiens, {p["playerId"]: numeros.get(p["shirtNo"]) for p in reel["players"]}):
+            joueur, perdus = trouve
+            return (carte_pertes(perdus, nom[joueur], score, photo),
+                    f"{len(perdus)} ballons perdus par {nom[joueur]} : place de chacun, {sum(bool(t) for _, t in perdus)} suivis d'un tir adverse", maillot[joueur])
+
+    faites = []
+    for carte, faire in (("but", but), ("rare", rare), ("gardien", gardien), ("createur", createur_), ("dribbles", dribbles), ("lignes", lignes),
+                         ("gachees", occasions), ("pressing", mi_temps), ("pertes", pertes)):
+        try:
+            if faite := faire():
+                faites.append((f"carte-{carte}", *faite))
+        except Exception as err:  # une carte ratée ne fait pas perdre les autres
+            print(f"! carte-{carte} impossible ({err!r})")
     return faites
 
 
