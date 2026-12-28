@@ -701,8 +701,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',18,353517,22031);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
-INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',1,18052,117);
-INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',1,11666,281);
+INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',4,67168,3022);
+INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -817,11 +817,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',86,172,1019554,393822,23154,1.90912739999999891e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',87,174,1031814,399670,23513,1.93733939999999882e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',37,74,457338,502294,117783,3.23288780000000031e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',32,128,279592,97568,17298,3.0971320000000007e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',47,94,88610,163761,766,0.671753);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',38,76,471527,514905,120320,3.31012470000000025e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',33,132,288426,100380,17641,3.17939600000000099e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21005,6 +21005,13 @@ INSERT INTO "articles" VALUES(2232,'2026-12-28T17:36:33','actus','مبابي ل�
 وبدأ السباق بأربعة عشر مرشحًا، قبل أن تنحصر المنافسة في ستة أسماء بالقائمة النهائية. وضمت إلى جانب مبابي زميله في الملكي جود بيلينغهام، وإيرلينغ هالاند نجم مانشستر سيتي، وهاري كين لاعب بايرن ميونخ، وخفيتشا كفاراتسخيليا من باريس سان جيرمان، ولامين يامال لاعب برشلونة.
 
 وجاء هذا التتويج بعد اختيار قائد منتخب فرنسا أفضل مهاجم في العام. وليست هذه المرة الأولى التي يحصد فيها مبابي لقب لاعب العام، إذ سبق أن ناله عام 2021، كما حصل على جائزة أفضل لاعب في أوروبا عام 2024.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a6789170534945469216-kylian-mbappe-elu-joueur-de-lannee-aux-globe-soccer-awards','Kylian Mbappé élu joueur de l’année aux Globe Soccer Awards','info','["mbappe", "bellingham"]','','','','مبابي يتوج بجائزة لاعب العام في حفل «غلوب سوكر» بدبي','[]','{"fr": "Mbappé élu joueur de l''année aux Globe Soccer Awards", "en": "Mbappé named Player of the Year at the Globe Soccer Awards", "resume_fr": "Kylian Mbappé, attaquant du Real Madrid, a été élu joueur de l''année aux Globe Soccer Awards à Dubaï, devant notamment Bellingham, Haaland, Kane et Yamal. Il succède à Ousmane Dembélé et avait déjà remporté ce trophée en 2021.", "resume_en": "Real Madrid forward Kylian Mbappé was named Player of the Year at the Globe Soccer Awards in Dubai, ahead of Bellingham, Haaland, Kane and Yamal among others. He succeeds Ousmane Dembélé and had already won the trophy in 2021."}','https://assets-fr.imgfoot.com/media/cache/1200x675/mbappe-jubel.jpg','[]');
+INSERT INTO "articles" VALUES(2233,'2026-12-28T14:21:00','actus','ماستانتونو غير راضٍ في فيورنتينا ونابولي يترقب','إعارة موهبة ريال مدريد إلى فلورنسا قد لا تكمل موسمها، ونادٍ إيطالي آخر يتابعه منذ أيامه في ريفر بليت.','يتابع نابولي عن كثب وضع فرانكو ماستانتونو، المعار من ريال مدريد إلى فيورنتينا، وقد يحاول ضمه في الأشهر الستة الأخيرة من الموسم، بحسب جانلوكا دي مارتسيو كما نقلت «إل نابوليستا» الإيطالية.
+
+اللاعب الأرجنتيني، المولود عام 2007، غير راضٍ عن طريقة استخدامه في فيورنتينا، وإعارته قد تنقطع قبل موعدها. ويبدو نابولي مستعدًا، إذا سارت الأمور في هذا الاتجاه، لمنحه المساحة التي يبحث عنها.
+
+واهتمام النادي الجنوبي به ليس جديدًا، فقد سبق أن حاول التعاقد معه في الصيف. وكشف مانا، مسؤول نابولي، أنه يتابع اللاعب منذ أيامه في ريفر بليت.
+
+وخاض ماستانتونو حتى الآن 16 مباراة بقميص الفيولا، بدأ 15 منها أساسيًا، وسجل أربعة أهداف في الدوري، كما ظهر مرتين في كأس إيطاليا.','','','Il Napolista',NULL,'https://www.ilnapolista.it/2026/12/mastantuono-scontento-alla-fiorentina-il-napoli-ci-prova-di-marzio/','Mastantuono scontento alla Fiorentina, il Napoli ci prova (Di Marzio)','info','[]','','','','نابولي قد يحاول ضم ماستانتونو غير الراضي في فيورنتينا لستة أشهر','[]','{"fr": "Mastantuono mécontent à la Fiorentina, Naples surveille sa situation", "en": "Mastantuono unhappy at Fiorentina as Napoli monitor his situation", "source": "Gianluca Di Marzio", "resume_fr": "Selon Gianluca Di Marzio, Franco Mastantuono, prêté par le Real Madrid à la Fiorentina, est mécontent de son utilisation. Son prêt pourrait être interrompu et Naples, qui avait déjà tenté de le recruter cet été, pourrait essayer de l''obtenir pour les six derniers mois de la saison.", "resume_en": "According to Gianluca Di Marzio, Franco Mastantuono, on loan from Real Madrid to Fiorentina, is unhappy with how he is being used. The loan could be cut short, and Napoli, who already tried to sign him in the summer, may try to take him for the last six months of the season."}','https://www.ilnapolista.it/wp-content/uploads/2026/08/image-photo973516.webp','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24704,6 +24711,8 @@ INSERT INTO "decisions" VALUES(3481,'2026-12-28T17:40:47','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3482,'2026-12-28T17:50:36','WEEK_MODE','https://as.com/futbol/videos/al-madridista-se-le-va-a-poner-la-piel-de-gallina-el-momentazo-de-cristiano-entregando-el-premio-a-mbappe-f202612-v/','AS','Al madridista se le va a poner la piel de gallina: el momentazo de Cristiano entregando el premio a Mbappé',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3483,'2026-12-28T17:55:36','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/futbol-espanol-psg-acaparan-globe-soccer-awards-dubai-fuente-lamine-luis-enrique-mbappe-alexia.html','Marca','El fútbol español (y el PSG) acaparan los Globe Soccer Awards de Dubái: De la Fuente, Lamine, Luis Enrique, Mbappé, Alexia...',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3484,'2026-12-28T18:00:59','WEEK_MODE','https://www.footmercato.net/a8308423236260173061-cristiano-ronaldo-laissez-moi-dire-la-chose-la-plus-importante-aux-plus-grands-leaders-dans-le-monde-arretez-les-guerres','Foot Mercato','Cristiano Ronaldo : « laissez-moi dire la chose la plus importante aux plus grands leaders dans le monde : arrêtez les guerres »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3485,'2026-12-28T18:35:39','WEEK_MODE','https://www.ilnapolista.it/2026/12/mastantuono-scontento-alla-fiorentina-il-napoli-ci-prova-di-marzio/','Il Napolista','Mastantuono scontento alla Fiorentina, il Napoli ci prova (Di Marzio)','info',1,2,2,0,0,2,'PUBLISH','information (importance 1, intérêt 2) · Gianluca Di Marzio (intérêt)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3486,'2026-12-28T18:35:39','WEEK_MODE','https://t.me/FabrizioRomanoTG/69843','Fabrizio Romano','🏆 🏆 ✨ Best Forward of the Year + Best Player of the Year Awards for Kylian Mbappé at Globe Soccer.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27042,6 +27051,8 @@ INSERT INTO "liens_x" VALUES('13054477','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b329bac9efd29bb4726fdd7','https://twitter.com/ElMadridistAlaa/status/2137600990563987666','2026-12-28T17:26:06');
 INSERT INTO "liens_x" VALUES('buffer:6b329f3126472f34b86fedcf','https://twitter.com/ElMadridistAlaa/status/2137604769954845143','2026-12-28T17:41:07');
 INSERT INTO "liens_x" VALUES('13055368','https://x.com/ElMadridistAlaa/status/2137607013584814513','2026-12-28T17:50:01.880Z');
+INSERT INTO "liens_x" VALUES('buffer:6b32ac15b3ada3398679b453','https://twitter.com/ElMadridistAlaa/status/2137618612802187648','2026-12-28T18:36:08');
+INSERT INTO "liens_x" VALUES('13056448','https://x.com/ElMadridistAlaa/status/2137618338700550424','2026-12-28T18:35:01.970Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28523,6 +28534,7 @@ INSERT INTO "page_facebook" VALUES(2229,'2026-12-28T17:10:58','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2230,'2026-12-28T17:26:06','bloqué : doublon de 2223');
 INSERT INTO "page_facebook" VALUES(2231,'2026-12-28T17:35:53','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2232,'2026-12-28T17:41:07','bloqué : doublon de 2223');
+INSERT INTO "page_facebook" VALUES(2233,'2026-12-28T18:36:14','1443899325477551_122127671073544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64806,9 +64818,17 @@ INSERT INTO "posts" VALUES(2232,'📰 خبر | فوت ميركاتو الفرن�
 وسبق لمبابي أن نال لقب لاعب العام في 2021، وجائزة أفضل لاعب في أوروبا في 2024.
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T17:41:00','buffer:6b329f3126472f34b86fedcf','2026-12-28T17:41:07');
+INSERT INTO "posts" VALUES(2233,'🔄 ميركاتو | جانلوكا دي مارتسيو الإيطالي | ماستانتونو غير راضٍ في فيورنتينا ونابولي يترقب
+
+النادي الإيطالي قد يحاول ضم موهبة ريال مدريد المعارة في الأشهر الستة الأخيرة من الموسم.
+⚪ اهتمام
+
+الأرجنتيني غير راضٍ عن طريقة استخدامه، وإعارته إلى فيورنتينا قد تنقطع. ونابولي مستعد، عند الاقتضاء، لمنحه المساحة التي يبحث عنها.
+
+الاهتمام قديم: حاول نابولي ضمه في الصيف، ومسؤوله مانا كشف أنه يتابعه منذ أيام ريفر بليت.
+
+#ماستانتونو #ريال_مدريد',NULL,'immédiat','2026-12-28T18:35:57','buffer:6b32ac15b3ada3398679b453','2026-12-28T18:36:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T18:35:56',0.29,1797282000,0.42,1797688800,4.08267999999999964e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-14T18:36:00',0.29,1797282000,0.42,1797688800,0.0474633);
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:03:21',0.38,1797282000,0.43,1797688800,0.2139933);
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:31:17',0.42,1797282000,0.44,1797688800,0.0432168);
 INSERT INTO "quota_claude" VALUES('2026-12-14T19:35:37',0.43,1797282000,0.44,1797688800,0.0412228);
@@ -66768,6 +66788,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:50:36',0.04,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:55:36',0.04,1798495200,0.26,1798898400,2.5633999999999997e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T18:00:59',0.04,1798495200,0.26,1798898400,0.02556);
 INSERT INTO "quota_claude" VALUES('2026-12-28T18:30:53',0.05,1798495200,0.26,1798898400,7.89710000000000108e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-28T18:35:39',0.05,1798495200,0.26,1798898400,0.028212);
+INSERT INTO "quota_claude" VALUES('2026-12-28T18:35:57',0.05,1798495200,0.26,1798898400,7.72369000000000111e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T18:35:59',0.05,1798495200,0.26,1798898400,0.0143358);
+INSERT INTO "quota_claude" VALUES('2026-12-28T18:36:03',0.05,1798495200,0.26,1798898400,8.22639999999999916e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72651,4 +72675,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6789170534945469216-kylia
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/al-madridista-se-le-va-a-poner-la-piel-de-gallina-el-momentazo-de-cristiano-entregando-el-premio-a-mbappe-f202612-v/','Al madridista se le va a poner la piel de gallina: el momentazo de Cristiano entregando el premio a Mbappé','2026-12-28T17:50:36');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/futbol-espanol-psg-acaparan-globe-soccer-awards-dubai-fuente-lamine-luis-enrique-mbappe-alexia.html','El fútbol español (y el PSG) acaparan los Globe Soccer Awards de Dubái: De la Fuente, Lamine, Luis Enrique, Mbappé, Alexia...','2026-12-28T17:55:36');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8308423236260173061-cristiano-ronaldo-laissez-moi-dire-la-chose-la-plus-importante-aux-plus-grands-leaders-dans-le-monde-arretez-les-guerres','Cristiano Ronaldo : « laissez-moi dire la chose la plus importante aux plus grands leaders dans le monde : arrêtez les guerres »','2026-12-28T18:00:59');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69843','🏆 🏆 ✨ Best Forward of the Year + Best Player of the Year Awards for Kylian Mbappé at Globe Soccer.','2026-12-28T18:35:39');
+INSERT INTO "vus" VALUES('https://www.ilnapolista.it/2026/12/mastantuono-scontento-alla-fiorentina-il-napoli-ci-prova-di-marzio/','Mastantuono scontento alla Fiorentina, il Napoli ci prova (Di Marzio)','2026-12-28T18:35:57');
 COMMIT;
