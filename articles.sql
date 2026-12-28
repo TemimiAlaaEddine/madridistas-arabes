@@ -709,6 +709,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',7,148875,3796);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
 INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',2,31332,805);
+INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',4,72451,8596);
+INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -823,12 +825,13 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',104,208,1228632,516856,28016,2.47086319999999881e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',105,210,1241129,523401,28455,2.50268689999999871e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',46,92,571531,638645,140551,4.01742709999999902e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',38,152,331429,116057,19624,3.63528900000000126e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',47,94,572189,668374,144736,4.17826289999999911e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160,347804,123286,20512,3.84072400000000091e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',1,4,7141,5172,627,0.0276801);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21072,6 +21075,20 @@ INSERT INTO "articles" VALUES(2242,'2026-12-28T21:19:51','actus','بيتارش �
 وكانت الصحيفة قد كشفت أن الاتفاق اكتمل بين جميع الأطراف منذ صباح الاثنين. وكان ريال مدريد وبيتارش ووكالة أعماله «Gersh» وراسينغ قد جهزوا كل شيء تقريبًا للتوقيع، ولم تكن تنقصهم سوى موافقة مورينيو التي وصلت في النهاية.
 
 ومن المنتظر ألا يتأخر الإعلان الرسمي، وأن يتدرب بيتارش الثلاثاء تحت قيادة مدربه الجديد خوسيه ألبرتو لوبيز، بعد اجتيازه الفحص الطبي. وقد يخوض مباراته الأولى أمام أتلتيك بلباو يوم الأحد 3 يناير.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','El guiño definitivo de Thiago Pitarch al Racing','info','["pitarch", "mourinho"]','','','','بيتارش يتابع راسينغ على إنستغرام قبل الإعلان الرسمي عن انتقاله إليه','[]','{"fr": "Thiago Pitarch suit déjà le Racing sur Instagram avant l''annonce officielle", "en": "Thiago Pitarch follows Racing on Instagram ahead of the official announcement", "resume_fr": "Le milieu du Real Madrid Thiago Pitarch s''est abonné au compte du Racing, où il doit évoluer jusqu''au 30 juin 2027. L''accord est total, l''annonce officielle est attendue, et il pourrait débuter le 3 janvier contre l''Athletic Club.", "resume_en": "Real Madrid midfielder Thiago Pitarch has followed Racing on Instagram, the club he is set to play for until 30 June 2027. A full agreement is in place, an official announcement is awaited, and he could debut on 3 January against Athletic Club."}','https://img.asmedia.epimg.net/resizer/v2/JLXHW3JF3RJHLBJ77CKG6X3KBE.jpg?auth=2946cc612c8df03eea78225e72644d83c994763bb4d2c352437affd65c80ab53&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2243,'2026-12-28T22:51:26','actus','فينيسيوس باقٍ في يناير.. لكن الصافرات قد تدفعه للرحيل صيفًا','جدّد البرازيلي عقده قبل أشهر قليلة، لكن علاقته المتوترة بمدرجات البرنابيو تعيد فتح ملف مستقبله.','لن يغادر فينيسيوس ريال مدريد في يناير، لكنه بات يفكر جديًا في الرحيل بنهاية الموسم إذا لم يتغير وضعه داخل الفريق ومع الجماهير، بحسب «كادينا سير».
+
+وبدأ البرازيلي الموسم لاعبًا لا يُمسّ عند مورينيو، ثم تراجع وزنه تدريجيًا حتى تفوق عليه ديوماندي في المنافسة على الجناح الأيسر. ويزيد تراجع مستواه وصافرات جماهير البرنابيو من ضيقه، إذ يشعر بالتعب من استهجان يتكرر أسبوعًا بعد آخر.
+
+ولا يملك النادي حاليًا أي عرض لرحيله هذا الشتاء، ويكاد الطرفان يستبعدان بيعه أو إعارته. كما أفاد أنطون ميانا في الإذاعة نفسها بأن أرسنال، الأكثر إلحاحًا في الصيف الماضي، لا يرى الصفقة ممكنة في يناير.
+
+وبحسب المعلومات ذاتها، لن يفتعل اللاعب أي أزمة، بل سيواصل العمل جنديًا في صفوف مورينيو حتى نهاية الموسم.','Toño García','طونيو غارسيا','Cadena SER','es','https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','info','["vinicius", "mourinho", "diomande"]','','','','فينيسيوس باقٍ حتى نهاية الموسم، لكنه يفتح الباب أمام الرحيل في الصيف','[]','{"fr": "Vinicius reste en janvier, mais les sifflets pourraient le pousser à partir cet été", "en": "Vinicius is staying in January, but the whistles could push him to leave in summer", "resume_fr": "Selon la Cadena SER, Vinicius ne quittera pas le Real Madrid en janvier. Lassé des sifflets de son public, il envisage sérieusement un départ en fin de saison si sa situation ne change pas.", "resume_en": "According to Cadena SER, Vinicius will not leave Real Madrid in January. Tired of being whistled by his own fans, he is seriously considering leaving at the end of the season if things don''t change."}','https://cadenaser.com/resizer/v2/XUURD2IR6NFGZJJT2GG463LZQQ.jpg?auth=f7b1d819b86b6310f5b73fd0eb22f5db517a30d57f8af914aa437cb58337da61&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2244,'2026-12-28T19:19:31','actus','رودريغو وميليتاو.. ريال مدريد يؤجل التجديد حتى يطمئن عليهما','عقدا البرازيليين ينتهيان في 2028، والنادي يريد أن يرى كيف خرجا من إصابتيهما الخطيرتين قبل أي خطوة.','لا يتفاوض ريال مدريد حاليًا على تجديد عقدي رودريغو وميليتاو اللذين ينتهيان في يونيو 2028، بحسب «آس». ويثق النادي بالبرازيليين ويعوّل عليهما لما بعد هذا التاريخ، لكنه لا يرى داعيًا للعجلة قبل أن يقيّم تعافيهما من إصابتين خطيرتين في الركبة.
+
+وعاد ميليتاو في 18 أكتوبر، ولم يبدأ أساسيًا منذ ذلك الحين سوى ثلاث مباريات محسوبة بعناية، أمام أيك وأيندهوفن وأفيلا في الكأس.
+
+أما رودريغو، الغائب منذ 2 مارس، فيُنتظر رجوعه في يناير بخطة مشابهة. ويتدرب مع المجموعة منذ أسبوعين بمستوى جيد، وأبلغه مورينيو أن فرصته ستأتي قريبًا. وكان يتفاوض على تجديد عقده حين أصيب، فتوقف كل شيء.
+
+ويساعد النادي على التريث أن مركزي اللاعبين مغطيان جيدًا، على أن تبدأ ملامح القرار بالظهور من الآن حتى نهاية الموسم.','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','En vilo por Rodrygo y Militao','info','["rodrygo", "militao", "mourinho"]','','','','ريال مدريد يثق برودريغو وميليتاو، لكنه يريد الاطمئنان على تعافيهما قبل التجديد','[]','{"fr": "Rodrygo et Militao : le Real Madrid attend avant de parler de prolongation", "en": "Rodrygo and Militao: Real Madrid are waiting before talking new contracts", "resume_fr": "Selon AS, le Real Madrid ne négocie pas pour l''instant la prolongation de Rodrygo et de Militao, liés jusqu''en 2028. Le club compte sur eux, mais veut d''abord voir comment ils se remettent de leurs graves blessures au genou.", "resume_en": "According to AS, Real Madrid are not currently negotiating new deals for Rodrygo and Militao, both under contract until 2028. The club counts on them but first wants to see how they recover from their serious knee injuries."}','https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942&width=1472&height=828&focal=2741%2C605','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24799,6 +24816,7 @@ INSERT INTO "decisions" VALUES(3506,'2026-12-28T21:25:41','WEEK_MODE','https://s
 INSERT INTO "decisions" VALUES(3507,'2026-12-28T21:40:47','WEEK_MODE','https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','AS','El guiño definitivo de Thiago Pitarch al Racing','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3508,'2026-12-28T21:45:45','WEEK_MODE','https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds','L''Equipe','Bientôt sélectionneur de l''Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour Leonardo Jardim',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3509,'2026-12-28T22:25:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69857','Fabrizio Romano','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3510,'2026-12-28T23:00:59','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Cadena SER','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','info',3,2,3,1,0,2,'PUBLISH','information (importance 3, intérêt 3)','garde',8,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24823,6 +24841,7 @@ INSERT INTO "divers" VALUES('2026-12-24','buffer:6b2da440799bc4be8f45cc16');
 INSERT INTO "divers" VALUES('2026-12-25','buffer:6b2ef5b82b0a87107402386b');
 INSERT INTO "divers" VALUES('2026-12-26','buffer:6b3047476a8dfd2bf76dc55f');
 INSERT INTO "divers" VALUES('2026-12-27','buffer:6b3198c4da623337d2561782');
+INSERT INTO "divers" VALUES('2026-12-28','buffer:6b32ea8687798c4a5e5fa834');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
@@ -27147,6 +27166,10 @@ INSERT INTO "liens_x" VALUES('buffer:6b32c12d308dc3a0c641b476','https://twitter.
 INSERT INTO "liens_x" VALUES('13058144','https://x.com/ElMadridistAlaa/status/2137640988147654681','2026-12-28T20:05:02.039Z');
 INSERT INTO "liens_x" VALUES('13059039','https://x.com/ElMadridistAlaa/status/2137652313330458677','2026-12-28T20:50:02.238Z');
 INSERT INTO "liens_x" VALUES('13059972','https://x.com/ElMadridistAlaa/status/2137663637053710800','2026-12-28T21:35:01.947Z');
+INSERT INTO "liens_x" VALUES('buffer:6b32ea495a6ad1030a036b58','https://twitter.com/ElMadridistAlaa/status/2137685401812733961','2026-12-28T23:01:32');
+INSERT INTO "liens_x" VALUES('buffer:6b32ea505a6ad1030a036dc0','https://twitter.com/ElMadridistAlaa/status/2137685430984233226','2026-12-28T23:01:38');
+INSERT INTO "liens_x" VALUES('buffer:6b32ea7187798c4a5e5f9d50','https://twitter.com/ElMadridistAlaa/status/2137685563842908290','2026-12-28T23:02:10');
+INSERT INTO "liens_x" VALUES('buffer:6b32ea8687798c4a5e5fa834','https://twitter.com/ElMadridistAlaa/status/2137685654775480520','2026-12-28T23:02:31');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28635,6 +28658,8 @@ INSERT INTO "page_facebook" VALUES(2239,'2026-12-28T20:02:16','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2240,'2026-12-28T20:06:15','1443899325477551_122127690303544862');
 INSERT INTO "page_facebook" VALUES(2241,'2026-12-28T20:26:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2242,'2026-12-28T21:41:05','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2243,'2026-12-28T23:01:41','1443899325477551_122127716787544862');
+INSERT INTO "page_facebook" VALUES(2244,'2026-12-28T23:01:52','1443899325477551_122127716919544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65054,9 +65079,23 @@ INSERT INTO "posts" VALUES(2242,'🔄 ميركاتو | آس | بيتارش يت�
 ومن المنتظر أن يتدرب بيتارش مع فريقه الجديد الثلاثاء بعد الفحص الطبي، وقد يظهر لأول مرة أمام أتلتيك بلباو يوم 3 يناير.
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-28T21:41:05','regroupé','2026-12-28T21:41:05');
+INSERT INTO "posts" VALUES(2243,'🔄 ميركاتو | كادينا سير | فينيسيوس باقٍ في يناير لكنه يفتح باب الرحيل صيفًا
+
+البرازيلي متعب من صافرات جماهير ريال مدريد، وقد يقرر المغادرة بنهاية الموسم إذا استمر وضعه على حاله.
+
+بدأ الموسم لاعبًا لا يُمسّ عند مورينيو، ثم تراجع دوره حتى تجاوزه ديوماندي على الجناح الأيسر. ولا يوجد أي عرض على طاولة النادي هذا الشتاء، فيما لا يرى أرسنال الصفقة ممكنة في يناير.
+
+ولن يدخل اللاعب في صدام مع مورينيو، بل سيواصل العمل جنديًا في صفوفه حتى نهاية الموسم.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-28T23:01:25','buffer:6b32ea495a6ad1030a036b58','2026-12-28T23:01:32');
+INSERT INTO "posts" VALUES(2244,'🚨 عاجل | آس | لا تجديد حاليًا لرودريغو وميليتاو
+
+عقداهما ينتهيان في 2028، وريال مدريد يريد أولًا أن يرى كيف خرجا من إصابتيهما الخطيرتين في الركبة.
+
+النادي يعوّل على البرازيليين لما بعد 2028، لكن وفرة الخيارات في مركزيهما تتيح له تقييمهما بلا ضغط. ميليتاو عاد في أكتوبر ويشارك بحساب، ورودريغو يُنتظر في يناير بخطة مشابهة.
+
+#رودريغو #ميليتاو',NULL,'immédiat','2026-12-28T23:01:25','buffer:6b32ea505a6ad1030a036dc0','2026-12-28T23:01:38');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T23:01:31',0.03,1797300000,0.45,1797688800,0.0481018);
-INSERT INTO "quota_claude" VALUES('2026-12-14T23:02:00',0.03,1797300000,0.45,1797688800,0.0603842);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:10:54',0.04,1797300000,0.45,1797688800,0.0619838);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:11:02',0.04,1797300000,0.45,1797688800,0.019579);
 INSERT INTO "quota_claude" VALUES('2026-12-15T00:10:53',0.04,1797300000,0.45,1797688800,3.33467999999999958e-02);
@@ -67039,6 +67078,12 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T21:41:05',0.3,1798495200,0.29,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:45:45',0.3,1798495200,0.29,1798898400,0.02786);
 INSERT INTO "quota_claude" VALUES('2026-12-28T22:25:44',0.02,1798513800,0.3,1798898400,0.0752698);
 INSERT INTO "quota_claude" VALUES('2026-12-28T22:50:50',0.03,1798513800,0.3,1798898400,0.0276801);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:00:59',0.05,1798513800,0.3,1798898400,3.18236999999999964e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:01:25',0.05,1798513800,0.3,1798898400,0.1608358);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:01:29',0.06,1798513800,0.3,1798898400,1.14030000000000012e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:01:36',0.06,1798513800,0.3,1798898400,0.00091405);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:08',0.06,1798513800,0.3,1798898400,0.0583158);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:30',0.07,1798513800,0.3,1798898400,0.0632229);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67140,6 +67185,7 @@ INSERT INTO "resumes" VALUES('2026-12-24','buffer:6b2da43317c09749fe27a904');
 INSERT INTO "resumes" VALUES('2026-12-25','buffer:6b2ef5b11190b2fe84c766ff');
 INSERT INTO "resumes" VALUES('2026-12-26','buffer:6b304737eecc05c0d3b5cb1b');
 INSERT INTO "resumes" VALUES('2026-12-27','buffer:6b3198b3463a1e367899b9fb');
+INSERT INTO "resumes" VALUES('2026-12-28','buffer:6b32ea7187798c4a5e5f9d50');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
 INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
@@ -72950,4 +72996,6 @@ INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/racing-santan
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','El guiño definitivo de Thiago Pitarch al Racing','2026-12-28T21:41:05');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds','Bientôt sélectionneur de l''Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour Leonardo Jardim','2026-12-28T21:45:45');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69857','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.','2026-12-28T22:25:44');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','2026-12-28T23:01:25');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','En vilo por Rodrygo y Militao','2026-12-28T23:01:25');
 COMMIT;
