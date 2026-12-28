@@ -694,7 +694,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
-INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',5,97411,13443);
+INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',7,140248,15379);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',3,35660,1317);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -810,9 +810,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',55,110,639494,230208,15767,1.14267139999999978e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',56,112,651754,235040,16025,1.16580939999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',15,30,34950,69100,1623,2.96185000000000031e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',26,52,301259,362172,88274,2.36165790000000086e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',27,54,315448,373724,89952,2.4260688000000008e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',23,92,201047,70570,12267,2.22671700000000027e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',46,92,87952,157172,757,6.45237200000000066e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20923,6 +20923,11 @@ INSERT INTO "articles" VALUES(2219,'2026-12-28T14:08:01','actus','ماستانت
 كل أهدافه كانت خارج الديار، إذ لم يهز الشباك في ملعب «أرتيميو فرانكي» بعد عشر محاولات. وجلس على الدكة في آخر مباراتين، أمام نابولي في الكأس وأمام بولونيا.
 
 ويزيد تعثرَ اللاعب وضعُ فيورنتينا المضطرب، إذ يصارع من أجل البقاء وغيّر مدربه هذا الموسم. في المقابل، يجد الأرجنتيني متنفسًا مع منتخب بلاده، الذي استدعاه في فترتي التوقف الأخيرتين.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','‘Mayday’ de Mastantuono','info','[]','','','','ريال مدريد يستبعد عودة ماستانتونو في يناير لكنه يدرس تغيير وجهته','[{"valeur": "4", "libelle": "أهداف مع فيورنتينا حتى الآن"}, {"valeur": "0", "libelle": "تمريرات حاسمة هذا الموسم"}, {"valeur": "75%", "libelle": "من دقائق لعب الفريق"}]','{"fr": "Mastantuono en difficulté à la Fiorentina : quatre buts, aucune passe décisive", "en": "Mastantuono struggling at Fiorentina: four goals and no assists", "resume_fr": "Selon AS, le prêt de Mastantuono à la Fiorentina déçoit : quatre buts, aucune passe décisive et deux derniers matchs commencés sur le banc. Le Real Madrid écarte un retour en janvier, mais envisage d''interrompre ce prêt pour l''envoyer dans un autre club.", "resume_en": "According to AS, Mastantuono''s loan at Fiorentina is disappointing: four goals, no assists, and a place on the bench in the last two games. Real Madrid rule out a January return but are weighing ending the loan to send him to another club."}','https://img.asmedia.epimg.net/resizer/v2/H3YSYVKBTNE5HNGPVRKMDMLBLE.jpg?auth=62c2a1d0f86fc68e7f159311b2729c307f67c7d0c75c2bfea08f192ddcc81562&width=1472&height=828&focal=1532%2C671','[]');
+INSERT INTO "articles" VALUES(2220,'2026-12-28T14:11:07','actus','مبابي يهرب من صخب مدريد إلى جزر المالديف','رحلة طويلة على متن طائرة خاصة، وكتاب في الطريق، وإقامة فوق مياه المحيط الهندي.','سافر كيليان مبابي على متن طائرة خاصة إلى جزر المالديف لقضاء العطلة الشتوية برفقة صديقته الممثلة الإسبانية إستر إكسبوزيتو، بحسب «فوت ميركاتو»، بعد أيام من احتفاله بعيد ميلاده الثامن والعشرين مع عائلته في فرنسا.
+
+واستغل قائد منتخب فرنسا الرحلة، التي تستغرق من 13 إلى 15 ساعة، في قراءة كتاب «الموجة الأخيرة» لشارل بيتري، قبل أن يصل إلى منتجع فاخر بُنيت غرفه فوق مياه المحيط الهندي.
+
+ويأخذ مهاجم ريال مدريد راحته بعدما أنهى عام 2026 بـ38 هدفًا و10 تمريرات حاسمة في 44 مباراة.','Allan Brevi','آلان بريفي','Foot Mercato','fr','https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Real Madrid : le programme de vacances dingue de Kylian Mbappé','info','["mbappe"]','','','','مبابي يقضي عطلته الشتوية في المالديف برفقة صديقته إستر إكسبوزيتو','[]','{"fr": "Mbappé s''évade aux Maldives pour les vacances", "en": "Mbappé escapes to the Maldives for his holiday break", "resume_fr": "Selon Foot Mercato, Kylian Mbappé s''est envolé en jet privé vers les Maldives avec sa compagne, l''actrice Ester Expósito. Il y séjourne dans un complexe de luxe sur pilotis, après une année 2026 à 38 buts en 44 matchs.", "resume_en": "According to Foot Mercato, Kylian Mbappé flew by private jet to the Maldives with his partner, actress Ester Expósito. He is staying at a luxury overwater resort after a 2026 that brought him 38 goals in 44 matches."}','https://assets-fr.imgfoot.com/media/cache/1200x675/kylian-mbappe-emirates.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24583,6 +24588,7 @@ INSERT INTO "decisions" VALUES(3440,'2026-12-28T13:55:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3441,'2026-12-28T14:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-mourinho-lidera-liga-en-goles-balon-parado-supera-en-50-barcelona-atletico_348681_102.html','Defensa Central','El Madrid de Mourinho lidera la Liga en goles a balón parado y supera en un 50% al Barcelona y al Atlético','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'course au titre','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3442,'2026-12-28T14:01:22','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Defensa Central','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3) · Miguel Ángel Díaz (négociation)','garde',7,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3443,'2026-12-28T14:10:43','WEEK_MODE','https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','AS','‘Mayday’ de Mastantuono','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3444,'2026-12-28T14:15:43','WEEK_MODE','https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Foot Mercato','Real Madrid : le programme de vacances dingue de Kylian Mbappé','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28372,6 +28378,7 @@ INSERT INTO "page_facebook" VALUES(2213,'2026-12-28T13:01:43','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2214,'2026-12-28T13:01:43','bloqué : doublon de 2156');
 INSERT INTO "page_facebook" VALUES(2218,'2026-12-28T14:02:54','1443899325477551_122127563709544862');
 INSERT INTO "page_facebook" VALUES(2219,'2026-12-28T14:11:05','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2220,'2026-12-28T14:15:55','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64489,6 +64496,13 @@ INSERT INTO "posts" VALUES(2219,'🔄 ميركاتو | آس | ماستانتون
 وبعدما لعب 75% من دقائق الفريق، جلس على الدكة في آخر مباراتين أمام نابولي وبولونيا.
 
 #ماستانتونو #ريال_مدريد',NULL,'regroupé','2026-12-28T14:11:04','regroupé','2026-12-28T14:11:04');
+INSERT INTO "posts" VALUES(2220,'📸 خارج الملعب | فوت ميركاتو الفرنسية | مبابي يطير إلى المالديف على متن طائرة خاصة
+
+برفقة صديقته الممثلة الإسبانية إستر إكسبوزيتو، يقضي نجم الملكي عطلته في منتجع فاخر فوق مياه المحيط الهندي.
+
+وفي رحلة تمتد بين 13 و15 ساعة، وجد وقتًا لقراءة كتاب «الموجة الأخيرة»، بعد عام سجل فيه 38 هدفًا في 44 مباراة.
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T14:15:55','regroupé','2026-12-28T14:15:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:20:50',0.12,1797264000,0.39,1797688800,0.0366688);
 INSERT INTO "quota_claude" VALUES('2026-12-14T14:26:01',0.12,1797264000,0.39,1797688800,0.0379648);
@@ -66420,6 +66434,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T14:02:28',0.04,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:02:44',0.04,1798477200,0.25,1798898400,0.00087009);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:10:43',0.04,1798477200,0.25,1798898400,0.023224);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:11:04',0.04,1798477200,0.25,1798898400,0.0789889);
+INSERT INTO "quota_claude" VALUES('2026-12-28T14:15:43',0.05,1798477200,0.25,1798898400,2.31380000000000023e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T14:15:55',0.05,1798477200,0.25,1798898400,0.0644109);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72262,4 +72278,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a1987280980082074720-le-re
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-mourinho-lidera-liga-en-goles-balon-parado-supera-en-50-barcelona-atletico_348681_102.html','El Madrid de Mourinho lidera la Liga en goles a balón parado y supera en un 50% al Barcelona y al Atlético','2026-12-28T14:01:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','2026-12-28T14:02:20');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/mayday-de-mastantuono-f202612-n/','‘Mayday’ de Mastantuono','2026-12-28T14:11:04');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Real Madrid : le programme de vacances dingue de Kylian Mbappé','2026-12-28T14:15:55');
 COMMIT;
