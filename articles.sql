@@ -682,7 +682,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',7,113558,6167);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
-INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',16,144676,13712);
+INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',20,195508,16262);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',1,11950,446);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -798,11 +798,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',17,34,173614,78756,4925,3.8170339999999997e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',18,36,185874,81975,5175,0.3983094);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',7,14,15056,29434,943,0.1286996);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',10,20,87766,160765,36597,1.0178466);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',11,22,101955,171154,38879,1.0836455);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',6,24,50634,20222,3228,0.00616714);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',10,20,18379,35462,233,1.46055900000000016e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',12,24,22317,42291,251,1.73953700000000016e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20777,6 +20777,11 @@ INSERT INTO "articles" VALUES(2197,'2026-12-28T08:00:00','actus','تقارير �
 وسيدفع الملكي أكثر من مليون يورو لمانشستر يونايتد حفاظًا على العلاقة بين الناديين، بعدما انزعج النادي الإنجليزي لاعتقاده أن ريال مدريد تواصل مع اللاعب قبل الحصول على الإذن، وتفاديًا لشكوى محتملة.
 
 ولن يواجه اللاعب عائقًا في الانضمام لأنه يحمل جواز سفر أوروبيًا، بينما ينوي النادي التعامل معه بهدوء حتى لا يضعه تحت ضغط لا داعي له.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/mourinho-tiene-informes-jj-gabriel-hablan-jugador-con-mucho-potencial-desequilibrio_348662_102.html','Mourinho tiene informes de J.J Gabriel que hablan de un jugador "con mucho potencial y desequilibrio"','info','["mourinho"]','','','','تقارير كشافي ريال مدريد ترى في جي جي غابرييل إمكانات هائلة','[]','{"fr": "Les recruteurs du Real Madrid voient en JJ Gabriel un énorme potentiel", "en": "Real Madrid scouts see huge potential in JJ Gabriel", "resume_fr": "Selon Defensa Central, Mourinho a reçu des rapports décrivant JJ Gabriel comme un joueur à très fort potentiel. Le Real paierait plus d''un million d''euros à Manchester United pour préserver la relation entre les clubs. Le joueur débuterait avec le Castilla et s''entraînerait avec l''équipe première.", "resume_en": "According to Defensa Central, Mourinho has received reports describing JJ Gabriel as a player with huge potential. Real would pay Manchester United over €1m to keep good relations. He would start with Castilla and train with the first team."}','https://defensacentral.com/uploads/s1/52/31/14/9/jose-mourinho-jjgabriel-united-jugador.jpeg','[]');
+INSERT INTO "articles" VALUES(2198,'2026-12-28T08:21:27','actus','أسطورة أرسنال: فينيسيوس استغل اسم النادي لتحسين عقده','آلان سميث ينصح فريقه السابق بعدم ضم البرازيلي، ويحذّر من أثر راتبه على غرفة الملابس.','يرى آلان سميث، مهاجم أرسنال السابق، أن الحديث عن انتقال فينيسيوس إلى النادي اللندني لم يكن سوى وسيلة لتحسين عقد البرازيلي مع ريال مدريد، وذلك في تصريحات لصحيفة «ذا صن» البريطانية.
+
+ونصح سميث، صاحب 115 هدفًا بقميص أرسنال، ناديه السابق بعدم السعي إلى ضم اللاعب في يناير، وقال: «ببساطة، لا أراه لاعبًا مناسبًا لأرسنال». كما أبدى قلقه من أن يخلّ راتب فينيسيوس بتوازن الفريق ويثير عدم الاستقرار في غرفة الملابس، مستبعدًا حدوث الصفقة.
+
+ومع ذلك، يقر سميث بحاجة أرسنال إلى تدعيم هجومه، خصوصًا في مركزي الجناح الأيسر ورأس الحربة، ومن الأسماء المطروحة أنطونيو نوسا لاعب لايبزيغ وفيكتور أوسيمين مهاجم غلطة سراي. لكنه يشكك في قدرة النادي على إبرام التعاقدات التي يريدها في يناير، ويعتقد أنه قد يضطر إلى انتظار النافذة التالية، وأن تشكيلته الحالية قادرة على المنافسة على لقب الدوري الإنجليزي.','Alan Smith','آلان سميث','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml','Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid','info','["vinicius"]','ذا صن','','','الحديث عن انتقال فينيسيوس إلى أرسنال كان وسيلة للحصول على عقد أفضل','[]','{"fr": "Une légende d''Arsenal : Vinicius s''est servi du club pour améliorer son contrat", "en": "Arsenal legend says Vinicius used the club to get a better contract", "source": "Alan Smith (The Sun)", "resume_fr": "Alan Smith, ancien attaquant d''Arsenal, estime que les rumeurs envoyant Vinicius à Londres n''étaient qu''une stratégie pour obtenir un meilleur contrat au Real Madrid. Il déconseille à son ancien club de le recruter, craignant l''effet de son salaire sur le vestiaire.", "resume_en": "Former Arsenal striker Alan Smith believes the talk of Vinicius moving to London was only a strategy to secure a better contract at Real Madrid. He advises his old club against signing him, fearing his salary could unsettle the dressing room."}','https://s2-ge.glbimg.com/Gya7nC0HY3xj7bgyZRZrjl05tC4=/2061x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/C/Q/RAgnF5RNygnGNt1Awl7g/2026-10-21t185104z-931691367-up1emal1gd3w8-rtrmadp-3-soccer-champions-rma-rbl.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24376,6 +24381,7 @@ INSERT INTO "decisions" VALUES(3383,'2026-12-28T08:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3384,'2026-12-28T08:05:37','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/racing-quiere-thiago-pitarch-madrid-aun-dado-luz-verde-salida.html','Marca','El Racing quiere a Thiago Pitarch, pero el Madrid aún no ha dado luz verde a su salida',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3385,'2026-12-28T08:10:46','WEEK_MODE','https://www.lagalerna.com/sergio-llull-y-el-amor-en-realidad/','La Galerna','Sergio Llull y el amor, en realidad','opinion',NULL,NULL,NULL,NULL,1,3,'PUBLISH','opinion notée 6/10','garde',6,NULL,'21201',0,0,NULL);
 INSERT INTO "decisions" VALUES(3386,'2026-12-28T08:10:46','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/recuperacao-de-rodrygo-vira-novo-problema-para-vini-jr-no-real-madrid-diz-jornal.ghtml','ge.globo','Recuperação de Rodrygo vira novo "problema" para Vini Jr. no Real Madrid, diz jornal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3387,'2026-12-28T08:25:40','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml','ge.globo','Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28122,6 +28128,7 @@ INSERT INTO "page_facebook" VALUES(2190,'2026-12-28T07:41:08','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2191,'2026-12-28T07:41:08','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2192,'2026-12-28T07:56:02','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2197,'2026-12-28T08:02:35','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2198,'2026-12-28T08:26:01','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63921,8 +63928,16 @@ INSERT INTO "posts" VALUES(2197,'🔄 ميركاتو | ديفينسا سنترا
 وكان يونايتد منزعجًا لاعتقاده أن الملكي تواصل مع اللاعب قبل الحصول على الإذن. وينوي ريال مدريد التعامل مع موهبته بهدوء بعيدًا عن التوقعات المبالغ فيها.
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2026-12-28T08:02:22','regroupé','2026-12-28T08:02:23');
+INSERT INTO "posts" VALUES(2198,'🔄 ميركاتو | آلان سميث - ذا صن البريطانية | فينيسيوس استغل أرسنال لتحسين عقده
+
+مهاجم أرسنال السابق ينصح ناديه بعدم التعاقد مع البرازيلي في يناير.
+
+ويقول سميث: «كل تلك القصة عن رحيله وقدومه إلى هنا لم تكن سوى وسيلة للحصول على عقد أفضل». ويضيف: «ببساطة، لا أراه لاعبًا مناسبًا لأرسنال».
+
+ويخشى أيضًا أن يخلّ راتب فينيسيوس بتوازن الفريق ويزعزع استقرار غرفة الملابس، ولا يعتقد أن الصفقة ستتم.
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-28T08:25:57','regroupé','2026-12-28T08:25:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T08:25:38',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:31:05',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:35:37',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:40:51',1.0,1797246000,0.38,1797688800,0.0);
@@ -65790,6 +65805,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T08:15:45',0.14,1798459200,0.24,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:15:46',0.14,1798459200,0.24,1798898400,0.0133549);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:20:47',0.15,1798459200,0.24,1798898400,0.0145389);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:20:48',0.15,1798459200,0.24,1798898400,0.0133509);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:25:40',0.15,1798459200,0.24,1798898400,0.016606);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:25:57',0.15,1798459200,0.24,1798898400,6.57989000000000073e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:25:59',0.15,1798459200,0.24,1798898400,1.45429000000000009e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:26:01',0.15,1798459200,0.24,1798898400,0.0133549);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71571,4 +71590,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-tiene-i
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/racing-quiere-thiago-pitarch-madrid-aun-dado-luz-verde-salida.html','El Racing quiere a Thiago Pitarch, pero el Madrid aún no ha dado luz verde a su salida','2026-12-28T08:05:37');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/sergio-llull-y-el-amor-en-realidad/','Sergio Llull y el amor, en realidad','2026-12-28T08:10:46');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/recuperacao-de-rodrygo-vira-novo-problema-para-vini-jr-no-real-madrid-diz-jornal.ghtml','Recuperação de Rodrygo vira novo "problema" para Vini Jr. no Real Madrid, diz jornal','2026-12-28T08:10:46');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/ex-arsenal-diz-que-vini-jr-usou-clube-para-melhorar-contrato-com-o-real-madrid.ghtml','Ex-Arsenal diz que Vini Jr. usou clube para melhorar contrato com o Real Madrid','2026-12-28T08:25:57');
 COMMIT;
