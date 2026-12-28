@@ -39,6 +39,18 @@ assert not c.buts_construits([perte, *suite[1:], but], REAL), "2 passes : pas de
 courte = [*suite[:2], passe(6, 88.5, 50, 89, 50)]
 assert c.carte_but(but, courte, tacle, None, NOMS, "") is None, "dernière passe cachée sous le ballon"
 
+# but presque impossible
+but2 = action(8, "Goal", joueur=3, x=75, y=61, isShot=True, periode=2, qualifs=[("GoalMouthY", 46)]) | {"minute": 91}
+assert c.but_rare([but, but2], REAL, {but["id"]: 0.048, but2["id"]: 0.024}) is but2, "le moins probable des deux"
+assert not c.but_rare([but], REAL, {but["id"]: 0.06}) and not c.but_rare([but], REAL, {}) and not c.but_rare([but], ADV, {but["id"]: 0.02})
+assert (c.minute(but), c.minute(but2), c.minute(but2 | {"minute": 89}), c.minute(but | {"minute": 45})) == ("8", "\u200e90+2", "90", "\u200e45+1")
+html = c.carte_rare(but2, 0.0242, "فالفيردي", "")
+assert "2<small>%" in html and "26 مترًا" in html and "التسديدة" in html and "90+2" in html
+html = c.carte_rare(but | {"qualifiers": [{"type": {"displayName": "Head"}}]}, 0.001, "مبابي", "")
+assert "1<small>%" in html and "مترًا" not in html and "الرأسية" in html, "jamais 0 % ; de près, pas de distance"
+
+assert "35 مترًا" in c.carte_rare(but | {"x": 85, "y": 97}, 0.02, "مبابي", ""), "loin sur le côté : hors de la surface aussi"
+
 # gardien
 tir = lambda n, type_="SavedShot", **kw: action(n, type_, ADV, 90, isShot=True, qualifs=[("GoalMouthY", 46 + n % 8), ("GoalMouthZ", 10), *kw.pop("q", ())], **kw)
 arret = lambda n, joueur=1, **kw: action(n, "Save", joueur=joueur, x=2, **kw)

@@ -1,5 +1,5 @@
-"""Cartes d'après-match tirées des actions Opta (PNG 1080×1080, arabe) : la construction d'un but, les arrêts du gardien, les passes du
-meilleur créateur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
+"""Cartes d'après-match tirées des actions Opta (PNG 1080×1080, arabe) : la construction d'un but, le but le moins probable, les arrêts
+du gardien, les passes du meilleur créateur. Chacune ne sort que si le match a quelque chose à montrer ; graphiques.generer les dessine avec les autres.
 
 Règle visuelle (choix de l'utilisateur, 27 déc. 2026) : la taille dit combien (danger, difficulté), la couleur dit quoi (or = moment fort,
 gris = le reste) ; un chiffre géant collé à sa phrase ; une carte ne dit qu'une chose.
@@ -22,6 +22,7 @@ ZONE_PHOTO = 670, 660  # largeur (fondu compris) et hauteur de la photo, en haut
 OR, GRIS, ROUGE, VERT = "#e3b92f", "#6f84a6", "#e5383b", "#1fa67a"
 PASSES_BUT = range(3, 10)  # au-delà de 9 passes, le dessin s'emmêle (essai PSV, 12 passes) : sujet de vidéo
 TIRS_CADRES, BUTS_ENCAISSES = 5, 1  # carte du gardien : au moins, au plus
+BUT_RARE = 5  # carte du but presque impossible : chances de marquer, en %, au plus
 PASSES_CREATEUR, GRANDE_OCCASION = 3, 0.3  # et la plus grande occasion vaut au moins le double de la suivante
 REMISES = {"FreekickTaken": "ركلة حرة", "ThrowIn": "رمية تماس", "GoalKick": "ركلة مرمى", "CornerTaken": "ركلة ركنية"}
 ENGAGEMENT = "ركلة البداية"
@@ -32,6 +33,16 @@ reussi = lambda a: a["outcomeType"]["value"] == 1
 
 def valeur(a, nom):
     return next((float(q["value"]) for q in a.get("qualifiers", []) if q["type"]["displayName"] == nom), None)
+
+
+def minute(a):
+    """« 28 », ou « 90+2 » dans le temps ajouté (marque de sens : une page arabe l'écrirait 2+90)."""
+    fin = {1: 45, 2: 90, 3: 105, 4: 120}[a["period"]["value"]]
+    return f"\u200e{fin}+{a['minute'] + 1 - fin}" if a["minute"] >= fin else str(a["minute"] + 1)
+
+
+def chances(xg):
+    return max(1, round(100 * xg))  # jamais « 0% » : le but a été marqué
 
 
 def nom_arabe(nom):
@@ -80,6 +91,13 @@ def buts_construits(actions, equipe):
     buts = [(a, construction(actions, i, equipe)) for i, a in enumerate(actions)
             if typ(a) == "Goal" and a["teamId"] == equipe and not bascules.quals(a) & hors_jeu]
     return sorted((b for b in buts if len(b[1]) in PASSES_BUT), key=lambda b: -len(b[1]))
+
+
+def but_rare(actions, equipe, xg):
+    """Le but de l'équipe qui avait le moins de chances d'entrer, 5 % au plus ; sinon None."""
+    buts = [a for a in actions if typ(a) == "Goal" and a["teamId"] == equipe and "OwnGoal" not in bascules.quals(a) and xg.get(int(a["id"]))]
+    but = min(buts, key=lambda a: xg[int(a["id"])], default=None)
+    return but if but and chances(xg[int(but["id"])]) <= BUT_RARE else None
 
 
 def arrets(actions, equipe):
@@ -138,7 +156,7 @@ def cadre(nombre, phrase, nom, sous, dessin, cles, corps=88, photo=None):
 body{{margin:0;width:{COTE}px;height:{haut}px;overflow:hidden;position:relative;background:{FOND};color:#fff;font-family:Cairo,Tahoma,sans-serif}}
 body>*{{position:absolute;right:56px;left:56px}} svg text{{font-family:Cairo,Tahoma,sans-serif;font-weight:700;text-anchor:middle}}
 .tete{{top:40px;height:290px;display:flex;align-items:center;gap:36px;font-weight:700}} .nombre{{font-size:390px;line-height:290px;color:{OR}}}
-.phrase{{font-size:{corps}px;line-height:1.25}} .nom{{font-size:60px;line-height:1.35;color:{OR}}} .sous{{font-size:32px;font-weight:400;color:{DOUX}}}
+.nombre small{{font-size:.6em;line-height:0}} .phrase{{font-size:{corps}px;line-height:1.25}} .nom{{font-size:60px;line-height:1.35;color:{OR}}} .sous{{font-size:32px;line-height:1.4;font-weight:400;color:{DOUX}}}
 .cles{{bottom:78px;font-size:30px}} .legende{{display:flex;gap:28px;white-space:nowrap}} .legende i{{display:inline-block;width:22px;height:22px;border-radius:50%;margin-left:10px;vertical-align:-2px}}
 .pied{{bottom:24px;display:flex;justify-content:space-between;font-size:26px;color:{DOUX}}} .pied b{{color:{RM};direction:ltr}}
 .photo{{top:0;left:0;right:auto;width:{ZONE_PHOTO[0]}px;height:{ZONE_PHOTO[1]}px;-webkit-mask-image:linear-gradient(#000 72%,transparent),linear-gradient(90deg,#000 60%,transparent);-webkit-mask-composite:source-in}}
@@ -249,8 +267,30 @@ def carte_but(but, passes, recup, remise, nom, score, photo=None):
                       for i, c, t in (("or", OR, 2.9), ("gris", GRIS, 4), ("blanc", "#fff", 3.4)))
     cles = legende(("التمريرة الأخيرة", OR), ("بناء الهجمة", GRIS), fin=(
         f'<span><svg width="32" height="32" style="vertical-align:-7px;margin-left:10px">{pastille(16, 16, 14)}</svg>{remise or "استعادة الكرة"}</span>'))
-    return cadre(len(passes), "تمريرات ثم هدف", nom[but["playerId"]], f"{score} · الدقيقة {but['minute'] + 1}",
+    return cadre(len(passes), "تمريرات ثم هدف", nom[but["playerId"]], f"{score} · الدقيقة {minute(but)}",
                  f'<defs>{pointes}</defs><g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>', cles, photo=photo)
+
+
+def carte_rare(but, xg, nom, score, photo=None):
+    """Page d'un but presque impossible : ses chances d'entrer, et le tir vu de derrière le tireur ; distance écrite s'il vient de loin."""
+    x, y = metres(but["x"], but["y"])
+    fond, large = 105 - x, abs(y - 34)
+    haut, k = 90, min(430 / max(20, fond + 4), 480 / (large + 3))
+    P = lambda x, y: (540 + (y - 34) * k, haut + (105 - x) * k)
+    trait = f'fill="none" stroke="{DOUX}" stroke-opacity=".45" stroke-width="3"'
+    surface = lambda demi, profondeur: f'<rect x="{540 - demi * k:.1f}" y="{haut}" width="{2 * demi * k:.1f}" height="{profondeur * k:.1f}" {trait}/>'
+    arc = (9.15 ** 2 - 5.5 ** 2) ** 0.5 * k
+    ici, cible = P(x, y), (P(105, metres(100, valeur(but, "GoalMouthY") or 50)[1])[0], haut - 10)
+    dessin = (f'<defs><clipPath id="t"><rect x="60" y="0" width="960" height="520"/></clipPath><marker id="or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" '
+              f'orient="auto"><path d="M0 0L10 5L0 10z" fill="{OR}"/></marker></defs><rect x="60" y="{haut}" width="960" height="{520 - haut}" rx="10" fill="{LIGNE}" fill-opacity=".7"/>'
+              f'<g clip-path="url(#t)">{surface(20.16, 16.5)}{surface(9.16, 5.5)}<path d="M{540 - arc:.1f} {haut + 16.5 * k:.1f}A{9.15 * k:.1f} {9.15 * k:.1f} 0 0 0 {540 + arc:.1f} {haut + 16.5 * k:.1f}" {trait}/></g>'
+              f'<rect x="{540 - 3.66 * k:.1f}" y="{haut - 28}" width="{7.32 * k:.1f}" height="28" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>'
+              + fleche(ici, cible, 30, 0, OR, 12, "or")[0] + ballon(*ici))
+    if fond > 16.5 or large > 20.16:  # hors de la surface ; de près, c'est l'angle qui rend le but difficile : la flèche le montre
+        cote = 1 if ici[0] < cible[0] else -1
+        dessin += texte((ici[0] + cible[0]) / 2 + cote * 130, (ici[1] + cible[1]) / 2 + 60, 46, f"{math.hypot(fond, large):.0f} مترًا")
+    return cadre(f"{chances(xg)}<small>%</small>", f"فرصة هذه {'الرأسية' if 'Head' in bascules.quals(but) else 'التسديدة'}<br>لتصبح هدفًا", nom, f"{score} · الدقيقة {minute(but)}", dessin,
+                 f'<span style="color:{DOUX}">حسب الأهداف المتوقعة (xG)</span>', corps=56, photo=photo)
 
 
 def carte_gardien(tirs, xgot, nom, score, photo=None):
@@ -306,7 +346,7 @@ def carte_createur(passes, createur_, nom, score, photo=None):
         if i == 0:
             if typ(tir) == "Goal":
                 dessin += [fleche(b, s, 0, 30, OR, 4, pointille=True)[0], ballon(*s, 30)]
-            contenu = f"إلى {echappe(nom[tir['playerId']])} {tir['minute'] + 1}'"
+            contenu = f"إلى {echappe(nom[tir['playerId']])} {minute(tir)}'"
             demi = len(contenu) * 10
             sous = b[1] < a[1] and a[1] + 90 < h or a[1] < 80  # le nom du côté opposé à la passe
             dessin.append(texte(min(max(a[0], 70 + demi), 1010 - demi), a[1] + l * 0.3 + 58 if sous else a[1] - 30, 42, contenu))
@@ -332,13 +372,17 @@ def cartes(dossier, score, photo=None):
     faites = []
     for but, passes in buts_construits(actions, equipe):
         if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score, photo):
-            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({but['minute'] + 1}e) : {len(passes)} passes, départ de l'action, dernière passe, tir",
+            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({minute(but)}) : {len(passes)} passes, départ de l'action, dernière passe, tir",
                            maillot[but["playerId"]]))
             break
+    xg = par_tir("expectedGoals")
+    if but := but_rare(actions, equipe, xg):
+        faites.append(("carte-rare", carte_rare(but, xg[int(but["id"])], nom[but["playerId"]], score, photo),
+                       f"but presque impossible de {nom[but['playerId']]} ({minute(but)}) : {chances(xg[int(but['id'])])} % de chances de marquer, trajectoire du tir", maillot[but["playerId"]]))
     if gardien := arrets(actions, equipe):
         faites.append(("carte-gardien", carte_gardien(gardien[1], par_tir("expectedGoalsOnTarget"), nom[gardien[0]], score, photo),
                        f"arrêts de {nom[gardien[0]]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)", maillot[gardien[0]]))
-    if meilleur := createur(actions, equipe, par_tir("expectedGoals")):
+    if meilleur := createur(actions, equipe, xg):
         faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score, photo),
                        f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion", maillot[meilleur[0]]))
     return faites

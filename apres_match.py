@@ -134,7 +134,8 @@ Les planches réunissent des photos numérotées. Cherche {nom}, numéro {numero
 à son visage ; un numéro peu lisible n'empêche pas de proposer la photo, elle sera relue en grand. Elle illustrera {sujet} : de préférence
 {moment}. Il y est seul ou nettement devant les autres, en grand, de face ou de profil, rien ne le cache.
 Propose jusqu'à 3 photos, la meilleure d'abord : leurs numéros sur une ligne, séparés par des virgules, sans autre texte ; RIEN s'il n'y en a pas."""
-MOMENTS = {"carte-but": "il tire ou fête le but", "carte-gardien": "il arrête un tir ou garde son but", "carte-createur": "il passe le ballon ou le conduit"}
+MOMENTS = {"carte-but": "il tire ou fête le but", "carte-rare": "il tire ou fête le but",
+           "carte-gardien": "il arrête un tir ou garde son but", "carte-createur": "il passe le ballon ou le conduit"}
 SITUER_JOUEUR = """Lis l'image {fichier}. Vois-tu nettement un joueur du Real Madrid (pas un adversaire) dont le maillot ou le short
 porte le numéro {numero} ou le nom {nom}, en grand, sans personne devant lui ? Juge seulement au numéro ou au nom
 imprimé, jamais au visage. NON aussi si son visage est caché : joueur de dos, tête tournée, mains devant. Réponds par une seule ligne : NON, ou OUI | numéro ou nom lu | gauche, haut, droite, bas du joueur entier (tête, bras et
