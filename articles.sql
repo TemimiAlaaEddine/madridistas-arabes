@@ -688,7 +688,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
-INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',3,53929,11948);
+INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',4,70264,12015);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',2,23513,1272);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -804,7 +804,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',33,66,369774,135160,9484,0.6725894);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',34,68,382034,139233,9551,0.6907814);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',11,22,23958,50065,1311,2.15809800000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',19,38,215467,262784,66432,1.73707870000000053e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',16,64,139931,48900,8994,1.56827100000000024e-02);
@@ -24481,6 +24481,7 @@ INSERT INTO "decisions" VALUES(3406,'2026-12-28T10:55:40','WEEK_MODE','https://f
 INSERT INTO "decisions" VALUES(3407,'2026-12-28T10:55:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/thibaut-courtois-espero-seguir-futbol-4-5-anos.html','Marca','Thibaut Courtois: "Espero seguir en el fútbol 4 ó 5 años más"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3408,'2026-12-28T11:01:09','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/mourinho-cambia-idea-thiago.html','Marca','Mourinho cambia de idea con Thiago','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3409,'2026-12-28T11:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bernardo-silva-no-ha-perdido-ni-solo-balon-en-champions-solo-046-por-partido-en-liga_348670_102.html','Defensa Central','Bernardo Silva no ha perdido ni un solo balón en Champions y solo 0,46 por partido en Liga','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'bernardo ou camavinga','21212',0,0,NULL);
+INSERT INTO "decisions" VALUES(3410,'2026-12-28T11:05:44','WEEK_MODE','https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Managing Madrid','Courtois: “I have three or four years left in football”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26787,6 +26788,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b323381292e10551fce2118','https://twitter.
 INSERT INTO "liens_x" VALUES('13043694','https://x.com/ElMadridistAlaa/status/2137492513426690304','2026-12-28T10:15:02.908Z');
 INSERT INTO "liens_x" VALUES('buffer:6b323cc0f9cc51f51ecf8e3a','https://twitter.com/ElMadridistAlaa/status/2137499069681426456','2026-12-28T10:41:06');
 INSERT INTO "liens_x" VALUES('buffer:6b3241c7c62895d0de687bb9','https://twitter.com/ElMadridistAlaa/status/2137504467410948180','2026-12-28T11:02:34');
+INSERT INTO "liens_x" VALUES('13044868','https://x.com/ElMadridistAlaa/status/2137505092492501206','2026-12-28T11:05:01.970Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -64224,10 +64226,6 @@ INSERT INTO "posts" VALUES(2209,'🔄 ميركاتو | ماركا | موريني
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T11:02:19','buffer:6b3241c7c62895d0de687bb9','2026-12-28T11:02:34');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:03:59',0.01,1797264000,0.38,1797688800,0.3165578);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:37',0.04,1797264000,0.38,1797688800,0.0908313);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:45',0.04,1797264000,0.38,1797688800,1.68158000000000022e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:04:47',0.04,1797264000,0.38,1797688800,0.0184642);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:20:58',0.05,1797264000,0.38,1797688800,0.0361828);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:21:23',0.05,1797264000,0.38,1797688800,0.0706533);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:25:45',0.05,1797264000,0.38,1797688800,0.0394673);
@@ -66133,6 +66131,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T11:01:09',0.23,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:19',0.23,1798459200,0.25,1798898400,0.1788829);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:25',0.24,1798459200,0.25,1798898400,1.00907000000000014e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:39',0.24,1798459200,0.25,1798898400,9.42550000000000115e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:05:44',0.24,1798459200,0.25,1798898400,0.018192);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71939,4 +71938,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/th
 INSERT INTO "vus" VALUES('https://fr.hespress.com/502083-real-madrid-brahim-diaz-proche-dune-arrivee-en-turquie.html','Real Madrid : Brahim Diaz proche d''une arrivée en Turquie?','2026-12-28T10:55:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bernardo-silva-no-ha-perdido-ni-solo-balon-en-champions-solo-046-por-partido-en-liga_348670_102.html','Bernardo Silva no ha perdido ni un solo balón en Champions y solo 0,46 por partido en Liga','2026-12-28T11:01:09');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/mourinho-cambia-idea-thiago.html','Mourinho cambia de idea con Thiago','2026-12-28T11:02:19');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Courtois: “I have three or four years left in football”','2026-12-28T11:05:44');
 COMMIT;
