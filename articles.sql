@@ -684,8 +684,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
-INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',14,116355,2717);
-INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',1,11916,518);
+INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',17,142839,2856);
+INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',2,23634,871);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -800,11 +800,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',22,44,234914,95313,6230,0.4671314);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',23,46,247174,98766,6351,4.83383399999999963e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',9,18,20552,37839,1037,0.1638172);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',13,26,130333,192656,43362,1.2173293);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',8,32,68502,25970,4304,0.00803422);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',34,68,65635,117452,649,4.82997499999999968e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',9,36,77389,28797,4657,0.00886539);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',36,72,69573,124279,667,5.10887299999999933e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24406,6 +24406,7 @@ INSERT INTO "decisions" VALUES(3390,'2026-12-28T08:55:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3391,'2026-12-28T09:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bellingham-ha-recibido-interes-2-equipos-premier-pagarian-mas-madrid_348667_102.html','Defensa Central','Bellingham ha recibido el interés de 2 equipos de la Premier que le pagarían más que el Madrid','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3392,'2026-12-28T09:01:04','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-mourinho-gana-mas-duelos-llega-mas-area-rival-barca-flick_348664_102.html','Defensa Central','El Real Madrid de Mourinho gana más duelos y llega más al área rival que el Barça de Flick','opinion',2,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3393,'2026-12-28T09:05:44','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-25-goles-de-mbappe-con-el-real-madrid-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Mbappé 25 goles en 24 partidos',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3394,'2026-12-28T09:26:03','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','HLN','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25084,6 +25085,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-28T05:01:28');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T05:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T08:02:23');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T08:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-28T09:26:04');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -63931,7 +63933,7 @@ INSERT INTO "posts" VALUES(2195,'🗞️ مقال مترجم | نانو أنطو
 
 ويعتقد المدرب أن قسوته العلنية ستجعله أفضل بكثير، وتقلل احتمال أن يطمئن أكثر من اللازم فيفقد تركيزه في مباريات مهمة.
 
-ولو لم يكن الأمر كذلك لعامله كما يعامل فينيسيوس، الذي يسانده في كل مؤتمر يُسأل فيه عنه. فصاحب الرقم 7 يحتاج الآن إلى دعم أهل البيت، لأن جزءًا من جماهير الملكي يقف ضده.',NULL,'a_envoyer','2026-12-28T08:02:22',NULL,NULL);
+ولو لم يكن الأمر كذلك لعامله كما يعامل فينيسيوس، الذي يسانده في كل مؤتمر يُسأل فيه عنه. فصاحب الرقم 7 يحتاج الآن إلى دعم أهل البيت، لأن جزءًا من جماهير الملكي يقف ضده.',NULL,'file','2026-12-28T08:02:22','13042943','2026-12-28T09:26:12');
 INSERT INTO "posts" VALUES(2196,'🗞️ مقال مترجم | أليكسيس رودريغيز - ديفينسا سنترال | كورتوا يتفوق على دوناروما بفارق واضح
 
 دقائق لعب شبه متطابقة، لكن البلجيكي تصدى أكثر واستقبل أقل.
@@ -63988,8 +63990,6 @@ INSERT INTO "posts" VALUES(2200,'🔄 ميركاتو | ديفينسا سنترا
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-28T09:01:17','buffer:6b32256671989f39880a3ae9','2026-12-28T09:01:28');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:20:58',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:25:36',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:31:12',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:35:45',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T09:40:49',1.0,1797246000,0.38,1797688800,0.0);
@@ -65880,6 +65880,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T09:15:52',0.2,1798459200,0.25,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:15:53',0.2,1798459200,0.25,1798898400,0.0133589);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:20:42',0.2,1798459200,0.25,1798898400,0.0145469);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:20:43',0.2,1798459200,0.25,1798898400,0.0133589);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:03',0.21,1798459200,0.25,1798898400,0.016252);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:04',0.21,1798459200,0.25,1798898400,0.0145389);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:08',0.21,1798459200,0.25,1798898400,0.00083117);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:26:14',0.21,1798459200,0.25,1798898400,0.0133509);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71669,4 +71673,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8089953980959944803-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-mourinho-gana-mas-duelos-llega-mas-area-rival-barca-flick_348664_102.html','El Real Madrid de Mourinho gana más duelos y llega más al área rival que el Barça de Flick','2026-12-28T09:01:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bellingham-ha-recibido-interes-2-equipos-premier-pagarian-mas-madrid_348667_102.html','Bellingham ha recibido el interés de 2 equipos de la Premier que le pagarían más que el Madrid','2026-12-28T09:01:17');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-25-goles-de-mbappe-con-el-real-madrid-esta-temporada-28-12-2026','Mbappé 25 goles en 24 partidos','2026-12-28T09:05:44');
+INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito','2026-12-28T09:26:03');
 COMMIT;
