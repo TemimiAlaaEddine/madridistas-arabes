@@ -694,7 +694,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',11,190971,4918);
 INSERT INTO "appels_claude" VALUES('2026-12-28T12','haiku',1,11740,410);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
-INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',9,174518,15675);
+INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -810,7 +810,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',58,116,676274,244786,16321,1.21021339999999977e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',59,118,688534,249711,16395,1.23188339999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',15,30,34950,69100,1623,2.96185000000000031e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',27,54,315448,373724,89952,2.4260688000000008e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',24,96,209986,73449,12747,2.3172760000000004e-02);
@@ -24591,6 +24591,7 @@ INSERT INTO "decisions" VALUES(3443,'2026-12-28T14:10:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3444,'2026-12-28T14:15:43','WEEK_MODE','https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Foot Mercato','Real Madrid : le programme de vacances dingue de Kylian Mbappé','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3445,'2026-12-28T14:20:43','WEEK_MODE','https://inforealbetis.com/fabrizio-romano-confirma-el-futuro-de-un-fichaje-pretendido-por-el-betis-operacion-cerrada/','inforealbetis','Fabrizio Romano confirma el futuro de un fichaje pretendido por el Betis: operación cerrada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3446,'2026-12-28T14:35:37','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-ex-nacional-gonzalo-petit-interesa-real-madrid-que-llegue-reforzar-castilla-su-equipo-b-segun-informan-espana-n6068456','El Observador','El ex Nacional Gonzalo Petit interesa a Real Madrid para que llegue a reforzar a Castilla, su equipo B, según informan en España',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3447,'2026-12-28T14:50:41','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/responsavel-por-revelar-endrick-aconselha-atacante-a-esperar-ate-junho-para-decidir-futuro.ghtml','ge.globo','Responsável por revelar Endrick aconselha atacante a esperar até junho para decidir futuro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26910,6 +26911,7 @@ INSERT INTO "liens_x" VALUES('13047121','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b325db40ccd8b28dfbc71ee','https://twitter.com/ElMadridistAlaa/status/2137534454067298645','2026-12-28T13:01:43');
 INSERT INTO "liens_x" VALUES('buffer:6b326bfd89ddf5234f076e8b','https://twitter.com/ElMadridistAlaa/status/2137549790384714141','2026-12-28T14:02:40');
 INSERT INTO "liens_x" VALUES('13049847','https://x.com/ElMadridistAlaa/status/2137550390682108142','2026-12-28T14:05:01.948Z');
+INSERT INTO "liens_x" VALUES('13050924','https://x.com/ElMadridistAlaa/status/2137561716628303888','2026-12-28T14:50:02.245Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -66439,6 +66441,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T14:15:55',0.05,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:20:43',0.05,1798477200,0.25,1798898400,2.27460000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:35:37',0.05,1798477200,0.25,1798898400,0.021658);
 INSERT INTO "quota_claude" VALUES('2026-12-28T14:45:46',0.05,1798477200,0.25,1798898400,0.00090559);
+INSERT INTO "quota_claude" VALUES('2026-12-28T14:50:41',0.05,1798477200,0.25,1798898400,0.02167);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72284,4 +72287,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/mayday-de-mastantu
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6294116073864752886-real-madrid-le-programme-de-vacances-dingue-de-kylian-mbappe','Real Madrid : le programme de vacances dingue de Kylian Mbappé','2026-12-28T14:15:55');
 INSERT INTO "vus" VALUES('https://inforealbetis.com/fabrizio-romano-confirma-el-futuro-de-un-fichaje-pretendido-por-el-betis-operacion-cerrada/','Fabrizio Romano confirma el futuro de un fichaje pretendido por el Betis: operación cerrada','2026-12-28T14:20:43');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-ex-nacional-gonzalo-petit-interesa-real-madrid-que-llegue-reforzar-castilla-su-equipo-b-segun-informan-espana-n6068456','El ex Nacional Gonzalo Petit interesa a Real Madrid para que llegue a reforzar a Castilla, su equipo B, según informan en España','2026-12-28T14:35:37');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/responsavel-por-revelar-endrick-aconselha-atacante-a-esperar-ate-junho-para-decidir-futuro.ghtml','Responsável por revelar Endrick aconselha atacante a esperar até junho para decidir futuro','2026-12-28T14:50:41');
 COMMIT;
