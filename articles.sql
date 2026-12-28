@@ -696,8 +696,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
-INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',4,67909,1826);
-INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',1,11830,463);
+INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',6,111236,3896);
+INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',2,23534,1183);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -812,10 +812,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',61,122,713054,259609,16949,1.2794753999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',62,124,725314,264494,17297,1.30372539999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',16,32,37698,74334,1670,3.17869800000000035e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',28,56,329637,385036,91177,2.48498970000000074e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',25,100,218929,76332,13210,2.40706900000000056e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',29,58,343826,397025,92899,2.55158860000000053e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',26,104,227809,79152,13930,2.50838900000000045e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',46,92,87952,157172,757,6.45237200000000066e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20933,6 +20933,11 @@ INSERT INTO "articles" VALUES(2220,'2026-12-28T14:11:07','actus','مبابي ي�
 INSERT INTO "articles" VALUES(2221,'2026-12-28T14:51:20','actus','ديوماندي يتصدر العالم في ارتفاع القيمة','جناح الملكي يعيش حلمًا منذ وصوله، ومستواه يضعه في صدارة لافتة على مستوى العالم.','بات ديوماندي، جناح ريال مدريد، اللاعب الأكثر ارتفاعًا في القيمة على مستوى العالم، بحسب صحيفة «آس».
 
 وتصف الصحيفة ما يعيشه اللاعب منذ وصوله إلى النادي الأبيض بالحلم، وترى أن حالته الفنية ومستواه هما ما أوصلاه إلى هذه الصدارة.','','','AS','es','https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','Diomande, el jugador más revalorizado del mundo','info','["diomande"]','','','','ديوماندي هو اللاعب الأكثر ارتفاعًا في القيمة على مستوى العالم','[]','{"fr": "Diomande, le joueur dont la valeur a le plus augmenté au monde", "en": "Diomande is the player whose value has risen the most in the world", "resume_fr": "Selon AS, Diomande, l''ailier du Real Madrid, est le joueur dont la valeur a le plus augmenté au monde. Le journal l''explique par sa forme et son niveau depuis son arrivée au club.", "resume_en": "According to AS, Real Madrid winger Diomande is the player whose value has risen the most in the world. The newspaper puts it down to his form and level since joining the club."}','https://img.asmedia.epimg.net/resizer/v2/6KLJMSWQGJBXXLSAFMRWEASR2A.JPG?auth=63655e4f14d205b8b00209dd6ac2ddbbcd075686713a3f16bc72b174ba7cdc21&width=1472&height=828&focal=1673%2C558','[]');
+INSERT INTO "articles" VALUES(2222,'2026-12-28T15:28:32','actus','أرسنال يغلق باب التعاقد مع فينيسيوس في يناير','النادي الإنجليزي الذي سعى إلى ضم البرازيلي في الصيف لا يفكر في العودة إليه هذا الشتاء، لكنه لا يستبعد شيئًا لاحقًا.','لا يعتزم أرسنال فتح ملف التعاقد مع فينيسيوس في فترة الانتقالات الشتوية في يناير، بحسب ما ذكرت «كادينا سير». وأوضح الصحفي أنطون ميانا أن الموضوع كان ساخنًا جدًا في الصيف، لكن النادي اللندني لا يراه مطروحًا الآن.
+
+ووفق مصادر من داخل أرسنال، فإن الموسم لا يزال طويلًا، وكل الاحتمالات تبقى واردة في الصيف. وكان النادي الإنجليزي قد دخل على خط اللاعب الصيف الماضي تحسبًا لعدم تجديد عقده، قبل أن يمدد البرازيلي ارتباطه بريال مدريد حتى يونيو 2032.
+
+ويعيش فينيسيوس وضعًا غير مريح، إذ تراجع حضوره في الملعب مع بروز ديوماندي وقيادة مبابي، وجلس على دكة البدلاء أمام أرسنال نفسه في دوري أبطال أوروبا. ومع ذلك، كانت «كادينا سير» قد ذكرت أن اللاعب يريد البقاء، وأنه مقتنع بأنه سيظهر في المواعيد الكبرى وأن مستواه سيتحسن.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/28/el-arsenal-dice-no-a-reabrir-la-opcion-de-vinicius-en-enero-cadena-ser/','El Arsenal dice no a reabrir la opción de Vinicius en enero','info','["vinicius", "mbappe", "diomande", "mourinho"]','','','','أرسنال لا يعتزم التعاقد مع فينيسيوس في يناير ولا يستبعد شيئًا في الصيف','[]','{"fr": "Arsenal ne veut pas relancer la piste Vinicius en janvier", "en": "Arsenal will not reopen a move for Vinicius in January", "resume_fr": "Selon la Cadena SER, Arsenal n''envisage pas de recruter Vinicius en janvier, après s''être intéressé au Brésilien l''été dernier. Le club anglais n''écarte toutefois rien pour l''été prochain.", "resume_en": "According to Cadena SER, Arsenal are not considering signing Vinicius in January, after pursuing the Brazilian last summer. The English club does not rule anything out for next summer, however."}','https://cadenaser.com/resizer/v2/MM7DSRZXP5G2FBAFAKWANULGJY.jpg?auth=e61314572910b43bf006cfa3f156d76084e4b86e9bf5ed6738c5b1b73b940733&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24602,6 +24607,7 @@ INSERT INTO "decisions" VALUES(3448,'2026-12-28T15:01:20','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3449,'2026-12-28T15:01:20','WEEK_MODE','https://defensacentral.com/actualidad/madrid-mourinho-ha-recorrido-22-kilometros-mas-xabi-alonso-en-sus-primeros-seis-partidos-champions_348673_102.html','Defensa Central','El Madrid de Mourinho ha recorrido 22 kilómetros más que el de Xabi Alonso en sus primeros seis partidos de Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'intensité sous mourinho','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3450,'2026-12-28T15:01:20','WEEK_MODE','https://defensacentral.com/actualidad/en-italia-interpretan-mensaje-endrick-su-mujer-como-guino-milan-antes-mercado-enero_348672_102.html','Defensa Central','En Italia interpretan el mensaje de Endrick a su mujer como un guiño al Milán antes del mercado de enero',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3451,'2026-12-28T15:05:44','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Las mejores paradas de Courtois esta temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3452,'2026-12-28T15:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/el-arsenal-dice-no-a-reabrir-la-opcion-de-vinicius-en-enero-cadena-ser/','Cadena SER','El Arsenal dice no a reabrir la opción de Vinicius en enero','info',2,2,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3)','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26924,6 +26930,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b326bfd89ddf5234f076e8b','https://twitter.
 INSERT INTO "liens_x" VALUES('13049847','https://x.com/ElMadridistAlaa/status/2137550390682108142','2026-12-28T14:05:01.948Z');
 INSERT INTO "liens_x" VALUES('13050924','https://x.com/ElMadridistAlaa/status/2137561716628303888','2026-12-28T14:50:02.245Z');
 INSERT INTO "liens_x" VALUES('13051945','https://x.com/ElMadridistAlaa/status/2137571839266492714','2026-12-28T15:30:15.664Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3281dc342c77b88133376d','https://twitter.com/ElMadridistAlaa/status/2137573275295203663','2026-12-28T15:35:59');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28397,6 +28404,7 @@ INSERT INTO "page_facebook" VALUES(2218,'2026-12-28T14:02:54','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2219,'2026-12-28T14:11:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2220,'2026-12-28T14:15:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2221,'2026-12-28T15:01:33','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2222,'2026-12-28T15:36:02','1443899325477551_122127609783544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64528,6 +64536,15 @@ INSERT INTO "posts" VALUES(2221,'📰 خبر | آس | ديوماندي الأك�
 ومنذ وصوله إلى النادي الأبيض يعيش اللاعب حلمًا، بفضل حالته الفنية ومستواه.
 
 #ديوماندي #ريال_مدريد',NULL,'regroupé','2026-12-28T15:01:32','regroupé','2026-12-28T15:01:33');
+INSERT INTO "posts" VALUES(2222,'🔄 ميركاتو | كادينا سير | أرسنال يقول لا لضم فينيسيوس في يناير
+
+النادي الإنجليزي لا يفكر في إعادة فتح الملف هذا الشتاء، بعدما كان ساخنًا جدًا في الصيف.
+
+لكن مصادر من أرسنال ترى أن الموسم لا يزال طويلًا، ولا تستبعد أي شيء في الصيف.
+
+أما فينيسيوس، الذي جدد عقده حتى 2032 وتراجع دوره مع مورينيو، فيريد البقاء في ريال مدريد.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-28T15:35:50','buffer:6b3281dc342c77b88133376d','2026-12-28T15:35:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:51:11',0.18,1797264000,0.39,1797688800,0.0432588);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:55:47',0.18,1797264000,0.39,1797688800,0.0368348);
@@ -66462,6 +66479,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T15:01:20',0.06,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:01:32',0.06,1798477200,0.25,1798898400,0.0589209);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:05:44',0.06,1798477200,0.25,1798898400,0.021324);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:25:47',0.08,1798477200,0.26,1798898400,0.00089793);
+INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:39',0.08,1798477200,0.26,1798898400,0.02425);
+INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:50',0.09,1798477200,0.26,1798898400,0.0665989);
+INSERT INTO "quota_claude" VALUES('2026-12-28T15:35:56',0.09,1798477200,0.26,1798898400,1.01320000000000012e-03);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72313,4 +72333,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/en-italia-interpretan-mensaje-endrick-su-mujer-como-guino-milan-antes-mercado-enero_348672_102.html','En Italia interpretan el mensaje de Endrick a su mujer como un guiño al Milán antes del mercado de enero','2026-12-28T15:01:20');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','Diomande, el jugador más revalorizado del mundo','2026-12-28T15:01:20');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Las mejores paradas de Courtois esta temporada','2026-12-28T15:05:44');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/el-arsenal-dice-no-a-reabrir-la-opcion-de-vinicius-en-enero-cadena-ser/','El Arsenal dice no a reabrir la opción de Vinicius en enero','2026-12-28T15:35:50');
 COMMIT;
