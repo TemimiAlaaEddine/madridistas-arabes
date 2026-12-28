@@ -704,8 +704,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',6,94154,3475);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
-INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',3,59296,9015);
-INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',2,23470,832);
+INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',5,105648,11625);
+INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',3,35234,1406);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -820,10 +820,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',95,190,1129894,447148,25946,2.16142139999999916e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',96,192,1142154,453427,26225,2.19055739999999898e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',42,84,528283,571358,133031,3.6687383);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',35,140,304730,107538,18473,3.38054000000000132e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',43,86,542472,584978,135362,3.7479511999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',36,144,313640,110388,19047,3.47519000000000161e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21047,6 +21047,13 @@ INSERT INTO "articles" VALUES(2239,'2026-12-28T20:00:00','mercato','ميلان �
 وكان المهاجم البرازيلي، البالغ 20 عامًا، قد طلب الخروج في يناير بحثًا عن دقائق، بعد مشاركته أساسيًا أمام ريال أفيلا في كأس الملك. ولم يلعب هذا الموسم سوى 263 دقيقة، إذ أصيب بتمزق عضلي في فترة الإعداد، وتبدو منافسة مبابي وإسبي صعبة للغاية.
 
 أما «ديفينسا سنترال» فذكرت أن ريال مدريد يريد الاحتفاظ به حتى نهاية الموسم، ويرى عرض الـ70 مليونًا «غير كافٍ». ولا يمانع النادي رحيله، لكنه يفضّل الصيف المقبل، ولن يدرس بيعه الآن بأقل من 100 مليون يورو.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/milan-vuelve-por-endrick-partido-contra-getafe-70-millones-variables-opcion-recompra-segun-la-gazzetta_348694_102.html','El Milan vuelve a por Endrick tras el partido contra el Getafe: 70 millones, variables y opción de recompra, según ''La Gazzetta''','info','["endrick", "mourinho"]','','','','ميلان يجهّز عرضًا بقيمة 70 مليون يورو لضم إندريك من ريال مدريد','[{"valeur": "70 م€", "libelle": "عرض ميلان المنتظر"}, {"valeur": "100 م€", "libelle": "الحد الأدنى لدراسة البيع الآن"}, {"valeur": "263", "libelle": "دقيقة لإندريك هذا الموسم"}]','{"fr": "Le Milan prépare 70 millions d''euros pour Endrick", "en": "Milan are preparing a €70 million move for Endrick", "source": "La Gazzetta dello Sport", "resume_fr": "Selon La Gazzetta dello Sport, le Milan prépare une offre de 70 millions d''euros pour Endrick, qui a demandé à partir en janvier pour jouer. D''après Defensa Central, le Real Madrid juge ce montant insuffisant et préfère le garder jusqu''à la fin de la saison.", "resume_en": "According to La Gazzetta dello Sport, Milan are preparing a €70 million offer for Endrick, who has asked to leave in January to get playing time. Defensa Central says Real Madrid find the fee insufficient and want to keep him until the season ends."}','https://defensacentral.com/uploads/s1/52/31/87/6/endrick-felipe-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2240,'2026-12-28T20:01:28','actus','التوأم ماتيو يقودان ناشئي ريال مدريد إلى نصف النهائي','رباعية في شباك فياريال تضرب لصغار الملكي موعدًا مع يوفنتوس، بينما ودّع برشلونة البطولة أمام باريس سان جيرمان.','تأهل ناشئو ريال مدريد إلى نصف نهائي بطولة «لاليغا إف سي فيوتشرز» الدولية بفوزهم على فياريال 4-1، في عرض لافت للتوأم ماتيو، بحسب «ماركا».
+
+سجّل للملكي دي أندريس، وأوغو ماتيو، وجويل ماتيو من ركلة جزاء حصل عليها الفريق ونفذها بعد لقطة فردية رائعة منه، ثم أضاف أنخيل هدفًا إثر هجمة جماعية شارك فيها بافلين وجويل ماتيو. أما هدف فياريال فجاء بتسديدة جميلة لبافو من خارج المنطقة، أدرك بها التعادل مؤقتًا.
+
+ويترك فريق المدرب إيفان غارسيا انطباعًا قويًا في البطولة، حتى بات من أبرز المرشحين للقب. وسيواجه في نصف النهائي يوفنتوس، الذي أقصى أتلتيكو مدريد بركلات الترجيح بعد تعادل سلبي.
+
+وفي الجهة الأخرى يلتقي باريس سان جيرمان مع ريال بيتيس، بعدما تغلب الفريق الفرنسي على برشلونة 2-1، وتخطى بيتيس إسبانيول بركلات الترجيح إثر تعادلهما 1-1.','MANUEL MALAGÓN','مانويل مالاغون','Marca','es','https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','info','[]','','','','ناشئو ريال مدريد يتأهلون إلى نصف النهائي برباعية في شباك فياريال','[]','{"fr": "Les jumeaux Mateo mènent les jeunes du Real Madrid en demi-finales", "en": "The Mateo twins lead Real Madrid''s youngsters into the semi-finals", "resume_fr": "Les jeunes du Real Madrid ont battu Villarreal 4-1 au tournoi LaLiga FC Futures Internacional, avec des buts de De Andrés, Hugo Mateo, Joel Mateo et Ángel. Ils affronteront la Juventus en demi-finale, l''autre opposant le PSG, tombeur du Barça, au Betis.", "resume_en": "Real Madrid''s youngsters beat Villarreal 4-1 at the LaLiga FC Futures Internacional, with goals from De Andrés, Hugo Mateo, Joel Mateo and Ángel. They face Juventus in the semi-finals, while PSG, who knocked out Barça, meet Betis."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b32bd2fbd474.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24765,6 +24772,7 @@ INSERT INTO "decisions" VALUES(3497,'2026-12-28T20:01:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3498,'2026-12-28T20:01:05','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/courtois-tambien-es-muro-lejos-porteria-lidera-real-madrid-con-66-recuperaciones-por-partido_348693_102.html','Defensa Central','Courtois también es un muro lejos de la portería: lidera al Real Madrid con 6,6 recuperaciones por partido','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de courtois','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3499,'2026-12-28T20:01:05','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/arda-guler-recibe-el-premio-maradona-en-los-globe-soccer-2026-28-12-2026','Real Madrid CF (site officiel)','Arda Güler recibe el Premio Maradona en los Globe Soccer 2026',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3500,'2026-12-28T20:01:05','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-premios-globe-soccer-al-mejor-jugador-y-al-mejor-delantero-de-2026-28-12-2026','Real Madrid CF (site officiel)','Mbappé, Premios Globe Soccer al mejor jugador y al mejor delantero de 2026',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3501,'2026-12-28T20:05:43','WEEK_MODE','https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Marca','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27107,6 +27115,8 @@ INSERT INTO "liens_x" VALUES('13055368','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b32ac15b3ada3398679b453','https://twitter.com/ElMadridistAlaa/status/2137618612802187648','2026-12-28T18:36:08');
 INSERT INTO "liens_x" VALUES('13056448','https://x.com/ElMadridistAlaa/status/2137618338700550424','2026-12-28T18:35:01.970Z');
 INSERT INTO "liens_x" VALUES('buffer:6b32c039b3ada33986828333','https://twitter.com/ElMadridistAlaa/status/2137640237060825223','2026-12-28T20:02:04');
+INSERT INTO "liens_x" VALUES('buffer:6b32c12d308dc3a0c641b476','https://twitter.com/ElMadridistAlaa/status/2137641261167182097','2026-12-28T20:06:08');
+INSERT INTO "liens_x" VALUES('13058144','https://x.com/ElMadridistAlaa/status/2137640988147654681','2026-12-28T20:05:02.039Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28592,6 +28602,7 @@ INSERT INTO "page_facebook" VALUES(2233,'2026-12-28T18:36:14','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2234,'2026-12-28T19:31:06','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2235,'2026-12-28T19:55:52','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2239,'2026-12-28T20:02:16','1443899325477551_122127689277544862');
+INSERT INTO "page_facebook" VALUES(2240,'2026-12-28T20:06:15','1443899325477551_122127690303544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64982,6 +64993,15 @@ INSERT INTO "posts" VALUES(2239,'🔄 ميركاتو | لاغازيتا ديلو
 لكن ديفينسا سنترال ذكرت أن النادي يعدّ المبلغ «غير كافٍ» ويريد بقاءه حتى نهاية الموسم، ولن يدرس بيعه الآن بأقل من 100 مليون.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-28T20:01:54','buffer:6b32c039b3ada33986828333','2026-12-28T20:02:04');
+INSERT INTO "posts" VALUES(2240,'⏱️ نهاية المباراة | ناشئو ريال مدريد يكتسحون فياريال 4-1
+
+التوأم ماتيو يقودان صغار الملكي إلى نصف نهائي «لاليغا إف سي فيوتشرز» الدولية، حيث ينتظرهم يوفنتوس.
+
+سجّل الرباعية دي أندريس، وأوغو ماتيو، وجويل ماتيو من ركلة جزاء، وأنخيل.
+
+وفي نصف النهائي الآخر يلتقي باريس سان جيرمان، الذي أقصى برشلونة 2-1، مع ريال بيتيس.
+
+#ريال_مدريد_فياريال',NULL,'immédiat','2026-12-28T20:05:59','buffer:6b32c12d308dc3a0c641b476','2026-12-28T20:06:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:40:50',0.46,1797282000,0.44,1797688800,0.0396928);
 INSERT INTO "quota_claude" VALUES('2026-12-14T21:02:01',0.0,1797300000,0.44,1797688800,1.07835899999999984e-01);
@@ -66956,6 +66976,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T20:01:05',0.07,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:01:54',0.07,1798495200,0.26,1798898400,0.1542269);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:01:59',0.08,1798495200,0.26,1798898400,0.00117826);
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:02:08',0.08,1798495200,0.26,1798898400,0.00083318);
+INSERT INTO "quota_claude" VALUES('2026-12-28T20:05:43',0.08,1798495200,0.26,1798898400,0.029136);
+INSERT INTO "quota_claude" VALUES('2026-12-28T20:05:59',0.08,1798495200,0.26,1798898400,0.0792129);
+INSERT INTO "quota_claude" VALUES('2026-12-28T20:06:05',0.08,1798495200,0.26,1798898400,9.46500000000000075e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72854,4 +72877,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/courto
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/arda-guler-recibe-el-premio-maradona-en-los-globe-soccer-2026-28-12-2026','Arda Güler recibe el Premio Maradona en los Globe Soccer 2026','2026-12-28T20:01:05');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mbappe-premios-globe-soccer-al-mejor-jugador-y-al-mejor-delantero-de-2026-28-12-2026','Mbappé, Premios Globe Soccer al mejor jugador y al mejor delantero de 2026','2026-12-28T20:01:05');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/milan-vuelve-por-endrick-partido-contra-getafe-70-millones-variables-opcion-recompra-segun-la-gazzetta_348694_102.html','El Milan vuelve a por Endrick tras el partido contra el Getafe: 70 millones, variables y opción de recompra, según ''La Gazzetta''','2026-12-28T20:01:54');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/recital-gemelos-mateo-conducir-madrid-semis-psg-elimina-barca.html','Recital de los gemelos Mateo para conducir al Madrid a semis y el PSG elimina al Barça','2026-12-28T20:05:59');
 COMMIT;
