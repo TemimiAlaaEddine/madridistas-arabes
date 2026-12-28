@@ -681,7 +681,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',8,137356,10621);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',7,113558,6167);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
-INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',3,36075,889);
+INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',5,75990,4932);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -796,9 +796,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',12,24,112314,63677,3428,0.3002674);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',13,26,124574,66354,3870,0.3166254);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',4,8,6812,17528,636,0.0771692);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',7,14,45199,122999,17599,0.6725339);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',8,16,59388,133784,21200,7.53106800000000076e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',5,20,43118,15792,2782,0.00498258);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20732,6 +20732,16 @@ INSERT INTO "articles" VALUES(2189,'2026-12-28T06:51:27','actus','إعارة ب�
 وكان مورينيو قد أغلق الباب علنًا يوم 13 ديسمبر، بعد الفوز الكبير على أوساسونا، مشيرًا إلى قلة خياراته في الوسط، وقال إن اللاعب «في وضع جيد جدًا هنا». ويرى المدرب أن بيتارش يستطيع التطور بالعمل اليومي حتى دون دقائق كثيرة. وبعد تلك التصريحات تردد اللاعب، وجمّد النادي أي خطوة.
 
 ولم يلعب بيتارش هذا الموسم سوى 75 دقيقة، منها 64 أمام ريال أفيلا، وشارك في ثلاث مباريات فقط من أصل 21 كان متاحًا فيها. ونشر يوم 27 ديسمبر صورة له مع رمزين تعبيريين، أحدهما للهدوء والآخر لأصابع متشابكة أملًا في الحظ.','Sergio López,Fernando S. Tavero,Óscar García Mayo','سيرخيو لوبيز، فرناندو إس. تافيرو، أوسكار غارسيا مايو','AS','es','https://as.com/futbol/primera/operacion-abierta-con-thiago-f202612-n/','Operación abierta con Thiago','info','["pitarch", "mourinho"]','','','','خروج بيتارش معارًا في يناير بات رهن موافقة مورينيو المتحفظ على رحيله','[{"valeur": "75", "libelle": "دقيقة لعبها بيتارش هذا الموسم"}, {"valeur": "3 من 21", "libelle": "مباريات شارك فيها وهو متاح"}]','{"fr": "Le prêt de Thiago Pitarch dépend désormais du feu vert de Mourinho", "en": "Thiago Pitarch''s loan now hinges on Mourinho''s approval", "resume_fr": "Selon AS, le Real Madrid et Thiago Pitarch voient d''un bon œil un prêt de six mois en janvier, mais Mourinho est réticent. Le Racing Santander devance de nombreux clubs intéressés. La décision dépend de l''accord de l''entraîneur.", "resume_en": "According to AS, Real Madrid and Thiago Pitarch are open to a six-month loan in January, but Mourinho is reluctant. Racing Santander lead a long list of interested clubs. The move depends on the coach''s approval."}','https://img.asmedia.epimg.net/resizer/v2/EZ7KZ6J3MVDZ5IMHVM7BGWW33I.JPG?auth=95df8cc19be585fcf401827cf7dfaa117d68f37f8f92de4665906211fb3de31a&width=1472&height=828&focal=1158%2C340','[]');
+INSERT INTO "articles" VALUES(2190,'2026-12-28T07:36:06','actus','«رقم 1».. برغر يحمل بصمة كورتوا في سلسلة بلجيكية','حارس ريال مدريد يدخل عالم الوجبات السريعة مستثمرًا ووجهًا إعلانيًا.','أصبح تيبو كورتوا الوجه العالمي لسلسلة الوجبات السريعة البلجيكية «بيلتشيكن»، بحسب HLN البلجيكية. ويستثمر حارس ريال مدريد في السلسلة عبر منصته الاستثمارية NXTPLAY، وسيحصل على برغر خاص به باسم «رقم 1».
+
+وقال كورتوا عن «بيلتشيكن»: «إنها علامة يحبها الناس حقًا».','Jordi De Koninck','جوردي دي كونينك','HLN','be','https://www.hln.be/voetbal/hij-krijgt-al-meteen-zn-eigen-burger-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','Hij krijgt al meteen z’n eigen burger: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken','info','["courtois"]','','','','كورتوا يصبح الوجه العالمي لسلسلة «بيلتشيكن» ويحصل على برغر خاص به','[]','{"fr": "Courtois devient le visage de Belchicken et a droit à son propre burger", "en": "Courtois becomes the face of Belchicken and gets his own burger", "resume_fr": "Thibaut Courtois devient le visage mondial de la chaîne belge de restauration rapide Belchicken. Le gardien du Real Madrid y investit via sa plateforme NXTPLAY et aura son propre burger, « De Nummer 1 ».", "resume_en": "Thibaut Courtois is becoming the global face of Belgian fast-food chain Belchicken. The Real Madrid goalkeeper is investing through his NXTPLAY platform and is getting his own burger, “De Nummer 1”."}','https://images.hln.be/NjNmNjlhNWQyNWM2MjliMTIwZTUvZGlvLzI4MTY3MTMyNy9maXQtd2lkdGgvNDAw/thibaut-courtois','[]');
+INSERT INTO "articles" VALUES(2191,'2026-12-28T07:35:00','actus','عهد بين مبابي ومورينيو: دوري الأبطال قبل كل شيء','لقاء وجهًا لوجه في فالديبيباس انتهى باتفاق على هدف واحد، فالمهاجم الفرنسي لم يرفع الكأس الأوروبية بعد.','تعاهد كيليان مبابي وجوزيه مورينيو على أن يكون الفوز بدوري أبطال أوروبا هاجسهما المشترك، بحسب الصحفي أوليسيس سانشيز-فلور في حديثه إلى «كادينا سير» عن كتابه «مبابي: كل معاركه».
+
+وأوضح أن الاثنين تحدثا هاتفيًا عند تعاقد ريال مدريد مع مورينيو، ثم عقدا العهد حين التقيا في فالديبيباس خلال فترة الإعداد، يوم 10 أغسطس على ما يعتقد.
+
+ويرى سانشيز-فلور أن البطولة ربما صارت أهم لمبابي حاليًا من كأس العالم. فالفرنسي لم يحرزها طوال سبعة مواسم مع باريس سان جيرمان، الذي توّج بها موسمين متتاليين بعد رحيله. أما مورينيو فلم يفز بها مع الملكي خلال مواسمه الثلاثة السابقة.
+
+وأشار الصحفي إلى أن ريال مدريد يتصدر مرحلة الدوري بستة انتصارات من ست مباريات، وأن مبابي سجل فيها جميعًا. وأضاف أن على مورينيو إدارة التشكيلة والموسم لوجود ألقاب أخرى، لكن مبابي مهووس الآن بالتتويج بدوري الأبطال مع ريال مدريد.','Ulises Sánchez-Flor','أوليسيس سانشيز-فلور','Cadena SER','es','https://cadenaser.com/nacional/2026/12/28/el-pacto-entre-mbappe-y-mourinho-nada-mas-encontrarse-en-el-real-madrid-ahora-mismo-esta-obsesionado-cadena-ser/','El pacto entre Mbappé y Mourinho nada más encontrarse en el Real Madrid: "Ahora mismo está obsesionado"','info','["mbappe", "mourinho"]','كادينا سير','David Justo','','مبابي ومورينيو تعاهدا على أن يكون الفوز بدوري أبطال أوروبا هاجسهما المشترك','[]','{"fr": "Le pacte entre Mbappé et Mourinho : la Ligue des champions avant tout", "en": "Mbappé and Mourinho''s pact: the Champions League above all", "source": "Ulises Sánchez-Flor (Cadena SER)", "resume_fr": "Selon le journaliste Ulises Sánchez-Flor, auteur d''un livre sur Mbappé, le Français et Mourinho ont scellé en présaison un pacte : gagner la Ligue des champions est leur obsession. Le Real a remporté ses six matchs de phase de ligue, avec un but de Mbappé à chaque fois.", "resume_en": "According to journalist Ulises Sánchez-Flor, author of a book on Mbappé, the Frenchman and Mourinho made a pact in pre-season: winning the Champions League is their obsession. Real have won all six league-phase games, with Mbappé scoring in each."}','https://cadenaser.com/resizer/v2/TK6E23FSDRCNPB4PK4KH5B4XZI.jpg?auth=0880ed0724021e8bacb9bdc96d6cd81935bee7c6a6069e80dec22ec0648ffbcc&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24322,6 +24332,8 @@ INSERT INTO "decisions" VALUES(3372,'2026-12-28T07:01:06','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3373,'2026-12-28T07:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/jude-bellingham-regatea-con-exito-706-veces-es-numero-1-grandes-ligas_348652_102.html','Defensa Central','Jude Bellingham regatea con éxito el 70,6% de las veces, es el número 1 de las grandes ligas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de bellingham','12112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3374,'2026-12-28T07:01:06','WEEK_MODE','https://defensacentral.com/baloncesto/xavi-pascual-viejo-conocido-real-madrid-en-ultimo-examen-ano_348654_102.html','Defensa Central','Xavi Pascual, un viejo conocido del Real Madrid en el último examen del año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3375,'2026-12-28T07:05:43','WEEK_MODE','https://www.mundodeportivo.com/vaya-mundo/20261228/1004267351/mbappe-publica-album-mas-intimo-ester-exposito-viaje-maldivas-galeria-dct.html','Mundo Deportivo','Mbappé publica su álbum más íntimo con Ester Expósito en su viaje a Maldivas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3376,'2026-12-28T07:40:44','WEEK_MODE','https://www.hln.be/voetbal/hij-krijgt-al-meteen-zn-eigen-burger-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Hij krijgt al meteen z’n eigen burger: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken','info',0,2,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3377,'2026-12-28T07:40:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/el-pacto-entre-mbappe-y-mourinho-nada-mas-encontrarse-en-el-real-madrid-ahora-mismo-esta-obsesionado-cadena-ser/','Cadena SER','El pacto entre Mbappé y Mourinho nada más encontrarse en el Real Madrid: "Ahora mismo está obsesionado"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28060,6 +28072,8 @@ INSERT INTO "page_facebook" VALUES(2186,'2026-12-28T05:06:07','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2187,'2026-12-28T05:25:55','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2188,'2026-12-28T06:31:43','1443899325477551_122127434169544862');
 INSERT INTO "page_facebook" VALUES(2189,'2026-12-28T06:56:12','1443899325477551_122127437895544862');
+INSERT INTO "page_facebook" VALUES(2190,'2026-12-28T07:41:08','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2191,'2026-12-28T07:41:08','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63737,10 +63751,21 @@ INSERT INTO "posts" VALUES(2189,'🔄 ميركاتو | آس | إعارة تيا�
 بيتارش لم يلعب هذا الموسم سوى 75 دقيقة، وشارك في ثلاث مباريات من أصل 21 كان متاحًا فيها.
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T06:55:59','buffer:6b320807da623337d27e738f','2026-12-28T06:56:09');
+INSERT INTO "posts" VALUES(2190,'📸 خارج الملعب | HLN البلجيكية | برغر خاص لكورتوا اسمه «رقم 1»
+
+حارس ريال مدريد أصبح الوجه العالمي لسلسلة الوجبات السريعة البلجيكية «بيلتشيكن»، ويستثمر فيها أيضًا عبر منصته NXTPLAY.
+
+#كورتوا #ريال_مدريد',NULL,'regroupé','2026-12-28T07:41:08','regroupé','2026-12-28T07:41:08');
+INSERT INTO "posts" VALUES(2191,'📰 خبر | أوليسيس سانشيز-فلور - كادينا سير | عهد بين مبابي ومورينيو على دوري الأبطال
+
+الاتفاق جرى حين التقيا وجهًا لوجه في فالديبيباس خلال فترة الإعداد، ومفاده أن هاجسهما هو التتويج الأوروبي.
+
+ويرى سانشيز-فلور، صاحب كتاب «مبابي: كل معاركه»، أن البطولة ربما أصبحت أهم للفرنسي حاليًا من كأس العالم. فهو لم يحرزها في سبعة مواسم مع باريس سان جيرمان، الذي توّج بها مرتين متتاليتين بعد رحيله.
+
+وحتى الآن فاز ريال مدريد بمبارياته الست في مرحلة الدوري، وسجل مبابي فيها جميعًا.
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T07:41:08','regroupé','2026-12-28T07:41:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T07:05:47',0.39,1797246000,0.3,1797688800,3.2630299999999994e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-14T07:20:56',0.5,1797246000,0.31,1797688800,0.0373063);
-INSERT INTO "quota_claude" VALUES('2026-12-14T07:40:55',0.69,1797246000,0.34,1797688800,0.0364583);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:50:55',0.82,1797246000,0.36,1797688800,0.0552238);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:56:00',0.84,1797246000,0.36,1797688800,0.0368948);
 INSERT INTO "quota_claude" VALUES('2026-12-14T08:01:14',0.87,1797246000,0.36,1797688800,0.0361688);
@@ -65593,6 +65618,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T06:56:05',0.38,1798441200,0.22,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T07:01:02',0.0,1798459200,0.22,1798898400,0.01471);
 INSERT INTO "quota_claude" VALUES('2026-12-28T07:01:06',0.0,1798459200,0.22,1798898400,0.0185648);
 INSERT INTO "quota_claude" VALUES('2026-12-28T07:05:43',0.01,1798459200,0.22,1798898400,1.35579999999999988e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T07:40:44',0.05,1798459200,0.23,1798898400,0.016358);
+INSERT INTO "quota_claude" VALUES('2026-12-28T07:41:08',0.05,1798459200,0.23,1798898400,0.0805729);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -65644,6 +65671,7 @@ INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-26-fioren
 INSERT INTO "relus_bright" VALUES('https://www.sport.es/es/noticias/real-madrid/racing-negocia-real-madrid-cesion-137848558','2026-12-27T00:40:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/diomande-evacuado-de-un-concierto-en-una-imagen-terrorifica-y-lamentable-f202612-v/','2026-12-27T07:20:45',1);
 INSERT INTO "relus_bright" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','2026-12-28T05:25:40',1);
+INSERT INTO "relus_bright" VALUES('https://www.hln.be/voetbal/hij-krijgt-al-meteen-zn-eigen-burger-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','2026-12-28T07:40:44',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -71362,4 +71390,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-es-9-mejo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jude-bellingham-regatea-con-exito-706-veces-es-numero-1-grandes-ligas_348652_102.html','Jude Bellingham regatea con éxito el 70,6% de las veces, es el número 1 de las grandes ligas','2026-12-28T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/xavi-pascual-viejo-conocido-real-madrid-en-ultimo-examen-ano_348654_102.html','Xavi Pascual, un viejo conocido del Real Madrid en el último examen del año','2026-12-28T07:01:06');
 INSERT INTO "vus" VALUES('https://www.mundodeportivo.com/vaya-mundo/20261228/1004267351/mbappe-publica-album-mas-intimo-ester-exposito-viaje-maldivas-galeria-dct.html','Mbappé publica su álbum más íntimo con Ester Expósito en su viaje a Maldivas','2026-12-28T07:05:43');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/hij-krijgt-al-meteen-zn-eigen-burger-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','Hij krijgt al meteen z’n eigen burger: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken','2026-12-28T07:41:08');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/el-pacto-entre-mbappe-y-mourinho-nada-mas-encontrarse-en-el-real-madrid-ahora-mismo-esta-obsesionado-cadena-ser/','El pacto entre Mbappé y Mourinho nada más encontrarse en el Real Madrid: "Ahora mismo está obsesionado"','2026-12-28T07:41:08');
 COMMIT;
