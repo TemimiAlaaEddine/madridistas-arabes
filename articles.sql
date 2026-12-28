@@ -696,7 +696,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T13','sonnet',10,146990,5949);
 INSERT INTO "appels_claude" VALUES('2026-12-28T13','haiku',1,11860,572);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','sonnet',10,191705,15749);
 INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
-INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',3,50791,1759);
+INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',4,67909,1826);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -811,7 +811,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',60,120,700794,254753,16882,1.2581513999999998e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',61,122,713054,259609,16949,1.2794753999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',16,32,37698,74334,1670,3.17869800000000035e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',28,56,329637,385036,91177,2.48498970000000074e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',24,96,209986,73449,12747,2.3172760000000004e-02);
@@ -24600,6 +24600,7 @@ INSERT INTO "decisions" VALUES(3447,'2026-12-28T14:50:41','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(3448,'2026-12-28T15:01:20','WEEK_MODE','https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','AS','Diomande, el jugador más revalorizado del mundo','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3449,'2026-12-28T15:01:20','WEEK_MODE','https://defensacentral.com/actualidad/madrid-mourinho-ha-recorrido-22-kilometros-mas-xabi-alonso-en-sus-primeros-seis-partidos-champions_348673_102.html','Defensa Central','El Madrid de Mourinho ha recorrido 22 kilómetros más que el de Xabi Alonso en sus primeros seis partidos de Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'intensité sous mourinho','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3450,'2026-12-28T15:01:20','WEEK_MODE','https://defensacentral.com/actualidad/en-italia-interpretan-mensaje-endrick-su-mujer-como-guino-milan-antes-mercado-enero_348672_102.html','Defensa Central','En Italia interpretan el mensaje de Endrick a su mujer como un guiño al Milán antes del mercado de enero',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3451,'2026-12-28T15:05:44','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Real Madrid CF (site officiel)','Las mejores paradas de Courtois esta temporada',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64525,7 +64526,6 @@ INSERT INTO "posts" VALUES(2221,'📰 خبر | آس | ديوماندي الأك�
 
 #ديوماندي #ريال_مدريد',NULL,'regroupé','2026-12-28T15:01:32','regroupé','2026-12-28T15:01:33');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T15:02:57',0.14,1797264000,0.39,1797688800,0.1927293);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:11:43',0.16,1797264000,0.39,1797688800,0.1052053);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:25:43',0.18,1797264000,0.39,1797688800,0.0365048);
 INSERT INTO "quota_claude" VALUES('2026-12-14T15:51:11',0.18,1797264000,0.39,1797688800,0.0432588);
@@ -66459,6 +66459,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T14:50:41',0.05,1798477200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:01:18',0.05,1798477200,0.25,1798898400,0.026268);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:01:20',0.06,1798477200,0.25,1798898400,0.0216848);
 INSERT INTO "quota_claude" VALUES('2026-12-28T15:01:32',0.06,1798477200,0.25,1798898400,0.0589209);
+INSERT INTO "quota_claude" VALUES('2026-12-28T15:05:44',0.06,1798477200,0.25,1798898400,0.021324);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72309,4 +72310,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-ha-recorrido-22-kilometros-mas-xabi-alonso-en-sus-primeros-seis-partidos-champions_348673_102.html','El Madrid de Mourinho ha recorrido 22 kilómetros más que el de Xabi Alonso en sus primeros seis partidos de Champions','2026-12-28T15:01:20');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/en-italia-interpretan-mensaje-endrick-su-mujer-como-guino-milan-antes-mercado-enero_348672_102.html','En Italia interpretan el mensaje de Endrick a su mujer como un guiño al Milán antes del mercado de enero','2026-12-28T15:01:20');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','Diomande, el jugador más revalorizado del mundo','2026-12-28T15:01:20');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/las-mejores-paradas-de-courtois-esta-temporada-28-12-2026','Las mejores paradas de Courtois esta temporada','2026-12-28T15:05:44');
 COMMIT;
