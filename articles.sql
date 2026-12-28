@@ -679,7 +679,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',8,137356,10621);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
-INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',3,35683,409);
+INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',5,74114,3447);
+INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',1,11738,429);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -794,10 +795,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',8,16,63274,53563,2218,0.2427914);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',9,18,75534,55970,2643,0.2578994);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',3,6,4064,13974,229,0.0586044);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',5,10,30352,89366,12569,0.4862092);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',3,12,25283,10077,1577,3.05793000000000037e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',6,12,31010,112468,15182,0.604817);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',4,16,34180,12914,2006,3.92920000000000074e-03);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20716,6 +20717,13 @@ INSERT INTO "articles" VALUES(2186,'2026-12-28T04:59:18','actus','رودريغو
 INSERT INTO "articles" VALUES(2187,'2026-12-28T05:00:00','actus','مبابي ينشر أول صورة رومانسية مع صديقته','لقطة من عطلة المالديف حصدت ملايين الإعجابات خلال ساعات قليلة.','شارك كيليان مبابي مساء أمس، وللمرة الأولى، صورة رومانسية تجمعه بصديقته الممثلة الإسبانية إستير إكسبوسيتو، بحسب «إتش إل إن» البلجيكية.
 
 ويقضي الثنائي عطلته حاليًا في جزر المالديف، ولم تحتج الصورة سوى ساعات قليلة لتتجاوز أربعة ملايين إعجاب.','','','HLN','be','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-vriendin~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met vriendin','info','["mbappe"]','','','','مبابي يشارك لأول مرة صورة رومانسية مع صديقته إستير إكسبوسيتو','[]','{"fr": "Mbappé publie sa première photo en amoureux avec sa compagne", "en": "Mbappé shares his first romantic photo with his girlfriend", "resume_fr": "Kylian Mbappé a partagé hier soir, pour la première fois, une photo en amoureux avec l''actrice espagnole Ester Expósito. Le couple est en vacances aux Maldives, et l''image a dépassé quatre millions de « j''aime » en quelques heures.", "resume_en": "Kylian Mbappé shared a romantic photo with Spanish actress Ester Expósito for the first time last night. The couple are on holiday in the Maldives, and the picture passed four million likes within a few hours."}','https://images.hln.be/NmI3NTllYzA0NTgwMzgxZjczZDAvZGlvLzI4MTY2NzE5OS9maXQtd2lkdGgvNDAw/de-franse-topvoetballer-kylian-mbappe-heeft-gisteravond-voor-de-eerste-keer-een-foto-gedeeld-op-sociale-media-waarop-hij-te-zien-is-terwijl-hij-zijn-vriendin-ester-exposito-kust','[]');
+INSERT INTO "articles" VALUES(2188,'2026-12-28T06:26:34','actus','40 ألف دولار لحضور مران الملكي في مزاد خيري بدبي','قميص موقّع وقطع من عشب البرنابيو ونجوم من أجيال مختلفة، في أول عشاء خيري تقيمه مؤسسة ريال مدريد في دبي.','أقامت مؤسسة ريال مدريد أول عشاء خيري لها في دبي، واحتضنه نادي الإمارات للغولف بحضور لاعبين من الفريق الأول وأساطير من النادي، بحسب «آس».
+
+وشارك في الأمسية، التي نظمتها «KAMCORP»، تشواميني وروديغر وكوناتي وإبراهيم دياز، إلى جانب مارسيلو وكارفاخال وبيل وكاسيميرو ولوكاس فاسكيز وسيدورف، كما حضر بول بوغبا دعمًا للمؤسسة.
+
+وبعد رسالة من فلورنتينو بيريز، انطلق مزاد على مقتنيات وتجارب حصرية مرتبطة بالنادي. وبلغت المزايدة على تذكرتين لحضور مران للفريق الأول 40 ألف دولار، ووصل قميص الموسم الحالي الموقّع من اللاعبين إلى 30 ألفًا، فيما بلغت خمس قطع من عشب البرنابيو 10 آلاف دولار.
+
+وتذهب العائدات لضمان استمرار المدارس الاجتماعية الرياضية وبرامج المؤسسة، الممتدة في أكثر من 100 دولة. وتنشط المؤسسة في الإمارات منذ أكثر من عقد، بمشاريع تعليمية كروية في أبوظبي ودبي.','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/primera/el-real-madrid-mas-solidario-f202612-n/','El Real Madrid más solidario','info','["tchouameni", "rudiger", "konate", "brahim", "florentino"]','','','','تذكرتان لحضور مران ريال مدريد تبلغان 40 ألف دولار في مزاد خيري بدبي','[{"valeur": "40 ألف $", "libelle": "لتذكرتين لحضور مران الفريق"}, {"valeur": "30 ألف $", "libelle": "لقميص موقّع من اللاعبين"}, {"valeur": "10 آلاف $", "libelle": "لخمس قطع من عشب البرنابيو"}]','{"fr": "Gala caritatif à Dubaï : 40 000 dollars pour assister à un entraînement du Real Madrid", "en": "Dubai charity gala: $40,000 bid to watch a Real Madrid training session", "source": "José Félix Díaz (AS)", "resume_fr": "La Fondation Real Madrid a organisé son premier dîner de gala caritatif à Dubaï, avec Tchouaméni, Rüdiger, Konaté, Brahim et des légendes du club. Aux enchères, deux places pour un entraînement ont atteint 40 000 dollars et un maillot signé 30 000. Les recettes iront aux écoles et programmes de la Fondation.", "resume_en": "The Real Madrid Foundation held its first charity gala dinner in Dubai, attended by Tchouaméni, Rüdiger, Konaté, Brahim and club legends. At auction, two tickets to a training session reached $40,000 and a signed shirt $30,000. Proceeds will support the Foundation''s schools and programmes."}','https://img.asmedia.epimg.net/resizer/v2/ZLK4UOOI5BDFDORSC27P5MVUYA.png?auth=8bd23a5f15636a1a4254b37b09ea4318051857cc6e2228de67b30134bed37d1b&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24298,6 +24306,7 @@ INSERT INTO "decisions" VALUES(3366,'2026-12-28T05:45:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3367,'2026-12-28T06:01:01','WEEK_MODE','https://defensacentral.com/actualidad/brahim-diaz-lider-en-asistencias-goles-esperados-pases-clave-champions-league_348650_102.html','Defensa Central','Brahim Díaz, líder en asistencias, goles esperados y pases clave de la Champions League','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de brahim','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3368,'2026-12-28T06:01:01','WEEK_MODE','https://defensacentral.com/actualidad/thibaut-courtois-13-mas-donnarumma-con-casi-3-intervenciones-por-cada-90-minutos_348648_102.html','Defensa Central','Thibaut Courtois para un 13% más que Donnarumma con casi 3 intervenciones por cada 90 minutos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de courtois','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3369,'2026-12-28T06:20:46','WEEK_MODE','https://www.footmercato.net/a5629642235970842015-le-president-lula-demonte-le-foot-bresilien','Foot Mercato','Le président Lula démonte le foot brésilien',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3370,'2026-12-28T06:31:12','WEEK_MODE','https://as.com/futbol/primera/el-real-madrid-mas-solidario-f202612-n/','AS','El Real Madrid más solidario','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · José Félix Díaz (fait)','garde',3,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26584,6 +26593,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b31ee3ad04507edc8c6c5f2','https://twitter.
 INSERT INTO "liens_x" VALUES('13037254','https://x.com/ElMadridistAlaa/status/2137414495068918265','2026-12-28T05:05:01.859Z');
 INSERT INTO "liens_x" VALUES('buffer:6b31f2e0cd21efd262e83cd6','https://twitter.com/ElMadridistAlaa/status/2137419747964645394','2026-12-28T05:25:55');
 INSERT INTO "liens_x" VALUES('13038186','https://x.com/ElMadridistAlaa/status/2137425819169653092','2026-12-28T05:50:01.730Z');
+INSERT INTO "liens_x" VALUES('buffer:6b320249463a1e3678bfbf57','https://twitter.com/ElMadridistAlaa/status/2137436294162587705','2026-12-28T06:31:40');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28032,6 +28042,7 @@ INSERT INTO "page_facebook" VALUES(2182,'2026-12-27T20:05:55','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2183,'2026-12-28T01:01:12','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2186,'2026-12-28T05:06:07','1443899325477551_122127420177544862');
 INSERT INTO "page_facebook" VALUES(2187,'2026-12-28T05:25:55','sans : hors du terrain');
+INSERT INTO "page_facebook" VALUES(2188,'2026-12-28T06:31:43','1443899325477551_122127434169544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63688,9 +63699,17 @@ INSERT INTO "posts" VALUES(2187,'📸 خارج الملعب | إتش إل إن �
 من عطلته في المالديف، ظهر نجم الملكي مع الممثلة الإسبانية إستير إكسبوسيتو، وفي ساعات قليلة تجاوزت الصورة أربعة ملايين إعجاب.
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T05:25:51','buffer:6b31f2e0cd21efd262e83cd6','2026-12-28T05:25:55');
+INSERT INTO "posts" VALUES(2188,'🏛️ الإدارة | خوسيه فيليكس دياث - آس | 40 ألف دولار لحضور مران ريال مدريد
+
+مزاد خيري في أول عشاء تقيمه مؤسسة النادي في دبي،
+بحضور تشواميني وروديغر وكوناتي وإبراهيم دياز.
+
+وحضر من أساطير النادي مارسيلو وكارفاخال وبيل وكاسيميرو ولوكاس فاسكيز وسيدورف، إضافة إلى بول بوغبا. ووصل قميص موقّع من اللاعبين إلى 30 ألف دولار، وخمس قطع من عشب البرنابيو إلى 10 آلاف.
+
+وتذهب العائدات لدعم المدارس الاجتماعية الرياضية وبرامج المؤسسة، التي تمتد في أكثر من 100 دولة.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-28T06:31:28','buffer:6b320249463a1e3678bfbf57','2026-12-28T06:31:40');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T06:20:56',0.11,1797246000,0.26,1797688800,0.0331143);
-INSERT INTO "quota_claude" VALUES('2026-12-14T06:31:09',0.11,1797246000,0.26,1797688800,0.0323163);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:40:54',0.19,1797246000,0.27,1797688800,0.0325243);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:01:23',0.36,1797246000,0.3,1797688800,0.0336543);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:02:41',0.36,1797246000,0.3,1797688800,2.26441800000000026e-01);
@@ -65540,6 +65559,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T05:45:44',0.28,1798441200,0.21,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:00:59',0.29,1798441200,0.21,1798898400,0.013838);
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:01:01',0.29,1798441200,0.21,1798898400,1.51528000000000009e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:20:46',0.31,1798441200,0.21,1798898400,0.011474);
+INSERT INTO "quota_claude" VALUES('2026-12-28T06:31:12',0.33,1798441200,0.21,1798898400,1.51079999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T06:31:28',0.33,1798441200,0.21,1798898400,1.18607800000000013e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-28T06:31:36',0.33,1798441200,0.22,1798898400,0.00087127);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71303,4 +71325,5 @@ INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-et-ester-exposito-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/brahim-diaz-lider-en-asistencias-goles-esperados-pases-clave-champions-league_348650_102.html','Brahim Díaz, líder en asistencias, goles esperados y pases clave de la Champions League','2026-12-28T06:01:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thibaut-courtois-13-mas-donnarumma-con-casi-3-intervenciones-por-cada-90-minutos_348648_102.html','Thibaut Courtois para un 13% más que Donnarumma con casi 3 intervenciones por cada 90 minutos','2026-12-28T06:01:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5629642235970842015-le-president-lula-demonte-le-foot-bresilien','Le président Lula démonte le foot brésilien','2026-12-28T06:20:46');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-real-madrid-mas-solidario-f202612-n/','El Real Madrid más solidario','2026-12-28T06:31:28');
 COMMIT;
