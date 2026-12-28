@@ -699,7 +699,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
-INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',8,147153,14106);
+INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',9,165200,14496);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',1,12046,677);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -815,7 +815,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',78,156,921474,348182,21287,1.69805739999999927e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',79,158,933734,353967,21677,1.72632739999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',34,68,414771,464187,111608,3.01444110000000042e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',28,112,244238,86454,15209,2.73488800000000059e-02);
@@ -24667,6 +24667,9 @@ INSERT INTO "decisions" VALUES(3469,'2026-12-28T17:06:00','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3470,'2026-12-28T17:10:45','WEEK_MODE','https://www.footmercato.net/a2350679751059493804-cristiano-ronaldo-envie-une-qualite-de-kylian-mbappe','Foot Mercato','Cristiano Ronaldo envie une qualité de Kylian Mbappé','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3471,'2026-12-28T17:15:47','WEEK_MODE','https://t.me/FabrizioRomanoTG/69828','Fabrizio Romano','🚨 🇹🇷 Arda Güler wins the Maradona Award at Globe Soccer Awards 2026 for the Best Goal of the Year.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3472,'2026-12-28T17:15:47','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/cristiano-ansioso-llegar-goles-grande-primer-balon-oro-primera-champions/1003744509355_0.html','El Español','Cristiano, "ansioso" por llegar a los 1.000 goles: "Será más grande que mi primer Balón de Oro o mi primera Champions"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3473,'2026-12-28T17:21:06','WEEK_MODE','https://as.com/futbol/videos/cristiano-diria-que-cualidad-le-robaria-a-mbappe-llegaria-asi-a-los-2000-goles-f202612-v/','AS','Cristiano diría que cualidad le ‘robaría’ a Mbappé: “Llegaría así a los 2.000 goles”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3474,'2026-12-28T17:21:06','WEEK_MODE','https://www.footmercato.net/a8996913663329639484-real-madrid-vinicius-jr-regale-sur-les-plages-du-bresil','Foot Mercato','Real Madrid : Vinícius Jr régale sur les plages du Brésil',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3475,'2026-12-28T17:21:06','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','ge.globo','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64734,7 +64737,6 @@ INSERT INTO "posts" VALUES(2229,'📰 خبر | فوت ميركاتو الفرن�
 
 #مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T17:10:57','regroupé','2026-12-28T17:10:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T17:20:52',0.12,1797282000,0.4,1797688800,0.0569993);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:21',0.17,1797282000,0.41,1797688800,0.0444348);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:42',0.17,1797282000,0.41,1797688800,0.0692373);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:05:44',0.19,1797282000,0.41,1797688800,4.18807999999999958e-02);
@@ -66685,6 +66687,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:06:00',0.02,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:10:45',0.02,1798495200,0.26,1798898400,2.61660000000000017e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:10:57',0.02,1798495200,0.26,1798898400,0.0660889);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:15:47',0.02,1798495200,0.26,1798898400,0.027388);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:21:06',0.02,1798495200,0.26,1798898400,0.02827);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72556,4 +72559,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/lamine-yamal-reina-en-dubai-f202
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2350679751059493804-cristiano-ronaldo-envie-une-qualite-de-kylian-mbappe','Cristiano Ronaldo envie une qualité de Kylian Mbappé','2026-12-28T17:10:57');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69828','🚨 🇹🇷 Arda Güler wins the Maradona Award at Globe Soccer Awards 2026 for the Best Goal of the Year.','2026-12-28T17:15:47');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/cristiano-ansioso-llegar-goles-grande-primer-balon-oro-primera-champions/1003744509355_0.html','Cristiano, "ansioso" por llegar a los 1.000 goles: "Será más grande que mi primer Balón de Oro o mi primera Champions"','2026-12-28T17:15:47');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/cristiano-diria-que-cualidad-le-robaria-a-mbappe-llegaria-asi-a-los-2000-goles-f202612-v/','Cristiano diría que cualidad le ‘robaría’ a Mbappé: “Llegaría así a los 2.000 goles”','2026-12-28T17:21:06');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8996913663329639484-real-madrid-vinicius-jr-regale-sur-les-plages-du-bresil','Real Madrid : Vinícius Jr régale sur les plages du Brésil','2026-12-28T17:21:06');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo','2026-12-28T17:21:06');
 COMMIT;
