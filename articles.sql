@@ -677,8 +677,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',3,46141,120);
 INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',6,66812,5229);
 INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
-INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',1,25303,5978);
-INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',1,11814,329);
+INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',3,64148,8385);
+INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',2,23490,842);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -793,10 +793,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',2,4,1316,27544,751,0.1178256);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',3,6,1974,41399,1026,1.76065399999999983e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',1,2,658,4930,47,0.0202598);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',3,6,1974,70455,9166,0.3736894);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',1,4,7448,4362,329,1.11178000000000014e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',4,8,16163,80594,11298,0.4369883);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',2,8,16314,7168,842,0.00201854);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20705,6 +20705,13 @@ INSERT INTO "articles" VALUES(2185,'2026-12-27T23:36:51','debats','«يملك أ
 ويقارنه بكريستيانو رونالدو، فيقول إنه يملك مثله الأهداف والطموح، لكن «تنقصه القيادة». ويرى أنه دخل غرفة الملابس بهدوء بعد تتويج الفريق بدوري الأبطال وانقسام الجماهير حول التعاقد معه، ولم يظهر حينها بأفضل مستوى، ما أصابه بنوبة قلق.
 
 ويتحدث الكاتب أيضًا عن دور والدته فايزة العماري المحوري في إدارة مسيرته، وعن هوس مشترك بدوري الأبطال يجمعه بمورينيو، كما يشيد بالتزامه الاجتماعي والسياسي. أما معركته المعلقة في نظره فهي كسب البرنابيو، ولا سبيل إلى إجماع الجماهير إلا بالتتويج الأوروبي.','Ulises Sánchez-Flor','أوليسيس سانشيز-فلور','Cadena SER','es','https://cadenaser.com/nacional/2026/12/27/el-gran-debe-de-mbappe-con-el-real-madrid-tiene-el-gol-de-cristiano-pero-le-falta-liderazgo-cadena-ser/','El gran ''debe'' de Mbappé con el Real Madrid: "Tiene el gol de Cristiano, pero le falta liderazgo"','resume','["mbappe", "mourinho"]','كادينا سير','','','مبابي يملك ما كان يملكه كريستيانو من أهداف، لكن تنقصه القيادة','[]','{"fr": "Mbappé a les buts de Cristiano, mais que lui manque-t-il encore ?", "en": "Mbappé has Cristiano''s goals, but what is he still missing?", "source": "Ulises Sánchez-Flor (Cadena SER)"}','https://cadenaser.com/resizer/v2/HULJ7RMCBBC2JFGUR4D5VTKWXU.jpg?auth=f7e762f6d9ac99ae0a2dfef18e829ace99b44624baa4bf1cc3d10ab88e7714ee&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2186,'2026-12-28T04:59:18','actus','رودريغو يقترب من العودة ويزيد متاعب فينيسيوس','فقد البرازيلي مكانه الأساسي لصالح ديوماندي، ومنافس ثالث يفضّل الرواق نفسه يستعد لدخول السباق.','يقترب رودريغو من العودة بعد إصابته الخطيرة في الركبة اليمنى، ليضيف منافسًا جديدًا لفينيسيوس على الجناح الأيسر، بحسب «ماركا». ويمر البرازيلي منذ أسابيع بالمرحلة الأخيرة من تعافيه من إصابة تعرض لها في 2 مارس أمام خيتافي، وحرمته من المونديال.
+
+ويدخل فينيسيوس عام 2027 وقد خسر مكانه في التشكيلة الأساسية، إذ تفوق عليه ديوماندي بوضوح في حسابات مورينيو، رغم رسائل الدعم التي يوجهها إليه المدرب.
+
+ولم يُخفِ رودريغو يومًا أنه يرتاح على اليسار أكثر من اليمين. وكان قد قال في مارس 2024: «صحيح أنني ألعب أفضل على اليسار». لكنه، على خلاف فينيسيوس وديوماندي بحسب الصحيفة، أثبت قدرته على التألق في الجهة اليمنى أيضًا.
+
+وسجل رودريغو، الذي انضم إلى الملكي صيف 2019 وتُوّج معه بدوري الأبطال مرتين، 33 هدفًا في 191 مباراة.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Rodrygo, otro ''problema'' para Vinicius','info','["rodrygo", "vinicius", "diomande", "mourinho"]','','','','رودريغو يقترب من العودة لينافس فينيسيوس وديوماندي على الجناح الأيسر','[{"valeur": "33", "libelle": "هدفًا لرودريغو مع ريال مدريد"}, {"valeur": "191", "libelle": "مباراة خاضها بقميص الملكي"}]','{"fr": "Rodrygo proche du retour, un nouveau souci pour Vinicius", "en": "Rodrygo nears return, adding to Vinicius''s problems", "resume_fr": "Rodrygo approche du retour après sa grave blessure au genou droit. Vinicius, qui a perdu sa place au profit de Diomande à gauche, pourrait avoir un concurrent de plus sur ce côté, que Rodrygo préfère aussi.", "resume_en": "Rodrygo is nearing his return from a serious right knee injury. Vinicius, who has lost his starting spot to Diomande on the left, could face another rival on that flank, which Rodrygo also prefers."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c1ec5d39e6.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24275,6 +24282,7 @@ INSERT INTO "decisions" VALUES(3358,'2026-12-27T23:45:46','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3359,'2026-12-28T01:00:57','WEEK_MODE','https://as.com/futbol/primera/vinicius-crecen-los-problemas-f202612-n/','AS','Vinicius, crecen los problemas','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3360,'2026-12-28T01:00:57','WEEK_MODE','https://as.com/futbol/primera/el-muro-antes-del-muro-f202612-n/','AS','El muro antes del muro','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'duo huijsen-konaté','21112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3361,'2026-12-28T02:40:47','WEEK_MODE','https://as.com/us/videos/vinicius-jr-aprovecha-al-maximo-las-vacaciones-y-le-es-visto-jugando-futbol-en-la-playa-f202612-v/','AS','Vinicius Jr. aprovecha al máximo las vacaciones y le es visto jugando futbol en la playa','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : déjà publié : les vacances de Vinicius à la plage, sans fait vraiment nouveau','garde',2,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3362,'2026-12-28T05:05:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Marca','Rodrygo, otro ''problema'' para Vinicius','info',1,1,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -24593,6 +24601,7 @@ INSERT INTO "faits" VALUES(236,2167,'2026-12-27T14:02:07','Ibrahima Konaté a re
 INSERT INTO "faits" VALUES(237,2172,'2026-12-27T17:02:00','Le 6 août 2026, le Real Madrid a officialisé la prolongation de Vinicius jusqu''en 2032 et le recrutement de Yan Diomande.');
 INSERT INTO "faits" VALUES(238,2179,'2026-12-27T20:01:49','En 2026-27, Mourinho utilise Arda Güler en faux ailier droit.');
 INSERT INTO "faits" VALUES(239,2181,'2026-12-27T20:01:49','Vinicius a marqué le dernier but de la victoire 3-1 du Real Madrid contre le Real Ávila en Coupe du Roi 2026-27, qualification pour les huitièmes.');
+INSERT INTO "faits" VALUES(240,2186,'2026-12-28T05:05:56','Rodrygo s''est gravement blessé au genou droit le 2 mars 2026 contre Getafe, ce qui l''a privé du Mondial.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -26554,6 +26563,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b3198b3463a1e367899b9fb','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3198c4da623337d2561782','https://twitter.com/ElMadridistAlaa/status/2137322990383603971','2026-12-27T23:01:26');
 INSERT INTO "liens_x" VALUES('buffer:6b319af4463a1e36789ab18d','https://twitter.com/ElMadridistAlaa/status/2137325343857918203','2026-12-27T23:10:47');
 INSERT INTO "liens_x" VALUES('buffer:6b319fadcd21efd262ca9778','https://twitter.com/ElMadridistAlaa/status/2137330412829524476','2026-12-27T23:30:55');
+INSERT INTO "liens_x" VALUES('buffer:6b31ee3ad04507edc8c6c5f2','https://twitter.com/ElMadridistAlaa/status/2137414754335412631','2026-12-28T05:06:03');
+INSERT INTO "liens_x" VALUES('13037254','https://x.com/ElMadridistAlaa/status/2137414495068918265','2026-12-28T05:05:01.859Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28000,6 +28011,7 @@ INSERT INTO "page_facebook" VALUES(2178,'2026-12-27T19:31:20','sans : hors du te
 INSERT INTO "page_facebook" VALUES(2180,'2026-12-27T20:02:03','1443899325477551_122127319185544862');
 INSERT INTO "page_facebook" VALUES(2182,'2026-12-27T20:05:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2183,'2026-12-28T01:01:12','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2186,'2026-12-28T05:06:07','1443899325477551_122127420177544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63644,9 +63656,14 @@ INSERT INTO "posts" VALUES(2185,'🗞️ مقال مترجم | أوليسيس س
 لكن أمامه معركة مهمة: البرنابيو. صافرات الجماهير من أكثر ما يؤثر فيه، وهو يدرك في رأي سانشيز-فلور أن كسب تأييدها الكامل يمر عبر التتويج بدوري الأبطال.
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-28T05:01:27',NULL,NULL);
+INSERT INTO "posts" VALUES(2186,'📰 خبر | ماركا | رودريغو يقترب من العودة.. ومتاعب فينيسيوس تزداد
+
+البرازيلي في المرحلة الأخيرة من تعافيه، وعينه على الرواق الأيسر الذي خسره فينيسيوس لصالح ديوماندي.
+
+لم يُخفِ رودريغو يومًا تفضيله اليسار، لكنه أثبت أيضًا أنه قادر على التألق في اليمين، خلافًا لمنافسَيه.
+
+#رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-28T05:05:56','buffer:6b31ee3ad04507edc8c6c5f2','2026-12-28T05:06:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T05:02:50',0.09,1797228000,0.22,1797688800,2.33273800000000031e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-14T05:02:51',0.11,1797228000,0.22,1797688800,0.0180002);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:31:09',0.21,1797228000,0.23,1797688800,0.0339443);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:50:47',0.33,1797228000,0.25,1797688800,0.0320923);
 INSERT INTO "quota_claude" VALUES('2026-12-14T06:01:41',0.02,1797246000,0.25,1797688800,0.0388423);
@@ -65489,6 +65506,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T02:40:47',0.04,1798441200,0.18,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T02:40:55',0.05,1798441200,0.18,1798898400,0.0983058);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:01:27',0.22,1798441200,0.2,1798898400,0.1584218);
 INSERT INTO "quota_claude" VALUES('2026-12-28T05:01:31',0.22,1798441200,0.2,1798898400,1.11178000000000014e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:05:40',0.23,1798441200,0.2,1798898400,5.82397999999999943e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:05:56',0.23,1798441200,0.2,1798898400,0.0632989);
+INSERT INTO "quota_claude" VALUES('2026-12-28T05:06:01',0.23,1798441200,0.2,1798898400,9.06759999999999944e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71248,4 +71268,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-gran-debe
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-muro-antes-del-muro-f202612-n/','El muro antes del muro','2026-12-28T01:00:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vinicius-crecen-los-problemas-f202612-n/','Vinicius, crecen los problemas','2026-12-28T01:01:12');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/vinicius-jr-aprovecha-al-maximo-las-vacaciones-y-le-es-visto-jugando-futbol-en-la-playa-f202612-v/','Vinicius Jr. aprovecha al máximo las vacaciones y le es visto jugando futbol en la playa','2026-12-28T02:40:55');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/rodrygo-problema-vinicius.html','Rodrygo, otro ''problema'' para Vinicius','2026-12-28T05:05:56');
 COMMIT;
