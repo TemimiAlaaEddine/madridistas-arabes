@@ -218,6 +218,19 @@ try:
             raise a.ErreurClaude("quota")
         a.appeler_claude = _panne
         _v = [i for _, i in a.tweets_du_fichier(a.choisir_visuels(_fichier, _d, _entete, celta))]
+        # une carte choisie reçoit la photo de son joueur : galerie, puis photo du club à son nom ; jamais une photo déjà prise ; sinon carte seule
+        import cartes_opta
+        _co = cartes_opta.cartes, cartes_opta.avec_photo
+        try:
+            cartes_opta.cartes = lambda *_: [("carte-but", "", "but", ("Kylian Mbappé", 10))]
+            cartes_opta.avec_photo = lambda d, nom, f, boite: _essais.append((f.name, boite)) or d / "photos" / f"{nom}.png"
+            for _oui, _prises, _attendu in (("13.jpg", set(), "13.jpg"), ("club-1.jpg", set(), "club-1.jpg"), ("13.jpg", {b"photos/13.jpg"}, None), ("rien", set(), None)):
+                _essais = []
+                a.appeler_claude = lambda p, *_, **__: "13, 36" if "Cherche" in p else "OUI | 10 | gauche 20 %, haut 5 %, droite 60 %, bas 95 %" if _oui in p else "NON"
+                _f = a.photo_dans_carte(_d / "graphiques/carte-but.png", _d, _entete, _prises)
+                assert _essais == ([(_attendu, [0.2, 0.05, 0.6, 0.95])] if _attendu else []) and _f.parent.name == ("photos" if _attendu else "graphiques"), (_oui, _f, _essais)
+        finally:
+            cartes_opta.cartes, cartes_opta.avec_photo = _co
         assert _v == [["matchs/x/photos/01.jpg"], ["matchs/x/graphiques/comparaison.png"], ["matchs/x/graphiques/xg.png"], [], []], _v
 finally:
     a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image = _vrais

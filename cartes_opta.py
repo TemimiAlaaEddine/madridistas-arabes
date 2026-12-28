@@ -7,15 +7,18 @@ Sources : whoscored.html (actions) et fotmob.json (xG et xGOT de chaque tir, mê
 """
 import json
 import math
+import tempfile
 from pathlib import Path
 
 import bascules
 import whoscored
 from commun import plat
-from graphiques import ADV, COUV_POLICES, DOUX, FOND, GRILLE, LIGNE, RM, e as echappe, legende
+from couvertures import capture
+from graphiques import ADV, COUV_POLICES, DOUX, FOND, GRILLE, LIGNE, RM, e as echappe, legende, titre_match
 from onze import JOUEURS_AR
 
-COTE = 1080
+COTE, AVEC_PHOTO = 1080, 1350  # hauteur : carte seule, carte avec la photo du joueur
+ZONE_PHOTO = 670, 660  # largeur (fondu compris) et hauteur de la photo, en haut à gauche
 OR, GRIS, ROUGE, VERT = "#e3b92f", "#6f84a6", "#e5383b", "#1fa67a"
 PASSES_BUT = range(3, 10)  # au-delà de 9 passes, le dessin s'emmêle (essai PSV, 12 passes) : sujet de vidéo
 TIRS_CADRES, BUTS_ENCAISSES = 5, 1  # carte du gardien : au moins, au plus
@@ -111,17 +114,37 @@ def createur(actions, equipe, xg):
 
 
 # ---------- dessin ----------
-def cadre(nombre, phrase, nom, sous, dessin, cles, corps=88):
-    """Page carrée : le chiffre et sa phrase d'un seul bloc, le dessin (960 px de large, 520 de haut) et ses clés."""
+def cadrage(taille, boite):
+    """(largeur, x, y) en pixels de la photo affichée : le joueur en grand, tête en haut, sans laisser de vide dans ZONE_PHOTO ; None si
+    le joueur en sort ou si la photo serait trop agrandie. boite : (gauche, haut, droite, bas) du joueur, en parts de la photo."""
+    (l, h), (g, t, d, b), (zl, zh) = taille, boite, ZONE_PHOTO
+    if not (0 <= g < d <= 1 and 0 <= t < b <= 1):
+        return None
+    k = max(zl / l, zh / h, min(780 / ((b - t) * h), 540 / ((d - g) * l)))
+    x = max(zl - k * l, min(0, 290 - k * l * (g + d) / 2))
+    y = max(zh - k * h, min(0, 60 - k * h * t))
+    if k > 2 or x + k * l * g < -60 or x + k * l * d > zl or y + k * h * t < 0:
+        return None
+    return round(k * l), round(x), round(y)
+
+
+def cadre(nombre, phrase, nom, sous, dessin, cles, corps=88, photo=None):
+    """Page carrée : le chiffre et sa phrase d'un seul bloc, le dessin (960 px de large, 520 de haut) et ses clés. Avec photo (adresse,
+    cadrage) : plus haute, le joueur à gauche du chiffre."""
+    haut, image = (AVEC_PHOTO, '<div class="photo" style="background:url({}) {}px {}px / {}px auto no-repeat"></div>'.format(photo[0], *photo[1][1:], photo[1][0])) if photo else (COTE, "")
+    bloc = (f'<div><div class="nom">{echappe(nom)}</div><div class="sous">{echappe(sous).replace(" · ", "<br>")}</div><div class="nombre">{nombre}</div><div class="phrase">{phrase}</div></div>' if photo else
+            f'<div class="nombre">{nombre}</div><div><div class="phrase">{phrase}</div><div class="nom">{echappe(nom)}</div><div class="sous">{echappe(sous)}</div></div>')
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">{COUV_POLICES}<style>
-body{{margin:0;width:{COTE}px;height:{COTE}px;overflow:hidden;position:relative;background:{FOND};color:#fff;font-family:Cairo,Tahoma,sans-serif}}
+body{{margin:0;width:{COTE}px;height:{haut}px;overflow:hidden;position:relative;background:{FOND};color:#fff;font-family:Cairo,Tahoma,sans-serif}}
 body>*{{position:absolute;right:56px;left:56px}} svg text{{font-family:Cairo,Tahoma,sans-serif;font-weight:700;text-anchor:middle}}
 .tete{{top:40px;height:290px;display:flex;align-items:center;gap:36px;font-weight:700}} .nombre{{font-size:390px;line-height:290px;color:{OR}}}
 .phrase{{font-size:{corps}px;line-height:1.25}} .nom{{font-size:60px;line-height:1.35;color:{OR}}} .sous{{font-size:32px;font-weight:400;color:{DOUX}}}
 .cles{{bottom:78px;font-size:30px}} .legende{{display:flex;gap:28px;white-space:nowrap}} .legende i{{display:inline-block;width:22px;height:22px;border-radius:50%;margin-left:10px;vertical-align:-2px}}
 .pied{{bottom:24px;display:flex;justify-content:space-between;font-size:26px;color:{DOUX}}} .pied b{{color:{RM};direction:ltr}}
-</style></head><body><div class="tete"><div class="nombre">{nombre}</div><div><div class="phrase">{phrase}</div><div class="nom">{echappe(nom)}</div><div class="sous">{echappe(sous)}</div></div></div>
-<svg style="top:370px;left:0;right:0;overflow:visible" width="{COTE}" height="520" direction="ltr">{dessin}</svg>
+.photo{{top:0;left:0;right:auto;width:{ZONE_PHOTO[0]}px;height:{ZONE_PHOTO[1]}px;-webkit-mask-image:linear-gradient(#000 72%,transparent),linear-gradient(90deg,#000 60%,transparent);-webkit-mask-composite:source-in}}
+.photo+.tete{{top:36px;height:auto;display:block}} .photo+.tete .nom{{font-size:76px;color:#fff}} .photo+.tete .nombre{{font-size:320px;line-height:240px;margin:22px 0 18px}} .photo+.tete .phrase{{font-size:54px}}
+</style></head><body>{image}<div class="tete">{bloc}</div>
+<svg style="top:{haut - 710}px;left:0;right:0;overflow:visible" width="{COTE}" height="520" direction="ltr">{dessin}</svg>
 <div class="cles">{cles}</div><div class="pied"><span>المصدر: أوبتا</span><b>@ElMadridistAlaa</b></div></body></html>"""
 
 
@@ -181,7 +204,7 @@ def place_libre(x, y, r, largeur, hauteur, boites, traits, h):
     return min(essais, key=gene)
 
 
-def carte_but(but, passes, recup, remise, nom, score):
+def carte_but(but, passes, recup, remise, nom, score, photo=None):
     """Page de la construction d'un but, ou None si sa dernière passe est trop courte pour se voir. nom : {playerId: nom affiché}."""
     fond, P, h = terrain([(a["x"], a["y"]) for a in (*passes, but, recup)] + [(p["endX"], p["endY"]) for p in passes], 9)
     points, depart = [P(a["x"], a["y"]) for a in (*passes, but)], P(recup["x"], recup["y"])
@@ -218,10 +241,10 @@ def carte_but(but, passes, recup, remise, nom, score):
     cles = legende(("التمريرة الأخيرة", OR), ("بناء الهجمة", GRIS), fin=(
         f'<span><svg width="32" height="32" style="vertical-align:-7px;margin-left:10px">{pastille(16, 16, 14)}</svg>{remise or "استعادة الكرة"}</span>'))
     return cadre(len(passes), "تمريرات ثم هدف", nom[but["playerId"]], f"{score} · الدقيقة {but['minute'] + 1}",
-                 f'<defs>{pointes}</defs><g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>', cles)
+                 f'<defs>{pointes}</defs><g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>', cles, photo=photo)
 
 
-def carte_gardien(tirs, xgot, nom, score):
+def carte_gardien(tirs, xgot, nom, score, photo=None):
     """Page des tirs cadrés dans le but, vus par le tireur : surface du rond = xGOT (difficulté de l'arrêt), le plus dur en or ; ronds égaux
     si le xGOT d'un tir manque. Même échelle pour tous les matchs."""
     note = lambda a: xgot.get(int(a["id"])) or 0
@@ -255,10 +278,10 @@ def carte_gardien(tirs, xgot, nom, score):
     buts = sum(typ(a) == "Goal" for a in tirs)
     n = len(tirs) - buts
     cles = legende(("تصدٍّ", RM), *([("هدف", ADV)] if buts else []), fin=f'<span style="color:{DOUX}">الرقم = الدقيقة</span>')
-    return cadre(n, "تصديات" if n <= 10 else "تصديًا", nom, score, "".join(dessin), cles + ("<b>كلما كبرت الدائرة، كان التصدي أصعب</b>" if complet else ""))
+    return cadre(n, "تصديات" if n <= 10 else "تصديًا", nom, score, "".join(dessin), cles + ("<b>كلما كبرت الدائرة، كان التصدي أصعب</b>" if complet else ""), photo=photo)
 
 
-def carte_createur(passes, createur_, nom, score):
+def carte_createur(passes, createur_, nom, score, photo=None):
     """Page des passes suivies d'un tir : largeur de la flèche = xG de l'occasion, la plus grande en or et seule nommée."""
     fond, P, h = terrain([(a["x"], a["y"]) for p in passes for a in p[:2]] + [(p["endX"], p["endY"]) for p, _, _ in passes], 12)
     dessin = []
@@ -279,12 +302,13 @@ def carte_createur(passes, createur_, nom, score):
             sous = b[1] < a[1] and a[1] + 90 < h or a[1] < 80  # le nom du côté opposé à la passe
             dessin.append(texte(min(max(a[0], 70 + demi), 1010 - demi), a[1] + l * 0.3 + 58 if sous else a[1] - 30, 42, contenu))
     return cadre(len(passes), "تمريرات صنعت الخطر", nom[createur_], score, f'<g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin)}</g>',
-                 '<b style="font-size:34px">كلما كان السهم أعرض، كانت الفرصة أخطر</b>', corps=72)
+                 '<b style="font-size:34px">كلما كان السهم أعرض، كانت الفرصة أخطر</b>', corps=72, photo=photo)
 
 
 # ---------- les cartes d'un match ----------
-def cartes(dossier, score):
-    """[(nom du fichier, page HTML, ce qu'elle montre)] des cartes que ce match mérite ; [] sans actions WhoScored."""
+def cartes(dossier, score, photo=None):
+    """[(nom du fichier, page HTML, ce qu'elle montre, (nom, numéro) du joueur)] des cartes que ce match mérite ; [] sans actions WhoScored.
+    photo : voir cadre."""
     page = Path(dossier) / "whoscored.html"
     if not page.exists():
         return []
@@ -292,18 +316,34 @@ def cartes(dossier, score):
     actions = bascules.preparer(d)[0]
     reel = next(d[c] for c in ("home", "away") if d[c]["name"] == "Real Madrid")
     equipe, nom = reel["teamId"], {p["playerId"]: nom_arabe(p["name"]) for p in reel["players"]}
+    maillot = {p["playerId"]: (p["name"], p["shirtNo"]) for p in reel["players"]}
     fm = Path(dossier) / "fotmob.json"
     tirs = (json.loads(fm.read_text(encoding="utf-8"))["content"].get("shotmap") or {}).get("shots") or [] if fm.exists() else []
     par_tir = lambda cle: {int(t["id"]): t.get(cle) for t in tirs}
     faites = []
     for but, passes in buts_construits(actions, equipe):
-        if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score):
-            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({but['minute'] + 1}e) : {len(passes)} passes, départ de l'action, dernière passe, tir"))
+        if html := carte_but(but, passes, *debut(actions, passes[0]), nom, score, photo):
+            faites.append(("carte-but", html, f"construction du but de {nom[but['playerId']]} ({but['minute'] + 1}e) : {len(passes)} passes, départ de l'action, dernière passe, tir",
+                           maillot[but["playerId"]]))
             break
     if gardien := arrets(actions, equipe):
-        faites.append(("carte-gardien", carte_gardien(gardien[1], par_tir("expectedGoalsOnTarget"), nom[gardien[0]], score),
-                       f"arrêts de {nom[gardien[0]]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)"))
+        faites.append(("carte-gardien", carte_gardien(gardien[1], par_tir("expectedGoalsOnTarget"), nom[gardien[0]], score, photo),
+                       f"arrêts de {nom[gardien[0]]} : place et minute de chaque tir cadré, taille = difficulté de l'arrêt (xGOT)", maillot[gardien[0]]))
     if meilleur := createur(actions, equipe, par_tir("expectedGoals")):
-        faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score),
-                       f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion"))
+        faites.append(("carte-createur", carte_createur(meilleur[1], meilleur[0], nom, score, photo),
+                       f"passes de {nom[meilleur[0]]} suivies d'un tir, dans le jeu : largeur = xG de l'occasion", maillot[meilleur[0]]))
     return faites
+
+
+def avec_photo(dossier, nom, photo, boite):
+    """La carte `nom` refaite avec cette photo du joueur, dans <dossier>/photos/ (hors des graphiques proposés), ou None si le cadrage ne convient pas."""
+    from PIL import Image
+    with Image.open(photo) as im:
+        place = cadrage(im.size, boite)
+    if not place:
+        return None
+    score = titre_match(json.loads((Path(dossier) / "sofascore.json").read_text(encoding="utf-8"))["event"])
+    html = next(c[1] for c in cartes(dossier, score, (Path(photo).resolve().as_uri(), place)) if c[0] == nom)
+    png = Path(dossier).resolve() / "photos" / f"{nom}.png"
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        return png if capture(html, png, COTE, AVEC_PHOTO, Path(tmp)) else None

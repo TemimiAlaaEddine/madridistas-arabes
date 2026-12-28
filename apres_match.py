@@ -25,7 +25,7 @@ from pathlib import Path
 
 import fanatique
 import galerie
-from commun import PAR_PROMPT, ErreurClaude, appeler_claude, appeler_json, detail
+from commun import PAR_PROMPT, ErreurClaude, appeler_claude, appeler_json, detail, plat
 from calendrier import fin_match, lire_matchs
 from threads import CONFIG, LIMITE_LONG, REGLES, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
 
@@ -123,6 +123,17 @@ Réponds par une ligne : OUI ou NON | numéro ou nom lu."""
 VERIFIER_PRESSE = """Lis l'image {fichier}. Sa légende : « {legende} ». Convient-elle : une vraie photo de ce match, nette, qui montre au premier plan un
 joueur en tenue du Real Madrid et s'accorde avec la légende (scène, nombre de personnes), sans montage, filigrane, logo ni texte incrusté ?
 Tu ne reconnais pas la personne : fie-toi à la légende. Réponds par une ligne : OUI ou NON | ce qu'on voit."""
+
+PHOTO_DE_CARTE = """Ouvre avec Read ces photos du match du Real Madrid : {planches}.
+Les planches réunissent des photos numérotées. Cherche {nom}, numéro {numero} : reconnais-le seulement au numéro ou au nom de son maillot, jamais
+à son visage ; un numéro peu lisible n'empêche pas de proposer la photo, elle sera relue en grand. Elle illustrera {sujet} : de préférence
+{moment}. Il y est seul ou nettement devant les autres, en grand, de face ou de profil, rien ne le cache.
+Propose jusqu'à 3 photos, la meilleure d'abord : leurs numéros sur une ligne, séparés par des virgules, sans autre texte ; RIEN s'il n'y en a pas."""
+MOMENTS = {"carte-but": "il tire ou fête le but", "carte-gardien": "il arrête un tir ou garde son but", "carte-createur": "il passe le ballon ou le conduit"}
+SITUER_JOUEUR = """Lis l'image {fichier}. Vois-tu nettement un joueur du Real Madrid (pas un adversaire) dont le maillot ou le short
+porte le numéro {numero} ou le nom {nom}, en grand, sans personne devant lui ? Juge seulement au numéro ou au nom
+imprimé, jamais au visage. NON aussi si son visage est caché : joueur de dos, tête tournée, mains devant. Réponds par une seule ligne : NON, ou OUI | numéro ou nom lu | gauche, haut, droite, bas du joueur entier (tête, bras et
+jambes compris), en pourcentage de la largeur et de la hauteur de l'image."""
 
 
 RELECTURE = """Tu es correcteur d'arabe dans un quotidien sportif. Relis le texte ci-dessous mot à mot et relève seulement les fautes
@@ -336,6 +347,15 @@ def legendes_de_presse(m):
     return galerie.photos_de_presse([a[-1] for a in articles])
 
 
+def photos_du_club(photos):
+    """{photo: [joueurs que le club y nomme]}, lu dans la sortie de match.partie_photos."""
+    club = {}  # une photo peut nommer plusieurs joueurs
+    for nom, chemins in re.findall(r"^   (.+?) : (matchs/.+)$", photos, re.M):
+        for chemin in chemins.strip().split(", "):
+            club.setdefault(chemin, []).append(nom)
+    return club
+
+
 def proposer_visuels(tweets, match, dossier, photos, legendes):
     """{numéro du tweet: [(fichier, adresse à télécharger ou None, consigne de vérification ou None)]}, le meilleur d'abord. Un seul appel
     compare toutes les sources pour tous les tweets : prises l'une après l'autre, la première qui convenait gagnait (essai Deportivo)."""
@@ -343,10 +363,7 @@ def proposer_visuels(tweets, match, dossier, photos, legendes):
     planches = sorted(dossier.glob("photos/planche-[0-9]*.jpg"))
     liste = re.search(r"numéros du Real : (.+)", photos)
     numeros = dict(re.findall(r"([^,]+?) (\d+)(?:, |$)", liste[1].strip())) if liste else {}
-    club = {}  # une photo peut nommer plusieurs joueurs
-    for nom, chemins in re.findall(r"^   (.+?) : (matchs/.+)$", photos, re.M):
-        for chemin in chemins.strip().split(", "):
-            club.setdefault(chemin, []).append(nom)
+    club = photos_du_club(photos)
     reponse = appeler_claude(CHOISIR_VISUELS.format(
         match=match, graphiques=", ".join(f"G{n} = {g.resolve().as_posix()}" for n, g in enumerate(graphiques, 1)) or "aucun",
         club=" ; ".join(f"C{n} = {' et '.join(noms)}" for n, noms in enumerate(club.values(), 1)) or "aucune",
@@ -400,11 +417,39 @@ def choisir_visuels(texte, dossier, photos, m):
                 continue
             if bon:
                 prises.add(f.read_bytes())
+                if f.name.startswith("carte-"):
+                    try:
+                        f = photo_dans_carte(f, dossier, photos, prises)
+                    except Exception as err:  # la carte seule convient toujours
+                        print(f"! {f.name} sans photo ({err!r})")
                 tweet += f"\n\n[{'photo' if f.suffix == '.jpg' else 'graphique'}: {f.relative_to(BASE).as_posix()}]"
                 print(f"  visuel du tweet {n} : {f.name}")
                 break
         texte = texte.replace(bloc, tweet, 1)
     return texte
+
+
+def photo_dans_carte(carte, dossier, photos, prises):
+    """La carte refaite avec une photo de son joueur (essai du 27 déc. : deux images dans un tweet rendent la carte illisible), ou la carte telle
+    quelle. La photo prise est ajoutée à `prises`."""
+    planches = sorted(dossier.glob("photos/planche-[0-9]*.jpg"))
+    if not planches:
+        return carte
+    import cartes_opta  # ici : inutile aux tweets joueurs
+    quoi, (nom, numero) = next(c[2:] for c in cartes_opta.cartes(dossier, "") if c[0] == carte.stem)
+    modele = CONFIG.get("modele_redaction", "sonnet")
+    reponse = appeler_claude(PHOTO_DE_CARTE.format(planches=", ".join(p.resolve().as_posix() for p in planches), nom=nom, numero=numero,
+                                                   sujet=quoi, moment=MOMENTS[carte.stem]), modele, "low", outils="Read")
+    galerie_ = [dossier / "photos" / f"{int(n):02d}.jpg" for n in re.findall(r"\d+", reponse)[:3]]
+    for f in galerie_ + [BASE / c for c, noms in photos_du_club(photos).items() if plat(nom) in map(plat, noms)]:  # le gardien est rare dans la galerie
+        if not f.exists() or f.read_bytes() in prises:
+            continue
+        vu = appeler_claude(SITUER_JOUEUR.format(fichier=f.resolve().as_posix(), numero=numero, nom=nom), modele, "low", outils="Read")
+        boite = [float(x) / 100 for x in re.findall(r"\d+(?:\.\d+)?", vu.rpartition("|")[2])]
+        if vu.strip().upper().startswith("OUI") and len(boite) == 4 and (faite := cartes_opta.avec_photo(dossier, carte.stem, f, boite)):
+            prises.add(f.read_bytes())
+            return faite
+    return carte
 
 
 def alerte_chiffres(texte, ref):

@@ -70,6 +70,15 @@ corner = [assists[1] | {"qualifiers": [{"type": {"displayName": "CornerTaken"}}]
 assert not c.createur(assists[:1] + corner + assists[2:] + tirs, REAL, xg), "corner écarté"
 assert not c.createur(assists + tirs, REAL, {}), "sans xG"
 
+# photo du joueur dans la carte
+assert "photo\"" not in html and "height:1080px" in html
+html = c.carte_createur(faites, joueur, NOMS, "", ("file:///p.jpg", (1200, -100, -20)))
+assert "url(file:///p.jpg) -100px -20px / 1200px auto" in html and "height:1350px" in html
+l, x, y = c.cadrage((1200, 800), (0.4, 0.1, 0.6, 0.9))
+assert l > 1200 and x <= 0 and y <= 0 and x + l >= 670 and y + l * 2 / 3 >= 660 and 200 < x + l * 0.5 < 380, "joueur à gauche, aucun vide"
+assert c.cadrage((1200, 800), (0.45, 0.4, 0.5, 0.6)) is None, "joueur trop petit : photo floue"
+assert c.cadrage((1200, 800), (0, 0.1, 1, 0.9)) is None and c.cadrage((1200, 800), (40, 10, 60, 90)) is None
+
 assert c.nom_arabe("Andrii Lunin") == c.nom_arabe("Andriy Lunin") == "لونين" and c.nom_arabe("Joueur Inconnu") == "Joueur Inconnu"
 assert c.cartes("matchs/inexistant", "") == []
 print("OK cartes Opta")

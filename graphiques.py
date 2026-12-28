@@ -203,13 +203,18 @@ def momentum(fm, noms):
     return legende((f"{noms[0]} (أعلى)", RM), (f"{noms[1]} (أسفل)", ADV)) + svg
 
 
+def titre_match(evt):
+    """« ديبورتيفو 0-3 ريال مدريد » d'un match Sofascore."""
+    return f"{ar(evt['homeTeam'])} {evt['homeScore'].get('current', '')}-{evt['awayScore'].get('current', '')} {ar(evt['awayTeam'])}"
+
+
 def generer(dossier):
     """Fait les PNG dans <dossier>/graphiques/ ; retourne [(fichier, ce qu'il montre)]."""
     d = json.loads((Path(dossier) / "sofascore.json").read_text(encoding="utf-8"))
     evt, rm_dom = d["event"], d["event"]["homeTeam"]["id"] == REAL
     adv = ar(evt["awayTeam"] if rm_dom else evt["homeTeam"])
     noms = ("ريال مدريد", adv)
-    score = f"{ar(evt['homeTeam'])} {evt['homeScore'].get('current', '')}-{evt['awayScore'].get('current', '')} {ar(evt['awayTeam'])}"
+    score = titre_match(evt)
     sortie = Path(dossier).resolve() / "graphiques"
     sortie.mkdir(exist_ok=True)
     items = {i["key"]: i for g in next(p for p in d["statistics"]["statistics"] if p["period"] == "ALL")["groups"] for i in g["statisticsItems"]}
@@ -238,7 +243,7 @@ def generer(dossier):
             faits.append((f"{nom}.png", quoi))
     import cartes_opta  # ici : il reprend les couleurs et la légende de ce module
     try:
-        for nom, html, quoi in cartes_opta.cartes(dossier, score):
+        for nom, html, quoi, _ in cartes_opta.cartes(dossier, score):
             if capture(html, sortie / f"{nom}.png", cartes_opta.COTE, cartes_opta.COTE, sortie):
                 faits.append((f"{nom}.png", quoi))
     except Exception as err:  # une carte ratée ne fait pas perdre les graphiques déjà faits
