@@ -681,7 +681,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T05','sonnet',8,137356,10621);
 INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',7,113558,6167);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
-INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',2,21246,683);
+INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',3,36075,889);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -796,7 +796,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',11,22,100054,61110,3222,0.2867094);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',12,24,112314,63677,3428,0.3002674);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',4,8,6812,17528,636,0.0771692);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',7,14,45199,122999,17599,0.6725339);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',5,20,43118,15792,2782,0.00498258);
@@ -24321,6 +24321,7 @@ INSERT INTO "decisions" VALUES(3371,'2026-12-28T06:55:42','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3372,'2026-12-28T07:01:06','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-es-9-mejor-se-asocia-toda-europa-873-pases-completados-en-champions_348655_102.html','Defensa Central','Mbappé es el ''9'' que mejor se asocia de toda Europa: 87,3% de pases completados en la Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de mbappé','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3373,'2026-12-28T07:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/jude-bellingham-regatea-con-exito-706-veces-es-numero-1-grandes-ligas_348652_102.html','Defensa Central','Jude Bellingham regatea con éxito el 70,6% de las veces, es el número 1 de las grandes ligas','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de bellingham','12112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3374,'2026-12-28T07:01:06','WEEK_MODE','https://defensacentral.com/baloncesto/xavi-pascual-viejo-conocido-real-madrid-en-ultimo-examen-ano_348654_102.html','Defensa Central','Xavi Pascual, un viejo conocido del Real Madrid en el último examen del año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3375,'2026-12-28T07:05:43','WEEK_MODE','https://www.mundodeportivo.com/vaya-mundo/20261228/1004267351/mbappe-publica-album-mas-intimo-ester-exposito-viaje-maldivas-galeria-dct.html','Mundo Deportivo','Mbappé publica su álbum más íntimo con Ester Expósito en su viaje a Maldivas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63737,8 +63738,6 @@ INSERT INTO "posts" VALUES(2189,'🔄 ميركاتو | آس | إعارة تيا�
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T06:55:59','buffer:6b320807da623337d27e738f','2026-12-28T06:56:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T07:01:23',0.36,1797246000,0.3,1797688800,0.0336543);
-INSERT INTO "quota_claude" VALUES('2026-12-14T07:02:41',0.36,1797246000,0.3,1797688800,2.26441800000000026e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:05:47',0.39,1797246000,0.3,1797688800,3.2630299999999994e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:20:56',0.5,1797246000,0.31,1797688800,0.0373063);
 INSERT INTO "quota_claude" VALUES('2026-12-14T07:40:55',0.69,1797246000,0.34,1797688800,0.0364583);
@@ -65593,6 +65592,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T06:55:59',0.38,1798441200,0.22,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T06:56:05',0.38,1798441200,0.22,1798898400,0.00105338);
 INSERT INTO "quota_claude" VALUES('2026-12-28T07:01:02',0.0,1798459200,0.22,1798898400,0.01471);
 INSERT INTO "quota_claude" VALUES('2026-12-28T07:01:06',0.0,1798459200,0.22,1798898400,0.0185648);
+INSERT INTO "quota_claude" VALUES('2026-12-28T07:05:43',0.01,1798459200,0.22,1798898400,1.35579999999999988e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71361,4 +71361,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/operacion-abierta-con-th
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-es-9-mejor-se-asocia-toda-europa-873-pases-completados-en-champions_348655_102.html','Mbappé es el ''9'' que mejor se asocia de toda Europa: 87,3% de pases completados en la Champions','2026-12-28T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/jude-bellingham-regatea-con-exito-706-veces-es-numero-1-grandes-ligas_348652_102.html','Jude Bellingham regatea con éxito el 70,6% de las veces, es el número 1 de las grandes ligas','2026-12-28T07:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/xavi-pascual-viejo-conocido-real-madrid-en-ultimo-examen-ano_348654_102.html','Xavi Pascual, un viejo conocido del Real Madrid en el último examen del año','2026-12-28T07:01:06');
+INSERT INTO "vus" VALUES('https://www.mundodeportivo.com/vaya-mundo/20261228/1004267351/mbappe-publica-album-mas-intimo-ester-exposito-viaje-maldivas-galeria-dct.html','Mbappé publica su álbum más íntimo con Ester Expósito en su viaje a Maldivas','2026-12-28T07:05:43');
 COMMIT;
