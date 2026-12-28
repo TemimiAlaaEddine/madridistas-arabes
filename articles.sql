@@ -686,7 +686,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
-INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',3,45885,3007);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',5,66937,3155);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',2,23910,1520);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -802,11 +802,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',26,52,283954,109226,7265,0.5380534);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',27,54,296214,112780,7404,0.5548894);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',9,18,20552,37839,1037,0.1638172);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',15,30,158711,213766,48065,1.35164510000000026e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',12,48,104296,37524,6524,1.18145600000000017e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',43,86,83356,147136,730,6.04351600000000099e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',44,88,85325,150401,739,6.17702500000000154e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24425,6 +24425,7 @@ INSERT INTO "decisions" VALUES(3395,'2026-12-28T09:36:04','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3396,'2026-12-28T09:36:04','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','El Español','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3397,'2026-12-28T09:55:39','WEEK_MODE','https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Marca','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Matteo Moretto (intérêt)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3398,'2026-12-28T10:01:00','WEEK_MODE','https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Defensa Central','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','info',2,1,3,1,1,2,'PUBLISH','information (importance 2, intérêt 3) · Fabrizio Romano (fait)','garde',6,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3399,'2026-12-28T10:05:44','WEEK_MODE','https://www.elmundo.es/loc/famosos/2026/12/28/6b322d82e4d4d896268b4576.html','El Mundo','Kylian Mbappé y Ester Expósito comparten su primer posado juntos: desde Maldivas en un lujoso resort',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64032,7 +64033,6 @@ INSERT INTO "posts" VALUES(2202,'🔄 ميركاتو | فابريتسيو روم
 
 #فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-28T10:01:18','buffer:6b323381292e10551fce2118','2026-12-28T10:01:40');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T10:05:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:11:01',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:16:09',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:20:46',1.0,1797246000,0.38,1797688800,0.0);
@@ -65934,6 +65934,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:18',0.21,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:24',0.22,1798459200,0.25,1798898400,1.05818000000000014e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:29',0.22,1798459200,0.25,1798898400,1.06092999999999985e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:01:41',0.22,1798459200,0.25,1798898400,0.0133509);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:05:44',0.22,1798459200,0.25,1798898400,0.016836);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:05:46',0.22,1798459200,0.25,1798898400,0.0133509);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71728,4 +71730,5 @@ INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/thibaut-courtois-wordt-uith
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde','2026-12-28T09:36:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','2026-12-28T09:55:52');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','2026-12-28T10:01:18');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/loc/famosos/2026/12/28/6b322d82e4d4d896268b4576.html','Kylian Mbappé y Ester Expósito comparten su primer posado juntos: desde Maldivas en un lujoso resort','2026-12-28T10:05:44');
 COMMIT;
