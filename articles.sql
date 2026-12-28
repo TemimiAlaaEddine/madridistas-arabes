@@ -699,7 +699,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
-INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',12,227149,16969);
+INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',14,272950,19410);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',2,23654,1281);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -815,9 +815,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',81,162,958254,365049,22033,1.77667539999999912e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',82,164,970514,370748,22413,1.80450139999999903e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',35,70,428960,476339,113725,3.08564200000000043e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',36,72,443149,489988,115786,3.1622709);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',29,116,253070,89226,15813,2.82940000000000066e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',47,94,88610,163761,766,0.671753);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20989,6 +20989,15 @@ INSERT INTO "articles" VALUES(2230,'2026-12-28T17:22:55','actus','مبابي أ�
 وأبدى مبابي سعادته بالحضور والفوز بالجائزة، وهنأ بقية المرشحين، معتبرًا وجوده ضمن هذه القائمة أمرًا لا يصدق. ووجّه شكره إلى ناديه قائلًا: «شكرًا لريال مدريد، أفضل نادٍ في العالم».
 
 كما شكر زملاءه في منتخب فرنسا، ولم يغفل منافسيه الذين قال إنهم يدفعونه إلى أن يكون أفضل.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a1431822645858025351-kylian-mbappe-elu-meilleur-attaquant-de-lannee-aux-globe-soccer-awards','Kylian Mbappé élu meilleur attaquant de l’année aux Globe Soccer Awards','info','["mbappe", "vinicius"]','','','','مبابي يتوّج بجائزة أفضل مهاجم في العام ضمن حفل غلوب سوكر','[]','{"fr": "Mbappé élu meilleur attaquant de l''année aux Globe Soccer Awards", "en": "Mbappé named best forward of the year at the Globe Soccer Awards", "source": "Foot Mercato", "resume_fr": "Kylian Mbappé a été élu meilleur attaquant de l''année aux Globe Soccer Awards, à Dubaï. Il a devancé notamment Kane, Haaland, Raphinha, Lamine Yamal et Vinícius. Le Français a remercié le Real Madrid, « le meilleur club du monde », ses coéquipiers en équipe de France et ses rivaux.", "resume_en": "Kylian Mbappé was named best forward of the year at the Globe Soccer Awards in Dubai, ahead of rivals including Kane, Haaland, Raphinha, Lamine Yamal and Vinícius. He thanked Real Madrid, “the best club in the world”, his France teammates and his rivals."}','https://assets-fr.imgfoot.com/media/cache/1200x675/frankreich-2526.jpg','[]');
+INSERT INTO "articles" VALUES(2231,'2026-12-28T17:27:24','actus','مبابي: رونالدو شرح لي ماذا يعني ريال مدريد','على منصة واحدة في دبي، كشف الفرنسي ما سمعه من قدوته حين انتقل إلى الملكي. ورونالدو يعترف بأنه لم يعد اللاعب المفضل لأحد أبنائه.','كشف كيليان مبابي أن كريستيانو رونالدو شرح له معنى اللعب لريال مدريد حين انتقل إلى الملكي، وفق ما نقلت «كادينا سير» من حفل «غلوب سوكر» في دبي يوم الاثنين.
+
+وقال مهاجم ريال مدريد إن حديث البرتغالي تناول النادي والمدينة والضغط الذي يرافق ارتداء القميص الأبيض.
+
+وظهر النجمان معًا للمرة الأولى في حدث من هذا النوع. وحين عرض المنظمون صورة لمبابي في سن المراهقة، أكد الفرنسي أن رونالدو كان قدوته.
+
+أما رونالدو، لاعب النصر، فقال إن أحد أبنائه يعشق مبابي ويعدّه لاعبه المفضل بدلًا من والده. وأشاد بنضج خليفته في هجوم الملكي وغزارته التهديفية وسرعته، ورأى أنه سيفوز بالكرة الذهبية قريبًا.
+
+وتحدث البرتغالي أيضًا عن الجيل الجديد، وذكر منه أردا غولر ولامين، مشيرًا إلى أن جيله سيعتزل قريبًا ليصبح هؤلاء الأكبر في اللعبة.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/28/cristiano-ronaldo-junto-a-kylian-mbappe-si-ahora-tuviera-su-velocidad-jugaria-10-anos-mas-facilmente-y-marcaria-2000-goles-cadena-ser/','Cristiano Ronaldo, junto a Kylian Mbappé: "Si ahora tuviera su velocidad, jugaría 10 años más fácilmente y marcaría 2.000 goles"','info','["mbappe", "guler"]','','','','رونالدو شرح لمبابي معنى ريال مدريد والنادي والمدينة والضغط الذي ينتظره','[]','{"fr": "Mbappé : Cristiano Ronaldo m''a expliqué ce que signifie le Real Madrid", "en": "Mbappé: Cristiano Ronaldo explained to me what Real Madrid means", "resume_fr": "Lors des Globe Soccer Awards à Dubaï, Kylian Mbappé a raconté que Cristiano Ronaldo lui avait expliqué, à son arrivée, ce que représentent le Real Madrid, la ville et la pression. Le Portugais a confié qu''un de ses fils fait désormais de Mbappé son joueur préféré.", "resume_en": "At the Globe Soccer Awards in Dubai, Kylian Mbappé said Cristiano Ronaldo explained to him, when he signed, what Real Madrid, the city and the pressure mean. Ronaldo said one of his sons now counts Mbappé as his favourite player."}','https://cadenaser.com/resizer/v2/I7I7VLC25ZCNXCGD2SYZ7K534M.jpg?auth=4cacbb9ab13cfd5f3278057626142a6084660f20ea92c98198040ab3fdc7e359&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24681,6 +24690,8 @@ INSERT INTO "decisions" VALUES(3474,'2026-12-28T17:21:06','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3475,'2026-12-28T17:21:06','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','ge.globo','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3476,'2026-12-28T17:25:44','WEEK_MODE','https://www.footmercato.net/a1431822645858025351-kylian-mbappe-elu-meilleur-attaquant-de-lannee-aux-globe-soccer-awards','Foot Mercato','Kylian Mbappé élu meilleur attaquant de l’année aux Globe Soccer Awards','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3477,'2026-12-28T17:30:51','WEEK_MODE','https://t.me/FabrizioRomanoTG/69830','Fabrizio Romano','🚨 ✨ OFFICIAL: Kylian Mbappé wins Best Forward at Globe Soccer Awards 2026.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3478,'2026-12-28T17:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/cristiano-ronaldo-junto-a-kylian-mbappe-si-ahora-tuviera-su-velocidad-jugaria-10-anos-mas-facilmente-y-marcaria-2000-goles-cadena-ser/','Cadena SER','Cristiano Ronaldo, junto a Kylian Mbappé: "Si ahora tuviera su velocidad, jugaría 10 años más fácilmente y marcaría 2.000 goles"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3479,'2026-12-28T17:35:39','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Cristiano-ronaldo-mbappe-aurait-du-remporter-le-ballon-d-or/1753576#at_medium=RSS_feeds','L''Equipe','Cristiano Ronaldo : « Mbappé aurait dû remporter le Ballon d''Or »',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28492,6 +28503,7 @@ INSERT INTO "page_facebook" VALUES(2224,'2026-12-28T16:16:10','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2225,'2026-12-28T16:20:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2229,'2026-12-28T17:10:58','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2230,'2026-12-28T17:26:06','bloqué : doublon de 2223');
+INSERT INTO "page_facebook" VALUES(2231,'2026-12-28T17:35:53','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64759,6 +64771,13 @@ INSERT INTO "posts" VALUES(2230,'📰 خبر | فوت ميركاتو الفرن�
 ولم ينسَ المنافسين: «شكرًا لمنافسيّ الذين يدفعونني إلى أن أكون أفضل».
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-28T17:25:58','buffer:6b329bac9efd29bb4726fdd7','2026-12-28T17:26:06');
+INSERT INTO "posts" VALUES(2231,'📰 خبر | كادينا سير | مبابي: رونالدو شرح لي ماذا يعني ريال مدريد
+
+الفرنسي كشف في حفل «غلوب سوكر» بدبي ما سمعه من البرتغالي حين انتقل إلى الملكي: حديث عن النادي والمدينة والضغط.
+
+ورونالدو اعترف بأن أحد أبنائه يعشق مبابي، وقال إن الفرنسي صار لاعبه المفضل بدلًا من والده.
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T17:35:53','regroupé','2026-12-28T17:35:53');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:21',0.17,1797282000,0.41,1797688800,0.0444348);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:42',0.17,1797282000,0.41,1797688800,0.0692373);
@@ -66715,6 +66734,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:25:44',0.03,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:25:58',0.03,1798495200,0.26,1798898400,0.0712009);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:26:03',0.03,1798495200,0.26,1798898400,0.00094512);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:30:51',0.03,1798495200,0.26,1798898400,0.024374);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:35:39',0.03,1798495200,0.26,1798898400,0.027826);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:35:53',0.03,1798495200,0.26,1798898400,0.0766289);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72591,4 +72612,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a8996913663329639484-real-
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/28/mbappe-ganhara-a-bola-de-ouro-facilmente-se-seguir-assim-diz-cristiano-ronaldo.ghtml','"Mbappé ganhará a Bola de Ouro facilmente se seguir assim", diz Cristiano Ronaldo','2026-12-28T17:21:06');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1431822645858025351-kylian-mbappe-elu-meilleur-attaquant-de-lannee-aux-globe-soccer-awards','Kylian Mbappé élu meilleur attaquant de l’année aux Globe Soccer Awards','2026-12-28T17:25:58');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69830','🚨 ✨ OFFICIAL: Kylian Mbappé wins Best Forward at Globe Soccer Awards 2026.','2026-12-28T17:30:51');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Cristiano-ronaldo-mbappe-aurait-du-remporter-le-ballon-d-or/1753576#at_medium=RSS_feeds','Cristiano Ronaldo : « Mbappé aurait dû remporter le Ballon d''Or »','2026-12-28T17:35:39');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/cristiano-ronaldo-junto-a-kylian-mbappe-si-ahora-tuviera-su-velocidad-jugaria-10-anos-mas-facilmente-y-marcaria-2000-goles-cadena-ser/','Cristiano Ronaldo, junto a Kylian Mbappé: "Si ahora tuviera su velocidad, jugaría 10 años más fácilmente y marcaría 2.000 goles"','2026-12-28T17:35:53');
 COMMIT;
