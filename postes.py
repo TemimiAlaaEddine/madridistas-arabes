@@ -6,9 +6,9 @@ Usage : python postes.py --reperes          (recalcule reperes_postes.json à pa
         python postes.py --joueur guler [5]     (sa saison, matchs enregistrés depuis le 1er août ; avec 5 : ses 5 derniers ; commande /joueur)
 Méthode : 1. le rôle de chaque joueur vient de sa place dans le système WhoScored (remplaçants compris), corrigé par son couloir
 réel (un ailier qui joue dans l'axe est jugé comme un meneur) ; 2. chaque rôle a ses critères, positifs et négatifs, comptés dans
-les actions Opta de WhoScored (xG, xGOT de FotMob) ; 3. tout est ramené à 90 minutes, les actions défensives sont corrigées par la
-possession adverse (moins de ballons à défendre quand son équipe a le ballon), puis comparées au repère du rôle (moyenne et écart
-des joueurs du même rôle dans les matchs enregistrés, les deux équipes) ; 4. le joueur est aussi comparé à lui-même (ses matchs
+les actions Opta de WhoScored (xG, xGOT de FotMob) ; 3. tout est ramené à 90 minutes et à une possession de 50 % (l'effet du ballon sur
+chaque critère est mesuré dans les matchs enregistrés, pas supposé), puis comparé au repère du rôle (moyenne et écart des joueurs du
+même rôle dans ces matchs, les deux équipes) ; 4. le joueur est aussi comparé à lui-même (ses matchs
 enregistrés) : « hors de ses habitudes ». Ce que les actions ne voient pas : courses et appels sans ballon, pressing sans contact,
 placement ; une observation de l'utilisateur (observations.py) le complète.
 """
@@ -25,38 +25,38 @@ REPERES = ICI / "reperes_postes.json"
 REAL = 52  # Real Madrid sur WhoScored
 LIGNES = {"défense": ("gardien", "défenseur central", "latéral"), "milieu": ("milieu défensif", "relayeur", "meneur"),
           "attaque": ("ailier", "avant-centre")}
-# critère : (nom affiché, poids par rôle) ; un poids négatif pénalise
+# Chaque critère a un sens, bon ou mauvais, à tous les postes (choix de l'utilisateur, 2026-12-28) : un but vaut selon sa difficulté et
+# une occasion ratée selon sa facilité (buts - xG) ; une erreur qui offre un tir coûte un peu, une faute grave un prix fixe (FAUTE_GRAVE) ;
+# un duel perdu coûte ce qu'un duel gagné rapporte ; perdre le ballon coûte, davantage près de son but.
+# Seul un volume d'actions ne prouve rien (dégagements, tirs, centres, passes faciles) : il n'est pas jugé. Poids négatif : pénalise.
 POIDS = {
     # le nombre d'arrêts dépend surtout des tirs adverses : seuls les buts évités jugent les arrêts
-    "gardien": {"buts_evites": 3, "sorties": 0.5, "relances_pct": 1, "erreurs": -2},
-    "défenseur central": {"duels_g": 1, "aeriens_g": 1.5, "interceptions": 1, "degagements": 0.5, "contres": 1, "prog": 1, "tiers": 1,
-                          "passes_pct": 0.5, "dribble": -1.5, "pertes_bas": -1.5, "aeriens_p": -0.5, "erreurs": -2},
-    "latéral": {"duels_g": 1, "interceptions": 0.5, "recup": 0.5, "prog": 1, "tiers": 1, "centres": 1, "surface": 1, "xa": 1.5,
-                "recues_prog": 0.5, "dribble": -1.5, "pertes": -0.5, "erreurs": -2},
-    "milieu défensif": {"recup": 1.5, "interceptions": 1, "duels_g": 1, "passes_pct": 1, "prog": 1.5, "tiers": 1, "recues_relance": 1,
-                        "pertes_bas": -1.5, "dribble": -1, "erreurs": -2},
-    "relayeur": {"tiers": 1.5, "prog": 1, "recup_haut": 1, "duels_g": 1, "touches_surface": 1, "xg": 1, "xa": 1, "recues_lignes": 1,
-                 "cles": 0.5, "buts": 0.5, "pertes": -1, "erreurs": -2},
-    "meneur": {"cles": 1.5, "surface": 1.5, "xa": 2, "prog": 1, "dribbles_g": 1, "recues_lignes": 1.5, "xg": 1, "recup_haut": 0.5,
-               "touches_surface": 0.5, "buts": 1, "pertes": -0.5, "erreurs": -1.5},
-    "ailier": {"dribbles_g": 1.5, "touches_surface": 1, "surface": 1, "centres": 0.5, "xg": 1.5, "xa": 1.5, "cles": 1, "recup_haut": 0.5,
-               "recues_prog": 1, "buts": 1, "pertes": -0.75, "dribbles_rates": -0.5},
-    "avant-centre": {"xg": 2, "tirs": 0.5, "finition": 1, "touches_surface": 1.5, "aeriens_g": 0.5, "recup_haut": 0.5, "xa": 1,
-                     "recues_lignes": 0.5, "buts": 1, "pertes": -0.5},
+    "gardien": {"buts_evites": 3, "sorties": 0.5, "relances_pct": 1, "erreurs": -1},
+    "défenseur central": {"duels": 2, "recup": 1, "contres": 1, "prog": 1.5, "xa": 1, "finition": 0.5, "pertes": -0.5, "pertes_bas": -1.5, "erreurs": -1},
+    "latéral": {"duels": 1.5, "recup": 1, "prog": 1, "surface": 1.5, "xa": 1.5, "recues_prog": 0.5, "finition": 0.5, "pertes": -0.5,
+                "pertes_bas": -1, "erreurs": -1},
+    "milieu défensif": {"duels": 1.5, "recup": 2, "prog": 2, "recues_relance": 1, "xa": 1, "finition": 0.5, "pertes": -0.5, "pertes_bas": -1.5, "erreurs": -1},
+    "relayeur": {"duels": 1, "recup_haut": 1, "prog": 1.5, "surface": 1, "xa": 1, "recues_lignes": 1, "touches_surface": 1, "finition": 1,
+                 "pertes": -1, "pertes_bas": -0.5, "erreurs": -1},
+    "meneur": {"duels": 1, "dribbles_g": 1, "recup_haut": 0.5, "prog": 1, "surface": 1.5, "xa": 2, "recues_lignes": 1.5, "touches_surface": 0.5,
+               "finition": 1, "pertes": -1, "pertes_bas": -0.5, "erreurs": -1},
+    "ailier": {"duels": 1, "dribbles_g": 1.5, "recup_haut": 0.5, "surface": 1, "xa": 2, "recues_prog": 1, "touches_surface": 1, "finition": 1,
+               "pertes": -1, "pertes_bas": -0.5, "erreurs": -1},
+    "avant-centre": {"duels": 1, "recup_haut": 0.5, "xa": 1, "recues_lignes": 0.5, "touches_surface": 1.5, "finition": 2, "pertes": -1, "erreurs": -1},
 }
+FAUTE_GRAVE = 0.6  # retiré du score par but offert, penalty provoqué, rouge ou but contre son camp : trop rare pour se comparer à une moyenne
 NOMS = {
-    "buts_evites": "buts évités", "arrets": "arrêts", "sorties": "sorties aériennes ou hors de la surface", "relances_pct": "% de relances réussies",
-    "erreurs": "erreurs", "duels_g": "duels gagnés", "aeriens_g": "duels aériens gagnés", "aeriens_p": "duels aériens perdus",
-    "interceptions": "interceptions", "degagements": "dégagements", "contres": "tirs ou passes contrés", "prog": "passes qui font avancer de 15 m",
-    "tiers": "passes vers le dernier tiers", "passes_pct": "% de passes réussies", "dribble": "fois dribblé", "pertes_bas": "ballons perdus dans son tiers",
-    "pertes": "ballons perdus", "recup": "ballons récupérés", "recup_haut": "ballons récupérés dans la moitié adverse", "centres": "centres réussis",
-    "surface": "passes dans la surface", "xa": "xA", "xg": "xG", "recues_prog": "passes reçues qui font avancer de 15 m",
-    "recues_relance": "passes reçues à la relance", "recues_lignes": "passes reçues entre les lignes", "touches_surface": "ballons touchés dans la surface",
-    "cles": "passes clés", "dribbles_g": "dribbles réussis", "dribbles_rates": "dribbles ratés", "tirs": "tirs", "finition": "finition (xGOT - xG)", "buts": "buts",
+    "buts_evites": "buts évités", "sorties": "sorties aériennes ou hors de la surface", "relances_pct": "% de relances réussies",
+    "erreurs": "erreurs qui offrent un tir", "graves": "fautes graves", "duels": "duels", "duels_g": "duels gagnés", "contres": "tirs ou passes contrés",
+    "prog": "passes (hors surface) ou conduites qui font avancer de 15 m", "pertes": "ballons perdus", "pertes_bas": "ballons perdus dans son tiers",
+    "recup": "ballons récupérés", "recup_haut": "ballons récupérés dans la moitié adverse", "surface": "passes dans la surface", "xa": "xA", "xg": "xG",
+    "recues_prog": "passes reçues qui font avancer de 15 m", "recues_relance": "passes reçues à la relance", "recues_lignes": "passes reçues entre les lignes",
+    "touches_surface": "ballons touchés dans la surface", "cles": "passes clés", "dribbles_g": "dribbles réussis", "finition": "finition (buts - xG)", "buts": "buts",
 }
-RATIOS = {"passes_pct", "relances_pct"}  # déjà des pourcentages : ni ramenés à 90 minutes ni corrigés
-SANS_DUREE = {"buts_evites", "finition", "xg", "xa"}  # gardés tels quels dans les raisons (décimaux)
-DEFENSIFS = {"recup", "interceptions", "degagements", "contres", "duels_g", "aeriens_g"}  # corrigés par la possession adverse
+RATIOS = {"relances_pct"}  # déjà un pourcentage : pas ramené à 90 minutes
+SANS_DUREE = {"buts_evites", "finition", "graves", "xg", "xa"}  # un résultat, pas un rythme : ni ramené à 90 minutes ni corrigé par la possession (décimaux)
+CPA_BOTTE = {"CornerTaken", "FreekickTaken"}
+CONDUITE_SECONDES = 15  # au-delà, le jeu s'est arrêté entre les deux touches
 
 
 def role_place(v, h):
@@ -91,95 +91,121 @@ def minutes_et_roles(equipe, a, b):
 
 
 def compter(actions, xg, xgot, equipe, a, b):
-    """Comptes bruts de chaque joueur de l'équipe entre a et b : {id: {critère: nombre}}, plus la part de possession adverse."""
+    """Comptes bruts de chaque joueur de l'équipe entre a et b : {id: {critère: nombre}}, plus sa part du ballon."""
     ok = lambda e: e["outcomeType"]["value"] == 1
     c = {}
-    get = lambda pid: c.setdefault(pid, {k: 0 for k in NOMS if k not in RATIOS} | {"passes": 0, "passes_ok": 0, "y": []})
+    get = lambda pid: c.setdefault(pid, {k: 0 for k in NOMS if k not in RATIOS} | {"passes": 0, "passes_ok": 0, "duels_n": 0, "penalties": 0, "y": [], "quoi": []})
     ev = [e for e in actions if a <= e["t"] < b]
     par_id = {(e["teamId"], e.get("eventId")): e for e in ev}
     passes = [e for e in ev if e["type"]["displayName"] == "Pass"]
-    adv_share = sum(e["teamId"] != equipe for e in passes) / max(len(passes), 1)
+    part = sum(e["teamId"] == equipe for e in passes) / len(passes) if passes else 0.5
+    ballon = None  # (joueur, x, t) : qui a le ballon, et où il l'a reçu ou touché en dernier
+    gagnant = None  # dernier joueur à avoir gagné ce ballon, tant que l'adversaire ne l'a pas repris
     for i, e in enumerate(ev):
         if e["teamId"] != equipe or "playerId" not in e:
+            if e.get("isTouch"):
+                ballon = gagnant = None
             continue
         typ, q, j = e["type"]["displayName"], bascules.quals(e), get(e["playerId"])
-        if e.get("isTouch"):
+        if e.get("isTouch"):  # conduite : WhoScored ne la donne pas, on la lit entre deux touches du même joueur
+            j["prog"] += bool(ballon) and ballon[0] == e["playerId"] and e["x"] - ballon[1] >= 15 and e["t"] - ballon[2] <= CONDUITE_SECONDES / 60
+            ballon = (e["playerId"], e["x"], e["t"])
             j["y"].append(e["y"])
             j["touches_surface"] += bascules.SURFACE(e["x"], e["y"])
         if typ == "Pass":
             j["passes"] += 1
             j["passes_ok"] += ok(e)
-            if not ok(e) and e["x"] < 33.3:
-                j["pertes_bas"] += 1
             if ok(e) and "endX" in e:
-                j["prog"] += e["endX"] - e["x"] >= 15
-                j["tiers"] += e["x"] < 66.7 <= e["endX"]
-                j["surface"] += bascules.SURFACE(e["endX"], e["endY"])
-                j["centres"] += "Cross" in q
+                surface = bascules.SURFACE(e["endX"], e["endY"])
+                j["surface"] += surface
+                j["prog"] += e["endX"] - e["x"] >= 15 and not surface  # une passe ne compte qu'une fois
                 suite = next((z for z in ev[i + 1:i + 6] if z.get("isTouch") and "playerId" in z), None)
                 if suite and suite["teamId"] == equipe and suite["playerId"] != e["playerId"]:
                     r = get(suite["playerId"])
+                    ballon = (suite["playerId"], e["endX"], e["t"])
                     r["recues_relance"] += e["x"] < 40  # il s'est offert à la relance et a été trouvé
                     r["recues_lignes"] += 50 <= e["endX"] <= 80 and 25 <= e["endY"] <= 75
                     r["recues_prog"] += e["endX"] - e["x"] >= 15
             j["cles"] += "KeyPass" in q
-        if typ in bascules.DUELS:
-            j["duels_g"] += bascules.GAGNE(e)
-        if typ == "Aerial":
-            j["aeriens_g" if ok(e) else "aeriens_p"] += 1
-        if typ == "Challenge":
-            j["dribble"] += 1
-        if typ == "TakeOn":
-            j["dribbles_g" if ok(e) else "dribbles_rates"] += 1
-        if typ in ("Dispossessed",) or (typ == "TakeOn" and not ok(e)) or (typ == "BallTouch" and not ok(e)):
+        if typ in bascules.DUELS:  # dribbles, tacles, duels aériens, fautes ; être dribblé est un duel perdu
+            gagne = bool(bascules.GAGNE(e))
+            j["duels_n"] += 1
+            j["duels_g"] += gagne
+            j["duels"] += 1 if gagne else -1
+        j["dribbles_g"] += typ == "TakeOn" and ok(e)
+        # un dribble raté est déjà un duel perdu ; un corner ou un coup franc raté n'est pas une perte
+        if typ == "Dispossessed" or (typ in ("Pass", "BallTouch") and not ok(e) and not q & CPA_BOTTE):
             j["pertes"] += 1
             j["pertes_bas"] += e["x"] < 33.3
-        if typ in bascules.RECUP and (typ == "Tackle" or ok(e)):
+        if typ in bascules.RECUP and ok(e) and gagnant != e["playerId"]:  # un tacle puis la récupération du même joueur : un seul ballon gagné
+            gagnant = e["playerId"]
             j["recup"] += 1
             j["recup_haut"] += e["x"] >= 50
-        j["interceptions"] += typ == "Interception"
-        j["degagements"] += typ == "Clearance"
         j["contres"] += typ == "BlockedPass" or (typ == "Save" and "OutfielderBlock" in q)
-        j["erreurs"] += typ == "Error"
-        if typ == "Save" and "OutfielderBlock" not in q:
-            j["arrets"] += 1
+        grave = ("but offert" if typ == "Error" and "LeadingToGoal" in q else "penalty provoqué" if typ == "Foul" and "Penalty" in q and not ok(e)
+                 else "carton rouge" if typ == "Card" and q & {"Red", "SecondYellow"} else "but contre son camp" if typ == "Goal" and "OwnGoal" in q else None)
+        if grave:
+            j["graves"] += 1
+            j["quoi"].append(grave)
+        j["erreurs"] += typ == "Error" and not grave
         if typ in ("Claim", "Punch", "KeeperSweeper") and ok(e):
             j["sorties"] += 1
-        if e.get("isShot"):
-            j["tirs"] += 1
-            j["buts"] += bool(e.get("isGoal")) and "OwnGoal" not in q
+        if e.get("isShot") and "OwnGoal" not in q:
+            but = bool(e.get("isGoal"))
+            j["buts"] += but
+            j["penalties"] += but and "Penalty" in q
             j["xg"] += xg.get(int(e["id"]), 0)
-            if xgot is not None:
-                j["finition"] += xgot.get(int(e["id"]), 0) - xg.get(int(e["id"]), 0)
+            j["finition"] += but - xg.get(int(e["id"]), 0)
             lien = next((x.get("value") for x in e.get("qualifiers", []) if x["type"]["displayName"] == "RelatedEventId"), None)
             passe = par_id.get((equipe, int(lien))) if lien else None
             if passe and "playerId" in passe and passe["playerId"] != e["playerId"]:
                 get(passe["playerId"])["xa"] += xg.get(int(e["id"]), 0)
     # tirs adverses cadrés : xGOT subi et buts encaissés, pour le gardien de l'équipe
     subis = [e for e in ev if e["teamId"] != equipe and e.get("isShot") and "OwnGoal" not in bascules.quals(e)]
-    return c, adv_share, sum(xgot.get(int(e["id"]), 0) for e in subis) if xgot is not None else None, sum(bool(e.get("isGoal")) for e in subis)
+    return c, part, sum(xgot.get(int(e["id"]), 0) for e in subis) if xgot is not None else None, sum(bool(e.get("isGoal")) for e in subis)
 
 
-def valeurs(c, minutes, role, adv_share):
-    """Critères d'un joueur ramenés à 90 minutes (actions défensives corrigées par la possession adverse)."""
+def valeurs(c, minutes, role):
+    """Critères d'un joueur ramenés à 90 minutes."""
     k90 = 90 / max(minutes, 1)
-    padj = 0.5 / min(max(adv_share, 0.25), 0.75)  # adversaire à 25 % du ballon : deux fois moins de ballons à défendre
     v = {}
     for k in NOMS:
         if k in RATIOS:
             continue
         x = c.get(k, 0)
-        v[k] = None if x is None else x * k90 * (padj if k in DEFENSIFS else 1)
-    v["passes_pct"] = 100 * c["passes_ok"] / c["passes"] if c["passes"] >= 10 else None
+        v[k] = None if x is None else x * (1 if k in SANS_DUREE else k90)
     if role == "gardien":
-        v["relances_pct"] = v.pop("passes_pct")
+        v["relances_pct"] = 100 * c["passes_ok"] / c["passes"] if c["passes"] >= 10 else None
     return v
 
 
+def echelle(moy, ecart):
+    """Écart d'un repère, avec un minimum : un critère presque constant ne fait pas exploser le score."""
+    return max(ecart, 0.1 * abs(moy), 0.05)
+
+
+def effets_possession(par_role, roles):
+    """{critère: ce que change une possession de 0 à 100 %, en écarts du rôle}, mesuré sur tous les joueurs enregistrés (droite la plus proche)."""
+    effets = {}
+    for k in NOMS:
+        pts = [(part - 0.5, (v[k] - roles[r][k][0]) / echelle(*roles[r][k])) for r, vs in par_role.items() for part, v in vs
+               if k not in SANS_DUREE and k in roles[r] and v.get(k) is not None]
+        if len({p for p, _ in pts}) > 1:
+            effets[k] = statistics.linear_regression(*zip(*pts)).slope
+    return effets
+
+
+def a_ballon_egal(v, role, part, reperes):
+    """Critères d'un joueur tels qu'ils seraient avec 50 % du ballon : avoir le ballon n'est ni un mérite ni une faute."""
+    rep = reperes["roles"].get(role, {})
+    return {k: x - reperes["possession"][k] * (part - 0.5) * echelle(*rep[k]) if x is not None and k in rep and k in reperes["possession"] else x
+            for k, x in v.items()}
+
+
 def evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini=20):
-    """[(id, rôle, minutes, comptes, valeurs)] des joueurs d'une équipe ayant joué au moins `mini` minutes entre a et b."""
+    """(part du ballon, [(id, rôle, minutes, comptes, valeurs brutes)]) des joueurs d'une équipe ayant joué au moins `mini` minutes entre a et b."""
     equipe = d[cote]
-    c, adv, xgot_subi, buts = compter(actions, xg, xgot, equipe["teamId"], a, b)
+    c, part, xgot_subi, buts = compter(actions, xg, xgot, equipe["teamId"], a, b)
     out = []
     for pid, (m, role) in minutes_et_roles(equipe, a, b).items():
         if m < mini or pid not in c:
@@ -192,8 +218,8 @@ def evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini=20):
             c[pid]["buts_evites"] = xgot_subi - buts if xgot_subi is not None else None
         if xgot is None:
             c[pid]["finition"] = None
-        out.append((pid, role, m, c[pid], valeurs(c[pid], m, role, adv)))
-    return out
+        out.append((pid, role, m, c[pid], valeurs(c[pid], m, role)))
+    return part, out
 
 
 def preparer(d, fm):
@@ -204,64 +230,81 @@ def preparer(d, fm):
 
 def construire_reperes():
     """Repères par rôle (moyenne, écart) et habitudes de chaque joueur, sur les matchs entiers (45 minutes au moins) de matchs/."""
-    par_role, par_joueur, n = {}, {}, 0
+    import uefa
+    par_role, par_joueur, real, n = {}, {}, [], 0
     for f in sorted(ICI.glob("matchs/*/whoscored.html")):
         d, actions, xg, xgot, fin = charger(f.parent)
         n += 1
         for cote in ("home", "away"):
-            for pid, role, m, _, v in evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=45):
-                par_role.setdefault(role, []).append(v)
-                par_joueur.setdefault(str(pid), []).append(v)
+            part, evals = evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=45)
+            if d[cote]["teamId"] == REAL:
+                real.append((uefa.points(f.parent.name[11:]), part, evals))
+            for pid, role, m, _, v in evals:
+                par_role.setdefault(role, []).append((part, v))
+                par_joueur.setdefault(str(pid), []).append((role, part, v))
     stat = lambda vs, k: [x for x in (v.get(k) for v in vs) if x is not None]
-    roles = {r: {"n": len(vs)} | {k: [statistics.mean(x), statistics.pstdev(x)] for k in NOMS if len(x := stat(vs, k)) >= 3}
+    roles = {r: {"n": len(vs)} | {k: [statistics.mean(x), statistics.pstdev(x)] for k in NOMS if len(x := stat([v for _, v in vs], k)) >= 3}
              for r, vs in par_role.items()}
-    joueurs = {pid: {"n": len(vs)} | {k: statistics.mean(x) for k in NOMS if (x := stat(vs, k))} for pid, vs in par_joueur.items() if len(vs) >= 3}
-    REPERES.write_text(json.dumps({"matchs": n, "roles": roles, "joueurs": joueurs}, ensure_ascii=False, indent=1), encoding="utf-8")
+    reperes = {"matchs": n, "roles": roles, "possession": effets_possession(par_role, roles)}
+    reperes["joueurs"] = {pid: {"n": len(vs)} | {k: statistics.mean(x) for k in NOMS if (x := stat(egaux, k))} for pid, vs in par_joueur.items()
+                          if len(vs) >= 3 for egaux in [[a_ballon_egal(v, role, part, reperes) for role, part, v in vs]]}
+    # ce que la note du Real perd par point UEFA de l'adversaire : le prix de la difficulté est mesuré, pas choisi
+    forces = [p for p, _, _ in real]
+    notes = [statistics.mean(e[0] for e in noter_equipe(part, evals, reperes)) for _, part, evals in real]
+    reperes["adversaire"] = {"moyenne": statistics.mean(forces), "prix": -statistics.linear_regression(forces, notes).slope}
+    REPERES.write_text(json.dumps(reperes, ensure_ascii=False, indent=1), encoding="utf-8")
     return n, {r: v["n"] for r, v in roles.items()}
 
 
-def noter(role, v, reperes):
-    """Score du joueur dans son rôle (moyenne pondérée des écarts au repère, de -3 à 3) et contributions de chaque critère."""
-    rep = reperes["roles"].get(role, {})
+def duree(minutes):
+    """Part du match jouée : 20 minutes prouvent moins que 90."""
+    return min(1, minutes / 90)
+
+
+def noter(role, v, reperes, minutes=90):
+    """Score du joueur dans son rôle (moyenne pondérée des écarts à ce qu'un joueur moyen du rôle fait dans le même temps, de -3 à 3, moins ses
+    fautes graves) et contributions de chaque critère. Une entrée courte rapporte donc selon sa durée ; un but ou une xA compte en entier."""
+    rep, joue = reperes["roles"].get(role, {}), duree(minutes)
     contrib = {}
     for k, w in POIDS[role].items():
         if v.get(k) is None or k not in rep:
             continue
         moy, ecart = rep[k]
-        z = (v[k] - moy) / max(ecart, 0.1 * abs(moy), 0.05)
+        z = (v[k] - moy * joue if k in SANS_DUREE else (v[k] - moy) * joue) / echelle(moy, ecart)
         contrib[k] = w * max(-3, min(3, z))
-    return sum(contrib.values()) / sum(abs(w) for w in POIDS[role].values()), contrib
+    return sum(contrib.values()) / sum(abs(w) for w in POIDS[role].values()) - FAUTE_GRAVE * v.get("graves", 0), contrib
+
+
+def noter_equipe(part, evals, reperes):
+    """[(score, id, rôle, minutes, comptes, valeurs à ballon égal, contributions)] d'après evaluer_equipe."""
+    egaux = [(pid, role, m, c, a_ballon_egal(v, role, part, reperes)) for pid, role, m, c, v in evals]
+    return [(s, pid, role, m, c, v, contrib) for pid, role, m, c, v in egaux for s, contrib in [noter(role, v, reperes, m)]]
 
 
 def montrer(k, c, v):
     """Valeur réelle d'un critère, telle qu'on la cite (compte du match, pas le rythme par 90 minutes)."""
     if k in RATIOS:
-        return f"{v[k]:.0f} {NOMS[k]}"
+        return f"{100 * c['passes_ok'] / c['passes']:.0f} {NOMS[k]}"
+    if k == "duels":
+        return f"duels gagnés : {c['duels_g']} sur {c['duels_n']}"
     if k in SANS_DUREE:
         return f"{NOMS[k]} {c[k]:+.2f}" if k in ("buts_evites", "finition") else f"{NOMS[k]} {c[k]:.2f}"
     return f"{c[k]:g} {NOMS[k]}"
 
 
-def habitudes_z(pid, role, v, reperes):
-    """Le plus grand écart du joueur à ses propres matchs (en écarts du rôle), 0 s'il reste dans ses habitudes."""
-    h, rep = reperes["joueurs"].get(str(pid)), reperes["roles"].get(role, {})
-    zs = [abs(v[k] - h[k]) / max(rep[k][1], 0.1 * abs(h[k]), 0.05) for k in POIDS[role]
-          if h and k in h and k in rep and v.get(k) is not None and k not in SANS_DUREE]
-    return max(zs) if zs and max(zs) >= 1.5 else 0
+def habitudes(pid, role, m, v, reperes):
+    """[(écart, texte)] des critères où le joueur s'éloigne nettement de ses propres matchs (1,5 écart du rôle, selon la durée jouée), du plus
+    grand au plus petit ; [] s'il n'en a pas au moins 3 enregistrés."""
+    h, rep = reperes["joueurs"].get(str(pid), {}), reperes["roles"].get(role, {})
+    zs = [((v[k] - h[k]) * duree(m) / echelle(h[k], rep[k][1]), k) for k in POIDS[role]
+          if k in h and k in rep and v.get(k) is not None and k not in SANS_DUREE]
+    return sorted(((abs(z), f"{NOMS[k]} {'au-dessus' if z > 0 else 'en dessous'} de ses habitudes") for z, k in zs if abs(z) >= 1.5), reverse=True)
 
 
-def habitudes(pid, role, v, reperes):
-    """Critères où le joueur s'écarte nettement de ses propres matchs (1,5 écart du rôle), s'il en a au moins 3 enregistrés."""
-    h, rep = reperes["joueurs"].get(str(pid)), reperes["roles"].get(role, {})
-    if not h:
-        return []
-    out = []
-    for k in POIDS[role]:
-        if k in h and k in rep and v.get(k) is not None and k not in SANS_DUREE:
-            z = (v[k] - h[k]) / max(rep[k][1], 0.1 * abs(h[k]), 0.05)
-            if abs(z) >= 1.5:
-                out.append((abs(z), f"{NOMS[k]} {'au-dessus' if z > 0 else 'en dessous'} de ses habitudes"))
-    return [t for _, t in sorted(out, reverse=True)[:2]]
+def decisif(c):
+    """Buts et fautes graves, à lire à côté du score : un joueur peut marquer et mal jouer."""
+    buts = f" ; {c['buts']} but{'s' if c['buts'] > 1 else ''}" + (f" dont {c['penalties']} penalty" if c["penalties"] else "") if c["buts"] else ""
+    return buts + (f" ; {', '.join(c['quoi'])}" if c["quoi"] else "")
 
 
 def raisons(role, c, v, contrib):
@@ -273,26 +316,27 @@ def raisons(role, c, v, contrib):
 
 
 def marquants(evals, remplacants, habit):
-    """Les 3 à 5 joueurs du Real à présenter, un tweet chacun : [(motif, éval)]. Le meilleur de chaque ligne s'il est au-dessus du
-    repère, complété par les meilleurs scores (+0,15 au moins) jusqu'à 3 ; puis celui qui est en difficulté (score de -0,3 ou moins), le remplaçant qui
-    a pesé (+0,4 ou plus) et celui qui sort le plus de ses habitudes, s'ils ne sont pas déjà choisis."""
+    """Les 3 à 5 joueurs du Real à présenter, un tweet chacun : [(motif, éval)]. Tout se juge par rapport à la moyenne de l'équipe ce soir-là
+    (même adversaire pour tous) : le meilleur de chaque ligne s'il est au-dessus, complété par les meilleurs (+0,15 au moins) jusqu'à 3 ; puis celui
+    qui est en difficulté (-0,3 ou moins), le remplaçant qui a pesé (+0,2 ou plus) et celui qui sort le plus de ses habitudes, s'ils ne sont pas déjà choisis."""
     tri = sorted(evals, key=lambda e: -e[0])
+    ecart = lambda e: e[0] - statistics.mean(x[0] for x in evals)
     choix = []
     pris = lambda e: any(e[1] == x[1][1] for x in choix)
     for roles in LIGNES.values():
         e = next((e for e in tri if e[2] in roles), None)
-        if e and e[0] >= 0.2:
+        if e and ecart(e) >= 0.2:
             choix.append(("parmi les meilleurs", e))
     for e in tri:
-        if len(choix) >= 3 or e[0] < 0.15:
+        if len(choix) >= 3 or ecart(e) < 0.15:
             break
         if not pris(e):
             choix.append(("parmi les meilleurs", e))
     choix.sort(key=lambda x: -x[1][0])
-    if tri and tri[-1][0] <= -0.3 and not pris(tri[-1]):
+    if tri and ecart(tri[-1]) <= -0.3 and not pris(tri[-1]):
         choix.append(("en difficulté", tri[-1]))
-    entre = next((e for e in tri if e[1] in remplacants and e[0] >= 0.4), None)
-    if entre and not pris(entre) and len(choix) < 5:
+    entre = next((e for e in tri if e[1] in remplacants and ecart(e) >= 0.2 and not pris(e)), None)
+    if entre and len(choix) < 5:
         choix.append(("a changé le match en entrant", entre))
     hors = max((e for e in tri if not pris(e) and habit(e)), key=habit, default=None)
     if hors and len(choix) < 5:
@@ -311,24 +355,25 @@ def rapport(d, actions, xg, xgot, fin, mi, reperes=None):
     reperes = reperes or json.loads(REPERES.read_text(encoding="utf-8"))
     noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
     real = "home" if d["home"]["teamId"] == REAL else "away"
-    lignes = [f"  (repères : {reperes['matchs']} matchs enregistrés ; score de -3 à 3, 0 = joueur moyen du même rôle ; raisons en nombres "
+    lignes = [f"  (repères : {reperes['matchs']} matchs enregistrés ; score de -3 à 3, 0 = joueur moyen du même rôle, à comparer à la moyenne de l'équipe ce soir-là ; raisons en nombres "
               "réels ; « habitudes » = comparé à ses propres matchs enregistrés ; ni les appels sans ballon ni le placement ne sont mesurés)"]
 
     def ligne_joueur(e, prefixe=""):
         s, pid, role, m, c, v, contrib = e
-        hab = habitudes(pid, role, v, reperes)
-        return (f"    {prefixe}{noms.get(pid, '?')} ({role}, {m:.0f}', score {s:+.1f}){raisons(role, c, v, contrib)}"
+        hab = [t for _, t in habitudes(pid, role, m, v, reperes)[:2]]
+        return (f"    {prefixe}{noms.get(pid, '?')} ({role}, {m:.0f}', score {s:+.1f}){decisif(c)}{raisons(role, c, v, contrib)}"
                 + (f" ; {', '.join(hab)}" if hab else ""))
 
     def evaluer(cote, a, b, mini):
-        return [(s, pid, role, m, c, v, contrib) for pid, role, m, c, v in evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini)
-                for s, contrib in [noter(role, v, reperes)]]
+        return noter_equipe(*evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini), reperes)
 
     for titre, a, b, cotes, mini in (("match", 0, fin, (real, "away" if real == "home" else "home"), 30),
                                      ("1re mi-temps", 0, mi, (real,), 20), ("2e mi-temps", mi, fin, (real,), 20)):
         lignes.append(f"  {titre}")
         for cote in cotes:
             evals = evaluer(cote, a, b, mini)
+            if evals:
+                lignes.append(f"   {d[cote]['name']} : moyenne de l'équipe {statistics.mean(e[0] for e in evals):+.1f}")
             for ligne, roles in LIGNES.items():
                 ls = sorted((e for e in evals if e[2] in roles), key=lambda e: -e[0])
                 if cote == real and titre == "match":
@@ -336,7 +381,7 @@ def rapport(d, actions, xg, xgot, fin, mi, reperes=None):
                     lignes += [ligne_joueur(e) for e in ls]
                     if ligne == "attaque":  # dernière ligne : la sélection pour les tweets joueurs
                         remp = {p["playerId"] for p in d[cote]["players"] if not p.get("isFirstEleven")}
-                        habit = lambda e: habitudes_z(e[1], e[2], e[5], reperes)  # 0 : rien d'inhabituel
+                        habit = lambda e: max((z for z, _ in habitudes(e[1], e[2], e[3], e[5], reperes)), default=0)  # 0 : rien d'inhabituel
                         lignes.append("   sélection pour les tweets joueurs (un tweet chacun) :")
                         lignes += [ligne_joueur(e, f"{motif} : ") for motif, e in marquants(evals, remp, habit)]
                 else:
@@ -356,17 +401,23 @@ def charger(dossier):
 
 def evaluer_joueur(dossier, nom, reperes=None, mini=15):
     """Évaluation d'un joueur du Real sur un match enregistré (nom sans accents, en partie : « guler ») :
-    dict (nom, rôle, minutes, score, raisons, habitudes, comptes) ou None s'il n'a pas joué `mini` minutes."""
+    dict (nom, rôle, minutes, score, raisons, habitudes, comptes) ou None s'il n'a pas joué `mini` minutes. `valeur`, pour comparer ses matchs
+    entre eux : écart à la note de l'équipe, plus un bonus (ou un malus) selon la force de l'adversaire (choix de l'utilisateur, 2026-12-28)."""
+    import uefa
     from connaissance import sans_accents
     reperes = reperes or json.loads(REPERES.read_text(encoding="utf-8"))
     d, actions, xg, xgot, fin = charger(dossier)
     noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
     cote = "home" if d["home"]["teamId"] == REAL else "away"
-    for pid, role, m, c, v in evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=mini):
+    evals = noter_equipe(*evaluer_equipe(d, actions, xg, xgot, cote, 0, fin, mini=mini), reperes)
+    equipe = statistics.mean(e[0] for e in evals if e[3] >= 30)
+    force = uefa.points(Path(dossier).name[11:])
+    for s, pid, role, m, c, v, contrib in evals:
         if sans_accents(nom) in sans_accents(noms.get(pid, "")):
-            s, contrib = noter(role, v, reperes)
-            return {"nom": noms[pid], "role": role, "minutes": round(m), "score": s, "raisons": raisons(role, c, v, contrib).strip(" ;"),
-                    "habitudes": habitudes(pid, role, v, reperes), "contrib": contrib, "comptes": c,
+            return {"nom": noms[pid], "role": role, "minutes": round(m), "score": s, "equipe": equipe, "uefa": force,
+                    "valeur": s - equipe + reperes["adversaire"]["prix"] * (force - reperes["adversaire"]["moyenne"]),
+                    "raisons": (decisif(c) + raisons(role, c, v, contrib)).strip(" ;"),
+                    "habitudes": [t for _, t in habitudes(pid, role, m, v, reperes)[:2]], "contrib": contrib, "comptes": c,
                     "adversaire": d["away" if cote == "home" else "home"]["name"], "score_match": d.get("score")}
     return None
 
@@ -378,7 +429,7 @@ def debut_saison(jour):
 
 def forme(nom, n=None, aujourdhui=None):
     """Lignes de la saison d'un joueur (n=None : tous ses matchs enregistrés depuis le 1er août) ou de ses n derniers matchs :
-    un match par ligne, puis les totaux, le bilan (score moyen, meilleur et moins bon match), les critères réguliers et la tendance."""
+    un match par ligne, puis les totaux, le bilan (valeur moyenne, meilleur et moins bon match), les critères réguliers et la tendance."""
     from datetime import date
     reperes = json.loads(REPERES.read_text(encoding="utf-8"))
     depuis = debut_saison(aujourdhui or date.today())
@@ -399,16 +450,17 @@ def forme(nom, n=None, aujourdhui=None):
             f"la saison : {len(toutes)} matchs joués, dont {len(evals)} à 15 minutes ou plus, sur les {joues} matchs enregistrés depuis le {depuis}")
     lignes = [f"{evals[-1][1]['nom']}, {quoi} (score de -3 à 3, 0 = joueur moyen du rôle) :"]
     for jour, e in evals:
-        lignes.append(f"  {jour} contre {e['adversaire']} ({e['score_match']}) : {e['role']}, {e['minutes']}', score {e['score']:+.1f} ; {e['raisons']}")
+        lignes.append(f"  {jour} contre {e['adversaire']} ({e['score_match']}) : {e['role']}, {e['minutes']}', score {e['score']:+.1f} (équipe {e['equipe']:+.1f}), valeur {e['valeur']:+.2f} (adversaire : {e['uefa']:.0f} points UEFA) ; {e['raisons']}")
     tot = lambda k: sum(e["comptes"].get(k) or 0 for _, e in toutes)
     lignes.append(f"  totaux (toutes ses apparitions) : {sum(e['minutes'] for _, e in toutes)} minutes, {tot('buts'):g} buts, xG {tot('xg'):.2f}, xA {tot('xa'):.2f}, "
                   f"{tot('cles'):g} passes clés, {tot('surface'):g} passes dans la surface, {tot('dribbles_g'):g} dribbles réussis, "
                   f"{tot('recup'):g} ballons récupérés, {tot('duels_g'):g} duels gagnés ; rôles : "
                   + ", ".join(f"{r} {sum(e['role'] == r for _, e in evals)}" for r in dict.fromkeys(e["role"] for _, e in evals)))
-    scores = [e["score"] for _, e in evals]
-    meilleur, pire = max(evals, key=lambda x: x[1]["score"]), min(evals, key=lambda x: x[1]["score"])
-    lignes.append(f"  bilan : score moyen {statistics.mean(scores):+.1f} ; meilleur match {meilleur[0]} contre {meilleur[1]['adversaire']} "
-                  f"({meilleur[1]['score']:+.1f}) ; le moins bon {pire[0]} contre {pire[1]['adversaire']} ({pire[1]['score']:+.1f})")
+    vals = [e["valeur"] for _, e in evals]
+    resume = lambda x: f"{x[0]} contre {x[1]['adversaire']} ({x[1]['valeur']:+.2f})"
+    tri = sorted(evals, key=lambda x: x[1]["valeur"])
+    lignes.append(f"  bilan (valeur : écart à l'équipe, bonus selon la force de l'adversaire) : {statistics.mean(vals):+.2f} en moyenne ; "
+                  f"meilleur match {resume(tri[-1])} ; le moins bon {resume(tri[0])}")
     regulier = {}
     for _, e in evals:
         for k, x in e["contrib"].items():
@@ -420,10 +472,10 @@ def forme(nom, n=None, aujourdhui=None):
         lignes.append("  régulièrement au-dessus du repère : " + ", ".join(forts))
     if faibles:
         lignes.append("  régulièrement en dessous : " + ", ".join(faibles))
-    if len(scores) >= 4:
-        recent, avant = statistics.mean(scores[-3:]), statistics.mean(scores[:-3])
+    if len(vals) >= 4:
+        recent, avant = statistics.mean(vals[-3:]), statistics.mean(vals[:-3])
         sens = "en hausse" if recent - avant >= 0.3 else "en baisse" if avant - recent >= 0.3 else "stable"
-        lignes.append(f"  tendance : {sens} (3 derniers matchs {recent:+.1f}, avant {avant:+.1f})")
+        lignes.append(f"  tendance : {sens} en valeur (3 derniers matchs {recent:+.1f}, avant {avant:+.1f})")
     return lignes
 
 
@@ -433,7 +485,7 @@ if __name__ == "__main__":
         print("\n".join(forme(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)))
     elif len(sys.argv) == 4 and sys.argv[2] == "--joueur":  # un match : python postes.py matchs/<dossier> --joueur guler
         e = evaluer_joueur(sys.argv[1], sys.argv[3])
-        print(f"{e['nom']} contre {e['adversaire']} ({e['score_match']}) : {e['role']}, {e['minutes']}', score {e['score']:+.1f} ; {e['raisons']}"
+        print(f"{e['nom']} contre {e['adversaire']} ({e['score_match']}) : {e['role']}, {e['minutes']}', score {e['score']:+.1f} (équipe {e['equipe']:+.1f}) ; {e['raisons']}"
               + (f" ; {', '.join(e['habitudes'])}" if e["habitudes"] else "") if e else f"{sys.argv[3]} : pas 15 minutes jouées dans ce match")
     elif sys.argv[1:] == ["--reperes"]:
         n, roles = construire_reperes()
