@@ -703,7 +703,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',18,353517,22031);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',4,46864,2485);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','sonnet',6,94154,3475);
 INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
-INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',9,163907,3715);
+INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -818,9 +818,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',93,186,1105374,434895,25060,2.10108939999999888e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',94,188,1117634,440837,25372,2.12920739999999897e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',21,42,49348,106384,2057,0.4511248);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',40,80,499905,541643,122648,3.4432025);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',41,82,514094,554142,124637,3.5145114);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',33,132,288426,100380,17641,3.17939600000000099e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21020,6 +21020,11 @@ INSERT INTO "articles" VALUES(2234,'2026-12-28T19:30:00','actus','رحيل بي�
 وسبق لمورينيو أن أشرك الإنجليزي في العمق أمام إنتر ميلان في دوري الأبطال حين فرضت الغيابات ذلك، ثم أمام ريال أفيلا في كأس الملك، حيث شكّل ثنائي الارتكاز مع بيتارش ولعب دمفريز ظهيرًا أيمن.
 
 ومن هذا المركز يستطيع أرنولد استغلال تمريراته الطويلة لتغيير اتجاه اللعب أو إيصال الكرة أسرع إلى الأجنحة. لكن المدرب البرتغالي يفكر في هذا الحل للمباريات التي تسمح بمنح بناء اللعب وزنًا أكبر، لا أمام خصوم يضغطون عاليًا أو يجبرون الفريق على الركض إلى الخلف كثيرًا.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/alexander-arnold-puede-ascender-mediocentro-con-salida-thiago-pitarch-ya-jugo-contra-inter-milan-avila_348708_102.html','Alexander Arnold puede ''ascender'' a mediocentro con la salida de Thiago Pitarch: ya jugó ahí contra Inter de Milán y Ávila','info','["trent", "mourinho", "pitarch", "tchouameni", "camavinga", "bernardo"]','','','','أرنولد قد يصبح خيار مورينيو لسد الفراغ الذي يتركه بيتارش في الوسط','[]','{"fr": "Le départ de Pitarch pourrait ouvrir à Alexander-Arnold la porte du milieu de terrain", "en": "Pitarch''s exit could open a midfield role for Alexander-Arnold", "resume_fr": "Selon Defensa Central, avec le prêt attendu de Thiago Pitarch au Racing Santander, Mourinho pourrait utiliser Trent Alexander-Arnold dans le double pivot quand il en aura besoin. L''Anglais a déjà joué à ce poste contre l''Inter Milan et Ávila.", "resume_en": "According to Defensa Central, with Thiago Pitarch expected to join Racing Santander on loan, Mourinho could use Trent Alexander-Arnold in the double pivot when needed. The Englishman has already played there against Inter Milan and Ávila."}','https://defensacentral.com/uploads/s1/52/32/20/5/mourinho-thiago-trent-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2235,'2026-12-28T19:51:06','actus','مبابي يكشف ما يود «سرقته» من رونالدو: الجوع','سُئل النجم الفرنسي عن الموهبة التي يتمنى أخذها من كريستيانو رونالدو، فلم يتردد ثانية واحدة، واختار أمرًا لا علاقة له بالمهارة.','اختار كيليان مبابي «الجوع» حين سُئل عن الشيء الذي يود أن «يسرقه» من كريستيانو رونالدو، في حديث قصير جمعهما خلال حفل «غلوب سوكر»، بحسب «فوت ميركاتو» الفرنسية.
+
+وطُلب من كل منهما أن يسمّي أبرز ما يميز الآخر، فجاء رد مهاجم ريال مدريد فوريًا. وأوضح أن لكل لاعب صفاته، لكن ما يلفته في البرتغالي هو رغبته الدائمة في أن يكون الأفضل والرقم واحد.
+
+ورأى مبابي أن الناس ينسون كل ما حققه رونالدو، بينما لا يفارقه جوع الانتصار أبدًا، ولا حتى حبه للعبة.','Matthieu Margueritte','ماتيو مارغريت','Foot Mercato','fr','https://www.footmercato.net/a853795825979974530-kylian-mbappe-devoile-le-talent-quil-aimerait-piquer-a-cristiano-ronaldo','Kylian Mbappé dévoile le talent qu’il aimerait piquer à Cristiano Ronaldo','info','["mbappe"]','','','','مبابي يتمنى امتلاك جوع رونالدو الدائم لأن يكون الأفضل والرقم واحد','[]','{"fr": "Mbappé révèle ce qu''il aimerait « piquer » à Cristiano Ronaldo : la faim", "en": "Mbappé reveals what he would love to \"steal\" from Cristiano Ronaldo: his hunger", "resume_fr": "Aux Globe Soccer Awards, Kylian Mbappé a été interrogé sur la qualité qu''il aimerait « piquer » à Cristiano Ronaldo. Sans hésiter, il a choisi sa faim : cette envie d''être toujours le meilleur, le numéro 1, qui ne le quitte jamais.", "resume_en": "At the Globe Soccer Awards, Kylian Mbappé was asked which quality he would like to \"steal\" from Cristiano Ronaldo. Without hesitating, he chose his hunger: the constant drive to be the best, the number one, which never leaves him."}','https://assets-fr.imgfoot.com/media/cache/1200x675/mbappe-2627-1920x1080.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24734,6 +24739,7 @@ INSERT INTO "decisions" VALUES(3492,'2026-12-28T19:25:58','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3493,'2026-12-28T19:30:51','WEEK_MODE','https://defensacentral.com/actualidad/madrid-mourinho-recibe-mas-doble-goles-por-partido-en-champions-en-liga-167-frente-078_348709_102.html','Defensa Central','El Madrid de Mourinho recibe más del doble de goles por partido en Champions que en Liga: 1,67 frente a 0,78','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'défense en champions','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3494,'2026-12-28T19:30:51','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-puede-ascender-mediocentro-con-salida-thiago-pitarch-ya-jugo-contra-inter-milan-avila_348708_102.html','Defensa Central','Alexander Arnold puede ''ascender'' a mediocentro con la salida de Thiago Pitarch: ya jugó ahí contra Inter de Milán y Ávila','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3495,'2026-12-28T19:30:51','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-pedro-martinez-anota-518-puntos-mas-pablo-laso-en-sus-primeros-33-partidos-pero-ha-ganado-menos_348703_102.html','Defensa Central','El Madrid de Pedro Martínez anota 518 puntos más que el de Pablo Laso en sus primeros 33 partidos, pero ha ganado uno menos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3496,'2026-12-28T19:55:38','WEEK_MODE','https://www.footmercato.net/a853795825979974530-kylian-mbappe-devoile-le-talent-quil-aimerait-piquer-a-cristiano-ronaldo','Foot Mercato','Kylian Mbappé dévoile le talent qu’il aimerait piquer à Cristiano Ronaldo','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28557,6 +28563,7 @@ INSERT INTO "page_facebook" VALUES(2231,'2026-12-28T17:35:53','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2232,'2026-12-28T17:41:07','bloqué : doublon de 2223');
 INSERT INTO "page_facebook" VALUES(2233,'2026-12-28T18:36:14','1443899325477551_122127671073544862');
 INSERT INTO "page_facebook" VALUES(2234,'2026-12-28T19:31:06','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2235,'2026-12-28T19:55:52','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64859,12 +64866,16 @@ INSERT INTO "posts" VALUES(2234,'📰 خبر | ديفينسا سنترال | أ�
 تمريراته الطويلة قد تفيد في بناء اللعب من هناك، لكن مورينيو يفكر في هذا الحل لمباريات بعينها، لا أمام خصوم يضغطون عاليًا.
 
 #أرنولد #ريال_مدريد',NULL,'regroupé','2026-12-28T19:31:05','regroupé','2026-12-28T19:31:06');
+INSERT INTO "posts" VALUES(2235,'📰 خبر | فوت ميركاتو الفرنسية | مبابي يكشف ما يود «سرقته» من رونالدو
+
+لم يتردد ثانية واحدة حين سُئل خلال حفل «غلوب سوكر»، واختار «الجوع».
+
+وقال مهاجم ريال مدريد: «لكل لاعب صفاته، لكن لديه ذلك الجوع لأن يكون دائمًا الأفضل، الرقم 1».
+
+وأضاف: «الناس ينسون كل ما فعله. جوعه للفوز لا يفارقه أبدًا، وكذلك حبه للعبة».
+
+#مبابي #ريال_مدريد',NULL,'regroupé','2026-12-28T19:55:52','regroupé','2026-12-28T19:55:52');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T19:31:17',0.42,1797282000,0.44,1797688800,0.0432168);
-INSERT INTO "quota_claude" VALUES('2026-12-14T19:35:37',0.43,1797282000,0.44,1797688800,0.0412228);
-INSERT INTO "quota_claude" VALUES('2026-12-14T19:36:02',0.43,1797282000,0.44,1797688800,0.1243938);
-INSERT INTO "quota_claude" VALUES('2026-12-14T19:50:43',0.44,1797282000,0.44,1797688800,0.0393688);
-INSERT INTO "quota_claude" VALUES('2026-12-14T19:50:48',0.44,1797282000,0.44,1797688800,0.0486839);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:18',0.44,1797282000,0.44,1797688800,0.0402188);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:01:40',0.45,1797282000,0.44,1797688800,0.0713799);
 INSERT INTO "quota_claude" VALUES('2026-12-14T20:40:50',0.46,1797282000,0.44,1797688800,0.0396928);
@@ -66833,6 +66844,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T19:25:58',0.06,1798495200,0.26,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:30:50',0.06,1798495200,0.26,1798898400,0.029616);
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:30:51',0.06,1798495200,0.26,1798898400,2.53048000000000022e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T19:31:05',0.06,1798495200,0.26,1798898400,0.0734049);
+INSERT INTO "quota_claude" VALUES('2026-12-28T19:55:38',0.07,1798495200,0.26,1798898400,0.028118);
+INSERT INTO "quota_claude" VALUES('2026-12-28T19:55:52',0.07,1798495200,0.26,1798898400,0.0713089);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72726,4 +72739,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/premier-league/2026/12/28
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-recibe-mas-doble-goles-por-partido-en-champions-en-liga-167-frente-078_348709_102.html','El Madrid de Mourinho recibe más del doble de goles por partido en Champions que en Liga: 1,67 frente a 0,78','2026-12-28T19:30:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-pedro-martinez-anota-518-puntos-mas-pablo-laso-en-sus-primeros-33-partidos-pero-ha-ganado-menos_348703_102.html','El Madrid de Pedro Martínez anota 518 puntos más que el de Pablo Laso en sus primeros 33 partidos, pero ha ganado uno menos','2026-12-28T19:30:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-puede-ascender-mediocentro-con-salida-thiago-pitarch-ya-jugo-contra-inter-milan-avila_348708_102.html','Alexander Arnold puede ''ascender'' a mediocentro con la salida de Thiago Pitarch: ya jugó ahí contra Inter de Milán y Ávila','2026-12-28T19:31:05');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a853795825979974530-kylian-mbappe-devoile-le-talent-quil-aimerait-piquer-a-cristiano-ronaldo','Kylian Mbappé dévoile le talent qu’il aimerait piquer à Cristiano Ronaldo','2026-12-28T19:55:52');
 COMMIT;
