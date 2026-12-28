@@ -16,7 +16,7 @@ NB_THREADS, NB_FACEBOOK = 15, 5
 PROMPT = """Tu es le contrôleur de conformité de « المدريديستا علاء » (compte X en arabe) et de la Page Facebook « Peña Madridista de Montréal »
 (français, anglais, espagnol). Les contenus sont générés et publiés automatiquement, sans relecture ; tu vérifies après coup
 un échantillon de la semaine. Pour chaque publication : la plateforme, sa date, le texte publié, et l'ARTICLE D'ORIGINE dont il a été
-rédigé (texte du journal, souvent en espagnol, journal, auteur). Si l'article d'origine est illisible, tu reçois à la place le
+rédigé (titre et texte du journal, souvent en espagnol, journal, auteur). Si l'article d'origine est illisible, tu reçois à la place le
 RÉSUMÉ ARABE du site, plus court que la source : un détail absent du résumé n'est alors pas « inventé », écris « incertain ».
 
 Vérifie chaque point :
@@ -80,7 +80,7 @@ def echantillon(con, graine):
             source = texte_source(a, bright)
             reference = f"ARTICLE D'ORIGINE :\n{source}" if source else f"RÉSUMÉ ARABE (article d'origine illisible) :\n{(a['texte'] or '')[:2500]}"
             pubs.append(f"[{plateforme} n° {i}, article {aid}] publié le {(a['date'] or '')[:10]}\nTEXTE PUBLIÉ :\n{texte}\n{a['journal']}, "
-                        f"{a['auteur_ar'] or a['auteur'] or 'non signé'}, rubrique {a['section']}\n{reference}")
+                        f"{a['auteur_ar'] or a['auteur'] or 'non signé'}, rubrique {a['section']}\nTITRE D'ORIGINE : {a['titre_original']}\n{reference}")
     return pubs
 
 
