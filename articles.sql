@@ -682,7 +682,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T05','haiku',3,35372,1577);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','sonnet',7,113558,6167);
 INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
-INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',5,63496,12980);
+INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',8,89665,13179);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',1,11950,446);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -798,11 +798,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',15,30,149094,72255,4621,0.3501994);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',16,32,161354,75389,4802,0.3657754);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',6,12,12308,25115,730,0.1090148);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',10,20,87766,160765,36597,1.0178466);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',6,24,50634,20222,3228,0.00616714);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',2,4,2627,8144,18,3.3026700000000006e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',4,8,6565,14975,36,6.09325000000000074e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24372,6 +24372,7 @@ INSERT INTO "decisions" VALUES(3380,'2026-12-28T08:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3381,'2026-12-28T08:01:07','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-tiene-informes-jj-gabriel-hablan-jugador-con-mucho-potencial-desequilibrio_348662_102.html','Defensa Central','Mourinho tiene informes de J.J Gabriel que hablan de un jugador "con mucho potencial y desequilibrio"','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3382,'2026-12-28T08:01:07','WEEK_MODE','https://www.footmercato.net/a1052038918518655698-real-madrid-jose-mourinho-pourrait-bloquer-un-autre-depart','Foot Mercato','Real Madrid : José Mourinho pourrait bloquer un autre départ',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3383,'2026-12-28T08:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/hezonja-sube-foto-viendo-clasico-alimenta-rumores-sobre-su-posible-vuelta-madrid_348659_102.html','Defensa Central','Hezonja sube una foto viendo el Clásico y alimenta los rumores sobre su posible vuelta al Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3384,'2026-12-28T08:05:37','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/28/racing-quiere-thiago-pitarch-madrid-aun-dado-luz-verde-salida.html','Marca','El Racing quiere a Thiago Pitarch, pero el Madrid aún no ha dado luz verde a su salida',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26663,6 +26664,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b31f2e0cd21efd262e83cd6','https://twitter.
 INSERT INTO "liens_x" VALUES('13038186','https://x.com/ElMadridistAlaa/status/2137425819169653092','2026-12-28T05:50:01.730Z');
 INSERT INTO "liens_x" VALUES('buffer:6b320249463a1e3678bfbf57','https://twitter.com/ElMadridistAlaa/status/2137436294162587705','2026-12-28T06:31:40');
 INSERT INTO "liens_x" VALUES('buffer:6b320807da623337d27e738f','https://twitter.com/ElMadridistAlaa/status/2137442456899621244','2026-12-28T06:56:09');
+INSERT INTO "liens_x" VALUES('13040938','https://x.com/ElMadridistAlaa/status/2137459795087290842','2026-12-28T08:05:02.303Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -65777,6 +65779,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T08:02:22',0.09,1798459200,0.23,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:02:27',0.11,1798459200,0.24,1798898400,1.18455999999999986e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:02:33',0.11,1798459200,0.24,1798898400,1.96638000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T08:02:35',0.11,1798459200,0.24,1798898400,0.0133629);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:05:37',0.11,1798459200,0.24,1798898400,0.015576);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:05:40',0.11,1798459200,0.24,1798898400,0.0145469);
+INSERT INTO "quota_claude" VALUES('2026-12-28T08:05:41',0.12,1798459200,0.24,1798898400,0.0133589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71555,4 +71560,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/barcelona-es-seg
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a1052038918518655698-real-madrid-jose-mourinho-pourrait-bloquer-un-autre-depart','Real Madrid : José Mourinho pourrait bloquer un autre départ','2026-12-28T08:01:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/hezonja-sube-foto-viendo-clasico-alimenta-rumores-sobre-su-posible-vuelta-madrid_348659_102.html','Hezonja sube una foto viendo el Clásico y alimenta los rumores sobre su posible vuelta al Madrid','2026-12-28T08:01:07');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-tiene-informes-jj-gabriel-hablan-jugador-con-mucho-potencial-desequilibrio_348662_102.html','Mourinho tiene informes de J.J Gabriel que hablan de un jugador "con mucho potencial y desequilibrio"','2026-12-28T08:02:22');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/racing-quiere-thiago-pitarch-madrid-aun-dado-luz-verde-salida.html','El Racing quiere a Thiago Pitarch, pero el Madrid aún no ha dado luz verde a su salida','2026-12-28T08:05:37');
 COMMIT;
