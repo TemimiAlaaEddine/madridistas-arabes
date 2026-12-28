@@ -592,7 +592,7 @@ def connexion(chemin=DB):
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT,
         citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT)""")
-    # faits durables notés par Claude à la rédaction, validés depuis le tableau de bord (faits.py) vers connaissance.md
+    # faits durables notés par Claude à la rédaction, contrôlés et rangés chaque jour dans connaissance.md (faits.py)
     con.execute("CREATE TABLE IF NOT EXISTS faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT)")
     for colonne in ("via", "rapporteur", "sujet", "citation", "chiffres", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
         try:
@@ -615,7 +615,7 @@ def noter_faits(con, article_id, faits, now):
     """Garde au plus 2 faits par article, sans reprendre un fait déjà noté ces 14 derniers jours (même info, autre journal)."""
     connus = [normaliser_titre(f) for (f,) in con.execute("SELECT fait FROM faits WHERE date >= date('now', '-14 days')")]
     for f in (faits if isinstance(faits, list) else [])[:2]:
-        f = str(f).strip()[:200]
+        f = str(f).strip()
         nf = normaliser_titre(f)
         if len(nf.split()) < 4 or any(SequenceMatcher(None, nf, c).ratio() >= SEUIL_DOUBLON for c in connus):
             continue

@@ -208,7 +208,6 @@ def pluriel(n, mot, participe=""):
 MARCHES = {
     "collecteur": "Le système réessaie à chaque passage. Si rien n'est repéré pendant des heures, la revue du lundi dira quels flux ne répondent plus.",
     "redacteur": "Le système réessaie à chaque passage. Au 3e échec de suite, une issue « Alerte : envoi en échec » s'ouvre avec l'erreur : lis-la dans l'onglet Actions.",
-    "memoire": "Va dans « À faire » : décoche les faits faux, puis « Valider sur GitHub » et « Submit new issue ».",
     "controleur": "Ouvre la liste « Tweets bloqués » (zone Chiffres) : pour chaque brouillon encore dans Typefully, publie-le, corrige-le ou supprime-le.",
     "editeur_x": "Le système réessaie à chaque passage. Si ça dure : regarde les tuiles « Quota Typefully » (quota épuisé ?) et « Buffer » (compte X déconnecté ?), puis l'erreur dans l'onglet Actions.",
     "facebook": "Le système réessaie à chaque passage. Si l'erreur parle du jeton : renouvelle-le (python threads.py sur le PC, puis gh secret set FACEBOOK_PAGE_TOKEN, voir LISEZMOI).",
@@ -334,7 +333,7 @@ def repere(val, mediane):
     return "surveiller" if mediane >= 4 and val < mediane / 2 else "normal"
 
 
-def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connaissance=BASE / "connaissance.md",
+def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangement=BASE / "faits.json",
             alertes_gh=(), revues=(), quota=None, brouillons=None, sante=None, indispo=(), github_ok=True, calendrier_club=None,
             bright=None, bilan_semaine=None):  # pas « bilan » : donnees a déjà une fonction locale de ce nom
     dec = heure_madrid(utc) - utc
@@ -357,10 +356,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
     ah, aa = deux("articles", "date")
     rubriques = lignes(con, "SELECT section, count(*) FROM articles WHERE date >= ? AND date < ? GROUP BY 1 ORDER BY 2 DESC", iso(j0), iso(demain))
     fh, fa = deux("faits", "date")
-    relu = re.search(r"Dernier fait relu : (\d+)", connaissance.read_text(encoding="utf-8")) if connaissance.exists() else None
-    a_valider = lignes(con, "SELECT f.id, date(f.date), f.fait, a.journal, a.lien FROM faits f LEFT JOIN articles a ON a.id = f.article_id "
-                            "WHERE f.id > ? ORDER BY f.id LIMIT 60", int(relu.group(1)) if relu else 0)  # 60 par validation au plus
-    faits_attente = (lignes(con, "SELECT count(*) FROM faits WHERE id > ?", int(relu.group(1)) if relu else 0) or [(0,)])[0][0]
+    dernier_rangement = json.loads(rangement.read_text(encoding="utf-8")) if rangement.exists() else None  # écrit par faits.py
     th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)
     imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
     bh, ba = deux("posts", "date", "statut LIKE 'bloqu%'")
@@ -437,9 +433,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
         agent("redacteur", "✍️", "Rédacteur", "Trie et rédige en arabe le résumé commenté de chaque article (Claude)", "pipeline",
               [("Hier", pluriel(ah, "article", "rédigé")), ("Aujourd'hui", pluriel(aa, "article", "rédigé") + (f" ({detail_rub})" if detail_rub else ""))],
               panne("Claude (rédaction)"), actif=aa > 0),
-        agent("memoire", "🧠", "Mémoire", "Note les faits durables de chaque article (table des faits)", "pipeline",
+        agent("memoire", "🧠", "Mémoire", "Note les faits durables de chaque article, les contrôle et les range une fois par jour dans connaissance.md", "pipeline",
               [("Hier", pluriel(fh, "fait", "noté")), ("Aujourd'hui", pluriel(fa, "fait", "noté"))],
-              attente=[f"{pluriel(faits_attente, 'fait')} attendent ta validation"] if faits_attente else [], actif=fa > 0),
+              actif=fa > 0, lien=("Voir le dernier rangement", "#faits") if dernier_rangement else None),
         agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque tweet avant l'envoi : longueur, source, ton, doublons", "pipeline",
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
@@ -594,10 +590,6 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
         alertes.append(alerte("surveiller", f"{pluriel(len(perdues), 'opinion')} choisie(s) par le plan jamais rédigée(s) (48 h).",
                               "Une opinion choisie quitte la salle d'attente : si sa rédaction échoue, elle n'est pas reprise.",
                               MARCHES["plan"], "#ecartees", "Voir la liste"))
-    if faits_attente:
-        alertes.append(alerte("decision", f"{pluriel(faits_attente, 'fait')} noté(s) par la Mémoire à valider.",
-                              "Les faits validés vont dans connaissance.md, que les agents relisent pour ne pas se tromper.",
-                              "Décoche ce qui est faux dans « À faire », puis valide.", "#a-faire", "Valider"))
     alertes.sort(key=lambda a: list(NIVEAUX).index(a["niveau"]))
     indispo.append("Expiration du jeton Facebook : donnée indisponible. Le jeton n'est pas transmis au tableau de bord (workflows inchangés) ; "
                    "la revue du lundi vérifie seulement qu'il fonctionne" + next((f" : « {t} »" for _, t in lignes_sante if "Facebook" in t), "") + ".")
@@ -651,7 +643,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", connais
     }
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
-            "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "faits": a_valider, "revues": list(revues),
+            "rythme": rythme, "kpi": kpi, "agents": agents, "graphes": graphes, "rangement": dernier_rangement, "revues": list(revues),
             "alertes": alertes, "bloques": bloques, "ecartees": ecartees, "publiees": publiees, "plafond": plan.get("plafond"), "indispo": [masquer(i) for i in indispo], "phase": phase_et_match(utc), "conference": conference_du_moment(utc),
             "match": carte_match(con, utc), "agenda": agenda(utc, calendrier_club=calendrier_club), "pena": pena_regie(con, utc),
             "bilan": bilan_semaine,
@@ -824,10 +816,9 @@ def q(ancre, sujet):
     return f'<a class="q" href="#{ancre}" aria-label="Aide : {e(sujet)}" title="{e(sujet)} : voir le glossaire">?</a>'
 
 
-def a_faire(faits, revues=()):
-    """Section « À faire » : revues du lundi à décider (lien vers l'issue, pas à pas) et faits notés à valider (cases à cocher,
-    puis une issue pré-remplie que le workflow « Validation des faits » traite ; seule une issue du propriétaire compte)."""
-    if not (faits or revues):
+def a_faire(revues):
+    """Section « À faire » : revues du lundi à décider (lien vers l'issue, pas à pas)."""
+    if not revues:
         return ""
     appliquer = f"{GH}/actions/workflows/appliquer_revue.yml"
 
@@ -851,21 +842,18 @@ def a_faire(faits, revues=()):
         decide = pluriel(r["a_decider"], "décision") if r["a_decider"] else "à lire"
         return (f'<li class="revue"><b>🧭 {e(r["titre"])}</b> <span>({decide})</span><ol class="etapes">{etapes}</ol>'
                 f'<a class="bouton" href="{e(r["url"])}" target="_blank" rel="noopener">Ouvrir l’issue n° {r["numero"]} →</a></li>')
-    bloc_revues = (f'<h3>Revue des sources {q("g-issue", "issue")}</h3><ul class="revues">{"".join(revue(r) for r in revues)}</ul>') if revues else ""
-    if not faits:
-        return f'<section class="carte a-faire" id="a-faire"><h2>À faire</h2>{bloc_revues}</section>'
+    return (f'<section class="carte a-faire" id="a-faire"><h2>À faire</h2><h3>Revue des sources {q("g-issue", "issue")}</h3>'
+            f'<ul class="revues">{"".join(revue(r) for r in revues)}</ul></section>')
 
-    def ligne(i, d, f, j, lien):
-        source = f' <a href="{e(lien)}" target="_blank" rel="noopener">{e(j)}</a>' if lien else ""
-        return f'<li><label><input type="checkbox" name="fait" value="{i}" checked><span><b>n° {i}</b> · {e(d)} · {e(f)}{source}</span></label></li>'
-    return (f'<section class="carte a-faire" id="a-faire"><h2>À faire</h2>{bloc_revues}'
-            f'<h3>{pluriel(len(faits), "fait")} à valider {q("g-faits", "table des faits")} <small>notés par la Mémoire</small></h3>'
-            f'<p class="aide">Décoche ce qui est faux ou sans intérêt, puis « Valider sur GitHub » et « Submit new issue ». Claude range les faits '
-            f'cochés dans <code>connaissance.md</code> (bonne section, fusion, tableau des matchs) ; les décochés ne reviennent pas. '
-            f'La liste disparaît au passage suivant (10 min environ).</p>'
-            f'<form id="form-faits" autocomplete="off" data-depot="{e(DEPOT)}" data-dernier="{faits[-1][0]}"><ul class="faits">{"".join(ligne(*f) for f in faits)}</ul>'
-            f'<div class="boutons"><button type="button" data-tout="1">Tout cocher</button><button type="button" data-tout="0">Tout décocher</button>'
-            f'<button type="submit" class="principal">Valider sur GitHub →</button></div></form></section>')
+
+def rangement_html(r):
+    """Dernier rangement des faits (faits.py), replié : rien à valider."""
+    if not r:
+        return ""
+    listes = "".join(f'<h3>{nom}</h3><ul>{"".join(f"<li>{e(t)}</li>" for t in r[cle])}</ul>'
+                     for nom, cle in (("Rangés dans connaissance.md", "ranges"), ("Écartés", "ecartes")) if r[cle])
+    return (f'<section class="carte" id="faits"><h2>Mémoire {q("g-faits", "table des faits")} <small>dernier rangement : {e(hm(datetime.fromisoformat(r["date"])))}</small></h2>'
+            f'<details><summary>{pluriel(len(r["ranges"]), "fait", "rangé")}, {pluriel(len(r["ecartes"]), "écarté")}</summary>{listes}</details></section>')
 
 
 def zone_alertes(alertes, indispo):
@@ -1040,7 +1028,7 @@ GLOSSAIRE = [
     ("g-sitemap", "Sitemap", "Le plan du site qu'un journal publie pour les moteurs de recherche. Il sert à trouver les nouveaux articles quand le journal n'a pas de flux RSS."),
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),
     ("g-issue", "Issue", "Une fiche de discussion sur GitHub. Le système en ouvre une chaque lundi (revue des sources) et en cas de panne qui dure (3 échecs de suite)."),
-    ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois validés par toi, ils vont dans connaissance.md, que les agents relisent pour ne pas se tromper."),
+    ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois par jour, Claude les compare à leur article et à connaissance.md, puis les range dans ce fichier ou les écarte (faux ou déjà connus). Les agents relisent ce fichier pour ne pas se tromper."),
     ("g-pena", "Peña", "Le recrutement pour la Peña Madridista de Montréal (Objectif 2027) : une signature par jour au plus, ajoutée à la liste des convoqués ou à la composition officielle sur la Page Facebook quand un match est à moins de 72 h. Le compteur vient de « pena_compteur » dans config.json, mis à jour à la main ; le cas d'événement (confirmé avec lieu, en ligne seulement, ou aucun) vient d'evenements_pena.json. Un événement non confirmé reste absent de ce fichier, donc invisible ici comme sur la Page."),
     ("g-bilan", "Bilan de la semaine", "Le bilan d'audience du lundi, relu dans l'issue « Revue des sources » (la régie ne peut pas appeler Buffer à chaque passage : son quota de requêtes sert à publier) : X par l'API Buffer, qui voit tous les posts du compte, Facebook par les statistiques de la Page. Semaine contre semaine d'avant, médianes par post, post le plus vu, et tendance des vues sur les 4 derniers bilans — les décisions se prennent sur 4 semaines, pas une. Le détail et les classements restent dans l'issue."),
     ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque tweet : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un tweet des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
@@ -1755,7 +1743,7 @@ page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <noscript><p class="horaires">Sans JavaScript, la page ne calcule pas son ancienneté : si la mise à jour a plus de 30 min, le pipeline s'est peut-être arrêté.</p></noscript></div>
 {zone_alertes(d["alertes"], d.get("indispo", []))}
 {match_html(d.get("match"), d.get("agenda", []))}
-{a_faire(d["faits"], d.get("revues", []))}
+{a_faire(d.get("revues", []))}
 {pena_html(d.get("pena"))}
 </section>
 <section class="zone" id="chiffres"><h2 class="zone-titre">Chiffres</h2>
@@ -1767,9 +1755,10 @@ page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 <details class="replie" id="d-contenu" open><summary>Contenu publié <small>par type, écarté, sélection</small></summary>
 {contenu_html(d.get("contenu"))}
 </details>
-<details class="replie" id="d-opinions" open><summary>Opinions et tweets bloqués <small>48 h</small></summary>
+<details class="replie" id="d-opinions" open><summary>Opinions, tweets bloqués et mémoire</summary>
 {ecartees_html(d.get("ecartees", []), d.get("publiees", []), d.get("plafond"))}
 {bloques_html(d.get("bloques", []))}
+{rangement_html(d.get("rangement"))}
 </details>
 </section>
 <section class="zone" id="systeme"><h2 class="zone-titre">Système</h2>
@@ -1951,19 +1940,11 @@ dl{margin:12px 0 0;display:grid;gap:8px}.rang{display:grid;grid-template-columns
 .blocages span{color:var(--doux);font-size:13px}.blocages ul{margin:0;padding:0;list-style:none}.blocages li{color:var(--c)}
 .blocages li.rien{color:var(--doux)}.marche{margin:10px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--fond)}
 .lire{display:inline-flex;align-items:center;font-size:14px;font-weight:600}
-.a-faire h3 small{color:var(--doux);font-weight:400}
 .revues{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .revue{padding:12px 14px;border-radius:9px;background:var(--fond);}.revue>span{color:var(--doux)}
 .etapes{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:6px;font-size:14px}
 .bouton{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:8px 16px;border-radius:10px;background:#2456c4;color:#fff;text-decoration:none;font-weight:600}
 .aide{color:var(--doux);font-size:14px;margin:6px 0 12px}
-.faits{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow-y:auto}
-.faits label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;background:var(--fond);cursor:pointer}
-.faits input{margin-top:4px;width:18px;height:18px;accent-color:var(--vert);flex:none}
-.faits label:has(input:not(:checked)) span{opacity:.5;text-decoration:line-through}
-.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.boutons button{font:inherit;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer}
-.boutons .principal{background:#15803d;border-color:#15803d;color:#fff;font-weight:600;margin-inline-start:auto}
 .glossaire{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}
 .apercu-pena{margin-top:12px}.apercu-pena summary{font-weight:600;font-size:14px}
 .apercu{white-space:pre-line;margin:8px 0 0;padding:10px 12px;border-radius:9px;background:var(--fond);font-size:14px;overflow-wrap:anywhere}
@@ -2056,17 +2037,6 @@ const p=document.getElementById('badge');p.hidden=false;p.classList.add('b-panne
 age();setInterval(age,30000);
 // retour sur un onglet resté ouvert (mobile surtout) : page de plus de 10 min rechargée plutôt qu'affichée « périmée »
 addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-new Date(document.getElementById('bandeau').dataset.genere))/60000>10)location.reload();});
-const F=document.getElementById('form-faits');
-if(F){F.querySelectorAll('[data-tout]').forEach(b=>b.onclick=()=>F.querySelectorAll('input[name=fait]').forEach(c=>c.checked=b.dataset.tout==='1'));
-F.addEventListener('submit',ev=>{ev.preventDefault();
-const g=[...F.querySelectorAll('input[name=fait]:checked')].map(c=>c.value);
-const corps=`Faits relus depuis le tableau de bord. Ne modifie pas les deux lignes ci-dessous.
-
-garder: ${g.join(', ')}
-dernier: ${F.dataset.dernier}
-
-Clique sur « Submit new issue » : Claude range les faits gardés dans connaissance.md, puis ferme cette issue.`;
-window.open(`https://github.com/${F.dataset.depot}/issues/new?title=${encodeURIComponent('Valider des faits')}&body=${encodeURIComponent(corps)}`,'_blank','noopener');});}
 """
 
 

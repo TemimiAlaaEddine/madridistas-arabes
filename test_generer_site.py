@@ -2077,46 +2077,67 @@ _q = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Pa
 assert "450/1000" in statut.page(_q) and "Quota Typefully projeté à 90 %" in statut.page(_q)
 print("OK tableau de bord")
 
-# validation des faits depuis le tableau de bord : lecture de l'issue, rangement sans jamais supprimer, secours « À classer »
+# rangement des faits : sans jamais supprimer, seulement dans les sections de faits, le reste dans « À classer »
 import faits
-assert faits.lire_issue("Texte\n\ngarder: 3, 5,9\ndernier: 12\n") == ([3, 5, 9], 12)
-assert faits.lire_issue("garder: \ndernier: 4") == ([], 4)
+effectif, _, matchs, _ = faits.SECTIONS
+base_c = f"# T\n\nDernier fait relu : 2\n\n## {effectif}\n- a\n- b\n\n## {matchs}\n| D | S |\n|---|---|\n| 1 | 2-0 |\n\n- bilan : 3 buts\n\n## Préférences pour les scripts\n- p"
+ops = [{"n": [3], "action": "ajouter", "section": effectif, "ligne": "- c"},
+       {"n": [4], "action": "ajouter", "section": matchs, "ligne": "| 9 | 1-0 |"},
+       {"n": [4], "action": "remplacer", "ancienne": "- bilan : 3 buts", "ligne": "- bilan : 4 buts"},
+       {"n": [5], "action": "ajouter", "section": "Inconnue", "ligne": "- x"},
+       {"n": [6], "action": "remplacer", "ancienne": "- p", "ligne": "- y"},  # préférence de l'utilisateur : intouchable
+       {"n": [7, 8], "action": "ecarter", "raison": "déjà connu"}]
+texte_c, ranges_c, ecartes_c = faits.integrer(base_c, ops, 9)
+assert "- a\n- b\n- c\n" in texte_c and "| 1 | 2-0 |\n| 9 | 1-0 |\n" in texte_c and "- bilan : 4 buts" in texte_c and "3 buts" not in texte_c
+assert "## À classer\n\n- x\n- y\n\n## Préférences pour les scripts\n- p" in texte_c, texte_c
+assert "Dernier fait relu : 9" in texte_c and len(ranges_c) == 5 and ecartes_c == ["n° 7 : déjà connu", "n° 8 : déjà connu"]
+assert "- a" in faits.extrait(base_c) and "- p" not in faits.extrait(base_c)
 try:
-    faits.lire_issue("garder: 1")
-    raise AssertionError("dernier absent : refusé")
+    faits.integrer(base_c, [{"n": [3], "action": "ajouter", "section": effectif, "ligne": "## titre glissé"}], 9)
+    raise SystemExit("titre glissé : refusé")
 except ValueError:
     pass
-base_c = "# T\n\nDernier fait relu : 2\n\n## Effectif\n- a\n- b\n\n## Matchs\n| D | S |\n|---|---|\n| 1 | 2-0 |\n\n- bilan : 3 buts\n\n## Médias\n\n## Préférences pour les scripts\n- p"
-ops = [{"action": "ajouter", "section": "Effectif", "ligne": "- c"},
-       {"action": "ajouter", "section": "Matchs", "ligne": "| 9 | 1-0 |"},
-       {"action": "remplacer", "ancienne": "- bilan : 3 buts", "ligne": "- bilan : 4 buts"},
-       {"action": "ajouter", "section": "Médias", "ligne": "- m"},
-       {"action": "ajouter", "section": "Inconnue", "ligne": "- x"},  # section inconnue → À classer
-       {"action": "remplacer", "ancienne": "- introuvable", "ligne": "- y"},  # ligne introuvable → À classer
-       {"action": "ajouter", "section": "Effectif", "ligne": "## titre glissé"}]  # ignoré
-texte_c, resume_c = faits.integrer(base_c, ops, [], 9)
-assert "- a\n- b\n- c\n" in texte_c and "| 1 | 2-0 |\n| 9 | 1-0 |\n" in texte_c and "- bilan : 4 buts" in texte_c and "3 buts" not in texte_c
-assert "## Médias\n\n- m\n\n## À classer\n\n- x\n- y\n\n## Préférences" in texte_c, texte_c
-assert "Dernier fait relu : 9" in texte_c and "titre glissé" not in texte_c and len(resume_c) == 6
-assert faits.integrer(base_c, None, ["- s"], 1)[0].count("Dernier fait relu : 2") == 1  # secours ; le numéro ne recule jamais
-assert "## À classer\n\n- s\n" in faits.integrer(base_c, None, ["- s"], 1)[0]
 assert faits.source_officielle("- f. Sources : AS (X, 2026-11-18), Real Madrid CF (site officiel), Marca ; validé le 2026-11-20.") \
     == "- f. Source : Real Madrid CF (site officiel) ; validé le 2026-11-20."
 assert faits.source_officielle("- f. Sources : AS, Real Madrid CF (site officiel).") == "- f. Source : Real Madrid CF (site officiel)."
 assert faits.source_officielle("- f. Sources : AS, Marca.") == "- f. Sources : AS, Marca."
 assert faits.source_officielle("- f. Sources : Real Madrid CF, AS.") == "- f. Source : Real Madrid CF (site officiel)."  # nom abrégé par Claude
-_op = [{"action": "remplacer", "ancienne": "- m", "ligne": "- m. Sources : Marca, Real Madrid CF (site officiel)."}]
-assert "- m. Source : Real Madrid CF (site officiel)." in faits.integrer(base_c, _op, [], 1)[0]  # fusion depuis l'issue
-print("OK validation des faits")
+# main : un fait oublié par Claude ne change rien au fichier ; sinon connaissance.md et le bilan sont écrits
+with tempfile.TemporaryDirectory() as _t:
+    _t = Path(_t)
+    _b = sqlite3.connect(_t / "b.db")
+    _b.executescript("CREATE TABLE articles (id, journal, auteur, titre_original, texte); CREATE TABLE faits (id, article_id, date, fait);"
+                     "INSERT INTO articles VALUES (1, 'AS', 'X', 'T', 'corps'); INSERT INTO faits VALUES (2, 1, '2026-12-28', 'vieux'), (3, 1, '2026-12-28', 'neuf');")
+    _b.close()
+    (_t / "c.md").write_text(base_c, encoding="utf-8")
+    vus_c = []
+    _garde = (faits.CONNAISSANCE, faits.BILAN, faits.DB_PATH, faits.restaurer_base, faits.appeler_json)
+    faits.CONNAISSANCE, faits.BILAN, faits.DB_PATH, faits.restaurer_base = _t / "c.md", _t / "f.json", _t / "b.db", lambda _: None
+    try:
+        faits.appeler_json = lambda p, *a, **k: ([], "")
+        try:
+            faits.main()
+            raise SystemExit("fait oublié : refusé")
+        except ValueError:
+            assert (_t / "c.md").read_text(encoding="utf-8") == base_c and not (_t / "f.json").exists()
+        faits.appeler_json = lambda p, *a, **k: (vus_c.append(p) or [ops[0]], "")
+        faits.main()
+        assert "neuf" in vus_c[0] and "corps" in vus_c[0] and "vieux" not in vus_c[0]
+        assert "Dernier fait relu : 3" in (_t / "c.md").read_text(encoding="utf-8")
+        assert json.loads((_t / "f.json").read_text(encoding="utf-8"))["ranges"] == ["c"]
+        assert "1 fait rangé, 0 écarté" in statut.page(statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), _t / "f.json"))
+    finally:
+        faits.CONNAISSANCE, faits.BILAN, faits.DB_PATH, faits.restaurer_base, faits.appeler_json = _garde
+print("OK rangement des faits")
 
 # Veilleur : fichier de workflow invalide et autres workflows en échec ; l'ancien fichier invalide réparé ne compte plus
 wfs = [{"id": 1, "name": ".github/workflows/x.yml", "path": ".github/workflows/x.yml"},
-       {"id": 2, "name": "Validation des faits", "path": ".github/workflows/faits.yml"},
+       {"id": 2, "name": "Rangement des faits", "path": ".github/workflows/faits.yml"},
        {"id": 3, "name": "Mise à jour", "path": ".github/workflows/mise_a_jour.yml"}]
 run = lambda ev, c: {"event": ev, "status": "completed", "conclusion": c, "created_at": "2026-11-17T20:53:04Z"}  # noqa: E731
 assert statut.alertes_workflows(wfs, {2: [run("push", "failure")]}) == ["fichier de workflow invalide : .github/workflows/x.yml (voir le courriel de GitHub)"]
-assert "« Validation des faits » en échec (2026-11-17 20:53 UTC)" in statut.alertes_workflows(wfs[1:], {2: [run("issues", "failure"), run("issues", "success")]})[0]
-assert statut.alertes_workflows(wfs[1:], {2: [run("issues", "success"), run("issues", "failure")]}) == []  # réparé depuis
+assert "« Rangement des faits » en échec (2026-11-17 20:53 UTC)" in statut.alertes_workflows(wfs[1:], {2: [run("schedule", "failure"), run("schedule", "success")]})[0]
+assert statut.alertes_workflows(wfs[1:], {2: [run("schedule", "success"), run("schedule", "failure")]}) == []  # réparé depuis
 d = statut.donnees(con, _dt(2026, 11, 17, 12), [], None, Path("nulle-part"), Path("nulle-part"), alertes_gh=["fichier invalide"])
 assert "fichier invalide" in {a["id"]: a for a in d["agents"]}["veilleur"]["blocages"]
 print("OK Veilleur des workflows")
