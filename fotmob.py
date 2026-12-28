@@ -32,8 +32,10 @@ def page(chemin):
 
 
 def calendrier():
-    """Matchs du Real (joués et à venir) de sa page FotMob : équipes (id, nom), heure UTC, compétition (leagueId), pageUrl."""
-    return page(f"/teams/{EQUIPE}/fixtures/real-madrid")["fallback"][f"team-{EQUIPE}"]["fixtures"]["allFixtures"]["fixtures"]
+    """Matchs du Real (joués et à venir) de sa page FotMob : équipes (id, nom), heure UTC, compétition (leagueId), pageUrl.
+    pageUrl est refait avec le numéro du match : celui de FotMob désigne l'affiche et peut ouvrir une autre rencontre des deux clubs."""
+    matchs = page(f"/teams/{EQUIPE}/fixtures/real-madrid")["fallback"][f"team-{EQUIPE}"]["fixtures"]["allFixtures"]["fixtures"]
+    return [m | {"pageUrl": f"/match/{m['id']}"} for m in matchs]
 
 
 def match_du(debut):

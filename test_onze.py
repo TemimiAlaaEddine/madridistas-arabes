@@ -36,7 +36,8 @@ type_compo = ["predicted"]
 def page(chemin):
     if "fixtures" in chemin:
         return {"fallback": {"team-8633": {"fixtures": {"allFixtures": {"fixtures": [
-            {"status": {"utcTime": "2026-12-06T15:15:00.000Z"}, "pageUrl": "/matches/athletic-vs-real"}]}}}}}
+            {"id": 77, "status": {"utcTime": "2026-12-06T15:15:00.000Z"}, "pageUrl": "/matches/athletic-vs-real"}]}}}}}
+    assert chemin == "/match/77", chemin  # le lien de FotMob peut ouvrir le match retour
     return {"content": {"lineup": {"lineupType": type_compo[0], "homeTeam": {"id": 8650, "name": "Athletic Club", "starters": []},
                                    "awayTeam": {"id": 8633, "name": "Real Madrid", "formation": "4-2-3-1", "starters": titulaires,
                                                 "subs": [{"name": "Andriy Lunin"}, {"name": "Thiago Pitarch"}, {"name": "Jesús Fortea", "shirtNumber": "32"}]}}}}
