@@ -686,7 +686,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
-INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',8,96707,3520);
+INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',10,137764,6308);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',3,35688,1932);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -802,9 +802,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',28,56,308474,116485,7713,0.5740294);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',29,58,320734,120189,7992,0.5928654);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',10,20,21210,45744,1084,0.195977);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',15,30,158711,213766,48065,1.35164510000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',16,32,172900,224666,50574,1.42175800000000029e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',13,52,113213,40381,6936,1.26815300000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',45,90,87294,153668,748,6.31061400000000105e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -20812,6 +20812,15 @@ INSERT INTO "articles" VALUES(2202,'2026-12-28T10:00:00','mercato','رومانو
 وبحسب «ديفينسا سنترال»، لا يريد صاحب القميص رقم 7 الاستسلام، لكنه قد يفكر جديًا في الرحيل إذا طال هذا الوضع أشهرًا أخرى. ويرى الموقع أن انتقاله في الشتاء صعب للغاية، إذ يتطلب ناديًا مستعدًا لمنحه راتبًا صافيًا بين 20 و25 مليون يورو، ودفع مبلغ يقترب من 100 مليون.
 
 ويشير الموقع أيضًا إلى أن أشخاصًا في محيط اللاعب باتوا نادمين على التجديد، ويعتقدون أن الرحيل الصيف الماضي، أو مجانًا في 2027، كان أفضل له.','Fabrizio Romano','فابريتسيو رومانو','Defensa Central','es','https://defensacentral.com/actualidad/fabrizio-romano-sobre-posible-fichaje-vinicius-por-psg-no-hay-nada-concreto-madrid-no-esta-planificando-su-salida_348665_102.html','Fabrizio Romano, sobre el posible fichaje de Vinicius por el PSG: "No hay nada concreto, el Madrid no está planificando su salida"','info','["vinicius", "mourinho", "diomande"]','يوتيوب','Nano Antón','','ريال مدريد لا يخطط لرحيل فينيسيوس حاليًا ولا شيء ملموس مع باريس','[]','{"fr": "Romano : rien de concret entre Vinicius et le PSG", "en": "Romano: nothing concrete between Vinicius and PSG", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid ne prépare pas pour l''instant un départ de Vinicius et il n''y a rien de concret avec le PSG. Mourinho ne veut aucun départ en janvier.", "resume_en": "According to Fabrizio Romano, Real Madrid are not currently planning for Vinicius to leave and there is nothing concrete with PSG. Mourinho wants no departures in January."}','https://img.asmedia.epimg.net/resizer/v2/YDO6HUYD6NFZ3FUXHW3CZ36PYM.JPG?auth=9ccfde177e067d69170448ae561e1ab01975d2a4c8815ca5d9433f59798f8068&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2203,'2026-12-28T10:08:02','actus','باراتيتشي عن ماستانتونو: «يُقال الكثير» وعلاقتنا بالملكي ممتازة','مدير فيورنتينا الرياضي يرد على الحديث عن رحيل مبكر في يناير، ويكشف أن ناديه تحدث مع ريال مدريد بشأن لاعبه المعار.','أكد المدير الرياضي لنادي فيورنتينا، فابيو باراتيتشي، أن ناديه يعدّ فرانكو ماستانتونو، المعار من ريال مدريد، لاعبًا مهمًا، في رد على أحاديث رحيله في يناير نقلته «آس».
+
+وقال باراتيتشي لبرنامج «راديو أنكيو لو سبورت» الإيطالي إن اللاعب شارك في 15 مباراة من أصل 16، وإن عليه هو أيضًا أن يقتنع بالبقاء ويؤمن بالمشروع، شأنه شأن بقية زملائه.
+
+ورأى أن «هناك كلامًا أكثر من اللازم» حول ابن التاسعة عشرة، الذي جاء إلى فلورنسا ليكتسب الخبرة، ولم يقلل من أهميته اللعب بعيدًا عن مركزه أحيانًا.
+
+وكان ماستانتونو قد دخل أخيرًا في دائرة المداورة بعدما كان حضوره ثابتًا، ما أثار مخاوف من استيائه وإنهاء الإعارة مبكرًا. ويمر فيورنتينا ببداية موسم كارثية تضعه على حافة منطقة الهبوط، وقد أعاد باولو فانولي إلى مقعد المدرب خلفًا لفابيو غروسو.
+
+وأشار باراتيتشي إلى أن العلاقة مع ريال مدريد ممتازة، وأن الناديين تحدثا عن اللاعب، دون أي جديد بشأن مستقبله حتى الآن.','Sabrina Uccello','سابرينا أوتشيلو','AS','es','https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','info','[]','','','','فيورنتينا يتمسك بأهمية ماستانتونو ويؤكد أنه تحدث مع ريال مدريد بشأنه','[]','{"fr": "Mastantuono : Paratici affirme que la Fiorentina entretient d''excellentes relations avec le Real Madrid", "en": "Mastantuono: Paratici says Fiorentina have an excellent relationship with Real Madrid", "source": "Radio Anch''io lo Sport", "resume_fr": "Fabio Paratici, directeur sportif de la Fiorentina, assure que Franco Mastantuono, prêté par le Real Madrid, est un joueur important, au moment où l''on évoque un départ en janvier. Il estime qu''on en parle trop et confirme avoir discuté du joueur avec le Real.", "resume_en": "Fiorentina sporting director Fabio Paratici says Franco Mastantuono, on loan from Real Madrid, is an important player, amid talk of a January exit. He feels there is too much talk and confirms the club has spoken with Real about him."}','https://img.asmedia.epimg.net/resizer/v2/QHTM5SIV3ZH4RFZ2AWWTC5NCGY.jpg?auth=ce26b33162302291d07f62d4eec2639430af99499238cd40daab34f31492f099&width=1472&height=828&focal=1175%2C548','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24429,6 +24438,8 @@ INSERT INTO "decisions" VALUES(3398,'2026-12-28T10:01:00','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3399,'2026-12-28T10:05:44','WEEK_MODE','https://www.elmundo.es/loc/famosos/2026/12/28/6b322d82e4d4d896268b4576.html','El Mundo','Kylian Mbappé y Ester Expósito comparten su primer posado juntos: desde Maldivas en un lujoso resort',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3400,'2026-12-28T10:11:06','WEEK_MODE','https://trivela.com.br/espanha/rodrygo-selecao-brasileira-pode-ser-obrigado-deixar-real-madrid/','Trivela','Real Madrid: Rodrygo pode ter decisão difícil para voltar a brilhar na seleção brasileira','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'retour de rodrygo','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3401,'2026-12-28T10:11:06','WEEK_MODE','https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-el-viejo-deseo-del-castellon-para-enero-radio-castellon/','Cadena SER','Valverde, el viejo deseo del Castellón para enero',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3402,'2026-12-28T10:15:43','WEEK_MODE','https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','AS','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3403,'2026-12-28T10:15:43','WEEK_MODE','https://www.managingmadrid.com/117087/real-madrid-basketball-el-clasico-2026-win-llull','Managing Madrid','Real Madrid Basketball conquer Barcelona in dominating El Clásico win',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26729,6 +26740,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b32256671989f39880a3ae9','https://twitter.
 INSERT INTO "liens_x" VALUES('13042943','https://x.com/ElMadridistAlaa/status/2137481196364001785','2026-12-28T09:30:04.722Z');
 INSERT INTO "liens_x" VALUES('buffer:6b32322d292e10551fcd7388','https://twitter.com/ElMadridistAlaa/status/2137487714110820387','2026-12-28T09:55:58');
 INSERT INTO "liens_x" VALUES('buffer:6b323381292e10551fce2118','https://twitter.com/ElMadridistAlaa/status/2137489139989626900','2026-12-28T10:01:40');
+INSERT INTO "liens_x" VALUES('13043694','https://x.com/ElMadridistAlaa/status/2137492513426690304','2026-12-28T10:15:02.908Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28188,6 +28200,7 @@ INSERT INTO "page_facebook" VALUES(2199,'2026-12-28T08:31:26','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2200,'2026-12-28T09:01:35','1443899325477551_122127464343544862');
 INSERT INTO "page_facebook" VALUES(2201,'2026-12-28T09:56:05','1443899325477551_122127485271544862');
 INSERT INTO "page_facebook" VALUES(2202,'2026-12-28T10:01:44','1443899325477551_122127486183544862');
+INSERT INTO "page_facebook" VALUES(2203,'2026-12-28T10:16:00','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64036,6 +64049,15 @@ INSERT INTO "posts" VALUES(2202,'🔄 ميركاتو | فابريتسيو روم
 كما يشير الموقع إلى أن أشخاصًا في محيطه باتوا نادمين على تجديده حتى 2032.
 
 #فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-28T10:01:18','buffer:6b323381292e10551fce2118','2026-12-28T10:01:40');
+INSERT INTO "posts" VALUES(2203,'🔄 ميركاتو | راديو أنكيو لو سبورت الإيطالية | مدير فيورنتينا عن ماستانتونو: «يُقال الكثير»
+
+فابيو باراتيتشي يرد على الحديث عن رحيل لاعب ريال مدريد المعار في يناير، ويؤكد أنه مهم للفريق.
+
+وقال إن اللاعب خاض 15 مباراة من 16، لكن عليه أيضًا أن يقتنع بالبقاء ويؤمن بفيورنتينا، مثل جميع زملائه.
+
+وأضاف: «لدينا علاقة ممتازة مع ريال مدريد، وتحدثنا معهم عن فرانكو».
+
+#ماستانتونو #ريال_مدريد',NULL,'regroupé','2026-12-28T10:16:00','regroupé','2026-12-28T10:16:00');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:16:09',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:20:46',1.0,1797246000,0.38,1797688800,0.0);
@@ -65943,6 +65965,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:04',0.22,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:06',0.22,1798459200,0.25,1798898400,0.0321598);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:07',0.22,1798459200,0.25,1798898400,0.0133589);
 INSERT INTO "quota_claude" VALUES('2026-12-28T10:11:11',0.22,1798459200,0.25,1798898400,0.00086697);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:15:43',0.22,1798459200,0.25,1798898400,0.018836);
+INSERT INTO "quota_claude" VALUES('2026-12-28T10:16:00',0.22,1798459200,0.25,1798898400,0.0701129);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71740,4 +71764,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-
 INSERT INTO "vus" VALUES('https://www.elmundo.es/loc/famosos/2026/12/28/6b322d82e4d4d896268b4576.html','Kylian Mbappé y Ester Expósito comparten su primer posado juntos: desde Maldivas en un lujoso resort','2026-12-28T10:05:44');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/rodrygo-selecao-brasileira-pode-ser-obrigado-deixar-real-madrid/','Real Madrid: Rodrygo pode ter decisão difícil para voltar a brilhar na seleção brasileira','2026-12-28T10:11:06');
 INSERT INTO "vus" VALUES('https://cadenaser.com/comunitat-valenciana/2026/12/28/valverde-el-viejo-deseo-del-castellon-para-enero-radio-castellon/','Valverde, el viejo deseo del Castellón para enero','2026-12-28T10:11:06');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117087/real-madrid-basketball-el-clasico-2026-win-llull','Real Madrid Basketball conquer Barcelona in dominating El Clásico win','2026-12-28T10:15:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/paratici-mastantuono-tenemos-una-excelente-relacion-con-el-real-madrid-f202612-n/','Paratici: “¿Mastantuono? Tenemos una excelente relación con el Real Madrid”','2026-12-28T10:16:00');
 COMMIT;
