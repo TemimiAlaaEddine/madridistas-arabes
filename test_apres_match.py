@@ -169,6 +169,7 @@ try:
         assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]["media_ids"]) for _, c, _m in _envois] == [
             ("8h", ["matchs/x/xg.png"]), ("10h", ["matchs/x/photos/club-1.jpg"]), ("12h", [])], _envois
         assert all(c["draft_title"].endswith("(2026-11-21)") for _, c, _m in _envois), "titres sans numéro"
+        assert ["⚠️ sans image" in c["draft_title"] for _, c, _m in _envois] == [False, False, True]
         _envois.clear()
         def _panne_au_troisieme(chemin, corps=None, methode=None):
             _envois.append((chemin, methode))
@@ -206,13 +207,13 @@ try:
             _demandes.append(prompt)
             if "### T1" in prompt:
                 return ("T1 | C1\nT2 | 36 | Arda Güler\nT2 | 13 | Yan Diomande\nT3 | P2\nT3 | P3\nT3 | P1\n"
-                        "T4 | C1\nT4 | G9\nT4 | 99 | Yan Diomande\nT5 | G2\n")
+                        "T4 | M36\nT4 | C1\nT4 | G9\nT4 | 99 | Yan Diomande\nT5 | M36\nT5 | M99\n")
             return "OUI" if "13.jpg" in prompt and "numéro 25" in prompt or "Vinicius en Riazor" in prompt else "NON"
         a.appeler_claude = _yeux
         _t = a.choisir_visuels(_fichier, _d, _entete, celta)
         assert [i for _, i in a.tweets_du_fichier(_t)] == [[f"matchs/x/{x}"] for x in (
-            "photos/club-1.jpg", "photos/13.jpg", "photos/presse-01.jpg", "graphiques/comparaison.png", "graphiques/xg.png")], _t
-        assert "C1 = Kylian Mbappé et Jude Bellingham" in _demandes[0] and "[graphique" not in _demandes[0] and _t.endswith("## المصادر\n- x\n")
+            "photos/club-1.jpg", "photos/13.jpg", "photos/presse-01.jpg", "photos/36.jpg")] + [[]], "photo d'ambiance en dernier, jamais deux fois ; sinon rien"
+        assert a.re.search("C1 = Kylian Mbappé et Jude Bellingham, .+/club-1.jpg", _demandes[0]) and "[graphique" not in _demandes[0] and _t.endswith("## المصادر\n- x\n")
         assert sum("### T1" in x for x in _demandes) == 1, "un seul appel de choix pour tous les tweets"
         def _panne(*_, **__):
             raise a.ErreurClaude("quota")
@@ -231,7 +232,7 @@ try:
                 assert _essais == ([(_attendu, [0.2, 0.05, 0.6, 0.95])] if _attendu else []) and _f.parent.name == ("photos" if _attendu else "graphiques"), (_oui, _f, _essais)
         finally:
             cartes_opta.cartes, cartes_opta.avec_photo = _co
-        assert _v == [["matchs/x/photos/01.jpg"], ["matchs/x/graphiques/comparaison.png"], ["matchs/x/graphiques/xg.png"], [], []], _v
+        assert _v == [[]] * 5, "choix en panne : aucune image au hasard"
 finally:
     a.BASE, a.appeler_claude, a.legendes_de_presse, a.galerie.telecharger_image = _vrais
 print("OK visuel pour chaque tweet")
@@ -283,7 +284,7 @@ def _faux_claude(prompt, modele=None, effort=None, outils="", consigne="", *_, *
         return json.dumps([{"joueur": "Arda Güler", "tweet": "⭐ غولر: تقييمه 8.4"}, {"joueur": "X", "tweet": "⭐ x: سدد 98765 مرة"}])
     if consigne:
         return "# تحليل\nسياق\n---\nأ\n---\nب\n---\nج\n"
-    return "T1 | G1\nT2 | C1" if "### T1" in prompt else "[]"  # choix des visuels ; relecture sans faute
+    return "T1 | G1\nT2 | C1\nT3 | M1" if "### T1" in prompt else "[]"  # choix des visuels ; relecture sans faute
 
 
 with tempfile.TemporaryDirectory() as _tmp:

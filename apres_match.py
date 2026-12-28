@@ -98,7 +98,7 @@ Réponds par un tableau JSON, 2 à 5 tweets, d'abord le joueur dont les supporte
 GRAPHIQUE = re.compile(r"^\[(?:graphique|photo):\s*([^\]]+?)\s*\]\s*$", re.M)  # photo : celle du joueur (tweets joueurs)
 
 CHOISIR_VISUELS = """Choisis le visuel de chacun des tweets ci-dessous, qui analysent un match du Real Madrid ({match}). Ouvre d'abord
-avec Read tous les graphiques et toutes les planches listés, puis compare toutes les sources :
+avec Read tous les graphiques, toutes les photos du club et toutes les planches listés, puis compare toutes les sources :
 - graphiques : {graphiques}
 - photos nommées par le club : {club}
 - galerie du club, planches de photos numérotées : {planches}
@@ -112,9 +112,14 @@ avec Read tous les graphiques et toutes les planches listés, puis compare toute
 Le bon visuel montre le sujet du tweet. Tweet sur un ou des joueurs : leur photo, ensemble s'il les compare, de préférence en action ; un
 joueur cité en passant n'est pas le sujet. Tweet sur un but, les arrêts du gardien ou les passes d'un créateur : la carte de ce fait précis
 s'il y en a une parmi les graphiques, avant la photo. Tweet sur le jeu de l'équipe : le graphique qui fait voir à lui seul le fait qu'il défend, sinon
-la photo du joueur qui l'incarne. Jamais un graphique qui contredit le texte.
-Propose jusqu'à 3 visuels par tweet, le meilleur d'abord, avec un premier choix différent pour chaque tweet. Une ligne par visuel, sans
-autre texte : « T1 | G2 », « T1 | C1 », « T1 | P3 », ou pour la galerie « T1 | 12 | nom du joueur, tel que dans la liste des numéros ».
+la photo du joueur qui l'incarne. Jamais un graphique qui contredit le texte, ni des joueurs qui fêtent, se
+félicitent ou se tapent dans la main sous une critique ou un moment difficile : là, un duel ou une action.
+Lis d'abord tous les tweets : chaque visuel n'est proposé que pour un seul, celui dont il montre le sujet principal. Propose jusqu'à 3 visuels
+par tweet, le meilleur d'abord. Ajoute à chaque tweet 2 photos
+d'ambiance de la galerie, prises seulement si aucun visuel ne convient : l'équipe, plusieurs joueurs du Real ou une action du match, dans
+le ton du tweet, jamais un joueur seul dont le tweet ne parle pas, et différentes d'un tweet à l'autre.
+Une ligne par visuel, sans autre texte : « T1 | G2 », « T1 | C1 », « T1 | P3 », pour la galerie « T1 | 12 | nom du joueur, tel que dans la
+liste des numéros », pour une photo d'ambiance « T1 | M12 ».
 
 {tweets}"""
 VERIFIER_PHOTO = """Lis l'image {fichier}. Vois-tu nettement, au premier plan, un joueur du Real Madrid (maillot blanc, ou tenue de gardien) dont le
@@ -366,17 +371,20 @@ def proposer_visuels(tweets, match, dossier, photos, legendes):
     club = photos_du_club(photos)
     reponse = appeler_claude(CHOISIR_VISUELS.format(
         match=match, graphiques=", ".join(f"G{n} = {g.resolve().as_posix()}" for n, g in enumerate(graphiques, 1)) or "aucun",
-        club=" ; ".join(f"C{n} = {' et '.join(noms)}" for n, noms in enumerate(club.values(), 1)) or "aucune",
+        club=" ; ".join(f"C{n} = {' et '.join(noms)}, {(BASE / f).resolve().as_posix()}" for n, (f, noms) in enumerate(club.items(), 1)) or "aucune",
         planches=", ".join(x.resolve().as_posix() for x in planches) or "aucune", numeros=liste[1].strip() if liste else "-",
         legendes="\n".join(f"P{n}. {l}" for n, (l, _) in enumerate(legendes, 1)) or "aucune",
         tweets="\n\n".join(f"### T{n}\n{t}" for n, t in enumerate(tweets, 1))), CONFIG.get("modele_redaction", "sonnet"), "low", outils="Read")
     choix = {}
-    for tweet, source, n, nom in re.findall(r"^\s*T(\d+)\s*\|\s*([GCP]?)(\d+)[ \t]*(?:\|[ \t]*([^|\n]+?)[ \t]*)?(?:\||$)", reponse, re.M):
+    lignes = re.findall(r"^\s*T(\d+)\s*\|\s*([GCPM]?)(\d+)[ \t]*(?:\|[ \t]*([^|\n]+?)[ \t]*)?(?:\||$)", reponse, re.M)
+    for tweet, source, n, nom in sorted(lignes, key=lambda v: v[1] == "M"):  # photos d'ambiance en dernier
         i, vus = int(n) - 1, choix.setdefault(int(tweet), [])
         if source == "G" and 0 <= i < len(graphiques):
             vus.append((graphiques[i], None, None))
         elif source == "C" and 0 <= i < len(club):
             vus.append((BASE / list(club)[i], None, None))
+        elif source == "M":
+            vus.append((dossier / "photos" / f"{i + 1:02d}.jpg", None, None))
         elif source == "P" and 0 <= i < len(legendes):
             f = dossier / "photos" / f"presse-{i + 1:02d}.jpg"
             vus.append((f, legendes[i][1], VERIFIER_PRESSE.format(fichier=f.resolve().as_posix(), legende=legendes[i][0])))
@@ -397,8 +405,9 @@ def visuel_bon(f, url, verification, prises):
 
 
 def choisir_visuels(texte, dossier, photos, m):
-    """Le fichier de l'analyse avec un visuel par tweet, le seul endroit où ils sont choisis (22 déc.) : le meilleur proposé, sinon la
-    photo principale du club (01.jpg, elle ouvre sa galerie), sinon un graphique général pas encore pris (une carte-*.png de cartes_opta ne va qu'au tweet sur son fait). Jamais bloquant."""
+    """Le fichier de l'analyse avec un visuel par tweet, le seul endroit où ils sont choisis : le meilleur proposé, sinon
+    une photo d'ambiance du match dans le ton du tweet, sinon rien (choix de l'utilisateur, 27 déc. : aucune image posée sans lire le texte).
+    Jamais bloquant."""
     blocs = fanatique.blocs(texte)
     tweets = [GRAPHIQUE.sub("", b).strip() for b in blocs]
     try:
@@ -406,10 +415,9 @@ def choisir_visuels(texte, dossier, photos, m):
     except (ErreurClaude, OSError) as err:
         print(f"! visuels non choisis ({err})")
         choix = {}
-    secours = [(f, None, None) for f in (dossier / "photos/01.jpg", *sorted(dossier.glob("graphiques/*.png"))) if not f.name.startswith("carte-")]
     prises = set()  # contenus : le club publie la même photo sous deux noms
     for n, (bloc, tweet) in enumerate(zip(blocs, tweets), 1):
-        for f, url, verification in choix.get(n, [])[:3] + secours:
+        for f, url, verification in choix.get(n, [])[:5]:
             try:
                 bon = visuel_bon(f, url, verification, prises)
             except (ErreurClaude, OSError) as err:
@@ -481,8 +489,10 @@ def analyser(m, observations=None):
     faits = []
     try:
         for texte, visuel, quand in zip(textes, images, horaires(m, len(textes), datetime.now(timezone.utc))):
-            corps = {"draft_title": f"{alerte_chiffres(texte, ref)}تحليل {m['match']} ({date_madrid(m)})",
-                     "platforms": {"x": {"enabled": True, "posts": [joindre({"text": texte}, visuel[:1])]}}}
+            post = joindre({"text": texte}, visuel[:1])
+            sans_image = "" if post.get("media_ids") else "⚠️ sans image | "  # aucun visuel, ou refusé par Typefully
+            corps = {"draft_title": f"{alerte_chiffres(texte, ref)}{sans_image}تحليل {m['match']} ({date_madrid(m)})",
+                     "platforms": {"x": {"enabled": True, "posts": [post]}}}
             if quand:  # programmé : relu et modifiable jusque-là ; publié à la main avant, il ne repart pas une deuxième fois
                 corps["publish_at"] = quand
             faits.append(typefully_api("drafts", corps)["id"])
