@@ -77,7 +77,7 @@ _st_f = {"xG non-penalty": ["2.68", "0.93"], "xG on target (xGOT)": ["1.0", "0.4
 for dom in (True, False):  # contre son camp du Real (0-1) : pas une victoire, et le gardien n'y est pour rien
     t_ = _faits([_ev(20, 52, "Goal", isShot=True, qualifiers=_quals("OwnGoal"), id=5)], _st_f, dom)
     assert "dominé sans gagner : npxG 2.68 contre 0.93" in t_ and "domination nette" not in t_ and "occasions gâchées : 7" in t_ and "gardien" not in t_, t_
-    assert "0 buts hors penalty pour 2.68 npxG" in t_ and "[7. défense basse]" not in t_, t_
+    assert "0 buts hors penalty pour 2.68 npxG" in t_ and "[3. défense basse]" not in t_, t_
 _pen = _ev(53, 62, "Goal", isShot=True, periode=2, qualifiers=_quals("Penalty"), playerId=9, id=1)
 _tir = _ev(60, 62, "SavedShot", isShot=True, periode=2, id=2)
 _carton = lambda mn: _ev(mn, 52, "Card", periode=2, playerId=3, qualifiers=_quals("Red"))
@@ -87,7 +87,7 @@ assert "penalty (adversaire) : Mbappé, 54', marqué, xG 0.79 hors du npxG" in t
 t_ = _faits([_carton(85)], _st_f)
 assert "Huijsen, 86'" in t_ and "avant (" not in t_ and "mêlent" not in t_, t_
 t_ = _faits([], {"xG non-penalty": ["1.0", "0.5"]})  # stats absentes de FotMob : aucun fait inventé (« duels perdus : 0 gagnés sur 0 »)
-assert "[tout le match]" not in t_ and "[7." not in t_ and "nan" not in t_, t_
+assert "[tout le match]" not in t_ and "[3." not in t_ and "nan" not in t_, t_
 assert "stats FotMob absentes" in sans and "stats FotMob absentes" not in t_, "un bloc sans FotMob doit dire ce qu'il n'a pas jugé"
 print("OK faits marquants")
 
@@ -106,7 +106,29 @@ _seq = [dict(_ev(10, 52, "BallRecovery", x=40), t=10.0), dict(_ev(10, 52, x=40, 
 s1, s2 = bascules.sequences(_seq, [])
 assert s1["rapide"] and not s1["placee"] and len(s1["tirs"]) == 1, s1
 assert s2["directe"] and not s2["cpa"], s2
-assert "1. construction" in texte and "8. CPA défensifs" in texte and "7. défense basse" in texte
+assert texte.count("1. construction / pressing haut") == 2 and texte.count("5. CPA offensifs / défensifs") == 2, "5 duels dans chaque sens"
+# progression : arrêtée au milieu, arrivée sans la surface, arrivée puis passe dans la surface ; un contre ou un ballon perdu tout de suite n'en est pas
+_pose = lambda t0, *xs, y=50: [dict(_ev(int(t0), 52, x=a, endx=z, qualifiers=[{"type": {"displayName": "ThrowIn"}}] if i == 0 else []), t=t0 + i * 0.3, y=y, endY=y)
+                               for i, (a, z) in enumerate(zip(xs, xs[1:]))]
+_perte = lambda t: [dict(_ev(int(t), 62, "BallRecovery", x=50), t=t)]
+_dp = _seq[:4] + _perte(25) + _pose(26, 40, 60) + _perte(27) + _pose(30, 40, 55, 60) + _perte(31) + _pose(40, 40, 60, 75, y=90) + _perte(41) + _pose(50, 40, 60, 75, 90) + _perte(52)
+_d5 = dict(bascules.duels_de_phases(bascules.sequences(_dp, []), _dp, 52, 62, 0, 90, False))
+assert _d5["2. progression / bloc médian"].startswith("3 possessions posées passées au milieu") and ": 67 %" in _d5["2. progression / bloc médian"], _d5
+assert _d5["3. attaque placée / défense basse"].startswith("2 attaques placées dans le dernier tiers : 50 %"), _d5
+assert "1 ballons gagnés" in _d5["4. transition offensive / défensive"], _d5
+# construction : un ballon gagné près de son but puis perdu aussitôt n'en est pas une ; une faute subie ne fait pas échouer la progression
+_cf = lambda t, x, endx, y=50: dict(_ev(int(t), 52, x=x, endx=endx, qualifiers=_quals("FreekickTaken")), t=t, y=y, endY=y)
+_dc = [dict(_ev(5, 52, "BallRecovery", x=10), t=5.0)] + _perte(6) + _pose(8, 10, 30, 60) + _perte(9) + _pose(30, 40, 55, 60) + [_cf(31.5, 60, 55)] + _perte(32)
+_c5 = dict(bascules.duels_de_phases(bascules.sequences(_dc, []), _dc, 52, 62, 0, 90, False))
+assert _c5["1. construction / pressing haut"].startswith("1 possessions construites depuis son tiers défensif : 100 %"), _c5
+assert _c5["2. progression / bloc médian"].startswith("1 possessions posées") and ": 100 %" not in _c5["2. progression / bloc médian"], _c5
+# coup franc entre le milieu et le dernier tiers : joué court, une remise en jeu ; envoyé dans la surface, un CPA. Tir tardif après un corner : attaque placée
+assert [bascules.sequences([_cf(10, 60, z)], [])[0]["cpa"] for z in (55, 90)] == [False, True]
+_tard = [dict(_ev(70, 52, x=99, endx=80, qualifiers=_quals("CornerTaken")), t=70.0), dict(_ev(70, 52, "MissedShots", x=85, isShot=True), t=70.5)]
+assert bascules.sequences(_tard)[-1]["tirs"][0]["phase"] == "placee"
+# ballon gagné près de son but, deux passes puis perdu : une construction ratée ; elle ne disparaît pas du compte parce qu'elle a échoué vite
+_dr = [dict(_ev(5, 52, "BallRecovery", x=10), t=5.0), dict(_ev(5, 52, x=10, endx=20), t=5.05), dict(_ev(5, 52, x=20, endx=30), t=5.1)] + _perte(5.15)
+assert [len(bascules.constructions(bascules.sequences(q, [])[:1])) for q in (_dr, _dr[:2] + _perte(5.15))] == [1, 0]
 print("OK phases")
 
 # Ballon revenu au gardien puis long ballon et tir en 9 s (Valence 75e) : sortie directe, même si la possession a commencé par un coup franc
