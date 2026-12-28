@@ -304,6 +304,11 @@ def lire_page_secours(url, une_fois=False, si_quota=False):
 
 
 JOURNALISTES = {nom: int(n) for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom in noms}  # {nom: niveau}
+NIVEAU_1 = [nom for nom, niveau in JOURNALISTES.items() if niveau == 1]
+# seule définition du doublon : tri et rédaction (generer_site), contrôle avant envoi (threads)
+DOUBLON = ("Un doublon redonne le même fait ou les mêmes propos. Sur un transfert ou un contrat, qui l'annonce fait partie de la nouvelle : "
+           f"l'annonce d'un journaliste de niveau 1 ({', '.join(NIVEAU_1)}) n'est un doublon que de sa propre annonce, au même stade "
+           "du dossier, quel que soit le média qui la reprend.")
 # shortcut: reconnus au nom de famille (« Di Marzio, periodista… ») ; un homonyme passe aussi, le tri le juge
 CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom in JOURNALISTES) or r"(?!)")
 

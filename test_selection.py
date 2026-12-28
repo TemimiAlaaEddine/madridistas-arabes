@@ -188,9 +188,11 @@ s.noter(_con, [_b("accord", bascule=True, confirme=False, **_j("Matteo Moretto",
                _b("offre", bascule=True, confirme=False, **_j("Matteo Moretto", "négociation")), _b("offre niveau 2", bascule=True, **_j("Florian Plettenberg", "négociation")),
                _b("accord niveau 2", bascule=True, confirme=False, **_j("Florian Plettenberg", "accord")), _b("offre presse", bascule=True, **_j(None, "négociation")),
                _b("accord presse", bascule=True, **_j(None, "accord")),
+               _b("confirmation", bascule=False, **_j("Fabrizio Romano", "accord")), _b("intérêt seul", bascule=False, **_j("Fabrizio Romano", "intérêt")),
+               _b("prix", bascule=False, **_j("Fabrizio Romano", "fait")), _b("confirmation niveau 2", bascule=False, **_j("Florian Plettenberg", "accord")),
                _b("konur", bascule=True, confirme=True, **_j("Ekrem Konur", "accord", False)), _b("pari", bascule=True, confirme=True, **_j(None, "pronostic"))], [], cal.SEMAINE)
-assert [s.jugement(_con, x)[0] for x in ("accord", "offre", "accord niveau 2", "accord presse")] == [True] * 4
-assert not any(s.jugement(_con, x)[0] for x in ("intérêt", "offre niveau 2", "offre presse", "konur", "pari"))
+assert [s.jugement(_con, x)[0] for x in ("accord", "offre", "accord niveau 2", "accord presse", "confirmation")] == [True] * 5
+assert not any(s.jugement(_con, x)[0] for x in ("intérêt", "offre niveau 2", "offre presse", "konur", "pari", "intérêt seul", "prix", "confirmation niveau 2"))
 assert _con.execute("SELECT motif FROM decisions WHERE lien = 'accord'").fetchone()[0].endswith("· Matteo Moretto (accord)")
 assert "- Matteo Moretto : clubs espagnols" in g.PROMPT_TRI.format() and "LISTE_JOURNALISTES" not in g.PROMPT_TRI
 _p = g.construire_prompt([{"source": "Marca - Radio", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _j("Matteo Moretto", "intérêt")}])

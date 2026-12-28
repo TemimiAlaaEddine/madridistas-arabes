@@ -98,6 +98,17 @@ with tempfile.TemporaryDirectory() as tmp:
     con.commit(); con.close()
     assert g.deja_publies(db, veille=True) == ["Ayer (أمس)"] and g.deja_publies(db, veille=False) == deja
     assert sorted(g.deja_publies(db)) == sorted(["Ayer (أمس)", *deja])
+    # qui a annoncé l'info, même repris par un autre média : sans lui, l'annonce de Romano serait un doublon de celle d'AS (28 déc.)
+    for n, (source, fb) in enumerate((("Sport", {"fr": "Prêt", "source": "Mario Cortegana (The Athletic)"}), ("Fabrizio Romano", {}))):
+        g.enregistrer([{"id": 1, "section": "actus", "titre": f"خبر{n}", "texte": "ن", "titres_fb": fb}],
+                      [{"lien": f"https://ex.com/j{n}", "titre": f"T{n}", "auteur": "", "source": source, "pays": "es"}], db)
+    assert g.deja_publies(db)[-2:] == ["T0 (خبر0) [Mario Cortegana]", "T1 (خبر1) [Fabrizio Romano]"]
+    # même titre arabe qu'AS : gardé pour un niveau 1 sur un transfert, écarté pour les autres et pour un simple fait
+    essai = lambda n, tri: g.enregistrer([{"id": 1, "section": "actus", "titre": "اتفاق كامل على إعارة بيتارش إلى راسينغ", "texte": "ن"}],  # noqa: E731
+                                         [{"lien": f"https://ex.com/p{n}", "titre": "P", "auteur": "", "source": "AS", "pays": "es", "_tri": tri}], db)
+    romano = {"journaliste": "Fabrizio Romano", "domaine": True, "etape": 3}
+    assert [essai(0, {}), essai(1, {}), essai(2, romano), essai(3, {**romano, "etape": 4}), essai(4, {**romano, "journaliste": "Arancha Rodríguez"})] == [1, 0, 1, 0, 0]
+    assert all(g.DOUBLON in p for p in (g.PROMPT_TRI.format(), g.CONSIGNE)) and "{doublon}" in g.threads.PROMPT_DOUBLON
 print("OK anti-doublon")
 
 # deux séances du club consécutives avant le même adversaire : pas un doublon (1er déc. écartée à 81 % comme celle de la veille)

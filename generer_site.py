@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import notes
 import threads
 from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
-from commun import (BASE, CONFIG, JOURNALISTES, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
+from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
                     lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
@@ -189,10 +189,10 @@ CONSIGNE = """Tu es le rédacteur d'un site arabophone qui fait découvrir au pu
 Chaque article de la liste porte une ligne « Type » (opinion, info ou conference), décidée par un premier tri : garde ce type. Pour chaque article :
 
 1. Garder, fusionner ou écarter
-- Écarte (réponds seulement {{"id": 2, "ecarte": "raison en quelques mots, en français"}}) : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; la composition officielle se garde), directs et faits de jeu pendant un match, autres clubs ou autres sports (basket du Real Madrid compris), et ce qui est déjà dans « DÉJÀ PUBLIÉ », sauf fait vraiment nouveau. Le Bernabéu se garde : travaux, recettes, et événements organisés dans le stade (match de NFL, concert) ; un match de NFL dans un autre stade s'écarte.
+- Écarte (réponds seulement {{"id": 2, "ecarte": "raison en quelques mots, en français"}}) : pronostics et paris, horaires TV, compositions probables (celles de Marca et AS sont publiées à part, sans rédaction ; la composition officielle se garde), directs et faits de jeu pendant un match, autres clubs ou autres sports (basket du Real Madrid compris), et les doublons de « DÉJÀ PUBLIÉ ». Le Bernabéu se garde : travaux, recettes, et événements organisés dans le stade (match de NFL, concert) ; un match de NFL dans un autre stade s'écarte.
 - Type « info légère » (vie hors du terrain) : une scène, une photo ou un geste suffit ; ne l'écarte jamais parce que le texte est mince ou anecdotique. Écris aussi court que lui (40 mots suffisent), et présente comme une rumeur, attribuée à son média, ce qui n'est pas confirmé.
 - Ligne « Adversaire : » : l'article vient du flux de ce club, qui joue contre le Real Madrid ; il a été retenu sur une simple citation dans son titre. Lis dans le texte qui parle, et de quoi. Garde-le, avec "adversaire": true, si l'entraîneur ou un joueur actuel de ce club y parle de ce match (avant ou après) ou du Real Madrid, même si le titre ne nomme pas le Real. Si c'est quelqu'un du Real Madrid qui parle, traite-le comme un article ordinaire, avec "adversaire": false. Sinon (ancien joueur, journaliste, autre club, ou sujet sans rapport : contrat, carrière, sélection), écarte-le. Si le texte fourni ne permet pas de savoir qui parle, écarte-le.
-- Doublons : plusieurs articles de la liste qui rapportent le même fait ou les mêmes propos d'une même personne (même dans des médias ou des langues différents, même sous des angles différents, ex. deux articles sur la même conférence de presse) n'en font qu'un : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média ; écarte les autres (« fusionné avec 1 »).
+- Doublons : {doublon} Les doublons de la liste (même dans des médias ou des langues différents, même sous des angles différents, ex. deux articles sur la même conférence de presse) n'en font qu'un : réponds avec l'id du plus complet, et complète son texte avec les éléments nouveaux des autres en citant leur média ; écarte les autres (« fusionné avec 1 »).
 - Source officielle : si l'un des doublons vient du site officiel du Real Madrid, réponds avec son id. Présente le fait comme annoncé officiellement par le club (أعلن ريال مدريد رسميًا...) seulement quand le club décide ou communique quelque chose (contrat, transfert, blessure, liste, communiqué) ; un fait que tout le monde a vu (résultat ou récit d'un match, séance d'entraînement, cérémonie) est un compte rendu, sans « رسميًا » ni « أعلن » : « فاز ريال مدريد على أرسنال 4-2 ». Un communiqué officiel du club (« Comunicado oficial ») et le compte rendu d'une séance d'entraînement du club se publient même si la presse a déjà rapporté un de leurs faits dans « DÉJÀ PUBLIÉ » : le communiqué est la confirmation officielle, présentée comme telle ; la séance est le rendez-vous du jour, avec ses photos, qui reprend ce fait parmi les autres (retours, absents, travail du jour).
 - Groupes d'opinions : seules les opinions qui portent la même ligne « Groupe : » se fusionnent, en un seul article « ce que dit la presse » : réponds avec l'id de la plus forte et sa section, laisse "auteur", "auteur_ar" et "via" vides, et présente l'avis de chaque auteur du groupe, nommé avec son média, avec tous ses arguments, chiffres, exemples et citations clés, comme pour une opinion seule. Une opinion sans ligne « Groupe : » reste un article à elle seule, même si une autre parle du même match ou du même joueur.
 
@@ -235,7 +235,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, san
 [{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "...", "source": ""}}, "faits": []}}]
 Chaque article de la liste a une entrée dans ta réponse : rédigé, ou écarté avec sa raison ({{"id": 2, "ecarte": "..."}})."""
 
-DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (informations et propos à ne pas reprendre, sauf fait vraiment nouveau)
+DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (entre crochets : le journaliste qui l'a annoncé)
 {deja}
 
 ARTICLES
@@ -255,7 +255,7 @@ STYLE = """- Écris directement en arabe à partir des idées, dans la langue vi
 - Titre : 6 à 12 mots, l'angle le plus fort de l'article (une idée tranchée, un chiffre, une courte citation entre «», une vraie question) plutôt que son simple sujet. Pas de « في ريال مدريد » ajouté par habitude en fin de titre.
 - Chapeau : une ou deux phrases qui donnent envie de lire (l'enjeu, ce qui surprend, ce qui divise), sans répéter le titre et sans commencer par le nom de l'auteur ou du journal.
 - Relis chaque texte avant de répondre : aucune faute de frappe, aucun mot qui n'existe pas, et aucun dernier paragraphe qui commence par « ويختم » ou « وخلاصة »."""
-CONSIGNE = CONSIGNE.format(style=STYLE, regles_tweets=threads.REGLES, personnes=", ".join(f"{k} ({v})" for k, v in PERSONNES.items()))
+CONSIGNE = CONSIGNE.format(doublon=DOUBLON, style=STYLE, regles_tweets=threads.REGLES, personnes=", ".join(f"{k} ({v})" for k, v in PERSONNES.items()))
 
 
 def journal(it):
@@ -315,15 +315,16 @@ def deja_publies(chemin=DB, jours=2, veille=None):
     la même information ni les mêmes propos (ex. une déclaration reprise par Marca et Foot Mercato).
     Le titre arabe dit la nouvelle quand celui du journal la tait : « ¡Rodrygo por sorpresa! » (AS, 11 déc.) seul dans la liste,
     son retour à l'entraînement est reparti chez Marca et Defensa Central.
+    Entre crochets, le journaliste de niveau 1 qui l'a annoncé, dont dépend le doublon (commun.DOUBLON).
     veille : True, seulement les jours précédents (UTC) ; False, seulement aujourd'hui ; None, tout."""
     con = connexion(chemin)
     # sans les séances du club : même titre chaque jour (« El equipo se está entrenando »), celle de la veille faisait passer
     # celle du jour pour déjà publiée, avec ses photos (23 et 27 nov., 1er déc.)
-    lignes = con.execute("SELECT titre_original, titre FROM articles WHERE date >= date('now', ?) AND lien NOT LIKE '%/entrenamientos/%'"
+    lignes = con.execute("SELECT titre_original, titre, journal || ' ' || auteur || ' ' || titres_fb FROM articles WHERE date >= date('now', ?) AND lien NOT LIKE '%/entrenamientos/%'"
                          + {None: "", True: " AND date < date('now')", False: " AND date >= date('now')"}[veille] + " ORDER BY id",
                          (f"-{jours} days",)).fetchall()
     con.close()
-    return [f"{o} ({ar})" for o, ar in lignes]
+    return [f"{o} ({ar})" + "".join(f" [{nom}]" for nom in NIVEAU_1 if nom in (source or "")) for o, ar, source in lignes]
 
 
 def consigne_veille():
@@ -346,7 +347,7 @@ Articles du « Real Madrid CF (site officiel) » :
 - garde toujours, en info, même si le fait figure dans « DÉJÀ PUBLIÉ » : le onze de départ (« Once inicial », « Onces iniciales »), un tirage au sort ou l'adversaire qu'il désigne, et les propos d'un joueur ou de l'entraîneur du Real Madrid, cités ou racontés ;
 - écarte ce qui n'apprend rien à un supporter : arrivée de l'équipe au stade, horaires et résultats d'une journée, annonce qu'une conférence va avoir lieu, galerie ou vidéo, promotion ;
 - juge le reste comme un article de presse.
-Doublons : si plusieurs articles rapportent le même fait ou les mêmes propos, garde seulement le plus complet ; écarte aussi ce qui figure dans « DÉJÀ PUBLIÉ ».
+Doublons : DEFINITION_DOUBLON Entre doublons, garde seulement le plus complet ; écarte aussi ceux de « DÉJÀ PUBLIÉ » (entre crochets : le journaliste qui l'a annoncé).
 Les chroniques ont souvent un titre court, imagé ou ironique (ex. « Aguirre-Mourinho, viejos rockeros », « La paradoja de... ») : s'il peut s'agir d'un regard sur le Real Madrid, garde-le comme opinion, et juge sa qualité sur son chapeau et son sujet, jamais sur son titre.
 En cas de doute, garde.
 
@@ -366,7 +367,7 @@ LISTE_JOURNALISTES
 Pour une info, ajoute "bascule" : true si elle fait bouger un dossier majeur du Real Madrid (avenir d'un joueur de l'équipe première ou de l'entraîneur, arrivée d'un joueur majeur, saison d'un joueur ou de l'équipe, direction du club) : après l'avoir lue, un supporter ne voit plus ce dossier comme ce matin. Une porte qui se ferme compte autant qu'une porte qui s'ouvre (départ annoncé ou abandonné, prolongation signée, blessure qui écarte un joueur plusieurs semaines, adversaire tiré au sort), une offre ou une négociation qui s'ouvre, avance ou échoue compte autant qu'un accord, et la décision que l'intéressé annonce lui-même en public compte aussi. False si le dossier n'a pas bougé : intérêt ou simple contact, position déjà connue, commentaire, réaction d'un tiers, coulisses, ce qui était attendu (composition, liste, résultat, retour prévu) et ce que « DÉJÀ PUBLIÉ » donne déjà. Juge l'enjeu, pas la fiabilité de la source ni le conditionnel : ils sont jugés à part. En cas de doute, false.
 Pour une info, ajoute "leger" : true si son sujet est la vie hors du terrain d'un joueur ou d'un membre du staff actuel du Real Madrid (couple, famille, amis, vacances, voyage, sortie, photo de paparazzi, mode, voiture, publicité, réseaux sociaux) ou une scène drôle ou touchante autour de l'équipe, même si c'est un proche ou un magazine qui la publie. False si l'article parle surtout de jeu, de contrat, de blessure ou d'une polémique sportive (ex. un joueur contesté qui part « huyendo de la polémica »), ou d'une affaire de justice.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true, "tirage": false, "bascule": false, "leger": false, "etape": 4, "journaliste": null, "domaine": false}}]""".replace(
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true, "tirage": false, "bascule": false, "leger": false, "etape": 4, "journaliste": null, "domaine": false}}]""".replace("DEFINITION_DOUBLON", DOUBLON).replace(
     "LISTE_JOURNALISTES", "\n".join([f"- {nom} : {domaine}" for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom, domaine in noms.items()]
                                     + [f"- {nom} : aucun domaine" for nom in CONFIG.get("journalistes", {}).get("peu_fiables", [])]))
 
@@ -637,6 +638,7 @@ def enregistrer(reponses, items, chemin=DB):
     recents = [(normaliser_titre(t), SEANCE_CLUB in (l or "")) for (t, l) in con.execute(
         "SELECT titre, lien FROM articles WHERE date >= date('now', '-2 days')")]
     noms = noms_arabes(con)
+    from selection import annonce_de_transfert
     n = 0
     for r in reponses:
         i = r.get("id")
@@ -648,7 +650,8 @@ def enregistrer(reponses, items, chemin=DB):
         pn = threads.personnes_citees(nt)
         it = items[i - 1]
         seance = SEANCE_CLUB in (it.get("lien") or "")
-        if len(nt.split()) >= 4 and any(SequenceMatcher(None, nt, t).ratio() >= SEUIL_DOUBLON and not (seance and s)
+        # annonce d'un journaliste de niveau 1 : le titre ne dit pas qui parle, threads.controler_post tranche sur le tweet
+        if len(nt.split()) >= 4 and not annonce_de_transfert(it.get("_tri") or {}) and any(SequenceMatcher(None, nt, t).ratio() >= SEUIL_DOUBLON and not (seance and s)
                                         and not (pn and (pt := threads.personnes_citees(t)) and not pn & pt) for t, s in recents):
             print(f"  doublon écarté : {r['titre']}")
             continue

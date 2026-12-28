@@ -34,9 +34,16 @@ def rang(r):
     return r["etape"] if r.get("etape") in range(len(ETAPES)) else ETAPES.index("fait")
 
 
+def annonce_de_transfert(r):
+    """Étape d'un transfert ou d'un contrat annoncée par un journaliste de niveau 1 : une nouvelle en soi, même si un autre
+    l'a déjà donnée. Elle n'est donc pas un doublon (commun.DOUBLON) et fait bouger le dossier (« bascule »)."""
+    return niveau_journaliste(r) == 1 and rang(r) < ETAPES.index("fait")
+
+
 def solide(r):
     """L'info est-elle assez solide pour « 🚨 عاجل » ? Un journaliste de niveau 1 suffit dès les négociations, de niveau 2 dès
-    l'accord ; sans eux, il faut un accord ou un fait que le tri juge confirmé. L'enjeu, lui, est jugé par le tri (« bascule »)."""
+    l'accord ; sans eux, il faut un accord ou un fait que le tri juge confirmé. L'enjeu, lui, est jugé par le tri (« bascule »),
+    sauf annonce_de_transfert."""
     if r.get("journaliste") in PEU_FIABLES:
         return False
     niveau = niveau_journaliste(r)
@@ -223,7 +230,7 @@ def noter(con, gardes, ecartes, phase):
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
                      *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
                      str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r),
-                     int(it.get("type") == "info" and solide(r) and (r.get("bascule") is True or r.get("tirage") is True)),
+                     int(it.get("type") == "info" and solide(r) and (r.get("bascule") is True or r.get("tirage") is True or annonce_de_transfert(r))),
                      int(it.get("type") == "info" and r.get("leger") is True),
                      part_seule(r) if it.get("type") == "info" else None))
         sortie[it["lien"]] = decision

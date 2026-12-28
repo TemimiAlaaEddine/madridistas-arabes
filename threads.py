@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -314,7 +314,8 @@ Déjà publié :
 Nouveau :
 {nouveau}
 
-Le nouveau apporte-t-il un fait nouveau (résultat d'un vote, d'un match, chiffre, décision, nouvelle déclaration) ou redit-il la même nouvelle ?
+{doublon}
+Le nouveau apporte-t-il un fait nouveau (résultat d'un vote, d'un match, chiffre, décision, nouvelle déclaration) ou est-il un doublon ? La source est en première ligne.
 Réponds par un seul mot : NOUVEAU ou DOUBLON."""
 
 
@@ -322,7 +323,7 @@ def meme_nouvelle(ancien, nouveau):
     """Arbitre de l'anti-doublon textuel : « نادال يدخل مجلس الإدارة » (avant le vote) ≠ « نادال ... بـ99,5% » (le résultat), bloqué à tort le 21 nov.
     Sans réponse de Claude : doublon, par prudence."""
     try:
-        return "NOUVEAU" not in appeler_claude(PROMPT_DOUBLON.format(ancien=ancien, nouveau=nouveau),
+        return "NOUVEAU" not in appeler_claude(PROMPT_DOUBLON.format(doublon=DOUBLON, ancien=ancien, nouveau=nouveau),
                                                 CONFIG.get("modele_tri", "haiku"), "low").upper()
     except ErreurClaude:
         return True
@@ -974,8 +975,9 @@ Journal : {journal}. Auteur : {auteur}. Titre : {titre}
 Nom du fichier d'origine : {nom}
 Article : {texte}
 
-Elle convient si elle montre le football, une personne ou un lieu dont parle l'article, ou son sujet. Elle ne convient pas si c'est
-un logo de journal, le bandeau d'une de ses rubriques (photo où sont incrustés son logo ou un jour de la semaine), une capture de texte, le portrait de l'auteur de l'article, l'image d'une vidéo (bouton de lecture, journaliste qui parle face caméra chez lui ou en studio), ou une image sans rapport visible avec
+Juge ce que l'image met en évidence, pas la signature posée dessus. Elle convient si c'est le football, une personne ou un lieu dont
+parle l'article, ou son sujet : photo ou visuel fait pour cette nouvelle. Elle ne convient pas si elle servirait à n'importe quel article
+(logo de journal, bandeau de rubrique avec son nom ou un jour de la semaine), ou si c'est une capture de texte, le portrait de l'auteur de l'article, l'image d'une vidéo (bouton de lecture, journaliste qui parle face caméra chez lui ou en studio), ou une image sans rapport visible avec
 l'article. Tu ne reconnais pas la personne : fie-toi au nom du fichier ; s'il ne dit rien non plus, elle convient.{reprise}
 Réponds UNIQUEMENT en JSON : {{"montre": "5 mots", "convient": true ou false}}"""
 
