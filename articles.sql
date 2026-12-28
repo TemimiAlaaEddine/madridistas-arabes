@@ -708,7 +708,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',7,148875,3796);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
-INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',1,19015,178);
+INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',2,31332,805);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -828,6 +828,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',46,92,571531,638645,140551,4.01742709999999902e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',38,152,331429,116057,19624,3.63528900000000126e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',1,4,7141,5172,627,0.0276801);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -67037,6 +67038,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T21:40:47',0.3,1798495200,0.29,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:41:05',0.3,1798495200,0.29,1798898400,0.0776332);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:45:45',0.3,1798495200,0.29,1798898400,0.02786);
 INSERT INTO "quota_claude" VALUES('2026-12-28T22:25:44',0.02,1798513800,0.3,1798898400,0.0752698);
+INSERT INTO "quota_claude" VALUES('2026-12-28T22:50:50',0.03,1798513800,0.3,1798898400,0.0276801);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67237,7 +67239,7 @@ INSERT INTO "unes" VALUES('2026-12-27','as','[{"es": "Un plan para remontar. El 
 INSERT INTO "unes" VALUES('2026-12-28','marca','[{"es": "El Madrid arrasa y el Palau saca los pañuelos", "ar": "ريال مدريد يكتسح وجماهير بالاو تلوّح بالمناديل البيضاء", "fr": "Le Real Madrid écrase tout et le Palau sort les mouchoirs", "en": "Real Madrid run riot and the Palau brings out the white handkerchiefs"}, {"es": "Mejor gol: Linda Caicedo", "ar": "أفضل هدف: ليندا كايسيدو", "fr": "Plus beau but : Linda Caicedo", "en": "Best goal: Linda Caicedo"}]','buffer:6b319fadcd21efd262ca9778','122127366159544862');
 INSERT INTO "unes" VALUES('2026-12-28','as','[{"es": "PAÑOLADA BLANCA. El Madrid arrolla al Barça y se pone por delante en el balance histórico del Clásico: 175-174", "ar": "مناديل الاحتجاج بيضاء: ريال مدريد يكتسح برشلونة ويتقدم في السجل التاريخي للكلاسيكو: 175-174", "fr": "Bronca en blanc : le Real Madrid écrase le Barça et passe devant au bilan historique du Clásico : 175-174", "en": "White hanky protest: Real Madrid crush Barça and move ahead in the all-time Clásico record: 175-174"}, {"es": "EN MANOS DE MOURINHO. Pitarch y el club aprueban una cesión, pero falta el OK del técnico", "ar": "القرار بيد مورينيو: تياغو بيتارش والنادي يوافقان على الإعارة، لكن تنقص موافقة المدرب", "fr": "Entre les mains de Mourinho : Pitarch et le club approuvent un prêt, mais il manque le feu vert de l''entraîneur", "en": "In Mourinho''s hands: Pitarch and the club approve a loan, but the coach''s OK is still needed"}]','buffer:6b319af4463a1e36789ab18d','122127364077544862');
 INSERT INTO "unes" VALUES('2026-12-29','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-29','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-29','as','[]','sans','sans');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
