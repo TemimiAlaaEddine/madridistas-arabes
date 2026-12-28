@@ -709,7 +709,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',7,148875,3796);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
 INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',2,31332,805);
-INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',6,105510,9425);
+INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',8,152486,10300);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -825,9 +825,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',106,212,1241787,542029,28843,2.58114869999999863e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',107,214,1254298,548813,29144,2.6125497999999987e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',47,94,572189,668374,144736,4.17826289999999911e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',48,96,572847,695393,145310,4.29214869999999937e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160,347804,123286,20512,3.84072400000000091e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
@@ -24818,6 +24818,7 @@ INSERT INTO "decisions" VALUES(3508,'2026-12-28T21:45:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3509,'2026-12-28T22:25:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69857','Fabrizio Romano','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3510,'2026-12-28T23:00:59','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Cadena SER','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','info',3,2,3,1,0,2,'PUBLISH','information (importance 3, intérêt 3)','garde',8,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3511,'2026-12-28T23:37:04','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-news/117098/kylian-mbappe-and-arda-guler-win-two-trophies-each-at-globe-soccer-awards','Managing Madrid','Kylian Mbappe and Arda Guler win two trophies each at Globe Soccer Awards',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3512,'2026-12-28T23:45:44','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','L''Equipe','Mamadou Sarr revient sur le penalty manqué de Brahim Diaz en finale de la CAN : « Il lui a fait une passe »','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2) · écarté à la rédaction : عودة إلى نهائي كأس أفريقيا مع المنتخبات، بلا صلة بريال مدريد، والنص لا يورد تحليل سار','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67085,6 +67086,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:08',0.06,1798513800,0.3,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:30',0.07,1798513800,0.3,1798898400,0.0632229);
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:10:44',0.1,1798513800,0.31,1798898400,2.65076000000000026e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:37:04',0.11,1798513800,0.31,1798898400,0.0784618);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:45:44',0.12,1798513800,0.31,1798898400,0.0314011);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:45:52',0.12,1798513800,0.31,1798898400,1.13885800000000009e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67144,6 +67147,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/mayday-de
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/diomande-el-jugador-mas-revalorizado-del-mundo-f202612-v/','2026-12-28T15:01:21',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','2026-12-28T20:25:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','2026-12-28T21:40:48',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','2026-12-28T23:45:45',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -73000,4 +73004,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69857','🫂 ✨ Cristia
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','2026-12-28T23:01:25');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','En vilo por Rodrygo y Militao','2026-12-28T23:01:25');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/117098/kylian-mbappe-and-arda-guler-win-two-trophies-each-at-globe-soccer-awards','Kylian Mbappe and Arda Guler win two trophies each at Globe Soccer Awards','2026-12-28T23:37:04');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','Mamadou Sarr revient sur le penalty manqué de Brahim Diaz en finale de la CAN : « Il lui a fait une passe »','2026-12-28T23:45:52');
 COMMIT;
