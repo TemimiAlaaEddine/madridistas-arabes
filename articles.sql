@@ -688,8 +688,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
-INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',6,103006,12285);
-INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',2,23513,1272);
+INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',8,144535,14942);
+INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -804,10 +804,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',36,72,406554,147451,9821,0.7288134);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',37,74,418814,151473,10371,0.7516314);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',11,22,23958,50065,1311,2.15809800000000023e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',19,38,215467,262784,66432,1.73707870000000053e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',16,64,139931,48900,8994,1.56827100000000024e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',20,40,229656,273838,68539,1.8037876000000006e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',18,72,157764,54613,9968,1.74914400000000039e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',45,90,87294,153668,748,6.31061400000000105e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -20857,6 +20857,13 @@ INSERT INTO "articles" VALUES(2209,'2026-12-28T10:55:06','actus','مورينيو
 وكان مورينيو قد أغلق الباب بعد الفوز على أوساسونا في 13 ديسمبر، مؤكدًا أنه لا يملك سوى أربعة لاعبي وسط، بيتارش أحدهم. لكن المنافسة الشديدة تركت ابن الـ19 عامًا بـ75 دقيقة فقط هذا الموسم، منها 11 في الليغا و64 في الكأس.
 
 ويُعد راسينغ سانتاندير من الأندية المهتمة بضمه، وكان ينتظر موافقة الملكي. في المقابل، لا يزال مورينيو يرفض رحيل إندريك رغم رغبة البرازيلي في اللعب أكثر، لأنه لا يملك في الفريق لاعبًا بمواصفاته، بينما تتعدد خياراته في الوسط.','JOEL DEL RÍO','خويل ديل ريو','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/28/mourinho-cambia-idea-thiago.html','Mourinho cambia de idea con Thiago','info','["pitarch", "mourinho", "endrick"]','','','','مورينيو يوافق على خروج بيتارش إذا كان سيمنحه دقائق لعب أكثر','[]','{"fr": "Mourinho change d''avis et donne son feu vert à un départ de Pitarch", "en": "Mourinho changes his mind and gives the green light for Pitarch to leave", "resume_fr": "Selon Marca, José Mourinho accepte désormais que Thiago Pitarch, 19 ans, parte en prêt cet hiver pour jouer davantage. Le Racing Santander fait partie des clubs intéressés ; le coach refuse en revanche un départ d''Endrick.", "resume_en": "According to Marca, José Mourinho is now willing to let 19-year-old Thiago Pitarch leave on loan this winter to get more minutes. Racing Santander are among the interested clubs, while the coach still rules out an Endrick exit."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b323fbce97f8.jpeg','[]');
+INSERT INTO "articles" VALUES(2210,'2026-12-28T11:42:09','actus','اتفاق كامل على إعارة تياغو بيتارش إلى راسينغ','رفض مورينيو خروجه في الصيف، ثم غيّرت الأشهر الأولى من الموسم حساباته. لم يبقَ الآن سوى التوقيع والإعلان.','توصل ريال مدريد وراسينغ سانتاندير إلى اتفاق كامل على إعارة لاعب الوسط تياغو بيتارش حتى نهاية الموسم، بحسب «آس»، ولم يبقَ سوى التوقيع والإعلان. والصفقة إعارة بسيطة وافق عليها مورينيو.
+
+ويبحث خريج أكاديمية النادي عن دقائق في دوري الدرجة الأولى تصقل موهبته، بعدما كاد يغيب عن حسابات المدرب البرتغالي في النصف الأول من الموسم.
+
+وكان اللاعب قد حاول الخروج معارًا في الصيف الماضي، لكن مورينيو أوقف أي عملية لاقتناعه بأنه قد يفيده. ثم تبددت شكوك المدرب مع تقدم الموسم: برناردو سيلفا يؤدي على أكمل وجه دور لاعب الوسط صانع اللعب، وعودة كامافينغا القوية خففت الضغط على المركز. كما يبقى فالفيردي، الذي يلعب حاليًا في مركز الظهير، خيارًا إضافيًا.
+
+ويختلف موقف مورينيو من إندريك، إذ لا يزال يعدّه ضروريًا للمشروع، ولذلك رُفض انتقال طرحه ميلان مقابل 80 مليون يورو.','Marco Ruiz,Fernando S. Tavero','ماركو رويز وفرناندو إس. تافيرو','AS','es','https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/','Hay acuerdo: Pitarch, al Racing','info','["pitarch", "mourinho", "bernardo", "camavinga", "valverde", "endrick"]','','','','اتفاق كامل بين ريال مدريد وراسينغ على إعارة تياغو بيتارش حتى نهاية الموسم','[]','{"fr": "Accord total pour le prêt de Thiago Pitarch au Racing", "en": "Full agreement for Thiago Pitarch''s loan to Racing", "resume_fr": "Selon AS, le Real Madrid et le Racing sont totalement d''accord pour le prêt simple de Thiago Pitarch jusqu''à la fin de la saison, avec l''aval de Mourinho. Il ne manque que la signature et l''annonce.", "resume_en": "According to AS, Real Madrid and Racing have fully agreed a straight loan for Thiago Pitarch until the end of the season, with Mourinho''s approval. Only the signing and announcement remain."}','https://img.asmedia.epimg.net/resizer/v2/Z2QGK3ZCWJBFXI4P6P4UWPYTLY.JPG?auth=78b403190b196c6edc27add4007d4dbe61f8cbeb808ecb3702c57fb0146be21b&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24484,6 +24491,7 @@ INSERT INTO "decisions" VALUES(3409,'2026-12-28T11:01:09','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3410,'2026-12-28T11:05:44','WEEK_MODE','https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Managing Madrid','Courtois: “I have three or four years left in football”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3411,'2026-12-28T11:10:45','WEEK_MODE','https://www.hln.be/voetbal/na-eigen-raceteam-en-investeringen-in-voetbalclubs-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Na eigen raceteam en investeringen in voetbalclubs: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3412,'2026-12-28T11:40:44','WEEK_MODE','https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','Portal Cadista','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3413,'2026-12-28T11:45:44','WEEK_MODE','https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/','AS','Hay acuerdo: Pitarch, al Racing','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25167,6 +25175,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-28T08:45:45');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T09:26:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T10:11:07');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T11:02:34');
+INSERT INTO "heures_opinions" VALUES('2026-12-28T11:46:06');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -26791,6 +26800,7 @@ INSERT INTO "liens_x" VALUES('13043694','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b323cc0f9cc51f51ecf8e3a','https://twitter.com/ElMadridistAlaa/status/2137499069681426456','2026-12-28T10:41:06');
 INSERT INTO "liens_x" VALUES('buffer:6b3241c7c62895d0de687bb9','https://twitter.com/ElMadridistAlaa/status/2137504467410948180','2026-12-28T11:02:34');
 INSERT INTO "liens_x" VALUES('13044868','https://x.com/ElMadridistAlaa/status/2137505092492501206','2026-12-28T11:05:01.970Z');
+INSERT INTO "liens_x" VALUES('buffer:6b324bfc0ccd8b28dfb41e95','https://twitter.com/ElMadridistAlaa/status/2137515426821058597','2026-12-28T11:46:05');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28255,6 +28265,7 @@ INSERT INTO "page_facebook" VALUES(2204,'2026-12-28T10:41:09','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2205,'2026-12-28T10:55:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2206,'2026-12-28T11:02:47','1443899325477551_122127502611544862');
 INSERT INTO "page_facebook" VALUES(2209,'2026-12-28T11:02:57','1443899325477551_122127502761544862');
+INSERT INTO "page_facebook" VALUES(2210,'2026-12-28T11:46:19','1443899325477551_122127526809544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -64194,7 +64205,7 @@ INSERT INTO "posts" VALUES(2207,'🗞️ مقال مترجم | دييغو بار
 
 لكن مورينيو ورجاله لا يرمون المنشفة، وسيواصلون العمل لتقليص الفارق.
 
-في ريال مدريد قناعة بأن تراجع برشلونة سيأتي عاجلًا أو آجلًا. المطلوب البقاء على أقرب مسافة، وعدم التعثر مجددًا في مباريات تبدو سهلة كمباراة ألافيس، ثم استغلال اللحظة حين تأتي، إن أتت.',NULL,'a_envoyer','2026-12-28T11:02:19',NULL,NULL);
+في ريال مدريد قناعة بأن تراجع برشلونة سيأتي عاجلًا أو آجلًا. المطلوب البقاء على أقرب مسافة، وعدم التعثر مجددًا في مباريات تبدو سهلة كمباراة ألافيس، ثم استغلال اللحظة حين تأتي، إن أتت.',NULL,'file','2026-12-28T11:02:19','13046039','2026-12-28T11:46:14');
 INSERT INTO "posts" VALUES(2208,'🗞️ مقال مترجم | دييغو بارغاس - ديفينسا سنترال | برناردو سيلفا لم يفقد أي كرة في الأبطال
 
 لا لاعب آخر في دوري أبطال أوروبا يملك هذا الرقم حتى الآن، وفي الليغا لا يفقد سوى 0.46 كرة في المباراة.
@@ -64227,8 +64238,17 @@ INSERT INTO "posts" VALUES(2209,'🔄 ميركاتو | ماركا | موريني
 أما إندريك فموقف مورينيو منه لم يتغير: باقٍ، رغم رغبة البرازيلي في الخروج، لأن الفريق لا يملك لاعبًا بمواصفاته.
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T11:02:19','buffer:6b3241c7c62895d0de687bb9','2026-12-28T11:02:34');
+INSERT INTO "posts" VALUES(2210,'🔄 ميركاتو | آس | اتفاق كامل على إعارة بيتارش إلى راسينغ
+🟢 اتفاق
+
+لاعب الوسط يرحل حتى نهاية الموسم بموافقة مورينيو، ولم يبقَ سوى التوقيع والإعلان.
+
+مورينيو أوقف خروجه في الصيف لأنه رأى أنه قد يفيده، لكن تألق برناردو سيلفا وعودة كامافينغا القوية بدّدا شكوكه، إلى جانب توفر خيار فالفيردي.
+
+أما إندريك فلا يزال المدرب يعدّه ضروريًا، ولهذا رُفض انتقال طرحه ميلان مقابل 80 مليون يورو.
+
+#تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T11:45:58','buffer:6b324bfc0ccd8b28dfb41e95','2026-12-28T11:46:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:40:56',0.06,1797264000,0.38,1797688800,0.0353068);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:49',0.06,1797264000,0.38,1797688800,0.0375908);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:55',0.06,1797264000,0.38,1797688800,0.0386213);
 INSERT INTO "quota_claude" VALUES('2026-12-14T12:01:32',0.06,1797264000,0.38,1797688800,0.0368428);
@@ -66133,6 +66153,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:39',0.24,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:05:44',0.24,1798459200,0.25,1798898400,0.018192);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:10:45',0.24,1798459200,0.25,1798898400,0.019038);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:40:44',0.24,1798459200,0.25,1798898400,0.018994);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:45:44',0.24,1798459200,0.25,1798898400,0.022818);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:45:58',0.24,1798459200,0.25,1798898400,0.0667089);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:46:03',0.25,1798459200,0.25,1798898400,0.0009395);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:46:09',0.25,1798459200,0.25,1798898400,0.00086923);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71942,4 +71966,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/mo
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Courtois: “I have three or four years left in football”','2026-12-28T11:05:44');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/na-eigen-raceteam-en-investeringen-in-voetbalclubs-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','Na eigen raceteam en investeringen in voetbalclubs: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken','2026-12-28T11:10:45');
 INSERT INTO "vus" VALUES('https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz','2026-12-28T11:40:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/','Hay acuerdo: Pitarch, al Racing','2026-12-28T11:45:58');
 COMMIT;
