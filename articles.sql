@@ -709,7 +709,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',7,148875,3796);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
 INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',2,31332,805);
-INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',5,86222,9037);
+INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',6,105510,9425);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -825,7 +825,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',105,210,1241129,523401,28455,2.50268689999999871e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',106,212,1241787,542029,28843,2.58114869999999863e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',47,94,572189,668374,144736,4.17826289999999911e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160,347804,123286,20512,3.84072400000000091e-02);
@@ -24817,6 +24817,7 @@ INSERT INTO "decisions" VALUES(3507,'2026-12-28T21:40:47','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3508,'2026-12-28T21:45:45','WEEK_MODE','https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds','L''Equipe','Bientôt sélectionneur de l''Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour Leonardo Jardim',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3509,'2026-12-28T22:25:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69857','Fabrizio Romano','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3510,'2026-12-28T23:00:59','WEEK_MODE','https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Cadena SER','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','info',3,2,3,1,0,2,'PUBLISH','information (importance 3, intérêt 3)','garde',8,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3511,'2026-12-28T23:37:04','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-news/117098/kylian-mbappe-and-arda-guler-win-two-trophies-each-at-globe-soccer-awards','Managing Madrid','Kylian Mbappe and Arda Guler win two trophies each at Globe Soccer Awards',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65096,8 +65097,6 @@ INSERT INTO "posts" VALUES(2244,'🚨 عاجل | آس | لا تجديد حالي
 
 #رودريغو #ميليتاو',NULL,'immédiat','2026-12-28T23:01:25','buffer:6b32ea505a6ad1030a036dc0','2026-12-28T23:01:38');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T23:10:54',0.04,1797300000,0.45,1797688800,0.0619838);
-INSERT INTO "quota_claude" VALUES('2026-12-14T23:11:02',0.04,1797300000,0.45,1797688800,0.019579);
 INSERT INTO "quota_claude" VALUES('2026-12-15T00:10:53',0.04,1797300000,0.45,1797688800,3.33467999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T02:20:52',0.0,1797319200,0.45,1797688800,0.0189043);
 INSERT INTO "quota_claude" VALUES('2026-12-15T04:40:47',0.0,1797319200,0.45,1797688800,0.0518518);
@@ -67085,6 +67084,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T23:01:36',0.06,1798513800,0.3,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:08',0.06,1798513800,0.3,1798898400,0.0583158);
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:02:30',0.07,1798513800,0.3,1798898400,0.0632229);
 INSERT INTO "quota_claude" VALUES('2026-12-28T23:10:44',0.1,1798513800,0.31,1798898400,2.65076000000000026e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T23:37:04',0.11,1798513800,0.31,1798898400,0.0784618);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72999,4 +72999,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Bientot-select
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69857','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.','2026-12-28T22:25:44');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/28/vinicius-no-saldra-en-enero-pero-medita-seriamente-hacerlo-en-verano-desgastado-por-los-pitos-de-su-propia-aficion-cadena-ser/','Vinicius no saldrá del Real Madrid en enero, pero medita seriamente hacerlo en verano, desgastado por los pitos de su propia afición','2026-12-28T23:01:25');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','En vilo por Rodrygo y Militao','2026-12-28T23:01:25');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/117098/kylian-mbappe-and-arda-guler-win-two-trophies-each-at-globe-soccer-awards','Kylian Mbappe and Arda Guler win two trophies each at Globe Soccer Awards','2026-12-28T23:37:04');
 COMMIT;
