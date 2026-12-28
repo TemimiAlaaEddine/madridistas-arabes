@@ -707,6 +707,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',4,83620,1188);
+INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -824,7 +825,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',101,202,1203454,485501,27444,2.33719339999999897e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',45,90,557319,625128,138337,3.93979389999999929e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',37,148,322519,113207,19351,3.55568900000000145e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',38,152,331429,116057,19624,3.63528900000000126e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25487,6 +25488,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-28T17:45:38');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T18:30:50');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T20:02:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-28T20:45:48');
+INSERT INTO "heures_opinions" VALUES('2026-12-28T21:30:48');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -64998,7 +65000,7 @@ INSERT INTO "posts" VALUES(2238,'🗞️ مقال مترجم | أليكسيس ر
 
 محليًا، ختم الفريق 2026 بفوزين دون استقبال أي هدف: 5-0 على أوساسونا في البرنابيو، ثم الانتصار في ريازور.
 
-وتبقى في مرحلة الدوري مباراتان: لاسك في البرنابيو، ثم شاختار في لندن، وهي الفرصة الأخيرة لتحسين السجل خارج الديار قبل الأدوار الإقصائية.',NULL,'a_envoyer','2026-12-28T20:01:54',NULL,NULL);
+وتبقى في مرحلة الدوري مباراتان: لاسك في البرنابيو، ثم شاختار في لندن، وهي الفرصة الأخيرة لتحسين السجل خارج الديار قبل الأدوار الإقصائية.',NULL,'file','2026-12-28T20:01:54','13059972','2026-12-28T21:30:56');
 INSERT INTO "posts" VALUES(2239,'🔄 ميركاتو | لاغازيتا ديلو سبورت الإيطالية | ميلان يجهّز 70 مليون يورو لإندريك
 
 العرض وشيك، وقد يزيد بالحوافز مع خيار إعادة شراء لريال مدريد.
@@ -67009,6 +67011,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:05',0.15,1798495200,0.27,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:12',0.15,1798495200,0.27,1798898400,0.1107658);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:20:43',0.19,1798495200,0.28,1798898400,0.029838);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:25:41',0.29,1798495200,0.29,1798898400,0.028288);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:30:51',0.3,1798495200,0.29,1798898400,0.000796);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
