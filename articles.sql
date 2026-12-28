@@ -676,6 +676,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-27T21','haiku',1,11878,268);
 INSERT INTO "appels_claude" VALUES('2026-12-27T22','sonnet',3,46141,120);
 INSERT INTO "appels_claude" VALUES('2026-12-27T23','sonnet',6,66812,5229);
 INSERT INTO "appels_claude" VALUES('2026-12-28T01','sonnet',3,44021,2764);
+INSERT INTO "appels_claude" VALUES('2026-12-28T02','sonnet',2,37565,1222);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -790,9 +791,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',1,2,658,13778,361,0.0587918);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',2,4,1316,27544,751,0.1178256);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',1,2,658,4930,47,0.0202598);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',1,2,658,23333,2356,0.1169618);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',2,4,1316,45812,3188,0.2152676);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -24261,6 +24262,7 @@ INSERT INTO "decisions" VALUES(3357,'2026-12-27T22:50:42','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3358,'2026-12-27T23:45:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/27/el-gran-debe-de-mbappe-con-el-real-madrid-tiene-el-gol-de-cristiano-pero-le-falta-liderazgo-cadena-ser/','Cadena SER','El gran ''debe'' de Mbappé con el Real Madrid: "Tiene el gol de Cristiano, pero le falta liderazgo"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 4/10','garde',4,'apport de mbappé','11110',0,0,NULL);
 INSERT INTO "decisions" VALUES(3359,'2026-12-28T01:00:57','WEEK_MODE','https://as.com/futbol/primera/vinicius-crecen-los-problemas-f202612-n/','AS','Vinicius, crecen los problemas','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3360,'2026-12-28T01:00:57','WEEK_MODE','https://as.com/futbol/primera/el-muro-antes-del-muro-f202612-n/','AS','El muro antes del muro','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'duo huijsen-konaté','21112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3361,'2026-12-28T02:40:47','WEEK_MODE','https://as.com/us/videos/vinicius-jr-aprovecha-al-maximo-las-vacaciones-y-le-es-visto-jugando-futbol-en-la-playa-f202612-v/','AS','Vinicius Jr. aprovecha al máximo las vacaciones y le es visto jugando futbol en la playa','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : déjà publié : les vacances de Vinicius à la plage, sans fait vraiment nouveau','garde',2,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -63582,8 +63584,6 @@ INSERT INTO "posts" VALUES(2183,'📊 رقم | آس | 77% من المشاركي�
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-28T01:01:12','regroupé','2026-12-28T01:01:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T01:01:17',0.0,1797228000,0.2,1797688800,0.0343457);
-INSERT INTO "quota_claude" VALUES('2026-12-14T01:11:06',0.0,1797228000,0.2,1797688800,0.0342237);
 INSERT INTO "quota_claude" VALUES('2026-12-14T02:50:52',0.01,1797228000,0.2,1797688800,0.0486718);
 INSERT INTO "quota_claude" VALUES('2026-12-14T04:10:49',0.01,1797228000,0.21,1797688800,4.93737999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T05:02:50',0.09,1797228000,0.22,1797688800,2.33273800000000031e-01);
@@ -65426,6 +65426,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-27T23:45:46',0.23,1798423200,0.13,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T01:00:55',0.48,1798423200,0.16,1798898400,0.0587918);
 INSERT INTO "quota_claude" VALUES('2026-12-28T01:00:57',0.48,1798423200,0.16,1798898400,0.0202598);
 INSERT INTO "quota_claude" VALUES('2026-12-28T01:01:12',0.48,1798423200,0.16,1798898400,0.1169618);
+INSERT INTO "quota_claude" VALUES('2026-12-28T02:40:47',0.04,1798441200,0.18,1798898400,5.90338000000000043e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T02:40:55',0.05,1798441200,0.18,1798898400,0.0983058);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71184,4 +71186,5 @@ INSERT INTO "vus" VALUES('https://as.com/videos/acb/infinito-llull-a-sus-39-anos
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/27/el-gran-debe-de-mbappe-con-el-real-madrid-tiene-el-gol-de-cristiano-pero-le-falta-liderazgo-cadena-ser/','El gran ''debe'' de Mbappé con el Real Madrid: "Tiene el gol de Cristiano, pero le falta liderazgo"','2026-12-27T23:45:46');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-muro-antes-del-muro-f202612-n/','El muro antes del muro','2026-12-28T01:00:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/vinicius-crecen-los-problemas-f202612-n/','Vinicius, crecen los problemas','2026-12-28T01:01:12');
+INSERT INTO "vus" VALUES('https://as.com/us/videos/vinicius-jr-aprovecha-al-maximo-las-vacaciones-y-le-es-visto-jugando-futbol-en-la-playa-f202612-v/','Vinicius Jr. aprovecha al máximo las vacaciones y le es visto jugando futbol en la playa','2026-12-28T02:40:55');
 COMMIT;
