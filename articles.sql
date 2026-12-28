@@ -684,8 +684,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T06','haiku',2,23558,1205);
 INSERT INTO "appels_claude" VALUES('2026-12-28T07','sonnet',8,122144,8212);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','sonnet',36,323851,19575);
 INSERT INTO "appels_claude" VALUES('2026-12-28T08','haiku',2,23658,1004);
-INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',23,184903,3135);
-INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',2,23634,871);
+INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
+INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -800,11 +800,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',24,48,259434,102387,6585,5.01437399999999922e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',25,50,271694,105777,6893,0.5193074);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',9,18,20552,37839,1037,0.1638172);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',13,26,130333,192656,43362,1.2173293);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',9,36,77389,28797,4657,0.00886539);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',41,82,79418,140605,712,5.77645800000000098e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',14,28,144522,203019,45439,1.28097420000000017e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',10,40,86285,31633,5004,9.69545000000000128e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',42,84,81387,143871,721,0.5910007);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -20798,6 +20798,11 @@ INSERT INTO "articles" VALUES(2200,'2026-12-28T09:00:00','actus','ناديان �
 ويأتي هذا الاهتمام واللاعب في فترة جيدة مع مورينيو، إذ سجل 6 أهداف وقدم 6 تمريرات حاسمة في 17 مباراة بالدوري. وكان قد هز الشباك في الفوز 3-0 على ديبورتيفو، آخر مباريات الفريق قبل التوقف الشتوي.
 
 ويعرف بيلينغهام الكرة الإنجليزية جيدًا، فقد غادر برمنغهام سيتي إلى بوروسيا دورتموند، ومن ألمانيا انتقل إلى الملكي. وسيكون على الناديين إقناعه أولًا بفكرة تغيير فريقه حتى يتحول اهتمامهما إلى خطوة أكبر.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/bellingham-ha-recibido-interes-2-equipos-premier-pagarian-mas-madrid_348667_102.html','Bellingham ha recibido el interés de 2 equipos de la Premier que le pagarían más que el Madrid','info','["bellingham", "mourinho"]','','','','رفض بيلينغهام جسّ نبض ناديين إنجليزيين ويريد البقاء في ريال مدريد','[{"valeur": "6", "libelle": "أهداف في الدوري هذا الموسم"}, {"valeur": "6", "libelle": "تمريرات حاسمة في الدوري"}, {"valeur": "17", "libelle": "مباراة خاضها في الدوري"}]','{"fr": "Bellingham repousse l''intérêt de deux clubs anglais prêts à le payer davantage", "en": "Bellingham turns down interest from two English clubs willing to pay him more", "resume_fr": "Selon Defensa Central, au moins deux grands clubs de Premier League ont sondé Jude Bellingham, prêts à lui offrir un salaire supérieur à celui du Real Madrid. Le milieu anglais a répondu non : il veut rester au Bernabéu.", "resume_en": "According to Defensa Central, at least two big Premier League clubs sounded out Jude Bellingham and were willing to pay him more than Real Madrid do. The English midfielder said no: he wants to stay at the Bernabéu."}','https://defensacentral.com/uploads/s1/52/31/28/2/bellingham-real-madrid-premier-interes.jpeg','[]');
+INSERT INTO "articles" VALUES(2201,'2026-12-28T09:50:57','actus','ريال مدريد يسأل عن مهاجم أوروغوياني لحلّ عقم الكاستيا','فريق الرديف يعاني أمام المرمى، وعين الإدارة الرياضية على شاب في العشرين يلعب في الدرجة الثانية.','استفسر ريال مدريد عن وضع المهاجم الأوروغوياني غونزالو بيتي، البالغ 20 عامًا، ضمن خياراته لتعزيز هجوم الكاستيا، كما كشف الصحفي ماتيو موريتو عبر «راديو ماركا». ويلعب بيتي حاليًا في قادش معارًا من ريال بيتيس.
+
+وتبحث الإدارة الرياضية في النادي الملكي عن حلول لمشكلة التسجيل في فريقها الرديف، وترى في المهاجم الذي يبلغ طوله 1.91 متر لاعبًا ينتظره مستقبل كبير. ولم تتجاوز الخطوة حتى الآن حدود الاستفسار، إذ لم يُعرف عن أي عرض رسمي.
+
+وبدأ بيتي مسيرته مع ناسيونال مونتيفيديو وهو في السابعة عشرة، وسجل هناك 12 هدفًا في 34 مباراة، ثم ضمه بيتيس في صيف 2025. وفي موسمه الأول بإسبانيا لعب لميرانديس وغرناطة، وأحرز معهما 8 أهداف في 37 مباراة. وفي الصيف الماضي أعاره النادي الأندلسي مجددًا، وهذه المرة إلى قادش حتى نهاية الموسم الحالي.','JAVIER AMARO','خافيير أمارو','Marca','es','https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','info','[]','','','','ريال مدريد يستفسر عن الأوروغوياني غونزالو بيتي لتعزيز هجوم الكاستيا','[]','{"fr": "Le Real Madrid se renseigne sur l''attaquant uruguayen Gonzalo Petit pour la Castilla", "en": "Real Madrid enquire about Uruguayan striker Gonzalo Petit for Castilla", "source": "Matteo Moretto (Marca)", "resume_fr": "Selon Matteo Moretto, le Real Madrid s''est renseigné sur Gonzalo Petit, attaquant uruguayen de 20 ans prêté à Cadix par le Betis, pour renforcer la Castilla, en manque de buts. Aucune offre formelle n''est connue à ce stade.", "resume_en": "According to Matteo Moretto, Real Madrid have enquired about Gonzalo Petit, a 20-year-old Uruguayan striker on loan at Cádiz from Betis, to strengthen goal-shy Castilla. No formal offer is known so far."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/10/15/6ad101cf394f9.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -24409,6 +24414,7 @@ INSERT INTO "decisions" VALUES(3393,'2026-12-28T09:05:44','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3394,'2026-12-28T09:26:03','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','HLN','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3395,'2026-12-28T09:36:04','WEEK_MODE','https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3396,'2026-12-28T09:36:04','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','El Español','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3397,'2026-12-28T09:55:39','WEEK_MODE','https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Marca','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','info',1,2,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Matteo Moretto (intérêt)','garde',4,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26706,6 +26712,7 @@ INSERT INTO "liens_x" VALUES('13040938','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13041848','https://x.com/ElMadridistAlaa/status/2137471118105883114','2026-12-28T08:50:01.871Z');
 INSERT INTO "liens_x" VALUES('buffer:6b32256671989f39880a3ae9','https://twitter.com/ElMadridistAlaa/status/2137473993460293880','2026-12-28T09:01:28');
 INSERT INTO "liens_x" VALUES('13042943','https://x.com/ElMadridistAlaa/status/2137481196364001785','2026-12-28T09:30:04.722Z');
+INSERT INTO "liens_x" VALUES('buffer:6b32322d292e10551fcd7388','https://twitter.com/ElMadridistAlaa/status/2137487714110820387','2026-12-28T09:55:58');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28163,6 +28170,7 @@ INSERT INTO "page_facebook" VALUES(2197,'2026-12-28T08:02:35','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2198,'2026-12-28T08:26:01','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2199,'2026-12-28T08:31:26','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2200,'2026-12-28T09:01:35','1443899325477551_122127464343544862');
+INSERT INTO "page_facebook" VALUES(2201,'2026-12-28T09:56:05','1443899325477551_122127485271544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -63992,9 +64000,17 @@ INSERT INTO "posts" VALUES(2200,'🔄 ميركاتو | ديفينسا سنترا
 ويمر بفترة جيدة مع مورينيو: 6 أهداف و6 تمريرات حاسمة في 17 مباراة بالدوري.
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-28T09:01:17','buffer:6b32256671989f39880a3ae9','2026-12-28T09:01:28');
+INSERT INTO "posts" VALUES(2201,'🔄 ميركاتو | ماتيو موريتو - ماركا | ريال مدريد يسأل عن مهاجم أوروغوياني
+
+غونزالو بيتي، 20 عامًا، مرشح لعلاج أزمة الأهداف في الكاستيا.
+⚪ اهتمام
+
+المهاجم الذي يبلغ طوله 1.91 متر يلعب في قادش معارًا من ريال بيتيس حتى نهاية الموسم، والنادي الملكي يرى أن أمامه مستقبلًا كبيرًا. ولم يُعرف حتى الآن عن أي عرض رسمي.
+
+سجل بيتي 12 هدفًا في 34 مباراة مع ناسيونال مونتيفيديو، ثم 8 أهداف في 37 مباراة مع ميرانديس وغرناطة في موسمه الأول بإسبانيا.
+
+#غونزالو_بيتي #ريال_مدريد',NULL,'immédiat','2026-12-28T09:55:52','buffer:6b32322d292e10551fcd7388','2026-12-28T09:55:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:50:56',1.0,1797246000,0.38,1797688800,0.0);
-INSERT INTO "quota_claude" VALUES('2026-12-14T09:55:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:01:18',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:05:41',1.0,1797246000,0.38,1797688800,0.0);
 INSERT INTO "quota_claude" VALUES('2026-12-14T10:11:01',1.0,1797246000,0.38,1797688800,0.0);
@@ -65889,6 +65905,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T09:36:06',0.21,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:40:48',0.21,1798459200,0.25,1798898400,0.0133469);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:45:39',0.21,1798459200,0.25,1798898400,0.0133509);
 INSERT INTO "quota_claude" VALUES('2026-12-28T09:50:46',0.21,1798459200,0.25,1798898400,0.0133589);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:39',0.21,1798459200,0.25,1798898400,0.01787);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:52',0.21,1798459200,0.25,1798898400,0.0636449);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:55:57',0.21,1798459200,0.25,1798898400,8.30060000000000085e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-28T09:56:00',0.21,1798459200,0.25,1798898400,0.0133549);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71681,4 +71701,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kylian-mbappe-deelt-voor-het-eerst-liefdesfoto-met-actrice-ester-exposito~ad969eb8/','Kylian Mbappé deelt voor het eerst liefdesfoto met actrice Ester Expósito','2026-12-28T09:26:03');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/thibaut-courtois-wordt-uithangbord-van-fastfoodketen-belchicken~a7c9b11e/','Thibaut Courtois wordt uithangbord van fastfoodketen Belchicken','2026-12-28T09:36:04');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/mourinho-decide-thiago-pitarch-racing-santander-acerca-cesion-no-luz-verde/1003744508502_0.html','Mourinho decide sobre Thiago Pitarch: el Racing de Santander se acerca a su cesión, pero aún no hay luz verde','2026-12-28T09:36:04');
+INSERT INTO "vus" VALUES('https://www.marca.com/radio/2026/12/28/matteo-moretto-desvela-real-madrid-preguntado-gonzalo-petit.html','Matteo Moretto desvela que el Real Madrid ha preguntado por Gonzalo Petit','2026-12-28T09:55:52');
 COMMIT;
