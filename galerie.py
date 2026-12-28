@@ -25,7 +25,7 @@ CRONICAS = SITE + "/es-ES/noticias/futbol/primer-equipo/cronicas"
 ACTUALIDAD = (SITE + "/es-ES/noticias/futbol/primer-equipo", SITE + "/es-ES/noticias/futbol/primer-equipo/actualidad")
 IMAGE = "https://assets.realmadrid.com/is/image/realmadrid/{}?wid=1200"
 NAVIGATEUR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-PAR_PLANCHE, COLONNES, VIGNETTE = 20, 4, 360
+PAR_PLANCHE, COLONNES, VIGNETTE = 12, 3, 480  # à 360, le numéro du maillot est illisible (PSV, 24 nov. 2026 : trois photos du mauvais joueur proposées)
 
 
 def lire(url):
@@ -104,7 +104,7 @@ def telecharger(jour, dossier):
     police = ImageFont.load_default(size=40)
     for p in range(0, len(faits), PAR_PLANCHE):
         lot = faits[p:p + PAR_PLANCHE]
-        h = VIGNETTE * 9 // 16
+        h = VIGNETTE * 2 // 3  # photos en 3:2
         planche = Image.new("RGB", (COLONNES * VIGNETTE, -(-len(lot) // COLONNES) * h), "black")
         for k, (f, _) in enumerate(lot):
             with Image.open(f) as im:

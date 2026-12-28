@@ -222,19 +222,19 @@ def metres(x, y):
             entre(100 - y, [(0, 0), (21.1, 13.84), (36.8, 24.84), (45.2, 30.34), (54.8, 37.66), (63.2, 43.16), (78.9, 54.16), (100, 68)]))
 
 
-def terrain(points, marge):
-    """La partie utile du terrain, but adverse à droite : (svg du fond, position en pixels d'un point Opta, hauteur). points : coordonnées Opta."""
+def terrain(points, marge, trait=0.3):
+    """La partie utile du terrain, but adverse à droite : (svg du fond, position en pixels d'un point Opta, hauteur). points : coordonnées Opta ; trait : opacité des lignes."""
     X, Y = zip(*(metres(*p) for p in points), (105, 30), (105, 38))  # 30 à 38 : le but
     k = min(960 / (107 - max(0, min(X) - 5)), 520 / (max(Y) - min(Y) + marge))
     haut = min(68, 520 / k)
     x0, y0 = 107 - 960 / k, min(max((min(Y) + max(Y)) / 2, haut / 2), 68 - haut / 2) - haut / 2
     M = lambda x, y: (60 + (x - x0) * k, (y - y0) * k)
-    def rect(a, b, c, d, style=f'fill="none" stroke="{DOUX}" stroke-opacity=".3" stroke-width="2.5"'):
+    def rect(a, b, c, d, style=f'fill="none" stroke="{DOUX}" stroke-opacity="{trait}" stroke-width="2.5"'):
         (u, v), (p, q) = M(a, b), M(c, d)
         return f'<rect x="{u:.1f}" y="{v:.1f}" width="{p - u:.1f}" height="{q - v:.1f}" {style}/>'
     cx, cy = M(52.5, 34)
     lignes = (rect(0, 0, 105, 68) + rect(0, 0, 52.5, 68) + rect(88.5, 13.84, 105, 54.16) + rect(99.5, 24.84, 105, 43.16) + rect(0, 13.84, 16.5, 54.16)
-              + f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{9.15 * k:.1f}" fill="none" stroke="{DOUX}" stroke-opacity=".3" stroke-width="2.5"/>'
+              + f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{9.15 * k:.1f}" fill="none" stroke="{DOUX}" stroke-opacity="{trait}" stroke-width="2.5"/>'
               + rect(105, 30.34, 106.8, 37.66, 'fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"'))
     h = haut * k
     fond = (f'<defs><clipPath id="t"><rect x="58" y="-2" width="966" height="{h + 4:.1f}"/></clipPath></defs>'
@@ -254,10 +254,12 @@ def fleche(a, b, retrait_a, retrait_b, couleur, epaisseur, pointe=None, pointill
     return svg, [p(retrait_a + (d - retrait_a - retrait_b) * i / 20) for i in range(21)]
 
 
-def place_libre(x, y, r, largeur, hauteur, boites, traits, h):
-    """Coin haut gauche d'un nom autour du point (x, y, rayon r), là où il couvre le moins de ronds, de noms et de traits."""
+def place_libre(x, y, r, largeur, hauteur, boites, traits, h, biais=False):
+    """Coin haut gauche d'un nom autour du point (x, y, rayon r), là où il couvre le moins de ronds, de noms et de traits.
+    biais : aussi un peu plus loin, en biais (sur la carte du but, le nom y couvrirait le point de départ : Valencia)."""
     essais = ([(x - largeur / 2 + d, y + v) for d in (0, -largeur / 3, largeur / 3) for v in (r + 6, -r - hauteur - 4)]
-              + [(x + r + 8, y - hauteur / 2), (x - r - largeur - 8, y - hauteur / 2)])
+              + [(x + r + 8, y - hauteur / 2), (x - r - largeur - 8, y - hauteur / 2)]
+              + [(x + d, y - hauteur / 2 + v) for d in (r + 26, -r - largeur - 26) for v in (16, -16) if biais])
     def gene(c):
         couvert = sum(max(0, min(c[0] + largeur, bx + bl) - max(c[0], bx)) * max(0, min(c[1] + hauteur, by + bh) - max(c[1], by)) for bx, by, bl, bh in boites)
         dessus = sum(c[0] < u < c[0] + largeur and c[1] < v < c[1] + hauteur for u, v in traits)
@@ -389,16 +391,20 @@ def carte_createur(passes, createur_, nom, score, photo=None):
 
 
 def carte_dribbles(dribbles, joueur, nom, score, photo=None):
-    """Page des dribbles d'un joueur à leur place sur le terrain : en or ceux qu'un tir a suivis (le sien, sa passe clé, ou le tir d'un
-    coéquipier, alors nommé), croix pour les ratés."""
-    fond, P, h = terrain([(a["x"], a["y"]) for a, *_ in dribbles], 12)
-    dessin, noms, boites = [], [], [(P(a["x"], a["y"])[0] - 28, P(a["x"], a["y"])[1] - 28, 56, 56) for a, *_ in dribbles]
+    """Page des dribbles d'un joueur à leur place sur le terrain : anneau doré pour les réussis, or plein pour ceux qu'un tir a suivis
+    (le sien, sa passe clé, ou le tir d'un coéquipier, alors nommé), croix grise pour les ratés : le grand chiffre doré compte les marques dorées."""
+    fond, P, h = terrain([(a["x"], a["y"]) for a, *_ in dribbles], 12, trait=0.17)
+    rayon = lambda a, tir: 32 if tir else 17 if reussi(a) else 10
+    dessin, noms, boites = [], [], []
+    for a, tir, _ in dribbles:
+        (x, y), r = P(a["x"], a["y"]), rayon(a, tir)
+        boites.append((x - r, y - r, 2 * r, 2 * r))
     for a, tir, passe in sorted(dribbles, key=lambda d: (bool(d[1]), not reussi(d[0]))):  # les ratés au-dessus des réussis, l'or au-dessus de tout
         x, y = P(a["x"], a["y"])
         if not reussi(a):
-            dessin += [f'<path d="M{x - 11:.1f} {y - 11:.1f}l22 22m0 -22l-22 22" stroke="{c}" stroke-width="{l}" stroke-linecap="round"/>' for c, l in ((FOND, 16), (GRIS, 6))]
+            dessin += [f'<path d="M{x - 8:.1f} {y - 8:.1f}l16 16m0 -16l-16 16" stroke="{c}" stroke-width="{l}" stroke-linecap="round"/>' for c, l in ((FOND, 10), (GRIS, 4))]
             continue
-        dessin.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{32 if tir else 24}" fill="{OR if tir else GRIS}" stroke="{FOND}" stroke-width="3"/>')
+        dessin.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{32 if tir else 14}" fill="{OR if tir else FOND}" stroke="{FOND if tir else OR}" stroke-width="{3 if tir else 5}"/>')
         if tir:
             but = typ(tir) == "Goal"
             if tir["playerId"] == joueur:
@@ -409,11 +415,11 @@ def carte_dribbles(dribbles, joueur, nom, score, photo=None):
                 fait = f"{'هدف' if but else 'تسديدة'} {echappe(nom[tir['playerId']])}"
             contenu = f"{fait} {minute(tir)}"
             large = 19 * len(contenu)
-            u, v = place_libre(x, y, 32, large, 44, boites, [], h)
-            boites.append((u, v, large, 44))
-            noms.append(texte(u + large / 2, v + 34, 36, contenu, OR))
+            u, v = place_libre(x, y, 32, large, 36, boites, [], h, biais=True)
+            boites.append((u, v, large, 36))
+            noms.append(texte(u + large / 2, v + 30, 36, contenu, OR))
     reussis = sum(reussi(a) for a, *_ in dribbles)
-    cles = legende(("بعدها تسديدة أو هدف", OR), ("مراوغة ناجحة", GRIS), fin=f'<span style="color:{DOUX}">✕ غير ناجحة</span>' if reussis < len(dribbles) else "")
+    cles = legende(("بعدها تسديدة أو هدف", OR), ("مراوغة ناجحة", f"radial-gradient({FOND} 45%, {OR} 50%)"), fin=f'<span style="color:{DOUX}">✕ غير ناجحة</span>' if reussis < len(dribbles) else "")
     return cadre(reussis, f"{'مراوغات' if reussis < 11 else 'مراوغة'} ناجحة<br>من أصل {len(dribbles)}", nom[joueur], score,
                  f'<g transform="translate(0 {(520 - h) / 2:.1f})">{fond}{"".join(dessin + noms)}</g>', cles, corps=76, photo=photo)
 

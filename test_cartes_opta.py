@@ -91,6 +91,7 @@ joueur, faits = c.dribbleur(serie, REAL)
 assert joueur == 4 and [t and t["eventId"] for _, t, _ in faits] == [2, 6, None, None, None, None], "ballon rendu, corner, tir trop tard : dribble sans suite"
 html = c.carte_dribbles(faits, joueur, NOMS, "")
 assert ">5</div>" in html and "من أصل 6" in html and "تسديدة غولر 3" in html and "هدف غولر 7" in html and "غير ناجحة" in html
+assert html.count(f'r="32" fill="{c.OR}"') == 2 and html.count(f'stroke="{c.OR}"') == 3, "5 marques dorées pour le grand 5 : 2 pleines, 3 anneaux"
 assert "غير ناجحة" not in c.carte_dribbles([d for d in faits if c.reussi(d[0])], joueur, NOMS, ""), "aucun raté : pas de croix dans les clés"
 assert c.dribbleur([*serie[:2], *(dribble(40 + n) for n in range(4))], REAL), "un tir suffit"
 assert not c.dribbleur([dribble(40 + n) for n in range(6)], REAL) and not c.dribbleur(serie[:8], REAL), "aucun tir ; moins de 5 réussis"
