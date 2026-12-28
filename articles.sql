@@ -688,7 +688,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T09','sonnet',26,230346,5529);
 INSERT INTO "appels_claude" VALUES('2026-12-28T09','haiku',3,35370,1218);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
-INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',5,86668,12139);
+INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',6,103006,12285);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',2,23513,1272);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -804,7 +804,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',35,70,394294,143375,9675,0.7098194);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',36,72,406554,147451,9821,0.7288134);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',11,22,23958,50065,1311,2.15809800000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',19,38,215467,262784,66432,1.73707870000000053e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',16,64,139931,48900,8994,1.56827100000000024e-02);
@@ -24483,6 +24483,7 @@ INSERT INTO "decisions" VALUES(3408,'2026-12-28T11:01:09','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3409,'2026-12-28T11:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/bernardo-silva-no-ha-perdido-ni-solo-balon-en-champions-solo-046-por-partido-en-liga_348670_102.html','Defensa Central','Bernardo Silva no ha perdido ni un solo balón en Champions y solo 0,46 por partido en Liga','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'bernardo ou camavinga','21212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3410,'2026-12-28T11:05:44','WEEK_MODE','https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Managing Madrid','Courtois: “I have three or four years left in football”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3411,'2026-12-28T11:10:45','WEEK_MODE','https://www.hln.be/voetbal/na-eigen-raceteam-en-investeringen-in-voetbalclubs-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','HLN','Na eigen raceteam en investeringen in voetbalclubs: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3412,'2026-12-28T11:40:44','WEEK_MODE','https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','Portal Cadista','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64227,9 +64228,6 @@ INSERT INTO "posts" VALUES(2209,'🔄 ميركاتو | ماركا | موريني
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-28T11:02:19','buffer:6b3241c7c62895d0de687bb9','2026-12-28T11:02:34');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:20:58',0.05,1797264000,0.38,1797688800,0.0361828);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:21:23',0.05,1797264000,0.38,1797688800,0.0706533);
-INSERT INTO "quota_claude" VALUES('2026-12-14T11:25:45',0.05,1797264000,0.38,1797688800,0.0394673);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:40:56',0.06,1797264000,0.38,1797688800,0.0353068);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:49',0.06,1797264000,0.38,1797688800,0.0375908);
 INSERT INTO "quota_claude" VALUES('2026-12-14T11:55:55',0.06,1797264000,0.38,1797688800,0.0386213);
@@ -66134,6 +66132,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:25',0.24,1798459200,0.25,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:02:39',0.24,1798459200,0.25,1798898400,9.42550000000000115e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:05:44',0.24,1798459200,0.25,1798898400,0.018192);
 INSERT INTO "quota_claude" VALUES('2026-12-28T11:10:45',0.24,1798459200,0.25,1798898400,0.019038);
+INSERT INTO "quota_claude" VALUES('2026-12-28T11:40:44',0.24,1798459200,0.25,1798898400,0.018994);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71942,4 +71941,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/bernar
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/28/mourinho-cambia-idea-thiago.html','Mourinho cambia de idea con Thiago','2026-12-28T11:02:19');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117092/courtois-real-madrid-quotes-retirement-2026','Courtois: “I have three or four years left in football”','2026-12-28T11:05:44');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/na-eigen-raceteam-en-investeringen-in-voetbalclubs-thibaut-courtois-wordt-het-gezicht-van-fastfoodketen-belchicken~a7c9b11e/','Na eigen raceteam en investeringen in voetbalclubs: Thibaut Courtois wordt het gezicht van fastfoodketen Belchicken','2026-12-28T11:10:45');
+INSERT INTO "vus" VALUES('https://www.portalcadista.com/cadizcf-mercado/57926-el-interes-del-real-madrid-por-gonzalo-petit-podria-abrir-una-inesperada-puerta-de-salida-en-el-cadiz','El interés del Real Madrid por Gonzalo Petit podría abrir una inesperada puerta de salida en el Cádiz','2026-12-28T11:40:44');
 COMMIT;
