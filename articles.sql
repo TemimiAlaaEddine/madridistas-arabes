@@ -690,7 +690,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T10','sonnet',15,235616,11937);
 INSERT INTO "appels_claude" VALUES('2026-12-28T10','haiku',4,47424,2718);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','sonnet',11,202762,16084);
 INSERT INTO "appels_claude" VALUES('2026-12-28T11','haiku',4,47067,2246);
-INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',4,65431,2130);
+INSERT INTO "appels_claude" VALUES('2026-12-28T12','sonnet',5,82003,2316);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -805,7 +805,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',41,82,467854,168150,11958,8.39129399999999914e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',42,84,480114,172460,12144,8.59459399999999873e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',12,24,26706,54807,1358,2.3552660000000003e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',22,44,258034,295897,70177,1.91124940000000065e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',18,72,157764,54613,9968,1.74914400000000039e-02);
@@ -24504,6 +24504,8 @@ INSERT INTO "decisions" VALUES(3417,'2026-12-28T12:01:04','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3418,'2026-12-28T12:01:04','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-marca-4-mas-en-real-madrid-en-psg-asiste-20-menos_348674_102.html','Defensa Central','Mbappé marca un 4% más en el Real Madrid que en el PSG y asiste un 20% menos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de mbappé','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3419,'2026-12-28T12:01:04','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-ha-ganado-barcelona-13-ultimos-14-clasicos-han-disputado-ano-2024_348661_102.html','Defensa Central','El Madrid le ha ganado al Barcelona 13 de los últimos 14 Clásicos que han disputado desde el año 2024',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3420,'2026-12-28T12:05:39','WEEK_MODE','https://es.besoccer.com/noticia/thiago-pitarch-racing-santander-cesion-1449972','BeSoccer','Mourinho aprueba la cesión de Pitarch al Racing',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3421,'2026-12-28T12:11:08','WEEK_MODE','https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-petit-para-reforzar-al-castilla-f202612-n/','AS','El Real Madrid quiere a Gonzalo Petit para reforzar al Castilla',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3422,'2026-12-28T12:11:08','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','El Español','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -64270,8 +64272,6 @@ INSERT INTO "posts" VALUES(2211,'📸 خارج الملعب | ماركا | حب�
 
 #روديغر #ريال_مدريد',NULL,'regroupé','2026-12-28T12:01:13','regroupé','2026-12-28T12:01:14');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T12:10:57',0.07,1797264000,0.38,1797688800,0.0363748);
-INSERT INTO "quota_claude" VALUES('2026-12-14T12:11:03',0.07,1797264000,0.39,1797688800,4.04193000000000052e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:01:26',0.07,1797264000,0.39,1797688800,0.0405108);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:02:12',0.08,1797264000,0.39,1797688800,0.1083433);
 INSERT INTO "quota_claude" VALUES('2026-12-14T13:35:53',0.09,1797264000,0.39,1797688800,0.0379588);
@@ -66182,6 +66182,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T12:01:02',0.0,1798477200,0.25,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:01:04',0.0,1798477200,0.25,1798898400,0.0197168);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:01:13',0.0,1798477200,0.25,1798898400,5.73729000000000044e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T12:05:39',0.0,1798477200,0.25,1798898400,1.91959999999999977e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-28T12:11:08',0.01,1798477200,0.25,1798898400,2.03299999999999973e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71999,4 +72000,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-marca-4-m
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-ha-ganado-barcelona-13-ultimos-14-clasicos-han-disputado-ano-2024_348661_102.html','El Madrid le ha ganado al Barcelona 13 de los últimos 14 Clásicos que han disputado desde el año 2024','2026-12-28T12:01:04');
 INSERT INTO "vus" VALUES('https://www.marca.com/combates-ufc/2026/12/28/ruediger-gueler-reencuentran-khabib-nurmagomedov.html','Rüdiger y Güler se reencuentran con Khabib Nurmagomedov','2026-12-28T12:01:14');
 INSERT INTO "vus" VALUES('https://es.besoccer.com/noticia/thiago-pitarch-racing-santander-cesion-1449972','Mourinho aprueba la cesión de Pitarch al Racing','2026-12-28T12:05:39');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-petit-para-reforzar-al-castilla-f202612-n/','El Real Madrid quiere a Gonzalo Petit para reforzar al Castilla','2026-12-28T12:11:08');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261228/thiago-pitarch-cedido-racing-santander-final-temporada-luz-verde-mourinho/1003744508502_0.html','Thiago Pitarch jugará cedido en el Racing de Santander hasta final de temporada tras la luz verde de Mourinho','2026-12-28T12:11:08');
 COMMIT;
