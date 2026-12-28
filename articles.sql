@@ -708,6 +708,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',7,148875,3796);
 INSERT INTO "appels_claude" VALUES('2026-12-28T21','haiku',1,11764,273);
+INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',1,19015,178);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -822,7 +823,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',103,206,1227974,498501,27838,2.39559339999999876e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',104,208,1228632,516856,28016,2.47086319999999881e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',46,92,571531,638645,140551,4.01742709999999902e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',38,152,331429,116057,19624,3.63528900000000126e-02);
@@ -24796,6 +24797,7 @@ INSERT INTO "decisions" VALUES(3505,'2026-12-28T21:20:43','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3506,'2026-12-28T21:25:41','WEEK_MODE','https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html','Yahoo Sports','Here we go: Racing Santander secure 19-year-old Real Madrid midfielder on loan until end of the season',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3507,'2026-12-28T21:40:47','WEEK_MODE','https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','AS','El guiño definitivo de Thiago Pitarch al Racing','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3508,'2026-12-28T21:45:45','WEEK_MODE','https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds','L''Equipe','Bientôt sélectionneur de l''Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour Leonardo Jardim',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3509,'2026-12-28T22:25:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69857','Fabrizio Romano','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67034,6 +67036,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T21:30:51',0.3,1798495200,0.29,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:40:47',0.3,1798495200,0.29,1798898400,0.03054);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:41:05',0.3,1798495200,0.29,1798898400,0.0776332);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:45:45',0.3,1798495200,0.29,1798898400,0.02786);
+INSERT INTO "quota_claude" VALUES('2026-12-28T22:25:44',0.02,1798513800,0.3,1798898400,0.0752698);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72944,4 +72947,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/28/thiago-pita
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html','Here we go: Racing Santander secure 19-year-old Real Madrid midfielder on loan until end of the season','2026-12-28T21:25:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','El guiño definitivo de Thiago Pitarch al Racing','2026-12-28T21:41:05');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds','Bientôt sélectionneur de l''Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour Leonardo Jardim','2026-12-28T21:45:45');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69857','🫂 ✨ Cristiano Ronaldo with Kylian Mbappé.','2026-12-28T22:25:44');
 COMMIT;
