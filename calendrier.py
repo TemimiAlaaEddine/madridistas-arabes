@@ -233,6 +233,26 @@ def match_en_cours(utc=None):
             " joueurs, entraîneur, banc, attitude) : ils pourront être traités après le match, comme un débat.\n")
 
 
+CANULARS = {(12, 28), (4, 1)}  # (mois, jour), chaque année : Santos Inocentes en Espagne, 1er avril ailleurs
+
+
+def jour_des_canulars(utc=None):
+    """La presse publie-t-elle des canulars aujourd'hui, de minuit à minuit à Madrid ?"""
+    from threads import heure_madrid
+    local = heure_madrid(utc or maintenant())
+    return (local.month, local.day) in CANULARS
+
+
+def contexte_du_jour(utc=None):
+    """Consignes de circonstance du tri et de la rédaction : match en cours, canulars (le lendemain aussi : articles de la veille)."""
+    utc = utc or maintenant()
+    canulars = ("\nJOUR DES CANULARS (28 décembre en Espagne, 1er avril ailleurs) : la presse, les clubs et les joueurs publient ce jour-là"
+                " de fausses nouvelles, souvent avouées à la fin du texte (« inocente », « inocentada », « poisson d'avril », « April"
+                " Fools »). Écarte tout canular, avoué ou manifeste, même du site officiel ou hors du terrain, et les articles qui"
+                " recensent ceux du jour. Une nouvelle seulement surprenante n'est pas un canular : traite-la comme d'habitude.\n")
+    return match_en_cours(utc) + (canulars if jour_des_canulars(utc) or jour_des_canulars(utc - timedelta(days=1)) else "")
+
+
 def evenement(debut, equipe=SOFA_EQUIPE):
     """Le match du Real qui commence à `debut` (UTC), tel que Sofascore le donne (la page du club restait sur « live » 0-0 et
     sans mi-temps pendant Real-Celta, le 21 nov.) ; None si absent. En direct, le match est dans events/next ; fini, dans

@@ -30,7 +30,7 @@ from html.parser import HTMLParser
 
 import notes
 import threads
-from calendrier import LIVE, match_en_cours, phase, suivre_match
+from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
 from commun import (BASE, CONFIG, JOURNALISTES, SECTIONS, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner,
                     lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
@@ -307,7 +307,7 @@ def construire_prompt(items, deja=(), noms=None):
                      + (f"Adversaire : {it['adversaire']}\n" if it.get("adversaire") else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
     deja = "\n".join(f"- {t}" for t in deja) or "(aucune)"
-    return DONNEES.format(deja=deja, articles="\n\n".join(blocs), match=match_en_cours())
+    return DONNEES.format(deja=deja, articles="\n\n".join(blocs), match=contexte_du_jour())
 
 
 def deja_publies(chemin=DB, jours=2, veille=None):
@@ -522,7 +522,7 @@ def trier(items, deja=(), sujets=(), veille=""):
              for i, it in enumerate(items, 1)]
     try:
         reponse, _ = appeler_json(DONNEES_TRI.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)",
-                                                     articles="\n\n".join(blocs), match=match_en_cours(),
+                                                     articles="\n\n".join(blocs), match=contexte_du_jour(),
                                                      sujets="\n".join(f"- {s}" for s in sujets) or "(aucun)"),
                                   CONFIG.get("modele_tri", "haiku"), "low", appel=appeler_claude,
                                   consigne=PROMPT_TRI.format() + veille, nom="tri")
@@ -1048,6 +1048,20 @@ def opinions_du_plan():
         con.close()
 
 
+def a_verifier_demain(items, utc=None):
+    """Jour des canulars : les infos à « 🚨 عاجل » (selection.jugement) parues ce jour-là ailleurs que sur le site du club. Pas marquées
+    comme vues, elles reviennent à chaque passage ; après minuit, leur page est relue, avec l'aveu ou le démenti."""
+    if not jour_des_canulars(utc):
+        return []
+    items = [it for it in items if not it.get("publie") or jour_des_canulars(datetime.fromisoformat(it["publie"]))]  # la veille : périmée avant minuit
+    import selection
+    con = connexion()
+    try:
+        return [it for it in items if it.get("type") == "info" and not it.get("officiel") and selection.jugement(con, it["lien"])[0]]
+    finally:
+        con.close()
+
+
 def traiter_lot(lot):
     """Lit les articles, fait rédiger Claude, enregistre. Retourne le nombre d'articles ajoutés (None si réponse illisible)."""
     with ThreadPoolExecutor(8) as ex:  # pages lues en même temps : un site lent ne bloque plus tout le lot
@@ -1185,6 +1199,10 @@ def main():
                 for it in ecartes:  # pour contrôler la qualité du tri dans le journal du passage
                     print(f"    - {journal(it)} | {it['titre'][:100]}")
                 items = gardes
+                suspectes = a_verifier_demain(items)
+                items = [it for it in items if it not in suspectes]
+                for it in suspectes:
+                    print(f"    - jour des canulars, attend demain : {journal(it)} | {it['titre'][:90]}")
                 if items and threads.quota_typefully_bas():  # réserve du mois : une opinion ne partirait pas, inutile de la faire rédiger
                     retenues = [it for it in items if it.get("type") == "opinion"]
                     marquer_vus(retenues, DB)

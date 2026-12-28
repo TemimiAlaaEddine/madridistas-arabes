@@ -48,6 +48,29 @@ with tempfile.TemporaryDirectory() as tmp:
         cal.FICHIER, cal.lire_direct = vrai
 print("OK phases")
 
+# jour des canulars, chaque année, à l'heure de Madrid : consigne ce jour-là et le lendemain ; seules les infos à 🚨 parues ce jour-là attendent
+for _an in (2026, 2027, 2031):
+    assert [cal.jour_des_canulars(datetime(_an, *d)) for d in ((12, 27, 22, 59), (12, 27, 23), (12, 28, 22, 59), (12, 28, 23), (4, 1, 12))] == [False, True, True, False, True]
+    assert ["CANULARS" in cal.contexte_du_jour(datetime(_an, *d)) for d in ((12, 27, 12), (12, 28, 12), (12, 29, 12), (12, 30, 12))] == [False, True, True, False]
+with tempfile.TemporaryDirectory() as tmp:
+    _db, _connexion = Path(tmp) / "t.db", g.connexion
+    g.connexion = lambda: sqlite3.connect(_db)
+    try:
+        _i = lambda lien, publie="2026-12-28T10:00:00", bascule=True, **k: {
+            "lien": lien, "source": "Marca", "titre": lien, "type": "info", "publie": publie,
+            "_tri": {"importance": 3, "originalite": 3, "interet": 3, "urgence": 1, "confirme": True, "etape": 4, "bascule": bascule}, **k}
+        _lot = [_i("bombe"), _i("sans date", None), _i("veille", "2026-12-27T20:00:00"), _i("petite", bascule=False), _i("club", officiel=True)]
+        _c = g.connexion()
+        s.noter(_c, _lot, [], cal.SEMAINE)
+        _c.close()
+        for _x in _lot:
+            del _x["_tri"]  # repris sans tri au passage suivant : le jugement vient de la base
+        assert [x["lien"] for x in g.a_verifier_demain(_lot, datetime(2026, 12, 28, 12))] == ["bombe", "sans date"]
+        assert g.a_verifier_demain(_lot, datetime(2026, 12, 28, 23, 1)) == [], "minuit passé à Madrid : relues et rédigées"
+    finally:
+        g.connexion = _connexion
+print("OK jour des canulars")
+
 # fiabilité calculée par le code, jamais par le modèle
 assert s.fiabilite({"officiel": True, "source": "Real Madrid CF"}) == 1
 assert s.fiabilite({"source": "Marca - Opinion"}) == 2 and s.fiabilite({"source": "Defensa Central"}) == 3  # jugé comme les autres (1er déc.)
