@@ -699,7 +699,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T14','haiku',4,47482,1797);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','sonnet',10,188679,6206);
 INSERT INTO "appels_claude" VALUES('2026-12-28T15','haiku',3,35227,1785);
 INSERT INTO "appels_claude" VALUES('2026-12-28T16','sonnet',12,217384,6386);
-INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',4,67636,11550);
+INSERT INTO "appels_claude" VALUES('2026-12-28T17','sonnet',5,85323,11776);
 INSERT INTO "appels_claude" VALUES('2026-12-28T17','haiku',1,12046,677);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -815,7 +815,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',75,150,884694,331641,20398,1.61931339999999934e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',76,152,896954,337066,20624,1.64450339999999939e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',18,36,43194,85568,1764,0.3643034);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',33,66,400582,452188,109941,2.94835220000000042e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',28,112,244238,86454,15209,2.73488800000000059e-02);
@@ -24658,6 +24658,7 @@ INSERT INTO "decisions" VALUES(3465,'2026-12-28T16:40:42','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3466,'2026-12-28T16:50:39','WEEK_MODE','https://www.bernabeudigital.com/noticias/fabrizio-romano-frena-rumores-salida-vinicius-real-madrid-350083','Bernabéu Digital','Fabrizio Romano frena los rumores sobre la salida de Vinicius del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3467,'2026-12-28T16:55:38','WEEK_MODE','https://as.com/futbol/internacional/cristiano-si-sigue-asi-mbappe-sera-balon-de-oro-f202612-n/','AS','Cristiano: “Si sigue así, Mbappé será Balón de Oro”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3468,'2026-12-28T17:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/camavinga-supera-mac-allister-en-duelos-conducciones-gana-11-mas-argentino_348684_102.html','Defensa Central','Camavinga supera a Mac Allister en duelos y conducciones: gana un 11% más que el argentino','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'bernardo ou camavinga','12112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3469,'2026-12-28T17:06:00','WEEK_MODE','https://as.com/futbol/lamine-yamal-reina-en-dubai-f202612-n/','AS','LaLiga reparte sus premios: Lamine, Mbappé, Espí...',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26987,6 +26988,7 @@ INSERT INTO "liens_x" VALUES('13050924','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13051945','https://x.com/ElMadridistAlaa/status/2137571839266492714','2026-12-28T15:30:15.664Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3281dc342c77b88133376d','https://twitter.com/ElMadridistAlaa/status/2137573275295203663','2026-12-28T15:35:59');
 INSERT INTO "liens_x" VALUES('buffer:6b3286a6fc98c37142353c05','https://twitter.com/ElMadridistAlaa/status/2137578418271109503','2026-12-28T15:56:25');
+INSERT INTO "liens_x" VALUES('13054477','https://x.com/ElMadridistAlaa/status/2137595690863968706','2026-12-28T17:05:02.316Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -64716,8 +64718,6 @@ INSERT INTO "posts" VALUES(2228,'🗞️ مقال مترجم | نانو أنطو
 
 إن تحقق ذلك فستكبر فرص الفريق كثيرًا في التتويج نهاية الموسم. الليغا تبدو صعبة، لكن بقية البطولات مفتوحة، وهذا الفريق ينافس جيدًا جدًا.',NULL,'a_envoyer','2026-12-28T17:02:04',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T17:02:41',0.03,1797282000,0.39,1797688800,0.1437033);
-INSERT INTO "quota_claude" VALUES('2026-12-14T17:05:42',0.05,1797282000,0.39,1797688800,0.0384668);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:06:09',0.05,1797282000,0.39,1797688800,0.0791473);
 INSERT INTO "quota_claude" VALUES('2026-12-14T17:20:52',0.12,1797282000,0.4,1797688800,0.0569993);
 INSERT INTO "quota_claude" VALUES('2026-12-14T18:01:21',0.17,1797282000,0.41,1797688800,0.0444348);
@@ -66666,6 +66666,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T17:01:00',0.0,1798495200,0.26,1798
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:04',0.0,1798495200,0.26,1798898400,0.1939769);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:06',0.02,1798495200,0.26,1798898400,2.65158000000000025e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-28T17:02:12',0.02,1798495200,0.26,1798898400,0.00131014);
+INSERT INTO "quota_claude" VALUES('2026-12-28T17:06:00',0.02,1798495200,0.26,1798898400,0.02519);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72533,4 +72534,5 @@ INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-28-real-madrid-pre
 INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-romano-frena-rumores-salida-vinicius-real-madrid-350083','Fabrizio Romano frena los rumores sobre la salida de Vinicius del Real Madrid','2026-12-28T16:50:39');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/cristiano-si-sigue-asi-mbappe-sera-balon-de-oro-f202612-n/','Cristiano: “Si sigue así, Mbappé será Balón de Oro”','2026-12-28T16:55:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/camavinga-supera-mac-allister-en-duelos-conducciones-gana-11-mas-argentino_348684_102.html','Camavinga supera a Mac Allister en duelos y conducciones: gana un 11% más que el argentino','2026-12-28T17:01:00');
+INSERT INTO "vus" VALUES('https://as.com/futbol/lamine-yamal-reina-en-dubai-f202612-n/','LaLiga reparte sus premios: Lamine, Mbappé, Espí...','2026-12-28T17:06:00');
 COMMIT;
