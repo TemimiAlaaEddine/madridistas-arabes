@@ -706,7 +706,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T18','haiku',2,23316,624);
 INSERT INTO "appels_claude" VALUES('2026-12-28T19','sonnet',11,208801,6016);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','sonnet',8,170413,14631);
 INSERT INTO "appels_claude" VALUES('2026-12-28T20','haiku',4,46936,1710);
-INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',2,46222,771);
+INSERT INTO "appels_claude" VALUES('2026-12-28T21','sonnet',3,64901,1065);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -821,7 +821,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-27','opinions',17,34,34176,89247,12
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.meme_nouvelle',10,20,18379,37091,90,1.51141900000000023e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.regroupement',2,4,2627,14591,3290,0.0915347);
 INSERT INTO "appels_prompts" VALUES('2026-12-27','threads.unes_du_jour',2,8,15596,10053,1388,5.56676000000000045e-02);
-INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',99,198,1178934,472627,27027,2.27906739999999929e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-28','tri',100,200,1191194,479044,27321,2.3089053999999991e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','opinions',22,44,52096,112950,2104,0.4781376);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','redaction',45,90,557319,625128,138337,3.93979389999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',37,148,322519,113207,19351,3.55568900000000145e-02);
@@ -24784,6 +24784,7 @@ INSERT INTO "decisions" VALUES(3501,'2026-12-28T20:05:43','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3502,'2026-12-28T20:15:43','WEEK_MODE','https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Public','Kylian Mbappé sacré meilleur joueur de l''année 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3503,'2026-12-28T20:25:42','WEEK_MODE','https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','AS','“La presión del Milan por Endrick es muy fuerte”','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3504,'2026-12-28T21:01:05','WEEK_MODE','https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','Foot Mercato','L’agent d’Endrick fait le point sur son avenir','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : تصريحات وكيل إندريك نُشرت: déjà publié (pression du Milan, Mourinho refuse le départ), sans fait nouveau','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3505,'2026-12-28T21:20:43','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/28/thiago-pitarch-ya-sigue-al-racing-en-instagram-radio-santander/','Cadena SER','Thiago Pitarch ya sigue al Racing en Instagram',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65027,9 +65028,6 @@ INSERT INTO "posts" VALUES(2241,'🔄 ميركاتو | جيوفاني برانك
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-28T20:26:02','regroupé','2026-12-28T20:26:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-14T21:02:01',0.0,1797300000,0.44,1797688800,1.07835899999999984e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-14T21:15:45',0.01,1797300000,0.44,1797688800,4.07567999999999958e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-14T21:16:14',0.01,1797300000,0.44,1797688800,8.33098999999999923e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-14T21:35:39',0.02,1797300000,0.44,1797688800,0.0413208);
 INSERT INTO "quota_claude" VALUES('2026-12-14T21:36:06',0.02,1797300000,0.44,1797688800,0.0830359);
 INSERT INTO "quota_claude" VALUES('2026-12-14T23:01:31',0.03,1797300000,0.45,1797688800,0.0481018);
@@ -67008,6 +67006,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-28T20:26:02',0.08,1798495200,0.27,179
 INSERT INTO "quota_claude" VALUES('2026-12-28T20:45:53',0.12,1798495200,0.27,1798898400,0.00080499);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:05',0.15,1798495200,0.27,1798898400,0.031444);
 INSERT INTO "quota_claude" VALUES('2026-12-28T21:01:12',0.15,1798495200,0.27,1798898400,0.1107658);
+INSERT INTO "quota_claude" VALUES('2026-12-28T21:20:43',0.19,1798495200,0.28,1798898400,0.029838);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72911,4 +72910,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/28/recital-gemelo
 INSERT INTO "vus" VALUES('https://www.public.fr/kylian-mbappe-sacre-meilleur-joueur-de-lannee-2026','Kylian Mbappé sacré meilleur joueur de l''année 2026','2026-12-28T20:15:43');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','“La presión del Milan por Endrick es muy fuerte”','2026-12-28T20:26:02');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6765206841084159199-lagent-dendrick-fait-le-point-sur-son-avenir','L’agent d’Endrick fait le point sur son avenir','2026-12-28T21:01:12');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/28/thiago-pitarch-ya-sigue-al-racing-en-instagram-radio-santander/','Thiago Pitarch ya sigue al Racing en Instagram','2026-12-28T21:20:43');
 COMMIT;
