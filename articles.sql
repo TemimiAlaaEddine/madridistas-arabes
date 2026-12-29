@@ -746,7 +746,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',2,23472,806);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',4,97089,4267);
-INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',1,11957,584);
+INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -872,7 +872,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',75,150,988168,351166,2088
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',44,88,579912,639031,137607,3.99036119999999971e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',31,124,271752,95788,18414,0.03109452);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',32,128,280700,98676,18888,0.031999);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -26024,6 +26024,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-29T18:25:43');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T19:10:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T20:01:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T20:46:08');
+INSERT INTO "heures_opinions" VALUES('2026-12-29T21:30:47');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -66511,7 +66512,7 @@ INSERT INTO "posts" VALUES(2297,'🗞️ مقال مترجم | بورخا ديا
 
 الصيف الماضي اهتم ريال مدريد وبرشلونة بالأرجنتيني. النادي الكتالوني كان الأكثر ملاحقة له، لكن أفضل عرض جاء من فلورنتينو: 150 مليون يورو، ورُفض.
 
-لم يرغب أتلتيكو في البيع، غير أن مردود ألفاريز ضعيف جدًا: أربعة أهداف فقط في 18 مباراة بكل المسابقات، وهو معدل سيئ للغاية لمهاجم نجم.',NULL,'a_envoyer','2026-12-29T20:01:35',NULL,NULL);
+لم يرغب أتلتيكو في البيع، غير أن مردود ألفاريز ضعيف جدًا: أربعة أهداف فقط في 18 مباراة بكل المسابقات، وهو معدل سيئ للغاية لمهاجم نجم.',NULL,'file','2026-12-29T20:01:35','13090418','2026-12-29T21:30:58');
 INSERT INTO "posts" VALUES(2298,'🔄 ميركاتو | سبورت | مورينيو يغلق باب رحيل كاريراس في يناير
 
 تشيلسي وليفربول وروما ويوفنتوس مهتمة بالظهير الأيسر، وريال مدريد يرفض التخلي عنه.
@@ -68604,6 +68605,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T21:05:59',0.03,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:06:04',0.03,1798588200,0.34,1798898400,9.69960000000000071e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:43',0.03,1798588200,0.34,1798898400,0.028932);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:58',0.03,1798588200,0.34,1798898400,0.0723132);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:30:52',0.03,1798588200,0.34,1798898400,9.04479999999999932e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
