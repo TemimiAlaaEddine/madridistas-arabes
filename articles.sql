@@ -713,6 +713,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',8,152486,10300);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 INSERT INTO "appels_claude" VALUES('2026-12-29T00','sonnet',2,22166,774);
 INSERT INTO "appels_claude" VALUES('2026-12-29T01','sonnet',6,80675,3478);
+INSERT INTO "appels_claude" VALUES('2026-12-29T04','sonnet',2,39975,2417);
+INSERT INTO "appels_claude" VALUES('2026-12-29T04','haiku',1,11878,418);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -834,9 +836,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',1,2,658,15298,727,0.0685318);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',2,4,1316,30360,1113,0.1327096);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',1,2,658,5548,47,0.0227318);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',1,2,658,23593,2031,0.1147518);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',1,4,7480,4394,418,0.001163);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21094,6 +21098,13 @@ INSERT INTO "articles" VALUES(2244,'2026-12-28T19:19:31','actus','رودريغو
 أما رودريغو، الغائب منذ 2 مارس، فيُنتظر رجوعه في يناير بخطة مشابهة. ويتدرب مع المجموعة منذ أسبوعين بمستوى جيد، وأبلغه مورينيو أن فرصته ستأتي قريبًا. وكان يتفاوض على تجديد عقده حين أصيب، فتوقف كل شيء.
 
 ويساعد النادي على التريث أن مركزي اللاعبين مغطيان جيدًا، على أن تبدأ ملامح القرار بالظهور من الآن حتى نهاية الموسم.','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','En vilo por Rodrygo y Militao','info','["rodrygo", "militao", "mourinho"]','','','','ريال مدريد يثق برودريغو وميليتاو، لكنه يريد الاطمئنان على تعافيهما قبل التجديد','[]','{"fr": "Rodrygo et Militao : le Real Madrid attend avant de parler de prolongation", "en": "Rodrygo and Militao: Real Madrid are waiting before talking new contracts", "resume_fr": "Selon AS, le Real Madrid ne négocie pas pour l''instant la prolongation de Rodrygo et de Militao, liés jusqu''en 2028. Le club compte sur eux, mais veut d''abord voir comment ils se remettent de leurs graves blessures au genou.", "resume_en": "According to AS, Real Madrid are not currently negotiating new deals for Rodrygo and Militao, both under contract until 2028. The club counts on them but first wants to see how they recover from their serious knee injuries."}','https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942&width=1472&height=828&focal=2741%2C605','[]');
+INSERT INTO "articles" VALUES(2245,'2026-12-29T00:37:00','mercato','موريتو: بيتارش إلى راسينغ معارًا حتى يونيو دون خيار شراء','لاعب الوسط الشاب يبحث عن دقائق لم يجدها كثيرًا مع مورينيو، والنادي الكانتابري يتحمل جزءًا من راتبه.','يتجه تياغو بيتارش، لاعب وسط ريال مدريد، إلى قضاء النصف الثاني من الموسم بقميص راسينغ سانتاندير، بعدما توصل الناديان إلى اتفاق كامل، بحسب ما كشف الصحفي ماتيو موريتو.
+
+ووفقًا لموريتو، أُغلقت العملية تمامًا، وصيغتها إعارة بسيطة تمتد حتى شهر يونيو المقبل. ولا يتضمن الاتفاق أي خيار يسمح لراسينغ بشراء اللاعب، في حين يتكفل النادي الكانتابري بجزء من راتبه طوال فترة الإعارة.
+
+وتأتي الخطوة استجابة لحاجة ابن أكاديمية الملكي، البالغ 19 عامًا، إلى دقائق لعب حقيقية في دوري الدرجة الأولى. فحضوره مع الفريق الأول ظل محدودًا تحت قيادة المدرب جوزيه مورينيو، ولم يحصل على دور بارز في تشكيلته.
+
+وبذلك يفتح الانتقال المؤقت أمام بيتارش بابًا للمشاركة بصورة أكبر خلال الأشهر المتبقية من الموسم، مع بقاء ارتباطه بريال مدريد دون أن يملك راسينغ حق ضمه بشكل دائم.','','','Tribuna',NULL,'https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','El Real Madrid cierra la cesión de Thiago Pitarch al Racing de Santander hasta junio — Matteo Moretto','info','["pitarch", "mourinho"]','','','','اتفاق كامل على إعارة تياغو بيتارش إلى راسينغ سانتاندير حتى يونيو','[]','{"fr": "Pitarch prêté au Racing Santander jusqu''en juin, sans option d''achat", "en": "Pitarch to join Racing Santander on loan until June with no buy option", "source": "Matteo Moretto", "resume_fr": "Selon Matteo Moretto, le Real Madrid et le Racing Santander sont totalement d''accord pour le prêt de Thiago Pitarch jusqu''en juin, sans option d''achat. Le Racing prendra en charge une partie du salaire du milieu de 19 ans, qui cherche du temps de jeu.", "resume_en": "According to Matteo Moretto, Real Madrid and Racing Santander have fully agreed on a loan for Thiago Pitarch until June, with no buy option. Racing will pay part of the 19-year-old midfielder''s salary as he looks for playing time."}','https://pictures.tribuna.com/image/a8491dac-61dc-4f85-ae39-d40e041fe990','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24828,6 +24839,7 @@ INSERT INTO "decisions" VALUES(3512,'2026-12-28T23:45:44','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3513,'2026-12-29T00:40:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/alkorta-retrata-la-caida-de-vinicius-en-el-real-madrid-hace-ya-dos-anos-que-no-esta-entre-los-mejores-del-mundo-cadena-ser/','Cadena SER','Alkorta retrata la caída de Vinícius en el Real Madrid: "Hace ya dos años que no está entre los mejores del mundo"','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'vinicius ou diomande','11120',0,0,NULL);
 INSERT INTO "decisions" VALUES(3514,'2026-12-29T00:40:48','WEEK_MODE','https://www.abc.es/deportes/real-madrid/thiago-endrick-mourinho-cierra-banda-brasileno-20261229012856-nt.html','ABC','Thiago, sí; Endrick, no: Mourinho se cierra en banda con el brasileño',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3515,'2026-12-29T00:40:48','WEEK_MODE','https://as.com/futbol/primera/la-liga-de-los-esprinters-valera-casi-rompe-el-record-de-vinicius-f202612-n/','AS','La Liga de los esprinters: Valera casi rompe el récord de Vinicius',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3516,'2026-12-29T04:20:47','WEEK_MODE','https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','Tribuna','El Real Madrid cierra la cesión de Thiago Pitarch al Racing de Santander hasta junio — Matteo Moretto','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Matteo Moretto (accord)','garde',5,NULL,NULL,1,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27183,6 +27195,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b32ea7187798c4a5e5f9d50','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b32ea8687798c4a5e5fa834','https://twitter.com/ElMadridistAlaa/status/2137685654775480520','2026-12-28T23:02:31');
 INSERT INTO "liens_x" VALUES('13063833','https://x.com/ElMadridistAlaa/status/2137717493393486241','2026-12-29T01:09:02.331Z');
 INSERT INTO "liens_x" VALUES('13063827','https://x.com/ElMadridistAlaa/status/2137717400091119934','2026-12-29T01:08:40.041Z');
+INSERT INTO "liens_x" VALUES('13067045','https://x.com/ElMadridistAlaa/status/2137766142844522983','2026-12-29T04:22:21.264Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28673,6 +28686,7 @@ INSERT INTO "page_facebook" VALUES(2241,'2026-12-28T20:26:03','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2242,'2026-12-28T21:41:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2243,'2026-12-28T23:01:41','1443899325477551_122127716787544862');
 INSERT INTO "page_facebook" VALUES(2244,'2026-12-28T23:01:52','1443899325477551_122127716919544862');
+INSERT INTO "page_facebook" VALUES(2245,'2026-12-29T04:22:23','1443899325477551_122127776547544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65108,8 +65122,17 @@ INSERT INTO "posts" VALUES(2244,'🚨 عاجل | آس | لا تجديد حالي
 النادي يعوّل على البرازيليين لما بعد 2028، لكن وفرة الخيارات في مركزيهما تتيح له تقييمهما بلا ضغط. ميليتاو عاد في أكتوبر ويشارك بحساب، ورودريغو يُنتظر في يناير بخطة مشابهة.
 
 #رودريغو #ميليتاو',NULL,'immédiat','2026-12-28T23:01:25','buffer:6b32ea505a6ad1030a036dc0','2026-12-28T23:01:38');
+INSERT INTO "posts" VALUES(2245,'🚨 عاجل | ماتيو موريتو | بيتارش إلى راسينغ دون خيار شراء
+
+الناديان توصلا إلى اتفاق كامل على إعارة لاعب الوسط حتى يونيو.
+🟢 اتفاق
+
+الصيغة إعارة بسيطة، ويتحمل راسينغ سانتاندير خلالها جزءًا من راتب اللاعب.
+
+ويبحث ابن الأكاديمية، البالغ 19 عامًا، عن دقائق مؤثرة في دوري الدرجة الأولى، بعد مشاركة محدودة تحت قيادة مورينيو.
+
+#بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-29T04:21:50','13067045','2026-12-29T04:22:19');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T02:20:52',0.0,1797319200,0.45,1797688800,0.0189043);
 INSERT INTO "quota_claude" VALUES('2026-12-15T04:40:47',0.0,1797319200,0.45,1797688800,0.0518518);
 INSERT INTO "quota_claude" VALUES('2026-12-15T05:01:41',0.09,1797319200,0.46,1797688800,0.1236438);
 INSERT INTO "quota_claude" VALUES('2026-12-15T05:11:48',0.12,1797319200,0.46,1797688800,0.1197279);
@@ -67106,6 +67129,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T01:04:05',0.14,1798513800,0.31,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:04:09',0.14,1798513800,0.31,1798898400,5.38440000000000099e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:08:34',0.15,1798513800,0.31,1798898400,0.0228376);
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:08:56',0.15,1798513800,0.31,1798898400,0.0310794);
+INSERT INTO "quota_claude" VALUES('2026-12-29T04:20:47',0.01,1798533600,0.31,1798898400,6.4177800000000007e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T04:21:50',0.01,1798533600,0.31,1798898400,0.1147518);
+INSERT INTO "quota_claude" VALUES('2026-12-29T04:21:54',0.01,1798533600,0.32,1798898400,0.001163);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67116,6 +67142,7 @@ INSERT INTO "relais_buffer" VALUES('2026-12-20T22:53:13','declaration','Buffer :
 INSERT INTO "relais_buffer" VALUES('2026-12-22T17:21:35','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
+INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','2026-12-22T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sorteos/titulos-para-real-madrid-y-atletico-lo-que-pasa-cuando-el-gordo-de-la-loteria-de-navidad-acaba-en-6-f202612-n/','2026-12-22T11:45:49',1);
@@ -67166,6 +67193,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/diomande-el-juga
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/la-presion-del-milan-por-endrick-es-muy-fuerte-f202612-n/','2026-12-28T20:25:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','2026-12-28T21:40:48',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','2026-12-28T23:45:45',1);
+INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','2026-12-29T04:20:48',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -73026,4 +73054,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sar
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/alkorta-retrata-la-caida-de-vinicius-en-el-real-madrid-hace-ya-dos-anos-que-no-esta-entre-los-mejores-del-mundo-cadena-ser/','Alkorta retrata la caída de Vinícius en el Real Madrid: "Hace ya dos años que no está entre los mejores del mundo"','2026-12-29T00:40:48');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/thiago-endrick-mourinho-cierra-banda-brasileno-20261229012856-nt.html','Thiago, sí; Endrick, no: Mourinho se cierra en banda con el brasileño','2026-12-29T00:40:48');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-liga-de-los-esprinters-valera-casi-rompe-el-record-de-vinicius-f202612-n/','La Liga de los esprinters: Valera casi rompe el récord de Vinicius','2026-12-29T00:40:48');
+INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','El Real Madrid cierra la cesión de Thiago Pitarch al Racing de Santander hasta junio — Matteo Moretto','2026-12-29T04:21:50');
 COMMIT;
