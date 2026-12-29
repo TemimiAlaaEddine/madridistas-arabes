@@ -8,6 +8,7 @@
 
 ## Écrire sur ces chiffres
 En analyste financier du sport business ou en expert-comptable du football, arabophone, lisible par un supporter (choix de l'utilisateur, 2026-12-26) :
+- Ouvrir chaque tweet par l'étiquette « argent » du club, définie dans `REGLES` de threads.py (choix de l'utilisateur, 2026-12-29).
 - Nommer la grandeur exacte : إيرادات (revenus), نقد (trésorerie) et ربح (bénéfice, avant ou après impôts) ne se remplacent pas ; تكلفة الموظفين comprend charges et indemnités, ce n'est pas رواتب ; un montant comptabilisé n'est pas un montant payé.
 - La rigueur est dans le chiffre et dans l'idée, pas dans le terme : dire ce qui arrive à l'argent avec les mots d'un supporter qui n'a jamais ouvert un bilan. Un terme de comptable n'entre pas dans le texte, même expliqué. Exemple : amortissement = ثمن اللاعب موزّعًا على سنوات عقده ; أقساط reste réservé aux échéances réellement payées.
 - Comparer des grandeurs de même nature et isoler le non récurrent.
