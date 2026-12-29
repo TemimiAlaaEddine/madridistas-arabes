@@ -723,7 +723,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',4,66346,2608);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',5,83319,2768);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',1,11876,489);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -846,7 +846,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',15,30,166168,78906,4628,3.7858080000000005e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',16,32,179868,82177,4788,3.94638800000000067e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',6,12,8128,29557,370,0.1227648);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',9,18,102340,134888,38573,9.35551999999999939e-01);
@@ -24953,6 +24953,7 @@ INSERT INTO "decisions" VALUES(3533,'2026-12-29T08:05:38','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3534,'2026-12-29T08:11:06','WEEK_MODE','https://www.hln.be/club-brugge/klaar-voor-gouden-schoen-en-toptransfer-nicolo-tresoldi-sluit-het-jaar-af-bij-de-beste-goalgetters-van-europa~aac62818/','HLN','Klaar voor Gouden Schoen en toptransfer: Nicolò Tresoldi sluit het jaar af bij de beste goalgetters van Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3535,'2026-12-29T09:01:08','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-valora-fichaje-nuevo-centrocampista-proxima-temporada-no-en-enero_348721_102.html','Defensa Central','Mourinho valora el fichaje de un nuevo centrocampista para la próxima temporada y no en enero','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3536,'2026-12-29T09:05:44','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/cuarto-intento-militao.html','Marca','El cuarto intento de Militao','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'retour de militão','12111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3537,'2026-12-29T09:10:38','WEEK_MODE','https://www.footmercato.net/a4146006199123865616-la-presse-semballe-pour-la-rencontre-entre-mbappe-et-cristiano-ronaldo-le-vestiaire-du-milan-attend-endrick','Foot Mercato','La presse s’emballe pour la rencontre entre Mbappé et Cristiano Ronaldo, le vestiaire du Milan attend Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67519,6 +67520,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T09:01:23',0.02,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:01:27',0.02,1798551600,0.33,1798898400,9.15760000000000054e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:05:42',0.02,1798551600,0.33,1798898400,0.01579);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:05:44',0.02,1798551600,0.33,1798898400,0.0241078);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:10:38',0.02,1798551600,0.33,1798898400,0.016058);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73463,4 +73465,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/valencia/2026/12/29/valen
 INSERT INTO "vus" VALUES('https://www.hln.be/club-brugge/klaar-voor-gouden-schoen-en-toptransfer-nicolo-tresoldi-sluit-het-jaar-af-bij-de-beste-goalgetters-van-europa~aac62818/','Klaar voor Gouden Schoen en toptransfer: Nicolò Tresoldi sluit het jaar af bij de beste goalgetters van Europa','2026-12-29T08:11:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-valora-fichaje-nuevo-centrocampista-proxima-temporada-no-en-enero_348721_102.html','Mourinho valora el fichaje de un nuevo centrocampista para la próxima temporada y no en enero','2026-12-29T09:01:23');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/cuarto-intento-militao.html','El cuarto intento de Militao','2026-12-29T09:05:44');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4146006199123865616-la-presse-semballe-pour-la-rencontre-entre-mbappe-et-cristiano-ronaldo-le-vestiaire-du-milan-attend-endrick','La presse s’emballe pour la rencontre entre Mbappé et Cristiano Ronaldo, le vestiaire du Milan attend Endrick','2026-12-29T09:10:38');
 COMMIT;
