@@ -743,7 +743,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T18','sonnet',7,125087,1069);
 INSERT INTO "appels_claude" VALUES('2026-12-29T18','haiku',1,11848,480);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',8,153876,3814);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
-INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',3,60181,7816);
+INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',1,11722,435);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -866,7 +866,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',72,144,947068,332816,20117,1.62742880000000056e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',73,146,960768,338925,20264,1.65470880000000053e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',42,84,564822,596681,133960,3.7829742);
@@ -25279,6 +25279,7 @@ INSERT INTO "decisions" VALUES(3610,'2026-12-29T19:31:00','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3611,'2026-12-29T19:31:00','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-carreras-solo-llevan-174-minutos-en-champions-con-mourinho_348758_102.html','Defensa Central','Alexander Arnold y Carreras solo llevan 174 minutos en Champions con Mourinho','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'temps de jeu des latéraux','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3612,'2026-12-29T19:35:48','WEEK_MODE','https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','AS','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2) · écarté à la rédaction : le texte ne donne pas le nom du gardien choisi par Courtois','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3613,'2026-12-29T20:00:53','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Defensa Central','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de vinicius','22111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3614,'2026-12-29T20:06:04','WEEK_MODE','https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Trivela','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27689,6 +27690,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b33f325131484acae1664f6','https://twitter.
 INSERT INTO "liens_x" VALUES('13085287','https://x.com/ElMadridistAlaa/status/2137969402406654004','2026-12-29T17:50:02.120Z');
 INSERT INTO "liens_x" VALUES('13086216','https://x.com/ElMadridistAlaa/status/2137979489053454631','2026-12-29T18:30:06.962Z');
 INSERT INTO "liens_x" VALUES('13087098','https://x.com/ElMadridistAlaa/status/2137990794749567410','2026-12-29T19:15:02.523Z');
+INSERT INTO "liens_x" VALUES('13088632','https://x.com/ElMadridistAlaa/status/2138003374914277428','2026-12-29T20:05:01.772Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -66490,7 +66492,6 @@ INSERT INTO "posts" VALUES(2297,'🗞️ مقال مترجم | بورخا ديا
 
 لم يرغب أتلتيكو في البيع، غير أن مردود ألفاريز ضعيف جدًا: أربعة أهداف فقط في 18 مباراة بكل المسابقات، وهو معدل سيئ للغاية لمهاجم نجم.',NULL,'a_envoyer','2026-12-29T20:01:35',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T20:02:13',0.16,1797374400,0.52,1797688800,1.46003700000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:30:53',0.18,1797374400,0.52,1797688800,4.31866999999999945e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:15:44',0.18,1797374400,0.52,1797688800,0.0431347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:36:01',0.18,1797374400,0.52,1797688800,4.77946999999999955e-02);
@@ -68562,6 +68563,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T20:00:51',0.02,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:00:53',0.02,1798588200,0.34,1798898400,2.58248000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:01:35',0.02,1798588200,0.34,1798898400,1.46193200000000023e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:01:40',0.02,1798588200,0.34,1798898400,0.00087259);
+INSERT INTO "quota_claude" VALUES('2026-12-29T20:06:04',0.02,1798588200,0.34,1798898400,0.02728);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74584,4 +74586,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-ha-marcad
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-carreras-solo-llevan-174-minutos-en-champions-con-mourinho_348758_102.html','Alexander Arnold y Carreras solo llevan 174 minutos en Champions con Mourinho','2026-12-29T19:31:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','2026-12-29T19:35:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','2026-12-29T20:00:53');
+INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro','2026-12-29T20:06:04');
 COMMIT;
