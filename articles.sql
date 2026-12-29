@@ -734,7 +734,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',13,280935,14519);
 INSERT INTO "appels_claude" VALUES('2026-12-29T13','haiku',1,11880,587);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',5,125464,14453);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
-INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',3,46324,555);
+INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',5,92387,1318);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -857,10 +857,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',52,104,673068,223188,14947,1.1097368);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',53,106,686768,228132,15379,1.13520680000000018e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',13,26,23184,70670,776,0.2928104);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',31,62,419844,421516,99788,2.72605239999999948e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',32,64,434276,434499,100119,2.78274159999999959e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',22,88,192551,68191,14194,0.02266951);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -25160,6 +25160,7 @@ INSERT INTO "decisions" VALUES(3582,'2026-12-29T14:05:41','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3583,'2026-12-29T14:40:53','WEEK_MODE','https://as.com/tikitakas/videos/vinicius-ensena-a-bailar-a-una-leyenda-del-real-madrid-y-alcanzan-las-2m-de-visitas-f202612-v/','AS','Vinicius enseña a bailar a una leyenda del Real Madrid y alcanzan las 2M de visitas','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3584,'2026-12-29T15:10:59','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-eder-militao-enfrenta-recomeco-mais-dificil-carreira-2027/','Trivela','Real Madrid: Éder Militão enfrenta o recomeço mais difícil da carreira em 2027','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'retour de militão','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3585,'2026-12-29T15:30:55','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-regresa-este-miercoles-a-los-entrenamientos-29-12-2026','Real Madrid CF (site officiel)','El Real Madrid regresa mañana a los entrenamientos',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3586,'2026-12-29T15:36:12','WEEK_MODE','https://www.footmercato.net/a7151290281654145161-real-madrid-gros-tournant-en-approche-pour-lavenir-dantonio-rudiger','Foot Mercato','Real Madrid : gros tournant en approche pour l’avenir d’Antonio Rüdiger','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : doublon de « روديغر يمنح الملكي الأولوية ولا يغلق باب العروض » (même information d''AS, déjà publiée)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27556,6 +27557,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b33be5a816c717eb7211199','https://twitter.
 INSERT INTO "liens_x" VALUES('13079359','https://x.com/ElMadridistAlaa/status/2137912782414819504','2026-12-29T14:05:02.855Z');
 INSERT INTO "liens_x" VALUES('buffer:6b33c681816c717eb724ba37','https://twitter.com/ElMadridistAlaa/status/2137921861488939401','2026-12-29T14:41:08');
 INSERT INTO "liens_x" VALUES('13080430','https://x.com/ElMadridistAlaa/status/2137924106075185237','2026-12-29T14:50:02.634Z');
+INSERT INTO "liens_x" VALUES('13081639','https://x.com/ElMadridistAlaa/status/2137935428565262529','2026-12-29T15:35:02.091Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -68165,6 +68167,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T15:10:57',0.02,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T15:10:59',0.02,1798570200,0.34,1798898400,0.0339838);
 INSERT INTO "quota_claude" VALUES('2026-12-29T15:30:55',0.03,1798570200,0.34,1798898400,2.39559999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T15:31:00',0.03,1798570200,0.34,1798898400,0.00099442);
+INSERT INTO "quota_claude" VALUES('2026-12-29T15:36:12',0.03,1798570200,0.34,1798898400,0.02547);
+INSERT INTO "quota_claude" VALUES('2026-12-29T15:36:16',0.03,1798570200,0.34,1798898400,0.0566892);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74160,4 +74164,5 @@ INSERT INTO "vus" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-
 INSERT INTO "vus" VALUES('https://as.com/tikitakas/videos/vinicius-ensena-a-bailar-a-una-leyenda-del-real-madrid-y-alcanzan-las-2m-de-visitas-f202612-v/','Vinicius enseña a bailar a una leyenda del Real Madrid y alcanzan las 2M de visitas','2026-12-29T14:41:04');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-eder-militao-enfrenta-recomeco-mais-dificil-carreira-2027/','Real Madrid: Éder Militão enfrenta o recomeço mais difícil da carreira em 2027','2026-12-29T15:10:59');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-regresa-este-miercoles-a-los-entrenamientos-29-12-2026','El Real Madrid regresa mañana a los entrenamientos','2026-12-29T15:30:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7151290281654145161-real-madrid-gros-tournant-en-approche-pour-lavenir-dantonio-rudiger','Real Madrid : gros tournant en approche pour l’avenir d’Antonio Rüdiger','2026-12-29T15:36:16');
 COMMIT;
