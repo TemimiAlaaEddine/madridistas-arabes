@@ -456,7 +456,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         agent("suite_tirage", "📅", "Suite du tirage", "Tweet « 📅 تحدد الموعد » après un tirage, dès que l'heure du match est "
               "fixée (calendrier du club, toutes les 3 h), publié par Buffer", "pipeline",
               [("En attente", st_attente), ("Au total", st_publiees)], panne("Suite du tirage"), actif=st_attente != "aucun tirage en attente"),
-        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Buffer (en thread : Typefully)", "pipeline",
+        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Typefully (image de kiosko : Buffer)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
               [("Hier", pluriel(xh, "adresse", "relevée")), ("Aujourd'hui", pluriel(xa, "adresse", "relevée"))], actif=xa > 0),
