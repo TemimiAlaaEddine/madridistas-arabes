@@ -737,8 +737,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
 INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',6,112680,3749);
-INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',3,71474,12641);
-INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',1,11934,385);
+INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',5,118949,15197);
+INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',2,23890,840);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -860,11 +860,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',60,120,782668,264200,17321,1.30851680000000047e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',61,122,796368,269657,17438,1.33288880000000053e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',35,70,477572,480915,116924,3.14079719999999973e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',23,92,200059,72613,14579,2.38218900000000018e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',36,72,492004,494797,119363,3.22216239999999976e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',24,96,209065,75559,15034,2.47290500000000024e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21397,6 +21397,15 @@ INSERT INTO "articles" VALUES(2290,'2026-12-29T17:00:00','mercato','النروي
 ويجيد اللعب على الجناحين وفي قلب الهجوم وخلف المهاجم وفي الوسط، وهي مرونة تروق لمورينيو. وكان من أبرز اكتشافات مونديال 2026.
 
 وبحسب لاتيغو سيرانو، هو أكثر من يعجب النادي بعد هالاند وأوليسيه، ولا يُتوقع أن يتجاوز سعره نحو 100 مليون يورو، وقد يقبل بدور ضمن المداورة دون مكان أساسي مضمون.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/antonio-nusa-tapado-real-madrid-es-delantero-mas-ocasiones-crea-bundesliga_348736_102.html','Antonio Nusa, el tapado del Real Madrid, es el delantero que más ocasiones crea de la Bundesliga','info','["vinicius", "mourinho", "diomande"]','','','','أنطونيو نوسا يدخل قائمة مرشحي ريال مدريد تحسبًا لرحيل فينيسيوس الصيف المقبل','[{"valeur": "14", "libelle": "فرصة صنعها، الأعلى بين المهاجمين"}, {"valeur": "77", "libelle": "مرة تقدم فيها بالكرة"}, {"valeur": "100 م€", "libelle": "سقف سعره التقريبي"}]','{"fr": "Le Norvégien Antonio Nusa, une piste du Real Madrid en cas de départ de Vinicius", "en": "Norway''s Antonio Nusa emerges as a Real Madrid option if Vinicius leaves", "resume_fr": "Selon Defensa Central, Antonio Nusa (21 ans, Leipzig) figure parmi les candidats du Real Madrid pour renforcer l''attaque si Vinicius part l''été prochain. Son prix ne dépasserait pas environ 100 millions.", "resume_en": "According to Defensa Central, Leipzig''s 21-year-old Antonio Nusa is among Real Madrid''s attacking options if Vinicius leaves next summer. His price would not exceed around 100 million."}','https://defensacentral.com/uploads/s1/52/32/88/0/nusa.jpeg','[]');
+INSERT INTO "articles" VALUES(2291,'2026-12-29T17:05:25','club','ريال مدريد لن ينسحب من مونديال 2030 بسبب النهائي','النادي يريد المباراة الختامية في البرنابيو، لكنه لا يربط مشاركته بها. والقرار بيد «فيفا» وحده.','لا يفكر ريال مدريد في الانسحاب من مونديال 2030 إذا ذهبت المباراة النهائية إلى ملعب غير سانتياغو برنابيو، بحسب ما أوردته «آس».
+
+وخلافًا لما قاله بلاتر، لم يشكك النادي الملكي في شيء، ولم يُطرح داخله احتمال الخروج من الملف. فقد وافق منذ البداية على أن يكون جزءًا من الترشيح الذي تحوّل اليوم إلى تنظيم فعلي للبطولة.
+
+ويأمل النادي أن يحتضن البرنابيو النهائي، لكنه يدرك أن القرار يعود حصرًا إلى معايير مسؤولي «فيفا»، وسيُتخذ خلال 2027 مع اختيار المدن المستضيفة.
+
+وتكثر في الأثناء الشائعات، وكثير منها مصدره المغرب، ومنها احتمال انتقال النهائي إلى الدار البيضاء. ويضع ذلك موضع شك استثمارًا بقيمة 40 مليون يورو، التزمت به مدينة مدريد لإنشاء المركز الإعلامي في «كاسا دي كامبو».
+
+وكان مبعوثو «فيفا» قد خرجوا منبهرين من زيارتهم الأخيرة للبرنابيو، وخصوصًا من رد النادي بشأن المغرب: «سيبنون ملاعب من ذهب وفخامة، لكننا الأفضل في تنظيم المباريات الكبرى».','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','El Real Madrid no condiciona a nada su presencia en el Mundial 2030','info','[]','','','','ريال مدريد لا يربط بقاءه في مونديال 2030 باستضافة البرنابيو للنهائي','[]','{"fr": "Le Real Madrid ne quittera pas le Mondial 2030 même sans la finale au Bernabéu", "en": "Real Madrid will not pull out of the 2030 World Cup even without the Bernabéu final", "source": "José Félix Díaz (AS)", "resume_fr": "Selon AS, le Real Madrid souhaite accueillir la finale du Mondial 2030 au Bernabéu, mais n''envisage pas de se retirer si elle se joue ailleurs. La FIFA doit trancher en 2027, sur fond de rumeurs évoquant Casablanca.", "resume_en": "According to AS, Real Madrid wants the 2030 World Cup final at the Bernabéu but is not considering withdrawing if it is played elsewhere. FIFA is due to decide in 2027, amid rumours pointing to Casablanca."}','https://img.asmedia.epimg.net/resizer/v2/P3TUSVYYYBNWBLHKFEPCDNM4XM.jpg?auth=fb6287c8529ce2b80b6b98d995381cf81e0cbf99ef746cff16cf8d45104624b9&width=1472&height=828&focal=1823%2C1374','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25215,6 +25224,7 @@ INSERT INTO "decisions" VALUES(3595,'2026-12-29T16:50:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3596,'2026-12-29T16:50:46','WEEK_MODE','https://www.todomercadoweb.es/laliga/real-madrid-llama-puerta-cadiz-gonzalo-petit-552632','todomercadoweb','El Real Madrid llama a la puerta del Cádiz por Gonzalo Petit',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3597,'2026-12-29T17:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/antonio-nusa-tapado-real-madrid-es-delantero-mas-ocasiones-crea-bundesliga_348736_102.html','Defensa Central','Antonio Nusa, el tapado del Real Madrid, es el delantero que más ocasiones crea de la Bundesliga','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3598,'2026-12-29T17:05:41','WEEK_MODE','https://www.footmercato.net/a8684626366978037175-arsenal-reims-veut-passer-a-laction-pour-ife-ibrahim','Foot Mercato','Arsenal : Reims veut passer à l’action pour Ife Ibrahim',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3599,'2026-12-29T17:10:44','WEEK_MODE','https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','AS','El Real Madrid no condiciona a nada su presencia en el Mundial 2030','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · José Félix Díaz (fait)','garde',4,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27614,6 +27624,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b33c681816c717eb724ba37','https://twitter.
 INSERT INTO "liens_x" VALUES('13080430','https://x.com/ElMadridistAlaa/status/2137924106075185237','2026-12-29T14:50:02.634Z');
 INSERT INTO "liens_x" VALUES('13081639','https://x.com/ElMadridistAlaa/status/2137935428565262529','2026-12-29T15:35:02.091Z');
 INSERT INTO "liens_x" VALUES('13084258','https://x.com/ElMadridistAlaa/status/2137958079140593714','2026-12-29T17:05:02.436Z');
+INSERT INTO "liens_x" VALUES('buffer:6b33e9ad816c717eb734ff5a','https://twitter.com/ElMadridistAlaa/status/2137959622585504107','2026-12-29T17:11:11');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29138,6 +29149,7 @@ INSERT INTO "page_facebook" VALUES(2283,'2026-12-29T14:41:08','sans : hors du te
 INSERT INTO "page_facebook" VALUES(2284,'2026-12-29T15:51:15','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2285,'2026-12-29T16:31:08','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2290,'2026-12-29T17:02:24','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2291,'2026-12-29T17:11:15','1443899325477551_122127963693544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66284,9 +66296,17 @@ INSERT INTO "posts" VALUES(2290,'🔄 ميركاتو | ديفينسا سنترا
 ويقول لاتيغو سيرانو إنه أكثر من يعجب النادي بعد هالاند وأوليسيه، وإن سعره لا يتجاوز نحو 100 مليون يورو.
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-29T17:02:15','regroupé','2026-12-29T17:02:15');
+INSERT INTO "posts" VALUES(2291,'🏟️ برنابيو | خوسيه فيليكس دياث - آس | ريال مدريد لن ينسحب من مونديال 2030
+
+حتى لو ذهب النهائي بعيدًا عن البرنابيو.
+النادي يريده في ملعبه، لكنه يعرف أن القرار بيد «فيفا» وسيصدر في 2027.
+
+وخلافًا لما قاله بلاتر، لم يُطرح داخل النادي احتمال الانسحاب، في وقت تتردد فيه شائعات عن نقل النهائي إلى الدار البيضاء.
+
+وخرج مبعوثو «فيفا» منبهرين من زيارتهم الأخيرة للملعب ومن رد النادي بشأن المغرب: «سيبنون ملاعب من ذهب وفخامة، لكننا الأفضل في تنظيم المباريات الكبرى».
+
+#ريال_مدريد',NULL,'immédiat','2026-12-29T17:11:02','buffer:6b33e9ad816c717eb734ff5a','2026-12-29T17:11:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T17:05:51',0.19,1797356400,0.5,1797688800,0.0410907);
-INSERT INTO "quota_claude" VALUES('2026-12-15T17:06:51',0.19,1797356400,0.5,1797688800,1.34739900000000023e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:40',0.0,1797374400,0.5,1797688800,4.31806999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:45',0.01,1797374400,0.5,1797688800,4.55698999999999965e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:03',0.01,1797374400,0.5,1797688800,0.0512467);
@@ -68346,6 +68366,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T17:01:04',0.05,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:02:15',0.05,1798570200,0.34,1798898400,2.01209200000000032e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:02:19',0.06,1798570200,0.34,1798898400,0.00115238);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:05:41',0.06,1798570200,0.34,1798898400,2.36539999999999979e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:10:44',0.06,1798570200,0.34,1798898400,0.024372);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:11:02',0.06,1798570200,0.34,1798898400,0.0813652);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:11:07',0.07,1798570200,0.34,1798898400,0.00090716);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68358,10 +68381,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/bellingham-profeta-en-su-tierra-y-al-borde-las-lagrimas-f202612-v/','2026-12-22T14:50:50',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/cucurella-se-emociona-hablando-de-su-familia-me-estoy-aguantando-f202612-v/','2026-12-22T15:31:05',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/el-once-ideal-de-la-jornada-diecisiete-de-laliga-ea-sports-f202612-f/','2026-12-22T16:01:09',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/bernardo-silva-tenia-la-opcion-de-irme-a-otros-paises-pero-al-madrid-no-le-puedes-decir-que-no-f202612-n/','2026-12-22T16:55:50',1);
 INSERT INTO "relus_bright" VALUES('https://www.footmercato.net/a8943088424709168019-real-madrid-les-confidences-de-vinicius-jr-sur-le-racisme','2026-12-23T08:25:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/la-renovacion-de-rodrygo-no-corre-prisa-f202612-n/','2026-12-23T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Vinicius-junior-sur-la-question-du-racisme-ce-que-j-ai-endure-sur-le-terrain-est-insignifiant-compare-a-ce-que-vivent-les-gens-en-dehors/1752881#at_medium=RSS_feeds','2026-12-23T13:31:08',1);
@@ -68410,6 +68429,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-ya-luce-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','2026-12-29T11:40:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/bajon-con-stiller-f202612-n/','2026-12-29T12:01:01',1);
 INSERT INTO "relus_bright" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-endrick-agent-speaks-out-man-utd-signing-truth-revealed','2026-12-29T14:05:42',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','2026-12-29T17:10:46',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -74354,4 +74374,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/jobe-el-tesoro-a-a
 INSERT INTO "vus" VALUES('https://www.todomercadoweb.es/laliga/real-madrid-llama-puerta-cadiz-gonzalo-petit-552632','El Real Madrid llama a la puerta del Cádiz por Gonzalo Petit','2026-12-29T16:50:46');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antonio-nusa-tapado-real-madrid-es-delantero-mas-ocasiones-crea-bundesliga_348736_102.html','Antonio Nusa, el tapado del Real Madrid, es el delantero que más ocasiones crea de la Bundesliga','2026-12-29T17:02:15');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8684626366978037175-arsenal-reims-veut-passer-a-laction-pour-ife-ibrahim','Arsenal : Reims veut passer à l’action pour Ife Ibrahim','2026-12-29T17:05:41');
+INSERT INTO "vus" VALUES('https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','El Real Madrid no condiciona a nada su presencia en el Mundial 2030','2026-12-29T17:11:02');
 COMMIT;
