@@ -742,12 +742,15 @@ Réponds UNIQUEMENT avec un tableau JSON, sans texte avant ni après : [{{"es": 
 ou [] si la une ne parle pas du Real Madrid."""
 
 
+FRONTPAGES = "https://www.frontpages.com/"  # à donner comme origine de ses images : sans elle, image floutée de remplacement (28 déc.)
+
+
 def une_frontpages(code, jour):
     """Adresse de la grande image (1200 px) de la une du jour sur frontpages.com, ou None si elle n'y est pas encore. Elle y est
     vers 23 h 30 la veille (20 nov. 2026 : Marca à 23 h 37), contre 6 h 30 chez kiosko. La page cache l'adresse en base64 (atob) ;
     récupération autorisée explicitement par l'utilisateur le 20 nov. 2026."""
     try:
-        date, url = lire_frontpages(lire_page(f"https://www.frontpages.com/{code}/"))
+        date, url = lire_frontpages(lire_page(f"{FRONTPAGES}{code}/"))
     except OSError:
         return None
     return url if date == f"{jour:%d/%m/%Y}" else None  # sinon encore la une de la veille
@@ -757,7 +760,7 @@ def lire_frontpages(page):
     """(date de la une « jj/mm/aaaa », adresse de la grande image) lues dans une page de frontpages.com, None pour ce qui manque."""
     date, adresse = re.search(r'alt="Cover [^"]*?(\d{2}/\d{2}/\d{4})"', page), re.search(r"atob\('([A-Za-z0-9+/=]+)'\)", page)
     # adresse relative (/g/…) jusqu'au 17 déc. 2026, puis complète sur img.giornalone.it/g/…
-    url = urllib.parse.urljoin("https://www.frontpages.com", base64.b64decode(adresse[1]).decode()) if adresse else ""
+    url = urllib.parse.urljoin(FRONTPAGES, base64.b64decode(adresse[1]).decode()) if adresse else ""
     return date[1] if date else None, url if urllib.parse.urlsplit(url).path.startswith("/g/") else None
 
 
@@ -817,23 +820,22 @@ def unes_du_jour(con, utc=None):
         reste_x, reste_fb = x_ok and u["x"] is None, jeton and page and u["facebook"] is None
         if not (reste_x or reste_fb):
             continue
-        url = une_frontpages(code, jour) or f"https://img.kiosko.net/{jour:%Y/%m/%d}/es/{code}.750.jpg"
+        grande = une_frontpages(code, jour)
+        url = grande or f"https://img.kiosko.net/{jour:%Y/%m/%d}/es/{code}.750.jpg"
         try:
-            image = en_jpeg(telecharger_image(url, f"une-{code}"))  # kiosko : 404 tant que la une n'est pas sortie
-            if u["titres"] is None:  # une une déjà lue ne l'est plus, même si un envoi échoue ensuite
+            image = en_jpeg(telecharger_image(url, f"une-{code}", FRONTPAGES if grande else ""))  # kiosko : 404 tant que la une n'est pas sortie
+            if u["titres"] is None:  # Claude ne lit chaque une qu'une fois, même si un envoi échoue ensuite
                 fichier = BASE / f"une-{code}.jpg"
                 fichier.write_bytes(image[1])
                 prompt = PROMPT_UNE.format(fichier=fichier, nom=nom, jour=jour.isoformat(), personnes=", ".join(
                     f"{k} = {p['nom']}" for k, p in CONFIG.get("personnes", {}).items()))
                 try:
-                    for _ in range(2):  # « rien sur le Real » écarte la une pour de bon : confirmé par une 2e lecture (29 déc., Mbappé en une)
-                        reponse = appeler_claude(prompt, CONFIG.get("modele_redaction", "sonnet"), outils="Read")
-                        titres = [t for t in extraire_json(reponse) if isinstance(t, dict) and t.get("ar")]
-                        if titres:
-                            break
-                        print(f"  ! une de {nom} : aucun titre sur le Real relevé, réponse : {reponse[:500]}")
+                    reponse = appeler_claude(prompt, CONFIG.get("modele_redaction", "sonnet"), outils="Read")
                 finally:
                     fichier.unlink(missing_ok=True)
+                titres = [t for t in extraire_json(reponse) if isinstance(t, dict) and t.get("ar")]
+                if not titres and reponse.strip("`json \n") != "[]":  # « image illisible, [] serait faux » n'est pas « rien sur le Real »
+                    raise ValueError(f"une non lue : {reponse[:300]}")
                 con.execute("UPDATE unes SET titres = ? WHERE jour = ? AND journal = ?", (json.dumps(titres, ensure_ascii=False), *cle))
                 con.commit()
             else:
@@ -853,8 +855,9 @@ def unes_du_jour(con, utc=None):
                     posts[0]["media_ids"] = [media]
                     return typefully_api("drafts", {"draft_title": f"غلاف {nom_ar} {jour}", "publish_at": "now",
                                                     "platforms": {"x": {"enabled": True, "posts": posts}}})
-                # une en plusieurs tweets (thread) : Typefully, Buffer ne publie ici qu'un tweet seul
-                ident = publier_x("une", tweets[0], [url], par_typefully, con) if len(tweets) == 1 else str(par_typefully()["id"])
+                # Typefully pour un thread (Buffer ne publie ici qu'un tweet seul) et pour frontpages (Buffer va chercher l'image
+                # lui-même, sans l'origine : il recevrait l'image floutée)
+                ident = publier_x("une", tweets[0], [url], par_typefully, con) if len(tweets) == 1 and not grande else str(par_typefully()["id"])
                 con.execute("UPDATE unes SET x = ? WHERE jour = ? AND journal = ?", (ident, *cle))
                 con.commit()
                 n += 1

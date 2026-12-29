@@ -1,4 +1,5 @@
 """Vérification rapide : python test_generer_site.py"""
+import contextlib
 import base64
 import io
 import json
@@ -511,8 +512,8 @@ con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
 lus, x, fb = [], [], []
 vrai = (t.appeler_claude, t.typefully_api, t.typefully_image, t.telecharger_image, t.reglage, t.urllib.request.urlopen, t.lire_page)
-telecharges = []
-t.telecharger_image = lambda url, nom: (telecharges.append(url), (f"{nom}.jpg", b"img"))[1]
+telecharges, origines, buffer = [], [], []
+t.telecharger_image = lambda url, nom, lien="": (telecharges.append(url), origines.append(lien), (f"{nom}.jpg", b"img"))[2]
 t.lire_page = lambda url: (_ for _ in ()).throw(OSError("frontpages injoignable"))  # repli sur kiosko
 t.appeler_claude = lambda p, *a, **k: (lus.append((p, k)), '[{"es": "Hasta Zidane se rinde a Güler", "ar": "حتى زيدان يستسلم لغولر", "fr": "Même Zidane", "en": "Even Zidane"}]'
                                        if "Marca" in p else "[]")[1]
@@ -524,10 +525,17 @@ try:
     assert t.unes_du_jour(con, datetime(2026, 11, 17, 12)) == 0 and not lus  # 13 h à Madrid : hors fenêtre
     assert t.unes_du_jour(con, datetime(2026, 11, 16, 21, 50)) == 0 and not lus  # 22 h 50 : pas encore
     assert t.unes_du_jour(con, datetime(2026, 11, 16, 22, 10)) == 2  # 23 h 10 le 16 : la une du 17, Marca sur X et Facebook, AS sans le Real
-    assert t.unes_du_jour(con, datetime(2026, 11, 16, 23, 40)) == 0 and len(lus) == 3  # rien en double ; AS, sans le Real, lue deux fois
-    _reponses = iter(["[]", '[{"ar": "مبابي"}]', '[{"ar": "مبابي"}]'])
-    t.appeler_claude = lambda *a, **k: next(_reponses)
-    assert t.unes_du_jour(con, datetime(2026, 11, 17, 22, 10)) == 4  # 1re lecture vide à tort : la 2e rattrape la une
+    assert t.unes_du_jour(con, datetime(2026, 11, 16, 23, 40)) == 0 and len(lus) == 2  # rien en double, chaque une lue une fois
+    # frontpages : origine donnée, envoi par Typefully (Buffer recevrait l'image floutée) ; image illisible : reprise, pas écartée
+    _vrais_fp = t.une_frontpages, t.publier_x
+    t.une_frontpages, t.publier_x = (lambda code, jour: "https://img.giornalone.it/g/x.jpg"), (lambda *a, **k: buffer.append(a) or "buffer:1")
+    t.appeler_claude = lambda *a, **k: "Image floutée : répondre `[]` serait faux."
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert t.unes_du_jour(con, datetime(2026, 11, 17, 22, 10)) == 0
+    t.appeler_claude = lambda *a, **k: '[{"ar": "مبابي"}]'
+    assert t.unes_du_jour(con, datetime(2026, 11, 17, 22, 20)) == 4 and len(x) == 3 and not buffer
+    assert origines[0] == "" and origines[-1] == t.FRONTPAGES
+    t.une_frontpages, t.publier_x = _vrais_fp
     del x[1:], fb[2:]
 finally:
     t.appeler_claude, t.typefully_api, t.typefully_image, t.telecharger_image, t.reglage, t.urllib.request.urlopen, t.lire_page = vrai
@@ -1291,7 +1299,7 @@ vrai = (t.telecharger_image, t.reglage, t.lire_page)
 t.reglage = lambda cle: "k"
 t.lire_page = lambda url: ""  # frontpages sans la une : kiosko
 for code in (404, 500):
-    def refus(url, nom, code=code):
+    def refus(url, nom, lien="", code=code):
         raise urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(b""))
     t.telecharger_image = refus
     with contextlib.redirect_stdout(io.StringIO()):
@@ -1302,7 +1310,7 @@ assert {r[0]: r[1] for r in con.execute("SELECT envoi, n FROM echecs WHERE envoi
 import sante
 vrai = (t.reglage, t.typefully_api, t.graph_lire, sante.maintenant, sante.commun.lire_page, t.telecharger_image, t.buffer_api)
 t.buffer_api = lambda requete, variables: {"channel": {"isDisconnected": False, "isLocked": False}}
-t.telecharger_image = lambda url, nom: (f"{nom}.webp", b"img")
+t.telecharger_image = lambda url, nom, lien="": (f"{nom}.webp", b"img")
 t.reglage = lambda cle: "k"
 t.graph_lire = lambda chemin, **p: {"name": "Peña"}
 t.typefully_api = lambda chemin, corps=None: {"publishing_quota": {"used": 450, "remaining": 550}}

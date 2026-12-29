@@ -60,11 +60,11 @@ def unes_frontpages():
     problemes = []
     for code, nom, _ in t.UNES:
         try:
-            date, url = t.lire_frontpages(commun.lire_page(f"https://www.frontpages.com/{code}/"))
+            date, url = t.lire_frontpages(commun.lire_page(f"{t.FRONTPAGES}{code}/"))
             if not date or not url:
                 problemes.append(f"{nom} : {'date de la une' if not date else 'adresse de la grande image'} introuvable")
             else:
-                t.telecharger_image(url, f"sante-{code}")
+                t.telecharger_image(url, f"sante-{code}", t.FRONTPAGES)
         except (OSError, ValueError) as err:
             problemes.append(f"{nom} : {err}")
     if problemes:
