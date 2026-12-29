@@ -727,7 +727,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
-INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',6,120644,14622);
+INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',7,138112,14690);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',1,12060,573);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -850,7 +850,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',32,64,399068,138143,9250,0.6851068);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',33,66,412768,141909,9318,0.7022248);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',10,20,17030,51198,558,0.212115);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',18,36,232228,250173,62563,1.64961679999999955e+00);
@@ -25033,6 +25033,7 @@ INSERT INTO "decisions" VALUES(3557,'2026-12-29T11:01:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3558,'2026-12-29T11:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-puede-ahorrar-76-millones-en-fichajes-nico-paz-jacobo-ramon_348720_102.html','Defensa Central','El Real Madrid puede ahorrar 76 millones en los fichajes de Nico Paz y Jacobo Ramón','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3559,'2026-12-29T11:05:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','L''Equipe','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3560,'2026-12-29T11:15:47','WEEK_MODE','https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','AS','Thiago Pitarch ya luce del Racing','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3561,'2026-12-29T11:30:57','WEEK_MODE','https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','AS','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65739,7 +65740,6 @@ INSERT INTO "posts" VALUES(2267,'🔄 ميركاتو | آس | بيتارش يخ�
 
 #بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-29T11:16:05','regroupé','2026-12-29T11:16:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T11:25:39',0.13,1797337200,0.49,1797688800,3.62227000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:31:12',0.14,1797337200,0.49,1797688800,0.0699419);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:50:48',0.14,1797337200,0.49,1797688800,3.59786999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:01:08',0.14,1797337200,0.49,1797688800,0.0369347);
@@ -67771,6 +67771,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T11:02:14',0.06,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:05:40',0.06,1798551600,0.33,1798898400,0.01678);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:15:47',0.06,1798551600,0.33,1798898400,0.01856);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:16:05',0.06,1798551600,0.33,1798898400,0.0743032);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:30:57',0.06,1798551600,0.33,1798898400,0.017118);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73742,4 +73743,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/mi-deseo-para-el-2027-titulo
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-puede-ahorrar-76-millones-en-fichajes-nico-paz-jacobo-ramon_348720_102.html','El Real Madrid puede ahorrar 76 millones en los fichajes de Nico Paz y Jacobo Ramón','2026-12-29T11:02:09');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander','2026-12-29T11:05:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','Thiago Pitarch ya luce del Racing','2026-12-29T11:16:05');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo','2026-12-29T11:30:57');
 COMMIT;
