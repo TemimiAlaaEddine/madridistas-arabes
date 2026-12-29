@@ -738,7 +738,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
 INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',6,112680,3749);
 INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',7,165848,17121);
-INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',2,23890,840);
+INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',3,35835,1283);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -864,7 +864,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',62,124,810068,275214,1764
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',37,74,506436,508003,121085,3.2936536);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',24,96,209065,75559,15034,2.47290500000000024e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',25,100,218075,78490,15477,2.56272500000000041e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25952,6 +25952,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-29T14:02:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T14:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T15:30:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T17:02:15');
+INSERT INTO "heures_opinions" VALUES('2026-12-29T17:45:42');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -66251,7 +66252,7 @@ INSERT INTO "posts" VALUES(2287,'🗞️ مقال مترجم | ماتيوس كر
 
 شارك ميليتاو في 56 مباراة فقط من 203 ممكنة خلال ثلاثة مواسم ونصف، وعليه أن يثبت أن جسده قادر على تجاوز آثار ثلاث عمليات خطيرة.
 
-وفي الأثناء يبحث النادي في السوق عن مدافعين، فعقد روديغر، البالغ 33 عامًا، ينتهي بنهاية الموسم، ووضع البرازيلي المرتبط حتى يونيو 2028 لا يزال غامضًا.',NULL,'a_envoyer','2026-12-29T17:02:15',NULL,NULL);
+وفي الأثناء يبحث النادي في السوق عن مدافعين، فعقد روديغر، البالغ 33 عامًا، ينتهي بنهاية الموسم، ووضع البرازيلي المرتبط حتى يونيو 2028 لا يزال غامضًا.',NULL,'file','2026-12-29T17:02:15','13085287','2026-12-29T17:45:51');
 INSERT INTO "posts" VALUES(2288,'🗞️ مقال مترجم | نانو أنطون - ديفينسا سنترال | أردا غولر يتفوق على بيدري وأولمو معًا
 
 التركي ساهم في 13 هدفًا في الليغا، وثنائي برشلونة في 11 رغم أنهما لعبا 650 دقيقة أكثر.
@@ -66321,8 +66322,6 @@ INSERT INTO "posts" VALUES(2292,'🎤 مقابلة | بي بي سي البريط
 
 #كوناتي #ريال_مدريد',NULL,'regroupé','2026-12-29T17:15:53','regroupé','2026-12-29T17:15:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:40',0.0,1797374400,0.5,1797688800,4.31806999999999954e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T17:40:45',0.01,1797374400,0.5,1797688800,4.55698999999999965e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:03',0.01,1797374400,0.5,1797688800,0.0512467);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:24',0.02,1797374400,0.5,1797688800,0.0740599);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:05:36',0.02,1797374400,0.5,1797688800,0.0429607);
@@ -68385,6 +68384,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T17:11:02',0.06,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:11:07',0.07,1798570200,0.34,1798898400,0.00090716);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:15:40',0.07,1798570200,0.34,1798898400,2.56220000000000024e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:15:53',0.07,1798570200,0.34,1798898400,0.0714912);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:45:46',0.07,1798570200,0.34,1798898400,0.0008982);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
