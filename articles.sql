@@ -736,7 +736,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',5,125464,14453);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
-INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',2,27928,457);
+INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',3,46683,693);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -858,7 +858,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',55,110,714168,238340,16161,1.18660680000000029e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',56,112,727868,243393,16397,1.21055280000000031e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',33,66,448708,447927,102151,2.8582208);
@@ -25176,6 +25176,7 @@ INSERT INTO "decisions" VALUES(3588,'2026-12-29T15:51:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3589,'2026-12-29T16:00:59','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-participa-en-mas-goles-pedri-dani-olmo-juntos-en-liga-pese-jugar-650-minutos-menos_348751_102.html','Defensa Central','Arda Güler participa en más goles que Pedri y Dani Olmo juntos en Liga pese a jugar 650 minutos menos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de güler','21112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3590,'2026-12-29T16:00:59','WEEK_MODE','https://defensacentral.com/actualidad/madrid-mourinho-necesita-41-pases-menos-barcelona-flick-por-cada-gol-marca-en-champions_348746_102.html','Defensa Central','El Madrid de Mourinho necesita 41 pases menos que el Barcelona de Flick por cada gol que marca en Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'course au titre','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3591,'2026-12-29T16:00:59','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-encaja-mas-33-puntos-por-partido-triple-en-euroliga-sus-rivales-tienen-mejor-porcentaje-acierto_348740_102.html','Defensa Central','El Madrid encaja más de 33 puntos por partido desde el triple en Euroliga: sus rivales tienen mejor porcentaje de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3592,'2026-12-29T16:05:42','WEEK_MODE','https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Foot Mercato','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66133,8 +66134,6 @@ INSERT INTO "posts" VALUES(2284,'🔄 ميركاتو | ديفينسا سنترا
 
 #جو_غوميز #ريال_مدريد',NULL,'regroupé','2026-12-29T15:51:14','regroupé','2026-12-29T15:51:15');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:01:10',0.11,1797356400,0.5,1797688800,3.98327000000000056e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:01:34',0.12,1797356400,0.5,1797688800,0.0756079);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:10:48',0.13,1797356400,0.5,1797688800,0.0442807);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:11:27',0.13,1797356400,0.5,1797688800,8.32139000000000073e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:15:45',0.14,1797356400,0.5,1797688800,0.0421839);
@@ -68196,6 +68195,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T15:51:01',0.03,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T15:51:14',0.03,1798570200,0.34,1798898400,0.0754792);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:00:58',0.04,1798570200,0.34,1798898400,0.025802);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:00:59',0.04,1798570200,0.34,1798898400,0.0263248);
+INSERT INTO "quota_claude" VALUES('2026-12-29T16:05:42',0.04,1798570200,0.34,1798898400,2.3946000000000002e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74197,4 +74197,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/joe-gomez-ofreci
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-participa-en-mas-goles-pedri-dani-olmo-juntos-en-liga-pese-jugar-650-minutos-menos_348751_102.html','Arda Güler participa en más goles que Pedri y Dani Olmo juntos en Liga pese a jugar 650 minutos menos','2026-12-29T16:00:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-necesita-41-pases-menos-barcelona-flick-por-cada-gol-marca-en-champions_348746_102.html','El Madrid de Mourinho necesita 41 pases menos que el Barcelona de Flick por cada gol que marca en Champions','2026-12-29T16:00:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-encaja-mas-33-puntos-por-partido-triple-en-euroliga-sus-rivales-tienen-mejor-porcentaje-acierto_348740_102.html','El Madrid encaja más de 33 puntos por partido desde el triple en Euroliga: sus rivales tienen mejor porcentaje de acierto','2026-12-29T16:00:59');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller','2026-12-29T16:05:42');
 COMMIT;
