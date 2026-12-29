@@ -820,16 +820,20 @@ def unes_du_jour(con, utc=None):
         url = une_frontpages(code, jour) or f"https://img.kiosko.net/{jour:%Y/%m/%d}/es/{code}.750.jpg"
         try:
             image = en_jpeg(telecharger_image(url, f"une-{code}"))  # kiosko : 404 tant que la une n'est pas sortie
-            if u["titres"] is None:  # Claude ne lit chaque une qu'une fois, même si un envoi échoue ensuite
+            if u["titres"] is None:  # une une déjà lue ne l'est plus, même si un envoi échoue ensuite
                 fichier = BASE / f"une-{code}.jpg"
                 fichier.write_bytes(image[1])
+                prompt = PROMPT_UNE.format(fichier=fichier, nom=nom, jour=jour.isoformat(), personnes=", ".join(
+                    f"{k} = {p['nom']}" for k, p in CONFIG.get("personnes", {}).items()))
                 try:
-                    titres = extraire_json(appeler_claude(PROMPT_UNE.format(fichier=fichier, nom=nom, jour=jour.isoformat(), personnes=", ".join(
-                        f"{k} = {p['nom']}" for k, p in CONFIG.get("personnes", {}).items())),
-                                                          CONFIG.get("modele_redaction", "sonnet"), outils="Read"))
+                    for _ in range(2):  # « rien sur le Real » écarte la une pour de bon : confirmé par une 2e lecture (29 déc., Mbappé en une)
+                        reponse = appeler_claude(prompt, CONFIG.get("modele_redaction", "sonnet"), outils="Read")
+                        titres = [t for t in extraire_json(reponse) if isinstance(t, dict) and t.get("ar")]
+                        if titres:
+                            break
+                        print(f"  ! une de {nom} : aucun titre sur le Real relevé, réponse : {reponse[:500]}")
                 finally:
                     fichier.unlink(missing_ok=True)
-                titres = [t for t in titres if isinstance(t, dict) and t.get("ar")]
                 con.execute("UPDATE unes SET titres = ? WHERE jour = ? AND journal = ?", (json.dumps(titres, ensure_ascii=False), *cle))
                 con.commit()
             else:

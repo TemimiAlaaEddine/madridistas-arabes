@@ -524,7 +524,11 @@ try:
     assert t.unes_du_jour(con, datetime(2026, 11, 17, 12)) == 0 and not lus  # 13 h à Madrid : hors fenêtre
     assert t.unes_du_jour(con, datetime(2026, 11, 16, 21, 50)) == 0 and not lus  # 22 h 50 : pas encore
     assert t.unes_du_jour(con, datetime(2026, 11, 16, 22, 10)) == 2  # 23 h 10 le 16 : la une du 17, Marca sur X et Facebook, AS sans le Real
-    assert t.unes_du_jour(con, datetime(2026, 11, 16, 23, 40)) == 0 and len(lus) == 2  # rien en double, chaque une lue une fois
+    assert t.unes_du_jour(con, datetime(2026, 11, 16, 23, 40)) == 0 and len(lus) == 3  # rien en double ; AS, sans le Real, lue deux fois
+    _reponses = iter(["[]", '[{"ar": "مبابي"}]', '[{"ar": "مبابي"}]'])
+    t.appeler_claude = lambda *a, **k: next(_reponses)
+    assert t.unes_du_jour(con, datetime(2026, 11, 17, 22, 10)) == 4  # 1re lecture vide à tort : la 2e rattrape la une
+    del x[1:], fb[2:]
 finally:
     t.appeler_claude, t.typefully_api, t.typefully_image, t.telecharger_image, t.reglage, t.urllib.request.urlopen, t.lire_page = vrai
 assert all(k == {"outils": "Read"} for _, k in lus) and "2026-11-17" in lus[0][0]
