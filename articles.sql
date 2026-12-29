@@ -749,7 +749,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
-INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',7,115240,9024);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',9,164618,11280);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -872,10 +872,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',80,160,1056668,382300,22778,1.86296680000000058e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',81,162,1070368,388527,22939,1.89085880000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',8,32,75641,30533,5534,1.85100100000000017e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',48,96,637640,699063,146831,4.328518);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',49,98,652072,714078,148926,4.4109752);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
@@ -21487,6 +21487,11 @@ INSERT INTO "articles" VALUES(2303,'2026-12-29T23:03:37','actus','بيلينغه
 ووفق رومانو، توصل الطرفان إلى اتفاق شفهي، لكن الإجراءات الرسمية لم تتم بعد.
 
 ويأتي لاعب الوسط الإنجليزي تاليًا في الترتيب بعد أردا غولر وكورتوا لإتمام هذه الخطوات.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','info','["bellingham", "guler", "courtois"]','','','','بيلينغهام يوافق على عقد جديد مع ريال مدريد لمدة خمس سنوات','[]','{"fr": "Bellingham accepte de prolonger longuement au Real Madrid", "en": "Bellingham agrees to a new long-term contract at Real Madrid", "source": "José Félix Díaz (AS)", "resume_fr": "Jude Bellingham a accepté de prolonger de cinq ans au Real Madrid, selon José Félix Díaz (AS). L''accord est verbal et les démarches officielles restent à faire, après celles d''Arda Güler et de Courtois.", "resume_en": "Jude Bellingham has agreed to a new five-year contract at Real Madrid, according to José Félix Díaz (AS). The agreement is verbal and formal steps are still to come, next in line after Arda Güler and Courtois."}','https://cdn4.telesco.pe/file/Sb35SO7wRHLaiCo5R0LjTmCYZ7v-6Cot6k8gsB_mE0P6TE5V8xHjjvCtAl4p-C1L7xSDfyQc6LBHGobYQi5oDTQWby1Ltgffs7P3Jq3G714xAtF8Hxewe1capgwaK67Mb54kmxKkzR-ppcHrsU390cxwO6-OlwD_GMxiI97WCyw4yzjxFgS1OeahitrSDOpqkcMXJ0pVV6-_cc-7c8iMDOLJ5lO7rdG6qCrW8FhUfiZ-iNoTCZxkpn3yod5Zbb5eeyIM2xj2fJxQTmGlTD5teBZKhryLk4a3OqxqLONZicP6_mztVd9gJknWCcba8z3WkMaLsoZpNCCJaM7dKXyC7w.jpg','[]');
+INSERT INTO "articles" VALUES(2304,'2026-12-29T23:17:49','actus','ميياتوفيتش: فينيسيوس يتألم ويحتاج إلى الثقة قبل أي قرار','نجم الملكي السابق يطلب من الجماهير دعم البرازيلي في أصعب فتراته، رغم أنه لا يرى عودته إلى مستواه سهلة.','دعا بيدجا ميياتوفيتش، لاعب ريال مدريد السابق، جماهير الملكي إلى دعم فينيسيوس والانتظار حتى الصيف قبل حسم مستقبله، في تصريحات نقلتها «كادينا سير». ويمر البرازيلي ربما بأسوأ فتراته بالقميص الأبيض، بعدما جلس على دكة مورينيو مع تألق ديوماندي، وطالته انتقادات من جماهير فريقه.
+
+وقال ميياتوفيتش إن فينيسيوس منح المدريديين «أفراحًا كثيرة جدًا»، وإن المعاناة تظهر على وجهه، لذا يستحق الثقة والمحبة. لكنه اعترف بأن استعادته مستواه تبدو صعبة، لأنه يراه منطفئًا ويواجه منافسة قوية من ديوماندي. ويرى أن صافرات البرنابيو تزيد وضعه سوءًا، وأن تألقه وتسجيله الأهداف في أبريل قد يغيّران كل شيء.
+
+وعن قيمته في حال بيعه، يعتقد أنه ما زال يساوي مبلغًا من ثلاثة أرقام رغم تراجع قيمته، ويدعو النادي إلى طلب مبلغ كبير إذا حانت تلك اللحظة.','Pedja Mijatovic','بيدراغ ميياتوفيتش','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info','["vinicius", "diomande", "mourinho"]','كادينا سير','','','ميياتوفيتش يطالب بمنح فينيسيوس الثقة والانتظار حتى الصيف قبل حسم مستقبله','[]','{"fr": "Mijatovic : Vinicius souffre et a besoin de confiance avant toute décision", "en": "Mijatovic: Vinicius is suffering and needs trust before any decision", "resume_fr": "Pour Pedja Mijatovic, ancien joueur du Real Madrid, le club doit soutenir Vinicius et attendre l''été avant de trancher. Il juge son rebond difficile, mais estime qu''un grand mois d''avril pourrait tout changer.", "resume_en": "Former Real Madrid player Pedja Mijatovic says the club should back Vinicius and wait until summer before deciding. He sees a turnaround as difficult, but believes a big April could change everything."}','https://cadenaser.com/resizer/v2/CO6QDYVJOBBUPJEXTU7PZBGUSU.jpg?auth=56f3463ae9b5e511ce98c76e132d2f839cde0f5074709b7e36797253d75af19b&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25332,6 +25337,7 @@ INSERT INTO "decisions" VALUES(3618,'2026-12-29T22:20:47','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3619,'2026-12-29T22:35:41','WEEK_MODE','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','AS','Trent fue la llave de Thiago','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3620,'2026-12-29T23:05:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69893','Fabrizio Romano','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Cou','info',2,1,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · José Félix Díaz (accord)','garde',8,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3621,'2026-12-29T23:10:47','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','Defensa Central','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3622,'2026-12-29T23:20:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Cadena SER','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29290,6 +29296,7 @@ INSERT INTO "page_facebook" VALUES(2300,'2026-12-29T21:35:55','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2301,'2026-12-29T22:21:13','1443899325477551_122128013301544862');
 INSERT INTO "page_facebook" VALUES(2302,'2026-12-29T22:36:12','1443899325477551_122128014909544862');
 INSERT INTO "page_facebook" VALUES(2303,'2026-12-29T23:06:09','1443899325477551_122128018491544862');
+INSERT INTO "page_facebook" VALUES(2304,'2026-12-29T23:21:01','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66610,9 +66617,16 @@ INSERT INTO "posts" VALUES(2303,'🔄 ميركاتو | خوسيه فيليكس �
 الخطوات الرسمية لم تتم بعد، ودور بيلينغهام يأتي بعد أردا غولر وكورتوا.
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-29T23:05:57','buffer:6b343cdc131484acae378486','2026-12-29T23:06:06');
+INSERT INTO "posts" VALUES(2304,'🎤 مقابلة | كادينا سير | ميياتوفيتش: «يجب أن نمنح فينيسيوس الثقة والمحبة»
+
+نجم ريال مدريد السابق ينصح النادي بالانتظار حتى الصيف قبل اتخاذ أي قرار بشأن البرازيلي.
+
+ومع ذلك يرى أن استعادته مستواه صعبة، فهو يبدو منطفئًا وأمامه منافسة قوية من ديوماندي. لكن إذا تألق في أبريل وسجل الأهداف «فقد يتغير كل شيء».
+
+ويعتقد أن قيمة فينيسيوس ما زالت من ثلاثة أرقام بملايين اليوروهات رغم تراجعها، وأن على النادي طلب مبلغ كبير إذا قرر بيعه.
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-29T23:21:00','regroupé','2026-12-29T23:21:00');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:48',0.01,1797392400,0.52,1797688800,0.0433587);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:56',0.01,1797392400,0.52,1797688800,0.0266757);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,1797688800,2.16179000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:41',0.02,1797392400,0.52,1797688800,0.0459667);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:45',0.02,1797392400,0.52,1797688800,0.0981258);
@@ -68699,6 +68713,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:05:57',0.07,1798588200,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:06:03',0.08,1798588200,0.35,1798898400,0.00100596);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:47',0.08,1798588200,0.35,1798898400,0.026474);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:58',0.08,1798588200,0.35,1798898400,2.59096000000000048e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:20:46',0.11,1798588200,0.35,1798898400,0.027892);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:21:00',0.12,1798588200,0.35,1798898400,8.24572000000000082e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74734,4 +74750,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/ra
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','2026-12-29T22:35:42');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','2026-12-29T23:05:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena','2026-12-29T23:10:47');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','2026-12-29T23:21:00');
 COMMIT;
