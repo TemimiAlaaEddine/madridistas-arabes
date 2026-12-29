@@ -723,8 +723,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',7,107364,3060);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',2,23704,1037);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',9,151423,5637);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',3,35622,1445);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -846,11 +846,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',17,34,193568,85560,5033,4.11994800000000049e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',18,36,207268,88868,5266,4.28930800000000056e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',7,14,10876,33767,417,0.1403536);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',9,18,102340,134888,38573,9.35551999999999939e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',10,40,86722,32070,6198,0.01038422);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',10,20,116772,147503,40917,1.01089919999999988e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',11,44,95709,34997,6606,0.01126389);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21197,6 +21197,13 @@ INSERT INTO "articles" VALUES(2259,'2026-12-29T09:00:00','actus','مورينيو
 وكان تياغو بيتارش الخيار الرابع في هذا المركز، لكن النادي اتفق مع راسينغ سانتاندير على إعارته حتى نهاية الموسم، في انتظار إتمامها رسميًا.
 
 وعند الحاجة، يمكن لمورينيو الاستعانة بأرنولد، الذي سبق أن أشركه في الوسط أمام إنتر ميلان في دوري الأبطال وأمام ريال أفيلا في الكأس. كما لعب فالفيردي وأردا غولر في تلك المنطقة، غير أن نقل أي منهما إليها يفرض تعديلًا في مكان آخر من التشكيلة.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/mourinho-valora-fichaje-nuevo-centrocampista-proxima-temporada-no-en-enero_348721_102.html','Mourinho valora el fichaje de un nuevo centrocampista para la próxima temporada y no en enero','info','["mourinho", "trent", "tchouameni", "camavinga", "bernardo", "pitarch"]','','','','مورينيو يخطط لضم لاعب وسط في صيف 2027 ويستبعد ذلك في يناير','[]','{"fr": "Mourinho veut un nouveau milieu de terrain cet été, pas en janvier", "en": "Mourinho wants a new midfielder in the summer, not in January", "resume_fr": "Selon Defensa Central, José Mourinho prévoit de recruter un milieu en juillet 2027 et de finir la saison avec son effectif actuel. Avec le prêt attendu de Thiago Pitarch au Racing Santander, Trent Alexander-Arnold pourrait dépanner au milieu si besoin.", "resume_en": "According to Defensa Central, José Mourinho plans to sign a midfielder in July 2027 and finish the season with his current squad. With Thiago Pitarch expected to join Racing Santander on loan, Trent Alexander-Arnold could cover in midfield if needed."}','https://defensacentral.com/uploads/s1/52/32/48/4/mourinho-florentino-real-madrid-refuerzo.jpeg','[]');
+INSERT INTO "articles" VALUES(2260,'2026-12-29T09:33:38','club','البرنابيو ينافس على نهائي 2030 وينقصه 1703 مقاعد','ثلاثة ملاعب نالت من الفيفا العلامة نفسها، ولكل منها عقبة عليه تجاوزها قبل حسم مكان المباراة الأهم في العالم.','ينافس ملعب سانتياغو برنابيو كامب نو وملعب الحسن الثاني الكبير في المغرب على استضافة نهائي كأس العالم 2030، لكن سعته المدرجة في ملف الترشيح تقل بـ1703 مقاعد عن الحد الأدنى المطلوب، بحسب «فوتبول إنترناشونال» الهولندية.
+
+ويشترط الفيفا 80 ألف مقعد على الأقل، بينما يذكر الملف الأصلي 78,297 متفرجًا للبرنابيو. ويتحدث ريال مدريد حاليًا في موقعه عن 81 ألف مقعد، دون أن تتضح السعة المتاحة خلال المونديال. ولم يستبعد الفيفا الملعب، وهو مستعد للبحث عن حل مع إدارته عند الحاجة، كما تشكل المساحة المحدودة حوله نقطة تحتاج إلى متابعة.
+
+وحصلت الملاعب الثلاثة في تقرير التقييم في نوفمبر 2024 على العلامة نفسها: 4.3 من 5.
+
+أما كامب نو فينتظر تركيب سقفه العملاق، على أن تكتمل أشغاله في موسم 2028-2029 بسعة تقارب 105 آلاف. وفي المغرب يرتفع ملعب بسعة 115 ألف متفرج، يُؤمل أن يجهز أواخر 2027 أو مطلع 2028.','','','Voetbal International','nl','https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','info','[]','','','','البرنابيو هو الأكثر تقدمًا في البناء بين المرشحين الثلاثة لكن سعته موضع سؤال','[{"valeur": "1703", "libelle": "مقاعد تنقص البرنابيو في الملف"}, {"valeur": "4.3/5", "libelle": "تقييم الفيفا للملاعب الثلاثة"}, {"valeur": "115 ألفًا", "libelle": "سعة ملعب الحسن الثاني المنتظرة"}]','{"fr": "Finale du Mondial 2030 : il manque 1 703 places au Bernabéu sur le papier", "en": "2030 World Cup final: the Bernabéu is 1,703 seats short on paper", "resume_fr": "Le Bernabéu, le Camp Nou et le futur Grand Stade Hassan II au Maroc visent la finale du Mondial 2030, avec la même note de la FIFA (4,3 sur 5). La capacité inscrite au dossier pour le Bernabéu (78 297) est sous le minimum de 80 000, mais la FIFA ne l''a pas écarté.", "resume_en": "The Bernabéu, Camp Nou and Morocco''s future Grand Stade Hassan II are vying for the 2030 World Cup final, all rated 4.3 out of 5 by FIFA. The Bernabéu''s listed capacity (78,297) is below the 80,000 minimum, but FIFA has not ruled it out."}','https://webp.vi.cdn.pxr.nl/news/2026/12/29/a1bfea015a450b634795f4fc19a04d4029cf4bcc.png?width=1200','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24957,6 +24964,7 @@ INSERT INTO "decisions" VALUES(3536,'2026-12-29T09:05:44','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3537,'2026-12-29T09:10:38','WEEK_MODE','https://www.footmercato.net/a4146006199123865616-la-presse-semballe-pour-la-rencontre-entre-mbappe-et-cristiano-ronaldo-le-vestiaire-du-milan-attend-endrick','Foot Mercato','La presse s’emballe pour la rencontre entre Mbappé et Cristiano Ronaldo, le vestiaire du Milan attend Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3538,'2026-12-29T09:20:50','WEEK_MODE','https://www.lagalerna.com/el-futbol-moderno-es-maravilloso/','La Galerna','El fútbol moderno es maravilloso','opinion',0,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'globe soccer awards','22100',0,0,NULL);
 INSERT INTO "decisions" VALUES(3539,'2026-12-29T09:20:50','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-podra-seguir-fichando-hasta-3-marzo-nba-eurocup-dos-alternativas-reforzarse_348724_102.html','Defensa Central','El Real Madrid podrá seguir fichando hasta el 3 de marzo: la NBA y la EuroCup, dos alternativas para reforzarse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3540,'2026-12-29T09:35:45','WEEK_MODE','https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Voetbal International','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27329,6 +27337,7 @@ INSERT INTO "liens_x" VALUES('13071469','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13072307','https://x.com/ElMadridistAlaa/status/2137833507087151314','2026-12-29T08:50:02.143Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3376e828d8733306f92e6f','https://twitter.com/ElMadridistAlaa/status/2137836389978817003','2026-12-29T09:01:29');
 INSERT INTO "liens_x" VALUES('13073237','https://x.com/ElMadridistAlaa/status/2137843592987361402','2026-12-29T09:30:06.899Z');
+INSERT INTO "liens_x" VALUES('buffer:6b337f097ea0379e2230135b','https://twitter.com/ElMadridistAlaa/status/2137845119705375181','2026-12-29T09:36:11');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28831,6 +28840,7 @@ INSERT INTO "page_facebook" VALUES(2254,'2026-12-29T08:02:38','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2257,'2026-12-29T08:02:45','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2258,'2026-12-29T08:05:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2259,'2026-12-29T09:01:33','1443899325477551_122127837489544862');
+INSERT INTO "page_facebook" VALUES(2260,'2026-12-29T09:36:16','1443899325477551_122127852249544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65511,8 +65521,14 @@ INSERT INTO "posts" VALUES(2259,'🔄 ميركاتو | ديفينسا سنترا
 وعند الحاجة قد يلجأ إلى أرنولد، الذي سبق أن أشركه في الوسط أمام إنتر ميلان وريال أفيلا.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-29T09:01:23','buffer:6b3376e828d8733306f92e6f','2026-12-29T09:01:29');
+INSERT INTO "posts" VALUES(2260,'🏟️ برنابيو | فوتبول إنترناشونال الهولندية | البرنابيو ينقصه على الورق 1703 مقاعد لنهائي 2030
+
+يشترط الفيفا 80 ألف مقعد على الأقل، وملف الترشيح الأصلي يذكر 78,297 فقط. أما ريال مدريد فيتحدث في موقعه حاليًا عن 81 ألفًا.
+
+الفيفا لم يستبعد الملعب ومستعد للبحث عن حل مع إدارته عند الحاجة، والبرنابيو هو الأكثر تقدمًا في البناء بين المرشحين. المنافسان هما كامب نو وملعب الحسن الثاني الكبير في المغرب، والثلاثة نالوا التقييم نفسه في نوفمبر 2024: 4.3 من 5.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-29T09:36:01','buffer:6b337f097ea0379e2230135b','2026-12-29T09:36:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T09:35:34',0.08,1797337200,0.48,1797688800,0.0353847);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:40:52',0.08,1797337200,0.48,1797688800,0.0379167);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:45:39',0.08,1797337200,0.48,1797688800,0.0384447);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:05:38',0.08,1797337200,0.48,1797688800,0.0348487);
@@ -67524,6 +67540,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T09:10:38',0.02,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:20:47',0.02,1798551600,0.33,1798898400,0.017356);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:20:50',0.02,1798551600,0.33,1798898400,0.0175888);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:26:05',0.02,1798551600,0.33,1798898400,9.40220000000000074e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:35:45',0.02,1798551600,0.33,1798898400,0.016936);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:36:01',0.02,1798551600,0.33,1798898400,0.0753472);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:36:06',0.03,1798551600,0.33,1798898400,0.00087967);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73471,4 +73490,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/cu
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4146006199123865616-la-presse-semballe-pour-la-rencontre-entre-mbappe-et-cristiano-ronaldo-le-vestiaire-du-milan-attend-endrick','La presse s’emballe pour la rencontre entre Mbappé et Cristiano Ronaldo, le vestiaire du Milan attend Endrick','2026-12-29T09:10:38');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-futbol-moderno-es-maravilloso/','El fútbol moderno es maravilloso','2026-12-29T09:20:50');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-podra-seguir-fichando-hasta-3-marzo-nba-eurocup-dos-alternativas-reforzarse_348724_102.html','El Real Madrid podrá seguir fichando hasta el 3 de marzo: la NBA y la EuroCup, dos alternativas para reforzarse','2026-12-29T09:20:50');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','2026-12-29T09:36:01');
 COMMIT;
