@@ -730,7 +730,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
-INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',12,262675,14449);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',13,280935,14519);
 INSERT INTO "appels_claude" VALUES('2026-12-29T13','haiku',1,11880,587);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -853,7 +853,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',47,94,604568,199149,13723,0.9944708);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',48,96,618268,203707,13793,1.0147768);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',28,56,376548,376340,85981,2.40293679999999953e+00);
@@ -25125,6 +25125,7 @@ INSERT INTO "decisions" VALUES(3577,'2026-12-29T13:21:13','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3578,'2026-12-29T13:30:55','WEEK_MODE','https://defensacentral.com/actualidad/sergio-martinez-sustituto-thiago-pitarch-suma-mas-1000-minutos-con-915-precision-en-pase_348731_102.html','Defensa Central','Sergio Martínez, el sustituto de Thiago Pitarch: suma más de 1.000 minutos con un 91,5% de precisión en el pase','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3579,'2026-12-29T13:30:55','WEEK_MODE','https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74809822/georgina-rodriguez-primer-posado-oficial-kylian-mbappe-ester-exposito/','Diez Minutos','Georgina Rodríguez comparte la foto más esperada: el primer posado oficial de Kylian Mbappé y Ester Expósito','info',0,1,2,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3580,'2026-12-29T13:35:42','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-malaga-real-madrid-se-disputara-el-sabado-16-de-enero-a-las-21-00-h-29-12-2026','Real Madrid CF (site officiel)','El Málaga-Real Madrid se disputará el sábado, 16 de enero, a las 21:00 h','info',1,2,2,1,1,1,'PUBLISH','site du club','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3581,'2026-12-29T13:50:51','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/03-01-2027/realmadrid-Getafe.ghtml','ge.globo','Real Madrid x Getafe - Campeonato Espanhol 2026/27 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65942,7 +65943,6 @@ INSERT INTO "posts" VALUES(2278,'✅ رسميًا | ريال مدريد | موا
 
 #مالقة_ريال_مدريد #الليغا',NULL,'immédiat','2026-12-29T13:35:54','buffer:6b33b73b8c7ad6599fc3a3ba','2026-12-29T13:35:57');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:01:04',0.01,1797356400,0.49,1797688800,0.0448667);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:03:16',0.02,1797356400,0.49,1797688800,0.2954698);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:16:04',0.05,1797356400,0.49,1797688800,0.0404867);
@@ -67996,6 +67996,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T13:30:55',0.11,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:31:20',0.11,1798551600,0.33,1798898400,1.0222719999999999e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:35:42',0.11,1798551600,0.33,1798898400,2.32959999999999972e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:35:54',0.12,1798551600,0.33,1798898400,0.0675232);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:50:51',0.0,1798570200,0.33,1798898400,0.020306);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73987,4 +73988,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/sergio-martinez-sustituto-thiago-pitarch-suma-mas-1000-minutos-con-915-precision-en-pase_348731_102.html','Sergio Martínez, el sustituto de Thiago Pitarch: suma más de 1.000 minutos con un 91,5% de precisión en el pase','2026-12-29T13:31:20');
 INSERT INTO "vus" VALUES('https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74809822/georgina-rodriguez-primer-posado-oficial-kylian-mbappe-ester-exposito/','Georgina Rodríguez comparte la foto más esperada: el primer posado oficial de Kylian Mbappé y Ester Expósito','2026-12-29T13:31:20');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-malaga-real-madrid-se-disputara-el-sabado-16-de-enero-a-las-21-00-h-29-12-2026','El Málaga-Real Madrid se disputará el sábado, 16 de enero, a las 21:00 h','2026-12-29T13:35:54');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/03-01-2027/realmadrid-Getafe.ghtml','Real Madrid x Getafe - Campeonato Espanhol 2026/27 - globoesporte.com','2026-12-29T13:50:51');
 COMMIT;
