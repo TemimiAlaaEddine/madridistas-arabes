@@ -749,7 +749,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
-INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',9,164618,11280);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',11,214120,13982);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -872,10 +872,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',81,162,1070368,388527,22939,1.89085880000000061e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',82,164,1084068,394859,23164,1.9198108000000007e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',8,32,75641,30533,5534,1.85100100000000017e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',49,98,652072,714078,148926,4.4109752);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,729112,151403,4.4973284);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
@@ -21492,6 +21492,13 @@ INSERT INTO "articles" VALUES(2304,'2026-12-29T23:17:49','actus','ميياتوف
 وقال ميياتوفيتش إن فينيسيوس منح المدريديين «أفراحًا كثيرة جدًا»، وإن المعاناة تظهر على وجهه، لذا يستحق الثقة والمحبة. لكنه اعترف بأن استعادته مستواه تبدو صعبة، لأنه يراه منطفئًا ويواجه منافسة قوية من ديوماندي. ويرى أن صافرات البرنابيو تزيد وضعه سوءًا، وأن تألقه وتسجيله الأهداف في أبريل قد يغيّران كل شيء.
 
 وعن قيمته في حال بيعه، يعتقد أنه ما زال يساوي مبلغًا من ثلاثة أرقام رغم تراجع قيمته، ويدعو النادي إلى طلب مبلغ كبير إذا حانت تلك اللحظة.','Pedja Mijatovic','بيدراغ ميياتوفيتش','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info','["vinicius", "diomande", "mourinho"]','كادينا سير','','','ميياتوفيتش يطالب بمنح فينيسيوس الثقة والانتظار حتى الصيف قبل حسم مستقبله','[]','{"fr": "Mijatovic : Vinicius souffre et a besoin de confiance avant toute décision", "en": "Mijatovic: Vinicius is suffering and needs trust before any decision", "resume_fr": "Pour Pedja Mijatovic, ancien joueur du Real Madrid, le club doit soutenir Vinicius et attendre l''été avant de trancher. Il juge son rebond difficile, mais estime qu''un grand mois d''avril pourrait tout changer.", "resume_en": "Former Real Madrid player Pedja Mijatovic says the club should back Vinicius and wait until summer before deciding. He sees a turnaround as difficult, but believes a big April could change everything."}','https://cadenaser.com/resizer/v2/CO6QDYVJOBBUPJEXTU7PZBGUSU.jpg?auth=56f3463ae9b5e511ce98c76e132d2f839cde0f5074709b7e36797253d75af19b&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2305,'2026-12-29T23:23:54','club','جيران البرنابيو يردّون على فلورنتينو: ضجيج الحفلات خطر صحي','النادي وعد بعودة الحفلات في 2027، لكن البلدية تؤكد أنه لم يطلب أي ترخيص حتى الآن، والسكان مستعدون لنقل المعركة إلى القضاء الأوروبي.','صعّدت جمعية سكان الحي المناهضة لضجيج ملعب سانتياغو برنابيو لهجتها ضد عودة الحفلات، إذ قال رئيسها إنريكي مارتينيز لبرنامج «إل لارغيرو» على «كادينا سير» إن الضجيج تجاوز بأكثر من 400 مرة الجرعة التي تُعد خطرًا جسيمًا على الصحة. ووصفه بأنه كان «وحشيًا ويصمّ الآذان».
+
+وتقول الجمعية، استنادًا إلى شركات متخصصة في قياس الصوت، إن الحدود المسموح بها جرى تجاوزها 1580 مرة في فعاليات منذ 2024. وكانت قد نجحت في وقف الحفلات بالملعب ذلك العام، فانتقلت إلى ملعب ميتروبوليتانو.
+
+وانضم إلى الدعوى الجماعية نحو 2000 متضرر، ولا يستبعد مارتينيز اللجوء إلى محكمة العدل التابعة للاتحاد الأوروبي إذا صدر حكم ليس في صالحهم.
+
+وكان فلورنتينو بيريز وخوسيه أنخيل سانشيز قد ضمنا عودة الحفلات في 2027، لكن ذلك يبدو مستحيلًا على المدى القريب، إذ أكدت بلدية مدريد أن النادي لم يطلب أي ترخيص حتى الآن، ولا حفلات دون ترخيص.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','info','["florentino"]','','','','جيران البرنابيو: ضجيج الحفلات تجاوز بأكثر من 400 مرة حدّ الخطر الصحي الجسيم','[{"valeur": "400", "libelle": "مرة فوق حد الخطر الصحي"}, {"valeur": "1580", "libelle": "تجاوزًا للحدود الصوتية المسموح بها"}, {"valeur": "2000", "libelle": "متضرر في الدعوى الجماعية"}]','{"fr": "Les riverains du Bernabéu répondent à Florentino : le bruit des concerts menace la santé", "en": "Bernabéu neighbours hit back at Florentino: concert noise is a health risk", "resume_fr": "L''association de riverains affirme que le bruit des concerts au Bernabéu a dépassé plus de 400 fois le seuil de risque grave pour la santé. Le club a promis leur retour en 2027, mais la mairie indique qu''aucune licence n''a été demandée pour l''instant.", "resume_en": "A residents'' association says concert noise at the Bernabéu exceeded the serious health risk threshold more than 400 times over. The club has pledged concerts will return in 2027, but the city council says no licence has been requested yet."}','https://cadenaser.com/resizer/v2/NVFBN3UMRBGLNNTK32XBRCAO54.jpg?auth=8428fbc5783d584ced6fa1a30889e9767ab57ccd25f173455cda262aee683290&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25338,6 +25345,7 @@ INSERT INTO "decisions" VALUES(3619,'2026-12-29T22:35:41','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3620,'2026-12-29T23:05:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69893','Fabrizio Romano','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Cou','info',2,1,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · José Félix Díaz (accord)','garde',8,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3621,'2026-12-29T23:10:47','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','Defensa Central','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3622,'2026-12-29T23:20:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Cadena SER','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3623,'2026-12-29T23:25:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','Cadena SER','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29297,6 +29305,7 @@ INSERT INTO "page_facebook" VALUES(2301,'2026-12-29T22:21:13','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2302,'2026-12-29T22:36:12','1443899325477551_122128014909544862');
 INSERT INTO "page_facebook" VALUES(2303,'2026-12-29T23:06:09','1443899325477551_122128018491544862');
 INSERT INTO "page_facebook" VALUES(2304,'2026-12-29T23:21:01','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2305,'2026-12-29T23:26:05','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66626,6 +66635,15 @@ INSERT INTO "posts" VALUES(2304,'🎤 مقابلة | كادينا سير | مي�
 ويعتقد أن قيمة فينيسيوس ما زالت من ثلاثة أرقام بملايين اليوروهات رغم تراجعها، وأن على النادي طلب مبلغ كبير إذا قرر بيعه.
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-29T23:21:00','regroupé','2026-12-29T23:21:00');
+INSERT INTO "posts" VALUES(2305,'🏟️ برنابيو | كادينا سير | جيران الملعب: ضجيج الحفلات خطر جسيم على الصحة
+
+رئيس جمعية السكان إنريكي مارتينيز يقول إن الضجيج تجاوز حدّ الخطر بأكثر من 400 مرة، ويصفه بأنه كان «وحشيًا ويصمّ الآذان».
+
+الدعوى الجماعية تضم نحو 2000 متضرر، والجمعية لا تستبعد اللجوء إلى محكمة العدل التابعة للاتحاد الأوروبي إذا خسرت.
+
+ورغم أن فلورنتينو بيريز وخوسيه أنخيل سانشيز ضمنا عودة الحفلات في 2027، تؤكد بلدية مدريد أن النادي لم يطلب أي ترخيص حتى الآن.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T23:26:04','regroupé','2026-12-29T23:26:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,1797688800,2.16179000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:41',0.02,1797392400,0.52,1797688800,0.0459667);
@@ -68715,6 +68733,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:47',0.08,1798588200,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:58',0.08,1798588200,0.35,1798898400,2.59096000000000048e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:20:46',0.11,1798588200,0.35,1798898400,0.027892);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:21:00',0.12,1798588200,0.35,1798898400,8.24572000000000082e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:25:48',0.12,1798588200,0.35,1798898400,0.028952);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:26:04',0.12,1798588200,0.35,1798898400,0.0863532);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74751,4 +74771,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-th
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','2026-12-29T23:05:57');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena','2026-12-29T23:10:47');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','2026-12-29T23:21:00');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','2026-12-29T23:26:04');
 COMMIT;
