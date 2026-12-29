@@ -747,8 +747,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',2,23472,806);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
-INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',2,49946,2632);
-INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',1,11718,799);
+INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
+INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -870,11 +870,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',77,154,1015568,363613,21489,1.77120680000000052e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',78,156,1029268,369951,21835,1.80139280000000057e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',46,92,608776,669652,142263,4.1622996);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',33,132,289587,101503,19687,0.03305317);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',47,94,623208,685265,144887,4.2524388);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',34,136,298504,104360,20114,0.03392764);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21472,6 +21472,13 @@ INSERT INTO "articles" VALUES(2301,'2026-12-29T22:14:09','actus','سبعة أه�
 ولا تبدو المشكلة في غلّته، فهي ثالث أفضل حصيلة دوري له حتى رأس السنة. وكان أبعد فارق عاشه في إسبانيا ستة أهداف خلف ليفاندوفسكي مطلع 2025، ثم انتزع منه الجائزة.
 
 وعلى مستوى الفريق، يتأخر ريال مدريد بثماني نقاط عن برشلونة، ويفتتح عامه الجديد الأحد بمواجهة خيتافي.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Raphinha obliga a Mbappé a una remontada de época','info','["mbappe"]','','','','مبابي يدخل 2027 متأخرًا بسبعة أهداف عن رافينيا في سباق الهداف','[{"valeur": "17", "libelle": "هدفًا لمبابي في الليغا"}, {"valeur": "24", "libelle": "هدفًا لرافينيا المتصدر"}, {"valeur": "8", "libelle": "ألقاب هداف متتالية لمبابي"}]','{"fr": "Sept buts derrière Raphinha, Mbappé face à une remontée historique", "en": "Seven goals behind Raphinha, Mbappé faces a historic comeback", "resume_fr": "Kylian Mbappé compte 17 buts en Liga contre 24 pour Raphinha à l''aube de 2027. Le Français vise un neuvième titre consécutif de meilleur buteur d''un championnat, et n''avait jamais été aussi loin de la tête lors des huit précédents.", "resume_en": "Kylian Mbappé has 17 La Liga goals to Raphinha''s 24 going into 2027. The Frenchman is chasing a ninth straight league top-scorer title, and was never this far off the lead in the previous eight."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b3143e29921b.png','[]');
+INSERT INTO "articles" VALUES(2302,'2026-12-29T22:24:35','actus','أرنولد مفتاح رحيل بيتارش: مورينيو «مقتنع» به في الوسط','بعد رفض قاطع لخروج اللاعب الشاب، وجد المدرب البرتغالي في ظهيره الإنجليزي ما يطمئنه على عمق خط الوسط.','وافق مورينيو على رحيل تياغو بيتارش معارًا إلى راسينغ لأنه بات «مقتنعًا» بأرنولد خيارًا في خط الوسط، بحسب «آس». ولا يعني ذلك أن الإنجليزي سيصبح أساسيًا هناك، بل الأرجح أن دقائقه في هذا المركز ستكون قليلة حتى نهاية الموسم.
+
+وكان المدرب يعارض خروج بيتارش بشدة، خشية أن يجد وسطه شبه مكشوف مع أي إصابة أو إيقاف. وقال في 13 ديسمبر إنه يملك أربعة لاعبين فقط: تشواميني وكامافينغا وبرناردو وبيتارش، دون أن يذكر فالفيردي.
+
+أما اللاعب الشاب فأراد المغادرة ليعود أقوى، إذ لم يلعب هذا الموسم سوى 75 دقيقة، منها 64 أمام ريال أفيلا.
+
+وشغل أرنولد مركز الوسط مرتين هذا الموسم، أمام إنتر ميلان وريال أفيلا. ولم يقنع في الأولى يوم 8 سبتمبر، حتى إن جماهير البرنابيو أطلقت صافراتها ضده، لكن مورينيو دافع عنه.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','info','["trent", "pitarch", "mourinho"]','','','','مورينيو وافق على رحيل بيتارش لأنه بات مقتنعًا بأرنولد في خط الوسط','[]','{"fr": "Trent Alexander-Arnold, la clé du feu vert de Mourinho au départ de Thiago Pitarch", "en": "Trent Alexander-Arnold was the key to Mourinho letting Thiago Pitarch leave", "resume_fr": "Selon AS, Mourinho a accepté le prêt de Thiago Pitarch au Racing parce que Trent Alexander-Arnold le convainc comme option au milieu. L''Anglais ne devrait toutefois pas y être titulaire et aura sans doute peu de minutes à ce poste d''ici la fin de saison.", "resume_en": "According to AS, Mourinho agreed to loan Thiago Pitarch to Racing because he is convinced by Trent Alexander-Arnold as a midfield option. The Englishman is not expected to start there and will probably get few minutes in that role before the season ends."}','https://img.asmedia.epimg.net/resizer/v2/BXNJVP2USVAP7EVCTTNA2VWA4U.JPG?auth=cfcd988687ab1f42b83808288025c6ab3528dc99e3f227dd3c0f517eec66b0d0&width=1472&height=828&focal=2428%2C316','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25314,6 +25321,7 @@ INSERT INTO "decisions" VALUES(3615,'2026-12-29T21:05:45','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3616,'2026-12-29T21:15:43','WEEK_MODE','https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','AS','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3617,'2026-12-29T21:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Cadena SER','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3618,'2026-12-29T22:20:47','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Marca','Raphinha obliga a Mbappé a una remontada de época','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3619,'2026-12-29T22:35:41','WEEK_MODE','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','AS','Trent fue la llave de Thiago','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27731,6 +27739,7 @@ INSERT INTO "liens_x" VALUES('13089438','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3420bd816c717eb74f27ef','https://twitter.com/ElMadridistAlaa/status/2138018747310878899','2026-12-29T21:06:07');
 INSERT INTO "liens_x" VALUES('13090418','https://x.com/ElMadridistAlaa/status/2138026025196122495','2026-12-29T21:35:02.045Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3432552a68e87cc68d59ff','https://twitter.com/ElMadridistAlaa/status/2138037635415208056','2026-12-29T22:21:10');
+INSERT INTO "liens_x" VALUES('buffer:6b3435d6929979eff77a2fd4','https://twitter.com/ElMadridistAlaa/status/2138041398603530323','2026-12-29T22:36:08');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29263,6 +29272,7 @@ INSERT INTO "page_facebook" VALUES(2298,'2026-12-29T21:06:12','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2299,'2026-12-29T21:15:58','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2300,'2026-12-29T21:35:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2301,'2026-12-29T22:21:13','1443899325477551_122128013301544862');
+INSERT INTO "page_facebook" VALUES(2302,'2026-12-29T22:36:12','1443899325477551_122128014909544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66566,6 +66576,15 @@ INSERT INTO "posts" VALUES(2301,'📊 رقم | ماركا | مبابي خلف ر
 وإذا قلب الفارق فسيحصد لقب الهداف للمرة التاسعة تواليًا، وقد يصبح أول أجنبي يتصدر هدافي الليغا في مواسمه الثلاثة الأولى فيها.
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-29T22:21:02','buffer:6b3432552a68e87cc68d59ff','2026-12-29T22:21:10');
+INSERT INTO "posts" VALUES(2302,'🔄 ميركاتو | آس | أرنولد كان مفتاح موافقة مورينيو على رحيل بيتارش
+
+المدرب الذي عارض خروج اللاعب الشاب بشدة بات «مقتنعًا» بالإنجليزي خيارًا في خط الوسط.
+
+وكان مورينيو يخشى أن يبقى وسطه شبه مكشوف مع أي إصابة أو إيقاف. ولا يعني تغير موقفه أن أرنولد سيكون أساسيًا هناك، بل الأرجح أن يلعب دقائق قليلة في هذا المركز حتى نهاية الموسم.
+
+وسبق للإنجليزي أن شغله مرتين هذا الموسم، أمام إنتر ميلان وريال أفيلا، ولم يقنع في الأولى حتى طالته صافرات البرنابيو.
+
+#أرنولد #ريال_مدريد',NULL,'immédiat','2026-12-29T22:36:01','buffer:6b3435d6929979eff77a2fd4','2026-12-29T22:36:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T22:41:05',0.0,1797392400,0.52,1797688800,4.30266999999999941e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:13',0.0,1797392400,0.52,1797688800,0.0479738);
@@ -68647,6 +68666,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T21:35:54',0.03,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:20:47',0.04,1798588200,0.34,1798898400,0.03014);
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:21:02',0.04,1798588200,0.34,1798898400,0.0862412);
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:21:08',0.04,1798588200,0.34,1798898400,0.00105417);
+INSERT INTO "quota_claude" VALUES('2026-12-29T22:35:41',0.04,1798588200,0.34,1798898400,3.01859999999999975e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T22:36:01',0.04,1798588200,0.34,1798898400,0.0901392);
+INSERT INTO "quota_claude" VALUES('2026-12-29T22:36:05',0.05,1798588200,0.34,1798898400,0.00087447);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68711,6 +68733,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/mundial/el-real-madrid-
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','2026-12-29T17:15:42',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','2026-12-29T17:51:07',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','2026-12-29T21:15:45',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','2026-12-29T22:35:43',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -74677,4 +74700,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-mourinho-fr
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','2026-12-29T21:15:58');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','2026-12-29T21:35:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Raphinha obliga a Mbappé a una remontada de época','2026-12-29T22:21:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','2026-12-29T22:35:42');
 COMMIT;
