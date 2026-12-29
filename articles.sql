@@ -741,7 +741,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',9,214600,20228);
 INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',4,47673,1799);
 INSERT INTO "appels_claude" VALUES('2026-12-29T18','sonnet',7,125087,1069);
 INSERT INTO "appels_claude" VALUES('2026-12-29T18','haiku',1,11848,480);
-INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',6,106498,3137);
+INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',8,153876,3814);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -864,10 +864,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',70,140,919668,321261,19567,1.5729608000000006e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',71,142,933368,327039,19923,1.60100680000000061e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',18,36,34834,105225,1274,0.4371954);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',40,80,535958,565968,126064,3.5782678);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',41,82,550390,579432,126385,3.636781);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',28,112,244944,87179,17024,2.84084400000000035e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -25265,6 +25265,7 @@ INSERT INTO "decisions" VALUES(3608,'2026-12-29T19:15:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3609,'2026-12-29T19:15:43','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/29/el-racing-tira-de-chequera-con-thiago-pitarch-radio-santander/','Cadena SER','El Racing tira de chequera con Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3610,'2026-12-29T19:31:00','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-ha-marcado-cuatro-goles-menos-con-mourinho-con-xabi-alonso-su-media-goleadora-ha-bajado-138-por-partido_348769_102.html','Defensa Central','Mbappé ha marcado cuatro goles menos con Mourinho que con Xabi Alonso: su media goleadora ha bajado un 13,8% por partido','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de mbappé','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3611,'2026-12-29T19:31:00','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-carreras-solo-llevan-174-minutos-en-champions-con-mourinho_348758_102.html','Defensa Central','Alexander Arnold y Carreras solo llevan 174 minutos en Champions con Mourinho','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'temps de jeu des latéraux','11111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3612,'2026-12-29T19:35:48','WEEK_MODE','https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','AS','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2) · écarté à la rédaction : le texte ne donne pas le nom du gardien choisi par Courtois','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66383,7 +66384,6 @@ INSERT INTO "posts" VALUES(2294,'🔄 ميركاتو | آس | راسينغ يت�
 
 #بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-29T19:15:56','regroupé','2026-12-29T19:15:57');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T19:35:44',0.16,1797374400,0.52,1797688800,4.30367000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:02:13',0.16,1797374400,0.52,1797688800,1.46003700000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:30:53',0.18,1797374400,0.52,1797688800,4.31866999999999945e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:15:44',0.18,1797374400,0.52,1797688800,0.0431347);
@@ -68450,6 +68450,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T19:15:43',0.01,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:15:56',0.01,1798588200,0.34,1798898400,1.32927799999999984e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:30:57',0.01,1798588200,0.34,1798898400,0.027714);
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:31:00',0.01,1798588200,0.34,1798898400,0.0301488);
+INSERT INTO "quota_claude" VALUES('2026-12-29T19:35:48',0.01,1798588200,0.34,1798898400,0.028046);
+INSERT INTO "quota_claude" VALUES('2026-12-29T19:35:52',0.01,1798588200,0.34,1798898400,0.0585132);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74470,4 +74472,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/29/el-racing-t
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-racing-exhibe-musculo-economico-para-la-llegada-de-thiago-pitarch-f202612-n/','El Racing exhibe músculo económico para la llegada de Thiago Pitarch','2026-12-29T19:15:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-ha-marcado-cuatro-goles-menos-con-mourinho-con-xabi-alonso-su-media-goleadora-ha-bajado-138-por-partido_348769_102.html','Mbappé ha marcado cuatro goles menos con Mourinho que con Xabi Alonso: su media goleadora ha bajado un 13,8% por partido','2026-12-29T19:31:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-carreras-solo-llevan-174-minutos-en-champions-con-mourinho_348758_102.html','Alexander Arnold y Carreras solo llevan 174 minutos en Champions con Mourinho','2026-12-29T19:31:00');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','2026-12-29T19:35:48');
 COMMIT;
