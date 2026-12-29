@@ -721,7 +721,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',6,105893,5400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',2,23776,1579);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
-INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',4,89691,16068);
+INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',1,11994,388);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -844,7 +844,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',12,24,125068,69364,4123,3.31240800000000057e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',13,26,138768,72605,4189,3.46238800000000068e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',5,10,7470,23665,323,0.098657);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',8,16,87908,123233,36451,0.8662648);
@@ -24940,6 +24940,7 @@ INSERT INTO "decisions" VALUES(3530,'2026-12-29T07:45:42','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3531,'2026-12-29T08:00:58','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-ha-pedido-khedira-trabajar-con-camavinga-sus-incorporaciones-area-rival_348717_102.html','Defensa Central','Mourinho le ha pedido a Khedira trabajar con Camavinga sus incorporaciones al área rival','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3532,'2026-12-29T08:00:58','WEEK_MODE','https://www.defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Defensacentral.com','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3533,'2026-12-29T08:05:38','WEEK_MODE','https://www.marca.com/futbol/valencia/2026/12/29/valencia-pesca-red-fichajes-real-madrid.html','Marca','El Valencia ''pesca'' en la red de fichajes del Real Madrid','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3534,'2026-12-29T08:11:06','WEEK_MODE','https://www.hln.be/club-brugge/klaar-voor-gouden-schoen-en-toptransfer-nicolo-tresoldi-sluit-het-jaar-af-bij-de-beste-goalgetters-van-europa~aac62818/','HLN','Klaar voor Gouden Schoen en toptransfer: Nicolò Tresoldi sluit het jaar af bij de beste goalgetters van Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65480,7 +65481,6 @@ INSERT INTO "posts" VALUES(2258,'📰 خبر | ماركا | فالنسيا يض�
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T08:05:54','regroupé','2026-12-29T08:05:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T08:10:53',0.04,1797337200,0.48,1797688800,0.0370467);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:15:51',0.05,1797337200,0.48,1797688800,3.42327000000000047e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:45:55',0.05,1797337200,0.48,1797688800,0.0346727);
 INSERT INTO "quota_claude" VALUES('2026-12-15T09:01:09',0.05,1797337200,0.48,1797688800,3.83446999999999954e-02);
@@ -67491,6 +67491,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T08:02:16',0.08,1798533600,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:02:20',0.09,1798533600,0.32,1798898400,0.00087765);
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:05:38',0.09,1798533600,0.32,1798898400,0.015908);
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:05:54',0.09,1798533600,0.32,1798898400,0.0685292);
+INSERT INTO "quota_claude" VALUES('2026-12-29T08:11:06',0.09,1798533600,0.32,1798898400,1.49980000000000009e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73432,4 +73433,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-postura-d
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','2026-12-29T08:00:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-ha-pedido-khedira-trabajar-con-camavinga-sus-incorporaciones-area-rival_348717_102.html','Mourinho le ha pedido a Khedira trabajar con Camavinga sus incorporaciones al área rival','2026-12-29T08:02:16');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/valencia/2026/12/29/valencia-pesca-red-fichajes-real-madrid.html','El Valencia ''pesca'' en la red de fichajes del Real Madrid','2026-12-29T08:05:54');
+INSERT INTO "vus" VALUES('https://www.hln.be/club-brugge/klaar-voor-gouden-schoen-en-toptransfer-nicolo-tresoldi-sluit-het-jaar-af-bij-de-beste-goalgetters-van-europa~aac62818/','Klaar voor Gouden Schoen en toptransfer: Nicolò Tresoldi sluit het jaar af bij de beste goalgetters van Europa','2026-12-29T08:11:06');
 COMMIT;
