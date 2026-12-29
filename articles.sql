@@ -729,7 +729,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
-INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',6,105639,6277);
+INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',7,123428,6327);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -851,7 +851,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',37,74,467568,157474,11047,7.87270799999999937e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',38,76,481268,161561,11097,8.05492799999999897e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',22,44,289956,298526,71289,1.93607759999999928e+00);
@@ -25068,6 +25068,7 @@ INSERT INTO "decisions" VALUES(3565,'2026-12-29T12:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3566,'2026-12-29T12:01:01','WEEK_MODE','https://www.marca.com/futbol/2026/12/29/madridista-pavlin-marca-gol-torneo-calco-gol-zidane-glasgow.html','Marca','El madridista Pavlin marca el gol del torneo: calcó el gol de Zidane en Glasgow',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3567,'2026-12-29T12:05:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-en-enero-22-12-2026','Real Madrid CF (site officiel)','El calendario del Real Madrid en enero','info',1,1,2,1,1,1,'PUBLISH','site du club','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3568,'2026-12-29T12:05:46','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Trivela','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','12121',0,0,NULL);
+INSERT INTO "decisions" VALUES(3569,'2026-12-29T12:10:45','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','HLN','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65821,7 +65822,6 @@ INSERT INTO "posts" VALUES(2271,'📰 خبر | ريال مدريد | حتى تس
 
 #ريال_مدريد',NULL,'immédiat','2026-12-29T12:06:01','buffer:6b33a22b915474806abf63a5','2026-12-29T12:06:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T12:10:46',0.15,1797337200,0.49,1797688800,0.0410119);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:45:44',0.0,1797356400,0.49,1797688800,3.77847000000000043e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:01:10',0.01,1797356400,0.49,1797688800,0.0369807);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
@@ -67860,6 +67860,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T12:01:19',0.07,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:05:44',0.08,1798551600,0.33,1798898400,0.021896);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:05:46',0.08,1798551600,0.33,1798898400,0.0279428);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:06:01',0.08,1798551600,0.33,1798898400,0.0751732);
+INSERT INTO "quota_claude" VALUES('2026-12-29T12:10:45',0.08,1798551600,0.33,1798898400,1.8222000000000002e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73839,4 +73840,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/29/madridista-pav
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/bajon-con-stiller-f202612-n/','Bajón con Stiller','2026-12-29T12:01:19');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027','2026-12-29T12:05:46');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-en-enero-22-12-2026','El calendario del Real Madrid en enero','2026-12-29T12:06:01');
+INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”','2026-12-29T12:10:45');
 COMMIT;
