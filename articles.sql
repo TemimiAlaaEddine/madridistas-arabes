@@ -749,6 +749,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',3,35271,5041);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -872,10 +873,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',78,156,1029268,369951,21835,1.80139280000000057e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',7,28,67185,27009,4438,0.1591905);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',47,94,623208,685265,144887,4.2524388);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',34,136,298504,104360,20114,0.03392764);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25347,6 +25349,7 @@ INSERT INTO "divers" VALUES('2026-12-25','buffer:6b2ef5b82b0a87107402386b');
 INSERT INTO "divers" VALUES('2026-12-26','buffer:6b3047476a8dfd2bf76dc55f');
 INSERT INTO "divers" VALUES('2026-12-27','buffer:6b3198c4da623337d2561782');
 INSERT INTO "divers" VALUES('2026-12-28','buffer:6b32ea8687798c4a5e5fa834');
+INSERT INTO "divers" VALUES('2026-12-29','buffer:6b343bc7816c717eb75a7a06');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
@@ -27740,6 +27743,9 @@ INSERT INTO "liens_x" VALUES('buffer:6b3420bd816c717eb74f27ef','https://twitter.
 INSERT INTO "liens_x" VALUES('13090418','https://x.com/ElMadridistAlaa/status/2138026025196122495','2026-12-29T21:35:02.045Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3432552a68e87cc68d59ff','https://twitter.com/ElMadridistAlaa/status/2138037635415208056','2026-12-29T22:21:10');
 INSERT INTO "liens_x" VALUES('buffer:6b3435d6929979eff77a2fd4','https://twitter.com/ElMadridistAlaa/status/2138041398603530323','2026-12-29T22:36:08');
+INSERT INTO "liens_x" VALUES('buffer:6b343bb6ee76f8b08e308101','https://twitter.com/ElMadridistAlaa/status/2138047704626241848','2026-12-29T23:01:11');
+INSERT INTO "liens_x" VALUES('buffer:6b343bc7816c717eb75a7a06','https://twitter.com/ElMadridistAlaa/status/2138047777691050190','2026-12-29T23:01:28');
+INSERT INTO "liens_x" VALUES('13091864','https://x.com/ElMadridistAlaa/status/2138047844812734781','2026-12-29T23:01:44.240Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -66586,9 +66592,6 @@ INSERT INTO "posts" VALUES(2302,'🔄 ميركاتو | آس | أرنولد كا�
 
 #أرنولد #ريال_مدريد',NULL,'immédiat','2026-12-29T22:36:01','buffer:6b3435d6929979eff77a2fd4','2026-12-29T22:36:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T22:41:05',0.0,1797392400,0.52,1797688800,4.30266999999999941e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:13',0.0,1797392400,0.52,1797688800,0.0479738);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:01:30',0.01,1797392400,0.52,1797688800,4.54322000000000059e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:48',0.01,1797392400,0.52,1797688800,0.0433587);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:56',0.01,1797392400,0.52,1797688800,0.0266757);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,1797688800,2.16179000000000023e-02);
@@ -68669,6 +68672,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T22:21:08',0.04,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:35:41',0.04,1798588200,0.34,1798898400,3.01859999999999975e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:36:01',0.04,1798588200,0.34,1798898400,0.0901392);
 INSERT INTO "quota_claude" VALUES('2026-12-29T22:36:05',0.05,1798588200,0.34,1798898400,0.00087447);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:09',0.06,1798588200,0.34,1798898400,5.99978000000000039e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:27',0.06,1798588200,0.34,1798898400,0.0574549);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:37',0.07,1798588200,0.34,1798898400,3.59301000000000064e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68777,6 +68783,7 @@ INSERT INTO "resumes" VALUES('2026-12-25','buffer:6b2ef5b11190b2fe84c766ff');
 INSERT INTO "resumes" VALUES('2026-12-26','buffer:6b304737eecc05c0d3b5cb1b');
 INSERT INTO "resumes" VALUES('2026-12-27','buffer:6b3198b3463a1e367899b9fb');
 INSERT INTO "resumes" VALUES('2026-12-28','buffer:6b32ea7187798c4a5e5f9d50');
+INSERT INTO "resumes" VALUES('2026-12-29','buffer:6b343bb6ee76f8b08e308101');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
 INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
@@ -68878,7 +68885,7 @@ INSERT INTO "unes" VALUES('2026-12-28','as','[{"es": "PAÑOLADA BLANCA. El Madri
 INSERT INTO "unes" VALUES('2026-12-29','marca','[{"es": "DUBÁI JUNTA A CRISTIANO RONALDO Y MBAPPÉ: LA FOTO DEL MILLÓN DE GOLES", "ar": "دبي تجمع كريستيانو رونالدو ومبابي: صورة المليون هدف", "fr": "Dubaï réunit Cristiano Ronaldo et Mbappé : la photo au million de buts", "en": "Dubai brings Cristiano Ronaldo and Mbappé together: the million-goal photo"}, {"es": "Da vía libre a Thiago Pitarch para que se vaya cedido al Racing", "ar": "ريال مدريد يمنح تياغو بيتارش الضوء الأخضر للرحيل إلى راسينغ على سبيل الإعارة", "fr": "Le Real Madrid donne son feu vert à un départ de Thiago Pitarch en prêt au Racing", "en": "Real Madrid give Thiago Pitarch the green light to join Racing on loan"}]','13063827','122127734493544862');
 INSERT INTO "unes" VALUES('2026-12-29','as','[{"es": "''Pronto será Balón de Oro''. Cristiano y Mbappé intercambian piropos en la gala de los Globe Soccer Awards", "ar": "كريستيانو رونالدو عن مبابي: «سيفوز قريباً بالكرة الذهبية». رونالدو ومبابي يتبادلان الإشادة في حفل جوائز غلوب سوكر", "fr": "Cristiano Ronaldo à propos de Mbappé : « Il sera bientôt Ballon d''Or ». Cristiano et Mbappé échangent des compliments au gala des Globe Soccer Awards", "en": "Cristiano Ronaldo on Mbappé: ''He will soon be a Ballon d''Or winner''. Cristiano and Mbappé trade compliments at the Globe Soccer Awards gala"}, {"es": "Thiago Pitarch, cedido al Racing hasta final de temporada", "ar": "إعارة تياغو بيتارش إلى راسينغ حتى نهاية الموسم", "fr": "Thiago Pitarch prêté au Racing jusqu''à la fin de la saison", "en": "Thiago Pitarch loaned to Racing until the end of the season"}, {"es": "LaLiga FC Futures: Juventus-Real Madrid y PSG-Betis, semifinales en Las Palmas", "ar": "لاليغا إف سي فيوتشرز: يوفنتوس ضد ريال مدريد وباريس سان جيرمان ضد ريال بيتيس في نصف النهائي بلاس بالماس", "fr": "LaLiga FC Futures : Juventus-Real Madrid et PSG-Betis, les demi-finales à Las Palmas", "en": "LaLiga FC Futures: Juventus vs Real Madrid and PSG vs Betis, the semi-finals in Las Palmas"}]','13063833','122127734595544862');
 INSERT INTO "unes" VALUES('2026-12-30','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-30','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-30','as','[{"es": "BELLINGHAM 2032. Club y jugador ya han firmado el nuevo acuerdo, que se anunciará a inicios de enero", "ar": "بيلينغهام 2032. النادي واللاعب وقّعا بالفعل الاتفاق الجديد الذي سيُعلن عنه مطلع يناير", "fr": "Bellingham 2032. Le club et le joueur ont déjà signé le nouvel accord, qui sera annoncé début janvier", "en": "Bellingham 2032. Club and player have already signed the new deal, which will be announced in early January"}, {"es": "LLOPIS: “NO HAY OTRO COMO COURTOIS”", "ar": "يوبيس: «لا يوجد حارس آخر مثل كورتوا»", "fr": "Llopis : « Il n''y en a pas d''autre comme Courtois »", "en": "Llopis: \"There is no one else like Courtois\""}, {"es": "LALIGA FC FUTURES: EL BETIS ES CAMPEÓN. Los goles de Jesús Heredia y Antonio García le dan el título ante el Madrid (2-0)", "ar": "لاليغا إف سي فيوتشرز: بيتيس بطلاً. هدفا خيسوس هيريديا وأنطونيو غارسيا يمنحانه اللقب على حساب ريال مدريد (2-0)", "fr": "LaLiga FC Futures : le Betis est champion. Les buts de Jesús Heredia et Antonio García lui offrent le titre face au Real Madrid (2-0)", "en": "LaLiga FC Futures: Betis are champions. Goals from Jesús Heredia and Antonio García give them the title against Real Madrid (2-0)"}]','13091864','122128018065544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
