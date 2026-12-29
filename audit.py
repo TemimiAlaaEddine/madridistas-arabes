@@ -27,7 +27,8 @@ Vérifie chaque point :
    ni pour un score, des minutes, des remplacements, le calendrier, le classement ou les cartons ; une interview hors match (🎤) garde la source.
 3. Rumeur : un transfert non confirmé est présenté comme tel (intérêt, contacts), jamais comme conclu. Juge d'après ce que disait
    l'article à la date de publication : ce que le journal rapporte comme bouclé, attribué à ce journal, n'est pas un écart.
-4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune).
+4. Droit d'auteur : pas de reprise longue du texte d'origine ; citations courtes (moins de 25 mots chacune). Choix du propriétaire, jamais
+   à signaler : la longueur des articles traduits (« 🗞️ مقال مترجم », « 🗞️ مقالات مترجمة »), qui reprennent tous les arguments de l'auteur.
 5. Étiquette : « 🚨 عاجل » seulement pour une information solide qui fait bouger un dossier majeur du Real (avenir ou arrivée d'un joueur, entraîneur, saison, direction, tirage) : fait établi, ou offre, négociation ou accord révélé par un journaliste reconnu, nommé en ligne 1 ; jamais pour un intérêt, un simple contact, une rumeur ou une réaction ; « ✅ رسميًا » seulement pour une annonce du club ou d'une fédération.
 6. Règles des plateformes : pas d'appel à aimer, partager ou s'abonner ; pas de texte identique à une autre publication de l'échantillon.
 7. Personnes : rien de diffamatoire ni d'insultant (joueur, arbitre, journaliste, club), et une rumeur sur la vie privée
