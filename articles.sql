@@ -717,8 +717,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T04','sonnet',3,55758,2477);
 INSERT INTO "appels_claude" VALUES('2026-12-29T04','haiku',1,11878,418);
 INSERT INTO "appels_claude" VALUES('2026-12-29T05','sonnet',5,72686,9990);
 INSERT INTO "appels_claude" VALUES('2026-12-29T05','haiku',2,23628,1187);
-INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',2,22999,450);
-INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',1,11912,628);
+INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',4,64891,3090);
+INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',2,23776,1579);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -840,11 +840,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',6,12,42868,53151,2340,2.40314800000000022e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',7,14,56568,55511,2689,2.54618800000000033e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',4,8,6812,18575,276,0.0777572);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',2,4,15090,37089,11075,0.260623);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',4,16,34334,13068,2233,0.00407504);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',3,6,15748,62259,13366,3.84282800000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',5,20,43294,15968,3184,0.00522054);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21124,6 +21124,13 @@ INSERT INTO "articles" VALUES(2248,'2026-12-28T05:16:34','mercato','لقبا د�
 بحسبه، يأتي ضم الموهبة الإنجليزية امتدادًا لسياسة واضحة: ترك فلورنتينو بيريز وخوسيه أنخيل سانشيز منذ سنوات صفقات «الغلاكتيكوس»، واتجها إلى المواهب التي يمكن صقلها في فالديبيباس. ويأتي ذلك بينما أكد مورينيو أن الفريق الأول لن يشهد أي تحرك في يناير.
 
 ويرى مينغوال أن التجربة أكثر من ناجحة، خصوصًا بفضل فينيسيوس ورودريغو اللذين وسّعا خزائن النادي مع أنشيلوتي. أما إندريك وماستانتونو فوجدا صعوبة أكبر في تثبيت أقدامهما ونيل دقائق مؤثرة، دون أن يشك أحد داخل النادي في موهبتهما.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/ultimos-cuatro-menores-18-anos-firmo-real-madrid-antes-jj-gabriel-suman-2-champions-3-ligas-233-goles-181-asistencias_348658_102.html','Los últimos cuatro menores de 18 años que firmó el Real Madrid antes de JJ Gabriel suman 2 Champions, 3 Ligas, 233 goles y 181 asistencias','resume','["vinicius", "rodrygo", "endrick", "florentino", "mourinho"]','','','','ضم جي جي غابرييل امتداد لسياسة استقطاب نجوم الغد مبكرًا','[{"valeur": "233", "libelle": "هدفًا للاعبين الأربعة"}, {"valeur": "181", "libelle": "تمريرة حاسمة للاعبين الأربعة"}, {"valeur": "2", "libelle": "لقبان في دوري أبطال أوروبا"}]','{"fr": "Avant JJ Gabriel, quatre mineurs recrutés par le Real Madrid cumulent 233 buts", "en": "Before JJ Gabriel, Real Madrid''s last four under-18 signings combined for 233 goals", "resume_fr": "Diego Mengual rappelle que Vinícius, Rodrygo, Endrick et Mastantuono, recrutés mineurs, totalisent 2 Ligues des champions, 3 Liga, 233 buts et 181 passes décisives. Il voit dans l''arrivée attendue de JJ Gabriel la suite de cette politique de recrutement.", "resume_en": "Diego Mengual notes that Vinícius, Rodrygo, Endrick and Mastantuono, all signed as minors, total 2 Champions Leagues, 3 La Liga titles, 233 goals and 181 assists. He sees JJ Gabriel''s expected arrival as a continuation of that signing policy."}','https://defensacentral.com/uploads/s1/51/03/84/2/jj-gabriel-manchester-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2249,'2026-12-29T06:30:22','actus','روديغر يمنح الملكي الأولوية ولا يغلق باب العروض','عقد المدافع الألماني ينتهي الصيف المقبل، وهو ينتظر مكالمة من النادي. وفي الأثناء، قد يغريه مشروع يضمن له سنوات أكثر.','يريد أنطونيو روديغر البقاء عامًا إضافيًا في ريال مدريد إذا عرض عليه النادي التجديد، لكنه يراقب أيضًا ما قد يصله من عروض، بحسب «آس». وينتهي عقد المدافع، البالغ 33 عامًا، الصيف المقبل، وقد يلتفت إلى مشروع جذاب يضمن له عامين أو ثلاثة ليقترب به من ختام مسيرته، مع منحه الأولوية للملكي.
+
+وأنعشت علاقته الجيدة بمورينيو حماسه، رغم قلة دقائقه، إذ تقبّل دور قلب الدفاع الثالث دون أي تذمر، وصار قدوة للشباب في غرفة الملابس.
+
+واستعاد الألماني جاهزيته بعد علاج بالحقن في ركبته بلندن أواخر يناير الماضي، أنهى الألم والتورم المتكررين، وعادت سرعته القصوى إلى ما بين 33 و34 كيلومترًا في الساعة.
+
+ويصب في مصلحته أن أسينسيو خارج حسابات المشروع، وأن وضع ميليتاو هش، ودون روديغر سيضطر النادي إلى دخول سوق الانتقالات. وسيُحسم ملفه في نهاية الموسم، دون استعجال وفي ظل تفاهم جيد بين الطرفين.','Marco Ruiz','ماركو رويث','AS','es','https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','Rüdiger quiere más años, pero escucha ofertas de fuera','info','["rudiger", "mourinho", "asencio", "militao"]','','','','روديغر يريد عامًا إضافيًا مع ريال مدريد لكنه لا يتجاهل العروض الخارجية','[]','{"fr": "Rüdiger donne la priorité au Real Madrid mais reste à l''écoute d''autres offres", "en": "Rüdiger puts Real Madrid first but is still listening to other offers", "resume_fr": "Selon AS, Antonio Rüdiger, en fin de contrat l''été prochain, souhaite rester une année de plus au Real Madrid si le club le lui propose, sans écarter des offres de deux ou trois ans ailleurs. Son dossier sera traité en fin de saison.", "resume_en": "According to AS, Antonio Rüdiger, whose contract ends next summer, wants to stay one more year at Real Madrid if the club offers it, without ruling out two- or three-year offers elsewhere. His case will be handled at the end of the season."}','https://img.asmedia.epimg.net/resizer/v2/U4K3F7ADYBCVXNEOK7G4YA4GPQ.jpg?auth=8d2f0a3c44acc0bbbe44def4dcd5f7866a4b4d2025ec611b792a943f3fd2ea5f&width=1472&height=828&focal=3724%2C2272','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24868,6 +24875,7 @@ INSERT INTO "decisions" VALUES(3520,'2026-12-29T05:20:55','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3521,'2026-12-29T06:00:55','WEEK_MODE','https://defensacentral.com/actualidad/thiago-pitarch-puede-multiplicar-por-25-sus-minutos-con-mourinho-en-madrid-tiene-hasta-1890-por-delante-en-racing_348706_102.html','Defensa Central','Thiago Pitarch puede multiplicar por 25 sus minutos con Mourinho en el Madrid: tiene hasta 1.890 por delante en el Racing','opinion',1,1,1,0,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'cession de pitarch','01011',0,0,NULL);
 INSERT INTO "decisions" VALUES(3522,'2026-12-29T06:00:55','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-mejora-91-su-aportacion-goleadora-con-mourinho-bellingham-161_348705_102.html','Defensa Central','Arda Güler mejora un 91% su aportación goleadora con Mourinho y Bellingham un 161%','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de bellingham','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3523,'2026-12-29T06:00:55','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-anota-92-puntos-mas-por-partido-dubai-en-euroliga-pero-suma-tres-victorias-menos_348704_102.html','Defensa Central','El Madrid anota 9,2 puntos más por partido que el Dubai en Euroliga, pero suma tres victorias menos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3524,'2026-12-29T06:30:52','WEEK_MODE','https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','AS','Rüdiger quiere más años, pero escucha ofertas de fuera','info',2,2,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27230,6 +27238,8 @@ INSERT INTO "liens_x" VALUES('13063827','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13067045','https://x.com/ElMadridistAlaa/status/2137766142844522983','2026-12-29T04:22:21.264Z');
 INSERT INTO "liens_x" VALUES('13067751','https://x.com/ElMadridistAlaa/status/2137776883169435931','2026-12-29T05:05:01.907Z');
 INSERT INTO "liens_x" VALUES('13068474','https://x.com/ElMadridistAlaa/status/2137788206678757745','2026-12-29T05:50:01.615Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3353b8f01cea63a0dcb3e8','https://twitter.com/ElMadridistAlaa/status/2137798606509752593','2026-12-29T06:31:21');
+INSERT INTO "liens_x" VALUES('13069269','https://x.com/ElMadridistAlaa/status/2137798289932312804','2026-12-29T06:30:05.847Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28723,6 +28733,7 @@ INSERT INTO "page_facebook" VALUES(2244,'2026-12-28T23:01:52','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2245,'2026-12-29T04:22:23','1443899325477551_122127776547544862');
 INSERT INTO "page_facebook" VALUES(2246,'2026-12-29T05:02:00','1443899325477551_122127782025544862');
 INSERT INTO "page_facebook" VALUES(2248,'2026-12-29T05:02:09','1443899325477551_122127782175544862');
+INSERT INTO "page_facebook" VALUES(2249,'2026-12-29T06:31:25','1443899325477551_122127793497544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65254,6 +65265,16 @@ INSERT INTO "posts" VALUES(2248,'🗞️ مقال مترجم | دييغو مين
 النصيب الأكبر من الفضل يعود إلى البرازيليين فينيسيوس ورودريغو، اللذين أضافا ألقابًا إلى سجل النادي تحت قيادة أنشيلوتي.
 
 أما إندريك وماستانتونو فكان تثبيت أقدامهما ونيل دقائق ذات قيمة أصعب عليهما، رغم أن أحدًا في فالديبيباس لا يشك في موهبتهما.',NULL,'file','2026-12-29T05:01:49','13069269','2026-12-29T06:26:02');
+INSERT INTO "posts" VALUES(2249,'🔄 ميركاتو | آس | روديغر يريد البقاء لكنه يستمع إلى العروض
+
+عقده ينتهي الصيف المقبل، وينتظر مكالمة من ريال مدريد للتجديد عامًا إضافيًا.
+⚪ اهتمام
+
+الأولوية للملكي، لكن المدافع الألماني قد يلتفت إلى مشروع جذاب يضمن له عامين أو ثلاثة. وعلاقته الجيدة بمورينيو أنعشت حماسه رغم قلة دقائقه.
+
+ويصب في مصلحته أن أسينسيو خارج الحسابات ووضع ميليتاو هش. وسيُحسم الملف في نهاية الموسم دون استعجال.
+
+#روديغر #ريال_مدريد',NULL,'immédiat','2026-12-29T06:31:11','buffer:6b3353b8f01cea63a0dcb3e8','2026-12-29T06:31:21');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T06:40:55',0.23,1797319200,0.48,1797688800,0.0358307);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:01:29',0.23,1797319200,0.48,1797688800,0.0326347);
@@ -67257,6 +67278,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T05:45:45',0.02,1798533600,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:00:54',0.03,1798533600,0.32,1798898400,0.015276);
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:00:55',0.03,1798533600,0.32,1798898400,0.0170648);
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:25:58',0.05,1798533600,0.32,1798898400,0.00098904);
+INSERT INTO "quota_claude" VALUES('2026-12-29T06:30:52',0.05,1798533600,0.32,1798898400,0.014304);
+INSERT INTO "quota_claude" VALUES('2026-12-29T06:31:11',0.05,1798533600,0.32,1798898400,1.23659800000000014e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-29T06:31:19',0.06,1798533600,0.32,1798898400,0.0011455);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67319,6 +67343,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/la-presio
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/el-guino-definitivo-de-thiago-pitarch-al-racing-f202612-n/','2026-12-28T21:40:48',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','2026-12-28T23:45:45',1);
 INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','2026-12-29T04:20:48',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','2026-12-29T06:30:53',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -73187,4 +73212,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/endric
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thiago-pitarch-puede-multiplicar-por-25-sus-minutos-con-mourinho-en-madrid-tiene-hasta-1890-por-delante-en-racing_348706_102.html','Thiago Pitarch puede multiplicar por 25 sus minutos con Mourinho en el Madrid: tiene hasta 1.890 por delante en el Racing','2026-12-29T06:00:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-mejora-91-su-aportacion-goleadora-con-mourinho-bellingham-161_348705_102.html','Arda Güler mejora un 91% su aportación goleadora con Mourinho y Bellingham un 161%','2026-12-29T06:00:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-anota-92-puntos-mas-por-partido-dubai-en-euroliga-pero-suma-tres-victorias-menos_348704_102.html','El Madrid anota 9,2 puntos más por partido que el Dubai en Euroliga, pero suma tres victorias menos','2026-12-29T06:00:55');
+INSERT INTO "vus" VALUES('https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','Rüdiger quiere más años, pero escucha ofertas de fuera','2026-12-29T06:31:11');
 COMMIT;
