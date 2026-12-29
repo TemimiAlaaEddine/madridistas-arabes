@@ -725,6 +725,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
+INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',2,44494,925);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -846,10 +847,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',21,42,248368,98947,6341,4.84118800000000071e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',22,44,262068,102589,6658,5.03230800000000089e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',7,14,10876,33767,417,0.1403536);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',12,24,145636,170282,44565,1.1413896);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',13,26,160068,182998,45173,1.19978079999999986e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',12,48,104627,37855,7808,0.01252607);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24978,6 +24979,9 @@ INSERT INTO "decisions" VALUES(3541,'2026-12-29T09:45:56','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3542,'2026-12-29T09:50:49','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: Thiago','info',2,1,2,2,1,1,'PUBLISH','site du club','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3543,'2026-12-29T09:55:45','WEEK_MODE','https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','TEAMtalk','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','info',1,1,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (intérêt)','garde',3,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3544,'2026-12-29T09:55:45','WEEK_MODE','https://www.footmercato.net/a3925529670842486464-real-madrid-thiago-pitarch-est-prete-au-racing-santander','Foot Mercato','Real Madrid : Thiago Pitarch est prêté au Racing Santander',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3545,'2026-12-29T10:00:55','WEEK_MODE','https://www.relevo.com/futbol/mercado-fichajes/vinicius-madrid-arsenal-interes.html','Relevo','Vinicius Júnior vuelve a escuchar los cantos de sirena de los ‘gunners’','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : تكرار: إعادة لإشاعة أرسنال وفينيسيوس، وسبق نشر رفض أرسنال فتح الملف في يناير (doublon de « DÉJÀ PUBLIÉ », sans fait nouv','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3546,'2026-12-29T10:00:55','WEEK_MODE','https://as.com/futbol/oficial-thiago-pitarch-cedido-al-racing-f202612-n/','AS','Oficial: Thiago Pitarch, cedido al Racing',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3547,'2026-12-29T10:00:55','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261229/real-madrid-hace-oficial-cesion-thiago-pitarch-racing-santander-final-temporada/1003744509841_0.html','El Español','El Real Madrid hace oficial la cesión de Thiago Pitarch al Racing de Santander hasta final de temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67583,6 +67587,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T09:55:45',0.03,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:02',0.03,1798551600,0.33,1798898400,0.0725712);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:04',0.03,1798551600,0.33,1798898400,0.0150358);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:11',0.03,1798551600,0.33,1798898400,0.00126218);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:00:55',0.03,1798551600,0.33,1798898400,0.019112);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:01:02',0.04,1798551600,0.33,1798898400,0.0583912);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73535,4 +73541,7 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7825360196138361600-udine
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Comunicado Oficial: Thiago','2026-12-29T09:51:00');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3925529670842486464-real-madrid-thiago-pitarch-est-prete-au-racing-santander','Real Madrid : Thiago Pitarch est prêté au Racing Santander','2026-12-29T09:55:45');
 INSERT INTO "vus" VALUES('https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','2026-12-29T09:56:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/oficial-thiago-pitarch-cedido-al-racing-f202612-n/','Oficial: Thiago Pitarch, cedido al Racing','2026-12-29T10:00:55');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261229/real-madrid-hace-oficial-cesion-thiago-pitarch-racing-santander-final-temporada/1003744509841_0.html','El Real Madrid hace oficial la cesión de Thiago Pitarch al Racing de Santander hasta final de temporada','2026-12-29T10:00:55');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/mercado-fichajes/vinicius-madrid-arsenal-interes.html','Vinicius Júnior vuelve a escuchar los cantos de sirena de los ‘gunners’','2026-12-29T10:01:02');
 COMMIT;
