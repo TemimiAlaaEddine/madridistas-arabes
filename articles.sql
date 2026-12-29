@@ -723,8 +723,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',12,210753,7371);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',3,35622,1445);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -846,11 +846,12 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',20,40,234668,95462,5712,4.62514800000000059e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',21,42,248368,98947,6341,4.84118800000000071e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',7,14,10876,33767,417,0.1403536);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',11,22,131204,158401,42205,1.06881839999999983e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',11,44,95709,34997,6606,0.01126389);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',12,24,145636,170282,44565,1.1413896);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',12,48,104627,37855,7808,0.01252607);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21207,6 +21208,11 @@ INSERT INTO "articles" VALUES(2260,'2026-12-29T09:33:38','club','البرناب�
 INSERT INTO "articles" VALUES(2261,'2026-12-29T09:40:00','actus','رسميًا.. تياغو بيتارش معار إلى راسينغ سانتاندير','لاعب ريال مدريد يقضي ما تبقى من الموسم بقميص راسينغ، والاتفاق بين الناديين يمتد حتى 30 يونيو 2027.','أعلن ريال مدريد رسميًا اتفاقه مع ريال راسينغ كلوب دي سانتاندير على إعارة لاعبه تياغو بيتارش، بحسب بيان نشره النادي الملكي.
 
 وتستمر الإعارة حتى نهاية الموسم الحالي، أي إلى 30 يونيو 2027، يدافع خلالها بيتارش عن ألوان النادي القادم من سانتاندير.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Comunicado Oficial: Thiago','info','["pitarch"]','','','','ريال مدريد يعير تياغو بيتارش إلى راسينغ سانتاندير حتى نهاية الموسم','[]','{"fr": "Officiel : le Real Madrid prête Thiago Pitarch au Racing Santander", "en": "Official: Real Madrid loan Thiago Pitarch to Racing Santander", "resume_fr": "Le Real Madrid a annoncé un accord avec le Racing Santander pour le prêt de Thiago Pitarch. Le joueur y évoluera jusqu''à la fin de la saison, le 30 juin 2027.", "resume_en": "Real Madrid have announced an agreement with Racing Santander to loan them Thiago Pitarch. The player will stay there until the end of the season, on 30 June 2027."}','https://assets.realmadrid.com/is/image/realmadrid/FOTO_ESCUDO_COMUNICADO_OFICIAL?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(2262,'2026-12-29T08:50:00','actus','رومانو: ريال مدريد يتحكم بمصير رامون لكن القرار للاعب','مدافع كومو الذي خرج من أكاديمية الملكي بدأ يجذب أندية إنجليزية، وبند إعادة الشراء وحده قد لا يكفي لعودته.','يملك ريال مدريد التحكم في مستقبل خاكوبو رامون، مدافع كومو، لكن استعادته تحتاج إلى موافقة اللاعب، كما كشف الصحفي فابريزيو رومانو. وأضاف أن أندية من الدوري الإنجليزي الممتاز بدأت التواصل مع مقربين من رامون، وأن اسمه كان على قائمتي تشيلسي وأرسنال في صيف 2026.
+
+ولا ينتظر رومانو أي تحرك في يناير، لكنه يتوقع ألا يبقى المدافع ولا زميله نيكو باز في كومو موسم 2027-2028، ويرى أن أمام كل منهما فرصة كبيرة للّعب في ريال مدريد أو في إنجلترا.
+
+وكان رامون، البالغ 21 عامًا، قد انتقل من الملكي إلى كومو في يوليو 2025 مقابل 2.5 مليون يورو فقط، مع احتفاظ مدريد ببند لإعادة شرائه ونسبة من إعادة بيعه. وبحسب موقع «تيم توك» البريطاني، تجاوزت قيمته هذا الموسم 50 مليون يورو، وينافس مانشستر يونايتد أرسنال وتشيلسي على ضمه.','','','TEAMtalk',NULL,'https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','info','[]','','','','ريال مدريد يتحكم في مستقبل خاكوبو رامون لكنه يحتاج إلى موافقة اللاعب','[{"valeur": "2.5 م€", "libelle": "قيمة انتقال رامون إلى كومو"}, {"valeur": "+50 م€", "libelle": "قيمة رامون هذا الموسم"}]','{"fr": "Romano : le Real Madrid contrôle l''avenir de Jacobo Ramon, mais le joueur devra dire oui", "en": "Romano: Real Madrid control Jacobo Ramon''s future, but the player must agree", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid dispose d''une clause de rachat pour Jacobo Ramon, défenseur de Côme, mais aura besoin de son accord. Des clubs de Premier League commencent à approcher son entourage. Rien n''est attendu en janvier ; un départ de Côme est envisagé pour l''été.", "resume_en": "According to Fabrizio Romano, Real Madrid hold a buy-back clause for Como defender Jacobo Ramon but would need his approval. Premier League clubs are starting to contact people close to him. Nothing is expected in January; a summer move from Como is anticipated."}','https://images.teamtalk.com/content/uploads/2026/12/29084356/jacobo-ramon-fabrizio-romano-man-utd.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24970,6 +24976,8 @@ INSERT INTO "decisions" VALUES(3539,'2026-12-29T09:20:50','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3540,'2026-12-29T09:35:45','WEEK_MODE','https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Voetbal International','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3541,'2026-12-29T09:45:56','WEEK_MODE','https://www.footmercato.net/a7825360196138361600-udinese-david-alaba-lourdement-recadre-par-son-coach','Foot Mercato','Udinese : David Alaba lourdement recadré par son coach',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3542,'2026-12-29T09:50:49','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: Thiago','info',2,1,2,2,1,1,'PUBLISH','site du club','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3543,'2026-12-29T09:55:45','WEEK_MODE','https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','TEAMtalk','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','info',1,1,1,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (intérêt)','garde',3,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3544,'2026-12-29T09:55:45','WEEK_MODE','https://www.footmercato.net/a3925529670842486464-real-madrid-thiago-pitarch-est-prete-au-racing-santander','Foot Mercato','Real Madrid : Thiago Pitarch est prêté au Racing Santander',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27345,6 +27353,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3376e828d8733306f92e6f','https://twitter.
 INSERT INTO "liens_x" VALUES('13073237','https://x.com/ElMadridistAlaa/status/2137843592987361402','2026-12-29T09:30:06.899Z');
 INSERT INTO "liens_x" VALUES('buffer:6b337f097ea0379e2230135b','https://twitter.com/ElMadridistAlaa/status/2137845119705375181','2026-12-29T09:36:11');
 INSERT INTO "liens_x" VALUES('buffer:6b338286540cfa944399a065','https://twitter.com/ElMadridistAlaa/status/2137848864665178586','2026-12-29T09:51:04');
+INSERT INTO "liens_x" VALUES('buffer:6b3383bc5a6ad1030a3b81e8','https://twitter.com/ElMadridistAlaa/status/2137850164530348538','2026-12-29T09:56:14');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28849,6 +28858,7 @@ INSERT INTO "page_facebook" VALUES(2258,'2026-12-29T08:05:54','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2259,'2026-12-29T09:01:33','1443899325477551_122127837489544862');
 INSERT INTO "page_facebook" VALUES(2260,'2026-12-29T09:36:16','1443899325477551_122127852249544862');
 INSERT INTO "page_facebook" VALUES(2261,'2026-12-29T09:51:07','1443899325477551_122127855579544862');
+INSERT INTO "page_facebook" VALUES(2262,'2026-12-29T09:56:18','1443899325477551_122127856437544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65543,6 +65553,16 @@ INSERT INTO "posts" VALUES(2261,'✅ رسميًا | ريال مدريد | تيا
 ويبقى بيتارش معارًا إلى النادي القادم من سانتاندير حتى 30 يونيو 2027.
 
 #تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-29T09:50:59','buffer:6b338286540cfa944399a065','2026-12-29T09:51:04');
+INSERT INTO "posts" VALUES(2262,'🔄 ميركاتو | فابريزيو رومانو | استعادة خاكوبو رامون تحتاج إلى موافقته
+⚪ اهتمام
+
+ريال مدريد يتحكم في الموقف ببند إعادة الشراء، لكن أندية إنجليزية بدأت التواصل مع مقربين من مدافع كومو.
+
+لا ينتظر رومانو أي تحرك في يناير، لكنه يتوقع ألا يبقى رامون في كومو موسم 2027-2028، مع فرصة كبيرة للّعب في ريال مدريد أو في الدوري الإنجليزي.
+
+ويذكر موقع «تيم توك» البريطاني أن مانشستر يونايتد ينافس أرسنال وتشيلسي على المدافع البالغ 21 عامًا، الذي تجاوزت قيمته 50 مليون يورو.
+
+#خاكوبو_رامون #ريال_مدريد',NULL,'immédiat','2026-12-29T09:56:02','buffer:6b3383bc5a6ad1030a3b81e8','2026-12-29T09:56:14');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:05:38',0.08,1797337200,0.48,1797688800,0.0348487);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:15:49',0.09,1797337200,0.48,1797688800,0.0350267);
@@ -67559,6 +67579,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T09:36:06',0.03,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:45:56',0.03,1798551600,0.33,1798898400,0.014942);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:50:49',0.03,1798551600,0.33,1798898400,0.018642);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:50:59',0.03,1798551600,0.33,1798898400,5.7919200000000004e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:55:45',0.03,1798551600,0.33,1798898400,2.16039999999999982e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:02',0.03,1798551600,0.33,1798898400,0.0725712);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:04',0.03,1798551600,0.33,1798898400,0.0150358);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:56:11',0.03,1798551600,0.33,1798898400,0.00126218);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73509,4 +73533,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-podr
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','2026-12-29T09:36:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7825360196138361600-udinese-david-alaba-lourdement-recadre-par-son-coach','Udinese : David Alaba lourdement recadré par son coach','2026-12-29T09:45:56');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Comunicado Oficial: Thiago','2026-12-29T09:51:00');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3925529670842486464-real-madrid-thiago-pitarch-est-prete-au-racing-santander','Real Madrid : Thiago Pitarch est prêté au Racing Santander','2026-12-29T09:55:45');
+INSERT INTO "vus" VALUES('https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','2026-12-29T09:56:02');
 COMMIT;
