@@ -730,6 +730,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',1,17729,41);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -851,7 +852,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',40,80,508668,169608,11481,8.4426879999999993e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',41,82,522368,173635,11522,0.8621608);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',23,46,304388,311290,73774,2.01343079999999918e+00);
@@ -25078,6 +25079,7 @@ INSERT INTO "decisions" VALUES(3568,'2026-12-29T12:05:46','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3569,'2026-12-29T12:10:45','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','HLN','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3570,'2026-12-29T12:20:53','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kevin-de-bruyne-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','HLN','Kevin De Bruyne-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer zien spelen: “En ik wil hem spreken ook”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3571,'2026-12-29T12:30:52','WEEK_MODE','https://www.marca.com/futbol/2026/12/29/real-madrid-betis-final-laliga-fc-futures-decima-triplete.html','Marca','Real Madrid-Betis, la final de LaLiga FC Futures: la décima o triplete','info',0,1,1,2,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3572,'2026-12-29T13:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-anota-casi-cuatro-triples-mas-por-partido-dubai-tiene-mejor-porcentaje-acierto_348742_102.html','Defensa Central','El Madrid anota casi cuatro triples más por partido que Dubai y tiene mejor porcentaje de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65839,7 +65841,6 @@ INSERT INTO "posts" VALUES(2272,'📰 خبر | ماركا | ناشئو ريال 
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T12:31:08','regroupé','2026-12-29T12:31:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T12:45:44',0.0,1797356400,0.49,1797688800,3.77847000000000043e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:01:10',0.01,1797356400,0.49,1797688800,0.0369807);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:01:04',0.01,1797356400,0.49,1797688800,0.0448667);
@@ -67882,6 +67883,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T12:20:53',0.08,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:30:52',0.08,1798551600,0.33,1798898400,0.020536);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:31:08',0.08,1798551600,0.33,1798898400,0.0773532);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:31:10',0.08,1798551600,0.33,1798898400,0.0147198);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:00:54',0.09,1798551600,0.33,1798898400,0.017892);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73864,4 +73866,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”','2026-12-29T12:10:45');
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kevin-de-bruyne-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','Kevin De Bruyne-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer zien spelen: “En ik wil hem spreken ook”','2026-12-29T12:20:53');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/29/real-madrid-betis-final-laliga-fc-futures-decima-triplete.html','Real Madrid-Betis, la final de LaLiga FC Futures: la décima o triplete','2026-12-29T12:31:08');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-anota-casi-cuatro-triples-mas-por-partido-dubai-tiene-mejor-porcentaje-acierto_348742_102.html','El Madrid anota casi cuatro triples más por partido que Dubai y tiene mejor porcentaje de acierto','2026-12-29T13:00:54');
 COMMIT;
