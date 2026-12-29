@@ -749,7 +749,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
-INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',11,214120,13982);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',12,234202,14007);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -872,7 +872,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',82,164,1084068,394859,23164,1.9198108000000007e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',83,166,1097768,401239,23189,1.94695480000000076e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',8,32,75641,30533,5534,1.85100100000000017e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,729112,151403,4.4973284);
@@ -25346,6 +25346,7 @@ INSERT INTO "decisions" VALUES(3620,'2026-12-29T23:05:44','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3621,'2026-12-29T23:10:47','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','Defensa Central','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3622,'2026-12-29T23:20:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Cadena SER','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3623,'2026-12-29T23:25:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','Cadena SER','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3624,'2026-12-29T23:40:49','WEEK_MODE','https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Defensa Central','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66645,9 +66646,6 @@ INSERT INTO "posts" VALUES(2305,'🏟️ برنابيو | كادينا سير | 
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T23:26:04','regroupé','2026-12-29T23:26:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:30:53',0.02,1797392400,0.52,1797688800,2.16179000000000023e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:41',0.02,1797392400,0.52,1797688800,0.0459667);
-INSERT INTO "quota_claude" VALUES('2026-12-15T23:40:45',0.02,1797392400,0.52,1797688800,0.0981258);
 INSERT INTO "quota_claude" VALUES('2026-12-16T02:20:42',0.04,1797392400,0.53,1797688800,0.0533998);
 INSERT INTO "quota_claude" VALUES('2026-12-16T04:40:37',0.0,1797414000,0.53,1797688800,0.0493778);
 INSERT INTO "quota_claude" VALUES('2026-12-16T05:00:55',0.0,1797414000,0.53,1797688800,0.0315119);
@@ -68735,6 +68733,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:20:46',0.11,1798588200,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:21:00',0.12,1798588200,0.35,1798898400,8.24572000000000082e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:25:48',0.12,1798588200,0.35,1798898400,0.028952);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:26:04',0.12,1798588200,0.35,1798898400,0.0863532);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:40:49',0.12,1798588200,0.35,1798898400,0.027144);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74772,4 +74771,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRoma
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena','2026-12-29T23:10:47');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','2026-12-29T23:21:00');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','2026-12-29T23:26:04');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20','2026-12-29T23:40:49');
 COMMIT;
