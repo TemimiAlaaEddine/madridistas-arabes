@@ -749,7 +749,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
-INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',5,83379,7888);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',7,115240,9024);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -872,9 +872,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',79,158,1042968,376125,22738,1.83649280000000048e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',80,160,1056668,382300,22778,1.86296680000000058e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',7,28,67185,27009,4438,0.1591905);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',8,32,75641,30533,5534,1.85100100000000017e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',48,96,637640,699063,146831,4.328518);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
@@ -25331,6 +25331,7 @@ INSERT INTO "decisions" VALUES(3617,'2026-12-29T21:35:39','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3618,'2026-12-29T22:20:47','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Marca','Raphinha obliga a Mbappé a una remontada de época','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3619,'2026-12-29T22:35:41','WEEK_MODE','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','AS','Trent fue la llave de Thiago','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3620,'2026-12-29T23:05:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69893','Fabrizio Romano','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Cou','info',2,1,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · José Félix Díaz (accord)','garde',8,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3621,'2026-12-29T23:10:47','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','Defensa Central','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27754,6 +27755,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b343bb6ee76f8b08e308101','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b343bc7816c717eb75a7a06','https://twitter.com/ElMadridistAlaa/status/2138047777691050190','2026-12-29T23:01:28');
 INSERT INTO "liens_x" VALUES('13091864','https://x.com/ElMadridistAlaa/status/2138047844812734781','2026-12-29T23:01:44.240Z');
 INSERT INTO "liens_x" VALUES('buffer:6b343cdc131484acae378486','https://twitter.com/ElMadridistAlaa/status/2138048942327624002','2026-12-29T23:06:06');
+INSERT INTO "liens_x" VALUES('13091974','https://x.com/ElMadridistAlaa/status/2138050196093403205','2026-12-29T23:11:04.793Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -68695,6 +68697,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:37',0.07,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:05:44',0.07,1798588200,0.35,1798898400,0.0351);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:05:57',0.07,1798588200,0.35,1798898400,0.0760792);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:06:03',0.08,1798588200,0.35,1798898400,0.00100596);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:47',0.08,1798588200,0.35,1798898400,0.026474);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:10:58',0.08,1798588200,0.35,1798898400,2.59096000000000048e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68904,7 +68908,7 @@ INSERT INTO "unes" VALUES('2026-12-28','marca','[{"es": "El Madrid arrasa y el P
 INSERT INTO "unes" VALUES('2026-12-28','as','[{"es": "PAÑOLADA BLANCA. El Madrid arrolla al Barça y se pone por delante en el balance histórico del Clásico: 175-174", "ar": "مناديل الاحتجاج بيضاء: ريال مدريد يكتسح برشلونة ويتقدم في السجل التاريخي للكلاسيكو: 175-174", "fr": "Bronca en blanc : le Real Madrid écrase le Barça et passe devant au bilan historique du Clásico : 175-174", "en": "White hanky protest: Real Madrid crush Barça and move ahead in the all-time Clásico record: 175-174"}, {"es": "EN MANOS DE MOURINHO. Pitarch y el club aprueban una cesión, pero falta el OK del técnico", "ar": "القرار بيد مورينيو: تياغو بيتارش والنادي يوافقان على الإعارة، لكن تنقص موافقة المدرب", "fr": "Entre les mains de Mourinho : Pitarch et le club approuvent un prêt, mais il manque le feu vert de l''entraîneur", "en": "In Mourinho''s hands: Pitarch and the club approve a loan, but the coach''s OK is still needed"}]','buffer:6b319af4463a1e36789ab18d','122127364077544862');
 INSERT INTO "unes" VALUES('2026-12-29','marca','[{"es": "DUBÁI JUNTA A CRISTIANO RONALDO Y MBAPPÉ: LA FOTO DEL MILLÓN DE GOLES", "ar": "دبي تجمع كريستيانو رونالدو ومبابي: صورة المليون هدف", "fr": "Dubaï réunit Cristiano Ronaldo et Mbappé : la photo au million de buts", "en": "Dubai brings Cristiano Ronaldo and Mbappé together: the million-goal photo"}, {"es": "Da vía libre a Thiago Pitarch para que se vaya cedido al Racing", "ar": "ريال مدريد يمنح تياغو بيتارش الضوء الأخضر للرحيل إلى راسينغ على سبيل الإعارة", "fr": "Le Real Madrid donne son feu vert à un départ de Thiago Pitarch en prêt au Racing", "en": "Real Madrid give Thiago Pitarch the green light to join Racing on loan"}]','13063827','122127734493544862');
 INSERT INTO "unes" VALUES('2026-12-29','as','[{"es": "''Pronto será Balón de Oro''. Cristiano y Mbappé intercambian piropos en la gala de los Globe Soccer Awards", "ar": "كريستيانو رونالدو عن مبابي: «سيفوز قريباً بالكرة الذهبية». رونالدو ومبابي يتبادلان الإشادة في حفل جوائز غلوب سوكر", "fr": "Cristiano Ronaldo à propos de Mbappé : « Il sera bientôt Ballon d''Or ». Cristiano et Mbappé échangent des compliments au gala des Globe Soccer Awards", "en": "Cristiano Ronaldo on Mbappé: ''He will soon be a Ballon d''Or winner''. Cristiano and Mbappé trade compliments at the Globe Soccer Awards gala"}, {"es": "Thiago Pitarch, cedido al Racing hasta final de temporada", "ar": "إعارة تياغو بيتارش إلى راسينغ حتى نهاية الموسم", "fr": "Thiago Pitarch prêté au Racing jusqu''à la fin de la saison", "en": "Thiago Pitarch loaned to Racing until the end of the season"}, {"es": "LaLiga FC Futures: Juventus-Real Madrid y PSG-Betis, semifinales en Las Palmas", "ar": "لاليغا إف سي فيوتشرز: يوفنتوس ضد ريال مدريد وباريس سان جيرمان ضد ريال بيتيس في نصف النهائي بلاس بالماس", "fr": "LaLiga FC Futures : Juventus-Real Madrid et PSG-Betis, les demi-finales à Las Palmas", "en": "LaLiga FC Futures: Juventus vs Real Madrid and PSG vs Betis, the semi-finals in Las Palmas"}]','13063833','122127734595544862');
-INSERT INTO "unes" VALUES('2026-12-30','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-30','marca','[{"es": "Más difícil todavía: Mbappé ve peligrar su noveno Pichichi consecutivo", "ar": "أصعب من ذي قبل: مبابي يرى لقب البيتشيتشي التاسع على التوالي مهددًا", "fr": "Encore plus difficile : Mbappé voit son neuvième Pichichi consécutif menacé", "en": "Even harder now: Mbappé sees his ninth consecutive Pichichi under threat"}, {"es": "Thiago Pitarch ya viste los colores del Racing", "ar": "تياغو بيتارش يرتدي بالفعل ألوان راسينغ", "fr": "Thiago Pitarch porte déjà les couleurs du Racing", "en": "Thiago Pitarch is already wearing Racing''s colours"}]','13091974','122128018929544862');
 INSERT INTO "unes" VALUES('2026-12-30','as','[{"es": "BELLINGHAM 2032. Club y jugador ya han firmado el nuevo acuerdo, que se anunciará a inicios de enero", "ar": "بيلينغهام 2032. النادي واللاعب وقّعا بالفعل الاتفاق الجديد الذي سيُعلن عنه مطلع يناير", "fr": "Bellingham 2032. Le club et le joueur ont déjà signé le nouvel accord, qui sera annoncé début janvier", "en": "Bellingham 2032. Club and player have already signed the new deal, which will be announced in early January"}, {"es": "LLOPIS: “NO HAY OTRO COMO COURTOIS”", "ar": "يوبيس: «لا يوجد حارس آخر مثل كورتوا»", "fr": "Llopis : « Il n''y en a pas d''autre comme Courtois »", "en": "Llopis: \"There is no one else like Courtois\""}, {"es": "LALIGA FC FUTURES: EL BETIS ES CAMPEÓN. Los goles de Jesús Heredia y Antonio García le dan el título ante el Madrid (2-0)", "ar": "لاليغا إف سي فيوتشرز: بيتيس بطلاً. هدفا خيسوس هيريديا وأنطونيو غارسيا يمنحانه اللقب على حساب ريال مدريد (2-0)", "fr": "LaLiga FC Futures : le Betis est champion. Les buts de Jesús Heredia et Antonio García lui offrent le titre face au Real Madrid (2-0)", "en": "LaLiga FC Futures: Betis are champions. Goals from Jesús Heredia and Antonio García give them the title against Real Madrid (2-0)"}]','13091864','122128018065544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
@@ -74729,4 +74733,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/konate-apunt
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Raphinha obliga a Mbappé a una remontada de época','2026-12-29T22:21:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','2026-12-29T22:35:42');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','2026-12-29T23:05:57');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-vuelve-pegar-en-euroliga-dubai-gana-paliza-en-movistar-arena_348770_102.html','El Madrid se la vuelve a pegar en Euroliga: Dubai gana de paliza en el Movistar Arena','2026-12-29T23:10:47');
 COMMIT;
