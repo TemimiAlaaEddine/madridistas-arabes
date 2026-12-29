@@ -730,7 +730,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
-INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',4,79841,2111);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',6,125066,5128);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -852,10 +852,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',43,86,549768,181724,11971,0.9017548);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',44,88,563468,185843,12330,0.9231948);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',24,48,318820,323475,75395,2.07982799999999912e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',25,50,333252,336445,78053,2.15973519999999918e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',15,60,131582,46649,9570,0.01543662);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21290,6 +21290,13 @@ INSERT INTO "articles" VALUES(2273,'2026-12-29T13:03:24','actus','أسينسيو
 وذكّرهم المدافع بأنهم يدافعون عن «أكبر شعار في العالم»، وطالبهم بالاستمتاع والتعلم وعدم الاستسلام، قبل أن يختم: «اكتسحوا كل من يقف أمامكم، وإلى الأمام دائمًا».
 
 وبلغ صغار الملكي النهائي بعدما قلبوا تأخرهم أمام يوفنتوس في نصف النهائي.','','','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/29/charla-motivadora-asencio-infantiles-futures-reventar-ponga-delante.html','La charla motivadora de Asencio a los infantiles de la Futures: "A reventar al que se ponga por delante"','info','["asencio"]','','','','أسينسيو يشحن ناشئي ريال مدريد: أنتم محظوظون وتدافعون عن أكبر شعار في العالم','[]','{"fr": "Asencio aux jeunes du Real Madrid : écrasez tous ceux qui se dressent devant vous", "en": "Asencio to Real Madrid''s youngsters: crush whoever stands in your way", "resume_fr": "Raúl Asencio suit les matchs des jeunes du Real Madrid au tournoi Futures, aux Canaries, sa terre natale. Le défenseur leur a adressé un discours de motivation, leur rappelant qu''ils défendent le plus grand écusson du monde. Les jeunes ont atteint la finale après avoir renversé la Juventus.", "resume_en": "Raúl Asencio has been following Real Madrid''s youngsters at the Futures tournament in his native Canary Islands. The defender gave them a motivational talk, reminding them they defend the biggest badge in the world. The youngsters reached the final after a comeback against Juventus."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/29/iCSoI1hCwwbLPmsyD.jpeg','[]');
+INSERT INTO "articles" VALUES(2274,'2026-12-29T13:09:14','actus','غوندوغان يعيد فتح ملف لمسة يد كوكوريا في يورو 2024','لاعب الوسط الألماني يكشف ما قال إنه سمعه من حكم المباراة، ويرى أن قرارًا واحدًا ربما غيّر هوية بطل أوروبا.','عاد الألماني إلكاي غوندوغان إلى لمسة يد مارك كوكوريا أمام ألمانيا في ربع نهائي يورو 2024، وقال إن تقنية الفيديو كان يجب أن تتدخل، بحسب ما نقلت «كادينا سير». وكانت النتيجة 1-1 في الوقت الإضافي، قبل أن تقصي إسبانيا أصحاب الأرض بهدف ميكيل ميرينو.
+
+وأوضح قائد المنتخب الألماني حينها، خلال طاولة مستديرة في «القمة العالمية للرياضة»، أنه سأل الحكم أنتوني تايلور عن اللقطة في الموسم التالي. وبحسب غوندوغان، اعترف له الحكم بأن «الفار» لم يطلب منه مراجعتها.
+
+ويعتقد لاعب غلطة سراي أن تايلور كان سيحتسب ركلة جزاء لو شاهد الشاشة، وأن ألمانيا كانت ستفوز «على الأرجح»، ولما توجت إسبانيا باللقب. ومع ذلك أبدى تفهمه للخطأ، قائلًا: «في النهاية نحن بشر وكلنا نرتكب الأخطاء».
+
+وانتقد غوندوغان أيضًا طول مراجعات الفيديو التي تقتل إيقاع اللعب، ودعا إلى منح المسؤولية لشخص واحد.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','info','["cucurella"]','','','','غوندوغان يرى أن احتساب لمسة يد كوكوريا كان سيمنح ألمانيا الفوز على الأرجح','[]','{"fr": "Gündogan relance la polémique sur la main de Cucurella à l''Euro 2024", "en": "Gündogan reopens the debate over Cucurella''s handball at Euro 2024", "resume_fr": "Ilkay Gündogan estime que la VAR aurait dû intervenir sur la main de Marc Cucurella lors du quart de finale Espagne-Allemagne de l''Euro 2024. Selon lui, l''arbitre Anthony Taylor lui a confié que la VAR ne lui avait pas demandé de revoir l''action, et l''Allemagne aurait probablement gagné.", "resume_en": "Ilkay Gündogan says VAR should have stepped in over Marc Cucurella''s handball in the Euro 2024 quarter-final between Spain and Germany. He says referee Anthony Taylor told him VAR never asked him to review it, and Germany would probably have won."}','https://cadenaser.com/resizer/v2/3FTZJJDAMRB3LGFLLU357OD4BE.jpg?auth=eb9c4c2016aaed0e8153ddc44a6fb44f0b392b31ef9ceae07b4595497e64d9c3&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25087,6 +25094,7 @@ INSERT INTO "decisions" VALUES(3571,'2026-12-29T12:30:52','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3572,'2026-12-29T13:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-anota-casi-cuatro-triples-mas-por-partido-dubai-tiene-mejor-porcentaje-acierto_348742_102.html','Defensa Central','El Madrid anota casi cuatro triples más por partido que Dubai y tiene mejor porcentaje de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3573,'2026-12-29T13:05:43','WEEK_MODE','https://www.footmercato.net/a3648638498285196995-le-real-madrid-veut-mettre-la-main-sur-un-jeune-attaquant-uruguayen','Foot Mercato','Le Real Madrid veut mettre la main sur un jeune attaquant uruguayen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3574,'2026-12-29T13:10:43','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/charla-motivadora-asencio-infantiles-futures-reventar-ponga-delante.html','Marca','La charla motivadora de Asencio a los infantiles de la Futures: "A reventar al que se ponga por delante"','info',0,2,1,1,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3575,'2026-12-29T13:15:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Cadena SER','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28986,6 +28994,7 @@ INSERT INTO "page_facebook" VALUES(2270,'2026-12-29T12:01:20','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2271,'2026-12-29T12:06:08','1443899325477551_122127885411544862');
 INSERT INTO "page_facebook" VALUES(2272,'2026-12-29T12:31:10','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2273,'2026-12-29T13:10:55','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2274,'2026-12-29T13:16:04','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65855,6 +65864,15 @@ INSERT INTO "posts" VALUES(2273,'📸 خارج الملعب | ماركا | أس�
 وقال لهم: «إذا كنتم متقدمين نريد المزيد لأن هذا ريال مدريد. وإذا كنا متأخرين نقلب النتيجة لأننا ريال مدريد».
 
 #أسينسيو #ريال_مدريد',NULL,'regroupé','2026-12-29T13:10:55','regroupé','2026-12-29T13:10:55');
+INSERT INTO "posts" VALUES(2274,'📰 خبر | كادينا سير | غوندوغان: «الفار» لم يطلب مراجعة لمسة يد كوكوريا
+
+الألماني يقول إن الحكم أنتوني تايلور اعترف له بذلك في الموسم التالي لمواجهة إسبانيا في يورو 2024.
+
+ويرى غوندوغان أن تايلور كان سيحتسب ركلة جزاء لو راجع اللقطة، والنتيجة حينها 1-1 في الوقت الإضافي، وأن ألمانيا كانت ستفوز على الأرجح ولما توجت إسبانيا باللقب.
+
+ورغم ذلك أبدى تفهمه للخطأ: «في النهاية نحن بشر وكلنا نرتكب الأخطاء».
+
+#كوكوريا #ريال_مدريد',NULL,'regroupé','2026-12-29T13:16:01','regroupé','2026-12-29T13:16:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:01:04',0.01,1797356400,0.49,1797688800,0.0448667);
@@ -67901,6 +67919,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T13:00:54',0.09,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:05:43',0.09,1798551600,0.33,1798898400,1.9615999999999998e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:10:43',0.09,1798551600,0.33,1798898400,1.99780000000000027e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:10:55',0.09,1798551600,0.33,1798898400,0.0663972);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:15:44',0.1,1798551600,0.33,1798898400,0.02144);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:16:01',0.1,1798551600,0.33,1798898400,7.99072000000000115e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73886,4 +73906,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/29/real-madrid-be
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-anota-casi-cuatro-triples-mas-por-partido-dubai-tiene-mejor-porcentaje-acierto_348742_102.html','El Madrid anota casi cuatro triples más por partido que Dubai y tiene mejor porcentaje de acierto','2026-12-29T13:00:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3648638498285196995-le-real-madrid-veut-mettre-la-main-sur-un-jeune-attaquant-uruguayen','Le Real Madrid veut mettre la main sur un jeune attaquant uruguayen','2026-12-29T13:05:43');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/charla-motivadora-asencio-infantiles-futures-reventar-ponga-delante.html','La charla motivadora de Asencio a los infantiles de la Futures: "A reventar al que se ponga por delante"','2026-12-29T13:10:55');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','2026-12-29T13:16:01');
 COMMIT;
