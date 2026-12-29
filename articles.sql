@@ -732,7 +732,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
 INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',13,280935,14519);
 INSERT INTO "appels_claude" VALUES('2026-12-29T13','haiku',1,11880,587);
-INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',3,79958,12811);
+INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',5,125464,14453);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',4,46941,2738);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -855,10 +855,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',49,98,631968,208453,14193,1.0391348);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',50,100,645668,213289,14439,1.0623128);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',30,60,405412,408982,98392,2.66050919999999946e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',31,62,419844,421516,99788,2.72605239999999948e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',20,80,174655,62377,12895,0.02067745);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21348,6 +21348,9 @@ INSERT INTO "articles" VALUES(2282,'2026-12-29T07:02:00','mercato','وكيل إ�
 وبحسب رومانو، لا يريد إندريك سوى ميلان، رغم ما يتردد من شائعات عن وجهات أخرى.
 
 في المقابل، يرفض ريال مدريد بيع مهاجمه، ولا يزال موقف النادي والمدرب جوزيه مورينيو حاسمًا: لا رحيل في يناير.','','','FootballTransfers',NULL,'https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-endrick-agent-speaks-out-man-utd-signing-truth-revealed','Fabrizio Romano Transfer News: Endrick agent speaks out as Man Utd signing truth revealed','info','["endrick", "mourinho"]','','','','ميلان قدّم عروضًا تقارب 70 مليون يورو لإندريك وريال مدريد يرفض','[]','{"fr": "L''agent d''Endrick : l''AC Milan est sérieux, avec des offres d''environ 70 M€", "en": "Endrick''s agent: AC Milan are serious, with bids of around €70m", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, l''agent d''Endrick confirme que l''AC Milan a soumis des offres d''environ 70 millions d''euros, sans que les négociations avancent. Le Real Madrid et Mourinho refusent toujours un départ en janvier.", "resume_en": "According to Fabrizio Romano, Endrick''s agent confirms AC Milan have submitted bids of around €70 million, though talks are not advancing. Real Madrid and Mourinho still firmly refuse a January exit."}','https://img.asmedia.epimg.net/resizer/v2/X52QXI7IVFLEJH62AU7NEJM7GA.jpg?auth=c86307abc58225780fed5c65c0db7a061eed46921690ab3a08925f94cd799036&width=1472&height=828&focal=1873%2C807','[]');
+INSERT INTO "articles" VALUES(2283,'2026-12-29T14:29:36','actus','فينيسيوس مدرّبًا للرقص.. وإيباكا تلميذه أمام مليوني مشاهدة','إيقاع البرازيلي لا يقتصر على المستطيل الأخضر، وهذه المرة وجد من يريد أن يتعلّم منه.','ظهر فينيسيوس وهو يعلّم إيباكا الرقص، في مشهد بلغ مليوني مشاهدة بحسب «آس».
+
+نجم ريال مدريد البرازيلي لا يفوّت فرصة لاستعراض خطواته الراقصة، وهذه المرة أراد إيباكا أن يتعلّمها منه.','','','AS','es','https://as.com/tikitakas/videos/vinicius-ensena-a-bailar-a-una-leyenda-del-real-madrid-y-alcanzan-las-2m-de-visitas-f202612-v/','Vinicius enseña a bailar a una leyenda del Real Madrid y alcanzan las 2M de visitas','info','["vinicius"]','','','','فينيسيوس يعلّم إيباكا خطوات الرقص في مشهد بلغ مليوني مشاهدة','[]','{"fr": "Vinicius apprend à danser à Ibaka et atteint 2 millions de vues", "en": "Vinicius teaches Ibaka to dance and draws 2 million views", "resume_fr": "Vinicius a montré des pas de danse à Ibaka, qui voulait apprendre. Selon AS, la scène a atteint 2 millions de vues.", "resume_en": "Vinicius showed Ibaka some dance moves after Ibaka wanted to learn. According to AS, the scene reached 2 million views."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261229%2F1253981_142831_still.0000001.jpg?auth=8e95b5c412d905d51be0ff7c32909c936e0b74e3a3a48d75f5bbb3d4a48ad564&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25151,6 +25154,7 @@ INSERT INTO "decisions" VALUES(3579,'2026-12-29T13:30:55','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3580,'2026-12-29T13:35:42','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-malaga-real-madrid-se-disputara-el-sabado-16-de-enero-a-las-21-00-h-29-12-2026','Real Madrid CF (site officiel)','El Málaga-Real Madrid se disputará el sábado, 16 de enero, a las 21:00 h','info',1,2,2,1,1,1,'PUBLISH','site du club','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3581,'2026-12-29T13:50:51','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/03-01-2027/realmadrid-Getafe.ghtml','ge.globo','Real Madrid x Getafe - Campeonato Espanhol 2026/27 - globoesporte.com',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3582,'2026-12-29T14:05:41','WEEK_MODE','https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-endrick-agent-speaks-out-man-utd-signing-truth-revealed','FootballTransfers','Fabrizio Romano Transfer News: Endrick agent speaks out as Man Utd signing truth revealed','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',5,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3583,'2026-12-29T14:40:53','WEEK_MODE','https://as.com/tikitakas/videos/vinicius-ensena-a-bailar-a-una-leyenda-del-real-madrid-y-alcanzan-las-2m-de-visitas-f202612-v/','AS','Vinicius enseña a bailar a una leyenda del Real Madrid y alcanzan las 2M de visitas','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27543,6 +27547,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b33b629f825697b223ee9f1','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b33b73b8c7ad6599fc3a3ba','https://twitter.com/ElMadridistAlaa/status/2137905460783063116','2026-12-29T13:35:57');
 INSERT INTO "liens_x" VALUES('buffer:6b33be5a816c717eb7211199','https://twitter.com/ElMadridistAlaa/status/2137913104126058668','2026-12-29T14:06:20');
 INSERT INTO "liens_x" VALUES('13079359','https://x.com/ElMadridistAlaa/status/2137912782414819504','2026-12-29T14:05:02.855Z');
+INSERT INTO "liens_x" VALUES('buffer:6b33c681816c717eb724ba37','https://twitter.com/ElMadridistAlaa/status/2137921861488939401','2026-12-29T14:41:08');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29063,6 +29068,7 @@ INSERT INTO "page_facebook" VALUES(2276,'2026-12-29T13:31:22','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2277,'2026-12-29T13:31:22','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2278,'2026-12-29T13:36:01','1443899325477551_122127903273544862');
 INSERT INTO "page_facebook" VALUES(2282,'2026-12-29T14:06:25','1443899325477551_122127911091544862');
+INSERT INTO "page_facebook" VALUES(2283,'2026-12-29T14:41:08','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66084,9 +66090,14 @@ INSERT INTO "posts" VALUES(2282,'🔄 ميركاتو | فابريزيو روما
 ويرى رومانو أن إندريك لا يريد سوى ميلان رغم الشائعات الأخرى، بينما يبقى موقف النادي ومورينيو رافضًا بشكل قاطع حتى الآن.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-29T14:06:02','buffer:6b33be5a816c717eb7211199','2026-12-29T14:06:20');
+INSERT INTO "posts" VALUES(2283,'📸 خارج الملعب | آس | فينيسيوس يعلّم إيباكا الرقص
+
+البرازيلي لا يفوّت فرصة لاستعراض خطواته، وهذه المرة أراد إيباكا أن يتعلّمها منه.
+
+والنتيجة مليونا مشاهدة.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-29T14:41:04','buffer:6b33c681816c717eb724ba37','2026-12-29T14:41:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T14:16:04',0.05,1797356400,0.49,1797688800,0.0404867);
-INSERT INTO "quota_claude" VALUES('2026-12-15T14:16:33',0.06,1797356400,0.49,1797688800,0.0849379);
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:01:09',0.07,1797356400,0.49,1797688800,0.0459547);
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:01:49',0.07,1797356400,0.49,1797688800,0.0968519);
 INSERT INTO "quota_claude" VALUES('2026-12-15T15:10:41',0.08,1797356400,0.49,1797688800,0.0383667);
@@ -68144,6 +68155,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T14:06:02',0.01,1798570200,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T14:06:06',0.02,1798570200,0.33,1798898400,0.00084621);
 INSERT INTO "quota_claude" VALUES('2026-12-29T14:06:12',0.02,1798570200,0.33,1798898400,0.00116464);
 INSERT INTO "quota_claude" VALUES('2026-12-29T14:06:17',0.02,1798570200,0.33,1798898400,0.00097701);
+INSERT INTO "quota_claude" VALUES('2026-12-29T14:40:53',0.02,1798570200,0.33,1798898400,0.023178);
+INSERT INTO "quota_claude" VALUES('2026-12-29T14:41:04',0.02,1798570200,0.33,1798898400,0.0655432);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74136,4 +74149,5 @@ INSERT INTO "vus" VALUES('https://www.diezminutos.es/famosos-corazon/famosos-esp
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-malaga-real-madrid-se-disputara-el-sabado-16-de-enero-a-las-21-00-h-29-12-2026','El Málaga-Real Madrid se disputará el sábado, 16 de enero, a las 21:00 h','2026-12-29T13:35:54');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/jogo/03-01-2027/realmadrid-Getafe.ghtml','Real Madrid x Getafe - Campeonato Espanhol 2026/27 - globoesporte.com','2026-12-29T13:50:51');
 INSERT INTO "vus" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-endrick-agent-speaks-out-man-utd-signing-truth-revealed','Fabrizio Romano Transfer News: Endrick agent speaks out as Man Utd signing truth revealed','2026-12-29T14:06:02');
+INSERT INTO "vus" VALUES('https://as.com/tikitakas/videos/vinicius-ensena-a-bailar-a-una-leyenda-del-real-madrid-y-alcanzan-las-2m-de-visitas-f202612-v/','Vinicius enseña a bailar a una leyenda del Real Madrid y alcanzan las 2M de visitas','2026-12-29T14:41:04');
 COMMIT;
