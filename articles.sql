@@ -727,7 +727,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
-INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',7,138112,14690);
+INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',9,181365,16509);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',1,12060,573);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -850,10 +850,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',33,66,412768,141909,9318,0.7022248);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',34,68,426468,145623,9696,0.7222348);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',10,20,17030,51198,558,0.212115);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',18,36,232228,250173,62563,1.64961679999999955e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',19,38,246660,261576,64004,1.71108599999999944e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',14,56,122582,43709,9157,0.01455172);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21252,6 +21252,9 @@ INSERT INTO "articles" VALUES(2267,'2026-12-29T11:06:57','actus','بيتارش �
 ويبقى السؤال عن مركزه: فالفريق يلعب عادة بثلاثة لاعبي وسط، ولا يبدو أنه سيشغل مركز الارتكاز. وقد يبدأ اللعب من الخلف أو يتقدم خلف المهاجمين، حيث سينافس سيرخيو كاناليس.
 
 ومن المنتظر أن يُسجَّل في الليغا مع فتح سوق الانتقالات، ليكون متاحًا لمواجهة أتلتيك بلباو يوم الأحد. وكان بيتارش قد لعب هذا الموسم ما يزيد قليلًا على 10 دقائق في الليغا، إضافة إلى أكثر من ساعة في مباراة بكأس الملك.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','Thiago Pitarch ya luce del Racing','info','["pitarch", "mourinho"]','','','','خاض تياغو بيتارش أول تدريب له مع راسينغ سانتاندير المعار إليه','[]','{"fr": "Thiago Pitarch effectue son premier entraînement avec le Racing", "en": "Thiago Pitarch completes his first training session with Racing", "resume_fr": "Prêté par le Real Madrid jusqu''au 30 juin, Thiago Pitarch a passé sa visite médicale puis s''est entraîné pour la première fois avec le Racing Santander. Il devrait pouvoir figurer dans le groupe dimanche contre l''Athletic.", "resume_en": "On loan from Real Madrid until 30 June, Thiago Pitarch passed his medical and trained with Racing Santander for the first time. He is expected to be available for the squad against Athletic on Sunday."}','https://img.asmedia.epimg.net/resizer/v2/4B5UL2DY5RAG5KHNY2U5LZ6ZWI.jpg?auth=08957308d481da8f4d56501b8830dbc1bbc96aed90d683470d880ed08e70f554&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2268,'2026-12-29T11:38:54','actus','مقصية في الدقيقة الأخيرة تقود ريال مدريد إلى النهائي','هدف واحد جاء في اللحظة الأخيرة وبطريقة استثنائية، فمنح الفريق الأبيض الفوز وبطاقة العبور.','خطف المهاجم البلغاري بافلين الفوز لريال مدريد بهدف مقصي في الدقيقة الأخيرة، ليقود الفريق الأبيض إلى المباراة النهائية، بحسب «آس».
+
+ووصفت الصحيفة الإسبانية الهدف بالتاريخي، إذ حسم المواجهة والتأهل معًا في آخر لحظاتها.','','','AS','es','https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','info','[]','','','','بافلين يسجل بمقصية في الدقيقة الأخيرة ويقود ريال مدريد إلى النهائي','[]','{"fr": "Une bicyclette à la dernière minute envoie le Real Madrid en finale", "en": "Last-minute scissor kick sends Real Madrid into the final", "resume_fr": "Pavlin, attaquant bulgare du Real Madrid, a marqué d''une bicyclette à la dernière minute. Ce but a offert la victoire aux Madrilènes et leur qualification pour la finale.", "resume_en": "Pavlin, Real Madrid''s Bulgarian forward, scored with a scissor kick in the last minute. The goal gave the team the win and a place in the final."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261229%2F1253924_113655_still.0000001.jpg?auth=0a6970993e23dc5f9bf02cdac5e501b7c03d7e5ec442f5e94aa7ba3f0ce973a1&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25034,6 +25037,7 @@ INSERT INTO "decisions" VALUES(3558,'2026-12-29T11:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3559,'2026-12-29T11:05:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','L''Equipe','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3560,'2026-12-29T11:15:47','WEEK_MODE','https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','AS','Thiago Pitarch ya luce del Racing','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3561,'2026-12-29T11:30:57','WEEK_MODE','https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','AS','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3562,'2026-12-29T11:40:47','WEEK_MODE','https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','AS','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','info',1,2,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28924,6 +28928,7 @@ INSERT INTO "page_facebook" VALUES(2262,'2026-12-29T09:56:18','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2263,'2026-12-29T10:31:26','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2266,'2026-12-29T11:02:19','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2267,'2026-12-29T11:16:05','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2268,'2026-12-29T11:41:01','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65739,8 +65744,14 @@ INSERT INTO "posts" VALUES(2267,'🔄 ميركاتو | آس | بيتارش يخ�
 إعارته تمتد حتى 30 يونيو وتتضمن بندًا جزائيًا إذا لم يشارك، وراسينغ ينتظر منه دورًا بارزًا. أما مركزه فلم يتضح بعد، بين بناء اللعب من الخلف أو التقدم إلى الأمام حيث ينافس سيرخيو كاناليس.
 
 #بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-29T11:16:05','regroupé','2026-12-29T11:16:05');
+INSERT INTO "posts" VALUES(2268,'📰 خبر | آس | مقصية في الدقيقة الأخيرة تقود ريال مدريد إلى النهائي
+
+المهاجم البلغاري بافلين سجل هدف الفوز في آخر لحظات المباراة.
+
+هدف وصفته الصحيفة بالتاريخي، ومنح الفريق الأبيض الانتصار وبطاقة العبور معًا.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T11:41:00','regroupé','2026-12-29T11:41:01');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T11:31:12',0.14,1797337200,0.49,1797688800,0.0699419);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:50:48',0.14,1797337200,0.49,1797688800,3.59786999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:01:08',0.14,1797337200,0.49,1797688800,0.0369347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:05:34',0.15,1797337200,0.49,1797688800,3.66986999999999938e-02);
@@ -67772,6 +67783,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T11:05:40',0.06,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:15:47',0.06,1798551600,0.33,1798898400,0.01856);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:16:05',0.06,1798551600,0.33,1798898400,0.0743032);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:30:57',0.06,1798551600,0.33,1798898400,0.017118);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:40:47',0.06,1798551600,0.33,1798898400,0.02001);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:41:00',0.06,1798551600,0.33,1798898400,0.0614692);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67784,7 +67797,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/que-se-vaya-bruno-que-se-marche-en-enero-al-barcelona-o-al-real-madrid-f202612-n/','2026-12-22T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sorteos/titulos-para-real-madrid-y-atletico-lo-que-pasa-cuando-el-gordo-de-la-loteria-de-navidad-acaba-en-6-f202612-n/','2026-12-22T11:45:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/un-muro-llamado-courtois-f202612-n/','2026-12-22T12:40:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-confesion-de-bernardo-silva-sobre-vinicius-que-no-va-a-dejar-indiferente-a-nadie-f202612-v/','2026-12-22T13:05:40',1);
@@ -67837,6 +67849,7 @@ INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-29-el-rea
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','2026-12-29T06:30:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/los-futbolistas-mas-devaluados-del-ano-2026-f202612-f/','2026-12-29T10:50:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','2026-12-29T11:15:49',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','2026-12-29T11:40:49',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -73744,4 +73757,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-m
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander','2026-12-29T11:05:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','Thiago Pitarch ya luce del Racing','2026-12-29T11:16:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo','2026-12-29T11:30:57');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','2026-12-29T11:41:00');
 COMMIT;
