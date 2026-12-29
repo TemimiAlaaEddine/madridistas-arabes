@@ -745,7 +745,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',8,153876,3814);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',2,23472,806);
-INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',4,97089,4267);
+INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -868,10 +868,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',75,150,988168,351166,20884,1.71262080000000049e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',76,152,1001868,357359,21114,1.74106680000000046e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',44,88,579912,639031,137607,3.99036119999999971e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',45,90,594344,654096,140006,4.0760584);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',32,128,280700,98676,18888,0.031999);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21456,6 +21456,13 @@ INSERT INTO "articles" VALUES(2299,'2026-12-29T21:10:16','actus','بيتيس ي�
 وبهذا الفوز أحرز الفريق الأخضر والأبيض لقبه الثالث خلال عام 2026.
 
 وأكد بيتيس في لاس بالماس الهيمنة التي سبق أن أظهرها في برونيتي وأورلاندو.','','','AS','es','https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','info','[]','','','','ناشئو ريال مدريد يخسرون نهائي «لاليغا فيوتشرز» أمام ريال بيتيس بهدفين','[]','{"fr": "Le Betis bat les jeunes du Real Madrid en finale de LaLiga Futures", "en": "Betis beat Real Madrid''s youngsters in the LaLiga Futures final", "resume_fr": "Les jeunes du Real Madrid ont perdu 2-0 contre le Real Betis en finale de LaLiga Futures. Le club andalou remporte ainsi son troisième titre de 2026 et confirme à Las Palmas la domination montrée à Brunete et à Orlando.", "resume_en": "Real Madrid''s youngsters lost 2-0 to Real Betis in the LaLiga Futures final. The Andalusian club claimed its third title of 2026, confirming in Las Palmas the dominance it had shown in Brunete and Orlando."}','https://img.asmedia.epimg.net/resizer/v2/KMVXYJIICZARJLSDMHRCQE67AE.jpeg?auth=c7c5476b5d5d03f6ee5b8347e3df5fe11e9c84329775171f43c23af2a03b7ed1&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2300,'2026-12-29T21:32:42','actus','كوناتي يرفع السقف: أريد أن أكون الأفضل عالميًا','مدافع ريال مدريد يرى أنه لم يبلغ أفضل مستوياته بعد. وبعد موسم أخير قاسٍ في ليفربول، يتحدث عن حلم يعيشه بالقميص الأبيض.','حدد إبراهيما كوناتي، مدافع ريال مدريد، هدفًا كبيرًا لنفسه: أن يصبح أفضل لاعب في العالم في مركزه. وقال الفرنسي في مقابلة مع «بي بي سي سبورت»: «هدفي الشخصي أن أكون الأفضل في العالم في مركزي، وأعلم أنني قادر على ذلك».
+
+ويرى ابن الـ27 عامًا، الذي بات من ركائز فريق مورينيو، أنه لم يصل بعد إلى أفضل نسخة منه، وأن بإمكانه الذهاب أبعد بكثير.
+
+وتطرق كوناتي إلى موسمه الأخير مع ليفربول، الذي شهد وفاة والده في يناير، بعد رحيل زميله ديوغو جوتا في صيف 2025. واعترف بأنه لم يكن في حال جيدة، خصوصًا خلال الأشهر الستة الأولى.
+
+أما أسباب مغادرته النادي الإنجليزي بعد خمس سنوات، فلم يكشفها، واكتفى بالقول إنها ليست كما يظن المشجعون. وأكد أنه سعيد جدًا في مدريد، التي انضم إليها مجانًا بعقد حتى يونيو 2030، وأنه يأمل الفوز بشيء مميز في نهاية الموسم.','Emma de Linares','إيما دي ليناريس','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','info','["konate", "mourinho"]','','','','كوناتي: هدفي أن أكون الأفضل في العالم في مركزي وأنا قادر على ذلك','[]','{"fr": "Konaté vise haut : devenir le meilleur du monde à son poste", "en": "Konaté aims high: to become the best in the world in his position", "source": "BBC Sport", "resume_fr": "Dans un entretien à BBC Sport, Ibrahima Konaté affirme vouloir devenir le meilleur du monde à son poste et pouvoir aller bien plus loin qu''aujourd''hui. Le défenseur du Real Madrid se dit très heureux au club et espère gagner quelque chose de spécial en fin de saison.", "resume_en": "In an interview with BBC Sport, Ibrahima Konaté says he aims to be the best in the world in his position and can go much further than where he is now. The Real Madrid defender says he is very happy at the club and hopes to win something special at the end of the season."}','https://cadenaser.com/resizer/v2/BXE2UBEX45EH7CGX2EQACK4DHE.jpg?auth=a4dd491c6be647fcbe24acb2b8555b9ed307e6b52d172cc579bba2c481764f4c&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25296,6 +25303,7 @@ INSERT INTO "decisions" VALUES(3613,'2026-12-29T20:00:53','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3614,'2026-12-29T20:06:04','WEEK_MODE','https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Trivela','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3615,'2026-12-29T21:05:45','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Trivela','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3616,'2026-12-29T21:15:43','WEEK_MODE','https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','AS','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3617,'2026-12-29T21:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Cadena SER','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27711,6 +27719,7 @@ INSERT INTO "liens_x" VALUES('13087098','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13088632','https://x.com/ElMadridistAlaa/status/2138003374914277428','2026-12-29T20:05:01.772Z');
 INSERT INTO "liens_x" VALUES('13089438','https://x.com/ElMadridistAlaa/status/2138014700336218561','2026-12-29T20:50:01.982Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3420bd816c717eb74f27ef','https://twitter.com/ElMadridistAlaa/status/2138018747310878899','2026-12-29T21:06:07');
+INSERT INTO "liens_x" VALUES('13090418','https://x.com/ElMadridistAlaa/status/2138026025196122495','2026-12-29T21:35:02.045Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29241,6 +29250,7 @@ INSERT INTO "page_facebook" VALUES(2293,'2026-12-29T17:51:39','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2294,'2026-12-29T19:15:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2298,'2026-12-29T21:06:12','1443899325477551_122128005669544862');
 INSERT INTO "page_facebook" VALUES(2299,'2026-12-29T21:15:58','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2300,'2026-12-29T21:35:55','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66528,6 +66538,13 @@ INSERT INTO "posts" VALUES(2299,'📰 خبر | آس | بيتيس يهزم ناش
 إنه اللقب الثالث لبيتيس في 2026، ليؤكد في لاس بالماس الهيمنة التي أظهرها في برونيتي وأورلاندو.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T21:15:58','regroupé','2026-12-29T21:15:58');
+INSERT INTO "posts" VALUES(2300,'🎤 مقابلة | بي بي سي سبورت البريطانية | كوناتي: «هدفي أن أكون الأفضل في العالم في مركزي»
+
+مدافع ريال مدريد يرى أنه لم يقدم أفضل ما لديه بعد، رغم تحوله إلى إحدى ركائز فريق مورينيو.
+
+وقال الفرنسي: «أعلم أنني أستطيع الوصول إلى أبعد بكثير مما أنا عليه الآن». وأكد أنه سعيد جدًا في مدريد، ويأمل الفوز بشيء مميز في نهاية الموسم.
+
+#كوناتي #ريال_مدريد',NULL,'regroupé','2026-12-29T21:35:54','regroupé','2026-12-29T21:35:55');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:36:01',0.18,1797374400,0.52,1797688800,4.77946999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T22:20:45',0.19,1797374400,0.52,1797688800,0.0437167);
@@ -68606,6 +68623,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T21:06:04',0.03,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:43',0.03,1798588200,0.34,1798898400,0.028932);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:58',0.03,1798588200,0.34,1798898400,0.0723132);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:30:52',0.03,1798588200,0.34,1798898400,9.04479999999999932e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:35:39',0.03,1798588200,0.34,1798898400,0.028446);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:35:54',0.03,1798588200,0.34,1798898400,0.0856972);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74632,4 +74651,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-tiene-5
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro','2026-12-29T20:06:04');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','2026-12-29T21:05:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','2026-12-29T21:15:58');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','2026-12-29T21:35:54');
 COMMIT;
