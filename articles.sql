@@ -730,7 +730,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
-INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',8,170443,7610);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',10,217902,12304);
 INSERT INTO "appels_claude" VALUES('2026-12-29T13','haiku',1,11880,587);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -853,10 +853,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',45,90,577168,190188,12770,0.9463488);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',46,92,590868,194661,13326,0.9711748);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',26,52,347684,349341,80095,2.23318639999999923e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',27,54,362116,364191,84233,2.33541359999999942e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',16,64,139063,51044,10157,0.01668433);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21305,6 +21305,18 @@ INSERT INTO "articles" VALUES(2275,'2026-12-29T13:13:57','actus','مورينيو
 ويريد مورينيو أن يكون الفريق جاهزًا لافتتاح عام 2027 بالفوز على خيتافي يوم الأحد 3 يناير.
 
 وعلى صعيد الغيابات، يبقى أسينسيو الغائب الوحيد بسبب إصابة تعرض لها قبل أيام، بينما ينتظر الفريق معرفة ما إذا كان رودريغو سينخرط كليًا في التدريبات الجماعية، مع توقع أن تأتيه أولى فرص دخول قائمة المباريات خلال يناير.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','info','["mourinho", "rodrygo", "asencio"]','','','','مورينيو يُخضع لاعبي ريال مدريد للميزان عند عودتهم من عطلة الأعياد','[]','{"fr": "Mourinho attend les joueurs du Real Madrid avec la balance après les fêtes", "en": "Mourinho to weigh Real Madrid players on their return from the holidays", "resume_fr": "Selon Defensa Central, Mourinho pèsera les joueurs du Real Madrid à la reprise, mercredi 30 décembre. Chacun est parti en vacances avec un programme personnalisé pour ne pas prendre de poids. Le Real affronte ensuite Getafe dimanche 3 janvier.", "resume_en": "According to Defensa Central, Mourinho will weigh Real Madrid''s players when training resumes on Wednesday, December 30. Each left for the holidays with a personal plan to avoid gaining weight. Real then face Getafe on Sunday, January 3."}','https://defensacentral.com/uploads/s1/52/33/09/9/mourinho-jugadores-bascula.jpeg','[]');
+INSERT INTO "articles" VALUES(2276,'2026-12-29T13:30:00','actus','سيرخيو مارتينيز المرشح لدقائق بيتارش بدقة تمرير 91.5%','رحيل تياغو بيتارش إلى راسينغ يفتح نافذة صغيرة أمام موهبة أخرى من الكاستيا. وأرقامه في التمرير تلفت الانتباه.','بات سيرخيو مارتينيز، لاعب وسط الكاستيا، المرشح لنيل الدقائق القليلة التي كانت ستذهب إلى تياغو بيتارش مع الفريق الأول، بعد إعارة الأخير إلى راسينغ سانتاندير حتى نهاية الموسم، بحسب «ديفينسا سنترال».
+
+لكن رحيل بيتارش لا يضمن له مكانًا، إذ سيواصل التنقل بين الكاستيا والفريق الأول في ظل ضيق المساحة المتاحة.
+
+وخاض مارتينيز هذا الموسم 1010 دقائق في 16 مباراة مع الكاستيا، بدقة تمرير تتجاوز 91.5% ومتوسط 45.4 تمريرة صحيحة في المباراة. كما سجل 18 تدخلًا و15 اعتراضًا للكرة، ولم يفقد الاستحواذ سوى 14 مرة.
+
+في المقابل، لم يلعب بيتارش مع الفريق الأول هذا الموسم سوى 75 دقيقة، منها 63 في كأس الملك و12 في الليغا، وبلغت دقة تمريره في الدوري 87.5%، وهي عينة أصغر بكثير.
+
+ويذكّر الموقع بأن مورينيو كان أول من منح كاسيميرو الفرصة حين كان لاعبًا في الفريق الرديف، مع التشديد على ضرورة التدرج مع مارتينيز.','Diego Vargas','دييغو بارغاس','Defensa Central','es','https://defensacentral.com/actualidad/sergio-martinez-sustituto-thiago-pitarch-suma-mas-1000-minutos-con-915-precision-en-pase_348731_102.html','Sergio Martínez, el sustituto de Thiago Pitarch: suma más de 1.000 minutos con un 91,5% de precisión en el pase','info','["pitarch", "mourinho"]','','','','سيرخيو مارتينيز هو المرشح لنيل دقائق بيتارش بعد رحيله إلى راسينغ','[{"valeur": "1010", "libelle": "دقائق مع الكاستيا هذا الموسم"}, {"valeur": "91.5%", "libelle": "دقة تمرير سيرخيو مارتينيز"}, {"valeur": "45.4", "libelle": "تمريرة صحيحة في المباراة"}]','{"fr": "Sergio Martínez, candidat aux minutes laissées par Thiago Pitarch", "en": "Sergio Martínez in line for the minutes Thiago Pitarch leaves behind", "resume_fr": "Après le prêt de Thiago Pitarch au Racing, Sergio Martínez, milieu du Castilla, devrait récupérer ses rares minutes en équipe première, selon Defensa Central. Il affiche plus de 91,5 % de passes réussies sur 16 matchs avec la réserve, sans garantie de place.", "resume_en": "With Thiago Pitarch loaned to Racing, Castilla midfielder Sergio Martínez is expected to take his few first-team minutes, Defensa Central reports. He has over 91.5% pass accuracy in 16 reserve games, though a place is not guaranteed."}','https://defensacentral.com/uploads/s1/52/32/76/1/sergiom.jpeg','[]');
+INSERT INTO "articles" VALUES(2277,'2026-12-29T13:26:57','actus','جورجينا تنشر صورة مبابي وإستير إكسبوسيتو في دبي','أول ظهور رسمي للثنائي على السجادة الحمراء، ليلة حصد فيها مهاجم الملكي جوائز «غلوب سوكر».','نشرت جورجينا رودريغيز صورة تُظهر كيليان مبابي والممثلة إستير إكسبوسيتو في أول ظهور رسمي لهما كثنائي على السجادة الحمراء، خلال حفل «غلوب سوكر» في دبي يوم 28 ديسمبر، بحسب «دييث مينوتوس».
+
+وجلست إكسبوسيتو في الصف الأول إلى جانب مبابي، والتقطت الكاميرات نظراتها إليه بفخر وهو يصعد لتسلم جائزتي أفضل مهاجم وأفضل لاعب. أما جائزة هداف الليغا فلم يتمكن من تسلمها بنفسه، لأنه كان عالقًا في زحمة السير.','','','Diez Minutos','es','https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74809822/georgina-rodriguez-primer-posado-oficial-kylian-mbappe-ester-exposito/','Georgina Rodríguez comparte la foto más esperada: el primer posado oficial de Kylian Mbappé y Ester Expósito','info','["mbappe"]','','','','جورجينا رودريغيز تنشر صورة أول ظهور رسمي لمبابي وإستير إكسبوسيتو','[]','{"fr": "Georgina partage la photo de Mbappé et Ester Expósito à Dubaï", "en": "Georgina shares photo of Mbappé and Ester Expósito in Dubai", "resume_fr": "Georgina Rodríguez a publié une photo de Kylian Mbappé et de l''actrice Ester Expósito, qui posaient pour la première fois officiellement en couple aux Globe Soccer Awards à Dubaï. Mbappé y a été sacré meilleur attaquant et meilleur joueur.", "resume_en": "Georgina Rodríguez posted a photo of Kylian Mbappé and actress Ester Expósito, who made their first official appearance as a couple at the Globe Soccer Awards in Dubai. Mbappé was named best forward and best player."}','https://hips.hearstapps.com/hmg-prod/images/5d16e978-dd4f-41bd-afe3-176c41fea7ab.jpg?crop=0.524xw:0.262xh;0.455xw,0.212xh&resize=1200:*','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25105,6 +25117,8 @@ INSERT INTO "decisions" VALUES(3574,'2026-12-29T13:10:43','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3575,'2026-12-29T13:15:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Cadena SER','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3576,'2026-12-29T13:21:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Defensa Central','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3577,'2026-12-29T13:21:13','WEEK_MODE','https://cadenaser.com/cataluna/2026/12/29/anton-meana-per-primera-vegada-lentorn-de-vinicius-es-planteja-deixar-el-reial-madrid-sercat/','Cadena SER','Antón Meana: "Per primera vegada, l''entorn de Vinicius es planteja deixar el Reial Madrid"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3578,'2026-12-29T13:30:55','WEEK_MODE','https://defensacentral.com/actualidad/sergio-martinez-sustituto-thiago-pitarch-suma-mas-1000-minutos-con-915-precision-en-pase_348731_102.html','Defensa Central','Sergio Martínez, el sustituto de Thiago Pitarch: suma más de 1.000 minutos con un 91,5% de precisión en el pase','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3579,'2026-12-29T13:30:55','WEEK_MODE','https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74809822/georgina-rodriguez-primer-posado-oficial-kylian-mbappe-ester-exposito/','Diez Minutos','Georgina Rodríguez comparte la foto más esperada: el primer posado oficial de Kylian Mbappé y Ester Expósito','info',0,1,2,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25442,6 +25456,7 @@ INSERT INTO "faits" VALUES(251,2232,'2026-12-28T17:41:00','En décembre 2026, Mb
 INSERT INTO "faits" VALUES(252,2261,'2026-12-29T09:50:59','29 décembre 2026 : le Real Madrid officialise le prêt de Thiago Pitarch au Racing Santander jusqu''au 30 juin 2027.');
 INSERT INTO "faits" VALUES(253,2265,'2026-12-29T11:02:09','Éder Militão a été opéré le 28 avril 2026 d''une rupture du tendon proximal du biceps fémoral gauche, manquant la fin de saison et le Mondial.');
 INSERT INTO "faits" VALUES(254,2267,'2026-12-29T11:16:05','Thiago Pitarch est prêté par le Real Madrid au Racing Santander jusqu''au 30 juin 2027 (décembre 2026).');
+INSERT INTO "faits" VALUES(255,2277,'2026-12-29T13:31:20','28 décembre 2026 : Mbappé élu meilleur attaquant et meilleur joueur aux Globe Soccer Awards à Dubaï.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27491,6 +27506,7 @@ INSERT INTO "liens_x" VALUES('13075044','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13075939','https://x.com/ElMadridistAlaa/status/2137878806157545763','2026-12-29T11:50:02.336Z');
 INSERT INTO "liens_x" VALUES('buffer:6b33a22b915474806abf63a5','https://twitter.com/ElMadridistAlaa/status/2137882844655452381','2026-12-29T12:06:05');
 INSERT INTO "liens_x" VALUES('buffer:6b33b3db2a68e87cc654d16d','https://twitter.com/ElMadridistAlaa/status/2137901835654422939','2026-12-29T13:21:33');
+INSERT INTO "liens_x" VALUES('buffer:6b33b629f825697b223ee9f1','https://twitter.com/ElMadridistAlaa/status/2137904308951630118','2026-12-29T13:31:22');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29007,6 +29023,8 @@ INSERT INTO "page_facebook" VALUES(2272,'2026-12-29T12:31:10','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2273,'2026-12-29T13:10:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2274,'2026-12-29T13:16:04','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2275,'2026-12-29T13:21:38','1443899325477551_122127900339544862');
+INSERT INTO "page_facebook" VALUES(2276,'2026-12-29T13:31:22','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2277,'2026-12-29T13:31:22','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65892,6 +65910,22 @@ INSERT INTO "posts" VALUES(2275,'🏋️ تدريبات | ديفينسا سنت�
 المدرب البرتغالي يعدّ الالتزام بالخطة أول اختبار لجدية لاعبيه، ومن يتجاوز المطلوب قد يجد نفسه على دكة البدلاء. والهدف أن يبدأ الفريق 2027 بالفوز على خيتافي يوم الأحد.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-29T13:21:26','buffer:6b33b3db2a68e87cc654d16d','2026-12-29T13:21:33');
+INSERT INTO "posts" VALUES(2276,'📊 رقم | ديفينسا سنترال | دقة تمرير 91.5%.. من يرث دقائق بيتارش؟
+
+سيرخيو مارتينيز، لاعب وسط الكاستيا، هو المرشح للدقائق القليلة التي تركها تياغو بيتارش بعد إعارته إلى راسينغ سانتاندير.
+
+خاض مارتينيز 1010 دقائق في 16 مباراة مع الكاستيا هذا الموسم، بمتوسط 45.4 تمريرة صحيحة في المباراة، إضافة إلى 18 تدخلًا و15 اعتراضًا.
+
+لكن رحيل بيتارش لا يضمن له مكانًا، وسيواصل التنقل بين الكاستيا والفريق الأول.
+
+#سيرخيو_مارتينيز #ريال_مدريد',NULL,'regroupé','2026-12-29T13:31:20','regroupé','2026-12-29T13:31:20');
+INSERT INTO "posts" VALUES(2277,'📸 خارج الملعب | دييث مينوتوس | مبابي وإستير إكسبوسيتو على السجادة الحمراء لأول مرة
+
+جورجينا رودريغيز هي من نشرت صورة الثنائي من حفل «غلوب سوكر» في دبي.
+
+جلست إكسبوسيتو في الصف الأول تتابع مبابي بفخر وهو يتسلم جائزتي أفضل مهاجم وأفضل لاعب، بعدما فاتته لحظة تسلم جائزة هداف الليغا بسبب زحمة السير.
+
+#مبابي #ريال_مدريد',NULL,'immédiat','2026-12-29T13:31:20','buffer:6b33b629f825697b223ee9f1','2026-12-29T13:31:22');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:01:04',0.01,1797356400,0.49,1797688800,0.0448667);
@@ -67943,6 +67977,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T13:16:01',0.1,1798551600,0.33,1798
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:13',0.1,1798551600,0.33,1798898400,0.023154);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:26',0.1,1798551600,0.33,1798898400,0.0734512);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:31',0.11,1798551600,0.33,1798898400,0.00124771);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:30:55',0.11,1798551600,0.33,1798898400,0.024826);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:31:20',0.11,1798551600,0.33,1798898400,1.0222719999999999e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73931,4 +73967,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/ch
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','2026-12-29T13:16:01');
 INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/29/anton-meana-per-primera-vegada-lentorn-de-vinicius-es-planteja-deixar-el-reial-madrid-sercat/','Antón Meana: "Per primera vegada, l''entorn de Vinicius es planteja deixar el Reial Madrid"','2026-12-29T13:21:13');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','2026-12-29T13:21:26');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/sergio-martinez-sustituto-thiago-pitarch-suma-mas-1000-minutos-con-915-precision-en-pase_348731_102.html','Sergio Martínez, el sustituto de Thiago Pitarch: suma más de 1.000 minutos con un 91,5% de precisión en el pase','2026-12-29T13:31:20');
+INSERT INTO "vus" VALUES('https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74809822/georgina-rodriguez-primer-posado-oficial-kylian-mbappe-ester-exposito/','Georgina Rodríguez comparte la foto más esperada: el primer posado oficial de Kylian Mbappé y Ester Expósito','2026-12-29T13:31:20');
 COMMIT;
