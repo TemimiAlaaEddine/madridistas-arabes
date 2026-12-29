@@ -745,6 +745,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',8,153876,3814);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',2,23472,806);
+INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',2,49012,2401);
+INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',1,11957,584);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -866,11 +868,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',73,146,960768,338925,20264,1.65470880000000053e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',74,148,974468,345039,20579,1.68368880000000054e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',42,84,564822,596681,133960,3.7829742);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',30,120,262736,92851,17830,0.03012456);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',43,86,565480,625217,136046,3.91804799999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',31,124,271752,95788,18414,0.03109452);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21442,6 +21444,13 @@ INSERT INTO "articles" VALUES(2297,'2026-12-29T20:00:00','tactique','حتى في
 ويحتاج فينيسيوس إلى 8.33 تسديدة و322.7 دقيقة ليسجل، بينما يحتاج ألفاريز إلى 12.5 تسديدة و354.5 دقيقة. وبحسبه، يتفوق البرازيلي في كل الجوانب الهجومية تقريبًا باستثناء التمريرات الحاسمة.
 
 ويذكّر دياث بأن أتلتيكو رفض الصيف الماضي عرضًا من فلورنتينو بقيمة 150 مليون يورو لضم ألفاريز، لكن مردوده الآن ضعيف جدًا: أربعة أهداف فقط في 18 مباراة بكل المسابقات.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','resume','["vinicius", "diomande", "mbappe", "florentino"]','','','','فينيسيوس، في أسوأ فترة من مسيرته، لا يزال أفضل من خوليان ألفاريز','[{"valeur": "12%", "libelle": "فاعلية فينيسيوس التهديفية في الليغا"}, {"valeur": "8%", "libelle": "فاعلية ألفاريز التهديفية في الليغا"}, {"valeur": "150 م€", "libelle": "عرض مرفوض لضم ألفاريز"}]','{"fr": "Même au plus mal, Vinicius reste plus efficace que Julián Álvarez", "en": "Even at his worst, Vinicius is more clinical than Julián Álvarez"}','https://defensacentral.com/uploads/s1/52/33/43/4/vinicius-julian-alvarez.jpeg','[]');
+INSERT INTO "articles" VALUES(2298,'2026-12-29T21:00:00','actus','أربعة أندية تطرق باب كاريراس.. ومورينيو يرفض رحيله','الظهير الأيسر لا يلعب أساسيًا، لكن مدربه لا يريد التفريط فيه قبل الصيف.','يرفض ريال مدريد التخلي عن ألفارو كاريراس في يناير، رغم اهتمام تشيلسي وليفربول وروما ويوفنتوس بالظهير الأيسر، بحسب ما ذكرت «سبورت».
+
+ويبحث الناديان الإنجليزيان عن خيارات في هذا المركز، وقد يمثل صاحب الـ22 عامًا حلًا طويل الأمد لهما. أما روما فتواصلت مع الملكي بشأنه، في حين يتابع يوفنتوس وضعه منذ أيامه في بنفيكا.
+
+لكن مورينيو يعدّه عنصرًا مهمًا في عمق التشكيلة، والبديل الطبيعي لكوكوريا في الجهة اليسرى. ولا يريد المدرب البرتغالي خروج أي لاعب قبل سوق الصيف، لأنه يرى أنه سيحتاج إلى البدائل في كل المراكز خلال ما تبقى من الموسم.
+
+وكان ريال مدريد دفع 50 مليون يورو لضمه من بنفيكا، بعدما رشحه تشابي ألونسو لتدعيم الدفاع، غير أن مستواه جاء مخيبًا في الموسم الماضي والحالي. ويرغب كاريراس في البقاء، لكنه مطالب برفع مستواه لإقناع مورينيو، وقد تعود الأندية المهتمة في الصيف إذا ظلت مشاركاته متقطعة.','Alexis Pereira','أليكسيس بيريرا','Trivela','br','https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','info','["carreras", "mourinho", "cucurella"]','','','','ريال مدريد يرفض التخلي عن كاريراس في يناير رغم اهتمام أربعة أندية','[]','{"fr": "Quatre clubs s''intéressent à Carreras, Mourinho refuse de le laisser partir", "en": "Four clubs are interested in Carreras, but Mourinho won''t let him go", "source": "Sport", "resume_fr": "Chelsea, Liverpool, la Roma et la Juventus s''intéressent à Álvaro Carreras, selon Sport. Le Real Madrid refuse de le céder en janvier, Mourinho le jugeant important comme doublure de Cucurella. Les prétendants pourraient revenir cet été.", "resume_en": "Chelsea, Liverpool, Roma and Juventus are interested in Álvaro Carreras, according to Sport. Real Madrid won''t let him leave in January, as Mourinho values him as Cucurella''s backup. Suitors may return in the summer."}','https://trivela.com.br/thumbor/_BP7gbXDGUyc2htrueBiLS4GON8=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F12%2Fjose-mourinho-real-madrid-2-e1798292955567.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25280,6 +25289,7 @@ INSERT INTO "decisions" VALUES(3611,'2026-12-29T19:31:00','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3612,'2026-12-29T19:35:48','WEEK_MODE','https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','AS','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','info',0,2,2,0,1,2,'PUBLISH','information (importance 0, intérêt 2) · écarté à la rédaction : le texte ne donne pas le nom du gardien choisi par Courtois','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3613,'2026-12-29T20:00:53','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Defensa Central','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de vinicius','22111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3614,'2026-12-29T20:06:04','WEEK_MODE','https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Trivela','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3615,'2026-12-29T21:05:45','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Trivela','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27693,6 +27703,7 @@ INSERT INTO "liens_x" VALUES('13086216','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13087098','https://x.com/ElMadridistAlaa/status/2137990794749567410','2026-12-29T19:15:02.523Z');
 INSERT INTO "liens_x" VALUES('13088632','https://x.com/ElMadridistAlaa/status/2138003374914277428','2026-12-29T20:05:01.772Z');
 INSERT INTO "liens_x" VALUES('13089438','https://x.com/ElMadridistAlaa/status/2138014700336218561','2026-12-29T20:50:01.982Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3420bd816c717eb74f27ef','https://twitter.com/ElMadridistAlaa/status/2138018747310878899','2026-12-29T21:06:07');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29221,6 +29232,7 @@ INSERT INTO "page_facebook" VALUES(2291,'2026-12-29T17:11:15','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2292,'2026-12-29T17:15:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2293,'2026-12-29T17:51:39','1443899325477551_122127975201544862');
 INSERT INTO "page_facebook" VALUES(2294,'2026-12-29T19:15:57','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2298,'2026-12-29T21:06:12','1443899325477551_122128005669544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66493,6 +66505,14 @@ INSERT INTO "posts" VALUES(2297,'🗞️ مقال مترجم | بورخا ديا
 الصيف الماضي اهتم ريال مدريد وبرشلونة بالأرجنتيني. النادي الكتالوني كان الأكثر ملاحقة له، لكن أفضل عرض جاء من فلورنتينو: 150 مليون يورو، ورُفض.
 
 لم يرغب أتلتيكو في البيع، غير أن مردود ألفاريز ضعيف جدًا: أربعة أهداف فقط في 18 مباراة بكل المسابقات، وهو معدل سيئ للغاية لمهاجم نجم.',NULL,'a_envoyer','2026-12-29T20:01:35',NULL,NULL);
+INSERT INTO "posts" VALUES(2298,'🔄 ميركاتو | سبورت | مورينيو يغلق باب رحيل كاريراس في يناير
+
+تشيلسي وليفربول وروما ويوفنتوس مهتمة بالظهير الأيسر، وريال مدريد يرفض التخلي عنه.
+⚪ اهتمام
+
+يرى مورينيو في كاريراس البديل الطبيعي لكوكوريا وعنصرًا مهمًا في عمق التشكيلة، واللاعب نفسه يرغب في البقاء، لكنه مطالب برفع مستواه لإقناع مدربه.
+
+#كاريراس #ريال_مدريد',NULL,'immédiat','2026-12-29T21:05:59','buffer:6b3420bd816c717eb74f27ef','2026-12-29T21:06:07');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:15:44',0.18,1797374400,0.52,1797688800,0.0431347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:36:01',0.18,1797374400,0.52,1797688800,4.77946999999999955e-02);
@@ -68566,6 +68586,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T20:01:35',0.02,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:01:40',0.02,1798588200,0.34,1798898400,0.00087259);
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:06:04',0.02,1798588200,0.34,1798898400,0.02728);
 INSERT INTO "quota_claude" VALUES('2026-12-29T20:46:12',0.02,1798588200,0.34,1798898400,8.43530000000000104e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:05:45',0.02,1798588200,0.34,1798898400,0.02898);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:05:59',0.03,1798588200,0.34,1798898400,0.1350738);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:06:04',0.03,1798588200,0.34,1798898400,9.69960000000000071e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74589,4 +74612,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/courtois-elige-al-mejor-portero-de-la-historia-y-asombra-su-contundencia-no-lo-adivinan-ni-en-10-intentos-f202612-v/','Courtois elige al mejor portero de la historia y asombra su contundencia: no lo adivinan ni en 10 intentos','2026-12-29T19:35:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','2026-12-29T20:00:53');
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro','2026-12-29T20:06:04');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','2026-12-29T21:05:59');
 COMMIT;
