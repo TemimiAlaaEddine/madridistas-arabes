@@ -725,7 +725,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
-INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',10,190818,5429);
+INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',12,233539,6085);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -848,10 +848,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',27,54,330568,120013,7861,0.5918268);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',28,56,344268,123503,8209,0.6106408);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',8,16,11534,40861,464,0.1692694);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',15,30,188932,206766,48427,1.33028719999999966e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',16,32,203364,217861,48735,1.37919439999999959e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',13,52,113543,40692,8584,0.01357103);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -24997,6 +24997,7 @@ INSERT INTO "decisions" VALUES(3550,'2026-12-29T10:31:06','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3551,'2026-12-29T10:41:09','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/milan-aprieta-endrick-mourinho-cierra-puerta-salida.html','Marca','El Milan aprieta por Endrick, pero Mourinho cierra la puerta a su salida','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · écarté à la rédaction : doublon de « déjà publié » : mêmes propos de l''agent d''Endrick sur la pression du Milan et le refus de Mourinho','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3552,'2026-12-29T10:41:09','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-29/thiago-pitarch-se-marcha-cedido-al-racing-de-santander-hasta-final-de-temporada.html','El País','Thiago Pitarch se marcha cedido al Racing de Santander hasta final de temporada',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3553,'2026-12-29T10:45:58','WEEK_MODE','https://www.lagalerna.com/navidades-en-dubai/','La Galerna','Navidades en Dubái','opinion',0,1,1,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'vacances à dubaï','11111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3554,'2026-12-29T10:50:46','WEEK_MODE','https://as.com/futbol/fotorrelato/los-futbolistas-mas-devaluados-del-ano-2026-f202612-f/','AS','Los futbolistas más devaluados del año 2026','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : مكرر : déjà publié (Valverde parmi les joueurs les plus dévalués de 2026), texte sans élément nouveau exploitable','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -65595,7 +65596,6 @@ INSERT INTO "posts" VALUES(2263,'🔄 ميركاتو | واين روني - ست�
 
 #بيلينغهام #ريال_مدريد',NULL,'regroupé','2026-12-29T10:31:25','regroupé','2026-12-29T10:31:26');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:44',0.1,1797337200,0.48,1797688800,4.13006999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:57',0.1,1797337200,0.48,1797688800,0.0520699);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:01:01',0.1,1797337200,0.49,1797688800,3.85127000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:03:38',0.11,1797337200,0.49,1797688800,0.2840459);
@@ -67621,6 +67621,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T10:41:09',0.04,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:41:14',0.04,1798551600,0.33,1798898400,0.0530612);
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:45:55',0.04,1798551600,0.33,1798898400,0.017728);
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:45:58',0.05,1798551600,0.33,1798898400,0.0289158);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:50:46',0.05,1798551600,0.33,1798898400,0.018814);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:50:53',0.05,1798551600,0.33,1798898400,4.89072000000000048e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67684,6 +67686,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/el-guino-definitivo-de-
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Mamadou-sarr-revient-sur-le-penalty-manque-de-brahim-diaz-en-finale-de-la-can-il-lui-a-fait-une-passe/1753637#at_medium=RSS_feeds','2026-12-28T23:45:45',1);
 INSERT INTO "relus_bright" VALUES('https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','2026-12-29T04:20:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','2026-12-29T06:30:53',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/los-futbolistas-mas-devaluados-del-ano-2026-f202612-f/','2026-12-29T10:50:47',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -73583,4 +73586,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rooney-heeft-transferadvies-v
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-29/thiago-pitarch-se-marcha-cedido-al-racing-de-santander-hasta-final-de-temporada.html','Thiago Pitarch se marcha cedido al Racing de Santander hasta final de temporada','2026-12-29T10:41:09');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/milan-aprieta-endrick-mourinho-cierra-puerta-salida.html','El Milan aprieta por Endrick, pero Mourinho cierra la puerta a su salida','2026-12-29T10:41:14');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/navidades-en-dubai/','Navidades en Dubái','2026-12-29T10:45:58');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/los-futbolistas-mas-devaluados-del-ano-2026-f202612-f/','Los futbolistas más devaluados del año 2026','2026-12-29T10:50:53');
 COMMIT;
