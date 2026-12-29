@@ -725,7 +725,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
-INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',4,78785,1166);
+INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',6,122328,4299);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -848,10 +848,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',24,48,289468,109476,6899,5.35936800000000102e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',25,50,303168,112916,7219,5.54270800000000063e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',7,14,10876,33767,417,0.1403536);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',13,26,160068,182998,45173,1.19978079999999986e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',14,28,174500,194965,47986,1.27722599999999975e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',13,52,113543,40692,8584,0.01357103);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21215,6 +21215,13 @@ INSERT INTO "articles" VALUES(2262,'2026-12-29T08:50:00','actus','رومانو: 
 ولا ينتظر رومانو أي تحرك في يناير، لكنه يتوقع ألا يبقى المدافع ولا زميله نيكو باز في كومو موسم 2027-2028، ويرى أن أمام كل منهما فرصة كبيرة للّعب في ريال مدريد أو في إنجلترا.
 
 وكان رامون، البالغ 21 عامًا، قد انتقل من الملكي إلى كومو في يوليو 2025 مقابل 2.5 مليون يورو فقط، مع احتفاظ مدريد ببند لإعادة شرائه ونسبة من إعادة بيعه. وبحسب موقع «تيم توك» البريطاني، تجاوزت قيمته هذا الموسم 50 مليون يورو، وينافس مانشستر يونايتد أرسنال وتشيلسي على ضمه.','','','TEAMtalk',NULL,'https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-nico-paz-jacobo-ramon-boost','Sensational £125m Man Utd double deal gets Fabrizio Romano boost','info','[]','','','','ريال مدريد يتحكم في مستقبل خاكوبو رامون لكنه يحتاج إلى موافقة اللاعب','[{"valeur": "2.5 م€", "libelle": "قيمة انتقال رامون إلى كومو"}, {"valeur": "+50 م€", "libelle": "قيمة رامون هذا الموسم"}]','{"fr": "Romano : le Real Madrid contrôle l''avenir de Jacobo Ramon, mais le joueur devra dire oui", "en": "Romano: Real Madrid control Jacobo Ramon''s future, but the player must agree", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid dispose d''une clause de rachat pour Jacobo Ramon, défenseur de Côme, mais aura besoin de son accord. Des clubs de Premier League commencent à approcher son entourage. Rien n''est attendu en janvier ; un départ de Côme est envisagé pour l''été.", "resume_en": "According to Fabrizio Romano, Real Madrid hold a buy-back clause for Como defender Jacobo Ramon but would need his approval. Premier League clubs are starting to contact people close to him. Nothing is expected in January; a summer move from Como is anticipated."}','https://images.teamtalk.com/content/uploads/2026/12/29084356/jacobo-ramon-fabrizio-romano-man-utd.jpg','[]');
+INSERT INTO "articles" VALUES(2263,'2026-12-29T10:30:00','actus','روني يحلم ببيلينغهام: «سأبني النادي كله حوله»','أسطورة مانشستر يونايتد يتحسر على أن نجم ريال مدريد لم يختر ناديه من قبل، ولا يزال يرى الباب مفتوحًا في المستقبل.','وضع واين روني، أسطورة مانشستر يونايتد، نجم ريال مدريد جود بيلينغهام ضمن أحلامه لمستقبل ناديه السابق على المدى الأبعد، خلال حديثه في بودكاست «ستيك تو يونايتد» الذي نقلته «فوتبول إنترناشونال» الهولندية.
+
+وأبدى روني أسفه لأن لاعب الوسط الإنجليزي لم يختر يونايتد في السابق، وأشاد بشخصيته ومطالبته زملاءه بتقديم المزيد رغم صغر سنه، وقال: «سأبني النادي كله حوله».
+
+ويتوقع روني أن يرغب بيلينغهام في اللعب بالدوري الإنجليزي الممتاز في مرحلة ما من مسيرته. وهو واثق من عودة يونايتد إلى القمة، ويرى أن الدولي الإنجليزي قد يكون من يقوده إليها في السنوات المقبلة.
+
+أما في يناير، فدعا روني إلى التعاقد مع إيفان توني لحاجة الفريق إلى هدّاف حقيقي. وتحدث عن صعوبة بيع جوشوا زيركزي وماسون ماونت وليساندرو مارتينيز بسبب رواتبهم، ورأى أن رحيل ماركوس راشفورد أفضل للاعب والنادي.','Wayne Rooney','واين روني','Voetbal International','nl','https://www.vi.nl/nieuws/rooney-heeft-transferadvies-voor-united-vervang-zirkzee-door-toney','Rooney wil af van Zirkzee en droomt van United met Bellingham','info','["bellingham"]','بودكاست ستيك تو يونايتد','','','روني يحلم ببيلينغهام في مانشستر يونايتد ويقول إنه سيبني النادي كله حوله','[]','{"fr": "Rooney rêve de Bellingham à Manchester United : « Je construirais tout le club autour de lui »", "en": "Rooney dreams of Bellingham at Manchester United: \"I would build the whole club around him\"", "source": "Wayne Rooney (podcast Stick to United)", "resume_fr": "Dans le podcast Stick to United, Wayne Rooney dit rêver, à plus long terme, de voir Jude Bellingham à Manchester United. Il regrette que le milieu du Real Madrid n''ait jamais choisi le club et pense qu''il voudra jouer en Premier League à un moment de sa carrière.", "resume_en": "On the Stick to United podcast, Wayne Rooney said that in the longer term he dreams of seeing Jude Bellingham at Manchester United. He regrets that the Real Madrid midfielder never chose the club and expects him to want to play in the Premier League at some point."}','https://webp.vi.cdn.pxr.nl/news/2026/12/29/c112c7f0c2402d7590a1b9bcebd0e15405f2a0f9.jpg?width=1200','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24985,6 +24992,7 @@ INSERT INTO "decisions" VALUES(3546,'2026-12-29T10:00:55','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3547,'2026-12-29T10:00:55','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261229/real-madrid-hace-oficial-cesion-thiago-pitarch-racing-santander-final-temporada/1003744509841_0.html','El Español','El Real Madrid hace oficial la cesión de Thiago Pitarch al Racing de Santander hasta final de temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3548,'2026-12-29T10:10:54','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/oficial-real-madrid-anuncia-cesion-thiago-pitarch-racing-santander-hasta-30-junio-2027_348728_102.html','Defensa Central','Oficial: el Real Madrid anuncia la cesión de Thiago Pitarch al Racing de Santander hasta el 30 de junio del 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3549,'2026-12-29T10:20:46','WEEK_MODE','https://www.managingmadrid.com/117108/official-thiago-pitarch-signs-for-racing-santander-on-loan-deal','Managing Madrid','OFFICIAL: Thiago Pitarch signs for Racing Santander on loan deal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3550,'2026-12-29T10:31:06','WEEK_MODE','https://www.vi.nl/nieuws/rooney-heeft-transferadvies-voor-united-vervang-zirkzee-door-toney','Voetbal International','Rooney wil af van Zirkzee en droomt van United met Bellingham','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,0);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28868,6 +28876,7 @@ INSERT INTO "page_facebook" VALUES(2259,'2026-12-29T09:01:33','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2260,'2026-12-29T09:36:16','1443899325477551_122127852249544862');
 INSERT INTO "page_facebook" VALUES(2261,'2026-12-29T09:51:07','1443899325477551_122127855579544862');
 INSERT INTO "page_facebook" VALUES(2262,'2026-12-29T09:56:18','1443899325477551_122127856437544862');
+INSERT INTO "page_facebook" VALUES(2263,'2026-12-29T10:31:26','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65572,6 +65581,15 @@ INSERT INTO "posts" VALUES(2262,'🔄 ميركاتو | فابريزيو روما
 ويذكر موقع «تيم توك» البريطاني أن مانشستر يونايتد ينافس أرسنال وتشيلسي على المدافع البالغ 21 عامًا، الذي تجاوزت قيمته 50 مليون يورو.
 
 #خاكوبو_رامون #ريال_مدريد',NULL,'immédiat','2026-12-29T09:56:02','buffer:6b3383bc5a6ad1030a3b81e8','2026-12-29T09:56:14');
+INSERT INTO "posts" VALUES(2263,'🔄 ميركاتو | واين روني - ستيك تو يونايتد البريطانية | «سأبني النادي كله حول بيلينغهام»
+
+أسطورة مانشستر يونايتد يضع نجم ريال مدريد ضمن أحلامه للمستقبل، ويأسف لأنه لم يختر ناديه من قبل.
+
+ويشيد روني بشخصية بيلينغهام: «رغم صغر سنه، يطالب زملاءه بالمزيد».
+
+ويتوقع أن يرغب اللاعب في خوض تجربة الدوري الإنجليزي الممتاز يومًا ما، وقد يكون في نظره من يعيد يونايتد إلى القمة خلال السنوات المقبلة.
+
+#بيلينغهام #ريال_مدريد',NULL,'regroupé','2026-12-29T10:31:25','regroupé','2026-12-29T10:31:26');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:44',0.1,1797337200,0.48,1797688800,4.13006999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:50:57',0.1,1797337200,0.48,1797688800,0.0520699);
@@ -67593,6 +67611,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T10:01:02',0.04,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:10:54',0.04,1798551600,0.33,1798898400,0.016264);
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:11:00',0.04,1798551600,0.33,1798898400,0.00104496);
 INSERT INTO "quota_claude" VALUES('2026-12-29T10:20:46',0.04,1798551600,0.33,1798898400,0.016442);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:31:06',0.04,1798551600,0.33,1798898400,0.018334);
+INSERT INTO "quota_claude" VALUES('2026-12-29T10:31:25',0.04,1798551600,0.33,1798898400,7.74451999999999918e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73551,4 +73571,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/mercado-fichajes/viniciu
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/oficial-real-madrid-anuncia-cesion-thiago-pitarch-racing-santander-hasta-30-junio-2027_348728_102.html','Oficial: el Real Madrid anuncia la cesión de Thiago Pitarch al Racing de Santander hasta el 30 de junio del 2027','2026-12-29T10:10:54');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117108/official-thiago-pitarch-signs-for-racing-santander-on-loan-deal','OFFICIAL: Thiago Pitarch signs for Racing Santander on loan deal','2026-12-29T10:20:46');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/oficial-thiago-pitarch-cedido-al-racing-de-santander-cadena-ser/','Oficial: Thiago Pitarch, cedido al Racing de Santander','2026-12-29T10:20:46');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/rooney-heeft-transferadvies-voor-united-vervang-zirkzee-door-toney','Rooney wil af van Zirkzee en droomt van United met Bellingham','2026-12-29T10:31:25');
 COMMIT;
