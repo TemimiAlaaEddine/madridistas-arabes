@@ -721,7 +721,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',6,105893,5400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',2,23776,1579);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
-INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',2,47081,13696);
+INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',4,89691,16068);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',1,11994,388);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -844,10 +844,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',11,22,111368,66303,3894,3.15332800000000079e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',12,24,125068,69364,4123,3.31240800000000057e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',5,10,7470,23665,323,0.098657);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',7,14,73476,111820,34308,0.7977356);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',8,16,87908,123233,36451,0.8662648);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',7,28,59834,23362,4468,0.00750754);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21181,6 +21181,13 @@ INSERT INTO "articles" VALUES(2257,'2026-12-29T08:00:00','actus','مورينيو
 وكانت استعادة كامافينغا من أهداف المدرب البرتغالي، الذي وثق بقدراته منذ وصوله رغم النقاط التي يرى أنه مطالب بتحسينها. وأشار المصدر إلى أن اللاعب غيّر أسلوب عمله بعد عدة محادثات مع مورينيو لتفادي الإصابات وتحسين جاهزيته، إلى جانب عمل تكتيكي مكثف.
 
 ومن المنتظر أن يبدأ كامافينغا أساسيًا في مباريات كثيرة، مع التناوب مع برناردو سيلفا إلى جانب تشواميني في محور الارتكاز. ويبدو الفرنسي حاليًا أقرب إلى البقاء الموسم المقبل منه إلى الرحيل، خلافًا لوضعه في أغسطس.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/mourinho-ha-pedido-khedira-trabajar-con-camavinga-sus-incorporaciones-area-rival_348717_102.html','Mourinho le ha pedido a Khedira trabajar con Camavinga sus incorporaciones al área rival','info','["camavinga", "mourinho", "bernardo", "tchouameni"]','','','','مورينيو يطلب من خضيرة تطوير انطلاقات كامافينغا من الوسط نحو منطقة الجزاء','[]','{"fr": "Mourinho charge Khedira de développer les montées de Camavinga dans la surface", "en": "Mourinho asks Khedira to work on Camavinga''s runs into the box", "resume_fr": "Selon Defensa Central, José Mourinho a demandé à Khedira de travailler avec Camavinga ses projections vers la surface adverse. Le Français devrait alterner avec Bernardo Silva aux côtés de Tchouaméni et serait désormais plus proche de rester la saison prochaine que de partir.", "resume_en": "According to Defensa Central, José Mourinho has asked Khedira to work with Camavinga on his runs into the opposition box. The Frenchman is expected to rotate with Bernardo Silva alongside Tchouaméni and is now said to be closer to staying next season than leaving."}','https://defensacentral.com/uploads/s1/52/32/38/5/khedira-camavinga-realmadrid-partido.jpeg','[]');
+INSERT INTO "articles" VALUES(2258,'2026-12-29T07:59:43','actus','فالنسيا يخطف أحد أبرز كشافي أكاديمية ريال مدريد','رجل ساهم في بروز أسماء من أكاديمية الملكي يغيّر وجهته. والمحطة المقبلة نادٍ يعرفه جيدًا منذ سنوات.','يغادر تشافي موتشولي، منسق استقطاب المواهب على المستوى الوطني في ريال مدريد، النادي لينضم إلى شبكة الكشافين في فالنسيا ابتداءً من 4 يناير المقبل، بحسب «ماركا».
+
+ويُعد موتشولي من الرجال البارزين في أكاديمية الملكي، وقد تعاقد معه النادي في 2020 بعد ست سنوات في برشلونة، حيث عمل منسقًا لقسم الكشافين في «لا ماسيا».
+
+وستكون مهمته في فالنسيا قيادة شبكة استقطاب اللاعبين خلفًا لخوسيه خيمينيز، ومنح أكاديمية النادي نفسًا جديدًا. وهي عودة إلى بيت سبق أن عمل فيه قبل 18 عامًا.
+
+وخلال فترته في ريال مدريد، حضر موتشولي في مرحلة بروز لاعبين مثل فيكتور مونيوز وتياغو بيتارش وخوان مارتينيز وفران غونزاليس وثيريا. أما في برشلونة فكان له دور مهم في ظهور أسماء من بينها فيرمين وغافي.','DIEGO PICÓ/javier lázaro','دييغو بيكو / خافيير لازارو','Marca','es','https://www.marca.com/futbol/valencia/2026/12/29/valencia-pesca-red-fichajes-real-madrid.html','El Valencia ''pesca'' en la red de fichajes del Real Madrid','info','[]','','','','فالنسيا يضم تشافي موتشولي منسق استقطاب المواهب في ريال مدريد','[]','{"fr": "Valence recrute l''un des principaux recruteurs de l''académie du Real Madrid", "en": "Valencia hire one of Real Madrid academy''s key talent scouts", "resume_fr": "Xavi Mocholí, coordinateur national du recrutement au Real Madrid, rejoint Valence, selon Marca. À partir du 4 janvier, il dirigera le réseau de détection de joueurs du club, où il avait déjà travaillé il y a 18 ans.", "resume_en": "Xavi Mocholí, Real Madrid''s national recruitment coordinator, is joining Valencia, according to Marca. From 4 January, he will lead the club''s player scouting network, returning to a club where he worked 18 years ago."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b32af488e9b4.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24932,6 +24939,7 @@ INSERT INTO "decisions" VALUES(3529,'2026-12-29T07:45:42','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3530,'2026-12-29T07:45:42','WEEK_MODE','https://www.vi.nl/nieuws/ronaldo-jaloers-op-mbappe-dan-zou-ik-tweeduizend-goals-maken','Voetbal International','Ronaldo jaloers op Mbappé: ''Dan zou ik tweeduizend goals maken''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3531,'2026-12-29T08:00:58','WEEK_MODE','https://defensacentral.com/actualidad/mourinho-ha-pedido-khedira-trabajar-con-camavinga-sus-incorporaciones-area-rival_348717_102.html','Defensa Central','Mourinho le ha pedido a Khedira trabajar con Camavinga sus incorporaciones al área rival','info',1,2,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3532,'2026-12-29T08:00:58','WEEK_MODE','https://www.defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Defensacentral.com','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3533,'2026-12-29T08:05:38','WEEK_MODE','https://www.marca.com/futbol/valencia/2026/12/29/valencia-pesca-red-fichajes-real-madrid.html','Marca','El Valencia ''pesca'' en la red de fichajes del Real Madrid','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27298,6 +27306,7 @@ INSERT INTO "liens_x" VALUES('13068474','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3353b8f01cea63a0dcb3e8','https://twitter.com/ElMadridistAlaa/status/2137798606509752593','2026-12-29T06:31:21');
 INSERT INTO "liens_x" VALUES('13069269','https://x.com/ElMadridistAlaa/status/2137798289932312804','2026-12-29T06:30:05.847Z');
 INSERT INTO "liens_x" VALUES('buffer:6b33653ff01cea63a0e342db','https://twitter.com/ElMadridistAlaa/status/2137817427702407457','2026-12-29T07:46:09');
+INSERT INTO "liens_x" VALUES('13071469','https://x.com/ElMadridistAlaa/status/2137822181430362281','2026-12-29T08:05:01.865Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28798,6 +28807,7 @@ INSERT INTO "page_facebook" VALUES(2252,'2026-12-29T07:46:15','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2253,'2026-12-29T08:02:27','1443899325477551_122127825435544862');
 INSERT INTO "page_facebook" VALUES(2254,'2026-12-29T08:02:38','1443899325477551_122127825591544862');
 INSERT INTO "page_facebook" VALUES(2257,'2026-12-29T08:02:45','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2258,'2026-12-29T08:05:54','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65460,8 +65470,16 @@ INSERT INTO "posts" VALUES(2257,'📰 خبر | ديفينسا سنترال | م�
 وبعدما رآه كثيرون خارج النادي الصيف الماضي، يبدو الآن أقرب إلى البقاء الموسم المقبل.
 
 #كامافينغا #ريال_مدريد',NULL,'regroupé','2026-12-29T08:02:16','regroupé','2026-12-29T08:02:17');
+INSERT INTO "posts" VALUES(2258,'📰 خبر | ماركا | فالنسيا يضم أحد أبرز كشافي أكاديمية ريال مدريد
+
+تشافي موتشولي، منسق استقطاب المواهب على المستوى الوطني في الملكي، يبدأ مهمته الجديدة في 4 يناير.
+
+سيقود شبكة استقطاب اللاعبين في فالنسيا، النادي الذي سبق أن عمل في أكاديميته قبل 18 عامًا، وانضم إلى ريال مدريد في 2020 قادمًا من برشلونة.
+
+وخلال فترته مع الملكي، حضر في مرحلة بروز لاعبين مثل تياغو بيتارش وخوان مارتينيز وثيريا.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T08:05:54','regroupé','2026-12-29T08:05:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T08:03:41',0.02,1797337200,0.48,1797688800,0.2744279);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:10:53',0.04,1797337200,0.48,1797688800,0.0370467);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:15:51',0.05,1797337200,0.48,1797688800,3.42327000000000047e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:45:55',0.05,1797337200,0.48,1797688800,0.0346727);
@@ -67471,6 +67489,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T07:46:06',0.08,1798533600,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:00:58',0.08,1798533600,0.32,1798898400,1.50619999999999989e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:02:16',0.08,1798533600,0.32,1798898400,2.00499200000000016e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T08:02:20',0.09,1798533600,0.32,1798898400,0.00087765);
+INSERT INTO "quota_claude" VALUES('2026-12-29T08:05:38',0.09,1798533600,0.32,1798898400,0.015908);
+INSERT INTO "quota_claude" VALUES('2026-12-29T08:05:54',0.09,1798533600,0.32,1798898400,0.0685292);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73411,4 +73431,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ronaldo-jaloers-op-mbappe-dan
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-postura-del-real-madrid-ante-el-caso-vinicius-por-que-aposto-por-su-renovacion-y-que-espera-del-brasileno-para-recuperar-al-bernabeu-cadena-ser/','La postura del Real Madrid ante el ''caso Vinícius'': por qué apostó por su renovación y qué espera del brasileño para recuperar al Bernabéu','2026-12-29T07:46:00');
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/real-madrid-noticias/miguel-angel-diaz-afirma-madrid-va-poner-bellingham-en-mismo-escalon-economico-vinicius-renovar-40-millones-ano_348668_102.html','Miguel Ángel Díaz afirma que el Madrid va a poner a Bellingham en el mismo escalón económico que Vinicius para renovar: 40 millones al año','2026-12-29T08:00:58');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mourinho-ha-pedido-khedira-trabajar-con-camavinga-sus-incorporaciones-area-rival_348717_102.html','Mourinho le ha pedido a Khedira trabajar con Camavinga sus incorporaciones al área rival','2026-12-29T08:02:16');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/valencia/2026/12/29/valencia-pesca-red-fichajes-real-madrid.html','El Valencia ''pesca'' en la red de fichajes del Real Madrid','2026-12-29T08:05:54');
 COMMIT;
