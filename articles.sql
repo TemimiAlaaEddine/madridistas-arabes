@@ -723,7 +723,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
 INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','sonnet',5,106634,16134);
 INSERT INTO "appels_claude" VALUES('2026-12-29T08','haiku',2,23898,1081);
-INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',10,168432,5671);
+INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',12,210753,7371);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',3,35622,1445);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -846,10 +846,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',19,38,220968,92175,5300,4.43872800000000067e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',20,40,234668,95462,5712,4.62514800000000059e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',7,14,10876,33767,417,0.1403536);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',10,20,116772,147503,40917,1.01089919999999988e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',11,22,131204,158401,42205,1.06881839999999983e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',11,44,95709,34997,6606,0.01126389);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21204,6 +21204,9 @@ INSERT INTO "articles" VALUES(2260,'2026-12-29T09:33:38','club','البرناب�
 وحصلت الملاعب الثلاثة في تقرير التقييم في نوفمبر 2024 على العلامة نفسها: 4.3 من 5.
 
 أما كامب نو فينتظر تركيب سقفه العملاق، على أن تكتمل أشغاله في موسم 2028-2029 بسعة تقارب 105 آلاف. وفي المغرب يرتفع ملعب بسعة 115 ألف متفرج، يُؤمل أن يجهز أواخر 2027 أو مطلع 2028.','','','Voetbal International','nl','https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','info','[]','','','','البرنابيو هو الأكثر تقدمًا في البناء بين المرشحين الثلاثة لكن سعته موضع سؤال','[{"valeur": "1703", "libelle": "مقاعد تنقص البرنابيو في الملف"}, {"valeur": "4.3/5", "libelle": "تقييم الفيفا للملاعب الثلاثة"}, {"valeur": "115 ألفًا", "libelle": "سعة ملعب الحسن الثاني المنتظرة"}]','{"fr": "Finale du Mondial 2030 : il manque 1 703 places au Bernabéu sur le papier", "en": "2030 World Cup final: the Bernabéu is 1,703 seats short on paper", "resume_fr": "Le Bernabéu, le Camp Nou et le futur Grand Stade Hassan II au Maroc visent la finale du Mondial 2030, avec la même note de la FIFA (4,3 sur 5). La capacité inscrite au dossier pour le Bernabéu (78 297) est sous le minimum de 80 000, mais la FIFA ne l''a pas écarté.", "resume_en": "The Bernabéu, Camp Nou and Morocco''s future Grand Stade Hassan II are vying for the 2030 World Cup final, all rated 4.3 out of 5 by FIFA. The Bernabéu''s listed capacity (78,297) is below the 80,000 minimum, but FIFA has not ruled it out."}','https://webp.vi.cdn.pxr.nl/news/2026/12/29/a1bfea015a450b634795f4fc19a04d4029cf4bcc.png?width=1200','[]');
+INSERT INTO "articles" VALUES(2261,'2026-12-29T09:40:00','actus','رسميًا.. تياغو بيتارش معار إلى راسينغ سانتاندير','لاعب ريال مدريد يقضي ما تبقى من الموسم بقميص راسينغ، والاتفاق بين الناديين يمتد حتى 30 يونيو 2027.','أعلن ريال مدريد رسميًا اتفاقه مع ريال راسينغ كلوب دي سانتاندير على إعارة لاعبه تياغو بيتارش، بحسب بيان نشره النادي الملكي.
+
+وتستمر الإعارة حتى نهاية الموسم الحالي، أي إلى 30 يونيو 2027، يدافع خلالها بيتارش عن ألوان النادي القادم من سانتاندير.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Comunicado Oficial: Thiago','info','["pitarch"]','','','','ريال مدريد يعير تياغو بيتارش إلى راسينغ سانتاندير حتى نهاية الموسم','[]','{"fr": "Officiel : le Real Madrid prête Thiago Pitarch au Racing Santander", "en": "Official: Real Madrid loan Thiago Pitarch to Racing Santander", "resume_fr": "Le Real Madrid a annoncé un accord avec le Racing Santander pour le prêt de Thiago Pitarch. Le joueur y évoluera jusqu''à la fin de la saison, le 30 juin 2027.", "resume_en": "Real Madrid have announced an agreement with Racing Santander to loan them Thiago Pitarch. The player will stay there until the end of the season, on 30 June 2027."}','https://assets.realmadrid.com/is/image/realmadrid/FOTO_ESCUDO_COMUNICADO_OFICIAL?wid=1200&hei=675','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24966,6 +24969,7 @@ INSERT INTO "decisions" VALUES(3538,'2026-12-29T09:20:50','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3539,'2026-12-29T09:20:50','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-podra-seguir-fichando-hasta-3-marzo-nba-eurocup-dos-alternativas-reforzarse_348724_102.html','Defensa Central','El Real Madrid podrá seguir fichando hasta el 3 de marzo: la NBA y la EuroCup, dos alternativas para reforzarse',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3540,'2026-12-29T09:35:45','WEEK_MODE','https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Voetbal International','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3541,'2026-12-29T09:45:56','WEEK_MODE','https://www.footmercato.net/a7825360196138361600-udinese-david-alaba-lourdement-recadre-par-son-coach','Foot Mercato','Udinese : David Alaba lourdement recadré par son coach',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3542,'2026-12-29T09:50:49','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: Thiago','info',2,1,2,2,1,1,'PUBLISH','site du club','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25300,6 +25304,7 @@ INSERT INTO "faits" VALUES(248,2225,'2026-12-28T16:20:55','Carlos Espí a été 
 INSERT INTO "faits" VALUES(249,2226,'2026-12-28T17:02:04','Au Mondial 2026, Mbappé est devenu le meilleur buteur de l''histoire de la Coupe du monde (22 buts) et a obtenu le Soulier d''or avec 10 buts.');
 INSERT INTO "faits" VALUES(250,2230,'2026-12-28T17:25:58','Mbappé a été élu meilleur attaquant de l''année aux Globe Soccer Awards à Dubaï (décembre 2026).');
 INSERT INTO "faits" VALUES(251,2232,'2026-12-28T17:41:00','En décembre 2026, Mbappé a été élu joueur de l''année aux Globe Soccer Awards à Dubaï.');
+INSERT INTO "faits" VALUES(252,2261,'2026-12-29T09:50:59','29 décembre 2026 : le Real Madrid officialise le prêt de Thiago Pitarch au Racing Santander jusqu''au 30 juin 2027.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27339,6 +27344,7 @@ INSERT INTO "liens_x" VALUES('13072307','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3376e828d8733306f92e6f','https://twitter.com/ElMadridistAlaa/status/2137836389978817003','2026-12-29T09:01:29');
 INSERT INTO "liens_x" VALUES('13073237','https://x.com/ElMadridistAlaa/status/2137843592987361402','2026-12-29T09:30:06.899Z');
 INSERT INTO "liens_x" VALUES('buffer:6b337f097ea0379e2230135b','https://twitter.com/ElMadridistAlaa/status/2137845119705375181','2026-12-29T09:36:11');
+INSERT INTO "liens_x" VALUES('buffer:6b338286540cfa944399a065','https://twitter.com/ElMadridistAlaa/status/2137848864665178586','2026-12-29T09:51:04');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28842,6 +28848,7 @@ INSERT INTO "page_facebook" VALUES(2257,'2026-12-29T08:02:45','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2258,'2026-12-29T08:05:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2259,'2026-12-29T09:01:33','1443899325477551_122127837489544862');
 INSERT INTO "page_facebook" VALUES(2260,'2026-12-29T09:36:16','1443899325477551_122127852249544862');
+INSERT INTO "page_facebook" VALUES(2261,'2026-12-29T09:51:07','1443899325477551_122127855579544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65529,6 +65536,13 @@ INSERT INTO "posts" VALUES(2260,'🏟️ برنابيو | فوتبول إنتر�
 الفيفا لم يستبعد الملعب ومستعد للبحث عن حل مع إدارته عند الحاجة، والبرنابيو هو الأكثر تقدمًا في البناء بين المرشحين. المنافسان هما كامب نو وملعب الحسن الثاني الكبير في المغرب، والثلاثة نالوا التقييم نفسه في نوفمبر 2024: 4.3 من 5.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-29T09:36:01','buffer:6b337f097ea0379e2230135b','2026-12-29T09:36:11');
+INSERT INTO "posts" VALUES(2261,'✅ رسميًا | ريال مدريد | تياغو بيتارش إلى راسينغ سانتاندير على سبيل الإعارة
+
+الاتفاق بين الناديين يمتد حتى نهاية الموسم الحالي.
+
+ويبقى بيتارش معارًا إلى النادي القادم من سانتاندير حتى 30 يونيو 2027.
+
+#تياغو_بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-29T09:50:59','buffer:6b338286540cfa944399a065','2026-12-29T09:51:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:05:38',0.08,1797337200,0.48,1797688800,0.0348487);
 INSERT INTO "quota_claude" VALUES('2026-12-15T10:15:49',0.09,1797337200,0.48,1797688800,0.0350267);
@@ -67543,6 +67557,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T09:35:45',0.02,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:36:01',0.02,1798551600,0.33,1798898400,0.0753472);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:36:06',0.03,1798551600,0.33,1798898400,0.00087967);
 INSERT INTO "quota_claude" VALUES('2026-12-29T09:45:56',0.03,1798551600,0.33,1798898400,0.014942);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:50:49',0.03,1798551600,0.33,1798898400,0.018642);
+INSERT INTO "quota_claude" VALUES('2026-12-29T09:50:59',0.03,1798551600,0.33,1798898400,5.7919200000000004e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73492,4 +73508,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-futbol-moderno-es-maravil
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-podra-seguir-fichando-hasta-3-marzo-nba-eurocup-dos-alternativas-reforzarse_348724_102.html','El Real Madrid podrá seguir fichando hasta el 3 de marzo: la NBA y la EuroCup, dos alternativas para reforzarse','2026-12-29T09:20:50');
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/drie-stadions-hetzelfde-rapportcijfer-de-strijd-om-de-wk-finale-van-2030','Drie stadions, hetzelfde rapportcijfer: de strijd om de WK-finale van 2030','2026-12-29T09:36:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7825360196138361600-udinese-david-alaba-lourdement-recadre-par-son-coach','Udinese : David Alaba lourdement recadré par son coach','2026-12-29T09:45:56');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-thiago-29-12-2026','Comunicado Oficial: Thiago','2026-12-29T09:51:00');
 COMMIT;
