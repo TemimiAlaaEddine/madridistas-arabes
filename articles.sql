@@ -730,7 +730,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
-INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',6,125066,5128);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','sonnet',8,170443,7610);
+INSERT INTO "appels_claude" VALUES('2026-12-29T13','haiku',1,11880,587);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -852,11 +853,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',44,88,563468,185843,12330,0.9231948);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',45,90,577168,190188,12770,0.9463488);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',25,50,333252,336445,78053,2.15973519999999918e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',15,60,131582,46649,9570,0.01543662);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',26,52,347684,349341,80095,2.23318639999999923e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',16,64,139063,51044,10157,0.01668433);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21297,6 +21298,13 @@ INSERT INTO "articles" VALUES(2274,'2026-12-29T13:09:14','actus','غوندوغا
 ويعتقد لاعب غلطة سراي أن تايلور كان سيحتسب ركلة جزاء لو شاهد الشاشة، وأن ألمانيا كانت ستفوز «على الأرجح»، ولما توجت إسبانيا باللقب. ومع ذلك أبدى تفهمه للخطأ، قائلًا: «في النهاية نحن بشر وكلنا نرتكب الأخطاء».
 
 وانتقد غوندوغان أيضًا طول مراجعات الفيديو التي تقتل إيقاع اللعب، ودعا إلى منح المسؤولية لشخص واحد.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','info','["cucurella"]','','','','غوندوغان يرى أن احتساب لمسة يد كوكوريا كان سيمنح ألمانيا الفوز على الأرجح','[]','{"fr": "Gündogan relance la polémique sur la main de Cucurella à l''Euro 2024", "en": "Gündogan reopens the debate over Cucurella''s handball at Euro 2024", "resume_fr": "Ilkay Gündogan estime que la VAR aurait dû intervenir sur la main de Marc Cucurella lors du quart de finale Espagne-Allemagne de l''Euro 2024. Selon lui, l''arbitre Anthony Taylor lui a confié que la VAR ne lui avait pas demandé de revoir l''action, et l''Allemagne aurait probablement gagné.", "resume_en": "Ilkay Gündogan says VAR should have stepped in over Marc Cucurella''s handball in the Euro 2024 quarter-final between Spain and Germany. He says referee Anthony Taylor told him VAR never asked him to review it, and Germany would probably have won."}','https://cadenaser.com/resizer/v2/3FTZJJDAMRB3LGFLLU357OD4BE.jpg?auth=eb9c4c2016aaed0e8153ddc44a6fb44f0b392b31ef9ceae07b4595497e64d9c3&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2275,'2026-12-29T13:13:57','actus','مورينيو يستقبل لاعبي ريال مدريد بالميزان بعد العطلة','خطة فردية رافقت كل لاعب في إجازة الأعياد، والأربعاء موعد كشف من التزم بها. ومن تجاوز الحد قد يدفع الثمن على دكة البدلاء.','يُخضع جوزيه مورينيو لاعبي ريال مدريد للميزان عند عودتهم إلى التدريبات غدًا الأربعاء 30 ديسمبر، حسب ما ذكرت «ديفينسا سنترال»، للتأكد من أنهم لم يكتسبوا وزنًا زائدًا خلال عطلة الأعياد.
+
+وكان كل لاعب قد غادر في الإجازة ببرنامج عمل خاص به، هدفه الحفاظ على لياقته رغم موائد عيد الميلاد. ويثق المدرب البرتغالي في احترافية لاعبيه، لكنه يعدّ الالتزام بالخطة أول اختبار لجديتهم، ومن يتجاوز المطلوب قد يجلس على دكة البدلاء في المباريات المقبلة.
+
+ويريد مورينيو أن يكون الفريق جاهزًا لافتتاح عام 2027 بالفوز على خيتافي يوم الأحد 3 يناير.
+
+وعلى صعيد الغيابات، يبقى أسينسيو الغائب الوحيد بسبب إصابة تعرض لها قبل أيام، بينما ينتظر الفريق معرفة ما إذا كان رودريغو سينخرط كليًا في التدريبات الجماعية، مع توقع أن تأتيه أولى فرص دخول قائمة المباريات خلال يناير.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','info','["mourinho", "rodrygo", "asencio"]','','','','مورينيو يُخضع لاعبي ريال مدريد للميزان عند عودتهم من عطلة الأعياد','[]','{"fr": "Mourinho attend les joueurs du Real Madrid avec la balance après les fêtes", "en": "Mourinho to weigh Real Madrid players on their return from the holidays", "resume_fr": "Selon Defensa Central, Mourinho pèsera les joueurs du Real Madrid à la reprise, mercredi 30 décembre. Chacun est parti en vacances avec un programme personnalisé pour ne pas prendre de poids. Le Real affronte ensuite Getafe dimanche 3 janvier.", "resume_en": "According to Defensa Central, Mourinho will weigh Real Madrid''s players when training resumes on Wednesday, December 30. Each left for the holidays with a personal plan to avoid gaining weight. Real then face Getafe on Sunday, January 3."}','https://defensacentral.com/uploads/s1/52/33/09/9/mourinho-jugadores-bascula.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25095,6 +25103,8 @@ INSERT INTO "decisions" VALUES(3572,'2026-12-29T13:00:54','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3573,'2026-12-29T13:05:43','WEEK_MODE','https://www.footmercato.net/a3648638498285196995-le-real-madrid-veut-mettre-la-main-sur-un-jeune-attaquant-uruguayen','Foot Mercato','Le Real Madrid veut mettre la main sur un jeune attaquant uruguayen',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3574,'2026-12-29T13:10:43','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/charla-motivadora-asencio-infantiles-futures-reventar-ponga-delante.html','Marca','La charla motivadora de Asencio a los infantiles de la Futures: "A reventar al que se ponga por delante"','info',0,2,1,1,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3575,'2026-12-29T13:15:44','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Cadena SER','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3576,'2026-12-29T13:21:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Defensa Central','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','info',1,2,2,1,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3577,'2026-12-29T13:21:13','WEEK_MODE','https://cadenaser.com/cataluna/2026/12/29/anton-meana-per-primera-vegada-lentorn-de-vinicius-es-planteja-deixar-el-reial-madrid-sercat/','Cadena SER','Antón Meana: "Per primera vegada, l''entorn de Vinicius es planteja deixar el Reial Madrid"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27480,6 +27490,7 @@ INSERT INTO "liens_x" VALUES('13074003','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13075044','https://x.com/ElMadridistAlaa/status/2137867483818393975','2026-12-29T11:05:02.817Z');
 INSERT INTO "liens_x" VALUES('13075939','https://x.com/ElMadridistAlaa/status/2137878806157545763','2026-12-29T11:50:02.336Z');
 INSERT INTO "liens_x" VALUES('buffer:6b33a22b915474806abf63a5','https://twitter.com/ElMadridistAlaa/status/2137882844655452381','2026-12-29T12:06:05');
+INSERT INTO "liens_x" VALUES('buffer:6b33b3db2a68e87cc654d16d','https://twitter.com/ElMadridistAlaa/status/2137901835654422939','2026-12-29T13:21:33');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28995,6 +29006,7 @@ INSERT INTO "page_facebook" VALUES(2271,'2026-12-29T12:06:08','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2272,'2026-12-29T12:31:10','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2273,'2026-12-29T13:10:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2274,'2026-12-29T13:16:04','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2275,'2026-12-29T13:21:38','1443899325477551_122127900339544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65873,6 +65885,13 @@ INSERT INTO "posts" VALUES(2274,'📰 خبر | كادينا سير | غوندو�
 ورغم ذلك أبدى تفهمه للخطأ: «في النهاية نحن بشر وكلنا نرتكب الأخطاء».
 
 #كوكوريا #ريال_مدريد',NULL,'regroupé','2026-12-29T13:16:01','regroupé','2026-12-29T13:16:04');
+INSERT INTO "posts" VALUES(2275,'🏋️ تدريبات | ديفينسا سنترال | الميزان ينتظر لاعبي ريال مدريد غدًا الأربعاء
+
+مورينيو يريد التأكد من أن أحدًا لم يكتسب وزنًا زائدًا خلال عطلة الأعياد، بعدما حصل كل لاعب على برنامج عمل خاص به.
+
+المدرب البرتغالي يعدّ الالتزام بالخطة أول اختبار لجدية لاعبيه، ومن يتجاوز المطلوب قد يجد نفسه على دكة البدلاء. والهدف أن يبدأ الفريق 2027 بالفوز على خيتافي يوم الأحد.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-29T13:21:26','buffer:6b33b3db2a68e87cc654d16d','2026-12-29T13:21:33');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:40:53',0.01,1797356400,0.49,1797688800,0.0386267);
 INSERT INTO "quota_claude" VALUES('2026-12-15T14:01:04',0.01,1797356400,0.49,1797688800,0.0448667);
@@ -67921,6 +67940,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T13:10:43',0.09,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:10:55',0.09,1798551600,0.33,1798898400,0.0663972);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:15:44',0.1,1798551600,0.33,1798898400,0.02144);
 INSERT INTO "quota_claude" VALUES('2026-12-29T13:16:01',0.1,1798551600,0.33,1798898400,7.99072000000000115e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:13',0.1,1798551600,0.33,1798898400,0.023154);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:26',0.1,1798551600,0.33,1798898400,0.0734512);
+INSERT INTO "quota_claude" VALUES('2026-12-29T13:21:31',0.11,1798551600,0.33,1798898400,0.00124771);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73907,4 +73929,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-anota-cas
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3648638498285196995-le-real-madrid-veut-mettre-la-main-sur-un-jeune-attaquant-uruguayen','Le Real Madrid veut mettre la main sur un jeune attaquant uruguayen','2026-12-29T13:05:43');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/charla-motivadora-asencio-infantiles-futures-reventar-ponga-delante.html','La charla motivadora de Asencio a los infantiles de la Futures: "A reventar al que se ponga por delante"','2026-12-29T13:10:55');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/gundogan-no-cierra-la-herida-de-la-mano-de-cucurella-en-la-euro2024-espana-no-habria-ganado-la-eurocopa-cadena-ser/','Gündogan no cierra la herida de la mano de Cucurella en la Euro2024: "España no habría ganado la Eurocopa"','2026-12-29T13:16:01');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cataluna/2026/12/29/anton-meana-per-primera-vegada-lentorn-de-vinicius-es-planteja-deixar-el-reial-madrid-sercat/','Antón Meana: "Per primera vegada, l''entorn de Vinicius es planteja deixar el Reial Madrid"','2026-12-29T13:21:13');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-subira-bascula-jugadores-madrid-este-miercoles-todos-se-llevaron-plan-personalizado-no-ganar-peso_348745_102.html','Mourinho subirá a la báscula a los jugadores del Madrid este miércoles: todos se llevaron un plan personalizado para no ganar peso','2026-12-29T13:21:26');
 COMMIT;
