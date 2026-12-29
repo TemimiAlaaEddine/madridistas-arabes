@@ -749,7 +749,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',6,146483,6896);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',2,23797,1058);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
-INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',3,35271,5041);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',5,83379,7888);
+INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -871,11 +872,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',78,156,1029268,369951,21835,1.80139280000000057e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',79,158,1042968,376125,22738,1.83649280000000048e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',7,28,67185,27009,4438,0.1591905);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',47,94,623208,685265,144887,4.2524388);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',34,136,298504,104360,20114,0.03392764);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',48,96,637640,699063,146831,4.328518);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21481,6 +21482,11 @@ INSERT INTO "articles" VALUES(2302,'2026-12-29T22:24:35','actus','أرنولد �
 أما اللاعب الشاب فأراد المغادرة ليعود أقوى، إذ لم يلعب هذا الموسم سوى 75 دقيقة، منها 64 أمام ريال أفيلا.
 
 وشغل أرنولد مركز الوسط مرتين هذا الموسم، أمام إنتر ميلان وريال أفيلا. ولم يقنع في الأولى يوم 8 سبتمبر، حتى إن جماهير البرنابيو أطلقت صافراتها ضده، لكن مورينيو دافع عنه.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','info','["trent", "pitarch", "mourinho"]','','','','مورينيو وافق على رحيل بيتارش لأنه بات مقتنعًا بأرنولد في خط الوسط','[]','{"fr": "Trent Alexander-Arnold, la clé du feu vert de Mourinho au départ de Thiago Pitarch", "en": "Trent Alexander-Arnold was the key to Mourinho letting Thiago Pitarch leave", "resume_fr": "Selon AS, Mourinho a accepté le prêt de Thiago Pitarch au Racing parce que Trent Alexander-Arnold le convainc comme option au milieu. L''Anglais ne devrait toutefois pas y être titulaire et aura sans doute peu de minutes à ce poste d''ici la fin de saison.", "resume_en": "According to AS, Mourinho agreed to loan Thiago Pitarch to Racing because he is convinced by Trent Alexander-Arnold as a midfield option. The Englishman is not expected to start there and will probably get few minutes in that role before the season ends."}','https://img.asmedia.epimg.net/resizer/v2/BXNJVP2USVAP7EVCTTNA2VWA4U.JPG?auth=cfcd988687ab1f42b83808288025c6ab3528dc99e3f227dd3c0f517eec66b0d0&width=1472&height=828&focal=2428%2C316','[]');
+INSERT INTO "articles" VALUES(2303,'2026-12-29T23:03:37','actus','بيلينغهام يوافق على عقد جديد طويل مع ريال مدريد','الاتفاق شفهي حتى الآن والخطوات الرسمية لم تُنجز بعد، ودور الإنجليزي يأتي بعد أردا غولر وكورتوا.','وافق جود بيلينغهام على توقيع عقد جديد طويل الأمد مع ريال مدريد لمدة خمس سنوات، بحسب ما كشفه الصحفي خوسيه فيليكس دياز في «آس»، ونقله فابريتسيو رومانو.
+
+ووفق رومانو، توصل الطرفان إلى اتفاق شفهي، لكن الإجراءات الرسمية لم تتم بعد.
+
+ويأتي لاعب الوسط الإنجليزي تاليًا في الترتيب بعد أردا غولر وكورتوا لإتمام هذه الخطوات.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','info','["bellingham", "guler", "courtois"]','','','','بيلينغهام يوافق على عقد جديد مع ريال مدريد لمدة خمس سنوات','[]','{"fr": "Bellingham accepte de prolonger longuement au Real Madrid", "en": "Bellingham agrees to a new long-term contract at Real Madrid", "source": "José Félix Díaz (AS)", "resume_fr": "Jude Bellingham a accepté de prolonger de cinq ans au Real Madrid, selon José Félix Díaz (AS). L''accord est verbal et les démarches officielles restent à faire, après celles d''Arda Güler et de Courtois.", "resume_en": "Jude Bellingham has agreed to a new five-year contract at Real Madrid, according to José Félix Díaz (AS). The agreement is verbal and formal steps are still to come, next in line after Arda Güler and Courtois."}','https://cdn4.telesco.pe/file/Sb35SO7wRHLaiCo5R0LjTmCYZ7v-6Cot6k8gsB_mE0P6TE5V8xHjjvCtAl4p-C1L7xSDfyQc6LBHGobYQi5oDTQWby1Ltgffs7P3Jq3G714xAtF8Hxewe1capgwaK67Mb54kmxKkzR-ppcHrsU390cxwO6-OlwD_GMxiI97WCyw4yzjxFgS1OeahitrSDOpqkcMXJ0pVV6-_cc-7c8iMDOLJ5lO7rdG6qCrW8FhUfiZ-iNoTCZxkpn3yod5Zbb5eeyIM2xj2fJxQTmGlTD5teBZKhryLk4a3OqxqLONZicP6_mztVd9gJknWCcba8z3WkMaLsoZpNCCJaM7dKXyC7w.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25324,6 +25330,7 @@ INSERT INTO "decisions" VALUES(3616,'2026-12-29T21:15:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3617,'2026-12-29T21:35:39','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Cadena SER','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3618,'2026-12-29T22:20:47','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Marca','Raphinha obliga a Mbappé a una remontada de época','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3619,'2026-12-29T22:35:41','WEEK_MODE','https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','AS','Trent fue la llave de Thiago','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3620,'2026-12-29T23:05:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69893','Fabrizio Romano','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Cou','info',2,1,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · José Félix Díaz (accord)','garde',8,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27746,6 +27753,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3435d6929979eff77a2fd4','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b343bb6ee76f8b08e308101','https://twitter.com/ElMadridistAlaa/status/2138047704626241848','2026-12-29T23:01:11');
 INSERT INTO "liens_x" VALUES('buffer:6b343bc7816c717eb75a7a06','https://twitter.com/ElMadridistAlaa/status/2138047777691050190','2026-12-29T23:01:28');
 INSERT INTO "liens_x" VALUES('13091864','https://x.com/ElMadridistAlaa/status/2138047844812734781','2026-12-29T23:01:44.240Z');
+INSERT INTO "liens_x" VALUES('buffer:6b343cdc131484acae378486','https://twitter.com/ElMadridistAlaa/status/2138048942327624002','2026-12-29T23:06:06');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29279,6 +29287,7 @@ INSERT INTO "page_facebook" VALUES(2299,'2026-12-29T21:15:58','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2300,'2026-12-29T21:35:55','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2301,'2026-12-29T22:21:13','1443899325477551_122128013301544862');
 INSERT INTO "page_facebook" VALUES(2302,'2026-12-29T22:36:12','1443899325477551_122128014909544862');
+INSERT INTO "page_facebook" VALUES(2303,'2026-12-29T23:06:09','1443899325477551_122128018491544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66591,6 +66600,14 @@ INSERT INTO "posts" VALUES(2302,'🔄 ميركاتو | آس | أرنولد كا�
 وسبق للإنجليزي أن شغله مرتين هذا الموسم، أمام إنتر ميلان وريال أفيلا، ولم يقنع في الأولى حتى طالته صافرات البرنابيو.
 
 #أرنولد #ريال_مدريد',NULL,'immédiat','2026-12-29T22:36:01','buffer:6b3435d6929979eff77a2fd4','2026-12-29T22:36:08');
+INSERT INTO "posts" VALUES(2303,'🔄 ميركاتو | خوسيه فيليكس دياز - آس | بيلينغهام يوافق على التجديد لخمس سنوات
+🟢 اتفاق
+
+الإنجليزي قبل بعقد جديد طويل الأمد مع ريال مدريد، والاتفاق شفهي حتى الآن.
+
+الخطوات الرسمية لم تتم بعد، ودور بيلينغهام يأتي بعد أردا غولر وكورتوا.
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-29T23:05:57','buffer:6b343cdc131484acae378486','2026-12-29T23:06:06');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:48',0.01,1797392400,0.52,1797688800,0.0433587);
 INSERT INTO "quota_claude" VALUES('2026-12-15T23:20:56',0.01,1797392400,0.52,1797688800,0.0266757);
@@ -68675,6 +68692,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T22:36:05',0.05,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:09',0.06,1798588200,0.34,1798898400,5.99978000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:27',0.06,1798588200,0.34,1798898400,0.0574549);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:01:37',0.07,1798588200,0.34,1798898400,3.59301000000000064e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:05:44',0.07,1798588200,0.35,1798898400,0.0351);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:05:57',0.07,1798588200,0.35,1798898400,0.0760792);
+INSERT INTO "quota_claude" VALUES('2026-12-29T23:06:03',0.08,1798588200,0.35,1798898400,0.00100596);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74708,4 +74728,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/konate-apunta-alto-en-el-real-madrid-se-que-puedo-llegar-mucho-mas-lejos-de-donde-estoy-ahora-mismo-cadena-ser/','Konaté apunta alto en el Real Madrid: "Sé que puedo llegar mucho más lejos de donde estoy ahora mismo"','2026-12-29T21:35:54');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/raphinha-obliga-mbappe-remontada-epoca.html','Raphinha obliga a Mbappé a una remontada de época','2026-12-29T22:21:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/trent-fue-la-llave-de-thiago-f202612-n/','Trent fue la llave de Thiago','2026-12-29T22:35:42');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69893','RT @FabrizioRomano : 🚨 🤍 BREAKING: Jude Bellingham agrees to sign new long term contract at Real Madrid. Verbal agreement in place, formal steps yet to happen but next in line after Arda Güler and Courtois. The agreement will be for five years, as @jfelixdiaz @diarioas report.','2026-12-29T23:05:57');
 COMMIT;
