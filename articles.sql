@@ -719,7 +719,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T05','sonnet',5,72686,9990);
 INSERT INTO "appels_claude" VALUES('2026-12-29T05','haiku',2,23628,1187);
 INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',6,105893,5400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',2,23776,1579);
-INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',3,47882,3039);
+INSERT INTO "appels_claude" VALUES('2026-12-29T07','sonnet',5,90564,6188);
+INSERT INTO "appels_claude" VALUES('2026-12-29T07','haiku',1,11948,896);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -841,11 +842,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',9,18,83968,60748,3283,2.84254800000000029e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',10,20,97668,63491,3650,3.00270800000000059e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',5,10,7470,23665,323,0.098657);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',5,10,44612,83884,18074,0.5207572);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',5,20,43294,15968,3184,0.00522054);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',6,12,59044,95687,20856,0.5972364);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',6,24,50809,20397,4080,0.00662989);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21146,6 +21147,13 @@ INSERT INTO "articles" VALUES(2251,'2026-12-29T07:00:00','actus','ميلان ي�
 في المقابل، تقول «ديفينسا سنترال» إن ريال مدريد لا يريد خروجه في يناير، وإن مورينيو يرغب في دكة قوية للنصف الثاني من الموسم، مع إدراك الإدارة أن رغبة اللاعب تأتي أولًا. ووعده النادي بتسهيل رحيله في الصيف.
 
 ومن المنتظر أن يجتمع فلورنتينو بيريز قريبًا بوكلاء إندريك لمناقشة مستقبله. وكانت الصحيفة قد ذكرت أن النادي لن يقبل ببيعه الآن بأقل من 100 مليون يورو.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/milan-guarda-endrick-camiseta-con-dorsal-10-por-si-consigue-ficharle-en-enero_348712_102.html','El Milan le guarda a Endrick la camiseta con el dorsal 10 por si consigue ficharle en enero','info','["endrick", "mourinho", "florentino"]','','','','ميلان يحتفظ بالقميص رقم 10 لإندريك على أمل التعاقد معه في يناير','[{"valeur": "263", "libelle": "دقيقة لعبها إندريك هذا الموسم"}, {"valeur": "70 م€", "libelle": "العرض المحتمل من ميلان"}, {"valeur": "100 م€", "libelle": "أقل مبلغ قد يقبله الملكي"}]','{"fr": "L''AC Milan réserve le numéro 10 à Endrick dans l''espoir de le recruter", "en": "AC Milan keep the No. 10 shirt for Endrick in hope of signing him", "source": "Tuttomercato", "resume_fr": "Selon Tuttomercato, l''AC Milan réserve le numéro 10 à Endrick dans l''espoir de le recruter en janvier. D''après Defensa Central, le Real Madrid ne veut pas le laisser partir cet hiver et lui a promis de faciliter un départ en été. Une réunion avec ses représentants est attendue.", "resume_en": "According to Tuttomercato, AC Milan are keeping the No. 10 shirt for Endrick, hoping to sign him in January. Defensa Central says Real Madrid do not want him to leave this winter and have promised to ease a summer exit. A meeting with his representatives is expected."}','https://defensacentral.com/uploads/s1/52/32/28/5/endrick-felipe-san-siro.jpeg','[]');
+INSERT INTO "articles" VALUES(2252,'2026-12-29T07:35:00','actus','لماذا جدّد ريال مدريد لفينيسيوس رغم صافرات البرنابيو؟','النادي لا يرى في الأزمة مشكلة خطيرة، وينتظر من البرازيلي أن يقلب الصافرات تصفيقًا كما فعل زميل له من قبل.','يرى ريال مدريد أن تجديد عقد فينيسيوس كان خطوة لا بد منها حتى لا يرحل أحد أصوله مجانًا، بحسب ما قاله الصحفي خافيير هيرايث في إذاعة «كادينا سير». فإذا اضطر النادي إلى بيعه لاحقًا، سيحصل على الأقل على مقابل.
+
+ولا ينوي البرازيلي المغادرة في يناير، لكنه يفكر جديًا في الرحيل صيفًا بعدما أنهكته صافرات جماهير فريقه، وفق ما ذكره تونيو غارسيا في الإذاعة نفسها.
+
+أما النادي، وفق هيرايث، فيعتقد أن الوضع قابل للإصلاح ولا يستعجل الحل. ويرى أن اللاعب أخطأ سابقًا وأبلغه بذلك، فتفهّم الأمر وصحّح سلوكه. ويشير هيرايث إلى أن غضبه عند استبداله أمام برشلونة في عهد تشابي ألونسو ما زال يثقل علاقته بالمدرجات.
+
+والمنتظر منه الآن أن يتأقلم مع متطلبات الفريق الجديدة ويستعيد أفضل مستوياته. ويستشهد هيرايث بتشواميني، الذي تعرّض لصافرات قوية قبل عامين ثم صار يلقى التصفيق.','Javier Herráez','خافيير هيرايث','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/la-postura-del-real-madrid-ante-el-caso-vinicius-por-que-aposto-por-su-renovacion-y-que-espera-del-brasileno-para-recuperar-al-bernabeu-cadena-ser/','La postura del Real Madrid ante el ''caso Vinícius'': por qué apostó por su renovación y qué espera del brasileño para recuperar al Bernabéu','info','["vinicius", "tchouameni"]','كادينا سير','David Justo','','ريال مدريد يرى أن تجديد عقد فينيسيوس كان ضروريًا حتى لا يرحل مجانًا','[]','{"fr": "Pourquoi le Real Madrid a prolongé Vinicius malgré les sifflets du Bernabéu", "en": "Why Real Madrid renewed Vinicius despite the Bernabéu whistles", "source": "Javier Herráez (Cadena SER)", "resume_fr": "Selon Javier Herráez (Cadena SER), le Real Madrid devait prolonger Vinicius pour ne pas le voir partir libre. Le club juge la situation avec les supporters réparable, n''est pas pressé et attend que le Brésilien retrouve son meilleur niveau.", "resume_en": "According to Javier Herráez (Cadena SER), Real Madrid had to renew Vinicius to avoid losing him for free. The club believes his situation with the fans can be repaired, is in no hurry and expects the Brazilian to regain his best form."}','https://cadenaser.com/resizer/v2/GBWDFRJVUFGTXJLBAXLSOMZBK4.jpg?auth=c6280e00945666e5762c141eed756c62462b41d015535f10210b2f4aac954454&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24896,6 +24904,8 @@ INSERT INTO "decisions" VALUES(3525,'2026-12-29T06:45:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3526,'2026-12-29T07:01:13','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/milan-guarda-endrick-camiseta-con-dorsal-10-por-si-consigue-ficharle-en-enero_348712_102.html','Defensa Central','El Milan le guarda a Endrick la camiseta con el dorsal 10 por si consigue ficharle en enero','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3527,'2026-12-29T07:01:13','WEEK_MODE','https://defensacentral.com/actualidad/real-madrid-necesita-28-mas-disparos-barcelona-marcar-gol-en-liga_348711_102.html','Defensa Central','El Real Madrid necesita un 28% más de disparos que el Barcelona para marcar un gol en Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'course au titre','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3528,'2026-12-29T07:01:13','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261229/jesus-vallejo-anos-mujer-nutricionista-cuidamos-acompano-pilates-hace-falta-dt/1003744508465_0.html','El Español','Jesús Vallejo, 29 años: "Mi mujer es nutricionista y nos cuidamos mucho; la acompaño a pilates porque me hace falta”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3529,'2026-12-29T07:45:42','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/la-postura-del-real-madrid-ante-el-caso-vinicius-por-que-aposto-por-su-renovacion-y-que-espera-del-brasileno-para-recuperar-al-bernabeu-cadena-ser/','Cadena SER','La postura del Real Madrid ante el ''caso Vinícius'': por qué apostó por su renovación y qué espera del brasileño para recuperar al Bernabéu','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3530,'2026-12-29T07:45:42','WEEK_MODE','https://www.vi.nl/nieuws/ronaldo-jaloers-op-mbappe-dan-zou-ik-tweeduizend-goals-maken','Voetbal International','Ronaldo jaloers op Mbappé: ''Dan zou ik tweeduizend goals maken''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27260,6 +27270,7 @@ INSERT INTO "liens_x" VALUES('13067751','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13068474','https://x.com/ElMadridistAlaa/status/2137788206678757745','2026-12-29T05:50:01.615Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3353b8f01cea63a0dcb3e8','https://twitter.com/ElMadridistAlaa/status/2137798606509752593','2026-12-29T06:31:21');
 INSERT INTO "liens_x" VALUES('13069269','https://x.com/ElMadridistAlaa/status/2137798289932312804','2026-12-29T06:30:05.847Z');
+INSERT INTO "liens_x" VALUES('buffer:6b33653ff01cea63a0e342db','https://twitter.com/ElMadridistAlaa/status/2137817427702407457','2026-12-29T07:46:09');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28756,6 +28767,7 @@ INSERT INTO "page_facebook" VALUES(2248,'2026-12-29T05:02:09','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2249,'2026-12-29T06:31:25','1443899325477551_122127793497544862');
 INSERT INTO "page_facebook" VALUES(2250,'2026-12-29T06:46:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2251,'2026-12-29T07:01:30','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2252,'2026-12-29T07:46:15','1443899325477551_122127820575544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65314,10 +65326,16 @@ INSERT INTO "posts" VALUES(2251,'🔄 ميركاتو | توتو ميركاتو �
 لكن ريال مدريد لا يريد رحيله الآن، بحسب ديفينسا سنترال، ووعده بتسهيل خروجه في الصيف. ومن المنتظر أن يجتمع فلورنتينو بيريز قريبًا بوكلاء اللاعب لمناقشة مستقبله.
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-29T07:01:30','regroupé','2026-12-29T07:01:30');
+INSERT INTO "posts" VALUES(2252,'🔄 ميركاتو | خافيير هيرايث - كادينا سير | لماذا جدّد ريال مدريد لفينيسيوس؟
+
+النادي لم يكن ليتركه يرحل مجانًا، وإذا اضطر إلى بيعه لاحقًا فسيحصل على الأقل على مقابل.
+
+البرازيلي باقٍ في يناير، لكن تونيو غارسيا يؤكد أنه يفكر جديًا في الرحيل صيفًا بعدما أنهكته صافرات جماهير فريقه.
+
+في المقابل، لا يرى النادي مشكلة خطيرة ولا يستعجل الحل، وينتظر منه أن يتأقلم مع المتطلبات الجديدة ويستعيد أفضل مستوياته، كما فعل تشواميني الذي تحولت الصافرات ضده إلى تصفيق.
+
+#فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-29T07:46:00','buffer:6b33653ff01cea63a0e342db','2026-12-29T07:46:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T07:25:42',0.0,1797337200,0.48,1797688800,0.0350867);
-INSERT INTO "quota_claude" VALUES('2026-12-15T07:45:48',0.0,1797337200,0.48,1797688800,3.41147000000000047e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T07:46:18',0.01,1797337200,0.48,1797688800,1.18753799999999992e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:01:18',0.02,1797337200,0.48,1797688800,0.0380447);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:03:41',0.02,1797337200,0.48,1797688800,0.2744279);
 INSERT INTO "quota_claude" VALUES('2026-12-15T08:10:53',0.04,1797337200,0.48,1797688800,0.0370467);
@@ -67323,6 +67341,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T06:46:03',0.07,1798533600,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T07:01:12',0.07,1798533600,0.32,1798898400,1.6531999999999998e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T07:01:13',0.07,1798533600,0.32,1798898400,0.0208998);
 INSERT INTO "quota_claude" VALUES('2026-12-29T07:01:30',0.07,1798533600,0.32,1798898400,0.0721932);
+INSERT INTO "quota_claude" VALUES('2026-12-29T07:45:42',0.08,1798533600,0.32,1798898400,1.60160000000000024e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T07:46:00',0.08,1798533600,0.32,1798898400,0.0764792);
+INSERT INTO "quota_claude" VALUES('2026-12-29T07:46:06',0.08,1798533600,0.32,1798898400,0.00140935);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73259,4 +73280,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a7965292274224095462-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/real-madrid-necesita-28-mas-disparos-barcelona-marcar-gol-en-liga_348711_102.html','El Real Madrid necesita un 28% más de disparos que el Barcelona para marcar un gol en Liga','2026-12-29T07:01:13');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261229/jesus-vallejo-anos-mujer-nutricionista-cuidamos-acompano-pilates-hace-falta-dt/1003744508465_0.html','Jesús Vallejo, 29 años: "Mi mujer es nutricionista y nos cuidamos mucho; la acompaño a pilates porque me hace falta”','2026-12-29T07:01:13');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/milan-guarda-endrick-camiseta-con-dorsal-10-por-si-consigue-ficharle-en-enero_348712_102.html','El Milan le guarda a Endrick la camiseta con el dorsal 10 por si consigue ficharle en enero','2026-12-29T07:01:30');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/ronaldo-jaloers-op-mbappe-dan-zou-ik-tweeduizend-goals-maken','Ronaldo jaloers op Mbappé: ''Dan zou ik tweeduizend goals maken''','2026-12-29T07:45:42');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-postura-del-real-madrid-ante-el-caso-vinicius-por-que-aposto-por-su-renovacion-y-que-espera-del-brasileno-para-recuperar-al-bernabeu-cadena-ser/','La postura del Real Madrid ante el ''caso Vinícius'': por qué apostó por su renovación y qué espera del brasileño para recuperar al Bernabéu','2026-12-29T07:46:00');
 COMMIT;
