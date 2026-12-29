@@ -737,8 +737,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
 INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',6,112680,3749);
-INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',7,165848,17121);
-INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',3,35835,1283);
+INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',9,214600,20228);
+INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',4,47673,1799);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -860,11 +860,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',62,124,810068,275214,17640,1.35851080000000057e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',63,126,823768,280933,18004,1.38640080000000054e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',37,74,506436,508003,121085,3.2936536);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',25,100,218075,78490,15477,2.56272500000000041e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',38,76,520868,522900,123828,3.38211879999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',26,104,227022,81377,15993,2.6552520000000003e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21411,6 +21411,13 @@ INSERT INTO "articles" VALUES(2292,'2026-12-29T16:54:16','actus','كوناتي �
 وقال المدافع: «خضت مباريات جيدة جدًا وأخرى سيئة جدًا. لم يكن هناك حل وسط».
 
 وتناول كوناتي، الذي انتقل إلى ريال مدريد هذا الصيف، أيامه الأخيرة بقميص النادي الإنجليزي، بعد موسم وصفته الصحيفة الفرنسية بالمعقّد.','Renaud Chevalier','رينو شوفالييه','L''Equipe','fr','https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','« J''ai eu de très bons matches et de très mauvais. Il n''y avait pas de juste milieu » : Ibrahima Konaté revient sur sa dernière saison compliquée à Liverpool','info','["konate"]','','','','كوناتي يصف موسمه الأخير مع ليفربول: مباريات جيدة جدًا وأخرى سيئة جدًا','[]','{"fr": "Konaté sur sa dernière saison à Liverpool : « Il n''y avait pas de juste milieu »", "en": "Konaté on his last season at Liverpool: \"There was no middle ground\"", "source": "BBC", "resume_fr": "Ibrahima Konaté, passé au Real Madrid cet été, est revenu auprès de la BBC sur sa dernière saison compliquée à Liverpool. Il dit avoir livré de très bons matches et de très mauvais, sans juste milieu.", "resume_en": "Ibrahima Konaté, who joined Real Madrid this summer, spoke to the BBC about his difficult final season at Liverpool. He says he had very good matches and very bad ones, with no middle ground."}','https://medias.lequipe.fr/img-photo-png/-/1500000000833469/0-828-552-75/0cb67.png','[]');
+INSERT INTO "articles" VALUES(2293,'2026-12-29T17:47:08','actus','كوناتي: رحيلي عن ليفربول «ليس كما يظن المشجعون»','مدافع الملكي يلمّح إلى جانب لم يُروَ من خروجه من «أنفيلد»، ويضع لنفسه هدفًا كبيرًا بالقميص الأبيض.','ألمح إبراهيما كوناتي إلى أن حقيقة رحيله عن ليفربول تختلف عما يظنه المشجعون، في حديث إلى «بي بي سي سبورت» البريطانية. وقال مدافع ريال مدريد إنه لا يعرف إن كان بإمكانه كشف ما جرى فعلًا، مؤكدًا أن وقت الحديث عنه سيأتي، وأنه حقق حلمه.
+
+وانضم الفرنسي، البالغ 27 عامًا، إلى الملكي في يونيو لاعبًا حرًا بعقد لأربعة أعوام، بعد خمسة أعوام مع ليفربول، وبات أساسيًا في دفاع جوزيه مورينيو. ويأمل أن يحقق الفريق «شيئًا مميزًا» في نهاية الموسم.
+
+وخلال القمة العالمية للرياضة في دبي، أكد كوناتي أنه قادر على بلوغ مستوى أعلى بكثير، وأن هدفه أن يصبح أفضل مدافع في العالم بمركزه.
+
+ولا يحمل المدافع ضغينة تجاه ناديه السابق، إذ لا يزال يتابع مبارياته وله فيه أصدقاء مقربون، وشدد على أنه يحب جماهيره ولا يلتفت إلى ما يقال على مواقع التواصل.','Pedro Gray','بيدرو غراي','AS','es','https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','Konaté: “¿Mi salida del Liverpool? No es lo que piensan"','info','["konate", "mourinho"]','','','','كوناتي يؤكد أن حقيقة رحيله عن ليفربول تختلف عما يظنه المشجعون','[]','{"fr": "Konaté : mon départ de Liverpool n''est pas ce que pensent les supporters", "en": "Konaté: my Liverpool exit is not what fans think", "source": "BBC Sport", "resume_fr": "Ibrahima Konaté affirme à BBC Sport que son départ de Liverpool n''est pas ce que les supporters imaginent et qu''il en parlera le moment venu. Heureux au Real Madrid, il dit, au sommet sportif de Dubaï, vouloir devenir le meilleur du monde à son poste.", "resume_en": "Ibrahima Konaté tells BBC Sport his Liverpool exit is not what fans think and that he will talk about it in time. Happy at Real Madrid, he said at a Dubai sports summit that he aims to become the world''s best in his position."}','https://img.asmedia.epimg.net/resizer/v2/T6FSGAKEBRCK5KDOKLICXLNLKY.JPG?auth=378d9f5d14efa1228a2382b3f0ca439a6cba97148521b17b5c57809f6d136de6&width=1472&height=828&focal=1875%2C445','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25231,6 +25238,8 @@ INSERT INTO "decisions" VALUES(3597,'2026-12-29T17:01:04','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3598,'2026-12-29T17:05:41','WEEK_MODE','https://www.footmercato.net/a8684626366978037175-arsenal-reims-veut-passer-a-laction-pour-ife-ibrahim','Foot Mercato','Arsenal : Reims veut passer à l’action pour Ife Ibrahim',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3599,'2026-12-29T17:10:44','WEEK_MODE','https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','AS','El Real Madrid no condiciona a nada su presencia en el Mundial 2030','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · José Félix Díaz (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3600,'2026-12-29T17:15:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','L''Equipe','« J''ai eu de très bons matches et de très mauvais. Il n''y avait pas de juste milieu » : Ibrahima Konaté revient sur sa dernière saison compliquée à Liverpool','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3601,'2026-12-29T17:51:05','WEEK_MODE','https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','AS','Konaté: “¿Mi salida del Liverpool? No es lo que piensan"','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3602,'2026-12-29T17:51:05','WEEK_MODE','https://as.com/futbol/mundial/el-real-madrid-nunca-ha-consignado-el-mundial-a-organizar-la-final-f202612-n/','AS','El Real Madrid nunca ha consignado el Mundial a organizar la final',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27632,6 +27641,8 @@ INSERT INTO "liens_x" VALUES('13080430','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13081639','https://x.com/ElMadridistAlaa/status/2137935428565262529','2026-12-29T15:35:02.091Z');
 INSERT INTO "liens_x" VALUES('13084258','https://x.com/ElMadridistAlaa/status/2137958079140593714','2026-12-29T17:05:02.436Z');
 INSERT INTO "liens_x" VALUES('buffer:6b33e9ad816c717eb734ff5a','https://twitter.com/ElMadridistAlaa/status/2137959622585504107','2026-12-29T17:11:11');
+INSERT INTO "liens_x" VALUES('buffer:6b33f325131484acae1664f6','https://twitter.com/ElMadridistAlaa/status/2137969789188350175','2026-12-29T17:51:35');
+INSERT INTO "liens_x" VALUES('13085287','https://x.com/ElMadridistAlaa/status/2137969402406654004','2026-12-29T17:50:02.120Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29158,6 +29169,7 @@ INSERT INTO "page_facebook" VALUES(2285,'2026-12-29T16:31:08','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2290,'2026-12-29T17:02:24','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2291,'2026-12-29T17:11:15','1443899325477551_122127963693544862');
 INSERT INTO "page_facebook" VALUES(2292,'2026-12-29T17:15:54','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2293,'2026-12-29T17:51:39','1443899325477551_122127975201544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66321,6 +66333,17 @@ INSERT INTO "posts" VALUES(2292,'🎤 مقابلة | بي بي سي البريط
 ويقول: «خضت مباريات جيدة جدًا وأخرى سيئة جدًا».
 
 #كوناتي #ريال_مدريد',NULL,'regroupé','2026-12-29T17:15:53','regroupé','2026-12-29T17:15:54');
+INSERT INTO "posts" VALUES(2293,'🎤 مقابلة | بي بي سي سبورت البريطانية | كوناتي: «الأمر ليس كما يظن المشجعون»
+
+مدافع ريال مدريد يلمّح إلى ما لم يُكشف بعد عن رحيله عن ليفربول، ويؤكد أنه حقق حلمه.
+
+يقول كوناتي إنه لا يعرف إن كان بإمكانه الحديث عما جرى فعلًا، لكن وقت ذلك سيأتي. الأهم عنده الآن أنه سعيد جدًا في مدريد، ويأمل أن يحقق الفريق «شيئًا مميزًا» في نهاية الموسم.
+
+وفي القمة العالمية للرياضة بدبي، رفع سقف طموحه: «هدفي الشخصي أن أكون الأفضل في العالم في مركزي، وأعرف أنني قادر على ذلك».
+
+ولا ضغينة تجاه ليفربول، فهو لا يزال يتابع مبارياته وله فيه أصدقاء مقربون، ويؤكد أنه يحب جماهيره ولا يلتفت إلى ما يقال على مواقع التواصل.
+
+#كوناتي #ريال_مدريد',NULL,'immédiat','2026-12-29T17:51:27','buffer:6b33f325131484acae1664f6','2026-12-29T17:51:35');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:03',0.01,1797374400,0.5,1797688800,0.0512467);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:01:24',0.02,1797374400,0.5,1797688800,0.0740599);
@@ -68385,6 +68408,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T17:11:07',0.07,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:15:40',0.07,1798570200,0.34,1798898400,2.56220000000000024e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:15:53',0.07,1798570200,0.34,1798898400,0.0714912);
 INSERT INTO "quota_claude" VALUES('2026-12-29T17:45:46',0.07,1798570200,0.34,1798898400,0.0008982);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:51:05',0.07,1798570200,0.34,1798898400,0.02789);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:51:27',0.07,1798570200,0.34,1798898400,8.84652000000000077e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T17:51:32',0.08,1798570200,0.34,1798898400,9.25270000000000063e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68447,6 +68473,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/bajon-con
 INSERT INTO "relus_bright" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-endrick-agent-speaks-out-man-utd-signing-truth-revealed','2026-12-29T14:05:42',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','2026-12-29T17:10:46',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','2026-12-29T17:15:42',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','2026-12-29T17:51:07',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -74393,4 +74420,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antoni
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8684626366978037175-arsenal-reims-veut-passer-a-laction-pour-ife-ibrahim','Arsenal : Reims veut passer à l’action pour Ife Ibrahim','2026-12-29T17:05:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','El Real Madrid no condiciona a nada su presencia en el Mundial 2030','2026-12-29T17:11:02');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','« J''ai eu de très bons matches et de très mauvais. Il n''y avait pas de juste milieu » : Ibrahima Konaté revient sur sa dernière saison compliquée à Liverpool','2026-12-29T17:15:54');
+INSERT INTO "vus" VALUES('https://as.com/futbol/mundial/el-real-madrid-nunca-ha-consignado-el-mundial-a-organizar-la-final-f202612-n/','El Real Madrid nunca ha consignado el Mundial a organizar la final','2026-12-29T17:51:05');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','Konaté: “¿Mi salida del Liverpool? No es lo que piensan"','2026-12-29T17:51:27');
 COMMIT;
