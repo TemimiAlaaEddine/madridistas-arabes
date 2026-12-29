@@ -70,6 +70,11 @@ def e(t):
 TIRAGE = re.compile(r"\bsorteo|\bdraw\b|tirage au sort|\bcruces\b")  # tirage au sort (texte passé par plat)
 
 
+def milliers(n):
+    """Nombre à lire, dans la régie comme dans l'issue du lundi : 2 171, 34.5."""
+    return f"{n:,.10g}".replace(",", "\u202f")
+
+
 def plat(texte):
     """Minuscules ASCII sans accents (« José » -> « jose ») ; les lettres non latines disparaissent."""
     return unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode().lower()

@@ -1370,9 +1370,9 @@ try:
 finally:
     t.reglage, t.graph_lire = vrai
 assert ("42/posts", "c1") in appels  # 2e page lue
-assert "| Abonnés | 5 |" in tb and "| Publications | 2 | 0 | nouveau |" in tb and "| Vues de la Page | 30 | 10 | +200% |" in tb
+assert "Abonnés : 5." in tb and "| Publications | 2 | 0 | nouveau |" in tb and "| Vues | 30 | 10 | +200% |" in tb
 assert "| Nouvelle (automatique) | 1 | trop peu de données |" in tb and "- 7 vues, 6 interactions : [⚜️ A]" in tb  # 3 + 2 + 1 lecteur
-assert "| Interactions des lecteurs | 6 | 0 | nouveau |" in tb, tb  # 7 déc. : le commentaire de la Page (lien de la source) ne compte pas
+assert "| Interactions | 6 | 0 | nouveau |" in tb, tb  # 7 déc. : le commentaire de la Page (lien de la source) ne compte pas
 print("OK tableau de bord Facebook")
 
 # revue des sources : lignes de config.json prêtes à copier, seulement pour les flux lus avec succès et les retraits réels

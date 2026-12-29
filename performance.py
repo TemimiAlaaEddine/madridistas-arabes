@@ -9,7 +9,7 @@ from datetime import timedelta
 from statistics import median
 
 import threads as t
-from commun import detail, maintenant
+from commun import detail, maintenant, milliers
 
 TRANCHES = ((0, 7, "nuit (0-7 h)"), (7, 12, "matin (7-12 h)"), (12, 18, "après-midi (12-18 h)"), (18, 24, "soir (18-24 h)"))
 MIN_POSTS = 10  # en dessous, une médiane ne dit rien
@@ -77,6 +77,18 @@ def evolution(avant, apres):
     return f"{(apres - avant) / avant:+.0%}"
 
 
+def semaine_contre_semaine(posts, posts_avant, vues, vues_avant):
+    """Tableau de la semaine et médianes, communs aux bilans Facebook et X ; statut.py les relit dans l'issue pour la régie."""
+    inter, inter_avant = (sum(p["interactions"] for p in lot) for lot in (posts, posts_avant))
+    lignes = ["| Indicateur | Semaine | Semaine d'avant | Évolution |", "|---|---|---|---|"]
+    lignes += [f"| {nom} | {milliers(n)} | {milliers(avant)} | {evolution(avant, n)} |" for nom, n, avant in (
+        ("Publications", len(posts), len(posts_avant)), ("Vues", vues, vues_avant), ("Interactions", inter, inter_avant))]
+    if posts:
+        lignes += ["", f"Vues médianes par post : {milliers(median(p['vues'] for p in posts))}. "
+                   f"Interactions médianes par post : {milliers(median(p['interactions'] for p in posts))}."]
+    return lignes
+
+
 def classement(posts, cle, titre):
     groupes = {}
     for p in posts:
@@ -109,21 +121,15 @@ def tableau(maintenant_utc=None):
 
     abonnes = (jours.get("page_follows") or [("", 0)])[-1][1]
     vues, vues_avant = somme("page_media_view", semaine, fin), somme("page_media_view", avant, semaine)
-    inter, inter_avant = sum(p["interactions"] for p in posts), sum(p["interactions"] for p in posts_avant)
-    lignes += [f"Semaine du {semaine:%d/%m} au {fin:%d/%m} (heure UTC), comparée à la semaine d'avant.", "",
-               "| Indicateur | Semaine | Semaine d'avant | Évolution |", "|---|---|---|---|",
-               f"| Abonnés | {abonnes} | | |",
-               f"| Publications | {len(posts)} | {len(posts_avant)} | {evolution(len(posts_avant), len(posts))} |",
-               f"| Vues de la Page | {vues} | {vues_avant} | {evolution(vues_avant, vues)} |",
-               f"| Interactions des lecteurs | {inter} | {inter_avant} | {evolution(inter_avant, inter)} |"]
+    lignes += [f"Semaine du {semaine:%d/%m} au {fin:%d/%m} (heure UTC), comparée à la semaine d'avant. Vues : toute la Page. "
+               "Interactions : celles des lecteurs.", "", *semaine_contre_semaine(posts, posts_avant, vues, vues_avant),
+               "", f"Abonnés : {milliers(abonnes)}.", ""]
     if posts:
-        lignes += ["", f"Vues médianes par post : {median(p['vues'] for p in posts):g}. "
-                   f"Interactions médianes par post : {median(p['interactions'] for p in posts):g}.", ""]
         lignes += classement(posts, "format", "Format") + [""] + classement(posts, "tranche", "Heure de Madrid")
         lignes += ["", "**Les 3 posts les plus vus**"]
         for p in sorted(posts, key=lambda p: (-p["vues"], -p["interactions"]))[:3]:
             texte = (p.get("message") or "(sans texte)").split("\n")[0][:90]
-            lignes.append(f"- {p['vues']} vues, {p['interactions']} interactions : [{texte}]({p.get('permalink_url', '')})")
+            lignes.append(f"- {milliers(p['vues'])} vues, {milliers(p['interactions'])} interactions : [{texte}]({p.get('permalink_url', '')})")
     lignes += ["", f"_Médianes plutôt que moyennes ; pas de conclusion sous {MIN_POSTS} posts par ligne. Chaque post porte les trois "
                "langues : on ne peut pas comparer les langues par les vues._"]
     return "\n".join(lignes)

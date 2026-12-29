@@ -517,7 +517,7 @@ _pena = s.pena_regie(_cp, _utc_pena, [], _ev_meme_jour, _compteur)
 assert _pena["rendez_vous"].startswith("LASK, le 19/01/2027"), _pena
 print("test_statut peña : OK")
 
-# carte Bilan : relue dans l'issue du lundi (formats réels de performance.py et stats_api.py), tendance 4 bilans
+# carte Bilan : relue dans l'issue du lundi (formats réels des bilans de décembre 2026), tendance 4 bilans
 _corps_bilan = """## Tableau de bord Facebook
 
 Semaine du 14/12 au 21/12 (heure UTC), comparée à la semaine d'avant.
@@ -554,12 +554,26 @@ _rapport = lambda n, date, corps: {"number": n, "html_url": f"https://github.com
 _bilan = s.bilan_regie([_rapport(12, "2026-12-28T06:00:00Z", _corps_bilan),
                         _rapport(11, "2026-12-21T06:00:00Z", _corps_bilan.replace("98 765", "80 000").replace("12 345", "9 000"))])
 assert _bilan["x"]["lignes"][1] == ("Vues", "98 765", "90 000", "+10%"), _bilan
-assert _bilan["facebook"]["lignes"][0] == ("Abonnés", "1 234", "", ""), _bilan  # cellules vides du tableau
+assert _bilan["facebook"]["abonnes"] == "1 234", _bilan  # ligne du tableau, avant 2027
 assert _bilan["facebook"]["medianes"] == ("87", "3") and _bilan["x"]["top"][1] == "https://x.com/i/status/42", _bilan
 assert _bilan["tendance"] == [("21/12", 80000, 9000), ("28/12", 98765, 12345)], _bilan["tendance"]
 _html_bilan = s.bilan_html(_bilan)
 assert "Bilan de la semaine" in _html_bilan and "98 765" in _html_bilan and "Vues X, 4 derniers bilans" in _html_bilan, _html_bilan
 assert "Le post Facebook" in _html_bilan and "issue n° 12" in _html_bilan, _html_bilan
+# volet absent d'un bilan : comblé par la « semaine d'avant » du suivant, sauf si un lundi manque entre les deux
+_sans = _corps_bilan.split("## Bilan X")[0]
+_comble = lambda jour: s.bilan_regie([_rapport(12, "2026-12-28T06:00:00Z", _corps_bilan), _rapport(11, f"2026-12-{jour}T06:00:00Z", _sans)])  # noqa: E731
+assert _comble("21")["tendance"][0] == ("21/12", 90000, 12345) and "Vues X, 4 derniers bilans" in s.bilan_html(_comble("21")), _comble("21")
+assert _comble("14")["tendance"][0] == ("14/12", None, 12345), _comble("14")
+# de bout en bout : le tableau commun écrit par performance.py pour les deux réseaux est relu tel quel par la régie
+import performance  # noqa: E402
+_posts = [{"vues": 1500, "interactions": 3}] * 2
+_semaine = "\n".join(performance.semaine_contre_semaine(_posts, _posts[:1], 12345, 2171))
+_neuf = s.bilan_regie([_rapport(13, "2027-01-04T06:00:00Z", f"## Tableau de bord Facebook\n\n{_semaine}\n\nAbonnés : 1\u202f234.\n\n## Bilan X (API)\n\n{_semaine}\n")])
+_lu = [("Publications", "2", "1", "+100%"), ("Vues", "12\u202f345", "2\u202f171", "+469%"), ("Interactions", "6", "3", "+100%")]
+assert _neuf["x"]["lignes"] == _neuf["facebook"]["lignes"] == _lu and _neuf["tendance"] == [("04/01", 12345, 12345)], _neuf
+assert _neuf["x"]["medianes"] == _neuf["facebook"]["medianes"] == ("1\u202f500", "3"), _neuf
+assert (_neuf["x"]["abonnes"], _neuf["facebook"]["abonnes"]) == ("", "1\u202f234") and "<dt>Abonnés</dt><dd>1\u202f234</dd>" in s.bilan_html(_neuf), _neuf
 # bilan d'avant l'API Buffer : pas de section X, la carte le dit sans planter ; corps vide ou absent non plus
 _sans_x = s.bilan_regie([_rapport(10, "2026-12-21T06:00:00Z", _corps_bilan.split("## Bilan X")[0])])
 assert _sans_x["x"]["lignes"] == [] and "premier essai" in s.bilan_html(_sans_x), _sans_x

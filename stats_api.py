@@ -8,12 +8,11 @@ import re
 import sqlite3
 import sys
 from datetime import timedelta
-from statistics import median
 
 import performance
 import stats_x
 import threads as t
-from commun import DB_PATH, db, detail, est_nouvelle, maintenant, restaurer_base
+from commun import DB_PATH, db, detail, est_nouvelle, maintenant, milliers, restaurer_base
 
 STATUS = re.compile(r"/status/(\d+)")
 JOURS = 28  # fenêtre lue : semaine écoulée, semaine d'avant, et classements sur 4 semaines
@@ -122,26 +121,16 @@ def bilan(maintenant_utc=None, con=None, lire=None):
     semaine = [p for p in ps if p["date"] and p["date"] >= fin - timedelta(days=7)]
     avant = [p for p in ps if p["date"] and fin - timedelta(days=14) <= p["date"] < fin - timedelta(days=7)]
 
-    def somme(lot, cle):
-        return sum(p[cle] for p in lot)
-
-    lignes += [f"{len(ps)} posts lus dans Buffer (métriques rafraîchies une fois par jour).", "",
-               "| Indicateur | Semaine | Semaine d'avant | Évolution |", "|---|---|---|---|",
-               f"| Publications | {len(semaine)} | {len(avant)} | {performance.evolution(len(avant), len(semaine))} |",
-               f"| Vues | {somme(semaine, 'vues'):,.0f} | {somme(avant, 'vues'):,.0f} | "
-               f"{performance.evolution(somme(avant, 'vues'), somme(semaine, 'vues'))} |".replace(",", " "),
-               f"| Interactions | {somme(semaine, 'interactions'):,.0f} | {somme(avant, 'interactions'):,.0f} | "
-               f"{performance.evolution(somme(avant, 'interactions'), somme(semaine, 'interactions'))} |".replace(",", " ")]
-    if semaine:
-        lignes += ["", f"Vues médianes par post (semaine) : {median(p['vues'] for p in semaine):g}. "
-                   f"Interactions médianes : {median(p['interactions'] for p in semaine):g}.", ""]
+    lignes += [f"{len(ps)} posts lus dans Buffer (métriques rafraîchies une fois par jour). Vues : somme des posts. "
+               "Interactions : clics compris.", "",
+               *performance.semaine_contre_semaine(semaine, avant, *(sum(p["vues"] for p in lot) for lot in (semaine, avant))), ""]
     lignes += [f"Classements sur {JOURS} jours ({len(ps)} posts) :", ""]
     for cle, titre in (("type", "Type"), ("etiquette", "Étiquette"), ("section", "Section"),
                        ("journal", "Journal source"), ("tranche", "Heure de Madrid")):
         lignes += performance.classement(ps, cle, titre) + [""]
     lignes.append("**Les 5 posts les plus vus (28 jours)**")
     for p in sorted(ps, key=lambda p: -p["vues"])[:5]:
-        lignes.append(f"- {p['vues']:g} vues, {p['interactions']:g} interactions ({p['type']}) : "
+        lignes.append(f"- {milliers(p['vues'])} vues, {milliers(p['interactions'])} interactions ({p['type']}) : "
                       f"[{p['texte'].split(chr(10))[0][:90]}](https://x.com/i/status/{p['id']})")
     lignes += ["", f"_Décisions sur 4 semaines, pas une ; pas de conclusion sous {performance.MIN_POSTS} posts par ligne. "
                "Fidélité aux sources et voix de supporter avant l'engagement._"]

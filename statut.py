@@ -16,7 +16,7 @@ from datetime import datetime, time, timedelta, timezone
 from string import Template
 
 from calendrier import LIVE, POST, PRE, phase_et_match
-from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, plat, restaurer_base
+from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, milliers, plat, restaurer_base
 from threads import ENVOYES, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
@@ -108,13 +108,14 @@ def _bilan_section(texte):
     lignes = []
     for nom, semaine, avant, evolution in re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|$", texte, re.M):
         # seuls les indicateurs du premier tableau : les classements qui suivent ont la même forme
-        if nom in ("Abonnés", "Publications", "Vues", "Vues de la Page", "Interactions", "Interactions des lecteurs"):
+        if nom in ("Publications", "Vues", "Vues de la Page", "Interactions", "Interactions des lecteurs"):
             lignes.append((nom, semaine, avant, evolution))
-    medianes = re.search(r"Vues médianes par post(?: \(semaine\))? : ([\d .,]+)\. Interactions médianes(?: par post)? : ([\d .,]+)\.", texte)
-    top = re.search(r"^- (.+?) : \[(.*)\]\((https?://[^)]*)\)$", texte, re.M)
+    medianes = re.search(r"Vues médianes par post(?: \(semaine\))? : ([\d\s.,]+)\. Interactions médianes(?: par post)? : ([\d\s.,]+)\.", texte)
+    abonnes = re.search(r"^(?:\| )?Abonnés(?: :| \|) (\d[\d\s]*?)(?:\.| \|)", texte, re.M)  # « | Abonnés | » : bilans d'avant 2027
+    top = re.search(r"^- (.+? interactions)\b.*? : \[(.*)\]\((https?://[^)]*)\)$", texte, re.M)
     note = next((masquer(l.strip()) for l in texte.splitlines()
                  if l.strip().startswith(("⚠️", "❌", "Jeton ou Page absent", "Aucun post lu"))), "")
-    return {"lignes": lignes, "medianes": (medianes.group(1), medianes.group(2)) if medianes else None,
+    return {"lignes": lignes, "abonnes": abonnes.group(1) if abonnes else "", "medianes": (medianes.group(1), medianes.group(2)) if medianes else None,
             "top": (top.group(2), top.group(3), top.group(1)) if top else None, "note": note}
 
 
@@ -125,11 +126,12 @@ def bilan_issue(corps):
             "x": _bilan_section(_section_issue(corps, "Bilan X"))}
 
 
-def _vues_semaine(volet):
-    for nom, semaine, _, _ in volet["lignes"]:
-        if nom.startswith("Vues"):
+def _vues_semaine(volet, colonne=1):
+    """Vues de la semaine (colonne 1) ou de la semaine d'avant (colonne 2)."""
+    for ligne in volet["lignes"]:
+        if ligne[0].startswith("Vues"):
             try:
-                return int(float(semaine.replace(" ", "").replace(",", ".")))
+                return int(re.sub(r"\s", "", ligne[colonne]))
             except ValueError:
                 return None
     return None
@@ -145,11 +147,14 @@ def bilan_regie(rapports):
     par_jour = {}
     for r in rapports:  # revue relancée le même jour (7 déc.) : seule la plus récente compte
         par_jour.setdefault(r["created_at"][:10], r)
-    tendance = []
-    for r in reversed(list(par_jour.values())[:4]):
+    tendance, suivant = [], None
+    for jour, r in list(par_jour.items())[:4]:
         b = bilan_issue(r.get("body"))
-        tendance.append((r["created_at"][8:10] + "/" + r["created_at"][5:7],
-                         _vues_semaine(b["x"]), _vues_semaine(b["facebook"])))
+        # volet absent ce lundi-là : le bilan suivant, une semaine après, donne ses vues en « semaine d'avant »
+        voisin = suivant and 5 <= (datetime.fromisoformat(suivant[0]) - datetime.fromisoformat(jour)).days <= 9
+        vues = [v if (v := _vues_semaine(b[c])) is not None or not voisin else _vues_semaine(suivant[1][c], 2) for c in ("x", "facebook")]
+        tendance.insert(0, (jour[8:10] + "/" + jour[5:7], *vues))
+        suivant = (jour, b)
     return {"numero": dernier["number"], "url": dernier["html_url"], "date": dernier["created_at"],
             **bilan_issue(dernier.get("body")), "tendance": tendance}
 
@@ -947,10 +952,6 @@ def ecartees_html(ecartees, publiees=(), plafond=None):
             + '<p class="aide">Rien à faire, sauf si une opinion écartée méritait d’être publiée : lance /script sur son lien.</p></section>')
 
 
-def milliers(n):
-    return f"{n:,}".replace(",", "\u202f")
-
-
 def colonnes(etiquettes, series, pas, resume, vide, premier=1):
     """Graphique en colonnes groupées, en HTML ; le script ajoute les valeurs au survol, au toucher et aux flèches, et change la
     légende en boutons de série. Le tableau des chiffres sert de version accessible. premier : couleur de la première série."""
@@ -965,9 +966,9 @@ def colonnes(etiquettes, series, pas, resume, vide, premier=1):
         + f'</div><small>{e(lab) if k % pas == 0 else ""}</small></div>' for k, lab in enumerate(etiquettes))
     legende = "".join(f'<span data-serie="s{i}"><i class="s{i}"></i>{e(nom)}</span>' for i, nom in enumerate(series, premier))
     tete = "".join(f"<th>{e(lab)}</th>" for lab in etiquettes)
-    corps = "".join(f"<tr><th>{e(nom)}</th>" + "".join(f"<td>{'' if x is None else x}</td>" for x in v) + "</tr>" for nom, v in series.items())
+    corps = "".join(f"<tr><th>{e(nom)}</th>" + "".join(f"<td>{'' if x is None else milliers(x)}</td>" for x in v) + "</tr>" for nom, v in series.items())
     return (f'<p class="resume">{e(resume)}</p><div class="graphe"><div class="legende-g"{" hidden" if len(series) == 1 else ""}>{legende}</div>'
-            f'<div class="colonnes{" peu" if len(etiquettes) <= 4 else ""}" role="img" aria-label="{e(resume)}"><span class="max">{m}</span>{cols}</div></div>'
+            f'<div class="colonnes{" peu" if len(etiquettes) <= 4 else ""}" role="img" aria-label="{e(resume)}"><span class="max">{milliers(m)}</span>{cols}</div></div>'
             f'<details><summary>Voir les chiffres</summary><div class="defile"><table><thead><tr><th></th>{tete}</tr></thead>'
             f'<tbody>{corps}</tbody></table></div></details>')
 
@@ -1030,7 +1031,7 @@ GLOSSAIRE = [
     ("g-issue", "Issue", "Une fiche de discussion sur GitHub. Le système en ouvre une chaque lundi (revue des sources) et en cas de panne qui dure (3 échecs de suite)."),
     ("g-faits", "Table des faits", "Les faits durables (blessures, contrats, records) que la Mémoire relève dans les articles. Une fois par jour, Claude les compare à leur article et à connaissance.md, puis les range dans ce fichier ou les écarte (faux ou déjà connus). Les agents relisent ce fichier pour ne pas se tromper."),
     ("g-pena", "Peña", "Le recrutement pour la Peña Madridista de Montréal (Objectif 2027) : une signature par jour au plus, ajoutée à la liste des convoqués ou à la composition officielle sur la Page Facebook quand un match est à moins de 72 h. Le compteur vient de « pena_compteur » dans config.json, mis à jour à la main ; le cas d'événement (confirmé avec lieu, en ligne seulement, ou aucun) vient d'evenements_pena.json. Un événement non confirmé reste absent de ce fichier, donc invisible ici comme sur la Page."),
-    ("g-bilan", "Bilan de la semaine", "Le bilan d'audience du lundi, relu dans l'issue « Revue des sources » (la régie ne peut pas appeler Buffer à chaque passage : son quota de requêtes sert à publier) : X par l'API Buffer, qui voit tous les posts du compte, Facebook par les statistiques de la Page. Semaine contre semaine d'avant, médianes par post, post le plus vu, et tendance des vues sur les 4 derniers bilans — les décisions se prennent sur 4 semaines, pas une. Le détail et les classements restent dans l'issue."),
+    ("g-bilan", "Bilan de la semaine", "Le bilan d'audience du lundi, relu dans l'issue « Revue des sources » (la régie ne peut pas appeler Buffer à chaque passage : son quota de requêtes sert à publier) : X par l'API Buffer, qui voit tous les posts du compte, Facebook par les statistiques de la Page. Les vues X additionnent celles des posts, les vues Facebook sont celles de toute la Page ; les interactions X comptent aussi les clics, celles de Facebook seulement les lecteurs. Semaine contre semaine d'avant, médianes par post, post le plus vu, et tendance des vues sur les 4 derniers bilans — les décisions se prennent sur 4 semaines, pas une. Le détail et les classements restent dans l'issue."),
     ("g-controle", "Contrôle qualité", "Les règles vérifiées avant chaque tweet : longueur, source citée, pas d'appel à l'engagement, pas de doublon d'un tweet des 48 h ni d'une déclaration déjà tweetée en direct, ✅ réservé au site du club."),
     ("g-sujets", "/sujets", "Dans Claude Code (ouvert dans le dossier du projet) : les 3 sujets du jour qui méritent ta prise de position, plus les doublons et écarts de ton repérés."),
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
@@ -1600,17 +1601,19 @@ def ecart(evolution):
 def bilan_html(b):
     if not b:
         return ""
-    def volet(titre, v, absent):
+    def volet(titre, v, absent, periode_top):
         if not v["lignes"]:
             return f'<h3>{titre}</h3><p class="vide">{e(v["note"] or absent)}</p>'
         rangs = "".join(f'<div class="mesure"><dt>{e(nom)}</dt><dd><b>{e(semaine)}</b>'
                         + (f'{ecart(evolution)}<small>semaine d\'avant : {e(avant)}</small>' if avant else "") + "</dd></div>"
                         for nom, semaine, avant, evolution in v["lignes"])
+        # le bilan X n'a pas d'abonnés : en ligne à part, les deux volets gardent les trois mêmes cases
+        abonnes = f'<div class="rang"><dt>Abonnés</dt><dd>{e(v["abonnes"])}</dd></div>' if v["abonnes"] else ""
         medianes = (f'<div class="rang"><dt>Médianes par post</dt><dd>{e(v["medianes"][0])} vues, '
                     f'{e(v["medianes"][1])} interactions</dd></div>') if v["medianes"] else ""
-        top = (f'<div class="rang"><dt>Post le plus vu</dt><dd>{e(v["top"][2])} : '
+        top = (f'<div class="rang"><dt>Post le plus vu ({periode_top})</dt><dd>{e(v["top"][2])} : '
                f'<a href="{e(v["top"][1])}" target="_blank" rel="noopener">{e(v["top"][0])}</a></dd></div>') if v["top"] else ""
-        return f'<h3>{titre}</h3><dl class="mesures">{rangs}</dl><dl>{medianes}{top}</dl>'
+        return f'<h3>{titre}</h3><dl class="mesures">{rangs}</dl><dl>{abonnes}{medianes}{top}</dl>'
     tendance = ""
     for nom, idx in (("Vues X, 4 derniers bilans", 1), ("Vues Facebook, 4 derniers bilans", 2)):
         points = [(t[0], t[idx]) for t in b["tendance"] if t[idx] is not None]
@@ -1619,7 +1622,7 @@ def bilan_html(b):
             pastille = ecart(f"{(dernier - avant) / avant * 100:+.0f} %") if avant else ""
             tendance += (f"<div><h3>{nom} {pastille}</h3>"
                          + colonnes([t[0] for t in b["tendance"]], {"Vues": [t[idx] for t in b["tendance"]]}, 1,
-                                    f"{milliers(dernier)} vues au bilan du {j1}, {milliers(avant)} à celui du {j0}.", "Aucune vue relevée.", idx + 1) + "</div>")
+                                    f"{milliers(dernier)} vues la semaine arrêtée au {j1}, {milliers(avant)} celle arrêtée au {j0}.", "Aucune vue relevée.", idx + 1) + "</div>")
     if tendance:
         tendance = f'<div class="tendances">{tendance}</div>'
     if not tendance:
@@ -1627,8 +1630,8 @@ def bilan_html(b):
     date = b["date"][8:10] + "/" + b["date"][5:7] + "/" + b["date"][:4]
     return (f'<section class="carte" id="bilan"><h2>Bilan de la semaine {q("g-bilan", "bilan")} '
             f'<small>du {date} · <a href="{e(b["url"])}" target="_blank" rel="noopener">issue n° {b["numero"]} →</a></small></h2>'
-            + volet("X", b["x"], "Pas encore de bilan X dans l'issue du lundi : premier essai au prochain bilan.")
-            + volet("Facebook", b["facebook"], "Donnée indisponible dans l'issue du lundi, voir l'issue.")
+            + volet("X", b["x"], "Pas encore de bilan X dans l'issue du lundi : premier essai au prochain bilan.", "28 jours")
+            + volet("Facebook", b["facebook"], "Donnée indisponible dans l'issue du lundi, voir l'issue.", "semaine")
             + tendance
             + '<p class="vide">Décisions sur 4 semaines, pas une ; le détail et les classements sont dans l\'issue.</p></section>')
 
