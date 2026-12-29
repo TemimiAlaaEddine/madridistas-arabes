@@ -713,7 +713,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',8,152486,10300);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 INSERT INTO "appels_claude" VALUES('2026-12-29T00','sonnet',2,22166,774);
 INSERT INTO "appels_claude" VALUES('2026-12-29T01','sonnet',6,80675,3478);
-INSERT INTO "appels_claude" VALUES('2026-12-29T04','sonnet',2,39975,2417);
+INSERT INTO "appels_claude" VALUES('2026-12-29T04','sonnet',3,55758,2477);
 INSERT INTO "appels_claude" VALUES('2026-12-29T04','haiku',1,11878,418);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -836,7 +836,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',2,4,1316,30360,1113,0.1327096);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',3,6,14810,32647,1173,1.43811000000000022e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',1,2,658,5548,47,0.0227318);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',1,2,658,23593,2031,0.1147518);
@@ -24840,6 +24840,7 @@ INSERT INTO "decisions" VALUES(3513,'2026-12-29T00:40:48','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3514,'2026-12-29T00:40:48','WEEK_MODE','https://www.abc.es/deportes/real-madrid/thiago-endrick-mourinho-cierra-banda-brasileno-20261229012856-nt.html','ABC','Thiago, sí; Endrick, no: Mourinho se cierra en banda con el brasileño',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3515,'2026-12-29T00:40:48','WEEK_MODE','https://as.com/futbol/primera/la-liga-de-los-esprinters-valera-casi-rompe-el-record-de-vinicius-f202612-n/','AS','La Liga de los esprinters: Valera casi rompe el récord de Vinicius',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3516,'2026-12-29T04:20:47','WEEK_MODE','https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','Tribuna','El Real Madrid cierra la cesión de Thiago Pitarch al Racing de Santander hasta junio — Matteo Moretto','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Matteo Moretto (accord)','garde',5,NULL,NULL,1,0,1);
+INSERT INTO "decisions" VALUES(3517,'2026-12-29T04:40:40','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-29/zabiri-la-discrecion-del-9-hambriento-del-racing-de-santander.html','El País','Zabiri, la discreción del 9 hambriento del Racing de Santander',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67132,6 +67133,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T01:08:56',0.15,1798513800,0.31,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T04:20:47',0.01,1798533600,0.31,1798898400,6.4177800000000007e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T04:21:50',0.01,1798533600,0.31,1798898400,0.1147518);
 INSERT INTO "quota_claude" VALUES('2026-12-29T04:21:54',0.01,1798533600,0.32,1798898400,0.001163);
+INSERT INTO "quota_claude" VALUES('2026-12-29T04:40:40',0.01,1798533600,0.32,1798898400,0.0111014);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73055,4 +73057,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/alkorta-retr
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/thiago-endrick-mourinho-cierra-banda-brasileno-20261229012856-nt.html','Thiago, sí; Endrick, no: Mourinho se cierra en banda con el brasileño','2026-12-29T00:40:48');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/la-liga-de-los-esprinters-valera-casi-rompe-el-record-de-vinicius-f202612-n/','La Liga de los esprinters: Valera casi rompe el récord de Vinicius','2026-12-29T00:40:48');
 INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2026-12-29-el-real-madrid-cierra-la-cesion-de-thiago-pitarch-al-racing-de-santander-hasta-junio-matt/','El Real Madrid cierra la cesión de Thiago Pitarch al Racing de Santander hasta junio — Matteo Moretto','2026-12-29T04:21:50');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-29/zabiri-la-discrecion-del-9-hambriento-del-racing-de-santander.html','Zabiri, la discreción del 9 hambriento del Racing de Santander','2026-12-29T04:40:40');
 COMMIT;
