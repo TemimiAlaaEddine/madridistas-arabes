@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est contrôlé ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 251
+Dernier fait relu : 254
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, sont contrôlés et rangés ici chaque nuit par `faits.py`, qui met ce numéro à jour.)
 
 ## Effectif et staff
@@ -76,13 +76,14 @@ Dernier fait relu : 251
 - 2026-12-24 : Kylian Mbappé est classé 3e du top 100 mondial 2026 du Guardian, derrière Harry Kane et Lamine Yamal (décembre 2026). Source : El Observador.
 - 2026-12-12 : à la Coupe du monde 2026, Michael Olise (Bayern) a donné 5 passes décisives à Mbappé, autant que Kopa à Fontaine en 1958. Source : Defensa Central (Borja Díaz) ; validé par l'utilisateur le 2026-12-24.
 - 2026-12-25 : Fin 2026, Arda Güler mène les cinq grands championnats en passes clés en championnat cette saison (67). Source : Defensa Central (Alexis Rodríguez).
-- 2026-12-26 : Militão, opéré en avril 2026 du tendon proximal du biceps fémoral gauche, a fait son retour le 18 octobre 2026 contre Séville (4-1). Source : Defensa Central (Carlos Higueras Carrasco).
+- 2026-12-29 : Militão, opéré le 28 avril 2026 d'une rupture du tendon proximal du biceps fémoral gauche, a manqué la fin de la saison 2025-26 et le Mondial 2026, puis a fait son retour le 18 octobre 2026 contre Séville (4-1). Sources : Marca (MIGUEL ANGEL LARA) pour l'opération et les absences ; Defensa Central (Carlos Higueras Carrasco) pour le retour.
 - 2026-12-26 : Jude Bellingham a égalé les 49 buts de Zidane avec le Real Madrid le 12 septembre 2026 contre le Rayo Vallecano, puis les a dépassés (55 buts en 163 matchs en décembre 2026). Source : Defensa Central (Borja Díaz).
 - 2026-12-28 : Kylian Mbappé a reçu le prix du meilleur buteur de la Liga aux Globe Soccer Awards (décembre 2026). Source : Fabrizio Romano.
 - 2026-12-28 : Arda Güler a reçu aux Globe Soccer Awards (décembre 2026) le prix du meilleur but de la Liga 2025/2026, marqué contre Elche depuis le milieu du terrain. Source : Defensa Central (Carlos Higueras Carrasco).
 - 2026-12-28 : Carlos Espí a été élu meilleur joueur de moins de 23 ans de la Liga 2025/2026 aux Globe Soccer Awards (décembre 2026). Source : Defensa Central (Carlos Higueras Carrasco).
 - 2026-12-28 : Kylian Mbappé a été élu meilleur attaquant de l'année aux Globe Soccer Awards à Dubaï (décembre 2026). Source : Foot Mercato (Matthieu Margueritte).
 - 2026-12-28 : En décembre 2026, Kylian Mbappé a été élu joueur de l'année aux Globe Soccer Awards à Dubaï. Source : Foot Mercato (Matthieu Margueritte).
+- 2026-12-29 : Le Real Madrid a officialisé le prêt de Thiago Pitarch au Racing Santander jusqu'au 30 juin 2027. Source : Real Madrid CF (site officiel).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
