@@ -736,7 +736,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',5,125464,14453);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
-INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',5,93794,3482);
+INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',6,112680,3749);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -858,7 +858,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',57,114,741568,248478,16750,1.23579680000000036e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',58,116,755268,253662,17017,1.26057680000000038e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',34,68,463140,461817,104587,2.93958799999999964e+00);
@@ -25186,6 +25186,8 @@ INSERT INTO "decisions" VALUES(3591,'2026-12-29T16:00:59','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3592,'2026-12-29T16:05:42','WEEK_MODE','https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Foot Mercato','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3593,'2026-12-29T16:30:52','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/plan-navideno-mou-diez-dias-paz-dos-meses-vertigo.html','Marca','El plan navideño de Mou: diez días de paz para dos meses de vértigo','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3594,'2026-12-29T16:30:52','WEEK_MODE','https://www.footmercato.net/a935161053912626681-jt-foot-mercato-le-real-madrid-officialise-un-premier-depart','Foot Mercato','JT Foot Mercato : le Real Madrid officialise un premier départ',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3595,'2026-12-29T16:50:46','WEEK_MODE','https://as.com/futbol/internacional/jobe-el-tesoro-a-atrapar-f202612-n/','AS','Jobe, el tesoro a atrapar',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3596,'2026-12-29T16:50:46','WEEK_MODE','https://www.todomercadoweb.es/laliga/real-madrid-llama-puerta-cadiz-gonzalo-petit-552632','todomercadoweb','El Real Madrid llama a la puerta del Cádiz por Gonzalo Petit',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -66154,10 +66156,6 @@ INSERT INTO "posts" VALUES(2285,'📰 خبر | ماركا | عشرة أيام ر
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T16:31:08','regroupé','2026-12-29T16:31:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:35:49',0.14,1797356400,0.5,1797688800,0.0409407);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:41:13',0.15,1797356400,0.5,1797688800,0.0456687);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:41:18',0.15,1797356400,0.5,1797688800,0.0471559);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:50:37',0.16,1797356400,0.5,1797688800,3.96826999999999943e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:02:56',0.16,1797356400,0.5,1797688800,2.18885900000000022e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:05:51',0.19,1797356400,0.5,1797688800,0.0410907);
 INSERT INTO "quota_claude" VALUES('2026-12-15T17:06:51',0.19,1797356400,0.5,1797688800,1.34739900000000023e-01);
@@ -68215,6 +68213,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T16:00:59',0.04,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:05:42',0.04,1798570200,0.34,1798898400,2.3946000000000002e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:30:52',0.04,1798570200,0.34,1798898400,2.52440000000000025e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:31:08',0.04,1798570200,0.34,1798898400,0.0813672);
+INSERT INTO "quota_claude" VALUES('2026-12-29T16:50:46',0.05,1798570200,0.34,1798898400,0.02478);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74219,4 +74218,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-encaja-ma
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller','2026-12-29T16:05:42');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a935161053912626681-jt-foot-mercato-le-real-madrid-officialise-un-premier-depart','JT Foot Mercato : le Real Madrid officialise un premier départ','2026-12-29T16:30:52');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/plan-navideno-mou-diez-dias-paz-dos-meses-vertigo.html','El plan navideño de Mou: diez días de paz para dos meses de vértigo','2026-12-29T16:31:08');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/jobe-el-tesoro-a-atrapar-f202612-n/','Jobe, el tesoro a atrapar','2026-12-29T16:50:46');
+INSERT INTO "vus" VALUES('https://www.todomercadoweb.es/laliga/real-madrid-llama-puerta-cadiz-gonzalo-petit-552632','El Real Madrid llama a la puerta del Cádiz por Gonzalo Petit','2026-12-29T16:50:46');
 COMMIT;
