@@ -727,7 +727,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
-INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',3,59239,11904);
+INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',4,76640,11965);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',1,12060,573);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -850,7 +850,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',30,60,371668,130785,8934,0.6497668);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',31,62,385368,134484,8995,0.6665468);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',10,20,17030,51198,558,0.212115);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',17,34,217796,237964,60161,1.57531359999999964e+00);
@@ -25024,6 +25024,7 @@ INSERT INTO "decisions" VALUES(3555,'2026-12-29T10:55:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3556,'2026-12-29T10:55:39','WEEK_MODE','https://as.com/futbol/mocholi-cambia-el-real-madrid-por-el-valencia-f202612-n/','AS','Mocholí cambia el Real Madrid por el Valencia',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3557,'2026-12-29T11:01:02','WEEK_MODE','https://www.lagalerna.com/mi-deseo-para-el-2027-titulos/','La Galerna','Mi deseo para el 2027: títulos','opinion',0,1,1,0,1,3,'PUBLISH','opinion notée 5/10 · écarté à la rédaction : fusionné avec 1','garde',5,'vœux pour 2027','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3558,'2026-12-29T11:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-puede-ahorrar-76-millones-en-fichajes-nico-paz-jacobo-ramon_348720_102.html','Defensa Central','El Real Madrid puede ahorrar 76 millones en los fichajes de Nico Paz y Jacobo Ramón','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3559,'2026-12-29T11:05:40','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','L''Equipe','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27404,6 +27405,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b337f097ea0379e2230135b','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b338286540cfa944399a065','https://twitter.com/ElMadridistAlaa/status/2137848864665178586','2026-12-29T09:51:04');
 INSERT INTO "liens_x" VALUES('buffer:6b3383bc5a6ad1030a3b81e8','https://twitter.com/ElMadridistAlaa/status/2137850164530348538','2026-12-29T09:56:14');
 INSERT INTO "liens_x" VALUES('13074003','https://x.com/ElMadridistAlaa/status/2137854901493617106','2026-12-29T10:15:02.943Z');
+INSERT INTO "liens_x" VALUES('13075044','https://x.com/ElMadridistAlaa/status/2137867483818393975','2026-12-29T11:05:02.817Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -65720,7 +65722,6 @@ INSERT INTO "posts" VALUES(2266,'🔄 ميركاتو | ديفينسا سنترا
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T11:02:09','regroupé','2026-12-29T11:02:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T11:03:38',0.11,1797337200,0.49,1797688800,0.2840459);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:10:59',0.13,1797337200,0.49,1797688800,0.0366707);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:25:39',0.13,1797337200,0.49,1797688800,3.62227000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T11:31:12',0.14,1797337200,0.49,1797688800,0.0699419);
@@ -67751,6 +67752,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T11:01:00',0.05,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:01:02',0.05,1798551600,0.33,1798898400,1.90808000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:02:09',0.05,1798551600,0.33,1798898400,0.1961192);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:02:14',0.06,1798551600,0.33,1798898400,9.80690000000000207e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:05:40',0.06,1798551600,0.33,1798898400,0.01678);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73719,4 +73721,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/2027-2/','2027','2026-12-29T
 INSERT INTO "vus" VALUES('https://as.com/futbol/mocholi-cambia-el-real-madrid-por-el-valencia-f202612-n/','Mocholí cambia el Real Madrid por el Valencia','2026-12-29T10:55:39');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/mi-deseo-para-el-2027-titulos/','Mi deseo para el 2027: títulos','2026-12-29T11:01:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-puede-ahorrar-76-millones-en-fichajes-nico-paz-jacobo-ramon_348720_102.html','El Real Madrid puede ahorrar 76 millones en los fichajes de Nico Paz y Jacobo Ramón','2026-12-29T11:02:09');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds','Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander','2026-12-29T11:05:40');
 COMMIT;
