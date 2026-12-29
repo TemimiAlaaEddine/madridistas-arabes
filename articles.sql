@@ -729,7 +729,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
-INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',8,141219,6378);
+INSERT INTO "appels_claude" VALUES('2026-12-29T12','sonnet',11,190377,9205);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -851,12 +851,12 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',39,78,494968,165650,11148,8.23732799999999931e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',40,80,508668,169608,11481,8.4426879999999993e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',12,24,22526,62309,729,0.2588266);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',22,44,289956,298526,71289,1.93607759999999928e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',23,46,304388,311290,73774,2.01343079999999918e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',15,60,131582,46649,9570,0.01543662);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21277,6 +21277,13 @@ INSERT INTO "articles" VALUES(2271,'2026-12-29T09:14:32','actus','حتى تسع 
 وفي 16 أو 17 من الشهر يزور ملعب لا روساليدا لمواجهة مالقة، في عودة إليه بعد نحو تسع سنوات. ثم يلعب مباراتين في البرنابيو: الأولى أمام لاسك النمساوي يوم 19 في دوري الأبطال، وهي أول مواجهة رسمية بين الفريقين، والثانية أمام ريال بيتيس يوم 23 أو 24.
 
 ويختتم الشهر خارج ملعبه بمواجهة شاختار دونيتسك في لندن يوم 27، ثم مباراة في ملعب فاييكاس يوم 30 أو 31.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-en-enero-22-12-2026','El calendario del Real Madrid en enero','info','["mourinho"]','','','','ريال مدريد يخوض ثماني أو تسع مباريات خلال شهر يناير المقبل','[]','{"fr": "Jusqu''à neuf matchs attendent le Real Madrid en janvier", "en": "Up to nine matches await Real Madrid in January", "resume_fr": "Le Real Madrid jouera huit ou neuf matchs en janvier : cinq en Liga, deux en Ligue des champions et un ou deux en Coupe du Roi. La reprise est prévue le 3 janvier contre Getafe au Bernabéu.", "resume_en": "Real Madrid will play eight or nine matches in January: five in La Liga, two in the Champions League and one or two in the Copa del Rey. They return on 3 January against Getafe at the Bernabéu."}','https://assets.realmadrid.com/is/image/realmadrid/ND ALEGRIA-GRUPO-AFICION_1VC9988?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(2272,'2026-12-29T12:22:44','actus','ناشئو ريال مدريد يقلبون الطاولة على يوفنتوس ويبلغون النهائي','تأخر الصغار مرتين قبل أن يحسموا المواجهة، وينتظرهم بيتيس في النهائي ولقب عاشر على المحك.','تأهل ناشئو ريال مدريد إلى نهائي بطولة «لاليغا إف سي فيوتشرز» الدولية بفوزهم على يوفنتوس 3-2، ليضربوا موعدًا مع ريال بيتيس على ملعب غران كناريا، بحسب «ماركا». ويبحث الملكي عن لقبه العاشر، بينما يطارد بيتيس ثلاثية هذا العام بعد تتويجه في برونيتي وأورلاندو.
+
+تقدم يوفنتوس أولًا عبر كامارا، فأدرك إيثان بالبوا التعادل بعد تمريرة رائعة بوجه القدم الخارجي من هوغو ماتيو. ثم أعاد سكاليا التقدم للفريق الإيطالي من ركلة ركنية، لكن الثنائي نفسه رد من جديد: انطلق هوغو بهجمة مرتدة ومرر إلى بالبوا الذي سجل هدفه الثاني.
+
+بعدها دفع المدرب إيفان غارسيا بالبلغاري بافلين بدلًا من بالبوا، فسجل بتسديدة طائرة مذهلة في المقص، وصفتها الصحيفة بأنها هدف البطولة. واحتاج الفريق أيضًا إلى تصدٍّ حاسم من الحارس ماركوس ليحجز مقعده في النهائي.
+
+وفي نصف النهائي الآخر، ثأر بيتيس من باريس سان جيرمان وهزمه 2-1، بعدما خسر أمامه في مستهل البطولة.','MANUEL MALAGÓN','مانويل مالاغون','Marca','es','https://www.marca.com/futbol/2026/12/29/real-madrid-betis-final-laliga-fc-futures-decima-triplete.html','Real Madrid-Betis, la final de LaLiga FC Futures: la décima o triplete','info','[]','','','','ناشئو ريال مدريد يهزمون يوفنتوس 3-2 ويواجهون بيتيس في النهائي','[]','{"fr": "Les jeunes du Real Madrid renversent la Juventus et filent en finale", "en": "Real Madrid youngsters come from behind to beat Juventus and reach the final", "resume_fr": "Les jeunes du Real Madrid ont battu la Juventus 3-2 en demi-finale du tournoi international LaLiga FC Futures, avec un doublé d''Ethan Balboa et un but de Pavlin. Ils affrontent le Betis en finale, à Gran Canaria, pour un dixième titre.", "resume_en": "Real Madrid''s youngsters beat Juventus 3-2 in the LaLiga FC Futures International semi-final, with two goals from Ethan Balboa and one from Pavlin. They face Betis in the final in Gran Canaria, chasing a tenth title."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/29/6b33a47256e36.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25070,6 +25077,7 @@ INSERT INTO "decisions" VALUES(3567,'2026-12-29T12:05:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3568,'2026-12-29T12:05:46','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Trivela','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'course au titre','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3569,'2026-12-29T12:10:45','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','HLN','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3570,'2026-12-29T12:20:53','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/kevin-de-bruyne-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','HLN','Kevin De Bruyne-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer zien spelen: “En ik wil hem spreken ook”',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3571,'2026-12-29T12:30:52','WEEK_MODE','https://www.marca.com/futbol/2026/12/29/real-madrid-betis-final-laliga-fc-futures-decima-triplete.html','Marca','Real Madrid-Betis, la final de LaLiga FC Futures: la décima o triplete','info',0,1,1,2,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28967,6 +28975,7 @@ INSERT INTO "page_facebook" VALUES(2268,'2026-12-29T11:41:01','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2269,'2026-12-29T11:50:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2270,'2026-12-29T12:01:20','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2271,'2026-12-29T12:06:08','1443899325477551_122127885411544862');
+INSERT INTO "page_facebook" VALUES(2272,'2026-12-29T12:31:10','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65822,6 +65831,13 @@ INSERT INTO "posts" VALUES(2271,'📰 خبر | ريال مدريد | حتى تس
 وإذا تجاوز الفريق أوروبا، فسيخوض ربع نهائي الكأس في الأسبوع الثالث من الشهر.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-29T12:06:01','buffer:6b33a22b915474806abf63a5','2026-12-29T12:06:05');
+INSERT INTO "posts" VALUES(2272,'📰 خبر | ماركا | ناشئو ريال مدريد يقلبون الطاولة على يوفنتوس
+
+فازوا 3-2 وبلغوا نهائي «لاليغا إف سي فيوتشرز» الدولية، حيث ينتظرهم ريال بيتيس سعيًا إلى اللقب العاشر.
+
+تأخر الصغار مرتين، وفي كل مرة جاء الرد من إيثان بالبوا بصناعة من هوغو ماتيو. ثم دخل البلغاري بافلين بدلًا من بالبوا وسجل بتسديدة طائرة مذهلة في المقص.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T12:31:08','regroupé','2026-12-29T12:31:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:45:44',0.0,1797356400,0.49,1797688800,3.77847000000000043e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T13:01:10',0.01,1797356400,0.49,1797688800,0.0369807);
@@ -67863,6 +67879,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T12:05:46',0.08,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:06:01',0.08,1798551600,0.33,1798898400,0.0751732);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:10:45',0.08,1798551600,0.33,1798898400,1.8222000000000002e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-29T12:20:53',0.08,1798551600,0.33,1798898400,0.01824);
+INSERT INTO "quota_claude" VALUES('2026-12-29T12:30:52',0.08,1798551600,0.33,1798898400,0.020536);
+INSERT INTO "quota_claude" VALUES('2026-12-29T12:31:08',0.08,1798551600,0.33,1798898400,0.0773532);
+INSERT INTO "quota_claude" VALUES('2026-12-29T12:31:10',0.08,1798551600,0.33,1798898400,0.0147198);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73844,4 +73863,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-desafio-mou
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-en-enero-22-12-2026','El calendario del Real Madrid en enero','2026-12-29T12:06:01');
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kevin-de-bruye-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-te-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','Kevin De Bruye-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer te zien spelen: “En ik wil hem spreken ook”','2026-12-29T12:10:45');
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/kevin-de-bruyne-ontdekker-piet-de-visser-92-is-opgegeven-door-dokters-maar-wil-kdb-nog-een-keer-zien-spelen-en-ik-wil-hem-spreken-ook~a1d8c300/','Kevin De Bruyne-ontdekker Piet de Visser (92) is “opgegeven” door dokters, maar wil KDB nog één keer zien spelen: “En ik wil hem spreken ook”','2026-12-29T12:20:53');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/2026/12/29/real-madrid-betis-final-laliga-fc-futures-decima-triplete.html','Real Madrid-Betis, la final de LaLiga FC Futures: la décima o triplete','2026-12-29T12:31:08');
 COMMIT;
