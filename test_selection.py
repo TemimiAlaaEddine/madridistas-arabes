@@ -194,6 +194,14 @@ s.noter(_con, [_b("accord", bascule=True, confirme=False, **_j("Matteo Moretto",
 assert [s.jugement(_con, x)[0] for x in ("accord", "offre", "accord niveau 2", "accord presse", "confirmation")] == [True] * 5
 assert not any(s.jugement(_con, x)[0] for x in ("intérêt", "offre niveau 2", "offre presse", "konur", "pari", "intérêt seul", "prix", "confirmation niveau 2"))
 assert _con.execute("SELECT motif FROM decisions WHERE lien = 'accord'").fetchone()[0].endswith("· Matteo Moretto (accord)")
+# 29 déc. : Romano annonce l'accord de Bellingham sur son canal en créditant José Félix Díaz (niveau 2) : son annonce, donc 🚨
+_r = lambda nom, etape, **k: {**_j(nom, etape), "canal": "Fabrizio Romano", **k}
+s.noter(_con, [_b("relais", bascule=False, **_r("José Félix Díaz", "accord")), _b("relais sans nom", bascule=False, **_r(None, "négociation", domaine=False)),
+               _b("relais intérêt", bascule=False, **_r("José Félix Díaz", "intérêt")), _b("relais prix", bascule=False, **_r(None, "fait", domaine=False)),
+               _b("relais konur", bascule=False, **_r("Ekrem Konur", "accord")), _b("sans canal", bascule=False, **_j("José Félix Díaz", "accord"))], [], cal.SEMAINE)
+assert [s.jugement(_con, x)[0] for x in ("relais", "relais sans nom", "relais intérêt", "relais prix", "relais konur", "sans canal")] == [True, True, False, False, False, False]
+_p = lambda nom: g.construire_prompt([{"source": "Fabrizio Romano", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _r(nom, "accord")}])
+assert "Journaliste : José Félix Díaz\n" in _p("José Félix Díaz") and "Journaliste :" not in _p(None)
 # 28 déc. : une seule définition des stades, dans le tri et dans la rédaction
 assert "LISTE_STADES" not in g.PROMPT_TRI + g.CONSIGNE and all(sens in g.PROMPT_TRI and f"« {mention} » {nom} ({sens})" in g.CONSIGNE for nom, (mention, sens) in commun.STADES.items())
 assert "- Matteo Moretto : clubs espagnols" in g.PROMPT_TRI.format() and "LISTE_JOURNALISTES" not in g.PROMPT_TRI

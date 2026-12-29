@@ -25,7 +25,10 @@ ETAPES = (*STADES, "fait")  # de la moins à la plus solide ; le tri donne le nu
 
 def niveau_journaliste(r):
     """Niveau (1 ou 2) du journaliste qui a révélé l'info, quel que soit le média qui le cite ; None s'il n'est pas dans la
-    liste ou s'il parle hors de son domaine. Le tri donne le nom, le code donne le niveau."""
+    liste ou s'il parle hors de son domaine. Le tri donne le nom, le code donne le niveau. Sur un transfert ou un contrat, ce
+    qu'un journaliste de niveau 1 publie sur son propre canal est son annonce, même s'il en crédite un autre."""
+    if JOURNALISTES.get(r.get("canal")) == 1 and rang(r) < ETAPES.index("fait"):
+        return 1
     return JOURNALISTES.get(r.get("journaliste")) if r.get("domaine") is True else None
 
 

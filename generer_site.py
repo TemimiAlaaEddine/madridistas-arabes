@@ -302,7 +302,7 @@ def construire_prompt(items, deja=(), noms=None):
         ar = lambda n: f" (en arabe : {noms[slug(n)]})" if n and noms and slug(n) in noms else ""  # noqa: E731
         blocs.append(f"[{i}] Journal : {journal(it)}{ar(journal(it))}\nAuteur : {it['auteur'] or 'inconnu'}{ar(it['auteur'])}\n"
                      + (f"Type : {it['type']}{' légère' if it['type'] == 'info' and (it.get('_tri') or {}).get('leger') is True else ''}\n" if it.get("type") else "") + f"Mode : {mode}\n"
-                     + (f"Journaliste : {it['_tri']['journaliste']}\n" if it.get("type") == "info" and niveau_journaliste(it.get("_tri") or {}) and it["_tri"]["journaliste"] != journal(it) else "")
+                     + (f"Journaliste : {it['_tri']['journaliste']}\n" if it.get("type") == "info" and niveau_journaliste(it.get("_tri") or {}) and it["_tri"].get("journaliste") not in (None, journal(it)) else "")
                      + (f"Groupe : {it['groupe']}\n" if it.get("groupe") else "")
                      + (f"Adversaire : {it['adversaire']}\n" if it.get("adversaire") else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
@@ -555,7 +555,7 @@ def trier(items, deja=(), sujets=(), veille=""):
                 del choix[i]
         if i in choix:
             it["type"] = choix[i] if choix[i] in ("opinion", "conference", "notes") else "info"
-            it["_tri"] = notes.get(i) or {}  # notes de la politique éditoriale (selection.py)
+            it["_tri"] = {**(notes.get(i) or {}), "canal": it["source"]}  # notes de la politique éditoriale (selection.py)
             gardes.append(it)
         else:
             ecartes.append(it)
