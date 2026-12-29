@@ -736,7 +736,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T14','sonnet',5,125464,14453);
 INSERT INTO "appels_claude" VALUES('2026-12-29T14','haiku',5,58773,3400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','sonnet',7,138967,3766);
 INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
-INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',3,46683,693);
+INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',5,93794,3482);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -858,10 +858,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',56,112,727868,243393,16397,1.21055280000000031e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',57,114,741568,248478,16750,1.23579680000000036e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',14,28,25932,76954,867,0.3191352);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',33,66,448708,447927,102151,2.8582208);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',34,68,463140,461817,104587,2.93958799999999964e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',22,88,192551,68191,14194,0.02266951);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21361,6 +21361,13 @@ INSERT INTO "articles" VALUES(2284,'2026-12-29T15:45:00','actus','جو غومي�
 ويبلغ المدافع 29 عامًا، وانضم إلى ليفربول عام 2015 وهو في الثامنة عشرة، ويملك خبرة في الدوري الإنجليزي ودوري أبطال أوروبا، كما يجيد اللعب في قلب الدفاع وعلى الجانبين.
 
 وكان اسمه قد يبدو خيارًا لخلافة أنطونيو روديغر إذا رحل الألماني، لكن ريال مدريد يرى أن الإنجليزي لا يملك المواصفات التي يحتاجها الفريق حاليًا، وأن خروج روديغر المحتمل لن يفتح له الباب.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/joe-gomez-ofrecido-real-madrid-proxima-temporada-llegaria-gratis-pero-no-entra-en-planes-mourinho_348744_102.html','Joe Gómez, ofrecido al Real Madrid para la próxima temporada: llegaría gratis, pero no entra en los planes de Mourinho','info','["mourinho", "rudiger"]','','','','ريال مدريد لا ينوي التحرك لضم جو غوميز رغم إمكانية وصوله مجانًا','[]','{"fr": "Joe Gomez proposé au Real Madrid, qui ne compte pas bouger", "en": "Joe Gomez offered to Real Madrid, but the club will not move", "resume_fr": "Des intermédiaires ont proposé Joe Gomez, défenseur de Liverpool en fin de contrat en juin 2027, au Real Madrid pour la saison prochaine. Le club n''entend pas avancer : Mourinho ne le compte pas dans ses plans, même en cas de départ de Rüdiger.", "resume_en": "Intermediaries have offered Liverpool defender Joe Gomez, whose contract ends in June 2027, to Real Madrid for next season. The club does not plan to pursue him: he is not in Mourinho''s plans, even if Rüdiger leaves."}','https://defensacentral.com/uploads/s1/52/33/07/9/joe-gomez-liverpool-real-madrid-mourinho.jpeg','[]');
+INSERT INTO "articles" VALUES(2285,'2026-12-29T16:25:50','actus','عشرة أيام راحة قبل شهرين مزدحمين.. خطة مورينيو','لاعبو الملكي يعودون الأربعاء من عطلة الميلاد، ولا يفصلهم سوى أربعة أيام عن مواجهة خيتافي. بعدها تبدأ سلسلة لا تترك وقتًا يُذكر للتدريب.','يعود لاعبو ريال مدريد إلى التدريبات غدًا الأربعاء بعد عشرة أيام من الراحة منحها لهم جوزيه مورينيو، حاملين معهم برنامج عمل أعدّه الجهاز الفني للعطلة، بحسب «ماركا».
+
+وتعامل المدرب البرتغالي مع التوقف كأنه فترة دولية، مقدّمًا الراحة البدنية والذهنية، مع فارق أنه لم يكن مضطرًا إلى متابعة لاعبيه في المباريات والقلق من الإصابات. ويستقبل الفريق جماهيره صباح 31 ديسمبر في المران المفتوح التقليدي، قبل مواجهة خيتافي في 3 يناير.
+
+وينتظر الملكي شهران ينافس خلالهما على أربع جبهات. ففي يناير يخوض خمس مباريات في الليغا، ومواجهة أوروبا في ثمن نهائي كأس الملك، وآخر جولتين من مرحلة الدوري في دوري الأبطال أمام لاسك وشاختار دونيتسك. وفي فبراير يسافر إلى إسطنبول لخوض السوبر الإسباني، حيث يلتقي ريال سوسيداد في نصف النهائي.
+
+ويصرّ مورينيو أمام لاعبيه على أن الليغا لا يمكن التفريط فيها، وأنها أفضل طريق للبقاء متحفزين في بقية البطولات، وعينه على برشلونة.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/29/plan-navideno-mou-diez-dias-paz-dos-meses-vertigo.html','El plan navideño de Mou: diez días de paz para dos meses de vértigo','info','["mourinho", "vinicius", "rodrygo"]','','','','مورينيو منح لاعبيه عشرة أيام من الراحة قبل شهرين من الضغط المتواصل','[]','{"fr": "Dix jours de repos avant deux mois très chargés : le plan de Mourinho", "en": "Ten days off before two hectic months: Mourinho''s plan", "resume_fr": "Les joueurs du Real Madrid reprennent ce mercredi après dix jours de repos accordés par Mourinho, avec un programme de travail à suivre pendant les vacances. Ils affrontent Getafe le 3 janvier, avant deux mois chargés sur quatre compétitions.", "resume_en": "Real Madrid''s players return this Wednesday after ten days off granted by Mourinho, with a work plan to follow during the break. They face Getafe on January 3, ahead of two busy months across four competitions."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/29/6b33d52e34675.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25177,6 +25184,8 @@ INSERT INTO "decisions" VALUES(3589,'2026-12-29T16:00:59','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3590,'2026-12-29T16:00:59','WEEK_MODE','https://defensacentral.com/actualidad/madrid-mourinho-necesita-41-pases-menos-barcelona-flick-por-cada-gol-marca-en-champions_348746_102.html','Defensa Central','El Madrid de Mourinho necesita 41 pases menos que el Barcelona de Flick por cada gol que marca en Champions','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'course au titre','22212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3591,'2026-12-29T16:00:59','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-encaja-mas-33-puntos-por-partido-triple-en-euroliga-sus-rivales-tienen-mejor-porcentaje-acierto_348740_102.html','Defensa Central','El Madrid encaja más de 33 puntos por partido desde el triple en Euroliga: sus rivales tienen mejor porcentaje de acierto',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3592,'2026-12-29T16:05:42','WEEK_MODE','https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Foot Mercato','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3593,'2026-12-29T16:30:52','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/29/plan-navideno-mou-diez-dias-paz-dos-meses-vertigo.html','Marca','El plan navideño de Mou: diez días de paz para dos meses de vértigo','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3594,'2026-12-29T16:30:52','WEEK_MODE','https://www.footmercato.net/a935161053912626681-jt-foot-mercato-le-real-madrid-officialise-un-premier-depart','Foot Mercato','JT Foot Mercato : le Real Madrid officialise un premier départ',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29096,6 +29105,7 @@ INSERT INTO "page_facebook" VALUES(2278,'2026-12-29T13:36:01','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2282,'2026-12-29T14:06:25','1443899325477551_122127911091544862');
 INSERT INTO "page_facebook" VALUES(2283,'2026-12-29T14:41:08','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2284,'2026-12-29T15:51:15','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2285,'2026-12-29T16:31:08','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66133,10 +66143,17 @@ INSERT INTO "posts" VALUES(2284,'🔄 ميركاتو | ديفينسا سنترا
 خبرته وقدرته على اللعب في قلب الدفاع وعلى الجانبين تُحسبان له، غير أن النادي يرى أنه لا يملك المواصفات المطلوبة حاليًا، حتى لو رحل روديغر.
 
 #جو_غوميز #ريال_مدريد',NULL,'regroupé','2026-12-29T15:51:14','regroupé','2026-12-29T15:51:15');
+INSERT INTO "posts" VALUES(2285,'📰 خبر | ماركا | عشرة أيام راحة ثم شهران بلا هوادة لريال مدريد
+
+اللاعبون يعودون غدًا الأربعاء ببرنامج عمل نفذوه خلال العطلة.
+وأمامهم أربعة أيام فقط قبل مواجهة خيتافي.
+
+مورينيو قدّم الراحة البدنية والذهنية لأن الرزنامة المقبلة قاسية: أربع جبهات، ومباراة كل ثلاثة أو أربعة أيام في يناير. ويوم 31 ديسمبر يتدرب الفريق أمام جماهيره في المران المفتوح التقليدي.
+
+ورغم اهتمامه بكأس الملك، لا يزال المدرب البرتغالي يؤمن بحظوظه في الليغا ويراقب برشلونة، ويصرّ على لاعبيه بأنها أفضل طريق للبقاء متحفزين في كل البطولات.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T16:31:08','regroupé','2026-12-29T16:31:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:10:48',0.13,1797356400,0.5,1797688800,0.0442807);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:11:27',0.13,1797356400,0.5,1797688800,8.32139000000000073e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-15T16:15:45',0.14,1797356400,0.5,1797688800,0.0421839);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:35:49',0.14,1797356400,0.5,1797688800,0.0409407);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:41:13',0.15,1797356400,0.5,1797688800,0.0456687);
 INSERT INTO "quota_claude" VALUES('2026-12-15T16:41:18',0.15,1797356400,0.5,1797688800,0.0471559);
@@ -68196,6 +68213,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T15:51:14',0.03,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:00:58',0.04,1798570200,0.34,1798898400,0.025802);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:00:59',0.04,1798570200,0.34,1798898400,0.0263248);
 INSERT INTO "quota_claude" VALUES('2026-12-29T16:05:42',0.04,1798570200,0.34,1798898400,2.3946000000000002e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T16:30:52',0.04,1798570200,0.34,1798898400,2.52440000000000025e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T16:31:08',0.04,1798570200,0.34,1798898400,0.0813672);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74198,4 +74217,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-g
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-mourinho-necesita-41-pases-menos-barcelona-flick-por-cada-gol-marca-en-champions_348746_102.html','El Madrid de Mourinho necesita 41 pases menos que el Barcelona de Flick por cada gol que marca en Champions','2026-12-29T16:00:59');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-encaja-mas-33-puntos-por-partido-triple-en-euroliga-sus-rivales-tienen-mejor-porcentaje-acierto_348740_102.html','El Madrid encaja más de 33 puntos por partido desde el triple en Euroliga: sus rivales tienen mejor porcentaje de acierto','2026-12-29T16:00:59');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a306993631360503701-bayern-lanecdote-hilarante-de-james-rodriguez-sur-ses-cours-dallemand-avec-thomas-muller','Bayern : l’anecdote hilarante de James Rodríguez sur ses cours d’allemand avec Thomas Müller','2026-12-29T16:05:42');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a935161053912626681-jt-foot-mercato-le-real-madrid-officialise-un-premier-depart','JT Foot Mercato : le Real Madrid officialise un premier départ','2026-12-29T16:30:52');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/29/plan-navideno-mou-diez-dias-paz-dos-meses-vertigo.html','El plan navideño de Mou: diez días de paz para dos meses de vértigo','2026-12-29T16:31:08');
 COMMIT;
