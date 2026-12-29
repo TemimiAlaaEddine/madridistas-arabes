@@ -727,7 +727,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T09','sonnet',15,258634,10369);
 INSERT INTO "appels_claude" VALUES('2026-12-29T09','haiku',4,47402,2647);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','sonnet',14,259360,6426);
 INSERT INTO "appels_claude" VALUES('2026-12-29T10','haiku',1,11757,776);
-INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',9,181365,16509);
+INSERT INTO "appels_claude" VALUES('2026-12-29T11','sonnet',11,225546,19039);
 INSERT INTO "appels_claude" VALUES('2026-12-29T11','haiku',2,24004,986);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -850,10 +850,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',34,68,426468,145623,9696,0.7222348);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',35,70,440168,149407,9946,7.41244799999999926e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',10,20,17030,51198,558,0.212115);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',19,38,246660,261576,64004,1.71108599999999944e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',20,40,261092,273837,66284,1.78437719999999933e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',15,60,131582,46649,9570,0.01543662);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',1,2,658,3719,9,0.0150358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21255,6 +21255,13 @@ INSERT INTO "articles" VALUES(2267,'2026-12-29T11:06:57','actus','بيتارش �
 INSERT INTO "articles" VALUES(2268,'2026-12-29T11:38:54','actus','مقصية في الدقيقة الأخيرة تقود ريال مدريد إلى النهائي','هدف واحد جاء في اللحظة الأخيرة وبطريقة استثنائية، فمنح الفريق الأبيض الفوز وبطاقة العبور.','خطف المهاجم البلغاري بافلين الفوز لريال مدريد بهدف مقصي في الدقيقة الأخيرة، ليقود الفريق الأبيض إلى المباراة النهائية، بحسب «آس».
 
 ووصفت الصحيفة الإسبانية الهدف بالتاريخي، إذ حسم المواجهة والتأهل معًا في آخر لحظاتها.','','','AS','es','https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','info','[]','','','','بافلين يسجل بمقصية في الدقيقة الأخيرة ويقود ريال مدريد إلى النهائي','[]','{"fr": "Une bicyclette à la dernière minute envoie le Real Madrid en finale", "en": "Last-minute scissor kick sends Real Madrid into the final", "resume_fr": "Pavlin, attaquant bulgare du Real Madrid, a marqué d''une bicyclette à la dernière minute. Ce but a offert la victoire aux Madrilènes et leur qualification pour la finale.", "resume_en": "Pavlin, Real Madrid''s Bulgarian forward, scored with a scissor kick in the last minute. The goal gave the team the win and a place in the final."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261229%2F1253924_113655_still.0000001.jpg?auth=0a6970993e23dc5f9bf02cdac5e501b7c03d7e5ec442f5e94aa7ba3f0ce973a1&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2269,'2026-12-29T11:42:44','actus','91% من المشجعين المصوّتين: خاكوبو رامون بديل جيد لروديغر','مدافع تخرّج في النادي ويلعب اليوم في كومو يعود إلى الواجهة، بينما يدخل عقد المدافع الألماني شهوره الستة الأخيرة.','يرى 91% من المشاركين في استطلاع لقرّاء «ديفينسا سنترال» أن خاكوبو رامون سيكون بديلًا جيدًا لأنطونيو روديغر إذا غادر الألماني ريال مدريد.
+
+وينتهي عقد روديغر في 30 يونيو 2027، وسيحدد قرار استمراره من عدمه ما يحتاج إليه مورينيو في الدفاع الموسم المقبل.
+
+ورامون ليس غريبًا على البرنابيو، إذ سجّل في مايو 2025 هدفًا في الوقت بدل الضائع أكمل به العودة أمام مايوركا (2-1). وبعد انتقاله إلى كومو الإيطالي حصل على فرصة اللعب بانتظام، وهو ما كان سيصعب عليه في الفريق الأول.
+
+واحتفظ النادي الملكي عند بيعه بخيار لإعادة شرائه بنحو تسعة ملايين يورو. غير أن شغل مكان روديغر لا يعني أن المدافع الشاب سيؤدي دوره نفسه منذ اليوم الأول، فسيكون عليه أن ينتزع دقائقه ضمن مداورة مورينيو.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/91-lectores-defensa-central-ve-jacobo-ramon-como-buen-sustituto-rudiger-en-madrid_348734_102.html','El 91% de los lectores de Defensa Central ve a Jacobo Ramón como un buen sustituto para Rudiger en el Madrid','info','["rudiger", "mourinho"]','','','','91% من قرّاء «ديفينسا سنترال» المصوّتين يرون خاكوبو رامون بديلًا جيدًا لروديغر','[{"valeur": "91%", "libelle": "يرون رامون بديلًا جيدًا لروديغر"}, {"valeur": "9 م€", "libelle": "قيمة خيار إعادة الشراء تقريبًا"}]','{"fr": "91 % des votants voient Jacobo Ramón comme un bon remplaçant de Rüdiger", "en": "91% of voters see Jacobo Ramón as a good replacement for Rüdiger", "resume_fr": "Dans un sondage auprès des lecteurs de Defensa Central, 91 % des participants jugent que Jacobo Ramón, aujourd''hui à Côme, remplacerait bien Rüdiger si ce dernier partait. L''Allemand est sous contrat jusqu''au 30 juin 2027, et le Real Madrid dispose d''une option de rachat d''environ 9 millions d''euros sur Ramón.", "resume_en": "In a Defensa Central reader poll, 91% of participants see Jacobo Ramón, now at Como, as a good replacement for Rüdiger should the German leave. Rüdiger''s contract runs until 30 June 2027, and Real Madrid hold a buy-back option on Ramón of around €9 million."}','https://defensacentral.com/uploads/s1/52/32/86/0/antonio-ruediger-jacobo-ramon-real-madrid-encuesta.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25038,6 +25045,7 @@ INSERT INTO "decisions" VALUES(3559,'2026-12-29T11:05:40','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3560,'2026-12-29T11:15:47','WEEK_MODE','https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','AS','Thiago Pitarch ya luce del Racing','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3561,'2026-12-29T11:30:57','WEEK_MODE','https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','AS','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3562,'2026-12-29T11:40:47','WEEK_MODE','https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','AS','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','info',1,2,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3563,'2026-12-29T11:50:43','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/91-lectores-defensa-central-ve-jacobo-ramon-como-buen-sustituto-rudiger-en-madrid_348734_102.html','Defensa Central','El 91% de los lectores de Defensa Central ve a Jacobo Ramón como un buen sustituto para Rudiger en el Madrid','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27421,6 +27429,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b338286540cfa944399a065','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3383bc5a6ad1030a3b81e8','https://twitter.com/ElMadridistAlaa/status/2137850164530348538','2026-12-29T09:56:14');
 INSERT INTO "liens_x" VALUES('13074003','https://x.com/ElMadridistAlaa/status/2137854901493617106','2026-12-29T10:15:02.943Z');
 INSERT INTO "liens_x" VALUES('13075044','https://x.com/ElMadridistAlaa/status/2137867483818393975','2026-12-29T11:05:02.817Z');
+INSERT INTO "liens_x" VALUES('13075939','https://x.com/ElMadridistAlaa/status/2137878806157545763','2026-12-29T11:50:02.336Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -28930,6 +28939,7 @@ INSERT INTO "page_facebook" VALUES(2263,'2026-12-29T10:31:26','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2266,'2026-12-29T11:02:19','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2267,'2026-12-29T11:16:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2268,'2026-12-29T11:41:01','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2269,'2026-12-29T11:50:59','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65752,8 +65762,16 @@ INSERT INTO "posts" VALUES(2268,'📰 خبر | آس | مقصية في الدقي
 هدف وصفته الصحيفة بالتاريخي، ومنح الفريق الأبيض الانتصار وبطاقة العبور معًا.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T11:41:00','regroupé','2026-12-29T11:41:01');
+INSERT INTO "posts" VALUES(2269,'🔄 ميركاتو | ديفينسا سنترال | 91% من المصوّتين يرشحون خاكوبو رامون لخلافة روديغر
+
+استطلاع لقرّاء الموقع يعيد مدافع كومو إلى الواجهة، وعقد الألماني ينتهي في 30 يونيو 2027.
+
+وكان ريال مدريد قد احتفظ بخيار لإعادة شراء رامون بنحو تسعة ملايين يورو. وسجّل المدافع في مايو 2025 هدف العودة أمام مايوركا (2-1) في الوقت بدل الضائع.
+
+لكن خلافة روديغر لا تعني أداء دوره نفسه منذ اليوم الأول، فسيتعين على الشاب أن ينتزع دقائقه ضمن مداورة مورينيو.
+
+#روديغر #ريال_مدريد',NULL,'regroupé','2026-12-29T11:50:59','regroupé','2026-12-29T11:50:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T11:50:48',0.14,1797337200,0.49,1797688800,3.59786999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:01:08',0.14,1797337200,0.49,1797688800,0.0369347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:05:34',0.15,1797337200,0.49,1797688800,3.66986999999999938e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T12:10:46',0.15,1797337200,0.49,1797688800,0.0410119);
@@ -67787,6 +67805,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T11:30:57',0.06,1798551600,0.33,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:40:47',0.06,1798551600,0.33,1798898400,0.02001);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:41:00',0.06,1798551600,0.33,1798898400,0.0614692);
 INSERT INTO "quota_claude" VALUES('2026-12-29T11:45:45',0.07,1798551600,0.33,1798898400,0.0008849);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:50:43',0.07,1798551600,0.33,1798898400,0.01901);
+INSERT INTO "quota_claude" VALUES('2026-12-29T11:50:59',0.07,1798551600,0.33,1798898400,0.0732912);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73760,4 +73780,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Mercato-le-
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-ya-luce-del-racing-f202612-n/','Thiago Pitarch ya luce del Racing','2026-12-29T11:16:05');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera-rfef/el-juventud-torremolinos-acuerda-con-las-palmas-la-cesion-de-arvelo-f202612-n/','El Juventud Torremolinos acuerda con Las Palmas la cesión de Arvelo','2026-12-29T11:30:57');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-historico-golazo-del-madrid-para-pasar-a-la-final-de-tijera-y-en-el-ultimo-minuto-f202612-v/','El histórico golazo del Madrid para pasar a la final: de tijera y en el último minuto','2026-12-29T11:41:00');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/91-lectores-defensa-central-ve-jacobo-ramon-como-buen-sustituto-rudiger-en-madrid_348734_102.html','El 91% de los lectores de Defensa Central ve a Jacobo Ramón como un buen sustituto para Rudiger en el Madrid','2026-12-29T11:50:59');
 COMMIT;
