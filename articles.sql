@@ -741,7 +741,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',9,214600,20228);
 INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',4,47673,1799);
 INSERT INTO "appels_claude" VALUES('2026-12-29T18','sonnet',7,125087,1069);
 INSERT INTO "appels_claude" VALUES('2026-12-29T18','haiku',1,11848,480);
-INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',2,28699,398);
+INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',4,76926,2764);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -864,10 +864,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',68,136,892268,309573,18982,1.51761080000000059e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',69,138,905968,315381,19285,1.54524680000000058e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',17,34,32086,97985,1183,4.07046600000000036e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',39,78,535300,537911,124001,3.44534);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',40,80,535958,565968,126064,3.5782678);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',28,112,244944,87179,17024,2.84084400000000035e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21422,6 +21422,13 @@ INSERT INTO "articles" VALUES(2293,'2026-12-29T17:47:08','actus','كوناتي: 
 وخلال القمة العالمية للرياضة في دبي، أكد كوناتي أنه قادر على بلوغ مستوى أعلى بكثير، وأن هدفه أن يصبح أفضل مدافع في العالم بمركزه.
 
 ولا يحمل المدافع ضغينة تجاه ناديه السابق، إذ لا يزال يتابع مبارياته وله فيه أصدقاء مقربون، وشدد على أنه يحب جماهيره ولا يلتفت إلى ما يقال على مواقع التواصل.','Pedro Gray','بيدرو غراي','AS','es','https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','Konaté: “¿Mi salida del Liverpool? No es lo que piensan"','info','["konate", "mourinho"]','','','','كوناتي يؤكد أن حقيقة رحيله عن ليفربول تختلف عما يظنه المشجعون','[]','{"fr": "Konaté : mon départ de Liverpool n''est pas ce que pensent les supporters", "en": "Konaté: my Liverpool exit is not what fans think", "source": "BBC Sport", "resume_fr": "Ibrahima Konaté affirme à BBC Sport que son départ de Liverpool n''est pas ce que les supporters imaginent et qu''il en parlera le moment venu. Heureux au Real Madrid, il dit, au sommet sportif de Dubaï, vouloir devenir le meilleur du monde à son poste.", "resume_en": "Ibrahima Konaté tells BBC Sport his Liverpool exit is not what fans think and that he will talk about it in time. Happy at Real Madrid, he said at a Dubai sports summit that he aims to become the world''s best in his position."}','https://img.asmedia.epimg.net/resizer/v2/T6FSGAKEBRCK5KDOKLICXLNLKY.JPG?auth=378d9f5d14efa1228a2382b3f0ca439a6cba97148521b17b5c57809f6d136de6&width=1472&height=828&focal=1875%2C445','[]');
+INSERT INTO "articles" VALUES(2294,'2026-12-29T19:10:01','actus','راتب بيتارش على حساب راسينغ حتى نهاية الموسم','نحو مليون ونصف المليون يورو يتكفل بها النادي الكانتابري خلال ستة أشهر، في صفقة إعارة لا تتضمن بند شراء.','يتكفل راسينغ سانتاندير براتب تياغو بيتارش طوال الأشهر الستة المتبقية من الموسم، بمبلغ يدور حول مليون ونصف المليون يورو، بحسب ما علمت «آس».
+
+ويلعب لاعب ريال مدريد معارًا مع النادي الكانتابري حتى 30 يونيو 2027، دون خيار شراء. وبذلك تبقى أمامه فترة الإعداد المقبلة ليقنع مورينيو ويحجز لنفسه مكانًا في الفريق، وهو في التاسعة عشرة ويقترب من إتمام العشرين.
+
+وتعكس الصفقة القدرة المالية لراسينغ، الذي أقر لموسم 2026/2027 أعلى ميزانية في تاريخه بقيمة 76.06 مليون يورو، وحصل من رابطة الليغا على سقف رواتب يبلغ 53.1 مليونًا. وكان النادي قد ترك لنفسه هامشًا للتحرك، وأنهى النصف الأول من الدوري متقدمًا بثماني نقاط على منطقة الهبوط.
+
+وسبق لراسينغ أن أنفق في الصيف الماضي أكثر من 17 مليون يورو على التعاقدات والإعارات.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/el-racing-exhibe-musculo-economico-para-la-llegada-de-thiago-pitarch-f202612-n/','El Racing exhibe músculo económico para la llegada de Thiago Pitarch','info','["pitarch", "mourinho"]','','','','راسينغ سانتاندير يتحمل راتب تياغو بيتارش حتى نهاية الموسم دون خيار شراء','[{"valeur": "1.5 م€", "libelle": "راتب بيتارش التقريبي لستة أشهر"}, {"valeur": "76.06 م€", "libelle": "أعلى ميزانية في تاريخ راسينغ"}]','{"fr": "Racing Santander prend en charge le salaire de Pitarch jusqu''à la fin de la saison", "en": "Racing Santander to cover Pitarch''s salary until the end of the season", "resume_fr": "Selon AS, le Racing Santander paiera le salaire de Thiago Pitarch, environ 1,5 million d''euros, pour les six mois restants. Le joueur du Real Madrid est prêté jusqu''au 30 juin 2027, sans option d''achat, et pourra tenter de convaincre Mourinho lors de la prochaine présaison.", "resume_en": "According to AS, Racing Santander will pay Thiago Pitarch''s salary, around €1.5 million, for the remaining six months. The Real Madrid player is on loan until 30 June 2027, with no purchase option, and can try to convince Mourinho next pre-season."}','https://img.asmedia.epimg.net/resizer/v2/5HSQAIMMJJHNFGZJEJIJG6SB7E.jpg?auth=637a7a24e69264b00db6136e709da0b945ddfce0a6034ee7d2970cf56bb9d3d7&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25252,6 +25259,8 @@ INSERT INTO "decisions" VALUES(3604,'2026-12-29T18:06:12','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3605,'2026-12-29T18:25:42','WEEK_MODE','https://www.footmercato.net/a8934447963533287779-ibrahima-konate-je-ne-sais-pas-si-je-peux-parler-de-ce-qui-sest-reellement-passe-avec-liverpool','Foot Mercato','Ibrahima Konaté : « je ne sais pas si je peux parler de ce qui s’est réellement passé avec Liverpool »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3606,'2026-12-29T18:50:41','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-ha-recorrido-45-kilometros-menos-barcelona-74-menos-bayern-en-champions-pero-ha-marcado-mas-goles-ambos_348747_102.html','Defensa Central','El Madrid ha recorrido 45 kilómetros menos que el Barcelona y 74 menos que el Bayern en Champions, pero ha marcado más goles que ambos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'efficacité en champions','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3607,'2026-12-29T19:01:00','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-triplica-bernardo-silva-en-pases-clave-499-por-135-cada-90-minutos_348749_102.html','Defensa Central','Arda Güler triplica a Bernardo Silva en pases clave: 4,99 por 1,35 cada 90 minutos','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de güler','22112',0,0,NULL);
+INSERT INTO "decisions" VALUES(3608,'2026-12-29T19:15:43','WEEK_MODE','https://as.com/futbol/el-racing-exhibe-musculo-economico-para-la-llegada-de-thiago-pitarch-f202612-n/','AS','El Racing exhibe músculo económico para la llegada de Thiago Pitarch','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3609,'2026-12-29T19:15:43','WEEK_MODE','https://cadenaser.com/cantabria/2026/12/29/el-racing-tira-de-chequera-con-thiago-pitarch-radio-santander/','Cadena SER','El Racing tira de chequera con Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27659,6 +27668,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b33e9ad816c717eb734ff5a','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b33f325131484acae1664f6','https://twitter.com/ElMadridistAlaa/status/2137969789188350175','2026-12-29T17:51:35');
 INSERT INTO "liens_x" VALUES('13085287','https://x.com/ElMadridistAlaa/status/2137969402406654004','2026-12-29T17:50:02.120Z');
 INSERT INTO "liens_x" VALUES('13086216','https://x.com/ElMadridistAlaa/status/2137979489053454631','2026-12-29T18:30:06.962Z');
+INSERT INTO "liens_x" VALUES('13087098','https://x.com/ElMadridistAlaa/status/2137990794749567410','2026-12-29T19:15:02.523Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29186,6 +29196,7 @@ INSERT INTO "page_facebook" VALUES(2290,'2026-12-29T17:02:24','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2291,'2026-12-29T17:11:15','1443899325477551_122127963693544862');
 INSERT INTO "page_facebook" VALUES(2292,'2026-12-29T17:15:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2293,'2026-12-29T17:51:39','1443899325477551_122127975201544862');
+INSERT INTO "page_facebook" VALUES(2294,'2026-12-29T19:15:57','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66360,8 +66371,14 @@ INSERT INTO "posts" VALUES(2293,'🎤 مقابلة | بي بي سي سبورت �
 ولا ضغينة تجاه ليفربول، فهو لا يزال يتابع مبارياته وله فيه أصدقاء مقربون، ويؤكد أنه يحب جماهيره ولا يلتفت إلى ما يقال على مواقع التواصل.
 
 #كوناتي #ريال_مدريد',NULL,'immédiat','2026-12-29T17:51:27','buffer:6b33f325131484acae1664f6','2026-12-29T17:51:35');
+INSERT INTO "posts" VALUES(2294,'🔄 ميركاتو | آس | راسينغ يتحمل راتب بيتارش حتى نهاية الموسم
+
+المبلغ يدور حول مليون ونصف المليون يورو عن الأشهر الستة المتبقية.
+
+الإعارة تمتد حتى 30 يونيو 2027 دون خيار شراء، وأمام لاعب الوسط فترة الإعداد المقبلة ليقنع مورينيو ويحجز مكانًا في ريال مدريد.
+
+#بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-29T19:15:56','regroupé','2026-12-29T19:15:57');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T19:10:59',0.16,1797374400,0.52,1797688800,0.0440147);
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:30:55',0.16,1797374400,0.52,1797688800,0.0428507);
 INSERT INTO "quota_claude" VALUES('2026-12-15T19:35:44',0.16,1797374400,0.52,1797688800,4.30367000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T20:02:13',0.16,1797374400,0.52,1797688800,1.46003700000000014e-01);
@@ -68426,6 +68443,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T18:50:41',0.0,1798588200,0.34,1798
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:00:57',0.0,1798588200,0.34,1798898400,0.025978);
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:01:00',0.0,1798588200,0.34,1798898400,0.0286428);
 INSERT INTO "quota_claude" VALUES('2026-12-29T19:10:45',0.01,1798588200,0.34,1798898400,0.0009476);
+INSERT INTO "quota_claude" VALUES('2026-12-29T19:15:43',0.01,1798588200,0.34,1798898400,0.027636);
+INSERT INTO "quota_claude" VALUES('2026-12-29T19:15:56',0.01,1798588200,0.34,1798898400,1.32927799999999984e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74442,4 +74461,6 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/algoz-endrick-real-madr
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8934447963533287779-ibrahima-konate-je-ne-sais-pas-si-je-peux-parler-de-ce-qui-sest-reellement-passe-avec-liverpool','Ibrahima Konaté : « je ne sais pas si je peux parler de ce qui s’est réellement passé avec Liverpool »','2026-12-29T18:25:42');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-ha-recorrido-45-kilometros-menos-barcelona-74-menos-bayern-en-champions-pero-ha-marcado-mas-goles-ambos_348747_102.html','El Madrid ha recorrido 45 kilómetros menos que el Barcelona y 74 menos que el Bayern en Champions, pero ha marcado más goles que ambos','2026-12-29T18:50:41');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-triplica-bernardo-silva-en-pases-clave-499-por-135-cada-90-minutos_348749_102.html','Arda Güler triplica a Bernardo Silva en pases clave: 4,99 por 1,35 cada 90 minutos','2026-12-29T19:01:01');
+INSERT INTO "vus" VALUES('https://cadenaser.com/cantabria/2026/12/29/el-racing-tira-de-chequera-con-thiago-pitarch-radio-santander/','El Racing tira de chequera con Thiago Pitarch','2026-12-29T19:15:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-racing-exhibe-musculo-economico-para-la-llegada-de-thiago-pitarch-f202612-n/','El Racing exhibe músculo económico para la llegada de Thiago Pitarch','2026-12-29T19:15:56');
 COMMIT;
