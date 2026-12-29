@@ -739,7 +739,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T15','haiku',1,11886,637);
 INSERT INTO "appels_claude" VALUES('2026-12-29T16','sonnet',6,112680,3749);
 INSERT INTO "appels_claude" VALUES('2026-12-29T17','sonnet',9,214600,20228);
 INSERT INTO "appels_claude" VALUES('2026-12-29T17','haiku',4,47673,1799);
-INSERT INTO "appels_claude" VALUES('2026-12-29T18','sonnet',4,77304,729);
+INSERT INTO "appels_claude" VALUES('2026-12-29T18','sonnet',5,96763,870);
+INSERT INTO "appels_claude" VALUES('2026-12-29T18','haiku',1,11848,480);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -861,11 +862,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',65,130,851168,292387,18513,1.44005480000000063e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',66,132,864868,298144,18654,1.46586680000000058e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',15,30,26590,85295,914,0.353039);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',39,78,535300,537911,124001,3.44534);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',26,104,227022,81377,15993,2.6552520000000003e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',27,108,235974,84269,16473,2.74608400000000037e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25244,6 +25245,7 @@ INSERT INTO "decisions" VALUES(3601,'2026-12-29T17:51:05','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3602,'2026-12-29T17:51:05','WEEK_MODE','https://as.com/futbol/mundial/el-real-madrid-nunca-ha-consignado-el-mundial-a-organizar-la-final-f202612-n/','AS','El Real Madrid nunca ha consignado el Mundial a organizar la final',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3603,'2026-12-29T18:00:56','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/valverde-lleva-1374-minutos-sin-recibir-amarilla-en-liga-solo-ha-cometido-10-faltas-esta-temporada_348754_102.html','Defensa Central','Valverde lleva 1.374 minutos sin recibir una amarilla en Liga: solo ha cometido 10 faltas esta temporada','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'discipline de valverde','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3604,'2026-12-29T18:06:12','WEEK_MODE','https://trivela.com.br/espanha/algoz-endrick-real-madrid-reserva-rodrigo-muniz-queda-gonzalo-garcia/','Trivela','De algoz de Endrick no Real Madrid a reserva de Rodrigo Muniz: A queda de Gonzalo García','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : يتعلق بأداء غونزالو غارسيا مع فولهام، نادٍ آخر، وليس بريال مدريد','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3605,'2026-12-29T18:25:42','WEEK_MODE','https://www.footmercato.net/a8934447963533287779-ibrahima-konate-je-ne-sais-pas-si-je-peux-parler-de-ce-qui-sest-reellement-passe-avec-liverpool','Foot Mercato','Ibrahima Konaté : « je ne sais pas si je peux parler de ce qui s’est réellement passé avec Liverpool »',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25967,6 +25969,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-29T14:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T15:30:56');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T17:02:15');
 INSERT INTO "heures_opinions" VALUES('2026-12-29T17:45:42');
+INSERT INTO "heures_opinions" VALUES('2026-12-29T18:25:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -66289,7 +66292,7 @@ INSERT INTO "posts" VALUES(2288,'🗞️ مقال مترجم | نانو أنطو
 
 ويؤكد أنطون أن النادي لن يقبل عرضًا حتى لو بلغ 150 مليون يورو. فاللاعب في الحادية والعشرين ولم يبلغ قمته بعد، ولهذا جدد عقده حتى 30 يونيو 2032.
 
-بل إن هناك من يراه مرشحًا للمنافسة على الكرة الذهبية في مستقبل ليس ببعيد.',NULL,'a_envoyer','2026-12-29T17:02:15',NULL,NULL);
+بل إن هناك من يراه مرشحًا للمنافسة على الكرة الذهبية في مستقبل ليس ببعيد.',NULL,'file','2026-12-29T17:02:15','13086216','2026-12-29T18:25:52');
 INSERT INTO "posts" VALUES(2289,'🗞️ مقال مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | بيلينغهام يقفز 161% مع مورينيو
 
 وغولر يحسّن مساهمته التهديفية بأكثر من 91%، في فريق يراه كاراسكو مختلفًا تمامًا.
@@ -66350,9 +66353,6 @@ INSERT INTO "posts" VALUES(2293,'🎤 مقابلة | بي بي سي سبورت �
 
 #كوناتي #ريال_مدريد',NULL,'immédiat','2026-12-29T17:51:27','buffer:6b33f325131484acae1664f6','2026-12-29T17:51:35');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T18:10:52',0.05,1797374400,0.5,1797688800,0.0428127);
-INSERT INTO "quota_claude" VALUES('2026-12-15T18:15:48',0.08,1797374400,0.51,1797688800,0.0455367);
-INSERT INTO "quota_claude" VALUES('2026-12-15T18:16:12',0.08,1797374400,0.51,1797688800,1.19197799999999992e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:35:46',0.12,1797374400,0.51,1797688800,0.0428747);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:36:14',0.13,1797374400,0.51,1797688800,8.62416999999999905e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T18:55:45',0.14,1797374400,0.51,1797688800,0.0477547);
@@ -68417,6 +68417,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T18:00:55',0.08,1798570200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T18:00:56',0.08,1798570200,0.34,1798898400,0.0339038);
 INSERT INTO "quota_claude" VALUES('2026-12-29T18:06:12',0.08,1798570200,0.34,1798898400,0.028018);
 INSERT INTO "quota_claude" VALUES('2026-12-29T18:06:15',0.08,1798570200,0.34,1798898400,0.0632212);
+INSERT INTO "quota_claude" VALUES('2026-12-29T18:25:42',0.09,1798570200,0.34,1798898400,0.025812);
+INSERT INTO "quota_claude" VALUES('2026-12-29T18:25:47',0.09,1798570200,0.34,1798898400,0.00090832);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74430,4 +74432,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/mundial/el-real-madrid-nunca-ha-
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','Konaté: “¿Mi salida del Liverpool? No es lo que piensan"','2026-12-29T17:51:27');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/valverde-lleva-1374-minutos-sin-recibir-amarilla-en-liga-solo-ha-cometido-10-faltas-esta-temporada_348754_102.html','Valverde lleva 1.374 minutos sin recibir una amarilla en Liga: solo ha cometido 10 faltas esta temporada','2026-12-29T18:00:56');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/algoz-endrick-real-madrid-reserva-rodrigo-muniz-queda-gonzalo-garcia/','De algoz de Endrick no Real Madrid a reserva de Rodrigo Muniz: A queda de Gonzalo García','2026-12-29T18:06:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a8934447963533287779-ibrahima-konate-je-ne-sais-pas-si-je-peux-parler-de-ce-qui-sest-reellement-passe-avec-liverpool','Ibrahima Konaté : « je ne sais pas si je peux parler de ce qui s’est réellement passé avec Liverpool »','2026-12-29T18:25:42');
 COMMIT;
