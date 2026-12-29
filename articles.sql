@@ -712,7 +712,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-28T22','sonnet',2,31332,805);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','sonnet',8,152486,10300);
 INSERT INTO "appels_claude" VALUES('2026-12-28T23','haiku',2,23612,888);
 INSERT INTO "appels_claude" VALUES('2026-12-29T00','sonnet',2,22166,774);
-INSERT INTO "appels_claude" VALUES('2026-12-29T01','sonnet',4,55082,1727);
+INSERT INTO "appels_claude" VALUES('2026-12-29T01','sonnet',6,80675,3478);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -836,7 +836,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,1559
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',1,2,658,15298,727,0.0685318);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',1,2,658,5548,47,0.0227318);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',4,16,43134,11932,1727,6.93433999999999856e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -27181,6 +27181,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b32ea495a6ad1030a036b58','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b32ea505a6ad1030a036dc0','https://twitter.com/ElMadridistAlaa/status/2137685430984233226','2026-12-28T23:01:38');
 INSERT INTO "liens_x" VALUES('buffer:6b32ea7187798c4a5e5f9d50','https://twitter.com/ElMadridistAlaa/status/2137685563842908290','2026-12-28T23:02:10');
 INSERT INTO "liens_x" VALUES('buffer:6b32ea8687798c4a5e5fa834','https://twitter.com/ElMadridistAlaa/status/2137685654775480520','2026-12-28T23:02:31');
+INSERT INTO "liens_x" VALUES('13063833','https://x.com/ElMadridistAlaa/status/2137717493393486241','2026-12-29T01:09:02.331Z');
+INSERT INTO "liens_x" VALUES('13063827','https://x.com/ElMadridistAlaa/status/2137717400091119934','2026-12-29T01:08:40.041Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -67102,6 +67104,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T01:03:54',0.14,1798513800,0.31,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:03:59',0.14,1798513800,0.31,1798898400,0.0063449);
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:04:05',0.14,1798513800,0.31,1798898400,0.0264895);
 INSERT INTO "quota_claude" VALUES('2026-12-29T01:04:09',0.14,1798513800,0.31,1798898400,5.38440000000000099e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-29T01:08:34',0.15,1798513800,0.31,1798898400,0.0228376);
+INSERT INTO "quota_claude" VALUES('2026-12-29T01:08:56',0.15,1798513800,0.31,1798898400,0.0310794);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -67303,6 +67307,8 @@ INSERT INTO "unes" VALUES('2026-12-27','marca','[{"es": "CUCURELLA ACABA CON EL 
 INSERT INTO "unes" VALUES('2026-12-27','as','[{"es": "Un plan para remontar. El staff cree que hay Liga y fija llegar a tiro del Barça a las últimas cinco jornadas", "ar": "خطة للعودة في السباق: الجهاز الفني يرى أن الليغا لم تُحسم، ويستهدف دخول الجولات الخمس الأخيرة على مسافة تسمح بملاحقة برشلونة", "fr": "Un plan pour remonter. Le staff croit que la Liga reste jouable et vise à être à portée du Barça au moment d''aborder les cinq dernières journées", "en": "A plan for a comeback. The coaching staff believe the league is still alive and aim to be within striking distance of Barça going into the last five rounds"}, {"es": "Barcelona-R. Madrid, 21:00", "ar": "برشلونة - ريال مدريد، 21:00", "fr": "Barcelone - Real Madrid, 21h00", "en": "Barcelona vs Real Madrid, 21:00"}]','buffer:6b30497608ffecf39eac333b','122127042807544862');
 INSERT INTO "unes" VALUES('2026-12-28','marca','[{"es": "El Madrid arrasa y el Palau saca los pañuelos", "ar": "ريال مدريد يكتسح وجماهير بالاو تلوّح بالمناديل البيضاء", "fr": "Le Real Madrid écrase tout et le Palau sort les mouchoirs", "en": "Real Madrid run riot and the Palau brings out the white handkerchiefs"}, {"es": "Mejor gol: Linda Caicedo", "ar": "أفضل هدف: ليندا كايسيدو", "fr": "Plus beau but : Linda Caicedo", "en": "Best goal: Linda Caicedo"}]','buffer:6b319fadcd21efd262ca9778','122127366159544862');
 INSERT INTO "unes" VALUES('2026-12-28','as','[{"es": "PAÑOLADA BLANCA. El Madrid arrolla al Barça y se pone por delante en el balance histórico del Clásico: 175-174", "ar": "مناديل الاحتجاج بيضاء: ريال مدريد يكتسح برشلونة ويتقدم في السجل التاريخي للكلاسيكو: 175-174", "fr": "Bronca en blanc : le Real Madrid écrase le Barça et passe devant au bilan historique du Clásico : 175-174", "en": "White hanky protest: Real Madrid crush Barça and move ahead in the all-time Clásico record: 175-174"}, {"es": "EN MANOS DE MOURINHO. Pitarch y el club aprueban una cesión, pero falta el OK del técnico", "ar": "القرار بيد مورينيو: تياغو بيتارش والنادي يوافقان على الإعارة، لكن تنقص موافقة المدرب", "fr": "Entre les mains de Mourinho : Pitarch et le club approuvent un prêt, mais il manque le feu vert de l''entraîneur", "en": "In Mourinho''s hands: Pitarch and the club approve a loan, but the coach''s OK is still needed"}]','buffer:6b319af4463a1e36789ab18d','122127364077544862');
+INSERT INTO "unes" VALUES('2026-12-29','marca','[{"es": "DUBÁI JUNTA A CRISTIANO RONALDO Y MBAPPÉ: LA FOTO DEL MILLÓN DE GOLES", "ar": "دبي تجمع كريستيانو رونالدو ومبابي: صورة المليون هدف", "fr": "Dubaï réunit Cristiano Ronaldo et Mbappé : la photo au million de buts", "en": "Dubai brings Cristiano Ronaldo and Mbappé together: the million-goal photo"}, {"es": "Da vía libre a Thiago Pitarch para que se vaya cedido al Racing", "ar": "ريال مدريد يمنح تياغو بيتارش الضوء الأخضر للرحيل إلى راسينغ على سبيل الإعارة", "fr": "Le Real Madrid donne son feu vert à un départ de Thiago Pitarch en prêt au Racing", "en": "Real Madrid give Thiago Pitarch the green light to join Racing on loan"}]','13063827','122127734493544862');
+INSERT INTO "unes" VALUES('2026-12-29','as','[{"es": "''Pronto será Balón de Oro''. Cristiano y Mbappé intercambian piropos en la gala de los Globe Soccer Awards", "ar": "كريستيانو رونالدو عن مبابي: «سيفوز قريباً بالكرة الذهبية». رونالدو ومبابي يتبادلان الإشادة في حفل جوائز غلوب سوكر", "fr": "Cristiano Ronaldo à propos de Mbappé : « Il sera bientôt Ballon d''Or ». Cristiano et Mbappé échangent des compliments au gala des Globe Soccer Awards", "en": "Cristiano Ronaldo on Mbappé: ''He will soon be a Ballon d''Or winner''. Cristiano and Mbappé trade compliments at the Globe Soccer Awards gala"}, {"es": "Thiago Pitarch, cedido al Racing hasta final de temporada", "ar": "إعارة تياغو بيتارش إلى راسينغ حتى نهاية الموسم", "fr": "Thiago Pitarch prêté au Racing jusqu''à la fin de la saison", "en": "Thiago Pitarch loaned to Racing until the end of the season"}, {"es": "LaLiga FC Futures: Juventus-Real Madrid y PSG-Betis, semifinales en Las Palmas", "ar": "لاليغا إف سي فيوتشرز: يوفنتوس ضد ريال مدريد وباريس سان جيرمان ضد ريال بيتيس في نصف النهائي بلاس بالماس", "fr": "LaLiga FC Futures : Juventus-Real Madrid et PSG-Betis, les demi-finales à Las Palmas", "en": "LaLiga FC Futures: Juventus vs Real Madrid and PSG vs Betis, the semi-finals in Las Palmas"}]','13063833','122127734595544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
