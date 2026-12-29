@@ -745,7 +745,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T19','sonnet',8,153876,3814);
 INSERT INTO "appels_claude" VALUES('2026-12-29T19','haiku',1,11884,551);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','sonnet',4,79992,7963);
 INSERT INTO "appels_claude" VALUES('2026-12-29T20','haiku',2,23472,806);
-INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',2,49012,2401);
+INSERT INTO "appels_claude" VALUES('2026-12-29T21','sonnet',4,97089,4267);
 INSERT INTO "appels_claude" VALUES('2026-12-29T21','haiku',1,11957,584);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -868,10 +868,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',74,148,974468,345039,20579,1.68368880000000054e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',75,150,988168,351166,20884,1.71262080000000049e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',19,38,37582,111494,1321,0.4630202);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',43,86,565480,625217,136046,3.91804799999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',44,88,579912,639031,137607,3.99036119999999971e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',31,124,271752,95788,18414,0.03109452);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21451,6 +21451,11 @@ INSERT INTO "articles" VALUES(2298,'2026-12-29T21:00:00','actus','أربعة أ�
 لكن مورينيو يعدّه عنصرًا مهمًا في عمق التشكيلة، والبديل الطبيعي لكوكوريا في الجهة اليسرى. ولا يريد المدرب البرتغالي خروج أي لاعب قبل سوق الصيف، لأنه يرى أنه سيحتاج إلى البدائل في كل المراكز خلال ما تبقى من الموسم.
 
 وكان ريال مدريد دفع 50 مليون يورو لضمه من بنفيكا، بعدما رشحه تشابي ألونسو لتدعيم الدفاع، غير أن مستواه جاء مخيبًا في الموسم الماضي والحالي. ويرغب كاريراس في البقاء، لكنه مطالب برفع مستواه لإقناع مورينيو، وقد تعود الأندية المهتمة في الصيف إذا ظلت مشاركاته متقطعة.','Alexis Pereira','أليكسيس بيريرا','Trivela','br','https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','info','["carreras", "mourinho", "cucurella"]','','','','ريال مدريد يرفض التخلي عن كاريراس في يناير رغم اهتمام أربعة أندية','[]','{"fr": "Quatre clubs s''intéressent à Carreras, Mourinho refuse de le laisser partir", "en": "Four clubs are interested in Carreras, but Mourinho won''t let him go", "source": "Sport", "resume_fr": "Chelsea, Liverpool, la Roma et la Juventus s''intéressent à Álvaro Carreras, selon Sport. Le Real Madrid refuse de le céder en janvier, Mourinho le jugeant important comme doublure de Cucurella. Les prétendants pourraient revenir cet été.", "resume_en": "Chelsea, Liverpool, Roma and Juventus are interested in Álvaro Carreras, according to Sport. Real Madrid won''t let him leave in January, as Mourinho values him as Cucurella''s backup. Suitors may return in the summer."}','https://trivela.com.br/thumbor/_BP7gbXDGUyc2htrueBiLS4GON8=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F12%2Fjose-mourinho-real-madrid-2-e1798292955567.jpg','[]');
+INSERT INTO "articles" VALUES(2299,'2026-12-29T21:10:16','actus','بيتيس يهزم ناشئي ريال مدريد ويحصد ثالث ألقابه في 2026','نهائي «لاليغا فيوتشرز» انتهى بلا أهداف ملكية، والفريق الأندلسي أكد تفوقه الذي ظهر في محطتين سابقتين.','خسر ناشئو ريال مدريد نهائي بطولة «لاليغا فيوتشرز» أمام ريال بيتيس بهدفين دون رد، وفق ما ذكرت «آس».
+
+وبهذا الفوز أحرز الفريق الأخضر والأبيض لقبه الثالث خلال عام 2026.
+
+وأكد بيتيس في لاس بالماس الهيمنة التي سبق أن أظهرها في برونيتي وأورلاندو.','','','AS','es','https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','info','[]','','','','ناشئو ريال مدريد يخسرون نهائي «لاليغا فيوتشرز» أمام ريال بيتيس بهدفين','[]','{"fr": "Le Betis bat les jeunes du Real Madrid en finale de LaLiga Futures", "en": "Betis beat Real Madrid''s youngsters in the LaLiga Futures final", "resume_fr": "Les jeunes du Real Madrid ont perdu 2-0 contre le Real Betis en finale de LaLiga Futures. Le club andalou remporte ainsi son troisième titre de 2026 et confirme à Las Palmas la domination montrée à Brunete et à Orlando.", "resume_en": "Real Madrid''s youngsters lost 2-0 to Real Betis in the LaLiga Futures final. The Andalusian club claimed its third title of 2026, confirming in Las Palmas the dominance it had shown in Brunete and Orlando."}','https://img.asmedia.epimg.net/resizer/v2/KMVXYJIICZARJLSDMHRCQE67AE.jpeg?auth=c7c5476b5d5d03f6ee5b8347e3df5fe11e9c84329775171f43c23af2a03b7ed1&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25290,6 +25295,7 @@ INSERT INTO "decisions" VALUES(3612,'2026-12-29T19:35:48','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3613,'2026-12-29T20:00:53','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Defensa Central','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de vinicius','22111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3614,'2026-12-29T20:06:04','WEEK_MODE','https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Trivela','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3615,'2026-12-29T21:05:45','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Trivela','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3616,'2026-12-29T21:15:43','WEEK_MODE','https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','AS','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','info',0,2,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29233,6 +29239,7 @@ INSERT INTO "page_facebook" VALUES(2292,'2026-12-29T17:15:54','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2293,'2026-12-29T17:51:39','1443899325477551_122127975201544862');
 INSERT INTO "page_facebook" VALUES(2294,'2026-12-29T19:15:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2298,'2026-12-29T21:06:12','1443899325477551_122128005669544862');
+INSERT INTO "page_facebook" VALUES(2299,'2026-12-29T21:15:58','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66513,8 +66520,14 @@ INSERT INTO "posts" VALUES(2298,'🔄 ميركاتو | سبورت | موريني
 يرى مورينيو في كاريراس البديل الطبيعي لكوكوريا وعنصرًا مهمًا في عمق التشكيلة، واللاعب نفسه يرغب في البقاء، لكنه مطالب برفع مستواه لإقناع مدربه.
 
 #كاريراس #ريال_مدريد',NULL,'immédiat','2026-12-29T21:05:59','buffer:6b3420bd816c717eb74f27ef','2026-12-29T21:06:07');
+INSERT INTO "posts" VALUES(2299,'📰 خبر | آس | بيتيس يهزم ناشئي ريال مدريد في النهائي
+
+انتهى نهائي بطولة «لاليغا فيوتشرز» بفوز الفريق الأندلسي بهدفين دون رد.
+
+إنه اللقب الثالث لبيتيس في 2026، ليؤكد في لاس بالماس الهيمنة التي أظهرها في برونيتي وأورلاندو.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-29T21:15:58','regroupé','2026-12-29T21:15:58');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T21:15:44',0.18,1797374400,0.52,1797688800,0.0431347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T21:36:01',0.18,1797374400,0.52,1797688800,4.77946999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-15T22:20:45',0.19,1797374400,0.52,1797688800,0.0437167);
 INSERT INTO "quota_claude" VALUES('2026-12-15T22:41:05',0.0,1797392400,0.52,1797688800,4.30266999999999941e-02);
@@ -68589,6 +68602,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T20:46:12',0.02,1798588200,0.34,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:05:45',0.02,1798588200,0.34,1798898400,0.02898);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:05:59',0.03,1798588200,0.34,1798898400,0.1350738);
 INSERT INTO "quota_claude" VALUES('2026-12-29T21:06:04',0.03,1798588200,0.34,1798898400,9.69960000000000071e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:43',0.03,1798588200,0.34,1798898400,0.028932);
+INSERT INTO "quota_claude" VALUES('2026-12-29T21:15:58',0.03,1798588200,0.34,1798898400,0.0723132);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -68652,6 +68667,7 @@ INSERT INTO "relus_bright" VALUES('https://www.footballtransfers.com/en/transfer
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/mundial/el-real-madrid-no-condiciona-a-nada-su-presencia-en-el-mundial-2030-f202612-n/','2026-12-29T17:10:46',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/-j-ai-eu-de-tres-bons-matches-et-de-tres-mauvais-il-n-y-avait-pas-de-juste-milieu-ibrahima-konate-revient-sur-sa-derniere-saison-compliquee-a-liverpool/1753728#at_medium=RSS_feeds','2026-12-29T17:15:42',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/','2026-12-29T17:51:07',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','2026-12-29T21:15:45',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -74613,4 +74629,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/courtois-elige-al-mejor-p
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-tiene-50-mas-efectividad-goleadora-julian-alvarez-en-liga-pese-realizar-mismos-disparos_348757_102.html','Vinicius tiene un 50% más de efectividad goleadora que Julián Álvarez en Liga pese a realizar los mismos disparos','2026-12-29T20:00:53');
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/arsenal-4-alternativas-vinicius-junior-contratacao-janela-janeiro/','Arsenal: 4 alternativas a Vinicius Júnior que os Gunners podem contratar na janela de janeiro','2026-12-29T20:06:04');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-mourinho-freia-interesse-quatro-gigantes-segura-reserva/','Real Madrid: Mourinho freia interesse de quatro gigantes e segura mais um reserva promissor','2026-12-29T21:05:59');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/resumen-y-goles-del-real-madrid-vs-real-betis-de-la-final-de-laliga-futures-f202612-v/','Resumen y goles del Real Madrid vs. Real Betis de la final de Laliga Futures','2026-12-29T21:15:58');
 COMMIT;
