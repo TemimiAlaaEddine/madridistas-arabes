@@ -717,7 +717,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T04','sonnet',3,55758,2477);
 INSERT INTO "appels_claude" VALUES('2026-12-29T04','haiku',1,11878,418);
 INSERT INTO "appels_claude" VALUES('2026-12-29T05','sonnet',5,72686,9990);
 INSERT INTO "appels_claude" VALUES('2026-12-29T05','haiku',2,23628,1187);
-INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',4,64891,3090);
+INSERT INTO "appels_claude" VALUES('2026-12-29T06','sonnet',6,105893,5400);
 INSERT INTO "appels_claude" VALUES('2026-12-29T06','haiku',2,23776,1579);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -840,10 +840,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.photo_convient',40,160
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.meme_nouvelle',48,96,89268,167305,775,0.6860888);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.unes_du_jour',2,8,15597,10483,1068,5.41877000000000053e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-28','threads.regroupement',2,4,2627,20387,3972,0.1215387);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',7,14,56568,55511,2689,2.54618800000000033e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','tri',8,16,70268,57986,2872,2.67722800000000038e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','opinions',4,8,6812,18575,276,0.0777572);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.unes_du_jour',6,24,60044,20607,3478,1.23260399999999992e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',3,6,15748,62259,13366,3.84282800000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',4,8,30180,72650,15493,0.448564);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',5,20,43294,15968,3184,0.00522054);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21131,6 +21131,13 @@ INSERT INTO "articles" VALUES(2249,'2026-12-29T06:30:22','actus','روديغر �
 واستعاد الألماني جاهزيته بعد علاج بالحقن في ركبته بلندن أواخر يناير الماضي، أنهى الألم والتورم المتكررين، وعادت سرعته القصوى إلى ما بين 33 و34 كيلومترًا في الساعة.
 
 ويصب في مصلحته أن أسينسيو خارج حسابات المشروع، وأن وضع ميليتاو هش، ودون روديغر سيضطر النادي إلى دخول سوق الانتقالات. وسيُحسم ملفه في نهاية الموسم، دون استعجال وفي ظل تفاهم جيد بين الطرفين.','Marco Ruiz','ماركو رويث','AS','es','https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','Rüdiger quiere más años, pero escucha ofertas de fuera','info','["rudiger", "mourinho", "asencio", "militao"]','','','','روديغر يريد عامًا إضافيًا مع ريال مدريد لكنه لا يتجاهل العروض الخارجية','[]','{"fr": "Rüdiger donne la priorité au Real Madrid mais reste à l''écoute d''autres offres", "en": "Rüdiger puts Real Madrid first but is still listening to other offers", "resume_fr": "Selon AS, Antonio Rüdiger, en fin de contrat l''été prochain, souhaite rester une année de plus au Real Madrid si le club le lui propose, sans écarter des offres de deux ou trois ans ailleurs. Son dossier sera traité en fin de saison.", "resume_en": "According to AS, Antonio Rüdiger, whose contract ends next summer, wants to stay one more year at Real Madrid if the club offers it, without ruling out two- or three-year offers elsewhere. His case will be handled at the end of the season."}','https://img.asmedia.epimg.net/resizer/v2/U4K3F7ADYBCVXNEOK7G4YA4GPQ.jpg?auth=8d2f0a3c44acc0bbbe44def4dcd5f7866a4b4d2025ec611b792a943f3fd2ea5f&width=1472&height=828&focal=3724%2C2272','[]');
+INSERT INTO "articles" VALUES(2250,'2026-12-29T06:43:39','actus','يورنتي عن فينيسيوس: من أصعب من تواجههم واحدًا ضد واحد','مدافع عن ألوان الجار اللدود يعترف بصعوبة إيقاف البرازيلي، ثم يضيف ملاحظة طريفة عن مواجهاتهما لا يجد لها تفسيرًا.','أشاد ماركوس يورنتي، لاعب أتلتيكو مدريد، بموهبة فينيسيوس وقال إنه من أصعب اللاعبين إيقافًا في المواجهات الفردية، في تصريحات خلال بودكاست نقلتها «فوت ميركاتو» الفرنسية.
+
+ويعرف يورنتي البرازيلي جيدًا من مبارياتهما المتكررة في ديربي مدريد، وتوقف عند سرعته واندفاعه اللذين يضعان أي مدافع أمام تحدٍّ دائم. وأوضح: «أحيانًا يغيّر إيقاعه فجأة إلى حد أنك لا تستطيع مجاراته»، واصفًا إياه بأنه لاعب استثنائي.
+
+ولم تخلُ شهادته من الطرافة، إذ قال إن صراعاته مع جناح الملكي تسير عادة لصالحه، وإنه لا يعرف السبب.
+
+وتأتي هذه الإشادة من لاعب في الغريم رغم حدة المنافسة بين قطبي العاصمة، في وقت يمر فيه فينيسيوس بفترة صعبة مع ريال مدريد منذ بداية الموسم.','Chemssdine Belgacem','شمس الدين بلقاسم','Foot Mercato','fr','https://www.footmercato.net/a7965292274224095462-real-madrid-marcos-llorente-dithyrambique-sur-vinicius-jr','Real Madrid : Marcos Llorente dithyrambique sur Vinicius Jr','info','["vinicius"]','','','','يورنتي: فينيسيوس من أصعب اللاعبين إيقافًا في المواجهات الفردية','[]','{"fr": "Llorente : Vinicius est l''un des joueurs les plus durs à contenir en un contre un", "en": "Llorente: Vinicius is one of the hardest players to stop one-on-one", "resume_fr": "Marcos Llorente, joueur de l''Atlético, a salué dans un podcast le talent de Vinicius Junior, qu''il juge très difficile à contenir en un contre un à cause de ses brusques changements de rythme. Il ajoute avec humour que ses duels contre le Brésilien se passent généralement bien pour lui, sans savoir pourquoi.", "resume_en": "Atlético player Marcos Llorente praised Vinicius Junior on a podcast, saying the Brazilian is very hard to contain one-on-one because of his sudden changes of pace. He joked that his own duels with him usually go well, though he does not know why."}','https://assets-fr.imgfoot.com/media/cache/1200x675/vinicius-junior-2627-y.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -24876,6 +24883,7 @@ INSERT INTO "decisions" VALUES(3521,'2026-12-29T06:00:55','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3522,'2026-12-29T06:00:55','WEEK_MODE','https://defensacentral.com/actualidad/arda-guler-mejora-91-su-aportacion-goleadora-con-mourinho-bellingham-161_348705_102.html','Defensa Central','Arda Güler mejora un 91% su aportación goleadora con Mourinho y Bellingham un 161%','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de bellingham','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3523,'2026-12-29T06:00:55','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-anota-92-puntos-mas-por-partido-dubai-en-euroliga-pero-suma-tres-victorias-menos_348704_102.html','Defensa Central','El Madrid anota 9,2 puntos más por partido que el Dubai en Euroliga, pero suma tres victorias menos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3524,'2026-12-29T06:30:52','WEEK_MODE','https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','AS','Rüdiger quiere más años, pero escucha ofertas de fuera','info',2,2,2,0,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3525,'2026-12-29T06:45:49','WEEK_MODE','https://www.footmercato.net/a7965292274224095462-real-madrid-marcos-llorente-dithyrambique-sur-vinicius-jr','Foot Mercato','Real Madrid : Marcos Llorente dithyrambique sur Vinicius Jr','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28734,6 +28742,7 @@ INSERT INTO "page_facebook" VALUES(2245,'2026-12-29T04:22:23','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2246,'2026-12-29T05:02:00','1443899325477551_122127782025544862');
 INSERT INTO "page_facebook" VALUES(2248,'2026-12-29T05:02:09','1443899325477551_122127782175544862');
 INSERT INTO "page_facebook" VALUES(2249,'2026-12-29T06:31:25','1443899325477551_122127793497544862');
+INSERT INTO "page_facebook" VALUES(2250,'2026-12-29T06:46:03','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -65275,8 +65284,16 @@ INSERT INTO "posts" VALUES(2249,'🔄 ميركاتو | آس | روديغر ير�
 ويصب في مصلحته أن أسينسيو خارج الحسابات ووضع ميليتاو هش. وسيُحسم الملف في نهاية الموسم دون استعجال.
 
 #روديغر #ريال_مدريد',NULL,'immédiat','2026-12-29T06:31:11','buffer:6b3353b8f01cea63a0dcb3e8','2026-12-29T06:31:21');
+INSERT INTO "posts" VALUES(2250,'🎤 مقابلة | فوت ميركاتو الفرنسية | يورنتي: «فينيسيوس من أصعب من تواجههم واحدًا ضد واحد»
+
+لاعب أتلتيكو مدريد يشيد بجناح الملكي في بودكاست، رغم حدة المنافسة بين الجارين.
+
+ويقول يورنتي: «أحيانًا يغيّر إيقاعه فجأة إلى حد أنك لا تستطيع مجاراته»، ويصفه بأنه لاعب استثنائي.
+
+ثم يضيف بطرافة: «مواجهاتي معه تسير عادة بشكل جيد، ولا أعرف السبب!».
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-29T06:46:03','regroupé','2026-12-29T06:46:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-15T06:40:55',0.23,1797319200,0.48,1797688800,0.0358307);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:01:29',0.23,1797319200,0.48,1797688800,0.0326347);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:25:42',0.0,1797337200,0.48,1797688800,0.0350867);
 INSERT INTO "quota_claude" VALUES('2026-12-15T07:45:48',0.0,1797337200,0.48,1797688800,3.41147000000000047e-02);
@@ -67281,6 +67298,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T06:25:58',0.05,1798533600,0.32,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:30:52',0.05,1798533600,0.32,1798898400,0.014304);
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:31:11',0.05,1798533600,0.32,1798898400,1.23659800000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-29T06:31:19',0.06,1798533600,0.32,1798898400,0.0011455);
+INSERT INTO "quota_claude" VALUES('2026-12-29T06:45:49',0.07,1798533600,0.32,1798898400,1.3104000000000001e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-29T06:46:03',0.07,1798533600,0.32,1798898400,0.0642812);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -73213,4 +73232,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/thiago-pitarch-p
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/arda-guler-mejora-91-su-aportacion-goleadora-con-mourinho-bellingham-161_348705_102.html','Arda Güler mejora un 91% su aportación goleadora con Mourinho y Bellingham un 161%','2026-12-29T06:00:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-anota-92-puntos-mas-por-partido-dubai-en-euroliga-pero-suma-tres-victorias-menos_348704_102.html','El Madrid anota 9,2 puntos más por partido que el Dubai en Euroliga, pero suma tres victorias menos','2026-12-29T06:00:55');
 INSERT INTO "vus" VALUES('https://as.com/futbol/rudiger-quiere-mas-anos-pero-escucha-ofertas-de-fuera-f202612-n/','Rüdiger quiere más años, pero escucha ofertas de fuera','2026-12-29T06:31:11');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7965292274224095462-real-madrid-marcos-llorente-dithyrambique-sur-vinicius-jr','Real Madrid : Marcos Llorente dithyrambique sur Vinicius Jr','2026-12-29T06:46:03');
 COMMIT;
