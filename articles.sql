@@ -780,7 +780,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',5,97469,4681);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',9,219610,15905);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',3,35410,1211);
 INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',5,105614,5356);
-INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',1,11950,469);
+INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',2,23766,760);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -912,7 +912,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',62,124,926706,241472,17454,1.23334659999999929e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',29,58,329904,505510,109446,3.1496063999999988e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',17,34,34176,86648,2009,0.3701676);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',24,96,210155,76877,11129,0.02305105);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',25,100,219091,79753,11420,0.02386151);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -26477,6 +26477,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-30T14:02:04');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T14:45:40');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T17:02:10');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T17:45:40');
+INSERT INTO "heures_opinions" VALUES('2026-12-30T18:25:44');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -67738,7 +67739,7 @@ INSERT INTO "posts" VALUES(2343,'🗞️ مقال مترجم | نانو أنطو
 
 ويتحلى الشاب بصبر كبير ويحاول أن يتعلم قدر الإمكان من وجوده بين أفضل لاعبي العالم. كان يعلم أن البداية لن تكون سهلة من حيث الدقائق، وقيل له أيضًا إنه قد يكون ورقة حاسمة من دكة البدلاء، على غرار خوسيلو.
 
-لكن أنطون يرى الحالتين مختلفتين: خوسيلو كان مخضرمًا أراد الاستمتاع بموسمه الأخير في القمة، أما إسبي فشاب يطمح إلى أن يصبح مهاجم المنتخب.',NULL,'a_envoyer','2026-12-30T17:02:09',NULL,NULL);
+لكن أنطون يرى الحالتين مختلفتين: خوسيلو كان مخضرمًا أراد الاستمتاع بموسمه الأخير في القمة، أما إسبي فشاب يطمح إلى أن يصبح مهاجم المنتخب.',NULL,'file','2026-12-30T17:02:09','13112794','2026-12-30T18:25:52');
 INSERT INTO "posts" VALUES(2344,'🗞️ مقال مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | فالفيردي آخر لم نعرفه من قبل
 
 4 تسديدات على المرمى من 20 في الليغا.
@@ -69918,6 +69919,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T18:10:47',0.07,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:11:07',0.07,1798660800,0.38,1798898400,0.0897132);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:11:11',0.07,1798660800,0.38,1798898400,9.13530000000000071e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:20:53',0.07,1798660800,0.38,1798898400,7.73071999999999926e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:25:47',0.08,1798660800,0.38,1798898400,0.00081046);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
