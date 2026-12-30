@@ -785,8 +785,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T19','sonnet',8,141335,6857);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','haiku',4,48178,3474);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
-INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',1,20886,155);
-INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',1,11856,498);
+INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',3,71518,2717);
+INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',2,23794,1062);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -915,10 +915,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',71,142,1065657,288015,20671,1.46561969999999952e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',35,70,414936,600990,127662,3.72221359999999901e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',72,144,1081096,293493,21068,1.49304959999999953e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',36,72,415594,630043,129827,3.86014539999999906e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',34,136,300148,106270,17730,3.31340799999999963e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140,309145,109207,18294,3.40938499999999949e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21837,6 +21837,13 @@ INSERT INTO "articles" VALUES(2354,'2026-12-30T19:31:00','mercato','يونايت
 ويريد المدرب ماوريسيو بوكيتينو تعزيز تشكيلته بتدعيم قلب الدفاع وإضافة خيار هجومي جديد، أما مركز الظهير الأيسر فقد يتراجع في سلم اهتمامات النادي.
 
 كما يُستبعد أن يتحرك يونايتد لضم لاعب وسط آخر، بعدما تعاقد مع ثلاثة لاعبين في هذا المركز الصيف الماضي، ومن المتوقع أن توجَّه ميزانيته المحدودة في يناير إلى المراكز الأكثر إلحاحًا.','','','The Sun',NULL,'https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info','["militao", "rudiger", "mourinho"]','','','','مانشستر يونايتد يستفسر عن ميليتاو وروديغر، ومورينيو يريد الاحتفاظ بهما معًا','[]','{"fr": "Manchester United se renseigne sur Militao et Rüdiger, Mourinho veut garder les deux", "en": "Manchester United enquire about Militao and Rudiger, Mourinho wants to keep both", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, Manchester United a eu des discussions au sujet d''Eder Militao et d''Antonio Rüdiger, mais José Mourinho veut conserver les deux défenseurs au Real Madrid. Le club anglais devrait faire d''un défenseur central et d''un attaquant ses priorités en janvier.", "resume_en": "According to Fabrizio Romano, Manchester United have held talks about Eder Militao and Antonio Rudiger, but Jose Mourinho wants to keep both defenders at Real Madrid. The English club are expected to prioritise a centre-back and a striker in January."}','https://www.thesun.co.uk/wp-content/uploads/2026/12/Man-Utd-transfer-news.png?w=1920&h=1080&crop=1','[]');
+INSERT INTO "articles" VALUES(2355,'2026-12-30T21:30:00','actus','رومانو: رحيل روديغر في صيف 2027 يقترب أكثر','المدافع الألماني تقبّل دور الخيار الثالث بلا ضجيج، لكن عقده يقترب من نهايته وقرار بقائه مؤجل.','بات رحيل أنطونيو روديغر عن ريال مدريد في صيف 2027 احتمالًا يزداد واقعية، بحسب ما ذكره الصحفي فابريزيو رومانو. لكن القرار النهائي بشأن بقائه لن يُتخذ قبل نهاية الموسم الجاري.
+
+وسيكون أداء المدافع الألماني في الأشهر المقبلة، إلى جانب احتياجات الفريق الرياضية، من العوامل المهمة في تحديد ما إذا كان الطرفان سيمددان العقد.
+
+وتراجع دور روديغر في منظومة جوزيه مورينيو، وتقبّل أن يكون الخيار الثالث في قلب الدفاع دون أن يثير أي مشكلة. ويُعد سلوكه الاحترافي من أبرز ما يدعم استمراره، وسيظل مورينيو يعوّل على خبرته وشخصيته القيادية في الأشهر الحاسمة.
+
+وقد يشهد دفاع الملكي تغييرات واسعة الصيف المقبل، إذ أفاد الصحفي لاتيغو سيرانو أخيرًا بإمكانية رحيل ما يصل إلى ثلاثة مدافعين، وأن أليساندرو باستوني وخاكوبو رامون من أبرز المرشحين لتعزيز الخط. كما سيتأثر التخطيط بوضع أسينسيو والشكوك المحيطة بميليتاو.','','','Bernabéu Digital',NULL,'https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','info','["rudiger", "mourinho", "asencio", "militao"]','','','','رحيل روديغر عن ريال مدريد في صيف 2027 يزداد واقعية يومًا بعد يوم','[]','{"fr": "Romano : un départ de Rüdiger à l''été 2027 devient de plus en plus probable", "en": "Romano: Rüdiger leaving in summer 2027 is looking increasingly likely", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, un départ d''Antonio Rüdiger du Real Madrid à l''été 2027 est une possibilité de plus en plus réelle. La décision ne sera prise qu''à la fin de la saison, selon ses performances et les besoins de l''équipe.", "resume_en": "According to Fabrizio Romano, Antonio Rüdiger leaving Real Madrid in summer 2027 is an increasingly real possibility. A final decision will only come at the end of the season, based on his form and the team''s needs."}','https://net-storage-auto.tcccdn.com/storage/bernabeudigital.com/img_notizie/thumb3/d5/d5ee4cae74bfe2e0c43e0efb33514e3b-73568-oooz0000.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25794,6 +25801,7 @@ INSERT INTO "decisions" VALUES(3726,'2026-12-30T20:01:06','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3727,'2026-12-30T20:05:45','WEEK_MODE','https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','The Sun','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3728,'2026-12-30T20:35:51','WEEK_MODE','https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Trivela','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مكرر: تصريحات بيتارش في تقديمه مع راسينغ سبق نشرها','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3729,'2026-12-30T21:25:42','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Cadena SER','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3730,'2026-12-30T21:45:48','WEEK_MODE','https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Bernabéu Digital','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','info',1,1,2,1,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',5,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28278,6 +28286,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b356432066df54c82b01d7e','https://twitter.
 INSERT INTO "liens_x" VALUES('13114348','https://x.com/ElMadridistAlaa/status/2138365764294107190','2026-12-30T20:05:02.238Z');
 INSERT INTO "liens_x" VALUES('13115126','https://x.com/ElMadridistAlaa/status/2138377088688443492','2026-12-30T20:50:02.055Z');
 INSERT INTO "liens_x" VALUES('13116168','https://x.com/ElMadridistAlaa/status/2138388412625453307','2026-12-30T21:35:01.938Z');
+INSERT INTO "liens_x" VALUES('buffer:6b357ba1efeef029ca4728ac','https://twitter.com/ElMadridistAlaa/status/2138391220556558607','2026-12-30T21:46:12');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29846,6 +29855,7 @@ INSERT INTO "page_facebook" VALUES(2349,'2026-12-30T19:01:16','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2350,'2026-12-30T19:31:42','1443899325477551_122128330497544862');
 INSERT INTO "page_facebook" VALUES(2353,'2026-12-30T20:02:05','1443899325477551_122128339671544862');
 INSERT INTO "page_facebook" VALUES(2354,'2026-12-30T20:06:13','bloqué : doublon de 2348');
+INSERT INTO "page_facebook" VALUES(2355,'2026-12-30T21:46:15','1443899325477551_122128364535544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67962,6 +67972,15 @@ INSERT INTO "posts" VALUES(2354,'🔄 ميركاتو | فابريزيو روما
 ويُنتظر أن يمنح يونايتد الأولوية في يناير لضم قلب دفاع ومهاجم، وفق التلغراف البريطانية.
 
 #ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-30T20:06:05','buffer:6b356432066df54c82b01d7e','2026-12-30T20:06:13');
+INSERT INTO "posts" VALUES(2355,'🔄 ميركاتو | فابريزيو رومانو | رحيل روديغر في 2027 يقترب أكثر
+
+احتمال مغادرة المدافع الألماني الصيف المقبل بات أكثر واقعية، لكن القرار النهائي لن يُحسم قبل نهاية الموسم.
+
+أداؤه في الأشهر المقبلة واحتياجات الفريق سيكون لهما وزن مهم في مسألة تمديد عقده.
+
+وكان روديغر قد تقبّل دور الخيار الثالث في قلب الدفاع تحت قيادة مورينيو دون أي مشكلة.
+
+#روديغر #ريال_مدريد',NULL,'immédiat','2026-12-30T21:46:03','buffer:6b357ba1efeef029ca4728ac','2026-12-30T21:46:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T21:55:39',0.06,1797469200,0.59,1797688800,0.0091658);
 INSERT INTO "quota_claude" VALUES('2026-12-16T22:00:56',0.06,1797469200,0.59,1797688800,0.0442999);
@@ -70102,6 +70121,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:54',0.01,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:45:49',0.02,1798678800,0.38,1798898400,9.34989999999999909e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:25:42',0.02,1798678800,0.38,1798898400,0.0248779);
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:30:56',0.02,1798678800,0.38,1798898400,0.00091816);
+INSERT INTO "quota_claude" VALUES('2026-12-30T21:45:48',0.02,1798678800,0.38,1798898400,0.0274299);
+INSERT INTO "quota_claude" VALUES('2026-12-30T21:46:03',0.02,1798678800,0.38,1798898400,0.1379318);
+INSERT INTO "quota_claude" VALUES('2026-12-30T21:46:08',0.02,1798678800,0.38,1798898400,0.00095977);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76251,4 +76273,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/dioman
 INSERT INTO "vus" VALUES('https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','2026-12-30T20:06:05');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','2026-12-30T20:35:54');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente','2026-12-30T21:25:42');
+INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','2026-12-30T21:46:03');
 COMMIT;
