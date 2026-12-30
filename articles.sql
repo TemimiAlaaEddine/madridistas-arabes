@@ -788,6 +788,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',3,71518,2717);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',2,23794,1062);
 INSERT INTO "appels_claude" VALUES('2026-12-30T22','sonnet',6,152793,6378);
+INSERT INTO "appels_claude" VALUES('2026-12-30T23','sonnet',4,55880,3881);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -916,11 +917,13 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',75,150,1127413,310287,21699,1.57117929999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',76,152,1142852,316026,21869,1.59738319999999944e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',39,78,458110,677197,135574,4.11049499999999845e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140,309145,109207,18294,3.40938499999999949e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',1,4,7141,6488,101,0.0276841);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25821,6 +25824,7 @@ INSERT INTO "decisions" VALUES(3730,'2026-12-30T21:45:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3731,'2026-12-30T22:25:40','WEEK_MODE','https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','AS','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',1,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3732,'2026-12-30T22:45:50','WEEK_MODE','https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Foot Mercato','Brésil : l’hommage de Vinícius Júnior à Diógenes','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3733,'2026-12-30T22:50:38','WEEK_MODE','https://as.com/futbol/primera/operacion-remontada-f202612-n/','AS','Operación Remontada','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3734,'2026-12-30T23:01:04','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-llevara-a-cabo-manana-un-entrenamiento-a-puerta-abierta-para-los-socios-29-12-2026','Real Madrid CF (site officiel)','El Real Madrid llevará a cabo hoy un entrenamiento a puerta abierta para los socios',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -25847,6 +25851,7 @@ INSERT INTO "divers" VALUES('2026-12-26','buffer:6b3047476a8dfd2bf76dc55f');
 INSERT INTO "divers" VALUES('2026-12-27','buffer:6b3198c4da623337d2561782');
 INSERT INTO "divers" VALUES('2026-12-28','buffer:6b32ea8687798c4a5e5fa834');
 INSERT INTO "divers" VALUES('2026-12-29','buffer:6b343bc7816c717eb75a7a06');
+INSERT INTO "divers" VALUES('2026-12-30','buffer:6b358d49bb0f54f22d8e4ee3');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
@@ -28306,6 +28311,8 @@ INSERT INTO "liens_x" VALUES('13114348','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13115126','https://x.com/ElMadridistAlaa/status/2138377088688443492','2026-12-30T20:50:02.055Z');
 INSERT INTO "liens_x" VALUES('13116168','https://x.com/ElMadridistAlaa/status/2138388412625453307','2026-12-30T21:35:01.938Z');
 INSERT INTO "liens_x" VALUES('buffer:6b357ba1efeef029ca4728ac','https://twitter.com/ElMadridistAlaa/status/2138391220556558607','2026-12-30T21:46:12');
+INSERT INTO "liens_x" VALUES('buffer:6b358d3bbb0f54f22d8e40e7','https://twitter.com/ElMadridistAlaa/status/2138410115728281637','2026-12-30T23:01:16');
+INSERT INTO "liens_x" VALUES('buffer:6b358d49bb0f54f22d8e4ee3','https://twitter.com/ElMadridistAlaa/status/2138410174930903423','2026-12-30T23:01:31');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -68027,8 +68034,6 @@ INSERT INTO "posts" VALUES(2358,'📰 خبر | آس | جهاز مورينيو م
 
 #ريال_مدريد',NULL,'regroupé','2026-12-30T22:50:55','regroupé','2026-12-30T22:50:56');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:03',0.07,1797469200,0.59,1797688800,0.0471638);
-INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:26',0.07,1797469200,0.59,1797688800,0.0613582);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:10:40',0.07,1797469200,0.59,1797688800,0.0469199);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:31:00',0.08,1797469200,0.59,1797688800,2.78337000000000028e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T00:00:56',0.08,1797469200,0.59,1797688800,0.0358819);
@@ -70171,6 +70176,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T22:45:50',0.03,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:46:02',0.03,1798678800,0.38,1798898400,0.0815272);
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:50:38',0.03,1798678800,0.38,1798898400,2.52138999999999974e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:50:55',0.03,1798678800,0.38,1798898400,0.0941892);
+INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:04',0.04,1798678800,0.38,1798898400,2.62039000000000021e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:15',0.04,1798678800,0.38,1798898400,0.0584898);
+INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:29',0.04,1798678800,0.38,1798898400,0.0516249);
+INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:35',0.04,1798678800,0.39,1798898400,0.0276841);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70285,6 +70294,7 @@ INSERT INTO "resumes" VALUES('2026-12-26','buffer:6b304737eecc05c0d3b5cb1b');
 INSERT INTO "resumes" VALUES('2026-12-27','buffer:6b3198b3463a1e367899b9fb');
 INSERT INTO "resumes" VALUES('2026-12-28','buffer:6b32ea7187798c4a5e5f9d50');
 INSERT INTO "resumes" VALUES('2026-12-29','buffer:6b343bb6ee76f8b08e308101');
+INSERT INTO "resumes" VALUES('2026-12-30','buffer:6b358d3bbb0f54f22d8e40e7');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
 INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
@@ -70388,7 +70398,7 @@ INSERT INTO "unes" VALUES('2026-12-29','as','[{"es": "''Pronto será Balón de O
 INSERT INTO "unes" VALUES('2026-12-30','marca','[{"es": "Más difícil todavía: Mbappé ve peligrar su noveno Pichichi consecutivo", "ar": "أصعب من ذي قبل: مبابي يرى لقب البيتشيتشي التاسع على التوالي مهددًا", "fr": "Encore plus difficile : Mbappé voit son neuvième Pichichi consécutif menacé", "en": "Even harder now: Mbappé sees his ninth consecutive Pichichi under threat"}, {"es": "Thiago Pitarch ya viste los colores del Racing", "ar": "تياغو بيتارش يرتدي بالفعل ألوان راسينغ", "fr": "Thiago Pitarch porte déjà les couleurs du Racing", "en": "Thiago Pitarch is already wearing Racing''s colours"}]','13091974','122128018929544862');
 INSERT INTO "unes" VALUES('2026-12-30','as','[{"es": "BELLINGHAM 2032. Club y jugador ya han firmado el nuevo acuerdo, que se anunciará a inicios de enero", "ar": "بيلينغهام 2032. النادي واللاعب وقّعا بالفعل الاتفاق الجديد الذي سيُعلن عنه مطلع يناير", "fr": "Bellingham 2032. Le club et le joueur ont déjà signé le nouvel accord, qui sera annoncé début janvier", "en": "Bellingham 2032. Club and player have already signed the new deal, which will be announced in early January"}, {"es": "LLOPIS: “NO HAY OTRO COMO COURTOIS”", "ar": "يوبيس: «لا يوجد حارس آخر مثل كورتوا»", "fr": "Llopis : « Il n''y en a pas d''autre comme Courtois »", "en": "Llopis: \"There is no one else like Courtois\""}, {"es": "LALIGA FC FUTURES: EL BETIS ES CAMPEÓN. Los goles de Jesús Heredia y Antonio García le dan el título ante el Madrid (2-0)", "ar": "لاليغا إف سي فيوتشرز: بيتيس بطلاً. هدفا خيسوس هيريديا وأنطونيو غارسيا يمنحانه اللقب على حساب ريال مدريد (2-0)", "fr": "LaLiga FC Futures : le Betis est champion. Les buts de Jesús Heredia et Antonio García lui offrent le titre face au Real Madrid (2-0)", "en": "LaLiga FC Futures: Betis are champions. Goals from Jesús Heredia and Antonio García give them the title against Real Madrid (2-0)"}]','13091864','122128018065544862');
 INSERT INTO "unes" VALUES('2026-12-31','marca',NULL,NULL,NULL);
-INSERT INTO "unes" VALUES('2026-12-31','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2026-12-31','as','[]','sans','sans');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
@@ -76326,4 +76336,5 @@ INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-roma
 INSERT INTO "vus" VALUES('https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','2026-12-30T22:25:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Brésil : l’hommage de Vinícius Júnior à Diógenes','2026-12-30T22:46:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/operacion-remontada-f202612-n/','Operación Remontada','2026-12-30T22:50:55');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-llevara-a-cabo-manana-un-entrenamiento-a-puerta-abierta-para-los-socios-29-12-2026','El Real Madrid llevará a cabo hoy un entrenamiento a puerta abierta para los socios','2026-12-30T23:01:04');
 COMMIT;
