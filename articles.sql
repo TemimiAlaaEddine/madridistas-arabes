@@ -772,7 +772,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',9,191584,6848);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
-INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',3,45923,733);
+INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',5,92771,3254);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -901,8 +901,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',42,84,617926,153917,11048,7.88108599999999825e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',43,86,633365,157719,11336,8.07744499999999865e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',18,36,187526,320718,71108,2.01277659999999958e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',13,26,27364,61362,1377,0.2620064);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21687,6 +21687,15 @@ INSERT INTO "articles" VALUES(2332,'2026-12-30T12:08:45','actus','مدرب حر�
 وغادر يوبيس منصبه الصيف الماضي، وتعامل مع الأمر بهدوء، إذ يرى أن من الطبيعي أن يأتي المدرب بطاقمه. ولا يحمل للنادي سوى الامتنان بعد 11 عامًا توّج خلالها بخمسة ألقاب في دوري أبطال أوروبا.
 
 كما خص كارلو أنشيلوتي بالمديح، ووصف العمل معه بأنه «الأفضل»، وأكد المدرب المولود عام 1964 أنه يريد مواصلة العمل.','Luis Llopis','لويس يوبيس','AS','es','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','info','["courtois", "lunin"]','آس','Marco Ruiz,Javier Sillés,Sergio López,Carlos Forjanes','','كورتوا يسبق الجميع بسنوات ضوئية، بحسب مدرب حراس ريال مدريد السابق','[]','{"fr": "L''ex-entraîneur des gardiens du Real Madrid : « Courtois est à des années-lumière de tous »", "en": "Former Real Madrid goalkeeping coach: \"Courtois is light years ahead of everyone\"", "resume_fr": "Luis Llopis, ancien entraîneur des gardiens du Real Madrid, encense Courtois et raconte que le Belge répondait à ses vidéos à 2 h du matin. Parti cet été après 11 ans et cinq Ligues des champions, il dit ne garder que de la gratitude pour le club et veut continuer à travailler.", "resume_en": "Luis Llopis, Real Madrid''s former goalkeeping coach, praises Courtois and recalls the Belgian replying to his videos at 2 a.m. Having left this summer after 11 years and five Champions League titles, he says he is only grateful to the club and wants to keep working."}','https://img.asmedia.epimg.net/resizer/v2/LYR3CTZW6JG4FJLJXLIDZEFEQU.JPG?auth=d6d5459ed7022e669356cc42bfacbff8830828ff26c7c3731f242436024211ae&width=1472&height=828&focal=2312%2C803','[]');
+INSERT INTO "articles" VALUES(2333,'2026-12-30T13:22:45','actus','موريرا عن إندريك وميلان: «إذا جاء سأكون سعيدًا»','لاعب ستراسبورغ لا يخفي إعجابه بمهاجم ريال مدريد الشاب، في وقت تكثر فيه التكهنات حول مستقبله.','أبدى البلجيكي دييغو موريرا، لاعب وسط ستراسبورغ، حماسه لفكرة انتقال إندريك إلى ميلان، في حديث إلى «لاغازيتا ديلو سبورت» الإيطالية نقله موقع «فوت ميركاتو».
+
+وأشاد موريرا بمهاجم ريال مدريد البرازيلي قائلًا: «إنه لاعب ممتاز، قوي ويسدد جيدًا، ويملك قدمًا يسرى رائعة وشخصية قوية».
+
+وعن احتمال انتقاله إلى الروسونيري، أوضح أنه سمع الشائعات المتداولة، وأضاف: «إذا جاء فسأكون سعيدًا جدًا لأنني أقدّره كثيرًا».
+
+وتابع أنه يتوقع للمهاجم الشاب أشياء جيدة كثيرة حتى إن لم تتم الصفقة.
+
+وتأتي تصريحاته بينما يدرس النادي الإيطالي إمكانية ضم إندريك هذا الشتاء، وسط تكهنات كثيرة حول مستقبل اللاعب في الأيام الأخيرة.','Valentin Feuillette','فالنتان فوييت','Foot Mercato','fr','https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','info','["endrick"]','','','','دييغو موريرا يرحب بفكرة انتقال إندريك إلى ميلان ويشيد بقوته وشخصيته','[]','{"fr": "Diego Moreira serait ravi de voir Endrick rejoindre l''AC Milan", "en": "Diego Moreira would be delighted to see Endrick join AC Milan", "source": "La Gazzetta dello Sport", "resume_fr": "Diego Moreira, milieu belge de Strasbourg, a dit à La Gazzetta dello Sport qu''il serait ravi de voir Endrick, attaquant du Real Madrid, rejoindre l''AC Milan. Il loue sa puissance, son pied gauche et sa personnalité. Le club italien étudie la possibilité de l''attirer cet hiver.", "resume_en": "Strasbourg''s Belgian midfielder Diego Moreira told La Gazzetta dello Sport he would be delighted if Real Madrid forward Endrick joined AC Milan. He praised his power, left foot and personality. The Italian club is considering a move for him this winter."}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine403847-1920x1080.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25605,6 +25614,7 @@ INSERT INTO "decisions" VALUES(3684,'2026-12-30T13:01:05','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3685,'2026-12-30T13:01:05','WEEK_MODE','https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-real-madrid-olise-man-city-star-january-future-confirmed','FootballTransfers','Fabrizio Romano Transfer News: Real Madrid eye Olise as Man City star January future confirmed',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3686,'2026-12-30T13:05:35','WEEK_MODE','https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Trivela','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3687,'2026-12-30T13:05:35','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Cadena SER','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3688,'2026-12-30T13:25:46','WEEK_MODE','https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','Foot Mercato','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29613,6 +29623,7 @@ INSERT INTO "page_facebook" VALUES(2326,'2026-12-30T10:41:07','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2330,'2026-12-30T11:31:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2331,'2026-12-30T12:01:22','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2332,'2026-12-30T12:16:11','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2333,'2026-12-30T13:26:02','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67393,9 +67404,14 @@ INSERT INTO "posts" VALUES(2332,'🎤 مقابلة | آس | لويس يوبيس:
 أما رحيله هذا الصيف فيراه أمرًا مفهومًا لأن كل مدرب يأتي بطاقمه، ولا يحمل للنادي إلا الامتنان بعد 11 عامًا وخمسة ألقاب في دوري الأبطال.
 
 #كورتوا #ريال_مدريد',NULL,'regroupé','2026-12-30T12:16:11','regroupé','2026-12-30T12:16:11');
+INSERT INTO "posts" VALUES(2333,'🔄 ميركاتو | لاغازيتا ديلو سبورت الإيطالية | موريرا عن إندريك: «إذا جاء فسأكون سعيدًا جدًا»
+
+لاعب وسط ستراسبورغ البلجيكي دييغو موريرا يتحدث عن احتمال انتقال مهاجم ريال مدريد إلى ميلان، الذي يدرس ضمه هذا الشتاء.
+
+ويقول موريرا إنه سمع الشائعات، ولا يخفي إعجابه بالبرازيلي: «إنه لاعب ممتاز: قوي، صلب، يسدد جيدًا، ويملك قدمًا يسرى رائعة وشخصية قوية».
+
+#إندريك #ريال_مدريد',NULL,'regroupé','2026-12-30T13:26:01','regroupé','2026-12-30T13:26:02');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T13:10:42',0.09,1797432600,0.56,1797688800,0.0375059);
-INSERT INTO "quota_claude" VALUES('2026-12-16T13:15:40',0.09,1797432600,0.56,1797688800,3.80538999999999946e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:31:18',0.09,1797432600,0.56,1797688800,7.80337000000000113e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:01:18',0.11,1797432600,0.57,1797688800,0.0360599);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:02:16',0.12,1797432600,0.57,1797688800,0.1326977);
@@ -69529,6 +69545,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T12:50:38',0.04,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:01:01',0.04,1798642200,0.37,1798898400,0.0202519);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:01:05',0.04,1798642200,0.37,1798898400,0.0287098);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:05:35',0.04,1798642200,0.37,1798898400,0.0190579);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:25:46',0.04,1798642200,0.37,1798898400,1.96358999999999978e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:26:01',0.05,1798642200,0.37,1798898400,0.1301798);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75635,4 +75653,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-conv
 INSERT INTO "vus" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-real-madrid-olise-man-city-star-january-future-confirmed','Fabrizio Romano Transfer News: Real Madrid eye Olise as Man City star January future confirmed','2026-12-30T13:01:05');
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid','2026-12-30T13:05:35');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico','2026-12-30T13:05:35');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','2026-12-30T13:26:01');
 COMMIT;
