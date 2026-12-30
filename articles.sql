@@ -770,7 +770,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
-INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',6,133843,6502);
+INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',7,153117,6601);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -900,7 +900,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',37,74,540731,134688,10205,6.95023099999999893e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',38,76,556170,138521,10304,7.12892999999999887e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
@@ -25596,6 +25596,7 @@ INSERT INTO "decisions" VALUES(3677,'2026-12-30T12:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3678,'2026-12-30T12:15:48','WEEK_MODE','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','AS','“Courtois está a años luz de todos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3679,'2026-12-30T12:20:46','WEEK_MODE','https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Voetbal International','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3680,'2026-12-30T12:35:39','WEEK_MODE','https://www.footmercato.net/a5879771317503484088-face-au-psg-et-au-real-madrid-le-bayern-munich-sort-le-grand-jeu-pour-michael-olise','Foot Mercato','Face au PSG et au Real Madrid, le Bayern Munich sort le grand jeu pour Michael Olise',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3681,'2026-12-30T12:40:45','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/imprensa-internacional-repercute-morte-de-diogenes-goleiro-do-santos.ghtml','ge.globo','Imprensa internacional repercute morte de Diógenes, goleiro do Santos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69514,6 +69515,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T12:16:11',0.03,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:20:46',0.04,1798642200,0.37,1798898400,1.75058999999999978e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:31:12',0.04,1798642200,0.37,1798898400,1.02211000000000011e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:35:39',0.04,1798642200,0.37,1798898400,0.0184479);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:40:45',0.04,1798642200,0.37,1798898400,0.0178699);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75613,4 +75615,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mac-allister-con
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','2026-12-30T12:16:11');
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''','2026-12-30T12:20:46');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5879771317503484088-face-au-psg-et-au-real-madrid-le-bayern-munich-sort-le-grand-jeu-pour-michael-olise','Face au PSG et au Real Madrid, le Bayern Munich sort le grand jeu pour Michael Olise','2026-12-30T12:35:39');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/imprensa-internacional-repercute-morte-de-diogenes-goleiro-do-santos.ghtml','Imprensa internacional repercute morte de Diógenes, goleiro do Santos','2026-12-30T12:40:45');
 COMMIT;
