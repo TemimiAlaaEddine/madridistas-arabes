@@ -779,8 +779,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
 INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',5,97469,4681);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',9,219610,15905);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',3,35410,1211);
-INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',7,134400,5523);
-INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',2,23766,760);
+INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',9,184045,7933);
+INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',3,35670,1736);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -909,10 +909,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',63,126,942145,246323,17574,1.2554984999999994e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',29,58,329904,505510,109446,3.1496063999999988e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',64,128,957584,251317,18024,1.28152239999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',30,60,344076,520546,111406,3.23077159999999885e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',18,36,36924,92392,2056,0.3938924);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',25,100,219091,79753,11420,0.02386151);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',26,104,228071,82673,12396,2.50237099999999976e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21782,6 +21782,15 @@ INSERT INTO "articles" VALUES(2347,'2026-12-30T13:12:00','actus','ريال مد�
 استهل اللاعبون المران بعمل بدني مكثف وتمارين تنشيطية وحصص «الروندو». بعدها انتقلوا إلى الجانب التكتيكي، ثم خاضوا سلسلة من المباريات المصغرة في مساحات ضيقة، قبل أن يختتموا الحصة بالتسديد على المرمى.
 
 في المقابل، يواصل المدافعان أسينسيو وهاوسن برنامج التعافي الخاص بكل منهما، مع انطلاق العد التنازلي لاستئناف المنافسات أمام جماهير الملكي.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026','El Real Madrid regresó a los entrenamientos','info','["mourinho", "asencio", "huijsen"]','','','','ريال مدريد يعود إلى التدريبات بعد العطلة ويبدأ التحضير لمواجهة خيتافي','[]','{"fr": "Le Real Madrid reprend l''entraînement et prépare la réception de Getafe", "en": "Real Madrid return to training and start preparing for Getafe", "resume_fr": "Après la trêve de Noël, les joueurs de Mourinho ont effectué une séance exigeante pour préparer la réception de Getafe dimanche au Bernabéu, leur premier match de 2027. Asencio et Huijsen poursuivent leur récupération.", "resume_en": "After the Christmas break, Mourinho''s players held a demanding session to prepare for Sunday''s home game against Getafe at the Bernabéu, their first of 2027. Asencio and Huijsen are continuing their recovery."}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-02_DB10266?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-02_DB10266?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10928?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10537-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10354-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11471?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10710?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10228-3?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10266-2?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12142?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB21523-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11082?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11496?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB10859?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11409?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11930?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12369?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12083?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12238?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12164?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB12873?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_DB11841?wid=1200"]');
+INSERT INTO "articles" VALUES(2348,'2026-12-30T18:25:00','mercato','مانشستر يونايتد يسأل عن روديغر.. وريال مدريد يغلق الباب','محادثات مفاجئة بين الناديين لم تقتصر على ميليتاو. المدافع الألماني المخضرم دخل أيضًا حسابات يونايتد لشهر يناير.','استفسر مانشستر يونايتد من ريال مدريد عن إمكانية ضم أنطونيو روديغر في يناير، لكن الملكي لا ينوي فتح الباب لرحيله، بحسب ما كشفه الصحفي فابريزيو رومانو.
+
+وأوضح رومانو عبر قناته على «يوتيوب» أن محادثات مفاجئة جرت بين الناديين خلال الأيام والأسابيع الأخيرة، لمعرفة ما إذا كان بالإمكان التباحث بشأن بعض لاعبي ريال مدريد. وحاول النادي الإنجليزي خلالها استطلاع وضع إيدير ميليتاو، غير أن الملكي لا يريد بيعه.
+
+ويرى يونايتد في روديغر خيارًا لمركز قلب الدفاع، فهو وإن لم يعد صغيرًا يبقى قائدًا ومدافعًا من الطراز الرفيع، ويملك تجربة سابقة في الدوري الإنجليزي مع تشيلسي.
+
+في المقابل، يعتبر مورينيو المدافع الألماني مهمًا داخل الملعب وخارجه، وأحد أبرز الشخصيات في غرفة ملابس الفريق.
+
+ويبحث يونايتد عن قلب دفاع جديد بعدما استقبلت شباكه 35 هدفًا في أول 17 مباراة من الموسم.','','','Football365',NULL,'https://www.football365.com/news/romano-real-madrid-decision-selling-ex-chelsea-star-man-utd-surprise-talks','Fabrizio Romano reveals Real Madrid decision on selling ex-Chelsea star to Man Utd after ‘surprise talks’','info','["rudiger", "militao", "mourinho"]','','','','مانشستر يونايتد سأل عن روديغر وريال مدريد لا ينوي فتح الباب لرحيله','[]','{"fr": "Manchester United se renseigne sur Rüdiger, le Real Madrid ferme la porte", "en": "Manchester United ask about Rüdiger, Real Madrid shut the door", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, Manchester United a demandé si Antonio Rüdiger était disponible en janvier, et s''est aussi renseigné sur Éder Militão. Le Real Madrid n''a pas l''intention de les laisser partir, Mourinho jugeant Rüdiger important sur le terrain comme dans le vestiaire.", "resume_en": "According to Fabrizio Romano, Manchester United asked whether Antonio Rüdiger was available in January and also looked into Éder Militão. Real Madrid do not intend to let them go, with Mourinho considering Rüdiger important both on the pitch and in the dressing room."}','https://d2x51gyc4ptf2q.cloudfront.net/content/uploads/2026/08/10084736/F365-Fabrizio-Romano-with-Man-utd-badge-1-1.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25730,6 +25739,8 @@ INSERT INTO "decisions" VALUES(3716,'2026-12-30T18:01:11','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3717,'2026-12-30T18:01:11','WEEK_MODE','https://defensacentral.com/baloncesto/movistar-arena-ya-no-es-suficiente-real-madrid-tambien-se-cae-en-casa-en-europa_348806_102.html','Defensa Central','El Movistar Arena ya no es suficiente: el Real Madrid también se cae en casa en Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3718,'2026-12-30T18:10:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-vuelve-entrenamientos-vacaciones-mourinho-tiene-todos-jugadores-disponibles-excepcion-asencio-huijsen_348816_102.html','Defensa Central','El Real Madrid vuelve a los entrenamientos tras las vacaciones y Mourinho tiene a todos los jugadores disponibles, a excepción de Asencio y Huijsen','info',1,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3719,'2026-12-30T18:30:55','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-cae-20-mas-en-fuera-juego-en-liga-con-mourinho-con-xabi-alonso-pero-24-menos-con-ancelotti_348808_102.html','Defensa Central','Mbappé cae un 20% más en fuera de juego en Liga con Mourinho que con Xabi Alonso, pero un 24% menos que con Ancelotti','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de mbappé','12111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3720,'2026-12-30T18:50:44','WEEK_MODE','https://www.football365.com/news/romano-real-madrid-decision-selling-ex-chelsea-star-man-utd-surprise-talks','Football365','Fabrizio Romano reveals Real Madrid decision on selling ex-Chelsea star to Man Utd after ‘surprise talks’','info',1,2,2,1,1,2,'PUBLISH','information (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',5,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3721,'2026-12-30T18:50:44','WEEK_MODE','https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-real-madrid-antonio-rudiger-shock-talks','TEAMtalk','Fabrizio Romano reveals shock Man Utd talks for Real Madrid defender',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28203,6 +28214,7 @@ INSERT INTO "liens_x" VALUES('13112016','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b354940bb0f54f22d6f2a36','https://twitter.com/ElMadridistAlaa/status/2138337123438653811','2026-12-30T18:11:14');
 INSERT INTO "liens_x" VALUES('buffer:6b354b8a897ea29066a53de4','https://twitter.com/ElMadridistAlaa/status/2138339584765218865','2026-12-30T18:21:01');
 INSERT INTO "liens_x" VALUES('13112794','https://x.com/ElMadridistAlaa/status/2138341877791490282','2026-12-30T18:30:07.179Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3552980ddb17bb3e04855d','https://twitter.com/ElMadridistAlaa/status/2138347154917703740','2026-12-30T18:51:05');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29766,6 +29778,7 @@ INSERT INTO "page_facebook" VALUES(2340,'2026-12-30T16:01:30','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2345,'2026-12-30T17:51:11','1443899325477551_122128308561544862');
 INSERT INTO "page_facebook" VALUES(2346,'2026-12-30T18:11:17','1443899325477551_122128313931544862');
 INSERT INTO "page_facebook" VALUES(2347,'2026-12-30T18:21:05','1443899325477551_122128315839544862');
+INSERT INTO "page_facebook" VALUES(2348,'2026-12-30T18:51:08','1443899325477551_122128321941544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67790,10 +67803,16 @@ INSERT INTO "posts" VALUES(2347,'🏋️ تدريبات | ريال مدريد | 
 المران شمل عملًا بدنيًا وتمارين «الروندو» والجانب التكتيكي ومباريات مصغرة، وانتهى بالتسديد على المرمى، فيما يواصل أسينسيو وهاوسن التعافي.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-30T18:20:53','buffer:6b354b8a897ea29066a53de4','2026-12-30T18:21:01');
+INSERT INTO "posts" VALUES(2348,'🔄 ميركاتو | فابريزيو رومانو | مانشستر يونايتد يسأل عن روديغر وريال مدريد يغلق الباب
+
+النادي الإنجليزي استفسر عن إمكانية ضم المدافع الألماني في يناير، ضمن محادثات مفاجئة جرت بين الناديين.
+
+يونايتد حاول أيضًا استطلاع وضع ميليتاو، لكن الملكي لا يريد بيعه، ولا ينوي كذلك التفريط في روديغر.
+
+مورينيو يعتبر الألماني مهمًا داخل الملعب وخارجه، وأحد أبرز الشخصيات في غرفة الملابس.
+
+#روديغر #ريال_مدريد',NULL,'immédiat','2026-12-30T18:50:57','buffer:6b3552980ddb17bb3e04855d','2026-12-30T18:51:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:35:45',0.22,1797450600,0.58,1797688800,4.33999000000000051e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:45:43',0.23,1797450600,0.58,1797688800,0.0436519);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:46:09',0.23,1797450600,0.59,1797688800,0.0795077);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:55:39',0.24,1797450600,0.59,1797688800,4.24559000000000047e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:05:34',0.24,1797450600,0.59,1797688800,0.0425899);
 INSERT INTO "quota_claude" VALUES('2026-12-16T19:06:00',0.25,1797450600,0.59,1797688800,0.0852677);
@@ -69925,6 +69944,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T18:20:53',0.07,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:25:47',0.08,1798660800,0.38,1798898400,0.00081046);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:30:53',0.08,1798660800,0.38,1798898400,2.21519000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:30:55',0.08,1798660800,0.38,1798898400,0.0237248);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:50:44',0.08,1798660800,0.38,1798898400,0.0260239);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:50:57',0.08,1798660800,0.38,1798898400,0.0811652);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:51:03',0.08,1798660800,0.38,1798898400,1.16220000000000016e-03);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76063,4 +76085,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/movistar-arena-y
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-vuelve-entrenamientos-vacaciones-mourinho-tiene-todos-jugadores-disponibles-excepcion-asencio-huijsen_348816_102.html','El Real Madrid vuelve a los entrenamientos tras las vacaciones y Mourinho tiene a todos los jugadores disponibles, a excepción de Asencio y Huijsen','2026-12-30T18:11:07');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026','El Real Madrid regresó a los entrenamientos','2026-12-30T18:20:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-cae-20-mas-en-fuera-juego-en-liga-con-mourinho-con-xabi-alonso-pero-24-menos-con-ancelotti_348808_102.html','Mbappé cae un 20% más en fuera de juego en Liga con Mourinho que con Xabi Alonso, pero un 24% menos que con Ancelotti','2026-12-30T18:30:55');
+INSERT INTO "vus" VALUES('https://www.teamtalk.com/manchester-united/man-utd-transfer-news-fabrizio-romano-real-madrid-antonio-rudiger-shock-talks','Fabrizio Romano reveals shock Man Utd talks for Real Madrid defender','2026-12-30T18:50:44');
+INSERT INTO "vus" VALUES('https://www.football365.com/news/romano-real-madrid-decision-selling-ex-chelsea-star-man-utd-surprise-talks','Fabrizio Romano reveals Real Madrid decision on selling ex-Chelsea star to Man Utd after ‘surprise talks’','2026-12-30T18:50:57');
 COMMIT;
