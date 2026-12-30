@@ -770,7 +770,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
-INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',4,95314,6275);
+INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',5,114607,6330);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -899,7 +899,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',35,70,509853,127041,9978,0.6590693);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',36,72,525292,130893,10033,6.76575199999999932e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',17,68,150263,53476,7825,0.01611713);
@@ -25593,6 +25593,7 @@ INSERT INTO "decisions" VALUES(3675,'2026-12-30T11:16:04','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3676,'2026-12-30T11:30:46','WEEK_MODE','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','AS','Thiago Pitarch tendrá ficha del filial','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3677,'2026-12-30T12:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Defensa Central','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3678,'2026-12-30T12:15:48','WEEK_MODE','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','AS','“Courtois está a años luz de todos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3679,'2026-12-30T12:20:46','WEEK_MODE','https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Voetbal International','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69509,6 +69510,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:01',0.03,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:21',0.03,1798642200,0.37,1798898400,0.0877472);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:15:48',0.03,1798642200,0.37,1798898400,1.86339000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:16:11',0.03,1798642200,0.37,1798898400,0.0885732);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:20:46',0.04,1798642200,0.37,1798898400,1.75058999999999978e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75606,4 +75608,5 @@ INSERT INTO "vus" VALUES('https://www.public.fr/de-la-matiere-a-conneries-les-in
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','2026-12-30T11:31:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','2026-12-30T12:01:21');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','2026-12-30T12:16:11');
+INSERT INTO "vus" VALUES('https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''','2026-12-30T12:20:46');
 COMMIT;
