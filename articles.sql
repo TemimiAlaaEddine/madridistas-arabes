@@ -766,7 +766,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
-INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',5,90484,2862);
+INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -896,8 +896,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',28,56,401780,102286,8865,5.38083999999999895e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',12,24,116008,218602,48366,1.36971679999999973e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',29,58,417219,105552,9040,5.54445899999999935e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',13,26,130180,232821,50529,1.44964399999999971e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',11,22,26048,46456,1094,0.1994128);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',13,52,114398,41642,6587,1.27710799999999988e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21639,6 +21639,13 @@ INSERT INTO "articles" VALUES(2325,'2026-12-30T10:25:05','mercato','بايرن �
 ويتقاضى الفرنسي حاليًا نحو 14 مليون يورو في الموسم، مقابل 29 مليونًا لكين الذي جدّد عقده مؤخرًا. ويتفاوض وكلاء أوليسيه مع بايرن، ويرغبون في إضافة بنود ترتبط بإنجازات اللاعب وجوائزه الفردية.
 
 وكان أوليسيه قد اختير أفضل لاعب في «البوندسليغا» الموسم الماضي، الذي أنهاه بـ22 هدفًا و31 تمريرة حاسمة. وضمّه بايرن من كريستال بالاس عام 2024 مقابل 53 مليون يورو.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','info','[]','','','','بايرن ميونخ يجهّز لأوليسيه عقدًا جديدًا براتب يقترب من راتب كين','[{"valeur": "14 م€", "libelle": "راتب أوليسيه الحالي في الموسم"}, {"valeur": "29 م€", "libelle": "راتب هاري كين في الموسم"}, {"valeur": "31", "libelle": "تمريرة حاسمة الموسم الماضي"}]','{"fr": "Le Bayern veut vite prolonger Olise avec un salaire proche de celui de Kane", "en": "Bayern rush to extend Olise on a salary close to Kane''s", "resume_fr": "Selon ge.globo, le Bayern Munich prépare une offre de prolongation pour Michael Olise, cité parmi les cibles du Real Madrid, avec un salaire proche de celui de Harry Kane. L''ailier français toucherait environ 14 M€ par saison, contre 29 M€ pour Kane. Son contrat actuel court jusqu''à fin 2029.", "resume_en": "According to ge.globo, Bayern Munich are preparing a new deal for Michael Olise, often linked with Real Madrid, with a salary close to Harry Kane''s. The French forward currently earns about €14m a season, compared with Kane''s €29m. His current contract runs until the end of 2029."}','https://s2-ge.glbimg.com/nzfbXIOA7_Fiujp3BbQHKewzVAI=/4966x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/I/yDF1ytRZugUe1MBeNE8A/afp-20260910-c7y6446-v2-highres-topshotfbleurc1bayernmunichbodoglimt.jpg','[]');
+INSERT INTO "articles" VALUES(2326,'2026-12-30T10:39:23','actus','روبي كين: بيلينغهام صغير جدًا وبات «نجمًا خارقًا»','هدف على الطائر أثار دهشة المهاجم الأيرلندي السابق. وله أيضًا رأي في مكان مبابي إذا طُرح اسم هالاند.','يرى المهاجم والمدرب الأيرلندي روبي كين أن جود بيلينغهام أصبح نجمًا خارقًا رغم صغر سنه، كما قال في حديث مع «آس» في دبي على هامش القمة العالمية للرياضة.
+
+وتوقف كين عند هدف لاعب ريال مدريد على الطائر أمام آيندهوفن، مبديًا دهشته من مجرد التفكير في تنفيذه. وبحسبه، لا جدال في أن الإنجليزي من أفضل لاعبي الوسط في العالم حاليًا.
+
+وتطرق أيضًا إلى إيرلينغ هالاند، فتوقع أن تتنافس الأندية الكبرى عليه، لكنه ربط رحيله بحدوث شيء ما في مانشستر سيتي، الذي يرى مستقبله غامضًا.
+
+والسؤال في نظره هو أين سيجد النرويجي مكانه. فريال مدريد يملك مبابي في مركز رأس الحربة، ولا يعتقد كين أن الفرنسي سيكون سعيدًا بالانتقال إلى الجهة اليسرى. أما برشلونة فلا يملك، برأيه، رأس حربة صريحًا، رغم كثرة لاعبيه أصحاب الجودة العالية.','Robbie Keane','روبي كين','AS','es','https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','Robbie Keane: “Bellingham ya es una superestrella”','info','["bellingham", "mbappe"]','آس','José Félix Díaz','','روبي كين: بيلينغهام صغير جدًا وأصبح بالفعل نجمًا خارقًا','[]','{"fr": "Robbie Keane : Bellingham est déjà une superstar", "en": "Robbie Keane: Bellingham is already a superstar", "resume_fr": "Dans un entretien à Dubaï, l''ancien attaquant irlandais Robbie Keane juge que Jude Bellingham est déjà une superstar et l''un des meilleurs milieux du monde. Sur Haaland, il doute que Mbappé soit ravi de passer à gauche au Real Madrid.", "resume_en": "Speaking in Dubai, former Ireland striker Robbie Keane said Jude Bellingham is already a superstar and one of the world''s best midfielders. On Haaland, he doubts Mbappé would be happy to move to the left at Real Madrid."}','https://img.asmedia.epimg.net/resizer/v2/QYZY5MAMC5MKPNXFXNW4RCCMSY.jpg?auth=16af6b6394b626e121679aaf4b67ca10e20e94130e427592737051841c0a31ca&width=1472&height=828&focal=403%2C183','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25541,6 +25548,7 @@ INSERT INTO "decisions" VALUES(3668,'2026-12-30T10:01:04','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3669,'2026-12-30T10:01:04','WEEK_MODE','https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','Voetbal International','De tactische verandering onder Xavi: is Dumfries nog wel heilig?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3670,'2026-12-30T10:05:38','WEEK_MODE','https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Defensa Central','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3671,'2026-12-30T10:35:37','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','ge.globo','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3672,'2026-12-30T10:40:48','WEEK_MODE','https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','AS','Robbie Keane: “Bellingham ya es una superestrella”','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29539,6 +29547,7 @@ INSERT INTO "page_facebook" VALUES(2322,'2026-12-30T09:01:41','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2323,'2026-12-30T09:21:02','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2324,'2026-12-30T09:51:12','1443899325477551_122128169841544862');
 INSERT INTO "page_facebook" VALUES(2325,'2026-12-30T10:36:12','1443899325477551_122128184145544862');
+INSERT INTO "page_facebook" VALUES(2326,'2026-12-30T10:41:07','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67201,6 +67210,13 @@ INSERT INTO "posts" VALUES(2325,'🔄 ميركاتو | غلوبو إسبورتي
 يتقاضى أوليسيه نحو 14 مليون يورو في الموسم، مقابل 29 مليونًا لكين. وعقده ممتد حتى نهاية 2029، ويريد وكلاؤه إضافة بنود ترتبط بالإنجازات والجوائز الفردية.
 
 #أوليسيه #ريال_مدريد',NULL,'immédiat','2026-12-30T10:35:53','buffer:6b34de92f825697b22b71c40','2026-12-30T10:36:05');
+INSERT INTO "posts" VALUES(2326,'🎤 مقابلة | آس | روبي كين: «بيلينغهام صغير جدًا وبات نجمًا خارقًا»
+
+الأيرلندي لا يرى مجالًا للجدال: لاعب ريال مدريد من أفضل لاعبي الوسط في العالم حاليًا، وهدفه على الطائر أمام آيندهوفن أدهشه.
+
+وعن هالاند، يرى كين أن السؤال هو أين سيجد مكانه، فريال مدريد يملك مبابي رأسَ حربة، ولا يعتقد أن الفرنسي سيسعده الانتقال إلى الجهة اليسرى.
+
+#بيلينغهام #ريال_مدريد',NULL,'regroupé','2026-12-30T10:41:06','regroupé','2026-12-30T10:41:07');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:02:32',0.03,1797432600,0.56,1797688800,0.2013957);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:06:05',0.05,1797432600,0.56,1797688800,3.58719000000000051e-02);
@@ -69326,6 +69342,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T10:10:48',0.01,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:37',0.01,1798642200,0.37,1798898400,0.0193299);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:53',0.01,1798642200,0.37,1798898400,0.0736552);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:59',0.01,1798642200,0.37,1798898400,8.2513000000000009e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:40:48',0.01,1798642200,0.37,1798898400,0.0163619);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:41:06',0.01,1798642200,0.37,1798898400,0.0799272);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69394,6 +69412,7 @@ INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-30
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/bellingham-seis-anos-mas-f202612-n/','2026-12-30T07:01:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-es-el-mvp-del-proyecto-f202612-n/','2026-12-30T07:05:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','2026-12-30T09:20:46',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','2026-12-30T10:40:50',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -75414,4 +75433,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','De tactische verandering onder Xavi: is Dumfries nog wel heilig?','2026-12-30T10:01:04');
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"','2026-12-30T10:05:38');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','2026-12-30T10:35:53');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','Robbie Keane: “Bellingham ya es una superestrella”','2026-12-30T10:41:06');
 COMMIT;
