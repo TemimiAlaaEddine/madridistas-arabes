@@ -787,7 +787,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',3,71518,2717);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',2,23794,1062);
-INSERT INTO "appels_claude" VALUES('2026-12-30T22','sonnet',4,100932,3633);
+INSERT INTO "appels_claude" VALUES('2026-12-30T22','sonnet',6,152793,6378);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -916,8 +916,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',74,148,1111974,304643,21590,1.54596539999999937e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',38,76,443938,660595,132938,4.0163057999999987e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',75,150,1127413,310287,21699,1.57117929999999939e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',39,78,458110,677197,135574,4.11049499999999845e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140,309145,109207,18294,3.40938499999999949e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
@@ -21853,6 +21853,13 @@ INSERT INTO "articles" VALUES(2357,'2026-12-30T22:45:00','actus','فينيسيو
 وطالب البرازيلي السلطات بتحديد سبب تحوّل نزهة بسيطة إلى مأساة دمّرت عائلة. وكانت العائلة قد استأجرت قاربين يوم الثلاثاء، ويُرجّح أن أمواجًا قوية ورياحًا عاتية أخلّت بتوازن أحدهما فسقط عدد من الركاب في الماء.
 
 ولا تزال ملابسات الحادث بحاجة إلى توضيح، فيما أُوقف قائد القارب. وبحسب بعض الشهادات، لم يكن مرخصًا له بنقل الركاب، وسبق توقيفه.','Kevin Massampu','كيفن ماسامبو','Foot Mercato','fr','https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Brésil : l’hommage de Vinícius Júnior à Diógenes','info','["vinicius"]','','','','فينيسيوس يطالب السلطات بتحديد سبب تحوّل نزهة بسيطة إلى مأساة دمّرت عائلة','[]','{"fr": "Vinicius rend hommage à Diógenes, le gardien de Santos disparu", "en": "Vinicius pays tribute to late Santos goalkeeper Diógenes", "resume_fr": "Sur Instagram, Vinicius Junior a rendu hommage à son compatriote Diógenes, gardien de Santos, mort après une sortie en mer en famille. L''attaquant du Real Madrid demande aux autorités d''établir les causes du drame. Le pilote de l''embarcation a été interpellé.", "resume_en": "Vinicius Junior paid tribute on Instagram to his compatriot Diógenes, the Santos goalkeeper who died after a family boat outing. The Real Madrid forward asked the authorities to determine why the tragedy happened. The boat''s pilot has been arrested."}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine469086-1920x1080.jpg','[]');
+INSERT INTO "articles" VALUES(2358,'2026-12-30T22:28:09','actus','8 نقاط خلف برشلونة.. جهاز مورينيو مقتنع بإمكانية العودة','التاريخ لا يقف في صف الملكي، لكن محيط مورينيو يرى أن المطلوب هو بلوغ المنعطف الأخير والأمل قائم. وفي الطريق جدول يبدو ألطف وكلاسيكو في مايو.','الجهاز الفني لمورينيو مقتنع بأن ريال مدريد قادر على مقارعة برشلونة والمنافسة على لقب الليغا رغم تأخره بثماني نقاط، بحسب «آس». ولم يحدث قلب فارق بهذا الحجم سوى ثلاث مرات في تاريخ الدوري.
+
+وكان الملكي قد اقترب بعد الكلاسيكو إلى ثلاث نقاط من المتصدر، قبل أن يتسع الفارق مع تعثره أمام ألافيس وأتلتيك بلباو.
+
+ويبدأ الفريق 2027 بثلاثة منافسين من الخمسة الأواخر، إذ يستضيف خيتافي وليفانتي ويزور مالقة، قبل أن يستقبل ريال بيتيس يومي 23 أو 24 يناير. وعلى المدى الأبعد، لن يزور من أصحاب المراكز التسعة الأولى سوى إشبيلية وفياريال وألافيس، بينما يأتي بيتيس وأتلتيكو مدريد وأتلتيك وبرشلونة إلى البرنابيو.
+
+ويرى المقربون من مورينيو أن المفتاح هو دخول الجولات الخمس الأخيرة بحظوظ قائمة، إذ ينتظرهم كلاسيكو البرنابيو يومي 8 أو 9 مايو في الجولة 35. وقبل ذلك تأتي كأس السوبر الإسباني، التي توّج بطلها بالليغا في ست من آخر سبع نسخ.','Mario de la Riva','ماريو دي لا ريفا','AS','es','https://as.com/futbol/primera/operacion-remontada-f202612-n/','Operación Remontada','info','["mourinho"]','','','','جهاز مورينيو مقتنع بأن ريال مدريد قادر على منافسة برشلونة رغم فارق النقاط الثماني','[{"valeur": "8", "libelle": "نقاط تفصل الملكي عن برشلونة"}, {"valeur": "3", "libelle": "مرات قُلب فيها فارق مماثل"}, {"valeur": "6 من 7", "libelle": "أبطال سوبر توّجوا بالليغا"}]','{"fr": "Huit points derrière le Barça, le staff de Mourinho croit à la remontada", "en": "Eight points behind Barça, Mourinho''s staff believe in a comeback", "resume_fr": "Selon AS, le staff de Mourinho est convaincu que le Real Madrid peut disputer la Liga au Barça malgré huit points de retard. Le club reprend contre Getafe, Málaga et Levante, et son entourage vise à être encore en course avant le Clásico des 8-9 mai au Bernabéu.", "resume_en": "According to AS, Mourinho''s staff are convinced Real Madrid can fight Barça for La Liga despite trailing by eight points. They restart against Getafe, Málaga and Levante, and aim to still be in the race for the 8-9 May Clásico at the Bernabéu."}','https://img.asmedia.epimg.net/resizer/v2/DNNTDTWSM5CR3EZSE5LY64MXEM.JPG?auth=06794d0a021b47e0875e3b02dd3ba2a989ceeb1fa22e8b8aab5e3f47bb6cb7d7&width=1472&height=828&focal=702%2C121','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25813,6 +25820,7 @@ INSERT INTO "decisions" VALUES(3729,'2026-12-30T21:25:42','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3730,'2026-12-30T21:45:48','WEEK_MODE','https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Bernabéu Digital','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','info',1,1,2,1,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',5,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3731,'2026-12-30T22:25:40','WEEK_MODE','https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','AS','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',1,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3732,'2026-12-30T22:45:50','WEEK_MODE','https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Foot Mercato','Brésil : l’hommage de Vinícius Júnior à Diógenes','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3733,'2026-12-30T22:50:38','WEEK_MODE','https://as.com/futbol/primera/operacion-remontada-f202612-n/','AS','Operación Remontada','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29869,6 +29877,7 @@ INSERT INTO "page_facebook" VALUES(2354,'2026-12-30T20:06:13','bloqué : doublon
 INSERT INTO "page_facebook" VALUES(2355,'2026-12-30T21:46:15','1443899325477551_122128364535544862');
 INSERT INTO "page_facebook" VALUES(2356,'2026-12-30T22:25:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2357,'2026-12-30T22:46:02','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2358,'2026-12-30T22:50:56','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68008,8 +68017,16 @@ INSERT INTO "posts" VALUES(2357,'📸 خارج الملعب | فوت ميركا�
 وأضاف: «ليمنح الله الصبر لمن بقوا، ولتحدد السلطات لماذا دمّرت نزهة بسيطة عائلة».
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-30T22:46:02','regroupé','2026-12-30T22:46:02');
+INSERT INTO "posts" VALUES(2358,'📰 خبر | آس | جهاز مورينيو مقتنع: اللقب لم يضِع بعد
+
+ريال مدريد متأخر عن برشلونة بثماني نقاط، ولم يُقلب فارق بهذا الحجم في تاريخ الليغا سوى ثلاث مرات.
+
+المقربون من مورينيو يرون أن المفتاح هو دخول الجولات الخمس الأخيرة والأمل قائم، إذ ينتظرهم كلاسيكو البرنابيو يومي 8 أو 9 مايو.
+
+والبداية في 2027 تبدو في المتناول: خيتافي وليفانتي في البرنابيو ومالقة خارجه، وكلهم من الخمسة الأواخر.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-30T22:50:55','regroupé','2026-12-30T22:50:56');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T22:50:43',0.06,1797469200,0.59,1797688800,4.47519000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:03',0.07,1797469200,0.59,1797688800,0.0471638);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:26',0.07,1797469200,0.59,1797688800,0.0613582);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:10:40',0.07,1797469200,0.59,1797688800,0.0469199);
@@ -70152,6 +70169,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T22:25:40',0.02,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:25:49',0.02,1798678800,0.38,1798898400,0.0746332);
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:45:50',0.03,1798678800,0.38,1798898400,0.0266939);
 INSERT INTO "quota_claude" VALUES('2026-12-30T22:46:02',0.03,1798678800,0.38,1798898400,0.0815272);
+INSERT INTO "quota_claude" VALUES('2026-12-30T22:50:38',0.03,1798678800,0.38,1798898400,2.52138999999999974e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T22:50:55',0.03,1798678800,0.38,1798898400,0.0941892);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76306,4 +76325,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/alvaro-arbel
 INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','2026-12-30T21:46:03');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','2026-12-30T22:25:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Brésil : l’hommage de Vinícius Júnior à Diógenes','2026-12-30T22:46:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/operacion-remontada-f202612-n/','Operación Remontada','2026-12-30T22:50:55');
 COMMIT;
