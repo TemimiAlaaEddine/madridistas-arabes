@@ -779,7 +779,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
 INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',5,97469,4681);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',9,219610,15905);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',3,35410,1211);
-INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',2,28000,254);
+INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',4,77021,3535);
+INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',1,11950,469);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -908,10 +909,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',61,122,911267,236704,17147,1.20965669999999936e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',27,54,301560,476453,104651,2.98258599999999907e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',62,124,926706,241472,17454,1.23334659999999929e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',28,56,315732,491091,107625,3.07229919999999889e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',17,34,34176,86648,2009,0.3701676);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',23,92,201152,73934,10660,0.02213752);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',24,96,210155,76877,11129,0.02305105);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21769,6 +21770,13 @@ INSERT INTO "articles" VALUES(2345,'2026-12-30T17:47:45','actus','رودريغو
 في المقابل، غاب هاوسن الذي يعاني التواءً في الرباط الجانبي الخارجي للركبة اليمنى منذ 15 ديسمبر، والأرجح حاليًا ألا يلحق بمباراة خيتافي يوم الأحد. أما أسينسيو فسيغيب بالتأكيد بسبب شرخ جديد في قصبة الساق اليمنى، وقد تمتد غيبته إلى أواخر فبراير أو حتى مارس.
 
 وصعد ثيستيرو من الكاستيا لتعويض بيتارش المنتقل إلى راسينغ. ويتدرب الفريق غدًا أمام الجماهير على ملعب دي ستيفانو.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','Mourinho vuelve sin treguas','info','["rodrygo", "huijsen", "asencio", "mourinho"]','','','','رودريغو يكمل أول مران بعد العطلة بمؤشرات ممتازة وهاوسن محل شك','[]','{"fr": "Rodrygo termine l''entraînement, Huijsen incertain contre Getafe", "en": "Rodrygo completes training, Huijsen doubtful for Getafe", "resume_fr": "Le Real Madrid a repris l''entraînement avec une séance très physique après neuf jours de vacances. Rodrygo l''a terminée en entier. Huijsen, absent, est très incertain contre Getafe dimanche, et Asencio est forfait.", "resume_en": "Real Madrid returned from a nine-day break with a very physical session. Rodrygo completed all of it. Huijsen was absent and is a serious doubt for Sunday''s game against Getafe, while Asencio is ruled out."}','https://img.asmedia.epimg.net/resizer/v2/AZRV5ESFLNALVILUXB3V5NKULY.png?auth=1406e9ca19f2566ff4b55496f93200908ffc07c65ccb55d6955baf241f55dca8&width=1472&height=828&focal=586%2C146','[]');
+INSERT INTO "articles" VALUES(2346,'2026-12-30T18:06:30','actus','مورينيو يستعيد لاعبيه بعد العطلة.. وغيابان فقط','تسعة أيام من الراحة انتهت بحصة شاقة في فالديبيباس، قبل أول اختبار في العام الجديد أمام خيتافي.','عاد ريال مدريد إلى التدريبات في مدينته الرياضية بفالديبيباس بعد تسعة أيام من العطلة، ووجد المدرب مورينيو جميع لاعبيه متاحين باستثناء أسينسيو وهاوسن، بحسب «ديفينسا سنترال».
+
+وخاض الفريق حصة قوية بدأت بعمل بدني مكثف وتمارين تنشيطية وحلقات «الروندو»، تلتها فقرة تكتيكية ثم مباريات مصغرة في مساحات ضيقة، قبل أن تُختتم بالتسديد على المرمى.
+
+ويغيب أسينسيو بعد انتكاسة جديدة في كسر قصبة الساق الذي خضع بسببه لعملية جراحية في سبتمبر. أما هاوسن فيعاني التواءً في الرباط الجانبي الخارجي للركبة اليمنى، أبعده عن مواجهة ديبورتيفو لا كورونيا وعن أول مباراة للفريق في كأس الملك.
+
+ويستعد الملكي لاستقبال خيتافي على ملعب سانتياغو برنابيو يوم الأحد 3 يناير ضمن الليغا، في أولى مبارياته في العام الجديد. وكان آخر ظهور له في الدوري يوم 20 ديسمبر، حين فاز على ديبورتيفو 3-0 في ملعب ريازور.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/real-madrid-vuelve-entrenamientos-vacaciones-mourinho-tiene-todos-jugadores-disponibles-excepcion-asencio-huijsen_348816_102.html','El Real Madrid vuelve a los entrenamientos tras las vacaciones y Mourinho tiene a todos los jugadores disponibles, a excepción de Asencio y Huijsen','info','["mourinho", "asencio", "huijsen"]','','','','عاد ريال مدريد إلى التدريبات ولا يغيب عن مورينيو سوى أسينسيو وهاوسن','[]','{"fr": "Mourinho retrouve son groupe après les vacances, avec seulement deux absents", "en": "Mourinho gets his squad back after the break, with only two absentees", "resume_fr": "Le Real Madrid a repris l''entraînement à Valdebebas après neuf jours de vacances. Seuls Asencio, qui a rechuté de sa fracture du tibia, et Huijsen, touché au genou droit, manquaient à Mourinho. Prochain match : Getafe au Bernabéu, dimanche 3 janvier.", "resume_en": "Real Madrid returned to training at Valdebebas after a nine-day break. Mourinho was missing only Asencio, who has suffered a setback with his fractured tibia, and Huijsen, who has a right knee sprain. Next up: Getafe at the Bernabéu on Sunday, January 3."}','https://defensacentral.com/uploads/s1/52/34/88/5/kylian-mbappe-entreno-realmadrid.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25714,6 +25722,7 @@ INSERT INTO "decisions" VALUES(3714,'2026-12-30T17:40:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3715,'2026-12-30T17:50:45','WEEK_MODE','https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','AS','Mourinho vuelve sin treguas','info',2,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3716,'2026-12-30T18:01:11','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-dispara-30-mas-marca-mas-goles-jugando-en-bernabeu-como-visitante_348810_102.html','Defensa Central','El Madrid dispara un 30% más y marca más goles jugando en el Bernabéu que como visitante','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rendement au bernabéu','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3717,'2026-12-30T18:01:11','WEEK_MODE','https://defensacentral.com/baloncesto/movistar-arena-ya-no-es-suficiente-real-madrid-tambien-se-cae-en-casa-en-europa_348806_102.html','Defensa Central','El Movistar Arena ya no es suficiente: el Real Madrid también se cae en casa en Europa',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3718,'2026-12-30T18:10:47','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-vuelve-entrenamientos-vacaciones-mourinho-tiene-todos-jugadores-disponibles-excepcion-asencio-huijsen_348816_102.html','Defensa Central','El Real Madrid vuelve a los entrenamientos tras las vacaciones y Mourinho tiene a todos los jugadores disponibles, a excepción de Asencio y Huijsen','info',1,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28182,6 +28191,7 @@ INSERT INTO "liens_x" VALUES('13108248','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13111117','https://x.com/ElMadridistAlaa/status/2138320468314824884','2026-12-30T17:05:02.753Z');
 INSERT INTO "liens_x" VALUES('buffer:6b35448a0ddb17bb3efd49d3','https://twitter.com/ElMadridistAlaa/status/2138332067037434047','2026-12-30T17:51:08');
 INSERT INTO "liens_x" VALUES('13112016','https://x.com/ElMadridistAlaa/status/2138331789815157140','2026-12-30T17:50:01.984Z');
+INSERT INTO "liens_x" VALUES('buffer:6b354940bb0f54f22d6f2a36','https://twitter.com/ElMadridistAlaa/status/2138337123438653811','2026-12-30T18:11:14');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29743,6 +29753,7 @@ INSERT INTO "page_facebook" VALUES(2338,'2026-12-30T14:02:12','sans : hors du te
 INSERT INTO "page_facebook" VALUES(2339,'2026-12-30T15:01:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2340,'2026-12-30T16:01:30','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2345,'2026-12-30T17:51:11','1443899325477551_122128308561544862');
+INSERT INTO "page_facebook" VALUES(2346,'2026-12-30T18:11:17','1443899325477551_122128313931544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67751,10 +67762,16 @@ INSERT INTO "posts" VALUES(2345,'🏋️ تدريبات | آس | رودريغو 
 وصعد ثيستيرو من الكاستيا ليشغل مكان بيتارش المنتقل إلى راسينغ.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-30T17:51:00','buffer:6b35448a0ddb17bb3efd49d3','2026-12-30T17:51:08');
+INSERT INTO "posts" VALUES(2346,'🏋️ تدريبات | ديفينسا سنترال | ريال مدريد يعود من العطلة بغيابين فقط
+
+أسينسيو وهاوسن وحدهما خارج حسابات مورينيو في أولى الحصص بعد تسعة أيام من الراحة، استعدادًا لمواجهة خيتافي يوم الأحد.
+
+الحصة كانت شاقة: عمل بدني مكثف و«روندو»، ثم فقرة تكتيكية ومباريات مصغرة، وأخيرًا التسديد على المرمى.
+
+أسينسيو تعرض لانتكاسة في كسر قصبة الساق الذي أجرى بسببه جراحة في سبتمبر، وهاوسن يعاني التواءً في الرباط الجانبي الخارجي للركبة اليمنى.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-30T18:11:07','buffer:6b354940bb0f54f22d6f2a36','2026-12-30T18:11:14');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,1797688800,1.66761800000000015e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-16T18:05:36',0.21,1797450600,0.58,1797688800,0.0420379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:15:45',0.22,1797450600,0.58,1797688800,4.38577000000000064e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:20:56',0.22,1797450600,0.58,1797688800,0.0413559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:35:45',0.22,1797450600,0.58,1797688800,4.33999000000000051e-02);
@@ -69884,6 +69901,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T17:51:00',0.05,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:51:06',0.05,1798660800,0.38,1798898400,0.00097751);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:01:09',0.05,1798660800,0.38,1798898400,0.0228099);
 INSERT INTO "quota_claude" VALUES('2026-12-30T18:01:11',0.05,1798660800,0.38,1798898400,0.0289438);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:10:47',0.07,1798660800,0.38,1798898400,0.0236899);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:11:07',0.07,1798660800,0.38,1798898400,0.0897132);
+INSERT INTO "quota_claude" VALUES('2026-12-30T18:11:11',0.07,1798660800,0.38,1798898400,9.13530000000000071e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76019,4 +76039,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5882244838656961676-jt-fo
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','Mourinho vuelve sin treguas','2026-12-30T17:51:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-dispara-30-mas-marca-mas-goles-jugando-en-bernabeu-como-visitante_348810_102.html','El Madrid dispara un 30% más y marca más goles jugando en el Bernabéu que como visitante','2026-12-30T18:01:11');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/movistar-arena-ya-no-es-suficiente-real-madrid-tambien-se-cae-en-casa-en-europa_348806_102.html','El Movistar Arena ya no es suficiente: el Real Madrid también se cae en casa en Europa','2026-12-30T18:01:11');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-vuelve-entrenamientos-vacaciones-mourinho-tiene-todos-jugadores-disponibles-excepcion-asencio-huijsen_348816_102.html','El Real Madrid vuelve a los entrenamientos tras las vacaciones y Mourinho tiene a todos los jugadores disponibles, a excepción de Asencio y Huijsen','2026-12-30T18:11:07');
 COMMIT;
