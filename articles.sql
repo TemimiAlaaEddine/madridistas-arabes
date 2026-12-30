@@ -751,6 +751,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',12,234202,14007);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
+INSERT INTO "appels_claude" VALUES('2026-12-30T00','sonnet',1,17186,229);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -879,6 +880,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',1,2,658,16526,229,6.84637999999999913e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25347,6 +25349,7 @@ INSERT INTO "decisions" VALUES(3621,'2026-12-29T23:10:47','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3622,'2026-12-29T23:20:46','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Cadena SER','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3623,'2026-12-29T23:25:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','Cadena SER','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3624,'2026-12-29T23:40:49','WEEK_MODE','https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Defensa Central','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3625,'2026-12-30T00:40:49','WEEK_MODE','https://www.abc.es/deportes/real-madrid/reventa-entrenamiento-real-madrid-entradas-gratis-llegan-20261230010950-nt.html','ABC','Reventa para el entrenamiento del Real Madrid: entradas gratis por las que se llegan a pedir 90 euros','info',0,2,2,1,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68734,6 +68737,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:21:00',0.12,1798588200,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:25:48',0.12,1798588200,0.35,1798898400,0.028952);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:26:04',0.12,1798588200,0.35,1798898400,0.0863532);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:40:49',0.12,1798588200,0.35,1798898400,0.027144);
+INSERT INTO "quota_claude" VALUES('2026-12-30T00:40:49',0.03,1798606200,0.36,1798898400,6.84637999999999913e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
