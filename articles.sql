@@ -783,7 +783,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',9,184045,7933);
 INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',3,35670,1736);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','sonnet',8,141335,6857);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','haiku',4,48178,3474);
-INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',5,112270,11625);
+INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',2,23870,819);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -913,8 +913,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',69,138,1034779,277054,20226,1.41422989999999959e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',34,68,400764,584467,127403,3.65211039999999886e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',70,140,1050218,282570,20516,1.44074179999999962e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',35,70,414936,600990,127662,3.72221359999999901e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',32,128,282263,100505,16689,0.03128093);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
@@ -25790,6 +25790,7 @@ INSERT INTO "decisions" VALUES(3724,'2026-12-30T19:30:56','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3725,'2026-12-30T19:30:56','WEEK_MODE','https://defensacentral.com/actualidad/mario-cortegana-sobre-endrick-el-madrid-sabe-milan-pone-80-millones-pero-mourinho-no-quedaria-en-mejor-lugar-si-se-marcha_348796_102.html','Defensa Central','Mario Cortegana, sobre Endrick: "El Madrid sabe que el Milán pone 80 millones, pero Mourinho no quedaría en el mejor lugar si se marcha"','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · Mario Cortegana (négociation)','garde',6,NULL,NULL,1,0,1);
 INSERT INTO "decisions" VALUES(3726,'2026-12-30T20:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Defensa Central','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de vinicius','12212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3727,'2026-12-30T20:05:45','WEEK_MODE','https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','The Sun','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3728,'2026-12-30T20:35:51','WEEK_MODE','https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Trivela','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مكرر: تصريحات بيتارش في تقديمه مع راسينغ سبق نشرها','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67955,10 +67956,6 @@ INSERT INTO "posts" VALUES(2354,'🔄 ميركاتو | فابريزيو روما
 
 #ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-30T20:06:05','buffer:6b356432066df54c82b01d7e','2026-12-30T20:06:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:06:29',0.02,1797469200,0.59,1797688800,0.0434419);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:11:45',0.02,1797469200,0.59,1797688800,0.0434579);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:12:30',0.02,1797469200,0.59,1797688800,0.1152517);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:21:42',0.03,1797469200,0.59,1797688800,0.0454819);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:36:29',0.04,1797469200,0.59,1797688800,0.0472999);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:08',0.04,1797469200,0.59,1797688800,0.0444419);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:42',0.04,1797469200,0.59,1797688800,0.0838957);
@@ -70098,6 +70095,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T20:01:56',0.01,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:05:45',0.01,1798678800,0.38,1798898400,3.03278999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:06:05',0.01,1798678800,0.38,1798898400,9.46692000000000089e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:06:09',0.01,1798678800,0.38,1798898400,0.00087012);
+INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:51',0.01,1798678800,0.38,1798898400,2.65118999999999979e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:54',0.01,1798678800,0.38,1798898400,0.0701032);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76245,4 +76244,5 @@ INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/roc-nation-tie
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mario-cortegana-sobre-endrick-el-madrid-sabe-milan-pone-80-millones-pero-mourinho-no-quedaria-en-mejor-lugar-si-se-marcha_348796_102.html','Mario Cortegana, sobre Endrick: "El Madrid sabe que el Milán pone 80 millones, pero Mourinho no quedaría en el mejor lugar si se marcha"','2026-12-30T19:31:14');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','2026-12-30T20:01:06');
 INSERT INTO "vus" VALUES('https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','2026-12-30T20:06:05');
+INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','2026-12-30T20:35:54');
 COMMIT;
