@@ -785,6 +785,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T19','sonnet',8,141335,6857);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','haiku',4,48178,3474);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
+INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',1,20886,155);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -913,7 +914,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',70,140,1050218,282570,20516,1.44074179999999962e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',71,142,1065657,288015,20671,1.46561969999999952e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',35,70,414936,600990,127662,3.72221359999999901e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',33,132,291192,103374,17232,3.22159199999999951e-02);
@@ -25791,6 +25792,7 @@ INSERT INTO "decisions" VALUES(3725,'2026-12-30T19:30:56','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3726,'2026-12-30T20:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Defensa Central','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de vinicius','12212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3727,'2026-12-30T20:05:45','WEEK_MODE','https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','The Sun','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3728,'2026-12-30T20:35:51','WEEK_MODE','https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Trivela','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مكرر: تصريحات بيتارش في تقديمه مع راسينغ سبق نشرها','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3729,'2026-12-30T21:25:42','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Cadena SER','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67958,10 +67960,6 @@ INSERT INTO "posts" VALUES(2354,'🔄 ميركاتو | فابريزيو روما
 
 #ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-30T20:06:05','buffer:6b356432066df54c82b01d7e','2026-12-30T20:06:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:08',0.04,1797469200,0.59,1797688800,0.0444419);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:46:42',0.04,1797469200,0.59,1797688800,0.0838957);
-INSERT INTO "quota_claude" VALUES('2026-12-16T21:15:42',0.05,1797469200,0.59,1797688800,0.0445659);
-INSERT INTO "quota_claude" VALUES('2026-12-16T21:16:03',0.05,1797469200,0.59,1797688800,0.0711577);
 INSERT INTO "quota_claude" VALUES('2026-12-16T21:55:39',0.06,1797469200,0.59,1797688800,0.0091658);
 INSERT INTO "quota_claude" VALUES('2026-12-16T22:00:56',0.06,1797469200,0.59,1797688800,0.0442999);
 INSERT INTO "quota_claude" VALUES('2026-12-16T22:20:46',0.06,1797469200,0.59,1797688800,4.54799000000000036e-02);
@@ -70099,6 +70097,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T20:06:09',0.01,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:51',0.01,1798678800,0.38,1798898400,2.65118999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:54',0.01,1798678800,0.38,1798898400,0.0701032);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:45:49',0.02,1798678800,0.38,1798898400,9.34989999999999909e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-30T21:25:42',0.02,1798678800,0.38,1798898400,0.0248779);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76247,4 +76246,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mario-cortegana-
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','2026-12-30T20:01:06');
 INSERT INTO "vus" VALUES('https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','2026-12-30T20:06:05');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','2026-12-30T20:35:54');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente','2026-12-30T21:25:42');
 COMMIT;
