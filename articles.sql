@@ -777,8 +777,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',5,86601,10595);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','haiku',2,24115,916);
 INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
 INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',5,97469,4681);
-INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',7,169870,13431);
-INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',2,23684,567);
+INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',9,219610,15905);
+INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',3,35410,1211);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -907,10 +907,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',59,118,880389,227226,16638,1.1635588999999995e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',26,52,287388,461008,102479,2.89766479999999893e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',60,120,895828,231906,16940,1.18684679999999942e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',27,54,301560,476453,104651,2.98258599999999907e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',16,32,33518,79547,1962,3.41223799999999966e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',22,88,192261,71103,10016,0.02116001);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',23,92,201152,73934,10660,0.02213752);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21761,6 +21761,13 @@ INSERT INTO "articles" VALUES(2344,'2026-12-30T16:00:00','tactique','ثمن مر
 بحسبه، منح الوضع الجديد الفريق توازنًا أكبر، إذ يشكل فالفيردي مع كوكوريا خطًا دفاعيًا أكثر تماسكًا، وتساعده خطواته الواسعة على التقدم والعودة بسهولة. لكن الثمن يدفعه اللاعب أولًا، ثم عطاؤه الهجومي للمجموعة الذي انخفض بنسبة 67%.
 
 ويلفت إيغيراس إلى أن فالفيردي شغل هذا المركز سابقًا في ظروف استثنائية فقط، أما الآن فلم يعد مورينيو يحسبه بين لاعبي الوسط. ومع ذلك لم يستسلم قائد الفريق بعد نهاية موسم ماضٍ صعبة، بل رفض الرحيل وفرض نفسه، ووقّع عقدًا يربطه بالنادي حتى 2031.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/cambio-posicion-valverde-con-mourinho-coincide-con-caida-54-en-su-porcentaje-disparos-puerta_348803_102.html','El cambio de posición de Valverde con Mourinho coincide con una caída del 54% en su porcentaje de disparos a puerta','resume','["valverde", "mourinho", "cucurella", "tchouameni"]','','','','انتقال فالفيردي إلى مركز الظهير الأيمن ترافق مع هبوط دقة تسديده بنحو 54%','[{"valeur": "20%", "libelle": "دقة تسديده على المرمى هذا الموسم"}, {"valeur": "43.16%", "libelle": "دقة تسديده في الموسم الماضي"}, {"valeur": "67%", "libelle": "تراجع مساهمته الهجومية"}]','{"fr": "Le prix du nouveau poste de Valverde : sa précision au tir chute de 54 %", "en": "The price of Valverde''s new role: his shooting accuracy drops 54%"}','https://defensacentral.com/uploads/s1/52/34/58/8/fede-valverde-jose-mourinho.jpeg','[]');
+INSERT INTO "articles" VALUES(2345,'2026-12-30T17:47:45','actus','رودريغو يكمل المران وهاوسن مهدد بالغياب أمام خيتافي','عاد ريال مدريد من العطلة إلى حصة بدنية شاقة، حملت خبرًا سارًا في الهجوم وقلقًا في الدفاع.','أكمل رودريغو الحصة التدريبية كاملة بمؤشرات ممتازة، مع عودة ريال مدريد إلى التدريبات في فالديبيباس بعد تسعة أيام من العطلة، بحسب «آس». ولا يُستبعد ظهوره في قائمة المباريات قريبًا.
+
+وفرض مورينيو مرانًا طويلًا وقويًا، ركز على السرعة والانطلاقات والجهد الانفجاري، قبل أن يختتمه بتمارين بالكرة وتقسيمات وتسديدات.
+
+في المقابل، غاب هاوسن الذي يعاني التواءً في الرباط الجانبي الخارجي للركبة اليمنى منذ 15 ديسمبر، والأرجح حاليًا ألا يلحق بمباراة خيتافي يوم الأحد. أما أسينسيو فسيغيب بالتأكيد بسبب شرخ جديد في قصبة الساق اليمنى، وقد تمتد غيبته إلى أواخر فبراير أو حتى مارس.
+
+وصعد ثيستيرو من الكاستيا لتعويض بيتارش المنتقل إلى راسينغ. ويتدرب الفريق غدًا أمام الجماهير على ملعب دي ستيفانو.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','Mourinho vuelve sin treguas','info','["rodrygo", "huijsen", "asencio", "mourinho"]','','','','رودريغو يكمل أول مران بعد العطلة بمؤشرات ممتازة وهاوسن محل شك','[]','{"fr": "Rodrygo termine l''entraînement, Huijsen incertain contre Getafe", "en": "Rodrygo completes training, Huijsen doubtful for Getafe", "resume_fr": "Le Real Madrid a repris l''entraînement avec une séance très physique après neuf jours de vacances. Rodrygo l''a terminée en entier. Huijsen, absent, est très incertain contre Getafe dimanche, et Asencio est forfait.", "resume_en": "Real Madrid returned from a nine-day break with a very physical session. Rodrygo completed all of it. Huijsen was absent and is a serious doubt for Sunday''s game against Getafe, while Asencio is ruled out."}','https://img.asmedia.epimg.net/resizer/v2/AZRV5ESFLNALVILUXB3V5NKULY.png?auth=1406e9ca19f2566ff4b55496f93200908ffc07c65ccb55d6955baf241f55dca8&width=1472&height=828&focal=586%2C146','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25702,6 +25709,7 @@ INSERT INTO "decisions" VALUES(3711,'2026-12-30T17:01:03','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3712,'2026-12-30T17:25:40','WEEK_MODE','https://as.com/futbol/videos/la-masterclass-del-racing-sobre-por-que-no-puede-fichar-a-endrick-f202612-v/','AS','La masterclass del Racing sobre por qué no puede fichar a Endrick','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : texte vide : la raison avancée par le directeur sportif du Racing n''y figure pas','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3713,'2026-12-30T17:35:46','WEEK_MODE','https://www.givemesport.com/breaking-man-utd-transfer-talks-real-madrid-militao-rudiger/','GiveMeSport','Romano: Man Utd Hold ''Surprise'' Talks With Real Madrid About Signing Two Stars','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · Fabrizio Romano (intérêt) · écarté à la rédaction : texte réduit à une phrase d''accroche : ni les deux joueurs ni le contenu des discussions ne sont donnés','garde',5,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3714,'2026-12-30T17:40:49','WEEK_MODE','https://www.footmercato.net/a5882244838656961676-jt-foot-mercato-lol-fonce-sur-un-crack-du-barca','Foot Mercato','JT Foot Mercato : l’OL fonce sur un crack du Barça',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3715,'2026-12-30T17:50:45','WEEK_MODE','https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','AS','Mourinho vuelve sin treguas','info',2,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26045,6 +26053,8 @@ INSERT INTO "faits" VALUES(254,2267,'2026-12-29T11:16:05','Thiago Pitarch est pr
 INSERT INTO "faits" VALUES(255,2277,'2026-12-29T13:31:20','28 décembre 2026 : Mbappé élu meilleur attaquant et meilleur joueur aux Globe Soccer Awards à Dubaï.');
 INSERT INTO "faits" VALUES(256,2295,'2026-12-29T20:01:35','Saison 2026-27 : Mourinho a reconverti Federico Valverde en latéral droit.');
 INSERT INTO "faits" VALUES(257,2344,'2026-12-30T17:02:09','Saison 2026-2027 : Valverde joue désormais arrière droit sous Mourinho.');
+INSERT INTO "faits" VALUES(258,2345,'2026-12-30T17:51:00','Raúl Asencio est blessé (nouvelle fissure au tibia droit), retour attendu fin février ou en mars 2027 (au 30 décembre 2026).');
+INSERT INTO "faits" VALUES(259,2345,'2026-12-30T17:51:00','Dean Huijsen souffre d''une entorse au genou droit depuis le 15 décembre 2026, avec une indisponibilité estimée alors à deux ou trois semaines.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28166,6 +28176,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b350eda2d966fc1e3a30021','https://twitter.
 INSERT INTO "liens_x" VALUES('13107527','https://x.com/ElMadridistAlaa/status/2138275167885496460','2026-12-30T14:05:02.233Z');
 INSERT INTO "liens_x" VALUES('13108248','https://x.com/ElMadridistAlaa/status/2138286492032352394','2026-12-30T14:50:02.196Z');
 INSERT INTO "liens_x" VALUES('13111117','https://x.com/ElMadridistAlaa/status/2138320468314824884','2026-12-30T17:05:02.753Z');
+INSERT INTO "liens_x" VALUES('buffer:6b35448a0ddb17bb3efd49d3','https://twitter.com/ElMadridistAlaa/status/2138332067037434047','2026-12-30T17:51:08');
+INSERT INTO "liens_x" VALUES('13112016','https://x.com/ElMadridistAlaa/status/2138331789815157140','2026-12-30T17:50:01.984Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29726,6 +29738,7 @@ INSERT INTO "page_facebook" VALUES(2335,'2026-12-30T13:31:54','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2338,'2026-12-30T14:02:12','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2339,'2026-12-30T15:01:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2340,'2026-12-30T16:01:30','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2345,'2026-12-30T17:51:11','1443899325477551_122128308561544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67725,6 +67738,15 @@ INSERT INTO "posts" VALUES(2344,'🗞️ مقال مترجم | كارلوس إي
 اعتمد عليه مورينيو منذ اليوم الأول ضمن ثنائي ارتكاز مع تشواميني، ثم عدّل خطته ليقدم نسخة جديدة من لاعب بينيارول السابق.
 
 وفي الثامنة والعشرين، وقّع عقدًا يضعه بين أصحاب أفضل الرواتب ويبقيه حتى 2031، ولا يستبعد إيغيراس تجديدًا آخر بعده.',NULL,'a_envoyer','2026-12-30T17:02:09',NULL,NULL);
+INSERT INTO "posts" VALUES(2345,'🏋️ تدريبات | آس | رودريغو يكمل المران وهاوسن محل شك
+
+ريال مدريد يعود من عطلة الأيام التسعة بحصة بدنية طويلة وشاقة تحت قيادة مورينيو.
+
+رودريغو أنهى المران كاملًا بمؤشرات ممتازة، ولا يُستبعد دخوله القائمة قريبًا. أما هاوسن فغاب بسبب التواء في الركبة اليمنى، والأرجح ألا يلحق بمباراة خيتافي، فيما يتأكد غياب أسينسيو.
+
+وصعد ثيستيرو من الكاستيا ليشغل مكان بيتارش المنتقل إلى راسينغ.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-30T17:51:00','buffer:6b35448a0ddb17bb3efd49d3','2026-12-30T17:51:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:55:33',0.18,1797450600,0.58,1797688800,0.0417039);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
@@ -69854,6 +69876,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T17:35:46',0.04,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:35:51',0.04,1798660800,0.38,1798898400,0.0620292);
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:40:49',0.04,1798660800,0.38,1798898400,0.0217759);
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:45:43',0.05,1798660800,0.38,1798898400,0.00081989);
+INSERT INTO "quota_claude" VALUES('2026-12-30T17:50:45',0.05,1798660800,0.38,1798898400,0.0232879);
+INSERT INTO "quota_claude" VALUES('2026-12-30T17:51:00',0.05,1798660800,0.38,1798898400,0.0849212);
+INSERT INTO "quota_claude" VALUES('2026-12-30T17:51:06',0.05,1798660800,0.38,1798898400,0.00097751);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75986,4 +76011,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117143/bellingham-real-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-masterclass-del-racing-sobre-por-que-no-puede-fichar-a-endrick-f202612-v/','La masterclass del Racing sobre por qué no puede fichar a Endrick','2026-12-30T17:25:43');
 INSERT INTO "vus" VALUES('https://www.givemesport.com/breaking-man-utd-transfer-talks-real-madrid-militao-rudiger/','Romano: Man Utd Hold ''Surprise'' Talks With Real Madrid About Signing Two Stars','2026-12-30T17:35:51');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5882244838656961676-jt-foot-mercato-lol-fonce-sur-un-crack-du-barca','JT Foot Mercato : l’OL fonce sur un crack du Barça','2026-12-30T17:40:49');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/','Mourinho vuelve sin treguas','2026-12-30T17:51:00');
 COMMIT;
