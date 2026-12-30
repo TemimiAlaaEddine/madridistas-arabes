@@ -751,7 +751,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T22','sonnet',4,100033,5602);
 INSERT INTO "appels_claude" VALUES('2026-12-29T22','haiku',2,23496,1226);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',12,234202,14007);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
-INSERT INTO "appels_claude" VALUES('2026-12-30T00','sonnet',1,17186,229);
+INSERT INTO "appels_claude" VALUES('2026-12-30T00','sonnet',2,44170,2493);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -881,6 +881,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',1,2,658,16526,229,6.84637999999999913e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',1,2,658,26324,2264,0.1280058);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -21501,6 +21502,13 @@ INSERT INTO "articles" VALUES(2305,'2026-12-29T23:23:54','club','جيران ال
 وانضم إلى الدعوى الجماعية نحو 2000 متضرر، ولا يستبعد مارتينيز اللجوء إلى محكمة العدل التابعة للاتحاد الأوروبي إذا صدر حكم ليس في صالحهم.
 
 وكان فلورنتينو بيريز وخوسيه أنخيل سانشيز قد ضمنا عودة الحفلات في 2027، لكن ذلك يبدو مستحيلًا على المدى القريب، إذ أكدت بلدية مدريد أن النادي لم يطلب أي ترخيص حتى الآن، ولا حفلات دون ترخيص.','','','Cadena SER','es','https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','info','["florentino"]','','','','جيران البرنابيو: ضجيج الحفلات تجاوز بأكثر من 400 مرة حدّ الخطر الصحي الجسيم','[{"valeur": "400", "libelle": "مرة فوق حد الخطر الصحي"}, {"valeur": "1580", "libelle": "تجاوزًا للحدود الصوتية المسموح بها"}, {"valeur": "2000", "libelle": "متضرر في الدعوى الجماعية"}]','{"fr": "Les riverains du Bernabéu répondent à Florentino : le bruit des concerts menace la santé", "en": "Bernabéu neighbours hit back at Florentino: concert noise is a health risk", "resume_fr": "L''association de riverains affirme que le bruit des concerts au Bernabéu a dépassé plus de 400 fois le seuil de risque grave pour la santé. Le club a promis leur retour en 2027, mais la mairie indique qu''aucune licence n''a été demandée pour l''instant.", "resume_en": "A residents'' association says concert noise at the Bernabéu exceeded the serious health risk threshold more than 400 times over. The club has pledged concerts will return in 2027, but the city council says no licence has been requested yet."}','https://cadenaser.com/resizer/v2/NVFBN3UMRBGLNNTK32XBRCAO54.jpg?auth=8428fbc5783d584ced6fa1a30889e9767ab57ccd25f173455cda262aee683290&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2306,'2026-12-30T00:10:54','actus','مران مجاني لريال مدريد.. وتذاكره تُعرض بـ90 يورو','دعوات لا تُباع نظريًا تحوّلت إلى سوق على الإنترنت، بعدما بقي آلاف الطلبات خارج القرعة.','تُعرض على الإنترنت تذاكر المران المفتوح لريال مدريد، المقرر يوم الخميس، بأسعار تتراوح بين 20 و90 يورو رغم أنها مجانية، بحسب ما كشفت «آ بي ثي». وتنتشر العروض على شبكات التواصل ومواقع البيع، ويطرح بعض البائعين ما يصل إلى ست تذاكر.
+
+ويتدرب الملكي عند العاشرة والنصف صباحًا على ملعب ألفريدو دي ستيفانو أمام 4000 من أعضاء النادي، اختيروا بقرعة أُجريت أمام كاتب عدل في 21 ديسمبر. وبلغت الطلبات 9622 تذكرة، أي أن نحو ستة من كل عشرة طلبات بقيت خارج القائمة.
+
+وتنص شروط النادي على أن التذاكر اسمية ويُمنع التنازل عنها أو بيعها، مع التحقق من هوية أصحابها عند الدخول. لكن بائعين وحاضرين في نسخ سابقة يؤكدون أن إظهار رمز «QR» على الهاتف كان كافيًا.
+
+ويبقى المشتري الأكثر عرضة للخطر، فقد يحصل على تذكرة مزيفة أو وهمية، أو على رمز بيع لأكثر من شخص.','Pablo Sierra','بابلو سييرا','ABC','es','https://www.abc.es/deportes/real-madrid/reventa-entrenamiento-real-madrid-entradas-gratis-llegan-20261230010950-nt.html','Reventa para el entrenamiento del Real Madrid: entradas gratis por las que se llegan a pedir 90 euros','info','[]','','','tirage','تذاكر مجانية لمران ريال مدريد تُعرض للبيع على الإنترنت بما يصل إلى 90 يورو','[{"valeur": "90 يورو", "libelle": "أعلى سعر للتذكرة المجانية"}, {"valeur": "9622", "libelle": "تذكرة طلبها الأعضاء"}, {"valeur": "4000", "libelle": "تذكرة وُزعت بالقرعة"}]','{"fr": "Entraînement gratuit du Real Madrid : des billets revendus jusqu''à 90 euros", "en": "Free Real Madrid training session: tickets resold for up to 90 euros", "resume_fr": "Selon ABC, des billets gratuits pour l''entraînement ouvert du Real Madrid ce jeudi sont proposés en ligne entre 20 et 90 euros, malgré l''interdiction de revente. Le club a attribué 4 000 places par tirage au sort pour 9 622 demandées.", "resume_en": "According to ABC, free tickets for Real Madrid''s open training session this Thursday are being offered online for 20 to 90 euros, despite a resale ban. The club allocated 4,000 places by draw out of 9,622 requested."}','https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/30/1504607154-U63268841627IWf-1200x630@diario_abc.JPG','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -29310,6 +29318,7 @@ INSERT INTO "page_facebook" VALUES(2302,'2026-12-29T22:36:12','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2303,'2026-12-29T23:06:09','1443899325477551_122128018491544862');
 INSERT INTO "page_facebook" VALUES(2304,'2026-12-29T23:21:01','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2305,'2026-12-29T23:26:05','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2306,'2026-12-30T00:51:11','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66648,6 +66657,15 @@ INSERT INTO "posts" VALUES(2305,'🏟️ برنابيو | كادينا سير | 
 ورغم أن فلورنتينو بيريز وخوسيه أنخيل سانشيز ضمنا عودة الحفلات في 2027، تؤكد بلدية مدريد أن النادي لم يطلب أي ترخيص حتى الآن.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-29T23:26:04','regroupé','2026-12-29T23:26:05');
+INSERT INTO "posts" VALUES(2306,'📰 خبر | آ بي ثي | تذاكر مجانية لمران ريال مدريد تُعرض بـ90 يورو
+
+الأسعار تبدأ من 20 يورو على الإنترنت، لحضور مران الخميس المفتوح على ملعب ألفريدو دي ستيفانو.
+
+الطلبات بلغت 9622 تذكرة، ولم تمنح القرعة سوى 4000، فبقي نحو ستة من كل عشرة طلبات خارج القائمة.
+
+التذاكر اسمية ويمنع النادي بيعها، لكن بائعين وحاضرين سابقين يؤكدون أن إظهار رمز «QR» على الهاتف كان يكفي للدخول. أما المشتري فيخاطر بالحصول على تذكرة مزيفة أو رمز بيع لأكثر من شخص.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-30T00:51:10','regroupé','2026-12-30T00:51:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T02:20:42',0.04,1797392400,0.53,1797688800,0.0533998);
 INSERT INTO "quota_claude" VALUES('2026-12-16T04:40:37',0.0,1797414000,0.53,1797688800,0.0493778);
@@ -68738,6 +68756,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-29T23:25:48',0.12,1798588200,0.35,179
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:26:04',0.12,1798588200,0.35,1798898400,0.0863532);
 INSERT INTO "quota_claude" VALUES('2026-12-29T23:40:49',0.12,1798588200,0.35,1798898400,0.027144);
 INSERT INTO "quota_claude" VALUES('2026-12-30T00:40:49',0.03,1798606200,0.36,1798898400,6.84637999999999913e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T00:51:10',0.04,1798606200,0.36,1798898400,0.1280058);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74776,4 +74795,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-se-vuelve
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/mijatovic-pide-carino-y-confianza-para-vinicius-en-su-peor-momento-si-en-abril-se-sale-todo-puede-cambiar-cadena-ser/','Mijatovic pide "cariño y confianza" para Vinícius en su peor momento: "Si en abril se sale, todo puede cambiar"','2026-12-29T23:21:00');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-asociacion-vecinal-contra-el-ruido-del-bernabeu-responde-al-ordago-de-florentino-los-conciertos-superan-400-veces-los-limites-considerados-como-riesgo-grave-para-la-salud-cadena-ser/','La asociación vecinal contra el ruido del Bernabéu responde al órdago de Florentino: "Los conciertos superan 400 veces los límites considerados como riesgo grave para la salud"','2026-12-29T23:26:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20','2026-12-29T23:40:49');
+INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/reventa-entrenamiento-real-madrid-entradas-gratis-llegan-20261230010950-nt.html','Reventa para el entrenamiento del Real Madrid: entradas gratis por las que se llegan a pedir 90 euros','2026-12-30T00:51:10');
 COMMIT;
