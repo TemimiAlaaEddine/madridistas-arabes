@@ -768,7 +768,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
-INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',5,98298,10550);
+INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',3,35807,1011);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -898,8 +898,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',32,64,463536,116113,9272,0.6036536);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',14,28,144352,251065,60800,1.62675119999999973e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',33,66,478975,119719,9546,0.6223655);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',15,30,158524,265011,63032,1.70627639999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',16,64,141281,50554,7598,1.53290099999999988e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21663,6 +21663,13 @@ INSERT INTO "articles" VALUES(2329,'2026-12-30T09:00:00','debats','دوري ال
 المهمة الأولى في نظر الصحيفة هي الكأس الأوروبية التي لم يحرزها البرتغالي مع الملكي في ولايته الأولى، والطريق حتى الآن مثالي، مع تأهل محسوم إلى ثمن النهائي. والثانية كسر هيمنة برشلونة كما فعل بعد 2010، فالغريم يسير نحو لقبه الثالث تواليًا، وإن كانت سطوته أقل مما كانت عليه آنذاك.
 
 أما الثالثة فهي فينيسيوس، الذي تراجع مستواه بعد تجديد عقده وصار بديلًا في المباريات الأخيرة. بحسب الصحيفة، استعادة ابتسامته ومراوغاته وأهدافه ضرورة له وللفريق، بينما يواصل مورينيو تطوير منظومة يتألق فيها غولر وبيلينغهام ومبابي، على أن يتجنب الفريق هفوات مثل ما حدث أمام ألافيس.','','','El Español','es','https://www.elespanol.com/deportes/futbol/20261230/real-madrid-viene-champions-falta-mourinho-volver-desbancar-barca-puzle-vinicius/1003744510744_0.html','El Real Madrid que viene en 2027: la Champions que le falta a Mourinho, volver a desbancar al Barça y el puzle de Vinicius','resume','["mourinho", "vinicius", "guler", "bellingham", "mbappe", "diomande"]','','','','إعادة تركيب لغز فينيسيوس ستكون مهمة شاقة ومفتاحًا في طريق النجاح','[{"valeur": "6 من 6", "libelle": "انتصارات في دوري أبطال أوروبا"}, {"valeur": "8", "libelle": "نقاط خلف برشلونة في الليغا"}]','{"fr": "Ligue des champions, Barça et Vinicius : les défis de Mourinho en 2027", "en": "Champions League, Barça and Vinicius: Mourinho''s challenges for 2027"}','https://s3.elespanol.com/k/imgp/cms/elespanol/11382338.jpg?p=f:jpeg/w:1706/h:960&h=bey7viAj','[]');
+INSERT INTO "articles" VALUES(2330,'2026-12-30T11:29:41','actus','بيتارش مع الفريق الأول لراسينغ.. لكن بقيد الرديف','سيرتدي لاعب الوسط المعار من ريال مدريد الرقم 27 في سانتاندير. خلف هذا الرقم حيلة تنظيمية تمنح ناديه الجديد مساحة أوسع في سوق الانتقالات.','قرر راسينغ سانتاندير تسجيل تياغو بيتارش، المعار من ريال مدريد، ضمن فريقه الرديف رايو كانتابريا، على أن يلعب مع الفريق الأول بالرقم 27، وفق ما ذكرت «آس». وهو الرقم نفسه الذي حمله بقميص الملكي.
+
+وتسمح اللوائح للاعبين دون 23 عامًا بالمشاركة مع الفريقين دون تعديل قيدهم. ومع ذلك لن يلعب بيتارش، البالغ 19 عامًا، مع الرديف، بل سيكون بالكامل تحت قيادة المدرب خوسيه ألبرتو لوبيز. أما هذا الموسم في مدريد، فكان مقيدًا مع الكاستيا وخاض معه 3 مباريات.
+
+وتمنح هذه الصيغة المدير الرياضي تشيما أراغون هامشًا أكبر في الميركاتو، إذ يبقى لديه مكانان شاغران في قائمة الفريق الأول، وقد يصبحان ثلاثة إذا شُطب قيد المصاب مانتيا. ويبحث النادي على الأقل عن ظهير أيمن ومهاجم.
+
+وسبق لراسينغ أن لجأ إلى الحل ذاته الموسم الماضي مع مانيكس لوثانو، الذي حمل الرقم 27 أيضًا.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','info','["pitarch"]','','','','بيتارش يلعب مع الفريق الأول لراسينغ بقيد الفريق الرديف وبالرقم 27','[]','{"fr": "Pitarch jouera avec l''équipe première du Racing, mais avec une licence de la réserve", "en": "Pitarch to play for Racing''s first team on a reserve-team registration", "resume_fr": "Prêté par le Real Madrid au Racing Santander, Thiago Pitarch portera le numéro 27 et sera inscrit avec la réserve, le Rayo Cantabria, tout en jouant avec l''équipe première. Cette formule laisse au Racing plus de marge pour recruter.", "resume_en": "On loan from Real Madrid to Racing Santander, Thiago Pitarch will wear number 27 and be registered with the reserve side, Rayo Cantabria, while playing for the first team. The move gives Racing more room to sign players."}','https://img.asmedia.epimg.net/resizer/v2/4Z5MLMMFPRDX5B3VC5PTEGGHAI.jpg?auth=c8ce150d758e1a389c346779c2ad81d6bf7382a1a0ff845cac18ce594c027355&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25568,6 +25575,7 @@ INSERT INTO "decisions" VALUES(3672,'2026-12-30T10:40:48','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3673,'2026-12-30T11:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-solo-gano-liga-acb-en-cinco-temporadas-anteriores-en-empezo-con-14-victorias-consecutivas_348783_102.html','Defensa Central','El Madrid solo ganó la Liga ACB en una de las cinco temporadas anteriores en las que empezó con 14 victorias consecutivas',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3674,'2026-12-30T11:10:47','WEEK_MODE','https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Trivela','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','opinion',2,1,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de vinicius','22122',0,0,NULL);
 INSERT INTO "decisions" VALUES(3675,'2026-12-30T11:16:04','WEEK_MODE','https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','Public','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3676,'2026-12-30T11:30:46','WEEK_MODE','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','AS','Thiago Pitarch tendrá ficha del filial','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29569,6 +29577,7 @@ INSERT INTO "page_facebook" VALUES(2323,'2026-12-30T09:21:02','sans : hors du te
 INSERT INTO "page_facebook" VALUES(2324,'2026-12-30T09:51:12','1443899325477551_122128169841544862');
 INSERT INTO "page_facebook" VALUES(2325,'2026-12-30T10:36:12','1443899325477551_122128184145544862');
 INSERT INTO "page_facebook" VALUES(2326,'2026-12-30T10:41:07','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2330,'2026-12-30T11:31:03','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67322,9 +67331,16 @@ INSERT INTO "posts" VALUES(2329,'🗞️ مقال مترجم | إل إسباني
 وفي الأثناء سيواصل مورينيو تحسين منظومته، مع غولر الذي يترسخ صانعًا للعب، وبيلينغهام في لحظة مذهلة، ومبابي المتألق تهديفيًا. أما تقليص الفارق مع برشلونة فيمر بتجنب هفوات كالتي حدثت أمام ألافيس.
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-30T11:02:07',NULL,NULL);
+INSERT INTO "posts" VALUES(2330,'📰 خبر | آس | بيتارش في فريق راسينغ الأول.. لكن بقيد الرديف
+
+لاعب الوسط المعار من ريال مدريد سيرتدي الرقم 27، وهو الرقم ذاته الذي حمله بقميص الملكي.
+
+سيُسجَّل ضمن رايو كانتابريا، لكنه لن يلعب معه، بل سيكون بالكامل تحت قيادة خوسيه ألبرتو لوبيز في الفريق الأول.
+
+بهذه الصيغة يحتفظ راسينغ بمكانين شاغرين في قائمته، وقد يصبحان ثلاثة إذا شُطب قيد المصاب مانتيا، بينما يبحث على الأقل عن ظهير أيمن ومهاجم.
+
+#بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-30T11:31:03','regroupé','2026-12-30T11:31:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T11:20:51',0.05,1797432600,0.56,1797688800,0.0399739);
-INSERT INTO "quota_claude" VALUES('2026-12-16T11:25:31',0.06,1797432600,0.56,1797688800,0.0373559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:35:49',0.06,1797432600,0.56,1797688800,0.0369499);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:50:39',0.06,1797432600,0.56,1797688800,3.63979000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:55:59',0.06,1797432600,0.56,1797688800,0.0738577);
@@ -69453,6 +69469,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T11:02:21',0.02,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:10:45',0.02,1798642200,0.37,1798898400,1.77979000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:10:47',0.02,1798642200,0.37,1798898400,0.0338838);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:16:04',0.02,1798642200,0.37,1798898400,1.62538999999999982e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T11:30:46',0.02,1798642200,0.37,1798898400,0.0187119);
+INSERT INTO "quota_claude" VALUES('2026-12-30T11:31:03',0.02,1798642200,0.37,1798898400,0.0795252);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69522,6 +69540,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/bellingham-seis-anos-ma
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-es-el-mvp-del-proyecto-f202612-n/','2026-12-30T07:05:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','2026-12-30T09:20:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','2026-12-30T10:40:50',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','2026-12-30T11:30:47',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -75546,4 +75565,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/robbie-keane-belli
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-solo-gano-liga-acb-en-cinco-temporadas-anteriores-en-empezo-con-14-victorias-consecutivas_348783_102.html','El Madrid solo ganó la Liga ACB en una de las cinco temporadas anteriores en las que empezó con 14 victorias consecutivas','2026-12-30T11:01:07');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','2026-12-30T11:10:47');
 INSERT INTO "vus" VALUES('https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes','2026-12-30T11:16:04');
+INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','2026-12-30T11:31:03');
 COMMIT;
