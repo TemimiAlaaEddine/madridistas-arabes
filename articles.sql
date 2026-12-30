@@ -772,7 +772,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',9,191584,6848);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
-INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',5,92771,3254);
+INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',7,141017,7843);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -901,8 +901,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',43,86,633365,157719,11336,8.07744499999999865e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',18,36,187526,320718,71108,2.01277659999999958e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',44,88,648804,161786,12374,8.35940399999999916e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',19,38,201698,335282,74659,2.10796379999999938e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',13,26,27364,61362,1377,0.2620064);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21696,6 +21696,16 @@ INSERT INTO "articles" VALUES(2333,'2026-12-30T13:22:45','actus','موريرا �
 وتابع أنه يتوقع للمهاجم الشاب أشياء جيدة كثيرة حتى إن لم تتم الصفقة.
 
 وتأتي تصريحاته بينما يدرس النادي الإيطالي إمكانية ضم إندريك هذا الشتاء، وسط تكهنات كثيرة حول مستقبل اللاعب في الأيام الأخيرة.','Valentin Feuillette','فالنتان فوييت','Foot Mercato','fr','https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','info','["endrick"]','','','','دييغو موريرا يرحب بفكرة انتقال إندريك إلى ميلان ويشيد بقوته وشخصيته','[]','{"fr": "Diego Moreira serait ravi de voir Endrick rejoindre l''AC Milan", "en": "Diego Moreira would be delighted to see Endrick join AC Milan", "source": "La Gazzetta dello Sport", "resume_fr": "Diego Moreira, milieu belge de Strasbourg, a dit à La Gazzetta dello Sport qu''il serait ravi de voir Endrick, attaquant du Real Madrid, rejoindre l''AC Milan. Il loue sa puissance, son pied gauche et sa personnalité. Le club italien étudie la possibilité de l''attirer cet hiver.", "resume_en": "Strasbourg''s Belgian midfielder Diego Moreira told La Gazzetta dello Sport he would be delighted if Real Madrid forward Endrick joined AC Milan. He praised his power, left foot and personality. The Italian club is considering a move for him this winter."}','https://assets-fr.imgfoot.com/media/cache/1200x675/epalivenine403847-1920x1080.jpg','[]');
+INSERT INTO "articles" VALUES(2334,'2026-12-30T13:18:00','actus','ريال مدريد ينعى ديوجينيس فينيسيوس دا سيلفا لاعب سانتوس','النادي الملكي ورئيسه ومجلس إدارته يعبّرون في بيان رسمي عن بالغ أسفهم لرحيل اللاعب.','أعرب ريال مدريد رسميًا عن بالغ أسفه لوفاة ديوجينيس فينيسيوس دا سيلفا، لاعب سانتوس.
+
+وجاء ذلك في بيان رسمي صادر باسم النادي ورئيسه ومجلس إدارته.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-diogenes-30-12-2026','Comunicado Oficial','info','[]','','','','ريال مدريد ورئيسه ومجلس إدارته يعربون عن بالغ أسفهم لوفاة لاعب سانتوس','[]','{"fr": "Le Real Madrid déplore le décès de Diógenes Vinicius da Silva, joueur de Santos", "en": "Real Madrid mourns the death of Santos player Diógenes Vinicius da Silva", "resume_fr": "Dans un communiqué officiel, le Real Madrid, son président et son conseil d''administration disent regretter profondément le décès de Diógenes Vinicius da Silva, joueur de Santos.", "resume_en": "In an official statement, Real Madrid, its president and its board of directors expressed their deep regret at the death of Santos player Diógenes Vinicius da Silva."}','https://assets.realmadrid.com/is/image/realmadrid/FOTO_ESCUDO_COMUNICADO_OFICIAL?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(2335,'2026-12-30T13:25:52','actus','بيتارش في تقديمه مع راسينغ: «رحيلي كان الأفضل للطرفين»','لاعب الوسط الشاب يشرح لماذا غادر ريال مدريد مؤقتًا، ولا يخفي رغبته في الظهور سريعًا أمام أتلتيك.','قدّم راسينغ سانتاندير لاعبه الجديد تياغو بيتارش، المعار من ريال مدريد حتى يونيو 2027 دون خيار شراء، بحسب «ماركا».
+
+وشرح لاعب الوسط سبب خروجه في الميركاتو الشتوي: «رحيلي كان الأفضل للطرفين، لأصبح لاعبًا أفضل وأعود صيفًا». وعن اختياره راسينغ، قال إنه فريق يلعب كرة جيدة جدًا ولا يعرف الخوف، وإنه جاء ليتعلم من جميع لاعبيه.
+
+وخاض بيتارش حصتين تدريبيتين تحت قيادة خوسيه ألبرتو، ولا يُستبعد أن يبدأ أساسيًا يوم الأحد أمام أتلتيك على ملعب «إل ساردينيرو». وأكد أنه سيبذل كل ما بوسعه ليلعب، وأن عليه الآن أن يكسب مكانه في التدريبات.
+
+من جهته، أبدى المدير الرياضي تشيما أراغون سعادته بالصفقة، مشيدًا بإمكانات اللاعب الكبيرة. وسيرتدي بيتارش الرقم 27 رغم انضمامه إلى الفريق الأول.','PEDRO FERNÁNDEZ','بيدرو فرنانديز','Marca','es','https://www.marca.com/futbol/racing-santander/2026/12/30/thiago-pitarch-mi-salida-mejor-dos-partes.html','Thiago Pitarch: "Mi salida era lo mejor para las dos partes"','info','["pitarch"]','','','','رحيل بيتارش إلى راسينغ هدفه أن يصبح لاعبًا أفضل ويعود صيفًا','[]','{"fr": "Pitarch présenté au Racing : « Mon départ était le mieux pour les deux parties »", "en": "Pitarch unveiled at Racing: \"Leaving was the best thing for both sides\"", "resume_fr": "Le Racing Santander a présenté Thiago Pitarch, prêté par le Real Madrid jusqu''en juin 2027 sans option d''achat. Le milieu veut progresser et revenir en été. Il pourrait débuter dès dimanche contre l''Athletic.", "resume_en": "Racing Santander have unveiled Thiago Pitarch, on loan from Real Madrid until June 2027 with no option to buy. The midfielder wants to improve and return in the summer. He could start as soon as Sunday against Athletic."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b35061859597.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25615,6 +25625,9 @@ INSERT INTO "decisions" VALUES(3685,'2026-12-30T13:01:05','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3686,'2026-12-30T13:05:35','WEEK_MODE','https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Trivela','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3687,'2026-12-30T13:05:35','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Cadena SER','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3688,'2026-12-30T13:25:46','WEEK_MODE','https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','Foot Mercato','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3689,'2026-12-30T13:31:02','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-diogenes-30-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial','info',0,2,1,1,1,1,'PUBLISH','site du club','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3690,'2026-12-30T13:31:02','WEEK_MODE','https://www.marca.com/futbol/racing-santander/2026/12/30/thiago-pitarch-mi-salida-mejor-dos-partes.html','Marca','Thiago Pitarch: "Mi salida era lo mejor para las dos partes"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3691,'2026-12-30T13:31:02','WEEK_MODE','https://turkish-football.com/real-madrid-star-arda-guler-claims-double-crown-at-globe-soccer-awards/','Turkish Football','Real Madrid Star Arda Güler Claims Double Crown at Globe Soccer Awards','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : doublon : prix de Güler aux Globe Soccer Awards déjà publiés','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28069,6 +28082,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b34de92f825697b22b71c40','https://twitter.
 INSERT INTO "liens_x" VALUES('13103436','https://x.com/ElMadridistAlaa/status/2138229864503377956','2026-12-30T11:05:01.044Z');
 INSERT INTO "liens_x" VALUES('13104401','https://x.com/ElMadridistAlaa/status/2138241193175826847','2026-12-30T11:50:02.136Z');
 INSERT INTO "liens_x" VALUES('13105324','https://x.com/ElMadridistAlaa/status/2138252518228668640','2026-12-30T12:35:02.189Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3507beefeef029ca0f90f8','https://twitter.com/ElMadridistAlaa/status/2138266788420882865','2026-12-30T13:31:45');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29624,6 +29638,8 @@ INSERT INTO "page_facebook" VALUES(2330,'2026-12-30T11:31:03','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2331,'2026-12-30T12:01:22','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2332,'2026-12-30T12:16:11','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2333,'2026-12-30T13:26:02','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2334,'2026-12-30T13:31:47','1443899325477551_122128219563544862');
+INSERT INTO "page_facebook" VALUES(2335,'2026-12-30T13:31:54','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67411,8 +67427,19 @@ INSERT INTO "posts" VALUES(2333,'🔄 ميركاتو | لاغازيتا ديلو
 ويقول موريرا إنه سمع الشائعات، ولا يخفي إعجابه بالبرازيلي: «إنه لاعب ممتاز: قوي، صلب، يسدد جيدًا، ويملك قدمًا يسرى رائعة وشخصية قوية».
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2026-12-30T13:26:01','regroupé','2026-12-30T13:26:02');
+INSERT INTO "posts" VALUES(2334,'📄 بيان رسمي | ريال مدريد | النادي ينعى ديوجينيس فينيسيوس دا سيلفا لاعب سانتوس
+
+الملكي ورئيسه ومجلس إدارته يعربون عن بالغ أسفهم لوفاة اللاعب.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-30T13:31:41','buffer:6b3507beefeef029ca0f90f8','2026-12-30T13:31:45');
+INSERT INTO "posts" VALUES(2335,'🔄 ميركاتو | ماركا | بيتارش: «رحيلي كان الأفضل للطرفين»
+
+راسينغ سانتاندير يقدّم لاعبه المعار من ريال مدريد حتى يونيو 2027 دون خيار شراء، والهدف كما يقول: «أن أصبح لاعبًا أفضل وأعود في الصيف».
+
+وقد يظهر أساسيًا يوم الأحد أمام أتلتيك في «إل ساردينيرو»، بعد حصتين تدريبيتين مع المدرب خوسيه ألبرتو. ويقول بيتارش إنه سيفعل كل ما بوسعه ليلعب، وسيحمل الرقم 27.
+
+#بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-30T13:31:42','regroupé','2026-12-30T13:31:45');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T13:31:18',0.09,1797432600,0.56,1797688800,7.80337000000000113e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:01:18',0.11,1797432600,0.57,1797688800,0.0360599);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:02:16',0.12,1797432600,0.57,1797688800,0.1326977);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:10:45',0.15,1797432600,0.57,1797688800,3.81238999999999952e-02);
@@ -69547,6 +69574,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T13:01:05',0.04,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:05:35',0.04,1798642200,0.37,1798898400,0.0190579);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:25:46',0.04,1798642200,0.37,1798898400,1.96358999999999978e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:26:01',0.05,1798642200,0.37,1798898400,0.1301798);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:31:02',0.05,1798642200,0.37,1798898400,2.81959000000000029e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:31:41',0.05,1798642200,0.37,1798898400,0.0951872);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75654,4 +75683,7 @@ INSERT INTO "vus" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-
 INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid','2026-12-30T13:05:35');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico','2026-12-30T13:05:35');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2448286642667225632-ac-milan-la-sortie-remarquee-de-diego-moreira-sur-endrick','AC Milan : la sortie remarquée de Diego Moreira sur Endrick','2026-12-30T13:26:01');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-diogenes-30-12-2026','Comunicado Oficial','2026-12-30T13:31:42');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/racing-santander/2026/12/30/thiago-pitarch-mi-salida-mejor-dos-partes.html','Thiago Pitarch: "Mi salida era lo mejor para las dos partes"','2026-12-30T13:31:42');
+INSERT INTO "vus" VALUES('https://turkish-football.com/real-madrid-star-arda-guler-claims-double-crown-at-globe-soccer-awards/','Real Madrid Star Arda Güler Claims Double Crown at Globe Soccer Awards','2026-12-30T13:31:42');
 COMMIT;
