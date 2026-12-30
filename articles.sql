@@ -764,7 +764,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',8,118495,5479);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',10,163693,7418);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',1,11952,456);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -894,8 +894,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',21,42,293707,79873,7219,4.21136699999999919e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',9,18,73492,180038,42576,1.1532972);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',22,44,309146,83004,7625,4.39268599999999898e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',10,20,87664,192490,44109,1.21985639999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',10,20,23300,42280,1047,0.18196);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',9,36,78433,29879,4510,9.0187299999999991e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21620,6 +21620,9 @@ INSERT INTO "articles" VALUES(2322,'2026-12-30T09:00:00','actus','مورينيو
 في الأثناء، يكثف فينيسيوس تدريباته في فالديبيباس وفي منزله لبلوغ أفضل حالة بدنية في مسيرته، ويريد أيضًا العمل ذهنيًا لاستعادة ثقته. وإذا تحسن مستواه، فسيمنحه مورينيو دقائق مؤثرة وفق مبدأ الاستحقاق.
 
 ويقدّر المدرب اللاعب كثيرًا، وكان سعيدًا ببقائه في الصيف الماضي، ولم يكن يتوقع تراجعه الكبير ولا تألق ديوماندي بهذا المستوى منذ البداية.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-no-se-opone-salida-vinicius-siempre-sea-en-julio-no-en-enero_348774_102.html','Mourinho no se opone a la salida de Vinicius siempre que sea en julio y no en enero','info','["vinicius", "mourinho", "diomande"]','','','','مورينيو يرفض رحيل فينيسيوس في يناير لكنه يترك قرار الصيف للاعب والنادي','[]','{"fr": "Mourinho refuse un départ de Vinicius en janvier, mais n''est pas fermé pour l''été", "en": "Mourinho rules out a January exit for Vinicius but is open on the summer", "resume_fr": "Selon Defensa Central, Mourinho n''acceptera pas un départ de Vinicius en janvier, mais laisserait la décision au joueur et au club pour la saison prochaine. Les agents du Brésilien travailleraient déjà à obtenir des offres pour l''été.", "resume_en": "According to Defensa Central, Mourinho will not accept Vinicius leaving in January, but would leave next season''s decision to the player and the club. The Brazilian''s agents are reportedly already working on offers for the summer."}','https://defensacentral.com/uploads/s1/52/33/81/9/vinicius-junior-jose-mourinho-realmadrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2323,'2026-12-30T09:19:38','actus','غولر وميندي يخطفان الأضواء في تحدٍّ شبه مستحيل','فيديو نشره ريال مدريد للاعبيه، لكن لقطة ثنائي منهم تدعو إلى إعادة المشاهدة.','خاض لاعبو ريال مدريد تحديًا يكاد يكون مستحيلًا بالتعاون بين النادي و«بي إم دبليو»، وظهرت ردود أفعالهم في فيديو نشره الملكي.
+
+لكن أردا غولر وميندي قدّما لقطة فريدة، تقول «آس» إنها تدفع إلى الضحك مرة بعد أخرى.','','','AS','es','https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','info','["guler", "mendy"]','','','','أردا غولر وميندي يقدّمان لقطة فريدة في تحدٍّ يكاد يكون مستحيلًا','[]','{"fr": "Güler et Mendy font le spectacle lors d''un défi presque impossible", "en": "Güler and Mendy steal the show in a near-impossible challenge", "resume_fr": "Les joueurs du Real Madrid ont tenté un défi presque impossible organisé avec BMW et le club. Dans la vidéo, Arda Güler et Ferland Mendy offrent une séquence unique, à regarder en boucle pour en rire selon AS.", "resume_en": "Real Madrid players took on a near-impossible challenge with BMW and the club. In the video, Arda Güler and Ferland Mendy deliver a one-of-a-kind sequence that AS says is funny to watch again and again."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fdiarioas%2Fimagenes%2F202612%2F30%2F1798622217_still.jpg?auth=5733542a2a1037a93e3da2f64c3f5651e79f9207001cab2698c12394428995f6&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25512,6 +25515,8 @@ INSERT INTO "decisions" VALUES(3659,'2026-12-30T09:05:42','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3660,'2026-12-30T09:10:51','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-devrait-bientot-annoncer-la-prolongation-de-jude-bellingham-jusqu-en-2032/1753813#at_medium=RSS_feeds','L''Equipe','Le Real Madrid devrait bientôt annoncer la prolongation de Jude Bellingham jusqu''en 2032',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3661,'2026-12-30T09:16:00','WEEK_MODE','https://www.footmercato.net/a4537627344740442688-real-madrid-trent-alexander-arnold-a-lorigine-du-depart-de-thiago-pitarch','Foot Mercato','Real Madrid : Trent Alexander-Arnold à l’origine du départ de Thiago Pitarch',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3662,'2026-12-30T09:16:00','WEEK_MODE','https://spotmedia.ro/stiri/sport/jude-bellingham-semneaza-anuntul-facut-de-fabrizio-romano','spotmedia.ro','Jude Bellingham semnează: Anunțul făcut de Fabrizio Romano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3663,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','AS','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3664,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','AS','Real Madrid, Barça... y Kike Salas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27953,6 +27958,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b34baa3816c717eb7890f3f','https://twitter.
 INSERT INTO "liens_x" VALUES('13100324','https://x.com/ElMadridistAlaa/status/2138184568951930925','2026-12-30T08:05:01.775Z');
 INSERT INTO "liens_x" VALUES('13101155','https://x.com/ElMadridistAlaa/status/2138195894764007455','2026-12-30T08:50:02.071Z');
 INSERT INTO "liens_x" VALUES('buffer:6b34c86fee76f8b08e640c51','https://twitter.com/ElMadridistAlaa/status/2138198810442502361','2026-12-30T09:01:38');
+INSERT INTO "liens_x" VALUES('buffer:6b34ccfcee76f8b08e661aea','https://twitter.com/ElMadridistAlaa/status/2138203694030110806','2026-12-30T09:21:02');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29500,6 +29506,7 @@ INSERT INTO "page_facebook" VALUES(2319,'2026-12-30T08:03:06','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2320,'2026-12-30T08:31:01','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2321,'2026-12-30T09:01:38','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2322,'2026-12-30T09:01:41','1443899325477551_122128158813544862');
+INSERT INTO "page_facebook" VALUES(2323,'2026-12-30T09:21:02','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67139,6 +67146,13 @@ INSERT INTO "posts" VALUES(2322,'🔄 ميركاتو | ديفينسا سنترا
 لكنه يعمل بقوة في فالديبيباس وفي منزله لاستعادة مستواه وثقته، وإذا تحسن أداؤه فسيمنحه مورينيو دقائق مؤثرة وفق مبدأ الاستحقاق.
 
 #فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-30T09:01:28','buffer:6b34c86fee76f8b08e640c51','2026-12-30T09:01:38');
+INSERT INTO "posts" VALUES(2323,'📸 خارج الملعب | آس | غولر وميندي في لقطة تُشاهَد مرارًا
+
+لاعبو ريال مدريد أمام تحدٍّ شبه مستحيل مع «بي إم دبليو».
+
+لكلٍّ ردة فعله، لكن ما خرج به غولر وميندي كان مشهدًا من نوع خاص، يدعو إلى الضحك مع كل إعادة.
+
+#أردا_غولر #ريال_مدريد',NULL,'immédiat','2026-12-30T09:20:58','buffer:6b34ccfcee76f8b08e661aea','2026-12-30T09:21:02');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:30:50',0.27,1797414000,0.56,1797688800,3.45939000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:31:18',0.27,1797414000,0.56,1797688800,7.44056999999999913e-02);
@@ -69261,6 +69275,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:01:35',0.06,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:05:42',0.06,1798624200,0.37,1798898400,0.0157979);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:10:51',0.06,1798624200,0.37,1798898400,0.0146279);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:16:00',0.06,1798624200,0.37,1798898400,0.0159079);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:44',0.06,1798624200,0.37,1798898400,0.0181319);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:58',0.06,1798624200,0.37,1798898400,0.0665592);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69273,7 +69289,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://www.footmercato.net/a8943088424709168019-real-madrid-les-confidences-de-vinicius-jr-sur-le-racisme','2026-12-23T08:25:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/la-renovacion-de-rodrygo-no-corre-prisa-f202612-n/','2026-12-23T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Vinicius-junior-sur-la-question-du-racisme-ce-que-j-ai-endure-sur-le-terrain-est-insignifiant-compare-a-ce-que-vivent-les-gens-en-dehors/1752881#at_medium=RSS_feeds','2026-12-23T13:31:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-detalle-de-diomande-que-explica-a-la-perfeccion-el-gran-jugador-de-equipo-que-es-f202612-v/','2026-12-23T13:55:40',1);
@@ -69329,6 +69344,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/trent-fue-la-ll
 INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-30/lo-que-asoma-por-debajo-de-los-casos-de-endrick-y-thiago-pitarch-un-real-madrid-de-dos-velocidades.html','2026-12-30T04:40:52',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/bellingham-seis-anos-mas-f202612-n/','2026-12-30T07:01:05',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-es-el-mvp-del-proyecto-f202612-n/','2026-12-30T07:05:43',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','2026-12-30T09:20:46',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -75340,4 +75356,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4661049602879037840-la-pr
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-devrait-bientot-annoncer-la-prolongation-de-jude-bellingham-jusqu-en-2032/1753813#at_medium=RSS_feeds','Le Real Madrid devrait bientôt annoncer la prolongation de Jude Bellingham jusqu''en 2032','2026-12-30T09:10:51');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4537627344740442688-real-madrid-trent-alexander-arnold-a-lorigine-du-depart-de-thiago-pitarch','Real Madrid : Trent Alexander-Arnold à l’origine du départ de Thiago Pitarch','2026-12-30T09:16:00');
 INSERT INTO "vus" VALUES('https://spotmedia.ro/stiri/sport/jude-bellingham-semneaza-anuntul-facut-de-fabrizio-romano','Jude Bellingham semnează: Anunțul făcut de Fabrizio Romano','2026-12-30T09:16:00');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','Real Madrid, Barça... y Kike Salas','2026-12-30T09:20:44');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','2026-12-30T09:20:58');
 COMMIT;
