@@ -787,6 +787,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',3,71518,2717);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',2,23794,1062);
+INSERT INTO "appels_claude" VALUES('2026-12-30T22','sonnet',2,50349,1495);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -915,8 +916,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',72,144,1081096,293493,21068,1.49304959999999953e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',36,72,415594,630043,129827,3.86014539999999906e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',73,146,1096535,299024,21323,1.51927149999999944e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',37,74,429766,645246,131067,3.93477859999999912e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140,309145,109207,18294,3.40938499999999949e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
@@ -21844,6 +21845,9 @@ INSERT INTO "articles" VALUES(2355,'2026-12-30T21:30:00','actus','رومانو: 
 وتراجع دور روديغر في منظومة جوزيه مورينيو، وتقبّل أن يكون الخيار الثالث في قلب الدفاع دون أن يثير أي مشكلة. ويُعد سلوكه الاحترافي من أبرز ما يدعم استمراره، وسيظل مورينيو يعوّل على خبرته وشخصيته القيادية في الأشهر الحاسمة.
 
 وقد يشهد دفاع الملكي تغييرات واسعة الصيف المقبل، إذ أفاد الصحفي لاتيغو سيرانو أخيرًا بإمكانية رحيل ما يصل إلى ثلاثة مدافعين، وأن أليساندرو باستوني وخاكوبو رامون من أبرز المرشحين لتعزيز الخط. كما سيتأثر التخطيط بوضع أسينسيو والشكوك المحيطة بميليتاو.','','','Bernabéu Digital',NULL,'https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','info','["rudiger", "mourinho", "asencio", "militao"]','','','','رحيل روديغر عن ريال مدريد في صيف 2027 يزداد واقعية يومًا بعد يوم','[]','{"fr": "Romano : un départ de Rüdiger à l''été 2027 devient de plus en plus probable", "en": "Romano: Rüdiger leaving in summer 2027 is looking increasingly likely", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, un départ d''Antonio Rüdiger du Real Madrid à l''été 2027 est une possibilité de plus en plus réelle. La décision ne sera prise qu''à la fin de la saison, selon ses performances et les besoins de l''équipe.", "resume_en": "According to Fabrizio Romano, Antonio Rüdiger leaving Real Madrid in summer 2027 is an increasingly real possibility. A final decision will only come at the end of the season, based on his form and the team''s needs."}','https://net-storage-auto.tcccdn.com/storage/bernabeudigital.com/img_notizie/thumb3/d5/d5ee4cae74bfe2e0c43e0efb33514e3b-73568-oooz0000.jpeg','[]');
+INSERT INTO "articles" VALUES(2356,'2026-12-30T22:20:58','actus','حفل عيد ميلاد يمتلئ بوجوه ريال مدريد','أقنعة حوّلت مناسبة عائلية الطابع إلى مقطع منتشر بين المشجعين على مواقع التواصل.','خطف حفل عيد ميلاد بطابع مدريدي الأنظار على مواقع التواصل الاجتماعي، بعدما ظهر المدعوون بأقنعة لشخصيات من ريال مدريد، بحسب «آس».
+
+وانتشر مقطع الاحتفال سريعًا، وفاجأ مشجعي كرة القدم بطرافة الفكرة التي اختارها الحاضرون لتكريم الملكي.','Alexis Uzeta','أليكسيس أوزيتا','AS','es','https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','info','[]','','','','حفل عيد ميلاد بأقنعة شخصيات ريال مدريد ينتشر على مواقع التواصل','[]','{"fr": "Un anniversaire aux masques du Real Madrid devient viral", "en": "Birthday party with Real Madrid masks goes viral", "resume_fr": "Une fête d''anniversaire sur le thème du Real Madrid est devenue virale sur les réseaux sociaux. Les invités y portaient des masques de différents personnages du club, une façon amusante de rendre hommage à l''équipe.", "resume_en": "A Real Madrid-themed birthday party has gone viral on social media. Guests wore masks of various figures from the club, a playful way of paying tribute to the team."}','https://img.asmedia.epimg.net/resizer/v2/UMVAR6S67ZHGPKVONYRS5RFBAA.jpg?auth=9cf50b88f8f34eae33b9f5f32fb626435368d94d496eeb678e77fa040768a972&width=1472&height=828&focal=843%2C800','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25802,6 +25806,7 @@ INSERT INTO "decisions" VALUES(3727,'2026-12-30T20:05:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3728,'2026-12-30T20:35:51','WEEK_MODE','https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Trivela','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : مكرر: تصريحات بيتارش في تقديمه مع راسينغ سبق نشرها','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3729,'2026-12-30T21:25:42','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Cadena SER','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3730,'2026-12-30T21:45:48','WEEK_MODE','https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Bernabéu Digital','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','info',1,1,2,1,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',5,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3731,'2026-12-30T22:25:40','WEEK_MODE','https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','AS','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',1,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29856,6 +29861,7 @@ INSERT INTO "page_facebook" VALUES(2350,'2026-12-30T19:31:42','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2353,'2026-12-30T20:02:05','1443899325477551_122128339671544862');
 INSERT INTO "page_facebook" VALUES(2354,'2026-12-30T20:06:13','bloqué : doublon de 2348');
 INSERT INTO "page_facebook" VALUES(2355,'2026-12-30T21:46:15','1443899325477551_122128364535544862');
+INSERT INTO "page_facebook" VALUES(2356,'2026-12-30T22:25:50','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67981,10 +67987,12 @@ INSERT INTO "posts" VALUES(2355,'🔄 ميركاتو | فابريزيو روما
 وكان روديغر قد تقبّل دور الخيار الثالث في قلب الدفاع تحت قيادة مورينيو دون أي مشكلة.
 
 #روديغر #ريال_مدريد',NULL,'immédiat','2026-12-30T21:46:03','buffer:6b357ba1efeef029ca4728ac','2026-12-30T21:46:12');
+INSERT INTO "posts" VALUES(2356,'📸 خارج الملعب | آس | عيد ميلاد يحضره «نجوم» ريال مدريد بالأقنعة
+
+المدعوون ارتدوا أقنعة لشخصيات من الملكي، ومقطع الحفل انتشر سريعًا على مواقع التواصل.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-30T22:25:49','regroupé','2026-12-30T22:25:50');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T21:55:39',0.06,1797469200,0.59,1797688800,0.0091658);
-INSERT INTO "quota_claude" VALUES('2026-12-16T22:00:56',0.06,1797469200,0.59,1797688800,0.0442999);
-INSERT INTO "quota_claude" VALUES('2026-12-16T22:20:46',0.06,1797469200,0.59,1797688800,4.54799000000000036e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T22:50:43',0.06,1797469200,0.59,1797688800,4.47519000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:03',0.07,1797469200,0.59,1797688800,0.0471638);
 INSERT INTO "quota_claude" VALUES('2026-12-16T23:01:26',0.07,1797469200,0.59,1797688800,0.0613582);
@@ -70124,6 +70132,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T21:30:56',0.02,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:45:48',0.02,1798678800,0.38,1798898400,0.0274299);
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:46:03',0.02,1798678800,0.38,1798898400,0.1379318);
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:46:08',0.02,1798678800,0.38,1798898400,0.00095977);
+INSERT INTO "quota_claude" VALUES('2026-12-30T22:25:40',0.02,1798678800,0.38,1798898400,0.0262219);
+INSERT INTO "quota_claude" VALUES('2026-12-30T22:25:49',0.02,1798678800,0.38,1798898400,0.0746332);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76276,4 +76286,5 @@ INSERT INTO "vus" VALUES('https://www.thesun.co.uk/sport/41533889/man-utd-transf
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/pitarch-real-madrid-explica-emprestimo-racing-santander-mourinho-lamentou/','Joia do Real Madrid explica transferência: ‘Mourinho disse que lamentava minha saída’','2026-12-30T20:35:54');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/alvaro-arbeloa-sentenciado-el-fulham-pierde-contra-el-arsenal-y-el-despido-del-espanol-puede-ser-inminente-cadena-ser/','Álvaro Arbeloa, sentenciado: el Fulham pierde contra el Arsenal y el despido del español puede ser inminente','2026-12-30T21:25:42');
 INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/fabrizio-romano-avanza-salida-rudiger-real-madrid-350150','Fabrizio Romano avanza la posible salida de Rüdiger del Real Madrid','2026-12-30T21:46:03');
+INSERT INTO "vus" VALUES('https://as.com/us/videos/asi-es-la-fiesta-de-cumpleanos-de-un-fan-del-real-madrid-que-se-ha-vuelto-viral-en-redes-sociales-f202612-v/','Así es la fiesta de cumpleaños de un fan del Real Madrid que se ha vuelto viral en redes sociales','2026-12-30T22:25:50');
 COMMIT;
