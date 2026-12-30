@@ -783,8 +783,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T18','sonnet',9,184045,7933);
 INSERT INTO "appels_claude" VALUES('2026-12-30T18','haiku',3,35670,1736);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','sonnet',8,141335,6857);
 INSERT INTO "appels_claude" VALUES('2026-12-30T19','haiku',4,48178,3474);
-INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',3,61193,8007);
-INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',1,11962,428);
+INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',5,112270,11625);
+INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',2,23870,819);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -913,10 +913,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',68,136,1019340,271669,19502,1.38390199999999952e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',33,66,386592,568390,124509,3.55744119999999908e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',69,138,1034779,277054,20226,1.41422989999999959e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',34,68,400764,584467,127403,3.65211039999999886e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',31,124,273281,97583,16298,3.04108099999999964e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',32,128,282263,100505,16689,0.03128093);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21826,6 +21826,15 @@ INSERT INTO "articles" VALUES(2353,'2026-12-30T18:06:39','mercato','وكالة �
 ويشير الكاتب إلى أن التوتر كان قائمًا داخليًا قبل أن يخرجه اللاعب إلى العلن، حين فاجأ الجميع بعد مباراة الكأس أمام أفيلا وتحدث دون ترتيب مسبق عن رغبته في الرحيل. كما عبّر وكيله فريدريكو بينا عبر مواقع التواصل عن انزعاج إندريك من وضعه.
 
 في المقابل، يسود الهدوء داخل النادي، وموقفه وموقف مورينيو لم يتغير: إندريك لن يتحرك. ويرى فرنانديز أن حالته تختلف شكلًا ومضمونًا عن حالة تياغو بيتارش الذي فُتح له باب الخروج، خاصة أن المدرب البرتغالي سبق أن أبدى رغبته في إغلاق السوق. ويبقى السؤال في نظره: عند أي طرف سينقطع الحبل؟','alberto-fernandez','ألبرتو فرنانديز','Onda Cero','es','https://www.ondacero.es/deportes/futbol/roc-nation-tiene-como-prioridad-buscar-salida-endrick_202612306b35482f187d0d4959c48504.html','Roc Nation tiene como prioridad buscar salida a Endrick','resume','["endrick", "mourinho"]','','','','وكالة إندريك تريد إخراجه في يناير، وريال مدريد ومورينيو يرفضان تحريكه','[]','{"fr": "L''agence d''Endrick fait de son départ en janvier une priorité", "en": "Endrick''s agency makes a January exit its top priority", "resume_fr": "Selon Alberto Fernández (Onda Cero), l''agence Roc Nation Sports a pour priorité de trouver une porte de sortie à Endrick en janvier. Le Real Madrid et Mourinho maintiennent que l''attaquant brésilien ne partira pas.", "resume_en": "According to Alberto Fernández (Onda Cero), the Roc Nation Sports agency''s top priority is to find Endrick a way out in January. Real Madrid and Mourinho maintain that the Brazilian forward is not leaving."}','https://image.ondacero.es/clipping/cmsimages02/2026/12/30/173E96FA-9465-4C67-BE44-7C8B989AB21C/imagen-archivo-endrick_69.jpg?crop=5000,2813,x0,y0&width=1280&height=720&optimize=low&format=webply','[]');
+INSERT INTO "articles" VALUES(2354,'2026-12-30T19:31:00','mercato','يونايتد يسأل عن ميليتاو وروديغر.. ومورينيو يريد بقاءهما','النادي الإنجليزي يبحث عن قلب دفاع في يناير، واهتمامه يصل إلى اثنين من مدافعي الملكي.','استفسر مانشستر يونايتد عن إمكانية التعاقد مع ثنائي دفاع ريال مدريد إيدير ميليتاو وأنطونيو روديغر، بحسب الصحفي فابريزيو رومانو، في ما نقلته صحيفة «ذا صن» البريطانية.
+
+وأوضح رومانو أن النادي الإنجليزي أجرى محادثات بشأن المدافعين، لكن جوزيه مورينيو يريد الاحتفاظ بهما معًا في البرنابيو.
+
+ويأتي هذا الاهتمام في وقت يُنتظر أن يمنح فيه يونايتد الأولوية خلال سوق يناير للتعاقد مع قلب دفاع ومهاجم، وفق صحيفة «التلغراف» البريطانية.
+
+ويريد المدرب ماوريسيو بوكيتينو تعزيز تشكيلته بتدعيم قلب الدفاع وإضافة خيار هجومي جديد، أما مركز الظهير الأيسر فقد يتراجع في سلم اهتمامات النادي.
+
+كما يُستبعد أن يتحرك يونايتد لضم لاعب وسط آخر، بعدما تعاقد مع ثلاثة لاعبين في هذا المركز الصيف الماضي، ومن المتوقع أن توجَّه ميزانيته المحدودة في يناير إلى المراكز الأكثر إلحاحًا.','','','The Sun',NULL,'https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info','["militao", "rudiger", "mourinho"]','','','','مانشستر يونايتد يستفسر عن ميليتاو وروديغر، ومورينيو يريد الاحتفاظ بهما معًا','[]','{"fr": "Manchester United se renseigne sur Militao et Rüdiger, Mourinho veut garder les deux", "en": "Manchester United enquire about Militao and Rudiger, Mourinho wants to keep both", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, Manchester United a eu des discussions au sujet d''Eder Militao et d''Antonio Rüdiger, mais José Mourinho veut conserver les deux défenseurs au Real Madrid. Le club anglais devrait faire d''un défenseur central et d''un attaquant ses priorités en janvier.", "resume_en": "According to Fabrizio Romano, Manchester United have held talks about Eder Militao and Antonio Rudiger, but Jose Mourinho wants to keep both defenders at Real Madrid. The English club are expected to prioritise a centre-back and a striker in January."}','https://www.thesun.co.uk/wp-content/uploads/2026/12/Man-Utd-transfer-news.png?w=1920&h=1080&crop=1','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25780,6 +25789,7 @@ INSERT INTO "decisions" VALUES(3723,'2026-12-30T19:11:00','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3724,'2026-12-30T19:30:56','WEEK_MODE','https://www.ondacero.es/deportes/futbol/roc-nation-tiene-como-prioridad-buscar-salida-endrick_202612306b35482f187d0d4959c48504.html','Onda Cero','Roc Nation tiene como prioridad buscar salida a Endrick','opinion',2,2,2,1,1,3,'PUBLISH','opinion notée 5/10','garde',5,NULL,'01121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3725,'2026-12-30T19:30:56','WEEK_MODE','https://defensacentral.com/actualidad/mario-cortegana-sobre-endrick-el-madrid-sabe-milan-pone-80-millones-pero-mourinho-no-quedaria-en-mejor-lugar-si-se-marcha_348796_102.html','Defensa Central','Mario Cortegana, sobre Endrick: "El Madrid sabe que el Milán pone 80 millones, pero Mourinho no quedaría en el mejor lugar si se marcha"','info',2,2,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · Mario Cortegana (négociation)','garde',6,NULL,NULL,1,0,1);
 INSERT INTO "decisions" VALUES(3726,'2026-12-30T20:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Defensa Central','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport de vinicius','12212',0,0,NULL);
+INSERT INTO "decisions" VALUES(3727,'2026-12-30T20:05:45','WEEK_MODE','https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','The Sun','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','info',1,1,2,0,0,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (intérêt)','garde',4,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28258,6 +28268,8 @@ INSERT INTO "liens_x" VALUES('13112794','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3552980ddb17bb3e04855d','https://twitter.com/ElMadridistAlaa/status/2138347154917703740','2026-12-30T18:51:05');
 INSERT INTO "liens_x" VALUES('13113404','https://x.com/ElMadridistAlaa/status/2138353181776322680','2026-12-30T19:15:02.390Z');
 INSERT INTO "liens_x" VALUES('buffer:6b355c151ce30ac4b713baa8','https://twitter.com/ElMadridistAlaa/status/2138357345117708324','2026-12-30T19:31:35');
+INSERT INTO "liens_x" VALUES('buffer:6b356432066df54c82b01d7e','https://twitter.com/ElMadridistAlaa/status/2138366058654232733','2026-12-30T20:06:13');
+INSERT INTO "liens_x" VALUES('13114348','https://x.com/ElMadridistAlaa/status/2138365764294107190','2026-12-30T20:05:02.238Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29825,6 +29837,7 @@ INSERT INTO "page_facebook" VALUES(2348,'2026-12-30T18:51:08','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2349,'2026-12-30T19:01:16','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2350,'2026-12-30T19:31:42','1443899325477551_122128330497544862');
 INSERT INTO "page_facebook" VALUES(2353,'2026-12-30T20:02:05','1443899325477551_122128339671544862');
+INSERT INTO "page_facebook" VALUES(2354,'2026-12-30T20:06:13','bloqué : doublon de 2348');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67934,8 +67947,14 @@ INSERT INTO "posts" VALUES(2353,'🗞️ مقال مترجم | ألبرتو فر
 أما في النادي فالهدوء سائد، والموقف الذي ينقله مع مورينيو لم يتغير: إندريك لن يرحل.
 
 المدرب البرتغالي سبق أن نبّه إلى أنه يريد السوق مغلقة. صحيح أن بيتارش فتح باب الخروج، لكن حالة البرازيلي مختلفة شكلًا ومضمونًا، والنادي لا ينوي التخلي عنه. ويبقى أن نرى أين سينقطع الحبل.',NULL,'a_envoyer','2026-12-30T20:01:52',NULL,NULL);
+INSERT INTO "posts" VALUES(2354,'🔄 ميركاتو | فابريزيو رومانو | مانشستر يونايتد يسأل عن ميليتاو وروديغر
+
+النادي الإنجليزي أجرى محادثات بشأن الثنائي، لكن مورينيو يريد بقاءهما معًا في البرنابيو.
+
+ويُنتظر أن يمنح يونايتد الأولوية في يناير لضم قلب دفاع ومهاجم، وفق التلغراف البريطانية.
+
+#ميليتاو #ريال_مدريد',NULL,'immédiat','2026-12-30T20:06:05','buffer:6b356432066df54c82b01d7e','2026-12-30T20:06:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T20:02:32',0.0,1797469200,0.59,1797688800,0.0920277);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:06:29',0.02,1797469200,0.59,1797688800,0.0434419);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:11:45',0.02,1797469200,0.59,1797688800,0.0434579);
 INSERT INTO "quota_claude" VALUES('2026-12-16T20:12:30',0.02,1797469200,0.59,1797688800,0.1152517);
@@ -70076,6 +70095,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T20:01:04',0.0,1798678800,0.38,1798
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:01:06',0.0,1798678800,0.38,1798898400,0.0252208);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:01:52',0.0,1798678800,0.38,1798898400,0.1487492);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:01:56',0.01,1798678800,0.38,1798898400,8.94290000000000058e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-30T20:05:45',0.01,1798678800,0.38,1798898400,3.03278999999999979e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T20:06:05',0.01,1798678800,0.38,1798898400,9.46692000000000089e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T20:06:09',0.01,1798678800,0.38,1798898400,0.00087012);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76222,4 +76244,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/30/ko
 INSERT INTO "vus" VALUES('https://www.ondacero.es/deportes/futbol/roc-nation-tiene-como-prioridad-buscar-salida-endrick_202612306b35482f187d0d4959c48504.html','Roc Nation tiene como prioridad buscar salida a Endrick','2026-12-30T19:30:56');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mario-cortegana-sobre-endrick-el-madrid-sabe-milan-pone-80-millones-pero-mourinho-no-quedaria-en-mejor-lugar-si-se-marcha_348796_102.html','Mario Cortegana, sobre Endrick: "El Madrid sabe que el Milán pone 80 millones, pero Mourinho no quedaría en el mejor lugar si se marcha"','2026-12-30T19:31:14');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-tambien-destaca-en-defensa-con-mourinho-hace-mismas-entradas-por-partido-tchouameni-solo-superan-camavinga-cucurella_348807_102.html','Diomande también destaca en defensa con Mourinho: hace las mismas entradas por partido que Tchouaméni y sólo le superan Camavinga y Cucurella','2026-12-30T20:01:06');
+INSERT INTO "vus" VALUES('https://www.thesun.co.uk/sport/41533889/man-utd-transfer-news-live-rudiger-williams-amad-updates/','Man Utd transfer news LIVE: Red Devils ‘enquire’ for Real Madrid duo, Neco Williams’ ‘future unclear’, Amad price ‘set’','2026-12-30T20:06:05');
 COMMIT;
