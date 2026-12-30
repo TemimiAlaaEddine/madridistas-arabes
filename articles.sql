@@ -773,7 +773,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',9,191584,6848);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
 INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',10,208946,8814);
-INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',3,59268,10244);
+INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',5,86601,10595);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','haiku',1,12301,447);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -903,9 +903,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',47,94,695121,173879,13221,8.97426099999999893e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',48,96,710560,178140,13425,9.18057999999999929e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',21,42,230042,371509,85018,2.35930419999999907e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',13,26,27364,61362,1377,0.2620064);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',14,28,28022,68333,1524,0.2914302);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',19,76,166915,60963,8980,0.01835935);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -25647,6 +25647,7 @@ INSERT INTO "decisions" VALUES(3693,'2026-12-30T13:40:47','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3694,'2026-12-30T13:55:51','WEEK_MODE','https://as.com/futbol/el-getafe-no-estara-solo-en-el-bernabeu-f202612-n/','AS','El Getafe no estará solo en el Bernabéu','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : خبر يخص خيتافي وجماهيره، نفاد تذاكرهم، لا ريال مدريد','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3695,'2026-12-30T13:55:51','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/thiago-pitarch-presentado-creo-que-salir-del-real-madrid-era-lo-mejor-para-el-club-y-para-mi-cadena-ser/','Cadena SER','Thiago Pitarch, presentado: "Creo que salir del Real Madrid era lo mejor para el club y para mí"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3696,'2026-12-30T14:00:58','WEEK_MODE','https://www.public.fr/ester-exposito-concretise-un-reve-partage-avec-kylian-mbappe-nager-avec-des-requins','Public','Ester Expósito concrétise un rêve partagé avec Kylian Mbappé, nager avec des requins','info',0,2,2,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3697,'2026-12-30T14:41:17','WEEK_MODE','https://www.relevo.com/podcast/segunda-jugada-episodio-14-favoritos-champions.html','Relevo','‘Segunda Jugada’ (ep. 14): ¿el Barça para LaLiga y el Madrid para la Champions?','opinion',1,1,1,0,1,2,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'course au titre','00110',0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67542,12 +67543,6 @@ INSERT INTO "posts" VALUES(2338,'📸 خارج الملعب | بوبليك ال�
 
 #مبابي #ريال_مدريد',NULL,'immédiat','2026-12-30T14:01:58','buffer:6b350eda2d966fc1e3a30021','2026-12-30T14:02:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:02:16',0.12,1797432600,0.57,1797688800,0.1326977);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:10:45',0.15,1797432600,0.57,1797688800,3.81238999999999952e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:20:53',0.18,1797432600,0.57,1797688800,3.68559000000000039e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:30:57',0.18,1797432600,0.57,1797688800,0.0383799);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:32:41',0.18,1797432600,0.57,1797688800,0.2055417);
-INSERT INTO "quota_claude" VALUES('2026-12-16T14:40:46',0.22,1797432600,0.57,1797688800,0.0427159);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:46:07',0.22,1797432600,0.57,1797688800,4.11239000000000048e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:50:57',0.0,1797450600,0.57,1797688800,0.0403599);
 INSERT INTO "quota_claude" VALUES('2026-12-16T14:51:46',0.01,1797450600,0.57,1797688800,1.15447699999999986e-01);
@@ -69684,6 +69679,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T14:00:58',0.06,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T14:01:58',0.07,1798642200,0.37,1798898400,1.87727199999999982e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-30T14:02:00',0.08,1798642200,0.37,1798898400,0.0143438);
 INSERT INTO "quota_claude" VALUES('2026-12-30T14:02:07',0.08,1798642200,0.38,1798898400,0.00122011);
+INSERT INTO "quota_claude" VALUES('2026-12-30T14:41:14',0.08,1798642200,0.38,1798898400,0.0206319);
+INSERT INTO "quota_claude" VALUES('2026-12-30T14:41:17',0.08,1798642200,0.38,1798898400,0.0294238);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75799,4 +75796,5 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/30/6b34
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/thiago-pitarch-presentado-creo-que-salir-del-real-madrid-era-lo-mejor-para-el-club-y-para-mi-cadena-ser/','Thiago Pitarch, presentado: "Creo que salir del Real Madrid era lo mejor para el club y para mí"','2026-12-30T13:55:51');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-getafe-no-estara-solo-en-el-bernabeu-f202612-n/','El Getafe no estará solo en el Bernabéu','2026-12-30T13:55:56');
 INSERT INTO "vus" VALUES('https://www.public.fr/ester-exposito-concretise-un-reve-partage-avec-kylian-mbappe-nager-avec-des-requins','Ester Expósito concrétise un rêve partagé avec Kylian Mbappé, nager avec des requins','2026-12-30T14:01:58');
+INSERT INTO "vus" VALUES('https://www.relevo.com/podcast/segunda-jugada-episodio-14-favoritos-champions.html','‘Segunda Jugada’ (ep. 14): ¿el Barça para LaLiga y el Madrid para la Champions?','2026-12-30T14:41:17');
 COMMIT;
